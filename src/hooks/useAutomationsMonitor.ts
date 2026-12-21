@@ -22,7 +22,6 @@ export type CompanyAutomationRow = Pick<
 
 export type QueueRow = Tables<"scrape_queue">;
 export type EventRow = Tables<"automation_execution_logs">;
-export type DeadLetterRow = Tables<"scrape_dead_letter">;
 
 export type AutomationStage = "scraping" | "enrichment" | "localization";
 export type StageStatus = "done" | "pending";
@@ -105,16 +104,14 @@ function useDeadLetter() {
     queryKey: ["automations", "dead-letter", activeOrgId],
     // Item 016: espera a organizacao ativa em vez de cachear [] no primeiro render.
     enabled: !!activeOrgId,
-    queryFn: async (): Promise<DeadLetterRow[]> => {
-      if (!getActiveOrgId()) return [];
-      const { data, error } = await db
+    queryFn: async (): Promise<number> => {
+      if (!getActiveOrgId()) return 0;
+      const { count, error } = await db
         .from("scrape_dead_letter")
-        .select("*")
-        .is("replayed_at", null)
-        .order("failed_at", { ascending: false })
-        .limit(100);
+        .select("id", { count: "exact", head: true })
+        .is("replayed_at", null);
       if (error) throw error;
-      return (data ?? []) as DeadLetterRow[];
+      return count ?? 0;
     },
     refetchInterval: 30_000,
   });
@@ -177,7 +174,7 @@ export function useAutomationsMonitor() {
       located: rows.filter((c) => c.lat != null && c.lng != null).length,
       queued: q.filter((t) => t.status === "queued").length,
       processing: q.filter((t) => t.status === "processing").length,
-      errors: (deadLetter.data ?? []).length,
+      errors: deadLetter.data ?? 0,
     };
   }, [companies.data, queue.data, deadLetter.data]);
 
@@ -185,7 +182,6 @@ export function useAutomationsMonitor() {
     companies: companies.data ?? [],
     queue: queue.data ?? [],
     events: events.data ?? [],
-    deadLetter: deadLetter.data ?? [],
     kpis,
     isLoading:
       companies.isLoading || queue.isLoading || events.isLoading || deadLetter.isLoading,

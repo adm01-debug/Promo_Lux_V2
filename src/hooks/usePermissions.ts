@@ -34,7 +34,7 @@ const FLAG: Record<Action, "can_view" | "can_create" | "can_update" | "can_delet
  */
 export function usePermissions() {
   const { user } = useAuth();
-  const { activeOrgId, activeOrg } = useActiveOrganization();
+  const { activeOrgId } = useActiveOrganization();
   const { data: members } = useOrgMembers(activeOrgId);
   const { isPending: orgsPendentes, isError: orgsComErro } = useMyOrganizations();
   const { byKey } = useRolePermissions();
@@ -62,8 +62,6 @@ export function usePermissions() {
     return (m?.role as AppRole | undefined) ?? null;
   }, [user, activeOrgId, members, papelConhecido]);
 
-  const isOwner = !!(activeOrg && user?.id && (activeOrg as { organizations?: { owner_id?: string } }).organizations?.owner_id === user.id);
-
   const canDo = (entity: Entity, action: Action): boolean => {
     if (!role) return false;
     const row = byKey.get(`${entity}|${role}`);
@@ -74,11 +72,7 @@ export function usePermissions() {
   return {
     role,
     papelConhecido,
-    isOwner,
     isAdmin: papelConhecido && role === "admin",
-    isManager: papelConhecido && (role === "admin" || role === "manager"),
-    isSDR: papelConhecido && role === "sdr",
-    isViewer: papelConhecido && role === "viewer",
     can: canDo,
   };
 }

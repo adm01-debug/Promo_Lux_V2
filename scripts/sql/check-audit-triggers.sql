@@ -21,13 +21,70 @@
 DO $$
 DECLARE
   -- Tabelas que DEVEM ter exatamente um gatilho de auditoria canônico.
+  -- Lista espelhada em supabase/migrations/20261214270000_auditoria_tabelas_negocio_r16.sql.
+  -- Divergencia entre os dois arquivos falha o teste auditoriaCobertura.test.ts.
   expected_tables text[] := ARRAY[
+    'account_deletion_requests',
+    'api_keys',
+    'audit_log_streams',
+    'automation_steps',
+    'bulk_imports',
+    'campaign_meetings',
+    'campaign_messages',
+    'campaign_recipients',
+    'campaign_replies',
+    'campaign_warmup_state',
     'campaigns',
+    'changelog_entries',
     'companies',
+    'company_reviews',
+    'dashboard_layouts',
+    'data_subject_requests',
+    'deal_lost_reasons',
+    'deal_stages',
+    'deal_tasks',
     'deals',
     'email_accounts',
+    'email_suppressions',
+    'email_templates',
+    'feature_flags',
+    'incidents',
+    'intent_signals',
+    'ip_allowlist',
+    'ipc_config',
+    'job_exports',
+    'lead_score_models',
+    'lusha_contacts',
+    'message_channels',
+    'mirror_carriers',
+    'mirror_contacts',
+    'mirror_employees',
+    'mirror_suppliers',
+    'org_credit_budgets',
+    'org_integrations',
+    'org_proxies',
+    'org_violation_alerts',
+    'organization_invites',
     'organization_members',
+    'organizations',
+    'partition_policies',
+    'pii_redaction_rules',
+    'profiles',
+    'push_subscriptions',
+    'qa_ingest_tokens',
+    'reaper_alert_settings',
+    'role_permissions',
+    'sales_goals',
+    'satisfaction_responses',
+    'satisfaction_surveys',
+    'scheduled_reports',
     'scrape_jobs',
+    'sla_alert_settings',
+    'stakeholders',
+    'teams',
+    'user_roles',
+    'warmup_profiles',
+    'webhooks',
     'workflow_runs',
     'workflows'
   ];
@@ -55,7 +112,9 @@ BEGIN
     WHERE NOT t.tgisinternal
       AND n.nspname = 'public'
       AND c.relname = v_tbl
-      AND p.proname = 'log_audit_event';
+      -- `auditar_contato_lusha` e a funcao canonica de lusha_contacts (PII de contato
+      -- enriquecido), em producao desde antes de 20261125160000.
+      AND p.proname IN ('log_audit_event', 'log_audit_event_safe', 'auditar_contato_lusha');
 
     IF v_count <> 1 THEN
       v_errors := v_errors || format(
