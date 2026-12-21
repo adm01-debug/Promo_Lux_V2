@@ -32,7 +32,8 @@ Nenhum. O `graphify update` é local e offline (só AST).
 
 ## Observações
 
-- `graphify-out/` está no `.gitignore` (é grande e específico do clone) — cada máquina gera o seu.
+- Só `graphify-out/GRAPH_REPORT.md` e `graphify-out/manifest.json` vão para o Git; o resto de `graphify-out/`
+  (graph.json, graph.html, cache) segue no `.gitignore` e é regenerado com `graphify update .`.
 - O que o grafo deve ignorar fica em `.graphifyignore` na raiz. **Nunca** remova as entradas de `.env*`,
   chave e token de lá.
 - Em sessão de nuvem, `.claude/hooks/session-start.sh` faz o mesmo trabalho em segundo plano
