@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5f6bf1f09c018576760b7363a8693d837910772e` (2026-12-21T22:06:53Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `64dbda59b2d6d2401b58eb074c3103e6f101808f` (2026-12-21T22:47:30Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1797 |
 | arquivos_codigo | 1107 |
-| linhas_codigo | 186841 |
+| linhas_codigo | 186872 |
 | rotas | 16 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -275,7 +275,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): APIFY_API_KEY, APIFY_TOKEN, APOLLO_API_KEY, BITRIX_WEBHOOK_BASE, BRIGHTDATA_API_TOKEN, CNPJA_API_KEY, DP_SECRET_KEY, GMAPS_OMKAR_API_KEY, GOOGLE_MAPS_API_KEY, GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, HIKER_API_KEY, LOVABLE_API_KEY, LUSHA_API_KEY, MCP_SECRET, MS_OAUTH_CLIENT_ID, MS_OAUTH_CLIENT_SECRET, QA_INGEST_TOKEN, SINGU_SECRET_KEY, TRACKING_SIGNING_SECRET
 
 ## Permissões / papéis
-- papéis no código: admin (23), alert (15), status (13), user (7), dialog (5), system (5), button (4), viewer (4), group (3), main (3), presentation (3), CEO (2), CTO (2), img (2), menu (2), owner (2), CFO (1), Diretora (1), agent (1), combobox (1), link (1), listitem (1), log (1), member (1), navigation (1), progressbar (1), region (1), sdr (1), separator (1)
+- papéis no código: admin (23), alert (15), status (13), user (7), dialog (5), system (5), viewer (5), button (4), group (3), main (3), presentation (3), CEO (2), CTO (2), img (2), menu (2), owner (2), sdr (2), CFO (1), Diretora (1), agent (1), combobox (1), link (1), listitem (1), log (1), manager (1), member (1), navigation (1), progressbar (1), region (1), separator (1)
 - enums de papel: app_role: admin|sdr|viewer|manager
 - guards: nenhum · rotas protegidas: 5 · públicas: /*, /ajuda, /embed/bi, /invite/:token, /login, /privacidade, /reset-password, /status, /survey/:token
 - feature flags: FEATURE_LABEL, oracle_v2
@@ -298,13 +298,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 11228 nós · 24978 arestas · 998 comunidades · grafo do commit `5f6bf1f0`
+- 11228 nós · 24978 arestas · 998 comunidades · grafo do commit `64dbda59`
 - comunidades maiores: button.tsx (237), lucide-react (229), react (197), cn (195), corsPara (141), LushaIntelligenceView.tsx (111), ref_node_fs (107), vitest (106), CampaignsView.tsx (101), fetchComPrazo (95), public-api/index.ts (93), campaign-dispatch/index.ts (92)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), corsPara() (supabase/functions/_shared/cors.ts), useDemo() (src/contexts/demo-context.ts), q() (scripts/supabase_snapshot/snapshot.py), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (51)
+- docs/qa/05-PROGRESSO.md (50)
 - docs/auditoria-planejado/02-gaps-enterprise.md (39)
 - src/integrations/supabase/types.ts (23)
 - package.json (16)
@@ -432,6 +432,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-21 `64dbda5` feat(permissoes): expoe a hierarquia de papeis no usePermissions (A3) (#713)
 - 2026-12-21 `5f6bf1f` feat(perfil): upload de avatar no bucket avatars via edge (F25) (#702)
 - 2026-12-21 `cf35985` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#708)
 - 2026-12-21 `4488c93` chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#712)
@@ -446,7 +447,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `7a5eaab` feat(auditoria): prévia do volume antes de baixar o export de auditoria (#692)
 - 2026-12-17 `1772b1a` fix(navegacao): aviso de alteracoes nao salvas nunca abria, por estar fora do provider (#691)
 - 2026-12-17 `f6f114d` chore(limpeza): remove codigo morto e a constante de disjuntor divergente (auditoria de orfaos) (#690)
-- 2026-12-17 `56b25fa` docs(auditoria): varredura de orfaos em src/ no commit 82b18ac (continuacao de 2026-12-14) (#689)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

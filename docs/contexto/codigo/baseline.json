@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5f6bf1f09c018576760b7363a8693d837910772e",
+  "commit": "64dbda59b2d6d2401b58eb074c3103e6f101808f",
   "branch": "main",
-  "data_commit": "2026-12-21T22:06:53Z",
+  "data_commit": "2026-12-21T22:47:30Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "64dbda5",
+    "data": "2026-12-21",
+    "assunto": "feat(permissoes): expoe a hierarquia de papeis no usePermissions (A3) (#713)"
+   },
    {
     "sha": "5f6bf1f",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "776b4a6",
     "data": "2026-12-14",
     "assunto": "feat(sinais): seletor de empresa grava company_id no sinal (F9) (#674)"
-   },
-   {
-    "sha": "57b9391",
-    "data": "2026-12-14",
-    "assunto": "feat(analytics): taxa de conversao entre etapas do funil (F21) (#672)"
    }
   ],
-  "arquivos_mudados_7d": 95,
+  "arquivos_mudados_7d": 96,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "pasta": "src/lib/__tests__",
@@ -172,15 +172,15 @@
     "mudancas": 27
    },
    {
-    "pasta": "supabase/functions/public-api",
-    "mudancas": 17
-   },
-   {
     "pasta": "package.json",
     "mudancas": 16
    },
    {
     "pasta": "supabase/config.toml",
+    "mudancas": 16
+   },
+   {
+    "pasta": "supabase/functions/public-api",
     "mudancas": 16
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 1797,
   "arquivos_codigo": 1107,
-  "linhas_codigo": 186841,
+  "linhas_codigo": 186872,
   "rotas": 16,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -592,7 +592,7 @@
   },
   "src/hooks": {
    "arquivos": 149,
-   "linhas": 18312
+   "linhas": 18343
   },
   "src/integrations": {
    "arquivos": 19,

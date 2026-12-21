@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5f6bf1f09c` · branch `main` · 2026-12-21 22:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `64dbda59b2` · branch `main` · 2026-12-21 23:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1303,9 +1303,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `CTO` | escreve | `src/lib/demoData.ts` |
 | `role` | `admin` | compara, escreve, filtra | `src/components/lux/OrganizationsView.tsx`<br>`src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/DlqAlertSettingsCard.tsx`<br>`src/hooks/usePermissions.ts`<br>… +15 |
 | `role` | `agent` | compara, escreve | `src/components/lux/AIAgentView.tsx` |
+| `role` | `manager` | compara | `src/hooks/usePermissions.ts` |
+| `role` | `sdr` | compara | `src/hooks/usePermissions.ts` |
 | `role` | `system` | escreve | `supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/email-writer-bulk/index.ts`<br>`supabase/functions/lead-score-ai/index.ts`<br>`supabase/functions/web-scrape-extract/index.ts` |
 | `role` | `user` | compara, escreve | `src/components/lux/AIAgentView.tsx`<br>`supabase/functions/_shared/rlsTableRegistry.ts`<br>`supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/email-writer-bulk/index.ts`<br>… +2 |
-| `role` | `viewer` | escreve | `supabase/functions/scim/index.ts` |
+| `role` | `viewer` | compara, escreve | `src/hooks/usePermissions.ts`<br>`supabase/functions/scim/index.ts` |
 | `last_status` | `failed` | compara | `src/components/lux/monitoring/SystemRecoveryPanel.tsx` |
 | `last_status` | `ok` | compara, escreve | `src/components/lux/EspelhoView.tsx`<br>`src/hooks/useEspelhoEntidades.ts` |
 | `enrichment_status` | `bitrix_duplicate` | compara, escreve | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-push-bitrix/index.ts` |
@@ -3111,6 +3113,9 @@ _nenhum item encontrado_
 | `admin` | `src/components/lux/monitoring/DlqAlertSettingsCard.tsx` |
 | `null` | `src/hooks/useCompanySocialSignals.ts` |
 | `admin` | `src/hooks/usePermissions.ts` |
+| `manager` | `src/hooks/usePermissions.ts` |
+| `sdr` | `src/hooks/usePermissions.ts` |
+| `viewer` | `src/hooks/usePermissions.ts` |
 | `input` | `src/hooks/useRolePermissions.ts` |
 | `true` | `src/lib/mfa-policy.ts` |
 | `denied` | `src/lib/push-notifications.ts` |
@@ -3129,7 +3134,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2933 testes em 326 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2935 testes em 326 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3260,6 +3265,7 @@ _nenhum item encontrado_
 | `src/components/lux/monitoring/__tests__/DlqHealthCard.test.tsx` | 8 | DlqHealthCard · renderiza título e severidade  · mostra severidade  · exibe o valor de itens pendentes … |
 | `src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx` | 8 | lerSchema · aceita objeto e recusa JSON inválido ou vazio · WebScrapeExtractPanel · com a flag desligada explica o motivo e não oferece o botão … |
 | `src/hooks/__tests__/useLeadScoreModel.test.ts` | 8 | useLeadScoreModel · busca o modelo ativo pela RPC escopada na organizacao · retorna null quando a organizacao ainda nao treinou nenhum modelo · descarta a linha em branco que a RPC devolve sem modelo ativo … |
+| `src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts` | 8 | usePermissions - papel desconhecido nao e administrador · enquanto as organizacoes carregam, nao se declara admin · se a busca falhou, nao se declara admin · resolve para admin quando o escopo pessoal e confirmado … |
 | `src/hooks/__tests__/usePiiRules.test.ts` | 8 | regrasAtivasPii · devolve lista vazia quando o hook ainda nao carregou · descarta regra desligada: so ela nao muda o arquivo exportado · resumoMascaramentoPii … |
 | `src/integrations/supabase/__tests__/withOrg.registry.test.ts` | 8 | withOrg registry ↔ banco (sincronia multi-tenant) · classifica TODA tabela com organization_id em exatamente um conjunto · não classifica a mesma tabela em mais de um conjunto · toda tabela ESCOPADA realmente possui organization_id no banco … |
 | `src/lib/__tests__/apiRateLimit.test.ts` | 8 | calcularConsumoDaChave · soma apenas as linhas da hora corrente · converte a contagem em percentual do limite, arredondado · limita o percentual a 100 quando a cota estoura … |
@@ -3328,7 +3334,6 @@ _nenhum item encontrado_
 | `src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx` | 6 | MemberRow — suspensao de vinculo · mostra o selo Suspenso quando scim_active = false · nao mostra o selo Suspenso com vinculo ativo · pede suspensao (ativo=false) ao clicar com vinculo ativo … |
 | `src/components/lux/settings/__tests__/AvatarUploader.test.tsx` | 6 | AvatarUploader (F25) · manda a imagem para a edge function e grava a URL devolvida no perfil · recusa formato fora da lista sem chamar a funcao · recusa arquivo acima de 2 MB … |
 | `src/hooks/useOracleV2.pull.test.ts` | 6 | formatPullResumo · avisa quando nenhum contato foi enviado ao CRM ainda · prioriza o erro sobre a contagem de mudancas · avisa que card sumido nao foi apagado … |
-| `src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts` | 6 | usePermissions - papel desconhecido nao e administrador · enquanto as organizacoes carregam, nao se declara admin · se a busca falhou, nao se declara admin · resolve para admin quando o escopo pessoal e confirmado … |
 | `src/hooks/__tests__/useScrapeQueueJobs.test.ts` | 6 | useScrapeQueueJobs · usa o prefixo que o realtime de scrape_jobs invalida · nao consulta quando nenhuma tarefa tem job ligado · deduplica e ordena os ids para a chave nao variar com a ordem da fila … |
 | `src/hooks/__tests__/useSidebarState.test.ts` | 6 | useSidebarState · starts expanded by default · toggles collapse state · persists collapsed state to localStorage … |
 | `src/lib/graficosParaPDF.test.ts` | 6 | snapshot dos gráficos no PDF (F4) · usa o <h3> do card como título do gráfico · cai no título posicional quando o card não tem <h3> · serializa com xmlns e tamanho explícito … |

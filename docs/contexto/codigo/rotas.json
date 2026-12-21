@@ -577,12 +577,15 @@
     "link",
     "log",
     "main",
+    "manager",
     "menu",
     "navigation",
     "presentation",
     "progressbar",
+    "sdr",
     "status",
-    "user"
+    "user",
+    "viewer"
    ],
    "arquivos_puxados": 391
   },
@@ -1297,9 +1300,12 @@
     "combobox",
     "img",
     "log",
+    "manager",
     "progressbar",
+    "sdr",
     "status",
-    "user"
+    "user",
+    "viewer"
    ],
    "arquivos_puxados": 349
   },
@@ -1706,7 +1712,10 @@
     "alert",
     "group",
     "img",
-    "status"
+    "manager",
+    "sdr",
+    "status",
+    "viewer"
    ],
    "arquivos_puxados": 147
   },
@@ -2199,7 +2208,10 @@
     "CEO",
     "CFO",
     "CTO",
-    "admin"
+    "admin",
+    "manager",
+    "sdr",
+    "viewer"
    ],
    "arquivos_puxados": 61
   },
@@ -2391,7 +2403,10 @@
     "CEO",
     "CFO",
     "CTO",
-    "admin"
+    "admin",
+    "manager",
+    "sdr",
+    "viewer"
    ],
    "arquivos_puxados": 50
   },
@@ -2538,7 +2553,10 @@
     "CTO",
     "admin",
     "alert",
-    "status"
+    "manager",
+    "sdr",
+    "status",
+    "viewer"
    ],
    "arquivos_puxados": 96
   },
@@ -3064,9 +3082,12 @@
     "combobox",
     "img",
     "log",
+    "manager",
     "progressbar",
+    "sdr",
     "status",
-    "user"
+    "user",
+    "viewer"
    ],
    "arquivos_puxados": 347
   },
@@ -3194,7 +3215,10 @@
    "flags": [],
    "papeis": [
     "admin",
-    "img"
+    "img",
+    "manager",
+    "sdr",
+    "viewer"
    ],
    "arquivos_puxados": 56
   },
@@ -3268,7 +3292,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "admin"
+    "admin",
+    "manager",
+    "sdr",
+    "viewer"
    ],
    "arquivos_puxados": 17
   },
@@ -3534,7 +3561,10 @@
    "flags": [],
    "papeis": [
     "admin",
-    "alert"
+    "alert",
+    "manager",
+    "sdr",
+    "viewer"
    ],
    "arquivos_puxados": 63
   },
@@ -3743,8 +3773,11 @@
     "admin",
     "alert",
     "button",
+    "manager",
     "progressbar",
-    "status"
+    "sdr",
+    "status",
+    "viewer"
    ],
    "arquivos_puxados": 54
   },
@@ -3947,7 +3980,10 @@
    "papeis": [
     "admin",
     "alert",
-    "status"
+    "manager",
+    "sdr",
+    "status",
+    "viewer"
    ],
    "arquivos_puxados": 28
   },
@@ -4126,7 +4162,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "admin"
+    "admin",
+    "manager",
+    "sdr",
+    "viewer"
    ],
    "arquivos_puxados": 23
   },
@@ -4207,7 +4246,10 @@
    ],
    "flags": [],
    "papeis": [
-    "admin"
+    "admin",
+    "manager",
+    "sdr",
+    "viewer"
    ],
    "arquivos_puxados": 23
   },
@@ -4379,7 +4421,10 @@
    ],
    "papeis": [
     "admin",
-    "alert"
+    "alert",
+    "manager",
+    "sdr",
+    "viewer"
    ],
    "arquivos_puxados": 79
   },
@@ -4649,7 +4694,10 @@
     "CFO",
     "CTO",
     "admin",
-    "status"
+    "manager",
+    "sdr",
+    "status",
+    "viewer"
    ],
    "arquivos_puxados": 51
   }

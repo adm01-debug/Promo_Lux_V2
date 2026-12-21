@@ -1506,11 +1506,11 @@
   {
    "arquivo": "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
    "tipo": "unit",
-   "linhas": 89,
+   "linhas": 115,
    "testa": [
     "src/hooks/usePermissions.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/__tests__/usePersistedFilters.test.ts",

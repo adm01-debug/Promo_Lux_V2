@@ -693,14 +693,17 @@
     "link",
     "log",
     "main",
+    "manager",
     "menu",
     "navigation",
     "presentation",
     "progressbar",
     "region",
+    "sdr",
     "separator",
     "status",
-    "user"
+    "user",
+    "viewer"
    ],
    "diretos": {
     "edges": [
@@ -1024,7 +1027,7 @@
    "modulo": "hooks",
    "arquivos": 112,
    "testes": 1,
-   "linhas": 13387,
+   "linhas": 13392,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1688,10 +1691,13 @@
     "dialog",
     "img",
     "log",
+    "manager",
     "menu",
     "progressbar",
+    "sdr",
     "status",
-    "user"
+    "user",
+    "viewer"
    ],
    "diretos": {
     "edges": [
@@ -2371,9 +2377,12 @@
     "combobox",
     "img",
     "log",
+    "manager",
     "progressbar",
+    "sdr",
     "status",
-    "user"
+    "user",
+    "viewer"
    ],
    "diretos": {
     "edges": [
@@ -3228,13 +3237,16 @@
     "link",
     "log",
     "main",
+    "manager",
     "menu",
     "navigation",
     "presentation",
     "progressbar",
+    "sdr",
     "separator",
     "status",
-    "user"
+    "user",
+    "viewer"
    ],
    "diretos": {
     "edges": [

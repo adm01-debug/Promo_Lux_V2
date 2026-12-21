@@ -1583,11 +1583,11 @@
     "ocorrencias": 5
    },
    {
-    "papel": "button",
-    "ocorrencias": 4
+    "papel": "viewer",
+    "ocorrencias": 5
    },
    {
-    "papel": "viewer",
+    "papel": "button",
     "ocorrencias": 4
    },
    {
@@ -1623,6 +1623,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "sdr",
+    "ocorrencias": 2
+   },
+   {
     "papel": "CFO",
     "ocorrencias": 1
    },
@@ -1651,6 +1655,10 @@
     "ocorrencias": 1
    },
    {
+    "papel": "manager",
+    "ocorrencias": 1
+   },
+   {
     "papel": "member",
     "ocorrencias": 1
    },
@@ -1664,10 +1672,6 @@
    },
    {
     "papel": "region",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "sdr",
     "ocorrencias": 1
    },
    {

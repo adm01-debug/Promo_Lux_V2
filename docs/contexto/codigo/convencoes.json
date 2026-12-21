@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(permissoes): expoe a hierarquia de papeis no usePermissions (A3) (#713)",
    "feat(perfil): upload de avatar no bucket avatars via edge (F25) (#702)",
    "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#708)",
    "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#712)",
-   "chore: inventario do estado real [auto] (#686)",
-   "fix(limpeza): implementa os achados B/C da auditoria de orfaos (secao 9.2) (#706)"
+   "chore: inventario do estado real [auto] (#686)"
   ]
  },
  "pr_template": null,
