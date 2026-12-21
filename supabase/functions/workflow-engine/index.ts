@@ -964,6 +964,7 @@ serve(async (req) => {
             title: "Automacao falhou",
             message: `A automacao "${runContext?.workflowName ?? runContext?.workflowId ?? "desconhecida"}" falhou. Codigo de correlacao: ${requestId}.`,
             metadata: {
+              deep_link: "/?view=workflows",
               workflow_id: runContext?.workflowId ?? null,
               organization_id: runContext?.organizationId ?? null,
               correlation_id: requestId,

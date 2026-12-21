@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { validateScrapeJob } from "@/lib/schemas/scrapeJob";
 import { useAuth } from "@/contexts/auth-context";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { MapPin, Plus, Trash2, RefreshCw, Globe, Clock, CheckCircle2, AlertCircle, Loader2, Zap, DatabaseIcon, FileDown } from "lucide-react";
+import { MapPin, Plus, Trash2, RefreshCw, Globe, Clock, CheckCircle2, AlertCircle, Loader2, Zap, DatabaseIcon, FileDown, Ban } from "lucide-react";
 import { DataError } from "@/components/lux/DataError";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,6 +27,7 @@ const statusConfig: Record<string, { label: string; color: string; icon: React.R
   pending: { label: "Pendente", color: "bg-warning/20 text-warning border-warning/30", icon: <Clock className="h-3 w-3" /> },
   error: { label: "Erro", color: "bg-destructive/20 text-destructive border-destructive/30", icon: <AlertCircle className="h-3 w-3" /> },
   failed: { label: "Falha", color: "bg-destructive/20 text-destructive border-destructive/30", icon: <AlertCircle className="h-3 w-3" /> },
+  cancelled: { label: "Cancelado", color: "bg-muted text-muted-foreground border-border", icon: <Ban className="h-3 w-3" /> },
 };
 
 const getStatus = (status: string) => statusConfig[status] || statusConfig["pending"];
@@ -95,6 +96,19 @@ export const GmapsScraperView = () => {
     },
     onError: (err) => {
       toast({ title: "Erro", description: `Falha ao deletar: ${err.message}`, variant: "destructive" });
+    },
+  });
+
+  // Cancelar interrompe a busca externa e mantém o registro em `cancelled`:
+  // antes o botão "Cancelar" apagava a linha e o histórico da busca ia junto.
+  const cancelMutation = useMutation({
+    mutationFn: gmapsApi.cancelJob,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["gmaps-jobs"] });
+      toast({ title: "Job cancelado", description: "A busca foi interrompida e o histórico permanece disponível." });
+    },
+    onError: (err) => {
+      toast({ title: "Erro", description: `Falha ao cancelar: ${err.message}`, variant: "destructive" });
     },
   });
 
@@ -429,7 +443,8 @@ export const GmapsScraperView = () => {
                                   size="sm"
                                   variant="outline"
                                   className="gap-1.5 text-xs text-warning hover:text-warning"
-                                  onClick={(e) => { e.stopPropagation(); deleteMutation.mutate(job.id); }}
+                                  onClick={(e) => { e.stopPropagation(); cancelMutation.mutate(job.id); }}
+                                  disabled={cancelMutation.isPending}
                                 >
                                   <AlertCircle className="h-3.5 w-3.5" /> Cancelar
                                 </Button>
