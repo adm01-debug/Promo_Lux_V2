@@ -73,6 +73,11 @@ export function usePermissions() {
     role,
     papelConhecido,
     isAdmin: papelConhecido && role === "admin",
+    // Hierarquia viewer < sdr < manager < admin (enum app_role, A3).
+    // `manager` e `admin` enxergam como gestor; sdr/viewer sao papeis operacionais.
+    isManager: papelConhecido && (role === "admin" || role === "manager"),
+    isSDR: papelConhecido && role === "sdr",
+    isViewer: papelConhecido && role === "viewer",
     can: canDo,
   };
 }
