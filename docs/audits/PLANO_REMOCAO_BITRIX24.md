@@ -56,11 +56,41 @@ Regra do dono: **nenhuma integração com o Bitrix24 é desligada antes de o sub
 - Trava de concorrência por status (`pushing_crm`) para não duplicar envio simultâneo.
 - UI: botão "Enviar N ao funil", confirmação, progresso, resultado e "ver no funil" (`/?view=deals`).
 
-## 3. O que falta (em ordem)
+## 3. O que falta (em ordem) ? atualizado em 2026-12-21
 
-1. **Aplicar a migration** `20261221210000_crm_proprio_no_lugar_do_bitrix.sql` (Regra 8 — depende do dono) e regenerar os tipos TS.
-2. **Migration de dados históricos** (quando o dono autorizar): copiar contatos com `bitrix_contact_id/bitrix_card_id` para `stakeholders`/`deals` preservando o vínculo, com relatório de conferência.
-3. **Remover chamadas ativas ao Bitrix** somente depois de 1 e 2: `oracle-push-bitrix`, `bitrix-pull`, hooks `useOraclePushBitrix`/`useBitrixPull`/`computeBitrixReadiness`, labels `*_bitrix` quando não houver mais registros.
-4. **Reaper**: parar de reinserir fila `bitrix_*` após a remoção das edges.
-5. **Docs**: atualizar `docs/estado/*`, `docs/ORACLE_V2.md` e `docs/schema-tabelas-principais.md`.
-6. **Env/segredos**: remover `BITRIX_*` do Vault/Secrets após o desligamento.
+1. **Aplicar a migration** `20261221210000_crm_proprio_no_lugar_do_bitrix.sql`
+   (PR #714, Regra 8 ? depende do dono) e regenerar os tipos TS.
+2. ~~Migration de dados hist?ricos~~ **N?o h? dado a migrar.** Medido em produ??o
+   em 2026-12-21 via PostgREST (service key):
+   | Consulta | Resultado |
+   |---|---|
+   | `lusha_contacts` total | 12 |
+   | `lusha_contacts.bitrix_contact_id` preenchido | **0** |
+   | `lusha_contacts.bitrix_card_id` preenchido | **0** |
+   | `lusha_contacts.enrichment_status = pushing_bitrix` | **0** |
+   | `qa_reaper_runs.bitrix_requeued` (soma) | **0** |
+   | `deal_activities` total | 0 |
+   | `stakeholders` / `deals` (funil pr?prio) | 8 / 6 |
+   | colunas `crm_contact_id` / `crm_card_id` | ainda n?o existem (migration #714) |
+
+   Com zero v?nculos gravados, o passo 2 vira **no-op**: nenhum registro foi
+   cadastrado no Bitrix por este app. As colunas `bitrix_*` ficam s? como
+   hist?rico vazio e podem ser removidas em migration futura.
+3. ~~Remover chamadas ativas ao Bitrix~~ ? **FEITO na PR #715 (Onda 2)**:
+   removidas as edges `oracle-push-bitrix` e `bitrix-pull`, os m?dulos
+   `_shared/bitrix-client.ts` / `_shared/bitrix-pull.ts` (e testes), os hooks
+   `useOraclePushBitrix` / `useBitrixPull` / `oracleV2Helpers.ts` (e testes),
+   as se??es correspondentes em `supabase/config.toml`, o smoke de produ??o
+   passou a chamar `oracle-push-crm` e o invent?rio de edges foi regenerado.
+   A UI do Oracle v2 j? usava `useOraclePushCrm` / `useCrmPull` desde a #714.
+4. **Reaper**: n?o precisa mudar. O que ele faz ? devolver `pushing_bitrix` (nome
+   do status hist?rico) para `enriched`; sem as edges antigas ele apenas destrava
+   um registro preso e **n?o chama o Bitrix**. Como `pushing_bitrix` = 0 linhas,
+   na pr?tica ele n?o age sobre nada.
+5. **Docs**: `docs/ORACLE_V2.md` atualizado na #715 (fluxo `oracle-push-crm` /
+   `oracle-pull-crm`, sem segredo externo). `docs/estado/*` s?o fotos datadas
+   da medi??o de 2026-12-05/06 e receberam nota de atualiza??o; n?o reescritos.
+   `docs/schema-tabelas-principais.md` reflete o schema real (colunas hist?ricas).
+6. **Env/segredos**: remover `BITRIX_*` do Vault/Secrets. N?o feito ainda ?
+   depende do dono (mexer em segredo de produ??o) e nenhuma edge os l? agora.
+
