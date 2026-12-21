@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -46,6 +46,30 @@ function getViewIcon(view?: View) {
 
 export const AppBreadcrumbs = forwardRef<HTMLDivElement, AppBreadcrumbsProps>(
   ({ breadcrumbs, canGoBack, onGoBack, onNavigate, canGoForward, onGoForward }, ref) => {
+    useEffect(() => {
+      if (!canGoForward || !onGoForward) return;
+      const handler = (e: KeyboardEvent) => {
+        if (!e.altKey || e.code !== "ArrowRight" || e.ctrlKey || e.metaKey) return;
+        const target = e.target as HTMLElement | null;
+        if (
+          target &&
+          (target.tagName === "INPUT" ||
+            target.tagName === "TEXTAREA" ||
+            target.tagName === "SELECT" ||
+            target.isContentEditable)
+        ) {
+          return;
+        }
+        if (document.querySelector('[role="dialog"], [role="menu"], [data-radix-popper-content-wrapper]')) {
+          return;
+        }
+        e.preventDefault();
+        onGoForward();
+      };
+      window.addEventListener("keydown", handler);
+      return () => window.removeEventListener("keydown", handler);
+    }, [canGoForward, onGoForward]);
+
     return (
       <div ref={ref} className="flex items-center gap-2 lg:gap-3 overflow-hidden select-none">
         <AnimatePresence mode="popLayout">
