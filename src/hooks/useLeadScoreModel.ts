@@ -42,7 +42,11 @@ export function useLeadScoreModel() {
       // RPC em vez de select: a tabela nasce nesta migration e o types.ts e gerado do banco.
       const { data, error } = await supabase.rpc("lead_score_modelo_ativo", { _org_id: activeOrgId! });
       if (error) throw error;
-      return (data ?? null) as LeadScoreModel | null;
+      // A RPC devolve um composite: sem modelo ativo ela nao traz null, e sim a linha
+      // toda em branco ({"id": null, "pesos": null, ...}), que e truthy. Sem este
+      // descarte, quem consome faz Object.entries(pesos) em null e derruba a tela.
+      const modelo = data as LeadScoreModel | null;
+      return modelo?.id ? modelo : null;
     },
   });
 }

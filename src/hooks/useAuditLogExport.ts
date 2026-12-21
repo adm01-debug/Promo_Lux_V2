@@ -25,7 +25,10 @@ export interface AuditFilters {
 }
 
 const PAGE = 1000;
-const MAX_PAGES = 200; // teto de seguranca: 200k linhas por export
+const MAX_PAGES = 200;
+
+/** Teto de seguranca do export: paginas x linhas por pagina. */
+export const MAX_EXPORT_ROWS = PAGE * MAX_PAGES;
 
 function asError(e: unknown): Error {
   if (e instanceof Error) return e;
@@ -90,7 +93,7 @@ export function useAuditLogExport() {
         afterCreated = last.created_at;
         afterId = last.id;
       }
-      throw new Error(`Export truncado em ${MAX_PAGES * PAGE} linhas — refine o período.`);
+      throw new Error(`Export truncado em ${MAX_EXPORT_ROWS} linhas — refine o período.`);
     },
     [activeOrgId],
   );
