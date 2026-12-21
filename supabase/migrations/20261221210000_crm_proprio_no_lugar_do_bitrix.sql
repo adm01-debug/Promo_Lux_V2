@@ -61,45 +61,48 @@ CREATE INDEX IF NOT EXISTS idx_lusha_contacts_crm_contact
 CREATE INDEX IF NOT EXISTS idx_lusha_contacts_crm_card
   ON public.lusha_contacts (crm_card_id) WHERE crm_card_id IS NOT NULL;
 
--- 5) O contato do dossie passa a ser visivel para quem enxerga o funil.
---    `stakeholders` so tinha policy por `user_id`; o push interno cria o
---    stakeholder com o user_id de quem rodou o push, mas o card fica visivel a
---    toda a organizacao (policy `Members view deals`). Alinha os dois:
---    os membros da org enxergam, SDR+ escreve.
-ALTER TABLE public.stakeholders ENABLE ROW LEVEL SECURITY;
+-- 5) Conferencia das policies que o pull interno depende.
+--    `stakeholders` e `deals` ja sao lidos por membro da organizacao desde
+--    `20260422204526` (e `stakeholders` ainda esconde os excluidos desde
+--    `20261202062000`). Recriar a policy aqui sem o `deleted_at IS NULL`
+--    devolveria a lixeira para a listagem, entao esta migration NAO mexe em
+--    RLS: ela so confere que o contrato existe. Falhou a conferencia, o
+--    `oracle-pull-crm` devolveria "card nao encontrado" e a migration precisa
+--    ser revista antes de rodar.
+DO $$
+DECLARE
+  faltando text[] := ARRAY[]::text[];
+BEGIN
+  IF NOT (EXISTS (
+    SELECT 1 FROM pg_policies
+     WHERE schemaname = 'public' AND tablename = 'stakeholders'
+       AND policyname = 'Members view stakeholders' AND cmd = 'SELECT'
+  )) THEN
+    faltando := faltando || 'stakeholders SELECT por membro';
+  END IF;
 
-DROP POLICY IF EXISTS "Members view stakeholders" ON public.stakeholders;
-CREATE POLICY "Members view stakeholders" ON public.stakeholders
-  FOR SELECT TO authenticated
-  USING (public.is_org_member(organization_id, auth.uid()));
+  IF NOT (EXISTS (
+    SELECT 1 FROM pg_policies
+     WHERE schemaname = 'public' AND tablename = 'deals'
+       AND policyname = 'Members view deals' AND cmd = 'SELECT'
+  )) THEN
+    faltando := faltando || 'deals SELECT por membro';
+  END IF;
 
-DROP POLICY IF EXISTS "SDR+ insert stakeholders" ON public.stakeholders;
-CREATE POLICY "SDR+ insert stakeholders" ON public.stakeholders
-  FOR INSERT TO authenticated
-  WITH CHECK (public.has_org_role(organization_id, auth.uid(), 'sdr'));
+  IF NOT (EXISTS (
+    SELECT 1 FROM pg_policies
+     WHERE schemaname = 'public' AND tablename = 'deal_activities'
+       AND policyname = 'Members view deal_activities' AND cmd = 'SELECT'
+  )) THEN
+    faltando := faltando || 'deal_activities SELECT pela organizacao do negocio';
+  END IF;
 
-DROP POLICY IF EXISTS "SDR+ update stakeholders" ON public.stakeholders;
-CREATE POLICY "SDR+ update stakeholders" ON public.stakeholders
-  FOR UPDATE TO authenticated
-  USING (public.has_org_role(organization_id, auth.uid(), 'sdr'))
-  WITH CHECK (public.has_org_role(organization_id, auth.uid(), 'sdr'));
+  IF array_length(faltando, 1) > 0 THEN
+    RAISE EXCEPTION 'Policies esperadas pelo funil proprio nao encontradas: %', array_to_string(faltando, '; ');
+  END IF;
+END
+$$;
 
--- 6) `deals`/`deal_activities` so deixavam ver a propria linha (user_id).
---    O pull interno le o card criado por outro membro da equipe; sem a policy
---    por organizacao a conferencia devolve "card nao encontrado".
-DROP POLICY IF EXISTS "Members view deals" ON public.deals;
-CREATE POLICY "Members view deals" ON public.deals
-  FOR SELECT TO authenticated
-  USING (public.is_org_member(organization_id, auth.uid()));
-
-DROP POLICY IF EXISTS "Members view deal_activities" ON public.deal_activities;
-CREATE POLICY "Members view deal_activities" ON public.deal_activities
-  FOR SELECT TO authenticated
-  USING (EXISTS (
-    SELECT 1 FROM public.deals d
-    WHERE d.id = deal_activities.deal_id
-      AND public.is_org_member(d.organization_id, auth.uid())
-  ));
-
--- 7) Reverter (manual): dropar as 3 policies novas e recriar as anteriores,
---    depois ALTER TABLE ... DROP COLUMN crm_contact_id, crm_card_id.
+-- 6) Reverter (manual): soltar o CHECK `lusha_contacts_crm_exige_dado`,
+--    `lusha_contacts_crm_exige_id` e os indices idx_lusha_contacts_crm_*,
+--    depois ALTER TABLE public.lusha_contacts DROP COLUMN crm_contact_id, crm_card_id.
