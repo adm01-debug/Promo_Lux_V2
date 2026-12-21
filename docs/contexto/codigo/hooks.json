@@ -2544,7 +2544,7 @@
    "hooks_exportados": [
     "useRealtimeCompanies"
    ],
-   "linhas": 86,
+   "linhas": 87,
    "dominio": "hooks",
    "tabelas": [
     "notifications"
@@ -2596,7 +2596,7 @@
    "hooks_exportados": [
     "useRealtimeScrapeJobs"
    ],
-   "linhas": 91,
+   "linhas": 93,
    "dominio": "hooks",
    "tabelas": [
     "notifications"

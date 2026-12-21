@@ -1531,7 +1531,7 @@
   {
    "arquivo": "src/hooks/__tests__/useRealtimeCompanies.test.ts",
    "tipo": "unit",
-   "linhas": 161,
+   "linhas": 164,
    "testa": [
     "src/hooks/useRealtimeCompanies.ts"
    ],
@@ -1540,7 +1540,7 @@
   {
    "arquivo": "src/hooks/__tests__/useRealtimeScrapeJobs.test.ts",
    "tipo": "unit",
-   "linhas": 182,
+   "linhas": 190,
    "testa": [
     "src/hooks/useRealtimeScrapeJobs.ts"
    ],

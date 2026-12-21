@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "11d13505f9c02c62f010a2c1ea5b30207f91f6da",
+  "commit": "d3530a980ad50c3c1d91f350f7596576b8d75924",
   "branch": "main",
-  "data_commit": "2026-12-21T14:11:11-03:00",
+  "data_commit": "2026-12-21T15:10:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "d3530a9",
+    "data": "2026-12-21",
+    "assunto": "feat(gmaps/notificacoes): cancelar job sem apagar historico e deep links navegaveis (F14/F31) (#701)"
+   },
    {
     "sha": "11d1350",
     "data": "2026-12-21",
@@ -126,18 +131,13 @@
     "sha": "5bcc7ff",
     "data": "2026-12-14",
     "assunto": "feat(mensageria): canais WhatsApp Cloud API e Twilio SMS com credencial cifrada (G9) (#652)"
-   },
-   {
-    "sha": "3301404",
-    "data": "2026-12-14",
-    "assunto": "feat(push): notificacoes Web Push no PWA (G11) (#651)"
    }
   ],
-  "arquivos_mudados_7d": 73,
+  "arquivos_mudados_7d": 76,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 775
+    "mudancas": 777
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 58
+    "mudancas": 57
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 49
+    "mudancas": 51
    },
    {
     "pasta": "src/lib/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 25
+    "mudancas": 27
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 58
+    "mudancas": 57
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -238,6 +238,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 13
    },
@@ -246,15 +250,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 12
-   },
-   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 12
    },
    {
@@ -278,11 +282,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
-    "mudancas": 11
+    "arquivo": "src/components/lux/SettingsView.tsx",
+    "mudancas": 10
    },
    {
-    "arquivo": "src/components/lux/SettingsView.tsx",
+    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
     "mudancas": 10
    },
    {
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/components/lux/OrganizationsView.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
     "mudancas": 9
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 1788,
   "arquivos_codigo": 1103,
-  "linhas_codigo": 186057,
+  "linhas_codigo": 186165,
   "rotas": 16,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -580,7 +580,7 @@
   },
   "src/components": {
    "arquivos": 416,
-   "linhas": 69225
+   "linhas": 69241
   },
   "src/contexts": {
    "arquivos": 10,
@@ -588,7 +588,7 @@
   },
   "src/hooks": {
    "arquivos": 149,
-   "linhas": 18315
+   "linhas": 18329
   },
   "src/integrations": {
    "arquivos": 19,
@@ -596,7 +596,7 @@
   },
   "src/lib": {
    "arquivos": 133,
-   "linhas": 13273
+   "linhas": 13281
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -616,7 +616,7 @@
   },
   "supabase/functions": {
    "arquivos": 264,
-   "linhas": 48850
+   "linhas": 48920
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -650,11 +650,15 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 1756
+   "linhas": 1757
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
    "linhas": 1247
+  },
+  {
+   "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+   "linhas": 1231
   },
   {
    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
@@ -665,12 +669,8 @@
    "linhas": 1170
   },
   {
-   "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-   "linhas": 1164
-  },
-  {
    "arquivo": "supabase/functions/workflow-engine/index.ts",
-   "linhas": 995
+   "linhas": 996
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",

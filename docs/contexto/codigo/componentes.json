@@ -1616,7 +1616,7 @@
     "GmapsScraperView"
    ],
    "export_default": null,
-   "linhas": 467,
+   "linhas": 482,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth"
@@ -3198,7 +3198,7 @@
     "NotificationsPanel"
    ],
    "export_default": null,
-   "linhas": 346,
+   "linhas": 347,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",

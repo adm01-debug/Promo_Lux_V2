@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `11d13505f9c02c62f010a2c1ea5b30207f91f6da` (2026-12-21T14:11:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d3530a980ad50c3c1d91f350f7596576b8d75924` (2026-12-21T15:10:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 1788 |
 | arquivos_codigo | 1103 |
-| linhas_codigo | 186057 |
+| linhas_codigo | 186165 |
 | rotas | 16 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -297,13 +297,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 11193 nós · 24893 arestas · 992 comunidades · grafo do commit `11d13505`
-- comunidades maiores: badge.tsx (268), react (257), @tanstack/react-query (202), CampaignsView.tsx (148), cn (132), App.tsx (111), corsPara (111), CompaniesView.tsx (98), ref_node_fs (94), vitest (91), DealsView.tsx (82), gerar.mjs (79)
+- 11193 nós · 24898 arestas · 1000 comunidades · grafo do commit `d3530a98`
+- comunidades maiores: badge.tsx (252), lucide-react (246), react (192), cn (186), App.tsx (131), CompaniesView.tsx (118), vitest (110), NotificationsPanel.tsx (97), ref_node_fs (94), req (89), public-api/index.ts (89), ref_https (88)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), corsPara() (supabase/functions/_shared/cors.ts), useDemo() (src/contexts/demo-context.ts), q() (scripts/supabase_snapshot/snapshot.py), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (58)
+- docs/qa/05-PROGRESSO.md (57)
 - docs/auditoria-planejado/02-gaps-enterprise.md (39)
 - src/integrations/supabase/types.ts (24)
 - package.json (16)
@@ -313,9 +313,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/App.tsx (14)
 - src/components/lux/CampaignsView.tsx (14)
 - supabase/functions/campaign-dispatch/index.ts (14)
+- docs/auditoria-planejado/01-funcionalidades-frontend.md (13)
 - src/integrations/supabase/withOrg.ts (13)
 - .github/workflows/ci.yml (12)
-- docs/auditoria-planejado/01-funcionalidades-frontend.md (12)
 - docs/auditoria-planejado/08-reverificacao-2026-12-05.md (12)
 - src/integrations/supabase/__tests__/org-scoped-tables.fixture.json (12)
 
@@ -431,6 +431,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-21 `d3530a9` feat(gmaps/notificacoes): cancelar job sem apagar historico e deep links navegaveis (F14/F31) (#701)
 - 2026-12-21 `11d1350` fix(cors): fecha o curinga restante e o buraco da guarda (F37) (#699)
 - 2026-12-17 `58fe01c` fix(configuracoes): tela inteira caia sem modelo de lead score treinado (#696)
 - 2026-12-17 `8f1b426` docs(auditoria): varredura profunda de órfãos, 4 funcionalidades perdidas (#694)
@@ -445,7 +446,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `f20de18` docs(auditoria): fecha 7 itens ja implementados no codigo (F12 F15 F19 F43 C4 C5 QA3) (#680)
 - 2026-12-14 `1313fbb` feat(workflows): historico completo de execucoes no card (F11) (#675)
 - 2026-12-14 `9093742` fix(a11y): ultimos 4 botoes de icone sem nome acessivel (F2) (#681)
-- 2026-12-14 `32bdcb3` fix(ai-agent): contexto do agente passa a ser da organizacao ativa (F23) (#678)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

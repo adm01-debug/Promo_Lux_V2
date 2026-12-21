@@ -607,6 +607,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/deepLink.ts",
    "src/lib/demoData.ts",
    "src/lib/utils.ts",
    "src/lib/write-guard.ts"

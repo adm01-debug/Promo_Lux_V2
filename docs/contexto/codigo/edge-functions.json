@@ -1227,7 +1227,7 @@
    "nome": "gmaps-proxy",
    "entrada": "supabase/functions/gmaps-proxy/index.ts",
    "arquivos": 1,
-   "linhas": 1164,
+   "linhas": 1231,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -1689,7 +1689,7 @@
    "nome": "lusha-search",
    "entrada": "supabase/functions/lusha-search/index.ts",
    "arquivos": 1,
-   "linhas": 612,
+   "linhas": 613,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3188,7 +3188,7 @@
    "nome": "workflow-engine",
    "entrada": "supabase/functions/workflow-engine/index.ts",
    "arquivos": 4,
-   "linhas": 2980,
+   "linhas": 2982,
    "verify_jwt": true,
    "metodos": [
     "DELETE",

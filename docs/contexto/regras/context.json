@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "11d13505f9c02c62f010a2c1ea5b30207f91f6da",
+  "sha": "d3530a980ad50c3c1d91f350f7596576b8d75924",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-21 17:18 UTC",
+  "generated_at": "2026-12-21 18:19 UTC",
   "files_total": 1811,
   "code_files": 1561,
-  "code_lines": 226301
+  "code_lines": 226409
  },
  "version": "1.3.2",
- "facts_hash": "5f53d63b069be18f",
+ "facts_hash": "c975a88dbae17cf6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -45625,7 +45625,7 @@
   {
    "module": "src/components",
    "files": 416,
-   "lines": 69225,
+   "lines": 69241,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -45884,7 +45884,7 @@
   {
    "module": "src/hooks",
    "files": 149,
-   "lines": 18315,
+   "lines": 18329,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -46187,7 +46187,7 @@
   {
    "module": "src/lib",
    "files": 133,
-   "lines": 13273,
+   "lines": 13281,
    "tables": [
     "campaigns",
     "companies",
@@ -46463,7 +46463,7 @@
   {
    "module": "supabase/functions",
    "files": 264,
-   "lines": 48850,
+   "lines": 48920,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -51454,7 +51454,7 @@
     "file": "supabase/functions/gmaps-proxy/index.ts",
     "name": "ActionSchema",
     "kind": "enum",
-    "body": "[ \"list\", \"create\", \"delete\", \"sync-results\", \"export\", ]",
+    "body": "[ \"list\", \"create\", \"delete\", \"cancel\", \"sync-results\", \"export\", ]",
     "refines": [],
     "chain": []
    },
@@ -52741,6 +52741,10 @@
    {
     "file": "src/components/lux/GmapsScraperView.tsx",
     "msg": "Corrija os campos"
+   },
+   {
+    "file": "src/components/lux/GmapsScraperView.tsx",
+    "msg": "Falha ao cancelar: ${err.message}"
    },
    {
     "file": "src/components/lux/GmapsScraperView.tsx",
@@ -68827,6 +68831,18 @@
    {
     "file": "supabase/functions/gmaps-proxy/index.ts",
     "field": "status",
+    "value": "cancelled",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "cancelled",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
     "value": "completed",
     "kind": "escreve"
    },
@@ -68846,6 +68862,18 @@
     "file": "supabase/functions/gmaps-proxy/index.ts",
     "field": "status",
     "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "cancelled",
     "kind": "compara"
    },
    {
@@ -71171,6 +71199,12 @@
     "name": "salvarPrecoDeProvider",
     "params": "organizationId: string, preco: Pick<PrecoDeProvider, \"provider\" | \"capability\" | \"unit_cost_usd\">,",
     "body": "const { error } = await supabase .from(\"enrichment_provider_pricing\") .upsert( { organization_id: organizationId, provider: preco.provider, capability: preco.capability, unit_cost_usd: preco.unit_cost_usd, }, { onConflict: \"organization_id,provider,capability\" }, ); if (error) throw new Error(error.message);"
+   },
+   {
+    "file": "src/lib/api/gmaps.ts",
+    "name": "cancelJob",
+    "params": "id: string",
+    "body": "await callProxy(\"cancel\", { method: \"DELETE\" }, { id });"
    },
    {
     "file": "src/lib/dlq/aggregations.ts",
@@ -97735,7 +97769,9 @@
      "cancelled": [
       "compara:src/components/lux/LushaIntelligenceView.tsx",
       "compara:src/components/lux/settings/AccountDeletionPanel.tsx",
-      "escreve:src/components/lux/LushaIntelligenceView.tsx"
+      "compara:supabase/functions/gmaps-proxy/index.ts",
+      "escreve:src/components/lux/LushaIntelligenceView.tsx",
+      "escreve:supabase/functions/gmaps-proxy/index.ts"
      ],
      "SUBSCRIBED": [
       "compara:src/components/lux/LushaIntelligenceView.tsx",
@@ -117285,7 +117321,7 @@
   },
   "src/components/lux/GmapsScraperView.tsx": {
    "path": "src/components/lux/GmapsScraperView.tsx",
-   "lines": 467,
+   "lines": 482,
    "exports": [
     "const GmapsScraperView"
    ],
@@ -117294,6 +117330,7 @@
    ],
    "errors": [
     "Corrija os campos",
+    "Falha ao cancelar: ${err.message}",
     "Falha ao criar job: ${err.message}",
     "Falha ao deletar: ${err.message}",
     "Falha ao exportar: ${err.message}",
@@ -117840,7 +117877,7 @@
   },
   "src/components/lux/NotificationsPanel.tsx": {
    "path": "src/components/lux/NotificationsPanel.tsx",
-   "lines": 346,
+   "lines": 347,
    "exports": [
     "const NotificationsPanel"
    ],
@@ -128523,7 +128560,7 @@
   },
   "src/hooks/useRealtimeCompanies.ts": {
    "path": "src/hooks/useRealtimeCompanies.ts",
-   "lines": 86,
+   "lines": 87,
    "exports": [
     "function useRealtimeCompanies"
    ],
@@ -128555,7 +128592,7 @@
   },
   "src/hooks/useRealtimeScrapeJobs.ts": {
    "path": "src/hooks/useRealtimeScrapeJobs.ts",
-   "lines": 91,
+   "lines": 93,
    "exports": [
     "function useRealtimeScrapeJobs"
    ],
@@ -130166,7 +130203,7 @@
   },
   "src/hooks/__tests__/useRealtimeCompanies.test.ts": {
    "path": "src/hooks/__tests__/useRealtimeCompanies.test.ts",
-   "lines": 161,
+   "lines": 164,
    "is_test": true,
    "tests": [
     "useRealtimeCompanies",
@@ -130184,7 +130221,7 @@
   },
   "src/hooks/__tests__/useRealtimeScrapeJobs.test.ts": {
    "path": "src/hooks/__tests__/useRealtimeScrapeJobs.test.ts",
-   "lines": 182,
+   "lines": 190,
    "is_test": true,
    "tests": [
     "useRealtimeScrapeJobs",
@@ -133687,7 +133724,7 @@
   },
   "src/lib/api/gmaps.ts": {
    "path": "src/lib/api/gmaps.ts",
-   "lines": 138,
+   "lines": 146,
    "exports": [
     "interface ScrapeJob",
     "interface CreateJobRequest",
@@ -133700,6 +133737,13 @@
    "errors": [
     "Export failed: ${res.status}",
     "Not authenticated"
+   ],
+   "calc_fns": [
+    {
+     "name": "cancelJob",
+     "params": "id: string",
+     "body": "await callProxy(\"cancel\", { method: \"DELETE\" }, { id });"
+    }
    ]
   },
   "src/lib/api/workflows.ts": {
@@ -141378,7 +141422,7 @@
   },
   "supabase/functions/gmaps-proxy/index.ts": {
    "path": "supabase/functions/gmaps-proxy/index.ts",
-   "lines": 1164,
+   "lines": 1231,
    "tables": [
     {
      "table": "scrape_jobs",
@@ -141447,6 +141491,14 @@
     {
      "table": "idempotency_keys",
      "op": "insert"
+    },
+    {
+     "table": "scrape_jobs",
+     "op": "select"
+    },
+    {
+     "table": "scrape_jobs",
+     "op": "update"
     },
     {
      "table": "scrape_jobs",
@@ -141537,7 +141589,7 @@
     {
      "name": "ActionSchema",
      "kind": "enum",
-     "body": "[ \"list\", \"create\", \"delete\", \"sync-results\", \"export\", ]",
+     "body": "[ \"list\", \"create\", \"delete\", \"cancel\", \"sync-results\", \"export\", ]",
      "refines": [],
      "chain": []
     }
@@ -141609,6 +141661,16 @@
     },
     {
      "field": "status",
+     "value": "cancelled",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "cancelled",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
      "value": "completed",
      "kind": "escreve"
     },
@@ -141625,6 +141687,16 @@
     {
      "field": "status",
      "value": "completed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "cancelled",
      "kind": "compara"
     },
     {
@@ -142559,7 +142631,7 @@
   },
   "supabase/functions/lusha-search/index.ts": {
    "path": "supabase/functions/lusha-search/index.ts",
-   "lines": 612,
+   "lines": 613,
    "tables": [
     {
      "table": "lusha_search_sessions",
@@ -147113,7 +147185,7 @@
   },
   "supabase/functions/workflow-engine/execucao.ts": {
    "path": "supabase/functions/workflow-engine/execucao.ts",
-   "lines": 1756,
+   "lines": 1757,
    "exports": [
     "type ResultadoDaExecucao",
     "type DependenciasDoMotor",
@@ -147620,7 +147692,7 @@
   },
   "supabase/functions/workflow-engine/index.ts": {
    "path": "supabase/functions/workflow-engine/index.ts",
-   "lines": 995,
+   "lines": 996,
    "tables": [
     {
      "table": "organization_members",
@@ -150312,10 +150384,30 @@
   }
  },
  "git": {
-  "sha": "11d13505f9c02c62f010a2c1ea5b30207f91f6da",
+  "sha": "d3530a980ad50c3c1d91f350f7596576b8d75924",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "d3530a9",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(gmaps/notificacoes): cancelar job sem apagar historico e deep links navegaveis (F14/F31) (#701)",
+    "files": [
+     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+     "src/components/lux/GmapsScraperView.tsx",
+     "src/components/lux/NotificationsPanel.tsx",
+     "src/hooks/__tests__/useRealtimeCompanies.test.ts",
+     "src/hooks/__tests__/useRealtimeScrapeJobs.test.ts",
+     "src/hooks/useRealtimeCompanies.ts",
+     "src/hooks/useRealtimeScrapeJobs.ts",
+     "src/lib/api/gmaps.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
+     "supabase/functions/lusha-search/index.ts",
+     "supabase/functions/workflow-engine/execucao.ts",
+     "supabase/functions/workflow-engine/index.ts"
+    ]
+   },
    {
     "sha": "11d1350",
     "date": "2026-12-21",
@@ -150699,45 +150791,19 @@
      "src/lib/visibility.ts",
      "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
     ]
-   },
-   {
-    "sha": "3357109",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(integracoes): extensao Chrome LinkedIn -> LUX com ingestao por API key (#654)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "extension/README.md",
-     "extension/background.js",
-     "extension/content.js",
-     "extension/manifest.json",
-     "extension/popup.css",
-     "extension/popup.html",
-     "extension/popup.js",
-     "src/components/lux/IntegrationsView.tsx",
-     "src/components/lux/integrations/LinkedInExtensionPanel.tsx",
-     "supabase/config.toml",
-     "supabase/functions/extension-ingest/__tests__/normalize.test.ts",
-     "supabase/functions/extension-ingest/index.ts",
-     "supabase/functions/extension-ingest/normalize.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     8
    ],
    [
-    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "docs/auditoria-planejado/02-gaps-enterprise.md",
     7
    ],
    [
     "src/integrations/supabase/types.ts",
-    6
-   ],
-   [
-    "supabase/config.toml",
     6
    ],
    [
@@ -150749,8 +150815,20 @@
     5
    ],
    [
+    "supabase/config.toml",
+    5
+   ],
+   [
     "src/components/lux/SettingsView.tsx",
     3
+   ],
+   [
+    "supabase/functions/workflow-engine/execucao.ts",
+    2
+   ],
+   [
+    "supabase/functions/workflow-engine/index.ts",
+    2
    ],
    [
     "docs/auditoria-orfaos/2026-12-17/README.md",
@@ -150769,10 +150847,6 @@
     2
    ],
    [
-    "src/components/lux/IntegrationsView.tsx",
-    2
-   ],
-   [
     "supabase/functions/message-send/index.ts",
     2
    ],
@@ -150785,23 +150859,19 @@
     2
    ],
    [
-    "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
+    "src/components/lux/GmapsScraperView.tsx",
     1
    ],
    [
-    "supabase/functions/instagram-worker-health/index.ts",
+    "src/components/lux/NotificationsPanel.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useLeadScoreModel.test.ts",
+    "src/hooks/__tests__/useRealtimeCompanies.test.ts",
     1
    ],
    [
-    "src/hooks/useLeadScoreModel.ts",
-    1
-   ],
-   [
-    "AGENTS.md",
+    "src/hooks/__tests__/useRealtimeScrapeJobs.test.ts",
     1
    ]
   ]

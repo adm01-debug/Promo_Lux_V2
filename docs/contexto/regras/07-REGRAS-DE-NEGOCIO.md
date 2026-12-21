@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11d13505f9` · branch `main` · 2026-12-21 17:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d3530a980a` · branch `main` · 2026-12-21 18:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1234,7 +1234,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `bitrix_duplicate` | compara, escreve | `supabase/functions/oracle-push-bitrix/index.ts` |
 | `status` | `blocked` | compara, escreve | `src/components/lux/settings/AuditLogStreamPanel.tsx`<br>`supabase/functions/audit-stream-runner/index.ts`<br>`supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `bounced` | compara | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
-| `status` | `cancelled` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/settings/AccountDeletionPanel.tsx` |
+| `status` | `cancelled` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/settings/AccountDeletionPanel.tsx`<br>`supabase/functions/gmaps-proxy/index.ts` |
 | `status` | `circuit_open` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `completed` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/ScrapeResultsView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>… +21 |
 | `status` | `connected` | escreve | `src/components/lux/SettingsView.tsx` |
@@ -1606,7 +1606,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **ActionSchema** (`supabase/functions/gmaps-proxy/index.ts`, z.enum):
   ```ts
-  [ "list", "create", "delete", "sync-results", "export", ]
+  [ "list", "create", "delete", "cancel", "sync-results", "export", ]
   ```
 - **BodySchema** (`supabase/functions/instagram-dlq-replay/index.ts`, z.object):
   ```ts
@@ -1987,6 +1987,10 @@ _nenhum item encontrado_
 - **salvarPrecoDeProvider(organizationId: string, preco: Pick<PrecoDeProvider, "provider" | "capability" | "unit_cost_usd">,)** — `src/lib/api/enrichmentCost.ts`
   ```
   const { error } = await supabase .from("enrichment_provider_pricing") .upsert( { organization_id: organizationId, provider: preco.provider, capability: preco.capability, unit_cost_usd: preco.unit_cost_usd, }, { onConflict: "organization_id,provider,capability" }, ); if (error) throw new Error(error.message);
+  ```
+- **cancelJob(id: string)** — `src/lib/api/gmaps.ts`
+  ```
+  await callProxy("cancel", { method: "DELETE" }, { id });
   ```
 - **computePeriodStats(rows: AlertHistoryPoint[])** — `src/lib/dlq/aggregations.ts`
   ```
@@ -2861,6 +2865,7 @@ _nenhum item encontrado_
 |              >               {/* Glow effect */}               <div className= | `src/components/lux/ErrorBoundary.tsx` |
 |        className= | `src/components/lux/FalhaDaTela.tsx` |
 | Corrija os campos | `src/components/lux/GmapsScraperView.tsx` |
+| Falha ao cancelar: ${err.message} | `src/components/lux/GmapsScraperView.tsx` |
 | Falha ao criar job: ${err.message} | `src/components/lux/GmapsScraperView.tsx` |
 | Falha ao deletar: ${err.message} | `src/components/lux/GmapsScraperView.tsx` |
 | Falha ao exportar: ${err.message} | `src/components/lux/GmapsScraperView.tsx` |
@@ -3080,8 +3085,7 @@ _nenhum item encontrado_
 | Erro ao remover motivo | `src/hooks/useLostReasons.ts` |
 | Falha ao dispensar: ${e.message} | `src/hooks/useNextBestActions.ts` |
 | Falha ao recalcular: ${e.message} | `src/hooks/useNextBestActions.ts` |
-| Organizacao ativa nao definida | `src/hooks/useNextBestActions.ts` |
-| … +178 linhas — lista completa em `context.json` | |
+| … +179 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
