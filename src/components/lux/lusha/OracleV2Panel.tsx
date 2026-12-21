@@ -28,9 +28,9 @@ import {
   useOraclePreflight,
   useOracleSearchDecisors,
   useOracleEnrichContact,
-  useOraclePushBitrix,
-  useBitrixPull,
-  type PushBitrixResultItem,
+  useOraclePushCrm,
+  useCrmPull,
+  type PushCrmResultItem,
 } from "@/hooks/useOracleV2";
 import { computeBitrixReadiness } from "@/hooks/oracleV2Helpers";
 
@@ -53,6 +53,9 @@ interface OracleContact {
   last_error: string | null;
   bitrix_contact_id: string | null;
   bitrix_card_id: string | null;
+  crm_contact_id: string | null;
+  crm_card_id: string | null;
+  card_stage: string | null;
 }
 
 export function OracleV2Panel() {
@@ -61,15 +64,14 @@ export function OracleV2Panel() {
   const preflight = useOraclePreflight();
   const search = useOracleSearchDecisors();
   const enrich = useOracleEnrichContact();
-  const pushBitrix = useOraclePushBitrix();
-  const pullBitrix = useBitrixPull();
+  const pushCrm = useOraclePushCrm();
+  const pullCrm = useCrmPull();
 
 
   const [companyName, setCompanyName] = useState("");
   const [selectedDepts, setSelectedDepts] = useState<Set<string>>(new Set());
   const [sessionId, setSessionId] = useState<string | null>(null);
-  const [bitrixCompanyId, setBitrixCompanyId] = useState("");
-  const [bitrixUserId, setBitrixUserId] = useState("");
+  const [crmCompanyId, setCrmCompanyId] = useState("");
   const [pushConfirm, setPushConfirm] = useState<
     | { kind: "all"; ids: string[] }
     | { kind: "one"; id: string; name: string }
@@ -89,11 +91,11 @@ export function OracleV2Panel() {
   const contactsQuery = useQuery({
     queryKey: ["oracle", "contacts", sessionId],
     enabled: !!sessionId,
-    refetchInterval: pushBitrix.isPending || enrich.isPending ? 1500 : 5000,
+    refetchInterval: pushCrm.isPending || enrich.isPending ? 1500 : 5000,
     queryFn: async (): Promise<OracleContact[]> => {
       const { data, error } = await supabase
         .from("lusha_contacts")
-        .select("id, full_name, job_title, department_en, linkedin_url, email, phone_formatted, enrichment_status, last_error, bitrix_contact_id, bitrix_card_id")
+        .select("id, full_name, job_title, department_en, linkedin_url, email, phone_formatted, enrichment_status, last_error, bitrix_contact_id, bitrix_card_id, crm_contact_id, crm_card_id, card_stage")
         .eq("session_id", sessionId!)
         .order("created_at", { ascending: true });
       if (error) throw error;
@@ -107,19 +109,21 @@ export function OracleV2Panel() {
     [contacts],
   );
   const enrichedIds = useMemo(
-    () => contacts.filter((c) => c.enrichment_status === "enriched" && !c.bitrix_contact_id).map((c) => c.id),
+    () =>
+      contacts
+        .filter((c) => c.enrichment_status === "enriched" && !c.crm_contact_id && !c.bitrix_contact_id)
+        .map((c) => c.id),
     [contacts],
   );
-  const pushResult = pushBitrix.data ?? null;
+  const pushResult = pushCrm.data ?? null;
   const pushResultByContact = useMemo(() => {
-    const map = new Map<string, PushBitrixResultItem>();
+    const map = new Map<string, PushCrmResultItem>();
     pushResult?.results.forEach((r) => map.set(r.contact_id, r));
     return map;
   }, [pushResult]);
-  const { pronto: bitrixPronto, motivoBloqueio: bitrixMotivoBloqueio } = useMemo(
-    () => computeBitrixReadiness(bitrixCompanyId, bitrixUserId),
-    [bitrixCompanyId, bitrixUserId],
-  );
+  // O funil e interno: nao falta destino para preencher. A empresa e opcional
+  // (vazia = o backend casa pelo dominio do e-mail do decisor).
+  const crmPronto = !!activeOrg?.organization_id;
 
   const handleSearch = () => {
     if (!activeOrg?.organization_id || !user) return;
@@ -128,8 +132,6 @@ export function OracleV2Panel() {
         company_name: companyName.trim(),
         departments: Array.from(selectedDepts),
         organization_id: activeOrg!.organization_id,
-        bitrix_company_id: bitrixCompanyId.trim() || undefined,
-        bitrix_user_id: bitrixUserId.trim() || undefined,
       },
       {
         onSuccess: (res) => setSessionId(res.session_id),
@@ -147,31 +149,30 @@ export function OracleV2Panel() {
   };
 
   const handlePushAll = () => {
-    if (enrichedIds.length === 0 || !bitrixPronto) return;
+    if (enrichedIds.length === 0 || !crmPronto) return;
     setPushConfirm({ kind: "all", ids: enrichedIds.slice(0, 50) });
   };
 
   const handlePushOne = (id: string) => {
-    if (!bitrixPronto) return;
+    if (!crmPronto) return;
     const contato = contacts.find((c) => c.id === id);
     setPushConfirm({ kind: "one", id, name: contato?.full_name ?? "este contato" });
   };
 
   const confirmPush = () => {
-    if (!pushConfirm || !bitrixPronto) return;
+    if (!pushConfirm || !crmPronto) return;
     const ids = pushConfirm.kind === "all" ? pushConfirm.ids : [pushConfirm.id];
-    pushBitrix.mutate({
+    pushCrm.mutate({
       contact_ids: ids,
-      bitrix_company_id: bitrixCompanyId.trim(),
-      bitrix_assigned_by_id: Number(bitrixUserId.trim()),
+      crm_company_id: crmCompanyId.trim() || undefined,
     });
     setPushConfirm(null);
   };
 
-  // Traz de volta o que a equipe mudou no CRM nos contatos desta busca.
+  // Traz de volta o que a equipe mudou no funil nos contatos desta busca.
   const handlePull = () => {
-    if (!bitrixPronto || contacts.length === 0) return;
-    pullBitrix.mutate({ contact_ids: contacts.map((c) => c.id), limite: 50 });
+    if (!crmPronto || contacts.length === 0) return;
+    pullCrm.mutate({ contact_ids: contacts.map((c) => c.id), limite: 50 });
   };
 
 
@@ -232,29 +233,19 @@ export function OracleV2Panel() {
           <div className="space-y-2 rounded-lg border border-dashed p-3">
             <Label className="flex items-center gap-2 text-xs text-muted-foreground">
               <Building2 className="h-3.5 w-3.5" />
-              Destino no Bitrix24 (necessário para cadastrar os contatos)
+              Destino: funil de neg?cios do LUX (a empresa ? opcional)
             </Label>
-            <div className="grid gap-2 sm:grid-cols-2">
-              <div className="space-y-1">
-                <Label htmlFor="bitrix-company" className="text-xs">ID da empresa</Label>
-                <Input
-                  id="bitrix-company"
-                  inputMode="numeric"
-                  placeholder="Ex.: 12345"
-                  value={bitrixCompanyId}
-                  onChange={(e) => setBitrixCompanyId(e.target.value)}
-                />
-              </div>
-              <div className="space-y-1">
-                <Label htmlFor="bitrix-user" className="text-xs">ID do responsável</Label>
-                <Input
-                  id="bitrix-user"
-                  inputMode="numeric"
-                  placeholder="Ex.: 14"
-                  value={bitrixUserId}
-                  onChange={(e) => setBitrixUserId(e.target.value)}
-                />
-              </div>
+            <div className="space-y-1">
+              <Label htmlFor="crm-company" className="text-xs">Empresa j? cadastrada (opcional)</Label>
+              <Input
+                id="crm-company"
+                placeholder="Deixe vazio para usar o dom?nio do e-mail do decisor"
+                value={crmCompanyId}
+                onChange={(e) => setCrmCompanyId(e.target.value)}
+              />
+              <p className="text-[11px] text-muted-foreground">
+                Os decisores entram como contatos e abrem um neg?cio na primeira etapa do funil.
+              </p>
             </div>
           </div>
 
@@ -285,40 +276,40 @@ export function OracleV2Panel() {
             {enrichedIds.length > 0 && (
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <span tabIndex={bitrixPronto ? -1 : 0}>
+                  <span tabIndex={crmPronto ? -1 : 0}>
                     <Button
                       variant="default"
                       onClick={handlePushAll}
-                      disabled={pushBitrix.isPending || !bitrixPronto}
-                      aria-busy={pushBitrix.isPending}
+                      disabled={pushCrm.isPending || !crmPronto}
+                      aria-busy={pushCrm.isPending}
                     >
-                      {pushBitrix.isPending ? (
+                      {pushCrm.isPending ? (
                         <Loader2 className="h-4 w-4 animate-spin mr-2" />
                       ) : (
                         <Building2 className="h-4 w-4 mr-2" />
                       )}
-                      Enviar {enrichedIds.length} ao Bitrix
+                      Enviar {enrichedIds.length} ao funil
                     </Button>
                   </span>
                 </TooltipTrigger>
                 <TooltipContent side="top" className="max-w-xs text-xs">
-                  {bitrixPronto
-                    ? "Envia todos os contatos enriquecidos desta busca ao Bitrix (limite de 50 por lote)."
-                    : `Envio bloqueado. ${bitrixMotivoBloqueio ?? ""}`}
+                  {crmPronto
+                    ? "Cria os contatos enriquecidos desta busca e abre um neg?cio para cada um (limite de 50 por lote)."
+                    : "Envio bloqueado. Sua conta precisa estar ligada a uma organiza??o."}
                 </TooltipContent>
               </Tooltip>
             )}
             {contacts.length > 0 && (
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <span tabIndex={bitrixPronto ? -1 : 0}>
+                  <span tabIndex={crmPronto ? -1 : 0}>
                     <Button
                       variant="outline"
                       onClick={handlePull}
-                      disabled={pullBitrix.isPending || !bitrixPronto}
-                      aria-busy={pullBitrix.isPending}
+                      disabled={pullCrm.isPending || !crmPronto}
+                      aria-busy={pullCrm.isPending}
                     >
-                      {pullBitrix.isPending ? (
+                      {pullCrm.isPending ? (
                         <Loader2 className="h-4 w-4 animate-spin mr-2" />
                       ) : (
                         <RefreshCw className="h-4 w-4 mr-2" />
@@ -338,9 +329,9 @@ export function OracleV2Panel() {
         </CardContent>
       </Card>
 
-      {pushBitrix.isPending && pushBitrix.variables?.contact_ids && (
+      {pushCrm.isPending && pushCrm.variables?.contact_ids && (
         <PushProgressBar
-          batchIds={pushBitrix.variables.contact_ids}
+          batchIds={pushCrm.variables.contact_ids}
           contacts={contacts}
         />
       )}
@@ -354,9 +345,8 @@ export function OracleV2Panel() {
           onEnrichOne={handleEnrichOne}
           enrichingContactIds={enrich.isPending ? new Set(enrich.variables?.contact_ids ?? []) : new Set()}
           onPushOne={handlePushOne}
-          pushingContactIds={pushBitrix.isPending ? new Set(pushBitrix.variables?.contact_ids ?? []) : new Set()}
-          bitrixPronto={bitrixPronto}
-          bitrixMotivoBloqueio={bitrixMotivoBloqueio}
+          pushingContactIds={pushCrm.isPending ? new Set(pushCrm.variables?.contact_ids ?? []) : new Set()}
+          crmPronto={crmPronto}
           pushResultByContact={pushResultByContact}
         />
       )}
@@ -369,7 +359,7 @@ export function OracleV2Panel() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Confirmar envio ao Bitrix</AlertDialogTitle>
+            <AlertDialogTitle>Confirmar envio ao funil</AlertDialogTitle>
             <AlertDialogDescription asChild>
               <div className="space-y-2 text-sm">
                 {pushConfirm?.kind === "all" ? (
@@ -386,11 +376,11 @@ export function OracleV2Panel() {
                   <li>Empresa destino: <strong>{bitrixCompanyId.trim() || "—"}</strong></li>
                   <li>Responsável: <strong>{bitrixUserId.trim() || "—"}</strong></li>
                 </ul>
-                {pushBitrix.data?.correlation_id && (
+                {pushCrm.data?.correlation_id && (
                   <div className="flex items-center gap-2 rounded-md border border-dashed px-2 py-1.5">
                     <span className="text-[10px] text-muted-foreground">Último envio:</span>
-                    <code className="text-[10px] font-mono truncate flex-1">{pushBitrix.data.correlation_id}</code>
-                    <CopyIdButton value={pushBitrix.data.correlation_id} />
+                    <code className="text-[10px] font-mono truncate flex-1">{pushCrm.data.correlation_id}</code>
+                    <CopyIdButton value={pushCrm.data.correlation_id} />
                   </div>
                 )}
               </div>
@@ -497,8 +487,7 @@ function ResultsList({
   enrichingContactIds,
   onPushOne,
   pushingContactIds,
-  bitrixPronto,
-  bitrixMotivoBloqueio,
+  crmPronto,
   pushResultByContact,
 }: {
   contacts: OracleContact[];
@@ -507,9 +496,8 @@ function ResultsList({
   enrichingContactIds: Set<string>;
   onPushOne: (id: string) => void;
   pushingContactIds: Set<string>;
-  bitrixPronto: boolean;
-  bitrixMotivoBloqueio: string | null;
-  pushResultByContact: Map<string, PushBitrixResultItem>;
+  crmPronto: boolean;
+  pushResultByContact: Map<string, PushCrmResultItem>;
 }) {
   if (isLoading) {
     return (
@@ -549,8 +537,7 @@ function ResultsList({
             isEnriching={enrichingContactIds.has(c.id) || c.enrichment_status === "enriching"}
             onPush={() => onPushOne(c.id)}
             isPushing={pushingContactIds.has(c.id)}
-            bitrixPronto={bitrixPronto}
-            bitrixMotivoBloqueio={bitrixMotivoBloqueio}
+            crmPronto={crmPronto}
             pushResult={pushResultByContact.get(c.id) ?? null}
           />
         ))}
@@ -565,8 +552,7 @@ function ContactRow({
   isEnriching,
   onPush,
   isPushing,
-  bitrixPronto,
-  bitrixMotivoBloqueio,
+  crmPronto,
   pushResult,
 }: {
   contact: OracleContact;
@@ -574,9 +560,8 @@ function ContactRow({
   isEnriching: boolean;
   onPush: () => void;
   isPushing: boolean;
-  bitrixPronto: boolean;
-  bitrixMotivoBloqueio: string | null;
-  pushResult: PushBitrixResultItem | null;
+  crmPronto: boolean;
+  pushResult: PushCrmResultItem | null;
 }) {
   const status = contact.enrichment_status;
   const revealed = !!contact.email || !!contact.phone_formatted;
@@ -612,35 +597,48 @@ function ContactRow({
             {isEnriching ? <Loader2 className="h-3 w-3 animate-spin" /> : "Revelar"}
           </Button>
         )}
-        {contact.enrichment_status === "enriched" && !contact.bitrix_contact_id && (
+        {contact.enrichment_status === "enriched" && !contact.crm_contact_id && !contact.bitrix_contact_id && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <span tabIndex={bitrixPronto ? -1 : 0}>
+              <span tabIndex={crmPronto ? -1 : 0}>
                 <Button
                   size="sm"
                   onClick={onPush}
-                  disabled={isPushing || !bitrixPronto}
+                  disabled={isPushing || !crmPronto}
                 >
-                  {isPushing ? <Loader2 className="h-3 w-3 animate-spin" /> : "Enviar ao Bitrix"}
+                  {isPushing ? <Loader2 className="h-3 w-3 animate-spin" /> : "Enviar ao funil"}
                 </Button>
               </span>
             </TooltipTrigger>
             <TooltipContent side="top" className="max-w-xs text-xs">
-              {bitrixPronto
-                ? "Cadastra este contato no Bitrix e cria o card na esteira."
-                : `Envio bloqueado. ${bitrixMotivoBloqueio ?? ""}`}
+              {crmPronto
+                ? "Cadastra este contato e abre um neg?cio na primeira etapa do funil."
+                : "Envio bloqueado. Sua conta precisa estar ligada a uma organiza??o."}
             </TooltipContent>
           </Tooltip>
         )}
-        {contact.bitrix_card_id && (
+        {contact.crm_card_id && (
+          <a
+            href="/?view=deals"
+            className="flex items-center gap-1 text-xs text-primary hover:underline"
+            title="Abrir o funil de neg?cios"
+          >
+            <ExternalLink className="h-3 w-3" /> ver no funil
+          </a>
+        )}
+        {!contact.crm_card_id && contact.bitrix_card_id && (
           <a
             href={`https://promobrindes.bitrix24.com.br/crm/type/1328/details/${contact.bitrix_card_id}/`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 text-xs text-primary hover:underline"
+            className="flex items-center gap-1 text-xs text-muted-foreground hover:underline"
+            title="Card enviado ao Bitrix antes da migra??o para o funil pr?prio"
           >
-            <ExternalLink className="h-3 w-3" /> ver card
+            <ExternalLink className="h-3 w-3" /> card antigo (Bitrix)
           </a>
+        )}
+        {contact.card_stage && (
+          <span className="text-[10px] text-muted-foreground">etapa: {contact.card_stage}</span>
         )}
       </div>
       {pushResult && <PushResultLine result={pushResult} />}
@@ -681,10 +679,10 @@ function PushProgressBar({
   const total = batchIds.length;
   const batch = contacts.filter((c) => batchIds.includes(c.id));
 
-  const sent = batch.filter((c) => c.enrichment_status === "sent_to_bitrix").length;
-  const duplicates = batch.filter((c) => c.enrichment_status === "bitrix_duplicate").length;
+  const sent = batch.filter((c) => c.enrichment_status === "sent_to_crm").length;
+  const duplicates = batch.filter((c) => c.enrichment_status === "crm_duplicate").length;
   const skipped = batch.filter((c) => c.enrichment_status === "not_found").length;
-  const errors = batch.filter((c) => c.enrichment_status === "error_bitrix").length;
+  const errors = batch.filter((c) => c.enrichment_status === "error_crm").length;
   const processed = sent + duplicates + skipped + errors;
   const pending = Math.max(0, total - processed);
   const pct = total > 0 ? Math.round((processed / total) * 100) : 0;
