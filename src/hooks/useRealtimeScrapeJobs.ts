@@ -54,6 +54,7 @@ export function useRealtimeScrapeJobs() {
               message,
               type: "scrape",
               metadata: {
+                deep_link: "/?view=scrape-results",
                 job_id: String(job.id ?? ""),
                 job_name: String(job.name ?? ""),
                 results_count: Number(count),
@@ -73,6 +74,7 @@ export function useRealtimeScrapeJobs() {
               message,
               type: "scrape",
               metadata: {
+                deep_link: "/?view=scrape-results",
                 job_id: String(job.id ?? ""),
                 job_name: String(job.name ?? ""),
                 error: String(job.error_message ?? ""),
