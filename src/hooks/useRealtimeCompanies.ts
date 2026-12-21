@@ -66,6 +66,7 @@ export function useRealtimeCompanies() {
               message: description,
               type: isScraped ? "scrape" : "system",
               metadata: {
+                deep_link: "/?view=companies",
                 company_id: (company?.id as string) ?? null,
                 company_name: name,
                 source,

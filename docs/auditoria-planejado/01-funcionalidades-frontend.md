@@ -294,9 +294,15 @@ Não há acesso SQL ao banco de produção: o estado de produção fica como **N
 Contagem feita sobre as tabelas acima. Itens com status composto contam pelo status principal. "Doc defasado/caminho errado" conta como IMPLEMENTADO.
 
 - **AUSENTE: 5**: AF2, AF14, AFL6, AFL8, EA6
+<<<<<<< HEAD
 - **PARCIAL: 30**: AF4, AF7, AF12, AFL3, AFL9, AFL10, AFL11, AFL12, C1, C2, C3, EA1, EA2, EA8, EA10, F1, F14, F23, F25, F31, F36, F37, F38, F39, F44, FE3, QA2, QA4, R1, R2
 - **NÃO VERIFICÁVEL: 17**: F24, F33, F34, F35, F42, AF13, AFL4, AFL13, AFL14, EA7, EA9, FE4, FE6, FE7, QA1, R3, R4
 - **IMPLEMENTADO: 95 linhas**: 42 na tabela §9 (I1–I42) e 53 nas tabelas por doc (AF1, AF3, AF5, AF6, AF8, AF9, AF10, AF11, AFL1, AFL2, AFL5, AFL7, C4, C5, C6, EA3, EA4, EA5, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F15, F16, F17, F18, F19, F20, F21, F22, F26, F27, F28, F29, F30, F32, F40, F41, F43, F45, F46, FE1, FE2, FE5, QA3).
+=======
+- **PARCIAL: 36**: AF4, AF7, AF12, AFL3, AFL9, AFL10, AFL11, AFL12, C1, C2, C3, C4, C5, EA1, EA2, EA8, EA10, F11, F12, F14, F15, F19, F23, F25, F36, F37, F38, F39, F43, F44, FE3, QA2, QA3, QA4, R1, R2
+- **NÃO VERIFICÁVEL: 17**: F24, F33, F34, F35, F42, AF13, AFL4, AFL13, AFL14, EA7, EA9, FE4, FE6, FE7, QA1, R3, R4
+- **IMPLEMENTADO: 89 linhas**: 42 na tabela §9 (I1–I42) e 47 nas tabelas por doc (AF1, AF3, AF5, AF6, AF8, AF9, AF10, AF11, AFL1, AFL2, AFL5, AFL7, C6, EA3, EA4, EA5, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F13, F16, F17, F18, F20, F21, F22, F26, F27, F28, F29, F30, F31, F32, F40, F41, F45, F46, FE1, FE2, FE5).
+>>>>>>> dd6309af3 (feat(notificacoes): produtores gravam deep_link e clique navega no SPA (F31))
 - A contagem acima é **derivada das linhas de tabela** deste arquivo (script de recontagem, 2026-12-14); itens que aparecem apenas nas listas compactas de AF/AFL/C não entram nesta soma.
 
 Gaps únicos (removendo duplicatas entre docs): cerca de 45 PARCIAL/AUSENTE distintos.

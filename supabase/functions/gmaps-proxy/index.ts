@@ -411,6 +411,7 @@ async function sincronizaResultadosDoJob(
         ? `1 empresa foi importada via Google Maps.`
         : `${companiesCreated} empresas foram importadas via Google Maps.`,
       metadata: {
+        deep_link: "/?view=companies",
         job_id: job.id,
         job_name: job.name,
         companies_created: companiesCreated,
