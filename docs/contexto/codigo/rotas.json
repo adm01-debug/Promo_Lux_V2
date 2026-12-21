@@ -538,6 +538,7 @@
     "oracle-push-bitrix",
     "oracle-search-decisors",
     "org-violation-alerts",
+    "profile-avatar",
     "public-api",
     "push-send",
     "rls-tests",
@@ -583,7 +584,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 390
+   "arquivos_puxados": 391
   },
   {
    "protegida": true,
@@ -1263,6 +1264,7 @@
     "oracle-push-bitrix",
     "oracle-search-decisors",
     "org-violation-alerts",
+    "profile-avatar",
     "public-api",
     "push-send",
     "rls-tests",
@@ -1299,7 +1301,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 348
+   "arquivos_puxados": 349
   },
   {
    "protegida": false,
@@ -3029,6 +3031,7 @@
     "oracle-push-bitrix",
     "oracle-search-decisors",
     "org-violation-alerts",
+    "profile-avatar",
     "public-api",
     "push-send",
     "rls-tests",
@@ -3065,7 +3068,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 346
+   "arquivos_puxados": 347
   },
   {
    "id": "deals",
@@ -4365,6 +4368,7 @@
    "edges": [
     "audit-stream-runner",
     "message-send",
+    "profile-avatar",
     "push-send",
     "rls-tests",
     "scim"
@@ -4377,7 +4381,7 @@
     "admin",
     "alert"
    ],
-   "arquivos_puxados": 77
+   "arquivos_puxados": 79
   },
   {
    "id": "stakeholders",

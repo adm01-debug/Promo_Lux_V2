@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4488c93d0131e1cf9a1b64ee6102cb675d4f290f",
+  "commit": "5f6bf1f09c018576760b7363a8693d837910772e",
   "branch": "main",
-  "data_commit": "2026-12-21T17:52:43-03:00",
+  "data_commit": "2026-12-21T22:06:53Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "5f6bf1f",
+    "data": "2026-12-21",
+    "assunto": "feat(perfil): upload de avatar no bucket avatars via edge (F25) (#702)"
+   },
+   {
+    "sha": "cf35985",
+    "data": "2026-12-21",
+    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#708)"
+   },
    {
     "sha": "4488c93",
     "data": "2026-12-21",
@@ -121,27 +131,17 @@
     "sha": "57b9391",
     "data": "2026-12-14",
     "assunto": "feat(analytics): taxa de conversao entre etapas do funil (F21) (#672)"
-   },
-   {
-    "sha": "dfa7970",
-    "data": "2026-12-14",
-    "assunto": "feat(analytics): PDF leva snapshot dos graficos e doc de gaps reflete o main (F4 + 11 itens) (#670)"
-   },
-   {
-    "sha": "73bce40",
-    "data": "2026-12-14",
-    "assunto": "docs(gaps): A2, R1.3 e R4.9 fechados - status do doc estava defasado (#668)"
    }
   ],
-  "arquivos_mudados_7d": 90,
+  "arquivos_mudados_7d": 95,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 788
+    "mudancas": 791
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 193
+    "mudancas": 191
    },
    {
     "pasta": "src/components/ui",
@@ -149,15 +149,15 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 65
-   },
-   {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 53
+    "mudancas": 64
    },
    {
     "pasta": "src/hooks/__tests__",
     "mudancas": 52
+   },
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 51
    },
    {
     "pasta": "src/lib/__tests__",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/public-api",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "pasta": "package.json",
@@ -184,12 +184,12 @@
     "mudancas": 16
    },
    {
-    "pasta": "package-lock.json",
+    "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     "mudancas": 15
    },
    {
-    "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 14
+    "pasta": "package-lock.json",
+    "mudancas": 15
    },
    {
     "pasta": "src/App.tsx",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 53
+    "mudancas": 51
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "package.json",
@@ -218,16 +218,16 @@
     "mudancas": 16
    },
    {
+    "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "mudancas": 15
+   },
+   {
     "arquivo": "package-lock.json",
     "mudancas": 15
    },
    {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 15
-   },
-   {
-    "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 14
    },
    {
     "arquivo": "src/App.tsx",
@@ -242,10 +242,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
@@ -255,6 +251,10 @@
    },
    {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 12
    },
    {
@@ -278,12 +278,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/Index.tsx",
+    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lux/SettingsView.tsx",
-    "mudancas": 10
+    "arquivo": "src/pages/Index.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1789,
-  "arquivos_codigo": 1104,
-  "linhas_codigo": 186429,
+  "arquivos_total": 1797,
+  "arquivos_codigo": 1107,
+  "linhas_codigo": 186841,
   "rotas": 16,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 30,
   "modulos": 24,
-  "componentes": 307,
+  "componentes": 308,
   "hooks": 118,
-  "edge_functions": 78,
+  "edge_functions": 79,
   "tabelas": 147,
-  "migrations": 441,
+  "migrations": 442,
   "cron_jobs": 60,
-  "testes": 343,
+  "testes": 344,
   "workflows": 12,
   "scripts": 76,
-  "docs_md": 121
+  "docs_md": 122
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -583,8 +583,8 @@
    "linhas": 239
   },
   "src/components": {
-   "arquivos": 417,
-   "linhas": 69316
+   "arquivos": 419,
+   "linhas": 69599
   },
   "src/contexts": {
    "arquivos": 10,
@@ -619,8 +619,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 264,
-   "linhas": 49111
+   "arquivos": 265,
+   "linhas": 49240
   },
   "tailwind.config.ts": {
    "arquivos": 1,

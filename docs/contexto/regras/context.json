@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4488c93d0131e1cf9a1b64ee6102cb675d4f290f",
+  "sha": "5f6bf1f09c018576760b7363a8693d837910772e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-21 21:10 UTC",
-  "files_total": 1814,
-  "code_files": 1562,
-  "code_lines": 226673
+  "generated_at": "2026-12-21 22:30 UTC",
+  "files_total": 1822,
+  "code_files": 1569,
+  "code_lines": 227249
  },
  "version": "1.3.2",
- "facts_hash": "496d171485eac7c5",
+ "facts_hash": "b5cd69e03cc93005",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -263,9 +263,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 664,
-   ".sql": 454,
-   ".tsx": 401,
+   ".ts": 665,
+   ".sql": 458,
+   ".tsx": 403,
    ".mjs": 30,
    ".py": 7,
    ".js": 5,
@@ -29648,6 +29648,7 @@
    "supabase/migrations/20261214220000_bi_embed_f8.sql",
    "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
    "supabase/migrations/20261214231000_audit_stream_cron.sql",
+   "supabase/migrations/20261214290000_avatar_perfil_f25.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -43179,6 +43180,29 @@
     "idempotency": false
    },
    {
+    "name": "profile-avatar",
+    "file": "supabase/functions/profile-avatar/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [
+     "profiles"
+    ],
+    "env": [
+     "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "Avatar de perfil (F25). Por que uma edge function e nao upload direto do navegador: o bucket `avatars` nao tem policy em `storage.objects` (ver a migration 20261214290000). O navegador nao tem permissao para escrever la; quem escreve aqui e o `service_role`, que nunca chega ao cliente. Contrato:",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "prune-job-exports",
     "file": "supabase/functions/prune-job-exports/index.ts",
     "methods": [
@@ -44391,7 +44415,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 417,
+  "components_count": 419,
   "hooks": [
    {
     "name": "useContacts",
@@ -45304,8 +45328,8 @@
   },
   {
    "module": "docs",
-   "files": 3,
-   "lines": 370,
+   "files": 6,
+   "lines": 505,
    "tables": [],
    "exports": [
     "openapi.ts: LUX_OPENAPI_SPEC"
@@ -45321,7 +45345,10 @@
    "file_list": [
     "docs/openapi.ts",
     "docs/auditoria-orfaos/2026-12-17/scripts/jsx-scan.mjs",
-    "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs"
+    "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs",
+    "docs/resgate-bd-docker/b2f33feb8967.sql",
+    "docs/resgate-bd-docker/b60d2e10edf9.sql",
+    "docs/resgate-bd-docker/c799f719c87a.sql"
    ]
   },
   {
@@ -45625,8 +45652,8 @@
   },
   {
    "module": "src/components",
-   "files": 417,
-   "lines": 69316,
+   "files": 419,
+   "lines": 69599,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -46463,8 +46490,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 264,
-   "lines": 49111,
+   "files": 265,
+   "lines": 49240,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -46696,8 +46723,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 441,
-   "lines": 37661,
+   "files": 442,
+   "lines": 37690,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48016,6 +48043,7 @@
    "profiles": {
     "select": [
      "src/components/lux/SettingsView.tsx",
+     "src/components/lux/settings/AvatarUploader.tsx",
      "src/hooks/useAuditTrail.ts",
      "src/hooks/useEmailAccountAuditLog.ts",
      "src/hooks/useLushaCreditUsage.ts",
@@ -48026,12 +48054,14 @@
      "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
      "supabase/functions/_shared/notification-preferences.ts",
      "supabase/functions/message-send/index.ts",
+     "supabase/functions/profile-avatar/index.ts",
      "supabase/functions/rls-tests/index.ts"
     ],
     "update": [
      "src/components/lux/SettingsView.tsx",
      "src/hooks/useOnboardingState.ts",
-     "src/hooks/useSkin.ts"
+     "src/hooks/useSkin.ts",
+     "supabase/functions/profile-avatar/index.ts"
     ]
    },
    "push_subscriptions": {
@@ -49992,6 +50022,7 @@
     "supabase/functions/oracle-enrich-contact/index.ts",
     "supabase/functions/oracle-push-bitrix/index.ts",
     "supabase/functions/oracle-search-decisors/index.ts",
+    "supabase/functions/profile-avatar/index.ts",
     "supabase/functions/rls-tests/index.test.ts",
     "supabase/functions/rls-tests/index.ts",
     "supabase/functions/send-scheduled-reports/index.ts",
@@ -50082,6 +50113,7 @@
     "supabase/functions/org-violation-alerts/index.ts",
     "supabase/functions/pg-net-watchdog/index.ts",
     "supabase/functions/pipedrive-sync/index.ts",
+    "supabase/functions/profile-avatar/index.ts",
     "supabase/functions/prune-job-exports/index.ts",
     "supabase/functions/public-api/index.ts",
     "supabase/functions/purge-soft-deleted/index.ts",
@@ -50168,6 +50200,7 @@
     "supabase/functions/org-violation-alerts/index.ts",
     "supabase/functions/pg-net-watchdog/index.ts",
     "supabase/functions/pipedrive-sync/index.ts",
+    "supabase/functions/profile-avatar/index.ts",
     "supabase/functions/prune-job-exports/index.ts",
     "supabase/functions/public-api/index.ts",
     "supabase/functions/purge-soft-deleted/index.ts",
@@ -50876,6 +50909,9 @@
    "other": [
     "scripts/ai-context/cenarios.mjs"
    ],
+   "profile-avatar": [
+    "src/components/lux/settings/AvatarUploader.tsx"
+   ],
    "push-send": [
     "src/hooks/usePushSubscription.ts"
    ],
@@ -51020,6 +51056,10 @@
    {
     "file": "supabase/functions/extension-ingest/index.ts",
     "count": 6
+   },
+   {
+    "file": "supabase/functions/profile-avatar/index.ts",
+    "count": 1
    },
    {
     "file": "supabase/functions/prune-job-exports/index.ts",
@@ -53317,6 +53357,22 @@
    {
     "file": "src/components/lux/settings/AuditLogExportPanel.tsx",
     "msg": ";\nimport { Button } from "
+   },
+   {
+    "file": "src/components/lux/settings/AvatarUploader.tsx",
+    "msg": "Arquivo muito grande"
+   },
+   {
+    "file": "src/components/lux/settings/AvatarUploader.tsx",
+    "msg": "Formato não suportado"
+   },
+   {
+    "file": "src/components/lux/settings/AvatarUploader.tsx",
+    "msg": "Não foi possível enviar o avatar"
+   },
+   {
+    "file": "src/components/lux/settings/AvatarUploader.tsx",
+    "msg": "Não foi possível remover"
    },
    {
     "file": "src/components/lux/settings/CrmPanel.tsx",
@@ -56073,6 +56129,10 @@
    {
     "file": "supabase/functions/org-violation-alerts/index.ts",
     "text": "* O endpoint não retorna dados sensíveis: apenas resumo agregado."
+   },
+   {
+    "file": "supabase/functions/profile-avatar/index.ts",
+    "text": "20261214290000). O navegador nao tem permissao para escrever la; quem escreve"
    },
    {
     "file": "supabase/functions/prune-job-exports/index.ts",
@@ -63530,6 +63590,11 @@
     "value": "50"
    },
    {
+    "file": "src/components/lux/settings/AvatarUploader.tsx",
+    "name": "MAX_BYTES",
+    "value": "2"
+   },
+   {
     "file": "src/hooks/use-mobile.tsx",
     "name": "MOBILE_BREAKPOINT",
     "value": "768"
@@ -64263,6 +64328,16 @@
     "file": "supabase/functions/pipedrive-sync/pipedrive.ts",
     "name": "API",
     "value": "\"https://api.pipedrive.com/v1\""
+   },
+   {
+    "file": "supabase/functions/profile-avatar/index.ts",
+    "name": "BUCKET",
+    "value": "\"avatars\""
+   },
+   {
+    "file": "supabase/functions/profile-avatar/index.ts",
+    "name": "MAX_BYTES",
+    "value": "2"
    },
    {
     "file": "supabase/functions/prune-job-exports/index.ts",
@@ -70973,6 +71048,12 @@
     "body": "queryClient.invalidateQueries({ queryKey: [\"teams\", orgId] }); queryClient.invalidateQueries({ queryKey: [\"team-members\", orgId] });"
    },
    {
+    "file": "src/components/lux/settings/AvatarUploader.tsx",
+    "name": "iniciaisDe",
+    "params": "nome: string, email: string",
+    "body": "const base = nome.trim() || email; const partes = base.split(/\\s+/).filter(Boolean); if (partes.length === 0) return \"?\"; if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase(); return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();"
+   },
+   {
     "file": "src/components/lux/settings/RLSDiscoveryView.tsx",
     "name": "copyGenerated",
     "params": "",
@@ -75365,6 +75446,30 @@
    {
     "file": "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
     "name": "nao avisa do teto quando a contagem cabe no limite"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/AvatarUploader.test.tsx",
+    "name": "AvatarUploader (F25)"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/AvatarUploader.test.tsx",
+    "name": "manda a imagem para a edge function e grava a URL devolvida no perfil"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/AvatarUploader.test.tsx",
+    "name": "recusa formato fora da lista sem chamar a funcao"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/AvatarUploader.test.tsx",
+    "name": "recusa arquivo acima de 2 MB"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/AvatarUploader.test.tsx",
+    "name": "traduz o codigo de erro da funcao para mensagem legivel"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/AvatarUploader.test.tsx",
+    "name": "mostra as iniciais quando ainda nao ha avatar"
    },
    {
     "file": "src/components/lux/settings/__tests__/MFASetup.test.tsx",
@@ -84211,6 +84316,10 @@
    },
    {
     "file": "src/components/lux/security/OrgViolationAlertsPanel.tsx",
+    "call": "invoke("
+   },
+   {
+    "file": "src/components/lux/settings/AvatarUploader.tsx",
     "call": "invoke("
    },
    {
@@ -100688,6 +100797,7 @@
    "scripts/regras_negocio/generate.py",
    "scripts/sql/check-chave-hubspot.sql",
    "scripts/supabase_snapshot/snapshot.py",
+   "src/components/lux/settings/AvatarUploader.tsx",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/api/workflows.ts",
    "src/lib/mcp/supabase.ts",
@@ -100750,6 +100860,7 @@
    "supabase/functions/org-violation-alerts/index.ts",
    "supabase/functions/pg-net-watchdog/index.ts",
    "supabase/functions/pipedrive-sync/index.ts",
+   "supabase/functions/profile-avatar/index.ts",
    "supabase/functions/prune-job-exports/index.ts",
    "supabase/functions/public-api/index.ts",
    "supabase/functions/purge-soft-deleted/index.ts",
@@ -101005,7 +101116,8 @@
    "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
    "supabase/migrations/20261214220000_bi_embed_f8.sql",
    "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
-   "supabase/migrations/20261214231000_audit_stream_cron.sql"
+   "supabase/migrations/20261214231000_audit_stream_cron.sql",
+   "supabase/migrations/20261214290000_avatar_perfil_f25.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -113752,6 +113864,13 @@
     "kind": "dinâmico",
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
+     "supabase/functions/profile-avatar/index.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
      "supabase/functions/prune-job-exports/index.ts"
     ]
    },
@@ -113911,6 +114030,21 @@
    "env": [
     "REPO_ROOT"
    ]
+  },
+  "docs/resgate-bd-docker/b2f33feb8967.sql": {
+   "path": "docs/resgate-bd-docker/b2f33feb8967.sql",
+   "lines": 18
+  },
+  "docs/resgate-bd-docker/b60d2e10edf9.sql": {
+   "path": "docs/resgate-bd-docker/b60d2e10edf9.sql",
+   "lines": 104,
+   "temporal": [
+    "and n.created_at > now() - interval '12 hours'"
+   ]
+  },
+  "docs/resgate-bd-docker/c799f719c87a.sql": {
+   "path": "docs/resgate-bd-docker/c799f719c87a.sql",
+   "lines": 13
   },
   "e2e/accessibility.spec.ts": {
    "path": "e2e/accessibility.spec.ts",
@@ -118246,7 +118380,7 @@
   },
   "src/components/lux/SettingsView.tsx": {
    "path": "src/components/lux/SettingsView.tsx",
-   "lines": 481,
+   "lines": 483,
    "exports": [
     "const SettingsView"
    ],
@@ -124052,6 +124186,51 @@
     "a tela mostra apenas os 4 últimos dígitos. A entrega em si roda na edge"
    ]
   },
+  "src/components/lux/settings/AvatarUploader.tsx": {
+   "path": "src/components/lux/settings/AvatarUploader.tsx",
+   "lines": 183,
+   "exports": [
+    "function AvatarUploader"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "avatar_url",
+     "id"
+    ]
+   },
+   "invokes": [
+    "profile-avatar"
+   ],
+   "errors": [
+    "Arquivo muito grande",
+    "Formato não suportado",
+    "Não foi possível enviar o avatar",
+    "Não foi possível remover"
+   ],
+   "params": [
+    {
+     "name": "MAX_BYTES",
+     "value": "2"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "iniciaisDe",
+     "params": "nome: string, email: string",
+     "body": "const base = nome.trim() || email; const partes = base.split(/\\s+/).filter(Boolean); if (partes.length === 0) return \"?\"; if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase(); return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();"
+    }
+   ],
+   "side_effects": [
+    "invoke("
+   ],
+   "uses_service_role": true
+  },
   "src/components/lux/settings/CrmPanel.tsx": {
    "path": "src/components/lux/settings/CrmPanel.tsx",
    "lines": 263,
@@ -124361,6 +124540,19 @@
     "mostra quantos registros o filtro atual devolve",
     "avisa quando o filtro passa do teto de 200.000 registros do export",
     "nao avisa do teto quando a contagem cabe no limite"
+   ]
+  },
+  "src/components/lux/settings/__tests__/AvatarUploader.test.tsx": {
+   "path": "src/components/lux/settings/__tests__/AvatarUploader.test.tsx",
+   "lines": 98,
+   "is_test": true,
+   "tests": [
+    "AvatarUploader (F25)",
+    "manda a imagem para a edge function e grava a URL devolvida no perfil",
+    "recusa formato fora da lista sem chamar a funcao",
+    "recusa arquivo acima de 2 MB",
+    "traduz o codigo de erro da funcao para mensagem legivel",
+    "mostra as iniciais quando ainda nao ha avatar"
    ]
   },
   "src/components/lux/settings/__tests__/MFASetup.test.tsx": {
@@ -144386,6 +144578,46 @@
    ],
    "doc": "Transporte do Pipedrive: busca de organizacao e upsert. O Pipedrive aceita `api_token` na query string em vez de cabeçalho. Isso é intencional: o token vai por query porque é o modo que a API aceita para chamada de servidor; o valor nunca é gravado em log nem devolvido ao navegador por esta função."
   },
+  "supabase/functions/profile-avatar/index.ts": {
+   "path": "supabase/functions/profile-avatar/index.ts",
+   "lines": 129,
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "update"
+    },
+    {
+     "table": "profiles",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "id"
+    ]
+   },
+   "dyn_from": 1,
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "BUCKET",
+     "value": "\"avatars\""
+    },
+    {
+     "name": "MAX_BYTES",
+     "value": "2"
+    }
+   ],
+   "rule_comments": [
+    "20261214290000). O navegador nao tem permissao para escrever la; quem escreve"
+   ],
+   "doc": "Avatar de perfil (F25). Por que uma edge function e nao upload direto do navegador: o bucket `avatars` nao tem policy em `storage.objects` (ver a migration 20261214290000). O navegador nao tem permissao para escrever la; quem escreve aqui e o `service_role`, que nunca chega ao cliente. Contrato:",
+   "uses_service_role": true
+  },
   "supabase/functions/prune-job-exports/index.ts": {
    "path": "supabase/functions/prune-job-exports/index.ts",
    "lines": 296,
@@ -150395,6 +150627,11 @@
    "lines": 81,
    "uses_service_role": true
   },
+  "supabase/migrations/20261214290000_avatar_perfil_f25.sql": {
+   "path": "supabase/migrations/20261214290000_avatar_perfil_f25.sql",
+   "lines": 29,
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -150405,10 +150642,37 @@
   }
  },
  "git": {
-  "sha": "4488c93d0131e1cf9a1b64ee6102cb675d4f290f",
+  "sha": "5f6bf1f09c018576760b7363a8693d837910772e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "5f6bf1f",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(perfil): upload de avatar no bucket avatars via edge (F25) (#702)",
+    "files": [
+     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+     "docs/edge-functions.md",
+     "src/components/lux/SettingsView.tsx",
+     "src/components/lux/settings/AvatarUploader.tsx",
+     "src/components/lux/settings/__tests__/AvatarUploader.test.tsx",
+     "supabase/functions/profile-avatar/index.ts",
+     "supabase/migrations/20261214290000_avatar_perfil_f25.sql"
+    ]
+   },
+   {
+    "sha": "cf35985",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#708)",
+    "files": [
+     "docs/resgate-bd-docker/README.md",
+     "docs/resgate-bd-docker/b2f33feb8967.sql",
+     "docs/resgate-bd-docker/b60d2e10edf9.sql",
+     "docs/resgate-bd-docker/c799f719c87a.sql"
+    ]
+   },
    {
     "sha": "4488c93",
     "date": "2026-12-21",
@@ -150772,79 +151036,20 @@
      "src/pages/AcceptInvite.tsx",
      "src/pages/Index.tsx"
     ]
-   },
-   {
-    "sha": "5bcc7ff",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(mensageria): canais WhatsApp Cloud API e Twilio SMS com credencial cifrada (G9) (#652)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "src/components/lux/MessageComposerDialog.tsx",
-     "src/components/lux/SettingsView.tsx",
-     "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
-     "src/components/lux/settings/MessageChannelsPanel.tsx",
-     "src/components/lux/settings/NextBestActionPanel.tsx",
-     "src/hooks/useCampaignMessages.ts",
-     "src/hooks/useMessageChannels.ts",
-     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-     "src/integrations/supabase/types.ts",
-     "src/integrations/supabase/withOrg.ts",
-     "supabase/config.toml",
-     "supabase/functions/message-send/index.ts",
-     "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
-    ]
-   },
-   {
-    "sha": "3301404",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(push): notificacoes Web Push no PWA (G11) (#651)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "public/sw.js",
-     "src/components/lux/SettingsView.tsx",
-     "src/components/lux/settings/PushNotificationsPanel.tsx",
-     "src/hooks/usePushSubscription.ts",
-     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-     "src/integrations/supabase/types.ts",
-     "src/integrations/supabase/withOrg.ts",
-     "src/lib/push-notifications.test.ts",
-     "src/lib/push-notifications.ts",
-     "supabase/config.toml",
-     "supabase/functions/push-send/index.ts",
-     "supabase/migrations/20261214190000_org_push_subscriptions.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    9
+    10
    ],
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    5
-   ],
-   [
-    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    4
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    4
-   ],
-   [
-    "src/integrations/supabase/withOrg.ts",
-    4
-   ],
-   [
-    "supabase/config.toml",
-    4
+    3
    ],
    [
     "src/components/lux/SettingsView.tsx",
-    3
+    2
    ],
    [
     ".gitignore",
@@ -150879,23 +151084,39 @@
     2
    ],
    [
-    "supabase/functions/message-send/index.ts",
+    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     2
    ],
    [
-    "graphify-out/GRAPH_REPORT.md",
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "src/integrations/supabase/withOrg.ts",
+    2
+   ],
+   [
+    "supabase/config.toml",
+    2
+   ],
+   [
+    "docs/edge-functions.md",
     1
    ],
    [
-    "graphify-out/manifest.json",
+    "src/components/lux/settings/AvatarUploader.tsx",
     1
    ],
    [
-    "scripts/graphify/README.md",
+    "src/components/lux/settings/__tests__/AvatarUploader.test.tsx",
     1
    ],
    [
-    "inventario/estado/edges.json",
+    "supabase/functions/profile-avatar/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261214290000_avatar_perfil_f25.sql",
     1
    ]
   ]

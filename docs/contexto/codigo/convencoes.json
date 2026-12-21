@@ -7,7 +7,7 @@
    "src/pages (14)"
   ],
   "componentes": [
-   "src/components (287)",
+   "src/components (288)",
    "src/pages (14)",
    "src/contexts (3)"
   ],
@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (275)",
+   "co-localizado (__tests__) (276)",
    "co-localizado (*.test) (34)",
    "e2e/ (20)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (307)"
+  ".tsx (308)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(perfil): upload de avatar no bucket avatars via edge (F25) (#702)",
+   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#708)",
    "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#712)",
    "chore: inventario do estado real [auto] (#686)",
-   "fix(limpeza): implementa os achados B/C da auditoria de orfaos (secao 9.2) (#706)",
-   "fix(mapa): geocodificacao passa a rodar no servidor (F44) (#700)",
-   "feat(gmaps/notificacoes): cancelar job sem apagar historico e deep links navegaveis (F14/F31) (#701)"
+   "fix(limpeza): implementa os achados B/C da auditoria de orfaos (secao 9.2) (#706)"
   ]
  },
  "pr_template": null,

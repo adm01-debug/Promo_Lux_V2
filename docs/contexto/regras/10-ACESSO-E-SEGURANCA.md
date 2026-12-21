@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4488c93d01` · branch `main` · 2026-12-21 21:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5f6bf1f09c` · branch `main` · 2026-12-21 22:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -174,7 +174,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 327 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 330 arquivo(s)
 
 - `e2e/dlq-web-smoke.spec.ts`
 - `e2e/instagram-dlq-replay.spec.ts`
@@ -185,6 +185,7 @@
 - `scripts/regras_negocio/generate.py`
 - `scripts/sql/check-chave-hubspot.sql`
 - `scripts/supabase_snapshot/snapshot.py`
+- `src/components/lux/settings/AvatarUploader.tsx`
 - `src/integrations/supabase/withOrg.ts`
 - `src/lib/api/workflows.ts`
 - `src/lib/mcp/supabase.ts`
@@ -247,6 +248,7 @@
 - `supabase/functions/org-violation-alerts/index.ts`
 - `supabase/functions/pg-net-watchdog/index.ts`
 - `supabase/functions/pipedrive-sync/index.ts`
+- `supabase/functions/profile-avatar/index.ts`
 - `supabase/functions/prune-job-exports/index.ts`
 - `supabase/functions/public-api/index.ts`
 - `supabase/functions/purge-soft-deleted/index.ts`
@@ -324,9 +326,7 @@
 - `supabase/migrations/20260712220610_e12037cd-584f-4f4f-9904-cc6ee392c473.sql`
 - `supabase/migrations/20260712220855_4ed03020-3c5a-4753-b895-59fc25ee7447.sql`
 - `supabase/migrations/20260712221625_13d2f127-8db7-43a0-81e5-c877ce412a30.sql`
-- `supabase/migrations/20260713105447_ce775607-1a01-4760-94c5-0981af8ba71f.sql`
-- `supabase/migrations/20260715110637_3b3c9da2-985e-4da4-82bf-37c8c8fc1b1d.sql`
-- … +177 (lista completa em `context.json`)
+- … +180 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

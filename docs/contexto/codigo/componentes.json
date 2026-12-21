@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 307,
+ "total": 308,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -3777,6 +3777,26 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/settings/AvatarUploader.tsx",
+   "exports": [
+    "AvatarUploader"
+   ],
+   "export_default": null,
+   "linhas": 183,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "profiles"
+   ],
+   "edges": [
+    "profile-avatar"
+   ],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/settings/CrmPanel.tsx",
    "exports": [
     "CrmPanel"
@@ -4034,7 +4054,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 481,
+   "linhas": 483,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -4386,7 +4406,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -4436,7 +4456,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 176,
+   "usado_por": 177,
    "orfao": false
   },
   {
@@ -4587,7 +4607,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 63,
+   "usado_por": 64,
    "orfao": false
   },
   {

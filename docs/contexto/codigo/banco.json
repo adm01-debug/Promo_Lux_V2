@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 441,
+ "migrations": 442,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -1910,6 +1910,11 @@
   }
  ],
  "buckets": [
+  {
+   "nome": "avatars",
+   "criado_em_sql": true,
+   "usado_em": 0
+  },
   {
    "nome": "job-exports",
    "criado_em_sql": true,
@@ -18569,10 +18574,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 8,
+   "usada_no_front": 9,
    "usada_em_edges": [
     "_shared",
     "message-send",
+    "profile-avatar",
     "rls-tests"
    ],
    "triggers": [

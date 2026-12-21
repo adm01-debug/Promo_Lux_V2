@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4488c93d01` · branch `main` · 2026-12-21 21:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5f6bf1f09c` · branch `main` · 2026-12-21 22:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1843,6 +1843,10 @@ _nenhum item encontrado_
   ```
   queryClient.invalidateQueries({ queryKey: ["teams", orgId] }); queryClient.invalidateQueries({ queryKey: ["team-members", orgId] });
   ```
+- **iniciaisDe(nome: string, email: string)** — `src/components/lux/settings/AvatarUploader.tsx`
+  ```
+  const base = nome.trim() || email; const partes = base.split(/\s+/).filter(Boolean); if (partes.length === 0) return "?"; if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase(); return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+  ```
 - **copyGenerated()** — `src/components/lux/settings/RLSDiscoveryView.tsx`
   ```
   try { await navigator.clipboard.writeText(generatedSnippet); toast({ title: "Payload copiado", description: `Cole em RLS_TABLES para ${genTable}` }); } catch { toast({ variant: "destructive", title: "Falha ao copiar" }); }
@@ -2318,6 +2322,7 @@ _nenhum item encontrado_
 | `FLAG_EXTRACAO_IA` | `"web_scrape_extract_enabled"` | `src/components/lux/monitoring/webScrapeExtract.ts` |
 | `CHAVE_DISPENSA` | `"lux-checklist-primeiros-passos-dispensado"` | `src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx` |
 | `PAGE_SIZE` | `50` | `src/components/lux/organizations/MembershipAuditLog.tsx` |
+| `MAX_BYTES` | `2` | `src/components/lux/settings/AvatarUploader.tsx` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `TOAST_LIMIT` | `1` | `src/hooks/use-toast.ts` |
 | `TOAST_REMOVE_DELAY` | `1000000` | `src/hooks/use-toast.ts` |
@@ -2465,6 +2470,8 @@ _nenhum item encontrado_
 | `ERROR_RATE_THRESHOLD` | `5.0` | `supabase/functions/pg-net-watchdog/index.ts` |
 | `BACKLOG_THRESHOLD` | `100` | `supabase/functions/pg-net-watchdog/index.ts` |
 | `API` | `"https://api.pipedrive.com/v1"` | `supabase/functions/pipedrive-sync/pipedrive.ts` |
+| `BUCKET` | `"avatars"` | `supabase/functions/profile-avatar/index.ts` |
+| `MAX_BYTES` | `2` | `supabase/functions/profile-avatar/index.ts` |
 | `BUCKET` | `"job-exports"` | `supabase/functions/prune-job-exports/index.ts` |
 | `RETENCAO_DIAS_PADRAO` | `90` | `supabase/functions/prune-job-exports/index.ts` |
 | `LOTE` | `500` | `supabase/functions/prune-job-exports/index.ts` |
@@ -3009,6 +3016,10 @@ _nenhum item encontrado_
 | Falha ao salvar | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | Sem organização ativa | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | ; import { Button } from  | `src/components/lux/settings/AuditLogExportPanel.tsx` |
+| Arquivo muito grande | `src/components/lux/settings/AvatarUploader.tsx` |
+| Formato não suportado | `src/components/lux/settings/AvatarUploader.tsx` |
+| Não foi possível enviar o avatar | `src/components/lux/settings/AvatarUploader.tsx` |
+| Não foi possível remover | `src/components/lux/settings/AvatarUploader.tsx` |
 | ${rotulo} nao pode ser vazio | `src/components/lux/settings/CrmPanel.tsx` |
 | Digite o novo valor para rotacionar | `src/components/lux/settings/CrmPanel.tsx` |
 | Erro de sincronizacao: ${err.message} | `src/components/lux/settings/CrmPanel.tsx` |
@@ -3084,11 +3095,7 @@ _nenhum item encontrado_
 | Erro no login | `src/hooks/useLoginForm.ts` |
 | Segurança: Bloqueio Ativo | `src/hooks/useLoginForm.ts` |
 | Erro ao adicionar motivo | `src/hooks/useLostReasons.ts` |
-| Erro ao atualizar motivo | `src/hooks/useLostReasons.ts` |
-| Erro ao remover motivo | `src/hooks/useLostReasons.ts` |
-| Falha ao dispensar: ${e.message} | `src/hooks/useNextBestActions.ts` |
-| Falha ao recalcular: ${e.message} | `src/hooks/useNextBestActions.ts` |
-| … +179 linhas — lista completa em `context.json` | |
+| … +183 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3122,7 +3129,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261206120000_guard_centralizado_aplicado.sql` |
 | `admin` | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 
-## K. Testes como especificação (2927 testes em 325 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (2933 testes em 326 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3319,6 +3326,7 @@ _nenhum item encontrado_
 | `src/components/lux/monitoring/__tests__/slaHistoryChartData.test.ts` | 6 | buildSlaChartData · retorna vazio para entrada vazia · ordena cronologicamente mesmo com entrada fora de ordem · aplica carry-forward: fila não alterada mantém o último valor … |
 | `src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx` | 6 | ChecklistPrimeirosPassos · mostra o progresso e os passos pendentes · leva para a tela do passo ao clicar · some quando todos os passos estão concluídos … |
 | `src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx` | 6 | MemberRow — suspensao de vinculo · mostra o selo Suspenso quando scim_active = false · nao mostra o selo Suspenso com vinculo ativo · pede suspensao (ativo=false) ao clicar com vinculo ativo … |
+| `src/components/lux/settings/__tests__/AvatarUploader.test.tsx` | 6 | AvatarUploader (F25) · manda a imagem para a edge function e grava a URL devolvida no perfil · recusa formato fora da lista sem chamar a funcao · recusa arquivo acima de 2 MB … |
 | `src/hooks/useOracleV2.pull.test.ts` | 6 | formatPullResumo · avisa quando nenhum contato foi enviado ao CRM ainda · prioriza o erro sobre a contagem de mudancas · avisa que card sumido nao foi apagado … |
 | `src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts` | 6 | usePermissions - papel desconhecido nao e administrador · enquanto as organizacoes carregam, nao se declara admin · se a busca falhou, nao se declara admin · resolve para admin quando o escopo pessoal e confirmado … |
 | `src/hooks/__tests__/useScrapeQueueJobs.test.ts` | 6 | useScrapeQueueJobs · usa o prefixo que o realtime de scrape_jobs invalida · nao consulta quando nenhuma tarefa tem job ligado · deduplica e ordena os ids para a chave nao variar com a ordem da fila … |
@@ -3425,8 +3433,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx` | 3 | ScheduledReportsTab — teto de destinatários · avisa e bloqueia o agendamento com mais de 20 destinatários · libera o agendamento com 20 destinatários |
 | `src/components/lux/company-detail/CopyButton.test.tsx` | 3 | CopyButton · copia o texto e troca o rotulo para Copiado · volta ao rotulo normal depois de 1,5s |
 | `src/components/lux/company-detail/timeline.test.tsx` | 3 | timeline · todo tipo com icone tem cor · cobre os sete tipos que o banco emite |
-| `src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx` | 3 | ContactsTab acessibilidade dos botoes de icone · botao de e-mail tem nome acessivel com o endereco do contato · botao de LinkedIn tem nome acessivel |
-| … +25 linhas — lista completa em `context.json` | | |
+| … +26 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3460,6 +3467,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/components/lux/monitoring/QaHistoryPanel.tsx` |
 | `invoke(` | `src/components/lux/monitoring/VaultCookiesPanel.tsx` |
 | `invoke(` | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
+| `invoke(` | `src/components/lux/settings/AvatarUploader.tsx` |
 | `invoke(` | `src/components/lux/settings/CrmPanel.tsx` |
 | `notify` | `src/components/lux/workflows/WorkflowCard.tsx` |
 | `invoke(` | `src/hooks/useAuditLogStreams.ts` |
@@ -3812,4 +3820,4 @@ _nenhum item encontrado_
 | * Simple State Machine for Business Workflows | `supabase/functions/_shared/domain/scrape-job-machine.ts` |
 | * Criterio `select` da tela: nivel minimo de presenca online. */ | `supabase/functions/_shared/domain/ipc/normalizarCriterios.ts` |
 | * Nivel minimo de presenca online exigido. Etapa 097. */ | `supabase/functions/_shared/domain/ipc/scoring.ts` |
-| … +177 linhas — lista completa em `context.json` | |
+| … +178 linhas — lista completa em `context.json` | |

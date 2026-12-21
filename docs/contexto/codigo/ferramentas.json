@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1065)",
-   "SQL (454)",
-   "Markdown (121)",
+   "TypeScript (1068)",
+   "SQL (458)",
+   "Markdown (122)",
    "JSON (42)",
    "JavaScript (33)",
    "Shell (24)",
@@ -678,7 +678,7 @@
   {
    "arquivo": "docs/edge-functions.md",
    "titulo": "Edge Functions — Documentação",
-   "linhas": 278
+   "linhas": 339
   },
   {
    "arquivo": "docs/erd.md",
@@ -756,6 +756,10 @@
   },
   {
    "pasta": "docs/contexto",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/resgate-bd-docker",
    "arquivos_md": 1
   }
  ],
