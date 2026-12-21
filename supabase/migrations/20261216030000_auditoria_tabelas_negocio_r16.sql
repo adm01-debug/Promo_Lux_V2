@@ -57,7 +57,7 @@ end;
 $$;
 
 comment on function public.anexar_auditoria(text) is
-  'Anexa o gatilho de auditoria canonico (log_audit_event_safe) a uma tabela public com id uuid. Idempotente; usado em 20261214270000 e pelas proximas migrations.';
+  'Anexa o gatilho de auditoria canonico (log_audit_event_safe) a uma tabela public com id uuid. Idempotente; usado em 20261216030000 e pelas proximas migrations.';
 
 -- DDL privilegiado: nao expor a anon/authenticated (Supabase concede EXECUTE a PUBLIC por padrao).
 revoke all on function public.anexar_auditoria(text) from public, anon, authenticated;

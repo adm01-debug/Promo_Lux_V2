@@ -296,7 +296,7 @@ quando a leitura no banco falha. O relatório é somente leitura: não exige esc
 ### Descrição
 Grava ou remove a foto de perfil do usuário que está logado (F25). O bucket
 `avatars` não tem policy em `storage.objects` (ver a migration
-`20261214290000_avatar_perfil_f25.sql`), então a escrita acontece aqui com
+`20261216040000_avatar_perfil_f25.sql`), então a escrita acontece aqui com
 `service_role` — a chave nunca chega ao navegador. Sempre atua sobre o usuário
 do próprio JWT: nenhum id vem do corpo.
 

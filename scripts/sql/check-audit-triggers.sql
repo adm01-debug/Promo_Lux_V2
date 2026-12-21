@@ -21,7 +21,7 @@
 DO $$
 DECLARE
   -- Tabelas que DEVEM ter exatamente um gatilho de auditoria canônico.
-  -- Lista espelhada em supabase/migrations/20261214270000_auditoria_tabelas_negocio_r16.sql.
+  -- Lista espelhada em supabase/migrations/20261216030000_auditoria_tabelas_negocio_r16.sql.
   -- Divergencia entre os dois arquivos falha o teste auditoriaCobertura.test.ts.
   expected_tables text[] := ARRAY[
     'account_deletion_requests',
