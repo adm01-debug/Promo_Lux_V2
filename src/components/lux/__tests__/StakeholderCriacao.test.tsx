@@ -94,4 +94,17 @@ describe("StakeholderEditDialog — criação (item 51)", () => {
     expect(screen.getByRole("button", { name: /criar/i })).toBeDisabled();
     expect(dbState.inserts).toHaveLength(0);
   });
+
+  it("mostra o nome da empresa escolhida na descrição da criação", async () => {
+    renderizar({});
+    const trigger = screen.getByLabelText("Empresa *");
+    await waitFor(() => expect(trigger).not.toBeDisabled());
+    fireEvent.pointerDown(trigger, {
+      button: 0,
+      ctrlKey: false,
+      pointerType: "mouse",
+    });
+    fireEvent.click(await screen.findByRole("option", { name: "Acme Ltda" }));
+    expect(screen.getByText(/Contato da empresa Acme Ltda/)).toBeInTheDocument();
+  });
 });
