@@ -32,7 +32,6 @@ import {
   useCrmPull,
   type PushCrmResultItem,
 } from "@/hooks/useOracleV2";
-import { computeBitrixReadiness } from "@/hooks/oracleV2Helpers";
 
 import { useActiveOrganization } from "@/hooks/useOrganizations";
 
@@ -314,14 +313,14 @@ export function OracleV2Panel() {
                       ) : (
                         <RefreshCw className="h-4 w-4 mr-2" />
                       )}
-                      Conferir no Bitrix
+                      Conferir no funil
                     </Button>
                   </span>
                 </TooltipTrigger>
                 <TooltipContent side="top" className="max-w-xs text-xs">
-                  {bitrixPronto
-                    ? "Traz do CRM o que a equipe mudou (estágio do card e nome). Não altera e-mail, telefone, cargo nem departamento — esses vêm do enriquecimento."
-                    : `Conferência bloqueada. ${bitrixMotivoBloqueio ?? ""}`}
+                  {crmPronto
+                    ? "Traz do funil o que a equipe mudou (estagio do negocio e nome). Nao altera e-mail, telefone, cargo nem departamento - esses vem do enriquecimento."
+                    : "Conferencia bloqueada. Sua conta precisa estar ligada a uma organizacao."}
                 </TooltipContent>
               </Tooltip>
             )}
@@ -365,16 +364,17 @@ export function OracleV2Panel() {
                 {pushConfirm?.kind === "all" ? (
                   <p>
                     Você vai enviar <strong>{pushConfirm.ids.length} contato(s)</strong> enriquecido(s)
-                    ao Bitrix. Cada um vira um contato + card na esteira e não pode ser desfeito por aqui.
+                    ao funil do LUX. Cada um vira um contato e um negocio aberto na primeira etapa do funil.
                   </p>
                 ) : pushConfirm?.kind === "one" ? (
                   <p>
-                    Você vai cadastrar <strong>{pushConfirm.name}</strong> no Bitrix e criar o card na esteira.
+                    Voc? vai cadastrar <strong>{pushConfirm.name}</strong> como contato e abrir um neg?cio no funil.
                   </p>
                 ) : null}
                 <ul className="text-xs text-muted-foreground list-disc pl-4">
-                  <li>Empresa destino: <strong>{bitrixCompanyId.trim() || "—"}</strong></li>
-                  <li>Responsável: <strong>{bitrixUserId.trim() || "—"}</strong></li>
+                  <li>
+                    Empresa: <strong>{crmCompanyId.trim() || "definida pelo dom?nio do e-mail"}</strong>
+                  </li>
                 </ul>
                 {pushCrm.data?.correlation_id && (
                   <div className="flex items-center gap-2 rounded-md border border-dashed px-2 py-1.5">
@@ -646,22 +646,18 @@ function ContactRow({
   );
 }
 
-function PushResultLine({ result }: { result: PushBitrixResultItem }) {
-  const map: Record<PushBitrixResultItem["status"], { label: string; className: string }> = {
-    sent_to_bitrix: {
-      label: `✓ Enviado ao Bitrix (contato #${result.bitrix_contact_id ?? "?"})`,
+function PushResultLine({ result }: { result: PushCrmResultItem }) {
+  const map: Record<PushCrmResultItem["status"], { label: string; className: string }> = {
+    sent_to_crm: {
+      label: "Enviado ao funil e negocio aberto",
       className: "text-emerald-600 dark:text-emerald-400",
     },
-    bitrix_duplicate: {
-      label: `↺ Já existia no Bitrix${result.matched_by ? ` — casou por ${result.matched_by}` : ""}`,
+    crm_duplicate: {
+      label: `Ja existia no funil${result.matched_by ? ` - casou por ${result.matched_by}` : ""}`,
       className: "text-muted-foreground",
     },
-    skipped: {
-      label: `⤼ Pulado — ${result.error ?? "sem email nem telefone"}`,
-      className: "text-amber-600 dark:text-amber-400",
-    },
-    error_bitrix: {
-      label: `✗ Erro no Bitrix — ${result.error ?? "sem detalhe"}`,
+    error_crm: {
+      label: `Erro no envio ao funil - ${result.error ?? "sem detalhe"}`,
       className: "text-destructive",
     },
   };
@@ -700,7 +696,7 @@ function PushProgressBar({
       <CardHeader className="pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
           <Loader2 className="h-4 w-4 animate-spin text-primary" />
-          Enviando ao Bitrix… {processed}/{total} ({pct}%)
+          Enviando ao funil? {processed}/{total} ({pct}%)
         </CardTitle>
       </CardHeader>
       <CardContent className="pt-0 space-y-3">
@@ -716,7 +712,7 @@ function PushProgressBar({
             style={{ width: `${pct}%` }}
           />
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {chips.map((c) => (
             <div key={c.label} className="rounded-md border px-2 py-1.5 text-center">
               <p className={cn("text-base font-semibold tabular-nums", c.className)}>{c.value}</p>
@@ -733,7 +729,7 @@ function PushResultSummary({
   result,
   contacts,
 }: {
-  result: { summary: { sent: number; duplicates: number; errors: number; sem_dado: number; skipped: number }; skipped: string[]; correlation_id: string };
+  result: { summary: { sent: number; duplicates: number; errors: number; sem_dado: number }; correlation_id: string };
   contacts: OracleContact[];
 }) {
   const { sent, duplicates, errors, sem_dado, skipped } = result.summary;
@@ -752,7 +748,7 @@ function PushResultSummary({
       <CardHeader className="pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
           <Building2 className="h-4 w-4 text-primary" />
-          Resultado do último envio ao Bitrix
+          Resultado do ltimo envio ao funil
         </CardTitle>
         <div className="flex items-center gap-2 text-[10px] font-mono text-muted-foreground">
           <span className="shrink-0">correlation_id:</span>
@@ -761,7 +757,7 @@ function PushResultSummary({
         </div>
       </CardHeader>
       <CardContent className="pt-0">
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {items.map((it) => (
             <div key={it.label} className="rounded-md border px-2 py-1.5 text-center">
               <p className={cn("text-lg font-semibold tabular-nums", it.className)}>{it.value}</p>
@@ -771,7 +767,7 @@ function PushResultSummary({
         </div>
         {skippedNames.length > 0 && (
           <p className="mt-2 text-xs text-muted-foreground">
-            Não elegíveis (precisam estar enriquecidos e sem Bitrix): {skippedNames.join(", ")}
+            No elegiveis (precisam estar enriquecidos e ainda no funil): {skippedNames.join(", ")}
             {result.skipped.length > skippedNames.length && ` (+${result.skipped.length - skippedNames.length})`}
           </p>
         )}
@@ -797,13 +793,13 @@ const STATUS_INFO: Record<
   enriched: {
     label: "enriquecido",
     variant: "default",
-    explanation: "E-mail e/ou telefone revelados. Pronto para enviar ao Bitrix (preencha os IDs de destino).",
+    explanation: "E-mail e/ou telefone revelados. Pronto para enviar ao funil de negocios.",
   },
   not_found: {
     label: "sem dado",
     variant: "secondary",
     explanation:
-      "Este contato foi PULADO porque o LeadContact não retornou nem e-mail nem telefone — sem esses dados o Bitrix rejeita o cadastro. Você pode tentar Revelar novamente mais tarde.",
+      "Este contato foi PULADO porque o LeadContact não retornou nem e-mail nem telefone — sem esses dados ele n?o entra no funil. Você pode tentar Revelar novamente mais tarde.",
   },
   error_auth: {
     label: "cookie inválido",
@@ -826,25 +822,45 @@ const STATUS_INFO: Record<
     explanation: "Contato duplicado dentro desta mesma busca — ignorado para não gerar cadastro repetido.",
   },
   pushing_bitrix: {
-    label: "enviando ao Bitrix…",
+    label: "enviando ao Bitrix?",
     variant: "secondary",
-    explanation: "Envio para o Bitrix em andamento.",
+    explanation: "Envio para o Bitrix em andamento (registro anterior a migracao para o funil proprio).",
   },
   sent_to_bitrix: {
-    label: "no Bitrix",
-    variant: "default",
-    explanation: "Contato cadastrado no Bitrix com sucesso. Clique em 'ver card' para abrir.",
+    label: "no Bitrix (antigo)",
+    variant: "outline",
+    explanation: "Contato cadastrado no Bitrix antes de o funil proprio assumir. O card antigo continua acessivel.",
   },
   bitrix_duplicate: {
-    label: "já existia no Bitrix",
+    label: "ja existia no Bitrix (antigo)",
     variant: "outline",
-    explanation:
-      "O Bitrix já tinha esse contato (mesmo e-mail, telefone ou LinkedIn). Vinculamos ao card existente em vez de duplicar.",
+    explanation: "O Bitrix ja tinha esse contato. Registro anterior a migracao para o funil proprio.",
   },
   error_bitrix: {
-    label: "erro no Bitrix",
+    label: "erro no Bitrix (antigo)",
     variant: "destructive",
-    explanation: "O Bitrix rejeitou o cadastro. Veja a mensagem para o motivo exato.",
+    explanation: "O Bitrix rejeitou o cadastro em um envio anterior. Reenvie pelo funil proprio.",
+  },
+  pushing_crm: {
+    label: "enviando ao funil?",
+    variant: "secondary",
+    explanation: "Envio para o funil de negocios em andamento.",
+  },
+  sent_to_crm: {
+    label: "no funil",
+    variant: "default",
+    explanation: "Contato cadastrado e negocio aberto no funil. Clique em 'ver no funil' para abrir.",
+  },
+  crm_duplicate: {
+    label: "ja existia no funil",
+    variant: "outline",
+    explanation:
+      "O funil ja tinha esse contato (mesmo e-mail, telefone ou LinkedIn). Vinculamos ao contato existente em vez de duplicar.",
+  },
+  error_crm: {
+    label: "erro no funil",
+    variant: "destructive",
+    explanation: "O envio ao funil falhou. Veja a mensagem para o motivo exato.",
   },
 };
 
