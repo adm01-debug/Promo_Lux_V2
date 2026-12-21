@@ -16,6 +16,7 @@ import { handleOrgError, runWithOrgRetry } from "@/lib/orgErrorHandler";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DESCRICAO_VISIBILIDADE, VISIBILIDADES, normalizarVisibilidade, ROTULO_VISIBILIDADE } from "@/lib/visibility";
+import { geocodeLocation } from "@/components/lux/map/MapMarkerIcons";
 
 type GeoStatus = "idle" | "checking" | "found" | "not_found";
 
@@ -216,18 +217,6 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
       return;
     }
     onOpenChange(next);
-  };
-
-  const geocodeLocation = async (loc: string): Promise<{ lat: number; lng: number } | null> => {
-    try {
-      const res = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(loc)}`,
-        { headers: { "User-Agent": "LUX-IA-SalesPlatform/1.0" } }
-      );
-      const data = await res.json();
-      if (data.length > 0) return { lat: parseFloat(data[0].lat), lng: parseFloat(data[0].lon) };
-      return null;
-    } catch { return null; }
   };
 
   const handleLocationChange = useCallback((value: string) => {

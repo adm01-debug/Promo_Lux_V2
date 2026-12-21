@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
+import { navigateToPath } from "@/lib/deepLink";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/contexts/auth-context";
 import { toast } from "@/hooks/use-toast";
@@ -285,8 +286,8 @@ export const NotificationsPanel = ({ open, onClose }: NotificationsPanelProps) =
                           const link = typeof meta.deep_link === "string" ? meta.deep_link : null;
                           if (link) {
                             onClose();
-                            // Usa location.assign para SPA (respeita BrowserRouter) — o param dispara o handler dentro da view.
-                            setTimeout(() => { window.location.assign(link); }, 50);
+                            // Navega pelo bridge do SPA (`lux:deep-link`) — sem recarregar a página nem perder o cache.
+                            window.setTimeout(() => navigateToPath(link), 50);
                           }
                         }}
                         className={cn(
