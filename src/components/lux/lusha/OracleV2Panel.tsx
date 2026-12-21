@@ -98,7 +98,8 @@ export function OracleV2Panel() {
         .eq("session_id", sessionId!)
         .order("created_at", { ascending: true });
       if (error) throw error;
-      return (data ?? []) as OracleContact[];
+      // crm_* vem da migration 20261221210000; os tipos gerados so sao atualizados apos o DDL.
+      return (data ?? []) as unknown as OracleContact[];
     },
   });
 
@@ -335,7 +336,7 @@ export function OracleV2Panel() {
         />
       )}
 
-      {pushResult && <PushResultSummary result={pushResult} contacts={contacts} />}
+      {pushResult && <PushResultSummary result={pushResult} />}
 
       {sessionId && (
         <ResultsList
@@ -368,12 +369,12 @@ export function OracleV2Panel() {
                   </p>
                 ) : pushConfirm?.kind === "one" ? (
                   <p>
-                    Voc? vai cadastrar <strong>{pushConfirm.name}</strong> como contato e abrir um neg?cio no funil.
+                    Você vai cadastrar <strong>{pushConfirm.name}</strong> como contato e abrir um negócio no funil.
                   </p>
                 ) : null}
                 <ul className="text-xs text-muted-foreground list-disc pl-4">
                   <li>
-                    Empresa: <strong>{crmCompanyId.trim() || "definida pelo dom?nio do e-mail"}</strong>
+                    Empresa: <strong>{crmCompanyId.trim() || "definida pelo domínio do e-mail"}</strong>
                   </li>
                 </ul>
                 {pushCrm.data?.correlation_id && (
@@ -632,7 +633,7 @@ function ContactRow({
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1 text-xs text-muted-foreground hover:underline"
-            title="Card enviado ao Bitrix antes da migra??o para o funil pr?prio"
+            title="Card enviado ao Bitrix antes da migração para o funil próprio"
           >
             <ExternalLink className="h-3 w-3" /> card antigo (Bitrix)
           </a>
@@ -727,28 +728,22 @@ function PushProgressBar({
 
 function PushResultSummary({
   result,
-  contacts,
 }: {
   result: { summary: { sent: number; duplicates: number; errors: number; sem_dado: number }; correlation_id: string };
-  contacts: OracleContact[];
 }) {
-  const { sent, duplicates, errors, sem_dado, skipped } = result.summary;
-  const skippedNames = result.skipped
-    .map((id) => contacts.find((c) => c.id === id)?.full_name ?? id.slice(0, 8))
-    .slice(0, 5);
+  const { sent, duplicates, errors, sem_dado } = result.summary;
   const items: Array<{ label: string; value: number; className: string }> = [
-    { label: "Enviados", value: sent, className: "text-emerald-600 dark:text-emerald-400" },
-    { label: "Duplicados", value: duplicates, className: "text-muted-foreground" },
+    { label: "No funil", value: sent, className: "text-emerald-600 dark:text-emerald-400" },
+    { label: "Já existiam", value: duplicates, className: "text-muted-foreground" },
     { label: "Sem email/telefone", value: sem_dado, className: "text-amber-600 dark:text-amber-400" },
     { label: "Erros", value: errors, className: "text-destructive" },
-    { label: "Não elegíveis", value: skipped, className: "text-muted-foreground" },
   ];
   return (
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
           <Building2 className="h-4 w-4 text-primary" />
-          Resultado do ltimo envio ao funil
+          Resultado do último envio ao funil
         </CardTitle>
         <div className="flex items-center gap-2 text-[10px] font-mono text-muted-foreground">
           <span className="shrink-0">correlation_id:</span>
@@ -765,12 +760,6 @@ function PushResultSummary({
             </div>
           ))}
         </div>
-        {skippedNames.length > 0 && (
-          <p className="mt-2 text-xs text-muted-foreground">
-            No elegiveis (precisam estar enriquecidos e ainda no funil): {skippedNames.join(", ")}
-            {result.skipped.length > skippedNames.length && ` (+${result.skipped.length - skippedNames.length})`}
-          </p>
-        )}
       </CardContent>
     </Card>
   );
