@@ -30,4 +30,29 @@ describe("AppBreadcrumbs - avançar (F30)", () => {
     fireEvent.click(botao);
     expect(onGoForward).toHaveBeenCalledTimes(1);
   });
+
+  it("Alt+ArrowRight dispara onGoForward quando há histórico para frente", () => {
+    const onGoForward = vi.fn();
+    renderBc({ canGoForward: true, onGoForward });
+    fireEvent.keyDown(window, { key: "ArrowRight", code: "ArrowRight", altKey: true });
+    expect(onGoForward).toHaveBeenCalledTimes(1);
+  });
+
+  it("Alt+ArrowRight não navega sem histórico para frente", () => {
+    const onGoForward = vi.fn();
+    renderBc({ onGoForward });
+    fireEvent.keyDown(window, { key: "ArrowRight", code: "ArrowRight", altKey: true });
+    expect(onGoForward).not.toHaveBeenCalled();
+  });
+
+  it("Alt+ArrowRight é ignorado enquanto o usuário digita em um campo", () => {
+    const onGoForward = vi.fn();
+    renderBc({ canGoForward: true, onGoForward });
+    const input = document.createElement("input");
+    document.body.appendChild(input);
+    input.focus();
+    fireEvent.keyDown(input, { key: "ArrowRight", code: "ArrowRight", altKey: true });
+    expect(onGoForward).not.toHaveBeenCalled();
+    input.remove();
+  });
 });

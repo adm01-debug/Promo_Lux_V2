@@ -125,6 +125,14 @@ export function StakeholderEditDialog({
   const [novaTag, setNovaTag] = useResetOnChange(`${stakeholder?.id ?? ""}|${open}`, "");
   const [empresaEscolhida, setEmpresaEscolhida] = useResetOnChange(`${stakeholder?.id ?? ""}|${open}`, "");
 
+  // Sem empresa em contexto, o nome exibido no cabecalho vem da escolha feita
+  // no proprio dialogo (a tela de Stakeholders e global).
+  const nomeEmpresa =
+    companyNome ??
+    (empresaEscolhida
+      ? empresas?.find((e) => e.id === empresaEscolhida)?.name ?? null
+      : null);
+
   const salvar = useMutation({
     mutationFn: async (dados: Formulario) => {
       const nome = dados.full_name.trim();
@@ -213,8 +221,10 @@ export function StakeholderEditDialog({
           </DialogTitle>
           <DialogDescription>
             {criando
-              ? `Contato${companyNome ? ` da empresa ${companyNome}` : ""}: nome, cargo, tags e anotações.`
-              : "Contato, cargo, tags e anotações deste contato na empresa."}
+              ? `Contato${nomeEmpresa ? ` da empresa ${nomeEmpresa}` : ""}: nome, cargo, tags e anotações.`
+              : companyNome
+                ? `Contato, cargo, tags e anotações de ${companyNome}.`
+                : "Contato, cargo, tags e anotações deste contato na empresa."}
           </DialogDescription>
         </DialogHeader>
 
