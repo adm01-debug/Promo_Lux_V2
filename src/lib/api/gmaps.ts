@@ -103,6 +103,14 @@ export const gmapsApi = {
     await callProxy("delete", { method: "DELETE" }, { id });
   },
 
+  /**
+   * Interrompe a busca em andamento sem apagar o registro: o job fica com
+   * `status = "cancelled"` e continua no histórico.
+   */
+  async cancelJob(id: string): Promise<void> {
+    await callProxy("cancel", { method: "DELETE" }, { id });
+  },
+
   async syncResults(jobId: string): Promise<{ companies_created: number; total_results: number }> {
     return callProxy("sync-results", {
       method: "POST",

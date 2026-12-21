@@ -177,6 +177,7 @@ const ActionSchema = z.enum([
   "list",
   "create",
   "delete",
+  "cancel",
   "sync-results",
   "export",
   "geocode",
@@ -494,6 +495,7 @@ async function sincronizaResultadosDoJob(
         ? `1 empresa foi importada via Google Maps.`
         : `${companiesCreated} empresas foram importadas via Google Maps.`,
       metadata: {
+        deep_link: "/?view=companies",
         job_id: job.id,
         job_name: job.name,
         companies_created: companiesCreated,
@@ -1016,7 +1018,72 @@ serve(async (req) => {
       });
     }
 
-    // DELETE JOB
+    // CANCELAR JOB (interrompe sem apagar)
+    if (action === "cancel" && req.method === "DELETE") {
+      const jobId = url.searchParams.get("id");
+      if (!jobId || !z.string().uuid().safeParse(jobId).success) {
+        return badRequest(corsHeaders, { id: "Valid UUID required" });
+      }
+
+      // Escopo por ORGANIZACAO: qualquer membro cancela a busca da equipe (antes
+      // so quem criou o job conseguia, porque o filtro era por `user_id`).
+      const { data: job } = await supabase
+        .from("scrape_jobs")
+        .select("external_id, status")
+        .eq("id", jobId)
+        .eq("organization_id", userOrgId)
+        .single();
+
+      if (!job) {
+        return new Response(JSON.stringify({ error: "job_nao_encontrado" }), {
+          status: 404,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      if (job.status === "completed" || job.status === "cancelled") {
+        // Ja terminou: cancelar nao faz sentido e o registro tem que ficar.
+        return new Response(JSON.stringify({ error: "job_nao_cancelavel", status: job.status }), {
+          status: 409,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      if (job.external_id) {
+        try {
+          await fetch(`${GMAPS_API_BASE}/jobs/${job.external_id}`, {
+            method: "DELETE",
+            signal: AbortSignal.timeout(5000),
+          });
+        } catch (err) {
+          // Frota externa pode ja ter terminado; o estado local manda.
+          log.error("gmaps_api_cancel_error", {
+            error: (err as Error).message,
+            job_id: jobId,
+          });
+        }
+      }
+
+      // Cancelar NAO apaga: o historico da busca (config, resultados ja
+      // importados) continua disponivel na tela e nos relatorios.
+      const { error } = await supabase
+        .from("scrape_jobs")
+        .update({ status: "cancelled" })
+        .eq("id", jobId)
+        .eq("organization_id", userOrgId);
+      if (error) throw error;
+
+      const duration = Math.round(performance.now() - start);
+      log.info("request_complete", {
+        action,
+        duration_ms: duration,
+        job_id: jobId,
+      });
+
+      return new Response(JSON.stringify({ success: true, status: "cancelled" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     if (action === "delete" && req.method === "DELETE") {
       const jobId = url.searchParams.get("id");
       if (!jobId || !z.string().uuid().safeParse(jobId).success) {
