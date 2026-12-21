@@ -36,6 +36,11 @@ Regra do dono: **nenhuma integração com o Bitrix24 é desligada antes de o sub
 | `src/hooks/oracleV2Helpers.ts` | `computeBitrixReadiness`, `formatPushResumo` | Não mais usado pelo painel; mantido até remoção dos testes que o cobrem |
 | `src/components/lux/monitoring/ReaperHistoryPanel.tsx` / `useReaperHistory.ts` | Contador `bitrix_requeued` | Histórico do reaper |
 | `src/lib/tracingBrowser.ts` | Comentário | Sem dependência real |
+| `scripts/gen-round27-qa-preflight.ts` e `inventario/estado/edges.json` | Inventário/geração de preflight listam `oracle-push-bitrix` | Atualizar junto com a remoção |
+| `.github/workflows/production-smoke.yml` (linha 78) | Smoke de produção chama `oracle-push-bitrix` | Trocar por `oracle-push-crm` no mesmo lote da remoção |
+| `src/hooks/useLushaCreditUsage.ts` | Lê créditos por contato | Sem chamada ao Bitrix (só rótulo) |
+| Edges `lusha-*`, `oracle-enrich-contact`, `oracle-search-decisors`, `web-scrape-discover` | Citam `bitrix_*` só para preencher/limpar colunas do par histórico | Revisar junto com a limpeza de colunas |
+| `_shared/fetch-timeout.ts`, `ssrf-guard.ts`, `phone-br.ts`, `lusha-credit-log.ts` | Menção em comentário | Sem dependência |
 | `src/integrations/supabase/types.ts` | Tipos gerados | Atualizar após aplicação do DDL |
 
 ### 1.4 Documentação
