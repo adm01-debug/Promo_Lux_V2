@@ -256,7 +256,7 @@ export function montarExecutorDeAcoes(
         type: "automation",
         title: `Automação: ${workflow.name ?? workflow_id}`,
         message: acao.mensagem || "Passo de notificação executado",
-        metadata: { workflow_id, run_id: runId },
+        metadata: { deep_link: "/?view=workflows", workflow_id, run_id: runId },
       });
       if (error) throw error;
     },
@@ -1455,6 +1455,7 @@ export async function executarWorkflow(
           title: "Automacao concluida",
           message: `A automacao "${workflow.name ?? workflow_id}" terminou: ${totalQualified} lead(s) qualificado(s) de ${totalProcessed} processado(s).`,
           metadata: {
+            deep_link: "/?view=workflows",
             workflow_id,
             run_id: run.id,
             organization_id: workflow.organization_id,
