@@ -364,3 +364,113 @@ export function useBitrixPull() {
     },
   });
 }
+
+// ============================================================================
+// Funil proprio (substitui o Bitrix24)
+// Mesmo formato de resposta do push antigo, para o painel nao precisar de dois
+// caminhos. Ver supabase/functions/oracle-push-crm/index.ts.
+// ============================================================================
+
+export interface PushCrmInput {
+  contact_ids: string[];
+  /** Empresa do app a vincular; vazio = casa pelo dominio do e-mail. */
+  crm_company_id?: string;
+  /** Responsavel no app (hoje so informativo). */
+  crm_owner_id?: string;
+}
+
+export interface PushCrmResultItem {
+  contact_id: string;
+  status: "sent_to_crm" | "crm_duplicate" | "error_crm";
+  crm_contact_id?: string | null;
+  crm_card_id?: string | null;
+  matched_by?: string;
+  error?: string;
+}
+
+export interface PushCrmResponse {
+  results: PushCrmResultItem[];
+  summary: { sent: number; duplicates: number; errors: number; sem_dado: number };
+  correlation_id: string;
+}
+
+export function useOraclePushCrm() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: PushCrmInput): Promise<PushCrmResponse> => {
+      const { data, error } = await supabase.functions.invoke<PushCrmResponse>(
+        "oracle-push-crm",
+        { body: input },
+      );
+      if (error) throw error;
+      return data!;
+    },
+    onSuccess: (data) => {
+      qc.invalidateQueries({ queryKey: ["oracle", "contacts"] });
+      qc.invalidateQueries({ queryKey: ["lusha", "contacts"] });
+      qc.invalidateQueries({ queryKey: ["deals"] });
+      qc.invalidateQueries({ queryKey: ["stakeholders"] });
+      const { sent, duplicates, errors, sem_dado } = data.summary;
+      const partes: string[] = [];
+      if (sent > 0) partes.push(`${sent} no funil`);
+      if (duplicates > 0) partes.push(`${duplicates} j? existia(m)`);
+      if (sem_dado > 0) partes.push(`${sem_dado} sem e-mail/telefone`);
+      if (errors > 0) partes.push(`${errors} com erro`);
+      const resumo = partes.join(", ") || "nada a enviar";
+      if (errors > 0 && sent === 0) toast.error(`Envio ao funil falhou: ${resumo}.`);
+      else if (errors > 0) toast.warning(`Funil: ${resumo}.`);
+      else toast.success(`Funil: ${resumo}.`);
+    },
+    onError: (err: Error) => {
+      const msg = err.message ?? "";
+      if (/sem_organizacao/i.test(msg)) {
+        toast.error("Sua conta n?o est? ligada a uma organiza??o.");
+        return;
+      }
+      if (/contatos_invalidos/i.test(msg)) {
+        toast.error("Recarregue a p?gina: algum contato j? foi enviado ou n?o est? enriquecido.");
+        return;
+      }
+      toast.error(`Envio ao funil falhou: ${msg}`);
+    },
+  });
+}
+
+export interface PullCrmResultItem {
+  contact_id: string;
+  status: "updated" | "unchanged" | "missing" | "not_linked" | "error";
+  mudancas?: Record<string, { de: unknown; para: unknown }>;
+  error?: string;
+}
+
+export interface PullCrmResponse {
+  results: PullCrmResultItem[];
+  summary: { updated: number; unchanged: number; missing: number; not_linked: number; errors: number };
+}
+
+export function useCrmPull() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: { contact_ids: string[]; limite?: number }): Promise<PullCrmResponse> => {
+      const { data, error } = await supabase.functions.invoke<PullCrmResponse>(
+        "oracle-pull-crm",
+        { body: input },
+      );
+      if (error) throw error;
+      return data!;
+    },
+    onSuccess: (data) => {
+      qc.invalidateQueries({ queryKey: ["oracle", "contacts"] });
+      const { updated, unchanged, missing, errors } = data.summary;
+      const partes: string[] = [];
+      if (updated > 0) partes.push(`${updated} atualizado(s)`);
+      if (unchanged > 0) partes.push(`${unchanged} sem mudan?a`);
+      if (missing > 0) partes.push(`${missing} removido(s) do funil`);
+      if (errors > 0) partes.push(`${errors} com erro`);
+      const resumo = partes.join(", ") || "nada a conferir";
+      if (errors > 0 && updated === 0) toast.error(`Confer?ncia do funil falhou: ${resumo}.`);
+      else toast.success(`Confer?ncia do funil: ${resumo}.`);
+    },
+    onError: (err: Error) => toast.error(`Confer?ncia do funil falhou: ${err.message}`),
+  });
+}

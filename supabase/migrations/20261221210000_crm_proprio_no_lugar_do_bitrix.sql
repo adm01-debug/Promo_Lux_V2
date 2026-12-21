@@ -16,12 +16,15 @@
 -- 1) Destino local do contato e do card no `lusha_contacts`.
 ALTER TABLE public.lusha_contacts
   ADD COLUMN IF NOT EXISTS crm_contact_id uuid REFERENCES public.stakeholders(id) ON DELETE SET NULL,
-  ADD COLUMN IF NOT EXISTS crm_card_id    uuid REFERENCES public.deals(id)        ON DELETE SET NULL;
+  ADD COLUMN IF NOT EXISTS crm_card_id    uuid REFERENCES public.deals(id)        ON DELETE SET NULL,
+  ADD COLUMN IF NOT EXISTS card_stage     text;
 
 COMMENT ON COLUMN public.lusha_contacts.crm_contact_id IS
   'Contato do funil interno (stakeholders.id) equivalente ao antigo contato do Bitrix.';
 COMMENT ON COLUMN public.lusha_contacts.crm_card_id IS
   'Negocio no funil interno (deals.id) equivalente ao antigo card do Bitrix.';
+COMMENT ON COLUMN public.lusha_contacts.card_stage IS
+  'Nome da etapa do card no funil interno, atualizado pelo oracle-pull-crm.';
 
 -- 2) Status do push interno. Os do Bitrix continuam validos para o passado.
 ALTER TABLE public.lusha_contacts DROP CONSTRAINT IF EXISTS lusha_contacts_enrichment_status_chk;
