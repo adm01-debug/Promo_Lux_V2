@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 /**
  * TESTE DE SINCRONIA DA COBERTURA DE AUDITORIA (R1.6).
  *
- * A migration `20261214270000` anexa o gatilho de auditoria a um conjunto de
+ * A migration `20261216030000` anexa o gatilho de auditoria a um conjunto de
  * tabelas e o guard de CI `scripts/check-audit-triggers.sql` cobra exatamente
  * as mesmas tabelas. Se as duas listas divergirem, a cobertura cresce no banco
  * mas o CI não protege a regressão (ou o contrário, o CI falha sem migration).
@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
 
 const MIGRATION = readFileSync(
-  join(RAIZ, "supabase/migrations/20261214270000_auditoria_tabelas_negocio_r16.sql"),
+  join(RAIZ, "supabase/migrations/20261216030000_auditoria_tabelas_negocio_r16.sql"),
   "utf8",
 );
 const GUARD = readFileSync(join(RAIZ, "scripts/sql/check-audit-triggers.sql"), "utf8");

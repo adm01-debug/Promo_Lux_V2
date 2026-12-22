@@ -28,6 +28,29 @@ BEGIN
    WHERE m.organization_id = v_org
    ORDER BY m.created_at
    LIMIT 1;
+  -- O replay das migrations roda num banco vazio: nao ha cliente para pegar.
+  -- Cria a organizacao e o membro do teste (a transacao termina em ROLLBACK).
+  -- Usuario em auth.users primeiro porque organization_members.user_id tem FK
+  -- para auth.users (20261213130000) e o trigger handle_new_organization copia
+  -- o owner_id para organization_members.
+  IF v_org IS NULL OR v_user IS NULL THEN
+    v_user := 'a0490000-0000-4000-8000-00000000a049';
+    v_org  := 'a0490000-0000-4000-8000-0000000000aa';
+
+    INSERT INTO auth.users (id, email, instance_id, aud, role)
+    VALUES (v_user, 'qa-reaper-dlq@exemplo.com', '00000000-0000-0000-0000-000000000000',
+            'authenticated', 'authenticated')
+    ON CONFLICT (id) DO NOTHING;
+
+    INSERT INTO public.organizations (id, name, slug, owner_id)
+    VALUES (v_org, 'QA Reaper DLQ', 'qa-reaper-dlq', v_user)
+    ON CONFLICT (id) DO NOTHING;
+
+    INSERT INTO public.organization_members (organization_id, user_id, role)
+    VALUES (v_org, v_user, 'admin')
+    ON CONFLICT DO NOTHING;
+  END IF;
+
   IF v_org IS NULL OR v_user IS NULL THEN
     RAISE EXCEPTION 'FALHOU 0: o banco nao tem organizacao/membro de teste';
   END IF;

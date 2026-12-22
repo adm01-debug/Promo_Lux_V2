@@ -19,7 +19,7 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..
 const fontePlana = (caminho: string) =>
   readFileSync(join(RAIZ, caminho), "utf8").replace(/\s+/g, " ");
 
-const MIGRATION = "supabase/migrations/20261214260000_consentimento_por_titular_h16.sql";
+const MIGRATION = "supabase/migrations/20261216020000_consentimento_por_titular_h16.sql";
 
 describe("campaign-dispatch respeita o consentimento revogado", () => {
   const fonte = fontePlana("supabase/functions/campaign-dispatch/index.ts");

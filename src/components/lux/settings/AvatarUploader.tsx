@@ -8,7 +8,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { toast } from "@/hooks/use-toast";
 
 /**
- * F25: bucket em supabase/migrations/20261214290000_avatar_perfil_f25.sql e
+ * F25: bucket em supabase/migrations/20261216040000_avatar_perfil_f25.sql e
  * escrita pela edge function `profile-avatar` (o bucket nao tem policy em
  * storage.objects, entao o service_role nunca chega ao navegador).
  */

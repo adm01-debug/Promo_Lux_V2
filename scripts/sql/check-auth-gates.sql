@@ -1048,6 +1048,24 @@ DECLARE
   _rotulos text[] := ARRAY['reveal', 'decision_makers', 'search_contacts'];
   _i integer;
 BEGIN
+  -- A tabela tem FK para `organizations` (20261202063100), entao a linha de teste
+  -- precisa de uma empresa viva. Sem isso o insert morre com 23503 na FK e o guard
+  -- acusa uma falha que nao existe. Mesmo padrao dos outros checks (check-chave-hubspot,
+  -- check-dsar-erasure); a transacao termina em ROLLBACK, nada sobrevive.
+  -- O trigger handle_new_organization cria o vinculo em organization_members
+  -- com NEW.owner_id; a FK organization_members_user_id_fkey exige o usuario em
+  -- auth.users. Sem o usuario, o insert da empresa morre com 23503 antes de
+  -- chegar ao teste do CHECK. A transacao termina em ROLLBACK.
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES ('11111111-1111-1111-1111-111111111111', 'qa-auth-gates@exemplo.com',
+          '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated')
+  ON CONFLICT (id) DO NOTHING;
+
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'QA Portoes', 'qa-auth-gates-check',
+          '11111111-1111-1111-1111-111111111111')
+  ON CONFLICT (id) DO NOTHING;
+
   FOR _i IN 1 .. array_length(_rotulos, 1) LOOP
     BEGIN
       INSERT INTO public.lusha_credit_usage_log

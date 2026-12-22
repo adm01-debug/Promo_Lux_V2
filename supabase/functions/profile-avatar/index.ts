@@ -2,7 +2,7 @@
 //
 // Por que uma edge function e nao upload direto do navegador: o bucket
 // `avatars` nao tem policy em `storage.objects` (ver a migration
-// 20261214290000). O navegador nao tem permissao para escrever la; quem escreve
+// 20261216040000). O navegador nao tem permissao para escrever la; quem escreve
 // aqui e o `service_role`, que nunca chega ao cliente.
 //
 // Contrato:
