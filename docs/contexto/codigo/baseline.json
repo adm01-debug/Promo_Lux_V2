@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f3749ef3dec2ea5c60a344f46f8be903425f5e50",
+  "commit": "d0b2ccb411b7d557c4516ea628cfdebf416b37c8",
   "branch": "main",
-  "data_commit": "2026-12-22T14:41:01-03:00",
+  "data_commit": "2026-12-22T15:40:34-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "d0b2ccb",
+    "data": "2026-12-22",
+    "assunto": "fix(ci): restaura o replay com --clean --if-exists para a imagem de replay voltar a ser publicada (#723)"
+   },
    {
     "sha": "f3749ef",
     "data": "2026-12-22",
@@ -126,11 +131,6 @@
     "sha": "9093742",
     "data": "2026-12-14",
     "assunto": "fix(a11y): ultimos 4 botoes de icone sem nome acessivel (F2) (#681)"
-   },
-   {
-    "sha": "32bdcb3",
-    "data": "2026-12-14",
-    "assunto": "fix(ai-agent): contexto do agente passa a ser da organizacao ativa (F23) (#678)"
    }
   ],
   "arquivos_mudados_7d": 420,
@@ -278,16 +278,16 @@
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/Index.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
     "mudancas": 11
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/lux/OrganizationsView.tsx",

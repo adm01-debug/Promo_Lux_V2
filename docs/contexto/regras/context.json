@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "f3749ef3dec2ea5c60a344f46f8be903425f5e50",
+  "sha": "d0b2ccb411b7d557c4516ea628cfdebf416b37c8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-22 17:49 UTC",
+  "generated_at": "2026-12-22 18:43 UTC",
   "files_total": 1975,
   "code_files": 1715,
   "code_lines": 247419
@@ -159169,10 +159169,19 @@
   }
  },
  "git": {
-  "sha": "f3749ef3dec2ea5c60a344f46f8be903425f5e50",
+  "sha": "d0b2ccb411b7d557c4516ea628cfdebf416b37c8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "d0b2ccb",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(ci): restaura o replay com --clean --if-exists para a imagem de replay voltar a ser publicada (#723)",
+    "files": [
+     ".github/workflows/db-migrations.yml"
+    ]
+   },
    {
     "sha": "f3749ef",
     "date": "2026-12-22",
@@ -159904,25 +159913,12 @@
      "src/lib/graficosParaPDF.test.ts",
      "src/lib/graficosParaPDF.ts"
     ]
-   },
-   {
-    "sha": "73bce40",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(gaps): A2, R1.3 e R4.9 fechados - status do doc estava defasado (#668)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     11
-   ],
-   [
-    "docs/auditoria-planejado/02-gaps-enterprise.md",
-    3
    ],
    [
     "src/App.tsx",
@@ -159965,7 +159961,15 @@
     3
    ],
    [
+    ".github/workflows/db-migrations.yml",
+    2
+   ],
+   [
     "AGENTS.md",
+    2
+   ],
+   [
+    "docs/auditoria-planejado/02-gaps-enterprise.md",
     2
    ],
    [
@@ -159990,10 +159994,6 @@
    ],
    [
     "src/components/lux/IntentSignalsView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/LushaIntelligenceView.tsx",
     2
    ]
   ]
