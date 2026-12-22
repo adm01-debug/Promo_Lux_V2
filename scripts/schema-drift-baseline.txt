@@ -32,8 +32,6 @@
 # Conclusao: divida de nomenclatura/definicao, nao ausencia de objeto nem de
 # protecao. Nenhuma linha aqui pode ser removida sem criar o objeto de verdade.
 # ---------------------------------------------------------------------------
-create view "public"."v_extensions_audit"
-create view "public"."v_sec_definer_anon_grants"
 create index idx_lcul_operation
 create index idx_lss_org_company
 create index idx_lss_org_status
