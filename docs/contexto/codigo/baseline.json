@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d0b2ccb411b7d557c4516ea628cfdebf416b37c8",
+  "commit": "6d0d370e019a7a596f6d7181f274ae8c32765c07",
   "branch": "main",
-  "data_commit": "2026-12-22T15:40:34-03:00",
+  "data_commit": "2026-12-22T19:52:58-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "6d0d370",
+    "data": "2026-12-22",
+    "assunto": "fix(ci): incluir o próprio workflow no paths do push do db-migrations (#725)"
+   },
    {
     "sha": "d0b2ccb",
     "data": "2026-12-22",
@@ -126,18 +131,13 @@
     "sha": "1313fbb",
     "data": "2026-12-14",
     "assunto": "feat(workflows): historico completo de execucoes no card (F11) (#675)"
-   },
-   {
-    "sha": "9093742",
-    "data": "2026-12-14",
-    "assunto": "fix(a11y): ultimos 4 botoes de icone sem nome acessivel (F2) (#681)"
    }
   ],
-  "arquivos_mudados_7d": 420,
+  "arquivos_mudados_7d": 423,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 891
+    "mudancas": 890
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1950,
+  "arquivos_total": 1951,
   "arquivos_codigo": 1208,
   "linhas_codigo": 198740,
   "rotas": 17,
@@ -326,7 +326,7 @@
   "hooks": 128,
   "edge_functions": 79,
   "tabelas": 148,
-  "migrations": 485,
+  "migrations": 486,
   "cron_jobs": 61,
   "testes": 409,
   "workflows": 13,

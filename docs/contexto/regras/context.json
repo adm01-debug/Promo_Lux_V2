@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d0b2ccb411b7d557c4516ea628cfdebf416b37c8",
+  "sha": "6d0d370e019a7a596f6d7181f274ae8c32765c07",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-22 18:43 UTC",
-  "files_total": 1975,
-  "code_files": 1715,
-  "code_lines": 247419
+  "generated_at": "2026-12-22 22:53 UTC",
+  "files_total": 1976,
+  "code_files": 1716,
+  "code_lines": 247504
  },
  "version": "1.3.2",
- "facts_hash": "b79cccf55e6a0c8d",
+ "facts_hash": "3996238e8e81123a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,7 +277,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 728,
-   ".sql": 503,
+   ".sql": 504,
    ".tsx": 441,
    ".mjs": 30,
    ".py": 7,
@@ -30652,6 +30652,7 @@
    "supabase/migrations/20261217233000_a049_reaper_grava_na_fila_de_erros.sql",
    "supabase/migrations/20261221210000_crm_proprio_no_lugar_do_bitrix.sql",
    "supabase/migrations/20261222120000_anon_sem_leitura_em_tabela_sensivel.sql",
+   "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -42000,6 +42001,94 @@
     "objkind": "table",
     "roles": "anon",
     "src": "supabase/migrations/20261222120000_anon_sem_leitura_em_tabela_sensivel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "public",
+    "objkind": "sequences",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_status",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_uptime",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_survey_by_token",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "submit_survey_response",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public",
+    "objkind": "functions",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_status",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_uptime",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_survey_by_token",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "submit_survey_response",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
    }
   ],
   "raises": [
@@ -48924,8 +49013,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 485,
-   "lines": 44518,
+   "files": 486,
+   "lines": 44603,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -106390,7 +106479,8 @@
    "supabase/migrations/20261217230800_trava_central_sem_fail_open_a014.sql",
    "supabase/migrations/20261217230900_aviso_de_plataforma_com_organizacao_a032.sql",
    "supabase/migrations/20261217231200_restos_de_empresa_apagada_a030.sql",
-   "supabase/migrations/20261222120000_anon_sem_leitura_em_tabela_sensivel.sql"
+   "supabase/migrations/20261222120000_anon_sem_leitura_em_tabela_sensivel.sql",
+   "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -117905,6 +117995,94 @@
     "objkind": "table",
     "roles": "anon",
     "src": "supabase/migrations/20261222120000_anon_sem_leitura_em_tabela_sensivel.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "public",
+    "objkind": "sequences",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_status",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_uptime",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_survey_by_token",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "submit_survey_response",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public",
+    "objkind": "functions",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_status",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_public_uptime",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_survey_by_token",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "submit_survey_response",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
    }
   ],
   "guards": [
@@ -159159,6 +159337,11 @@
    "lines": 57,
    "uses_service_role": true
   },
+  "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql": {
+   "path": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql",
+   "lines": 85,
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -159169,10 +159352,22 @@
   }
  },
  "git": {
-  "sha": "d0b2ccb411b7d557c4516ea628cfdebf416b37c8",
+  "sha": "6d0d370e019a7a596f6d7181f274ae8c32765c07",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "6d0d370",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(ci): incluir o próprio workflow no paths do push do db-migrations (#725)",
+    "files": [
+     ".github/workflows/db-migrations.yml",
+     "scripts/check-schema-replay-drift.sh",
+     "scripts/schema-drift-baseline.txt",
+     "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+    ]
+   },
    {
     "sha": "d0b2ccb",
     "date": "2026-12-22",
@@ -159899,26 +160094,16 @@
      "src/lib/taxaPorEtapa.test.ts",
      "src/lib/taxaPorEtapa.ts"
     ]
-   },
-   {
-    "sha": "dfa7970",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(analytics): PDF leva snapshot dos graficos e doc de gaps reflete o main (F4 + 11 itens) (#670)",
-    "files": [
-     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-     "src/components/lux/AnalyticsView.tsx",
-     "src/lib/exportAnalyticsPDF.graficos.test.ts",
-     "src/lib/exportAnalyticsPDF.ts",
-     "src/lib/graficosParaPDF.test.ts",
-     "src/lib/graficosParaPDF.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    11
+    10
+   ],
+   [
+    ".github/workflows/db-migrations.yml",
+    3
    ],
    [
     "src/App.tsx",
@@ -159959,10 +160144,6 @@
    [
     "supabase/functions/workflow-engine/index.ts",
     3
-   ],
-   [
-    ".github/workflows/db-migrations.yml",
-    2
    ],
    [
     "AGENTS.md",

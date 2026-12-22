@@ -1,17 +1,17 @@
 # Graph Report - Promo_Lux_V2  (2026-12-22)
 
 ## Corpus Check
-- 1913 files · ~1,394,824 words
+- 1914 files · ~1,396,035 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 25 file(s) not represented in the graph (top: (none) 14, .toml 5, .css 3)
 
 ## Summary
-- 11912 nodes · 26434 edges · 1060 communities (577 shown, 483 thin omitted)
+- 11913 nodes · 26434 edges · 1061 communities (577 shown, 484 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 1302 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d0b2ccb4`
+- Built from commit: `6d0d370e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -858,7 +858,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (1060 total, 483 thin omitted)
+## Communities (1061 total, 484 thin omitted)
 
 ### Community 0 - "lucide-react"
 Cohesion: 0.03
@@ -3170,8 +3170,8 @@ Nodes (3): idx_retry_policy_advisories_applied_by, idx_retry_policy_advisories_r
 
 ## Knowledge Gaps
 - **3494 isolated node(s):** `session-start.sh script`, `PATH`, `version`, `sdk_version`, `path` (+3489 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5403 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **483 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5404 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **484 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
