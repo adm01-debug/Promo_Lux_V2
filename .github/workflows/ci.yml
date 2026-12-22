@@ -10,6 +10,10 @@ on:
   # PR do bot e os 3 checks obrigatorios do ruleset de `main` nunca apareciam.
   # workflow_dispatch e a excecao documentada a essa regra.
   workflow_dispatch:
+  # O `if:` do job `db-guards` ja trata `schedule`, mas sem este gatilho a
+  # vigia de producao nunca teria cadencia (auditoria de 2026-12-22).
+  schedule:
+    - cron: '17 9 * * *'
 
 # Fila sem fim (medido em 2026-12-12): todo push criava um run novo de quality-gate e
 # security-scan e nada cancelava o anterior. Com 30+ runs na fila, nenhum era
@@ -273,9 +277,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install psql client
-        # O mirror padrão dos runners (azure.archive.ubuntu.com) falha de
-        # resolução de DNS de forma transitória; usa o repositório oficial
-        # do PostgreSQL (PGDG), com hostname próprio e retry por passo.
+        # O mirror padr?o dos runners (azure.archive.ubuntu.com) falha por
+        # resolucao de DNS de forma transitoria; usa o repositorio oficial
+        # do PostgreSQL (PGDG), com hostname proprio e retry por passo.
         run: |
           set -euo pipefail
           retry() {
@@ -296,51 +300,68 @@ jobs:
           retry sudo apt-get update
           retry sudo apt-get install -y postgresql-client-16
 
-      - name: Conferir se SUPABASE_DB_URL esta configurado
-        # Os cinco guardas abaixo dependem de SUPABASE_DB_URL. Sem ele cada um
-        # degrada do seu jeito: uns avisam e saem 0 (verde sem consultar o banco),
-        # outros falham com erro de conexao. Os dois casos escondem trabalho: um
-        # PR que so mexe em .github/ ou em docs nao ve os jobs de app, entao o
-        # merge entra sem sinal nenhum sobre o banco, e um PR de codigo mostra
-        # "Database Guards" vermelho que nao diz o que falta.
-        # Aqui a falta fica explicita (::error:: + resumo do job) uma unica vez.
+      - name: Alvo dos guardas (producao ou replay efemero)
+        # Achado P2-1 (auditoria de 2026-12-22): este job e check obrigatorio da
+        # main, mas le producao por `secrets.*`. Pull request aberto pelo
+        # dependabot recebe secrets do dependabot, nao os do repositorio, entao
+        # o `if:` deixa o job rodar e a URL chega vazia: o check vermelho nao
+        # diz nada sobre o banco. `schedule` e `pull_request` de fork nao
+        # recebem segredo nenhum.
+        #
+        # Aqui, quando producao nao esta acessivel (schedule, ou pull request
+        # sem a URL resolvida), os guardas rodam contra o schema completo
+        # montado pelo job `shadow` do db-migrations.yml (repositorio publico
+        # na ghcr.io). O step falha se a imagem nao existir em vez de pular a
+        # verificacao, e deixa no resumo o alvo usado.
+        id: alvo
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          URL_BANCO: ${{ secrets.SUPABASE_DB_URL }}
+          E_SCHEDULE: ${{ github.event_name == 'schedule' }}
         run: |
-          if [ -z "${SUPABASE_DB_URL:-}" ]; then
-            echo "::error title=Database Guards nao rodou::SUPABASE_DB_URL nao esta configurado nos secrets deste repositorio, entao nenhuma guarda do banco consultou producao neste run. Configure o secret para os guardas valerem."
-            {
-              echo "### Database Guards nao consultou o banco"
-              echo ""
-              echo 'O secret SUPABASE_DB_URL nao esta configurado. As cinco verificacoes deste job foram puladas; o resultado aqui nao diz nada sobre o banco.'
-              echo ""
-              echo "Configure em Settings > Secrets and variables > Actions > New repository secret."
-            } >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          if [ -n "${URL_BANCO:-}" ] && [ "${E_SCHEDULE}" != "true" ]; then
+            echo "url=$URL_BANCO" >> "$GITHUB_OUTPUT"
+            echo "modo=producao" >> "$GITHUB_OUTPUT"
+            echo "### Guardas do banco: producao" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          img="ghcr.io/${GITHUB_REPOSITORY,,}/migrations-replay:main"
+          if ! docker pull "$img"; then
+            echo "::error title=Database Guards sem alvo::producao nao esta acessivel neste evento e a imagem de replay ($img) nao existe ou nao esta publica. Os guardas NAO rodaram."
             exit 1
           fi
-          echo "SUPABASE_DB_URL configurado: guardas do banco vao consultar producao."
+          docker rm -f db-replay >/dev/null 2>&1 || true
+          docker run -d --name db-replay -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 54322:5432 "$img"
+          for _ in $(seq 1 60); do
+            pg_isready -h 127.0.0.1 -p 54322 -U supabase_admin >/dev/null 2>&1 && break
+            sleep 2
+          done
+          pg_isready -h 127.0.0.1 -p 54322 -U supabase_admin
+          echo "url=postgresql://supabase_admin:postgres@127.0.0.1:54322/postgres" >> "$GITHUB_OUTPUT"
+          echo "modo=replay" >> "$GITHUB_OUTPUT"
+          echo "### Guardas do banco: replay do schema completo ($img)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Verify function EXECUTE grants (anon/authenticated/service_role)
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: bash scripts/check-function-grants.sh
 
       - name: Verify audit trigger integrity (1 log_audit_event per table, no duplicates)
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: bash scripts/check-audit-triggers.sh
 
       - name: Verify v_sec_definer_anon_grants (zero rows = secure)
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: bash scripts/check-anon-grants-view.sh
 
       - name: Verify anon table grants (etapa 023)
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         # Esta PR e a primeira em que o grant ainda existe no banco: o guard le
         # producao, e producao so recebe a migration no merge para main. Sem a
@@ -353,13 +374,13 @@ jobs:
 
       - name: Verify SECURITY DEFINER allowlist (ADR-009)
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: bash scripts/check-security-definer.sh
 
       - name: Verify queue_kind coverage (Round18)
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: bash scripts/check-queue-kind-coverage.sh
 

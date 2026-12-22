@@ -15,7 +15,6 @@ api_latency_snapshots
 api_request_logs
 apollo_rate_state
 apollo_search_cache
-audit_logs
 auth_rate_limits
 automation_alerts
 automation_execution_logs

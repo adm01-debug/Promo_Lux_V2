@@ -43,6 +43,12 @@ on:
       - 'scripts/check-run-freshness.sh'
       - 'scripts/check-schema-replay-drift.sh'
       - 'scripts/schema-drift-baseline.txt'
+  # Publica a imagem de replay que o job `db-guards` do ci.yml usa como alvo
+  # quando producao nao esta acessivel (schedule e PR do dependabot). Sem este
+  # gatilho a imagem nunca seria regerada e apodreceria depois da primeira
+  # migration nova (auditoria de 2026-12-22).
+  schedule:
+    - cron: '41 4 * * *'
   workflow_dispatch:
     inputs:
       environment:
@@ -52,6 +58,10 @@ on:
         options:
           - staging
           - Production
+
+permissions:
+  contents: read
+  packages: write
 
 concurrency:
   # Serializa quem APLICA migration, por ambiente. Duas aplicações simultâneas
@@ -128,6 +138,57 @@ jobs:
             exit 1
           fi
           echo "✅ Sem drift."
+
+  # -------------------------------------------------------------------------
+  # 2b. Imagem de replay ? o mesmo schema completo do job `shadow`, publicado
+  #     no ghcr.io para o job `db-guards` do ci.yml usar como alvo quando
+  #     producao nao esta acessivel (schedule e PR do dependabot nao recebem
+  #     secrets). So roda na main e no schedule: PR de branch nao publica tag
+  #     que outro PR consome.
+  # -------------------------------------------------------------------------
+  publicar-replay:
+    name: Publicar imagem de replay
+    runs-on: ubuntu-latest
+    needs: shadow
+    if: github.event_name == 'schedule' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'))
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: v3.1.0
+
+      - name: Preparar banco com todas as migrations
+        run: |
+          supabase db start
+          supabase migration up --local
+
+      - name: Empacotar o schema num cluster Postgres
+        env:
+          IMG_BANCO: supabase/postgres:17.12.0.012
+          IMG_ALVO: ghcr.io/${{ github.repository }}/migrations-replay:main
+        run: |
+          set -euo pipefail
+          docker pull "$IMG_BANCO"
+          docker run -d --name replay-build -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 54323:5432 "$IMG_BANCO"
+          for _ in $(seq 1 60); do
+            pg_isready -h 127.0.0.1 -p 54323 -U supabase_admin >/dev/null 2>&1 && break
+            sleep 2
+          done
+          # `pg_dump --create` recria o banco inteiro: tabelas, funcoes, RLS,
+          # policies, triggers e grants. `--no-privileges` NAO entra, porque os
+          # grants (incluidas as 4 RPCs de anon) sao parte do que o replay prova.
+          pg_dump --create "postgresql://postgres:postgres@127.0.0.1:54322/postgres" > /tmp/replay.sql
+          psql -v ON_ERROR_STOP=1 "postgresql://supabase_admin:postgres@127.0.0.1:54323/postgres" -f /tmp/replay.sql
+          docker commit replay-build "$IMG_ALVO"
+
+      - name: Entrar no ghcr.io
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Publicar a imagem
+        env:
+          IMG_ALVO: ghcr.io/${{ github.repository }}/migrations-replay:main
+        run: docker push "$IMG_ALVO"
 
   # -------------------------------------------------------------------------
   # 3. Plano (dry-run) contra o banco alvo. Em PR o alvo é SEMPRE staging.
