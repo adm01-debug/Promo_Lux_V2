@@ -1,5 +1,7 @@
 # public.scrape_jobs
 
+> Tarefa de raspagem pedida pelo usuario (Google Maps e afins): configuracao, estado, quantidade de resultados e erro.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -75,15 +77,35 @@
 
 ## Policies (RLS)
 
-### `Admins delete scrape_jobs`
+### `Matriz permite apagar scrape_jobs`
 
 | campo | valor |
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| USING | `has_permission(organization_id, auth.uid(), 'scrape_jobs'::text, 'delete'::text)` |
 | WITH CHECK |  |
+
+### `Matriz permite atualizar scrape_jobs`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_permission(organization_id, auth.uid(), 'scrape_jobs'::text, 'update'::text)` |
+| WITH CHECK | `has_permission(organization_id, auth.uid(), 'scrape_jobs'::text, 'update'::text)` |
+
+### `Matriz permite inserir scrape_jobs`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `has_permission(organization_id, auth.uid(), 'scrape_jobs'::text, 'create'::text)` |
 
 ### `Members view scrape_jobs`
 
@@ -94,26 +116,6 @@
 | roles | authenticated |
 | USING | `is_org_member(organization_id, auth.uid())` |
 | WITH CHECK |  |
-
-### `SDR+ insert scrape_jobs`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING |  |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
-
-### `SDR+ update scrape_jobs`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 
 ### `Service can manage scrape_jobs`
 
@@ -132,6 +134,7 @@
 |---|---|---|---|---|---|
 | scrape_jobs_set_config_hash_trg | BEFORE | INSERT OR UPDATE | ROW | enabled | public.scrape_jobs_set_config_hash |
 | trg_audit_scrape_jobs | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event |
+| trg_prevent_user_id_change_scrape_jobs | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_scrape_jobs_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_wh_scrape_jobs | AFTER | UPDATE | ROW | enabled | public.trg_scrape_job_webhook |
 
@@ -140,7 +143,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

@@ -1,5 +1,7 @@
 # public.vault_cookie_snapshots
 
+> Foto periodica da validade dos cookies/segredos guardados no cofre, por servico.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

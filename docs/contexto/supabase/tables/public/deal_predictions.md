@@ -1,5 +1,7 @@
 # public.deal_predictions
 
+> Previsao calculada para a negociacao: probabilidade de ganho, data provavel de fechamento, valor ponderado e o que pesou.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

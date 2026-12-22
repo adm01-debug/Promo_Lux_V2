@@ -1,5 +1,7 @@
 # public.deal_activities
 
+> Historico de interacoes de uma negociacao (ligacao, reuniao, nota), em ordem de tempo.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -99,7 +101,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

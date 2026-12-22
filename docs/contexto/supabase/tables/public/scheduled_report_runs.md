@@ -1,5 +1,7 @@
 # public.scheduled_report_runs
 
+> Cada envio de relatorio agendado: periodo coberto, estado, quantos destinatarios e o erro quando falhou.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

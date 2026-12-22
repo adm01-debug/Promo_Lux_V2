@@ -1,5 +1,7 @@
 # public.satisfaction_responses
 
+> Resposta de pesquisa de satisfacao (nota e comentario), com o token de uso unico do convite.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -90,7 +92,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_audit_satisfaction_responses | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 
 
 ## Grants

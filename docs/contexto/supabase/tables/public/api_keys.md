@@ -1,12 +1,14 @@
 # public.api_keys
 
+> Chave da API publica: prefixo visivel, hash do segredo, escopos, validade e ultimo uso.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -67,7 +69,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| USING | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 | WITH CHECK |  |
 
 ### `Admins insert api_keys`
@@ -78,7 +80,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| WITH CHECK | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 
 ### `Admins update api_keys`
 
@@ -87,8 +89,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| USING | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
+| WITH CHECK | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 
 ### `Admins view api_keys`
 
@@ -98,6 +100,16 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (deleted_at IS NULL))` |
+| WITH CHECK |  |
+
+### `Quem pode excluir enxerga a lixeira de api_keys`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((deleted_at IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |
 | WITH CHECK |  |
 
 ### `Service manage api_keys`
@@ -123,7 +135,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

@@ -1,5 +1,7 @@
 # public.retry_policy_advisories
 
+> Sugestao de nova politica de retentativa calculada a partir do historico, com a taxa de sucesso esperada e a confianca.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -90,7 +92,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

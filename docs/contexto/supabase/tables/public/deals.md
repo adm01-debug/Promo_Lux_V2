@@ -1,12 +1,14 @@
 # public.deals
 
+> Negociacao do funil de vendas: valor, etapa, empresa, contato, previsao de fechamento e tags.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -63,6 +65,7 @@
 | public.deal_activities | deal_activities_deal_id_fkey | deal_id | CASCADE |
 | public.deal_predictions | deal_predictions_deal_id_fkey | deal_id | CASCADE |
 | public.deal_tasks | deal_tasks_deal_id_fkey | deal_id | CASCADE |
+| public.lusha_contacts | lusha_contacts_crm_card_id_fkey | crm_card_id | SET NULL |
 | public.next_best_actions | next_best_actions_deal_id_fkey | deal_id | CASCADE |
 
 
@@ -84,15 +87,35 @@
 
 ## Policies (RLS)
 
-### `Admins delete deals`
+### `Matriz permite apagar deals`
 
 | campo | valor |
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| USING | `has_permission(organization_id, auth.uid(), 'deals'::text, 'delete'::text)` |
 | WITH CHECK |  |
+
+### `Matriz permite atualizar deals`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_permission(organization_id, auth.uid(), 'deals'::text, 'update'::text)` |
+| WITH CHECK | `(has_permission(organization_id, auth.uid(), 'deals'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'deals'::text, 'delete'::text)))` |
+
+### `Matriz permite inserir deals`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `has_permission(organization_id, auth.uid(), 'deals'::text, 'create'::text)` |
 
 ### `Members view deals`
 
@@ -104,25 +127,15 @@
 | USING | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |
 | WITH CHECK |  |
 
-### `SDR+ insert deals`
+### `Quem pode excluir enxerga a lixeira de deals`
 
 | campo | valor |
 |---|---|
-| comando | INSERT |
+| comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING |  |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
-
-### `SDR+ update deals`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
+| USING | `((deleted_at IS NOT NULL) AND (has_permission(organization_id, auth.uid(), 'deals'::text, 'delete'::text) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` |
+| WITH CHECK |  |
 
 ### `Service manage deals`
 
@@ -145,6 +158,7 @@
 | trg_deal_ciclo_de_vida | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.trg_deal_ciclo_de_vida |
 | trg_deal_stage_change | AFTER | UPDATE | ROW | enabled | public.log_deal_stage_change |
 | trg_deals_a_valida_transicao_etapa | BEFORE | UPDATE | ROW | enabled | public.validate_deal_stage_transition |
+| trg_deals_b_exige_motivo_perda | BEFORE | UPDATE | ROW | enabled | public.require_lost_reason_on_loss |
 | trg_deals_b_exige_motivo_perda_insert | BEFORE | INSERT | ROW | enabled | public.require_lost_reason_on_loss |
 | trg_deals_set_closed_at | BEFORE | UPDATE | ROW | enabled | public.set_deal_closed_at |
 | trg_deals_set_closed_at_insert | BEFORE | INSERT | ROW | enabled | public.set_deal_closed_at_insert |
@@ -157,7 +171,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

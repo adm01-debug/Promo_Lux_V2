@@ -1,5 +1,7 @@
 # public.web_scrape_dead_letter
 
+> Tarefa de leitura de pagina que falhou ate o limite, com motivo, para reprocessamento.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -70,7 +72,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

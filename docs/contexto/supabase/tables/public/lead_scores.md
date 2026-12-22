@@ -1,5 +1,7 @@
 # public.lead_scores
 
+> Nota de lead calculada por stakeholder, com a faixa (tier), os sinais que pesaram e a versao do modelo.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

@@ -1,5 +1,7 @@
 # public.dlq_alert_history
 
+> Alertas de fila de erros ja disparados, com os numeros do momento.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -66,7 +68,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

@@ -1,5 +1,7 @@
 # public.scheduled_reports
 
+> Relatorios agendados por usuario. Escrita exige ser membro da organizacao indicada (A-003): o envio roda com service_role e usa organization_id desta linha para somar os numeros.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -76,26 +78,6 @@
 | USING | `true` |
 | WITH CHECK | `true` |
 
-### `Users insert own scheduled_reports`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING |  |
-| WITH CHECK | `(user_id = auth.uid())` |
-
-### `Users update own scheduled_reports`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(user_id = auth.uid())` |
-| WITH CHECK | `(user_id = auth.uid())` |
-
 ### `Users view own scheduled_reports`
 
 | campo | valor |
@@ -105,6 +87,26 @@
 | roles | authenticated |
 | USING | `((user_id = auth.uid()) AND (deleted_at IS NULL))` |
 | WITH CHECK |  |
+
+### `Usuario agenda relatorio da propria organizacao`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `((user_id = auth.uid()) AND is_org_member(organization_id, auth.uid()))` |
+
+### `Usuario edita relatorio da propria organizacao`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((user_id = auth.uid()) AND ((organization_id IS NULL) OR is_org_member(organization_id, auth.uid())))` |
+| WITH CHECK | `((user_id = auth.uid()) AND is_org_member(organization_id, auth.uid()))` |
 
 
 ## Triggers

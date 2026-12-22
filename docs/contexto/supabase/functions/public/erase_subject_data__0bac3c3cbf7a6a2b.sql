@@ -17,13 +17,21 @@ DECLARE
   _n_camp int := 0;
   _n_insta int := 0;
   _n_web int := 0;
+  _n_reply int := 0;
+  _n_survey int := 0;
+  _n_comp int := 0;
+  _n_dm int := 0;
+  _request_id uuid;
+  _automatico boolean := false;
   _result jsonb;
 BEGIN
   IF auth.uid() IS NULL THEN
-    RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000';
-  END IF;
-
-  IF NOT public.has_org_role(_org_id, auth.uid(), 'admin'::public.app_role) THEN
+    -- A-157: vencido o prazo de 30 dias, quem executa e o cron, sem sessao de
+    -- usuario. O portao canonico de chamador de servico entra no lugar da
+    -- checagem de papel; chamada anonima de verdade continua barrada la dentro.
+    PERFORM public.assert_service_or_admin();
+    _automatico := true;
+  ELSIF NOT public.has_org_role(_org_id, auth.uid(), 'admin'::public.app_role) THEN
     RAISE EXCEPTION 'apenas admin da organizacao pode apagar dados de titular' USING ERRCODE = '42501';
   END IF;
 
@@ -61,6 +69,32 @@ BEGIN
     '["full_name","email"]'::jsonb
   );
 
+  -- A-158: a resposta que o titular mandou na campanha. A linha fica (as
+  -- metricas de resposta contam linhas, nao conteudo); o que identifica a
+  -- pessoa sai.
+  _n_reply := public._dsar_pseudonymize(
+    'campaign_replies', _org_id, _email, _tok, _masked_email,
+    -- `provider_message_id` fica: e NOT NULL sem default (o helper cairia em
+    -- DEFAULT e violaria a restricao) e nao identifica a pessoa.
+    '["from_email","from_name","subject","snippet","body_text","in_reply_to","thread_id"]'::jsonb,
+    'from_email'
+  );
+
+  -- A-158: pesquisa de satisfacao. A nota fica (estatistica anonima), o
+  -- e-mail e o comentario saem.
+  _n_survey := public._dsar_pseudonymize(
+    'satisfaction_responses', _org_id, _email, _tok, _masked_email,
+    '["contact_email","comment"]'::jsonb,
+    'contact_email'
+  );
+
+  -- A-158: contato pessoal gravado no cadastro da empresa. O cadastro em si e
+  -- dado de pessoa juridica e fica; o e-mail e o telefone do titular saem.
+  _n_comp := public._dsar_pseudonymize(
+    'companies', _org_id, _email, _tok, _masked_email,
+    '["email","phone"]'::jsonb
+  );
+
   -- Item 49: perfil raspado do Instagram. O @handle e o vinculo com a pessoa,
   -- entao ele tambem sai; a linha fica para nao quebrar a fila.
   IF cardinality(_handles) > 0 THEN
@@ -86,6 +120,16 @@ BEGIN
      WHERE organization_id = _org_id
        AND (url = ANY (_urls) OR final_url = ANY (_urls));
     GET DIAGNOSTICS _n_web = ROW_COUNT;
+
+    -- A-158: a busca de decisores guarda a URL do LinkedIn pesquisada e o
+    -- payload da consulta.
+    UPDATE public.lusha_dm_search_history
+       SET linkedin_url = '[apagado]',
+           -- `metadata` e NOT NULL DEFAULT '{}': zera em vez de anular.
+           metadata = '{}'::jsonb
+     WHERE organization_id = _org_id
+       AND linkedin_url = ANY (_urls);
+    GET DIAGNOSTICS _n_dm = ROW_COUNT;
   END IF;
 
   -- profiles do usuario titular (escopo global do usuario, nao da org)
@@ -102,6 +146,7 @@ BEGIN
     'organization_id', _org_id,
     'executed_at', now(),
     'executed_by', auth.uid(),
+    'executed_automatically', _automatico,
     'subject_email_token', _tok,
     'reason', _reason,
     'legal_basis', 'LGPD art. 18 VI / GDPR art. 17 (direito ao esquecimento)',
@@ -110,19 +155,42 @@ BEGIN
       'lusha_contacts', _n_lusha,
       'email_suppressions', _n_supp,
       'campaign_recipients', _n_camp,
+      'campaign_replies', _n_reply,
+      'satisfaction_responses', _n_survey,
+      'companies', _n_comp,
+      'lusha_dm_search_history', _n_dm,
       'instagram_scrape_results', _n_insta,
       'web_scrape_results', _n_web,
       'profiles', _n_prof
     )
   );
 
-  INSERT INTO public.audit_logs (organization_id, user_id, action, table_name, metadata)
+  -- REGRESSAO CORRIGIDA AQUI: a migration 20261126240000 ja tinha arrumado esta
+  -- gravacao (audit_logs usa `actor_id`, nao `user_id`; `action` e o enum
+  -- `audit_action`, que nao tem 'dsar.erasure'; e `record_id` e NOT NULL), mas a
+  -- 20261206230000 recriou a funcao com a versao antiga e desfez o conserto.
+  -- Efeito em producao, confirmado hoje no Postgres descartavel com o mesmo
+  -- schema: a chamada estourava em "column user_id of relation audit_logs does
+  -- not exist" no fim e a transacao inteira voltava atras -- ou seja, o
+  -- apagamento do titular nao acontecia.
+  SELECT r.id INTO _request_id
+    FROM public.data_subject_requests r
+   WHERE r.organization_id = _org_id
+     AND r.request_type = 'erasure'
+     AND lower(r.subject_email) = _email
+   ORDER BY r.requested_at DESC
+   LIMIT 1;
+
+  _request_id := coalesce(_request_id, _subject_user_id, _org_id);
+
+  INSERT INTO public.audit_logs (organization_id, actor_id, action, table_name, record_id, metadata)
   VALUES (
     _org_id,
     auth.uid(),
-    'dsar.erasure',
+    'execute'::public.audit_action,
     'data_subject_requests',
-    _result
+    _request_id,
+    _result || jsonb_build_object('audit_kind', 'dsar.erasure')
   );
 
   RETURN _result;

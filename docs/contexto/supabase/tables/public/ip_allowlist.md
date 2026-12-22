@@ -1,5 +1,7 @@
 # public.ip_allowlist
 
+> Faixas de IP (CIDR) liberadas para a organizacao quando o bloqueio por IP esta ligado.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -53,8 +55,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| USING | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
+| WITH CHECK | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 
 
 ## Triggers

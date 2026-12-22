@@ -1,5 +1,7 @@
 # public.ipc_config
 
+> Configuracao do calculo do IPC (perfil de cliente ideal): criterios e pesos. So uma pode estar ativa por organizacao.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -132,15 +134,16 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_ipc_config | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_ipc_config_unico_ativo | BEFORE | INSERT OR UPDATE | ROW | enabled | public.ipc_config_unico_ativo |
 | trg_ipc_config_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_prevent_user_id_change_ipc_config | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

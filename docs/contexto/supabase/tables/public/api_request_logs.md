@@ -1,5 +1,7 @@
 # public.api_request_logs
 
+> Registro de cada chamada a API publica (rota, status, duracao, IP e mensagem de erro interna) para auditoria e cobranca.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -86,7 +88,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

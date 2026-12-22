@@ -1,5 +1,7 @@
 # public.api_rate_limits
 
+> Contagem de chamadas por chave de API dentro da janela de tempo, para aplicar o teto.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

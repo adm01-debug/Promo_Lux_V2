@@ -1,5 +1,7 @@
 # public.lusha_dm_search_history
 
+> Historico de busca de decisores por dominio ou LinkedIn, com quantos foram encontrados e quanto demorou.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -75,7 +77,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

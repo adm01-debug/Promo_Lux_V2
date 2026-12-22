@@ -1,5 +1,7 @@
 # public.api_latency_alert_settings
 
+> Limite de p95 e de taxa de erro a partir do qual a API dispara alerta, com carencia entre avisos.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -94,7 +96,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

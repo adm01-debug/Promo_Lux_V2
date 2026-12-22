@@ -1,5 +1,7 @@
 # public.warmup_profiles
 
+> Regra de aquecimento da organizacao: quantos e-mails por dia no inicio, incremento, teto, dias da semana e janela de envio.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -110,6 +112,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_warmup_profiles | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_warmup_profiles_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

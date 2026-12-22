@@ -9,6 +9,9 @@ AS $function$
       FROM public.organization_members m
      WHERE m.organization_id = _org_id
        AND m.user_id = _user_id
+       -- A-015: vinculo removido (lixeira) ou desligado pelo AD nao da papel.
+       AND m.deleted_at IS NULL
+       AND m.scim_active
   ),
   -- Linha editada pelo admin da organizacao, quando existe.
   editada AS (

@@ -1,12 +1,14 @@
 # public.webhooks
 
+> Webhook cadastrado pelo cliente: URL, segredo de assinatura, eventos assinados e totais de envio.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -100,6 +102,16 @@
 | USING | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (deleted_at IS NULL))` |
 | WITH CHECK |  |
 
+### `Quem pode excluir enxerga a lixeira de webhooks`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((deleted_at IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |
+| WITH CHECK |  |
+
 ### `Service manage webhooks`
 
 | campo | valor |
@@ -116,6 +128,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
+| trg_audit_webhooks | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_webhooks_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
@@ -123,7 +136,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

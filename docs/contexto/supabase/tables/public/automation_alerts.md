@@ -1,5 +1,7 @@
 # public.automation_alerts
 
+> Quem quer ser avisado de qual evento de automacao e por qual canal.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -68,7 +70,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

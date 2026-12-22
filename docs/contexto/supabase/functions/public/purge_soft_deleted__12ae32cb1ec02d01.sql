@@ -16,5 +16,7 @@ begin
   delete from public.stakeholders       where deleted_at is not null and deleted_at < now() - interval '30 days';
   delete from public.email_templates    where deleted_at is not null and deleted_at < now() - interval '30 days';
   delete from public.scheduled_reports  where deleted_at is not null and deleted_at < now() - interval '30 days';
+  delete from public.teams              where deleted_at is not null and deleted_at < now() - interval '30 days';
+  delete from public.message_channels   where deleted_at is not null and deleted_at < now() - interval '30 days';
 end;
 $function$

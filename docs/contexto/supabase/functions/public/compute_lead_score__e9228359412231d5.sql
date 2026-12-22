@@ -21,6 +21,14 @@ begin
     return;
   end if;
 
+  -- A-011: mesmo caso do negocio — contato de outra empresa devolvia os sinais
+  -- (cargo, canais, confianca) para qualquer usuario logado que tivesse o id.
+  if not public.chamada_de_servico()
+     and not public.is_org_member(v_sh.organization_id, auth.uid()) then
+    return query select 0, 'cold'::text, '{}'::jsonb;
+    return;
+  end if;
+
   v_seniority := lower(coalesce(v_sh.seniority, '') || ' ' || coalesce(v_sh.role, ''));
   v_has_email := coalesce(v_sh.email, '') <> '';
   v_has_phone := coalesce(v_sh.phone, '') <> '';

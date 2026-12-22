@@ -1,5 +1,7 @@
 # public.stakeholders
 
+> Pessoa de contato dentro de uma empresa prospectada (cargo, area, senioridade, e-mail, telefone, LinkedIn).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -55,8 +57,10 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.campaign_recipients | campaign_recipients_stakeholder_id_fkey | stakeholder_id | SET NULL |
+| public.consent_records | consent_records_stakeholder_id_fkey | stakeholder_id | SET NULL |
 | public.deals | deals_stakeholder_id_fkey | stakeholder_id | SET NULL |
 | public.lead_scores | lead_scores_stakeholder_id_fkey | stakeholder_id | CASCADE |
+| public.lusha_contacts | lusha_contacts_crm_contact_id_fkey | crm_contact_id | SET NULL |
 | public.lusha_contacts | lusha_contacts_stakeholder_id_fkey | stakeholder_id | SET NULL |
 | public.next_best_actions | next_best_actions_stakeholder_id_fkey | stakeholder_id | SET NULL |
 
@@ -79,15 +83,35 @@
 
 ## Policies (RLS)
 
-### `Admins delete stakeholders`
+### `Matriz permite apagar stakeholders`
 
 | campo | valor |
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| USING | `has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'delete'::text)` |
 | WITH CHECK |  |
+
+### `Matriz permite atualizar stakeholders`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'update'::text)` |
+| WITH CHECK | `(has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'delete'::text)))` |
+
+### `Matriz permite inserir stakeholders`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'create'::text)` |
 
 ### `Members view stakeholders`
 
@@ -98,26 +122,6 @@
 | roles | authenticated |
 | USING | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |
 | WITH CHECK |  |
-
-### `SDR+ insert stakeholders`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING |  |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
-
-### `SDR+ update stakeholders`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 
 ### `Service can manage stakeholders`
 
@@ -136,6 +140,7 @@
 |---|---|---|---|---|---|
 | guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
 | trg_audit_stakeholders | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
+| trg_prevent_user_id_change_stakeholders | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_stakeholders_herda_soft_delete | BEFORE | INSERT | ROW | enabled | public.herda_soft_delete_da_empresa |
 | trg_stakeholders_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_wh_stakeholders | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.enqueue_webhook_event |
@@ -145,7 +150,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

@@ -1,5 +1,7 @@
 # public.campaign_messages
 
+> Cada e-mail realmente enviado por uma campanha: passo, conta de envio, provedor, identificadores da mensagem e estado da entrega.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -111,14 +113,15 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_audit_campaign_messages | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

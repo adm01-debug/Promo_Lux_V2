@@ -1,5 +1,7 @@
 # public.robots_cache
 
+> Cache do robots.txt por host, com validade, para respeitar o que cada site permite raspar.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

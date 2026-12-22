@@ -2,6 +2,7 @@ CREATE OR REPLACE FUNCTION public.mascarar_contato_lusha(_valor text)
  RETURNS text
  LANGUAGE sql
  IMMUTABLE
+ SET search_path TO 'public', 'pg_catalog'
 AS $function$
   SELECT CASE
     WHEN _valor IS NULL OR _valor = '' THEN NULL

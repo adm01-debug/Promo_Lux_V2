@@ -16,6 +16,13 @@ DECLARE
   v_wh_failed INT := 0;
   v_cnpj_requeued INT := 0;
   v_bitrix_requeued INT := 0;
+  -- A-049: ids mortos NESTA execucao. A versao anterior tentava achar as
+  -- linhas por `updated_at >= v_started`, mas `v_started` e clock_timestamp()
+  -- e o UPDATE grava now() (hora de inicio da transacao, sempre ANTERIOR),
+  -- entao o filtro nunca casava e nem o INSERT do Instagram rodava.
+  v_ig_dead_ids UUID[] := '{}';
+  v_sq_dead_ids UUID[] := '{}';
+  v_ws_dead_ids UUID[] := '{}';
   v_row public.qa_reaper_runs;
 BEGIN
   -- Um item e "travado" se locked_at < now() - stale_threshold(row),
@@ -60,8 +67,9 @@ BEGIN
      WHERE q.id = s.id AND s.attempt < s.max_attempts
      RETURNING q.id
   )
-  SELECT (SELECT count(*) FROM requeue), (SELECT count(*) FROM dead)
-    INTO v_ig_requeued, v_ig_dead;
+  SELECT (SELECT count(*) FROM requeue), (SELECT count(*) FROM dead),
+         (SELECT COALESCE(array_agg(id), '{}') FROM dead)
+    INTO v_ig_requeued, v_ig_dead, v_ig_dead_ids;
 
   INSERT INTO public.instagram_scrape_dead_letter (
     queue_id, organization_id, target_type, target_value, params,
@@ -70,8 +78,7 @@ BEGIN
   SELECT q.id, q.organization_id, q.target_type, q.target_value, q.params,
          q.attempt, COALESCE(q.last_error, '[reaper] worker timeout'), 'reaper_timeout'
     FROM public.instagram_scrape_queue q
-   WHERE q.status = 'dead'
-     AND q.updated_at >= v_started
+   WHERE q.id = ANY(v_ig_dead_ids)
      AND NOT EXISTS (
        SELECT 1 FROM public.instagram_scrape_dead_letter d WHERE d.queue_id = q.id
      );
@@ -113,8 +120,37 @@ BEGIN
      WHERE q.id = s.id AND s.attempts < s.max_attempts
      RETURNING q.id
   )
-  SELECT (SELECT count(*) FROM requeue), (SELECT count(*) FROM dead)
-    INTO v_sq_requeued, v_sq_dead;
+  SELECT (SELECT count(*) FROM requeue), (SELECT count(*) FROM dead),
+         (SELECT COALESCE(array_agg(id), '{}') FROM dead)
+    INTO v_sq_requeued, v_sq_dead, v_sq_dead_ids;
+
+  -- A-049: o item que o reaper mata precisa ir para a fila de erros, igual
+  -- ao caminho normal (fail_scrape_task). Sem isto ele sumia do painel de
+  -- DLQ e nao podia ser reprocessado. O NOT EXISTS evita linha repetida se
+  -- o worker tambem tiver registrado.
+  INSERT INTO public.scrape_dead_letter (
+    queue_id, organization_id, user_id, scrape_job_id, source, payload,
+    attempts, last_error
+  )
+  SELECT q.id, q.organization_id, q.user_id, q.scrape_job_id, q.source,
+         q.payload, q.attempts,
+         COALESCE(NULLIF(q.last_error, ''), '[reaper] worker timeout')
+    FROM public.scrape_queue q
+   WHERE q.id = ANY(v_sq_dead_ids)
+     AND NOT EXISTS (
+       SELECT 1 FROM public.scrape_dead_letter d WHERE d.queue_id = q.id
+     );
+
+  -- A-049: fail_scrape_task tambem fecha o job de raspagem; sem isto o job
+  -- ficava 'running' para sempre na tela depois do reaper.
+  UPDATE public.scrape_jobs j
+     SET status = 'failed',
+         error_message = COALESCE(NULLIF(q.last_error, ''), '[reaper] worker timeout'),
+         updated_at = now()
+    FROM public.scrape_queue q
+   WHERE q.id = ANY(v_sq_dead_ids)
+     AND q.scrape_job_id = j.id
+     AND j.status <> 'failed';
 
   -- --- web_scrape_queue ---
   WITH stuck AS (
@@ -153,8 +189,29 @@ BEGIN
      WHERE q.id = s.id AND s.attempts < s.max_attempts
      RETURNING q.id
   )
-  SELECT (SELECT count(*) FROM requeue), (SELECT count(*) FROM dead)
-    INTO v_ws_requeued, v_ws_dead;
+  SELECT (SELECT count(*) FROM requeue), (SELECT count(*) FROM dead),
+         (SELECT COALESCE(array_agg(id), '{}') FROM dead)
+    INTO v_ws_requeued, v_ws_dead, v_ws_dead_ids;
+
+  -- A-049: mesma coisa na fila de raspagem de sites (fail_web_scrape_task).
+  INSERT INTO public.web_scrape_dead_letter (
+    organization_id, user_id, original_task_id, url, payload,
+    attempts, last_error, failure_reason, trace_id
+  )
+  SELECT q.organization_id, q.user_id, q.id, q.url,
+         jsonb_build_object(
+           'formats', q.formats, 'extract_schema', q.extract_schema,
+           'wait_for_ms', q.wait_for_ms, 'max_bytes', q.max_bytes
+         ),
+         q.attempts,
+         COALESCE(NULLIF(q.last_error, ''), '[reaper] worker timeout'),
+         'reaper_timeout', q.trace_id
+    FROM public.web_scrape_queue q
+   WHERE q.id = ANY(v_ws_dead_ids)
+     AND NOT EXISTS (
+       SELECT 1 FROM public.web_scrape_dead_letter d
+        WHERE d.original_task_id = q.id
+     );
 
   -- --- webhook_deliveries (etapa 058) ---
   -- 'sending' nao tem carimbo proprio: created_at e a hora em que a entrega

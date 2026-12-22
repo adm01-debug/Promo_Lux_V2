@@ -1,5 +1,7 @@
 # public.api_latency_alert_history
 
+> Alertas de lentidao da API ja disparados, com os numeros do momento e quem foi avisado.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -67,7 +69,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

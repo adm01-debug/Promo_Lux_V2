@@ -1,12 +1,14 @@
 # public.email_accounts
 
+> Caixa de e-mail conectada (Gmail/Outlook) usada para enviar e ler respostas: credenciais OAuth, estado da sincronizacao e erros.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -22,8 +24,8 @@
 | 4 | `provider` | `text` | não |  |  |  |
 | 5 | `email` | `text` | não |  |  |  |
 | 6 | `display_name` | `text` | sim |  |  |  |
-| 7 | `access_token` | `text` | sim |  |  |  |
-| 8 | `refresh_token` | `text` | sim |  |  |  |
+| 7 | `access_token` | `text` | sim |  |  | Token OAuth da caixa. Somente service_role le ou escreve: authenticated/anon nao tem privilegio nesta coluna (A-004). |
+| 8 | `refresh_token` | `text` | sim |  |  | Refresh token OAuth da caixa. Somente service_role le ou escreve (A-004). |
 | 9 | `expires_at` | `timestamp with time zone` | sim |  |  |  |
 | 10 | `scope` | `text` | sim |  |  |  |
 | 11 | `history_id` | `text` | sim |  |  |  |
@@ -96,6 +98,16 @@
 | USING |  |
 | WITH CHECK | `(((scope_type = 'user'::text) AND (user_id = auth.uid())) OR ((scope_type = 'organization'::text) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` |
 
+### `Quem pode excluir enxerga a lixeira de email_accounts`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((deleted_at IS NOT NULL) AND (((scope_type = 'user'::text) AND (user_id = auth.uid())) OR ((scope_type = 'organization'::text) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role))))` |
+| WITH CHECK |  |
+
 ### `Service manage email_accounts`
 
 | campo | valor |
@@ -140,7 +152,35 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | DELETE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| active | authenticated | INSERT, SELECT, UPDATE |
+| created_at | authenticated | INSERT, SELECT, UPDATE |
+| deleted_at | authenticated | INSERT, SELECT, UPDATE |
+| delta_link | authenticated | INSERT, SELECT, UPDATE |
+| display_name | authenticated | INSERT, SELECT, UPDATE |
+| email | authenticated | INSERT, SELECT, UPDATE |
+| expires_at | authenticated | INSERT, SELECT, UPDATE |
+| history_id | authenticated | INSERT, SELECT, UPDATE |
+| id | authenticated | INSERT, SELECT, UPDATE |
+| last_error | authenticated | INSERT, SELECT, UPDATE |
+| last_polled_at | authenticated | INSERT, SELECT, UPDATE |
+| organization_id | authenticated | INSERT, SELECT, UPDATE |
+| provider | authenticated | INSERT, SELECT, UPDATE |
+| reconnect_attempts | authenticated | INSERT, SELECT, UPDATE |
+| reconnect_base_delay_seconds | authenticated | INSERT, SELECT, UPDATE |
+| reconnect_last_error | authenticated | INSERT, SELECT, UPDATE |
+| reconnect_max_attempts | authenticated | INSERT, SELECT, UPDATE |
+| reconnect_next_at | authenticated | INSERT, SELECT, UPDATE |
+| reconnect_required | authenticated | INSERT, SELECT, UPDATE |
+| scope | authenticated | INSERT, SELECT, UPDATE |
+| scope_type | authenticated | INSERT, SELECT, UPDATE |
+| updated_at | authenticated | INSERT, SELECT, UPDATE |
+| user_id | authenticated | INSERT, SELECT, UPDATE |

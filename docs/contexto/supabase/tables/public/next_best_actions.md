@@ -1,5 +1,7 @@
 # public.next_best_actions
 
+> Proxima acao sugerida para um negocio ou contato (canal, prioridade e motivo), com registro de quando foi dispensada.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

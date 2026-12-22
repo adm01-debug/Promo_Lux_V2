@@ -1,12 +1,14 @@
 # public.email_suppressions
 
+> Lista de e-mails que nao podem ser abordados (descadastro, retorno invalido, pedido do titular), com motivo e origem.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -92,6 +94,16 @@
 | USING | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |
 | WITH CHECK |  |
 
+### `Quem pode excluir enxerga a lixeira de email_suppressions`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((deleted_at IS NOT NULL) AND is_org_member(organization_id, auth.uid()))` |
+| WITH CHECK |  |
+
 
 ## Triggers
 
@@ -99,6 +111,7 @@
 |---|---|---|---|---|---|
 | guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
 | normalize_email_suppressions | BEFORE | INSERT OR UPDATE | ROW | enabled | public.normalize_suppression_email |
+| trg_audit_email_suppressions | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | update_email_suppressions_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
@@ -106,7 +119,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

@@ -1,5 +1,7 @@
 # public.org_violation_alert_settings
 
+> A partir de quantas tentativas de acesso fora da organizacao o alerta de violacao dispara.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -97,7 +99,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

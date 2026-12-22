@@ -1,5 +1,7 @@
 # public.web_scrape_results
 
+> Conteudo extraido de uma pagina (titulo, descricao, markdown, links e JSON extraido) com o status HTTP da coleta.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -79,7 +81,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

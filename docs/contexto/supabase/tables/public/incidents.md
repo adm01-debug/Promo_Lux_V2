@@ -1,5 +1,7 @@
 # public.incidents
 
+> Incidente publicado na pagina de status: impacto, componentes afetados, estado e post-mortem.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -111,6 +113,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
+| trg_audit_incidents | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_incidents_is_public_admin | BEFORE | INSERT OR UPDATE | ROW | enabled | public.enforce_incident_public_admin |
 | trg_incidents_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

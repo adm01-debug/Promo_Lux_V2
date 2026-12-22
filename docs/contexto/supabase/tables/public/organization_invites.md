@@ -1,5 +1,7 @@
 # public.organization_invites
 
+> Convites para entrar na organizacao: token de uso unico, papel oferecido, validade e se foi aceito ou revogado.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -26,6 +28,7 @@
 | 8 | `expires_at` | `timestamp with time zone` | não | `(now() + '7 days'::interval)` |  |  |
 | 9 | `revoked` | `boolean` | não | `false` |  |  |
 | 10 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 11 | `email` | `text` | sim |  |  | E-mail para quem o convite foi emitido. accept_org_invite so aceita se bater com o e-mail da conta que esta aceitando (A-005). Nulo = convite de legado, que nao e mais aceito. |
 
 
 ## Constraints
@@ -42,13 +45,14 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_invites_org | btree | organization_id | não | sim |  | `CREATE INDEX idx_invites_org ON public.organization_invites USING btree (organization_id)` |
+| organization_invites_email_idx | btree |  | não | sim | `(email IS NOT NULL)` | `CREATE INDEX organization_invites_email_idx ON public.organization_invites USING btree (lower(btrim(email))) WHERE (email IS NOT NULL)` |
 | organization_invites_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX organization_invites_pkey ON public.organization_invites USING btree (id)` |
 | organization_invites_token_key | btree | token | sim | sim |  | `CREATE UNIQUE INDEX organization_invites_token_key ON public.organization_invites USING btree (token)` |
 
 
 ## Policies (RLS)
 
-### `Admins can create invites`
+### `Admin cria convite com e-mail do convidado`
 
 | campo | valor |
 |---|---|
@@ -56,7 +60,17 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (created_by = auth.uid()))` |
+| WITH CHECK | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (created_by = auth.uid()) AND (email IS NOT NULL) AND (btrim(email) <> ''::text) AND (btrim(email) ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'::text) AND aal2_quando_mfa_obrigatorio())` |
+
+### `Admin da organizacao ve os convites`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| WITH CHECK |  |
 
 ### `Admins can delete invites`
 
@@ -65,7 +79,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| USING | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 | WITH CHECK |  |
 
 ### `Admins can revoke invites`
@@ -75,30 +89,22 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
-
-### `Members can view invites`
-
-| campo | valor |
-|---|---|
-| comando | SELECT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `is_org_member(organization_id, auth.uid())` |
-| WITH CHECK |  |
+| USING | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
+| WITH CHECK | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_audit_organization_invites | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
+| trg_organization_invites_normaliza_email | BEFORE | INSERT OR UPDATE | ROW | enabled | public.normaliza_email_do_convite |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

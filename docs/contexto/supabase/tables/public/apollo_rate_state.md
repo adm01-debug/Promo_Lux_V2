@@ -1,5 +1,7 @@
 # public.apollo_rate_state
 
+> Controle de ritmo das chamadas ao Apollo por minuto e por dia, incluindo bloqueio temporario apos erro.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -64,7 +66,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

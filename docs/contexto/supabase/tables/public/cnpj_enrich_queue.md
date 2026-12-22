@@ -1,5 +1,7 @@
 # public.cnpj_enrich_queue
 
+> Fila de enriquecimento por CNPJ: estado, tentativas, proxima tentativa e o retorno do provedor.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -83,7 +85,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

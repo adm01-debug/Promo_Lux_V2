@@ -1,5 +1,7 @@
 # public.intent_signals
 
+> Sinal de intencao de compra detectado para uma empresa (vaga, noticia, mudanca de time), com tipo e forca.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -107,14 +109,16 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_audit_intent_signals | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
+| trg_prevent_user_id_change_intent_signals | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

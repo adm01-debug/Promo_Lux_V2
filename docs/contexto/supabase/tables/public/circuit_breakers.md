@@ -1,5 +1,7 @@
 # public.circuit_breakers
 
+> Estado do disjuntor de cada servico externo: aberto, fechado ou em teste, com contagem de falhas e quando reabre.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -63,7 +65,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

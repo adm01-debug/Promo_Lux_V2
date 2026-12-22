@@ -1,12 +1,14 @@
 # public.campaigns
 
+> Campanha de prospeccao por e-mail: sequencia de passos, publico, periodo e os numeros consolidados (enviados, abertos, respondidos, reunioes).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -90,15 +92,35 @@
 
 ## Policies (RLS)
 
-### `Admins delete campaigns`
+### `Matriz permite apagar campaigns`
 
 | campo | valor |
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| USING | `has_permission(organization_id, auth.uid(), 'campaigns'::text, 'delete'::text)` |
 | WITH CHECK |  |
+
+### `Matriz permite atualizar campaigns`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_permission(organization_id, auth.uid(), 'campaigns'::text, 'update'::text)` |
+| WITH CHECK | `(has_permission(organization_id, auth.uid(), 'campaigns'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'campaigns'::text, 'delete'::text)))` |
+
+### `Matriz permite inserir campaigns`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `has_permission(organization_id, auth.uid(), 'campaigns'::text, 'create'::text)` |
 
 ### `Members view campaigns`
 
@@ -110,25 +132,15 @@
 | USING | `((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND pode_ver_registro(visibility, user_id, organization_id))` |
 | WITH CHECK |  |
 
-### `SDR+ insert campaigns`
+### `Quem pode excluir enxerga a lixeira de campaigns`
 
 | campo | valor |
 |---|---|
-| comando | INSERT |
+| comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING |  |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
-
-### `SDR+ update campaigns`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
+| USING | `((deleted_at IS NOT NULL) AND (has_permission(organization_id, auth.uid(), 'campaigns'::text, 'delete'::text) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` |
+| WITH CHECK |  |
 
 ### `Service can manage campaigns`
 
@@ -147,6 +159,7 @@
 |---|---|---|---|---|---|
 | audit_campaigns | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event |
 | guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
+| trg_campaigns_prevent_uid_change | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_campaigns_status_transicao | BEFORE | UPDATE | ROW | enabled | public.campaigns_status_transicao_valida |
 | trg_campaigns_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_soft_delete_admin_campaigns | BEFORE | INSERT OR UPDATE | ROW | enabled | public.enforce_soft_delete_admin_only |
@@ -156,7 +169,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

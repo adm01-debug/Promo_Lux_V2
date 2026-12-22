@@ -1,5 +1,7 @@
 # public.qa_reaper_runs
 
+> Cada rodada do limpador: quantas tarefas voltaram para a fila e quantas foram dadas como mortas, por tipo de fila.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

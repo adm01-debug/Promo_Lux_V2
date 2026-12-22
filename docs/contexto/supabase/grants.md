@@ -10,23 +10,18 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.account_deletion_requests | authenticated | SELECT |
 | public.account_deletion_requests | ci_guards_ro | SELECT |
 | public.account_deletion_requests | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.agent_chat_messages | anon | SELECT |
 | public.agent_chat_messages | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.agent_chat_messages | ci_guards_ro | SELECT |
 | public.agent_chat_messages | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.api_keys | anon | SELECT |
 | public.api_keys | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.api_keys | ci_guards_ro | SELECT |
 | public.api_keys | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.api_latency_alert_history | anon | SELECT |
 | public.api_latency_alert_history | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.api_latency_alert_history | ci_guards_ro | SELECT |
 | public.api_latency_alert_history | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.api_latency_alert_settings | anon | SELECT |
 | public.api_latency_alert_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.api_latency_alert_settings | ci_guards_ro | SELECT |
 | public.api_latency_alert_settings | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.api_latency_snapshots | anon | SELECT |
 | public.api_latency_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.api_latency_snapshots | ci_guards_ro | SELECT |
 | public.api_latency_snapshots | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -35,15 +30,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.api_rate_limits | authenticated | SELECT |
 | public.api_rate_limits | ci_guards_ro | SELECT |
 | public.api_rate_limits | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.api_request_logs | anon | SELECT |
 | public.api_request_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.api_request_logs | ci_guards_ro | SELECT |
 | public.api_request_logs | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.apollo_rate_state | anon | SELECT |
 | public.apollo_rate_state | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.apollo_rate_state | ci_guards_ro | SELECT |
 | public.apollo_rate_state | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.apollo_search_cache | anon | SELECT |
 | public.apollo_search_cache | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.apollo_search_cache | ci_guards_ro | SELECT |
 | public.apollo_search_cache | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -56,19 +48,15 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.audit_logs | authenticated | INSERT, SELECT |
 | public.audit_logs | ci_guards_ro | SELECT |
 | public.audit_logs | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.auth_rate_limits | anon | SELECT |
 | public.auth_rate_limits | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.auth_rate_limits | ci_guards_ro | SELECT |
 | public.auth_rate_limits | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.automation_alerts | anon | SELECT |
 | public.automation_alerts | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.automation_alerts | ci_guards_ro | SELECT |
 | public.automation_alerts | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.automation_execution_logs | anon | SELECT |
 | public.automation_execution_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.automation_execution_logs | ci_guards_ro | SELECT |
 | public.automation_execution_logs | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.automation_steps | anon | SELECT |
 | public.automation_steps | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.automation_steps | ci_guards_ro | SELECT |
 | public.automation_steps | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -78,78 +66,69 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.bulk_imports | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.bulk_imports | ci_guards_ro | SELECT |
 | public.bulk_imports | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.campaign_events | anon | SELECT |
 | public.campaign_events | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.campaign_events | ci_guards_ro | SELECT |
 | public.campaign_events | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.campaign_meetings | authenticated | SELECT |
 | public.campaign_meetings | ci_guards_ro | SELECT |
 | public.campaign_meetings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.campaign_messages | anon | SELECT |
 | public.campaign_messages | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.campaign_messages | ci_guards_ro | SELECT |
 | public.campaign_messages | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.campaign_recipients | anon | SELECT |
 | public.campaign_recipients | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.campaign_recipients | ci_guards_ro | SELECT |
 | public.campaign_recipients | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.campaign_replies | anon | SELECT |
 | public.campaign_replies | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.campaign_replies | ci_guards_ro | SELECT |
 | public.campaign_replies | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.campaign_warmup_state | authenticated | SELECT |
 | public.campaign_warmup_state | ci_guards_ro | SELECT |
 | public.campaign_warmup_state | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.campaigns | anon | SELECT |
 | public.campaigns | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.campaigns | ci_guards_ro | SELECT |
 | public.campaigns | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.changelog_entries | authenticated | SELECT |
 | public.changelog_entries | ci_guards_ro | SELECT |
 | public.changelog_entries | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.circuit_breaker_alert_history | anon | SELECT |
 | public.circuit_breaker_alert_history | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.circuit_breaker_alert_history | ci_guards_ro | SELECT |
 | public.circuit_breaker_alert_history | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.circuit_breaker_alert_settings | anon | SELECT |
 | public.circuit_breaker_alert_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.circuit_breaker_alert_settings | ci_guards_ro | SELECT |
 | public.circuit_breaker_alert_settings | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.circuit_breaker_snapshots | authenticated | SELECT |
 | public.circuit_breaker_snapshots | ci_guards_ro | SELECT |
 | public.circuit_breaker_snapshots | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.circuit_breakers | anon | SELECT |
 | public.circuit_breakers | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.circuit_breakers | ci_guards_ro | SELECT |
 | public.circuit_breakers | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.client_error_reports | ci_guards_ro | SELECT |
 | public.client_error_reports | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.cnpj_enrich_cache | anon | SELECT |
 | public.cnpj_enrich_cache | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.cnpj_enrich_cache | ci_guards_ro | SELECT |
 | public.cnpj_enrich_cache | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.cnpj_enrich_queue | anon | SELECT |
 | public.cnpj_enrich_queue | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.cnpj_enrich_queue | ci_guards_ro | SELECT |
 | public.cnpj_enrich_queue | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.cnpj_enrich_rate_state | anon | SELECT |
 | public.cnpj_enrich_rate_state | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.cnpj_enrich_rate_state | ci_guards_ro | SELECT |
 | public.cnpj_enrich_rate_state | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.companies | anon | SELECT |
 | public.companies | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.companies | ci_guards_ro | SELECT |
 | public.companies | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.company_lifecycle_history | authenticated | SELECT |
 | public.company_lifecycle_history | ci_guards_ro | SELECT |
 | public.company_lifecycle_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.company_reviews | anon | SELECT |
 | public.company_reviews | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.company_reviews | ci_guards_ro | SELECT |
 | public.company_reviews | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.company_score_history | authenticated | SELECT |
 | public.company_score_history | ci_guards_ro | SELECT |
 | public.company_score_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.consent_records | authenticated | INSERT, SELECT |
+| public.consent_records | ci_guards_ro | SELECT |
+| public.consent_records | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.consentimento_atual | ci_guards_ro | SELECT |
 | public.cron_http_archive | ci_guards_ro | SELECT |
 | public.cron_http_archive | service_role | SELECT |
 | public.cron_job_esperado | ci_guards_ro | SELECT |
@@ -159,11 +138,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.dashboard_layouts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.data_subject_requests | authenticated | INSERT, SELECT, UPDATE |
 | public.data_subject_requests | ci_guards_ro | SELECT |
-| public.db_health_snapshots | anon | SELECT |
 | public.db_health_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.db_health_snapshots | ci_guards_ro | SELECT |
 | public.db_health_snapshots | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.deal_activities | anon | SELECT |
 | public.deal_activities | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.deal_activities | ci_guards_ro | SELECT |
 | public.deal_activities | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -176,39 +153,30 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.deal_predictions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.deal_predictions | ci_guards_ro | SELECT |
 | public.deal_predictions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.deal_stages | anon | SELECT |
 | public.deal_stages | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.deal_stages | ci_guards_ro | SELECT |
 | public.deal_stages | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.deal_tasks | anon | SELECT |
 | public.deal_tasks | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.deal_tasks | ci_guards_ro | SELECT |
 | public.deal_tasks | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.deals | anon | SELECT |
 | public.deals | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.deals | ci_guards_ro | SELECT |
 | public.deals | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.dlq_alert_history | anon | SELECT |
 | public.dlq_alert_history | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.dlq_alert_history | ci_guards_ro | SELECT |
 | public.dlq_alert_history | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.dlq_alert_settings | anon | SELECT |
 | public.dlq_alert_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.dlq_alert_settings | ci_guards_ro | SELECT |
 | public.dlq_alert_settings | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.dlq_health_snapshots | anon | SELECT |
 | public.dlq_health_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.dlq_health_snapshots | ci_guards_ro | SELECT |
 | public.dlq_health_snapshots | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.email_accounts | anon | SELECT |
-| public.email_accounts | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.email_accounts | authenticated | DELETE |
 | public.email_accounts | ci_guards_ro | SELECT |
 | public.email_accounts | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.email_suppressions | anon | SELECT |
 | public.email_suppressions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.email_suppressions | ci_guards_ro | SELECT |
 | public.email_suppressions | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.email_sync_log | anon | SELECT |
 | public.email_sync_log | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.email_sync_log | ci_guards_ro | SELECT |
 | public.email_sync_log | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -224,44 +192,36 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.enrichment_provider_runs | authenticated | SELECT |
 | public.enrichment_provider_runs | ci_guards_ro | SELECT |
 | public.enrichment_provider_runs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.feature_flags | anon | SELECT |
 | public.feature_flags | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.feature_flags | ci_guards_ro | SELECT |
 | public.feature_flags | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.health_checks | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.health_checks | ci_guards_ro | SELECT |
 | public.health_checks | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.idempotency_keys | anon | SELECT |
 | public.idempotency_keys | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.idempotency_keys | ci_guards_ro | SELECT |
 | public.idempotency_keys | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.incidents | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.incidents | ci_guards_ro | SELECT |
 | public.incidents | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.instagram_scrape_dead_letter | anon | SELECT |
 | public.instagram_scrape_dead_letter | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.instagram_scrape_dead_letter | ci_guards_ro | SELECT |
 | public.instagram_scrape_dead_letter | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.instagram_scrape_queue | anon | SELECT |
 | public.instagram_scrape_queue | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.instagram_scrape_queue | ci_guards_ro | SELECT |
 | public.instagram_scrape_queue | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.instagram_scrape_results | anon | SELECT |
 | public.instagram_scrape_results | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.instagram_scrape_results | ci_guards_ro | SELECT |
 | public.instagram_scrape_results | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.intent_signals | anon | SELECT |
 | public.intent_signals | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.intent_signals | ci_guards_ro | SELECT |
 | public.intent_signals | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.ip_allowlist | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.ip_allowlist | ci_guards_ro | SELECT |
 | public.ip_allowlist | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.ipc_config | anon | SELECT |
 | public.ipc_config | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.ipc_config | ci_guards_ro | SELECT |
 | public.ipc_config | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.job_exports | anon | SELECT |
 | public.job_exports | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.job_exports | ci_guards_ro | SELECT |
 | public.job_exports | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -271,19 +231,15 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.lead_scores | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lead_scores | ci_guards_ro | SELECT |
 | public.lead_scores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.lusha_contacts | anon | SELECT |
 | public.lusha_contacts | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lusha_contacts | ci_guards_ro | SELECT |
 | public.lusha_contacts | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.lusha_credit_usage_log | anon | SELECT |
 | public.lusha_credit_usage_log | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lusha_credit_usage_log | ci_guards_ro | SELECT |
 | public.lusha_credit_usage_log | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.lusha_dm_search_history | anon | SELECT |
 | public.lusha_dm_search_history | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lusha_dm_search_history | ci_guards_ro | SELECT |
 | public.lusha_dm_search_history | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.lusha_search_sessions | anon | SELECT |
 | public.lusha_search_sessions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lusha_search_sessions | ci_guards_ro | SELECT |
 | public.lusha_search_sessions | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -311,17 +267,14 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.next_best_actions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.next_best_actions | ci_guards_ro | SELECT |
 | public.next_best_actions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.notifications | anon | SELECT |
 | public.notifications | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.notifications | ci_guards_ro | SELECT |
 | public.notifications | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.oauth_sandbox_snapshots | anon | SELECT |
 | public.oauth_sandbox_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.oauth_sandbox_snapshots | ci_guards_ro | SELECT |
 | public.oauth_sandbox_snapshots | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.oauth_state_nonces | ci_guards_ro | SELECT |
 | public.oauth_state_nonces | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.oracle_rate_limits | anon | SELECT |
 | public.oracle_rate_limits | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.oracle_rate_limits | ci_guards_ro | SELECT |
 | public.oracle_rate_limits | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -337,57 +290,44 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.org_leaderboard | authenticated | SELECT |
 | public.org_leaderboard | ci_guards_ro | SELECT |
 | public.org_leaderboard | service_role | SELECT |
-| public.org_proxies | anon | SELECT |
 | public.org_proxies | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.org_proxies | ci_guards_ro | SELECT |
 | public.org_proxies | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.org_retry_policies | anon | SELECT |
 | public.org_retry_policies | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.org_retry_policies | ci_guards_ro | SELECT |
 | public.org_retry_policies | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.org_scrape_rate_limits | anon | SELECT |
 | public.org_scrape_rate_limits | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.org_scrape_rate_limits | ci_guards_ro | SELECT |
 | public.org_scrape_rate_limits | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.org_violation_alert_settings | anon | SELECT |
 | public.org_violation_alert_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.org_violation_alert_settings | ci_guards_ro | SELECT |
 | public.org_violation_alert_settings | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.org_violation_alerts | anon | SELECT |
 | public.org_violation_alerts | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.org_violation_alerts | ci_guards_ro | SELECT |
 | public.org_violation_alerts | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.organization_invites | anon | SELECT |
 | public.organization_invites | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.organization_invites | ci_guards_ro | SELECT |
 | public.organization_invites | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.organization_members | anon | SELECT |
-| public.organization_members | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.organization_members | authenticated | DELETE, INSERT, UPDATE |
 | public.organization_members | ci_guards_ro | SELECT |
 | public.organization_members | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.organizations | anon | SELECT |
-| public.organizations | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.organizations | authenticated | DELETE, INSERT, UPDATE |
 | public.organizations | ci_guards_ro | SELECT |
 | public.organizations | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.partition_advisories | anon | SELECT |
 | public.partition_advisories | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.partition_advisories | ci_guards_ro | SELECT |
 | public.partition_advisories | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.partition_policies | anon | SELECT |
 | public.partition_policies | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.partition_policies | ci_guards_ro | SELECT |
 | public.partition_policies | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.pg_net_health_snapshots | anon | SELECT |
 | public.pg_net_health_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.pg_net_health_snapshots | ci_guards_ro | SELECT |
 | public.pg_net_health_snapshots | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.pii_redaction_rules | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.pii_redaction_rules | ci_guards_ro | SELECT |
-| public.places_api_usage | anon | SELECT |
 | public.places_api_usage | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.places_api_usage | ci_guards_ro | SELECT |
 | public.places_api_usage | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.profiles | anon | SELECT |
 | public.profiles | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.profiles | ci_guards_ro | SELECT |
 | public.profiles | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -405,18 +345,15 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.queue_sla_defaults | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.queue_sla_defaults | ci_guards_ro | SELECT |
 | public.queue_sla_defaults | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.queue_sla_history | anon | SELECT |
 | public.queue_sla_history | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.queue_sla_history | ci_guards_ro | SELECT |
 | public.queue_sla_history | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.reaper_alert_history | authenticated | SELECT |
 | public.reaper_alert_history | ci_guards_ro | SELECT |
 | public.reaper_alert_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.reaper_alert_settings | anon | SELECT |
 | public.reaper_alert_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.reaper_alert_settings | ci_guards_ro | SELECT |
 | public.reaper_alert_settings | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.retry_policy_advisories | anon | SELECT |
 | public.retry_policy_advisories | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.retry_policy_advisories | ci_guards_ro | SELECT |
 | public.retry_policy_advisories | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -450,41 +387,33 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.scheduled_reports | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.scheduled_reports | ci_guards_ro | SELECT |
 | public.scheduled_reports | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.scrape_dead_letter | anon | SELECT |
 | public.scrape_dead_letter | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.scrape_dead_letter | ci_guards_ro | SELECT |
 | public.scrape_dead_letter | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.scrape_jobs | anon | SELECT |
 | public.scrape_jobs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.scrape_jobs | ci_guards_ro | SELECT |
 | public.scrape_jobs | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.scrape_queue | anon | SELECT |
 | public.scrape_queue | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.scrape_queue | ci_guards_ro | SELECT |
 | public.scrape_queue | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.scrape_results | anon | SELECT |
 | public.scrape_results | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.scrape_results | ci_guards_ro | SELECT |
 | public.scrape_results | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.scrape_worker_state | authenticated | SELECT |
 | public.scrape_worker_state | ci_guards_ro | SELECT |
 | public.scrape_worker_state | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.sla_alert_history | anon | SELECT |
 | public.sla_alert_history | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.sla_alert_history | ci_guards_ro | SELECT |
 | public.sla_alert_history | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.sla_alert_settings | anon | SELECT |
 | public.sla_alert_settings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.sla_alert_settings | ci_guards_ro | SELECT |
 | public.sla_alert_settings | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.sla_autotune_runs | anon | SELECT |
 | public.sla_autotune_runs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.sla_autotune_runs | ci_guards_ro | SELECT |
 | public.sla_autotune_runs | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.sla_snapshots | authenticated | SELECT |
 | public.sla_snapshots | ci_guards_ro | SELECT |
 | public.sla_snapshots | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.stakeholders | anon | SELECT |
 | public.stakeholders | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.stakeholders | ci_guards_ro | SELECT |
 | public.stakeholders | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -494,7 +423,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.teams | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.teams | ci_guards_ro | SELECT |
 | public.teams | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.user_roles | anon | SELECT |
 | public.user_roles | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.user_roles | ci_guards_ro | SELECT |
 | public.user_roles | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -513,34 +441,27 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.warmup_profiles | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.warmup_profiles | ci_guards_ro | SELECT |
 | public.warmup_profiles | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.web_scrape_dead_letter | anon | SELECT |
 | public.web_scrape_dead_letter | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.web_scrape_dead_letter | ci_guards_ro | SELECT |
 | public.web_scrape_dead_letter | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.web_scrape_queue | anon | SELECT |
 | public.web_scrape_queue | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.web_scrape_queue | ci_guards_ro | SELECT |
 | public.web_scrape_queue | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.web_scrape_results | anon | SELECT |
 | public.web_scrape_results | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.web_scrape_results | ci_guards_ro | SELECT |
 | public.web_scrape_results | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.webhook_deliveries | anon | SELECT |
 | public.webhook_deliveries | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.webhook_deliveries | ci_guards_ro | SELECT |
 | public.webhook_deliveries | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.webhooks | anon | SELECT |
 | public.webhooks | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.webhooks | ci_guards_ro | SELECT |
 | public.webhooks | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.workflow_run_events | authenticated | SELECT |
 | public.workflow_run_events | ci_guards_ro | SELECT |
 | public.workflow_run_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.workflow_runs | anon | SELECT |
 | public.workflow_runs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.workflow_runs | ci_guards_ro | SELECT |
 | public.workflow_runs | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.workflows | anon | SELECT |
 | public.workflows | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.workflows | ci_guards_ro | SELECT |
 | public.workflows | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -571,7 +492,49 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 ## Colunas (grants parciais)
 
-_nenhum_
+| coluna | role | privilégios |
+|---|---|---|
+| public.email_accounts.active | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.created_at | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.deleted_at | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.delta_link | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.display_name | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.email | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.expires_at | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.history_id | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.id | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.last_error | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.last_polled_at | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.organization_id | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.provider | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.reconnect_attempts | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.reconnect_base_delay_seconds | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.reconnect_last_error | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.reconnect_max_attempts | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.reconnect_next_at | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.reconnect_required | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.scope | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.scope_type | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.updated_at | authenticated | INSERT, SELECT, UPDATE |
+| public.email_accounts.user_id | authenticated | INSERT, SELECT, UPDATE |
+| public.organization_members.created_at | authenticated | SELECT |
+| public.organization_members.deleted_at | authenticated | SELECT |
+| public.organization_members.id | authenticated | SELECT |
+| public.organization_members.organization_id | authenticated | SELECT |
+| public.organization_members.role | authenticated | SELECT |
+| public.organization_members.scim_active | authenticated | SELECT |
+| public.organization_members.scim_external_id | authenticated | SELECT |
+| public.organization_members.user_id | authenticated | SELECT |
+| public.organizations.cnpj_auto_enrich_enabled | authenticated | SELECT |
+| public.organizations.created_at | authenticated | SELECT |
+| public.organizations.id | authenticated | SELECT |
+| public.organizations.ip_allowlist_enabled | authenticated | SELECT |
+| public.organizations.mfa_required | authenticated | SELECT |
+| public.organizations.name | authenticated | SELECT |
+| public.organizations.owner_id | authenticated | SELECT |
+| public.organizations.scim_token_hash | authenticated | SELECT |
+| public.organizations.slug | authenticated | SELECT |
+| public.organizations.updated_at | authenticated | SELECT |
 
 
 ## Sequences (roles da API)
@@ -583,7 +546,7 @@ _nenhum_
 
 | funcao | role | privilegios |
 |---|---|---|
-| public._dsar_pseudonymize(_tbl text, _org_id uuid, _email text, _token text, _masked_email text, _cols jsonb) | service_role | EXECUTE |
+| public._dsar_pseudonymize(_tbl text, _org_id uuid, _email text, _token text, _masked_email text, _cols jsonb, _match_col text) | service_role | EXECUTE |
 | public._org_credit_used(_org_id uuid, _provider text) | service_role | EXECUTE |
 | public._pii_redact_jsonb(_org_id uuid, _data jsonb, _depth integer) | service_role | EXECUTE |
 | public._utc_month_start() | authenticated | EXECUTE |
@@ -593,10 +556,21 @@ _nenhum_
 | public.ab_two_proportion_test(_success_a bigint, _total_a bigint, _success_b bigint, _total_b bigint) | service_role | EXECUTE |
 | public.accept_org_invite(_token text) | authenticated | EXECUTE |
 | public.accept_org_invite(_token text) | service_role | EXECUTE |
+| public.admin_apagar_novidade(p_id uuid) | authenticated | EXECUTE |
+| public.admin_apagar_novidade(p_id uuid) | service_role | EXECUTE |
+| public.admin_conceder_papel_global(p_user_id uuid, p_role app_role) | authenticated | EXECUTE |
+| public.admin_conceder_papel_global(p_user_id uuid, p_role app_role) | service_role | EXECUTE |
+| public.admin_listar_papeis_globais() | authenticated | EXECUTE |
+| public.admin_listar_papeis_globais() | service_role | EXECUTE |
 | public.admin_mfa_policy() | authenticated | EXECUTE |
 | public.admin_mfa_policy() | service_role | EXECUTE |
+| public.admin_revogar_papel_global(p_user_id uuid, p_role app_role) | authenticated | EXECUTE |
+| public.admin_revogar_papel_global(p_user_id uuid, p_role app_role) | service_role | EXECUTE |
+| public.admin_salvar_novidade(p_slug text, p_title text, p_body text, p_category text, p_version text, p_published_at timestamp with time zone) | authenticated | EXECUTE |
+| public.admin_salvar_novidade(p_slug text, p_title text, p_body text, p_category text, p_version text, p_published_at timestamp with time zone) | service_role | EXECUTE |
 | public.advance_recipient_step(_recipient_id uuid, _next_step integer, _next_action_at timestamp with time zone, _completed boolean, _error text) | authenticated | EXECUTE |
 | public.advance_recipient_step(_recipient_id uuid, _next_step integer, _next_action_at timestamp with time zone, _completed boolean, _error text) | service_role | EXECUTE |
+| public.anexar_auditoria(p_tabela text) | service_role | EXECUTE |
 | public.api_latency_percentiles(_path text, _hours integer) | authenticated | EXECUTE |
 | public.api_latency_percentiles(_path text, _hours integer) | service_role | EXECUTE |
 | public.api_latency_stats(_hours integer, _limit integer) | authenticated | EXECUTE |
@@ -613,6 +587,8 @@ _nenhum_
 | public.apply_sla_recommendation(p_queue_kind text, p_hours integer) | service_role | EXECUTE |
 | public.archive_cron_http_results() | service_role | EXECUTE |
 | public.assert_service_or_admin() | service_role | EXECUTE |
+| public.assert_service_or_platform_admin() | authenticated | EXECUTE |
+| public.assert_service_or_platform_admin() | service_role | EXECUTE |
 | public.atualiza_taxa_da_sessao_do_contato() | service_role | EXECUTE |
 | public.atualiza_taxa_da_sessao_lusha() | service_role | EXECUTE |
 | public.audit_log_facets(_org_id uuid) | authenticated | EXECUTE |
@@ -636,6 +612,8 @@ _nenhum_
 | public.calcular_taxa_enriquecimento(p_sessao uuid) | service_role | EXECUTE |
 | public.campaign_ab_stats(_campaign_id uuid) | authenticated | EXECUTE |
 | public.campaign_ab_stats(_campaign_id uuid) | service_role | EXECUTE |
+| public.campaign_step_stats(_campaign_id uuid) | authenticated | EXECUTE |
+| public.campaign_step_stats(_campaign_id uuid) | service_role | EXECUTE |
 | public.campaigns_status_transicao_valida() | service_role | EXECUTE |
 | public.can_access(_org_id uuid, _user_id uuid, _resource text, _action text) | authenticated | EXECUTE |
 | public.can_access(_org_id uuid, _user_id uuid, _resource text, _action text) | service_role | EXECUTE |
@@ -650,6 +628,8 @@ _nenhum_
 | public.capture_sla_snapshot(p_hours integer) | authenticated | EXECUTE |
 | public.capture_sla_snapshot(p_hours integer) | service_role | EXECUTE |
 | public.capture_web_dlq_health_snapshots() | service_role | EXECUTE |
+| public.chamada_de_servico() | authenticated | EXECUTE |
+| public.chamada_de_servico() | service_role | EXECUTE |
 | public.check_api_key_rate_limit(_api_key_id uuid, _limit integer) | service_role | EXECUTE |
 | public.check_auth_rate_limit(p_identifier text, p_max_attempts integer, p_window_minutes integer) | service_role | EXECUTE |
 | public.check_auth_rate_limit_distinct_ips(p_identifier text, p_caller_ip text, p_max_identifiers integer) | service_role | EXECUTE |
@@ -670,6 +650,8 @@ _nenhum_
 | public.cnpj_reserve_rate_slot(_source text, _limit_per_minute integer) | service_role | EXECUTE |
 | public.company_analytics_summary(_org_id uuid) | authenticated | EXECUTE |
 | public.company_analytics_summary(_org_id uuid) | service_role | EXECUTE |
+| public.company_facet_counts(p_org_id uuid) | authenticated | EXECUTE |
+| public.company_facet_counts(p_org_id uuid) | service_role | EXECUTE |
 | public.company_growth_trend(_org_id uuid, _months integer) | authenticated | EXECUTE |
 | public.company_growth_trend(_org_id uuid, _months integer) | service_role | EXECUTE |
 | public.company_ipc_distribution(_org_id uuid) | authenticated | EXECUTE |
@@ -687,6 +669,8 @@ _nenhum_
 | public.compute_lead_score(_stakeholder_id uuid) | service_role | EXECUTE |
 | public.compute_sla_backoff(p_sla_seconds integer, p_attempt integer) | authenticated | EXECUTE |
 | public.compute_sla_backoff(p_sla_seconds integer, p_attempt integer) | service_role | EXECUTE |
+| public.consentimento_permite(_org uuid, _email text, _finalidade text) | authenticated | EXECUTE |
+| public.consentimento_permite(_org uuid, _email text, _finalidade text) | service_role | EXECUTE |
 | public.consume_warmup_slot(_campaign_id uuid, _count integer) | service_role | EXECUTE |
 | public.count_audit_logs(_org_id uuid, _from timestamp with time zone, _to timestamp with time zone, _action text, _table_name text, _actor_id uuid) | authenticated | EXECUTE |
 | public.count_audit_logs(_org_id uuid, _from timestamp with time zone, _to timestamp with time zone, _action text, _table_name text, _actor_id uuid) | service_role | EXECUTE |
@@ -694,12 +678,14 @@ _nenhum_
 | public.count_recent_org_violations(_window_minutes integer) | service_role | EXECUTE |
 | public.create_default_deal_stages(_user_id uuid) | authenticated | EXECUTE |
 | public.create_default_deal_stages(_user_id uuid) | service_role | EXECUTE |
-| public.create_dsar_request(_org_id uuid, _request_type text, _subject_email text, _subject_name text, _subject_user_id uuid, _legal_basis text, _notes text) | authenticated | EXECUTE |
-| public.create_dsar_request(_org_id uuid, _request_type text, _subject_email text, _subject_name text, _subject_user_id uuid, _legal_basis text, _notes text) | service_role | EXECUTE |
 | public.create_dsar_request(_org_id uuid, _request_type text, _subject_email text, _subject_name text, _subject_user_id uuid, _legal_basis text, _notes text, _subject_handles text[], _subject_urls text[]) | authenticated | EXECUTE |
 | public.create_dsar_request(_org_id uuid, _request_type text, _subject_email text, _subject_name text, _subject_user_id uuid, _legal_basis text, _notes text, _subject_handles text[], _subject_urls text[]) | service_role | EXECUTE |
+| public.cron_http_resumo(p_horas integer) | authenticated | EXECUTE |
+| public.cron_http_resumo(p_horas integer) | service_role | EXECUTE |
 | public.current_request_ip() | authenticated | EXECUTE |
 | public.current_request_ip() | service_role | EXECUTE |
+| public.dashboard_sparklines(p_org_id uuid, p_dias integer) | authenticated | EXECUTE |
+| public.dashboard_sparklines(p_org_id uuid, p_dias integer) | service_role | EXECUTE |
 | public.decide_ab_winner(_campaign_id uuid) | service_role | EXECUTE |
 | public.default_org_for_current_user() | authenticated | EXECUTE |
 | public.default_org_for_current_user() | service_role | EXECUTE |
@@ -749,6 +735,8 @@ _nenhum_
 | public.export_audit_logs(_org_id uuid, _from timestamp with time zone, _to timestamp with time zone, _action text, _table_name text, _actor_id uuid, _after_created_at timestamp with time zone, _after_id uuid, _limit integer) | service_role | EXECUTE |
 | public.export_subject_data(_org_id uuid, _subject_email text, _subject_user_id uuid, _subject_handles text[], _subject_urls text[]) | authenticated | EXECUTE |
 | public.export_subject_data(_org_id uuid, _subject_email text, _subject_user_id uuid, _subject_handles text[], _subject_urls text[]) | service_role | EXECUTE |
+| public.exposicao_de_visitante() | authenticated | EXECUTE |
+| public.exposicao_de_visitante() | service_role | EXECUTE |
 | public.fail_scrape_task(_id uuid, _error text, _transient boolean) | service_role | EXECUTE |
 | public.fail_web_scrape_task(_id uuid, _error text, _transient boolean, _failure_reason text) | service_role | EXECUTE |
 | public.fail_workflow_step(_run_id uuid, _worker_id text, _step_name text, _error text, _retry boolean) | service_role | EXECUTE |
@@ -783,7 +771,7 @@ _nenhum_
 | public.get_public_uptime(_days integer) | anon | EXECUTE |
 | public.get_public_uptime(_days integer) | authenticated | EXECUTE |
 | public.get_public_uptime(_days integer) | service_role | EXECUTE |
-| public.get_sector_summary(p_user_id uuid) | service_role | EXECUTE |
+| public.get_sector_summary(p_org_id uuid) | service_role | EXECUTE |
 | public.get_survey_by_token(_token text) | anon | EXECUTE |
 | public.get_survey_by_token(_token text) | authenticated | EXECUTE |
 | public.get_survey_by_token(_token text) | service_role | EXECUTE |
@@ -832,6 +820,8 @@ _nenhum_
 | public.lead_score_features(_stakeholder_id uuid) | service_role | EXECUTE |
 | public.lead_score_modelo_ativo(_org_id uuid) | authenticated | EXECUTE |
 | public.lead_score_modelo_ativo(_org_id uuid) | service_role | EXECUTE |
+| public.limpar_restos_de_empresa_apagada(_confirmar boolean) | authenticated | EXECUTE |
+| public.limpar_restos_de_empresa_apagada(_confirmar boolean) | service_role | EXECUTE |
 | public.list_dsar_requests(_org_id uuid) | authenticated | EXECUTE |
 | public.list_dsar_requests(_org_id uuid) | service_role | EXECUTE |
 | public.list_my_sessions() | authenticated | EXECUTE |
@@ -872,6 +862,7 @@ _nenhum_
 | public.nba_recommend(_days_since integer, _win_prob integer, _has_email boolean, _has_phone boolean, _has_linkedin boolean) | authenticated | EXECUTE |
 | public.nba_recommend(_days_since integer, _win_prob integer, _has_email boolean, _has_phone boolean, _has_linkedin boolean) | service_role | EXECUTE |
 | public.normal_two_sided_p(_z double precision) | service_role | EXECUTE |
+| public.normaliza_email_do_convite() | service_role | EXECUTE |
 | public.normalize_suppression_email() | authenticated | EXECUTE |
 | public.normalize_suppression_email() | service_role | EXECUTE |
 | public.notificar_tarefas_vencidas() | service_role | EXECUTE |
@@ -879,10 +870,15 @@ _nenhum_
 | public.notify_on_enrichment() | service_role | EXECUTE |
 | public.notify_on_workflow_complete() | authenticated | EXECUTE |
 | public.notify_on_workflow_complete() | service_role | EXECUTE |
+| public.org_cnpj_auto_enrich(p_org_id uuid) | authenticated | EXECUTE |
+| public.org_cnpj_auto_enrich(p_org_id uuid) | service_role | EXECUTE |
 | public.org_credit_budget_status(_org_id uuid, _provider text) | authenticated | EXECUTE |
 | public.org_credit_budget_status(_org_id uuid, _provider text) | service_role | EXECUTE |
+| public.org_member_last_ips(_org_id uuid) | authenticated | EXECUTE |
+| public.org_member_last_ips(_org_id uuid) | service_role | EXECUTE |
 | public.org_mfa_policy(p_org_id uuid) | authenticated | EXECUTE |
 | public.org_mfa_policy(p_org_id uuid) | service_role | EXECUTE |
+| public.organizacao_para_aviso(_user_id uuid) | service_role | EXECUTE |
 | public.pg_catalog_rls_tables() | authenticated | EXECUTE |
 | public.pg_catalog_rls_tables() | service_role | EXECUTE |
 | public.pg_columns_for_insert(_table_name text) | authenticated | EXECUTE |
@@ -911,6 +907,7 @@ _nenhum_
 | public.prevent_user_id_change() | authenticated | EXECUTE |
 | public.prevent_user_id_change() | service_role | EXECUTE |
 | public.prevent_workflow_run_events_update() | service_role | EXECUTE |
+| public.process_due_account_deletions(_limit integer) | service_role | EXECUTE |
 | public.propaga_soft_delete_stakeholders() | service_role | EXECUTE |
 | public.prune_api_latency_snapshots() | service_role | EXECUTE |
 | public.prune_api_request_logs(retention_days integer) | service_role | EXECUTE |
@@ -935,6 +932,8 @@ _nenhum_
 | public.purge_dead_letter(_replayed_retention_days integer, _stale_retention_days integer) | authenticated | EXECUTE |
 | public.purge_dead_letter(_replayed_retention_days integer, _stale_retention_days integer) | service_role | EXECUTE |
 | public.purge_soft_deleted() | service_role | EXECUTE |
+| public.quer_notificacao(_user_id uuid, _type text) | authenticated | EXECUTE |
+| public.quer_notificacao(_user_id uuid, _type text) | service_role | EXECUTE |
 | public.read_audit_logs_safe(_org_id uuid, _limit integer, _offset integer, _action text, _tables text[], _from timestamp with time zone, _to timestamp with time zone) | authenticated | EXECUTE |
 | public.read_audit_logs_safe(_org_id uuid, _limit integer, _offset integer, _action text, _tables text[], _from timestamp with time zone, _to timestamp with time zone) | service_role | EXECUTE |
 | public.read_client_error_summary(_org_id uuid, _horas integer, _limite integer) | authenticated | EXECUTE |
@@ -966,6 +965,7 @@ _nenhum_
 | public.replay_dead_letter(_dlq_id uuid) | service_role | EXECUTE |
 | public.replay_dead_letter_batch(_organization_id uuid, _limit integer) | authenticated | EXECUTE |
 | public.replay_dead_letter_batch(_organization_id uuid, _limit integer) | service_role | EXECUTE |
+| public.replay_instagram_dead_letter_batch(p_organization_id uuid, p_dlq_ids uuid[], p_limit integer, p_actor uuid, p_reason text) | authenticated | EXECUTE |
 | public.replay_instagram_dead_letter_batch(p_organization_id uuid, p_dlq_ids uuid[], p_limit integer, p_actor uuid, p_reason text) | service_role | EXECUTE |
 | public.replay_web_dead_letter_batch(p_organization_id uuid, p_dlq_ids uuid[], p_limit integer, p_actor uuid, p_reason text) | authenticated | EXECUTE |
 | public.replay_web_dead_letter_batch(p_organization_id uuid, p_dlq_ids uuid[], p_limit integer, p_actor uuid, p_reason text) | service_role | EXECUTE |
@@ -975,6 +975,8 @@ _nenhum_
 | public.reset_circuit_breaker(_service_name text) | authenticated | EXECUTE |
 | public.reset_circuit_breaker(_service_name text) | service_role | EXECUTE |
 | public.resolve_bi_embed_token(_token_hash text) | service_role | EXECUTE |
+| public.restos_de_empresa_apagada() | authenticated | EXECUTE |
+| public.restos_de_empresa_apagada() | service_role | EXECUTE |
 | public.revoke_my_session(_session_id uuid) | authenticated | EXECUTE |
 | public.revoke_my_session(_session_id uuid) | service_role | EXECUTE |
 | public.revoke_other_sessions() | authenticated | EXECUTE |
@@ -989,6 +991,8 @@ _nenhum_
 | public.seed_role_permissions() | service_role | EXECUTE |
 | public.set_deal_closed_at() | service_role | EXECUTE |
 | public.set_deal_closed_at_insert() | service_role | EXECUTE |
+| public.set_org_cnpj_auto_enrich(p_org_id uuid, p_enabled boolean) | authenticated | EXECUTE |
+| public.set_org_cnpj_auto_enrich(p_org_id uuid, p_enabled boolean) | service_role | EXECUTE |
 | public.set_org_credit_budget(_org_id uuid, _monthly_credit_limit integer, _provider text) | authenticated | EXECUTE |
 | public.set_org_credit_budget(_org_id uuid, _monthly_credit_limit integer, _provider text) | service_role | EXECUTE |
 | public.set_org_mfa_required(p_org_id uuid, p_required boolean) | authenticated | EXECUTE |

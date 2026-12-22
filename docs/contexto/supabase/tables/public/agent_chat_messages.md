@@ -1,5 +1,7 @@
 # public.agent_chat_messages
 
+> Conversa do assistente de IA dentro do produto: pergunta e resposta, por usuario e organizacao.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -85,7 +87,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

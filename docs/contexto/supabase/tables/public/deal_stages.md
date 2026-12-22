@@ -1,5 +1,7 @@
 # public.deal_stages
 
+> Etapas do funil da organizacao (nome, cor, ordem e probabilidade) usadas no quadro de negociacoes.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -103,6 +105,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_deal_stages | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_deal_stages_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
@@ -110,7 +113,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

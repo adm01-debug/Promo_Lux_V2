@@ -1,5 +1,7 @@
 # public.org_proxies
 
+> Proxies de saida cadastrados pela organizacao para a raspagem, com contagem de uso.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -92,13 +94,13 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | org_proxies_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_audit_org_proxies | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

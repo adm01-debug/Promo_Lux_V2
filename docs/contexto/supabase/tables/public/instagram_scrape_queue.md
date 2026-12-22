@@ -1,5 +1,7 @@
 # public.instagram_scrape_queue
 
+> Fila de raspagem do Instagram (perfil ou publicacao), com reserva do worker e politica de nova tentativa.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -123,7 +125,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

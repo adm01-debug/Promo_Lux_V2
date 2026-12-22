@@ -9,9 +9,9 @@ DECLARE
   v_recent integer; v_pending bigint; v_last timestamptz; v_admin uuid;
   v_notified integer; v_alerts integer := 0;
 BEGIN
-  IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN
-    RAISE EXCEPTION 'Acesso negado';
-  END IF;
+  -- A-014: a checagem manual antiga so reclamava quando havia usuario, entao
+  -- chamada sem usuario passava direto. A trava central fecha por padrao.
+  PERFORM public.assert_service_or_platform_admin();
 
   FOR v_org IN
     SELECT DISTINCT organization_id FROM public.dlq_health_snapshots

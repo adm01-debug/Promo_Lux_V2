@@ -20,8 +20,15 @@ BEGIN
       IF v_recent IS NULL OR v_recent < now() - make_interval(hours => v_pol.cooldown_hours) THEN
         INSERT INTO public.partition_advisories (policy_id, table_name, live_rows, total_bytes, threshold_rows, threshold_bytes, breached_rows, breached_bytes, recommendation)
         VALUES (v_pol.id, v_pol.table_name, v_rows, v_bytes, v_pol.threshold_rows, v_pol.threshold_bytes, v_rows >= v_pol.threshold_rows, v_bytes >= v_pol.threshold_bytes, format('Tabela "%s" atingiu %s linhas.', v_pol.table_name, v_rows));
-        FOR v_admin IN SELECT ur.user_id FROM public.user_roles ur WHERE ur.role = 'admin' LOOP
-          INSERT INTO public.notifications (user_id, type, title, message, metadata) VALUES (v_admin, 'system', 'Particionamento recomendado', format('Tabela "%s" ultrapassou o limite.', v_pol.table_name), jsonb_build_object('table', v_pol.table_name, 'live_rows', v_rows, 'total_bytes', v_bytes));
+        -- A-032: sem organization_id o INSERT quebra no cron (NOT NULL + default
+        -- que depende de usuario logado) e o aviso de particionamento some.
+        FOR v_admin IN
+          SELECT ur.user_id, public.organizacao_para_aviso(ur.user_id) AS organization_id
+          FROM public.user_roles ur WHERE ur.role = 'admin'
+        LOOP
+          CONTINUE WHEN v_admin.organization_id IS NULL;
+          INSERT INTO public.notifications (user_id, organization_id, type, title, message, metadata)
+          VALUES (v_admin.user_id, v_admin.organization_id, 'system', 'Particionamento recomendado', format('Tabela "%s" ultrapassou o limite.', v_pol.table_name), jsonb_build_object('table', v_pol.table_name, 'live_rows', v_rows, 'total_bytes', v_bytes));
         END LOOP;
         v_created := true;
       END IF;

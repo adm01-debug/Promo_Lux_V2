@@ -1,5 +1,7 @@
 # public.feature_flags
 
+> Chave de funcionalidade ligada ou desligada, por organizacao, com a configuracao extra de cada uma.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -89,6 +91,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_feature_flags | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | update_feature_flags_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
@@ -96,7 +99,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

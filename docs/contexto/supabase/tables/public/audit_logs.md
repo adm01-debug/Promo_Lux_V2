@@ -1,5 +1,7 @@
 # public.audit_logs
 
+> Trilha de auditoria: quem mudou o que, com o antes e o depois. So insere — nao aceita alteracao nem exclusao.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

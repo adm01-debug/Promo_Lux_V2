@@ -103,7 +103,7 @@ Uso e tamanho em `stats.md`.
 | public.campaign_messages | idx_campaign_messages_thread | btree | thread_id | não | sim |  |
 | public.campaign_recipients | campaign_recipients_pkey | btree | id | sim | sim |  |
 | public.campaign_recipients | idx_campaign_recipients_campaign | btree | campaign_id | não | sim |  |
-| public.campaign_recipients | idx_campaign_recipients_campaign_stakeholder | btree | campaign_id, stakeholder_id | sim | sim | `(stakeholder_id IS NOT NULL)` |
+| public.campaign_recipients | idx_campaign_recipients_campaign_stakeholder | btree | campaign_id, stakeholder_id | sim | sim |  |
 | public.campaign_recipients | idx_campaign_recipients_campaign_status | btree | campaign_id, status | não | sim |  |
 | public.campaign_recipients | idx_campaign_recipients_company | btree | company_id | não | sim |  |
 | public.campaign_recipients | idx_campaign_recipients_email | btree | campaign_id, email | não | sim |  |
@@ -188,6 +188,9 @@ Uso e tamanho em `stats.md`.
 | public.company_score_history | company_score_history_pkey | btree | id | sim | sim |  |
 | public.company_score_history | idx_company_score_history_company | btree | company_id, created_at | não | sim |  |
 | public.company_score_history | idx_company_score_history_org | btree | organization_id, created_at | não | sim |  |
+| public.consent_records | consent_records_pkey | btree | id | sim | sim |  |
+| public.consent_records | idx_consent_records_empresa | btree | company_id, created_at | não | sim | `(company_id IS NOT NULL)` |
+| public.consent_records | idx_consent_records_subject | btree | organization_id, finalidade, created_at | não | sim |  |
 | public.cron_http_archive | cron_http_archive_created_idx | btree | response_created | não | sim |  |
 | public.cron_http_archive | cron_http_archive_falhas_idx | btree | response_created | não | sim | `((status_code >= 500) OR timed_out)` |
 | public.cron_http_archive | cron_http_archive_pkey | btree | response_id | sim | sim |  |
@@ -324,6 +327,8 @@ Uso e tamanho em `stats.md`.
 | public.lusha_contacts | idx_lc_user | btree | user_id, created_at | não | sim |  |
 | public.lusha_contacts | idx_lusha_contacts_bitrix_contact_id | btree | bitrix_contact_id | não | sim | `((bitrix_contact_id IS NOT NULL) AND (bitrix_contact_id <> ''::text))` |
 | public.lusha_contacts | idx_lusha_contacts_company_id | btree | company_id | não | sim |  |
+| public.lusha_contacts | idx_lusha_contacts_crm_card | btree | crm_card_id | não | sim | `(crm_card_id IS NOT NULL)` |
+| public.lusha_contacts | idx_lusha_contacts_crm_contact | btree | crm_contact_id | não | sim | `(crm_contact_id IS NOT NULL)` |
 | public.lusha_contacts | idx_lusha_contacts_dedup_hash | btree | dedup_hash | não | sim | `((dedup_hash IS NOT NULL) AND (dedup_hash <> ''::text))` |
 | public.lusha_contacts | idx_lusha_contacts_email_recusado | btree | organization_id | não | sim | `(email_validation_status = ANY (ARRAY['invalido'::text, 'inexistente'::text]))` |
 | public.lusha_contacts | idx_lusha_contacts_linkedin_cache | btree | last_enriched_at | não | sim | `((linkedin_url IS NOT NULL) AND (btrim(linkedin_url) <> ''::text) AND (last_enriched_at IS NOT NULL))` |
@@ -414,6 +419,7 @@ Uso e tamanho em `stats.md`.
 | public.org_violation_alerts | idx_org_violation_alerts_org_time | btree | organization_id, triggered_at | não | sim |  |
 | public.org_violation_alerts | org_violation_alerts_pkey | btree | id | sim | sim |  |
 | public.organization_invites | idx_invites_org | btree | organization_id | não | sim |  |
+| public.organization_invites | organization_invites_email_idx | btree |  | não | sim | `(email IS NOT NULL)` |
 | public.organization_invites | organization_invites_pkey | btree | id | sim | sim |  |
 | public.organization_invites | organization_invites_token_key | btree | token | sim | sim |  |
 | public.organization_members | idx_org_members_active | btree | organization_id, user_id | não | sim | `(deleted_at IS NULL)` |

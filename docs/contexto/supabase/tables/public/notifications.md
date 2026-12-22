@@ -1,5 +1,7 @@
 # public.notifications
 
+> Aviso dentro do produto para uma pessoa (tipo, titulo, mensagem e se ja foi lido).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -103,14 +105,15 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_notifications_prevent_uid_change | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

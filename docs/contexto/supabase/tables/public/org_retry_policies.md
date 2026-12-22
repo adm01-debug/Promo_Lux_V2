@@ -1,5 +1,7 @@
 # public.org_retry_policies
 
+> Politica de retentativa em vigor na organizacao e de qual sugestao ela veio.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -64,7 +66,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

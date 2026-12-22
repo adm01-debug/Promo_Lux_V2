@@ -1,0 +1,25 @@
+-- =============================================================================
+-- Pedido de titular: remove a sobrecarga antiga de `create_dsar_request`
+-- =============================================================================
+-- Descoberto ao testar o A-158: existem DUAS versoes da funcao em producao
+-- (`origin/contexto`: `create_dsar_request__9fe7aae32db1180a.sql` com 7
+-- parametros e `__bde07900e0be9ec5.sql` com 9, que acrescentou
+-- `_subject_handles`/`_subject_urls`). A antiga nunca foi removida.
+--
+-- Consequencia real: o painel de privacidade chama a RPC com argumentos
+-- nomeados e o supabase-js **descarta chave com valor `undefined`**. Quando o
+-- operador nao preenche @handles nem URLs — o caso comum — o corpo chega com
+-- `_org_id, _request_type, _subject_email, _subject_name, _legal_basis,
+-- _notes`, que SERVE NAS DUAS versoes, e o Postgres recusa:
+--
+--   ERROR: function public.create_dsar_request(...) is not unique
+--   HINT: Could not choose a best candidate function.
+--
+-- Reproduzido no Postgres descartavel com o mesmo schema (migration 006 em
+-- diante replicada). Ou seja, registrar pedido de titular sem handle/URL falha.
+--
+-- A versao de 9 parametros faz tudo o que a de 7 fazia (os dois parametros
+-- novos tem default NULL), entao a antiga sai. Nenhum chamador usa a de 7:
+-- varredura em `src/`, `e2e/` e `supabase/functions/` so acha a chamada do
+-- painel, que manda os nomes novos.
+DROP FUNCTION IF EXISTS public.create_dsar_request(uuid, text, text, text, uuid, text, text)

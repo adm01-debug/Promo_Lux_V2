@@ -1,5 +1,7 @@
 # public.sla_autotune_runs
 
+> Cada ajuste automatico de prazo de fila: valor antigo, novo, se foi aplicado e o motivo.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -62,7 +64,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

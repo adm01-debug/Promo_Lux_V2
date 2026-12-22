@@ -1,5 +1,7 @@
 # public.campaign_events
 
+> Evento de rastreio de campanha (abertura, clique, descadastro) com URL, IP e agente, usado para montar as taxas.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -75,7 +77,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

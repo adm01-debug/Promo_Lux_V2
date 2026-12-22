@@ -1,5 +1,7 @@
 # public.automation_steps
 
+> Passo de uma execucao de automacao ou raspagem, com estado, mensagem e o retorno de cada etapa.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -99,6 +101,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_automation_steps | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | update_automation_steps_updated_at_trigger | BEFORE | UPDATE | ROW | enabled | public.update_automation_steps_updated_at |
 
 
@@ -106,7 +109,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

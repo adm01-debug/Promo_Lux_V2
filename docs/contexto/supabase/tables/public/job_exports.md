@@ -1,12 +1,14 @@
 # public.job_exports
 
+> Pedido de exportacao do resultado de uma raspagem (formato, estado e link do arquivo).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -22,7 +24,7 @@
 | 4 | `organization_id` | `uuid` | sim |  |  |  |
 | 5 | `format` | `text` | não |  |  |  |
 | 6 | `status` | `text` | sim | `'pending'::text` |  |  |
-| 7 | `file_url` | `text` | sim |  |  | Caminho do CSV no bucket privado job-exports. NULL quando o arquivo nunca foi gravado ou ja foi expurgado pela retencao (status = expired). |
+| 7 | `file_url` | `text` | sim |  |  | Caminho do CSV no bucket privado job-exports. So aceita o caminho canonico da propria linha (<user_id>/<job_id>/<id>.csv): sem isso daria para apontar para o arquivo de outra empresa (A-006). |
 | 8 | `created_at` | `timestamp with time zone` | sim | `now()` |  |  |
 
 
@@ -30,6 +32,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| job_exports_file_url_canonico | CHECK | `CHECK (file_url IS NULL OR file_url = (((((user_id::text \|\| '/'::text) \|\| job_id::text) \|\| '/'::text) \|\| id::text) \|\| '.csv'::text)) NOT VALID` |  |  | não |
 | job_exports_job_id_fkey | FOREIGN KEY | `FOREIGN KEY (job_id) REFERENCES scrape_jobs(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | job_exports_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | job_exports_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
@@ -50,27 +53,58 @@
 
 ## Policies (RLS)
 
-### `Users can manage their own exports`
+### `Dono apaga as proprias exportacoes`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
+| USING | `(auth.uid() = user_id)` |
+| WITH CHECK |  |
+
+### `Dono atualiza exportacao com caminho canonico`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(auth.uid() = user_id)` |
+| WITH CHECK | `((auth.uid() = user_id) AND ((file_url IS NULL) OR (file_url = ((((((user_id)::text \|\| '/'::text) \|\| (job_id)::text) \|\| '/'::text) \|\| (id)::text) \|\| '.csv'::text))))` |
+
+### `Dono cria exportacao com caminho canonico`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `((auth.uid() = user_id) AND ((file_url IS NULL) OR (file_url = ((((((user_id)::text \|\| '/'::text) \|\| (job_id)::text) \|\| '/'::text) \|\| (id)::text) \|\| '.csv'::text))))` |
+
+### `Dono le as proprias exportacoes`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
 | USING | `(auth.uid() = user_id)` |
 | WITH CHECK |  |
 
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_audit_job_exports | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

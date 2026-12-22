@@ -1,5 +1,7 @@
 # public.company_reviews
 
+> Avaliacoes publicas da empresa (nota, texto e resposta do dono) trazidas do Google Maps.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -94,14 +96,15 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_audit_company_reviews | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

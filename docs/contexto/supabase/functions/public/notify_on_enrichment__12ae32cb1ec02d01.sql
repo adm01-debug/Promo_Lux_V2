@@ -5,11 +5,12 @@ CREATE OR REPLACE FUNCTION public.notify_on_enrichment()
  SET search_path TO 'public'
 AS $function$
 BEGIN
-  IF NEW.enriched = true AND (OLD.enriched IS NULL OR OLD.enriched = false) THEN
-    INSERT INTO public.notifications (user_id, organization_id, type, title, message, metadata)
+  IF NEW.enriched = true AND (OLD.enriched IS NULL OR OLD.enriched = false)
+     AND public.quer_notificacao(NEW.user_id, 'enrichment') THEN
+    INSERT INTO public.notifications (organization_id, user_id, type, title, message, metadata)
     VALUES (
+      NEW.organization_id,
       NEW.user_id,
-      NEW.organization_id,   -- ← FIX: usa o org_id do próprio registro
       'enrichment',
       'Empresa enriquecida',
       'A empresa "' || NEW.name || '" foi enriquecida com sucesso.',

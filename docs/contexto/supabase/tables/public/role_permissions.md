@@ -1,5 +1,7 @@
 # public.role_permissions
 
+> Matriz de permissoes por papel e recurso (ver, criar, alterar, excluir, gerenciar). O menu, a tela e o banco leem daqui.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

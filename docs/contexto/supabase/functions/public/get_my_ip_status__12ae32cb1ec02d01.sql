@@ -16,7 +16,12 @@ BEGIN
   END IF;
 
   SELECT organization_id, last_known_ip INTO _org_id, _ip
-  FROM public.organization_members WHERE user_id = _uid LIMIT 1;
+  FROM public.organization_members
+  WHERE user_id = _uid
+    -- A-015: vinculo morto nao define a organizacao desta tela.
+    AND deleted_at IS NULL
+    AND scim_active
+  LIMIT 1;
   IF _org_id IS NULL THEN
     RETURN jsonb_build_object('allowed', true, 'enabled', false, 'ip', null, 'rules', 0);
   END IF;

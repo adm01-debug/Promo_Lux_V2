@@ -1,5 +1,7 @@
 # public.org_scrape_rate_limits
 
+> Teto de raspagem da organizacao: quantas tarefas ao mesmo tempo e quantas por hora.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -75,7 +77,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

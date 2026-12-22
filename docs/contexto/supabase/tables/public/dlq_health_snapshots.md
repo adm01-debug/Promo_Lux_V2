@@ -1,5 +1,7 @@
 # public.dlq_health_snapshots
 
+> Foto periodica de cada fila de erros: total, pendentes, reprocessados e idade do item mais antigo.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -66,7 +68,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

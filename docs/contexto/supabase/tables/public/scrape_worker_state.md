@@ -1,5 +1,7 @@
 # public.scrape_worker_state
 
+> Estado de cada worker de fila: quando pode rodar de novo, tamanho do ultimo lote e quantos lotes vieram vazios.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

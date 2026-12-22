@@ -1,5 +1,7 @@
 # public.webhook_deliveries
 
+> Cada tentativa de entrega de webhook: payload, status HTTP, erro, tentativas e proxima tentativa.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -97,7 +99,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

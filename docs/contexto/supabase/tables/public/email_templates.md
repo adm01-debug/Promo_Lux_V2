@@ -1,5 +1,7 @@
 # public.email_templates
 
+> Modelo de e-mail reutilizavel (assunto, corpo, variaveis, sequencia) com contagem de uso e versao.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -112,6 +114,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
+| trg_audit_email_templates | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_email_templates_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

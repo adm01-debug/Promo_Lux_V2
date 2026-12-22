@@ -23,6 +23,9 @@ BEGIN
     OR EXISTS (
       SELECT 1 FROM public.organization_members m
       WHERE m.user_id = _uid AND m.role = 'admin'::public.app_role
+        -- A-015: ex-admin nao e admin.
+        AND m.deleted_at IS NULL
+        AND m.scim_active
     )
   ) INTO _is_admin;
 

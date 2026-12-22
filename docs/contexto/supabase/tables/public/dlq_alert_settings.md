@@ -1,5 +1,7 @@
 # public.dlq_alert_settings
 
+> Quantos itens pendentes na fila de erros disparam alerta, por tipo de fila, com carencia.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -96,7 +98,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

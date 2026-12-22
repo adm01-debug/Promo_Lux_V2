@@ -1,5 +1,7 @@
 # public.reaper_alert_settings
 
+> Quando o limpador de tarefas travadas deve alertar: minimo de itens mortos por rodada e horas sem rodar.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -85,6 +87,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_reaper_alert_settings | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_reaper_alert_settings_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
@@ -92,7 +95,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

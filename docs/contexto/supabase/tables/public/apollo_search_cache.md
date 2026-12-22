@@ -1,5 +1,7 @@
 # public.apollo_search_cache
 
+> Cache de busca por dominio no Apollo, com validade e contagem de acertos.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -65,7 +67,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

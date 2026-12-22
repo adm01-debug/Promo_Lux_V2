@@ -73,6 +73,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_mirror_contacts | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_mirror_contacts_updated_at | BEFORE | UPDATE | ROW | enabled | public.tg_mirror_set_updated_at |
 
 

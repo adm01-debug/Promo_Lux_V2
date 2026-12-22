@@ -1,5 +1,7 @@
 # public.changelog_entries
 
+> Novidades do produto publicadas para os usuarios (titulo, texto, categoria e versao).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -69,7 +71,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_audit_changelog_entries | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 
 
 ## Grants

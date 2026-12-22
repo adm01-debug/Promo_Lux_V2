@@ -1,5 +1,7 @@
 # public.scrape_results
 
+> Resultado bruto de uma raspagem, ligado a tarefa e a empresa criada, com a marca de ja processado.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -115,14 +117,15 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_prevent_user_id_change_scrape_results | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

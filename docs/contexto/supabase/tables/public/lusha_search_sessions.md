@@ -1,5 +1,7 @@
 # public.lusha_search_sessions
 
+> Cada busca de contatos no Oraculo: o que foi pedido, quantos vieram, quantos foram enriquecidos e o estado da sessao.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -145,7 +147,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

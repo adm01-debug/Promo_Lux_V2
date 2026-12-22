@@ -1,5 +1,7 @@
 # public.bulk_imports
 
+> Cada importacao de planilha: arquivo, quantas linhas entraram, quantas foram puladas e os erros por linha.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -82,7 +84,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_audit_bulk_imports | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 
 
 ## Grants

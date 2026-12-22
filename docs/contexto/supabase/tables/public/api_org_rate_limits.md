@@ -1,5 +1,7 @@
 # public.api_org_rate_limits
 
+> Contagem de chamadas por organizacao dentro da janela de tempo, somando todas as chaves.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

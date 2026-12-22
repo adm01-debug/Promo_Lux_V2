@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.nba_recommend(_days_since integer, _win_prob i
  RETURNS jsonb
  LANGUAGE plpgsql
  IMMUTABLE
- SET search_path TO 'pg_catalog'
+ SET search_path TO 'public', 'pg_catalog'
 AS $function$
 DECLARE
   v_action text;

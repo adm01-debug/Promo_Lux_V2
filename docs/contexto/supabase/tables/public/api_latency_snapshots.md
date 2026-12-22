@@ -1,5 +1,7 @@
 # public.api_latency_snapshots
 
+> Foto periodica do desempenho da API por rota (requisicoes, erros, p50/p95/p99).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -67,7 +69,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

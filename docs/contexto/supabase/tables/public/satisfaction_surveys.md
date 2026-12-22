@@ -103,6 +103,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_satisfaction_surveys | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_satisfaction_surveys_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

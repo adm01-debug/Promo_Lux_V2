@@ -1,5 +1,7 @@
 # public.web_scrape_queue
 
+> Fila de leitura de paginas da web: URL, formatos pedidos, esquema de extracao e limites por tarefa.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -96,7 +98,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

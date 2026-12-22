@@ -6,4 +6,4 @@ Schemas internos do Supabase ficam fora da introspecção geral (`_analytics, _r
 |---|---|---|---|
 | _mcp_audit_test | postgres |  |  |
 | _v3_audit | postgres |  |  |
-| public | postgres | anon, authenticated, service_role |  |
+| public | postgres | anon, authenticated, service_role | Schema da aplicacao. Visitante sem login (anon) nao tem privilegio de tabela nem de view aqui (A-016): o que e publico passa por RPC SECURITY DEFINER com EXECUTE para anon. |

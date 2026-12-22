@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.compute_sla_backoff(p_sla_seconds integer, p_a
  RETURNS interval
  LANGUAGE plpgsql
  IMMUTABLE
- SET search_path TO 'pg_catalog'
+ SET search_path TO 'public', 'pg_catalog'
 AS $function$
 DECLARE
   v_base INT;
@@ -17,7 +17,10 @@ BEGIN
   ELSE
     v_base := 20; v_cap := 600;
   END IF;
+
+  -- exp backoff: base * 2^(attempt-1), com teto = cap
   v_delay := LEAST(v_cap, v_base * (1 << LEAST(v_attempt - 1, 10)));
+  -- jitter determinístico de +/- 20% baseado em attempt
   v_delay := v_delay + ((v_delay / 5) * ((v_attempt % 3) - 1));
   v_delay := GREATEST(v_delay, 1);
   RETURN make_interval(secs => v_delay);

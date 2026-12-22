@@ -4,12 +4,18 @@ CREATE OR REPLACE FUNCTION public.prune_dlq_health_snapshots()
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-DECLARE v_count integer := 0;
+DECLARE
+  v_count integer := 0;
 BEGIN
-  IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN
-    RAISE EXCEPTION 'Acesso negado: requer papel de administrador';
-  END IF;
-  WITH del AS (DELETE FROM public.dlq_health_snapshots WHERE captured_at < now() - interval '30 days' RETURNING 1)
+  -- A-014: a checagem manual antiga so reclamava quando havia usuario, entao
+  -- chamada sem usuario passava direto. A trava central fecha por padrao.
+  PERFORM public.assert_service_or_platform_admin();
+
+  WITH del AS (
+    DELETE FROM public.dlq_health_snapshots
+    WHERE captured_at < now() - interval '30 days'
+    RETURNING 1
+  )
   SELECT count(*) INTO v_count FROM del;
   RETURN v_count;
 END;

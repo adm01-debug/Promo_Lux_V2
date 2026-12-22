@@ -1,5 +1,7 @@
 # public.db_health_snapshots
 
+> Foto periodica da saude do banco: conexoes, tamanho, commits, rollbacks, deadlocks e taxa de cache.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -69,7 +71,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

@@ -1,12 +1,14 @@
 # public.workflows
 
+> Automacao montada no editor: a sequencia de passos, a configuracao e o resumo dos resultados (leads processados e qualificados).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -64,15 +66,35 @@
 
 ## Policies (RLS)
 
-### `Admins delete workflows`
+### `Matriz permite apagar workflows`
 
 | campo | valor |
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| USING | `has_permission(organization_id, auth.uid(), 'workflows'::text, 'delete'::text)` |
 | WITH CHECK |  |
+
+### `Matriz permite atualizar workflows`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_permission(organization_id, auth.uid(), 'workflows'::text, 'update'::text)` |
+| WITH CHECK | `(has_permission(organization_id, auth.uid(), 'workflows'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'workflows'::text, 'delete'::text)))` |
+
+### `Matriz permite inserir workflows`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `has_permission(organization_id, auth.uid(), 'workflows'::text, 'create'::text)` |
 
 ### `Members view workflows`
 
@@ -84,25 +106,15 @@
 | USING | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |
 | WITH CHECK |  |
 
-### `SDR+ insert workflows`
+### `Quem pode excluir enxerga a lixeira de workflows`
 
 | campo | valor |
 |---|---|
-| comando | INSERT |
+| comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING |  |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
-
-### `SDR+ update workflows`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
+| USING | `((deleted_at IS NOT NULL) AND (has_permission(organization_id, auth.uid(), 'workflows'::text, 'delete'::text) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` |
+| WITH CHECK |  |
 
 ### `Service can manage workflows`
 
@@ -121,6 +133,7 @@
 |---|---|---|---|---|---|
 | audit_workflows | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event |
 | guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
+| trg_prevent_user_id_change_workflows | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_soft_delete_admin_workflows | BEFORE | INSERT OR UPDATE | ROW | enabled | public.enforce_soft_delete_admin_only |
 | trg_workflows_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
@@ -129,7 +142,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

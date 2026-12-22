@@ -107,6 +107,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_message_channels | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_message_channels_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

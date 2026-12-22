@@ -1,5 +1,7 @@
 # public.queue_sla_defaults
 
+> Prazo padrao de cada tipo de fila e se ele pode ser ajustado automaticamente.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

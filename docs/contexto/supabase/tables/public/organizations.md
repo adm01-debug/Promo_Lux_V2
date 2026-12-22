@@ -1,5 +1,7 @@
 # public.organizations
 
+> Workspace (empresa cliente) que separa todos os dados do produto; guarda dono, apelido na URL, exigencia de MFA, bloqueio por IP e enriquecimento automatico por CNPJ.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -23,9 +25,10 @@
 | 5 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 6 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 7 | `ip_allowlist_enabled` | `boolean` | não | `false` |  | Quando true, apenas IPs em ip_allowlist (ou de orgs sem regra) acessam dados. Default false. |
-| 8 | `last_known_ip` | `text` | sim |  |  |  |
+| 8 | `last_known_ip` | `text` | sim |  |  | Ultimo IP visto na organizacao (compatibilidade). Dado pessoal: `authenticated` nao tem SELECT nesta coluna (A-159). |
 | 9 | `scim_token_hash` | `text` | sim |  |  | SHA-256 do bearer token SCIM da org; comparado pelo edge function scim |
 | 10 | `mfa_required` | `boolean` | não | `false` |  | H3: organizacao exige segundo fator (TOTP) de todos os membros. Entra desligada; liga/desliga por set_org_mfa_required(). |
+| 11 | `cnpj_auto_enrich_enabled` | `boolean` | não | `true` |  | A-114: organizacao consulta o CNPJa automaticamente ao digitar um CNPJ valido. Entra ligada; liga/desliga por set_org_cnpj_auto_enrich(). |
 
 
 ## Constraints
@@ -67,6 +70,7 @@
 | public.company_lifecycle_history | company_lifecycle_history_organization_id_fkey | organization_id | CASCADE |
 | public.company_reviews | company_reviews_organization_id_fkey | organization_id | CASCADE |
 | public.company_score_history | company_score_history_organization_id_fkey | organization_id | CASCADE |
+| public.consent_records | consent_records_organization_id_fkey | organization_id | CASCADE |
 | public.dashboard_layouts | dashboard_layouts_organization_id_fkey | organization_id | CASCADE |
 | public.data_subject_requests | data_subject_requests_organization_id_fkey | organization_id | CASCADE |
 | public.deal_activities | deal_activities_organization_id_fkey | organization_id | CASCADE |
@@ -159,8 +163,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(id, auth.uid(), 'admin'::app_role)` |
-| WITH CHECK | `has_org_role(id, auth.uid(), 'admin'::app_role)` |
+| USING | `(has_org_role(id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
+| WITH CHECK | `(has_org_role(id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 
 ### `Authenticated users can create organizations`
 
@@ -189,7 +193,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(owner_id = auth.uid())` |
+| USING | `((owner_id = auth.uid()) AND aal2_quando_mfa_obrigatorio())` |
 | WITH CHECK |  |
 
 
@@ -207,7 +211,22 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | DELETE, INSERT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| cnpj_auto_enrich_enabled | authenticated | SELECT |
+| created_at | authenticated | SELECT |
+| id | authenticated | SELECT |
+| ip_allowlist_enabled | authenticated | SELECT |
+| mfa_required | authenticated | SELECT |
+| name | authenticated | SELECT |
+| owner_id | authenticated | SELECT |
+| scim_token_hash | authenticated | SELECT |
+| slug | authenticated | SELECT |
+| updated_at | authenticated | SELECT |

@@ -1,5 +1,7 @@
 # public.scrape_queue
 
+> Fila de trabalho da raspagem: payload, tentativas, proxima tentativa, reserva do worker e prioridade.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -86,7 +88,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

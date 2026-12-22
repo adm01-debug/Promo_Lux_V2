@@ -21,7 +21,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `organization_id` | `uuid` | não |  |  |  |
-| 3 | `user_id` | `uuid` | não |  |  |  |
+| 3 | `user_id` | `uuid` | não | `auth.uid()` |  | A-118: autor da meta. Nasce de auth.uid(); nao confundir com owner_id, que e o vendedor cobrado pela meta. |
 | 4 | `owner_id` | `uuid` | sim |  |  |  |
 | 5 | `period` | `text` | não |  |  |  |
 | 6 | `period_start` | `date` | não |  |  |  |
@@ -101,6 +101,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_sales_goals | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_sales_goals_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

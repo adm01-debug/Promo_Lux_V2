@@ -6,13 +6,21 @@ CREATE OR REPLACE FUNCTION public.replay_web_dead_letter_batch(p_organization_id
 AS $function$
 DECLARE
   v_user UUID := COALESCE(p_actor, auth.uid());
+  v_global boolean := false;
   v_dlq public.web_scrape_dead_letter;
   v_count INTEGER := 0;
   v_ids UUID[] := ARRAY[]::UUID[];
   v_payload JSONB;
 BEGIN
-  IF v_user IS NULL THEN RAISE EXCEPTION 'Não autenticado'; END IF;
-  IF p_organization_id IS NOT NULL AND NOT public.has_org_role(p_organization_id, v_user, 'admin') THEN
+  -- A-161: sem JWT (painel SQL com service_role, pg_cron, restore) o operador
+  -- de desastre nao tinha como drenar a fila de TODAS as organizacoes. O portao
+  -- canonico decide: service_role ou admin passa e enxerga tudo; qualquer outro
+  -- chamador continua limitado as organizacoes de que participa.
+  IF v_user IS NULL THEN
+    PERFORM public.assert_service_or_admin();
+    v_global := true;
+  END IF;
+  IF NOT v_global AND p_organization_id IS NOT NULL AND NOT public.has_org_role(p_organization_id, v_user, 'admin') THEN
     RAISE EXCEPTION 'Somente administradores da organização podem reprocessar a fila morta'
       USING ERRCODE = '42501';
   END IF;
@@ -22,7 +30,7 @@ BEGIN
     WHERE d.replayed_at IS NULL
       AND (p_organization_id IS NULL OR d.organization_id = p_organization_id)
       AND (p_dlq_ids IS NULL OR d.id = ANY(p_dlq_ids))
-      AND public.has_org_role(d.organization_id, v_user, 'admin')
+      AND (v_global OR public.has_org_role(d.organization_id, v_user, 'admin'))
     ORDER BY d.failed_at ASC
     LIMIT GREATEST(COALESCE(p_limit, 50), 1)
     FOR UPDATE SKIP LOCKED

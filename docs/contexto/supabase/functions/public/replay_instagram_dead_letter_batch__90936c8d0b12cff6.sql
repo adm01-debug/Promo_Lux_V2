@@ -6,6 +6,7 @@ CREATE OR REPLACE FUNCTION public.replay_instagram_dead_letter_batch(p_organizat
 AS $function$
 DECLARE
   v_user uuid := COALESCE(p_actor, auth.uid());
+  v_global boolean := false;
   v_cap integer := LEAST(GREATEST(COALESCE(p_limit, 50), 1), 500);
   v_replayed uuid[] := ARRAY[]::uuid[];
   v_skipped_active uuid[] := ARRAY[]::uuid[];
@@ -14,8 +15,15 @@ DECLARE
   v_new_queue_id uuid;
   v_config_hash text;
 BEGIN
-  IF v_user IS NULL THEN RAISE EXCEPTION 'Não autenticado'; END IF;
-  IF p_organization_id IS NOT NULL AND NOT public.has_org_role(p_organization_id, v_user, 'admin') THEN
+  -- A-161: sem JWT (painel SQL com service_role, pg_cron, restore) o operador
+  -- de desastre nao tinha como drenar a fila de TODAS as organizacoes. O portao
+  -- canonico decide: service_role ou admin passa e enxerga tudo; qualquer outro
+  -- chamador continua limitado as organizacoes de que participa.
+  IF v_user IS NULL THEN
+    PERFORM public.assert_service_or_admin();
+    v_global := true;
+  END IF;
+  IF NOT v_global AND p_organization_id IS NOT NULL AND NOT public.has_org_role(p_organization_id, v_user, 'admin') THEN
     RAISE EXCEPTION 'Somente administradores da organização podem reprocessar a fila morta'
       USING ERRCODE = '42501';
   END IF;
@@ -26,7 +34,7 @@ BEGIN
     FROM public.instagram_scrape_dead_letter dl
     WHERE (p_dlq_ids IS NULL OR dl.id = ANY(p_dlq_ids))
       AND (p_organization_id IS NULL OR dl.organization_id = p_organization_id)
-      AND public.has_org_role(dl.organization_id, v_user, 'admin')
+      AND (v_global OR public.has_org_role(dl.organization_id, v_user, 'admin'))
     ORDER BY dl.last_seen_at DESC
     LIMIT v_cap
     FOR UPDATE SKIP LOCKED

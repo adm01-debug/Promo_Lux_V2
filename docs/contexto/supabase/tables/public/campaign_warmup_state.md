@@ -1,5 +1,7 @@
 # public.campaign_warmup_state
 
+> Aquecimento da campanha: em que dia da rampa ela esta e quantos e-mails ja sairam hoje.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -74,6 +76,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_campaign_warmup_state | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_campaign_warmup_state_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

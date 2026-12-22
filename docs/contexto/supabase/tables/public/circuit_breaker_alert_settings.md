@@ -1,5 +1,7 @@
 # public.circuit_breaker_alert_settings
 
+> A partir de quantas falhas o disjuntor avisa, e a carencia entre avisos.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -76,7 +78,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

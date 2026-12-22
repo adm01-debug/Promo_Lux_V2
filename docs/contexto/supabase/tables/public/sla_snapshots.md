@@ -1,5 +1,7 @@
 # public.sla_snapshots
 
+> Foto periodica do cumprimento de prazo por fila: amostra, violacoes e percentis de espera.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

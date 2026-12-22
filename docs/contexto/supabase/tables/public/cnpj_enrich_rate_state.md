@@ -1,5 +1,7 @@
 # public.cnpj_enrich_rate_state
 
+> Controle de ritmo das chamadas de CNPJ por provedor (janela e quantidade no periodo).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -52,7 +54,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

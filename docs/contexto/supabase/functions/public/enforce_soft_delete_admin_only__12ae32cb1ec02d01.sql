@@ -29,12 +29,19 @@ BEGIN
   END IF;
 
   IF v_entrando THEN
+    -- A-008: a matriz de permissoes editada pelo admin tambem decide aqui.
+    IF public.has_permission(NEW.organization_id, v_uid, TG_TABLE_NAME, 'delete') THEN
+      RETURN NEW;
+    END IF;
+
     RAISE EXCEPTION
-      'Somente administrador da organizacao pode excluir registros de %', TG_TABLE_NAME
-      USING HINT = 'A exclusao aqui e reversivel (lixeira) e exige papel admin.',
+      'Sem permissao para excluir registros de % nesta organizacao', TG_TABLE_NAME
+      USING HINT = 'A exclusao aqui e reversivel (lixeira) e exige a acao "excluir" na matriz de permissoes do seu papel.',
             ERRCODE = '42501';
   END IF;
 
+  -- Restaurar segue sendo ato de admin, como em guard_soft_delete_apenas_admin
+  -- (20261202060900) e em lixeira_exige_admin: a matriz nao abre esta porta.
   RAISE EXCEPTION
     'Somente administrador da organizacao pode restaurar registros de %', TG_TABLE_NAME
     USING ERRCODE = '42501';

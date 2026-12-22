@@ -1,5 +1,7 @@
 # public.partition_policies
 
+> Regra que diz a partir de quantas linhas ou bytes uma tabela deveria ser particionada.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -71,6 +73,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_partition_policies | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_partition_policies_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
@@ -78,7 +81,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

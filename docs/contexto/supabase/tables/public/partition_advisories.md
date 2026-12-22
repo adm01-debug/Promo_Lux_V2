@@ -1,5 +1,7 @@
 # public.partition_advisories
 
+> Aviso gerado quando uma tabela passou do limite da regra de particionamento, com a recomendacao e o aceite.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -81,7 +83,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

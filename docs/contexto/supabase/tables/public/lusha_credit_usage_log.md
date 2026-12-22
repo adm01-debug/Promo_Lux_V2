@@ -1,5 +1,7 @@
 # public.lusha_credit_usage_log
 
+> Consumo de creditos do Oraculo por chamada: operacao, creditos cobrados e registros devolvidos.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -38,7 +40,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| lusha_credit_usage_log_operation_check | CHECK | `CHECK (operation = ANY (ARRAY['search_contacts'::text, 'enrich_contact'::text, 'enrich_company'::text, 'decision_makers'::text, 'lookalike_contacts'::text, 'lookalike_companies'::text, 'signals_contacts'::text, 'signals_companies'::text, 'website_visits'::text]))` |  |  | sim |
+| lusha_credit_usage_log_operation_check | CHECK | `CHECK (operation = ANY (ARRAY['reveal'::text, 'search_contacts'::text, 'enrich_contact'::text, 'enrich_company'::text, 'decision_makers'::text, 'lookalike_contacts'::text, 'lookalike_companies'::text, 'signals_contacts'::text, 'signals_companies'::text, 'website_visits'::text]))` |  |  | sim |
 | lusha_credit_usage_log_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE NOT VALID` | CASCADE | NO ACTION | não |
 | lusha_credit_usage_log_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
@@ -84,7 +86,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

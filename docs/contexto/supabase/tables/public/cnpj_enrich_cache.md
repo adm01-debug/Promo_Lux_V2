@@ -1,5 +1,7 @@
 # public.cnpj_enrich_cache
 
+> Cache da consulta por CNPJ por provedor, com validade e contagem de acertos, para nao pagar duas vezes pelo mesmo dado.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -57,7 +59,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

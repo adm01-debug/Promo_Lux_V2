@@ -7,9 +7,9 @@ AS $function$
 DECLARE
   v_count integer := 0;
 BEGIN
-  IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN
-    RAISE EXCEPTION 'Acesso negado: requer papel de administrador';
-  END IF;
+  -- A-014: a checagem manual antiga so reclamava quando havia usuario, entao
+  -- chamada sem usuario passava direto. A trava central fecha por padrao.
+  PERFORM public.assert_service_or_platform_admin();
 
   INSERT INTO public.api_latency_snapshots (
     organization_id, path, requests, errors, error_rate, p50_ms, p95_ms, p99_ms

@@ -1,5 +1,7 @@
 # public.instagram_scrape_dead_letter
 
+> Item da fila do Instagram que esgotou as tentativas, com a classe do erro, para reprocessamento.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -68,7 +70,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

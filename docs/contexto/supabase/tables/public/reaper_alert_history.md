@@ -1,5 +1,7 @@
 # public.reaper_alert_history
 
+> Alertas do limpador de tarefas travadas ja disparados, com o que foi encontrado.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

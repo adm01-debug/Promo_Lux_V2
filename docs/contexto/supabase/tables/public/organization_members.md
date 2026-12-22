@@ -1,5 +1,7 @@
 # public.organization_members
 
+> Vinculo de uma pessoa com uma organizacao e o papel dela (admin, manager, sdr, viewer). E a tabela que todas as politicas de acesso consultam.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -25,7 +27,7 @@
 | 6 | `deleted_at` | `timestamp with time zone` | sim |  |  | Soft delete: preenchido ao remover membro. NULL = ativo. |
 | 7 | `scim_external_id` | `text` | sim |  |  | ID externo do usuario no IdP (Okta, Azure AD, etc.) — preenchido pelo SCIM endpoint |
 | 8 | `scim_active` | `boolean` | não | `true` |  | Status de provisionamento SCIM; false = usuario desprovisionado pelo IdP. Vinculo inativo deixa de passar em is_org_member/has_org_role (exceto o dono da organizacao). |
-| 9 | `last_known_ip` | `text` | sim |  |  |  |
+| 9 | `last_known_ip` | `text` | sim |  |  | Ultimo IP visto para este vinculo. Dado pessoal: `authenticated` nao tem SELECT nesta coluna (A-159). Leitura pelo proprio usuario via `get_my_ip_status`; pelo admin via `org_member_last_ips`. |
 
 
 ## Constraints
@@ -60,7 +62,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| WITH CHECK | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 
 ### `Admins can remove members or self leave`
 
@@ -69,7 +71,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) OR (user_id = auth.uid()))` |
+| USING | `((has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio()) OR (user_id = auth.uid()))` |
 | WITH CHECK |  |
 
 ### `Admins can update members`
@@ -79,8 +81,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| USING | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
+| WITH CHECK | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 
 ### `Members can view co-members`
 
@@ -105,7 +107,20 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | DELETE, INSERT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| created_at | authenticated | SELECT |
+| deleted_at | authenticated | SELECT |
+| id | authenticated | SELECT |
+| organization_id | authenticated | SELECT |
+| role | authenticated | SELECT |
+| scim_active | authenticated | SELECT |
+| scim_external_id | authenticated | SELECT |
+| user_id | authenticated | SELECT |

@@ -1,5 +1,7 @@
 # public.sla_alert_settings
 
+> Percentual de violacao de prazo que dispara alerta, a janela observada e a amostra minima.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -91,6 +93,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_sla_alert_settings | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | update_sla_alert_settings_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
@@ -98,7 +101,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

@@ -1,5 +1,7 @@
 # public.user_roles
 
+> Papel GLOBAL da pessoa na plataforma (nao o da organizacao). Fonte de `has_role`, usada nas telas de administracao do produto.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -72,7 +74,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

@@ -1,5 +1,7 @@
 # public.data_subject_requests
 
+> Pedido de titular de dados (acesso, portabilidade ou exclusao) com prazo legal, estado e quem atendeu.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -92,7 +94,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_audit_data_subject_requests | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 
 
 ## Grants

@@ -17,11 +17,18 @@ BEGIN
   -- Por vinculo: cada usuario guarda o proprio IP.
   UPDATE public.organization_members
      SET last_known_ip = _ip
-   WHERE user_id = _uid AND last_known_ip IS DISTINCT FROM _ip;
+   WHERE user_id = _uid
+     AND deleted_at IS NULL
+     AND scim_active
+     AND last_known_ip IS DISTINCT FROM _ip;
 
   -- Ultimo acesso da organizacao (compatibilidade com telas existentes).
   SELECT organization_id INTO _org_id
-  FROM public.organization_members WHERE user_id = _uid LIMIT 1;
+  FROM public.organization_members
+  WHERE user_id = _uid
+    AND deleted_at IS NULL
+    AND scim_active
+  LIMIT 1;
   IF _org_id IS NULL THEN RETURN; END IF;
 
   UPDATE public.organizations SET last_known_ip = _ip WHERE id = _org_id;

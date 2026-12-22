@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.normal_two_sided_p(_z double precision)
  RETURNS numeric
  LANGUAGE sql
  IMMUTABLE PARALLEL SAFE
- SET search_path TO 'pg_catalog'
+ SET search_path TO 'public', 'pg_catalog'
 AS $function$
   SELECT CASE
     WHEN _z IS NULL THEN NULL

@@ -1,5 +1,7 @@
 # public.instagram_scrape_results
 
+> Resultado de uma raspagem do Instagram: conteudo normalizado e payload bruto do provedor.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -68,7 +70,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

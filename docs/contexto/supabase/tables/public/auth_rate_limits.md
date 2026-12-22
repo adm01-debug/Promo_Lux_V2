@@ -1,5 +1,7 @@
 # public.auth_rate_limits
 
+> Tentativas de entrada por identificador, com bloqueio temporario depois de erros seguidos.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -56,14 +58,15 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| tr_update_auth_rate_limits_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

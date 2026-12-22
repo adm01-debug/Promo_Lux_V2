@@ -57,6 +57,10 @@
 | public.company_reviews | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.company_score_history | company_id | public.companies | id | CASCADE | NO ACTION |
 | public.company_score_history | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.consent_records | company_id | public.companies | id | SET NULL | NO ACTION |
+| public.consent_records | created_by | auth.users | id | SET NULL | NO ACTION |
+| public.consent_records | organization_id | public.organizations | id | CASCADE | NO ACTION |
+| public.consent_records | stakeholder_id | public.stakeholders | id | SET NULL | NO ACTION |
 | public.dashboard_layouts | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.data_subject_requests | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.deal_activities | deal_id | public.deals | id | CASCADE | NO ACTION |
@@ -105,6 +109,8 @@
 | public.lead_scores | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.lead_scores | stakeholder_id | public.stakeholders | id | CASCADE | NO ACTION |
 | public.lusha_contacts | company_id | public.companies | id | SET NULL | NO ACTION |
+| public.lusha_contacts | crm_card_id | public.deals | id | SET NULL | NO ACTION |
+| public.lusha_contacts | crm_contact_id | public.stakeholders | id | SET NULL | NO ACTION |
 | public.lusha_contacts | organization_id | public.organizations | id | RESTRICT | NO ACTION |
 | public.lusha_contacts | session_id | public.lusha_search_sessions | id | SET NULL | NO ACTION |
 | public.lusha_contacts | stakeholder_id | public.stakeholders | id | SET NULL | NO ACTION |

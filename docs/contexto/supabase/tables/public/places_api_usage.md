@@ -1,5 +1,7 @@
 # public.places_api_usage
 
+> Consumo mensal da API de Places por faixa de preco e o custo estimado em dolar.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -70,7 +72,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

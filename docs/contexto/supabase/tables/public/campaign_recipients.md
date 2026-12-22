@@ -1,5 +1,7 @@
 # public.campaign_recipients
 
+> Pessoa incluida numa campanha e o estado dela na sequencia: passo atual, aberturas, cliques, resposta e descadastro.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -76,7 +78,7 @@
 |---|---|---|---|---|---|---|
 | campaign_recipients_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX campaign_recipients_pkey ON public.campaign_recipients USING btree (id)` |
 | idx_campaign_recipients_campaign | btree | campaign_id | não | sim |  | `CREATE INDEX idx_campaign_recipients_campaign ON public.campaign_recipients USING btree (campaign_id)` |
-| idx_campaign_recipients_campaign_stakeholder | btree | campaign_id, stakeholder_id | sim | sim | `(stakeholder_id IS NOT NULL)` | `CREATE UNIQUE INDEX idx_campaign_recipients_campaign_stakeholder ON public.campaign_recipients USING btree (campaign_id, stakeholder_id) WHERE (stakeholder_id IS NOT NULL)` |
+| idx_campaign_recipients_campaign_stakeholder | btree | campaign_id, stakeholder_id | sim | sim |  | `CREATE UNIQUE INDEX idx_campaign_recipients_campaign_stakeholder ON public.campaign_recipients USING btree (campaign_id, stakeholder_id)` |
 | idx_campaign_recipients_campaign_status | btree | campaign_id, status | não | sim |  | `CREATE INDEX idx_campaign_recipients_campaign_status ON public.campaign_recipients USING btree (campaign_id, status)` |
 | idx_campaign_recipients_company | btree | company_id | não | sim |  | `CREATE INDEX idx_campaign_recipients_company ON public.campaign_recipients USING btree (company_id)` |
 | idx_campaign_recipients_email | btree | campaign_id, email | não | sim |  | `CREATE INDEX idx_campaign_recipients_email ON public.campaign_recipients USING btree (campaign_id, email)` |
@@ -135,6 +137,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | sync_suppression_on_recipient_status | AFTER | UPDATE | ROW | enabled | public.sync_suppression_from_recipient |
+| trg_audit_campaign_recipients | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_campaign_recipients_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_recipient_ciclo_de_vida | AFTER | UPDATE | ROW | enabled | public.trg_recipient_ciclo_de_vida |
 
@@ -143,7 +146,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

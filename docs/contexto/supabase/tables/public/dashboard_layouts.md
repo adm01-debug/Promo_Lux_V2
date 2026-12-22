@@ -1,5 +1,7 @@
 # public.dashboard_layouts
 
+> Arranjo de widgets que cada pessoa salvou para um painel.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -101,6 +103,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_audit_dashboard_layouts | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 | trg_dashboard_layouts_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

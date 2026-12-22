@@ -9,7 +9,9 @@ DECLARE
   v_recent integer; v_peak numeric; v_last timestamptz; v_admin uuid; v_notified integer; v_alerts integer := 0;
   v_er_crit numeric; v_er_recent integer; v_er_peak numeric; v_er_requests bigint;
 BEGIN
-  IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'Acesso negado'; END IF;
+  -- A-014: a checagem manual antiga so reclamava quando havia usuario, entao
+  -- chamada sem usuario passava direto. A trava central fecha por padrao.
+  PERFORM public.assert_service_or_platform_admin();
   FOR v_rec IN SELECT DISTINCT organization_id, path FROM public.api_latency_snapshots WHERE captured_at >= now() - interval '24 hours' LOOP
     SELECT s.p95_critical_ms, s.consecutive, s.cooldown_hours, s.enabled, s.error_rate_critical_pct INTO v_pc, v_cons, v_cd, v_enabled, v_er_crit FROM public.api_latency_alert_settings s WHERE s.organization_id = v_rec.organization_id;
     v_pc := COALESCE(v_pc, _p95_critical_ms); v_cons := COALESCE(v_cons, _consecutive); v_cd := COALESCE(v_cd, _cooldown_hours); v_enabled := COALESCE(v_enabled, true); v_er_crit := COALESCE(v_er_crit, 5);

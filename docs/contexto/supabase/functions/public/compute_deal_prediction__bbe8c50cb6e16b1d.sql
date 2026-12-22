@@ -19,6 +19,16 @@ begin
     return;
   end if;
 
+  -- A-011: o id do negocio vinha do cliente. Sem este portao, qualquer usuario
+  -- logado lia estagio, probabilidade e valor ponderado de OUTRA empresa. A
+  -- resposta e a mesma de "nao encontrado" de proposito: nao serve de oraculo
+  -- para descobrir se o id existe.
+  if not public.chamada_de_servico()
+     and not public.is_org_member(v_deal.organization_id, auth.uid()) then
+    return query select 0, null::date, 0::numeric, '{}'::jsonb;
+    return;
+  end if;
+
   select * into v_stage from public.deal_stages where id = v_deal.stage_id;
 
   -- base: a probabilidade que o proprio funil declara para o estagio

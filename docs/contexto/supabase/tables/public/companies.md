@@ -1,12 +1,14 @@
 # public.companies
 
+> Empresa prospectada: cadastro, contato, dados de enriquecimento, nota IPC e ciclo de vida. E o registro central da prospeccao.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 6 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -100,6 +102,7 @@
 | public.company_lifecycle_history | company_lifecycle_history_company_id_fkey | company_id | CASCADE |
 | public.company_reviews | company_reviews_company_id_fkey | company_id | CASCADE |
 | public.company_score_history | company_score_history_company_id_fkey | company_id | CASCADE |
+| public.consent_records | consent_records_company_id_fkey | company_id | SET NULL |
 | public.deals | deals_company_id_fkey | company_id | SET NULL |
 | public.intent_signals | intent_signals_company_id_fkey | company_id | CASCADE |
 | public.lusha_contacts | lusha_contacts_company_id_fkey | company_id | SET NULL |
@@ -146,15 +149,35 @@
 
 ## Policies (RLS)
 
-### `Admins delete companies`
+### `Matriz permite apagar companies`
 
 | campo | valor |
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| USING | `has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text)` |
 | WITH CHECK |  |
+
+### `Matriz permite atualizar companies`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_permission(organization_id, auth.uid(), 'companies'::text, 'update'::text)` |
+| WITH CHECK | `(has_permission(organization_id, auth.uid(), 'companies'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text)))` |
+
+### `Matriz permite inserir companies`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `has_permission(organization_id, auth.uid(), 'companies'::text, 'create'::text)` |
 
 ### `Members view companies`
 
@@ -166,25 +189,15 @@
 | USING | `((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND pode_ver_registro(visibility, user_id, organization_id))` |
 | WITH CHECK |  |
 
-### `SDR+ insert companies`
+### `Quem pode excluir enxerga a lixeira de companies`
 
 | campo | valor |
 |---|---|
-| comando | INSERT |
+| comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING |  |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
-
-### `SDR+ update companies`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
+| USING | `((deleted_at IS NOT NULL) AND (has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` |
+| WITH CHECK |  |
 
 ### `Service can manage companies`
 
@@ -206,10 +219,12 @@
 | increment_companies_version | BEFORE | UPDATE | ROW | enabled | public.increment_version |
 | trg_companies_ciclo_de_vida_default | BEFORE | INSERT | ROW | enabled | public.trg_companies_ciclo_de_vida |
 | trg_companies_enrichment_notify | AFTER | UPDATE | ROW | enabled | public.notify_on_enrichment |
+| trg_companies_prevent_uid_change | BEFORE | UPDATE | ROW | enabled | public.prevent_user_id_change |
 | trg_companies_propaga_soft_delete | AFTER | UPDATE | ROW | enabled | public.propaga_soft_delete_stakeholders |
 | trg_companies_reuniao_campanha | AFTER | UPDATE | ROW | enabled | public.trg_reuniao_campanha |
 | trg_companies_score_ciclo_de_vida | AFTER | UPDATE | ROW | enabled | public.trg_companies_score_ciclo_de_vida |
 | trg_companies_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_companies_validate_ipc | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validate_ipc_score |
 | trg_soft_delete_admin_companies | BEFORE | INSERT OR UPDATE | ROW | enabled | public.enforce_soft_delete_admin_only |
 | trg_wh_companies | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.enqueue_webhook_event |
 | validate_company_rating_trg | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validate_company_rating |
@@ -219,7 +234,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | SELECT |
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

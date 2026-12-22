@@ -1,5 +1,7 @@
 # public.vault_cookie_alert_history
 
+> Alertas de cookie/segredo proximo do vencimento ja disparados, com a severidade.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

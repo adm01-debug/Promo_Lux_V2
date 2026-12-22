@@ -1,6 +1,34 @@
 # Views
 
 
+## public.consentimento_atual (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.consent_records |
+| populada | n/a |
+| comentário | Estado vigente do consentimento por titular × finalidade: a linha é o evento mais recente de consent_records. security_invoker respeita a RLS da tabela base. |
+
+
+```sql
+SELECT DISTINCT ON (organization_id, (lower(subject_email)), finalidade) organization_id,
+    lower(subject_email) AS subject_email,
+    finalidade,
+    status,
+    base_legal,
+    origem,
+    evidencia,
+    company_id,
+    stakeholder_id,
+    created_at AS decidido_em,
+    created_by
+   FROM consent_records
+  ORDER BY organization_id, (lower(subject_email)), finalidade, created_at DESC, id DESC;
+```
+
 ## public.deal_lost_reason_stats (view)
 
 | campo | valor |
@@ -35,7 +63,7 @@ SELECT d.organization_id,
 | opções | security_invoker=true |
 | depende de | public.email_templates |
 | populada | n/a |
-| comentário |  |
+| comentário | Resumo de uso dos modelos de e-mail por categoria: quantos existem, quantos foram usados, total de usos e o ultimo uso. |
 
 
 ```sql
@@ -59,7 +87,7 @@ SELECT organization_id,
 | opções | security_invoker=true |
 | depende de | public.automation_execution_logs |
 | populada | n/a |
-| comentário |  |
+| comentário | Saude do Oraculo nas ultimas 24h por fonte: eventos, erros, sucessos, taxa de sucesso e o ultimo evento. |
 
 
 ```sql
@@ -84,57 +112,68 @@ SELECT organization_id,
 | opções |  |
 | depende de | public.companies, public.deal_activities, public.deal_stages, public.deals, public.organization_members, public.profiles |
 | populada | n/a |
-| comentário | Ranking mensal por membro: negocios ganhos, receita, atividades e novas empresas. |
+| comentário | Ranking mensal por membro. Executa como dono (precisa de profiles para o nome) e filtra as linhas pela organizacao de quem consulta, via is_org_member. |
 
 
 ```sql
-WITH months AS (
-         SELECT DISTINCT date_trunc('month'::text, d.closed_at)::date AS month_start,
-            d.organization_id
-           FROM deals d
-          WHERE d.closed_at IS NOT NULL AND d.deleted_at IS NULL
-        UNION
-         SELECT DISTINCT date_trunc('month'::text, ac_1.created_at)::date AS date_trunc,
-            ac_1.organization_id
-           FROM deal_activities ac_1
-        ), base AS (
-         SELECT m.organization_id,
-            m.month_start,
-            om.user_id,
-            pr.full_name
-           FROM months m
-             JOIN organization_members om ON om.organization_id = m.organization_id
-             LEFT JOIN profiles pr ON pr.id = om.user_id
-        )
- SELECT b.organization_id,
-    b.user_id,
-    b.full_name,
-    b.month_start,
-    COALESCE(w.won_deals, 0::numeric) AS won_deals,
-    COALESCE(w.won_value, 0::numeric) AS won_value,
-    COALESCE(ac.activities, 0::numeric) AS activities,
-    COALESCE(co.new_companies, 0::numeric) AS new_companies,
-    COALESCE(w.won_value, 0::numeric) * 1.0 AS score_value,
-    COALESCE(w.won_value_by_currency, '[]'::jsonb) AS won_value_by_currency
-   FROM base b
-     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS won_deals,
-            COALESCE(sum(d.value), 0::numeric) AS won_value,
-            ( SELECT COALESCE(jsonb_agg(jsonb_build_object('currency', m.currency, 'total', m.total) ORDER BY m.total DESC), '[]'::jsonb) AS "coalesce"
-                   FROM ( SELECT COALESCE(NULLIF(upper(btrim(d2.currency)), ''::text), 'BRL'::text) AS currency,
-                            sum(d2.value) AS total
-                           FROM deals d2
-                             JOIN deal_stages s2 ON s2.id = d2.stage_id AND s2.type = 'won'::text
-                          WHERE d2.organization_id = b.organization_id AND d2.user_id = b.user_id AND d2.deleted_at IS NULL AND d2.closed_at >= b.month_start AND d2.closed_at < (b.month_start + '1 mon'::interval)
-                          GROUP BY (COALESCE(NULLIF(upper(btrim(d2.currency)), ''::text), 'BRL'::text))) m) AS won_value_by_currency
-           FROM deals d
-             JOIN deal_stages s ON s.id = d.stage_id AND s.type = 'won'::text
-          WHERE d.organization_id = b.organization_id AND d.user_id = b.user_id AND d.deleted_at IS NULL AND d.closed_at >= b.month_start AND d.closed_at < (b.month_start + '1 mon'::interval)) w ON true
-     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS activities
-           FROM deal_activities a
-          WHERE a.organization_id = b.organization_id AND a.user_id = b.user_id AND a.created_at >= b.month_start AND a.created_at < (b.month_start + '1 mon'::interval)) ac ON true
-     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS new_companies
-           FROM companies c
-          WHERE c.organization_id = b.organization_id AND c.user_id = b.user_id AND c.created_at >= b.month_start AND c.created_at < (b.month_start + '1 mon'::interval)) co ON true;
+SELECT organization_id,
+    user_id,
+    full_name,
+    month_start,
+    won_deals,
+    won_value,
+    activities,
+    new_companies,
+    score_value,
+    won_value_by_currency
+   FROM ( WITH months AS (
+                 SELECT DISTINCT date_trunc('month'::text, d.closed_at)::date AS month_start,
+                    d.organization_id
+                   FROM deals d
+                  WHERE d.closed_at IS NOT NULL AND d.deleted_at IS NULL
+                UNION
+                 SELECT DISTINCT date_trunc('month'::text, ac_1.created_at)::date AS date_trunc,
+                    ac_1.organization_id
+                   FROM deal_activities ac_1
+                ), base AS (
+                 SELECT m.organization_id,
+                    m.month_start,
+                    om.user_id,
+                    pr.full_name
+                   FROM months m
+                     JOIN organization_members om ON om.organization_id = m.organization_id
+                     LEFT JOIN profiles pr ON pr.id = om.user_id
+                )
+         SELECT b.organization_id,
+            b.user_id,
+            b.full_name,
+            b.month_start,
+            COALESCE(w.won_deals, 0::numeric) AS won_deals,
+            COALESCE(w.won_value, 0::numeric) AS won_value,
+            COALESCE(ac.activities, 0::numeric) AS activities,
+            COALESCE(co.new_companies, 0::numeric) AS new_companies,
+            COALESCE(w.won_value, 0::numeric) * 1.0 AS score_value,
+            COALESCE(w.won_value_by_currency, '[]'::jsonb) AS won_value_by_currency
+           FROM base b
+             LEFT JOIN LATERAL ( SELECT count(*)::numeric AS won_deals,
+                    COALESCE(sum(d.value), 0::numeric) AS won_value,
+                    ( SELECT COALESCE(jsonb_agg(jsonb_build_object('currency', m.currency, 'total', m.total) ORDER BY m.total DESC), '[]'::jsonb) AS "coalesce"
+                           FROM ( SELECT COALESCE(NULLIF(upper(btrim(d2.currency)), ''::text), 'BRL'::text) AS currency,
+                                    sum(d2.value) AS total
+                                   FROM deals d2
+                                     JOIN deal_stages s2 ON s2.id = d2.stage_id AND s2.type = 'won'::text
+                                  WHERE d2.organization_id = b.organization_id AND d2.user_id = b.user_id AND d2.deleted_at IS NULL AND d2.closed_at >= b.month_start AND d2.closed_at < (b.month_start + '1 mon'::interval)
+                                  GROUP BY (COALESCE(NULLIF(upper(btrim(d2.currency)), ''::text), 'BRL'::text))) m) AS won_value_by_currency
+                   FROM deals d
+                     JOIN deal_stages s ON s.id = d.stage_id AND s.type = 'won'::text
+                  WHERE d.organization_id = b.organization_id AND d.user_id = b.user_id AND d.deleted_at IS NULL AND d.closed_at >= b.month_start AND d.closed_at < (b.month_start + '1 mon'::interval)) w ON true
+             LEFT JOIN LATERAL ( SELECT count(*)::numeric AS activities
+                   FROM deal_activities a
+                  WHERE a.organization_id = b.organization_id AND a.user_id = b.user_id AND a.created_at >= b.month_start AND a.created_at < (b.month_start + '1 mon'::interval)) ac ON true
+             LEFT JOIN LATERAL ( SELECT count(*)::numeric AS new_companies
+                   FROM companies c
+                  WHERE c.organization_id = b.organization_id AND c.user_id = b.user_id AND c.created_at >= b.month_start AND c.created_at < (b.month_start + '1 mon'::interval)) co ON true) q
+  WHERE is_org_member(organization_id, auth.uid());
 ```
 
 ## public.sales_goal_progress (view)
@@ -146,66 +185,49 @@ WITH months AS (
 | opções |  |
 | depende de | public.companies, public.deal_activities, public.deal_stages, public.deals, public.sales_goals |
 | populada | n/a |
-| comentário | Progresso de cada meta medido contra deals/atividades/empresas reais. |
+| comentário | Progresso das metas de venda. Executa como dono (precisa de profiles para o nome) e filtra as linhas pela organizacao de quem consulta, via is_org_member. |
 
 
 ```sql
-SELECT g.id AS goal_id,
-    g.organization_id,
-    g.owner_id,
-    g.period,
-    g.period_start,
-    g.metric,
-    g.target,
-        CASE g.metric
-            WHEN 'won_value'::text THEN COALESCE(w.total_value, 0::numeric)
-            WHEN 'won_deals'::text THEN COALESCE(w.deal_count, 0::numeric)
-            WHEN 'activities'::text THEN COALESCE(a.activity_count, 0::numeric)
-            WHEN 'new_companies'::text THEN COALESCE(c.company_count, 0::numeric)
-            ELSE 0::numeric
-        END AS achieved,
-        CASE
-            WHEN g.target > 0::numeric THEN round(
-            CASE g.metric
-                WHEN 'won_value'::text THEN COALESCE(w.total_value, 0::numeric)
-                WHEN 'won_deals'::text THEN COALESCE(w.deal_count, 0::numeric)
-                WHEN 'activities'::text THEN COALESCE(a.activity_count, 0::numeric)
-                WHEN 'new_companies'::text THEN COALESCE(c.company_count, 0::numeric)
-                ELSE 0::numeric
-            END / g.target * 100::numeric, 1)
-            ELSE 0::numeric
-        END AS pct,
-    COALESCE(by_cur.totals, '[]'::jsonb) AS achieved_by_currency
-   FROM sales_goals g
-     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS deal_count,
-            COALESCE(sum(d.value), 0::numeric) AS total_value
-           FROM deals d
-             JOIN deal_stages s ON s.id = d.stage_id AND s.type = 'won'::text
-          WHERE d.organization_id = g.organization_id AND d.deleted_at IS NULL AND (g.owner_id IS NULL OR d.user_id = g.owner_id) AND d.closed_at >= g.period_start AND d.closed_at < (g.period_start +
-                CASE g.period
-                    WHEN 'month'::text THEN '1 mon'::interval
-                    WHEN 'quarter'::text THEN '3 mons'::interval
-                    ELSE '1 year'::interval
-                END)) w ON g.metric = ANY (ARRAY['won_value'::text, 'won_deals'::text])
-     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS activity_count
-           FROM deal_activities ac
-          WHERE ac.organization_id = g.organization_id AND (g.owner_id IS NULL OR ac.user_id = g.owner_id) AND ac.created_at >= g.period_start AND ac.created_at < (g.period_start +
-                CASE g.period
-                    WHEN 'month'::text THEN '1 mon'::interval
-                    WHEN 'quarter'::text THEN '3 mons'::interval
-                    ELSE '1 year'::interval
-                END)) a ON g.metric = 'activities'::text
-     LEFT JOIN LATERAL ( SELECT count(*)::numeric AS company_count
-           FROM companies co
-          WHERE co.organization_id = g.organization_id AND (g.owner_id IS NULL OR co.user_id = g.owner_id) AND co.created_at >= g.period_start AND co.created_at < (g.period_start +
-                CASE g.period
-                    WHEN 'month'::text THEN '1 mon'::interval
-                    WHEN 'quarter'::text THEN '3 mons'::interval
-                    ELSE '1 year'::interval
-                END)) c ON g.metric = 'new_companies'::text
-     LEFT JOIN LATERAL ( SELECT jsonb_agg(jsonb_build_object('currency', m.currency, 'total', m.total) ORDER BY m.total DESC) AS totals
-           FROM ( SELECT COALESCE(NULLIF(upper(btrim(d.currency)), ''::text), 'BRL'::text) AS currency,
-                    sum(d.value) AS total
+SELECT goal_id,
+    organization_id,
+    owner_id,
+    period,
+    period_start,
+    metric,
+    target,
+    achieved,
+    pct,
+    achieved_by_currency
+   FROM ( SELECT g.id AS goal_id,
+            g.organization_id,
+            g.owner_id,
+            g.period,
+            g.period_start,
+            g.metric,
+            g.target,
+                CASE g.metric
+                    WHEN 'won_value'::text THEN COALESCE(w.total_value, 0::numeric)
+                    WHEN 'won_deals'::text THEN COALESCE(w.deal_count, 0::numeric)
+                    WHEN 'activities'::text THEN COALESCE(a.activity_count, 0::numeric)
+                    WHEN 'new_companies'::text THEN COALESCE(c.company_count, 0::numeric)
+                    ELSE 0::numeric
+                END AS achieved,
+                CASE
+                    WHEN g.target > 0::numeric THEN round(
+                    CASE g.metric
+                        WHEN 'won_value'::text THEN COALESCE(w.total_value, 0::numeric)
+                        WHEN 'won_deals'::text THEN COALESCE(w.deal_count, 0::numeric)
+                        WHEN 'activities'::text THEN COALESCE(a.activity_count, 0::numeric)
+                        WHEN 'new_companies'::text THEN COALESCE(c.company_count, 0::numeric)
+                        ELSE 0::numeric
+                    END / g.target * 100::numeric, 1)
+                    ELSE 0::numeric
+                END AS pct,
+            COALESCE(by_cur.totals, '[]'::jsonb) AS achieved_by_currency
+           FROM sales_goals g
+             LEFT JOIN LATERAL ( SELECT count(*)::numeric AS deal_count,
+                    COALESCE(sum(d.value), 0::numeric) AS total_value
                    FROM deals d
                      JOIN deal_stages s ON s.id = d.stage_id AND s.type = 'won'::text
                   WHERE d.organization_id = g.organization_id AND d.deleted_at IS NULL AND (g.owner_id IS NULL OR d.user_id = g.owner_id) AND d.closed_at >= g.period_start AND d.closed_at < (g.period_start +
@@ -213,8 +235,36 @@ SELECT g.id AS goal_id,
                             WHEN 'month'::text THEN '1 mon'::interval
                             WHEN 'quarter'::text THEN '3 mons'::interval
                             ELSE '1 year'::interval
-                        END)
-                  GROUP BY (COALESCE(NULLIF(upper(btrim(d.currency)), ''::text), 'BRL'::text))) m) by_cur ON g.metric = 'won_value'::text;
+                        END)) w ON g.metric = ANY (ARRAY['won_value'::text, 'won_deals'::text])
+             LEFT JOIN LATERAL ( SELECT count(*)::numeric AS activity_count
+                   FROM deal_activities ac
+                  WHERE ac.organization_id = g.organization_id AND (g.owner_id IS NULL OR ac.user_id = g.owner_id) AND ac.created_at >= g.period_start AND ac.created_at < (g.period_start +
+                        CASE g.period
+                            WHEN 'month'::text THEN '1 mon'::interval
+                            WHEN 'quarter'::text THEN '3 mons'::interval
+                            ELSE '1 year'::interval
+                        END)) a ON g.metric = 'activities'::text
+             LEFT JOIN LATERAL ( SELECT count(*)::numeric AS company_count
+                   FROM companies co
+                  WHERE co.organization_id = g.organization_id AND (g.owner_id IS NULL OR co.user_id = g.owner_id) AND co.created_at >= g.period_start AND co.created_at < (g.period_start +
+                        CASE g.period
+                            WHEN 'month'::text THEN '1 mon'::interval
+                            WHEN 'quarter'::text THEN '3 mons'::interval
+                            ELSE '1 year'::interval
+                        END)) c ON g.metric = 'new_companies'::text
+             LEFT JOIN LATERAL ( SELECT jsonb_agg(jsonb_build_object('currency', m.currency, 'total', m.total) ORDER BY m.total DESC) AS totals
+                   FROM ( SELECT COALESCE(NULLIF(upper(btrim(d.currency)), ''::text), 'BRL'::text) AS currency,
+                            sum(d.value) AS total
+                           FROM deals d
+                             JOIN deal_stages s ON s.id = d.stage_id AND s.type = 'won'::text
+                          WHERE d.organization_id = g.organization_id AND d.deleted_at IS NULL AND (g.owner_id IS NULL OR d.user_id = g.owner_id) AND d.closed_at >= g.period_start AND d.closed_at < (g.period_start +
+                                CASE g.period
+                                    WHEN 'month'::text THEN '1 mon'::interval
+                                    WHEN 'quarter'::text THEN '3 mons'::interval
+                                    ELSE '1 year'::interval
+                                END)
+                          GROUP BY (COALESCE(NULLIF(upper(btrim(d.currency)), ''::text), 'BRL'::text))) m) by_cur ON g.metric = 'won_value'::text) q
+  WHERE is_org_member(organization_id, auth.uid());
 ```
 
 ## public.sales_goals_detailed (view)
@@ -226,7 +276,7 @@ SELECT g.id AS goal_id,
 | opções |  |
 | depende de | public.profiles, public.sales_goal_progress, public.sales_goals |
 | populada | n/a |
-| comentário |  |
+| comentário | Meta de vendas com o realizado ja calculado: alvo, atingido, percentual e o nome do responsavel. |
 
 
 ```sql
@@ -330,7 +380,7 @@ SELECT e.extname AS extension_name,
 | opções | security_invoker=true |
 | depende de | public.lusha_contacts |
 | populada | n/a |
-| comentário |  |
+| comentário | Aproveitamento do cache do Oraculo: contatos com e-mail e telefone, acertos de cache, pendentes, erros e idade media dos dados. |
 
 
 ```sql
@@ -359,7 +409,7 @@ SELECT organization_id,
 | opções | security_invoker=true |
 | depende de | public.lusha_contacts |
 | populada | n/a |
-| comentário |  |
+| comentário | Saude do enriquecimento de contatos: enriquecidos, pendentes, com erro, duplicados e taxa de preenchimento de e-mail e telefone. |
 
 
 ```sql

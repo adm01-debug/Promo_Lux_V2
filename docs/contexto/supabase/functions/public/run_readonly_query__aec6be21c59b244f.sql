@@ -30,6 +30,15 @@ BEGIN
       USING ERRCODE = '42501';
   END IF;
 
+  -- A-001: cofre, autenticacao e catalogo de credenciais ficam fora do alcance,
+  -- mesmo para admin de plataforma. SECURITY DEFINER enxerga tudo; o portao
+  -- abaixo e o que impede esta rota de virar extrator de segredo.
+  IF v_sem_string ~* '\m(vault|auth|pgsodium|supabase_vault)\s*\.'
+     OR v_sem_string ~* '\m(decrypted_secrets|pg_authid|pg_shadow|pg_user_mapping|user_mapping_options)\M' THEN
+    RAISE EXCEPTION 'run_readonly_query: leitura de cofre, autenticacao ou credencial nao permitida'
+      USING ERRCODE = '42501';
+  END IF;
+
   -- Instrucao unica.
   IF v_sem_string ~ ';' THEN
     RAISE EXCEPTION 'run_readonly_query: apenas uma instrucao por chamada'

@@ -1,5 +1,7 @@
 # public.qa_test_runs
 
+> Resultado de uma rodada de testes registrada pelo CI: quantidade, falhas, cobertura e o commit.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.ab_two_proportion_test(_success_a bigint, _tot
  RETURNS TABLE(p_value numeric, lift_pct numeric, is_significant boolean, needed_sample bigint)
  LANGUAGE plpgsql
  IMMUTABLE PARALLEL SAFE
- SET search_path TO 'pg_catalog'
+ SET search_path TO 'public', 'pg_catalog'
 AS $function$
 DECLARE
   v_rate_a  numeric;

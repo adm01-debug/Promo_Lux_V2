@@ -1,5 +1,7 @@
 # public.workflow_run_events
 
+> Linha do tempo de uma execucao (inicio, pausa, retomada, fim), com chave de deduplicacao para nao repetir evento.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
