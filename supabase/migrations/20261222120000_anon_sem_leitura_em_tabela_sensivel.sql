@@ -1,3 +1,9 @@
+-- 2026-12-22 (consolidacao): a A-016 (20261217230500_visitante_...) ja revoga
+-- TUDO de anon em public, inclusive os 28 revokes abaixo. Esta migration fica
+-- por idempotencia (REVOKE e' no-op quando o privilegio ja nao existe) e como
+-- registro do achado; o baseline scripts/sql/anon-table-select-baseline.txt
+-- passou a ser vazio e as 83 entradas antigas ficaram como historico comentado.
+--
 -- Achado P2-1 (auditoria exaustiva de 2026-12-22): o guarda do job
 -- "Database Guards" e obrigatorio da main e nunca executou de verdade. Rodado
 -- pela primeira vez contra o schema completo (replay local de todas as
