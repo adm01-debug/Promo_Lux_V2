@@ -43,8 +43,20 @@ TMP_A="$(mktemp)"
 FIXTURE_USER="00000000-a128-4000-8000-00000000a128"
 FIXTURE_ORG="00000000-a128-4000-8000-0000000000aa"
 
+CRIOU_FIXTURE=0
 limpar() {
   psql "$DB_URL" -q -c "DELETE FROM public.scrape_queue WHERE id = '$FIXTURE_ID';" >/dev/null 2>&1 || true
+  if [[ "$CRIOU_FIXTURE" == "1" ]]; then
+    # A org de teste nasce com o seed de role_permissions e deixa trilha em
+    # audit_logs, que e append-only e nao tem ON DELETE CASCADE (nem deve ter).
+    # Sem apagar a trilha, o DELETE de organizations falha por FK e o fixture
+    # fica no banco, virando "a primeira organizacao" para o guard seguinte.
+    # A trilha do proprio fixture sai com o escape de transacao que o
+    # `prune_audit_logs` usa (lux.audit_logs_purge), nao por DDL nova.
+    psql "$DB_URL" -q -c "BEGIN; SELECT set_config('lux.audit_logs_purge', 'on', true); DELETE FROM public.audit_logs WHERE organization_id = '$FIXTURE_ORG'; COMMIT;" >/dev/null 2>&1 || true
+    psql "$DB_URL" -q -c "DELETE FROM public.organizations WHERE id = '$FIXTURE_ORG';" >/dev/null 2>&1 || true
+    psql "$DB_URL" -q -c "DELETE FROM auth.users WHERE id = '$FIXTURE_USER';" >/dev/null 2>&1 || true
+  fi
   rm -f "$TMP_A"
 }
 trap limpar EXIT
@@ -73,7 +85,7 @@ INSERT INTO public.organization_members (organization_id, user_id, role)
 VALUES ('$ORG', '$USUARIO', 'admin')
 ON CONFLICT DO NOTHING;
 SQL
-  trap 'psql "$DB_URL" -q -c "DELETE FROM public.scrape_queue WHERE id = '''$FIXTURE_ID''';" >/dev/null 2>&1 || true; psql "$DB_URL" -q -c "DELETE FROM public.organizations WHERE id = '''$FIXTURE_ORG''';" >/dev/null 2>&1 || true; psql "$DB_URL" -q -c "DELETE FROM auth.users WHERE id = '''$FIXTURE_USER''';" >/dev/null 2>&1 || true; rm -f "$TMP_A"' EXIT
+  CRIOU_FIXTURE=1
 fi
 
 echo "▶ Verificando se dois workers disputam a mesma tarefa de raspagem…"
