@@ -238,6 +238,19 @@ jobs:
           # derrubaria o step com 141 por causa do SIGPIPE.
           grep -vE "^(DROP SCHEMA IF EXISTS|CREATE SCHEMA) ($PLATAFORMA);" /tmp/replay.sql > /tmp/replay-schema.sql || true
           test -s /tmp/replay-schema.sql || { echo "::error::dump do replay ficou vazio"; exit 1; }
+          # `--no-owner` cobre o `ALTER ... OWNER TO`, mas o dump ainda cita
+          # roles do Supabase hospedado (`supabase_functions_admin`) em GRANT,
+          # POLICY e DEFAULT PRIVILEGES, que nao existem na imagem crua -
+          # run 51153168561 parou em "role does not exist". As roles em si nao
+          # fazem parte da prova (o que se prova sao as tabelas, RLS e grants
+          # das roles reais), entao as ausentes sao criadas vazias antes.
+          psql -tA "postgresql://supabase_admin:postgres@127.0.0.1:54323/postgres" -c "select rolname from pg_roles" | tr -d ' \r' | sort -u > /tmp/roles-alvo.txt
+          grep -oE '\bTO [a-zA-Z_][a-zA-Z0-9_]*' /tmp/replay-schema.sql | sed 's/^TO //' | sort -u > /tmp/roles-dump.txt || true
+          for role in $(comm -23 /tmp/roles-dump.txt /tmp/roles-alvo.txt); do
+            case "$role" in CURRENT_*|NONE|PUBLIC) continue ;; esac
+            echo "criando role $role no alvo do replay"
+            psql -v ON_ERROR_STOP=1 "postgresql://supabase_admin:postgres@127.0.0.1:54323/postgres" -c "create role \"$role\" nologin" || true
+          done
           psql -v ON_ERROR_STOP=1 "postgresql://supabase_admin:postgres@127.0.0.1:54323/postgres" -f /tmp/replay-schema.sql
           docker commit replay-build "$IMG_ALVO"
 
