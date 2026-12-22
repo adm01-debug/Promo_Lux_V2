@@ -247,7 +247,7 @@ jobs:
           psql -tA "postgresql://supabase_admin:postgres@127.0.0.1:54323/postgres" -c "select rolname from pg_roles" | tr -d ' \r' | sort -u > /tmp/roles-alvo.txt
           grep -oE '\bTO [a-zA-Z_][a-zA-Z0-9_]*' /tmp/replay-schema.sql | sed 's/^TO //' | sort -u > /tmp/roles-dump.txt || true
           for role in $(comm -23 /tmp/roles-dump.txt /tmp/roles-alvo.txt); do
-            case "$role" in CURRENT_*|NONE|PUBLIC) continue ;; esac
+            case "$(echo "$role" | tr '[:lower:]' '[:upper:]')" in CURRENT_*|NONE|PUBLIC) continue ;; esac
             echo "criando role $role no alvo do replay"
             psql -v ON_ERROR_STOP=1 "postgresql://supabase_admin:postgres@127.0.0.1:54323/postgres" -c "create role \"$role\" nologin" || true
           done
