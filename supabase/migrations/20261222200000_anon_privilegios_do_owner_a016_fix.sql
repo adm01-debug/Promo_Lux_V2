@@ -52,3 +52,33 @@ GRANT EXECUTE ON FUNCTION public.get_public_status()       TO anon;
 GRANT EXECUTE ON FUNCTION public.get_public_uptime(integer) TO anon;
 GRANT EXECUTE ON FUNCTION public.get_survey_by_token(text) TO anon;
 GRANT EXECUTE ON FUNCTION public.submit_survey_response(text, integer, text) TO anon;
+
+-- -----------------------------------------------------------------------------
+-- Funcoes: mesmo defeito de dono. As 42 funcoes internas com EXECUTE para `anon`
+-- (medido no replay: workflow_run_aguardando, audit_stream_*, admin_*) nasceram
+-- pelo default ACL do dono do schema, que a 20261204220000 so revogou para
+-- `postgres`. Default fechado FOR ROLE <dono> + trava retroativa; a lista de
+-- abertura continua sendo exatamente as 4 RPCs publicas concedidas acima.
+-- -----------------------------------------------------------------------------
+DO $fixfunc$
+DECLARE
+  _owner name;
+BEGIN
+  SELECT pg_get_userbyid(nspowner) INTO _owner
+  FROM pg_namespace WHERE nspname = 'public';
+
+  EXECUTE format(
+    'ALTER DEFAULT PRIVILEGES FOR ROLE %I IN SCHEMA public REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC, anon',
+    _owner);
+  EXECUTE format(
+    'ALTER DEFAULT PRIVILEGES FOR ROLE %I IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO service_role',
+    _owner);
+END
+$fixfunc$;
+
+REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM anon;
+
+GRANT EXECUTE ON FUNCTION public.get_public_status()       TO anon;
+GRANT EXECUTE ON FUNCTION public.get_public_uptime(integer) TO anon;
+GRANT EXECUTE ON FUNCTION public.get_survey_by_token(text) TO anon;
+GRANT EXECUTE ON FUNCTION public.submit_survey_response(text, integer, text) TO anon;
