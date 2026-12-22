@@ -67915,9 +67915,8 @@
       },
       {
         "name": "avatar_perfil_f25",
-        "statements": 1,
-        "statements_sha": "fa21772249725d53",
-        "version": "20261214290000"
+        "statements": null,
+        "version": "20261216040000"
       }
     ],
     "policies": [

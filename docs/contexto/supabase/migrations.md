@@ -445,4 +445,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261214220000 | [bi_embed_f8](migrations/20261214220000_bi_embed_f8.sql) | 21 |
 | 20261214230000 | [audit_log_siem_stream](migrations/20261214230000_audit_log_siem_stream.sql) | 0 |
 | 20261214231000 | [audit_stream_cron](migrations/20261214231000_audit_stream_cron.sql) | 1 |
-| 20261214290000 | [avatar_perfil_f25](migrations/20261214290000_avatar_perfil_f25.sql) | 1 |
+| 20261216040000 | [avatar_perfil_f25](migrations/20261216040000_avatar_perfil_f25.sql) | 0 |
