@@ -372,14 +372,17 @@ jobs:
         run: |
           echo "Migrations pendentes em $SUPABASE_PROJECT_REF:"
           supabase migration list --linked
-          supabase db push --dry-run --linked
+          # `--include-all`: migration com timestamp anterior a ultima aplicada
+          # (a renumeracao de 2026121425/26/27/29 para 2026121601..04) so
+          # entra com esta flag; sem ela o CLI aborta o dry-run.
+          supabase db push --dry-run --include-all --linked
 
       - name: Aplicar migrations
         if: steps.frescor.outputs.aplicar == 'true'
         # --yes: sem isso o CLI aborta quando stdout não é TTY (runner GH),
         #         como visto no run 43527722866 ("cannot ask... Nothing was changed").
         #         O dry-run da etapa anterior já imprimiu o plano; -y só confirma.
-        run: supabase db push --yes --linked
+        run: supabase db push --yes --include-all --linked
 
       - name: Estado final do histórico
         if: steps.frescor.outputs.aplicar == 'true'

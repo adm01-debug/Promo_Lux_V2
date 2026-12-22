@@ -36,7 +36,6 @@ create view "public"."v_extensions_audit"
 create view "public"."v_sec_definer_anon_grants"
 create index idx_lcul_operation
 create index idx_lss_org_company
-create index idx_lss_org_idem
 create index idx_lss_org_status
 create index idx_lss_user
 create unique index lusha_contacts_org_linkedin_uk
@@ -56,3 +55,23 @@ create policy "lss_delete"
 create policy "lss_select"
 create policy "lss_update"
 create policy "pii_rules_select_admin"
+
+# ---------------------------------------------------------------------------
+# `20261206235500` x `20261212040000`: as 9 policies `<tabela>_so_admin_le` nunca
+# existiram em producao. A 20261206 criou a policy com esse nome; a 20261212 ja
+# estava aplicada e recriou a MESMA regra (FOR SELECT TO authenticated USING
+# has_role(auth.uid(),'admin')) com o nome medido no banco,
+# `<tabela>_admin_select`. Medido em producao (pg_policies) em 2026-12-22: as 9
+# tabelas tem RLS ligado e a policy `_admin_select`; nenhuma tem `_so_admin_le`.
+# Divida de nomenclatura, nao ausencia de protecao: o replay cria as duas
+# policies com a mesma expressao, producao tem uma. Remover so quando producao
+# passar a ter as duas (ou o historico parar de criar o segundo nome).
+create policy "circuit_breaker_snapshots_so_admin_le"
+create policy "qa_reaper_runs_so_admin_le"
+create policy "qa_test_runs_so_admin_le"
+create policy "reaper_alert_history_so_admin_le"
+create policy "robots_cache_so_admin_le"
+create policy "scrape_worker_state_so_admin_le"
+create policy "sla_snapshots_so_admin_le"
+create policy "vault_cookie_alert_history_so_admin_le"
+create policy "vault_cookie_snapshots_so_admin_le"
