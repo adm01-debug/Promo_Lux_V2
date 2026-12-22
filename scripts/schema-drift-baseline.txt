@@ -33,6 +33,8 @@
 # protecao. Nenhuma linha aqui pode ser removida sem criar o objeto de verdade.
 # ---------------------------------------------------------------------------
 create index idx_lcul_operation
+create view "public"."v_extensions_audit"
+create view "public"."v_sec_definer_anon_grants"
 create index idx_lss_org_company
 create index idx_lss_org_status
 create index idx_lss_user
@@ -55,6 +57,12 @@ create policy "lss_update"
 create policy "pii_rules_select_admin"
 
 # ---------------------------------------------------------------------------
+# `v_extensions_audit` e `v_sec_definer_anon_grants`: as duas EXISTEM em
+# producao (pg_class.relkind = 'v', conferido em 2026-12-22). O diff emite
+# CREATE VIEW porque a definicao diverge, nao porque falta - o guard nao separa
+# os dois casos para view (nao existe `create or replace view` no formato dele).
+# Sai daqui quando as definicoes forem igualadas de proposito.
+#
 # `20261206235500` x `20261212040000`: as 9 policies `<tabela>_so_admin_le` nunca
 # existiram em producao. A 20261206 criou a policy com esse nome; a 20261212 ja
 # estava aplicada e recriou a MESMA regra (FOR SELECT TO authenticated USING
