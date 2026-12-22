@@ -355,8 +355,8 @@ jobs:
         # e producao so recebe os gatilhos no merge para main. Mesmo padrao do
         # step de anon table grants (etapa 023): continue-on-error mantem o
         # resultado visivel no job (X no step quando houver desvio) sem deixar
-        # o check vermelho por definicao ate o merge.
-        continue-on-error: true
+        # o check vermelho por definicao ate o merge. So em pull_request.
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
         run: bash scripts/check-audit-triggers.sh
 
       - name: Verify v_sec_definer_anon_grants (zero rows = secure)
@@ -374,8 +374,10 @@ jobs:
         # saida, o check ficaria vermelho por definicao ate o merge, e um guard
         # que sempre falha deixa de ser guarda. `continue-on-error` mantem o
         # resultado visivel no job (warning + resumo verde) sem esconder nada:
-        # o step aparece com X no run quando o desvio existir.
-        continue-on-error: true
+        # o step aparece com X no run quando o desvio existir. So em
+        # pull_request: em push/schedule o codigo novo ja esta no banco e
+        # qualquer desvio e' regressao que precisa reprovar.
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
         run: bash scripts/check-anon-grants.sh
 
       - name: Verify SECURITY DEFINER allowlist (ADR-009)
