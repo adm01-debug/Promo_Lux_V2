@@ -43,6 +43,12 @@ on:
       - 'scripts/check-run-freshness.sh'
       - 'scripts/check-schema-replay-drift.sh'
       - 'scripts/schema-drift-baseline.txt'
+      # O proprio workflow entra na lista: o job `publicar-replay` e gerado por
+      # este arquivo, e sem este path uma mudanca nele (justamente a que faz a
+      # imagem nascer) nao disparava push nenhum. Foi o que deixou a main sem a
+      # imagem depois do #723 e quebrou o `Database Guards` com "imagem de
+      # replay nao existe" (run 51138925094).
+      - '.github/workflows/db-migrations.yml'
   # Publica a imagem de replay que o job `db-guards` do ci.yml usa como alvo
   # quando producao nao esta acessivel (schedule e PR do dependabot). Sem este
   # gatilho a imagem nunca seria regerada e apodreceria depois da primeira
