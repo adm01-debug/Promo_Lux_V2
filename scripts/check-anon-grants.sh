@@ -89,7 +89,7 @@ fi
 
 if [[ $STATUS -eq 0 ]]; then
   PENDENTES="$(comm -12 "$WORK/transicao" "$WORK/select.ord" | wc -l | tr -d ' ')"
-  echo "OK: anon sem escrita em public; $(wc -l < "$WORK/select.ord" | tr -d ' ') tabelas legiveis, todas no baseline (${PENDENTES} ainda em transicao, esperando o merge da migration de revogacao)."
+  echo "OK: anon sem escrita em public; $(wc -l < "$WORK/select.ord" | tr -d ' ') tabelas legiveis, todas no baseline (${PENDENTES} ainda em transicao: revogacao na branch, aguardando o merge)."
 fi
 
 exit $STATUS
