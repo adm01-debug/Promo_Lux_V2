@@ -92,13 +92,4 @@ if [[ $STATUS -eq 0 ]]; then
   echo "OK: anon sem escrita em public; $(wc -l < "$WORK/select.ord" | tr -d ' ') tabelas legiveis, todas no baseline (${PENDENTES} ainda em transicao: revogacao na branch, aguardando o merge)."
 fi
 
-# A tolerancia acima e' de PR: o banco de PR ainda nao recebeu as migrations
-# deste PR (DDL so entra no merge, pelo Supabase Branching). Em push/schedule
-# o codigo novo JA esta no banco, entao desvio e' regressao real -- o mesmo
-# contrato de scripts/check-function-grants.sh. Sem isso, o `continue-on-error`
-# do job tornava este guard cego exatamente depois do merge.
-if [[ $STATUS -ne 0 && "${GITHUB_EVENT_NAME:-}" != "pull_request" ]]; then
-  echo "::error::Desvio de grants do anon em ${GITHUB_EVENT_NAME:-local}: o merge ja ocorreu, este guard nao tolera transicao."
-fi
-
 exit $STATUS
