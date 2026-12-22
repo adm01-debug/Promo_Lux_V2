@@ -116,7 +116,7 @@ BASELINE_ARQUIVO="${BASELINE_ARQUIVO:-$(dirname "$0")/schema-drift-baseline.txt}
 chave_objeto() {
   printf '%s' "$1" \
     | sed -E 's/[[:space:]]+/ /g; s/^ //; s/ $//' \
-    | sed -E 's/[[:space:]]+(ON|AS|USING|IN[[:space:]]+SCHEMA|WITH)[[:space:]].*$//' \
+    | sed -E 's/[[:space:]]+(ON|AS|USING|IN[[:space:]]+SCHEMA|WITH|BEFORE|AFTER|INSTEAD[[:space:]]+OF)[[:space:]].*$//' \
     | sed -E 's/[[:space:]]*[(].*$//' \
     | tr '[:upper:]' '[:lower:]'
 }
