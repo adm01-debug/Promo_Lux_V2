@@ -35140,9 +35140,17 @@
             {
               "file": "supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261217150000_dsar_cobre_resposta_pesquisa_e_busca_a158.sql",
+              "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261217190000_eliminacao_de_conta_executa_no_vencimento_a157.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.erase_subject_data"
@@ -35287,8 +35295,21 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 9
+            },
+            {
+              "file": "supabase/migrations/20261217200000_mfa_obrigatorio_nas_escritas_privilegiadas_a009.sql",
+              "hits": 18
+            },
+            {
+              "file": "supabase/migrations/20261217230300_convite_vale_so_para_o_email_convidado_a005.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35357,11 +35378,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 2
+            },
+            {
               "file": "src/pages/AcceptInvite.tsx",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35396,11 +35421,15 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/usePoliticaMfaDaPlataforma.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261213180000_org_mfa_obrigatorio_h3.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -35432,7 +35461,7 @@
           "code": [
             {
               "file": "supabase/functions/campaign-dispatch/index.ts",
-              "hits": 7
+              "hits": 8
             },
             {
               "file": "supabase/migrations/20260712112638_42e21fe1-53f4-4a40-98e2-d60931b3ab61.sql",
@@ -35851,9 +35880,33 @@
             {
               "file": "supabase/migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217080000_get_sector_summary_por_organizacao_em_producao.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217090000_resumo_http_do_cron_na_tela.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217180000_drenar_fila_de_erros_no_desastre_a161.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261217190000_eliminacao_de_conta_executa_no_vencimento_a157.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217230900_aviso_de_plataforma_com_organizacao_a032.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.evaluate_partition_policies",
@@ -36758,9 +36811,13 @@
             {
               "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "1:capture-db-health"
           ],
@@ -36991,6 +37048,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 12
+            },
+            {
               "file": "supabase/functions/auth-rate-limit/index.ts",
               "hits": 1
             },
@@ -36999,7 +37060,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37030,11 +37091,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 5
+            },
+            {
               "file": "supabase/functions/auth-rate-limit/index.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37073,15 +37138,11 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/oracle-push-bitrix/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/functions/oracle-search-decisors/index.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37855,9 +37916,13 @@
             {
               "file": "supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.refresh_deal_prediction"
@@ -37896,9 +37961,13 @@
             {
               "file": "supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.lead_score_com_modelo"
@@ -37937,9 +38006,13 @@
             {
               "file": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261217233000_a049_reaper_grava_na_fila_de_erros.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.reap_stuck_queue_tasks"
@@ -38056,9 +38129,13 @@
             {
               "file": "supabase/migrations/20260721230244_719383a4-5877-4561-a2f0-368eb1ce49be.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.evaluate_org_violation_alerts"
@@ -38093,9 +38170,13 @@
             {
               "file": "src/hooks/useDeals.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/functions/_shared/crm-funil.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38132,9 +38213,13 @@
             {
               "file": "src/hooks/useDsar.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217160000_create_dsar_request_sem_sobrecarga.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38171,9 +38256,13 @@
             {
               "file": "src/hooks/useDsar.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217160000_create_dsar_request_sem_sobrecarga.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38214,9 +38303,13 @@
             {
               "file": "supabase/migrations/20261205230000_ip_confiavel_ultimo_do_forwarded.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.get_my_ip_access",
@@ -38293,6 +38386,10 @@
         "args": "",
         "callers": {
           "code": [
+            {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 2
+            },
             {
               "file": "src/lib/mcp/tools/get-dashboard-stats.ts",
               "hits": 1
@@ -38396,9 +38493,21 @@
             {
               "file": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217050000_notificacao_de_enriquecimento_usa_org_da_empresa.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217070000_gatilhos_gravam_organizacao_da_linha.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217230900_aviso_de_plataforma_com_organizacao_a032.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 26,
+          "code_total_files": 30,
           "cron": [],
           "db": [
             "public.audit_stream_save",
@@ -38448,9 +38557,17 @@
             {
               "file": "supabase/migrations/20261213150100_app_role_manager_matriz_a3.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217210000_matriz_de_permissoes_valendo_no_banco_a008.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.has_permission",
@@ -38846,9 +38963,17 @@
             {
               "file": "supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217150000_dsar_cobre_resposta_pesquisa_e_busca_a158.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217190000_eliminacao_de_conta_executa_no_vencimento_a157.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.erase_subject_data"
@@ -38993,9 +39118,13 @@
             {
               "file": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261217210000_matriz_de_permissoes_valendo_no_banco_a008.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -39192,9 +39321,13 @@
             {
               "file": "supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217190000_eliminacao_de_conta_executa_no_vencimento_a157.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.fulfill_dsar_request"
@@ -40033,9 +40166,13 @@
             {
               "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "116:round19-web-scrape-regression-1h"
           ],
@@ -40439,9 +40576,13 @@
             {
               "file": "supabase/migrations/20260718141000_c3f2e4d5-0a7b-4c8d-9e3f-2b4a6c8d0e1f.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217080000_get_sector_summary_por_organizacao_em_producao.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -40736,6 +40877,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/campaign-dispatch/index.ts",
               "hits": 2
             },
@@ -40850,13 +40995,9 @@
             {
               "file": "supabase/migrations/20261122190000_satisfaction_surveys.sql",
               "hits": 6
-            },
-            {
-              "file": "supabase/migrations/20261122200000_email_templates.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 74,
+          "code_total_files": 85,
           "cron": [],
           "db": [
             "public.apply_retry_advisory",
@@ -40924,11 +41065,23 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 3
+            },
+            {
               "file": "supabase/migrations/20261205190000_policies_usam_a_matriz_de_permissoes.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261217210000_matriz_de_permissoes_valendo_no_banco_a008.sql",
+              "hits": 31
+            },
+            {
+              "file": "supabase/migrations/20261217220000_exclusao_pela_api_volta_a_funcionar_a228.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -40959,7 +41112,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/functions/mcp-query/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/qa-ingest-run/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/functions/rls-tests/index.ts",
               "hits": 1
             },
             {
@@ -41065,21 +41230,9 @@
             {
               "file": "supabase/migrations/20260726160244_761f8ad7-97f4-42a1-a5b2-56668e573d89.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql",
-              "hits": 2
-            },
-            {
-              "file": "supabase/migrations/20261121230000_scheduled_reports_bulk_imports_role_permissions.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261124010000_cron_snapshot_org_guard.sql",
-              "hits": 3
             }
           ],
-          "code_total_files": 57,
+          "code_total_files": 66,
           "cron": [],
           "db": [
             "public.admin_mfa_policy",
@@ -41440,9 +41593,13 @@
             {
               "file": "supabase/migrations/20261204203000_ip_por_usuario.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.get_my_ip_status",
@@ -41475,6 +41632,10 @@
         "args": "_org_id uuid, _user_id uuid",
         "callers": {
           "code": [
+            {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 3
+            },
             {
               "file": "supabase/migrations/20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql",
               "hits": 3
@@ -41590,13 +41751,9 @@
             {
               "file": "supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql",
               "hits": 8
-            },
-            {
-              "file": "supabase/migrations/20261121230000_scheduled_reports_bulk_imports_role_permissions.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 61,
+          "code_total_files": 74,
           "cron": [],
           "db": [
             "public.api_latency_stats",
@@ -42358,9 +42515,17 @@
             {
               "file": "supabase/migrations/20261202084000_direito_eliminacao_conta.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261216030000_auditoria_tabelas_negocio_r16.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217130000_trilha_de_convites_do_workspace_a105.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [
@@ -42813,9 +42978,13 @@
             {
               "file": "supabase/migrations/20261122310000_c14_ab_significance.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217231300_search_path_fixo_em_toda_funcao_a045.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.ab_two_proportion_test"
@@ -42940,9 +43109,13 @@
             {
               "file": "supabase/migrations/20260712112638_42e21fe1-53f4-4a40-98e2-d60931b3ab61.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217050000_notificacao_de_enriquecimento_usa_org_da_empresa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -43629,9 +43802,13 @@
             {
               "file": "supabase/migrations/20260721230244_719383a4-5877-4561-a2f0-368eb1ce49be.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217060000_restaura_gatilhos_perdidos_na_limpeza.sql",
+              "hits": 10
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [
@@ -43842,9 +44019,13 @@
             {
               "file": "supabase/migrations/20261213140000_audit_logs_append_only.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217231200_restos_de_empresa_apagada_a030.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [
             "137:daily-log-retention"
           ],
@@ -44768,6 +44949,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-reaper-dlq.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20260723134028_4f3b5c29-1e04-4d63-95d1-2bb0f069e917.sql",
               "hits": 1
             },
@@ -44776,7 +44961,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "11:reap-stuck-queue-tasks"
           ],
@@ -45603,9 +45788,13 @@
             {
               "file": "supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261217060000_restaura_gatilhos_perdidos_na_limpeza.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -46172,8 +46361,13 @@
       {
         "args": "_enabled boolean",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/usePoliticaMfaDaPlataforma.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -46623,9 +46817,13 @@
             {
               "file": "supabase/migrations/20261124180000_api_key_auth_roundtrip_unico.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -47189,7 +47387,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 52,
+          "code_total_files": 53,
           "cron": [],
           "db": [],
           "triggers": [
@@ -47448,9 +47646,13 @@
             {
               "file": "supabase/migrations/20260721230244_719383a4-5877-4561-a2f0-368eb1ce49be.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217060000_restaura_gatilhos_perdidos_na_limpeza.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
