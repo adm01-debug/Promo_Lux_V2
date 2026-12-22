@@ -6,6 +6,7 @@ import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Loader2, RefreshCw } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useActiveOrganization } from "@/contexts/active-org-context";
 
 
 import { Badge } from "@/components/ui/badge";
@@ -69,11 +70,14 @@ interface SessionsPanelProps {
     limit: number;
   }) => Promise<{ rows: LushaSession[]; total: number }>;
   /** Injeção opcional para testes; substitui a chamada real de retentativa. */
-  retryHandler?: (session: LushaSession) => Promise<RetryOutcome>;
+  retryHandler?: (session: LushaSession, organizationId?: string | null) => Promise<RetryOutcome>;
 }
 
 /** Executa uma retentativa real via edge `lusha-search` e persiste o desfecho. */
-async function defaultRetryHandler(session: LushaSession): Promise<RetryOutcome> {
+async function defaultRetryHandler(
+  session: LushaSession,
+  organizationId?: string | null,
+): Promise<RetryOutcome> {
   const departments = session.departments_requested ?? [];
   const stamp = new Date().toISOString();
 
@@ -85,6 +89,9 @@ async function defaultRetryHandler(session: LushaSession): Promise<RetryOutcome>
       company_name: session.company_name,
       departments,
       session_size: 20,
+      // Sem a organizacao ativa a busca paga cai na primeira organizacao do
+      // usuario (A-017).
+      ...(organizationId ? { organization_id: organizationId } : {}),
     },
   });
 
@@ -150,6 +157,7 @@ export function SessionsPanel({
   retryHandler = defaultRetryHandler,
 }: SessionsPanelProps = {}) {
   const { toast } = useToast();
+  const { activeOrgId } = useActiveOrganization();
   const queryClient = useQueryClient();
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -205,7 +213,7 @@ export function SessionsPanel({
   );
 
   const retryMutation = useMutation({
-    mutationFn: (session: LushaSession) => retryHandler(session),
+    mutationFn: (session: LushaSession) => retryHandler(session, activeOrgId),
     onSuccess: (outcome, session) => {
       toast({
         title: "Retentativa concluída",

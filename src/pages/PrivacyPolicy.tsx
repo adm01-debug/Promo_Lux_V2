@@ -8,6 +8,8 @@ import { ENCARREGADO } from "@/lib/encarregado-dados";
  * o contato do encarregado (DPO) precisam estar divulgados de forma pública e
  * acessível. Espelha `docs/LGPD.md` §1 — mudar um lado exige mudar o outro.
  */
+const ATUALIZADA_EM = "17 de dezembro de 2026";
+
 const SECOES: { titulo: string; texto: string }[] = [
   {
     titulo: "Quem somos",
@@ -17,27 +19,32 @@ const SECOES: { titulo: string; texto: string }[] = [
   {
     titulo: "Quais dados coletamos",
     texto:
-      "Dados de cadastro (nome, e-mail e senha, esta armazenada e verificada apenas pelo provedor de autenticação), registros de acesso (endereço IP e trilha de auditoria), metadados de uso e dados públicos de empresas usados na prospecção B2B. Dados sensíveis não são coletados.",
+      "De quem usa a plataforma: nome, e-mail e senha (armazenada e verificada apenas pelo provedor de autenticação), registros de acesso (endereço IP, agente do navegador, horário e rota) e trilha de auditoria. De profissionais que são contato de empresas prospectadas: nome, cargo, e-mail corporativo, telefone, perfil no LinkedIn e histórico de interação — obtidos por cadastro do cliente, importação, raspagem de fontes públicas e provedores de enriquecimento. De destinatários de campanha: e-mail, abertura, clique, resposta, IP e agente. De quem responde pesquisa de satisfação: e-mail de contato, nota e comentário. Dados sensíveis (art. 5º, II) não são coletados.",
   },
   {
     titulo: "Para que usamos",
     texto:
-      "Executar a plataforma contratada, autenticar o acesso, registrar a trilha de auditoria exigida por lei, prevenir fraude e abuso e atender solicitações do titular. Não vendemos dados pessoais.",
+      "Executar a plataforma contratada, autenticar o acesso, registrar a trilha de auditoria exigida por lei, prospectar empresas no mercado B2B, enviar e medir campanhas de e-mail do cliente, pontuar e priorizar oportunidades comerciais, prevenir fraude e abuso e atender solicitações do titular. Não vendemos dados pessoais e não usamos os dados para publicidade de terceiros.",
   },
   {
     titulo: "Com quem compartilhamos",
     texto:
-      "Operadores que sustentam o serviço: Supabase (banco de dados e autenticação, servidores da AWS) e Vercel (hospedagem da interface). Não há transferência para fins de publicidade.",
+      "Apenas com operadores que sustentam o serviço, cada um recebendo só o dado necessário à sua função: Supabase (banco de dados e autenticação, em servidores da AWS) e Vercel (hospedagem da interface e das funções); Lusha, LeadContact, HikerAPI, Bright Data e Apify (enriquecimento de contato profissional); CNPJá e Google Places (dados públicos de empresa e de estabelecimento); Google (Gmail API) e Microsoft (Graph) quando o cliente conecta a própria caixa de e-mail para enviar e ler campanhas; HubSpot quando o cliente espelha empresas no próprio CRM; e um provedor de inteligência artificial (gateway de IA, modelo Gemini do Google) que recebe o texto enviado para análise — por exemplo nome, cargo e empresa do contato na pontuação de lead, e o conteúdo da conversa na análise de atendimento. A ficha de cada operador, com o dado exato que o sistema envia, está em docs/LGPD-DPA.md. Não há compartilhamento para fins de publicidade.",
+  },
+  {
+    titulo: "Transferência internacional",
+    texto:
+      "Supabase, Vercel, Google, Microsoft, Lusha, LeadContact, Apify, Bright Data e o provedor de inteligência artificial processam dados fora do Brasil, em regime de transferência internacional (art. 33 da LGPD). A base da transferência e as garantias contratuais são mantidas pelo controlador e podem ser solicitadas ao encarregado.",
   },
   {
     titulo: "Por quanto tempo guardamos",
     texto:
-      "Os dados de cadastro são mantidos enquanto a conta existir. A trilha de auditoria é mantida por 5 anos, conforme as regras de retenção legal. Pedidos de eliminação são atendidos por pseudonimização, preservando o histórico exigido por lei.",
+      "Os dados de cadastro são mantidos enquanto a conta existir. Os registros de acesso ficam 90 dias, os eventos de campanha 365 dias e a trilha de auditoria 5 anos, conforme as regras de retenção legal, com expurgo automático diário. Pedidos de eliminação são atendidos por pseudonimização irreversível, preservando o histórico exigido por lei.",
   },
   {
     titulo: "Seus direitos",
     texto:
-      "Você pode confirmar a existência de tratamento, acessar, corrigir, portar, eliminar ou revogar consentimento. Esses pedidos podem ser feitos pelo próprio painel da plataforma, na área de Privacidade, ou diretamente ao encarregado.",
+      "Você pode confirmar a existência de tratamento, acessar, corrigir, portar, eliminar ou revogar consentimento, além de se opor ao tratamento feito com base no legítimo interesse. Esses pedidos podem ser feitos pelo próprio painel da plataforma, na área de Privacidade, ou diretamente ao encarregado, pelo e-mail abaixo. Quem recebe uma campanha pode pedir a exclusão respondendo a mensagem ou escrevendo ao encarregado.",
   },
 ];
 
@@ -50,6 +57,7 @@ export default function PrivacyPolicy() {
           <p className="text-sm text-muted-foreground">
             Como a LUX IA trata dados pessoais, conforme a Lei 13.709/2018 (LGPD).
           </p>
+          <p className="text-xs text-muted-foreground">Última atualização: {ATUALIZADA_EM}.</p>
         </header>
 
         <section className="glass rounded-2xl border border-border/50 p-6 space-y-3">

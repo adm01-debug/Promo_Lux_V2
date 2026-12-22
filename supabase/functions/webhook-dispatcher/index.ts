@@ -4,8 +4,9 @@
 // (etapa 174): host com falha repetida fica de quarentena e para de consumir
 // o lote dos outros clientes.
 
+import { lerTextoComTeto, TETO_RESPOSTA_BYTES } from "../_shared/leitura-com-teto.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
+import { assertSafeOutboundUrl, fetchSemSairParaRedeInterna } from "../_shared/ssrf-guard.ts";
 import { adaptarPayload, type PayloadDoEvento } from "./payload-do-destino.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { isTransientFailure, isRateLimited } from "../_shared/retry-classification.ts";
@@ -185,6 +186,16 @@ Deno.serve(async (req) => {
     // verifica o HMAC precisa hashear exatamente o que chegou.
     const payloadStr = JSON.stringify(adaptarPayload(wh.url, d.payload as PayloadDoEvento));
     const signature = await hmacHex(wh.secret, payloadStr);
+    // A-077: a assinatura antiga cobre so o corpo, entao uma entrega capturada
+    // pode ser reenviada mes que vem e passa na verificacao do cliente. A v2
+    // assina `<timestamp>.<corpo>`: quem verifica recusa o que estiver fora da
+    // janela que escolher (o guia sugere 5 minutos). A v1 continua indo no
+    // mesmo request -- quebrar a verificacao de quem ja integrou seria pior.
+    const timestampDaAssinatura = Math.floor(Date.now() / 1000).toString();
+    const assinaturaV2 = await hmacHex(
+      wh.secret,
+      `${timestampDaAssinatura}.${payloadStr}`,
+    );
     const attempts = d.attempts + 1;
 
     // SSRF guard: a URL do webhook é fornecida pelo dono do webhook e não é
@@ -227,19 +238,40 @@ Deno.serve(async (req) => {
     try {
       const ctrl = new AbortController();
       const timeout = setTimeout(() => ctrl.abort(), 10000);
-      const res = await fetch(wh.url, {
+      // A-007: `fetch` seguia redirecionamento sozinho, entao um host publico
+      // do cliente podia responder 302 para a rede interna do provedor e a
+      // funcao ia atras — guardando a resposta em `response_body`. Aqui o
+      // redirecionamento e manual e cada salto passa pela mesma checagem.
+      const saida = await fetchSemSairParaRedeInterna(wh.url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "X-Webhook-Event": d.event,
           "X-Webhook-Signature": `sha256=${signature}`,
+          "X-Webhook-Timestamp": timestampDaAssinatura,
+          "X-Webhook-Signature-V2": `t=${timestampDaAssinatura},v1=${assinaturaV2}`,
           "X-Webhook-Delivery": d.id,
         },
         body: payloadStr,
         signal: ctrl.signal,
-      });
+      }, { jaVerificada: true });
       clearTimeout(timeout);
-      const text = await res.text().catch(() => "");
+      if (!saida.ok) {
+        // Destino bloqueado no meio do caminho nao e falha do endereco
+        // cadastrado: nao consome o disjuntor e nao adianta retentar.
+        await supabase.from("webhook_deliveries").update({
+          status: "failed",
+          attempts,
+          error_message: `Redirecionamento bloqueado (${saida.reason}) em ${saida.hostBloqueado}`,
+          next_retry_at: null,
+          response_body: null,
+        }).eq("id", d.id);
+        await supabase.from("webhooks").update({ total_failed: (wh.total_failed ?? 0) + 1 }).eq("id", wh.id);
+        results.push({ id: d.id, status: "blocked", reason: saida.reason });
+        continue;
+      }
+      const res = saida.res;
+      const text = (await lerTextoComTeto(res, TETO_RESPOSTA_BYTES)).texto;
       const ok = res.status >= 200 && res.status < 300;
 
       if (ok) {

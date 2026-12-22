@@ -129,6 +129,32 @@ jobs:
           fi
           echo "OK: anon limitado as 4 RPCs publicas."
 
+      # A-131: o limite de tentativas de login e o segundo fator do admin viviam
+      # sem teste nenhum. Como o guard escreve (conta tentativas, liga e desliga
+      # a flag require_admin_mfa), o lugar dele e este banco descartavel, nao a
+      # conexao de leitura de producao do job "Database Guards".
+      - name: Portões de autenticação (limite de login + segundo fator)
+        env:
+          SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: bash scripts/check-auth-gates.sh
+
+      # A-049: o reaper marcava a tarefa travada como 'dead' sem gravar na fila
+      # de erros (nas tres filas), entao ela sumia do painel e nao podia ser
+      # reprocessada. Este guard cria uma tarefa travada e roda o reaper, por
+      # isso mora aqui, no banco descartavel, e nao no job "Database Guards".
+      - name: Fila de erros do reaper (tarefa travada vira item reprocessavel)
+        env:
+          SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: bash scripts/check-reaper-dlq.sh
+
+      # A-128: `claim_scrape_tasks` so nao processa a mesma tarefa duas vezes por
+      # causa do FOR UPDATE SKIP LOCKED, e isso exige DUAS conexoes ao mesmo
+      # tempo — nenhum arquivo .sql sozinho prova. O guard abre as duas.
+      - name: Corrida entre workers (dois não pegam a mesma tarefa)
+        env:
+          SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: bash scripts/check-fila-sem-duplicata.sh
+
       - name: Verificar drift entre migrations e schema resultante
         run: |
           DIFF=$(supabase db diff --local --schema public || true)

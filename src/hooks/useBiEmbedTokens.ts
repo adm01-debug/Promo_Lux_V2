@@ -6,6 +6,7 @@ import { generateKey, sha256Hex } from "@/hooks/useApiKeys";
 import { toast } from "sonner";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { RELATORIOS_BI, type RelatorioBI } from "@/lib/bi-embed";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 /**
  * Tokens dos paineis de BI embutido (gap F8).
@@ -77,7 +78,9 @@ export function useBiEmbedTokens() {
       });
     },
     onError: (e: Error) =>
-      toast.error("Nao foi possivel criar o link", { description: e.message }),
+      toast.error("Nao foi possivel criar o link", {
+        description: traduzirErroTecnico(e),
+      }),
   });
 
   const setAtivo = useMutation({
@@ -96,7 +99,7 @@ export function useBiEmbedTokens() {
     },
     onError: (e: Error) =>
       toast.error("Nao foi possivel alterar o link", {
-        description: e.message,
+        description: traduzirErroTecnico(e),
       }),
   });
 
@@ -116,7 +119,7 @@ export function useBiEmbedTokens() {
     },
     onError: (e: Error) =>
       toast.error("Nao foi possivel excluir o link", {
-        description: e.message,
+        description: traduzirErroTecnico(e),
       }),
   });
 

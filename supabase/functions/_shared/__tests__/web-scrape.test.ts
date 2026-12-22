@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { parseRobotsTxt, isAllowed } from "../web-scrape/robots.ts";
+import {
+  parseRobotsTxt,
+  isAllowed,
+  cacheDeRobotsAindaVale,
+  linhaDeCacheDeRobots,
+} from "../web-scrape/robots.ts";
 import { extractContent } from "../web-scrape/html-to-markdown.ts";
 import { isEmptyShell, isTransientHttp, hostnameOf } from "../web-scrape/heuristics.ts";
 
@@ -61,5 +66,49 @@ describe("heurísticas", () => {
   it("extrai hostname", () => {
     expect(hostnameOf("https://Example.COM/x")).toBe("example.com");
     expect(hostnameOf("bad")).toBe(null);
+  });
+});
+
+// A-075: o cache de robots.txt gravava/lia a coluna `body`, que nao existe em
+// `public.robots_cache` (host, robots_txt, http_status, fetched_at,
+// expires_at). Estes casos fixam os nomes reais e a janela de validade.
+describe("cache de robots.txt", () => {
+  const agora = new Date("2026-12-17T12:00:00.000Z");
+
+  it("monta a linha com as colunas que a tabela tem", () => {
+    const linha = linhaDeCacheDeRobots({
+      host: "exemplo.com",
+      robotsTxt: "User-agent: *\nDisallow: /privado",
+      httpStatus: 200,
+      agora,
+      ttlHoras: 24,
+    });
+    expect(Object.keys(linha).sort()).toEqual(
+      ["expires_at", "fetched_at", "host", "http_status", "robots_txt"],
+    );
+    expect(linha.robots_txt).toContain("Disallow: /privado");
+    expect(linha.fetched_at).toBe("2026-12-17T12:00:00.000Z");
+    expect(linha.expires_at).toBe("2026-12-18T12:00:00.000Z");
+  });
+
+  it("robots.txt vazio nao vira nulo (coluna e NOT NULL)", () => {
+    expect(linhaDeCacheDeRobots({ host: "x.com", robotsTxt: "" }).robots_txt).toBe("");
+    expect(linhaDeCacheDeRobots({ host: "x.com", robotsTxt: "" }).http_status).toBeNull();
+  });
+
+  it("usa expires_at para decidir a validade", () => {
+    const base = { fetched_at: "2026-12-16T12:00:00.000Z" };
+    expect(cacheDeRobotsAindaVale({ ...base, expires_at: "2026-12-17T13:00:00.000Z" }, agora.getTime())).toBe(true);
+    expect(cacheDeRobotsAindaVale({ ...base, expires_at: "2026-12-17T11:00:00.000Z" }, agora.getTime())).toBe(false);
+  });
+
+  it("sem expires_at cai no TTL sobre fetched_at", () => {
+    expect(cacheDeRobotsAindaVale({ fetched_at: "2026-12-17T01:00:00.000Z" }, agora.getTime(), 24)).toBe(true);
+    expect(cacheDeRobotsAindaVale({ fetched_at: "2026-12-15T01:00:00.000Z" }, agora.getTime(), 24)).toBe(false);
+  });
+
+  it("sem linha e com data invalida, nunca vale", () => {
+    expect(cacheDeRobotsAindaVale(null, agora.getTime())).toBe(false);
+    expect(cacheDeRobotsAindaVale({ expires_at: "nao-e-data" }, agora.getTime())).toBe(false);
   });
 });

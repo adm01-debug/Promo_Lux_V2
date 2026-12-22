@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 import { useMemo } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
@@ -70,7 +71,7 @@ export function useApiKeys() {
       return { full };
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["api_keys", user?.id] }),
-    onError: (e: Error) => toast.error("Erro ao criar chave", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro ao criar chave", { description: traduzirErroTecnico(e) }),
   });
 
   const revokeKey = useMutation({
@@ -83,7 +84,7 @@ export function useApiKeys() {
       qc.invalidateQueries({ queryKey: ["api_keys", user?.id] });
       toast.success("Chave revogada");
     },
-    onError: (e: Error) => toast.error("Não foi possível revogar a chave", { description: e.message }),
+    onError: (e: Error) => toast.error("Não foi possível revogar a chave", { description: traduzirErroTecnico(e) }),
   });
 
   const deleteKey = useMutation({
@@ -96,7 +97,7 @@ export function useApiKeys() {
       qc.invalidateQueries({ queryKey: ["api_keys", user?.id] });
       toast.success("Chave excluída");
     },
-    onError: (e: Error) => toast.error("Não foi possível excluir a chave", { description: e.message }),
+    onError: (e: Error) => toast.error("Não foi possível excluir a chave", { description: traduzirErroTecnico(e) }),
   });
 
   return { ...query, createKey, revokeKey, deleteKey };

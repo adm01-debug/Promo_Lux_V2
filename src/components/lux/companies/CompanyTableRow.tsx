@@ -143,7 +143,7 @@ export const CompanyTableRow = ({ company, index, isSelected, searchQuery, onSel
       )}
     </td>
     <td className="p-3 text-right" onClick={(e) => e.stopPropagation()}>
-      <div className="hidden sm:flex items-center justify-end gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="hidden sm:flex items-center justify-end gap-0.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
         <Button variant="ghost" size="icon" className="h-7 w-7" title="Ver detalhes" aria-label={`Ver detalhes de ${company.name}`} onClick={() => onOpen(company)}>
           <Eye className="h-3.5 w-3.5" aria-hidden="true" />
         </Button>

@@ -533,6 +533,8 @@ export function WorkflowEditor({
                       variant="ghost"
                       size="sm"
                       className="h-6 w-6 p-0"
+                      aria-label={isExpanded ? `Fechar ajustes do passo ${idx + 1}` : `Abrir ajustes do passo ${idx + 1}`}
+                      aria-expanded={isExpanded}
                       onClick={() => setExpandedId(isExpanded ? null : step.id)}
                     >
                       <span className="text-[10px]">
@@ -543,6 +545,7 @@ export function WorkflowEditor({
                       variant="ghost"
                       size="sm"
                       className="h-6 w-6 p-0"
+                      aria-label={`Mover o passo ${idx + 1} para cima`}
                       disabled={idx === 0}
                       onClick={() => moveStep(step.id, -1)}
                     >
@@ -552,6 +555,7 @@ export function WorkflowEditor({
                       variant="ghost"
                       size="sm"
                       className="h-6 w-6 p-0"
+                      aria-label={`Mover o passo ${idx + 1} para baixo`}
                       disabled={idx === steps.length - 1}
                       onClick={() => moveStep(step.id, 1)}
                     >
@@ -561,6 +565,7 @@ export function WorkflowEditor({
                       variant="ghost"
                       size="sm"
                       className="h-6 w-6 p-0 text-destructive"
+                      aria-label={`Remover o passo ${idx + 1}`}
                       onClick={() => removeStep(step.id)}
                     >
                       <Trash2 className="h-3 w-3" />

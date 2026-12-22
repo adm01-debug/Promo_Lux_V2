@@ -8,10 +8,15 @@ Este documento descreve as práticas de tratamento de dados pessoais na platafor
 
 ## 1. Agentes de Tratamento
 - **Controlador**: LUX IA (ou a organização contratante, no modelo multi-tenant).
-- **Operador**: Supabase (banco de dados e autenticação — projeto `pttzwlbidamibjssqiqb`) e Vercel
-  (hospedagem do front em `https://promo-lux-v2.vercel.app`). A Lovable aparecia aqui como operadora e
-  **não é mais**: o ambiente Lovable é legado e serve pacote de maio/2026 apontando para um projeto
-  Supabase extinto (`docs/agentes/lovable-deploy.md`).
+- **Operadores**: são **onze**, não dois. A infraestrutura é Supabase (banco de dados e autenticação —
+  projeto `pttzwlbidamibjssqiqb`) e Vercel (hospedagem do front em `https://promo-lux-v2.vercel.app`); os
+  demais recebem dado por integração — Lusha, LeadContact, HikerAPI, Bright Data, Apify (enriquecimento de
+  contato), CNPJá e Google Places (dado público de empresa), Google/Gmail API e Microsoft/Graph (caixa de
+  e-mail do cliente), HubSpot (CRM do cliente) e o **gateway de IA da Lovable** (`ai.gateway.lovable.dev`,
+  modelo `google/gemini-2.5-flash` — `supabase/functions/_shared/llm-config.ts:17`). A ficha de cada um,
+  com o dado exato que o sistema envia, está em `docs/LGPD-DPA.md`. A Lovable deixou de ser operadora de
+  **hospedagem** (ambiente legado, pacote de maio/2026 apontando para projeto Supabase extinto —
+  `docs/agentes/lovable-deploy.md`), mas segue operadora como gateway de IA.
 - **DPO (Encarregado)**: **Abner** — `ti@promobrindes.com.br`. Nome e contato estão publicados na
   página pública de privacidade, `https://promo-lux-v2.vercel.app/privacidade` (`src/pages/PrivacyPolicy.tsx`,
   rota `/privacidade` em `src/App.tsx`, alcançável pelo aviso de aceite do login —
@@ -29,8 +34,9 @@ Este documento descreve as práticas de tratamento de dados pessoais na platafor
 | Documento | Para que serve |
 |---|---|
 | `docs/LGPD-ROPA.md` | **Registro das operações** (art. 37): 11 operações com titulares, dados, finalidade, base legal, tabela, retenção e operador — inventário medido no banco em 2026-12-07 |
-| `docs/LGPD-DPA.md` | **Operadores** (art. 39): o que o sistema envia de fato a cada um dos 10 destinos externos, com `arquivo:linha`, e as 8 cláusulas que o contrato assinado precisa ter |
+| `docs/LGPD-DPA.md` | **Operadores** (art. 39): o que o sistema envia de fato a cada um dos 11 destinos externos, com `arquivo:linha`, e as 8 cláusulas que o contrato assinado precisa ter |
 | `docs/LGPD-DPIA.md` | **Avaliação de impacto** (art. 38): 10 riscos com probabilidade, impacto e o controle real; o que ainda está aberto |
+| `docs/lgpd/registro-de-incidentes.md` | **Registro de incidentes** (art. 48 · Resolução CD/ANPD nº 15/2024): toda ocorrência com dado pessoal, comunicada ou não, mantida por 5 anos — o roteiro de comunicação à ANPD e aos titulares está em `docs/runbooks/INCIDENTE.md` §6.1 |
 
 O documento abaixo continua sendo a **página do titular**: o que a plataforma faz e o que ela não faz.
 
@@ -70,7 +76,13 @@ A plataforma LUX IA atende os titulares assim:
    - o titular confirma digitando `EXCLUIR MINHA CONTA` (a frase é validada também no banco, não só na
      tela) e o pedido abre o prazo legal de **30 dias**;
    - o pedido **não apaga nada no ato**: ele registra um pedido de esquecimento em cada organização da
-     qual o titular participa, atendido pelo administrador no painel de pedidos LGPD;
+     qual o titular participa, que o administrador atende no painel de pedidos LGPD;
+   - **vencidos os 30 dias, a execução não depende mais de ninguém**: o cron diário
+     `account-deletion-due-daily` chama `process_due_account_deletions(50)`, que apaga em cada organização
+     que ainda não atendeu, fecha os pedidos espelhados e marca o pedido como concluído; titular sem
+     organização tem o perfil global pseudonimizado pela mesma rodada. O recibo em `audit_logs` traz
+     `executed_automatically: true` — `supabase/migrations/20261217190000_eliminacao_de_conta_executa_no_vencimento_a157.sql`
+     (A-157, aguardando merge);
    - **enquanto estiver pendente, o próprio titular cancela** e a conta continua ativa;
    - o atendimento substitui nome, e-mail, telefone, URLs e payloads crus por tokens irreversíveis
      derivados de SHA-256, preservando o histórico de negócio e a prova de auditoria que a lei exige
@@ -111,6 +123,15 @@ A plataforma LUX IA atende os titulares assim:
   só aceita ser chamada por quem tem papel `admin` de plataforma). A versão anterior deste documento
   afirmava "obrigatória para administradores" quando o sistema só exigia o código de quem já tinha
   cadastrado um fator por conta própria.
+  **Desde a A-009 a exigência vale no servidor, não só na tela:** as políticas de escrita privilegiada de
+  `feature_flags`, `api_keys`, `ip_allowlist`, `organization_invites`, `organization_members` e
+  `organizations` chamam `public.aal2_quando_mfa_obrigatorio()`, então convidar gente, trocar papel de
+  membro, criar chave de API, mexer na lista de IPs ou renomear/apagar a organização pela API direta exige
+  sessão que passou pelo segundo fator — antes bastava a senha
+  (`supabase/migrations/20261217200000_mfa_obrigatorio_nas_escritas_privilegiadas_a009.sql`, aguardando
+  merge). Sair da própria organização e criar a própria organização continuam sem a exigência, de
+  propósito. No aplicativo o efeito já era coberto: `src/contexts/AuthContext.tsx:24` bloqueia a sessão em
+  aal1 de quem tem fator verificado até o código ser digitado.
 - **Trilha de auditoria**: registro automático de criação, alteração e exclusão nas tabelas de negócio e
   de permissão cobertas por gatilho (`campaigns`, `companies`, `deals`, `email_accounts`,
   `organization_members`, `scrape_jobs`, `workflows`, `workflow_runs`, `user_roles`, `ip_allowlist`,
@@ -151,7 +172,7 @@ Lusha › Consumo de créditos.
 | Portabilidade por CSV/JSON | **verdadeira** | `CompaniesView.tsx:141,310`; `export_subject_data` |
 | Criptografia em repouso e em trânsito | **NÃO VERIFICADO** | configuração do provedor; não há evidência no repositório |
 | "RLS garante que uma organização nunca acesse dados de outra" | **verdadeira no que dá para medir; sem prova exaustiva** | G14-1 e G14-2 corrigidos (`20261126000000`, `20261126020000`); G14-3 fechado: **0** políticas de `public` usam `policyname` em `qual`/`with_check` (consulta em `pttzwlbidamibjssqiqb`, 2026-12-04). Não há teste que prove tabela por tabela |
-| MFA obrigatória para administradores | **verdadeira desde 2026-12-04** | etapa 153 implementou o mecanismo (antes: `AuthContext` só exigia código de quem já tinha fator); a flag `require_admin_mfa` foi ligada em produção em 2026-12-04 e a RPC responde `enrollment_required: true` para o admin sem fator verificado |
+| MFA obrigatória para administradores | **verdadeira desde 2026-12-04; no servidor desde a A-009** | etapa 153 implementou o mecanismo (antes: `AuthContext` só exigia código de quem já tinha fator); a flag `require_admin_mfa` foi ligada em produção em 2026-12-04 e a RPC responde `enrollment_required: true` para o admin sem fator verificado |
 | "Audit logs de todas as ações sensíveis" | **exagerada — texto corrigido para a lista real** | gatilhos por tabela; topologia verificada em `scripts/sql/check-audit-triggers.sql` |
 | Retenção de auditoria por 5 anos | **verdadeira no código e em produção** | `20261125150000_auditoria_retencao_5_anos.sql:57-59`; `cron.job` `daily-log-retention`, schedule `15 3 * * *`, `active = true` — lido em `pttzwlbidamibjssqiqb` em 2026-12-04 |
 | Backup pós-exclusão por 90 dias | **NÃO VERIFICADO** | política de backup do provedor |

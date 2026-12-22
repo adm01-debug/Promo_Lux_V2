@@ -26,7 +26,13 @@ import {
   reportFailure,
   reportSuccess,
 } from "../_shared/circuit-breaker.ts";
-import { parseRobotsTxt, isAllowed, type RobotsPolicy } from "../_shared/web-scrape/robots.ts";
+import {
+  parseRobotsTxt,
+  isAllowed,
+  cacheDeRobotsAindaVale,
+  linhaDeCacheDeRobots,
+  type RobotsPolicy,
+} from "../_shared/web-scrape/robots.ts";
 import { extractContent } from "../_shared/web-scrape/html-to-markdown.ts";
 import { isEmptyShell, isTransientHttp, hostnameOf } from "../_shared/web-scrape/heuristics.ts";
 import { shouldInjectChaos } from "../_shared/web-scrape/chaos.ts";
@@ -79,26 +85,34 @@ async function getRobotsPolicy(supabase: SupabaseClient, host: string, origin: s
     .eq("host", host)
     .maybeSingle();
 
+  // A tabela guarda o texto em `robots_txt` (NOT NULL) e tem `expires_at`
+  // proprio (default now() + 24h). O codigo gravava/lia `body`, coluna que
+  // nao existe: o upsert falhava calado e a leitura voltava vazia, entao o
+  // cache nunca guardou nada e cada task refazia o fetch do robots.txt.
   const now = Date.now();
-  if (data) {
-    const fetchedAt = new Date((data as { fetched_at: string }).fetched_at).getTime();
-    if (now - fetchedAt < ROBOTS_TTL_HOURS * 3600_000) {
-      return parseRobotsTxt((data as { body: string }).body ?? "", "lux-web-scraper");
-    }
+  const linha = data as { robots_txt?: string; fetched_at?: string; expires_at?: string } | null;
+  if (cacheDeRobotsAindaVale(linha, now, ROBOTS_TTL_HOURS)) {
+    return parseRobotsTxt(linha?.robots_txt ?? "", "lux-web-scraper");
   }
 
   // Miss ou expirado: refetch.
   let body = "";
+  let httpStatus: number | null = null;
   try {
     const res = await fetchWithTimeout(`${origin}/robots.txt`, 5_000, 200_000);
+    httpStatus = res.status;
     if (res.ok) body = await res.text();
   } catch (e) {
     log("warn", "robots_fetch_failed", { host, error: (e as Error).message });
   }
 
-  await supabase
+  const { error: cacheErr } = await supabase
     .from("robots_cache")
-    .upsert({ host, body, fetched_at: new Date().toISOString() }, { onConflict: "host" });
+    .upsert(
+      linhaDeCacheDeRobots({ host, robotsTxt: body, httpStatus, ttlHoras: ROBOTS_TTL_HOURS }),
+      { onConflict: "host" },
+    );
+  if (cacheErr) log("warn", "robots_cache_write_failed", { host, error: cacheErr.message });
 
   return parseRobotsTxt(body, "lux-web-scraper");
 }

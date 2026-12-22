@@ -16,6 +16,14 @@ export interface IpRule {
   updated_at: string;
 }
 
+/** A-159: uma linha por membro com IP registrado; so admin recebe linhas. */
+export interface IpDeMembro {
+  user_id: string;
+  nome: string;
+  papel: string;
+  last_known_ip: string | null;
+}
+
 export interface IpStatus {
   allowed: boolean;
   enabled: boolean;
@@ -64,6 +72,22 @@ export function useIpAllowlist() {
     },
   });
 
+  /**
+   * A-159: `organization_members.last_known_ip` nao e mais legivel por
+   * `authenticated` (grant por coluna). O admin le pela RPC, que confere
+   * `has_org_role(..., 'admin')` no banco; para quem nao e admin a RPC devolve
+   * zero linhas e o bloco some da tela.
+   */
+  const memberIpsQuery = useQuery({
+    queryKey: ["ip-por-membro", orgId],
+    enabled: !!orgId,
+    queryFn: async (): Promise<IpDeMembro[]> => {
+      const { data, error } = await supabase.rpc("org_member_last_ips", { _org_id: orgId! });
+      if (error) throw error;
+      return (data ?? []) as IpDeMembro[];
+    },
+  });
+
   const orgQuery = useQuery({
     queryKey: ["org-ip-allowlist-enabled", orgId],
     enabled: !!orgId,
@@ -82,6 +106,7 @@ export function useIpAllowlist() {
     qc.invalidateQueries({ queryKey: ["ip-allowlist", orgId] });
     qc.invalidateQueries({ queryKey: ["ip-status", orgId] });
     qc.invalidateQueries({ queryKey: ["org-ip-allowlist-enabled", orgId] });
+    qc.invalidateQueries({ queryKey: ["ip-por-membro", orgId] });
   }, [qc, orgId]);
 
   const addRule = useMutation({
@@ -137,6 +162,7 @@ export function useIpAllowlist() {
     rules: rulesQuery.data ?? [],
     status: statusQuery.data ?? { allowed: true, enabled: false, ip: null, rules: 0 },
     enabled: orgQuery.data ?? false,
+    memberIps: memberIpsQuery.data ?? [],
     isLoading: rulesQuery.isLoading || statusQuery.isLoading || orgQuery.isLoading,
     error: (rulesQuery.error ?? statusQuery.error ?? orgQuery.error) as Error | null,
     addRule: addRule.mutateAsync,

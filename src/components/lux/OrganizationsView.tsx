@@ -94,21 +94,6 @@ export const OrganizationsView = () => {
     });
   };
 
-  type ActivityEntry = {
-    id: string;
-    at: number;
-    icon: "role" | "revoke" | "resend" | "remove" | "create" | "suspend" | "reactivate";
-    title: string;
-    detail: string;
-  };
-  const [activity, setActivity] = useState<ActivityEntry[]>([]);
-  const pushActivity = (entry: Omit<ActivityEntry, "id" | "at">) => {
-    setActivity(prev => [
-      { id: crypto.randomUUID(), at: Date.now(), ...entry },
-      ...prev,
-    ].slice(0, 12));
-  };
-
   // Quando clicado em "Aceito por X" num convite, destacamos a linha
   // do membro correspondente na lista acima e fazemos scroll até ela.
   const [highlightedMemberId, setHighlightedMemberId] = useState<string | null>(null);
@@ -176,11 +161,6 @@ export const OrganizationsView = () => {
           title: "Propriedade transferida",
           description: `${ownershipTarget.nome} agora e o dono da organizacao.`,
         });
-        pushActivity({
-          icon: "role",
-          title: "Propriedade transferida",
-          detail: `Novo dono: ${ownershipTarget.nome}.`,
-        });
         setOwnershipTarget(null);
       },
       onError: (e) => {
@@ -209,10 +189,13 @@ export const OrganizationsView = () => {
 
   const handleCreateInvite = async () => {
     try {
-      const created = await createInvite.mutateAsync({ role: inviteRole });
+      // A-005: o link so vale para o e-mail informado — quem receber o link por
+      // engano nao consegue aceitar.
+      const created = await createInvite.mutateAsync({ role: inviteRole, email: inviteEmail });
       const url = `${window.location.origin}/invite/${created.token}`;
       await navigator.clipboard.writeText(url);
-      toast({ title: "Link copiado", description: "Convite gerado e link copiado para a área de transferência." });
+      setInviteEmail("");
+      toast({ title: "Link copiado", description: `Convite gerado para ${created.email}. O link so funciona nessa conta.` });
     } catch (e) {
       toast({ title: "Erro", description: (e as Error).message, variant: "destructive" });
     }
@@ -231,7 +214,7 @@ export const OrganizationsView = () => {
     }
     let url = "";
     try {
-      const created = await createInvite.mutateAsync({ role: inviteRole });
+      const created = await createInvite.mutateAsync({ role: inviteRole, email: destinatario });
       url = `${window.location.origin}/invite/${created.token}`;
       const { data, error } = await supabase.functions.invoke("campaign-dispatch", {
         body: { action: "invite-org", invite_token: created.token, email: destinatario, invite_url: url },
@@ -243,11 +226,6 @@ export const OrganizationsView = () => {
       toast({
         title: "Convite enviado",
         description: `E-mail enviado para ${destinatario} por ${resposta.from ?? "sua conta conectada"}.`,
-      });
-      pushActivity({
-        icon: "role",
-        title: "Convite enviado por e-mail",
-        detail: `${destinatario} · papel ${ROLE_LABEL[inviteRole]}.`,
       });
     } catch (e) {
       if (url) {
@@ -269,10 +247,21 @@ export const OrganizationsView = () => {
     toast({ title: "Link copiado" });
   };
 
-  const handleResendInvite = async (inv: { id: string; role: AppRole; revoked: boolean; accepted_at: string | null; token: string }) => {
+  const handleResendInvite = async (inv: { id: string; role: AppRole; revoked: boolean; accepted_at: string | null; token: string; email: string | null }) => {
     try {
       // Generate a fresh invite with the same role
-      const created = await createInvite.mutateAsync({ role: inv.role });
+      // A-005: o reenvio mantem o e-mail do convite original; convite de legado
+      // (sem e-mail) exige que o admin informe para quem e, no campo acima.
+      const destinatario = inv.email ?? inviteEmail.trim();
+      if (!destinatario) {
+        toast({
+          title: "Informe o e-mail",
+          description: "Este convite antigo nao guarda para quem foi emitido. Escreva o e-mail no campo acima e reenvie.",
+          variant: "destructive",
+        });
+        return;
+      }
+      const created = await createInvite.mutateAsync({ role: inv.role, email: destinatario });
       // Revoke the previous one if it was still pending (not accepted, not already revoked)
       let anteriorRevogado = true;
       if (!inv.revoked && !inv.accepted_at) {
@@ -287,11 +276,6 @@ export const OrganizationsView = () => {
         description: anteriorRevogado
           ? "Novo link gerado e copiado para a área de transferência."
           : "Novo link copiado, mas o convite anterior NÃO foi revogado (sem permissão) — cancele-o manualmente.",
-      });
-      pushActivity({
-        icon: "resend",
-        title: "Convite reenviado",
-        detail: `Novo link ${ROLE_LABEL[inv.role]} gerado (${anteriorRevogado ? "anterior revogado" : "anterior segue válido"}).`,
       });
     } catch (e) {
       toast({ title: "Erro ao reenviar", description: (e as Error).message, variant: "destructive" });
@@ -355,11 +339,6 @@ export const OrganizationsView = () => {
           </button>
         ) as unknown as undefined,
       });
-      pushActivity({
-        icon: "role",
-        title: "Papel alterado",
-        detail: `${label}: ${ROLE_LABEL[previousRole]} → ${ROLE_LABEL[newRole]}`,
-      });
     } catch (e) {
       toast({
         title: "Falha ao alterar papel",
@@ -384,11 +363,6 @@ export const OrganizationsView = () => {
           ? `${label} voltou a acessar os dados desta organização.`
           : `${label} perdeu o acesso aos dados desta organização.`,
       });
-      pushActivity({
-        icon: ativo ? "reactivate" : "suspend",
-        title: ativo ? "Membro reativado" : "Membro suspenso",
-        detail: label,
-      });
     } catch (e) {
       toast({
         title: ativo ? "Falha ao reativar membro" : "Falha ao suspender membro",
@@ -405,11 +379,6 @@ export const OrganizationsView = () => {
       toast({
         title: "Convite revogado",
         description: `Link ${ROLE_LABEL[inv.role]} (${inv.token.slice(0, 8)}…) não pode mais ser usado.`,
-      });
-      pushActivity({
-        icon: "revoke",
-        title: "Convite revogado",
-        detail: `${ROLE_LABEL[inv.role]} · token ${inv.token.slice(0, 8)}…`,
       });
       setRevokeTarget(null);
     } catch (e) {
@@ -552,7 +521,7 @@ export const OrganizationsView = () => {
                 />
               )}
 
-              <ActivityHistory activity={activity} onClear={() => setActivity([])} />
+              <ActivityHistory orgId={activeOrgId} />
 
               {/* Times da organização — base da visibilidade "time" (gap A4) */}
               <TeamsSection
@@ -634,11 +603,6 @@ export const OrganizationsView = () => {
                   onSuccess: () => {
                     toast({
                       title: removeTarget.isMe ? "Você saiu do workspace" : "Membro removido",
-                    });
-                    pushActivity({
-                      icon: "remove",
-                      title: removeTarget.isMe ? "Saída do workspace" : "Membro removido",
-                      detail: removeTarget.label,
                     });
                   },
                   onError: (e) => {

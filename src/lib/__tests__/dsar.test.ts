@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diasDeAtraso, listaDeTexto } from "../dsar";
+import { diasDeAtraso, listaDeTexto, resumoDoApagamento } from "../dsar";
 
 /**
  * Etapa 142 (achado G33-2): `list_dsar_requests` corta `days_remaining` em
@@ -48,5 +48,33 @@ describe("listaDeTexto", () => {
     expect(listaDeTexto("https://exemplo.com.br/perfil")).toEqual([
       "https://exemplo.com.br/perfil",
     ]);
+  });
+});
+
+describe("resumoDoApagamento (A-158)", () => {
+  it("lista em PT-BR só os alvos que mudaram", () => {
+    const texto = resumoDoApagamento({
+      stakeholders: 2,
+      campaign_replies: 1,
+      satisfaction_responses: 0,
+      companies: 3,
+      lusha_dm_search_history: 1,
+    });
+    expect(texto).toContain("2 contato(s)");
+    expect(texto).toContain("1 resposta(s) de campanha");
+    expect(texto).toContain("3 cadastro(s) de empresa");
+    expect(texto).toContain("1 busca(s) de decisor");
+    expect(texto).not.toContain("pesquisa");
+  });
+
+  it("diz que nao havia nada quando todas as contagens sao zero", () => {
+    expect(resumoDoApagamento({ stakeholders: 0 })).toBe(
+      "Nada a apagar nesta organização.",
+    );
+    expect(resumoDoApagamento(null)).toBe("Nada a apagar nesta organização.");
+  });
+
+  it("usa a propria chave quando o recibo traz alvo novo", () => {
+    expect(resumoDoApagamento({ tabela_nova: 4 })).toContain("4 tabela_nova");
   });
 });

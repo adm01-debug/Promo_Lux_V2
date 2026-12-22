@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 export type PiiCategory =
   | "email"
@@ -102,7 +103,7 @@ export function usePiiRules() {
       toast.success("Regra de PII atualizada");
     },
     onError: (e: Error) =>
-      toast.error("Erro ao salvar regra", { description: e.message }),
+      toast.error("Erro ao salvar regra", { description: traduzirErroTecnico(e) }),
   });
 
   return { ...rules, setRule };
@@ -120,7 +121,7 @@ export function usePiiScan() {
       return (data ?? []) as PiiScanRow[];
     },
     onError: (e: Error) =>
-      toast.error("Erro ao varrer PII", { description: e.message }),
+      toast.error("Erro ao varrer PII", { description: traduzirErroTecnico(e) }),
   });
 }
 

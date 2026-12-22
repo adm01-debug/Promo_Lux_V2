@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ConfirmProvider } from "@/hooks/useConfirm";
 
 const toast = vi.hoisted(() => vi.fn());
 const estado = vi.hoisted(() => ({
@@ -169,7 +170,10 @@ function envolver() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={qc}>
-      <TooltipProvider>{children}</TooltipProvider>
+      <TooltipProvider>
+        {/* Monitoring pede confirmação antes de cancelar uma execução (A-093). */}
+        <ConfirmProvider>{children}</ConfirmProvider>
+      </TooltipProvider>
     </QueryClientProvider>
   );
 }
@@ -241,6 +245,8 @@ describe("avisos de erro nas mutacoes (etapa 216)", () => {
     const botao = container.querySelector("button.text-destructive") as HTMLButtonElement;
     expect(botao).not.toBeNull();
     fireEvent.click(botao);
+    // A-094: excluir pergunta antes; o aviso de erro só vem depois do "sim".
+    fireEvent.click(await screen.findByRole("button", { name: "Excluir campanha" }));
 
     await waitFor(() => expect(toast).toHaveBeenCalled());
     const aviso = ultimoAviso();
@@ -258,6 +264,8 @@ describe("avisos de erro nas mutacoes (etapa 216)", () => {
     const botao = container.querySelector("button.text-destructive") as HTMLButtonElement;
     expect(botao).not.toBeNull();
     fireEvent.click(botao);
+    // A-094: excluir pergunta antes; o aviso de erro só vem depois do "sim".
+    fireEvent.click(await screen.findByRole("button", { name: "Excluir sinal" }));
 
     await waitFor(() => expect(toast).toHaveBeenCalled());
     const aviso = ultimoAviso();
@@ -304,5 +312,14 @@ describe("avisos de erro nas mutacoes (etapa 216)", () => {
     expect(aviso.title).toBe("Erro ao salvar as preferências de alerta");
     expect(aviso.description).toBe("permission denied for table automation_alerts");
     expect(aviso.variant).toBe("destructive");
+  });
+
+  it("A-091: as 30 abas do monitoramento quebram em varias linhas", async () => {
+    render(<Monitoring />, { wrapper: envolver() });
+
+    const abas = await screen.findByRole("tablist");
+    // Em uma linha só, as últimas abas ficavam fora da tela no notebook.
+    expect(abas.className).toContain("flex-wrap");
+    expect(abas.className).toContain("h-auto");
   });
 });

@@ -1,6 +1,7 @@
 import { Activity, Zap, Building2, TrendingUp, TrendingDown, ArrowUpRight, DollarSign } from "lucide-react";
 import { motion, useMotionValue, animate } from "framer-motion";
 import { useDashboardStats } from "@/hooks/useDashboardData";
+import { useDashboardSparklines } from "@/hooks/useDashboardSparklines";
 import { cn } from "@/lib/utils";
 import { formatCurrencyTotals, formatMoney } from "@/lib/money";
 import { useEffect, useRef, useMemo, memo } from "react";
@@ -65,7 +66,7 @@ const Sparkline = ({ data, color, className }: { data: number[]; color: string; 
   if (data.length < 2) return null;
 
   return (
-    <svg width={width} height={height} className={cn("overflow-visible", className)} aria-hidden="true">
+    <svg width={width} height={height} className={cn("overflow-visible", className)} aria-hidden="true" data-testid="sparkline">
       <defs>
         <linearGradient id={`spark-fill-${color.replace(/[^a-z0-9]/gi, "")}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={color} stopOpacity={0.25} />
@@ -115,18 +116,17 @@ const Sparkline = ({ data, color, className }: { data: number[]; color: string; 
   );
 };
 
-/* ── Generate fake sparkline data from a seed value ── */
-function generateSparkData(seed: number, points = 7): number[] {
-  const data: number[] = [];
-  let val = Math.max(seed * 0.4, 1);
-  for (let i = 0; i < points; i++) {
-    val = Math.max(0, val + (Math.sin(seed + i * 1.3) * seed * 0.15));
-    data.push(Math.round(val));
-  }
-  // Ensure last point trends toward current value
-  data[data.length - 1] = seed;
-  return data;
-}
+/**
+ * A-088: a onda inventada (`generateSparkData`, com `Math.sin` sobre o número
+ * atual) saiu daqui. A série agora vem do banco (`useDashboardSparklines`), e o
+ * cartão sem histórico real fica sem gráfico — ver o comentário da RPC
+ * `dashboard_sparklines`.
+ *
+ * Série curta demais não vira gráfico: duas datas só ligam dois pontos e
+ * sugerem tendência onde não há.
+ */
+const serieUtil = (serie: number[] | undefined): number[] | undefined =>
+  serie && serie.length >= 3 ? serie : undefined;
 
 interface StatCardProps {
   title: string;
@@ -286,6 +286,7 @@ function receitaPipeline(s: { dealsValue: number; dealsValueByCurrency?: { curre
 
 export const StatsGrid = memo(({ onNavigate }: StatsGridProps) => {
   const { data, isLoading } = useDashboardStats();
+  const { series } = useDashboardSparklines();
 
   if (isLoading || !data) {
     return (
@@ -309,7 +310,7 @@ export const StatsGrid = memo(({ onNavigate }: StatsGridProps) => {
       trend: s.totalCompanies > 0 ? `${matchRate}% enr.` : undefined,
       trendUp: true,
       onClick: () => onNavigate?.("companies"),
-      sparkData: generateSparkData(s.totalCompanies),
+      sparkData: serieUtil(series?.companies),
       sparkColor: SPARK_COLORS["Total de Empresas"],
     },
     {
@@ -320,9 +321,9 @@ export const StatsGrid = memo(({ onNavigate }: StatsGridProps) => {
       trend: s.totalDeals > 0 ? `${s.totalDeals} deals` : undefined,
       trendUp: true,
       onClick: () => onNavigate?.("deals"),
-      sparkData: generateSparkData(s.dealsValue / 1000), // scale down for spark
+      // Sem gráfico: o banco não guarda o valor do pipeline dia a dia, e os
+      // negócios podem estar em moedas diferentes (A-088).
       sparkColor: SPARK_COLORS["Receita em Pipeline"],
-      progress: 65, // conceptual progress toward goal
     },
     {
       title: "Taxa de Conversão",
@@ -331,11 +332,17 @@ export const StatsGrid = memo(({ onNavigate }: StatsGridProps) => {
       suffix: "%",
       subtitle: "Qualificadas / Total",
       icon: <TrendingUp className="h-5 w-5" />,
-      trend: s.conversionRate >= 15 ? "Excelente" : "Em crescimento",
+      // A-088: "Em crescimento" aparecia até com conversão zero.
+      trend:
+        s.conversionRate >= 15
+          ? "Excelente"
+          : s.conversionRate > 0
+            ? "Em crescimento"
+            : "Sem conversão",
       trendUp: s.conversionRate >= 15,
       progress: s.conversionRate,
       onClick: () => onNavigate?.("analytics"),
-      sparkData: generateSparkData(s.conversionRate),
+      // Sem gráfico: a qualificação de hoje não vale para os dias passados.
       sparkColor: SPARK_COLORS["Taxa de Conversão"],
     },
     {
@@ -347,7 +354,7 @@ export const StatsGrid = memo(({ onNavigate }: StatsGridProps) => {
       trend: s.activeWorkflows > 0 ? `+${s.runningWorkflows}` : undefined,
       trendUp: true,
       onClick: () => onNavigate?.("workflows"),
-      sparkData: generateSparkData(s.activeWorkflows),
+      // Sem gráfico: não há histórico de ativação/desativação de fluxo.
       sparkColor: SPARK_COLORS["Workflows Ativos"],
     },
     {
@@ -359,7 +366,7 @@ export const StatsGrid = memo(({ onNavigate }: StatsGridProps) => {
       trend: "API Ativa",
       trendUp: true,
       onClick: () => onNavigate?.("integrations"),
-      sparkData: generateSparkData(s.totalApiKeys + s.totalWebhooks),
+      sparkData: serieUtil(series?.integrations),
       sparkColor: "#94a3b8", // slate
     },
   ];

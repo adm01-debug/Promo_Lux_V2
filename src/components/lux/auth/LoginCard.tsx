@@ -190,11 +190,10 @@ export function LoginCard(props: LoginCardProps) {
       </motion.p>
 
       <motion.p variants={fadeUp} className="text-[11px] text-muted-foreground/70 text-center leading-relaxed">
-        Ao entrar, você concorda com nossos{" "}
-        <button type="button" className="underline underline-offset-2 hover:text-primary transition-colors duration-200 cursor-pointer">
-          termos de uso
-        </button>{" "}
-        e{" "}
+        {/* A-155: a frase pedia concordância com "termos de uso" que não existem
+            (era um <button> sem ação e não há rota). Enquanto o dono não publicar
+            os termos, o aviso cita só o documento que existe e tem página. */}
+        Ao entrar, você concorda com nossa{" "}
         <Link to="/privacidade" className="underline underline-offset-2 hover:text-primary transition-colors duration-200 cursor-pointer">
           política de privacidade
         </Link>.

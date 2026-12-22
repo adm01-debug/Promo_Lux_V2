@@ -26,10 +26,3 @@ export function createTraceparent(traceId?: string, parentId?: string): string {
   return `00-${tid}-${sid}-01`;
 }
 
-export function parseTraceparent(traceparent: string) {
-  const parts = traceparent.split('-');
-  if (parts.length !== 4) return null;
-  return {
-    traceId: parts[1],
-  };
-}

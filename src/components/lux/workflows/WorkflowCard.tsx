@@ -163,8 +163,8 @@ export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onTog
 
               {/* Stats */}
               <div className="flex items-center gap-6 text-sm flex-wrap">
-                <div><span className="text-muted-foreground">Processados:</span><span className="ml-2 font-mono font-bold text-foreground">{(wf.leads_processed || 0).toLocaleString()}</span></div>
-                <div><span className="text-muted-foreground">Qualificados:</span><span className="ml-2 font-mono font-bold text-success">{(wf.leads_qualified || 0).toLocaleString()}</span></div>
+                <div><span className="text-muted-foreground">Processados:</span><span className="ml-2 font-mono font-bold text-foreground">{(wf.leads_processed || 0).toLocaleString("pt-BR")}</span></div>
+                <div><span className="text-muted-foreground">Qualificados:</span><span className="ml-2 font-mono font-bold text-success">{(wf.leads_qualified || 0).toLocaleString("pt-BR")}</span></div>
                 <div><span className="text-muted-foreground">Taxa:</span><span className="ml-2 font-mono font-bold text-primary">{wf.success_rate || 0}%</span></div>
                 <div><span className="text-muted-foreground">Último run:</span><span className="ml-2 text-foreground">{wf.last_run_at ? new Date(wf.last_run_at).toLocaleString("pt-BR") : "Nunca"}</span></div>
               </div>

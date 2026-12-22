@@ -17,6 +17,7 @@
 //     configurado e na assinatura HMAC `X-Lux-Signature`.
 // ============================================================================
 
+import { lerTextoComTeto, TETO_RESPOSTA_BYTES } from "../_shared/leitura-com-teto.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
@@ -145,7 +146,7 @@ async function entregarStream(
     });
     httpStatus = res.status;
     if (!res.ok) {
-      const texto = await res.text().catch(() => "");
+      const texto = (await lerTextoComTeto(res, TETO_RESPOSTA_BYTES)).texto;
       erroEnvio = `HTTP ${res.status}${texto ? `: ${texto.slice(0, 300)}` : ""}`;
     }
   } catch (e) {

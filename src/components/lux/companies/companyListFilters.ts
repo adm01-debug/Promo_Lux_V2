@@ -16,6 +16,16 @@ const valorOr = (valor: string) =>
   `"${valor.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
 
 /**
+ * Filtro `.or(...)` de "contém o texto" para as colunas dadas. Exportado
+ * porque a paleta de comandos (A-090) busca no servidor pelas mesmas regras
+ * de escape — antes ela filtrava em memória um lote fixo de 100 linhas.
+ */
+export function filtroOuPorTexto(colunas: string[], termo: string): string {
+  const alvo = valorOr(`%${termo.trim()}%`);
+  return colunas.map((coluna) => `${coluna}.ilike.${alvo}`).join(",");
+}
+
+/**
  * Separa os valores escolhidos numa faceta entre valores reais e o rótulo de
  * "sem valor" (`—`), que a tela usa quando a coluna é nula.
  */
@@ -52,10 +62,7 @@ export function aplicaFiltrosServidor<Q>(
 
   const termo = busca.trim();
   if (termo) {
-    const alvo = valorOr(`%${termo}%`);
-    q = q.or(
-      `name.ilike.${alvo},sector.ilike.${alvo},location.ilike.${alvo},email.ilike.${alvo}`,
-    );
+    q = q.or(filtroOuPorTexto(["name", "sector", "location", "email"], termo));
   }
 
   const setores = separaVazio(Array.from(filtros.selectedSectors));

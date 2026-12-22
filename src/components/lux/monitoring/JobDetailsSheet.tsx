@@ -3,6 +3,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "
 import { useQuery } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { baixarRelatorioDoJob } from "@/lib/jobReportCsv";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { supabase } from "@/integrations/supabase/client";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -136,60 +137,18 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
 
   const exportCSV = () => {
     if (!results || results.length === 0 || !jobId) return;
-    
-    // Relatório completo: Timeline + Resultados
-    const sections = [];
-    
-    // 1. Resumo da Execução
-    sections.push(["RESUMO DA EXECUÇÃO"]);
-    sections.push(["ID", jobId]);
-    sections.push(["Nome", job?.name]);
-    sections.push(["Status", job?.status]);
-    sections.push(["Duração", calculateDuration()]);
-    sections.push(["Data", format(new Date(job?.created_at || new Date()), "dd/MM/yyyy HH:mm")]);
-    sections.push([""]);
-
-    // 2. Timeline (Etapas)
-    sections.push(["TIMELINE DE EXECUÇÃO"]);
-    sections.push(["Etapa", "Status", "Início", "Mensagem", "Erro"]);
-    steps.forEach((s) => {
-      sections.push([
-        s.name,
-        s.status,
-        s.started_at ? format(new Date(s.started_at), "HH:mm:ss") : "-",
-        s.message || "",
-        s.error_stack ? "Sim (ver log)" : "Não"
-      ]);
-    });
-    sections.push([""]);
-
-    // 3. Resultados (Leads)
-    sections.push(["RESULTADOS (LEADS)"]);
-    sections.push(["ID Empresa", "Nome", "Setor", "Localização", "Website", "Email", "Telefone", "IPC Score"]);
-    (results as ScrapeResultWithCompany[]).forEach((res) => {
-      sections.push([
-        res.companies?.id || "-",
-        res.companies?.name || "-",
-        res.companies?.sector || "-",
-        res.companies?.location || "-",
-        res.companies?.website || "-",
-        res.companies?.email || "-",
-        res.companies?.phone || "-",
-        res.companies?.ipc_score || "0"
-      ]);
-    });
-
-    const csvContent = sections.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement("a");
-    const url = URL.createObjectURL(blob);
-    link.setAttribute("href", url);
-    link.setAttribute("download", `lux_report_${jobId}.csv`);
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    
+    baixarRelatorioDoJob(
+      {
+        id: jobId,
+        name: job?.name,
+        status: job?.status,
+        created_at: job?.created_at,
+        started_at: job?.started_at,
+        completed_at: job?.completed_at,
+      },
+      steps,
+      results as ScrapeResultWithCompany[],
+    );
     toast({
       title: "Relatório Gerado",
       description: "O relatório completo foi exportado em CSV.",
@@ -203,7 +162,10 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
       if (action === 'cancel') {
         const { data, error } = await db
           .from("scrape_jobs")
-          .update({ status: 'failed', error_message: 'Cancelado pelo usuário' })
+          // A-093: cancelar marca `cancelled` (valor do enum `scrape_job_status`).
+          // Antes gravava `failed`, o que contava cancelamento como falha nos
+          // indicadores de erro do painel.
+          .update({ status: 'cancelled', error_message: 'Cancelado pelo usuário' })
           .eq("id", jobId)
           .select("id");
         if (error) throw error;

@@ -1,6 +1,6 @@
 # Runbook — Disaster Recovery
 
-**Última atualização:** 2026-07-22 (Rodada #26)
+**Última atualização:** 2026-12-17 (seções 1 e 2 conferidas contra o banco)
 **Alvo:** RPO ≤ 15 min · RTO ≤ 30 min
 
 ## 0. Diagnóstico inicial (30 s)
@@ -31,32 +31,45 @@ LEFT JOIN LATERAL (
 WHERE j.active = true
   AND (r.start_time IS NULL OR r.start_time < now() - interval '1 hour');
 
--- Rearmar cron pontualmente
-SELECT cron.unschedule('<jobname>');
--- Reaplicar via migration ou insert manual (ver histórico de migrations R21/R24/R25)
+-- Rearmar um cron: guarde o comando ANTES de desagendar, senão ele se perde.
+-- (o nome do job está na coluna jobname da consulta acima)
+SELECT jobname, schedule, command FROM cron.job WHERE jobname = '<jobname>';
+
+-- Reagendar com o mesmo comando (cron.schedule substitui o job de mesmo nome):
+SELECT cron.schedule('<jobname>', '<schedule>', $cmd$<command copiado acima>$cmd$);
+
+-- Se o job SUMIU da cron.job (não há o que copiar), ele é recriado replicando a
+-- migration que o agendou. Para descobrir qual é, procure pelo nome do job nas
+-- migrations do repositório — cada uma traz o `cron.schedule` completo:
+--   rg -l "<jobname>" supabase/migrations/
 ```
 
 ## 2. Drenagem de DLQ
 
-```sql
--- ATENCAO: as duas funcoes usam auth.uid() para checar participacao na
--- organizacao e lancam "Nao autenticado" quando chamadas pelo painel SQL do
--- Supabase (que nao tem JWT). Rode-as pela aplicacao, com sessao de usuario,
--- ou por uma Edge Function autenticada.
+Rode pelo **painel SQL do Supabase** (conexão `service_role`) ou por uma Edge
+Function com a chave de serviço. Nesse caminho as três funções drenam **todas as
+organizações** de uma vez — é para isso que serve o desastre. Chamadas com sessão
+de usuário continuam limitadas ao que aquela pessoa administra.
 
--- DLQ legada (scrape). Devolve integer com a quantidade reenfileirada.
--- Assinatura conferida em producao:
+```sql
+-- DLQ legada (scrape). Devolve integer: quantos itens voltaram para a fila.
 --   replay_dead_letter_batch(_organization_id uuid DEFAULT NULL, _limit integer DEFAULT 500)
 SELECT public.replay_dead_letter_batch(NULL, 500);
 
--- DLQ web. Devolve integer com a quantidade reenfileirada. Assinatura
--- conferida em producao:
---   replay_web_dead_letter_batch(_organization_id uuid DEFAULT NULL, _limit integer DEFAULT 200)
--- A variante de 5 argumentos (p_organization_id, p_dlq_ids, p_limit,
--- p_actor, p_reason) tambem existe, mas serve para reenviar ids
--- especificos; para drenar o lote inteiro use a de 2.
-SELECT public.replay_web_dead_letter_batch(NULL, 500);
+-- DLQ web. Devolve jsonb {replayed_count, dlq_ids}. A funcao tem CINCO
+-- argumentos (nao existe variante de dois):
+--   replay_web_dead_letter_batch(p_organization_id uuid, p_dlq_ids uuid[],
+--                                p_limit integer, p_actor uuid, p_reason text)
+SELECT public.replay_web_dead_letter_batch(NULL, NULL, 500, NULL, 'disaster_recovery');
+
+-- DLQ do Instagram. Devolve jsonb {replayed, skipped_active, ...}; o limite e
+-- travado em 500 por chamada.
+SELECT public.replay_instagram_dead_letter_batch(NULL, NULL, 500, NULL, 'disaster_recovery');
 ```
+
+> Antes de 2026-12-17 as três exigiam `auth.uid()` e respondiam "Não
+> autenticado" no painel SQL, sem caminho nenhum para drenar a fila inteira
+> (item A-161). Hoje o portão é `public.assert_service_or_admin()`.
 
 Repetir em batches de 500 até `dlq_*_pending = 0`. Throughput observado: ~2.500 tasks/min por worker × 5 workers.
 

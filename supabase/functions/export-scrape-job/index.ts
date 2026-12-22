@@ -77,8 +77,22 @@ Deno.serve(async (req) => {
     if (!exp) return json(404, { error: "Exportacao nao encontrada", trace_id }, req);
     const path = typeof exp.file_url === "string" ? exp.file_url : "";
     if (!path) return json(409, { error: "Exportacao sem arquivo guardado - gere o CSV de novo", trace_id }, req);
+    // A-006: `file_url` e coluna que o proprio usuario escreve, e o download usa a
+    // service role (que ignora RLS do bucket). Sem conferir, dava para apontar a
+    // propria linha para o arquivo de outra empresa. So vale o caminho canonico
+    // desta linha — o mesmo que o modo criar grava la embaixo.
+    const caminhoCanonico = `${userId}/${exp.job_id}/${exportId}.csv`;
+    if (path !== caminhoCanonico) {
+      console.error(JSON.stringify({
+        trace_id,
+        etapa: "storage:caminho_inesperado",
+        export_id: exportId,
+        motivo: "file_url fora do padrao <user_id>/<job_id>/<export_id>.csv",
+      }));
+      return json(409, { error: "Exportacao com caminho inesperado - gere o CSV de novo", trace_id }, req);
+    }
     const { data: file, error: dlErr } = service
-      ? await service.storage.from(BUCKET).download(path)
+      ? await service.storage.from(BUCKET).download(caminhoCanonico)
       : { data: null, error: { message: "SUPABASE_SERVICE_ROLE_KEY ausente no ambiente" } };
     if (dlErr || !file) return json(500, { error: dlErr?.message ?? "Falha ao ler o arquivo", trace_id }, req);
     const { data: jobRow } = await supabase.from("scrape_jobs").select("name").eq("id", exp.job_id).maybeSingle();
@@ -183,6 +197,7 @@ Deno.serve(async (req) => {
   let stored = false;
   const createdId = recorded?.id ? String(recorded.id) : "";
   if (createdId) {
+    // A-006: este e o caminho canonico que o modo rebaixar confere.
     const path = `${userId}/${jobId}/${createdId}.csv`;
     const { error: upErr } = service
       ? await service.storage

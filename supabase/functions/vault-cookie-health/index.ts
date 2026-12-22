@@ -12,6 +12,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { autorizarCronOuAdmin } from "../_shared/acesso-cron-ou-admin.ts";
 
 type Servico = "lusha" | "leadcontact" | "linkedin";
 const SERVICES: Servico[] = ["lusha", "leadcontact", "linkedin"];
@@ -88,8 +89,37 @@ Deno.serve(async (req) => {
     return new Response("ok", { headers: corsPara(req) });
   }
 
-  if (!isCronAuthorized(req)) {
-    return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), { status: 401, headers: { ...corsPara(req), "Content-Type": "application/json" } });
+  // A-086: o botao "checar agora" do painel de cookies chama esta rota com o JWT
+  // de quem clicou. Com o gate so de cron, a checagem manual devolvia 401 em
+  // 100% dos cliques. Agora o agendador continua entrando pelo mesmo caminho e
+  // uma pessoa entra se for administradora de alguma organizacao (o painel ja
+  // vive na area administrativa do Monitoramento).
+  const clienteDoUsuario = createClient(
+    Deno.env.get("SUPABASE_URL") ?? "",
+    Deno.env.get("SUPABASE_ANON_KEY") ?? Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ?? "",
+    {
+      global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } },
+      auth: { persistSession: false },
+    },
+  );
+  const acesso = await autorizarCronOuAdmin({
+    ehCron: () => isCronAuthorized(req),
+    usuarioDoToken: async () => {
+      const { data, error } = await clienteDoUsuario.auth.getUser();
+      return error || !data?.user ? null : { id: data.user.id };
+    },
+    orgsAdministradas: async (userId) => {
+      const { data, error } = await clienteDoUsuario
+        .from("organization_members")
+        .select("organization_id")
+        .eq("user_id", userId)
+        .eq("role", "admin");
+      if (error) return [];
+      return [...new Set((data ?? []).map((r) => r.organization_id as string))];
+    },
+  });
+  if (acesso.tipo === "negado") {
+    return new Response(JSON.stringify({ ok: false, error: acesso.erro }), { status: acesso.status, headers: { ...corsPara(req), "Content-Type": "application/json" } });
   }
 
 

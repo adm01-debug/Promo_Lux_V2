@@ -588,6 +588,30 @@
       "manual": ["bash", "scripts/medir-tamanho-relacoes.sh"],
       "triggers": ["manual"],
       "reason": "Levantamento somente leitura do banco (npm run db:tamanhos, etapa 250) que exige SUPABASE_DB_URL do dono; não pode rodar sozinho em CI nem em hook. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-check-auth-gates",
+      "kind": "legacy",
+      "files": ["scripts/check-auth-gates.sh"],
+      "manual": ["bash", "scripts/check-auth-gates.sh"],
+      "triggers": ["manual"],
+      "reason": "Guarda de comportamento dos portoes de autenticacao (A-131): chamada por .github/workflows/db-migrations.yml e package.json (test:auth-gates), com o SQL em scripts/sql/check-auth-gates.sql. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-reaper-dlq",
+      "kind": "legacy",
+      "files": ["scripts/check-reaper-dlq.sh"],
+      "manual": ["bash", "scripts/check-reaper-dlq.sh"],
+      "triggers": ["manual"],
+      "reason": "Guarda de comportamento do reaper/DLQ (A-049/A-126): chamada por .github/workflows/db-migrations.yml e package.json (test:reaper-dlq), com o SQL em scripts/sql/check-reaper-dlq.sql. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-fila-sem-duplicata",
+      "kind": "legacy",
+      "files": ["scripts/check-fila-sem-duplicata.sh"],
+      "manual": ["bash", "scripts/check-fila-sem-duplicata.sh"],
+      "triggers": ["manual"],
+      "reason": "Guarda de concorrencia da fila de raspagem (A-128): chamada por .github/workflows/db-migrations.yml e package.json (test:fila-corrida), com o SQL em scripts/sql/check-fila-sem-duplicata.sql. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [

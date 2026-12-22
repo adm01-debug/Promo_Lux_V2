@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useActiveOrganization } from "@/contexts/active-org-context";
+import { resumoDoApagamento } from "@/lib/dsar";
 import { toast } from "@/hooks/use-toast";
 
 export type DsarRequestType = "access" | "portability" | "erasure" | "rectification";
@@ -131,9 +132,16 @@ export function useDsar() {
         }
         queryClient.invalidateQueries({ queryKey: ["dsar-requests", activeOrgId] });
         queryClient.invalidateQueries({ queryKey: ["dsar-sla", activeOrgId] });
+        // A-158: no apagamento o recibo diz o que saiu de cada lugar; o painel
+        // mostra isso em vez de so "comprovante baixado", que nao informa nada.
+        const contagens = (result?.result as { counts?: unknown } | undefined)?.counts;
+        const resumo =
+          result?.request_type === "erasure" && contagens
+            ? `${resumoDoApagamento(contagens)} Comprovante baixado.`
+            : "Comprovante baixado.";
         toast({
           title: result?.status === "already_completed" ? "Pedido já atendido" : "Pedido atendido",
-          description: "Comprovante baixado.",
+          description: resumo,
         });
       } catch (e) {
         toast({ title: "Falha ao atender pedido", description: asError(e).message, variant: "destructive" });

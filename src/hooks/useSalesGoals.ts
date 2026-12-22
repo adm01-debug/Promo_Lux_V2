@@ -68,6 +68,24 @@ export function useSalesGoals(period?: GoalPeriod) {
   });
 }
 
+/**
+ * Traduz a falha do banco ao criar uma meta (A-118). Antes do fix, a tela
+ * mostrava o erro cru do Postgres ("null value in column user_id...", "new row
+ * violates row-level security policy") e ninguém sabia o que fazer.
+ */
+export function motivoDeFalhaAoCriarMeta(mensagem: string): string {
+  if (mensagem.includes("sales_goals_unique_scope")) {
+    return "Já existe uma meta com esse dono, período e métrica.";
+  }
+  if (/row-level security|permission denied/i.test(mensagem)) {
+    return "Seu perfil não pode criar metas. Peça a um administrador da empresa.";
+  }
+  if (/null value in column "user_id"/i.test(mensagem)) {
+    return "Sessão expirada: entre de novo para criar a meta.";
+  }
+  return mensagem;
+}
+
 export function useCreateGoal() {
   const qc = useQueryClient();
   const { activeOrgId } = useActiveOrganization();
@@ -94,9 +112,7 @@ export function useCreateGoal() {
     onError: (e: Error) =>
       toast({
         title: "Erro ao criar meta",
-        description: e.message.includes("sales_goals_unique_scope")
-          ? "Já existe uma meta com esse dono, período e métrica."
-          : e.message,
+        description: motivoDeFalhaAoCriarMeta(e.message),
         variant: "destructive",
       }),
   });

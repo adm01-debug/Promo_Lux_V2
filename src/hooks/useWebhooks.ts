@@ -5,6 +5,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 export interface Webhook {
   id: string;
@@ -136,7 +137,7 @@ export function useWebhooks() {
       if (error) throw error;
     },
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["webhooks", user?.id] }); toast.success("Webhook criado"); },
-    onError: (e: Error) => toast.error("Erro", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro", { description: traduzirErroTecnico(e) }),
   });
 
   const updateWebhook = useMutation({
@@ -146,7 +147,7 @@ export function useWebhooks() {
       exigirLinhaGravada(data, "Só administradores podem alterar webhooks.");
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["webhooks", user?.id] }),
-    onError: (e: Error) => toast.error("Erro ao atualizar webhook", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro ao atualizar webhook", { description: traduzirErroTecnico(e) }),
   });
 
   const deleteWebhook = useMutation({
@@ -156,7 +157,7 @@ export function useWebhooks() {
       exigirLinhaGravada(data, "Só administradores podem remover webhooks.");
     },
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["webhooks", user?.id] }); toast.success("Webhook removido"); },
-    onError: (e: Error) => toast.error("Erro ao remover webhook", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro ao remover webhook", { description: traduzirErroTecnico(e) }),
   });
 
   return { ...query, createWebhook, updateWebhook, deleteWebhook };
@@ -209,7 +210,7 @@ export function useWebhookDeliveries(webhookId: string | null) {
       return data;
     },
     onSuccess: () => { qc.invalidateQueries({ queryKey: ["webhook_deliveries", webhookId] }); toast.success("Reenvio disparado"); },
-    onError: (e: Error) => toast.error("Falha no reenvio", { description: e.message }),
+    onError: (e: Error) => toast.error("Falha no reenvio", { description: traduzirErroTecnico(e) }),
   });
 
   return { ...query, replay };

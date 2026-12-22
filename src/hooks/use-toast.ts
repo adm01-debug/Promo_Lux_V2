@@ -1,6 +1,7 @@
 import * as React from "react";
 
 import type { ToastActionElement, ToastProps } from "@/components/ui/toast";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 const TOAST_LIMIT = 1;
 const TOAST_REMOVE_DELAY = 1000000;
@@ -136,6 +137,16 @@ type Toast = Omit<ToasterToast, "id">;
 
 function toast({ ...props }: Toast) {
   const id = genId();
+
+  // A-109: nenhum erro cru do banco/API chega ao usuário em inglês. A tradução
+  // mora aqui, na porta única dos avisos, em vez de nos ~85 pontos de chamada;
+  // texto que não casa com nenhum padrão conhecido passa igual.
+  if (typeof props.description === "string") {
+    props = { ...props, description: traduzirErroTecnico(props.description) };
+  }
+  if (typeof props.title === "string") {
+    props = { ...props, title: traduzirErroTecnico(props.title) };
+  }
 
   const update = (props: ToasterToast) =>
     dispatch({

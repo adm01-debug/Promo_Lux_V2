@@ -7,6 +7,7 @@
  * Acesso: apenas admins (gate feito por `usePermissions` no caller).
  */
 import { useState } from "react";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Bell, Save, Zap, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
@@ -120,7 +121,7 @@ export function OrgViolationAlertsPanel() {
     },
     onError: (err) =>
       toast.error("Falha ao salvar", {
-        description: err instanceof Error ? err.message : String(err),
+        description: traduzirErroTecnico(err),
       }),
   });
 
@@ -143,7 +144,7 @@ export function OrgViolationAlertsPanel() {
       }
     } catch (err) {
       toast.error("Falha ao avaliar", {
-        description: err instanceof Error ? err.message : String(err),
+        description: traduzirErroTecnico(err),
       });
     } finally {
       setEvaluating(false);

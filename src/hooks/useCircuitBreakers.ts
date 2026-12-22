@@ -39,6 +39,18 @@ export function useCircuitBreakers() {
  * Reset manual de um disjuntor — reabre o circuito (estado "closed") e zera a
  * contagem de falhas. Restrito a administradores no banco (RPC SECURITY DEFINER).
  */
+/**
+ * Traduz a recusa do banco ao reiniciar um disjuntor. A trava central (A-014)
+ * recusa citando o login e o uid do chamador — texto tecnico que nao serve para
+ * quem opera o painel.
+ */
+export function motivoDeFalhaAoReiniciar(mensagem: string): string {
+  if (/administrador da plataforma|service_role|permission denied/i.test(mensagem)) {
+    return "Só o administrador da plataforma pode reiniciar um disjuntor.";
+  }
+  return `Falha ao reiniciar disjuntor: ${mensagem}`;
+}
+
 export function useResetCircuitBreaker() {
   const qc = useQueryClient();
   return useMutation({
@@ -54,7 +66,7 @@ export function useResetCircuitBreaker() {
       toast.success("Disjuntor reiniciado com sucesso.");
     },
     onError: (err: Error) => {
-      toast.error(`Falha ao reiniciar disjuntor: ${err.message}`);
+      toast.error(motivoDeFalhaAoReiniciar(err.message));
     },
   });
 }

@@ -204,6 +204,15 @@ Testes automatizados de Row-Level Security. Cria dois usuários temporários e v
 
 Cleanup automático dos dados de teste após execução.
 
+**Quem pode chamar (A-002, 17/12/2026):** só **administrador de plataforma**
+(`public.user_roles`, conferido por `has_role`) ou o agendador. Antes bastava ser
+admin de qualquer organização — e como qualquer pessoa cria a própria empresa e
+vira admin dela, qualquer conta nova disparava a rota, que cria e apaga usuários
+e organizações **reais** com `service_role`. A senha das contas temporárias
+passou a ser aleatória por execução (era fixa no código). No painel
+(Configurações › Verificação de RLS), a recusa aparece explicada em vez da
+mensagem genérica da Supabase.
+
 ### Response
 ```json
 {
@@ -287,7 +296,7 @@ quando a leitura no banco falha. O relatório é somente leitura: não exige esc
 ### Descrição
 Grava ou remove a foto de perfil do usuário que está logado (F25). O bucket
 `avatars` não tem policy em `storage.objects` (ver a migration
-`20261214290000_avatar_perfil_f25.sql`), então a escrita acontece aqui com
+`20261216040000_avatar_perfil_f25.sql`), então a escrita acontece aqui com
 `service_role` — a chave nunca chega ao navegador. Sempre atua sobre o usuário
 do próprio JWT: nenhum id vem do corpo.
 

@@ -23,6 +23,8 @@ export interface Invite {
   id: string;
   token: string;
   role: AppRole;
+  /** A-005: para quem o convite foi emitido. Nulo = convite de legado, que nao e mais aceito. */
+  email: string | null;
   created_by: string;
   expires_at: string;
   revoked: boolean;
@@ -99,7 +101,7 @@ export function useOrgInvites(orgId: string | null) {
     queryFn: async (): Promise<Invite[]> => {
       const { data, error } = await supabase
         .from("organization_invites")
-        .select("id, token, role, created_by, expires_at, revoked, accepted_at, accepted_by, created_at")
+        .select("id, token, role, email, created_by, expires_at, revoked, accepted_at, accepted_by, created_at")
         .eq("organization_id", orgId!)
         .order("created_at", { ascending: false });
       if (error) throw error;
@@ -147,7 +149,10 @@ export function useCreateOrganization() {
       if (error) throw error;
       return data;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["my-organizations"] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["my-organizations"] });
+      qc.invalidateQueries({ queryKey: ["workspace-activity"] });
+    },
   });
 }
 
@@ -155,17 +160,27 @@ export function useCreateInvite(orgId: string | null) {
   const qc = useQueryClient();
   const { user } = useAuth();
   return useMutation({
-    mutationFn: async ({ role }: { role: AppRole }) => {
+    mutationFn: async ({ role, email }: { role: AppRole; email: string }) => {
       if (!orgId || !user?.id) throw new Error("Org ou usuário ausente");
+      // A-005: o convite vale só para o e-mail informado. Sem e-mail válido o
+      // banco recusa o INSERT, então a tela barra antes para dar mensagem clara.
+      const destinatario = email.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(destinatario)) {
+        throw new Error("Informe o e-mail de quem vai receber o convite.");
+      }
       const { data, error } = await supabase
         .from("organization_invites")
-        .insert({ organization_id: orgId, role, created_by: user.id })
-        .select("id, token")
+        .insert({ organization_id: orgId, role, email: destinatario, created_by: user.id })
+        .select("id, token, email")
         .single();
       if (error) throw error;
       return data;
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["org-invites", orgId] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["org-invites", orgId] });
+      // A-105: o painel de atividade le a trilha de auditoria do convite.
+      qc.invalidateQueries({ queryKey: ["workspace-activity", orgId] });
+    },
   });
 }
 
@@ -181,7 +196,11 @@ export function useRevokeInvite(orgId: string | null) {
       if (error) throw error;
       exigirLinhaGravada(data, "Só administradores podem revogar convites.");
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["org-invites", orgId] }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["org-invites", orgId] });
+      // A-105: o painel de atividade le a trilha de auditoria do convite.
+      qc.invalidateQueries({ queryKey: ["workspace-activity", orgId] });
+    },
   });
 }
 

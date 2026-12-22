@@ -127,10 +127,11 @@ describe("useRolePermissions", () => {
     expect(qc.getQueryData<RolePermissionRow[]>(CHAVE)?.[0].can_delete).toBe(
       false,
     );
+    // A-109: a recusa do banco chega traduzida, sem citar tabela nem politica.
     expect(toastError).toHaveBeenCalledWith(
       expect.stringContaining("Erro ao salvar"),
       expect.objectContaining({
-        description: "permission denied for table role_permissions",
+        description: "Seu perfil não tem permissão para esta ação.",
       }),
     );
   });

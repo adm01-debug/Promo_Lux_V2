@@ -65,7 +65,7 @@ function JsonBlock({ data }: { data: Record<string, unknown> | null }) {
       <Button
         variant="ghost"
         size="icon"
-        className="h-6 w-6 absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity"
+        className="h-6 w-6 absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity"
         onClick={() => copy("JSON", pretty)}
         aria-label="Copiar JSON"
       >

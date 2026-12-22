@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
@@ -9,7 +10,8 @@ import { useActiveOrganization } from "@/contexts/active-org-context";
 import { useDemo } from "@/contexts/demo-context";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Clock, ExternalLink, History, Loader2, Pause, Play, XCircle } from "lucide-react";
+import { RunEventsTimeline } from "@/components/lux/workflows/RunEventsTimeline";
+import { ChevronDown, ChevronRight, Clock, ExternalLink, History, Loader2, Pause, Play, XCircle } from "lucide-react";
 
 export type RunDoWorkflow = {
   id: string;
@@ -69,6 +71,9 @@ interface RunHistoryDrawerProps {
  * Gap F11: o card do workflow mostrava só a última execução. Este drawer lista
  * o histórico de `workflow_runs` (30 mais recentes) com status, duração e o
  * resumo de cada etapa.
+ *
+ * Gap A-108: cada execução abre a linha do tempo passo a passo
+ * (`workflow_run_events`), que até aqui não era lida por nenhuma tela.
  */
 export const RunHistoryDrawer = ({
   workflowId,
@@ -80,6 +85,7 @@ export const RunHistoryDrawer = ({
 }: RunHistoryDrawerProps) => {
   const { isDemoMode } = useDemo();
   const { activeOrgId } = useActiveOrganization();
+  const [runExpandido, setRunExpandido] = useState<string | null>(null);
 
   const { data: runs = [], isLoading, isError, refetch } = useQuery({
     queryKey: ["workflow-runs", workflowId, isDemoMode],
@@ -153,15 +159,37 @@ export const RunHistoryDrawer = ({
                     </div>
                   )}
 
-                  {onViewRun && (
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="gap-1 text-xs"
-                      onClick={() => onViewRun(run.id)}
-                    >
-                      <ExternalLink className="h-3 w-3" /> Ver detalhes
-                    </Button>
+                  <div className="flex flex-wrap gap-2">
+                    {onViewRun && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="gap-1 text-xs"
+                        onClick={() => onViewRun(run.id)}
+                      >
+                        <ExternalLink className="h-3 w-3" /> Ver detalhes
+                      </Button>
+                    )}
+                    {!isDemoMode && (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="gap-1 text-xs"
+                        aria-expanded={runExpandido === run.id}
+                        onClick={() => setRunExpandido((atual) => (atual === run.id ? null : run.id))}
+                      >
+                        {runExpandido === run.id
+                          ? <ChevronDown className="h-3 w-3" />
+                          : <ChevronRight className="h-3 w-3" />}
+                        Linha do tempo
+                      </Button>
+                    )}
+                  </div>
+
+                  {runExpandido === run.id && (
+                    <div className="pt-1">
+                      <RunEventsTimeline runId={run.id} ativo />
+                    </div>
                   )}
                 </div>
               );

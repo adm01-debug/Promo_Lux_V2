@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { proximoVencimento, type TaskRecurrence } from "@/lib/task-recurrence";
 import { mensagemDeErroDeEtapa } from "@/lib/deal-stage-erros";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 export interface DealStage {
   id: string;
@@ -75,7 +76,7 @@ export function useDealStages() {
       const { error } = await supabase.rpc("create_default_deal_stages", { _user_id: user.id });
       if (error) {
         toast.error("Não foi possível criar as etapas padrão do funil", {
-          description: error.message,
+          description: traduzirErroTecnico(error),
         });
         return;
       }
@@ -193,7 +194,7 @@ export function useDeals() {
       qc.invalidateQueries({ queryKey: ["deals"] });
       toast.success("Negócio criado");
     },
-    onError: (e: Error) => toast.error("Erro", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro", { description: traduzirErroTecnico(e) }),
   });
 
   const updateDeal = useMutation({
@@ -251,7 +252,7 @@ export function useDeals() {
       qc.invalidateQueries({ queryKey: ["deals"] });
       toast.success("Negócio removido");
     },
-    onError: (e: Error) => toast.error("Não foi possível remover o negócio", { description: e.message }),
+    onError: (e: Error) => toast.error("Não foi possível remover o negócio", { description: traduzirErroTecnico(e) }),
   });
 
   return { ...query, createDeal, updateDeal, deleteDeal };
@@ -301,7 +302,7 @@ export function useDealActivities(dealId: string | null) {
       toast.success("Atividade adicionada");
     },
     onError: (e: Error) =>
-      toast.error("Não foi possível adicionar a atividade", { description: e.message }),
+      toast.error("Não foi possível adicionar a atividade", { description: traduzirErroTecnico(e) }),
   });
 
   return { ...query, addActivity };
@@ -358,7 +359,7 @@ export function useDealTasks(dealId?: string | null) {
       qc.invalidateQueries({ queryKey: ["deal_tasks"] });
       toast.success("Tarefa criada");
     },
-    onError: (e: Error) => toast.error("Não foi possível criar a tarefa", { description: e.message }),
+    onError: (e: Error) => toast.error("Não foi possível criar a tarefa", { description: traduzirErroTecnico(e) }),
   });
 
   const toggleTask = useMutation({
@@ -394,7 +395,7 @@ export function useDealTasks(dealId?: string | null) {
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["deal_tasks"] }),
     onError: (e: Error) =>
-      toast.error("Não foi possível atualizar a tarefa", { description: e.message }),
+      toast.error("Não foi possível atualizar a tarefa", { description: traduzirErroTecnico(e) }),
   });
 
   const deleteTask = useMutation({
@@ -406,7 +407,7 @@ export function useDealTasks(dealId?: string | null) {
       qc.invalidateQueries({ queryKey: ["deal_tasks"] });
       toast.success("Tarefa removida");
     },
-    onError: (e: Error) => toast.error("Não foi possível remover a tarefa", { description: e.message }),
+    onError: (e: Error) => toast.error("Não foi possível remover a tarefa", { description: traduzirErroTecnico(e) }),
   });
 
   const snoozeTask = useMutation({
@@ -418,7 +419,7 @@ export function useDealTasks(dealId?: string | null) {
       qc.invalidateQueries({ queryKey: ["deal_tasks"] });
       if (v.until) toast.success("Lembrete adiado");
     },
-    onError: (e: Error) => toast.error("Não foi possível adiar o lembrete", { description: e.message }),
+    onError: (e: Error) => toast.error("Não foi possível adiar o lembrete", { description: traduzirErroTecnico(e) }),
   });
 
   return { ...query, createTask, toggleTask, deleteTask, snoozeTask };

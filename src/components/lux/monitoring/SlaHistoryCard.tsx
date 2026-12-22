@@ -18,6 +18,7 @@ import { SlaHistoryTrendChart } from "./SlaHistoryTrendChart";
 import { detectSlaRisk } from "./slaRiskAnalysis";
 import { toast } from "sonner";
 import { History, ArrowRight, Download, Loader2, AlertTriangle, Wand2 } from "lucide-react";
+import { mensagemDeErro, traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 
 interface SlaHistoryRow {
@@ -182,7 +183,7 @@ export function SlaHistoryCard() {
       queryClient.invalidateQueries({ queryKey: ["sla-recommendations"] });
     },
     onError: (err: Error) => {
-      toast.error("Não foi possível aplicar o SLA", { description: err.message });
+      toast.error("Não foi possível aplicar o SLA", { description: traduzirErroTecnico(err) });
     },
   });
 
@@ -224,7 +225,7 @@ export function SlaHistoryCard() {
       toast.success("Exportação concluída", { description: `${rows.length} registro(s) em CSV.` });
     } catch (err) {
       toast.error("Falha ao exportar", {
-        description: err instanceof Error ? err.message : "Erro desconhecido.",
+        description: mensagemDeErro(err, "Erro desconhecido."),
       });
     } finally {
       setExporting(false);

@@ -150,6 +150,20 @@ export const CampaignTrackingDrawer = ({
     },
   });
 
+  // A-097: conversão por passo da sequência. A tela só tinha o total da
+  // campanha, então não dava para ver em qual e-mail a sequência perde o
+  // contato. Vem da RPC campaign_step_stats, que atribui cada abertura/clique
+  // à última mensagem enviada àquele destinatário até o evento.
+  const { data: passos = [], error: errPassos, refetch: refetchPassos } = useQuery({
+    queryKey: ["campaign-step-stats", campaignId],
+    enabled: !!campaignId && open,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("campaign_step_stats", { _campaign_id: campaignId! });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
   // Configuração/estado oficial do teste A/B (vencedora auto-decidida).
   const { data: abConfig, error: errAbConfig } = useQuery({
     queryKey: ["campaign-ab-config", campaignId],
@@ -202,13 +216,14 @@ export const CampaignTrackingDrawer = ({
 
   // Falha de carregamento não pode virar "zero" silencioso: os KPIs abaixo
   // derivam de recipients e ficariam mentindo com 0.
-  const loadErrors = [errR, errE, errReplies, errAbStats, errAbConfig, errReview].filter(Boolean) as Error[];
+  const loadErrors = [errR, errE, errReplies, errAbStats, errAbConfig, errReview, errPassos].filter(Boolean) as Error[];
   const loadFailed = loadErrors.length > 0;
   const retryAll = () => {
     void refetchR();
     void refetchE();
     void refetchReplies();
     void refetchReview();
+    void refetchPassos();
   };
 
   const hasAbTest = abStats.length > 1;
@@ -315,6 +330,54 @@ export const CampaignTrackingDrawer = ({
             </ul>
           </section>
         )}
+
+        <section className="mt-6">
+          <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-2">
+            Conversão por passo da sequência
+          </h3>
+          {errPassos ? (
+            <DataError
+              message={`Não foi possível carregar a conversão por passo: ${(errPassos as Error).message}`}
+              onRetry={() => refetchPassos()}
+            />
+          ) : passos.length === 0 ? (
+            <p className="text-xs text-muted-foreground py-6 text-center">
+              Nenhum e-mail da sequência saiu ainda.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {passos.map((p) => (
+                <div key={p.step_index} className="glass rounded-lg p-3">
+                  <div className="flex items-center justify-between mb-2">
+                    <Badge variant="outline" className="h-5">Passo {p.step_index + 1}</Badge>
+                    <span className="text-[10px] text-muted-foreground font-mono">
+                      {p.enviados} enviado(s)
+                      {p.continuou > 0 && <> · {p.continuou} seguiu para o passo {p.step_index + 2}</>}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-4 gap-2 text-center">
+                    <div>
+                      <p className="text-sm font-bold font-mono text-foreground">{p.open_rate ?? 0}%</p>
+                      <span className="text-[10px] text-muted-foreground">Abriu ({p.abertos})</span>
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold font-mono text-foreground">{p.click_rate ?? 0}%</p>
+                      <span className="text-[10px] text-muted-foreground">Clicou ({p.clicados})</span>
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold font-mono text-foreground">{p.reply_rate ?? 0}%</p>
+                      <span className="text-[10px] text-muted-foreground">Respondeu ({p.respondidos})</span>
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold font-mono text-foreground">{p.continue_rate ?? 0}%</p>
+                      <span className="text-[10px] text-muted-foreground">Continuou</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
 
         {hasAbTest && (
           <section className="mt-6">

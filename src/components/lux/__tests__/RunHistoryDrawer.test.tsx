@@ -22,12 +22,34 @@ const RUNS = [
   },
 ];
 
+const EVENTOS = [
+  {
+    id: "ev-1",
+    event_type: "run_claimed",
+    step_name: null,
+    payload: { worker_id: "w-1", attempt: 1 },
+    created_at: "2026-12-14T10:00:00.000Z",
+  },
+  {
+    id: "ev-2",
+    event_type: "step_failed",
+    step_name: "enrich",
+    payload: { error: "timeout no provedor", attempt: 2 },
+    created_at: "2026-12-14T10:00:30.000Z",
+  },
+];
+
 const limitMock = vi.fn(() => Promise.resolve({ data: RUNS, error: null }));
+const limitEventosMock = vi.fn(() => Promise.resolve({ data: EVENTOS, error: null }));
 
 vi.mock("@/integrations/supabase/withOrg", () => ({
   db: {
-    from: () => ({
-      select: () => ({ eq: () => ({ order: () => ({ limit: limitMock }) }) }),
+    from: (tabela: string) => ({
+      select: () => ({
+        eq: () => ({
+          order: () => ({ limit: tabela === "workflow_run_events" ? limitEventosMock : limitMock }),
+        }),
+      }),
     }),
   },
 }));
@@ -54,6 +76,22 @@ describe("RunHistoryDrawer (gap F11)", () => {
     expect(screen.getByText("120")).toBeInTheDocument();
     expect(screen.getByText("42")).toBeInTheDocument();
     expect(await screen.findByText(/45s/)).toBeInTheDocument();
+  });
+
+  it("abre a linha do tempo do run com os eventos gravados pelo motor (A-108)", async () => {
+    render(envolver(
+      <RunHistoryDrawer workflowId="wf-1" workflowName="Maps → IPC" open onOpenChange={() => {}} />,
+    ));
+
+    const botoes = await screen.findAllByRole("button", { name: /Linha do tempo/ });
+    expect(limitEventosMock).not.toHaveBeenCalled();
+    fireEvent.click(botoes[0]);
+
+    expect(await screen.findByText("Execução assumida")).toBeInTheDocument();
+    expect(screen.getByText("Passo falhou")).toBeInTheDocument();
+    expect(screen.getByText("enrich")).toBeInTheDocument();
+    expect(screen.getByText("timeout no provedor")).toBeInTheDocument();
+    expect(limitEventosMock).toHaveBeenCalled();
   });
 
   it("entrega o id do run escolhido para ver os detalhes", async () => {

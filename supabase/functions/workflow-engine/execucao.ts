@@ -18,6 +18,13 @@ import {
 } from "../_shared/workflow-steps.ts";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import {
+  contaDeEnvioDaOrganizacao,
+  enviarEmail,
+  garantirTokenValido,
+  type ClienteDeEmail,
+} from "../_shared/email-da-organizacao.ts";
+import { avisarPorWebPush } from "../_shared/aviso-por-push.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
 import { fetchPlacesResults } from "../_shared/places-fallback.ts";
@@ -1429,31 +1436,48 @@ export async function executarWorkflow(
   });
 
   // Notification/Alert check
-  const { data: alertConfig } = await supabase
+  //
+  // A-078: era `.maybeSingle()` com filtro so por evento. Quem ligava os dois
+  // canais na tela (sino E e-mail) gerava duas linhas ativas, a consulta
+  // quebrava com "multiple rows" e o usuario nao recebia nem o aviso no sino.
+  // Agora le todos os canais ligados e trata cada um.
+  const { data: alertConfigs, error: alertsError } = await supabase
     .from("automation_alerts")
-    .select("*")
+    .select("delivery_method")
     .eq("user_id", userId)
     .eq("event_type", "job_completed")
-    .eq("is_active", true)
-    .maybeSingle();
+    .eq("is_active", true);
+  if (alertsError)
+    log.warn("job_completed_alerts_indisponivel", { error: alertsError.message });
 
-  if (alertConfig) {
-    log.info("trigger_alert", { type: "job_completed", user_id: userId });
-    // Item 23 (reverificacao 2026-12-05): antes so registrava o log, o
-    // alerta nunca chegava a ninguem. `in_app` grava em `notifications`,
-    // que e a caixa que o usuario ve; `email` fica pendente de provedor.
-    if (alertConfig.delivery_method === "in_app") {
-      // organization_id explicito: este cliente roda com service_role (sem
-      // JWT), entao o DEFAULT default_org_for_current_user() devolveria NULL
-      // e o NOT NULL da coluna derrubaria o insert.
+  const canais = new Set(
+    ((alertConfigs ?? []) as { delivery_method: string | null }[])
+      .map((a) => a.delivery_method)
+      .filter((m): m is string => !!m),
+  );
+
+  if (canais.size > 0) {
+    log.info("trigger_alert", {
+      type: "job_completed",
+      user_id: userId,
+      canais: [...canais].join(","),
+    });
+
+    const titulo = "Automacao concluida";
+    const resumo = `A automacao "${workflow.name ?? workflow_id}" terminou: ${totalQualified} lead(s) qualificado(s) de ${totalProcessed} processado(s).`;
+
+    // organization_id explicito: este cliente roda com service_role (sem
+    // JWT), entao o DEFAULT default_org_for_current_user() devolveria NULL
+    // e o NOT NULL da coluna derrubaria o insert.
+    const avisarNoSino = async () => {
       const { error: notifyError } = await supabase
         .from("notifications")
         .insert({
           user_id: userId,
           organization_id: workflow.organization_id,
           type: "automation",
-          title: "Automacao concluida",
-          message: `A automacao "${workflow.name ?? workflow_id}" terminou: ${totalQualified} lead(s) qualificado(s) de ${totalProcessed} processado(s).`,
+          title: titulo,
+          message: resumo,
           metadata: {
             deep_link: "/?view=workflows",
             workflow_id,
@@ -1465,11 +1489,73 @@ export async function executarWorkflow(
         });
       if (notifyError)
         log.warn("job_completed_notify_failed", { error: notifyError.message });
-    } else {
-      log.info("alert_channel_sem_transporte", {
-        type: "job_completed",
-        delivery_method: alertConfig.delivery_method,
+    };
+
+    if (canais.has("in_app")) await avisarNoSino();
+
+    // A-078: a tela grava "push" (o rotulo "Notificacao Push") e o servidor
+    // tratava isso como canal sem transporte -- o usuario nao recebia nada. O
+    // transporte ja existia (`push-send`, com chaves VAPID e
+    // `push_subscriptions`); faltava chamar. Sem navegador inscrito, cai no sino.
+    if (canais.has("push")) {
+      const resultado = await avisarPorWebPush({
+        organizationId: workflow.organization_id,
+        userId,
+        titulo,
+        corpo: resumo,
+        url: "/monitoring",
       });
+      if (resultado.entregue) {
+        log.info("job_completed_push_enviado", { user_id: userId, entregues: resultado.entregues });
+      } else {
+        log.warn("job_completed_push_falhou", { user_id: userId, motivo: resultado.motivo });
+        if (!canais.has("in_app")) await avisarNoSino();
+      }
+    }
+
+    // A-078: o canal "e-mail" existia na tela e nao existia no servidor. Usa o
+    // mesmo transporte do relatorio agendado: a conta conectada da organizacao.
+    // Se o envio falhar (conta desconectada, OAuth sem segredo, provedor fora),
+    // cai no sino -- ninguem fica sem aviso nenhum.
+    if (canais.has("email")) {
+      let enviado = false;
+      let motivo = "";
+      try {
+        const conta = await contaDeEnvioDaOrganizacao(
+          supabase as unknown as ClienteDeEmail,
+          workflow.organization_id,
+        );
+        if (!conta) {
+          motivo = "nenhuma conta de e-mail conectada na organizacao";
+        } else {
+          const { data: usuario } = await supabase.auth.admin.getUserById(userId);
+          const destino = usuario?.user?.email ?? "";
+          if (!destino) {
+            motivo = "usuario sem e-mail cadastrado";
+          } else {
+            const fresca = await garantirTokenValido(
+              supabase as unknown as ClienteDeEmail,
+              conta,
+            );
+            await enviarEmail(
+              fresca,
+              destino,
+              titulo,
+              resumo,
+              `<p>${resumo}</p><p style="color:#999;font-size:12px">Enviado automaticamente pelo LUX IA.</p>`,
+            );
+            enviado = true;
+          }
+        }
+      } catch (err) {
+        motivo = (err as Error).message;
+      }
+      if (enviado) {
+        log.info("job_completed_email_enviado", { user_id: userId });
+      } else {
+        log.warn("job_completed_email_falhou", { user_id: userId, motivo });
+        if (!canais.has("in_app")) await avisarNoSino();
+      }
     }
   }
 

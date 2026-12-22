@@ -22,12 +22,28 @@ import { checkStageTransition } from "@/lib/deal-stages";
 import { LostReasonPromptDialog } from "./deals/LostReasonPromptDialog";
 import { AcoesDoDiaPanel } from "./deals/AcoesDoDiaPanel";
 import { toast } from "sonner";
+import { DataError } from "@/components/lux/DataError";
 
 export function DealsView() {
   useTaskReminders();
 
-  const { data: stages = [], isLoading: stagesLoading } = useDealStages();
-  const { data: deals = [], updateDeal } = useDeals();
+  // A-096: sem olhar `isError`, uma falha de rede caía em "Configurando estágios
+  // padrão..." (etapas) ou num pipeline sem nenhum negócio — a tela afirmava que
+  // não há negócio quando a consulta é que não respondeu.
+  const {
+    data: stages = [],
+    isLoading: stagesLoading,
+    isError: stagesComErro,
+    error: erroDasEtapas,
+    refetch: recarregarEtapas,
+  } = useDealStages();
+  const {
+    data: deals = [],
+    isError: dealsComErro,
+    error: erroDosNegocios,
+    refetch: recarregarNegocios,
+    updateDeal,
+  } = useDeals();
   const { byDealId: predictions } = useDealPredictions();
   const { refresh: refreshScores } = useLeadScores();
 
@@ -162,6 +178,17 @@ export function DealsView() {
       {/* Board */}
       {stagesLoading ? (
         <div className="text-sm text-muted-foreground">Carregando pipeline...</div>
+      ) : stagesComErro || dealsComErro ? (
+        <DataError
+          message={
+            ((stagesComErro ? erroDasEtapas : erroDosNegocios) as Error | null)?.message ??
+            "Não foi possível carregar o pipeline."
+          }
+          onRetry={() => {
+            if (stagesComErro) void recarregarEtapas();
+            if (dealsComErro) void recarregarNegocios();
+          }}
+        />
       ) : stages.length === 0 ? (
         <div className="text-sm text-muted-foreground">Configurando estágios padrão...</div>
       ) : (

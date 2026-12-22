@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { Header } from "../Header";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ConfirmProvider } from "@/hooks/useConfirm";
@@ -95,5 +95,25 @@ describe("Header", () => {
     renderHeader();
     expect(screen.getByText("Buscar...")).toBeInTheDocument();
     expect(screen.getByText("⌘K")).toBeInTheDocument();
+  });
+});
+
+describe("Header — busca do topo (A-090)", () => {
+  it("Enter leva o texto digitado para a paleta de comandos", async () => {
+    renderHeader();
+    const ouvinte = vi.fn();
+    window.addEventListener("lux:abrir-paleta", ouvinte);
+
+    await act(async () => {
+      fireEvent.click(screen.getByText("Buscar..."));
+    });
+    const campo = await screen.findByPlaceholderText("Buscar empresas, pipelines, workflows...");
+    fireEvent.change(campo, { target: { value: "acme" } });
+    fireEvent.keyDown(campo, { key: "Enter" });
+
+    expect(ouvinte).toHaveBeenCalledOnce();
+    const evento = ouvinte.mock.calls[0][0] as CustomEvent<{ texto: string }>;
+    expect(evento.detail.texto).toBe("acme");
+    window.removeEventListener("lux:abrir-paleta", ouvinte);
   });
 });

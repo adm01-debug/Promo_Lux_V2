@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useResetOnChange, useSyncedState } from "@/hooks/useSyncedState";
 import { Target, Plus, Trash2, Save, Sliders, Building2, MapPin, Users, DollarSign, Globe, Loader2, CheckCircle2, ChevronDown, Settings2, Sparkles, X, RefreshCw } from "lucide-react";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { toast } from "sonner";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
@@ -37,6 +38,7 @@ export const ICPConfigView = () => {
   const criteria = criteriosEditados ?? activeConfig?.criteria ?? [];
   const [newTagName, setNewTagName] = useState<Record<string, string>>({});
   const [newConfigDialogOpen, setNewConfigDialogOpen] = useState(false);
+  const confirmarAcao = useConfirmarAcao();
   const [newConfigName, setNewConfigName] = useState("");
 
   // Etapa 098 — recalculo em massa da pontuacao das empresas ja pontuadas.
@@ -210,8 +212,18 @@ export const ICPConfigView = () => {
                    {cfg.is_active && <CheckCircle2 className="h-3 w-3 text-primary" />}
                    {!cfg.is_active && (
                      <button 
-                       className="opacity-0 group-hover:opacity-100 text-destructive p-1 hover:bg-destructive/10 rounded"
-                       onClick={(e) => { e.stopPropagation(); deleteConfig(cfg.id); }}
+                       className="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 text-destructive p-1 hover:bg-destructive/10 rounded"
+                       onClick={(e) => {
+                         e.stopPropagation();
+                         void confirmarAcao(
+                           {
+                             titulo: "Excluir esta configuração de IPC?",
+                             descricao: `"${cfg.name}" e seus critérios somem. As notas já calculadas continuam como estão.`,
+                             rotulo: "Excluir configuração",
+                           },
+                           () => deleteConfig(cfg.id),
+                         );
+                       }}
                      >
                        <Trash2 className="h-3 w-3" />
                      </button>

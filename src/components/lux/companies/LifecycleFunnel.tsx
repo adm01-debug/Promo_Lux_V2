@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Filter } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { lifecycleBadgeClass, lifecycleLabel, type LifecycleStage } from "@/components/lux/company-filters-utils";
+import { lifecycleBadgeClass, lifecycleLabel, LIFECYCLE_STAGES, type LifecycleStage } from "@/components/lux/company-filters-utils";
 import { contarPorEstagio } from "@/components/lux/companies/lifecycle-funnel-utils";
 
 /** Cor sólida de cada barra do funil (a paleta dos selos é translúcida). */
@@ -16,7 +16,12 @@ const COR_BARRA: Record<LifecycleStage, string> = {
 
 interface LifecycleFunnelProps {
   /** Uma linha por empresa; o estágio nulo conta como `lead` (padrão do banco). */
-  linhas: { lifecycleStage?: string | null }[];
+  linhas?: { lifecycleStage?: string | null }[];
+  /**
+   * A-106: contagem exata por estágio vinda do banco (`company_facet_counts`).
+   * Quando vem, manda nela — `linhas` só alimentava a amostra de 5.000.
+   */
+  contagens?: { valor: string; total: number }[];
   /** Estágios já filtrados na lista. */
   selected?: Set<string>;
   /** Clique em um estágio alterna o filtro da lista. */
@@ -28,11 +33,15 @@ interface LifecycleFunnelProps {
  * (score, resposta de campanha, negócio ganho/perdido); este painel só mostra o
  * retrato e deixa filtrar a lista por estágio com um clique.
  */
-export const LifecycleFunnel = ({ linhas, selected, onToggle }: LifecycleFunnelProps) => {
-  const total = linhas.length;
+export const LifecycleFunnel = ({ linhas = [], contagens, selected, onToggle }: LifecycleFunnelProps) => {
+  const etapas = contagens
+    ? LIFECYCLE_STAGES.map((e) => ({
+        value: e.value,
+        count: contagens.find((c) => c.valor === e.value)?.total ?? 0,
+      }))
+    : contarPorEstagio(linhas);
+  const total = etapas.reduce((soma, e) => soma + e.count, 0);
   if (total === 0) return null;
-
-  const etapas = contarPorEstagio(linhas);
 
   return (
     <div className="glass rounded-lg p-3 space-y-2.5">

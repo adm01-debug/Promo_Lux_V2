@@ -33,8 +33,9 @@
     --success-foreground: 225 30% 3%;
     --warning: 38 100% 55%;
     --warning-foreground: 225 30% 3%;
+    --info: 210 90% 60%;
+    --info-foreground: 225 30% 3%;
     --lux-glow: 45 100% 55%;
-    --lux-surface: 225 26% 7%;
     --sidebar-background: 225 30% 4%;
     --sidebar-foreground: 48 15% 92%;
     --sidebar-primary: 45 100% 55%;
@@ -69,8 +70,9 @@
     --success-foreground: 0 0% 100%;
     --warning: 38 88% 42%;
     --warning-foreground: 225 30% 10%;
+    --info: 210 82% 38%;
+    --info-foreground: 0 0% 100%;
     --lux-glow: 40 90% 38%;
-    --lux-surface: 42 18% 95%;
     --sidebar-background: 43 22% 96%;
     --sidebar-foreground: 225 25% 15%;
     --sidebar-primary: 40 90% 38%;
@@ -106,8 +108,9 @@
     --success-foreground: 222 30% 3%;
     --warning: 38 100% 55%;
     --warning-foreground: 222 30% 3%;
+    --info: 210 90% 60%;
+    --info-foreground: 222 30% 3%;
     --lux-glow: 210 100% 58%;
-    --lux-surface: 222 26% 7%;
     --sidebar-background: 222 30% 4%;
     --sidebar-foreground: 210 15% 92%;
     --sidebar-primary: 210 100% 58%;
@@ -142,8 +145,9 @@
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 38%;
     --warning-foreground: 222 35% 8%;
+    --info: 210 82% 38%;
+    --info-foreground: 0 0% 100%;
     --lux-glow: 210 90% 40%;
-    --lux-surface: 210 16% 94%;
     --sidebar-background: 210 18% 95%;
     --sidebar-foreground: 222 25% 15%;
     --sidebar-primary: 210 90% 40%;
@@ -179,8 +183,9 @@
     --success-foreground: 160 30% 3%;
     --warning: 38 100% 55%;
     --warning-foreground: 160 30% 3%;
+    --info: 210 90% 60%;
+    --info-foreground: 160 30% 3%;
     --lux-glow: 155 85% 50%;
-    --lux-surface: 160 26% 7%;
     --sidebar-background: 160 30% 4%;
     --sidebar-foreground: 150 15% 92%;
     --sidebar-primary: 155 85% 50%;
@@ -215,8 +220,9 @@
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 38%;
     --warning-foreground: 160 35% 8%;
+    --info: 210 82% 38%;
+    --info-foreground: 0 0% 100%;
     --lux-glow: 155 80% 30%;
-    --lux-surface: 150 16% 94%;
     --sidebar-background: 150 18% 95%;
     --sidebar-foreground: 160 25% 15%;
     --sidebar-primary: 155 80% 30%;
@@ -252,8 +258,9 @@
     --success-foreground: 0 25% 3%;
     --warning: 38 100% 55%;
     --warning-foreground: 0 25% 3%;
+    --info: 210 90% 60%;
+    --info-foreground: 0 25% 3%;
     --lux-glow: 0 85% 58%;
-    --lux-surface: 0 20% 7%;
     --sidebar-background: 0 25% 4%;
     --sidebar-foreground: 0 12% 92%;
     --sidebar-primary: 0 85% 58%;
@@ -288,8 +295,9 @@
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 38%;
     --warning-foreground: 0 30% 8%;
+    --info: 210 82% 38%;
+    --info-foreground: 0 0% 100%;
     --lux-glow: 0 78% 40%;
-    --lux-surface: 0 14% 94%;
     --sidebar-background: 0 14% 95%;
     --sidebar-foreground: 0 22% 15%;
     --sidebar-primary: 0 78% 40%;
@@ -325,8 +333,9 @@
     --success-foreground: 270 30% 3%;
     --warning: 38 100% 55%;
     --warning-foreground: 270 30% 3%;
+    --info: 210 90% 60%;
+    --info-foreground: 270 30% 3%;
     --lux-glow: 270 85% 60%;
-    --lux-surface: 270 26% 7%;
     --sidebar-background: 270 30% 4%;
     --sidebar-foreground: 260 15% 92%;
     --sidebar-primary: 270 85% 60%;
@@ -361,8 +370,9 @@
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 38%;
     --warning-foreground: 270 35% 8%;
+    --info: 210 82% 38%;
+    --info-foreground: 0 0% 100%;
     --lux-glow: 270 75% 45%;
-    --lux-surface: 270 14% 94%;
     --sidebar-background: 270 14% 95%;
     --sidebar-foreground: 270 22% 15%;
     --sidebar-primary: 270 75% 45%;
@@ -398,8 +408,9 @@
     --success-foreground: 20 30% 3%;
     --warning: 45 100% 55%;
     --warning-foreground: 20 30% 3%;
+    --info: 210 90% 60%;
+    --info-foreground: 20 30% 3%;
     --lux-glow: 25 95% 55%;
-    --lux-surface: 20 26% 7%;
     --sidebar-background: 20 30% 4%;
     --sidebar-foreground: 25 15% 92%;
     --sidebar-primary: 25 95% 55%;
@@ -434,8 +445,9 @@
     --success-foreground: 0 0% 100%;
     --warning: 45 92% 38%;
     --warning-foreground: 20 35% 8%;
+    --info: 210 82% 38%;
+    --info-foreground: 0 0% 100%;
     --lux-glow: 25 90% 40%;
-    --lux-surface: 25 16% 94%;
     --sidebar-background: 25 18% 95%;
     --sidebar-foreground: 20 25% 15%;
     --sidebar-primary: 25 90% 40%;
@@ -455,7 +467,7 @@
   /* Opt-in transitions only on interactive elements, not globally on * */
   button, a, input, select, textarea,
   [role="button"], [role="tab"], [role="menuitem"],
-  .glass, .glass-interactive, .card-hover {
+  .glass, .glass-interactive {
     transition: background-color 0.2s ease, color 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   }
 
@@ -556,19 +568,6 @@
 
   .focus-ring {
     @apply outline-none ring-offset-2 ring-offset-background focus-visible:ring-2 focus-visible:ring-ring;
-  }
-
-  .card-hover {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .card-hover:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px -12px hsl(var(--primary) / 0.25);
-  }
-
-  .card-hover:active {
-    transform: translateY(0) scale(0.99);
   }
 
   /* Premium button press effect */
@@ -829,21 +828,6 @@
 }
 
 /* ── Micro-interaction utilities ── */
-.card-hover {
-  @apply transition-all duration-200 ease-out;
-}
-.card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 8px 24px -8px hsl(var(--primary) / 0.08),
-    0 2px 8px -2px hsl(var(--background) / 0.4);
-  border-color: hsl(var(--primary) / 0.2);
-}
-.card-hover:active {
-  transform: translateY(0) scale(0.99);
-  transition-duration: 75ms;
-}
-
 .btn-glow:hover {
   box-shadow: 0 0 16px -2px hsl(var(--primary) / 0.25);
 }

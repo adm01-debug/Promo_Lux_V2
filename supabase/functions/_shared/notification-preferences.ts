@@ -13,13 +13,18 @@ export type NotificationPrefKey =
   | "email_notifs"
   | "signal_notifs"
   | "scrape_notifs"
-  | "weekly_report";
+  | "weekly_report"
+  | "enrichment_notifs"
+  | "task_notifs";
 
 export interface NotificationPrefs {
   email_notifs: boolean;
   signal_notifs: boolean;
   scrape_notifs: boolean;
   weekly_report: boolean;
+  /** A-058: avisos que nascem no banco (gatilho de enriquecimento e cron de tarefas). */
+  enrichment_notifs: boolean;
+  task_notifs: boolean;
 }
 
 /** Mesmo padrao do DEFAULT da coluna `profiles.notification_prefs`. */
@@ -28,6 +33,8 @@ export const NOTIFICATION_PREFS_DEFAULT: NotificationPrefs = {
   signal_notifs: true,
   scrape_notifs: true,
   weekly_report: false,
+  enrichment_notifs: true,
+  task_notifs: true,
 };
 
 /**
@@ -44,13 +51,18 @@ const TIPO_PARA_PREFERENCIA: Record<string, NotificationPrefKey> = {
   weekly_report: "weekly_report",
   relatorio_semanal: "weekly_report",
   email: "email_notifs",
+  enrichment: "enrichment_notifs",
+  task_due: "task_notifs",
 };
 
 interface SupaLike {
   from: (t: string) => unknown;
 }
 
-type PerfilRow = { user_id: string; notification_prefs: unknown };
+// `public.profiles` tem `id` (= auth.users.id); nao existe `user_id`.
+// Enquanto o select pedia `user_id`, o PostgREST respondia erro e o filtro
+// caia no fallback "avisar todo mundo" — a preferencia nao valia nada.
+type PerfilRow = { id: string; notification_prefs: unknown };
 
 type ClientMin = {
   from: (t: string) => {
@@ -102,14 +114,14 @@ export async function filtrarPorPreferencia(
   try {
     const { data, error } = await client
       .from("profiles")
-      .select("user_id, notification_prefs")
-      .in("user_id", userIds);
+      .select("id, notification_prefs")
+      .in("id", userIds);
     if (error) {
       onErro?.(error);
       return userIds;
     }
     const porId = new Map<string, NotificationPrefs>(
-      (data ?? []).map((r: PerfilRow) => [String(r.user_id), prefsDoPerfil(r.notification_prefs)] as const),
+      (data ?? []).map((r: PerfilRow) => [String(r.id), prefsDoPerfil(r.notification_prefs)] as const),
     );
     return userIds.filter((id) =>
       notificacaoPermitida(tipo, porId.get(id) ?? NOTIFICATION_PREFS_DEFAULT),

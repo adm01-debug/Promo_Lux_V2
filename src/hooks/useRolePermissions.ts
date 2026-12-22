@@ -4,6 +4,7 @@ import { useActiveOrganization } from "@/hooks/useOrganizations";
 import { toast } from "sonner";
 import { ENTITIES, ROLES, type AppRole, type Entity } from "@/lib/permissions";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 export interface RolePermissionRow {
   id: string;
@@ -94,7 +95,7 @@ export function useRolePermissions() {
       // tela mostra uma permissao que o banco recusou. Coberto por
       // src/hooks/__tests__/useRolePermissions.test.tsx.
       if (ctx?.previous) qc.setQueryData(key, ctx.previous);
-      toast.error("Erro ao salvar permissão", { description: e.message });
+      toast.error("Erro ao salvar permissão", { description: traduzirErroTecnico(e) });
     },
     onSettled: () => qc.invalidateQueries({ queryKey: key }),
   });
@@ -126,7 +127,7 @@ export function useRolePermissions() {
       qc.invalidateQueries({ queryKey: key });
       toast.success("Permissões restauradas ao padrão");
     },
-    onError: (e: Error) => toast.error("Erro ao restaurar", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro ao restaurar", { description: traduzirErroTecnico(e) }),
   });
 
   return { ...query, byKey, toggle, resetToDefault };

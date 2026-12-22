@@ -129,3 +129,86 @@ export async function assertSafeOutboundUrl(rawUrl: string): Promise<UrlSafetyVe
 
   return { safe: true };
 }
+
+// ============================================================================
+// A-007 — bloquear a rede interna em CADA salto, não só no endereço inicial
+// ----------------------------------------------------------------------------
+// `assertSafeOutboundUrl` só olha a URL que o usuário cadastrou. Com o `fetch`
+// seguindo redirecionamento sozinho (padrão `follow`), um host público do
+// cliente podia responder 302 para http://169.254.169.254/... e a função ia
+// atrás, guardando a resposta — a porta fechada na entrada reabria no corredor.
+// Daí este envelope: redirecionamento manual, com nova checagem a cada salto.
+// ============================================================================
+
+export type RespostaDeSaidaSegura =
+  | { ok: true; res: Response; urlFinal: string; saltos: number }
+  | { ok: false; reason: string; hostBloqueado: string; saltos: number };
+
+/** Métodos/corpo de cada salto seguem o padrão do fetch: 301/302/303 viram GET. */
+function proximoPasso(status: number, metodo: string): { metodo: string; mantemCorpo: boolean } {
+  if (status === 307 || status === 308) return { metodo, mantemCorpo: true };
+  if (metodo === "GET" || metodo === "HEAD") return { metodo, mantemCorpo: false };
+  return { metodo: "GET", mantemCorpo: false };
+}
+
+/**
+ * Faz o fetch seguindo redirecionamento à mão e validando o destino de cada
+ * salto com `verificar` (por padrão `assertSafeOutboundUrl`).
+ *
+ * @param jaVerificada pula a checagem do primeiro endereço quando o chamador
+ *   acabou de fazê-la (evita resolver o mesmo DNS duas vezes).
+ */
+export async function fetchSemSairParaRedeInterna(
+  url: string,
+  init: RequestInit & { method?: string },
+  opts: {
+    maxSaltos?: number;
+    jaVerificada?: boolean;
+    verificar?: (u: string) => Promise<UrlSafetyVerdict>;
+    fetchImpl?: typeof fetch;
+  } = {},
+): Promise<RespostaDeSaidaSegura> {
+  const maxSaltos = opts.maxSaltos ?? 3;
+  const verificar = opts.verificar ?? assertSafeOutboundUrl;
+  const doFetch = opts.fetchImpl ?? fetch;
+
+  let alvo = url;
+  let metodo = init.method ?? "GET";
+  let corpo = init.body;
+  let saltos = 0;
+
+  for (;;) {
+    if (saltos > 0 || !opts.jaVerificada) {
+      const veredito = await verificar(alvo);
+      if (!veredito.safe) {
+        let host = alvo;
+        try { host = new URL(alvo).host; } catch { /* URL invalida: fica o valor cru */ }
+        return { ok: false, reason: veredito.reason ?? "destino_bloqueado", hostBloqueado: host, saltos };
+      }
+    }
+
+    const res = await doFetch(alvo, { ...init, method: metodo, body: corpo, redirect: "manual" });
+    const ehRedirect = res.status >= 300 && res.status < 400;
+    const destino = ehRedirect ? res.headers.get("location") : null;
+    if (!ehRedirect || !destino) return { ok: true, res, urlFinal: alvo, saltos };
+
+    if (saltos + 1 > maxSaltos) {
+      let host = alvo;
+      try { host = new URL(alvo).host; } catch { /* URL invalida: fica o valor cru */ }
+      return { ok: false, reason: "redirecionamentos_demais", hostBloqueado: host, saltos };
+    }
+
+    let absoluta: string;
+    try {
+      absoluta = new URL(destino, alvo).href;
+    } catch {
+      return { ok: false, reason: "redirecionamento_invalido", hostBloqueado: destino.slice(0, 120), saltos };
+    }
+
+    const passo = proximoPasso(res.status, metodo);
+    metodo = passo.metodo;
+    if (!passo.mantemCorpo) corpo = undefined;
+    alvo = absoluta;
+    saltos += 1;
+  }
+}

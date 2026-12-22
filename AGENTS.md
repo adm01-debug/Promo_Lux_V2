@@ -74,9 +74,10 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
 - PR aberta nos mesmos arquivos → pare e avise o dono (liste via `github_graphql`).
 - Branch de `main` atualizado: `claude/<fix|feat|chore|infra>-<slug>-<AAMMDD-HHMM>`.
 - Commit PT-BR, 1 atômico, Conventional Commits `<tipo>(<escopo>): <assunto>`. **Há hook `commit-msg`**
-  (`.husky/commit-msg` → `npx --no -- commitlint --edit`, etapa 282): config única em
-  `commitlint.config.cjs` (a `.js` duplicada foi removida). Cabeçalho acima de 100 caracteres é recusado na
-  hora do commit — medido em 2026-12-17.
+  (`.husky/commit-msg` — `npx --no -- commitlint --edit`, etapa 282): config única em
+  `commitlint.config.cjs` (a `.js` duplicada foi removida). Cabeçalho acima de 100 caracteres e assunto
+  em sentence-case são recusados no ato do commit (`fix(api): API publica ...` falha; comece o assunto em
+  minúscula) — medido em 2026-12-17.
 - PR sempre: título = o que muda; corpo = causa + o que foi verificado, com evidência.
 - **Há branch protection e há CI**: o ruleset `main - pull request e checks obrigatorios` (`id` 27261319,
   `enforcement: active`) exige PR, histórico linear, não-fast-forward, proibição de deletar a branch e **3
@@ -153,11 +154,20 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
 - Guardas de banco (exigem `SUPABASE_DB_URL`; **sem a variável saem verdes sem consultar nada** —
   `docs/agentes/github-ci.md`): `npm run test:grants`, `npm run test:audit-triggers`,
   `bash scripts/check-security-definer.sh`, `bash scripts/check-queue-kind-coverage.sh`.
+- Portões de autenticação (limite de login + segundo fator): `npm run test:auth-gates`. **Este escreve**
+  (dentro de transação com `ROLLBACK`) e por isso só aceita `SUPABASE_DB_URL` em `127.0.0.1`/`localhost` —
+  recusa banco remoto. Roda no job "Replay em banco efêmero" do `db-migrations.yml`, não no "Database Guards".
+- Fila de erros do reaper (tarefa travada vira item reprocessável): `npm run test:reaper-dlq`. **Também
+  escreve** (cria tarefa travada, roda o reaper, `ROLLBACK`) e também recusa banco remoto; mesmo job do
+  `db-migrations.yml`.
+- Corrida entre dois workers: `npm run test:fila-corrida`. Abre **duas conexões** (uma segura a transação,
+  a outra tenta a mesma tarefa), as duas com `ROLLBACK`; o fixture é commitado e apagado no fim, por isso
+  também só aceita banco local. Mesmo job do `db-migrations.yml`.
 - Integridade das instruções de agente antes do PR: `node scripts/ci/check-claude-md-integrity.mjs`.
 - Antes de qualquer tarefa: `git show origin/contexto:docs/contexto/00-INDEX.md` (contexto gerado, ver
   seção abaixo), `docs/ESTADO_ATUAL.md` (índice executivo) e o anexo da dimensão em
   `docs/estado/`. São a fonte de verdade sobre o que está vivo; o `README.md` está defasado (fala de 12
-  tabelas; em produção há **135** (medido 2026-12-12), e o `docs/estado/` descreve 95).
+  tabelas; em produção há **146** (medido 2026-12-17 no snapshot de `origin/contexto`; eram 135 em 2026-12-12), e o `docs/estado/` descreve 95).
 
 ## Grafo de código (graphify)
 Grafo em `graphify-out/` (`npm run graph:setup`; ver `scripts/graphify/README.md`). Quando

@@ -7,6 +7,11 @@ import {
 import { fetchComPrazo, PRAZOS_MS, TempoLimiteExcedidoError } from "../_shared/fetch-timeout.ts";
 import { z } from "https://esm.sh/zod@3.23.8";
 import {
+  type LushaRevealResponse,
+  mapearContatosRevelados,
+  totalRevelado,
+} from "./resposta-da-lusha.ts";
+import {
   budgetRefusalMessage,
   budgetRefusalStatus,
   checkOrgCreditBudget,
@@ -88,48 +93,6 @@ const logCreditLogError = (msg: string, detail: string) =>
       ts: new Date().toISOString(),
     }),
   );
-
-// ── Shapes da resposta Lusha V2 Person (parcial/opcional em quase tudo) ──
-interface LushaRevealEmail {
-  email?: string;
-  type?: string;
-}
-interface LushaRevealPhone {
-  number?: string;
-  type?: string;
-  doNotCall?: boolean;
-}
-interface LushaRevealPerson {
-  firstName?: string;
-  lastName?: string;
-  fullName?: string;
-  jobTitle?: string;
-  emailAddresses?: LushaRevealEmail[];
-  phoneNumbers?: LushaRevealPhone[];
-  company?: { name?: string; domain?: string; website?: string };
-  socialLinks?: { linkedin?: string };
-}
-interface LushaRevealEntry {
-  data?: LushaRevealPerson;
-  error?: { message?: string; code?: string };
-}
-interface LushaRevealResponse {
-  requestId?: string;
-  creditsCharged?: number;
-  contacts?: Record<string, LushaRevealEntry>;
-}
-interface RevealedContact {
-  contactId: string;
-  error?: string;
-  firstName?: string | null;
-  lastName?: string | null;
-  fullName?: string | null;
-  jobTitle?: string | null;
-  emailAddresses?: { email?: string; type: string | null }[];
-  phoneNumbers?: { number?: string; type: string | null; doNotCall: boolean | null }[];
-  company?: { name: string | null; domain: string | null; website: string | null } | null;
-  linkedin?: string | null;
-}
 
 /**
  * Revela contatos (emails + telefones) de decisores previamente enfileirados
@@ -383,48 +346,10 @@ serve(async (req) => {
     const data: LushaRevealResponse = await lushaResp.json();
 
     // Estrutura da V2: data.contacts[contactId] => { data: {...}, error: {...} }
-    const revealed: RevealedContact[] = [];
-    const contactsMap = data.contacts ?? {};
-
-    for (const [contactId, entry] of Object.entries(contactsMap)) {
-      if (entry.error) {
-        const err = entry.error as { message?: string; code?: string };
-        revealed.push({
-          contactId,
-          error: err.message || err.code || "reveal_failed",
-        });
-        continue;
-      }
-
-      const person = entry.data ?? {};
-      revealed.push({
-        contactId,
-        firstName: person.firstName ?? null,
-        lastName: person.lastName ?? null,
-        fullName:
-          person.fullName ??
-          (`${person.firstName ?? ""} ${person.lastName ?? ""}`.trim() ||
-            null),
-        jobTitle: person.jobTitle ?? null,
-        emailAddresses: (person.emailAddresses ?? []).map((e) => ({
-          email: e.email,
-          type: e.type ?? null,
-        })),
-        phoneNumbers: (person.phoneNumbers ?? []).map((p) => ({
-          number: p.number,
-          type: p.type ?? null,
-          doNotCall: p.doNotCall ?? null,
-        })),
-        company: person.company
-          ? {
-              name: person.company.name ?? null,
-              domain: person.company.domain ?? null,
-              website: person.company.website ?? null,
-            }
-          : null,
-        linkedin: person.socialLinks?.linkedin ?? null,
-      });
-    }
+    // O mapeamento vive em resposta-da-lusha.ts para ter teste de contrato
+    // (A-134): aqui dentro do serve() nenhum teste alcancava.
+    const revealed = mapearContatosRevelados(data);
+    const revelados = totalRevelado(revealed);
 
     // ── Registro do consumo — a Lusha cobrou crédito por esta resposta ──────
     // A linha guarda organização, usuário, custo informado pela API e data.
@@ -437,7 +362,7 @@ serve(async (req) => {
         requestId: data.requestId ?? requestId,
         bitrixCardId: metadata?.bitrix_card_id ?? null,
         creditsCharged: data.creditsCharged ?? null,
-        recordsReturned: revealed.filter((r) => !r.error).length,
+        recordsReturned: revelados,
         success: true,
       }),
       logCreditLogError,
@@ -447,7 +372,7 @@ serve(async (req) => {
       JSON.stringify({
         requestId: data.requestId ?? requestId,
         creditsCharged: data.creditsCharged ?? null,
-        totalRevealed: revealed.filter((r) => !r.error).length,
+        totalRevealed: revelados,
         totalRequested: contactIds.length,
         revealed,
         metadata: metadata ?? null,

@@ -1,0 +1,1221 @@
+-- =============================================================================
+-- Guarda de comportamento — portoes de autenticacao (A-131)
+-- =============================================================================
+-- A auditoria 12 (A-131) apontou que o limite de tentativas de login e o
+-- segundo fator do administrador nao tinham teste nenhum: so' existia teste de
+-- tela (`mfa-policy.test.ts`) e de redirecionamento (`safe-next-path.test.ts`).
+-- Nenhum deles toca as funcoes que de fato barram o acesso.
+--
+-- Este script exercita as tres funcoes no banco e falha (exit != 0) se o
+-- comportamento mudar:
+--   1. public.check_auth_rate_limit(text, integer, integer)
+--   2. public.check_auth_rate_limit_distinct_ips(text, text, integer)
+--   3. public.aal2_quando_mfa_obrigatorio()
+--
+-- Roda dentro de uma transacao que termina em ROLLBACK: nada do que ele escreve
+-- sobrevive, entao e' seguro apontar para qualquer banco de teste. `now()` e'
+-- fixo dentro da transacao, o que e' exatamente o que permite simular a janela
+-- mexendo em `last_attempt` em vez de esperar 15 minutos.
+--
+-- Uso: psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f scripts/sql/check-auth-gates.sql
+-- =============================================================================
+
+BEGIN;
+
+DO $$
+DECLARE
+  v_chave text := 'teste-a131@exemplo.com|203.0.113.7';
+  v_r jsonb;
+  v_locked_1 timestamptz;
+  v_locked_2 timestamptz;
+  v_erro text;
+  v_i integer;
+BEGIN
+  -- ---------------------------------------------------------------------
+  -- 1. check_auth_rate_limit — identificador vazio e' recusado (22023)
+  -- ---------------------------------------------------------------------
+  BEGIN
+    PERFORM public.check_auth_rate_limit('   ', 5, 15);
+    RAISE EXCEPTION 'FALHOU 1a: identificador em branco deveria ser recusado';
+  EXCEPTION
+    WHEN sqlstate '22023' THEN NULL;  -- esperado
+  END;
+
+  BEGIN
+    PERFORM public.check_auth_rate_limit(NULL, 5, 15);
+    RAISE EXCEPTION 'FALHOU 1b: identificador nulo deveria ser recusado';
+  EXCEPTION
+    WHEN sqlstate '22023' THEN NULL;  -- esperado
+  END;
+
+  -- ---------------------------------------------------------------------
+  -- 2. As tentativas ate' o teto nao bloqueiam e contam uma a uma
+  -- ---------------------------------------------------------------------
+  FOR v_i IN 1..4 LOOP
+    v_r := public.check_auth_rate_limit(v_chave, 5, 15);
+    IF (v_r ->> 'attempts')::int <> v_i THEN
+      RAISE EXCEPTION 'FALHOU 2a: tentativa % contou % (esperado %)',
+        v_i, v_r ->> 'attempts', v_i;
+    END IF;
+    IF (v_r ->> 'locked')::boolean THEN
+      RAISE EXCEPTION 'FALHOU 2b: bloqueou na tentativa % (teto e 5)', v_i;
+    END IF;
+    IF (v_r ->> 'remainingSec')::int <> 0 THEN
+      RAISE EXCEPTION 'FALHOU 2c: tentativa % devolveu espera % sem bloqueio',
+        v_i, v_r ->> 'remainingSec';
+    END IF;
+  END LOOP;
+
+  -- ---------------------------------------------------------------------
+  -- 3. A tentativa que atinge o teto bloqueia pela janela inteira
+  -- ---------------------------------------------------------------------
+  v_r := public.check_auth_rate_limit(v_chave, 5, 15);
+  IF (v_r ->> 'attempts')::int <> 5 THEN
+    RAISE EXCEPTION 'FALHOU 3a: quinta tentativa contou %', v_r ->> 'attempts';
+  END IF;
+  IF NOT (v_r ->> 'locked')::boolean THEN
+    RAISE EXCEPTION 'FALHOU 3b: quinta tentativa nao bloqueou';
+  END IF;
+  IF (v_r ->> 'alreadyLocked')::boolean THEN
+    RAISE EXCEPTION 'FALHOU 3c: quinta tentativa veio como bloqueio anterior';
+  END IF;
+  -- 15 min = 900 s; a funcao arredonda para cima.
+  IF (v_r ->> 'remainingSec')::int NOT BETWEEN 890 AND 900 THEN
+    RAISE EXCEPTION 'FALHOU 3d: espera devolvida foi % (esperado ~900)',
+      v_r ->> 'remainingSec';
+  END IF;
+
+  SELECT locked_until INTO v_locked_1
+    FROM public.auth_rate_limits WHERE identifier = v_chave;
+
+  -- ---------------------------------------------------------------------
+  -- 4. Request negada durante o bloqueio NAO estende o bloqueio
+  --    (regressao da etapa 037: cada negativa somava 15 min e a conta
+  --     ficava presa para sempre enquanto o atacante insistisse)
+  -- ---------------------------------------------------------------------
+  FOR v_i IN 1..3 LOOP
+    v_r := public.check_auth_rate_limit(v_chave, 5, 15);
+    IF NOT (v_r ->> 'alreadyLocked')::boolean THEN
+      RAISE EXCEPTION 'FALHOU 4a: request % durante o bloqueio nao veio como alreadyLocked', v_i;
+    END IF;
+    IF (v_r ->> 'attempts')::int <> 5 THEN
+      RAISE EXCEPTION 'FALHOU 4b: request % durante o bloqueio contou % tentativas',
+        v_i, v_r ->> 'attempts';
+    END IF;
+  END LOOP;
+
+  SELECT locked_until INTO v_locked_2
+    FROM public.auth_rate_limits WHERE identifier = v_chave;
+  IF v_locked_2 IS DISTINCT FROM v_locked_1 THEN
+    RAISE EXCEPTION 'FALHOU 4c: bloqueio foi estendido de % para %', v_locked_1, v_locked_2;
+  END IF;
+
+  -- ---------------------------------------------------------------------
+  -- 5. Passada a janela, o contador zera e a conta volta a tentar
+  -- ---------------------------------------------------------------------
+  UPDATE public.auth_rate_limits
+     SET last_attempt = now() - interval '20 minutes',
+         locked_until = now() - interval '5 minutes'
+   WHERE identifier = v_chave;
+
+  v_r := public.check_auth_rate_limit(v_chave, 5, 15);
+  IF (v_r ->> 'attempts')::int <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 5a: depois da janela o contador ficou em %', v_r ->> 'attempts';
+  END IF;
+  IF (v_r ->> 'locked')::boolean OR (v_r ->> 'alreadyLocked')::boolean THEN
+    RAISE EXCEPTION 'FALHOU 5b: depois da janela a conta continuou bloqueada';
+  END IF;
+
+  -- ---------------------------------------------------------------------
+  -- 6. Espaco em volta e chave gigante caem na MESMA linha
+  --    (left(btrim(...), 254): senao daria para furar o teto so' mudando
+  --     o espacamento ou o tamanho do e-mail)
+  -- ---------------------------------------------------------------------
+  v_r := public.check_auth_rate_limit('  ' || v_chave || '  ', 5, 15);
+  IF (v_r ->> 'attempts')::int <> 2 THEN
+    RAISE EXCEPTION 'FALHOU 6a: chave com espaco criou contagem separada (%)',
+      v_r ->> 'attempts';
+  END IF;
+
+  v_r := public.check_auth_rate_limit(rpad('x', 300, 'x'), 5, 15);
+  IF (v_r ->> 'attempts')::int <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 6b: chave de 300 caracteres contou %', v_r ->> 'attempts';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM public.auth_rate_limits
+     WHERE identifier = rpad('x', 254, 'x')
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 6c: chave de 300 caracteres nao foi cortada em 254';
+  END IF;
+
+  -- ---------------------------------------------------------------------
+  -- 7. Teto de identificadores distintos por IP
+  -- ---------------------------------------------------------------------
+  INSERT INTO public.auth_rate_limits (identifier, attempts, last_attempt)
+  SELECT 'alvo' || g || '@exemplo.com|198.51.100.9', 1, now()
+    FROM generate_series(1, 9) g;
+
+  v_r := public.check_auth_rate_limit_distinct_ips('novo@exemplo.com', '198.51.100.9', 10);
+  IF (v_r ->> 'exceeded')::boolean THEN
+    RAISE EXCEPTION 'FALHOU 7a: 9 identificadores no mesmo IP ja estouraram o teto de 10';
+  END IF;
+
+  INSERT INTO public.auth_rate_limits (identifier, attempts, last_attempt)
+  VALUES ('alvo10@exemplo.com|198.51.100.9', 1, now());
+
+  v_r := public.check_auth_rate_limit_distinct_ips('novo@exemplo.com', '198.51.100.9', 10);
+  IF NOT (v_r ->> 'exceeded')::boolean THEN
+    RAISE EXCEPTION 'FALHOU 7b: 10 identificadores no mesmo IP nao estouraram o teto de 10';
+  END IF;
+  IF (v_r ->> 'distinct')::int <> 10 THEN
+    RAISE EXCEPTION 'FALHOU 7c: contou % identificadores (esperado 10)', v_r ->> 'distinct';
+  END IF;
+
+  -- Linha velha nao conta: o teto e' por janela, nao historico.
+  UPDATE public.auth_rate_limits
+     SET last_attempt = now() - interval '20 minutes'
+   WHERE identifier LIKE '%|198.51.100.9';
+
+  v_r := public.check_auth_rate_limit_distinct_ips('novo@exemplo.com', '198.51.100.9', 10);
+  IF (v_r ->> 'distinct')::int <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 7d: tentativas fora da janela ainda contam (%)',
+      v_r ->> 'distinct';
+  END IF;
+
+  -- Sem IP confiavel o portao e' fail-open de proposito (o teto por
+  -- identificador continua valendo); se isso mudar, o login quebra.
+  FOR v_i IN 1..2 LOOP
+    v_r := public.check_auth_rate_limit_distinct_ips(
+      'novo@exemplo.com', CASE v_i WHEN 1 THEN 'unknown' ELSE '  ' END, 10);
+    IF (v_r ->> 'exceeded')::boolean OR (v_r ->> 'distinct')::int <> 0 THEN
+      RAISE EXCEPTION 'FALHOU 7e: IP desconhecido deixou de ser fail-open (%)', v_r;
+    END IF;
+  END LOOP;
+
+  RAISE NOTICE 'OK: limite de tentativas de login (7 cenarios)';
+END;
+$$;
+
+DO $$
+DECLARE
+  v_ok boolean;
+BEGIN
+  -- ---------------------------------------------------------------------
+  -- 8. aal2_quando_mfa_obrigatorio — o segundo fator do administrador
+  -- ---------------------------------------------------------------------
+  DELETE FROM public.feature_flags WHERE flag_key = 'require_admin_mfa';
+
+  -- Politica inexistente: a regra volta a ser so' o papel.
+  PERFORM set_config('request.jwt.claims', '{"role":"authenticated"}', true);
+  SELECT public.aal2_quando_mfa_obrigatorio() INTO v_ok;
+  IF NOT v_ok THEN
+    RAISE EXCEPTION 'FALHOU 8a: sem a politica cadastrada o portao fechou';
+  END IF;
+
+  -- Politica desligada: idem, mesmo sem segundo fator na sessao.
+  INSERT INTO public.feature_flags (flag_key, is_enabled, organization_id)
+  VALUES ('require_admin_mfa', false, NULL);
+  SELECT public.aal2_quando_mfa_obrigatorio() INTO v_ok;
+  IF NOT v_ok THEN
+    RAISE EXCEPTION 'FALHOU 8b: politica desligada fechou o portao';
+  END IF;
+
+  -- Politica ligada: senha sozinha (aal1) nao passa.
+  UPDATE public.feature_flags SET is_enabled = true WHERE flag_key = 'require_admin_mfa';
+  PERFORM set_config('request.jwt.claims', '{"role":"authenticated","aal":"aal1"}', true);
+  SELECT public.aal2_quando_mfa_obrigatorio() INTO v_ok;
+  IF v_ok THEN
+    RAISE EXCEPTION 'FALHOU 8c: sessao aal1 passou com a politica ligada — e a brecha da etapa 019';
+  END IF;
+
+  -- Politica ligada e nenhum claim de nivel: tambem nao passa.
+  PERFORM set_config('request.jwt.claims', '{"role":"authenticated"}', true);
+  SELECT public.aal2_quando_mfa_obrigatorio() INTO v_ok;
+  IF v_ok THEN
+    RAISE EXCEPTION 'FALHOU 8d: sessao sem claim de nivel passou com a politica ligada';
+  END IF;
+
+  -- Politica ligada e segundo fator cumprido: passa.
+  PERFORM set_config('request.jwt.claims', '{"role":"authenticated","aal":"aal2"}', true);
+  SELECT public.aal2_quando_mfa_obrigatorio() INTO v_ok;
+  IF NOT v_ok THEN
+    RAISE EXCEPTION 'FALHOU 8e: sessao aal2 foi barrada com a politica ligada';
+  END IF;
+
+  PERFORM set_config('request.jwt.claims', '', true);
+  RAISE NOTICE 'OK: segundo fator do administrador (5 cenarios)';
+END;
+$$;
+
+DO $$
+BEGIN
+  -- ---------------------------------------------------------------------
+  -- 9. Quem pode chamar cada portao
+  --    O limite de login so' e' chamado pela edge `auth-rate-limit` com
+  --    credencial de servico; expor para `anon`/`authenticated` deixaria
+  --    qualquer um inflar ou zerar o contador dos outros.
+  -- ---------------------------------------------------------------------
+  IF has_function_privilege('anon',
+       'public.check_auth_rate_limit(text,integer,integer)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FALHOU 9a: anon pode executar check_auth_rate_limit';
+  END IF;
+  IF has_function_privilege('authenticated',
+       'public.check_auth_rate_limit(text,integer,integer)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FALHOU 9b: authenticated pode executar check_auth_rate_limit';
+  END IF;
+  IF NOT has_function_privilege('service_role',
+       'public.check_auth_rate_limit(text,integer,integer)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FALHOU 9c: service_role perdeu o acesso a check_auth_rate_limit';
+  END IF;
+
+  IF has_function_privilege('anon',
+       'public.aal2_quando_mfa_obrigatorio()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FALHOU 9d: anon pode executar aal2_quando_mfa_obrigatorio';
+  END IF;
+  IF NOT has_function_privilege('authenticated',
+       'public.aal2_quando_mfa_obrigatorio()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FALHOU 9e: authenticated perdeu o acesso a aal2_quando_mfa_obrigatorio (as policies dependem dele)';
+  END IF;
+
+  RAISE NOTICE 'OK: permissoes de execucao dos portoes';
+END;
+$$;
+
+DO $$
+DECLARE
+  _tabela text;
+  _faltando text[] := '{}'::text[];
+BEGIN
+  -- ---------------------------------------------------------------------
+  -- 10. O segundo fator do admin precisa ser chamado por alguma policy
+  --     A brecha A-009 era exatamente esta: a funcao existia, estava
+  --     documentada como "MFA obrigatoria" e NENHUMA policy fora de
+  --     feature_flags a chamava -- quem tinha a senha do admin convidava
+  --     gente, trocava papel de membro e criava chave de API sem segundo
+  --     fator, pela API direta.
+  -- ---------------------------------------------------------------------
+  FOREACH _tabela IN ARRAY ARRAY[
+    'feature_flags', 'api_keys', 'ip_allowlist',
+    'organization_invites', 'organization_members', 'organizations'
+  ] LOOP
+    IF NOT EXISTS (
+      SELECT 1
+        FROM pg_policy p
+        JOIN pg_class c ON c.oid = p.polrelid
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+       WHERE n.nspname = 'public'
+         AND c.relname = _tabela
+         AND p.polcmd <> 'r'
+         AND (
+           coalesce(pg_get_expr(p.polqual, p.polrelid), '') LIKE '%aal%'
+           OR coalesce(pg_get_expr(p.polwithcheck, p.polrelid), '') LIKE '%aal%'
+         )
+    ) THEN
+      _faltando := _faltando || _tabela;
+    END IF;
+  END LOOP;
+
+  IF array_length(_faltando, 1) IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 10: escrita privilegiada sem exigencia de segundo fator em: %',
+      array_to_string(_faltando, ', ');
+  END IF;
+
+  -- Sair da propria organizacao nao pode exigir segundo fator: prenderia a
+  -- pessoa na organizacao.
+  IF NOT EXISTS (
+    SELECT 1
+      FROM pg_policy p
+      JOIN pg_class c ON c.oid = p.polrelid
+      JOIN pg_namespace n ON n.oid = c.relnamespace
+     WHERE n.nspname = 'public'
+       AND c.relname = 'organization_members'
+       AND p.polcmd = 'd'
+       AND pg_get_expr(p.polqual, p.polrelid) LIKE '%user_id = auth.uid()%'
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 10b: auto-saida da organizacao deixou de ser permitida';
+  END IF;
+
+  RAISE NOTICE 'OK: segundo fator exigido nas 6 tabelas de escrita privilegiada';
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 11. A matriz de permissoes decide as escritas de negocio (A-008)
+-- ---------------------------------------------------------------------------
+-- Antes da A-008 as escritas olhavam so' o papel (`has_org_role(..., 'sdr')`) e
+-- a matriz que o admin edita na tela era enfeite. Aqui conferimos que cada
+-- tabela de negocio pergunta a matriz em INSERT, UPDATE e DELETE.
+DO $$
+DECLARE
+  _tabela text;
+  _cmd    "char";
+  _acao   text;
+  _alvo   text;
+  _faltando text[] := ARRAY[]::text[];
+BEGIN
+  FOREACH _tabela IN ARRAY ARRAY[
+    'companies', 'stakeholders', 'deals', 'campaigns', 'workflows', 'scrape_jobs'
+  ] LOOP
+    _alvo := '%has_permission(organization_id, auth.uid(), ' || quote_literal(_tabela) || '%';
+    FOR _cmd, _acao IN SELECT * FROM (VALUES ('a'::"char", 'create'), ('w', 'update'), ('d', 'delete')) AS v(c, a) LOOP
+      IF NOT EXISTS (
+        SELECT 1
+          FROM pg_policy p
+          JOIN pg_class c ON c.oid = p.polrelid
+          JOIN pg_namespace n ON n.oid = c.relnamespace
+         WHERE n.nspname = 'public'
+           AND c.relname = _tabela
+           AND p.polcmd = _cmd
+           AND (
+             coalesce(pg_get_expr(p.polqual, p.polrelid), '') LIKE _alvo
+             OR coalesce(pg_get_expr(p.polwithcheck, p.polrelid), '') LIKE _alvo
+           )
+      ) THEN
+        _faltando := _faltando || (_tabela || '/' || _acao);
+      END IF;
+    END LOOP;
+  END LOOP;
+
+  IF array_length(_faltando, 1) IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 11: escrita de negocio sem consultar a matriz de permissoes em: %',
+      array_to_string(_faltando, ', ');
+  END IF;
+
+  -- O gatilho da lixeira tambem precisa perguntar a matriz, senao a policy
+  -- libera e o gatilho recusa (foi assim que a A-008 quebrou da primeira vez).
+  IF (SELECT prosrc FROM pg_proc WHERE proname = 'enforce_soft_delete_admin_only') NOT LIKE '%has_permission%' THEN
+    RAISE EXCEPTION 'FALHOU 11b: gatilho da lixeira voltou a ignorar a matriz de permissoes';
+  END IF;
+
+  RAISE NOTICE 'OK: matriz de permissoes decide as escritas das 6 tabelas de negocio';
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 12. Exclusao reversivel passa pela API (A-228)
+-- ---------------------------------------------------------------------------
+-- `db.delete()` do front vira `UPDATE ... SET deleted_at = now()`. O PostgreSQL
+-- exige que a linha resultante continue visivel pelas policies de SELECT; como
+-- todas elas filtram `deleted_at IS NULL`, sem uma policy que enxergue a
+-- lixeira o banco recusa a propria exclusao e o botao "Excluir" nao exclui
+-- nada. Este bloco faz a exclusao de verdade, como o front faz.
+DO $$
+DECLARE
+  _org   uuid := '0a008000-0000-4000-8000-00000000a228';
+  _admin uuid := '0a008000-0000-4000-8000-00000000ad11';
+  _emp   uuid := '0a008000-0000-4000-8000-00000000c001';
+  _linhas integer;
+  _tabela text;
+  _faltando text[] := ARRAY[]::text[];
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_admin, 'a228-admin@exemplo.com', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated')
+  ON CONFLICT (id) DO NOTHING;
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guarda A-228', 'guarda-a228', _admin)
+  ON CONFLICT (id) DO NOTHING;
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _admin, 'admin')
+  ON CONFLICT DO NOTHING;
+  INSERT INTO public.companies (id, organization_id, user_id, name)
+  VALUES (_emp, _org, _admin, 'Empresa da guarda A-228')
+  ON CONFLICT (id) DO NOTHING;
+
+  SET LOCAL ROLE authenticated;
+  PERFORM set_config('request.jwt.claim.sub', _admin::text, true);
+  PERFORM set_config('request.jwt.claims', '{"role":"authenticated","aal":"aal2"}', true);
+
+  UPDATE public.companies SET deleted_at = now() WHERE id = _emp;
+  GET DIAGNOSTICS _linhas = ROW_COUNT;
+  IF _linhas <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 12: admin da organizacao nao conseguiu mandar a empresa para a lixeira (linhas=%)', _linhas;
+  END IF;
+
+  SELECT count(*) INTO _linhas FROM public.companies WHERE id = _emp AND deleted_at IS NULL;
+  IF _linhas <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 12b: empresa na lixeira continua aparecendo na listagem comum';
+  END IF;
+
+  RESET ROLE;
+
+  FOREACH _tabela IN ARRAY ARRAY[
+    'companies', 'deals', 'campaigns', 'workflows',
+    'api_keys', 'webhooks', 'email_accounts', 'email_suppressions'
+  ] LOOP
+    IF NOT EXISTS (
+      SELECT 1
+        FROM pg_policy p
+        JOIN pg_class c ON c.oid = p.polrelid
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+       WHERE n.nspname = 'public'
+         AND c.relname = _tabela
+         AND p.polcmd = 'r'
+         AND pg_get_expr(p.polqual, p.polrelid) LIKE '%deleted_at IS NOT NULL%'
+    ) THEN
+      _faltando := _faltando || _tabela;
+    END IF;
+  END LOOP;
+
+  IF array_length(_faltando, 1) IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 12c: sem policy de leitura da lixeira (a exclusao pela API volta a falhar) em: %',
+      array_to_string(_faltando, ', ');
+  END IF;
+
+  RAISE NOTICE 'OK: exclusao reversivel aceita pela API nas 8 tabelas com lixeira';
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 13. Relatorio agendado so aponta para a propria organizacao (A-003)
+-- ---------------------------------------------------------------------------
+-- `send-scheduled-reports` roda com service_role e soma os numeros da
+-- organizacao gravada na linha. Enquanto a policy de escrita conferia so
+-- `user_id = auth.uid()`, qualquer autenticado podia gravar um agendamento
+-- apontando para o cliente do lado e receber os numeros dele por e-mail.
+DO $$
+DECLARE
+  _org_a uuid := '0a003000-0000-4000-8000-00000000000a';
+  _org_b uuid := '0a003000-0000-4000-8000-00000000000b';
+  _dono  uuid := '0a003000-0000-4000-8000-0000000000d1';
+  _linhas integer;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'a003-dono@exemplo.com', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated')
+  ON CONFLICT (id) DO NOTHING;
+  INSERT INTO public.organizations (id, name, slug, owner_id) VALUES
+    (_org_a, 'Guarda A-003 propria', 'guarda-a003-a', _dono),
+    (_org_b, 'Guarda A-003 vizinha', 'guarda-a003-b', _dono)
+  ON CONFLICT (id) DO NOTHING;
+  -- Dono e membro SO da organizacao A.
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org_a, _dono, 'admin')
+  ON CONFLICT DO NOTHING;
+  DELETE FROM public.organization_members WHERE organization_id = _org_b AND user_id = _dono;
+
+  SET LOCAL ROLE authenticated;
+  PERFORM set_config('request.jwt.claim.sub', _dono::text, true);
+  PERFORM set_config('request.jwt.claims', '{"role":"authenticated","aal":"aal2"}', true);
+
+  -- Na propria organizacao: passa.
+  INSERT INTO public.scheduled_reports (user_id, organization_id, name, metric, frequency, hour_utc, recipients)
+  VALUES (_dono, _org_a, 'guarda a003 propria', 'conversion', 'weekly', 9, ARRAY['guarda@exemplo.com']);
+  GET DIAGNOSTICS _linhas = ROW_COUNT;
+  IF _linhas <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 13: membro nao conseguiu agendar relatorio da propria organizacao';
+  END IF;
+
+  -- Na organizacao do vizinho: tem de ser recusado pela RLS.
+  BEGIN
+    INSERT INTO public.scheduled_reports (user_id, organization_id, name, metric, frequency, hour_utc, recipients)
+    VALUES (_dono, _org_b, 'guarda a003 vizinha', 'conversion', 'weekly', 9, ARRAY['guarda@exemplo.com']);
+    RAISE EXCEPTION 'FALHOU 13b: agendamento apontando para organizacao de outro cliente foi aceito';
+  EXCEPTION
+    WHEN insufficient_privilege THEN NULL;  -- 42501: recusa esperada
+  END;
+
+  -- Mover um agendamento proprio para a organizacao do vizinho tambem nao pode.
+  BEGIN
+    UPDATE public.scheduled_reports SET organization_id = _org_b
+     WHERE user_id = _dono AND name = 'guarda a003 propria';
+    RAISE EXCEPTION 'FALHOU 13c: agendamento proprio pode ser movido para outra organizacao';
+  EXCEPTION
+    WHEN insufficient_privilege THEN NULL;
+  END;
+
+  RESET ROLE;
+  RAISE NOTICE 'OK: relatorio agendado preso a organizacao de quem agenda';
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 14. Token da caixa de e-mail fora do alcance de quem e so membro (A-004)
+-- ---------------------------------------------------------------------------
+-- `email_accounts` guarda access_token/refresh_token do Gmail e do Microsoft, e
+-- a policy de leitura libera a linha inteira para qualquer membro quando a caixa
+-- e compartilhada. RLS e por linha; o que tira a coluna do alcance e privilegio
+-- de COLUNA -- e privilegio de TABELA anula privilegio de coluna, por isso o
+-- guard confere os dois lados.
+DO $$
+DECLARE
+  _col text;
+  _sem_grant text[] := ARRAY[]::text[];
+BEGIN
+  -- 1) Nada de privilegio de tabela para authenticated/anon nas tres operacoes
+  --    que alcancam coluna (DELETE nao tem granularidade de coluna e fica).
+  IF EXISTS (
+    SELECT 1
+      FROM information_schema.table_privileges
+     WHERE table_schema = 'public'
+       AND table_name = 'email_accounts'
+       AND grantee IN ('authenticated', 'anon')
+       AND privilege_type IN ('SELECT', 'INSERT', 'UPDATE')
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 14: privilegio de TABELA em email_accounts devolvido a authenticated/anon -- isso reabre as colunas de token';
+  END IF;
+
+  -- 2) As duas colunas de segredo nao podem ter privilegio nenhum fora de
+  --    service_role/postgres.
+  IF EXISTS (
+    SELECT 1
+      FROM information_schema.column_privileges
+     WHERE table_schema = 'public'
+       AND table_name = 'email_accounts'
+       AND column_name IN ('access_token', 'refresh_token')
+       AND grantee IN ('authenticated', 'anon')
+       AND privilege_type IN ('SELECT', 'INSERT', 'UPDATE')
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 14b: authenticated/anon voltou a ter privilegio em access_token/refresh_token';
+  END IF;
+
+  -- 3) Preco da escolha: coluna nova nasce sem privilegio e some da API. Melhor
+  --    descobrir aqui do que na tela.
+  FOR _col IN
+    SELECT c.column_name
+      FROM information_schema.columns c
+     WHERE c.table_schema = 'public'
+       AND c.table_name = 'email_accounts'
+       AND c.column_name NOT IN ('access_token', 'refresh_token')
+       AND NOT EXISTS (
+         SELECT 1
+           FROM information_schema.column_privileges p
+          WHERE p.table_schema = 'public'
+            AND p.table_name = 'email_accounts'
+            AND p.column_name = c.column_name
+            AND p.grantee = 'authenticated'
+            AND p.privilege_type = 'SELECT'
+       )
+  LOOP
+    _sem_grant := _sem_grant || _col;
+  END LOOP;
+
+  IF array_length(_sem_grant, 1) IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 14c: coluna de email_accounts sem GRANT SELECT para authenticated (some da API): %',
+      array_to_string(_sem_grant, ', ');
+  END IF;
+
+  RAISE NOTICE 'OK: token da caixa corporativa so com service_role';
+END;
+$$;
+
+-- =============================================================================
+-- 15) A-005: convite vale so para o e-mail convidado
+-- -----------------------------------------------------------------------------
+-- Criar convite exige e-mail valido; aceitar exige que a conta logada seja a
+-- convidada; ler convite (e com ele o token) e so do admin da organizacao.
+-- =============================================================================
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _admin uuid := gen_random_uuid();
+  _membro uuid := gen_random_uuid();
+  _convidado uuid := gen_random_uuid();
+  _estranho uuid := gen_random_uuid();
+  _token text := 'guard-a005-' || replace(gen_random_uuid()::text, '-', '');
+  _n integer;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_admin, 'admin-a005@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_membro, 'membro-a005@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_convidado, 'convidado-a005@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_estranho, 'estranho-a005@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard A-005', 'guard-a005-' || substr(_org::text, 1, 8), _admin);
+  -- O dono ja entra como admin por gatilho da propria tabela; aqui so o membro.
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _membro, 'viewer');
+
+  -- 1) Convite sem e-mail e recusado pela policy de INSERT.
+  PERFORM set_config('request.jwt.claim.sub', _admin::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _admin::text, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  BEGIN
+    INSERT INTO public.organization_invites (organization_id, created_by, role, token)
+    VALUES (_org, _admin, 'admin', _token || '-sem');
+    RESET ROLE;
+    RAISE EXCEPTION 'FALHOU 15: admin conseguiu criar convite sem e-mail -- o link volta a ser ao portador';
+  EXCEPTION
+    WHEN insufficient_privilege THEN NULL;
+  END;
+  RESET ROLE;
+
+  -- 2) Convite com e-mail valido passa e chega normalizado.
+  SET LOCAL ROLE authenticated;
+  INSERT INTO public.organization_invites (organization_id, created_by, role, email, token)
+  VALUES (_org, _admin, 'admin', '  Convidado-A005@Guard.Local ', _token);
+  RESET ROLE;
+
+  SELECT count(*) INTO _n
+    FROM public.organization_invites
+   WHERE token = _token AND email = 'convidado-a005@guard.local';
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 15b: e-mail do convite nao foi gravado normalizado (minuscula, sem espaco)';
+  END IF;
+
+  -- 3) Membro comum nao enxerga convite nenhum (nao alcanca o token).
+  PERFORM set_config('request.jwt.claim.sub', _membro::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _membro::text, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  SELECT count(*) INTO _n FROM public.organization_invites WHERE organization_id = _org;
+  RESET ROLE;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 15c: membro sem papel de admin esta lendo convites (e o token junto)';
+  END IF;
+
+  -- 4) Conta errada nao aceita.
+  PERFORM set_config('request.jwt.claim.sub', _estranho::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _estranho::text, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  BEGIN
+    PERFORM public.accept_org_invite(_token);
+    RESET ROLE;
+    RAISE EXCEPTION 'FALHOU 15d: conta diferente da convidada aceitou o convite';
+  EXCEPTION
+    WHEN insufficient_privilege THEN NULL;
+  END;
+  RESET ROLE;
+
+  -- 5) A conta convidada aceita e vira membro com o papel do convite.
+  PERFORM set_config('request.jwt.claim.sub', _convidado::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _convidado::text, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  PERFORM public.accept_org_invite(_token);
+  RESET ROLE;
+
+  SELECT count(*) INTO _n
+    FROM public.organization_members
+   WHERE organization_id = _org AND user_id = _convidado AND role = 'admin';
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 15e: a conta convidada nao entrou na organizacao com o papel do convite';
+  END IF;
+
+  RAISE NOTICE 'OK: convite vale so para o e-mail convidado';
+END;
+$$;
+
+-- =============================================================================
+-- 16) A-006: download de export so do proprio arquivo
+-- -----------------------------------------------------------------------------
+-- `job_exports.file_url` e escrita pelo proprio usuario e o download usa a
+-- service role. So o caminho canonico da propria linha pode caber na coluna.
+-- =============================================================================
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _outro uuid := gen_random_uuid();
+  _job uuid := gen_random_uuid();
+  _exp uuid := gen_random_uuid();
+  _canonico text;
+  _n integer;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'dono-a006@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_outro, 'outro-a006@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard A-006', 'guard-a006-' || substr(_org::text, 1, 8), _dono);
+  INSERT INTO public.scrape_jobs (id, organization_id, user_id, name, status)
+  VALUES (_job, _org, _dono, 'Guard A-006', 'completed');
+  INSERT INTO public.job_exports (id, job_id, user_id, organization_id, format, status)
+  VALUES (_exp, _job, _dono, _org, 'csv', 'pending');
+
+  _canonico := _dono::text || '/' || _job::text || '/' || _exp::text || '.csv';
+
+  PERFORM set_config('request.jwt.claim.sub', _dono::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _dono::text, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+
+  -- 1) O caminho canonico tem de passar (senao a exportacao para de funcionar).
+  SET LOCAL ROLE authenticated;
+  UPDATE public.job_exports SET file_url = _canonico, status = 'completed' WHERE id = _exp;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  RESET ROLE;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 16: o dono nao consegue gravar o caminho canonico -- a exportacao quebra';
+  END IF;
+
+  -- 2) Apontar para o arquivo de outra pessoa tem de ser recusado.
+  SET LOCAL ROLE authenticated;
+  BEGIN
+    UPDATE public.job_exports
+       SET file_url = _outro::text || '/' || _job::text || '/' || _exp::text || '.csv'
+     WHERE id = _exp;
+    RESET ROLE;
+    RAISE EXCEPTION 'FALHOU 16b: o dono apontou a propria exportacao para o arquivo de outra pessoa (A-006 de volta)';
+  EXCEPTION
+    WHEN insufficient_privilege OR check_violation THEN NULL;
+  END;
+  RESET ROLE;
+
+  -- 3) Nem a service role escapa: a constraint vale para qualquer escrita.
+  BEGIN
+    UPDATE public.job_exports SET file_url = _outro::text || '/qualquer/coisa.csv' WHERE id = _exp;
+    RAISE EXCEPTION 'FALHOU 16c: caminho fora do padrao aceito em escrita privilegiada -- falta a constraint job_exports_file_url_canonico';
+  EXCEPTION
+    WHEN check_violation THEN NULL;
+  END;
+
+  -- 4) A limpeza de retencao (file_url nulo) continua possivel.
+  UPDATE public.job_exports SET file_url = NULL, status = 'expired' WHERE id = _exp;
+
+  RAISE NOTICE 'OK: export so aponta para o proprio arquivo';
+END;
+$$;
+
+-- =============================================================================
+-- 17) A-015: vinculo removido ou desligado pelo AD nao conta mais
+-- -----------------------------------------------------------------------------
+-- Desde a A-008 as policias de escrita chamam `has_permission`. Se ela ler
+-- `organization_members` sem filtrar `deleted_at`/`scim_active`, quem saiu da
+-- empresa continua ESCREVENDO (sem nem enxergar, porque o SELECT usa
+-- `is_org_member`). Este bloco prova os dois lados.
+-- =============================================================================
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _gerente uuid := gen_random_uuid();
+  _n integer;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'dono-a015@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_gerente, 'gerente-a015@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard A-015', 'guard-a015-' || substr(_org::text, 1, 8), _dono);
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _gerente, 'manager');
+
+  PERFORM set_config('request.jwt.claim.sub', _gerente::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _gerente::text, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+
+  -- 1) Vinculo vivo escreve (senao a correcao quebrou o uso normal).
+  SET LOCAL ROLE authenticated;
+  INSERT INTO public.companies (organization_id, user_id, name) VALUES (_org, _gerente, 'Guard A-015 viva');
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  RESET ROLE;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 17: gerente ativo nao consegue criar empresa';
+  END IF;
+
+  -- 2) Vinculo na lixeira: sem papel, sem organizacao padrao, sem escrita.
+  UPDATE public.organization_members SET deleted_at = now()
+   WHERE organization_id = _org AND user_id = _gerente;
+
+  IF public.has_permission(_org, _gerente, 'companies', 'create') THEN
+    RAISE EXCEPTION 'FALHOU 17b: has_permission ainda da papel a vinculo removido -- quem saiu continua escrevendo';
+  END IF;
+
+  SET LOCAL ROLE authenticated;
+  IF public.default_org_for_current_user() IS NOT NULL THEN
+    RESET ROLE;
+    RAISE EXCEPTION 'FALHOU 17c: default_org_for_current_user escolhe organizacao por vinculo morto';
+  END IF;
+  BEGIN
+    INSERT INTO public.companies (organization_id, user_id, name) VALUES (_org, _gerente, 'Guard A-015 morta');
+    RESET ROLE;
+    RAISE EXCEPTION 'FALHOU 17d: vinculo removido conseguiu criar empresa';
+  EXCEPTION
+    WHEN insufficient_privilege THEN NULL;
+  END;
+  RESET ROLE;
+
+  -- 3) Desligado pelo provedor de identidade (scim_active = false): igual.
+  -- Tirar da lixeira e ato de admin (guard_soft_delete_apenas_admin), entao a
+  -- sessao vira a do dono so para arrumar o cenario.
+  PERFORM set_config('request.jwt.claim.sub', _dono::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _dono::text, 'aal', 'aal2', 'role', 'authenticated')::text, true);
+  UPDATE public.organization_members SET deleted_at = NULL, scim_active = false
+   WHERE organization_id = _org AND user_id = _gerente;
+  IF public.has_permission(_org, _gerente, 'companies', 'update') THEN
+    RAISE EXCEPTION 'FALHOU 17e: has_permission ainda da papel a quem o AD desligou';
+  END IF;
+
+  RAISE NOTICE 'OK: vinculo removido ou desligado nao escreve nem escolhe organizacao';
+END;
+$$;
+
+-- =============================================================================
+-- 18) A-011 / A-014: funcao privilegiada revalida a organizacao do chamador
+-- -----------------------------------------------------------------------------
+-- Checagem do CODIGO, nao do comportamento: `chamada_de_servico()` usa
+-- `session_user`, e o guard roda como `postgres` (cron/migration), entao aqui
+-- todo portao sairia liberado. O comportamento foi provado em sessao de login
+-- separada (ver o commit da A-011); o que este bloco impede e a REMOCAO do
+-- portao — que e como o furo voltaria.
+-- =============================================================================
+DO $$
+DECLARE
+  _esperado text[][] := ARRAY[
+    ['compute_deal_prediction',        'is_org_member(v_deal.organization_id'],
+    ['compute_lead_score',             'is_org_member(v_sh.organization_id'],
+    ['touch_api_key',                  'chamada_de_servico()'],
+    ['count_recent_org_violations',    'is_org_member(al.organization_id'],
+    ['capture_db_health_snapshot',     'assert_service_or_platform_admin()'],
+    ['fn_web_scrape_regression_check', 'assert_service_or_platform_admin()']
+  ];
+  _i integer;
+  _src text;
+BEGIN
+  FOR _i IN 1 .. array_length(_esperado, 1) LOOP
+    SELECT p.prosrc INTO _src
+      FROM pg_proc p
+     WHERE p.pronamespace = 'public'::regnamespace
+       AND p.proname = _esperado[_i][1]
+     LIMIT 1;
+
+    IF _src IS NULL THEN
+      RAISE EXCEPTION 'FALHOU 18: funcao % sumiu -- o portao da A-011 foi junto', _esperado[_i][1];
+    END IF;
+
+    IF position(_esperado[_i][2] IN _src) = 0 THEN
+      RAISE EXCEPTION 'FALHOU 18b: % perdeu o portao "%" -- volta a servir dado de outra empresa pelo id',
+        _esperado[_i][1], _esperado[_i][2];
+    END IF;
+  END LOOP;
+
+  -- A trava estrita nao pode nascer fail-open como a checagem manual antiga.
+  SELECT p.prosrc INTO _src
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.proname = 'assert_service_or_platform_admin';
+  IF _src IS NULL THEN
+    RAISE EXCEPTION 'FALHOU 18c: assert_service_or_platform_admin nao existe';
+  END IF;
+  IF _src ~ 'auth\.uid\(\) IS NOT NULL AND NOT' THEN
+    RAISE EXCEPTION 'FALHOU 18d: a trava estrita voltou ao padrao fail-open (passa quando nao ha usuario)';
+  END IF;
+
+  -- `chamada_de_servico()` tem de devolver booleano de verdade: com NULL, um
+  -- `IF NOT chamada_de_servico() AND NOT ...` nao dispara e o portao some calado.
+  SELECT p.prosrc INTO _src
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.proname = 'chamada_de_servico';
+  IF _src IS NULL OR position('coalesce(_jwt_role' IN _src) = 0 THEN
+    RAISE EXCEPTION 'FALHOU 18e: chamada_de_servico() pode devolver NULL -- portao da A-011 ficaria inerte';
+  END IF;
+
+  RAISE NOTICE 'OK: portoes de organizacao nas 6 funcoes privilegiadas (checagem de codigo)';
+END;
+$$;
+
+-- =============================================================================
+-- 19) A-014 (parte 2): nenhuma funcao volta a checar permissao so quando ha usuario
+-- -----------------------------------------------------------------------------
+-- A checagem manual antiga (`IF auth.uid() IS NOT NULL AND NOT has_role(...)`)
+-- so reclamava quando havia usuario logado: chamada sem usuario — cron quebrado,
+-- edge sem token, conexao direta — passava direto. As 13 funcoes abaixo agora
+-- usam a trava central, que fecha por padrao. Checagem de codigo pelo mesmo
+-- motivo do bloco 18 (o guard roda como `postgres`, que e chamada de servico).
+-- =============================================================================
+DO $$
+DECLARE
+  _esperado text[][] := ARRAY[
+    ['capture_api_latency_snapshots',           'assert_service_or_platform_admin()'],
+    ['capture_circuit_breaker_snapshots',       'assert_service_or_platform_admin()'],
+    ['capture_dlq_health_snapshots',            'assert_service_or_platform_admin()'],
+    ['capture_instagram_dlq_health_snapshots',  'assert_service_or_platform_admin()'],
+    ['capture_web_dlq_health_snapshots',        'assert_service_or_platform_admin()'],
+    ['evaluate_api_latency_alerts',             'assert_service_or_platform_admin()'],
+    ['evaluate_circuit_breaker_alerts',         'assert_service_or_platform_admin()'],
+    ['evaluate_dlq_alerts',                     'assert_service_or_platform_admin()'],
+    ['prune_api_latency_snapshots',             'assert_service_or_platform_admin()'],
+    ['prune_dlq_health_snapshots',              'assert_service_or_platform_admin()'],
+    ['prune_pg_net_health_snapshots',           'assert_service_or_platform_admin()'],
+    ['reset_circuit_breaker',                   'assert_service_or_platform_admin()'],
+    ['log_automation_event',                    'chamada_de_servico()']
+  ];
+  _i integer;
+  _total integer;
+  _sem_trava text;
+  _frouxas text;
+BEGIN
+  FOR _i IN 1 .. array_length(_esperado, 1) LOOP
+    -- Toda sobrecarga conta: uma versao nova sem trava seria um caminho aberto.
+    SELECT count(*), string_agg(p.oid::regprocedure::text, ', ')
+             FILTER (WHERE position(_esperado[_i][2] IN p.prosrc) = 0)
+      INTO _total, _sem_trava
+      FROM pg_proc p
+     WHERE p.pronamespace = 'public'::regnamespace
+       AND p.proname = _esperado[_i][1];
+
+    IF _total = 0 THEN
+      RAISE EXCEPTION 'FALHOU 19: funcao % sumiu -- a trava da A-014 foi junto', _esperado[_i][1];
+    END IF;
+
+    IF _sem_trava IS NOT NULL THEN
+      RAISE EXCEPTION 'FALHOU 19b: % sem a trava "%" -- volta a aceitar chamada sem usuario',
+        _sem_trava, _esperado[_i][2];
+    END IF;
+  END LOOP;
+
+  -- Nenhuma funcao do schema public pode voltar ao padrao fail-open.
+  SELECT string_agg(p.proname, ', ' ORDER BY p.proname) INTO _frouxas
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.prokind = 'f'
+     AND p.prosrc ~ 'auth\.uid\(\) IS NOT NULL AND NOT';
+  IF _frouxas IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 19c: checagem fail-open de volta em: % -- chamada sem usuario passa direto', _frouxas;
+  END IF;
+
+  RAISE NOTICE 'OK: 13 funcoes de plataforma com trava central e zero checagem fail-open';
+END;
+$$;
+
+-- =============================================================================
+-- 20) A-032: todo aviso gravado por rotina do banco leva a organizacao
+-- -----------------------------------------------------------------------------
+-- `public.notifications.organization_id` e NOT NULL e tem como padrao
+-- `default_org_for_current_user()`, que depende de `auth.uid()`. INSERT sem essa
+-- coluna funciona no teste manual (com usuario logado) e quebra no cron, onde
+-- nao ha usuario: o lote inteiro aborta e o aviso nunca chega a ninguem.
+-- =============================================================================
+DO $$
+DECLARE
+  _sem_coluna text;
+  _sem_lista  text;
+BEGIN
+  SELECT string_agg(DISTINCT p.proname, ', ') INTO _sem_coluna
+    FROM pg_proc p,
+         LATERAL regexp_matches(
+           p.prosrc, 'INSERT\s+INTO\s+public\.notifications\s*\(([^)]*)\)', 'gi'
+         ) AS m(colunas)
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND m.colunas[1] !~* 'organization_id';
+  IF _sem_coluna IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 20: % grava aviso sem organization_id -- quebra no cron e ninguem e avisado', _sem_coluna;
+  END IF;
+
+  -- INSERT sem lista de colunas depende da ordem fisica da tabela: mesmo risco.
+  SELECT string_agg(p.proname, ', ' ORDER BY p.proname) INTO _sem_lista
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.prosrc ~* 'INSERT\s+INTO\s+public\.notifications\s+(VALUES|SELECT)';
+  IF _sem_lista IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 20b: % grava aviso sem listar as colunas -- organization_id fica a merce da ordem da tabela', _sem_lista;
+  END IF;
+
+  RAISE NOTICE 'OK: toda rotina que grava aviso informa a organizacao do destinatario';
+END;
+$$;
+
+-- =============================================================================
+-- 21) A-031: o upsert da lista de destinatarios continua inferivel
+-- -----------------------------------------------------------------------------
+-- `campaign-enqueue-recipients` grava com
+-- `onConflict: 'campaign_id,stakeholder_id'`. O Postgres so infere um indice
+-- PARCIAL se receber o mesmo predicado — coisa que o supabase-js nao envia —,
+-- entao com indice parcial toda montagem morre com 42P10 e a campanha fica sem
+-- destinatarios. O indice tem de seguir total.
+-- =============================================================================
+DO $$
+DECLARE
+  _total integer;
+  _parcial integer;
+BEGIN
+  SELECT count(*) FILTER (WHERE i.indpred IS NULL),
+         count(*) FILTER (WHERE i.indpred IS NOT NULL)
+    INTO _total, _parcial
+    FROM pg_index i
+    JOIN pg_class c ON c.oid = i.indrelid
+   WHERE c.relnamespace = 'public'::regnamespace
+     AND c.relname = 'campaign_recipients'
+     AND i.indisunique
+     AND (
+       SELECT array_agg(a.attname::text ORDER BY k.ord)
+         FROM unnest(i.indkey) WITH ORDINALITY AS k(attnum, ord)
+         JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = k.attnum
+     ) = ARRAY['campaign_id', 'stakeholder_id'];
+
+  IF _total = 0 THEN
+    RAISE EXCEPTION 'FALHOU 21: sem indice unico TOTAL (campaign_id, stakeholder_id) -- a montagem da lista volta a falhar com 42P10 (parciais encontrados: %)', _parcial;
+  END IF;
+
+  RAISE NOTICE 'OK: lista de destinatarios com indice unico inferivel pelo upsert';
+END;
+$$;
+
+-- =============================================================================
+-- 22) A-061: o banco aceita os rotulos de consumo que o codigo grava
+-- -----------------------------------------------------------------------------
+-- `lusha-reveal` grava `operation = 'reveal'` e `lusha-decision-makers` grava
+-- 'decision_makers'. Rotulo fora do CHECK vira 23514 e o gasto some em silencio
+-- (`logLushaCreditUsage` nao derruba a revelacao ja paga, de proposito).
+-- Checagem de comportamento: grava e desfaz.
+-- =============================================================================
+DO $$
+DECLARE
+  _rotulos text[] := ARRAY['reveal', 'decision_makers', 'search_contacts'];
+  _i integer;
+BEGIN
+  -- A tabela tem FK para `organizations` (20261202063100), entao a linha de teste
+  -- precisa de uma empresa viva. Sem isso o insert morre com 23503 na FK e o guard
+  -- acusa uma falha que nao existe. Mesmo padrao dos outros checks (check-chave-hubspot,
+  -- check-dsar-erasure); a transacao termina em ROLLBACK, nada sobrevive.
+  -- O trigger handle_new_organization cria o vinculo em organization_members
+  -- com NEW.owner_id; a FK organization_members_user_id_fkey exige o usuario em
+  -- auth.users. Sem o usuario, o insert da empresa morre com 23503 antes de
+  -- chegar ao teste do CHECK. A transacao termina em ROLLBACK.
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES ('11111111-1111-1111-1111-111111111111', 'qa-auth-gates@exemplo.com',
+          '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated')
+  ON CONFLICT (id) DO NOTHING;
+
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'QA Portoes', 'qa-auth-gates-check',
+          '11111111-1111-1111-1111-111111111111')
+  ON CONFLICT (id) DO NOTHING;
+
+  FOR _i IN 1 .. array_length(_rotulos, 1) LOOP
+    BEGIN
+      INSERT INTO public.lusha_credit_usage_log
+        (organization_id, user_id, endpoint, operation, success, credits_charged, records_returned)
+      VALUES
+        ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
+         '11111111-1111-1111-1111-111111111111',
+         '/guard/check-auth-gates', _rotulos[_i], true, 0, 0);
+    EXCEPTION WHEN check_violation THEN
+      RAISE EXCEPTION 'FALHOU 22: o banco recusa operation=% -- o gasto da Lusha deixa de ser registrado', _rotulos[_i];
+    END;
+  END LOOP;
+
+  DELETE FROM public.lusha_credit_usage_log WHERE endpoint = '/guard/check-auth-gates';
+
+  RAISE NOTICE 'OK: consumo da Lusha aceita os rotulos gravados pelas edge functions';
+END;
+$$;
+
+-- =============================================================================
+-- 23) A-030: diagnostico e limpeza de restos de empresa apagada
+-- -----------------------------------------------------------------------------
+-- As duas funcoes sao de plataforma: leitura do estado e limpeza sob
+-- confirmacao. A limpeza NAO pode apagar `audit_logs` — a trilha fica, so o
+-- ponteiro quebrado vira NULL. Sem este bloco, uma reescrita descuidada apagaria
+-- auditoria em producao sem ninguem notar.
+-- =============================================================================
+DO $$
+DECLARE
+  _leitura text;
+  _limpeza text;
+  _nao_validadas integer;
+BEGIN
+  SELECT p.prosrc INTO _leitura
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.proname = 'restos_de_empresa_apagada';
+  IF _leitura IS NULL THEN
+    RAISE EXCEPTION 'FALHOU 23: restos_de_empresa_apagada nao existe -- o dono perde a unica tela do problema';
+  END IF;
+  IF position('assert_service_or_platform_admin()' IN _leitura) = 0 THEN
+    RAISE EXCEPTION 'FALHOU 23b: restos_de_empresa_apagada sem trava -- qualquer usuario leria a contagem de todas as empresas';
+  END IF;
+
+  SELECT p.prosrc INTO _limpeza
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.proname = 'limpar_restos_de_empresa_apagada';
+  IF _limpeza IS NULL THEN
+    RAISE EXCEPTION 'FALHOU 23c: limpar_restos_de_empresa_apagada nao existe';
+  END IF;
+  IF position('assert_service_or_platform_admin()' IN _limpeza) = 0 THEN
+    RAISE EXCEPTION 'FALHOU 23d: limpar_restos_de_empresa_apagada sem trava -- qualquer usuario apagaria dado de todas as empresas';
+  END IF;
+  IF position('ponteiro_anulado' IN _limpeza) = 0
+     OR _limpeza !~* 'audit_logs' THEN
+    RAISE EXCEPTION 'FALHOU 23e: a limpeza perdeu o tratamento especial de audit_logs -- a trilha de auditoria seria apagada';
+  END IF;
+  IF _limpeza !~* 'IF NOT _confirmar THEN' THEN
+    RAISE EXCEPTION 'FALHOU 23f: a limpeza perdeu a confirmacao -- apagaria dado sem o dono pedir';
+  END IF;
+
+  SELECT count(*) INTO _nao_validadas
+    FROM pg_constraint c
+   WHERE c.contype = 'f'
+     AND c.confrelid = 'public.organizations'::regclass
+     AND NOT c.convalidated;
+
+  RAISE NOTICE 'OK: diagnostico e limpeza de restos no lugar (% chave(s) ainda sem checagem do passado)', _nao_validadas;
+END;
+$$;
+
+-- =============================================================================
+-- 24) A-045: toda funcao de `public` fixa o caminho de busca
+-- -----------------------------------------------------------------------------
+-- Sem `SET search_path`, quem chama decide onde o Postgres procura tabela e
+-- funcao: um schema plantado na frente do `public` troca o que a funcao enxerga.
+-- Em funcao SECURITY DEFINER isso vira escalada de privilegio.
+-- =============================================================================
+DO $$
+DECLARE
+  _soltas text;
+BEGIN
+  SELECT string_agg(p.proname || CASE WHEN p.prosecdef THEN ' (SECURITY DEFINER)' ELSE '' END, ', '
+                    ORDER BY p.proname)
+    INTO _soltas
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.prokind = 'f'
+     AND NOT EXISTS (
+       SELECT 1 FROM unnest(coalesce(p.proconfig, ARRAY[]::text[])) c
+        WHERE c LIKE 'search_path=%'
+     );
+  IF _soltas IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 24: funcao sem search_path fixo: % -- quem chama escolhe onde o Postgres procura', _soltas;
+  END IF;
+
+  RAISE NOTICE 'OK: toda funcao de public fixa o search_path';
+END;
+$$;
+
+-- =============================================================================
+-- 25) A-118: meta de vendas nasce com autor, senao nenhuma meta e criada
+-- -----------------------------------------------------------------------------
+-- `sales_goals.user_id` e NOT NULL e a tela nao manda esse campo (o hook
+-- `useSalesGoals.ts` so envia dono, periodo, metrica e alvo). Sem DEFAULT, todo
+-- "Criar meta" morria com 23502 -- medido em 2026-12-17, e por isso a producao
+-- tinha negocios e nenhuma meta. O default tem de ser auth.uid(), nao um valor
+-- fixo: o autor e quem esta logado.
+-- =============================================================================
+DO $$
+DECLARE
+  _default text;
+  _criada uuid;
+BEGIN
+  SELECT pg_get_expr(d.adbin, d.adrelid)
+    INTO _default
+    FROM pg_attribute a
+    LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum
+   WHERE a.attrelid = 'public.sales_goals'::regclass
+     AND a.attname = 'user_id';
+
+  IF _default IS NULL THEN
+    RAISE EXCEPTION 'FALHOU 25a: sales_goals.user_id perdeu o DEFAULT -- criar meta volta a falhar com 23502';
+  END IF;
+  IF _default !~* 'auth\.uid\(\)' THEN
+    RAISE EXCEPTION 'FALHOU 25b: sales_goals.user_id nasce de "%" em vez de auth.uid() -- autor da meta sai errado', _default;
+  END IF;
+
+  -- O insert da tela, sem user_id, tem de passar.
+  PERFORM set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+  PERFORM set_config('request.jwt.claims',
+    '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated","aal":"aal2"}', true);
+
+  BEGIN
+    INSERT INTO public.sales_goals (organization_id, owner_id, period, period_start, metric, target)
+    SELECT id, NULL, 'month', date_trunc('month', now())::date, 'won_value', 1
+      FROM public.organizations
+     LIMIT 1
+    RETURNING user_id INTO _criada;
+  EXCEPTION WHEN not_null_violation THEN
+    RAISE EXCEPTION 'FALHOU 25c: criar meta sem user_id ainda estoura NOT NULL -- e o bug A-118 de volta';
+  END;
+
+  IF _criada IS DISTINCT FROM '11111111-1111-1111-1111-111111111111'::uuid THEN
+    RAISE EXCEPTION 'FALHOU 25d: a meta nasceu com autor "%" em vez do usuario logado', _criada;
+  END IF;
+
+  RAISE NOTICE 'OK: meta de vendas nasce com o autor logado';
+END;
+$$;
+
+ROLLBACK;

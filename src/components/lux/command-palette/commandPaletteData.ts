@@ -101,6 +101,8 @@ export const sections = [
       { id: "map" as View, label: "Mapa de Empresas", icon: Globe },
       { id: "campaigns" as View, label: "Campanhas", icon: Mail },
       { id: "ai-agent" as View, label: "Agente IA", icon: Bot },
+      { id: "automations" as View, label: "Automações (Tempo Real)", icon: Radio },
+      { id: "suppressions" as View, label: "Lista de Supressão", icon: ShieldOff },
     ],
   },
   {
@@ -111,6 +113,7 @@ export const sections = [
       { id: "org-violations" as View, label: "Violações de Organização", icon: ShieldAlert },
       { id: "rls-discovery" as View, label: "RLS Discovery", icon: ShieldCheck },
       { id: "monitoring" as View, label: "Status do Sistema", icon: Activity },
+      { id: "recycle-bin" as View, label: "Lixeira", icon: Trash2 },
       { id: "settings" as View, label: "Configurações", icon: Settings },
     ],
   },
