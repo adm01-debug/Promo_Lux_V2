@@ -201,13 +201,15 @@ jobs:
             pg_isready -h 127.0.0.1 -p 54323 -U supabase_admin >/dev/null 2>&1 && break
             sleep 2
           done
-          # Dump SEM `--create`: o container alvo ja tem o banco `postgres`
-          # (POSTGRES_DB acima), entao este e o banco restaurado. `--create`
-          # gerava `CREATE DATABASE postgres` e o restore morria com
-          # "database \"postgres\" already exists" (run 51126002765, exit 3).
+          # `--clean --if-exists`: o container alvo ja vem com os schemas da
+          # plataforma (auth, storage, extensions, realtime), entao o dump
+          # precisa poder sobrescrever o que existir. Sem isso o restore morre
+          # em `CREATE SCHEMA auth` / `CREATE DATABASE postgres` (runs
+          # 51126002765 e seguintes, exit 3). `--create` continua fora: o banco
+          # alvo ja e o `postgres` declarado em POSTGRES_DB.
           # `--no-privileges` NAO entra: os grants (incluidas as 4 RPCs de anon)
           # sao parte do que o replay precisa provar.
-          pg_dump "postgresql://postgres:postgres@127.0.0.1:54322/postgres" > /tmp/replay.sql
+          pg_dump --clean --if-exists "postgresql://postgres:postgres@127.0.0.1:54322/postgres" > /tmp/replay.sql
           psql -v ON_ERROR_STOP=1 "postgresql://supabase_admin:postgres@127.0.0.1:54323/postgres" -f /tmp/replay.sql
           docker commit replay-build "$IMG_ALVO"
 
