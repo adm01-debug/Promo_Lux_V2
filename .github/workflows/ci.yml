@@ -277,9 +277,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install psql client
-        # O mirror padr?o dos runners (azure.archive.ubuntu.com) falha por
-        # resolucao de DNS de forma transitoria; usa o repositorio oficial
-        # do PostgreSQL (PGDG), com hostname proprio e retry por passo.
+        # O mirror padr?o dos runners (azure.archive.ubuntu.com) falha de
+        # resolu??o de DNS de forma transit?ria; usa o reposit?rio oficial
+        # do PostgreSQL (PGDG), com hostname pr?prio e retry por passo.
         run: |
           set -euo pipefail
           retry() {
