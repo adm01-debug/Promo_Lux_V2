@@ -14,7 +14,10 @@ export function ConnectionStatus() {
   // para cair: o provider marca "desconectado" nesse estado e o aviso aparecia
   // sem nada estar quebrado. Só alerta com organização real conectada.
   const realtimeOffline =
-    online && !isDemoMode && Boolean(activeOrgId) && realtimeStatus === "desconectado";
+    online &&
+    !isDemoMode &&
+    Boolean(activeOrgId) &&
+    realtimeStatus === "desconectado";
   const [showReconnected, setShowReconnected] = useState(false);
 
   useEffect(() => {
