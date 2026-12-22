@@ -50,7 +50,10 @@ limpar() {
 trap limpar EXIT
 
 ORG="$(psql "$DB_URL" -At -c "SELECT id FROM public.organizations ORDER BY created_at LIMIT 1;")"
-USUARIO="$(psql "$DB_URL" -At -c "SELECT user_id FROM public.organization_members WHERE organization_id = '$ORG' ORDER BY created_at LIMIT 1;")"
+USUARIO=""
+if [[ -n "$ORG" ]]; then
+  USUARIO="$(psql "$DB_URL" -At -c "SELECT user_id FROM public.organization_members WHERE organization_id = '$ORG' ORDER BY created_at LIMIT 1;")"
+fi
 if [[ -z "$ORG" || -z "$USUARIO" ]]; then
   # Replay em banco vazio: nao ha cliente para pegar. Cria o fixture com
   # COMMIT (a outra conexao precisa enxergar) e remove no trap de saida.
