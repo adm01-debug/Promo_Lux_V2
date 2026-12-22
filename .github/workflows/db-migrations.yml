@@ -182,7 +182,13 @@ jobs:
     name: Publicar imagem de replay
     runs-on: ubuntu-latest
     needs: shadow
-    if: github.event_name == 'schedule' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'))
+    # `workflow_dispatch` entra para a imagem poder ser regerada sob demanda:
+    # foi justamente a ausencia dela que quebrou o `Database Guards` na main
+    # (run 51138925094), e ate aqui a unica forma de cria-la era esperar o
+    # `schedule` diario ou um push que tocasse `supabase/migrations/**`.
+    # A tag continua fixa em `:main`, entao dispatch de qualquer branch
+    # republica a mesma tag; a imagem sempre reflete o commit que a gerou.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'))
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
