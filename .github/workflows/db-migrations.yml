@@ -226,10 +226,14 @@ jobs:
           # do script - eles ficam como a imagem os entregou. Os schemas do
           # projeto (`public` e os demais) seguem sendo recriados do zero, que
           # e o que o replay precisa provar.
-          # `--no-privileges` NAO entra: os grants (incluidas as 4 RPCs de anon)
-          # sao parte da prova.
+          # `--no-privileges` NAO entra (os grants, incluidas as 4 RPCs de anon,
+          # sao parte da prova) e `--no-acl` tambem nao. `--no-owner` sim: o
+          # `ALTER ... OWNER TO` do dump aponta para roles que nao existem na
+          # imagem crua (supabase_realtime_admin, pgbouncer) e o restore
+          # parava em "role does not exist" (run 51150752422). Sem `--no-owner`
+          # as ACLs continuam sendo aplicadas.
           PLATAFORMA='auth|extensions|graphql|graphql_public|realtime|storage|vault|pgbouncer'
-          pg_dump --clean --if-exists "postgresql://postgres:postgres@127.0.0.1:54322/postgres" > /tmp/replay.sql
+          pg_dump --clean --if-exists --no-owner "postgresql://postgres:postgres@127.0.0.1:54322/postgres" > /tmp/replay.sql
           # `|| true`: com `set -euo pipefail`, um grep que nao achasse nada
           # derrubaria o step com 141 por causa do SIGPIPE.
           grep -vE "^(DROP SCHEMA IF EXISTS|CREATE SCHEMA) ($PLATAFORMA);" /tmp/replay.sql > /tmp/replay-schema.sql || true
