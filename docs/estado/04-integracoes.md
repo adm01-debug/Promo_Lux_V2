@@ -116,6 +116,8 @@ POST /functions/v1/instagram-connection-status   → 200
 `configured` é `!!Deno.env.get(...)` (`instagram-connection-status/index.ts:25,55,83`),
 logo o resultado é a leitura direta dos secrets: **as três credenciais não existem**.
 
+> **Atualização 2026-12-21:** `oracle-push-bitrix` e `bitrix-pull` foram removidas (Onda 2, PR #715) e o substituto é `oracle-push-crm` / `oracle-pull-crm`. O texto abaixo é o registro da medição de 2026-12-06. Ver `docs/audits/PLANO_REMOCAO_BITRIX24.md`.
+
 **Bitrix24 — achado novo.** `bitrix-pull` está no código e em `config.toml:30`, mas
 **nunca foi deployada**. A prova é por discriminação: uma function inexistente responde
 `404 {"code":"NOT_FOUND"}`; `health` responde `200`. `bitrix-pull` responde **igual à

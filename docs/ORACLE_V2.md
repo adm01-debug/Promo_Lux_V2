@@ -14,7 +14,9 @@ Componentes:
 | Edge    | `oracle-cookies-preflight`             | Valida saúde dos 3 cookies                                      |
 | Edge    | `oracle-search-decisors`               | Busca empresa + decisores (Lusha dashboard, grátis)             |
 | Edge    | `oracle-enrich-contact`                | Enriquece email/telefone (LeadContact)                          |
-| Edge    | `oracle-push-bitrix`                   | Anti-duplicata + cadastro de contato e card no Bitrix24         |
+| Edge    | `oracle-push-crm`                      | Anti-duplicata + cadastro de contato (stakeholder) e card (deal) no funil proprio |
+| Edge    | `oracle-pull-crm`                      | Traz de volta nome, cargo e estagio mexidos no card             |
+| Edge    | ~~`oracle-push-bitrix`~~ / ~~`bitrix-pull`~~ | **Removidas** (Onda 2 da substituicao). Ver `docs/audits/PLANO_REMOCAO_BITRIX24.md` |
 | Front   | `OracleV2Panel`                        | UI dedicada, atrás da feature flag `oracle_v2`                  |
 
 ## Fluxo end-to-end
@@ -42,16 +44,24 @@ oracle-enrich-contact
      │  5. UPSERT parcial (só se antes era null)
      │  6. status → enriched | not_found | error_*
      ▼
-Usuário clica "Enviar ao Bitrix"
+Usuário clica "Enviar N ao funil"
      │
      ▼
-oracle-push-bitrix
-     │  1. lock atômico (status='pushing_bitrix'), só 'enriched' sem bitrix_contact_id
-     │  2. guarda: sem email e sem telefone → not_found, não polui o CRM
-     │  3. crm.contact.list por email → telefone → linkedin
-     │  4a. duplicado → crm.item.add estágio DUPLICADO → bitrix_duplicate
-     │  4b. novo → crm.contact.add + crm.item.add CADASTRADO → sent_to_bitrix
-     │  5. atualiza total_inserted_bitrix na sessão
+oracle-push-crm
+     │  1. lock atômico (status='pushing_crm'), só 'enriched' sem crm_contact_id
+     │  2. guarda: sem email e sem telefone → error_crm, não polui o funil
+     │  3. duplicata por email → telefone → linkedin em stakeholders (mesma organização)
+     │  4. empresa por domínio do email (ignora provedor gratuito) → companies
+     │  5. cria stakeholder + deal na primeira etapa aberta + deal_activities
+     │  6a. duplicado → crm_duplicate   6b. novo → sent_to_crm
+     │  7. grava crm_contact_id / crm_card_id / card_stage em lusha_contacts
+     │
+     ▼
+oracle-pull-crm
+     │  1. lê deal + stakeholder por crm_contact_id / crm_card_id
+     │  2. traz de volta nome, cargo e estágio do card
+     │  3. nunca sobrescreve email/telefone (vieram da Lusha, são pagos)
+     │  4. card apagado → missing, sem tocar no banco
 ```
 
 ## Feature flag
@@ -67,7 +77,7 @@ oracle-push-bitrix
 | `lusha_search`      | 5         | 60s    |
 | `leadcontact_email` | 5         | 120s   |
 | `leadcontact_phone` | 5         | 120s   |
-| `bitrix`            | 5         | 60s    |
+| `crm_local`         | 5         | 60s    |
 
 Reset manual: `SELECT reset_circuit_breaker('nome_do_servico');` (admin only).
 
@@ -95,12 +105,18 @@ de falhar. Se todas falharem, o circuit breaker `cookie_vault` abre por 30s.
 
 ## Configuração
 
-- Secret `BITRIX_WEBHOOK_BASE` guarda a URL completa do webhook REST do
-  Bitrix24 (ex.: `https://promobrindes.bitrix24.com.br/rest/<user>/<token>/`).
-  Sem ele, `oracle-push-bitrix` devolve `bitrix_not_configured`.
-- Pipeline de destino: `entityTypeId = 1328`, `categoryId = 284`. Estágios
-  (CADASTRADO / DUPLICADO) e enums de departamento vivem em
-  `_shared/bitrix-constants.ts`.
+- **Nenhum segredo externo**: o destino é o próprio banco, então não existe mais
+  webhook de CRM. Os secrets `BITRIX_WEBHOOK_BASE` / `BITRIX_*` são históricos e
+  devem ser removidos do Vault (nenhuma edge os lê).
+- Estágio de destino: a **primeira etapa aberta** do funil da organização do
+  usuário. O núcleo do funil (dedup, empresa por domínio, card + atividade) vive
+  em `_shared/crm-funil.ts` (testes em `_shared/crm-funil.test.ts`).
+- Colunas de retorno em `lusha_contacts`: `crm_contact_id`, `crm_card_id`,
+  `card_stage` (migration `20261221210000_crm_proprio_no_lugar_do_bitrix.sql`).
+  As colunas `bitrix_contact_id` / `bitrix_card_id` ficam apenas como histórico
+  dos registros enviados antes da troca — a produção tinha **zero** linhas
+  preenchidas quando o Bitrix foi desligado (medido em 2026-12-21), então não
+  houve migração de dados.
 - A coluna `lusha_contacts.linkedin_public_id` é `GENERATED ALWAYS` no banco
   e espelha a lógica de `_shared/linkedin-url.ts` (suporta subdomínios de país
   como `br.linkedin.com`). **Alterar a regra no TS exige alterar a expressão

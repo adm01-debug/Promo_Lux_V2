@@ -75,7 +75,7 @@ jobs:
           # Cada edge function com allowlist restritiva DEVE devolver ACAO com o
           # dominio de producao (Vercel). Sem isto, o browser bloqueia a chamada.
           # Funcoes wildcard (ACAO: *) sao permitidas por desenho.
-          FUNCTIONS="health admin-list-companies ai-agent auth-rate-limit gmaps-proxy lusha-cookie-health lusha-decision-makers lusha-reveal lusha-search oracle-cookies-preflight oracle-enrich-contact oracle-push-bitrix oracle-search-decisors rls-tests workflow-engine"
+          FUNCTIONS="health admin-list-companies ai-agent auth-rate-limit gmaps-proxy lusha-cookie-health lusha-decision-makers lusha-reveal lusha-search oracle-cookies-preflight oracle-enrich-contact oracle-push-crm oracle-search-decisors rls-tests workflow-engine"
           ORIGIN="https://promo-lux-v2.vercel.app"
           FAILED=0
           for FN in $FUNCTIONS; do
