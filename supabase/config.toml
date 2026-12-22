@@ -19,9 +19,6 @@ project_id = "pttzwlbidamibjssqiqb"
 [api]
 max_rows = 5000
 
-[functions.oracle-push-bitrix]
-verify_jwt = true
-
 [functions.oracle-push-crm]
 verify_jwt = true
 
