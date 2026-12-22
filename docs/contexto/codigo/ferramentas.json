@@ -9,7 +9,7 @@
    "JSON (42)",
    "JavaScript (33)",
    "Shell (24)",
-   "YAML (14)",
+   "YAML (15)",
    "Python (7)"
   ],
   "linguagem_principal": "TypeScript",
@@ -476,6 +476,30 @@
    "secrets": [
     "SUPABASE_ACCESS_TOKEN"
    ],
+   "actions": [
+    "actions/checkout"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/graphify-diario.yml",
+   "nome": "Grafo do Graphify (diario)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "17 6 * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "regerar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
    "actions": [
     "actions/checkout"
    ]

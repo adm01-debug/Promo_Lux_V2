@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `64dbda59b2d6d2401b58eb074c3103e6f101808f` (2026-12-21T22:47:30Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5a6dc921bdce9f31525746e77023b22613f096d1` (2026-12-22T06:40:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1068), SQL (458), Markdown (122), JSON (42), JavaScript (33), Shell (24), YAML (14), Python (7)
+- linguagens: TypeScript (1068), SQL (458), Markdown (122), JSON (42), JavaScript (33), Shell (24), YAML (15), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1797 |
+| arquivos_total | 1798 |
 | arquivos_codigo | 1107 |
 | linhas_codigo | 186872 |
 | rotas | 16 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | migrations | 442 |
 | cron_jobs | 60 |
 | testes | 344 |
-| workflows | 12 |
+| workflows | 13 |
 | scripts | 76 |
 | docs_md | 122 |
 
@@ -298,7 +298,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 11228 nós · 24978 arestas · 998 comunidades · grafo do commit `64dbda59`
+- 11228 nós · 24978 arestas · 998 comunidades · grafo do commit `5a6dc921`
 - comunidades maiores: button.tsx (237), lucide-react (229), react (197), cn (195), corsPara (141), LushaIntelligenceView.tsx (111), ref_node_fs (107), vitest (106), CampaignsView.tsx (101), fetchComPrazo (95), public-api/index.ts (93), campaign-dispatch/index.ts (92)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), corsPara() (supabase/functions/_shared/cors.ts), useDemo() (src/contexts/demo-context.ts), q() (scripts/supabase_snapshot/snapshot.py), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), useResetOnChange() (src/hooks/useSyncedState.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -331,6 +331,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `edge-functions-deploy.yml` — Edge Functions Deploy (pull_request, push, workflow_dispatch)
 - `edge-tests-daily.yml` — Edge Functions Daily Tests (Deno) (pull_request, schedule, workflow_dispatch; cron 0 7 * * *)
 - `functions-retirement.yml` — Functions Retirement (push, workflow_dispatch)
+- `graphify-diario.yml` — Grafo do Graphify (diario) (schedule, workflow_dispatch; cron 17 6 * * *)
 - `inventario-estado-semanal.yml` — Inventário do estado real (semanal) (schedule, workflow_dispatch; cron 23 10 * * 1)
 - `production-smoke.yml` — Production Smoke Test (deployment_status, schedule, workflow_dispatch; cron 0 9 * * *)
 
@@ -432,6 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-22 `5a6dc92` infra: regera o grafo do Graphify todo dia e entrega por PR (#717)
 - 2026-12-21 `64dbda5` feat(permissoes): expoe a hierarquia de papeis no usePermissions (A3) (#713)
 - 2026-12-21 `5f6bf1f` feat(perfil): upload de avatar no bucket avatars via edge (F25) (#702)
 - 2026-12-21 `cf35985` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#708)
@@ -446,7 +448,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `184993a` fix(monitoramento): switch do chaos ficava desabilitado para sempre (#693)
 - 2026-12-17 `7a5eaab` feat(auditoria): prévia do volume antes de baixar o export de auditoria (#692)
 - 2026-12-17 `1772b1a` fix(navegacao): aviso de alteracoes nao salvas nunca abria, por estar fora do provider (#691)
-- 2026-12-17 `f6f114d` chore(limpeza): remove codigo morto e a constante de disjuntor divergente (auditoria de orfaos) (#690)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
