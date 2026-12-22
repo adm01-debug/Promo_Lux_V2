@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useEffect, useMemo, useState, useCallback, useRef } from "react";
 import { MapContainer, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
@@ -45,6 +45,9 @@ export const CompaniesMapView = () => {
   const [showFilters, setShowFilters] = useState(true);
   const [geocodingCount, setGeocodingCount] = useState(0);
   const [isGeocoding, setIsGeocoding] = useState(false);
+  // Empresas já enviadas ao geocoder nesta montagem: evita reenviar em laço
+  // quando a gravação não acontece (endereço não encontrado ou conflito de versão).
+  const geocodeTentadosRef = useRef<Set<string>>(new Set());
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -66,22 +69,32 @@ export const CompaniesMapView = () => {
   const geocodeCompanies = useCallback(async () => {
     if (!companies || isGeocoding) return;
     const needsGeocoding = companies.filter(
-      (c) => !coordsOf(c) && c.location
+      (c) => !coordsOf(c) && c.location && !geocodeTentadosRef.current.has(c.id)
     );
     if (needsGeocoding.length === 0) return;
+    needsGeocoding.forEach((c) => geocodeTentadosRef.current.add(c.id));
 
     setIsGeocoding(true);
     try {
       // A geocodificacao roda na edge (`gmaps-proxy?action=geocode`): o servidor
       // espaca as chamadas no limite do Nominatim e grava lat/lng das empresas.
       // Antes o navegador chamava o servico externo e esperava 1,1 s por empresa.
-      const { gravadas } = await gmapsApi.geocode({
+      const { gravadas, conflitos } = await gmapsApi.geocode({
         company_ids: needsGeocoding.map((c) => c.id),
       });
       setGeocodingCount(gravadas);
-      if (gravadas > 0) {
+      if (gravadas > 0 || conflitos > 0) {
         queryClient.invalidateQueries({ queryKey: ["companies-map"] });
-        toast({ title: `${gravadas} empresas geocodificadas com sucesso` });
+        toast({
+          title:
+            gravadas > 0
+              ? `${gravadas} empresas geocodificadas com sucesso`
+              : "Nenhuma coordenada gravada",
+          description:
+            conflitos > 0
+              ? `${conflitos} alterada(s) por outra pessoa — nada foi sobrescrito.`
+              : undefined,
+        });
       }
     } catch (err) {
       toast({

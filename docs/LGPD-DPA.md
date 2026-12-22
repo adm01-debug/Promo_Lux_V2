@@ -22,9 +22,13 @@ e é isso que está tabelado abaixo, com `arquivo:linha`.
 | **Google — Gmail API**             | Envio e leitura da caixa do cliente      | **conteúdo integral da caixa de e-mail do cliente**: enviar e ler mensagens                               | `supabase/functions/email-oauth-connect/index.ts:5-10` — escopos `gmail.send`, `gmail.readonly`, `userinfo.email`, `openid` | `gmail.googleapis.com`                                                     | **NÃO VERIFICADO**; escopo `readonly` é amplo e precisa de justificativa no contrato                                                          |
 | **Microsoft — Graph**              | Envio e leitura da caixa do cliente      | idem, para Outlook                                                                                        | `supabase/functions/email-oauth-connect/index.ts:11-17` — `Mail.Send`, `Mail.Read`, `openid`, `email`, `offline_access`     | `graph.microsoft.com`                                                      | **NÃO VERIFICADO**                                                                                                                            |
 | **HubSpot**                        | Espelho de empresa no CRM do cliente     | nome, domínio, telefone, cidade, setor, descrição, nº de funcionários, receita, site, LinkedIn da empresa | `supabase/functions/hubspot-sync/index.ts:38-51` (`buildCompanyProps`)                                                      | `api.hubapi.com`                                                           | **NÃO VERIFICADO**                                                                                                                            |
+| **Gateway de IA (Lovable) → Gemini** | Análise por IA: pontuação de lead, análise de conversa, redação de e-mail e extração de página | texto do prompt: nome, cargo, senioridade, departamento e empresa do contato; conteúdo (e áudio) da conversa de atendimento; rascunho de e-mail; trecho da página raspada | `supabase/functions/_shared/llm-config.ts:17`; chamadas em `lead-score-ai/index.ts:144`, `conversation-intel/index.ts:119`, `email-writer-bulk`, `ai-agent`, `web-scrape-extract`; contexto montado em `_shared/lead-score-context.ts:56-67` | `ai.gateway.lovable.dev` → modelo `google/gemini-2.5-flash` | **NÃO VERIFICADO**. A cláusula de não treinar modelo com o dado enviado é a mais importante desta linha |
 
-Operadores que **não** apareceram no código e por isso não constam: a Lovable deixou de ser operadora
-(ambiente legado, projeto Supabase extinto — `docs/agentes/lovable-deploy.md`).
+A Lovable **não é mais operadora de hospedagem** (ambiente legado, projeto Supabase extinto —
+`docs/agentes/lovable-deploy.md`), mas **continua operadora como gateway de IA**: é o endpoint padrão de
+`_shared/llm-config.ts:17` e todas as chamadas de IA passam por ele enquanto `AI_ENDPOINT` não for trocada
+por ambiente. A linha do gateway acima foi acrescentada em 2026-12-17 (A-153), quando se mediu que a ficha
+tinha 10 destinos e o sistema enviava para 11.
 
 ## 2. Cláusulas que o instrumento assinado precisa ter (art. 39)
 

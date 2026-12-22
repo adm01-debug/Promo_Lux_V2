@@ -1,4 +1,5 @@
 import { Monitor, Smartphone, LogOut, Loader2, ShieldCheck } from "lucide-react";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { describeUserAgent, useActiveSessions } from "@/hooks/useActiveSessions";
@@ -13,6 +14,7 @@ function formatWhen(iso: string): string {
 export function ActiveSessionsPanel() {
   const { sessions, isLoading, revokeSession, revokeOthers, isSaving } = useActiveSessions();
   const others = sessions.filter((s) => !s.is_current);
+  const confirmarAcao = useConfirmarAcao();
 
   if (isLoading) {
     return (
@@ -36,7 +38,16 @@ export function ActiveSessionsPanel() {
         <Button
           variant="outline"
           size="sm"
-          onClick={() => revokeOthers()}
+          onClick={() =>
+            void confirmarAcao(
+              {
+                titulo: "Encerrar os outros dispositivos?",
+                descricao: "Todas as outras sessões caem e precisam entrar de novo. Esta sessão continua.",
+                rotulo: "Encerrar sessões",
+              },
+              () => revokeOthers(),
+            )
+          }
           disabled={isSaving || others.length === 0}
           className="gap-1.5"
         >
@@ -74,7 +85,16 @@ export function ActiveSessionsPanel() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => revokeSession(s.id)}
+                  onClick={() =>
+                    void confirmarAcao(
+                      {
+                        titulo: "Encerrar esta sessão?",
+                        descricao: "O dispositivo cai na hora e precisa entrar de novo.",
+                        rotulo: "Encerrar sessão",
+                      },
+                      () => revokeSession(s.id),
+                    )
+                  }
                   disabled={isSaving}
                   className="text-destructive hover:text-destructive gap-1.5 flex-shrink-0"
                 >

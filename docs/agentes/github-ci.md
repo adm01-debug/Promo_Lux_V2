@@ -137,3 +137,10 @@ do arquivo na branch default — o gatilho só passa a valer depois do merge.
 - `npm run db:lint` (`scripts/check-migrations.sh`) — nomes, ordem e conteúdo das migrations, sem tocar banco.
 - `npm run test:grants`, `npm run test:audit-triggers`, `bash scripts/check-security-definer.sh`,
   `bash scripts/check-queue-kind-coverage.sh` — **só com `SUPABASE_DB_URL` exportada** (ver armadilha 3).
+- `npm run test:auth-gates` (`scripts/sql/check-auth-gates.sql`) — comportamento dos portões de
+  autenticação: limite de tentativas de login (`check_auth_rate_limit`, teto por IP) e segundo fator do
+  admin (`aal2_quando_mfa_obrigatorio`). Fechou A-131, que apontava esses dois sem teste nenhum. **É o
+  único guard que escreve**: conta tentativas e liga/desliga a flag `require_admin_mfa` dentro de uma
+  transação que termina em `ROLLBACK`. Por isso recusa `SUPABASE_DB_URL` remota e roda no job
+  "Replay em banco efêmero" do `db-migrations.yml` (Postgres descartável), não no "Database Guards"
+  (que usa a conexão de leitura de produção).

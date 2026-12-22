@@ -72,11 +72,53 @@ fi
 
 echo "▶ Validando ${#FILES[@]} migrations em $DIR"
 
+# A-044: migrations com hora invalida no nome que JA estao aplicadas em
+# producao (renomear mudaria a versao no ledger e o Supabase reaplicaria).
+TIMESTAMP_LEGADO=(
+  20261122240000_audit_log_export.sql
+  20261122250000_dsar_lgpd.sql
+  20261122260000_dlp_pii_masking.sql
+  20261122270000_next_best_action.sql
+  20261122280000_cron_instagram_worker.sql
+  20261122310000_c14_ab_significance.sql
+  20261122340000_cb_alert_settings_grant.sql
+  20261124240000_api_alert_error_rate_5xx.sql
+  20261126240000_dsar_apagamento_coluna_gerada_e_actor_id.sql
+  20261126250000_chave_hubspot_sem_exposicao_anon.sql
+  20261126260000_reaper_filas_webhook_cnpj_bitrix.sql
+  20261126270000_campaign_messages_reserva_envio.sql
+  20261207240000_snapshot_da_dlq_uma_vez_por_hora.sql
+  20261207250000_espelho_empresas_cnpj_unico.sql
+  20261207260000_espelho_contatos_da_origem.sql
+  20261207270000_cron_sync_espelho.sql
+  20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql
+)
+
 # --- 1, 3 e 6: formato do nome, arquivo não vazio e ausência de BOM ---------
 for f in "${FILES[@]}"; do
   base=$(basename "$f")
   if ! [[ "$base" =~ ^[0-9]{14}_[A-Za-z0-9._-]+\.sql$ ]]; then
     fail "Nome inválido: $base (esperado <14 dígitos>_<slug>.sql — use 'supabase migration new <slug>')"
+  fi
+  # A-044: 14 digitos nao bastam -- "20261217310000" seria 2026-12-17 as 31h.
+  # Nao quebra o Supabase (ele ordena por texto), mas confunde quem le e
+  # qualquer ferramenta que trate o prefixo como data. As 17 abaixo ja estao
+  # aplicadas em producao com esse nome: renomear mudaria a versao no ledger e
+  # o Supabase tentaria aplicar de novo. Por isso elas so geram aviso; qualquer
+  # nome novo com hora invalida e erro.
+  if [[ "$base" =~ ^([0-9]{4})([0-9]{2})([0-9]{2})([0-9]{2})([0-9]{2})([0-9]{2})_ ]]; then
+    mes=$((10#${BASH_REMATCH[2]})); dia=$((10#${BASH_REMATCH[3]}))
+    hora=$((10#${BASH_REMATCH[4]})); minuto=$((10#${BASH_REMATCH[5]})); segundo=$((10#${BASH_REMATCH[6]}))
+    if [ "$mes" -lt 1 ] || [ "$mes" -gt 12 ] \
+       || [ "$dia" -lt 1 ] || [ "$dia" -gt 31 ] \
+       || [ "$hora" -gt 23 ] || [ "$minuto" -gt 59 ] || [ "$segundo" -gt 59 ]; then
+      msg="$base: timestamp invalido (${BASH_REMATCH[1]}-${BASH_REMATCH[2]}-${BASH_REMATCH[3]} ${BASH_REMATCH[4]}:${BASH_REMATCH[5]}:${BASH_REMATCH[6]}) -- use 'supabase migration new <slug>'"
+      if printf '%s\n' "${TIMESTAMP_LEGADO[@]}" | grep -qxF "$base"; then
+        warn "[legado] $msg"
+      else
+        fail "$msg"
+      fi
+    fi
   fi
   if [ ! -s "$f" ]; then
     fail "Migration vazia: $base"

@@ -4,6 +4,7 @@ import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 export type ReportMetric = "conversion" | "enrichment" | "pipeline" | "campaigns";
 export type ReportFrequency = "daily" | "weekly" | "monthly";
@@ -93,7 +94,7 @@ export function useScheduledReports() {
       qc.invalidateQueries({ queryKey: key });
       toast.success("Relatório agendado criado");
     },
-    onError: (e: Error) => toast.error("Erro ao criar relatório", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro ao criar relatório", { description: traduzirErroTecnico(e) }),
   });
 
   const update = useMutation({
@@ -113,7 +114,7 @@ export function useScheduledReports() {
       qc.invalidateQueries({ queryKey: key });
       toast.success("Relatório atualizado");
     },
-    onError: (e: Error) => toast.error("Erro ao atualizar", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro ao atualizar", { description: traduzirErroTecnico(e) }),
   });
 
   const toggleActive = useMutation({
@@ -127,7 +128,7 @@ export function useScheduledReports() {
       exigirLinhaGravada(data as { id: string }[] | null, "O agendamento não foi alterado.");
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: key }),
-    onError: (e: Error) => toast.error("Erro ao alterar status", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro ao alterar status", { description: traduzirErroTecnico(e) }),
   });
 
   const remove = useMutation({
@@ -145,7 +146,7 @@ export function useScheduledReports() {
       qc.invalidateQueries({ queryKey: key });
       toast.success("Relatório excluído");
     },
-    onError: (e: Error) => toast.error("Erro ao excluir", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro ao excluir", { description: traduzirErroTecnico(e) }),
   });
 
   // Disparo manual: a edge function aceita o JWT do usuario com `report_id` e
@@ -166,7 +167,7 @@ export function useScheduledReports() {
       else if (res?.status === "skipped") toast.info("Nada a enviar", { description: res.detail ?? undefined });
       else toast.error("Falha no envio", { description: res?.detail ?? undefined });
     },
-    onError: (e: Error) => toast.error("Erro ao enviar agora", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro ao enviar agora", { description: traduzirErroTecnico(e) }),
   });
 
   return { ...query, runs, create, update, toggleActive, remove, sendNow };

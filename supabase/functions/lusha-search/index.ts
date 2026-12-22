@@ -53,6 +53,7 @@ const SearchSchema = z.object({
   company_name:   z.string().min(1).max(255),
   departments:    z.array(z.string().min(1).max(100)).min(1).max(10),
   company_id:     z.string().uuid().optional(),
+  organization_id: z.string().uuid().optional(),
   bitrix_card_id: z.string().optional(),
   bitrix_user_id: z.string().optional(),
   session_size:   z.number().int().min(1).max(25).default(20),
@@ -287,6 +288,45 @@ serve(async (req) => {
     user_id: user.id,
   });
 
+  // ── Organizacao da busca ──
+  // O insert da sessao roda com service_role, onde `auth.uid()` e nulo: o
+  // default `default_org_for_current_user()` devolvia NULL e a sessao morria
+  // em "null value in column organization_id ... violates not-null". Por isso
+  // a organizacao e resolvida aqui e enviada no insert. Com `organization_id`
+  // no corpo (a organizacao ativa na tela), o vinculo e conferido; sem ele,
+  // cai na primeira organizacao do usuario, como antes.
+  let organizationId: string | null = null;
+  if (input.organization_id) {
+    const { data: vinculo } = await supabase
+      .from("organization_members")
+      .select("organization_id")
+      .eq("user_id", user.id)
+      .eq("organization_id", input.organization_id)
+      .maybeSingle();
+    if (!vinculo) {
+      return new Response(JSON.stringify({ error: "not_a_member" }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    organizationId = input.organization_id;
+  } else {
+    const { data: primeiroVinculo } = await supabase
+      .from("organization_members")
+      .select("organization_id")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: true })
+      .limit(1)
+      .maybeSingle();
+    organizationId = (primeiroVinculo as { organization_id: string } | null)?.organization_id ?? null;
+  }
+  if (!organizationId) {
+    return new Response(JSON.stringify({ error: "no_organization" }), {
+      status: 403,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
   // ── P1-8: Enforcement de quota diária server-side ──
   const startOfDayIso = new Date(new Date().toISOString().slice(0, 10) + "T00:00:00.000Z").toISOString();
   const { count: todayCount, error: quotaErr } = await supabase
@@ -368,6 +408,7 @@ serve(async (req) => {
       departments_not_found: deptsNotFound,
       bitrix_card_id:        input.bitrix_card_id ?? null,
       bitrix_user_id:        input.bitrix_user_id ?? null,
+      organization_id:      organizationId,
       status:               "running",
     })
     .select("id, organization_id")
@@ -382,8 +423,7 @@ serve(async (req) => {
   }
 
   const sessionId = session.id;
-  const organizationId = (session as { organization_id: string | null }).organization_id ?? null;
-  log.info("session_created", { session_id: sessionId });
+  log.info("session_created", { session_id: sessionId, organization_id: organizationId });
 
   // Helper: registra a execução na trilha de auditoria (best-effort, nunca quebra o fluxo).
   const writeExecutionAudit = async (
@@ -492,6 +532,9 @@ serve(async (req) => {
           .from("lusha_contacts")
           .upsert({
             user_id:           user.id,
+            // Sem isto o default `default_org_for_current_user()` devolve NULL
+            // sob service_role e o contato nao e gravado.
+            organization_id:   organizationId,
             session_id:        sessionId,
             company_id:        input.company_id ?? null,
             lusha_company_name: companyInfo.name,
@@ -544,6 +587,7 @@ serve(async (req) => {
       );
       if (destino) await supabase.from("notifications").insert({
         user_id: user.id,
+        organization_id: organizationId,
         type:    "signal",
         title:   `${totalFound} decisores encontrados para ${input.company_name}`,
         message: `Lusha encontrou ${totalFound} contatos em ${deptsMapped.length} departamento(s). Prontos para enriquecimento via LeadContact.`,

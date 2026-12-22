@@ -9,6 +9,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useBiEmbedTokens, type BiEmbedToken } from "@/hooks/useBiEmbedTokens";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import {
   RELATORIOS_BI,
   RELATORIO_PADRAO,
@@ -60,6 +61,7 @@ export function BiEmbedPanel() {
     setAtivo,
     deleteToken,
   } = useBiEmbedTokens();
+  const confirmarAcao = useConfirmarAcao();
   const [nome, setNome] = useState("");
   const [relatorio, setRelatorio] = useState<RelatorioBI>(RELATORIO_PADRAO);
   const [recemCriado, setRecemCriado] = useState<{
@@ -269,7 +271,16 @@ export function BiEmbedPanel() {
                       variant="ghost"
                       size="sm"
                       className="gap-1.5 text-destructive"
-                      onClick={() => deleteToken.mutate(token.id)}
+                      onClick={() =>
+                        void confirmarAcao(
+                          {
+                            titulo: "Excluir este token de BI?",
+                            descricao: "Qualquer painel embutido com este token para de carregar na hora.",
+                            rotulo: "Excluir token",
+                          },
+                          () => deleteToken.mutate(token.id),
+                        )
+                      }
                       disabled={deleteToken.isPending}
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden /> Excluir

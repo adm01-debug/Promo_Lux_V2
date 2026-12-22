@@ -7,6 +7,7 @@ import { Gauge, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { SlaRecommendationRowItem } from "./SlaRecommendationRowItem";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 /** Linha retornada pelo RPC `sla_recommendations`. */
 export interface SlaRecommendationRow {
@@ -88,7 +89,7 @@ export function SlaRecommendationsCard() {
       queryClient.invalidateQueries({ queryKey: ["queue-sla-defaults"] });
     },
     onError: (err: Error) => {
-      toast.error("Não foi possível aplicar o SLA", { description: err.message });
+      toast.error("Não foi possível aplicar o SLA", { description: traduzirErroTecnico(err) });
     },
     onSettled: () => setApplying(null),
   });
@@ -118,7 +119,7 @@ export function SlaRecommendationsCard() {
       queryClient.invalidateQueries({ queryKey: ["queue-sla-defaults"] });
     },
     onError: (err: Error) => {
-      toast.error("Não foi possível alterar o auto-ajuste", { description: err.message });
+      toast.error("Não foi possível alterar o auto-ajuste", { description: traduzirErroTecnico(err) });
       queryClient.invalidateQueries({ queryKey: ["queue-sla-defaults"] });
     },
     onSettled: () => setTogglingAutoTune(null),

@@ -43,6 +43,7 @@ vi.mock("framer-motion", async () => {
 
 import { CampaignsView } from "../CampaignsView";
 import { setActiveOrgId } from "@/integrations/supabase/withOrg";
+import { ConfirmProvider } from "@/hooks/useConfirm";
 
 const ORG = "org-teste-campanhas";
 
@@ -50,7 +51,10 @@ function renderWithProviders(ui: React.ReactElement) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={qc}>
-      <TooltipProvider>{ui}</TooltipProvider>
+      {/* A-094: excluir campanha pede confirmação. */}
+      <TooltipProvider>
+        <ConfirmProvider>{ui}</ConfirmProvider>
+      </TooltipProvider>
     </QueryClientProvider>
   );
 }

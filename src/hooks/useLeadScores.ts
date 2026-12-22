@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
 import { getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { toast } from "sonner";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 export interface LeadScore {
   stakeholder_id: string;
@@ -64,7 +65,7 @@ export function useLeadScores() {
       void qc.invalidateQueries({ queryKey: ["deal_predictions", orgId] });
     },
     onError: (err: Error) => {
-      toast.error("Não foi possível recalcular os scores", { description: err.message });
+      toast.error("Não foi possível recalcular os scores", { description: traduzirErroTecnico(err) });
     },
   });
 

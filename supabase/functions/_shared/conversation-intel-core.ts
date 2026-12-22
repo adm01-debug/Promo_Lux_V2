@@ -329,3 +329,37 @@ export function formatarTranscricao(segmentos: SegmentoTranscricao[], limiteChar
   const texto = linhas.join("\n");
   return texto.length > limiteChars ? `${texto.substring(0, limiteChars)}\n[...]` : texto;
 }
+/**
+ * Tipo aceito por `deal_activities.type` em producao
+ * (CHECK `deal_activities_type_check`: note, call, email, meeting,
+ * stage_change, system). `conversation_intel` NAO e aceito — a analise
+ * entra como a interacao que a originou e e identificada por
+ * `metadata.kind = 'conversation_intel'`.
+ */
+export function tipoDeAtividade(textType: string | undefined): "note" | "call" | "email" | "meeting" {
+  switch ((textType ?? "").toLowerCase()) {
+    case "call":
+    case "ligacao":
+      return "call";
+    case "email":
+    case "e-mail":
+      return "email";
+    case "meeting":
+    case "reuniao":
+      return "meeting";
+    default:
+      return "note";
+  }
+}
+
+/** Titulo da atividade (coluna `title` e NOT NULL em producao). */
+export function tituloDaAnalise(tipo: string, comAudio: boolean): string {
+  const origem = tipo === "call"
+    ? (comAudio ? "ligação gravada" : "ligação")
+    : tipo === "email"
+      ? "e-mail"
+      : tipo === "meeting"
+        ? "reunião"
+        : "nota";
+  return `Análise de ${origem} por IA`;
+}

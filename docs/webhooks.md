@@ -8,8 +8,15 @@ Cada webhook configurado recebe entregas HTTP `POST` quando os eventos seleciona
 |-----------------------|------------------------------------------------------------------------|
 | `Content-Type`        | Sempre `application/json`.                                             |
 | `X-Webhook-Event`     | Nome do evento (ex.: `companies.insert`, `deals.update`).              |
-| `X-Webhook-Signature` | Assinatura `sha256=<hex>` do corpo bruto usando o `secret`.            |
+| `X-Webhook-Signature` | Assinatura `sha256=<hex>` do corpo bruto usando o `secret` (v1, legado). |
+| `X-Webhook-Timestamp` | Unix time (segundos) em que a entrega foi assinada.                    |
+| `X-Webhook-Signature-V2` | `t=<timestamp>,v1=<hex>` — HMAC de `<timestamp>.<corpo bruto>`.     |
 | `X-Webhook-Delivery`  | UUID único da entrega — útil para idempotência e replay.               |
+
+> **Prefira a V2.** A assinatura v1 cobre só o corpo: uma entrega capturada hoje
+> continua válida para sempre e pode ser reenviada (replay). A V2 inclui o
+> horário, então você recusa o que estiver fora da sua janela — 5 minutos é o
+> usual. Os dois cabeçalhos vão no mesmo request enquanto durar a transição.
 
 ## Payload
 
@@ -24,6 +31,44 @@ Cada webhook configurado recebe entregas HTTP `POST` quando os eventos seleciona
 ## Verificação da assinatura
 
 **Importante**: calcule o HMAC sobre o **corpo bruto** recebido, não sobre um JSON re-serializado. Use comparação em tempo constante para evitar timing attacks.
+
+### V2 (recomendada): horário na assinatura
+
+```js
+import crypto from "node:crypto";
+
+const JANELA_SEGUNDOS = 300; // 5 minutos
+
+function assinaturaV2Valida(cabecalho, corpoBruto, secret) {
+  const partes = Object.fromEntries(
+    cabecalho.split(",").map((p) => p.split("=", 2)),
+  );
+  const t = Number(partes.t);
+  if (!Number.isFinite(t)) return false;
+  // Fora da janela = entrega velha; provavelmente replay.
+  if (Math.abs(Math.floor(Date.now() / 1000) - t) > JANELA_SEGUNDOS) return false;
+
+  const esperado = crypto
+    .createHmac("sha256", secret)
+    .update(`${partes.t}.`)
+    .update(corpoBruto) // Buffer cru
+    .digest("hex");
+
+  const a = Buffer.from(partes.v1 ?? "");
+  const b = Buffer.from(esperado);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+```
+
+Em Python, o mesmo em três linhas:
+
+```python
+t, v1 = dict(p.split("=", 1) for p in cabecalho.split(","))["t"], dict(p.split("=", 1) for p in cabecalho.split(","))["v1"]
+esperado = hmac.new(SECRET, f"{t}.".encode() + raw, hashlib.sha256).hexdigest()
+valido = abs(int(time.time()) - int(t)) <= 300 and hmac.compare_digest(v1, esperado)
+```
+
+### V1 (legado): assinatura só do corpo
 
 ### Node.js (Express)
 

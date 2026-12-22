@@ -9,6 +9,8 @@ import {
   normalizarTalkRatio,
   segmentarTextoRotulado,
   systemPrompt,
+  tipoDeAtividade,
+  tituloDaAnalise,
   validarAudio,
 } from "../conversation-intel-core.ts";
 
@@ -160,5 +162,30 @@ describe("extracao de json e textos", () => {
   it("escolhe o prompt certo por modalidade", () => {
     expect(systemPrompt(true)).toContain("transcreve");
     expect(systemPrompt(false)).not.toContain("transcreve");
+  });
+});
+describe("gravacao da analise em deal_activities", () => {
+  it("so devolve tipos que o CHECK do banco aceita", () => {
+    const aceitos = ["note", "call", "email", "meeting", "stage_change", "system"];
+    for (const entrada of ["call", "ligacao", "email", "e-mail", "meeting", "reuniao", "note", "message", "", undefined]) {
+      expect(aceitos).toContain(tipoDeAtividade(entrada));
+    }
+    expect(tipoDeAtividade("conversation_intel")).toBe("note");
+  });
+
+  it("mapeia a origem da conversa para o tipo da atividade", () => {
+    expect(tipoDeAtividade("call")).toBe("call");
+    expect(tipoDeAtividade("E-mail")).toBe("email");
+    expect(tipoDeAtividade("reuniao")).toBe("meeting");
+    expect(tipoDeAtividade("message")).toBe("note");
+  });
+
+  it("gera titulo nao vazio em PT-BR (coluna title e NOT NULL)", () => {
+    expect(tituloDaAnalise("call", true)).toBe("Análise de ligação gravada por IA");
+    expect(tituloDaAnalise("call", false)).toBe("Análise de ligação por IA");
+    expect(tituloDaAnalise("email", false)).toBe("Análise de e-mail por IA");
+    expect(tituloDaAnalise("meeting", false)).toBe("Análise de reunião por IA");
+    expect(tituloDaAnalise("note", false)).toBe("Análise de nota por IA");
+    expect(tituloDaAnalise("note", false).length).toBeGreaterThan(0);
   });
 });

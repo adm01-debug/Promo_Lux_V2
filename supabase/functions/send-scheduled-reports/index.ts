@@ -21,22 +21,19 @@
 import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
+import {
+  contaDeEnvioDaOrganizacao,
+  enviarEmail,
+  garantirTokenValido,
+  type ClienteDeEmail,
+} from "../_shared/email-da-organizacao.ts";
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
 import { corsPara } from "../_shared/cors.ts";
+import {
+  registrarPuloDoRelatorio,
+  type RegistroDePuloClient,
+} from "../_shared/registro-de-pulo-do-relatorio.ts";
 import { isDue, periodStart } from "./agenda.ts";
-
-interface EmailAccount {
-  id: string;
-  user_id: string;
-  provider: string;
-  email: string;
-  display_name: string | null;
-  access_token: string | null;
-  refresh_token: string | null;
-  expires_at: string | null;
-  organization_id: string | null;
-  reconnect_required: boolean;
-}
 
 interface ScheduledReport {
   id: string;
@@ -207,114 +204,6 @@ function buildEmail(name: string, payload: { title: string; rows: Section[] }, s
   return { subject, text, html };
 }
 
-function encodeBase64Url(input: string): string {
-  const bytes = new TextEncoder().encode(input);
-  let bin = "";
-  bytes.forEach((b) => (bin += String.fromCharCode(b)));
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-
-function encodeMimeSubject(s: string): string {
-  // RFC 2047: assunto sempre em UTF-8 base64, evita quebra de acento.
-  return `=?UTF-8?B?${btoa(String.fromCharCode(...new TextEncoder().encode(s)))}?=`;
-}
-
-async function ensureFreshToken(admin: SupabaseClient, acc: EmailAccount): Promise<EmailAccount> {
-  const expires = acc.expires_at ? new Date(acc.expires_at).getTime() : 0;
-  if (expires > Date.now() + 30_000 && acc.access_token) return acc;
-  if (!acc.refresh_token) throw new Error("Sem refresh token; reconexao necessaria");
-
-  let tokenUrl: string, clientId: string, secret: string;
-  if (acc.provider === "gmail") {
-    tokenUrl = "https://oauth2.googleapis.com/token";
-    clientId = Deno.env.get("GOOGLE_OAUTH_CLIENT_ID") ?? "";
-    secret = Deno.env.get("GOOGLE_OAUTH_CLIENT_SECRET") ?? "";
-  } else {
-    tokenUrl = "https://login.microsoftonline.com/common/oauth2/v2.0/token";
-    clientId = Deno.env.get("MS_OAUTH_CLIENT_ID") ?? "";
-    secret = Deno.env.get("MS_OAUTH_CLIENT_SECRET") ?? "";
-  }
-  if (!clientId || !secret) throw new Error(`OAuth nao configurado para ${acc.provider}`);
-
-  const r = await fetchComPrazo(tokenUrl, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      client_id: clientId,
-      client_secret: secret,
-      refresh_token: acc.refresh_token,
-      grant_type: "refresh_token",
-    }),
-  }, { prazoMs: PRAZOS_MS.oauth });
-  const tokens = await r.json();
-  if (!r.ok) {
-    const code = typeof tokens?.error === "string" ? tokens.error : "unknown_error";
-    throw new Error(`Refresh falhou: ${code}`);
-  }
-  const newExpires = new Date(Date.now() + (tokens.expires_in - 60) * 1000).toISOString();
-  await admin.from("email_accounts").update({
-    access_token: tokens.access_token,
-    expires_at: newExpires,
-    refresh_token: tokens.refresh_token ?? acc.refresh_token,
-  }).eq("id", acc.id);
-  return { ...acc, access_token: tokens.access_token, expires_at: newExpires };
-}
-
-async function sendMail(acc: EmailAccount, to: string, subject: string, text: string, html: string): Promise<void> {
-  const fromName = acc.display_name || acc.email;
-  const domain = acc.email.split("@")[1] || "lux.ai";
-  const rfc822 = `<${crypto.randomUUID()}@${domain}>`;
-  const boundary = "lux-report-boundary";
-
-  const mime = [
-    `From: ${fromName} <${acc.email}>`,
-    `To: ${to}`,
-    `Subject: ${encodeMimeSubject(subject)}`,
-    `Message-ID: ${rfc822}`,
-    `MIME-Version: 1.0`,
-    `Content-Type: multipart/alternative; boundary="${boundary}"`,
-    ``,
-    `--${boundary}`,
-    `Content-Type: text/plain; charset="UTF-8"`,
-    `Content-Transfer-Encoding: 8bit`,
-    ``,
-    text,
-    `--${boundary}`,
-    `Content-Type: text/html; charset="UTF-8"`,
-    `Content-Transfer-Encoding: 8bit`,
-    ``,
-    html,
-    `--${boundary}--`,
-    ``,
-  ].join("\r\n");
-
-  const raw = encodeBase64Url(mime);
-
-  if (acc.provider === "gmail") {
-    const res = await fetchComPrazo("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${acc.access_token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ raw }),
-    }, { prazoMs: PRAZOS_MS.envioEmail });
-    if (!res.ok) {
-      const body = await res.text();
-      throw new Error(`Gmail send [${res.status}]: ${body.slice(0, 300)}`);
-    }
-    return;
-  }
-
-  // Outlook / Microsoft Graph: usa o endpoint sendMail com o MIME cru.
-  const res = await fetchComPrazo("https://graph.microsoft.com/v1.0/me/sendMail", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${acc.access_token}`, "Content-Type": "text/plain" },
-    body: mime,
-  }, { prazoMs: PRAZOS_MS.envioEmail });
-  if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`Outlook send [${res.status}]: ${body.slice(0, 300)}`);
-  }
-}
-
 async function processReport(
   admin: SupabaseClient,
   r: ScheduledReport,
@@ -328,25 +217,57 @@ async function processReport(
   // nullable por legado — tudo criado pela interface passa por
   // `withOrg`/ORG_SCOPED_TABLES e chega com a organizacao preenchida.
   if (!r.organization_id) {
-    return { id: r.id, status: "skipped", detail: "Agendamento sem organizacao: numeros nao podem ser isolados" };
+    const motivo = "Agendamento sem organizacao: numeros nao podem ser isolados";
+    await registrarPuloDoRelatorio(
+      admin as unknown as RegistroDePuloClient,
+      {
+        reportId: r.id,
+        userId: r.user_id,
+        periodStart: start.toISOString(),
+        periodEnd: end.toISOString(),
+        motivo,
+      },
+      (evento, detalhe) => console.warn(evento, JSON.stringify({ report_id: r.id, detalhe })),
+    );
+    return { id: r.id, status: "skipped", detail: motivo };
   }
 
   // Conta remetente: precisa ser da mesma organizacao do agendamento.
-  const { data: accounts } = await admin
-    .from("email_accounts")
-    .select("id,user_id,provider,email,display_name,access_token,refresh_token,expires_at,organization_id,reconnect_required")
-    .eq("reconnect_required", false)
-    .eq("organization_id", r.organization_id)
-    .order("created_at", { ascending: true })
-    .limit(1);
-  const account = (accounts ?? [])[0] as EmailAccount | undefined;
+  const account = await contaDeEnvioDaOrganizacao(
+    admin as unknown as ClienteDeEmail,
+    r.organization_id,
+  );
   if (!account) {
-    return { id: r.id, status: "skipped", detail: "Nenhuma conta de e-mail ativa na organizacao" };
+    const motivo = "Nenhuma conta de e-mail ativa na organizacao: conecte uma conta em Configuracoes para o relatorio sair";
+    await registrarPuloDoRelatorio(
+      admin as unknown as RegistroDePuloClient,
+      {
+        reportId: r.id,
+        userId: r.user_id,
+        periodStart: start.toISOString(),
+        periodEnd: end.toISOString(),
+        motivo,
+      },
+      (evento, detalhe) => console.warn(evento, JSON.stringify({ report_id: r.id, detalhe })),
+    );
+    return { id: r.id, status: "skipped", detail: motivo };
   }
 
   const recipients = (r.recipients ?? []).filter((e) => typeof e === "string" && e.includes("@")).slice(0, MAX_RECIPIENTS);
   if (!recipients.length) {
-    return { id: r.id, status: "skipped", detail: "Nenhum destinatario valido" };
+    const motivo = "Nenhum destinatario valido no agendamento";
+    await registrarPuloDoRelatorio(
+      admin as unknown as RegistroDePuloClient,
+      {
+        reportId: r.id,
+        userId: r.user_id,
+        periodStart: start.toISOString(),
+        periodEnd: end.toISOString(),
+        motivo,
+      },
+      (evento, detalhe) => console.warn(evento, JSON.stringify({ report_id: r.id, detalhe })),
+    );
+    return { id: r.id, status: "skipped", detail: motivo };
   }
 
   // Item 54: o dono do relatorio pode ter desligado o aviso em Configuracoes.
@@ -356,7 +277,19 @@ async function processReport(
     console.warn("preferencia_do_relatorio_indisponivel", erro.message),
   );
   if (autorizados.length === 0) {
-    return { id: r.id, status: "skipped", detail: "Preferencia de notificacao desligada pelo dono" };
+    const motivo = "Preferencia de notificacao desligada pelo dono do relatorio";
+    await registrarPuloDoRelatorio(
+      admin as unknown as RegistroDePuloClient,
+      {
+        reportId: r.id,
+        userId: r.user_id,
+        periodStart: start.toISOString(),
+        periodEnd: end.toISOString(),
+        motivo,
+      },
+      (evento, detalhe) => console.warn(evento, JSON.stringify({ report_id: r.id, detalhe })),
+    );
+    return { id: r.id, status: "skipped", detail: motivo };
   }
 
   // Reserva o periodo antes de enviar: o unique index impede dupla reserva.
@@ -379,12 +312,12 @@ async function processReport(
   try {
     const payload = await collectMetrics(admin, r, start, end);
     const mail = buildEmail(r.name, payload, start, end);
-    const fresh = await ensureFreshToken(admin, account);
+    const fresh = await garantirTokenValido(admin as unknown as ClienteDeEmail, account);
 
     const failures: string[] = [];
     for (const to of recipients) {
       try {
-        await sendMail(fresh, to, mail.subject, mail.text, mail.html);
+        await enviarEmail(fresh, to, mail.subject, mail.text, mail.html);
       } catch (e) {
         failures.push(`${to}: ${e instanceof Error ? e.message : String(e)}`);
       }

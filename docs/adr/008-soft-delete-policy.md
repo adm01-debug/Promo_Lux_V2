@@ -13,6 +13,21 @@ Adotar uma política híbrida de deleção:
    - Tabelas como `companies`, `deals`, `campaigns` e `workflows` devem utilizar a coluna `deleted_at`.
    - Registros "deletados" permanecem no banco por 30 dias antes de expurgo permanente.
    - Queries via `withOrg` filtram registros onde `deleted_at IS NULL` por padrão. DELETE é convertido em soft delete; a UI de Lixeira (`RecycleBinView`) permite restaurar ou excluir permanentemente. Expurgo automático (30 dias) via cron + edge function `purge-soft-deleted`.
+   - **Vínculo morto não dá permissão (A-015, 17/12/2026):** desde a A-008 as policies de escrita de
+     `companies`, `stakeholders`, `deals`, `campaigns`, `workflows` e `scrape_jobs` chamam
+     `has_permission`, que lia `organization_members` sem filtrar `deleted_at`/`scim_active` — quem
+     estava com o vínculo na lixeira continuava gravando, mesmo sem enxergar nada (o SELECT usa
+     `is_org_member`, que já filtrava). Corrigido em
+     `20261217230600_vinculo_desprovisionado_nao_conta_a015.sql`, com guard no bloco 17 de
+     `scripts/sql/check-auth-gates.sql`. Função nova que leia vínculo nasce com o filtro.
+   - **Regra de RLS que não pode ser esquecida (A-228, 17/12/2026):** como o soft delete é um
+     UPDATE, o PostgreSQL exige que a linha resultante continue visível por alguma policy de
+     SELECT da tabela. Com apenas a policy de leitura que filtra `deleted_at IS NULL`, o banco
+     recusa a própria exclusão ("new row violates row-level security policy") e o botão
+     "Excluir" não exclui nada. Por isso cada tabela com lixeira tem também uma policy de
+     leitura `deleted_at IS NOT NULL` restrita a quem pode excluir aquele registro
+     (`20261217220000_exclusao_pela_api_volta_a_funcionar_a228.sql`); o guard
+     `npm run test:auth-gates` (bloco 12) executa a exclusão para impedir a regressão.
 
 2. **Hard Delete (Técnico/Segurança)**:
    - Tabelas de configuração técnica (`api_keys`, `webhook_deliveries`) utilizam deleção física imediata.

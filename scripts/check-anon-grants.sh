@@ -58,9 +58,20 @@ if ! psql "$DB_URL" -At -v ON_ERROR_STOP=1 -f "$SCRIPT_DIR/sql/check-anon-table-
   exit 1
 fi
 sed '/^$/d' "$WORK/select" | tr -d '\r' | sort -u > "$WORK/select.ord"
-grep -vE '^[[:space:]]*(#|$)' "$BASELINE" | tr -d '\r' | sort -u > "$WORK/allowed"
+# `|| true`: com a baseline sem nenhuma entrada rigida (A-016 — nenhuma tabela
+# deve ser legivel por anon) o grep nao acha linha e sai 1, o que mataria o guard
+# pelo `pipefail`.
+{ grep -vE '^[[:space:]]*(#|$)' "$BASELINE" || true; } | tr -d '\r' | sed 's/[[:space:]]*$//' > "$WORK/linhas"
+# Entrada com `~` esta EM TRANSICAO: a migration que revoga ja esta na branch mas
+# ainda nao foi aplicada em producao (DDL so entra no merge, pelo Supabase
+# Branching). Nos dois sentidos ela e tolerada — legivel ainda ou ja revogada —
+# para o check obrigatorio nao ficar vermelho so por causa da ordem dos fatos.
+# Depois que producao aplicar, apague a linha.
+{ grep -v '^~' "$WORK/linhas" || true; } | sort -u > "$WORK/allowed"
+{ grep '^~' "$WORK/linhas" || true; } | sed 's/^~//' | sort -u > "$WORK/transicao"
+sort -u "$WORK/allowed" "$WORK/transicao" > "$WORK/tolerado"
 
-comm -13 "$WORK/allowed" "$WORK/select.ord" > "$WORK/extra"
+comm -13 "$WORK/tolerado" "$WORK/select.ord" > "$WORK/extra"
 if [[ -s "$WORK/extra" ]]; then
   echo "::error::Tabelas legiveis por anon fora do baseline (exposicao nova):"
   sed 's/^/  + /' "$WORK/extra"
@@ -77,7 +88,8 @@ if [[ -s "$WORK/missing" ]]; then
 fi
 
 if [[ $STATUS -eq 0 ]]; then
-  echo "OK: anon sem escrita em public; $(wc -l < "$WORK/select.ord" | tr -d ' ') tabelas legiveis, todas no baseline."
+  PENDENTES="$(comm -12 "$WORK/transicao" "$WORK/select.ord" | wc -l | tr -d ' ')"
+  echo "OK: anon sem escrita em public; $(wc -l < "$WORK/select.ord" | tr -d ' ') tabelas legiveis, todas no baseline (${PENDENTES} ainda em transicao: revogacao na branch, aguardando o merge)."
 fi
 
 exit $STATUS

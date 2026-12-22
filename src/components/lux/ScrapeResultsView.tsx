@@ -7,6 +7,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { toast } from "@/hooks/use-toast";
 import { motion, AnimatePresence } from "framer-motion";
 import { DatabaseIcon, RefreshCw, Trash2, CheckCircle2, Building2, Loader2, Search, FileJson, Eye, RotateCcw, Download } from "lucide-react";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -63,6 +64,7 @@ export const ScrapeResultsView = () => {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [isExporting, setIsExporting] = useState(false);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const confirmarAcao = useConfirmarAcao();
 
   const { data: jobs } = useQuery({
     queryKey: ["scrape-jobs-lite"],
@@ -232,6 +234,22 @@ export const ScrapeResultsView = () => {
     });
   };
 
+  /**
+   * A edge responde erro em JSON (`{ error, trace_id }`). Sem isso a tela
+   * mostrava o JSON cru no toast — inclusive na recusa de caminho inesperado
+   * do download (A-006).
+   */
+  const motivoDaResposta = async (res: Response): Promise<string> => {
+    const bruto = (await res.text()).slice(0, 600);
+    try {
+      const corpo = JSON.parse(bruto) as { error?: string };
+      if (typeof corpo?.error === "string" && corpo.error.trim()) return corpo.error;
+    } catch {
+      /* resposta nao-JSON: cai no texto cru abaixo */
+    }
+    return bruto.slice(0, 300) || `HTTP ${res.status}`;
+  };
+
   const saveBlob = async (res: Response) => {
     const blob = await res.blob();
     const name = (res.headers.get("Content-Disposition") ?? "").match(/filename="([^"]+)"/)?.[1] ?? "leads.csv";
@@ -254,10 +272,7 @@ export const ScrapeResultsView = () => {
     setIsExporting(true);
     try {
       const res = await callExport({ job_id: jobFilter, status: statusFilter });
-      if (!res.ok) {
-        const detail = await res.text();
-        throw new Error(detail.slice(0, 300) || `HTTP ${res.status}`);
-      }
+      if (!res.ok) throw new Error(await motivoDaResposta(res));
       const rows = Number(res.headers.get("X-Export-Rows") ?? "0");
       const truncated = res.headers.get("X-Export-Truncated") === "1";
       const recorded = res.headers.get("X-Export-Recorded") !== "0";
@@ -284,10 +299,7 @@ export const ScrapeResultsView = () => {
     setDownloadingId(row.id);
     try {
       const res = await callExport({ export_id: row.id });
-      if (!res.ok) {
-        const detail = await res.text();
-        throw new Error(detail.slice(0, 300) || `HTTP ${res.status}`);
-      }
+      if (!res.ok) throw new Error(await motivoDaResposta(res));
       const name = await saveBlob(res);
       toast({ title: "Arquivo baixado", description: name });
     } catch (err) {
@@ -427,8 +439,17 @@ export const ScrapeResultsView = () => {
                   transition={{ delay: Math.min(i * 0.02, 0.3) }}
                 >
                   <div
-                    className="p-4 hover:bg-secondary/20 transition-colors cursor-pointer"
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isOpen}
+                    className="p-4 hover:bg-secondary/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                     onClick={() => setExpanded(isOpen ? null : row.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setExpanded(isOpen ? null : row.id);
+                      }
+                    }}
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
@@ -524,7 +545,16 @@ export const ScrapeResultsView = () => {
                                   variant="ghost"
                                   className="gap-1.5 text-xs text-destructive hover:text-destructive"
                                   disabled={deleteMutation.isPending}
-                                  onClick={() => deleteMutation.mutate(row.id)}
+                                  onClick={() =>
+                                    void confirmarAcao(
+                                      {
+                                        titulo: "Excluir este resultado?",
+                                        descricao: "O registro raspado sai da lista. Não há como recuperá-lo.",
+                                        rotulo: "Excluir resultado",
+                                      },
+                                      () => deleteMutation.mutate(row.id),
+                                    )
+                                  }
                                 >
                                   <Trash2 className="h-3.5 w-3.5" /> Excluir
                                 </Button>

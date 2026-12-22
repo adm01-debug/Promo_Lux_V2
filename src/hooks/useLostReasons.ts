@@ -6,6 +6,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 export type LostReasonCategory =
   | "price" | "competitor" | "timing" | "no_budget"
@@ -70,7 +71,7 @@ export function useLostReasons() {
       if (error) throw error;
     },
     onSuccess: () => { invalidate(); toast.success("Motivo adicionado"); },
-    onError: (e: Error) => toast.error("Erro ao adicionar motivo", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro ao adicionar motivo", { description: traduzirErroTecnico(e) }),
   });
 
   const updateReason = useMutation({
@@ -80,7 +81,7 @@ export function useLostReasons() {
       exigirLinhaGravada(data, "Você não tem permissão para alterar este motivo.");
     },
     onSuccess: invalidate,
-    onError: (e: Error) => toast.error("Erro ao atualizar motivo", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro ao atualizar motivo", { description: traduzirErroTecnico(e) }),
   });
 
   const deleteReason = useMutation({
@@ -90,7 +91,7 @@ export function useLostReasons() {
       exigirLinhaGravada(data, "Só administradores podem remover um motivo de perda.");
     },
     onSuccess: () => { invalidate(); toast.success("Motivo removido"); },
-    onError: (e: Error) => toast.error("Erro ao remover motivo", { description: e.message }),
+    onError: (e: Error) => toast.error("Erro ao remover motivo", { description: traduzirErroTecnico(e) }),
   });
 
   return {

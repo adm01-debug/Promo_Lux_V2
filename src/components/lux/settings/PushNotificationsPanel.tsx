@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { usePushSubscription } from "@/hooks/usePushSubscription";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 /**
  * Ativa/desativa notificacoes Web Push neste aparelho e lista os aparelhos já
@@ -32,6 +33,7 @@ export function PushNotificationsPanel() {
     enviarTeste,
     endpointCurto,
   } = usePushSubscription();
+  const confirmarAcao = useConfirmarAcao();
 
   if (carregandoEstado) {
     return (
@@ -157,7 +159,16 @@ export function PushNotificationsPanel() {
                   size="icon"
                   aria-label="Remover aparelho"
                   disabled={removerAparelho.isPending}
-                  onClick={() => removerAparelho.mutate(item.id)}
+                  onClick={() =>
+                    void confirmarAcao(
+                      {
+                        titulo: "Remover este aparelho?",
+                        descricao: "O aparelho para de receber notificações até ser inscrito de novo.",
+                        rotulo: "Remover aparelho",
+                      },
+                      () => removerAparelho.mutate(item.id),
+                    )
+                  }
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>

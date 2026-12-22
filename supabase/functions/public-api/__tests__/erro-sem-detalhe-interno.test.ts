@@ -46,6 +46,26 @@ describe("public-api: erro de banco nao vaza para o cliente", () => {
     expect(fonte).toContain("const corr = novaCorrelacao();");
   });
 
+  // A-056: a etapa 180 deixou tres saidas de fora — o boot da rota, a listagem
+  // por `public_api_list` e o catch final — e as tres mandavam o texto cru no
+  // corpo. Sem estas asserções a correcao volta na primeira refatoracao.
+  it("o boot da rota e a listagem tambem respondem texto generico", () => {
+    expect(fonte).not.toContain("{ error: bootErr.message }");
+    expect(fonte).not.toContain("{ error: listErr.message }");
+    expect(fonte).toContain('"inicio_falhou"');
+    expect((fonte.match(/corpoDeErroDeBanco\(/g) ?? []).length).toBeGreaterThanOrEqual(7);
+  });
+
+  it("o catch final devolve codigo e correlacao, nao a excecao", () => {
+    expect(fonte).not.toContain("return await respond({ error: msg }, 500);");
+    expect(fonte).toContain('corpoDeErro("erro_inesperado"');
+    const trecho = fonte.slice(fonte.lastIndexOf("registrarErroInterno({"));
+    expect(trecho).toContain('escopo: "public-api"');
+    expect(trecho).toContain("detalheInterno: e,");
+    // o detalhe real continua indo para o api_request_logs pelo `errorMessage`.
+    expect(trecho).toContain('500, msg, { "x-correlation-id": corr }');
+  });
+
   it("gravacao continua aceitando cabecalho extra para levar a correlacao", () => {
     expect(fonte).toContain("extraHeaders: Record<string, string> = {},");
     expect(fonte).toContain("respond(body, status, errorMessage, extraHeaders)");

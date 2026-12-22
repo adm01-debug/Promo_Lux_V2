@@ -126,6 +126,8 @@ export const gmapsApi = {
   async geocode(input: { locations?: string[]; company_ids?: string[] }): Promise<{
     resultados: Array<{ company_id?: string; location: string; lat: number | null; lng: number | null }>;
     gravadas: number;
+    /** Empresas alteradas por outra pessoa durante a fila (A-119): não sobrescritas. */
+    conflitos: number;
   }> {
     return callProxy("geocode", {
       method: "POST",

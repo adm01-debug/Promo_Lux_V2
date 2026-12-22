@@ -42,8 +42,12 @@ export function ApiDocsCard() {
       <div>
         <h3 className="font-semibold mb-1">Webhooks</h3>
         <p className="text-xs text-muted-foreground">
-          Cada entrega traz os cabeçalhos <code>X-Webhook-Event</code>, <code>X-Webhook-Delivery</code> e
-          <code> X-Webhook-Signature: sha256=&lt;hmac&gt;</code>. Verifique a assinatura usando o secret do webhook.
+          Cada entrega traz os cabeçalhos <code>X-Webhook-Event</code>, <code>X-Webhook-Delivery</code>,
+          <code> X-Webhook-Timestamp</code> e <code>X-Webhook-Signature-V2: t=&lt;ts&gt;,v1=&lt;hmac&gt;</code>,
+          que assina <code>&lt;ts&gt;.&lt;corpo&gt;</code> com o secret do webhook. Confira a assinatura e
+          recuse entrega fora da sua janela de tempo (5 minutos é o usual) — sem isso, uma entrega
+          capturada pode ser reenviada depois. O <code>X-Webhook-Signature: sha256=&lt;hmac&gt;</code>
+          antigo, que assina só o corpo, continua indo junto para quem já integrou.
         </p>
       </div>
     </div>

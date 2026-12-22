@@ -80,8 +80,9 @@ describe("useDealStages - auto-preenchimento (etapas 195/196)", () => {
 
     await waitFor(() => expect(state.toastError).toHaveBeenCalled());
     expect(state.toastError.mock.calls[0][0]).toBe("Não foi possível criar as etapas padrão do funil");
+    // A-109: o texto cru do banco nao chega ao usuario; vira PT-BR.
     expect(state.toastError.mock.calls[0][1]).toMatchObject({
-      description: "permission denied for function",
+      description: "Seu perfil não tem permissão para esta ação.",
     });
     expect(state.invalidate).not.toHaveBeenCalled();
     expect(state.rpc).toHaveBeenCalledTimes(1);

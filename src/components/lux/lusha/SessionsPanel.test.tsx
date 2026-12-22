@@ -4,6 +4,7 @@ import { MemoryRouter, useLocation } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SessionsPanel, type RetryOutcome } from "./SessionsPanel";
 import type { LushaSession } from "./types";
+import { ActiveOrgContext } from "@/contexts/active-org-context";
 
 
 function makeSession(i: number, overrides: Partial<LushaSession> = {}): LushaSession {
@@ -235,6 +236,40 @@ describe("SessionsPanel — retentativa (R37)", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("retentativa manda a organização ativa para a edge (A-017)", async () => {
+    const failed = makeSession(1, { company_name: "Beta Ltda", status: "failed" });
+    const fetcher = makeFetcher([failed]);
+    const retryHandler = vi.fn(async () => ({
+      status: "success" as const,
+      error_message: null,
+      total_found: 5,
+    }));
+
+    renderWithProviders(
+      <ActiveOrgContext.Provider
+        value={{
+          activeOrgId: "org-ativa",
+          activeOrg: null,
+          setActive: () => {},
+          isResolvingOrg: false,
+          realtimeStatus: "conectado",
+        }}
+      >
+        <SessionsPanel fetcher={fetcher} retryHandler={retryHandler} />
+      </ActiveOrgContext.Provider>,
+    );
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Retentar sessão de Beta Ltda" })).toBeInTheDocument(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Retentar sessão de Beta Ltda" }));
+
+    await waitFor(() => expect(retryHandler).toHaveBeenCalledTimes(1));
+    expect(retryHandler).toHaveBeenCalledWith(
+      expect.objectContaining({ id: failed.id }),
+      "org-ativa",
+    );
+  });
+
   it("clicar em 'Retentar' invoca o handler com a sessão-alvo e invalida a lista", async () => {
     const failed = makeSession(1, { company_name: "Beta Ltda", status: "failed" });
     const fetcher = makeFetcher([failed]);
@@ -259,8 +294,11 @@ describe("SessionsPanel — retentativa (R37)", () => {
     );
 
     await waitFor(() => expect(retryHandler).toHaveBeenCalledTimes(1));
+    // 2o argumento: organizacao ativa repassada a edge (A-017); no teste o
+    // contexto nao esta montado, entao e null.
     expect(retryHandler).toHaveBeenCalledWith(
       expect.objectContaining({ id: failed.id, company_name: "Beta Ltda" }),
+      null,
     );
     // Invalida a lista → nova chamada ao fetcher.
     await waitFor(() =>

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/lux/EmptyState";
+import { DataError } from "@/components/lux/DataError";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -24,7 +25,12 @@ const REASON_STYLES: Record<SuppressionReason, string> = {
 };
 
 export function EmailSuppressionsView() {
-  const { data, isLoading, addSuppression, removeSuppression } = useEmailSuppressions();
+  // A-096: `isError` existia no hook e a tela ignorava — falha de rede caía no
+  // mesmo ramo de "Lista vazia", dizendo que ninguém está suprimido quando na
+  // verdade a consulta não respondeu (e campanha para quem pediu descadastro é
+  // multa).
+  const { data, isLoading, isError, error, refetch, addSuppression, removeSuppression } =
+    useEmailSuppressions();
   const [newEmail, setNewEmail] = useState("");
   const [search, setSearch] = useState("");
   const [removeTarget, setRemoveTarget] = useState<{ id: string; email: string } | null>(null);
@@ -91,6 +97,14 @@ export function EmailSuppressionsView() {
           <div className="flex justify-center py-12">
             <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
           </div>
+        ) : isError ? (
+          <DataError
+            message={
+              (error as Error | null)?.message ??
+              "Não foi possível carregar a lista de supressão."
+            }
+            onRetry={() => void refetch()}
+          />
         ) : filtered.length === 0 ? (
           <EmptyState
             icon={MailX}

@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
 import { DemoNotice } from "@/components/lux/DemoNotice";
 import { useDemo } from "@/contexts/demo-context";
+import { VoltarAoApp } from "@/components/lux/VoltarAoApp";
 
 interface AdminCompany {
   id: string;
@@ -98,6 +99,8 @@ export default function AdminCompaniesView() {
 
   return (
     <div className="p-6 space-y-4 max-w-7xl mx-auto">
+      {/* A-099: rota sem menu lateral — a saída tem de estar na própria tela. */}
+      <VoltarAoApp />
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <div className="flex items-center gap-2">
           <Building2 className="h-6 w-6 text-primary" />

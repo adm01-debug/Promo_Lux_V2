@@ -25,14 +25,42 @@ describe("maquina de estados de scrape_jobs", () => {
     expect(podeGravar("completed", "START")).toBe(false);
   });
 
-  it("permite pausar e retomar", () => {
-    expect(podeGravar("running", "PAUSE")).toBe(true);
-    expect(podeGravar("paused", "RESUME")).toBe(true);
+  // A-059: `working` e `cancelled` existem no enum do banco e a maquina os
+  // ignorava — o worker recusava gravar a conclusao e o job travava.
+  it("conhece os estados reais do enum scrape_job_status", () => {
+    expect(Object.keys(ScrapeJobStateMachine.states).sort()).toEqual([
+      "cancelled",
+      "completed",
+      "failed",
+      "pending",
+      "running",
+      "working",
+    ]);
   });
 
-  it("permite retentar depois de falha", () => {
+  it("job entregue pelo fornecedor (working) consegue concluir e falhar", () => {
+    expect(podeGravar("working", "COMPLETE")).toBe(true);
+    expect(getNextScrapeJobStatus("working", "COMPLETE")).toBe("completed");
+    expect(podeGravar("working", "FAIL")).toBe(true);
+  });
+
+  it("interromper vale nos tres estados que a tela oferece", () => {
+    expect(estadosDeOrigem("CANCEL").sort()).toEqual([
+      "pending",
+      "running",
+      "working",
+    ]);
+  });
+
+  it("job interrompido nao volta sozinho", () => {
+    expect(podeGravar("cancelled", "COMPLETE")).toBe(false);
+    expect(podeGravar("cancelled", "START")).toBe(false);
+    expect(podeGravar("cancelled", "RETRY")).toBe(true);
+  });
+
+  it("permite retentar depois de falha ou interrupcao", () => {
     expect(podeGravar("failed", "RETRY")).toBe(true);
-    expect(estadosDeOrigem("RETRY")).toEqual(["failed"]);
+    expect(estadosDeOrigem("RETRY").sort()).toEqual(["cancelled", "failed"]);
   });
 
   it("estado ilegivel nao bloqueia o worker", () => {

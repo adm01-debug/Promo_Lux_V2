@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { ConfirmProvider } from "@/hooks/useConfirm";
 
 const estado = vi.hoisted(() => ({
   stats: [
@@ -34,9 +36,12 @@ const dealsPerdidos = [
   { id: "d2", stage_id: "s1", lost_reason_id: "r1", value: 2000, currency: "USD" },
 ];
 
+/** A-094: remover motivo pede confirmação, então o diálogo precisa do provedor. */
+const renderizar = (ui: ReactNode) => render(<ConfirmProvider>{ui}</ConfirmProvider>);
+
 describe("LostReasonsDialog — valor perdido por moeda (etapa 120)", () => {
   it("nao soma moedas diferentes no valor perdido", () => {
-    render(
+    renderizar(
       <LostReasonsDialog open onOpenChange={() => {}} deals={dealsPerdidos as never} />,
     );
 
@@ -47,7 +52,7 @@ describe("LostReasonsDialog — valor perdido por moeda (etapa 120)", () => {
   });
 
   it("mostra o valor do motivo por moeda ao lado da contagem", () => {
-    render(
+    renderizar(
       <LostReasonsDialog open onOpenChange={() => {}} deals={dealsPerdidos as never} />,
     );
 
@@ -56,7 +61,7 @@ describe("LostReasonsDialog — valor perdido por moeda (etapa 120)", () => {
 
   it("sem negocios perdidos, nao afirma valor nenhum", () => {
     estado.stats = [];
-    render(<LostReasonsDialog open onOpenChange={() => {}} deals={[]} />);
+    renderizar(<LostReasonsDialog open onOpenChange={() => {}} deals={[]} />);
 
     expect(normaliza(document.body.textContent ?? "")).toContain(
       "Nenhum negócio perdido com motivo registrado ainda.",

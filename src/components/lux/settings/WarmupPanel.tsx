@@ -1,5 +1,6 @@
 import { useSyncedState } from "@/hooks/useSyncedState";
 import { Flame, Loader2, Save, Trash2, Gauge } from "lucide-react";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,6 +27,7 @@ const EMPTY: WarmupInput = {
 /** Painel de aquecimento de domínio: teto diário de envio por organização. */
 export function WarmupPanel() {
   const { data: profile, isLoading, save, remove } = useWarmupProfile();
+  const confirmarAcao = useConfirmarAcao();
   const [form, setForm] = useSyncedState<WarmupInput>(
     profile
       ? {
@@ -75,7 +77,16 @@ export function WarmupPanel() {
             size="sm"
             className="text-destructive hover:text-destructive"
             disabled={remove.isPending}
-            onClick={() => remove.mutate(profile.id)}
+            onClick={() =>
+              void confirmarAcao(
+                {
+                  titulo: "Remover o aquecimento?",
+                  descricao: "O limite diário volta ao padrão e a rampa recomeça do zero se for criada de novo.",
+                  rotulo: "Remover aquecimento",
+                },
+                () => remove.mutate(profile.id),
+              )
+            }
           >
             <Trash2 className="mr-1 h-3.5 w-3.5" aria-hidden />
             Remover

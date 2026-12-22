@@ -4,6 +4,7 @@ import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
 import { getScoreRange, getCity, LIFECYCLE_STAGES, type ScoreRange, type FacetItem } from "./company-filters-utils";
+import { comoFacetas, type ContagensDeEmpresas } from "@/lib/companyFacets";
 
 const FacetGroup = forwardRef<HTMLDivElement, {
   title: string;
@@ -110,7 +111,12 @@ interface CompanyFiltersProps {
   onToggleStatus: (val: string) => void;
   onToggleScore: (val: string) => void;
   onClearAll: () => void;
-  companies: { sector: string; location: string; source: string; enriched: boolean; ipcScore: number; lifecycleStage?: string | null }[];
+  companies?: { sector: string; location: string; source: string; enriched: boolean; ipcScore: number; lifecycleStage?: string | null }[];
+  /**
+   * A-106: contagens exatas vindas do banco. Quando vêm, mandam nelas; sem elas
+   * (modo demonstração e testes) as contagens saem das linhas de `companies`.
+   */
+  contagens?: ContagensDeEmpresas;
   /** Item 29: ver so um estagio do ciclo de vida. */
   onToggleStage?: (val: string) => void;
   /** Item 52: ver so os favoritos. */
@@ -126,7 +132,8 @@ export const CompanyFilters = ({
   onToggleStatus,
   onToggleScore,
   onClearAll,
-  companies,
+  companies = [],
+  contagens,
   onToggleStage,
   onToggleFavorites,
 }: CompanyFiltersProps) => {
@@ -141,30 +148,34 @@ export const CompanyFilters = ({
     (filters.selectedStages?.size ?? 0);
 
   const sectorFacets: FacetItem[] = useMemo(() => {
+    if (contagens) return comoFacetas(contagens.setores);
     const map = new Map<string, number>();
     companies.forEach((c) => map.set(c.sector, (map.get(c.sector) || 0) + 1));
     return Array.from(map.entries()).map(([value, count]) => ({ value, label: value, count })).sort((a, b) => b.count - a.count);
-  }, [companies]);
+  }, [companies, contagens]);
 
   const locationFacets: FacetItem[] = useMemo(() => {
+    if (contagens) return comoFacetas(contagens.cidades);
     const map = new Map<string, number>();
     companies.forEach((c) => { const city = getCity(c.location); map.set(city, (map.get(city) || 0) + 1); });
     return Array.from(map.entries()).map(([value, count]) => ({ value, label: value, count })).sort((a, b) => b.count - a.count);
-  }, [companies]);
+  }, [companies, contagens]);
 
   const sourceFacets: FacetItem[] = useMemo(() => {
+    if (contagens) return comoFacetas(contagens.fontes);
     const map = new Map<string, number>();
     companies.forEach((c) => map.set(c.source, (map.get(c.source) || 0) + 1));
     return Array.from(map.entries()).map(([value, count]) => ({ value, label: value, count })).sort((a, b) => b.count - a.count);
-  }, [companies]);
+  }, [companies, contagens]);
 
   const statusFacets: FacetItem[] = useMemo(() => {
-    const enriched = companies.filter((c) => c.enriched).length;
+    const enriched = contagens ? contagens.enriquecidas : companies.filter((c) => c.enriched).length;
+    const total = contagens ? contagens.total : companies.length;
     return [
       { value: "enriched", label: "Enriquecido", count: enriched },
-      { value: "pending", label: "Pendente", count: companies.length - enriched },
+      { value: "pending", label: "Pendente", count: total - enriched },
     ];
-  }, [companies]);
+  }, [companies, contagens]);
 
   const scoreFacets: FacetItem[] = useMemo(() => {
     const ranges: { value: ScoreRange; label: string }[] = [
@@ -175,22 +186,28 @@ export const CompanyFilters = ({
     ];
     return ranges.map((r) => ({
       ...r,
-      count: companies.filter((c) => getScoreRange(c.ipcScore) === r.value).length,
+      count: contagens
+        ? contagens.faixas[r.value] ?? 0
+        : companies.filter((c) => getScoreRange(c.ipcScore) === r.value).length,
     }));
-  }, [companies]);
+  }, [companies, contagens]);
 
   const stageFacets: FacetItem[] = useMemo(() => {
     const map = new Map<string, number>();
-    companies.forEach((c) => {
-      const chave = c.lifecycleStage ?? "lead";
-      map.set(chave, (map.get(chave) || 0) + 1);
-    });
+    if (contagens) {
+      contagens.estagios.forEach((e) => map.set(e.valor, e.total));
+    } else {
+      companies.forEach((c) => {
+        const chave = c.lifecycleStage ?? "lead";
+        map.set(chave, (map.get(chave) || 0) + 1);
+      });
+    }
     return LIFECYCLE_STAGES.filter((s) => map.has(s.value)).map((s) => ({
       value: s.value,
       label: s.label,
       count: map.get(s.value) ?? 0,
     }));
-  }, [companies]);
+  }, [companies, contagens]);
 
   const filterContent = (
     <>

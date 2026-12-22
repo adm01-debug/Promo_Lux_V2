@@ -44,6 +44,7 @@ import { DEPT_GROUPS } from "@/components/lux/lusha/constants";
 import { StatusBadge } from "@/components/lux/lusha/StatusBadge";
 import { DecisionMakersGrid } from "@/components/lux/lusha/DecisionMakersGrid";
 import { SessionsPanel } from "@/components/lux/lusha/SessionsPanel";
+import { useActiveOrganization } from "@/contexts/active-org-context";
 import { DetailsModal, type DetailsModalState } from "@/components/lux/lusha/DetailsModal";
 import type {
   LushaContact,
@@ -56,6 +57,7 @@ import type {
 
 export const LushaIntelligenceView = () => {
   const queryClient = useQueryClient();
+  const { activeOrgId } = useActiveOrganization();
   const [companyName, setCompanyName] = useState("");
   const [selectedDepts, setSelectedDepts] = useState<Set<string>>(new Set());
   const [lastResult, setLastResult] = useState<SearchResponse | null>(null);
@@ -1211,6 +1213,9 @@ export const LushaIntelligenceView = () => {
           company_name: companyName.trim(),
           departments,
           session_size: 20,
+          // Sem a organizacao ativa a busca paga cai na primeira organizacao
+          // do usuario e a sessao fica na conta errada (A-017).
+          ...(activeOrgId ? { organization_id: activeOrgId } : {}),
         },
       });
       if (error) throw error;

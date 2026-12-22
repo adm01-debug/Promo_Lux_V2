@@ -25,6 +25,7 @@ import {
   Building,
   Truck,
   LifeBuoy,
+  KeyRound,
 } from "lucide-react";
 import { View } from "@/hooks/useNavigationHistory";
 import type { Action, Entity } from "@/lib/permissions";
@@ -110,11 +111,15 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "automations", label: "Automações (Tempo Real)", icon: Activity },
   { id: "organizations", label: "Workspaces", icon: Users2, section: "Sistema" },
   { path: "/admin/companies", label: "Empresas (Admin)", icon: Building, adminOnly: true },
+  { path: "/admin/plataforma", label: "Plataforma (Admin)", icon: ShieldCheck, adminOnly: true },
+  { path: "/settings/cnpj", label: "Enriquecimento por CNPJ", icon: KeyRound },
   { id: "integrations", label: "API & Webhooks", icon: Webhook },
   { id: "org-violations", label: "Violações de Org", icon: ShieldAlert },
   { id: "rls-discovery", label: "RLS Discovery", icon: ShieldCheck },
   { id: "monitoring", label: "Status do Sistema", icon: Activity },
-  { path: "/monitoring", label: "Monitoramento", icon: Gauge, adminOnly: true },
+  // A-102: duas telas diferentes com nome parecido. "Status do Sistema" é o
+  // resumo que todo mundo vê; esta é o console técnico de ~29 abas, só admin.
+  { path: "/monitoring", label: "Monitoramento Técnico", icon: Gauge, adminOnly: true },
   { id: "settings", label: "Configurações", icon: Settings },
   { id: "recycle-bin", label: "Lixeira", icon: Trash2 },
   { path: "/ajuda", label: "Central de Ajuda", icon: LifeBuoy },

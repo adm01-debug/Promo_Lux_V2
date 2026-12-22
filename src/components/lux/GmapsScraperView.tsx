@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useAcaoDeAtalho } from "@/lib/acaoDeAtalho";
 import { validateScrapeJob } from "@/lib/schemas/scrapeJob";
 import { useAuth } from "@/contexts/auth-context";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -36,6 +37,10 @@ export const GmapsScraperView = () => {
   const queryClient = useQueryClient();
   const { user } = useAuth();
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
+
+  // A-090: "Nova Raspagem Google Maps" na paleta de comandos (Ctrl+K) abre
+  // este formulário.
+  useAcaoDeAtalho("gmaps", "novo", () => setCreateDialogOpen(true));
   const [jobName, setJobName] = useState("");
   const [keywords, setKeywords] = useState("");
   const [lang, setLang] = useState<"pt" | "en" | "es">("pt");
@@ -314,8 +319,18 @@ export const GmapsScraperView = () => {
                   transition={{ delay: i * 0.03 }}
                 >
                   <div
-                    className="p-4 hover:bg-secondary/20 transition-colors cursor-pointer"
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isExpanded}
+                    aria-label={`${isExpanded ? "Fechar" : "Abrir"} detalhes do job ${job.name}`}
+                    className="p-4 hover:bg-secondary/20 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                     onClick={() => setExpandedJob(isExpanded ? null : job.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setExpandedJob(isExpanded ? null : job.id);
+                      }
+                    }}
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">

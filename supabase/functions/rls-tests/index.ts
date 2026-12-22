@@ -100,7 +100,14 @@ Deno.serve(async (req) => {
     }
   }
 
-  // ── Auth guard: precisa de JWT válido E papel admin em alguma org ──
+  // ── Auth guard: precisa de JWT válido E papel de ADMIN DE PLATAFORMA ──
+  // A-002: antes bastava ser admin de qualquer organização
+  // (`organization_members.eq('role','admin')`, sem filtro de org). Como
+  // qualquer pessoa pode criar a própria empresa e o gatilho
+  // `handle_new_organization` já a torna admin dela, qualquer conta nova
+  // disparava esta rota — que cria e apaga usuários e organizações REAIS no
+  // banco de produção com service_role. Papel de organização não serve de
+  // portão aqui.
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) {
     log.error("rls_test_unauthorized", { reason: "missing_bearer" });
@@ -126,18 +133,22 @@ Deno.serve(async (req) => {
 
   const callerId = claimsData.user.id as string;
   const adminClient = createClient(supabaseUrl, serviceKey);
-  const { data: adminRows } = await adminClient
-    .from("organization_members")
-    .select("id")
-    .eq("user_id", callerId)
-    .eq("role", "admin")
-    .limit(1);
-  if (!adminRows || adminRows.length === 0) {
-    log.error("rls_test_forbidden", { caller: callerId, reason: "admin_role_required" });
-    await recordDenial("admin_role_required", { caller: callerId });
+  // `has_role` também recusa quem está bloqueado por IP (`ip_blocked_org`); erro
+  // de RPC recusa (503), porque portão que falha abrindo não é portão.
+  const { data: ehAdminDePlataforma, error: papelErr } = await adminClient.rpc("has_role", {
+    _user_id: callerId,
+    _role: "admin",
+  });
+  if (papelErr || ehAdminDePlataforma !== true) {
+    const motivo = papelErr ? "platform_admin_check_failed" : "platform_admin_required";
+    log.error("rls_test_forbidden", { caller: callerId, reason: motivo });
+    await recordDenial(motivo, { caller: callerId, err: papelErr?.message ?? null });
     return new Response(
-      JSON.stringify({ error: "Forbidden", reason: "admin_role_required" }),
-      { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      JSON.stringify({ error: papelErr ? "Service Unavailable" : "Forbidden", reason: motivo }),
+      {
+        status: papelErr ? 503 : 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      },
     );
   }
 
@@ -146,11 +157,16 @@ Deno.serve(async (req) => {
 
   const results: TestResult[] = [];
 
+  // Senha descartável por execução. Era fixa ("TestPass123!") em contas REAIS
+  // criadas no auth de produção: se a limpeza do fim falhasse, sobrava conta
+  // viva com senha conhecida por quem lesse este arquivo (A-002).
+  const senhaDescartavel = `Aa1!${crypto.randomUUID()}${crypto.randomUUID()}`;
+
   // Helper: create temp user
   async function createTempUser(email: string) {
     const { data, error } = await admin.auth.admin.createUser({
       email,
-      password: "TestPass123!",
+      password: senhaDescartavel,
       email_confirm: true,
     });
     if (error) throw new Error(`Failed to create user ${email}: ${error.message}`);
@@ -173,8 +189,8 @@ Deno.serve(async (req) => {
     // 1. Create two temp users
     const userA = await createTempUser(userAEmail);
     const userB = await createTempUser(userBEmail);
-    const clientA = await getAuthClient(userAEmail, "TestPass123!");
-    const clientB = await getAuthClient(userBEmail, "TestPass123!");
+    const clientA = await getAuthClient(userAEmail, senhaDescartavel);
+    const clientB = await getAuthClient(userBEmail, senhaDescartavel);
 
     // 2. Test: anon cannot read any table
     for (const table of anonTables) {

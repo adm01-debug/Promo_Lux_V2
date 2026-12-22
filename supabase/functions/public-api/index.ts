@@ -27,7 +27,7 @@ import {
 import { normalizeCnpj, validateCompanyPayload } from "../_shared/company-validation.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
-import { corpoDeErro, novaCorrelacao } from "../_shared/erro-resposta.ts";
+import { corpoDeErro, novaCorrelacao, registrarErroInterno } from "../_shared/erro-resposta.ts";
 import { ALLOWED_TABLES, type AllowedTable } from "./index-constants.ts";
 import { PUBLIC_API_SPEC } from "./openapi.ts";
 import { RELATORIOS, gerarRelatorio, type Relatorio } from "./reports.ts";
@@ -366,7 +366,13 @@ Deno.serve(async (req) => {
           _action: url.searchParams.get("action") || null,
         },
       );
-      if (bootErr) return await respond({ error: bootErr.message }, 500);
+      if (bootErr) {
+        const corr = novaCorrelacao();
+        return await respond(
+          corpoDeErroDeBanco(bootErr, "Falha ao iniciar a requisicao.", "inicio_falhou", corr),
+          500, bootErr.message, { "x-correlation-id": corr },
+        );
+      }
       const b = (boot ?? {}) as OneRoundTripResult;
       const rejected = await oneRoundTripRejection(b);
       if (rejected) return rejected;
@@ -431,7 +437,13 @@ Deno.serve(async (req) => {
           _name: url.searchParams.get("name") || null,
           _sector: url.searchParams.get("sector") || null,
         });
-        if (listErr) return await respond({ error: listErr.message }, 500);
+        if (listErr) {
+          const corr = novaCorrelacao();
+          return await respond(
+            corpoDeErroDeBanco(listErr, "Falha ao consultar os registros.", "consulta_falhou", corr),
+            500, listErr.message, { "x-correlation-id": corr },
+          );
+        }
 
         const b = (listBoot ?? {}) as OneRoundTripResult;
         const rejected = await oneRoundTripRejection(b);
@@ -791,7 +803,21 @@ Deno.serve(async (req) => {
     if (liberarReservaPendente) {
       try { await liberarReservaPendente(); } catch (_) { /* nunca engolir o erro original */ }
     }
+    // A-056: ate aqui o corpo devolvia `e.message` — texto cru do Postgres ou do
+    // runtime (nome de coluna, nome de constraint, as vezes o SQL). O detalhe
+    // continua no log do servidor e em `error_message` do `api_request_logs`,
+    // amarrado pela mesma correlacao que vai no corpo e no cabecalho.
     const msg = e instanceof Error ? e.message : String(e);
-    return await respond({ error: msg }, 500);
+    const corr = novaCorrelacao();
+    registrarErroInterno({
+      escopo: "public-api",
+      correlacao: corr,
+      codigo: "erro_inesperado",
+      detalheInterno: e,
+    });
+    return await respond(
+      corpoDeErro("erro_inesperado", "Falha inesperada ao processar a requisicao.", corr),
+      500, msg, { "x-correlation-id": corr },
+    );
   }
 });

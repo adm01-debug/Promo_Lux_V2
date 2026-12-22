@@ -7,6 +7,9 @@ página é o resumo operacional.
 **Regra geral:** chave de provedor só em secret da edge function (`Deno.env.get`), nunca no front. Toda
 chamada externa passa por `supabase/functions/_shared/` — há cliente dedicado por provedor; não crie um
 `fetch` solto na função de entrada. Saída para host externo passa pelo `_shared/ssrf-guard.ts`.
+URL que **o usuário cadastra** (webhook, site a raspar) não basta checar uma vez: use
+`fetchSemSairParaRedeInterna` (mesmo arquivo), que revalida cada salto do redirecionamento — `fetch` com o
+padrão `follow` deixa um host público redirecionar para `169.254.169.254` (A-007, 17/12/2026).
 
 ## Quem está vivo de verdade
 
@@ -30,6 +33,12 @@ Antes de dizer "a integração X funciona", confira a tabela de evidência dela 
 `docs/estado/04-integracoes.md`. Secret configurado + código presente **não** é prova de tráfego.
 
 ## Modo mock
+
+Teto de gasto por organização (`public.check_org_credit_budget` ← `_shared/org-credit-budget.ts`): conferido
+antes da chamada paga em `lusha-reveal`, `lusha-decision-makers` e `oracle-search-decisors` (A-063). Falha de
+verificação recusa a chamada — teto que falha abrindo não é teto. Só conta consumo do provedor `lusha`
+(`lusha_credit_usage_log`); LeadContact tem custo registrado em `enrichment_provider_runs`, sem teto, e
+`lusha-search` segue sem portão. O endpoint `mcp` não faz chamada paga nenhuma (zero `fetch(`), medido em 2026-12-17.
 
 `APIFY_MOCK_MODE`, `APIFY_MOCK_FAULTS` e `HIKER_MOCK_MODE` existem para testar sem gastar crédito
 (`docs/apify-mock-mode.md`). O `edge-tests-daily.yml` já roda com os três ligados. **Nunca** ligue mock em

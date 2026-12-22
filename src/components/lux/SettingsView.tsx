@@ -14,6 +14,8 @@ import { toast } from "@/hooks/use-toast";
 import { useCan } from "@/hooks/usePermissions";
 import { ActiveSessionsPanel } from "@/components/lux/settings/ActiveSessionsPanel";
 import { RLSVerificationPanel } from "@/components/lux/settings/RLSVerificationPanel";
+import { ExposicaoDeVisitanteCard } from "@/components/lux/settings/ExposicaoDeVisitanteCard";
+import { RestosDeEmpresaApagadaCard } from "@/components/lux/settings/RestosDeEmpresaApagadaCard";
 import { DsarPanel } from "@/components/lux/settings/DsarPanel";
 import { RLSRegistryCoverage } from "@/components/lux/settings/RLSRegistryCoverage";
 import { MFASetup } from "@/components/lux/settings/MFASetup";
@@ -57,9 +59,19 @@ interface NotifPrefs {
   signal_notifs: boolean;
   scrape_notifs: boolean;
   weekly_report: boolean;
+  /** A-058: avisos gravados pelo próprio banco (gatilho e cron). */
+  enrichment_notifs: boolean;
+  task_notifs: boolean;
 }
 
-const DEFAULT_PREFS: NotifPrefs = { email_notifs: true, signal_notifs: true, scrape_notifs: true, weekly_report: false };
+const DEFAULT_PREFS: NotifPrefs = {
+  email_notifs: true,
+  signal_notifs: true,
+  scrape_notifs: true,
+  weekly_report: false,
+  enrichment_notifs: true,
+  task_notifs: true,
+};
 
 export const SettingsView = () => {
   const { user } = useAuth();
@@ -321,6 +333,9 @@ export const SettingsView = () => {
                   <Separator className="bg-border/30" />
                   <RLSRegistryCoverage />
                   <RLSVerificationPanel />
+                  {/* A-016: o dono confere aqui que visitante sem login nao alcanca tabela. */}
+                  <ExposicaoDeVisitanteCard />
+                  <RestosDeEmpresaApagadaCard />
 
                   <Separator className="bg-border/30" />
                   <DsarPanel />
@@ -356,6 +371,8 @@ export const SettingsView = () => {
                   { key: "email_notifs" as const, label: "Notificações por email", desc: "Receba alertas importantes no seu email" },
                   { key: "signal_notifs" as const, label: "Sinais de intenção", desc: "Alerta quando um sinal de alta intenção é detectado" },
                   { key: "scrape_notifs" as const, label: "Raspagens concluídas", desc: "Notifique quando uma raspagem terminar" },
+                  { key: "enrichment_notifs" as const, label: "Empresas enriquecidas", desc: "Avise quando uma empresa receber dados novos" },
+                  { key: "task_notifs" as const, label: "Lembretes de tarefa", desc: "Avise na hora marcada das tarefas dos negócios" },
                   { key: "weekly_report" as const, label: "Relatório semanal", desc: "Resumo semanal dos resultados por email" },
                 ].map((item) => (
                   <div key={item.key} className="flex items-center justify-between py-3 border-b border-border/20 last:border-0">

@@ -5,6 +5,7 @@
 // POST { company_id: uuid, website_url?: string }
 // → { detected: TechSignal[], already_known: number }
 
+import { lerTextoComTeto, TETO_HTML_BYTES } from "../_shared/leitura-com-teto.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { corsPara } from "../_shared/cors.ts";
@@ -189,10 +190,10 @@ Deno.serve(async (req) => {
           redirect: "manual",
         });
         clearTimeout(t2);
-        html = await resp2.text();
+        html = (await lerTextoComTeto(resp2, TETO_HTML_BYTES)).texto;
       }
     } else {
-      html = await resp.text();
+      html = (await lerTextoComTeto(resp, TETO_HTML_BYTES)).texto;
     }
   } catch (err) {
     return json(502, { error: `Falha ao acessar ${siteUrl}: ${(err as Error).message}` });

@@ -119,6 +119,21 @@ fi
 
 # 3) authenticated: piso obrigatorio -- as RPCs que o frontend chama.
 comm -23 "$WORK/base_auth_required" "$WORK/db_auth" > "$WORK/auth_missing"
+# Em PR, producao ainda nao recebeu as migrations do proprio PR. Uma RPC nova
+# listada no baseline e que ainda nao existe no banco nao perdeu grant nenhum:
+# ela nasce com GRANT EXECUTE para authenticated na migration que a cria. So
+# falha se a funcao EXISTE em producao e perdeu o EXECUTE (regressao real).
+# Em push/schedule/dispatch o guard segue estrito: funcao exigida ausente = erro.
+if [[ "${GITHUB_EVENT_NAME:-}" == "pull_request" ]]; then
+  awk -F'|' '{ print $1 }' "$WORK/grants.raw" | sort -u > "$WORK/db_funcs"
+  comm -12 "$WORK/auth_missing" "$WORK/db_funcs" > "$WORK/auth_missing_em_prod"
+  comm -23 "$WORK/auth_missing" "$WORK/db_funcs" > "$WORK/auth_novas"
+  if [[ -s "$WORK/auth_novas" ]]; then
+    echo "::notice::RPCs exigidas pelo front ainda nao existem em producao (nascem nas migrations deste PR):"
+    print_list "$WORK/auth_novas"
+  fi
+  mv "$WORK/auth_missing_em_prod" "$WORK/auth_missing"
+fi
 if [[ -s "$WORK/auth_missing" ]]; then
   echo "::error::RPCs do frontend que DEIXARAM de ser executaveis por authenticated:"
   print_list "$WORK/auth_missing"

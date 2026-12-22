@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import type { QueryClient } from "@tanstack/react-query";
 import { OrgMismatchError, MissingOrgContextError } from "@/integrations/supabase/withOrg";
 import { supabase } from "@/integrations/supabase/client";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 let qcRef: QueryClient | null = null;
 
@@ -151,7 +152,7 @@ async function refreshOrgAndRetry(): Promise<boolean> {
       handleOrgError(err);
     } else {
       toast.error("Falha ao reexecutar", {
-        description: err instanceof Error ? err.message : String(err),
+        description: traduzirErroTecnico(err),
       });
     }
     return false;

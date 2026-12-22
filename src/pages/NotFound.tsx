@@ -23,12 +23,12 @@ const NotFound = () => {
             <ArrowLeft className="h-3.5 w-3.5 mr-2" />
             Voltar
           </Button>
-          <Link to="/">
-            <Button size="sm">
+          <Button size="sm" asChild>
+            <Link to="/">
               <Home className="h-3.5 w-3.5 mr-2" />
               Dashboard
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </div>
     </div>

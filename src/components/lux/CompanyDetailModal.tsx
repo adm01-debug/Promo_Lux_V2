@@ -3,7 +3,7 @@ import { useResetOnChange } from "@/hooks/useSyncedState";
 import {
   Building2, MapPin, Tag, Globe, Mail, Phone, Radar, ExternalLink,
   Briefcase, DollarSign, Users, Loader2,
-  Clock, Zap, User, History, Camera
+  Clock, Zap, User, History, Camera, ShieldCheck
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getScoreTextClass, getScoreBgClass, lifecycleBadgeClass, lifecycleLabel } from "@/components/lux/company-filters-utils";
@@ -28,6 +28,7 @@ import { TechStackTab } from "@/components/lux/company-detail/tabs/TechStackTab"
 import { GoogleTab } from "@/components/lux/company-detail/tabs/GoogleTab";
 import { LifecycleTab } from "@/components/lux/company-detail/tabs/LifecycleTab";
 import { SocialTab } from "@/components/lux/company-detail/tabs/SocialTab";
+import { ConsentTab } from "@/components/lux/company-detail/tabs/ConsentTab";
 import { FirmographicsPanel } from "@/components/lux/company-detail/FirmographicsPanel";
 
 const getScoreColor = (score: number) => getScoreTextClass(score);
@@ -36,6 +37,7 @@ const getScoreBg = (score: number) => getScoreBgClass(score, "padrao");
 
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
+import { camposDoEnriquecimento } from "@/lib/cnpjEnrichPatch";
 
 interface Company {
   id: string;
@@ -130,12 +132,7 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
         toast({ title: "Enriquecimento indisponível", description: "O provedor não retornou dados para este CNPJ. Tente novamente em alguns minutos.", variant: "destructive" });
         return;
       }
-      const patch: Record<string, string> = {};
-      if (!company.sector && result.sector) patch.sector = result.cnae_code ? `${result.sector} (CNAE ${result.cnae_code})` : result.sector;
-      if (!company.location && result.location) patch.location = result.location;
-      if (!company.email && result.email) patch.email = result.email;
-      if (!company.phone && result.phone) patch.phone = result.phone;
-      if (!company.employees && result.size) patch.employees = result.size;
+      const patch = camposDoEnriquecimento(company, result);
       const filled = Object.keys(patch).length;
       // Envia `version` para o optimistic locking do withOrg (`.eq("version", ...)`):
       // se outro usuario salvou a empresa enquanto este modal estava aberto, o
@@ -341,6 +338,9 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
             <TabsTrigger value="social" className="text-xs data-[state=active]:bg-primary/10 data-[state=active]:text-primary rounded-md gap-1.5">
               <Camera className="h-3 w-3" /> Social
             </TabsTrigger>
+            <TabsTrigger value="consent" className="text-xs data-[state=active]:bg-primary/10 data-[state=active]:text-primary rounded-md gap-1.5">
+              <ShieldCheck className="h-3 w-3" /> Consentimento
+            </TabsTrigger>
           </TabsList>
 
 
@@ -355,6 +355,11 @@ export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetai
             {/* Contacts Tab */}
             <TabsContent value="contacts" className="p-5 space-y-2 mt-0">
               <ContactsTab contacts={contacts} isLoading={isLoading} />
+            </TabsContent>
+
+            {/* Consent Tab — H16 */}
+            <TabsContent value="consent" className="p-5 space-y-3 mt-0">
+              <ConsentTab companyId={company.id} contacts={contacts} isLoading={isLoading} />
             </TabsContent>
 
             {/* Timeline Tab */}

@@ -15,6 +15,7 @@ import {
   type ConsumoDaChave,
 } from "@/lib/apiRateLimit";
 import { toast } from "sonner";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 export function ApiKeysPanel() {
   const { data: keys = [], createKey, revokeKey, deleteKey } = useApiKeys();
@@ -24,6 +25,7 @@ export function ApiKeysPanel() {
   const [scopes, setScopes] = useState<string[]>(["read"]);
   const [createdKey, setCreatedKey] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const confirmarAcao = useConfirmarAcao();
 
   const submit = async () => {
     if (!name.trim()) return;
@@ -81,11 +83,29 @@ export function ApiKeysPanel() {
             </div>
             <div className="flex gap-1">
               {k.active && (
-                <Button size="icon" variant="ghost" onClick={() => revokeKey.mutate(k.id)} title="Revogar" aria-label={`Revogar a chave ${k.name}`}>
+                <Button size="icon" variant="ghost" onClick={() =>
+                    void confirmarAcao(
+                      {
+                        titulo: "Revogar esta chave?",
+                        descricao: `Qualquer integração que use "${k.name}" para de funcionar na hora. A chave não volta a valer.`,
+                        rotulo: "Revogar chave",
+                      },
+                      () => revokeKey.mutate(k.id),
+                    )
+                  } title="Revogar" aria-label={`Revogar a chave ${k.name}`}>
                   <Power className="h-3.5 w-3.5" aria-hidden="true" />
                 </Button>
               )}
-              <Button size="icon" variant="ghost" onClick={() => deleteKey.mutate(k.id)} title="Excluir" aria-label={`Excluir a chave ${k.name}`}>
+              <Button size="icon" variant="ghost" onClick={() =>
+                  void confirmarAcao(
+                    {
+                      titulo: "Excluir esta chave?",
+                      descricao: `A chave "${k.name}" some da lista e não há como recuperá-la.`,
+                      rotulo: "Excluir chave",
+                    },
+                    () => deleteKey.mutate(k.id),
+                  )
+                } title="Excluir" aria-label={`Excluir a chave ${k.name}`}>
                 <Trash2 className="h-3.5 w-3.5 text-destructive" aria-hidden="true" />
               </Button>
             </div>

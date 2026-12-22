@@ -143,9 +143,19 @@ type Caller =
   | { kind: "denied"; status: number; reason: string };
 
 /**
- * Portao de entrada. Aceita credencial de servico (cron) OU sessao com papel
- * admin em alguma organizacao. O x-mcp-secret, quando configurado, e exigido
- * em cima disso -- camada extra, nunca a unica.
+ * Portao de entrada. Aceita credencial de servico (cron) OU sessao de
+ * ADMIN DE PLATAFORMA (`public.user_roles`, lido por `has_role`). O
+ * x-mcp-secret, quando configurado, e exigido em cima disso -- camada extra,
+ * nunca a unica.
+ *
+ * A-001 (critico): antes bastava ser admin de QUALQUER organizacao
+ * (`organization_members.eq('role','admin')`, sem filtro de org). Como a policy
+ * de INSERT de `organizations` deixa qualquer pessoa criar a propria empresa e
+ * o gatilho `handle_new_organization` ja a torna admin dela, qualquer conta
+ * nova virava admin em 2 passos e esta rota le o banco inteiro -- dado de todos
+ * os clientes, cofre de chaves e lista de usuarios. Papel de organizacao nao
+ * serve de portao aqui: o que esta rota expoe e da plataforma, nao da
+ * organizacao.
  */
 async function authorize(req: Request, supabaseUrl: string, anonKey: string, serviceKey: string): Promise<Caller> {
   const secretHeader = req.headers.get("x-mcp-secret");
@@ -170,16 +180,25 @@ async function authorize(req: Request, supabaseUrl: string, anonKey: string, ser
 
   const callerId = claimsData.user.id as string;
   const adminClient = createClient(supabaseUrl, serviceKey);
-  const { data: adminRows } = await adminClient
-    .from("organization_members")
-    .select("id")
-    .eq("user_id", callerId)
-    .eq("role", "admin")
-    .limit(1);
+  // `has_role` tambem recusa quem esta bloqueado por IP (`ip_blocked_org`), por
+  // isso a RPC em vez de ler `user_roles` direto. Erro de RPC recusa: portao que
+  // falha abrindo nao e portao.
+  const { data: ehAdminDePlataforma, error: papelErr } = await adminClient.rpc("has_role", {
+    _user_id: callerId,
+    _role: "admin",
+  });
 
-  if (!adminRows || adminRows.length === 0) {
-    await recordDenial(adminClient, { reason: "admin_role_required", actorId: callerId, req });
-    return { kind: "denied", status: 403, reason: "admin_role_required" };
+  if (papelErr || ehAdminDePlataforma !== true) {
+    await recordDenial(adminClient, {
+      reason: papelErr ? "platform_admin_check_failed" : "platform_admin_required",
+      actorId: callerId,
+      req,
+    });
+    return {
+      kind: "denied",
+      status: papelErr ? 503 : 403,
+      reason: papelErr ? "platform_admin_check_failed" : "platform_admin_required",
+    };
   }
 
   if (!secretOk) {

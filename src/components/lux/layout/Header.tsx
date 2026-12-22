@@ -76,9 +76,11 @@ export const Header = memo(({
     }
   }, [searchExpanded]);
 
-  const openCommandPalette = () => {
+  // A-090: o Enter abria a paleta e jogava fora o texto digitado aqui. Agora o
+  // texto vai junto e a paleta já abre com a busca preenchida.
+  const openCommandPalette = (texto = "") => {
     setSearchExpanded(false);
-    document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true }));
+    window.dispatchEvent(new CustomEvent("lux:abrir-paleta", { detail: { texto } }));
   };
 
   return (
@@ -132,7 +134,7 @@ export const Header = memo(({
                   autoComplete="off"
                   className="w-full h-9 pl-9 pr-20 rounded-xl bg-secondary/40 border border-border/40 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40 transition-all"
                   onKeyDown={(e) => {
-                    if (e.key === "Enter") openCommandPalette();
+                    if (e.key === "Enter") openCommandPalette(e.currentTarget.value);
                     if (e.key === "Escape") setSearchExpanded(false);
                   }}
                   onBlur={() => setSearchExpanded(false)}
@@ -179,7 +181,7 @@ export const Header = memo(({
                 variant="ghost"
                 size="icon"
                 className="h-8 w-8 text-muted-foreground hover:text-foreground sm:hidden"
-                onClick={openCommandPalette}
+                onClick={() => openCommandPalette()}
                 aria-label="Buscar"
               >
                 <Search className="h-4 w-4" />

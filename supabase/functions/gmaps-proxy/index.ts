@@ -1328,6 +1328,7 @@ serve(async (req) => {
       interface Alvo {
         company_id?: string;
         location: string;
+        version?: number;
       }
       const alvos: Alvo[] = [];
       const vistos = new Set<string>();
@@ -1345,7 +1346,7 @@ serve(async (req) => {
       if (parsed.data.company_ids?.length) {
         let consulta = supabase
           .from("companies")
-          .select("id, location")
+          .select("id, location, version")
           .in("id", parsed.data.company_ids);
         // Sem esse filtro um usuario poderia geocodificar (e gravar) empresa
         // de outra organizacao so sabendo o id.
@@ -1357,6 +1358,10 @@ serve(async (req) => {
           adicionar({
             company_id: empresa.id as string,
             location: empresa.location as string,
+            version:
+              typeof empresa.version === "number"
+                ? (empresa.version as number)
+                : undefined,
           });
         }
       }
@@ -1368,23 +1373,34 @@ serve(async (req) => {
         lng: number | null;
       }> = [];
       let gravadas = 0;
+      let conflitos = 0;
 
       for (const alvo of alvos) {
         const coords = await geocodificar(alvo.location);
         resultados.push({ ...alvo, lat: coords?.lat ?? null, lng: coords?.lng ?? null });
 
         if (!coords || !alvo.company_id) continue;
+        // A-119: a gravação leva `version` (o trigger incrementa a cada edição).
+        // Se outra pessoa alterou a empresa enquanto a fila rodava, o update casa
+        // zero linhas — nada é sobrescrito e a empresa entra em `conflitos`.
         let atualizacao = supabase
           .from("companies")
           .update({ lat: coords.lat, lng: coords.lng })
           .eq("id", alvo.company_id);
         if (userOrgId) atualizacao = atualizacao.eq("organization_id", userOrgId);
-        const { error: erroUpdate } = await atualizacao;
+        if (typeof alvo.version === "number") {
+          atualizacao = atualizacao.eq("version", alvo.version);
+        }
+        const { data: gravado, error: erroUpdate } = await atualizacao.select("id");
         if (erroUpdate) {
           log.warn("geocode_update_failed", {
             company_id: alvo.company_id,
             error: erroUpdate.message,
           });
+          continue;
+        }
+        if (gravado && gravado.length === 0) {
+          conflitos++;
           continue;
         }
         gravadas++;
@@ -1394,10 +1410,11 @@ serve(async (req) => {
         alvos: alvos.length,
         encontrados: resultados.filter((r) => r.lat !== null).length,
         gravadas,
+        conflitos,
         duration_ms: Math.round(performance.now() - start),
       });
 
-      return new Response(JSON.stringify({ resultados, gravadas }), {
+      return new Response(JSON.stringify({ resultados, gravadas, conflitos }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }

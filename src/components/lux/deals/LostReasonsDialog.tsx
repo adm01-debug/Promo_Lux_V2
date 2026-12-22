@@ -9,6 +9,7 @@ import {
   useLostReasons, useLostReasonStats, useLostReasonSeed,
   CATEGORY_LABEL, type LostReasonCategory,
 } from "@/hooks/useLostReasons";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import type { Deal } from "@/hooks/useDeals";
 import { groupByCurrency, formatCurrencyTotals, type CurrencyTotal } from "@/lib/money";
 import { useCan } from "@/hooks/usePermissions";
@@ -30,6 +31,7 @@ export function LostReasonsDialog({
   deals: Deal[];
 }) {
   const { reasons, isLoading, createReason, updateReason, deleteReason } = useLostReasons();
+  const confirmarAcao = useConfirmarAcao();
   const { data: stats = [], isLoading: statsLoading } = useLostReasonStats();
   useLostReasonSeed();
   // Catálogo de motivos: `sdr+` cria, só admin remove (RLS em produção).
@@ -149,7 +151,16 @@ export function LostReasonsDialog({
                     {podeRemover && (
                       <Button
                         variant="ghost" size="icon" className="h-7 w-7 shrink-0 text-muted-foreground hover:text-destructive"
-                        onClick={() => deleteReason.mutate(r.id)}
+                        onClick={() =>
+                          void confirmarAcao(
+                            {
+                              titulo: "Remover este motivo de perda?",
+                              descricao: `"${r.label}" some da lista de opções. Os negócios já marcados com ele continuam como estão.`,
+                              rotulo: "Remover motivo",
+                            },
+                            () => deleteReason.mutate(r.id),
+                          )
+                        }
                         title="Remover motivo"
                         aria-label="Remover motivo"
                       >

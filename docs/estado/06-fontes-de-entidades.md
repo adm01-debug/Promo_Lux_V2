@@ -16,9 +16,17 @@ sobre o mesmo fornecedor.
 | Colaboradores da Promo Brindes e seus cargos | Departamento Pessoal V3 | `frjbfeamybqsejlvmqbl` | `adm01-debug/Departamento_Pessoal_V3` |
 | Produtos e como podem ser personalizados     | Promo_Gifts_V4          | `doufsxqlfjyuvxuezpln` | `adm01-debug/Promo_Gifts_V4`          |
 
-Estado medido: `grep -rniE "\bsingu_v?[0-9]*\b|pgxfvjmuubtbowutlide|frjbfeamybqsejlvmqbl" src/ supabase/`
-→ **zero** referências no código. Hoje os dois sistemas e o LUX são ilhas: o LUX
-não lê nenhuma dessas fontes. É um vínculo a construir, não um vínculo rompido.
+Estado medido em **2026-12-17** (a frase anterior, "zero referências / vínculo a
+construir", era de 2026-12-07 e ficou defasada no dia seguinte): o vínculo
+**existe e roda em produção**. `supabase/functions/sync-espelho/index.ts:55,63`
+aponta para `pgxfvjmuubtbowutlide` (Singu_V2) e `frjbfeamybqsejlvmqbl`
+(Departamento Pessoal V3); o cron `sync-espelho-6h` (`17 */6 * * *`) está ativo e
+as cópias têm dado: `mirror_suppliers` 3,6 MB, `mirror_contacts` 1,7 MB,
+`mirror_carriers` 655 KB, `mirror_employees` 131 KB (snapshot de
+`origin/contexto:docs/contexto/supabase/` de 2026-12-17 04:57 UTC).
+O que **continua sem existir** é o caminho de volta: nenhuma escrita do LUX para
+o Singu — ver DD-46 e `docs/auditoria-planejado/13-cruzamento-ecossistema-2026-12-17.md` §3.
+Produtos (`Promo_Gifts_V4`) seguem sem nenhuma referência: esse sim é vínculo a construir.
 
 > Cuidado com a busca ingênua: `grep -i singu` devolve 37 linhas em `src/` — todas
 > de "**singu**lar" em `orgErrorHandler.ts` e num teste. O limite de palavra

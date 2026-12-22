@@ -478,6 +478,25 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: 
     }
   }
 
+  // H16 — consentimento por titular (LGPD art. 8): quem registrou revogacao da
+  // finalidade `marketing_email` nao recebe a campanha, mesmo sem nunca ter
+  // passado pelo descadastro. Titular sem registro continua recebendo (mesma
+  // regra de `consentimento_permite`, default = libera).
+  const consentRevoked = new Set<string>();
+  if (batchEmails.length > 0) {
+    const { data: consentRows, error: consentErr } = await admin
+      .from("consentimento_atual")
+      .select("subject_email")
+      .eq("organization_id", campaign.organization_id)
+      .eq("finalidade", "marketing_email")
+      .eq("status", "revogado")
+      .in("subject_email", batchEmails);
+    if (consentErr) throw new Error(`load consent: ${consentErr.message}`);
+    for (const row of consentRows ?? []) {
+      if (row?.subject_email) consentRevoked.add(String(row.subject_email).toLowerCase());
+    }
+  }
+
 
 
   let fresh: EmailAccount;
@@ -565,6 +584,17 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: 
       await admin.rpc("advance_recipient_step", {
         _recipient_id: r.id, _next_step: steps.length, _next_action_at: new Date().toISOString(),
         _completed: true, _error: "suppressed",
+      });
+      continue;
+    }
+
+    // Consentimento revogado (H16): nao envia e encerra a sequencia. Nao grava
+    // evento de descadastro para nao inflar a metrica de opt-out — a prova de
+    // quem revogou ja esta em `consent_records`.
+    if (consentRevoked.has(r.email.trim().toLowerCase())) {
+      await admin.rpc("advance_recipient_step", {
+        _recipient_id: r.id, _next_step: steps.length, _next_action_at: new Date().toISOString(),
+        _completed: true, _error: "consent_revoked",
       });
       continue;
     }
