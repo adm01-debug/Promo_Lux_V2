@@ -201,18 +201,14 @@ jobs:
             pg_isready -h 127.0.0.1 -p 54323 -U supabase_admin >/dev/null 2>&1 && break
             sleep 2
           done
-          # `pg_dump --create` recria o banco inteiro: tabelas, funcoes, RLS,
-          # policies, triggers e grants. `--no-privileges` NAO entra, porque os
-          # grants (incluidas as 4 RPCs de anon) sao parte do que o replay prova.
-          pg_dump --create "postgresql://postgres:postgres@127.0.0.1:54322/postgres" > /tmp/replay.sql
-          # O dump e do banco `postgres` e o alvo tambem ja tem um `postgres`
-          # (POSTGRES_DB acima). Restaurar o script cru falha em
-          # `CREATE DATABASE postgres` / `\connect postgres` com "database
-          # already exists" (run 51126002765, exit 3). As diretivas de nivel de
-          # banco saem do script: o container alvo ja e o banco certo e o dump
-          # roda dentro dele, entao nada depende de cria-lo de novo.
-          grep -v -E '^(CREATE|DROP) DATABASE |^\connect |^\restrict ' /tmp/replay.sql > /tmp/replay-schema.sql
-          psql -v ON_ERROR_STOP=1 "postgresql://supabase_admin:postgres@127.0.0.1:54323/postgres" -f /tmp/replay-schema.sql
+          # Dump SEM `--create`: o container alvo ja tem o banco `postgres`
+          # (POSTGRES_DB acima), entao este e o banco restaurado. `--create`
+          # gerava `CREATE DATABASE postgres` e o restore morria com
+          # "database \"postgres\" already exists" (run 51126002765, exit 3).
+          # `--no-privileges` NAO entra: os grants (incluidas as 4 RPCs de anon)
+          # sao parte do que o replay precisa provar.
+          pg_dump "postgresql://postgres:postgres@127.0.0.1:54322/postgres" > /tmp/replay.sql
+          psql -v ON_ERROR_STOP=1 "postgresql://supabase_admin:postgres@127.0.0.1:54323/postgres" -f /tmp/replay.sql
           docker commit replay-build "$IMG_ALVO"
 
       - name: Entrar no ghcr.io
