@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 90,
+ "total": 99,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 78,
+  "lib": 87,
   "python": 5
  },
  "arquivos": [
@@ -305,14 +305,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 72,
+   "usado_por": 78,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -336,7 +336,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 46,
+   "usado_por": 47,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -367,7 +367,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -421,7 +421,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 145,
+   "usado_por": 155,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -432,7 +432,7 @@
     "lib/api",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -449,7 +449,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 9390,
+   "linhas": 9803,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -490,7 +490,7 @@
     "setOrgErrorListener"
    ],
    "export_default": null,
-   "linhas": 533,
+   "linhas": 548,
    "tabelas": [],
    "rpcs": [
     "lixeira_excluir_definitivo",
@@ -503,7 +503,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 80,
+   "usado_por": 83,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -512,7 +512,36 @@
     "lib/api",
     "pages"
    ],
-   "coberto_por_testes": 22,
+   "coberto_por_testes": 23,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/acaoDeAtalho.ts",
+   "camada": "lib",
+   "exports": [
+    "AcaoDeAtalho",
+    "acaoDeAtalhoPendente",
+    "limparAcaoDeAtalho",
+    "pedirAcaoDeAtalho",
+    "useAcaoDeAtalho"
+   ],
+   "export_default": null,
+   "linhas": 74,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "components/lux"
+   ],
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -561,7 +590,7 @@
     "gmapsApi"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 163,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -823,6 +852,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/cnpjEnrichPatch.ts",
+   "camada": "lib",
+   "exports": [
+    "EmpresaEnriquecivel",
+    "camposDoEnriquecimento"
+   ],
+   "export_default": null,
+   "linhas": 35,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/lux"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/cohort.ts",
    "camada": "lib",
    "exports": [
@@ -837,6 +890,34 @@
    ],
    "export_default": null,
    "linhas": 107,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/lux"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/companyFacets.ts",
+   "camada": "lib",
+   "exports": [
+    "ContagemDeValor",
+    "ContagensDeEmpresas",
+    "LinhaDeEmpresa",
+    "comoFacetas",
+    "contagensDeLinhas",
+    "lerContagens"
+   ],
+   "export_default": null,
+   "linhas": 111,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -896,9 +977,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
-    "components/lux"
+    "components/lux",
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -999,7 +1081,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/lux"
    ],
@@ -1036,7 +1118,7 @@
     "CFO",
     "CTO"
    ],
-   "usado_por": 14,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components/lux",
     "hooks"
@@ -1171,10 +1253,36 @@
    "camada": "lib",
    "exports": [
     "diasDeAtraso",
-    "listaDeTexto"
+    "listaDeTexto",
+    "resumoDoApagamento"
    ],
    "export_default": null,
-   "linhas": 35,
+   "linhas": 73,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/lux",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/edgeFunctionError.ts",
+   "camada": "lib",
+   "exports": [
+    "mensagemDoMotivo",
+    "motivoDaFalhaDaEdge"
+   ],
+   "export_default": null,
+   "linhas": 37,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1237,7 +1345,7 @@
    "usado_por_modulos": [
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -1347,7 +1455,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/lux",
     "lib"
@@ -1518,6 +1626,37 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components/lux"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/jobReportCsv.ts",
+   "camada": "lib",
+   "exports": [
+    "EmpresaDoRelatorio",
+    "EtapaDoRelatorio",
+    "JobDoRelatorio",
+    "ResultadoDoRelatorio",
+    "baixarRelatorioDoJob",
+    "montarRelatorioDoJob"
+   ],
+   "export_default": null,
+   "linhas": 154,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/lux",
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -1772,6 +1911,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/mensagensDeErro.ts",
+   "camada": "lib",
+   "exports": [
+    "mensagemDeErro",
+    "textoDoErro",
+    "traduzirErroTecnico"
+   ],
+   "export_default": null,
+   "linhas": 239,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 17,
+   "usado_por_modulos": [
+    "components/lux",
+    "hooks",
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/mfa-policy.ts",
    "camada": "lib",
    "exports": [
@@ -1796,7 +1962,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "contexts",
     "hooks"
@@ -1834,6 +2000,55 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/monitoringJobStatus.ts",
+   "camada": "lib",
+   "exports": [
+    "ROTULO_DO_STATUS",
+    "TERMINAIS",
+    "podeCancelar",
+    "rotuloDoStatus"
+   ],
+   "export_default": null,
+   "linhas": 27,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/motivoDeEntregaDeWebhook.ts",
+   "camada": "lib",
+   "exports": [
+    "explicarMotivoDaEntrega"
+   ],
+   "export_default": null,
+   "linhas": 28,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/lux"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/orgErrorHandler.ts",
    "camada": "lib",
    "exports": [
@@ -1855,7 +2070,7 @@
     "viewForTable"
    ],
    "export_default": null,
-   "linhas": 602,
+   "linhas": 603,
    "tabelas": [],
    "rpcs": [
     "record_org_violation"
@@ -2548,11 +2763,10 @@
     "cn",
     "createTraceparent",
     "generateSpanId",
-    "generateTraceId",
-    "parseTraceparent"
+    "generateTraceId"
    ],
    "export_default": null,
-   "linhas": 36,
+   "linhas": 29,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2659,6 +2873,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/workflowRunEvents.ts",
+   "camada": "lib",
+   "exports": [
+    "detalhesDoEvento"
+   ],
+   "export_default": null,
+   "linhas": 40,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/lux"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/workflows/agenda.ts",
    "camada": "lib",
    "exports": [
@@ -2734,10 +2971,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 35,
+   "usado_por": 37,
    "usado_por_modulos": [
     "components/lux",
-    "hooks"
+    "hooks",
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false

@@ -73,6 +73,7 @@
    "src/lib/safe-next-path.ts",
    "src/pages/AcceptInvite.tsx",
    "src/pages/AdminCompanies.tsx",
+   "src/pages/AdminPlatform.tsx",
    "src/pages/CnpjSettingsPage.tsx",
    "src/pages/EmbedBI.tsx",
    "src/pages/HelpCenter.tsx",
@@ -209,10 +210,12 @@
    "src/contexts/demo-context.ts",
    "src/hooks/unsaved-changes-context.ts",
    "src/hooks/use-toast.ts",
+   "src/hooks/useConfirmarAcao.ts",
    "src/hooks/usePermissions.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/acaoDeAtalho.ts",
    "src/lib/campaign-start.ts",
    "src/lib/campaigns.ts",
    "src/lib/demoData.ts",
@@ -230,6 +233,7 @@
   ],
   "src/components/lux/CommandPalette.tsx": [
    "src/components/lux/command-palette/commandPaletteData.ts",
+   "src/components/lux/companies/companyListFilters.ts",
    "src/components/lux/layout/nav-items.ts",
    "src/components/ui/command.tsx",
    "src/contexts/active-org-context.ts",
@@ -237,8 +241,8 @@
    "src/hooks/useNavigationHistory.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/useRecentViews.ts",
-   "src/hooks/useSyncedState.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/acaoDeAtalho.ts"
   ],
   "src/components/lux/CompaniesMapView.tsx": [
    "src/components/lux/map/MapFilters.tsx",
@@ -274,18 +278,25 @@
    "src/contexts/demo-context.ts",
    "src/hooks/confirm-context.ts",
    "src/hooks/use-toast.ts",
+   "src/hooks/useCnpjEnrich.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/usePersistedFilters.ts",
    "src/hooks/useSyncedState.ts",
+   "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/acaoDeAtalho.ts",
+   "src/lib/cnpjEnrichPatch.ts",
+   "src/lib/companyFacets.ts",
    "src/lib/demoData.ts",
    "src/lib/exportCSV.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/write-guard.ts"
   ],
   "src/components/lux/CompanyDetailModal.tsx": [
    "src/components/lux/LuxImage.tsx",
    "src/components/lux/company-detail/CopyButton.tsx",
    "src/components/lux/company-detail/FirmographicsPanel.tsx",
+   "src/components/lux/company-detail/tabs/ConsentTab.tsx",
    "src/components/lux/company-detail/tabs/ContactsTab.tsx",
    "src/components/lux/company-detail/tabs/GoogleTab.tsx",
    "src/components/lux/company-detail/tabs/LifecycleTab.tsx",
@@ -307,13 +318,15 @@
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/cnpjEnrichPatch.ts",
    "src/lib/sanitize.ts",
    "src/lib/write-guard.ts"
   ],
   "src/components/lux/CompanyFilters.tsx": [
    "src/components/lux/company-filters-utils.ts",
    "src/components/ui/input.tsx",
-   "src/hooks/use-mobile.tsx"
+   "src/hooks/use-mobile.tsx",
+   "src/lib/companyFacets.ts"
   ],
   "src/components/lux/CompanyOpenHours.tsx": [
    "src/components/ui/badge.tsx",
@@ -381,6 +394,7 @@
    "src/components/ui/button.tsx"
   ],
   "src/components/lux/DealsView.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/lux/deals/AcoesDoDiaPanel.tsx",
    "src/components/lux/deals/AddDealDialog.tsx",
    "src/components/lux/deals/DealCard.tsx",
@@ -425,6 +439,7 @@
    "src/lib/visibility.ts"
   ],
   "src/components/lux/EmailSuppressionsView.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/lux/EmptyState.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
@@ -485,6 +500,7 @@
    "src/contexts/auth-context.ts",
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/acaoDeAtalho.ts",
    "src/lib/api/gmaps.ts",
    "src/lib/schemas/scrapeJob.ts"
   ],
@@ -504,6 +520,7 @@
    "src/components/ui/slider.tsx",
    "src/contexts/active-org-context.ts",
    "src/hooks/unsaved-changes-context.ts",
+   "src/hooks/useConfirmarAcao.ts",
    "src/hooks/useICPConfig.ts",
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/withOrg.ts",
@@ -535,6 +552,7 @@
    "src/contexts/auth-context.ts",
    "src/contexts/demo-context.ts",
    "src/hooks/use-toast.ts",
+   "src/hooks/useConfirmarAcao.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
@@ -545,7 +563,9 @@
    "src/lib/write-guard.ts"
   ],
   "src/components/lux/KeyboardShortcutsDialog.tsx": [
-   "src/components/ui/dialog.tsx"
+   "src/components/lux/layout/nav-items.ts",
+   "src/components/ui/dialog.tsx",
+   "src/hooks/useNavigationHistory.ts"
   ],
   "src/components/lux/LushaIntelligenceView.tsx": [
    "src/components/lux/lusha/DecisionMakersGrid.tsx",
@@ -574,6 +594,7 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
+   "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/useFeatureFlags.ts",
    "src/hooks/usePermissions.ts",
@@ -727,6 +748,7 @@
    "src/components/ui/select.tsx",
    "src/contexts/auth-context.ts",
    "src/hooks/use-toast.ts",
+   "src/hooks/useConfirmarAcao.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
@@ -745,6 +767,7 @@
    "src/components/lux/settings/AvatarUploader.tsx",
    "src/components/lux/settings/CrmPanel.tsx",
    "src/components/lux/settings/DsarPanel.tsx",
+   "src/components/lux/settings/ExposicaoDeVisitanteCard.tsx",
    "src/components/lux/settings/IpAllowlistPanel.tsx",
    "src/components/lux/settings/LeadScoreModelPanel.tsx",
    "src/components/lux/settings/MFASetup.tsx",
@@ -755,6 +778,7 @@
    "src/components/lux/settings/PushNotificationsPanel.tsx",
    "src/components/lux/settings/RLSRegistryCoverage.tsx",
    "src/components/lux/settings/RLSVerificationPanel.tsx",
+   "src/components/lux/settings/RestosDeEmpresaApagadaCard.tsx",
    "src/components/lux/settings/ScimPanel.tsx",
    "src/components/lux/settings/WarmupPanel.tsx",
    "src/components/lux/settings/crm-conectores.ts",
@@ -792,6 +816,7 @@
   ],
   "src/components/lux/StatsGrid.tsx": [
    "src/hooks/useDashboardData.ts",
+   "src/hooks/useDashboardSparklines.ts",
    "src/lib/money.ts",
    "src/lib/utils.ts"
   ],
@@ -812,6 +837,10 @@
    "src/components/lux/skeletons/DashboardSkeleton.tsx",
    "src/components/lux/skeletons/SkeletonPrimitives.tsx"
   ],
+  "src/components/lux/VoltarAoApp.tsx": [
+   "src/components/ui/button.tsx",
+   "src/lib/deepLink.ts"
+  ],
   "src/components/lux/WorkflowsView.tsx": [
    "src/components/automation/WorkflowEditor.tsx",
    "src/components/lux/DataError.tsx",
@@ -831,11 +860,43 @@
    "src/hooks/usePermissions.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/acaoDeAtalho.ts",
    "src/lib/api/workflows.ts",
    "src/lib/demoData.ts",
    "src/lib/utils.ts",
    "src/lib/workflows/eventos.ts",
    "src/lib/write-guard.ts"
+  ],
+  "src/components/lux/admin/MfaDaPlataformaCard.tsx": [
+   "src/components/lux/DataError.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/confirm-context.ts",
+   "src/hooks/usePoliticaMfaDaPlataforma.ts"
+  ],
+  "src/components/lux/admin/NovidadesAdminCard.tsx": [
+   "src/components/lux/DataError.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/confirm-context.ts",
+   "src/hooks/useChangelog.ts",
+   "src/hooks/useNovidadesAdmin.ts"
+  ],
+  "src/components/lux/admin/PapeisGlobaisCard.tsx": [
+   "src/components/lux/DataError.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/confirm-context.ts",
+   "src/hooks/usePapeisGlobais.ts"
   ],
   "src/components/lux/analytics/AnimatedDonut.tsx": [
    "src/components/lux/analytics/AnimatedCounter.tsx"
@@ -926,10 +987,8 @@
   "src/components/lux/analytics/useAnalyticsData.ts": [
    "src/components/lux/analytics/analytics-constants.ts",
    "src/contexts/active-org-context.ts",
-   "src/contexts/demo-context.ts",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/withOrg.ts",
-   "src/lib/demoData.ts"
+   "src/integrations/supabase/withOrg.ts"
   ],
   "src/components/lux/analytics/useAtribuicao.ts": [
    "src/contexts/active-org-context.ts",
@@ -1009,6 +1068,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/lux/automations/AutomationsRealtimeView.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/lux/automations/AutomationEventsFeed.tsx",
    "src/components/lux/automations/AutomationKpiCards.tsx",
    "src/components/lux/automations/AutomationQueuePanel.tsx",
@@ -1151,6 +1211,15 @@
    "src/components/lux/company-filters-utils.ts",
    "src/hooks/useCompanyLifecycle.ts"
   ],
+  "src/components/lux/company-detail/tabs/ConsentTab.tsx": [
+   "src/components/lux/company-detail/tabs/EmptyTab.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/contexts/active-org-context.ts",
+   "src/hooks/use-toast.ts",
+   "src/hooks/useCompanyDetails.ts",
+   "src/hooks/useConsentimento.ts"
+  ],
   "src/components/lux/company-detail/tabs/ContactsTab.tsx": [
    "src/components/lux/company-detail/CopyButton.tsx",
    "src/components/lux/company-detail/tabs/EmptyTab.tsx",
@@ -1261,6 +1330,7 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
+   "src/hooks/useConfirmarAcao.ts",
    "src/hooks/useDeals.ts",
    "src/hooks/useLostReasons.ts",
    "src/hooks/usePermissions.ts",
@@ -1281,6 +1351,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/hooks/useApiKeys.ts",
+   "src/hooks/useConfirmarAcao.ts",
    "src/lib/apiRateLimit.ts"
   ],
   "src/components/lux/integrations/AuthUrlConfirmDialog.tsx": [
@@ -1299,6 +1370,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useBiEmbedTokens.ts",
+   "src/hooks/useConfirmarAcao.ts",
    "src/lib/bi-embed.ts"
   ],
   "src/components/lux/integrations/DeliverabilityCheckDialog.tsx": [
@@ -1426,7 +1498,9 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/sheet.tsx",
+   "src/hooks/useConfirmarAcao.ts",
    "src/hooks/useWebhooks.ts",
+   "src/lib/motivoDeEntregaDeWebhook.ts",
    "src/lib/utils.ts"
   ],
   "src/components/lux/layout/Header.tsx": [
@@ -1491,6 +1565,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/lux/lusha/LushaCreditUsagePanel.tsx": [
+   "src/components/lux/lusha/rotuloDaOperacao.ts",
    "src/components/lux/monitoring/PainelComEstado.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -1512,7 +1587,6 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tooltip.tsx",
    "src/contexts/auth-context.ts",
-   "src/hooks/oracleV2Helpers.ts",
    "src/hooks/useOracleV2.ts",
    "src/hooks/useOrganizations.ts",
    "src/integrations/supabase/client.ts",
@@ -1540,6 +1614,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/table.tsx",
+   "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts"
@@ -1796,6 +1871,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/jobReportCsv.ts",
    "src/lib/utils.ts",
    "src/lib/write-guard.ts"
   ],
@@ -1866,7 +1942,8 @@
    "src/components/ui/label.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useReaperAlertSettings.ts",
-   "src/hooks/useSyncedState.ts"
+   "src/hooks/useSyncedState.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/monitoring/ReaperHistoryPanel.tsx": [
    "src/components/lux/monitoring/PainelComEstado.tsx",
@@ -1921,6 +1998,12 @@
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/lux/monitoring/RotinasHttpPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/useRotinasHttp.ts"
+  ],
   "src/components/lux/monitoring/ScrapeLatencyPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -1966,7 +2049,8 @@
    "src/components/ui/select.tsx",
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/exportCSV.ts"
+   "src/lib/exportCSV.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/monitoring/SlaHistoryTrendChart.tsx": [
    "src/components/lux/monitoring/slaHistoryChartData.ts"
@@ -1982,6 +2066,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/utils.ts"
   ],
   "src/components/lux/monitoring/SlaTrendChart.tsx": [
@@ -2079,6 +2164,11 @@
   "src/components/lux/onboarding/tour-position.ts": [
    "src/components/lux/onboarding/TourSteps.ts"
   ],
+  "src/components/lux/organizations/ActivityHistory.tsx": [
+   "src/components/lux/DataError.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useWorkspaceActivity.ts"
+  ],
   "src/components/lux/organizations/InviteSection.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -2161,7 +2251,8 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useOrganizations.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/settings/AccountDeletionPanel.tsx": [
    "src/components/ui/alert-dialog.tsx",
@@ -2175,7 +2266,8 @@
   "src/components/lux/settings/ActiveSessionsPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
-   "src/hooks/useActiveSessions.ts"
+   "src/hooks/useActiveSessions.ts",
+   "src/hooks/useConfirmarAcao.ts"
   ],
   "src/components/lux/settings/AuditLogExportPanel.tsx": [
    "src/components/ui/alert.tsx",
@@ -2222,12 +2314,17 @@
    "src/hooks/useDsar.ts",
    "src/lib/dsar.ts"
   ],
+  "src/components/lux/settings/ExposicaoDeVisitanteCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/components/lux/settings/IpAllowlistPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/switch.tsx",
+   "src/hooks/useConfirmarAcao.ts",
    "src/hooks/useIpAllowlist.ts"
   ],
   "src/components/lux/settings/LeadScoreModelPanel.tsx": [
@@ -2287,6 +2384,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/switch.tsx",
+   "src/hooks/useConfirmarAcao.ts",
    "src/hooks/usePushSubscription.ts"
   ],
   "src/components/lux/settings/RLSDiscoveryView.tsx": [
@@ -2316,7 +2414,13 @@
    "src/components/ui/scroll-area.tsx",
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/edgeFunctionError.ts",
    "src/lib/exportRLSReport.ts"
+  ],
+  "src/components/lux/settings/RestosDeEmpresaApagadaCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/integrations/supabase/client.ts"
   ],
   "src/components/lux/settings/ScimPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -2331,6 +2435,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/switch.tsx",
+   "src/hooks/useConfirmarAcao.ts",
    "src/hooks/useSyncedState.ts",
    "src/hooks/useWarmupProfile.ts"
   ],
@@ -2372,8 +2477,15 @@
    "src/components/lux/skeletons/ViewSkeletons.tsx",
    "src/hooks/useNavigationHistory.ts"
   ],
+  "src/components/lux/workflows/RunEventsTimeline.tsx": [
+   "src/components/lux/DataError.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useWorkflowRunEvents.ts",
+   "src/lib/workflowRunEvents.ts"
+  ],
   "src/components/lux/workflows/RunHistoryDrawer.tsx": [
    "src/components/lux/DataError.tsx",
+   "src/components/lux/workflows/RunEventsTimeline.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/sheet.tsx",
@@ -2503,11 +2615,9 @@
   "src/contexts/active-org-context.ts": [
    "src/hooks/useOrganizations.ts"
   ],
-  "src/hooks/oracleV2Helpers.ts": [
-   "src/hooks/useOracleV2.ts"
-  ],
   "src/hooks/use-toast.ts": [
-   "src/components/ui/toast.tsx"
+   "src/components/ui/toast.tsx",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/hooks/useAccountDeletion.ts": [
    "src/contexts/auth-context.ts",
@@ -2524,6 +2634,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/apiRateLimit.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/write-guard.ts"
   ],
   "src/hooks/useApiLatency.ts": [
@@ -2567,6 +2678,7 @@
    "src/hooks/useApiKeys.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/bi-embed.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/write-guard.ts"
   ],
   "src/hooks/useBottomNavSwipe.ts": [
@@ -2593,6 +2705,10 @@
    "src/lib/write-guard.ts"
   ],
   "src/hooks/useCircuitBreakers.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useCnpjAutoEnrichSetting.ts": [
+   "src/contexts/active-org-context.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useCnpjEnrich.ts": [
@@ -2631,6 +2747,16 @@
    "src/hooks/confirm-context.ts",
    "src/lib/utils.ts"
   ],
+  "src/hooks/useConfirmarAcao.ts": [
+   "src/hooks/confirm-context.ts"
+  ],
+  "src/hooks/useConsentimento.ts": [
+   "src/contexts/active-org-context.ts",
+   "src/contexts/auth-context.ts",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/write-guard.ts"
+  ],
   "src/hooks/useDashboardData.ts": [
    "src/contexts/auth-context.ts",
    "src/contexts/demo-context.ts",
@@ -2648,6 +2774,11 @@
    "src/lib/dashboard-layout.ts",
    "src/lib/write-guard.ts"
   ],
+  "src/hooks/useDashboardSparklines.ts": [
+   "src/contexts/active-org-context.ts",
+   "src/contexts/demo-context.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useDbHealth.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -2663,6 +2794,7 @@
    "src/integrations/supabase/withOrg.ts",
    "src/lib/api/workflows.ts",
    "src/lib/deal-stage-erros.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/task-recurrence.ts",
    "src/lib/write-guard.ts"
   ],
@@ -2684,7 +2816,8 @@
   "src/hooks/useDsar.ts": [
    "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/dsar.ts"
   ],
   "src/hooks/useEmailAccountAuditLog.ts": [
    "src/integrations/supabase/client.ts"
@@ -2704,6 +2837,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/write-guard.ts"
   ],
   "src/hooks/useErrosCliente.ts": [
@@ -2753,7 +2887,8 @@
   "src/hooks/useLeadScores.ts": [
    "src/contexts/auth-context.ts",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/hooks/useLeaderboard.ts": [
    "src/contexts/active-org-context.ts",
@@ -2771,6 +2906,7 @@
    "src/contexts/auth-context.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/write-guard.ts"
   ],
   "src/hooks/useLushaCreditUsage.ts": [
@@ -2805,6 +2941,10 @@
    "src/integrations/supabase/withOrg.ts",
    "src/lib/demoData.ts"
   ],
+  "src/hooks/useNovidadesAdmin.ts": [
+   "src/hooks/useChangelog.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useOAuthSandboxSnapshots.ts": [
    "src/hooks/useOrganizations.ts",
    "src/integrations/supabase/withOrg.ts",
@@ -2816,7 +2956,6 @@
   ],
   "src/hooks/useOracleV2.ts": [
    "src/contexts/active-org-context.ts",
-   "src/hooks/oracleV2Helpers.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useOrgCreditBudget.ts": [
@@ -2845,6 +2984,9 @@
    "src/integrations/supabase/types.ts",
    "src/lib/write-guard.ts"
   ],
+  "src/hooks/usePapeisGlobais.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/usePartitionAdvisories.ts": [
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
@@ -2858,11 +3000,16 @@
   ],
   "src/hooks/usePiiRules.ts": [
    "src/contexts/active-org-context.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/hooks/usePlacesApiUsage.ts": [
    "src/contexts/active-org-context.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/usePoliticaMfaDaPlataforma.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/mfa-policy.ts"
   ],
   "src/hooks/usePushSubscription.ts": [
    "src/contexts/active-org-context.ts",
@@ -2915,8 +3062,12 @@
   "src/hooks/useRolePermissions.ts": [
    "src/hooks/useOrganizations.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/permissions.ts",
    "src/lib/write-guard.ts"
+  ],
+  "src/hooks/useRotinasHttp.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useSalesGoals.ts": [
    "src/contexts/active-org-context.ts",
@@ -2937,7 +3088,8 @@
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/hooks/useScrapeQueue.ts": [
    "src/contexts/active-org-context.ts",
@@ -2982,6 +3134,7 @@
    "src/contexts/auth-context.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/write-guard.ts"
   ],
   "src/hooks/useWeeklyPerformance.ts": [
@@ -2990,6 +3143,12 @@
    "src/contexts/demo-context.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/demoData.ts"
+  ],
+  "src/hooks/useWorkflowRunEvents.ts": [
+   "src/integrations/supabase/withOrg.ts"
+  ],
+  "src/hooks/useWorkspaceActivity.ts": [
+   "src/integrations/supabase/withOrg.ts"
   ],
   "src/integrations/lovable/index.ts": [
    "src/integrations/supabase/client.ts"
@@ -3001,6 +3160,9 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
   ],
+  "src/lib/acaoDeAtalho.ts": [
+   "src/hooks/useNavigationHistory.ts"
+  ],
   "src/lib/api/enrichmentCost.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -3011,6 +3173,12 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/workflows/eventos.ts"
+  ],
+  "src/lib/cnpjEnrichPatch.ts": [
+   "src/hooks/useCnpjEnrich.ts"
+  ],
+  "src/lib/companyFacets.ts": [
+   "src/components/lux/company-filters-utils.ts"
   ],
   "src/lib/csv.ts": [
    "src/lib/exportCSV.ts"
@@ -3030,6 +3198,9 @@
    "src/lib/xlsx.ts"
   ],
   "src/lib/exportRLSReport.ts": [
+   "src/lib/exportCSV.ts"
+  ],
+  "src/lib/jobReportCsv.ts": [
    "src/lib/exportCSV.ts"
   ],
   "src/lib/lusha/departmentMap.ts": [
@@ -3059,7 +3230,8 @@
   ],
   "src/lib/orgErrorHandler.ts": [
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/lib/resilience/autotune.ts": [
    "src/lib/resilience/simulator.ts"
@@ -3103,6 +3275,9 @@
    "src/components/lux/settings/RLSDiscoveryView.tsx",
    "src/hooks/useNavigationHistory.ts"
   ],
+  "src/lib/workflowRunEvents.ts": [
+   "src/hooks/useWorkflowRunEvents.ts"
+  ],
   "src/main.tsx": [
    "src/App.tsx",
    "src/index.css",
@@ -3119,6 +3294,7 @@
   ],
   "src/pages/AdminCompanies.tsx": [
    "src/components/lux/DemoNotice.tsx",
+   "src/components/lux/VoltarAoApp.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
@@ -3126,8 +3302,17 @@
    "src/contexts/demo-context.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/pages/AdminPlatform.tsx": [
+   "src/components/lux/DemoNotice.tsx",
+   "src/components/lux/VoltarAoApp.tsx",
+   "src/components/lux/admin/MfaDaPlataformaCard.tsx",
+   "src/components/lux/admin/NovidadesAdminCard.tsx",
+   "src/components/lux/admin/PapeisGlobaisCard.tsx",
+   "src/contexts/demo-context.ts"
+  ],
   "src/pages/CnpjSettingsPage.tsx": [
    "src/components/lux/DemoNotice.tsx",
+   "src/components/lux/VoltarAoApp.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -3195,7 +3380,7 @@
   "src/pages/Monitoring.tsx": [
    "src/components/lux/DemoNotice.tsx",
    "src/components/lux/OrgProxiesView.tsx",
-   "src/components/lux/automations/AutomationsRealtimeView.tsx",
+   "src/components/lux/VoltarAoApp.tsx",
    "src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx",
    "src/components/lux/monitoring/ApiLatencyPanel.tsx",
    "src/components/lux/monitoring/AuditTrailPanel.tsx",
@@ -3224,6 +3409,7 @@
    "src/components/lux/monitoring/ResilienceReport.tsx",
    "src/components/lux/monitoring/ResilienceSimulatorPanel.tsx",
    "src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx",
+   "src/components/lux/monitoring/RotinasHttpPanel.tsx",
    "src/components/lux/monitoring/ScrapeLatencyPanel.tsx",
    "src/components/lux/monitoring/ScrapeQueuePanel.tsx",
    "src/components/lux/monitoring/SlaAutoTuneBlockedCard.tsx",
@@ -3247,11 +3433,16 @@
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
    "src/contexts/demo-context.ts",
+   "src/hooks/confirm-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/useRealtimeScrapeJobs.ts",
    "src/integrations/supabase/types.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/csv.ts",
+   "src/lib/jobReportCsv.ts",
+   "src/lib/monitoringJobStatus.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/pages/NotFound.tsx": [
    "src/components/ui/button.tsx"
@@ -3291,11 +3482,8 @@
   "supabase/functions/_shared/apollo-departments.ts": [
    "supabase/functions/_shared/lusha-departments.ts"
   ],
-  "supabase/functions/_shared/bitrix-client.ts": [
-   "supabase/functions/_shared/forma-resposta.ts"
-  ],
-  "supabase/functions/_shared/bitrix-pull.ts": [
-   "supabase/functions/_shared/bitrix-client.ts"
+  "supabase/functions/_shared/aviso-por-push.ts": [
+   "supabase/functions/_shared/fetch-timeout.ts"
   ],
   "supabase/functions/_shared/descadastro.ts": [
    "supabase/functions/_shared/tracking-signature.ts"
@@ -3308,6 +3496,9 @@
   ],
   "supabase/functions/_shared/domain/ipc/scoring.ts": [
    "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts"
+  ],
+  "supabase/functions/_shared/email-da-organizacao.ts": [
+   "supabase/functions/_shared/fetch-timeout.ts"
   ],
   "supabase/functions/_shared/email-writer.ts": [
    "supabase/functions/_shared/template-campanha.ts"
@@ -3364,6 +3555,7 @@
    "supabase/functions/_shared/audit-stream-format.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/leitura-com-teto.ts",
    "supabase/functions/_shared/ssrf-guard.ts"
   ],
   "supabase/functions/auth-rate-limit/index.ts": [
@@ -3373,13 +3565,6 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/public-api/reports.ts"
-  ],
-  "supabase/functions/bitrix-pull/index.ts": [
-   "supabase/functions/_shared/bitrix-pull.ts",
-   "supabase/functions/_shared/circuit-breaker.ts",
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/org-membership.ts"
   ],
   "supabase/functions/campaign-dispatch/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -3439,11 +3624,13 @@
    "supabase/functions/_shared/fetch-timeout.ts"
   ],
   "supabase/functions/email-poll-replies/index.ts": [
+   "supabase/functions/_shared/acesso-cron-ou-admin.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
-   "supabase/functions/_shared/log-estruturado.ts"
+   "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/_shared/permissao-conta-email.ts"
   ],
   "supabase/functions/email-unsubscribe/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -3528,6 +3715,7 @@
    "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/instagram-worker-health/index.ts": [
+   "supabase/functions/_shared/acesso-cron-ou-admin.ts",
    "supabase/functions/_shared/apify-gateway.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts"
@@ -3542,6 +3730,7 @@
   "supabase/functions/lead-score-ai/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/lead-score-context.ts",
    "supabase/functions/_shared/llm-config.ts"
   ],
   "supabase/functions/lusha-decision-makers/index.ts": [
@@ -3552,7 +3741,8 @@
   "supabase/functions/lusha-reveal/index.ts": [
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/lusha-credit-log.ts",
-   "supabase/functions/_shared/org-credit-budget.ts"
+   "supabase/functions/_shared/org-credit-budget.ts",
+   "supabase/functions/lusha-reveal/resposta-da-lusha.ts"
   ],
   "supabase/functions/lusha-search/index.ts": [
    "supabase/functions/_shared/api-rate-limit.ts",
@@ -3585,9 +3775,14 @@
    "supabase/functions/_shared/phone-br.ts",
    "supabase/functions/_shared/safe-update.ts"
   ],
-  "supabase/functions/oracle-push-bitrix/index.ts": [
-   "supabase/functions/_shared/bitrix-client.ts",
-   "supabase/functions/_shared/circuit-breaker.ts",
+  "supabase/functions/oracle-pull-crm/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/crm-funil.ts",
+   "supabase/functions/_shared/org-membership.ts"
+  ],
+  "supabase/functions/oracle-push-crm/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/crm-funil.ts",
    "supabase/functions/_shared/oracle-logger.ts",
    "supabase/functions/_shared/org-membership.ts",
    "supabase/functions/_shared/safe-update.ts"
@@ -3602,8 +3797,10 @@
    "supabase/functions/_shared/lead-identity.ts",
    "supabase/functions/_shared/linkedin-url.ts",
    "supabase/functions/_shared/lusha-client.ts",
+   "supabase/functions/_shared/lusha-credit-log.ts",
    "supabase/functions/_shared/lusha-departments.ts",
    "supabase/functions/_shared/oracle-logger.ts",
+   "supabase/functions/_shared/org-credit-budget.ts",
    "supabase/functions/_shared/org-membership.ts"
   ],
   "supabase/functions/org-violation-alerts/index.ts": [
@@ -3701,8 +3898,10 @@
   "supabase/functions/send-scheduled-reports/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/email-da-organizacao.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/notification-preferences.ts",
+   "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts",
    "supabase/functions/send-scheduled-reports/agenda.ts"
   ],
   "supabase/functions/sla-alerts/index.ts": [
@@ -3724,11 +3923,13 @@
   ],
   "supabase/functions/technographics-detect/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/leitura-com-teto.ts",
    "supabase/functions/_shared/ssrf-guard.ts"
   ],
   "supabase/functions/track-click/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/_shared/pagina-de-link-invalido.ts",
    "supabase/functions/_shared/request-ip.ts",
    "supabase/functions/_shared/tracking-signature.ts"
   ],
@@ -3739,6 +3940,7 @@
    "supabase/functions/_shared/tracking-signature.ts"
   ],
   "supabase/functions/vault-cookie-health/index.ts": [
+   "supabase/functions/_shared/acesso-cron-ou-admin.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts"
   ],
@@ -3750,6 +3952,7 @@
   "supabase/functions/web-scrape-discover/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/leitura-com-teto.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts",
    "supabase/functions/_shared/ssrf-guard.ts",
    "supabase/functions/_shared/web-scrape/discover.ts"
@@ -3782,14 +3985,17 @@
    "supabase/functions/_shared/circuit-breaker.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/leitura-com-teto.ts",
    "supabase/functions/_shared/retry-classification.ts",
    "supabase/functions/_shared/ssrf-guard.ts",
    "supabase/functions/_shared/webhook-backoff.ts",
    "supabase/functions/webhook-dispatcher/payload-do-destino.ts"
   ],
   "supabase/functions/workflow-engine/execucao.ts": [
+   "supabase/functions/_shared/aviso-por-push.ts",
    "supabase/functions/_shared/companies-upsert.ts",
    "supabase/functions/_shared/domain/ipc/scoring.ts",
+   "supabase/functions/_shared/email-da-organizacao.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/places-fallback.ts",
    "supabase/functions/_shared/places-usage.ts",
@@ -3800,9 +4006,11 @@
    "supabase/functions/_shared/workflow-steps.ts"
   ],
   "supabase/functions/workflow-engine/index.ts": [
+   "supabase/functions/_shared/aviso-por-push.ts",
    "supabase/functions/_shared/companies-upsert.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/domain/ipc/scoring.ts",
+   "supabase/functions/_shared/email-da-organizacao.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/role-rank.ts",

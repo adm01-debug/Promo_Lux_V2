@@ -4,32 +4,32 @@
  "onde_ficam": {
   "telas": [
    "src/components (24)",
-   "src/pages (14)"
+   "src/pages (15)"
   ],
   "componentes": [
-   "src/components (288)",
-   "src/pages (14)",
+   "src/components (297)",
+   "src/pages (15)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (111)",
+   "src/hooks (120)",
    "src/components (4)",
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (78)",
+   "src/lib (87)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (276)",
+   "co-localizado (__tests__) (341)",
    "co-localizado (*.test) (34)",
    "e2e/ (20)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/sql (11)",
+   "scripts/sql (13)",
    "scripts/ci (5)",
    "scripts/inventario (4)"
   ],
@@ -39,15 +39,15 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (89%)",
+  "componentes": "PascalCase (90%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (71%)",
+  "servicos": "camelCase (74%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (308)"
+  ".tsx (318)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: consolida great-gates (A-016) e o substituto do Bitrix numa branch sobre a main atual, com Database Guards rodando de verdade (#720)",
    "infra: regera o grafo do Graphify todo dia e entrega por PR (#717)",
    "feat(permissoes): expoe a hierarquia de papeis no usePermissions (A3) (#713)",
    "feat(perfil): upload de avatar no bucket avatars via edge (F25) (#702)",
-   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#708)",
-   "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#712)"
+   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#708)"
   ]
  },
  "pr_template": null,

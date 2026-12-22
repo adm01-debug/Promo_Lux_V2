@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 442,
+ "migrations": 485,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
  "avisos": [
-  "41 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "47 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -77,6 +77,7 @@
   ]
  },
  "views": [
+  "consentimento_atual",
   "deal_lost_reason_stats",
   "email_template_stats",
   "oracle_v2_health",
@@ -97,8 +98,14 @@
   "aal2_quando_mfa_obrigatorio",
   "ab_two_proportion_test",
   "accept_org_invite",
+  "admin_apagar_novidade",
+  "admin_conceder_papel_global",
+  "admin_listar_papeis_globais",
   "admin_mfa_policy",
+  "admin_revogar_papel_global",
+  "admin_salvar_novidade",
   "advance_recipient_step",
+  "anexar_auditoria",
   "api_latency_percentiles",
   "api_latency_stats",
   "api_latency_trend",
@@ -110,6 +117,7 @@
   "apply_sla_recommendation",
   "archive_cron_http_results",
   "assert_service_or_admin",
+  "assert_service_or_platform_admin",
   "atualiza_taxa_da_sessao_do_contato",
   "atualiza_taxa_da_sessao_lusha",
   "audit_log_facets",
@@ -128,6 +136,7 @@
   "calcular_ciclo_de_vida_empresa",
   "calcular_taxa_enriquecimento",
   "campaign_ab_stats",
+  "campaign_step_stats",
   "campaigns_status_transicao_valida",
   "can_access",
   "cancel_account_deletion",
@@ -138,6 +147,7 @@
   "capture_instagram_dlq_health_snapshots",
   "capture_sla_snapshot",
   "capture_web_dlq_health_snapshots",
+  "chamada_de_servico",
   "check_api_key_rate_limit",
   "check_auth_rate_limit",
   "check_auth_rate_limit_distinct_ips",
@@ -155,6 +165,7 @@
   "cnpj_claim_enrich_jobs",
   "cnpj_reserve_rate_slot",
   "company_analytics_summary",
+  "company_facet_counts",
   "company_growth_trend",
   "company_ipc_distribution",
   "company_sector_distribution",
@@ -165,12 +176,14 @@
   "compute_deal_prediction",
   "compute_lead_score",
   "compute_sla_backoff",
+  "consentimento_permite",
   "consume_warmup_slot",
   "count_audit_logs",
   "count_recent_org_violations",
   "create_default_deal_stages",
-  "create_dsar_request",
+  "cron_http_resumo",
   "current_request_ip",
+  "dashboard_sparklines",
   "decide_ab_winner",
   "default_org_for_current_user",
   "default_role_permissions",
@@ -193,6 +206,7 @@
   "enqueue_webhook_event",
   "enrichment_cost_summary",
   "enrichment_funnel_counts",
+  "erase_subject_data",
   "evaluate_api_latency_alerts",
   "evaluate_circuit_breaker_alerts",
   "evaluate_dlq_alerts",
@@ -200,6 +214,7 @@
   "evaluate_partition_policies",
   "evaluate_vault_cookie_alerts",
   "export_audit_logs",
+  "exposicao_de_visitante",
   "fail_scrape_task",
   "fail_web_scrape_task",
   "fail_workflow_step",
@@ -248,6 +263,7 @@
   "lead_score_com_modelo",
   "lead_score_features",
   "lead_score_modelo_ativo",
+  "limpar_restos_de_empresa_apagada",
   "list_dsar_requests",
   "list_my_sessions",
   "list_next_best_actions",
@@ -271,12 +287,16 @@
   "my_deletion_dsar_status",
   "nba_recommend",
   "normal_two_sided_p",
+  "normaliza_email_do_convite",
   "normalize_suppression_email",
   "notificar_tarefas_vencidas",
   "notify_on_enrichment",
   "notify_on_workflow_complete",
+  "org_cnpj_auto_enrich",
   "org_credit_budget_status",
+  "org_member_last_ips",
   "org_mfa_policy",
+  "organizacao_para_aviso",
   "pg_catalog_rls_tables",
   "pg_columns_for_insert",
   "pg_net_health",
@@ -292,6 +312,7 @@
   "pode_ver_registro",
   "prevent_user_id_change",
   "prevent_workflow_run_events_update",
+  "process_due_account_deletions",
   "propaga_soft_delete_stakeholders",
   "prune_api_latency_snapshots",
   "prune_api_request_logs",
@@ -315,6 +336,7 @@
   "public_api_me",
   "purge_dead_letter",
   "purge_soft_deleted",
+  "quer_notificacao",
   "read_audit_logs_safe",
   "read_client_error_summary",
   "reap_stuck_campaign_messages",
@@ -337,10 +359,12 @@
   "replay_dead_letter",
   "replay_dead_letter_batch",
   "replay_instagram_dead_letter_batch",
+  "replay_web_dead_letter_batch",
   "request_account_deletion",
   "require_lost_reason_on_loss",
   "reset_circuit_breaker",
   "resolve_bi_embed_token",
+  "restos_de_empresa_apagada",
   "revoke_my_session",
   "revoke_other_sessions",
   "rollback_retry_advisory",
@@ -350,6 +374,7 @@
   "seed_role_permissions",
   "set_deal_closed_at",
   "set_deal_closed_at_insert",
+  "set_org_cnpj_auto_enrich",
   "set_org_credit_budget",
   "set_org_mfa_required",
   "set_pii_rule",
@@ -1149,6 +1174,20 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_audit_organization_invites",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "organization_invites",
+   "funcao": "log_audit_event_safe"
+  },
+  {
+   "nome": "trg_organization_invites_normaliza_email",
+   "quando": "before",
+   "evento": "insert or update of email",
+   "tabela": "organization_invites",
+   "funcao": "normaliza_email_do_convite"
+  },
+  {
    "nome": "trg_audit_organization_members",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -1570,6 +1609,11 @@
   }
  ],
  "cron_jobs": [
+  {
+   "nome": "account-deletion-due-daily",
+   "agenda": "40 4 * * *",
+   "migration": "20261217190000_eliminacao_de_conta_executa_no_vencimento_a157.sql"
+  },
   {
    "nome": "audit-stream-runner-5min",
    "agenda": "*/5 * * * *",
@@ -2276,6 +2320,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "Quem pode excluir enxerga a lixeira de api_keys",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Service manage api_keys",
      "comando": "all",
      "para": "service_role",
@@ -2311,6 +2361,7 @@
    "colunas_types": {
     "active": "boolean",
     "created_at": "string",
+    "deleted_at": "string | null",
     "expires_at": "string | null",
     "id": "string",
     "key_hash": "string",
@@ -2322,9 +2373,7 @@
     "user_id": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "deleted_at"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -3732,7 +3781,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 5,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "email-oauth-disconnect",
     "lusha-search",
@@ -4424,7 +4473,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "workflow-engine"
    ],
@@ -6121,8 +6170,20 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins delete campaigns",
+     "nome": "Matriz permite apagar campaigns",
      "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite atualizar campaigns",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite inserir campaigns",
+     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -6133,14 +6194,8 @@
      "tipo": "permissive"
     },
     {
-     "nome": "SDR+ insert campaigns",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "SDR+ update campaigns",
-     "comando": "update",
+     "nome": "Quem pode excluir enxerga a lixeira de campaigns",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -6336,7 +6391,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -6715,6 +6770,7 @@
    "criada_em": "20260513143216_1200e575-1c81-4255-9bb2-c14bd865f321.sql",
    "colunas_types": {
     "failure_count": "number | null",
+    "half_open_at": "string | null",
     "last_failure_at": "string | null",
     "opened_at": "string | null",
     "reset_timeout_ms": "number | null",
@@ -6723,9 +6779,7 @@
     "threshold": "number | null"
    },
    "drift": {
-    "so_na_migration": [
-     "half_open_at"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -7604,8 +7658,20 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins delete companies",
+     "nome": "Matriz permite apagar companies",
      "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite atualizar companies",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite inserir companies",
+     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -7616,14 +7682,8 @@
      "tipo": "permissive"
     },
     {
-     "nome": "SDR+ insert companies",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "SDR+ update companies",
-     "comando": "update",
+     "nome": "Quem pode excluir enxerga a lixeira de companies",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -7858,6 +7918,7 @@
     "email-writer-bulk",
     "gmaps-proxy",
     "hubspot-sync",
+    "lead-score-ai",
     "mcp",
     "news-signals-collect",
     "oracle-search-decisors",
@@ -8260,6 +8321,151 @@
    "usada_em_edges": [
     "workflow-engine"
    ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "consent_records": {
+   "colunas": {
+    "base_legal": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "company_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "companies"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "evidencia": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "finalidade": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "organizations"
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "stakeholder_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "stakeholders"
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "subject_email": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Managers record consent",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Members view consent records",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_consent_records_empresa",
+     "colunas": "company_id, created_at desc",
+     "unico": false
+    },
+    {
+     "nome": "idx_consent_records_subject",
+     "colunas": "organization_id, lower(subject_email",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "company_id->companies",
+    "created_by->auth",
+    "organization_id->organizations",
+    "stakeholder_id->stakeholders"
+   ],
+   "criada_em": "20261216020000_consentimento_por_titular_h16.sql",
+   "colunas_types": {
+    "base_legal": "string",
+    "company_id": "string | null",
+    "created_at": "string",
+    "created_by": "string | null",
+    "evidencia": "string | null",
+    "finalidade": "string",
+    "id": "string",
+    "organization_id": "string",
+    "origem": "string",
+    "stakeholder_id": "string | null",
+    "status": "string",
+    "subject_email": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -8729,15 +8935,14 @@
     "result_summary": "Json",
     "status": "string",
     "subject_email": "string",
+    "subject_handles": "string[] | null",
     "subject_name": "string | null",
+    "subject_urls": "string[] | null",
     "subject_user_id": "string | null",
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "subject_handles",
-     "subject_urls"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -9015,6 +9220,7 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [
+    "_shared",
     "conversation-intel"
    ],
    "triggers": [],
@@ -9450,7 +9656,10 @@
     "so_no_types": []
    },
    "usada_no_front": 3,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "_shared",
+    "oracle-pull-crm"
+   ],
    "triggers": [
     "trg_deal_stages_updated"
    ],
@@ -9825,8 +10034,20 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins delete deals",
+     "nome": "Matriz permite apagar deals",
      "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite atualizar deals",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite inserir deals",
+     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -9837,14 +10058,8 @@
      "tipo": "permissive"
     },
     {
-     "nome": "SDR+ insert deals",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "SDR+ update deals",
-     "comando": "update",
+     "nome": "Quem pode excluir enxerga a lixeira de deals",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -9918,6 +10133,7 @@
     "deleted_at": "string | null",
     "description": "string | null",
     "expected_close_date": "string | null",
+    "hubspot_id": "string | null",
     "id": "string",
     "lost_notes": "string | null",
     "lost_reason_id": "string | null",
@@ -9934,13 +10150,12 @@
     "version": "number"
    },
    "drift": {
-    "so_na_migration": [
-     "hubspot_id"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 5,
    "usada_em_edges": [
+    "_shared",
     "conversation-intel",
     "hubspot-sync",
     "lead-score-ai",
@@ -10483,6 +10698,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "Quem pode excluir enxerga a lixeira de email_accounts",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Service manage email_accounts",
      "comando": "all",
      "para": "service_role",
@@ -10536,6 +10757,7 @@
     "access_token": "string | null",
     "active": "boolean",
     "created_at": "string",
+    "deleted_at": "string | null",
     "delta_link": "string | null",
     "display_name": "string | null",
     "email": "string",
@@ -10559,18 +10781,16 @@
     "user_id": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "deleted_at"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
+    "_shared",
     "campaign-dispatch",
     "email-oauth-callback",
     "email-oauth-disconnect",
     "email-poll-replies",
-    "send-scheduled-reports",
     "workflow-engine"
    ],
    "triggers": [
@@ -10675,6 +10895,12 @@
     },
     {
      "nome": "Membros veem supressões da sua organização",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Quem pode excluir enxerga a lixeira de email_suppressions",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
@@ -11511,6 +11737,7 @@
    "colunas_types": {
     "config": "Json | null",
     "created_at": "string",
+    "description": "string | null",
     "flag_key": "string | null",
     "id": "string",
     "is_enabled": "boolean | null",
@@ -11518,9 +11745,7 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "description"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 3,
@@ -12902,9 +13127,27 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Users can manage their own exports",
-     "comando": "all",
-     "para": "public",
+     "nome": "Dono apaga as proprias exportacoes",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Dono atualiza exportacao com caminho canonico",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Dono cria exportacao com caminho canonico",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Dono le as proprias exportacoes",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -13079,6 +13322,25 @@
     "organization_id->organizations"
    ],
    "criada_em": "20261213200000_lead_score_modelo_treinado_i2.sql",
+   "colunas_types": {
+    "acuracia": "number | null",
+    "amostra_n": "number",
+    "ativo": "boolean",
+    "criado_por": "string | null",
+    "escala": "Json",
+    "id": "string",
+    "limiar": "number",
+    "negativos": "number",
+    "organization_id": "string",
+    "pesos": "Json",
+    "positivos": "number",
+    "treinado_em": "string",
+    "versao": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -13272,6 +13534,13 @@
      "default": null,
      "ref": null
     },
+    "card_stage": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "company_email_domain": {
      "tipo": "text",
      "nn": false,
@@ -13334,6 +13603,20 @@
      "pk": false,
      "default": "now()",
      "ref": null
+    },
+    "crm_card_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "deals"
+    },
+    "crm_contact_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "stakeholders"
     },
     "data_freshness_ttl": {
      "tipo": "integer",
@@ -13768,6 +14051,16 @@
      "unico": false
     },
     {
+     "nome": "idx_lusha_contacts_crm_card",
+     "colunas": "crm_card_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_lusha_contacts_crm_contact",
+     "colunas": "crm_contact_id",
+     "unico": false
+    },
+    {
      "nome": "idx_lusha_contacts_dedup_hash",
      "colunas": "dedup_hash",
      "unico": false
@@ -13849,12 +14142,16 @@
     }
    ],
    "fks": [
+    "crm_card_id->deals",
+    "crm_contact_id->stakeholders",
     "organization_id->organizations"
    ],
    "criada_em": "20260715135053_8bd5f8d2-3d61-4cc7-9fb0-b59a874192f5.sql",
    "colunas_types": {
     "bitrix_card_id": "string | null",
     "bitrix_contact_id": "string | null",
+    "bitrix_stage_id": "string | null",
+    "bitrix_synced_at": "string | null",
     "company_email_domain": "string | null",
     "company_id": "string | null",
     "company_linkedin_followers": "number | null",
@@ -13870,6 +14167,8 @@
     "department_pt": "string | null",
     "email": "string | null",
     "email_source": "string | null",
+    "email_validated_at": "string | null",
+    "email_validation_status": "string | null",
     "enrichment_attempts": "number",
     "enrichment_status": "string",
     "first_name": "string | null",
@@ -13911,23 +14210,22 @@
    },
    "drift": {
     "so_na_migration": [
-     "bitrix_stage_id",
-     "bitrix_synced_at",
-     "email_validation_status",
-     "email_validated_at"
+     "crm_contact_id",
+     "crm_card_id",
+     "card_stage"
     ],
     "so_no_types": []
    },
    "usada_no_front": 3,
    "usada_em_edges": [
     "_shared",
-    "bitrix-pull",
     "email-verify",
     "lusha-decision-makers",
     "lusha-search",
     "mcp",
     "oracle-enrich-contact",
-    "oracle-push-bitrix",
+    "oracle-pull-crm",
+    "oracle-push-crm",
     "oracle-search-decisors"
    ],
    "triggers": [
@@ -14598,7 +14896,6 @@
    "usada_no_front": 2,
    "usada_em_edges": [
     "lusha-search",
-    "oracle-push-bitrix",
     "oracle-search-decisors"
    ],
    "triggers": [
@@ -17469,6 +17766,13 @@
      "default": null,
      "ref": null
     },
+    "email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "expires_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -17515,8 +17819,14 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins can create invites",
+     "nome": "Admin cria convite com e-mail do convidado",
      "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Admin da organizacao ve os convites",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -17531,18 +17841,17 @@
      "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "Members can view invites",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
     }
    ],
    "indices": [
     {
      "nome": "idx_invites_org",
      "colunas": "organization_id",
+     "unico": false
+    },
+    {
+     "nome": "organization_invites_email_idx",
+     "colunas": "lower(btrim(email",
      "unico": false
     }
    ],
@@ -17555,6 +17864,7 @@
     "accepted_by": "string | null",
     "created_at": "string",
     "created_by": "string",
+    "email": "string | null",
     "expires_at": "string",
     "id": "string",
     "organization_id": "string",
@@ -17570,7 +17880,10 @@
    "usada_em_edges": [
     "campaign-dispatch"
    ],
-   "triggers": [],
+   "triggers": [
+    "trg_audit_organization_invites",
+    "trg_organization_invites_normaliza_email"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -17716,14 +18029,16 @@
     "ai-agent",
     "conversation-intel",
     "dlq-alerts",
+    "email-poll-replies",
     "email-writer-bulk",
     "error-report",
     "hubspot-sync",
     "instagram-dlq-replay",
     "instagram-enqueue",
+    "instagram-worker-health",
     "lead-score-ai",
     "lusha-decision-makers",
-    "mcp-query",
+    "lusha-search",
     "news-signals-collect",
     "org-violation-alerts",
     "pipedrive-sync",
@@ -17733,6 +18048,7 @@
     "scim",
     "sla-auto-tune",
     "technographics-detect",
+    "vault-cookie-health",
     "web-dlq-replay",
     "web-scrape-discover",
     "web-scrape-enqueue",
@@ -17746,6 +18062,13 @@
   },
   "organizations": {
    "colunas": {
+    "cnpj_auto_enrich_enabled": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -17848,6 +18171,7 @@
    "fks": [],
    "criada_em": "20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql",
    "colunas_types": {
+    "cnpj_auto_enrich_enabled": "boolean",
     "created_at": "string",
     "id": "string",
     "ip_allowlist_enabled": "boolean",
@@ -18574,7 +18898,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 9,
+   "usada_no_front": 10,
    "usada_em_edges": [
     "_shared",
     "message-send",
@@ -19134,6 +19458,7 @@
     "kind": "string",
     "metadata": "Json",
     "round": "number | null",
+    "run_key": "string | null",
     "suite": "string | null",
     "tests_failed": "number",
     "tests_passed": "number",
@@ -19141,9 +19466,7 @@
     "tests_total": "number"
    },
    "drift": {
-    "so_na_migration": [
-     "run_key"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -19454,12 +19777,11 @@
     "reason": "string",
     "scrape_dead": "number",
     "triggered_at": "string",
-    "web_dead": "number"
+    "web_dead": "number",
+    "webhook_failed": "number"
    },
    "drift": {
-    "so_na_migration": [
-     "webhook_failed"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -20106,7 +20428,7 @@
      "tipo": "uuid",
      "nn": true,
      "pk": false,
-     "default": null,
+     "default": "auth.uid()",
      "ref": null
     }
    },
@@ -20163,12 +20485,11 @@
     "period": "string",
     "period_start": "string",
     "target": "number",
-    "updated_at": "string"
+    "updated_at": "string",
+    "user_id": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "user_id"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -20316,10 +20637,12 @@
    ],
    "criada_em": "20261122190000_satisfaction_surveys.sql",
    "colunas_types": {
+    "attempts": "number",
     "comment": "string | null",
     "company_id": "string | null",
     "contact_email": "string | null",
     "created_at": "string",
+    "expires_at": "string",
     "id": "string",
     "organization_id": "string",
     "responded_at": "string | null",
@@ -20328,10 +20651,7 @@
     "token": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "expires_at",
-     "attempts"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 2,
@@ -20597,6 +20917,7 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
+    "_shared",
     "send-scheduled-reports"
    ],
    "triggers": [],
@@ -20727,20 +21048,20 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Users insert own scheduled_reports",
+     "nome": "Users view own scheduled_reports",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Usuario agenda relatorio da propria organizacao",
      "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
-     "nome": "Users update own scheduled_reports",
+     "nome": "Usuario edita relatorio da propria organizacao",
      "comando": "update",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users view own scheduled_reports",
-     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -21062,26 +21383,26 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins delete scrape_jobs",
+     "nome": "Matriz permite apagar scrape_jobs",
      "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite atualizar scrape_jobs",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite inserir scrape_jobs",
+     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
      "nome": "Members view scrape_jobs",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "SDR+ insert scrape_jobs",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "SDR+ update scrape_jobs",
-     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -21569,7 +21890,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "_shared",
     "export-scrape-job",
@@ -21658,11 +21979,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "sla_alert_history": {
    "colunas": {
@@ -22283,26 +22604,26 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins delete stakeholders",
+     "nome": "Matriz permite apagar stakeholders",
      "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite atualizar stakeholders",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite inserir stakeholders",
+     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
      "nome": "Members view stakeholders",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "SDR+ insert stakeholders",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "SDR+ update stakeholders",
-     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -22375,6 +22696,7 @@
     "department": "string | null",
     "email": "string | null",
     "full_name": "string",
+    "hubspot_id": "string | null",
     "id": "string",
     "last_contacted_at": "string | null",
     "linkedin_url": "string | null",
@@ -22390,17 +22712,17 @@
     "user_id": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "hubspot_id"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 4,
    "usada_em_edges": [
+    "_shared",
     "campaign-dispatch",
     "campaign-enqueue-recipients",
     "hubspot-sync",
-    "lead-score-ai"
+    "lead-score-ai",
+    "oracle-push-crm"
    ],
    "triggers": [
     "prevent_user_id_change_stakeholders",
@@ -23954,6 +24276,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "Quem pode excluir enxerga a lixeira de webhooks",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Service manage webhooks",
      "comando": "all",
      "para": "service_role",
@@ -23989,6 +24317,7 @@
    "colunas_types": {
     "active": "boolean",
     "created_at": "string",
+    "deleted_at": "string | null",
     "events": "string[]",
     "id": "string",
     "last_triggered_at": "string | null",
@@ -24002,9 +24331,7 @@
     "user_id": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "deleted_at"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -24129,7 +24456,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "workflow-engine"
    ],
@@ -24399,22 +24726,21 @@
     "locked_by": "string | null",
     "locked_until": "string | null",
     "organization_id": "string",
+    "paused_company_ids": "Json | null",
+    "paused_condition_false": "boolean | null",
+    "paused_reason": "string | null",
+    "paused_step_index": "number | null",
+    "paused_variables": "Json | null",
+    "remaining_steps": "Json | null",
     "results": "Json | null",
     "started_at": "string | null",
     "status": "string",
     "user_id": "string",
+    "waiting_until": "string | null",
     "workflow_id": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "waiting_until",
-     "paused_step_index",
-     "paused_reason",
-     "remaining_steps",
-     "paused_company_ids",
-     "paused_condition_false",
-     "paused_variables"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 2,
@@ -24543,8 +24869,20 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins delete workflows",
+     "nome": "Matriz permite apagar workflows",
      "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite atualizar workflows",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite inserir workflows",
+     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -24555,14 +24893,8 @@
      "tipo": "permissive"
     },
     {
-     "nome": "SDR+ insert workflows",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "SDR+ update workflows",
-     "comando": "update",
+     "nome": "Quem pode excluir enxerga a lixeira de workflows",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -24658,7 +24990,32 @@
    "usada_em": 1
   },
   {
+   "nome": "admin_apagar_novidade",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "admin_conceder_papel_global",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "admin_listar_papeis_globais",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "admin_mfa_policy",
+   "definida": true,
+   "usada_em": 2
+  },
+  {
+   "nome": "admin_revogar_papel_global",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "admin_salvar_novidade",
    "definida": true,
    "usada_em": 1
   },
@@ -24753,6 +25110,11 @@
    "usada_em": 1
   },
   {
+   "nome": "campaign_step_stats",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "cancel_account_deletion",
    "definida": true,
    "usada_em": 1
@@ -24780,7 +25142,7 @@
   {
    "nome": "check_oracle_rate_limit",
    "definida": true,
-   "usada_em": 4
+   "usada_em": 3
   },
   {
    "nome": "check_org_credit_budget",
@@ -24833,6 +25195,11 @@
    "usada_em": 1
   },
   {
+   "nome": "company_facet_counts",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "company_growth_trend",
    "definida": true,
    "usada_em": 1
@@ -24880,10 +25247,20 @@
   {
    "nome": "create_default_deal_stages",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "create_dsar_request",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "cron_http_resumo",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "dashboard_sparklines",
    "definida": true,
    "usada_em": 1
   },
@@ -24983,6 +25360,11 @@
    "usada_em": 1
   },
   {
+   "nome": "exposicao_de_visitante",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "fail_scrape_task",
    "definida": true,
    "usada_em": 1
@@ -25060,7 +25442,7 @@
   {
    "nome": "has_role",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 3
   },
   {
    "nome": "ipc_qualified_threshold",
@@ -25074,6 +25456,11 @@
   },
   {
    "nome": "lead_score_modelo_ativo",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "limpar_restos_de_empresa_apagada",
    "definida": true,
    "usada_em": 1
   },
@@ -25143,7 +25530,17 @@
    "usada_em": 1
   },
   {
+   "nome": "org_cnpj_auto_enrich",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "org_credit_budget_status",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "org_member_last_ips",
    "definida": true,
    "usada_em": 1
   },
@@ -25269,7 +25666,7 @@
   },
   {
    "nome": "replay_web_dead_letter_batch",
-   "definida": false,
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -25288,6 +25685,11 @@
    "usada_em": 1
   },
   {
+   "nome": "restos_de_empresa_apagada",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "revoke_my_session",
    "definida": true,
    "usada_em": 1
@@ -25299,6 +25701,11 @@
   },
   {
    "nome": "rollback_retry_advisory",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "set_org_cnpj_auto_enrich",
    "definida": true,
    "usada_em": 1
   },
@@ -25319,6 +25726,11 @@
   },
   {
    "nome": "set_places_api_new_flag",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "set_require_admin_mfa_flag",
    "definida": true,
    "usada_em": 1
   },

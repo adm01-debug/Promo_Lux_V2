@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 344,
+ "total": 409,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 320
+  "unit": 385
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 276
+   "arquivos": 341
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -293,6 +293,13 @@
    "casos": 5
   },
   {
+   "arquivo": "src/__tests__/cabecalhos-de-seguranca.test.ts",
+   "tipo": "unit",
+   "linhas": 71,
+   "testa": [],
+   "casos": 6
+  },
+  {
    "arquivo": "src/components/automation/__tests__/workflow-templates.test.ts",
    "tipo": "unit",
    "linhas": 33,
@@ -301,6 +308,15 @@
     "supabase/functions/_shared/workflow-phases.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/automation/__tests__/WorkflowEditor.acessibilidade.test.tsx",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/components/automation/WorkflowEditor.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx",
@@ -359,13 +375,34 @@
   {
    "arquivo": "src/components/lux/__tests__/CampaignsView.test.tsx",
    "tipo": "unit",
-   "linhas": 133,
+   "linhas": 137,
    "testa": [
     "src/components/lux/CampaignsView.tsx",
     "src/components/ui/tooltip.tsx",
+    "src/hooks/useConfirm.tsx",
     "src/integrations/supabase/withOrg.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/lux/__tests__/CommandPalette.busca.test.tsx",
+   "tipo": "unit",
+   "linhas": 152,
+   "testa": [
+    "src/components/lux/CommandPalette.tsx",
+    "src/lib/acaoDeAtalho.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/lux/__tests__/CompaniesMapView.conflito.test.tsx",
+   "tipo": "unit",
+   "linhas": 154,
+   "testa": [
+    "src/components/lux/CompaniesMapView.tsx",
+    "src/integrations/supabase/withOrg.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
@@ -414,6 +451,17 @@
    "arquivo": "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
    "tipo": "unit",
    "linhas": 174,
+   "testa": [
+    "src/components/lux/CompaniesView.tsx",
+    "src/components/ui/tooltip.tsx",
+    "src/hooks/useConfirm.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/lux/__tests__/CompaniesViewEnrich.test.tsx",
+   "tipo": "unit",
+   "linhas": 199,
    "testa": [
     "src/components/lux/CompaniesView.tsx",
     "src/components/ui/tooltip.tsx",
@@ -524,12 +572,23 @@
   {
    "arquivo": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
    "tipo": "unit",
-   "linhas": 152,
+   "linhas": 163,
    "testa": [
     "src/components/lux/companies/CompanyTableRow.tsx",
     "src/components/ui/tooltip.tsx"
    ],
-   "casos": 16
+   "casos": 17
+  },
+  {
+   "arquivo": "src/components/lux/__tests__/ConfirmacaoDestrutiva.test.tsx",
+   "tipo": "unit",
+   "linhas": 127,
+   "testa": [
+    "src/components/lux/integrations/ApiKeysPanel.tsx",
+    "src/components/lux/settings/ActiveSessionsPanel.tsx",
+    "src/hooks/useConfirm.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx",
@@ -539,6 +598,17 @@
     "src/components/lux/ConnectionStatus.tsx",
     "src/contexts/active-org-context.ts",
     "src/contexts/demo-context.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/lux/__tests__/ContagensDeFiltros.test.tsx",
+   "tipo": "unit",
+   "linhas": 123,
+   "testa": [
+    "src/components/lux/CompanyFilters.tsx",
+    "src/components/lux/companies/LifecycleFunnel.tsx",
+    "src/lib/companyFacets.ts"
    ],
    "casos": 4
   },
@@ -618,6 +688,17 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/lux/__tests__/ErroVersusVazio.test.tsx",
+   "tipo": "unit",
+   "linhas": 166,
+   "testa": [
+    "src/components/lux/DealsView.tsx",
+    "src/components/lux/EmailSuppressionsView.tsx",
+    "src/components/lux/automations/AutomationsRealtimeView.tsx"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/components/lux/__tests__/FalhaDaTela.test.tsx",
    "tipo": "unit",
    "linhas": 14,
@@ -645,6 +726,26 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/lux/__tests__/IntentSignalsPaginacao.test.tsx",
+   "tipo": "unit",
+   "linhas": 122,
+   "testa": [
+    "src/components/lux/IntentSignalsView.tsx",
+    "src/hooks/useConfirm.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/lux/__tests__/KeyboardShortcutsDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [
+    "src/components/lux/KeyboardShortcutsDialog.tsx",
+    "src/components/lux/layout/nav-items.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/lux/__tests__/LeadScoreModelPanel.test.tsx",
    "tipo": "unit",
    "linhas": 83,
@@ -656,9 +757,10 @@
   {
    "arquivo": "src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx",
    "tipo": "unit",
-   "linhas": 68,
+   "linhas": 73,
    "testa": [
-    "src/components/lux/deals/LostReasonsDialog.tsx"
+    "src/components/lux/deals/LostReasonsDialog.tsx",
+    "src/hooks/useConfirm.tsx"
    ],
    "casos": 3
   },
@@ -683,16 +785,17 @@
   {
    "arquivo": "src/components/lux/__tests__/MutationsErroAviso.test.tsx",
    "tipo": "unit",
-   "linhas": 308,
+   "linhas": 326,
    "testa": [
     "src/components/lux/CampaignsView.tsx",
     "src/components/lux/IntentSignalsView.tsx",
     "src/components/lux/WorkflowsView.tsx",
     "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
     "src/components/ui/tooltip.tsx",
+    "src/hooks/useConfirm.tsx",
     "src/pages/Monitoring.tsx"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/components/lux/__tests__/PlacesApiNewToggle.test.tsx",
@@ -713,13 +816,23 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/lux/__tests__/RunEventsTimeline.test.tsx",
+   "tipo": "unit",
+   "linhas": 85,
+   "testa": [
+    "src/components/lux/workflows/RunEventsTimeline.tsx",
+    "src/lib/workflowRunEvents.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/components/lux/__tests__/RunHistoryDrawer.test.tsx",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 108,
    "testa": [
     "src/components/lux/workflows/RunHistoryDrawer.tsx"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx",
@@ -791,13 +904,23 @@
   {
    "arquivo": "src/components/lux/__tests__/StatsGrid.test.tsx",
    "tipo": "unit",
-   "linhas": 139,
+   "linhas": 194,
    "testa": [
     "src/components/lux/StatsGrid.tsx",
     "src/components/ui/tooltip.tsx",
-    "src/hooks/useDashboardData.ts"
+    "src/hooks/useDashboardData.ts",
+    "src/hooks/useDashboardSparklines.ts"
    ],
-   "casos": 12
+   "casos": 16
+  },
+  {
+   "arquivo": "src/components/lux/__tests__/VoltarAoApp.test.tsx",
+   "tipo": "unit",
+   "linhas": 26,
+   "testa": [
+    "src/components/lux/VoltarAoApp.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/lux/__tests__/WorkflowCard.test.tsx",
@@ -818,6 +941,36 @@
     "src/components/ui/tooltip.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/lux/admin/__tests__/MfaDaPlataformaCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 125,
+   "testa": [
+    "src/components/lux/admin/MfaDaPlataformaCard.tsx",
+    "src/hooks/useConfirm.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/lux/admin/__tests__/NovidadesAdminCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 145,
+   "testa": [
+    "src/components/lux/admin/NovidadesAdminCard.tsx",
+    "src/hooks/useConfirm.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/lux/admin/__tests__/PapeisGlobaisCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 118,
+   "testa": [
+    "src/components/lux/admin/PapeisGlobaisCard.tsx",
+    "src/hooks/useConfirm.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx",
@@ -841,6 +994,15 @@
     "src/integrations/supabase/types.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/lux/campaigns/__tests__/CampaignTrackingDrawer.passos.test.tsx",
+   "tipo": "unit",
+   "linhas": 106,
+   "testa": [
+    "src/components/lux/campaigns/CampaignTrackingDrawer.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts",
@@ -897,6 +1059,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/components/lux/deals/__tests__/DealDetailDrawer.analise.test.tsx",
+   "tipo": "unit",
+   "linhas": 95,
+   "testa": [
+    "src/components/lux/deals/DealDetailDrawer.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
    "tipo": "unit",
    "linhas": 84,
@@ -917,11 +1088,20 @@
   {
    "arquivo": "src/components/lux/layout/__tests__/Header.test.tsx",
    "tipo": "unit",
-   "linhas": 100,
+   "linhas": 120,
    "testa": [
     "src/components/lux/layout/Header.tsx",
     "src/components/ui/tooltip.tsx",
     "src/hooks/useConfirm.tsx"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/components/lux/layout/__tests__/menuSemDuplicata.test.ts",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/components/lux/layout/nav-items.ts"
    ],
    "casos": 5
   },
@@ -953,6 +1133,15 @@
     "src/components/lux/lusha/historyUtils.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/components/lux/lusha/__tests__/rotuloDaOperacao.test.ts",
+   "tipo": "unit",
+   "linhas": 16,
+   "testa": [
+    "src/components/lux/lusha/rotuloDaOperacao.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/lux/lusha/constants.test.ts",
@@ -988,12 +1177,13 @@
   {
    "arquivo": "src/components/lux/lusha/SessionsPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 338,
+   "linhas": 376,
    "testa": [
     "src/components/lux/lusha/SessionsPanel.tsx",
-    "src/components/lux/lusha/types.ts"
+    "src/components/lux/lusha/types.ts",
+    "src/contexts/active-org-context.ts"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "src/components/lux/lusha/StatusBadge.test.tsx",
@@ -1030,6 +1220,15 @@
     "src/components/lux/monitoring/ChaosEngineeringPanel.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/lux/monitoring/__tests__/CircuitBreakerAlertSettingsCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/lux/monitoring/__tests__/CircuitBreakerHistoryCard.test.tsx",
@@ -1130,6 +1329,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/lux/monitoring/__tests__/RotinasHttpPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 162,
+   "testa": [
+    "src/components/lux/monitoring/RotinasHttpPanel.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/lux/monitoring/__tests__/slaHistoryChartData.test.ts",
    "tipo": "unit",
    "linhas": 54,
@@ -1195,6 +1403,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/lux/settings/__tests__/AccountDeletionPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 190,
+   "testa": [
+    "src/components/lux/settings/AccountDeletionPanel.tsx"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
    "tipo": "unit",
    "linhas": 101,
@@ -1215,6 +1432,24 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/lux/settings/__tests__/ExposicaoDeVisitanteCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/components/lux/settings/ExposicaoDeVisitanteCard.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/lux/settings/__tests__/IpAllowlistPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 130,
+   "testa": [
+    "src/components/lux/settings/IpAllowlistPanel.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/lux/settings/__tests__/MFASetup.test.tsx",
    "tipo": "unit",
    "linhas": 70,
@@ -1229,6 +1464,15 @@
    "linhas": 81,
    "testa": [
     "src/components/lux/settings/OrgMfaPolicyPanel.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/lux/settings/__tests__/RestosDeEmpresaApagadaCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [
+    "src/components/lux/settings/RestosDeEmpresaApagadaCard.tsx"
    ],
    "casos": 4
   },
@@ -1295,14 +1539,22 @@
    "casos": 3
   },
   {
-   "arquivo": "src/hooks/__tests__/oracleV2Helpers.test.ts",
+   "arquivo": "src/hooks/__tests__/motivoDeFalhaAoCriarMeta.test.ts",
    "tipo": "unit",
-   "linhas": 77,
+   "linhas": 27,
    "testa": [
-    "src/hooks/oracleV2Helpers.ts",
-    "src/hooks/useOracleV2.ts"
+    "src/hooks/useSalesGoals.ts"
    ],
-   "casos": 8
+   "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/motivoDeFalhaAoReiniciar.test.ts",
+   "tipo": "unit",
+   "linhas": 27,
+   "testa": [
+    "src/hooks/useCircuitBreakers.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/orgCacheKeys.test.ts",
@@ -1365,6 +1617,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/hooks/__tests__/useCnpjAutoEnrichSetting.test.tsx",
+   "tipo": "unit",
+   "linhas": 108,
+   "testa": [
+    "src/hooks/useCnpjAutoEnrichSetting.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/__tests__/useCnpjEnrichFailures.test.ts",
    "tipo": "unit",
    "linhas": 135,
@@ -1384,6 +1645,24 @@
    "casos": 3
   },
   {
+   "arquivo": "src/hooks/__tests__/useConsentimento.test.ts",
+   "tipo": "unit",
+   "linhas": 85,
+   "testa": [
+    "src/hooks/useConsentimento.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useDashboardSparklines.test.tsx",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "src/hooks/useDashboardSparklines.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/__tests__/useDealsInvalidation.test.ts",
    "tipo": "unit",
    "linhas": 28,
@@ -1393,7 +1672,7 @@
   {
    "arquivo": "src/hooks/__tests__/useDealsSeed.test.ts",
    "tipo": "unit",
-   "linhas": 119,
+   "linhas": 120,
    "testa": [
     "src/hooks/useDeals.ts"
    ],
@@ -1407,6 +1686,15 @@
     "src/hooks/useDlqReplay.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useDsar.test.ts",
+   "tipo": "unit",
+   "linhas": 249,
+   "testa": [
+    "src/hooks/useDsar.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useEmailSuppressions.test.ts",
@@ -1476,21 +1764,20 @@
    "casos": 10
   },
   {
+   "arquivo": "src/hooks/__tests__/useNovidadesAdmin.test.tsx",
+   "tipo": "unit",
+   "linhas": 96,
+   "testa": [
+    "src/hooks/useNovidadesAdmin.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/hooks/__tests__/useOnboardingState.test.tsx",
    "tipo": "unit",
    "linhas": 57,
    "testa": [
     "src/hooks/useOnboardingState.ts"
-   ],
-   "casos": 3
-  },
-  {
-   "arquivo": "src/hooks/__tests__/useOraclePushBitrix.test.ts",
-   "tipo": "unit",
-   "linhas": 92,
-   "testa": [
-    "src/hooks/useOracleV2.ts",
-    "src/integrations/supabase/client.ts"
    ],
    "casos": 3
   },
@@ -1502,6 +1789,15 @@
     "src/hooks/useOrgCreditBudget.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/hooks/__tests__/usePapeisGlobais.test.tsx",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [
+    "src/hooks/usePapeisGlobais.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
@@ -1585,7 +1881,7 @@
   {
    "arquivo": "src/hooks/__tests__/useRolePermissions.test.tsx",
    "tipo": "unit",
-   "linhas": 176,
+   "linhas": 177,
    "testa": [
     "src/hooks/useRolePermissions.ts"
    ],
@@ -1638,12 +1934,26 @@
    "casos": 2
   },
   {
-   "arquivo": "src/hooks/useOracleV2.pull.test.ts",
+   "arquivo": "src/hooks/__tests__/useWorkspaceActivity.test.ts",
    "tipo": "unit",
-   "linhas": 44,
+   "linhas": 69,
    "testa": [
-    "src/hooks/useOracleV2.ts"
+    "src/hooks/useWorkspaceActivity.ts"
    ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/integrations/supabase/__tests__/auditoriaCobertura.test.ts",
+   "tipo": "unit",
+   "linhas": 93,
+   "testa": [],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/integrations/supabase/__tests__/consentimentoNoEnvio.test.ts",
+   "tipo": "unit",
+   "linhas": 84,
+   "testa": [],
    "casos": 5
   },
   {
@@ -1695,10 +2005,17 @@
   {
    "arquivo": "src/integrations/supabase/__tests__/trashLabelColumns.test.ts",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 74,
    "testa": [
     "src/integrations/supabase/withOrg.ts"
    ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/integrations/supabase/__tests__/typesCobreRpcs.test.ts",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [],
    "casos": 3
   },
   {
@@ -1713,7 +2030,7 @@
   {
    "arquivo": "src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts",
    "tipo": "unit",
-   "linhas": 183,
+   "linhas": 187,
    "testa": [
     "src/integrations/supabase/withOrg.ts"
    ],
@@ -1773,6 +2090,15 @@
     "src/integrations/supabase/withOrg.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/lib/__tests__/acaoDeAtalho.test.tsx",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "src/lib/acaoDeAtalho.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/__tests__/apiRateLimit.test.ts",
@@ -1895,11 +2221,20 @@
   {
    "arquivo": "src/lib/__tests__/dsar.test.ts",
    "tipo": "unit",
-   "linhas": 53,
+   "linhas": 81,
    "testa": [
     "src/lib/dsar.ts"
    ],
-   "casos": 7
+   "casos": 10
+  },
+  {
+   "arquivo": "src/lib/__tests__/edgeFunctionError.test.ts",
+   "tipo": "unit",
+   "linhas": 68,
+   "testa": [
+    "src/lib/edgeFunctionError.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/lib/__tests__/enrichFailureMessages.test.ts",
@@ -1947,6 +2282,25 @@
    "casos": 7
   },
   {
+   "arquivo": "src/lib/__tests__/jobReportCsv.test.ts",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "src/lib/jobReportCsv.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/lib/__tests__/mensagensDeErro.test.ts",
+   "tipo": "unit",
+   "linhas": 139,
+   "testa": [
+    "src/hooks/use-toast.ts",
+    "src/lib/mensagensDeErro.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/lib/__tests__/mfa-policy.test.ts",
    "tipo": "unit",
    "linhas": 133,
@@ -1963,6 +2317,24 @@
     "src/lib/money.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/lib/__tests__/monitoringJobStatus.test.ts",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/lib/monitoringJobStatus.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/lib/__tests__/motivoDeEntregaDeWebhook.test.ts",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [
+    "src/lib/motivoDeEntregaDeWebhook.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/__tests__/orgErrorHandler.audit.test.ts",
@@ -2290,6 +2662,23 @@
    "casos": 2
   },
   {
+   "arquivo": "src/pages/__tests__/avisoDeCanalDeAlerta.test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/PrivacyPolicy.test.tsx",
+   "tipo": "unit",
+   "linhas": 108,
+   "testa": [
+    "src/lib/encarregado-dados.ts",
+    "src/pages/PrivacyPolicy.tsx"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/pages/PrivacyPolicy.test.tsx",
    "tipo": "unit",
    "linhas": 36,
@@ -2354,6 +2743,29 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/_shims/deno-asserts.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/_shims/deno-global.ts",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/acesso-cron-ou-admin.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "supabase/functions/_shared/acesso-cron-ou-admin.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/api-rate-limit.test.ts",
    "tipo": "unit",
    "linhas": 70,
@@ -2393,22 +2805,13 @@
    "casos": 10
   },
   {
-   "arquivo": "supabase/functions/_shared/__tests__/bitrix-client.test.ts",
+   "arquivo": "supabase/functions/_shared/__tests__/aviso-por-push.test.ts",
    "tipo": "unit",
-   "linhas": 38,
+   "linhas": 77,
    "testa": [
-    "supabase/functions/_shared/bitrix-client.ts"
+    "supabase/functions/_shared/aviso-por-push.ts"
    ],
-   "casos": 13
-  },
-  {
-   "arquivo": "supabase/functions/_shared/__tests__/bitrix-pull.test.ts",
-   "tipo": "unit",
-   "linhas": 170,
-   "testa": [
-    "supabase/functions/_shared/bitrix-pull.ts"
-   ],
-   "casos": 12
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/chaos.chi2.test.ts",
@@ -2458,11 +2861,18 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
    "tipo": "unit",
-   "linhas": 164,
+   "linhas": 192,
    "testa": [
     "supabase/functions/_shared/conversation-intel-core.ts"
    ],
-   "casos": 24
+   "casos": 27
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/corpo-de-terceiro-com-teto.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
@@ -2533,6 +2943,22 @@
    "linhas": 85,
    "testa": [
     "supabase/functions/_shared/dns-guard.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/download-de-export-so-do-dono.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/email-da-organizacao.test.ts",
+   "tipo": "unit",
+   "linhas": 128,
+   "testa": [
+    "supabase/functions/_shared/email-da-organizacao.ts"
    ],
    "casos": 7
   },
@@ -2636,6 +3062,13 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/importacoes-de-edge.test.ts",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/instagram-config-hash.test.ts",
    "tipo": "unit",
    "linhas": 97,
@@ -2654,6 +3087,15 @@
    "casos": 19
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/lead-score-context.test.ts",
+   "tipo": "unit",
+   "linhas": 85,
+   "testa": [
+    "supabase/functions/_shared/lead-score-context.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/leadcontact-client.test.ts",
    "tipo": "unit",
    "linhas": 71,
@@ -2661,6 +3103,15 @@
     "supabase/functions/_shared/leadcontact-client.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/leitura-com-teto.test.ts",
+   "tipo": "unit",
+   "linhas": 83,
+   "testa": [
+    "supabase/functions/_shared/leitura-com-teto.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/linkedin-url.test.ts",
@@ -2720,11 +3171,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/notification-preferences.test.ts",
    "tipo": "unit",
-   "linhas": 54,
+   "linhas": 62,
    "testa": [
     "supabase/functions/_shared/notification-preferences.ts"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
@@ -2755,6 +3206,24 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/pagina-de-link-invalido.test.ts",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "supabase/functions/_shared/pagina-de-link-invalido.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/permissao-conta-email.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "supabase/functions/_shared/permissao-conta-email.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/phone-br.test.ts",
    "tipo": "unit",
    "linhas": 97,
@@ -2783,6 +3252,22 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/preferencia-dos-avisos-do-banco.test.ts",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "supabase/functions/_shared/notification-preferences.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/qa-run-key.test.ts",
    "tipo": "unit",
    "linhas": 46,
@@ -2792,9 +3277,25 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/registro-de-pulo-do-relatorio.test.ts",
+   "tipo": "unit",
+   "linhas": 92,
+   "testa": [
+    "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/relatorio-agendado-nao-pula-calado.test.ts",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/relatorio-semanal-respeita-preferencia.test.ts",
    "tipo": "unit",
-   "linhas": 50,
+   "linhas": 51,
    "testa": [
     "supabase/functions/_shared/notification-preferences.ts"
    ],
@@ -2839,11 +3340,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/scrape-job-machine.test.ts",
    "tipo": "unit",
-   "linhas": 52,
+   "linhas": 80,
    "testa": [
     "supabase/functions/_shared/domain/scrape-job-machine.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
@@ -2884,11 +3385,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/ssrf-guard.test.ts",
    "tipo": "unit",
-   "linhas": 151,
+   "linhas": 272,
    "testa": [
     "supabase/functions/_shared/ssrf-guard.ts"
    ],
-   "casos": 21
+   "casos": 28
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/template-campanha.test.ts",
@@ -2898,6 +3399,27 @@
     "supabase/functions/_shared/template-campanha.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/testes-de-edge-em-toda-pr.test.ts",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/toda-chamada-externa-com-prazo.test.ts",
+   "tipo": "unit",
+   "linhas": 91,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/tracking-links.test.ts",
@@ -2920,13 +3442,13 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/web-scrape.test.ts",
    "tipo": "unit",
-   "linhas": 66,
+   "linhas": 115,
    "testa": [
     "supabase/functions/_shared/web-scrape/heuristics.ts",
     "supabase/functions/_shared/web-scrape/html-to-markdown.ts",
     "supabase/functions/_shared/web-scrape/robots.ts"
    ],
-   "casos": 8
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/webhook-backoff.test.ts",
@@ -2936,6 +3458,13 @@
     "supabase/functions/_shared/webhook-backoff.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/webhook-sem-pular-para-rede-interna.test.ts",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
@@ -2963,6 +3492,15 @@
     "supabase/functions/_shared/apify-gateway.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/_shared/crm-funil.test.ts",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "supabase/functions/_shared/crm-funil.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
@@ -3025,6 +3563,13 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/gmaps-proxy/__tests__/geocode-version.test.ts",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/gmaps-proxy/__tests__/nao-importa-jobs-alheios.test.ts",
    "tipo": "unit",
    "linhas": 41,
@@ -3069,6 +3614,15 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/lusha-reveal/__tests__/resposta-da-lusha.test.ts",
+   "tipo": "unit",
+   "linhas": 210,
+   "testa": [
+    "supabase/functions/lusha-reveal/resposta-da-lusha.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "supabase/functions/news-signals-collect/__tests__/news-signals.test.ts",
    "tipo": "unit",
    "linhas": 193,
@@ -3089,9 +3643,9 @@
   {
    "arquivo": "supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts",
    "tipo": "unit",
-   "linhas": 54,
+   "linhas": 74,
    "testa": [],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/public-api/__tests__/idempotencia.test.ts",
@@ -3148,7 +3702,7 @@
   {
    "arquivo": "supabase/functions/send-scheduled-reports/__tests__/escopo-e-disparo-manual.test.ts",
    "tipo": "unit",
-   "linhas": 79,
+   "linhas": 99,
    "testa": [],
    "casos": 6
   },
@@ -3158,6 +3712,13 @@
    "linhas": 79,
    "testa": [],
    "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/webhook-dispatcher/__tests__/assinatura-com-horario.test.ts",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts",
@@ -3176,6 +3737,13 @@
     "supabase/functions/workflow-engine/agenda.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "supabase/functions/workflow-engine/__tests__/aviso-de-automacao-por-email.test.ts",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
@@ -3207,16 +3775,17 @@
   "scripts/lib/seguranca-processo.mjs": 2,
   "scripts/maintenance/lib.mjs": 1,
   "scripts/maintenance/run.mjs": 1,
-  "src/components/automation/WorkflowEditor.tsx": 2,
+  "src/components/automation/WorkflowEditor.tsx": 3,
   "src/components/automation/email-step-template.ts": 1,
   "src/components/automation/workflow-templates.ts": 1,
   "src/components/lux/AppBreadcrumbs.tsx": 1,
   "src/components/lux/AutomationsList.tsx": 1,
   "src/components/lux/CampaignsView.tsx": 2,
-  "src/components/lux/CompaniesMapView.tsx": 1,
-  "src/components/lux/CompaniesView.tsx": 3,
+  "src/components/lux/CommandPalette.tsx": 1,
+  "src/components/lux/CompaniesMapView.tsx": 2,
+  "src/components/lux/CompaniesView.tsx": 4,
   "src/components/lux/CompanyDetailModal.tsx": 1,
-  "src/components/lux/CompanyFilters.tsx": 4,
+  "src/components/lux/CompanyFilters.tsx": 5,
   "src/components/lux/CompanyPagination.tsx": 1,
   "src/components/lux/CompanyPicker.tsx": 1,
   "src/components/lux/CompanyReviewsList.tsx": 1,
@@ -3224,16 +3793,18 @@
   "src/components/lux/ConnectionStatus.tsx": 1,
   "src/components/lux/DashboardView.tsx": 1,
   "src/components/lux/DataError.tsx": 1,
-  "src/components/lux/DealsView.tsx": 1,
+  "src/components/lux/DealsView.tsx": 2,
   "src/components/lux/DemoNotice.tsx": 1,
   "src/components/lux/DemoRouteBanner.tsx": 1,
+  "src/components/lux/EmailSuppressionsView.tsx": 1,
   "src/components/lux/EmptyState.tsx": 1,
   "src/components/lux/EnrichmentCostPanel.tsx": 1,
   "src/components/lux/EnrichmentFunnel.tsx": 1,
   "src/components/lux/ErrorBoundary.tsx": 1,
   "src/components/lux/FalhaDaTela.tsx": 1,
   "src/components/lux/GradientAvatar.tsx": 1,
-  "src/components/lux/IntentSignalsView.tsx": 1,
+  "src/components/lux/IntentSignalsView.tsx": 2,
+  "src/components/lux/KeyboardShortcutsDialog.tsx": 1,
   "src/components/lux/LuxImage.tsx": 1,
   "src/components/lux/PlacesApiNewToggle.tsx": 1,
   "src/components/lux/ProxyFormDialog.tsx": 1,
@@ -3242,12 +3813,19 @@
   "src/components/lux/StakeholderFinderView.tsx": 1,
   "src/components/lux/StatsGrid.tsx": 1,
   "src/components/lux/UnsavedChangesDialog.tsx": 1,
+  "src/components/lux/VoltarAoApp.tsx": 1,
   "src/components/lux/WorkflowsView.tsx": 2,
+  "src/components/lux/admin/MfaDaPlataformaCard.tsx": 1,
+  "src/components/lux/admin/NovidadesAdminCard.tsx": 1,
+  "src/components/lux/admin/PapeisGlobaisCard.tsx": 1,
   "src/components/lux/ai-stream.ts": 1,
   "src/components/lux/analytics/ScheduledReportsTab.tsx": 1,
+  "src/components/lux/automations/AutomationsRealtimeView.tsx": 1,
   "src/components/lux/campaigns/CampaignMessagesDrawer.tsx": 1,
   "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx": 1,
+  "src/components/lux/campaigns/CampaignTrackingDrawer.tsx": 1,
   "src/components/lux/companies/CompanyTableRow.tsx": 1,
+  "src/components/lux/companies/LifecycleFunnel.tsx": 1,
   "src/components/lux/companies/companyListFilters.ts": 3,
   "src/components/lux/companies/lifecycle-funnel-utils.ts": 1,
   "src/components/lux/company-detail/CopyButton.tsx": 1,
@@ -3256,22 +3834,26 @@
   "src/components/lux/company-detail/timeline.tsx": 1,
   "src/components/lux/company-filters-utils.ts": 3,
   "src/components/lux/deals/AcoesDoDiaPanel.tsx": 1,
+  "src/components/lux/deals/DealDetailDrawer.tsx": 1,
   "src/components/lux/deals/DealTasksPanel.tsx": 1,
   "src/components/lux/deals/LostReasonsDialog.tsx": 1,
+  "src/components/lux/integrations/ApiKeysPanel.tsx": 1,
   "src/components/lux/layout/Header.tsx": 1,
   "src/components/lux/layout/Sidebar.tsx": 2,
-  "src/components/lux/layout/nav-items.ts": 2,
+  "src/components/lux/layout/nav-items.ts": 4,
   "src/components/lux/lusha/DecisionMakersGrid.tsx": 1,
   "src/components/lux/lusha/DetailsModal.tsx": 1,
   "src/components/lux/lusha/SessionsPanel.tsx": 1,
   "src/components/lux/lusha/StatusBadge.tsx": 1,
   "src/components/lux/lusha/constants.ts": 1,
   "src/components/lux/lusha/historyUtils.ts": 2,
+  "src/components/lux/lusha/rotuloDaOperacao.ts": 1,
   "src/components/lux/lusha/types.ts": 5,
   "src/components/lux/map/MapFilters.tsx": 1,
   "src/components/lux/map/popupEmpresa.ts": 1,
   "src/components/lux/monitoring/AuditTrailPanel.tsx": 1,
   "src/components/lux/monitoring/ChaosEngineeringPanel.tsx": 4,
+  "src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx": 1,
   "src/components/lux/monitoring/CircuitBreakerHistoryCard.tsx": 1,
   "src/components/lux/monitoring/DlqAlertSettingsCard.tsx": 1,
   "src/components/lux/monitoring/DlqHealthCard.tsx": 1,
@@ -3283,6 +3865,7 @@
   "src/components/lux/monitoring/PainelComEstado.tsx": 1,
   "src/components/lux/monitoring/QaHistoryPanel.tsx": 1,
   "src/components/lux/monitoring/RetryPolicyAdvisoriesPanel.tsx": 1,
+  "src/components/lux/monitoring/RotinasHttpPanel.tsx": 1,
   "src/components/lux/monitoring/SlaCompliancePanel.tsx": 1,
   "src/components/lux/monitoring/SlaTrendChart.tsx": 1,
   "src/components/lux/monitoring/VaultCookiesPanel.tsx": 2,
@@ -3295,30 +3878,36 @@
   "src/components/lux/onboarding/BoasVindasMembro.tsx": 1,
   "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx": 1,
   "src/components/lux/organizations/MemberRow.tsx": 1,
+  "src/components/lux/settings/AccountDeletionPanel.tsx": 1,
+  "src/components/lux/settings/ActiveSessionsPanel.tsx": 1,
   "src/components/lux/settings/AuditLogExportPanel.tsx": 1,
   "src/components/lux/settings/AvatarUploader.tsx": 1,
+  "src/components/lux/settings/ExposicaoDeVisitanteCard.tsx": 1,
+  "src/components/lux/settings/IpAllowlistPanel.tsx": 1,
   "src/components/lux/settings/LeadScoreModelPanel.tsx": 1,
   "src/components/lux/settings/MFASetup.tsx": 1,
   "src/components/lux/settings/OrgMfaPolicyPanel.tsx": 1,
   "src/components/lux/settings/RLSDiscoveryView.tsx": 1,
+  "src/components/lux/settings/RestosDeEmpresaApagadaCard.tsx": 1,
   "src/components/lux/settings/ScimPanel.tsx": 1,
   "src/components/lux/stakeholders/StakeholderCard.tsx": 1,
   "src/components/lux/stakeholders/StakeholderEditDialog.tsx": 1,
   "src/components/lux/stakeholders/stakeholder-form-utils.ts": 1,
   "src/components/lux/stakeholders/stakeholder-utils.ts": 1,
+  "src/components/lux/workflows/RunEventsTimeline.tsx": 1,
   "src/components/lux/workflows/RunHistoryDrawer.tsx": 1,
   "src/components/lux/workflows/WorkflowCard.tsx": 1,
-  "src/components/ui/tooltip.tsx": 17,
+  "src/components/ui/tooltip.tsx": 18,
   "src/contexts/ActiveOrgContext.tsx": 2,
   "src/contexts/AuthContext.tsx": 1,
   "src/contexts/DemoContext.tsx": 1,
-  "src/contexts/active-org-context.ts": 3,
+  "src/contexts/active-org-context.ts": 4,
   "src/contexts/auth-context.ts": 1,
   "src/contexts/demo-context.ts": 2,
   "src/hooks/confirm-context.ts": 1,
-  "src/hooks/oracleV2Helpers.ts": 1,
   "src/hooks/unsaved-changes-context.ts": 1,
   "src/hooks/use-mobile.tsx": 1,
+  "src/hooks/use-toast.ts": 1,
   "src/hooks/useApiKeys.ts": 1,
   "src/hooks/useApiLatency.ts": 1,
   "src/hooks/useAuditLogExport.ts": 1,
@@ -3327,13 +3916,18 @@
   "src/hooks/useCampaignMessages.ts": 1,
   "src/hooks/useChecklistPrimeirosPassos.ts": 1,
   "src/hooks/useCircuitBreakerAlerts.ts": 1,
+  "src/hooks/useCircuitBreakers.ts": 1,
+  "src/hooks/useCnpjAutoEnrichSetting.ts": 1,
   "src/hooks/useCnpjEnrichFailures.ts": 2,
-  "src/hooks/useConfirm.tsx": 6,
+  "src/hooks/useConfirm.tsx": 15,
+  "src/hooks/useConsentimento.ts": 1,
   "src/hooks/useDashboardData.ts": 3,
+  "src/hooks/useDashboardSparklines.ts": 2,
   "src/hooks/useDbHealth.ts": 2,
   "src/hooks/useDeals.ts": 2,
   "src/hooks/useDlqHealth.ts": 3,
   "src/hooks/useDlqReplay.ts": 1,
+  "src/hooks/useDsar.ts": 1,
   "src/hooks/useEmailAccountAuditLog.ts": 1,
   "src/hooks/useEmailSuppressions.ts": 2,
   "src/hooks/useEmailSyncLog.ts": 1,
@@ -3349,10 +3943,12 @@
   "src/hooks/useMembershipAuditLog.ts": 1,
   "src/hooks/useNavigationHistory.ts": 2,
   "src/hooks/useNotificationCount.ts": 2,
+  "src/hooks/useNovidadesAdmin.ts": 1,
   "src/hooks/useOAuthSandboxSnapshots.ts": 1,
   "src/hooks/useOnboardingState.ts": 1,
-  "src/hooks/useOracleV2.ts": 4,
+  "src/hooks/useOracleV2.ts": 1,
   "src/hooks/useOrgCreditBudget.ts": 1,
+  "src/hooks/usePapeisGlobais.ts": 1,
   "src/hooks/usePermissions.ts": 1,
   "src/hooks/usePersistedFilters.ts": 1,
   "src/hooks/usePiiRules.ts": 4,
@@ -3362,6 +3958,7 @@
   "src/hooks/useReaperAlertSettings.ts": 1,
   "src/hooks/useRecentViews.ts": 1,
   "src/hooks/useRolePermissions.ts": 1,
+  "src/hooks/useSalesGoals.ts": 1,
   "src/hooks/useScheduledReports.ts": 2,
   "src/hooks/useScrapeQueue.ts": 1,
   "src/hooks/useScrapeQueueJobs.ts": 2,
@@ -3372,10 +3969,12 @@
   "src/hooks/useWebScrape.ts": 1,
   "src/hooks/useWebhooks.ts": 2,
   "src/hooks/useWeeklyPerformance.ts": 2,
+  "src/hooks/useWorkspaceActivity.ts": 1,
   "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json": 2,
-  "src/integrations/supabase/client.ts": 2,
+  "src/integrations/supabase/client.ts": 1,
   "src/integrations/supabase/types.ts": 2,
-  "src/integrations/supabase/withOrg.ts": 22,
+  "src/integrations/supabase/withOrg.ts": 23,
+  "src/lib/acaoDeAtalho.ts": 2,
   "src/lib/api/enrichmentCost.ts": 2,
   "src/lib/api/workflows.ts": 1,
   "src/lib/apiRateLimit.ts": 1,
@@ -3385,6 +3984,7 @@
   "src/lib/campaign-start.ts": 1,
   "src/lib/campaigns.ts": 1,
   "src/lib/cohort.ts": 1,
+  "src/lib/companyFacets.ts": 1,
   "src/lib/companyTimeline.ts": 1,
   "src/lib/csv.ts": 1,
   "src/lib/dashboard-layout.ts": 1,
@@ -3395,7 +3995,8 @@
   "src/lib/dlq/aggregations.ts": 1,
   "src/lib/dlq/classify.ts": 1,
   "src/lib/dsar.ts": 1,
-  "src/lib/encarregado-dados.ts": 1,
+  "src/lib/edgeFunctionError.ts": 1,
+  "src/lib/encarregado-dados.ts": 2,
   "src/lib/enrichFailureMessages.ts": 1,
   "src/lib/exportAnalyticsPDF.ts": 1,
   "src/lib/exportAnalyticsXLSX.ts": 1,
@@ -3405,9 +4006,13 @@
   "src/lib/helpContent.ts": 1,
   "src/lib/helpLinks.ts": 1,
   "src/lib/ical.ts": 1,
+  "src/lib/jobReportCsv.ts": 1,
   "src/lib/lusha/departmentMap.data.ts": 1,
+  "src/lib/mensagensDeErro.ts": 1,
   "src/lib/mfa-policy.ts": 1,
   "src/lib/money.ts": 1,
+  "src/lib/monitoringJobStatus.ts": 1,
+  "src/lib/motivoDeEntregaDeWebhook.ts": 1,
   "src/lib/orgErrorHandler.ts": 4,
   "src/lib/permissions.ts": 1,
   "src/lib/pipeline-funnel.ts": 1,
@@ -3433,12 +4038,14 @@
   "src/lib/utils.ts": 1,
   "src/lib/validarEnv.ts": 1,
   "src/lib/viewRegistry.ts": 2,
+  "src/lib/workflowRunEvents.ts": 1,
   "src/lib/workflows/eventos.ts": 1,
   "src/lib/write-guard.ts": 1,
   "src/lib/xlsx.ts": 1,
   "src/pages/AdminCompanies.tsx": 1,
   "src/pages/Monitoring.tsx": 1,
-  "src/pages/PrivacyPolicy.tsx": 1,
+  "src/pages/PrivacyPolicy.tsx": 2,
+  "supabase/functions/_shared/acesso-cron-ou-admin.ts": 1,
   "supabase/functions/_shared/api-rate-limit.ts": 2,
   "supabase/functions/_shared/apify-fixtures.ts": 2,
   "supabase/functions/_shared/apify-gateway.ts": 1,
@@ -3446,20 +4053,21 @@
   "supabase/functions/_shared/apollo-client.ts": 1,
   "supabase/functions/_shared/apollo-departments.ts": 1,
   "supabase/functions/_shared/audit-stream-format.ts": 1,
-  "supabase/functions/_shared/bitrix-client.ts": 1,
-  "supabase/functions/_shared/bitrix-pull.ts": 1,
+  "supabase/functions/_shared/aviso-por-push.ts": 1,
   "supabase/functions/_shared/companies-upsert.ts": 1,
   "supabase/functions/_shared/company-domain.ts": 1,
   "supabase/functions/_shared/company-validation.ts": 1,
   "supabase/functions/_shared/conversation-intel-core.ts": 1,
   "supabase/functions/_shared/cors.ts": 1,
   "supabase/functions/_shared/crm-empresa.ts": 2,
+  "supabase/functions/_shared/crm-funil.ts": 1,
   "supabase/functions/_shared/cron-auth.ts": 1,
   "supabase/functions/_shared/descadastro.ts": 1,
   "supabase/functions/_shared/dns-guard.ts": 1,
   "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts": 1,
   "supabase/functions/_shared/domain/ipc/scoring.ts": 3,
   "supabase/functions/_shared/domain/scrape-job-machine.ts": 1,
+  "supabase/functions/_shared/email-da-organizacao.ts": 1,
   "supabase/functions/_shared/email-permutator.ts": 1,
   "supabase/functions/_shared/email-writer.ts": 1,
   "supabase/functions/_shared/enrichment-waterfall.ts": 1,
@@ -3470,7 +4078,9 @@
   "supabase/functions/_shared/hiker-client.ts": 3,
   "supabase/functions/_shared/instagram-config-hash.ts": 1,
   "supabase/functions/_shared/lead-identity.ts": 1,
+  "supabase/functions/_shared/lead-score-context.ts": 1,
   "supabase/functions/_shared/leadcontact-client.ts": 1,
+  "supabase/functions/_shared/leitura-com-teto.ts": 1,
   "supabase/functions/_shared/linkedin-url.ts": 2,
   "supabase/functions/_shared/lista-destinatarios.ts": 1,
   "supabase/functions/_shared/llm-config.ts": 1,
@@ -3479,14 +4089,17 @@
   "supabase/functions/_shared/lusha-credit-log.ts": 1,
   "supabase/functions/_shared/lusha-departments.ts": 1,
   "supabase/functions/_shared/news-signals.ts": 1,
-  "supabase/functions/_shared/notification-preferences.ts": 2,
+  "supabase/functions/_shared/notification-preferences.ts": 3,
   "supabase/functions/_shared/omkar-gmaps-config.ts": 1,
   "supabase/functions/_shared/org-credit-budget.ts": 1,
   "supabase/functions/_shared/org-function-rate-limit.ts": 1,
+  "supabase/functions/_shared/pagina-de-link-invalido.ts": 1,
+  "supabase/functions/_shared/permissao-conta-email.ts": 1,
   "supabase/functions/_shared/phone-br.ts": 1,
   "supabase/functions/_shared/places-fallback.ts": 1,
   "supabase/functions/_shared/places-usage.ts": 1,
   "supabase/functions/_shared/qa-run-key.ts": 1,
+  "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts": 1,
   "supabase/functions/_shared/retry-classification.ts": 1,
   "supabase/functions/_shared/rlsTableRegistry.ts": 1,
   "supabase/functions/_shared/role-rank.ts": 1,
@@ -3509,6 +4122,7 @@
   "supabase/functions/_shared/workflow-steps.ts": 1,
   "supabase/functions/extension-ingest/normalize.ts": 1,
   "supabase/functions/hubspot-sync/mapeamento.ts": 1,
+  "supabase/functions/lusha-reveal/resposta-da-lusha.ts": 1,
   "supabase/functions/pipedrive-sync/pipedrive.ts": 1,
   "supabase/functions/prune-job-exports/regras.ts": 1,
   "supabase/functions/public-api/index-constants.ts": 1,
@@ -3524,6 +4138,7 @@
  "sem_teste": {
   "telas": [
    "src/pages/AcceptInvite.tsx",
+   "src/pages/AdminPlatform.tsx",
    "src/pages/CnpjSettingsPage.tsx",
    "src/pages/EmbedBI.tsx",
    "src/pages/HelpCenter.tsx",
@@ -3540,7 +4155,6 @@
    "src/components/lux/analytics/useAtribuicao.ts",
    "src/components/lux/analytics/useCohort.ts",
    "src/components/lux/analytics/usePipelineFunnel.ts",
-   "src/hooks/use-toast.ts",
    "src/hooks/useAccountDeletion.ts",
    "src/hooks/useActiveSessions.ts",
    "src/hooks/useApiLatencyAlertSettings.ts",
@@ -3549,20 +4163,18 @@
    "src/hooks/useBiEmbedTokens.ts",
    "src/hooks/useBottomNavSwipe.ts",
    "src/hooks/useChangelog.ts",
-   "src/hooks/useCircuitBreakers.ts",
-   "src/hooks/useCnpjAutoEnrichSetting.ts",
    "src/hooks/useCnpjEnrich.ts",
    "src/hooks/useCompanyDetails.ts",
    "src/hooks/useCompanyFirmographics.ts",
    "src/hooks/useCompanyLifecycle.ts",
    "src/hooks/useCompanyReviews.ts",
    "src/hooks/useCompanySocialSignals.ts",
+   "src/hooks/useConfirmarAcao.ts",
    "src/hooks/useDashboardLayout.ts",
    "src/hooks/useDealPredictions.ts",
    "src/hooks/useDlqAlertSettings.ts",
    "src/hooks/useDlqItems.ts",
    "src/hooks/useDryRunLogs.ts",
-   "src/hooks/useDsar.ts",
    "src/hooks/useEnvProfiles.ts",
    "src/hooks/useErrosCliente.ts",
    "src/hooks/useFocusMode.ts",
@@ -3580,13 +4192,14 @@
    "src/hooks/useOrgRateLimit.ts",
    "src/hooks/usePartitionAdvisories.ts",
    "src/hooks/usePlacesApiUsage.ts",
+   "src/hooks/usePoliticaMfaDaPlataforma.ts",
    "src/hooks/usePushSubscription.ts",
    "src/hooks/useRealtimeJobDetails.ts",
    "src/hooks/useReaperAlerts.ts",
    "src/hooks/useReaperHistory.ts",
    "src/hooks/useResilienceComparison.ts",
    "src/hooks/useResilienceSimulator.ts",
-   "src/hooks/useSalesGoals.ts",
+   "src/hooks/useRotinasHttp.ts",
    "src/hooks/useSatisfaction.ts",
    "src/hooks/useSkin.ts",
    "src/hooks/useSwipeGesture.ts",
@@ -3594,7 +4207,8 @@
    "src/hooks/useTaskReminders.ts",
    "src/hooks/useThemeColors.ts",
    "src/hooks/useVirtualization.ts",
-   "src/hooks/useWarmupProfile.ts"
+   "src/hooks/useWarmupProfile.ts",
+   "src/hooks/useWorkflowRunEvents.ts"
   ],
   "edges": [
    "admin-list-companies",
@@ -3632,7 +4246,8 @@
    "message-send",
    "oracle-cookies-preflight",
    "oracle-enrich-contact",
-   "oracle-push-bitrix",
+   "oracle-pull-crm",
+   "oracle-push-crm",
    "oracle-search-decisors",
    "org-violation-alerts",
    "pg-net-watchdog",

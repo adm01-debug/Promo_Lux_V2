@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5a6dc921bdce9f31525746e77023b22613f096d1",
+  "commit": "f3749ef3dec2ea5c60a344f46f8be903425f5e50",
   "branch": "main",
-  "data_commit": "2026-12-22T06:40:57-03:00",
+  "data_commit": "2026-12-22T14:41:01-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3749ef",
+    "data": "2026-12-22",
+    "assunto": "fix: consolida great-gates (A-016) e o substituto do Bitrix numa branch sobre a main atual, com Database Guards rodando "
+   },
    {
     "sha": "5a6dc92",
     "data": "2026-12-22",
@@ -126,22 +131,17 @@
     "sha": "32bdcb3",
     "data": "2026-12-14",
     "assunto": "fix(ai-agent): contexto do agente passa a ser da organizacao ativa (F23) (#678)"
-   },
-   {
-    "sha": "fd1defd",
-    "data": "2026-12-14",
-    "assunto": "fix(edges): tempo-limite em message-send e nas chamadas internas do workflow-engine (#677)"
    }
   ],
-  "arquivos_mudados_7d": 87,
+  "arquivos_mudados_7d": 420,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 791
+    "mudancas": 891
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 191
+    "mudancas": 237
    },
    {
     "pasta": "src/components/ui",
@@ -149,30 +149,38 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 64
+    "mudancas": 72
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 53
-   },
-   {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 50
+    "mudancas": 66
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 45
+    "mudancas": 52
+   },
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 49
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 27
+    "mudancas": 30
+   },
+   {
+    "pasta": "supabase/functions/public-api",
+    "mudancas": 18
    },
    {
     "pasta": "package.json",
+    "mudancas": 17
+   },
+   {
+    "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     "mudancas": 16
    },
    {
@@ -180,37 +188,37 @@
     "mudancas": 16
    },
    {
-    "pasta": "supabase/functions/public-api",
-    "mudancas": 16
-   },
-   {
-    "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 15
-   },
-   {
     "pasta": "package-lock.json",
     "mudancas": 15
    },
    {
     "pasta": "src/App.tsx",
-    "mudancas": 14
+    "mudancas": 15
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 50
+    "mudancas": 49
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "package.json",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 16
    },
    {
@@ -218,27 +226,35 @@
     "mudancas": 16
    },
    {
-    "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 15
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+    "arquivo": "src/App.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 14
-   },
-   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 13
    },
    {
@@ -246,19 +262,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    "arquivo": "src/components/lux/CompaniesView.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 12
    },
    {
@@ -270,31 +282,19 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/lux/SettingsView.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/Index.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/lux/OrganizationsView.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/edge-functions-deploy.yml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/lux/EditCompanyDialog.tsx",
+    "arquivo": "AGENTS.md",
     "mudancas": 9
    }
   ],
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1798,
-  "arquivos_codigo": 1107,
-  "linhas_codigo": 186872,
-  "rotas": 16,
+  "arquivos_total": 1950,
+  "arquivos_codigo": 1208,
+  "linhas_codigo": 198740,
+  "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
-  "itens_menu": 30,
+  "itens_menu": 35,
   "modulos": 24,
-  "componentes": 308,
-  "hooks": 118,
+  "componentes": 318,
+  "hooks": 128,
   "edge_functions": 79,
-  "tabelas": 147,
-  "migrations": 442,
-  "cron_jobs": 60,
-  "testes": 344,
+  "tabelas": 148,
+  "migrations": 485,
+  "cron_jobs": 61,
+  "testes": 409,
   "workflows": 13,
-  "scripts": 76,
-  "docs_md": 122
+  "scripts": 81,
+  "docs_md": 125
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -576,39 +576,39 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 414
+   "linhas": 427
   },
   "src/__tests__": {
-   "arquivos": 2,
-   "linhas": 239
+   "arquivos": 3,
+   "linhas": 310
   },
   "src/components": {
-   "arquivos": 419,
-   "linhas": 69599
+   "arquivos": 453,
+   "linhas": 74586
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 715
   },
   "src/hooks": {
-   "arquivos": 149,
-   "linhas": 18343
+   "arquivos": 163,
+   "linhas": 19778
   },
   "src/integrations": {
-   "arquivos": 19,
-   "linhas": 11510
+   "arquivos": 22,
+   "linhas": 12202
   },
   "src/lib": {
-   "arquivos": 133,
-   "linhas": 13296
+   "arquivos": 148,
+   "linhas": 14519
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 49
   },
   "src/pages": {
-   "arquivos": 16,
-   "linhas": 3018
+   "arquivos": 19,
+   "linhas": 3411
   },
   "src/test": {
    "arquivos": 4,
@@ -619,12 +619,12 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 265,
-   "linhas": 49240
+   "arquivos": 296,
+   "linhas": 52292
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 132
+   "linhas": 114
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -632,33 +632,33 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 86
+   "linhas": 106
   }
  },
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 9390
+   "linhas": 9803
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-   "linhas": 2306
+   "linhas": 2311
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
    "linhas": 2152
   },
   {
+   "arquivo": "supabase/functions/workflow-engine/execucao.ts",
+   "linhas": 1843
+  },
+  {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
    "linhas": 1829
   },
   {
-   "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 1757
-  },
-  {
    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-   "linhas": 1422
+   "linhas": 1439
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -666,7 +666,7 @@
   },
   {
    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-   "linhas": 1181
+   "linhas": 1211
   },
   {
    "arquivo": "scripts/automation.mjs",
@@ -674,15 +674,19 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/index.ts",
-   "linhas": 996
+   "linhas": 1085
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
    "linhas": 937
   },
   {
+   "arquivo": "src/pages/Monitoring.tsx",
+   "linhas": 930
+  },
+  {
    "arquivo": "src/components/lux/lusha/OracleV2Panel.tsx",
-   "linhas": 910
+   "linhas": 913
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",
@@ -694,47 +698,43 @@
   },
   {
    "arquivo": "supabase/functions/public-api/index.ts",
-   "linhas": 798
-  },
-  {
-   "arquivo": "src/pages/Monitoring.tsx",
-   "linhas": 771
+   "linhas": 824
   },
   {
    "arquivo": "supabase/functions/oracle-search-decisors/index.ts",
-   "linhas": 735
+   "linhas": 817
   },
   {
-   "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
-   "linhas": 705
-  },
-  {
-   "arquivo": "src/components/lux/OrganizationsView.tsx",
-   "linhas": 691
+   "arquivo": "src/components/lux/CompaniesView.tsx",
+   "linhas": 726
   },
   {
    "arquivo": "supabase/functions/hubspot-sync/index.ts",
    "linhas": 679
   },
   {
-   "arquivo": "scripts/ci/lint-ratchet.mjs",
-   "linhas": 651
+   "arquivo": "src/components/lux/IntentSignalsView.tsx",
+   "linhas": 667
+  },
+  {
+   "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
+   "linhas": 667
   },
   {
    "arquivo": "src/components/lux/CampaignsView.tsx",
-   "linhas": 643
+   "linhas": 658
   },
   {
-   "arquivo": "src/components/lux/CompaniesView.tsx",
-   "linhas": 640
+   "arquivo": "supabase/functions/lusha-search/index.ts",
+   "linhas": 657
   },
   {
-   "arquivo": "src/components/automation/WorkflowEditor.tsx",
-   "linhas": 632
+   "arquivo": "src/components/lux/OrganizationsView.tsx",
+   "linhas": 655
   },
   {
-   "arquivo": "src/components/lux/IntentSignalsView.tsx",
-   "linhas": 626
+   "arquivo": "scripts/ci/lint-ratchet.mjs",
+   "linhas": 651
   }
  ],
  "qualidade": {
@@ -743,7 +743,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 8,
-  "arquivos_acima_500_linhas": 41
+  "arquivos_acima_500_linhas": 40
  },
  "todos": [
   {
@@ -798,7 +798,11 @@
  "alertas": {
   "rotas_sem_arquivo": [],
   "componentes_ambiguos": [],
-  "menu_sem_destino": [],
+  "menu_sem_destino": [
+   "Criar Workflow -> new-workflow",
+   "Nova Campanha -> new-campaign",
+   "Nova Raspagem Google Maps -> new-scrape"
+  ],
   "edges_orfas": [
    "gmaps-places-search",
    "health",
@@ -814,27 +818,14 @@
   "tabelas_sem_rls": [],
   "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [
-   "api_keys",
    "audit_logs",
-   "circuit_breakers",
-   "data_subject_requests",
-   "deals",
-   "email_accounts",
-   "feature_flags",
    "idempotency_keys",
    "lusha_contacts",
-   "mirror_origins",
-   "qa_test_runs",
-   "reaper_alert_history",
-   "sales_goals",
-   "satisfaction_responses",
-   "stakeholders",
-   "webhooks",
-   "workflow_runs"
+   "mirror_origins"
   ],
   "rpcs_sem_definicao": [
-   "export_subject_data",
-   "replay_web_dead_letter_batch"
+   "create_dsar_request",
+   "export_subject_data"
   ],
   "componentes_orfaos": [],
   "componentes_com_nome_duplicado": [
@@ -856,7 +847,7 @@
    "VITE_SUPABASE_URL",
    "VITE_VAPID_PUBLIC_KEY"
   ],
-  "ciclos_de_import": 8,
+  "ciclos_de_import": 7,
   "possiveis_segredos_no_codigo": [
    "supabase/functions/_shared/__tests__/lusha-client.test.ts:33",
    "supabase/functions/_shared/__tests__/lusha-client.test.ts:36"

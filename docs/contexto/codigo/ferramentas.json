@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1068)",
-   "SQL (458)",
-   "Markdown (122)",
+   "TypeScript (1169)",
+   "SQL (503)",
+   "Markdown (125)",
    "JSON (42)",
    "JavaScript (33)",
-   "Shell (24)",
+   "Shell (27)",
    "YAML (15)",
    "Python (7)"
   ],
@@ -97,10 +97,13 @@
    "preview": "vite preview",
    "test": "vitest run",
    "test:audit-triggers": "bash scripts/check-audit-triggers.sh",
+   "test:auth-gates": "bash scripts/check-auth-gates.sh",
    "test:coverage": "vitest run --coverage",
    "test:e2e": "playwright test",
+   "test:fila-corrida": "bash scripts/check-fila-sem-duplicata.sh",
    "test:grants": "bash scripts/check-function-grants.sh",
    "test:maintenance": "node --test scripts/maintenance/maintenance.unit.mjs",
+   "test:reaper-dlq": "bash scripts/check-reaper-dlq.sh",
    "test:watch": "vitest"
   },
   "dependencias": 64,
@@ -207,9 +210,12 @@
    "gatilhos": [
     "pull_request",
     "push",
+    "schedule",
     "workflow_dispatch"
    ],
-   "crons": [],
+   "crons": [
+    "17 9 * * *"
+   ],
    "branches": [
     "main",
     "master"
@@ -309,9 +315,12 @@
    "gatilhos": [
     "pull_request",
     "push",
+    "schedule",
     "workflow_dispatch"
    ],
-   "crons": [],
+   "crons": [
+    "41 4 * * *"
+   ],
    "branches": [
     "main",
     "master"
@@ -319,19 +328,27 @@
    "jobs": [
     "lint",
     "shadow",
+    "publicar-replay",
     "plan",
     "apply"
    ],
-   "permissoes": [],
+   "permissoes": [
+    "contents: read",
+    "packages: write"
+   ],
    "scripts_usados": [
+    "scripts/check-auth-gates.sh",
+    "scripts/check-fila-sem-duplicata.sh",
     "scripts/check-migration-drift.sh",
     "scripts/check-migration-target.sh",
     "scripts/check-migrations.sh",
+    "scripts/check-reaper-dlq.sh",
     "scripts/check-run-freshness.sh",
     "scripts/check-schema-replay-drift.sh"
    ],
    "npm_scripts": [],
    "secrets": [
+    "GITHUB_TOKEN",
     "SUPABASE_ACCESS_TOKEN",
     "SUPABASE_DB_PASSWORD"
    ],
@@ -577,7 +594,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Promo Lux V2 (LUX IA)",
-   "linhas": 197
+   "linhas": 207
   },
   {
    "arquivo": "CHANGELOG.md",
@@ -657,7 +674,7 @@
   {
    "arquivo": "docs/LGPD-DPA.md",
    "titulo": "DPA — Acordo de Tratamento de Dados com Operadores (LGPD art. 39)",
-   "linhas": 64
+   "linhas": 68
   },
   {
    "arquivo": "docs/LGPD-DPIA.md",
@@ -667,12 +684,12 @@
   {
    "arquivo": "docs/LGPD-ROPA.md",
    "titulo": "ROPA — Registro das Operações de Tratamento (LGPD art. 37)",
-   "linhas": 59
+   "linhas": 69
   },
   {
    "arquivo": "docs/LGPD.md",
    "titulo": "🛡️ Relatório de Conformidade LGPD — LUX IA",
-   "linhas": 168
+   "linhas": 189
   },
   {
    "arquivo": "docs/LUSHA-INTEGRATION.md",
@@ -682,7 +699,7 @@
   {
    "arquivo": "docs/ORACLE_V2.md",
    "titulo": "Oracle v2 — Runbook",
-   "linhas": 123
+   "linhas": 139
   },
   {
    "arquivo": "docs/apify-mock-mode.md",
@@ -702,12 +719,12 @@
   {
    "arquivo": "docs/edge-functions.md",
    "titulo": "Edge Functions — Documentação",
-   "linhas": 339
+   "linhas": 348
   },
   {
    "arquivo": "docs/erd.md",
    "titulo": "🗺️ Diagrama Entidade-Relacionamento (ERD)",
-   "linhas": 87
+   "linhas": 174
   },
   {
    "arquivo": "docs/performance.md",
@@ -742,7 +759,7 @@
   {
    "arquivo": "docs/webhooks.md",
    "titulo": "Webhooks — Guia de Integração",
-   "linhas": 115
+   "linhas": 160
   }
  ],
  "docs_em_subpastas": [
@@ -752,7 +769,7 @@
   },
   {
    "pasta": "docs/auditoria-planejado",
-   "arquivos_md": 13
+   "arquivos_md": 14
   },
   {
    "pasta": "docs/qa",
@@ -779,7 +796,15 @@
    "arquivos_md": 2
   },
   {
+   "pasta": "docs/audits",
+   "arquivos_md": 1
+  },
+  {
    "pasta": "docs/contexto",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/lgpd",
    "arquivos_md": 1
   },
   {
@@ -808,7 +833,6 @@
    "APIFY_TOKEN",
    "APOLLO_API_KEY",
    "APP_ENV",
-   "BITRIX_WEBHOOK_BASE",
    "BRIGHTDATA_API_TOKEN",
    "CNPJA_API_KEY",
    "CNPJA_LIMIT_RPM",
@@ -889,6 +913,7 @@
    "E2E_USER_A_PASSWORD",
    "E2E_USER_B_EMAIL",
    "E2E_USER_B_PASSWORD",
+   "GITHUB_TOKEN",
    "SUPABASE_ACCESS_TOKEN",
    "SUPABASE_DB_PASSWORD",
    "SUPABASE_DB_URL",
@@ -909,7 +934,7 @@
    "build": "npm run build",
    "rewrites": 1,
    "redirects": 0,
-   "headers": 0,
+   "headers": 1,
    "ignore_command": null,
    "crons": []
   }
@@ -935,22 +960,30 @@
   "hosts_externos": [
    {
     "host": "promo-lux-v2.vercel.app",
-    "arquivos": 23
+    "arquivos": 22
    },
    {
     "host": "linkedin.com",
-    "arquivos": 14
+    "arquivos": 16
    },
    {
     "host": "exemplo.com",
     "arquivos": 7
    },
    {
-    "host": "graph.microsoft.com",
+    "host": "instagram.com",
+    "arquivos": 7
+   },
+   {
+    "host": "www.linkedin.com",
+    "arquivos": 7
+   },
+   {
+    "host": "gmaps.atomicabr.com.br",
     "arquivos": 6
    },
    {
-    "host": "instagram.com",
+    "host": "graph.microsoft.com",
     "arquivos": 6
    },
    {
@@ -962,15 +995,7 @@
     "arquivos": 6
    },
    {
-    "host": "www.linkedin.com",
-    "arquivos": 6
-   },
-   {
     "host": "br.linkedin.com",
-    "arquivos": 5
-   },
-   {
-    "host": "gmaps.atomicabr.com.br",
     "arquivos": 5
    },
    {
@@ -986,6 +1011,10 @@
     "arquivos": 5
    },
    {
+    "host": "acme.com.br",
+    "arquivos": 4
+   },
+   {
     "host": "empresa.com",
     "arquivos": 4
    },
@@ -994,8 +1023,8 @@
     "arquivos": 4
    },
    {
-    "host": "acme.com.br",
-    "arquivos": 3
+    "host": "projeto.supabase.co",
+    "arquivos": 4
    },
    {
     "host": "api.cnpja.com",
@@ -1007,10 +1036,6 @@
    },
    {
     "host": "connector-gateway.lovable.dev",
-    "arquivos": 3
-   },
-   {
-    "host": "projeto.supabase.co",
     "arquivos": 3
    },
    {
@@ -1051,6 +1076,10 @@
    },
    {
     "host": "news.google.com",
+    "arquivos": 2
+   },
+   {
+    "host": "nominatim.openstreetmap.org",
     "arquivos": 2
    },
    {
@@ -1178,6 +1207,10 @@
     "arquivos": 1
    },
    {
+    "host": "cdn.gpteng.co",
+    "arquivos": 1
+   },
+   {
     "host": "cdnjs.cloudflare.com",
     "arquivos": 1
    },
@@ -1282,6 +1315,14 @@
     "arquivos": 1
    },
    {
+    "host": "fonts.googleapis.com",
+    "arquivos": 1
+   },
+   {
+    "host": "fonts.gstatic.com",
+    "arquivos": 1
+   },
+   {
     "host": "foodtech.delivery",
     "arquivos": 1
    },
@@ -1359,10 +1400,6 @@
    },
    {
     "host": "neobank.com.br",
-    "arquivos": 1
-   },
-   {
-    "host": "nominatim.openstreetmap.org",
     "arquivos": 1
    },
    {
@@ -1510,7 +1547,6 @@
    "APIFY_API_KEY",
    "APIFY_TOKEN",
    "APOLLO_API_KEY",
-   "BITRIX_WEBHOOK_BASE",
    "BRIGHTDATA_API_TOKEN",
    "CNPJA_API_KEY",
    "DP_SECRET_KEY",
@@ -1532,7 +1568,6 @@
    "admin-list-companies",
    "audit-stream-runner",
    "bi-embed",
-   "bitrix-pull",
    "campaign-dispatch",
    "campaign-enqueue-recipients",
    "circuit-breaker-alerts",
@@ -1584,7 +1619,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 23
+    "ocorrencias": 29
    },
    {
     "papel": "alert",
@@ -1599,7 +1634,19 @@
     "ocorrencias": 7
    },
    {
+    "papel": "viewer",
+    "ocorrencias": 7
+   },
+   {
+    "papel": "button",
+    "ocorrencias": 6
+   },
+   {
     "papel": "dialog",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "manager",
     "ocorrencias": 5
    },
    {
@@ -1607,11 +1654,7 @@
     "ocorrencias": 5
    },
    {
-    "papel": "viewer",
-    "ocorrencias": 5
-   },
-   {
-    "papel": "button",
+    "papel": "sdr",
     "ocorrencias": 4
    },
    {
@@ -1647,10 +1690,6 @@
     "ocorrencias": 2
    },
    {
-    "papel": "sdr",
-    "ocorrencias": 2
-   },
-   {
     "papel": "CFO",
     "ocorrencias": 1
    },
@@ -1676,10 +1715,6 @@
    },
    {
     "papel": "log",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "manager",
     "ocorrencias": 1
    },
    {
@@ -1715,17 +1750,23 @@
    }
   ],
   "rpcs_de_autorizacao": [
+   "admin_apagar_novidade",
+   "admin_conceder_papel_global",
+   "admin_listar_papeis_globais",
    "admin_mfa_policy",
+   "admin_revogar_papel_global",
+   "admin_salvar_novidade",
    "authenticate_api_key",
    "check_auth_rate_limit",
    "check_auth_rate_limit_distinct_ips",
    "default_role_permissions",
    "has_org_role",
    "has_role",
-   "is_places_api_new_enabled"
+   "is_places_api_new_enabled",
+   "set_require_admin_mfa_flag"
   ],
   "guards": [],
-  "rotas_protegidas": 5,
+  "rotas_protegidas": 6,
   "rotas_publicas": [
    "/*",
    "/ajuda",

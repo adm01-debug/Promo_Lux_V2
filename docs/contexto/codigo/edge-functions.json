@@ -7,7 +7,6 @@
   "admin-list-companies",
   "audit-stream-runner",
   "bi-embed",
-  "bitrix-pull",
   "campaign-dispatch",
   "campaign-enqueue-recipients",
   "circuit-breaker-alerts",
@@ -43,18 +42,21 @@
   "web-scrape-worker"
  ],
  "shared": [
+  "supabase/functions/_shared/__tests__/_shims/deno-asserts.ts",
+  "supabase/functions/_shared/__tests__/_shims/deno-global.ts",
+  "supabase/functions/_shared/__tests__/acesso-cron-ou-admin.test.ts",
   "supabase/functions/_shared/__tests__/api-rate-limit.test.ts",
   "supabase/functions/_shared/__tests__/apollo-cache.test.ts",
   "supabase/functions/_shared/__tests__/apollo-fallback.test.ts",
   "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
-  "supabase/functions/_shared/__tests__/bitrix-client.test.ts",
-  "supabase/functions/_shared/__tests__/bitrix-pull.test.ts",
+  "supabase/functions/_shared/__tests__/aviso-por-push.test.ts",
   "supabase/functions/_shared/__tests__/chaos.chi2.test.ts",
   "supabase/functions/_shared/__tests__/chaos.stress.test.ts",
   "supabase/functions/_shared/__tests__/chaos.test.ts",
   "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
   "supabase/functions/_shared/__tests__/company-validation.test.ts",
   "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
+  "supabase/functions/_shared/__tests__/corpo-de-terceiro-com-teto.test.ts",
   "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
   "supabase/functions/_shared/__tests__/cors.test.ts",
   "supabase/functions/_shared/__tests__/crm-empresa.test.ts",
@@ -63,6 +65,8 @@
   "supabase/functions/_shared/__tests__/descadastro.test.ts",
   "supabase/functions/_shared/__tests__/discover.test.ts",
   "supabase/functions/_shared/__tests__/dns-guard.test.ts",
+  "supabase/functions/_shared/__tests__/download-de-export-so-do-dono.test.ts",
+  "supabase/functions/_shared/__tests__/email-da-organizacao.test.ts",
   "supabase/functions/_shared/__tests__/email-permutator.test.ts",
   "supabase/functions/_shared/__tests__/email-writer.test.ts",
   "supabase/functions/_shared/__tests__/enrichment-waterfall.test.ts",
@@ -74,9 +78,12 @@
   "supabase/functions/_shared/__tests__/hiker-espera-invocacao.test.ts",
   "supabase/functions/_shared/__tests__/hiker-normalize-extra.test.ts",
   "supabase/functions/_shared/__tests__/hiker-normalize.test.ts",
+  "supabase/functions/_shared/__tests__/importacoes-de-edge.test.ts",
   "supabase/functions/_shared/__tests__/instagram-config-hash.test.ts",
   "supabase/functions/_shared/__tests__/lead-identity.test.ts",
+  "supabase/functions/_shared/__tests__/lead-score-context.test.ts",
   "supabase/functions/_shared/__tests__/leadcontact-client.test.ts",
+  "supabase/functions/_shared/__tests__/leitura-com-teto.test.ts",
   "supabase/functions/_shared/__tests__/linkedin-url.test.ts",
   "supabase/functions/_shared/__tests__/lista-destinatarios.test.ts",
   "supabase/functions/_shared/__tests__/llm-config.test.ts",
@@ -87,10 +94,16 @@
   "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
   "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
   "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
+  "supabase/functions/_shared/__tests__/pagina-de-link-invalido.test.ts",
+  "supabase/functions/_shared/__tests__/permissao-conta-email.test.ts",
   "supabase/functions/_shared/__tests__/phone-br.test.ts",
   "supabase/functions/_shared/__tests__/places-fallback.test.ts",
   "supabase/functions/_shared/__tests__/places-usage.test.ts",
+  "supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts",
+  "supabase/functions/_shared/__tests__/preferencia-dos-avisos-do-banco.test.ts",
   "supabase/functions/_shared/__tests__/qa-run-key.test.ts",
+  "supabase/functions/_shared/__tests__/registro-de-pulo-do-relatorio.test.ts",
+  "supabase/functions/_shared/__tests__/relatorio-agendado-nao-pula-calado.test.ts",
   "supabase/functions/_shared/__tests__/relatorio-semanal-respeita-preferencia.test.ts",
   "supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts",
   "supabase/functions/_shared/__tests__/reviews-na-gravacao.test.ts",
@@ -103,12 +116,17 @@
   "supabase/functions/_shared/__tests__/smtp-check.test.ts",
   "supabase/functions/_shared/__tests__/ssrf-guard.test.ts",
   "supabase/functions/_shared/__tests__/template-campanha.test.ts",
+  "supabase/functions/_shared/__tests__/testes-de-edge-em-toda-pr.test.ts",
+  "supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts",
+  "supabase/functions/_shared/__tests__/toda-chamada-externa-com-prazo.test.ts",
   "supabase/functions/_shared/__tests__/tracking-links.test.ts",
   "supabase/functions/_shared/__tests__/tracking-signature.test.ts",
   "supabase/functions/_shared/__tests__/web-scrape.test.ts",
   "supabase/functions/_shared/__tests__/webhook-backoff.test.ts",
+  "supabase/functions/_shared/__tests__/webhook-sem-pular-para-rede-interna.test.ts",
   "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
   "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+  "supabase/functions/_shared/acesso-cron-ou-admin.ts",
   "supabase/functions/_shared/api-rate-limit.ts",
   "supabase/functions/_shared/apify-fixtures.ts",
   "supabase/functions/_shared/apify-gateway.test.ts",
@@ -117,8 +135,7 @@
   "supabase/functions/_shared/apollo-client.ts",
   "supabase/functions/_shared/apollo-departments.ts",
   "supabase/functions/_shared/audit-stream-format.ts",
-  "supabase/functions/_shared/bitrix-client.ts",
-  "supabase/functions/_shared/bitrix-pull.ts",
+  "supabase/functions/_shared/aviso-por-push.ts",
   "supabase/functions/_shared/circuit-breaker.ts",
   "supabase/functions/_shared/companies-upsert.ts",
   "supabase/functions/_shared/company-domain.ts",
@@ -127,6 +144,8 @@
   "supabase/functions/_shared/cookies.ts",
   "supabase/functions/_shared/cors.ts",
   "supabase/functions/_shared/crm-empresa.ts",
+  "supabase/functions/_shared/crm-funil.test.ts",
+  "supabase/functions/_shared/crm-funil.ts",
   "supabase/functions/_shared/cron-auth.ts",
   "supabase/functions/_shared/departmentMap.ts",
   "supabase/functions/_shared/descadastro.ts",
@@ -137,6 +156,7 @@
   "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts",
   "supabase/functions/_shared/domain/ipc/scoring.ts",
   "supabase/functions/_shared/domain/scrape-job-machine.ts",
+  "supabase/functions/_shared/email-da-organizacao.ts",
   "supabase/functions/_shared/email-permutator.ts",
   "supabase/functions/_shared/email-writer.ts",
   "supabase/functions/_shared/enrichment-waterfall.ts",
@@ -147,7 +167,9 @@
   "supabase/functions/_shared/hiker-client.ts",
   "supabase/functions/_shared/instagram-config-hash.ts",
   "supabase/functions/_shared/lead-identity.ts",
+  "supabase/functions/_shared/lead-score-context.ts",
   "supabase/functions/_shared/leadcontact-client.ts",
+  "supabase/functions/_shared/leitura-com-teto.ts",
   "supabase/functions/_shared/linkedin-url.ts",
   "supabase/functions/_shared/lista-destinatarios.ts",
   "supabase/functions/_shared/llm-config.ts",
@@ -162,10 +184,13 @@
   "supabase/functions/_shared/org-credit-budget.ts",
   "supabase/functions/_shared/org-function-rate-limit.ts",
   "supabase/functions/_shared/org-membership.ts",
+  "supabase/functions/_shared/pagina-de-link-invalido.ts",
+  "supabase/functions/_shared/permissao-conta-email.ts",
   "supabase/functions/_shared/phone-br.ts",
   "supabase/functions/_shared/places-fallback.ts",
   "supabase/functions/_shared/places-usage.ts",
   "supabase/functions/_shared/qa-run-key.ts",
+  "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts",
   "supabase/functions/_shared/request-ip.ts",
   "supabase/functions/_shared/retry-classification.ts",
   "supabase/functions/_shared/rlsTableRegistry.ts",
@@ -275,7 +300,7 @@
    "nome": "audit-stream-runner",
    "entrada": "supabase/functions/audit-stream-runner/index.ts",
    "arquivos": 1,
-   "linhas": 252,
+   "linhas": 253,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -301,6 +326,7 @@
     "audit-stream-format.ts",
     "cors.ts",
     "cron-auth.ts",
+    "leitura-com-teto.ts",
     "ssrf-guard.ts"
    ],
    "chamada_pelo_front": [
@@ -380,48 +406,10 @@
    "testes": 1
   },
   {
-   "nome": "bitrix-pull",
-   "entrada": "supabase/functions/bitrix-pull/index.ts",
-   "arquivos": 1,
-   "linhas": 254,
-   "verify_jwt": false,
-   "metodos": [
-    "OPTIONS",
-    "POST"
-   ],
-   "tabelas": [
-    "lusha_contacts"
-   ],
-   "rpcs": [],
-   "env": [
-    "BITRIX_WEBHOOK_BASE",
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "bitrix-pull.ts",
-    "circuit-breaker.ts",
-    "cors.ts",
-    "cron-auth.ts",
-    "org-membership.ts"
-   ],
-   "chamada_pelo_front": [
-    "src/hooks/useOracleV2.ts"
-   ],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": false,
-   "testes": 1
-  },
-  {
    "nome": "campaign-dispatch",
    "entrada": "supabase/functions/campaign-dispatch/index.ts",
    "arquivos": 1,
-   "linhas": 1181,
+   "linhas": 1211,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -433,6 +421,7 @@
     "campaign_recipients",
     "campaigns",
     "companies",
+    "consentimento_atual",
     "email_accounts",
     "email_suppressions",
     "organization_invites",
@@ -683,7 +672,7 @@
    "nome": "conversation-intel",
    "entrada": "supabase/functions/conversation-intel/index.ts",
    "arquivos": 1,
-   "linhas": 202,
+   "linhas": 212,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -917,7 +906,7 @@
    "nome": "email-poll-replies",
    "entrada": "supabase/functions/email-poll-replies/index.ts",
    "arquivos": 1,
-   "linhas": 385,
+   "linhas": 438,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -925,7 +914,8 @@
    ],
    "tabelas": [
     "email_accounts",
-    "email_sync_log"
+    "email_sync_log",
+    "organization_members"
    ],
    "rpcs": [
     "record_campaign_reply"
@@ -935,6 +925,8 @@
     "GOOGLE_OAUTH_CLIENT_SECRET",
     "MS_OAUTH_CLIENT_ID",
     "MS_OAUTH_CLIENT_SECRET",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_PUBLISHABLE_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -947,11 +939,13 @@
     "oauth2.googleapis.com"
    ],
    "usa_shared": [
+    "acesso-cron-ou-admin.ts",
     "cors.ts",
     "cron-auth.ts",
     "erro-resposta.ts",
     "fetch-timeout.ts",
-    "log-estruturado.ts"
+    "log-estruturado.ts",
+    "permissao-conta-email.ts"
    ],
    "chamada_pelo_front": [
     "src/components/lux/integrations/EmailAccountsPanel.tsx"
@@ -1115,7 +1109,7 @@
    "nome": "export-scrape-job",
    "entrada": "supabase/functions/export-scrape-job/index.ts",
    "arquivos": 1,
-   "linhas": 222,
+   "linhas": 237,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1227,7 +1221,7 @@
    "nome": "gmaps-proxy",
    "entrada": "supabase/functions/gmaps-proxy/index.ts",
    "arquivos": 1,
-   "linhas": 1422,
+   "linhas": 1439,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -1279,7 +1273,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "health",
@@ -1512,18 +1506,22 @@
    "nome": "instagram-worker-health",
    "entrada": "supabase/functions/instagram-worker-health/index.ts",
    "arquivos": 1,
-   "linhas": 91,
+   "linhas": 128,
    "verify_jwt": true,
    "metodos": [
     "GET",
-    "OPTIONS"
+    "OPTIONS",
+    "POST"
    ],
    "tabelas": [
     "instagram_scrape_dead_letter",
-    "instagram_scrape_queue"
+    "instagram_scrape_queue",
+    "organization_members"
    ],
    "rpcs": [],
    "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_PUBLISHABLE_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -1531,6 +1529,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "acesso-cron-ou-admin.ts",
     "apify-gateway.ts",
     "cors.ts",
     "cron-auth.ts"
@@ -1547,12 +1546,13 @@
    "nome": "lead-score-ai",
    "entrada": "supabase/functions/lead-score-ai/index.ts",
    "arquivos": 1,
-   "linhas": 182,
+   "linhas": 189,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
+    "companies",
     "deals",
     "intent_signals",
     "lead_scores",
@@ -1571,6 +1571,7 @@
    "usa_shared": [
     "cors.ts",
     "fetch-timeout.ts",
+    "lead-score-context.ts",
     "llm-config.ts"
    ],
    "chamada_pelo_front": [
@@ -1656,8 +1657,8 @@
   {
    "nome": "lusha-reveal",
    "entrada": "supabase/functions/lusha-reveal/index.ts",
-   "arquivos": 1,
-   "linhas": 464,
+   "arquivos": 2,
+   "linhas": 516,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1689,13 +1690,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "lusha-search",
    "entrada": "supabase/functions/lusha-search/index.ts",
    "arquivos": 1,
-   "linhas": 613,
+   "linhas": 657,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1705,7 +1706,8 @@
     "audit_logs",
     "lusha_contacts",
     "lusha_search_sessions",
-    "notifications"
+    "notifications",
+    "organization_members"
    ],
    "rpcs": [],
    "env": [
@@ -1773,17 +1775,18 @@
    "nome": "mcp-query",
    "entrada": "supabase/functions/mcp-query/index.ts",
    "arquivos": 1,
-   "linhas": 366,
+   "linhas": 385,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
     "POST"
    ],
    "tabelas": [
-    "audit_logs",
-    "organization_members"
+    "audit_logs"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "has_role"
+   ],
    "env": [
     "MCP_ALLOWED_ORIGINS",
     "MCP_SECRET",
@@ -1969,10 +1972,46 @@
    "testes": 0
   },
   {
-   "nome": "oracle-push-bitrix",
-   "entrada": "supabase/functions/oracle-push-bitrix/index.ts",
+   "nome": "oracle-pull-crm",
+   "entrada": "supabase/functions/oracle-pull-crm/index.ts",
    "arquivos": 1,
-   "linhas": 402,
+   "linhas": 187,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "deal_stages",
+    "lusha_contacts"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "cors.ts",
+    "crm-funil.ts",
+    "org-membership.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/hooks/useOracleV2.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "oracle-push-crm",
+   "entrada": "supabase/functions/oracle-push-crm/index.ts",
+   "arquivos": 1,
+   "linhas": 255,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1980,25 +2019,20 @@
    ],
    "tabelas": [
     "lusha_contacts",
-    "lusha_search_sessions"
+    "stakeholders"
    ],
-   "rpcs": [
-    "check_oracle_rate_limit"
-   ],
+   "rpcs": [],
    "env": [
-    "BITRIX_WEBHOOK_BASE",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "promo-lux-v2.vercel.app"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
-    "bitrix-client.ts",
-    "circuit-breaker.ts",
+    "cors.ts",
+    "crm-funil.ts",
     "oracle-logger.ts",
     "org-membership.ts",
     "safe-update.ts"
@@ -2015,7 +2049,7 @@
    "nome": "oracle-search-decisors",
    "entrada": "supabase/functions/oracle-search-decisors/index.ts",
    "arquivos": 1,
-   "linhas": 735,
+   "linhas": 817,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2049,8 +2083,10 @@
     "lead-identity.ts",
     "linkedin-url.ts",
     "lusha-client.ts",
+    "lusha-credit-log.ts",
     "lusha-departments.ts",
     "oracle-logger.ts",
+    "org-credit-budget.ts",
     "org-membership.ts"
    ],
    "chamada_pelo_front": [
@@ -2240,7 +2276,7 @@
    "nome": "public-api",
    "entrada": "supabase/functions/public-api/index.ts",
    "arquivos": 4,
-   "linhas": 1347,
+   "linhas": 1373,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -2458,7 +2494,7 @@
    "nome": "rls-tests",
    "entrada": "supabase/functions/rls-tests/index.ts",
    "arquivos": 2,
-   "linhas": 709,
+   "linhas": 727,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2472,6 +2508,7 @@
     "workflows"
    ],
    "rpcs": [
+    "has_role",
     "pg_catalog_rls_tables"
    ],
    "env": [
@@ -2627,7 +2664,7 @@
    "nome": "send-scheduled-reports",
    "entrada": "supabase/functions/send-scheduled-reports/index.ts",
    "arquivos": 2,
-   "linhas": 566,
+   "linhas": 499,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2637,33 +2674,25 @@
     "campaign_events",
     "companies",
     "deals",
-    "email_accounts",
     "scheduled_report_runs",
     "scheduled_reports"
    ],
    "rpcs": [],
    "env": [
-    "GOOGLE_OAUTH_CLIENT_ID",
-    "GOOGLE_OAUTH_CLIENT_SECRET",
-    "MS_OAUTH_CLIENT_ID",
-    "MS_OAUTH_CLIENT_SECRET",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "gmail.googleapis.com",
-    "graph.microsoft.com",
-    "login.microsoftonline.com",
-    "oauth2.googleapis.com"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
     "cron-auth.ts",
+    "email-da-organizacao.ts",
     "fetch-timeout.ts",
-    "notification-preferences.ts"
+    "notification-preferences.ts",
+    "registro-de-pulo-do-relatorio.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useScheduledReports.ts"
@@ -2821,7 +2850,7 @@
    "nome": "technographics-detect",
    "entrada": "supabase/functions/technographics-detect/index.ts",
    "arquivos": 1,
-   "linhas": 243,
+   "linhas": 244,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2842,6 +2871,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
+    "leitura-com-teto.ts",
     "ssrf-guard.ts"
    ],
    "chamada_pelo_front": [
@@ -2856,7 +2886,7 @@
    "nome": "track-click",
    "entrada": "supabase/functions/track-click/index.ts",
    "arquivos": 1,
-   "linhas": 99,
+   "linhas": 101,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2878,6 +2908,7 @@
    "usa_shared": [
     "cors.ts",
     "log-estruturado.ts",
+    "pagina-de-link-invalido.ts",
     "request-ip.ts",
     "tracking-signature.ts"
    ],
@@ -2924,20 +2955,24 @@
    "nome": "vault-cookie-health",
    "entrada": "supabase/functions/vault-cookie-health/index.ts",
    "arquivos": 1,
-   "linhas": 210,
+   "linhas": 240,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "organization_members"
+   ],
    "rpcs": [
     "evaluate_vault_cookie_alerts",
     "record_vault_cookie_snapshots"
    ],
    "env": [
     "EXTERNAL_VAULT_ANON_KEY",
+    "SUPABASE_ANON_KEY",
     "SUPABASE_EXTERNAL_ANON_KEY",
     "SUPABASE_EXTERNAL_URL",
+    "SUPABASE_PUBLISHABLE_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -2947,6 +2982,7 @@
     "supabase.atomicabr.com.br"
    ],
    "usa_shared": [
+    "acesso-cron-ou-admin.ts",
     "cors.ts",
     "cron-auth.ts"
    ],
@@ -2998,7 +3034,7 @@
    "nome": "web-scrape-discover",
    "entrada": "supabase/functions/web-scrape-discover/index.ts",
    "arquivos": 1,
-   "linhas": 270,
+   "linhas": 271,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3023,6 +3059,7 @@
     "cors.ts",
     "cron-auth.ts",
     "discover.ts",
+    "leitura-com-teto.ts",
     "org-function-rate-limit.ts",
     "ssrf-guard.ts"
    ],
@@ -3138,7 +3175,7 @@
    "nome": "web-scrape-worker",
    "entrada": "supabase/functions/web-scrape-worker/index.ts",
    "arquivos": 1,
-   "linhas": 425,
+   "linhas": 439,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3184,7 +3221,7 @@
    "nome": "webhook-dispatcher",
    "entrada": "supabase/functions/webhook-dispatcher/index.ts",
    "arquivos": 2,
-   "linhas": 457,
+   "linhas": 489,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3209,6 +3246,7 @@
     "circuit-breaker.ts",
     "cors.ts",
     "cron-auth.ts",
+    "leitura-com-teto.ts",
     "retry-classification.ts",
     "ssrf-guard.ts",
     "webhook-backoff.ts"
@@ -3221,13 +3259,13 @@
    ],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "workflow-engine",
    "entrada": "supabase/functions/workflow-engine/index.ts",
    "arquivos": 4,
-   "linhas": 2982,
+   "linhas": 3157,
    "verify_jwt": true,
    "metodos": [
     "DELETE",
@@ -3278,8 +3316,10 @@
     "promo-lux-v2.vercel.app"
    ],
    "usa_shared": [
+    "aviso-por-push.ts",
     "companies-upsert.ts",
     "cron-auth.ts",
+    "email-da-organizacao.ts",
     "erro-resposta.ts",
     "fetch-timeout.ts",
     "places-fallback.ts",
@@ -3298,7 +3338,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   }
  ],
  "chamadas_sem_pasta": []

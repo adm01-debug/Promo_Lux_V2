@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 118,
+ "total": 128,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
    "hooks_exportados": [
     "useAnalyticsData"
    ],
-   "linhas": 260,
+   "linhas": 169,
    "dominio": "components/lux",
    "tabelas": [
     "campaigns",
@@ -25,7 +25,6 @@
    "edges": [],
    "hooks_internos": [
     "useActiveOrganization",
-    "useDemo",
     "useQuery"
    ],
    "canais_realtime": [],
@@ -127,7 +126,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 72,
+   "usado_por": 78,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/CampaignsView.tsx",
@@ -138,13 +137,16 @@
     "src/components/lux/ConnectionStatus.tsx",
     "src/components/lux/EnrichmentCostPanel.tsx",
     "src/components/lux/ICPConfigView.tsx",
+    "src/components/lux/LushaIntelligenceView.tsx",
     "src/components/lux/StakeholderFinderView.tsx",
     "src/components/lux/WorkflowsView.tsx",
     "src/components/lux/analytics/GoalsTab.tsx",
     "src/components/lux/analytics/useAnalyticsData.ts",
     "src/components/lux/analytics/useAtribuicao.ts",
     "src/components/lux/analytics/usePipelineFunnel.ts",
+    "src/components/lux/company-detail/tabs/ConsentTab.tsx",
     "src/components/lux/deals/DealTasksPanel.tsx",
+    "src/components/lux/lusha/SessionsPanel.tsx",
     "src/components/lux/monitoring/DLQReplayPanel.tsx",
     "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
     "src/components/lux/monitoring/JobDetailsSheet.tsx",
@@ -155,12 +157,9 @@
     "src/components/lux/settings/ScimPanel.tsx",
     "src/components/lux/workflows/RunHistoryDrawer.tsx",
     "src/contexts/ActiveOrgContext.tsx",
-    "src/hooks/useApiKeys.ts",
-    "src/hooks/useApiLatency.ts",
-    "src/hooks/useAuditLogExport.ts",
-    "src/hooks/useAuditLogStreams.ts"
+    "src/hooks/useApiKeys.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/contexts/auth-context.ts",
@@ -176,7 +175,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 46,
+   "usado_por": 47,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/CampaignsView.tsx",
@@ -202,12 +201,12 @@
     "src/hooks/useAutomationsMonitor.ts",
     "src/hooks/useBiEmbedTokens.ts",
     "src/hooks/useChangelog.ts",
+    "src/hooks/useConsentimento.ts",
     "src/hooks/useDashboardData.ts",
     "src/hooks/useDashboardLayout.ts",
     "src/hooks/useDealPredictions.ts",
     "src/hooks/useDeals.ts",
-    "src/hooks/useEmailSuppressions.ts",
-    "src/hooks/useEspelhoEntidades.ts"
+    "src/hooks/useEmailSuppressions.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -225,7 +224,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AutomationsList.tsx",
@@ -240,7 +239,6 @@
     "src/components/lux/NotificationsPanel.tsx",
     "src/components/lux/StakeholderFinderView.tsx",
     "src/components/lux/WorkflowsView.tsx",
-    "src/components/lux/analytics/useAnalyticsData.ts",
     "src/components/lux/analytics/useAtribuicao.ts",
     "src/components/lux/analytics/useCohort.ts",
     "src/components/lux/analytics/usePipelineFunnel.ts",
@@ -248,9 +246,11 @@
     "src/contexts/DemoContext.tsx",
     "src/hooks/useChecklistPrimeirosPassos.ts",
     "src/hooks/useDashboardData.ts",
+    "src/hooks/useDashboardSparklines.ts",
     "src/hooks/useNotificationCount.ts",
     "src/hooks/useWeeklyPerformance.ts",
     "src/pages/AdminCompanies.tsx",
+    "src/pages/AdminPlatform.tsx",
     "src/pages/CnpjSettingsPage.tsx",
     "src/pages/Index.tsx",
     "src/pages/Login.tsx",
@@ -272,17 +272,22 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 9,
+   "usado_por": 14,
    "usado_por_arquivos": [
     "src/components/lux/CompaniesView.tsx",
     "src/components/lux/CompanyReviewsList.tsx",
     "src/components/lux/NotificationsPanel.tsx",
+    "src/components/lux/admin/MfaDaPlataformaCard.tsx",
+    "src/components/lux/admin/NovidadesAdminCard.tsx",
+    "src/components/lux/admin/PapeisGlobaisCard.tsx",
     "src/components/lux/deals/DealDetailDrawer.tsx",
     "src/components/lux/deals/DealTasksPanel.tsx",
     "src/components/lux/deals/StagesManagerDialog.tsx",
     "src/components/lux/integrations/DryRunLogsPanel.tsx",
     "src/components/lux/integrations/EnvProfilesPanel.tsx",
-    "src/hooks/useConfirm.tsx"
+    "src/hooks/useConfirm.tsx",
+    "src/hooks/useConfirmarAcao.ts",
+    "src/pages/Monitoring.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -337,7 +342,7 @@
    "hooks_exportados": [
     "useToast"
    ],
-   "linhas": 187,
+   "linhas": 198,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -346,7 +351,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 69,
+   "usado_por": 70,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -373,13 +378,13 @@
     "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
     "src/components/lux/companies/ImportCompaniesDialog.tsx",
     "src/components/lux/company-detail/FirmographicsPanel.tsx",
+    "src/components/lux/company-detail/tabs/ConsentTab.tsx",
     "src/components/lux/company-detail/tabs/SocialTab.tsx",
     "src/components/lux/integrations/AuthUrlConfirmDialog.tsx",
     "src/components/lux/integrations/DisconnectAccountDialog.tsx",
-    "src/components/lux/integrations/DryRunLogsPanel.tsx",
-    "src/components/lux/integrations/EmailAccountsPanel.tsx"
+    "src/components/lux/integrations/DryRunLogsPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAccountDeletion.ts",
@@ -443,7 +448,7 @@
     "useApiKeyRateUsage",
     "useApiKeys"
    ],
-   "linhas": 145,
+   "linhas": 146,
    "dominio": "hooks",
    "tabelas": [
     "api_keys",
@@ -638,7 +643,7 @@
    "hooks_exportados": [
     "useAutomationsMonitor"
    ],
-   "linhas": 196,
+   "linhas": 204,
    "dominio": "hooks",
    "tabelas": [
     "automation_execution_logs",
@@ -680,7 +685,7 @@
    "hooks_exportados": [
     "useBiEmbedTokens"
    ],
-   "linhas": 125,
+   "linhas": 128,
    "dominio": "hooks",
    "tabelas": [
     "bi_embed_tokens"
@@ -762,9 +767,11 @@
     "useResetOnChange"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_arquivos": [
-    "src/components/lux/ChangelogDialog.tsx"
+    "src/components/lux/ChangelogDialog.tsx",
+    "src/components/lux/admin/NovidadesAdminCard.tsx",
+    "src/hooks/useNovidadesAdmin.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -827,7 +834,7 @@
     "useCircuitBreakers",
     "useResetCircuitBreaker"
    ],
-   "linhas": 61,
+   "linhas": 73,
    "dominio": "hooks",
    "tabelas": [
     "circuit_breakers"
@@ -846,21 +853,26 @@
    "usado_por_arquivos": [
     "src/components/lux/monitoring/CircuitBreakerPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCnpjAutoEnrichSetting.ts",
    "hooks_exportados": [
     "useCnpjAutoEnrichSetting"
    ],
-   "linhas": 45,
+   "linhas": 79,
    "dominio": "hooks",
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "org_cnpj_auto_enrich",
+    "set_org_cnpj_auto_enrich"
+   ],
    "edges": [],
    "hooks_internos": [
+    "useActiveOrganization",
     "useCallback",
-    "useEffect"
+    "useMutation",
+    "useQueryClient"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -868,7 +880,7 @@
     "src/components/lux/AddCompanyDialog.tsx",
     "src/pages/CnpjSettingsPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCnpjEnrich.ts",
@@ -888,11 +900,13 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/lux/AddCompanyDialog.tsx",
+    "src/components/lux/CompaniesView.tsx",
     "src/components/lux/CompanyDetailModal.tsx",
-    "src/components/lux/company-detail/FirmographicsPanel.tsx"
+    "src/components/lux/company-detail/FirmographicsPanel.tsx",
+    "src/lib/cnpjEnrichPatch.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -944,9 +958,10 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/lux/CompanyDetailModal.tsx",
+    "src/components/lux/company-detail/tabs/ConsentTab.tsx",
     "src/components/lux/company-detail/tabs/ContactsTab.tsx",
     "src/components/lux/company-detail/tabs/SignalsTab.tsx",
     "src/components/lux/company-detail/tabs/TimelineTab.tsx"
@@ -1071,7 +1086,66 @@
    "usado_por_arquivos": [
     "src/App.tsx"
    ],
-   "coberto_por_testes": 6
+   "coberto_por_testes": 15
+  },
+  {
+   "arquivo": "src/hooks/useConfirmarAcao.ts",
+   "hooks_exportados": [
+    "useConfirmarAcao"
+   ],
+   "linhas": 42,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useConfirm"
+   ],
+   "canais_realtime": [],
+   "usado_por": 12,
+   "usado_por_arquivos": [
+    "src/components/lux/CampaignsView.tsx",
+    "src/components/lux/ICPConfigView.tsx",
+    "src/components/lux/IntentSignalsView.tsx",
+    "src/components/lux/ScrapeResultsView.tsx",
+    "src/components/lux/deals/LostReasonsDialog.tsx",
+    "src/components/lux/integrations/ApiKeysPanel.tsx",
+    "src/components/lux/integrations/BiEmbedPanel.tsx",
+    "src/components/lux/integrations/WebhooksPanel.tsx",
+    "src/components/lux/settings/ActiveSessionsPanel.tsx",
+    "src/components/lux/settings/IpAllowlistPanel.tsx",
+    "src/components/lux/settings/PushNotificationsPanel.tsx",
+    "src/components/lux/settings/WarmupPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useConsentimento.ts",
+   "hooks_exportados": [
+    "useConsentimentoEmpresa",
+    "useRegistrarConsentimento"
+   ],
+   "linhas": 153,
+   "dominio": "hooks",
+   "tabelas": [
+    "consent_records",
+    "consentimento_atual"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useAuth",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/company-detail/tabs/ConsentTab.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useDashboardData.ts",
@@ -1137,6 +1211,29 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useDashboardSparklines.ts",
+   "hooks_exportados": [
+    "useDashboardSparklines"
+   ],
+   "linhas": 64,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "dashboard_sparklines"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useDemo"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/StatsGrid.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
    "arquivo": "src/hooks/useDbHealth.ts",
    "hooks_exportados": [
     "useDbHealth"
@@ -1190,7 +1287,7 @@
     "useDealTasks",
     "useDeals"
    ],
-   "linhas": 425,
+   "linhas": 426,
    "dominio": "hooks",
    "tabelas": [
     "deal_activities",
@@ -1360,7 +1457,7 @@
    "hooks_exportados": [
     "useDsar"
    ],
-   "linhas": 178,
+   "linhas": 186,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -1383,7 +1480,7 @@
    "usado_por_arquivos": [
     "src/components/lux/settings/DsarPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useEmailAccountAuditLog.ts",
@@ -1465,7 +1562,7 @@
     "useEmailTemplates",
     "useSaveEmailTemplate"
    ],
-   "linhas": 184,
+   "linhas": 185,
    "dominio": "hooks",
    "tabelas": [
     "email_template_stats",
@@ -1667,7 +1764,7 @@
    "hooks_exportados": [
     "useIpAllowlist"
    ],
-   "linhas": 147,
+   "linhas": 173,
    "dominio": "hooks",
    "tabelas": [
     "ip_allowlist",
@@ -1675,6 +1772,7 @@
    ],
    "rpcs": [
     "get_my_ip_status",
+    "org_member_last_ips",
     "touch_last_known_ip"
    ],
    "edges": [],
@@ -1794,7 +1892,7 @@
    "hooks_exportados": [
     "useLeadScores"
    ],
-   "linhas": 72,
+   "linhas": 73,
    "dominio": "hooks",
    "tabelas": [
     "lead_scores"
@@ -1846,7 +1944,7 @@
     "useLostReasonStats",
     "useLostReasons"
    ],
-   "linhas": 164,
+   "linhas": 165,
    "dominio": "hooks",
    "tabelas": [
     "deal_lost_reason_stats",
@@ -1992,10 +2090,11 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 18,
+   "usado_por": 20,
    "usado_por_arquivos": [
     "src/components/lux/AppBreadcrumbs.tsx",
     "src/components/lux/CommandPalette.tsx",
+    "src/components/lux/KeyboardShortcutsDialog.tsx",
     "src/components/lux/QuickActions.tsx",
     "src/components/lux/command-palette/commandPaletteData.ts",
     "src/components/lux/layout/Header.tsx",
@@ -2009,6 +2108,7 @@
     "src/hooks/useChecklistPrimeirosPassos.ts",
     "src/hooks/useKeyboardShortcuts.ts",
     "src/hooks/useRecentViews.ts",
+    "src/lib/acaoDeAtalho.ts",
     "src/lib/demoViews.ts",
     "src/lib/viewRegistry.ts",
     "src/pages/Index.tsx"
@@ -2070,6 +2170,32 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/useNovidadesAdmin.ts",
+   "hooks_exportados": [
+    "useNovidadesAdmin"
+   ],
+   "linhas": 94,
+   "dominio": "hooks",
+   "tabelas": [
+    "changelog_entries"
+   ],
+   "rpcs": [
+    "admin_apagar_novidade",
+    "admin_salvar_novidade"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/admin/NovidadesAdminCard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useOAuthSandboxSnapshots.ts",
    "hooks_exportados": [
     "useDeleteOAuthSnapshot",
@@ -2125,21 +2251,21 @@
   {
    "arquivo": "src/hooks/useOracleV2.ts",
    "hooks_exportados": [
-    "useBitrixPull",
+    "useCrmPull",
     "useOracleEnrichContact",
     "useOraclePreflight",
-    "useOraclePushBitrix",
+    "useOraclePushCrm",
     "useOracleSearchDecisors"
    ],
-   "linhas": 367,
+   "linhas": 313,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [
-    "bitrix-pull",
     "oracle-cookies-preflight",
     "oracle-enrich-contact",
-    "oracle-push-bitrix",
+    "oracle-pull-crm",
+    "oracle-push-crm",
     "oracle-search-decisors"
    ],
    "hooks_internos": [
@@ -2148,12 +2274,11 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/lux/lusha/OracleV2Panel.tsx",
-    "src/hooks/oracleV2Helpers.ts"
+    "src/components/lux/lusha/OracleV2Panel.tsx"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useOrganizations.ts",
@@ -2171,7 +2296,7 @@
     "useTransferOwnership",
     "useUpdateMemberRole"
    ],
-   "linhas": 289,
+   "linhas": 308,
    "dominio": "hooks",
    "tabelas": [
     "organization_invites",
@@ -2330,6 +2455,31 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/usePapeisGlobais.ts",
+   "hooks_exportados": [
+    "usePapeisGlobais"
+   ],
+   "linhas": 92,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "admin_conceder_papel_global",
+    "admin_listar_papeis_globais",
+    "admin_revogar_papel_global"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/admin/PapeisGlobaisCard.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/usePartitionAdvisories.ts",
    "hooks_exportados": [
     "useAcknowledgeAdvisory",
@@ -2440,7 +2590,7 @@
     "usePiiRules",
     "usePiiScan"
    ],
-   "linhas": 141,
+   "linhas": 142,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -2485,6 +2635,30 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/lux/PlacesApiUsageCard.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/usePoliticaMfaDaPlataforma.ts",
+   "hooks_exportados": [
+    "usePoliticaMfaDaPlataforma"
+   ],
+   "linhas": 49,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "admin_mfa_policy",
+    "set_require_admin_mfa_flag"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/admin/MfaDaPlataformaCard.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -2755,7 +2929,7 @@
    "hooks_exportados": [
     "useRolePermissions"
    ],
-   "linhas": 137,
+   "linhas": 138,
    "dominio": "hooks",
    "tabelas": [
     "role_permissions"
@@ -2779,6 +2953,29 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useRotinasHttp.ts",
+   "hooks_exportados": [
+    "useRotinasHttp",
+    "useTrabalhadoresDaRaspagem"
+   ],
+   "linhas": 79,
+   "dominio": "hooks",
+   "tabelas": [
+    "scrape_worker_state"
+   ],
+   "rpcs": [
+    "cron_http_resumo"
+   ],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/monitoring/RotinasHttpPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useSalesGoals.ts",
    "hooks_exportados": [
     "useCreateGoal",
@@ -2786,7 +2983,7 @@
     "useSalesGoals",
     "useUpdateGoal"
    ],
-   "linhas": 135,
+   "linhas": 151,
    "dominio": "hooks",
    "tabelas": [
     "sales_goals",
@@ -2805,7 +3002,7 @@
    "usado_por_arquivos": [
     "src/components/lux/analytics/GoalsTab.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSatisfaction.ts",
@@ -2847,7 +3044,7 @@
    "hooks_exportados": [
     "useScheduledReports"
    ],
-   "linhas": 173,
+   "linhas": 174,
    "dominio": "hooks",
    "tabelas": [
     "scheduled_report_runs",
@@ -3044,9 +3241,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 28,
+   "usado_por": 27,
    "usado_por_arquivos": [
-    "src/components/lux/CommandPalette.tsx",
     "src/components/lux/CompaniesView.tsx",
     "src/components/lux/CompanyDetailModal.tsx",
     "src/components/lux/EditCompanyDialog.tsx",
@@ -3219,7 +3415,7 @@
     "useWebhookHealth",
     "useWebhooks"
    ],
-   "linhas": 216,
+   "linhas": 217,
    "dominio": "hooks",
    "tabelas": [
     "webhook_deliveries",
@@ -3298,6 +3494,75 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/lux/DashboardView.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useWorkflowRunEvents.ts",
+   "hooks_exportados": [
+    "useWorkflowRunEvents"
+   ],
+   "linhas": 52,
+   "dominio": "hooks",
+   "tabelas": [
+    "workflow_run_events"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/lux/workflows/RunEventsTimeline.tsx",
+    "src/lib/workflowRunEvents.ts"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useWorkspaceActivity.ts",
+   "hooks_exportados": [
+    "useWorkspaceActivity"
+   ],
+   "linhas": 174,
+   "dominio": "hooks",
+   "tabelas": [
+    "audit_logs",
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/organizations/ActivityHistory.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/lib/acaoDeAtalho.ts",
+   "hooks_exportados": [
+    "useAcaoDeAtalho"
+   ],
+   "linhas": 74,
+   "dominio": "lib",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 5,
+   "usado_por_arquivos": [
+    "src/components/lux/CampaignsView.tsx",
+    "src/components/lux/CommandPalette.tsx",
+    "src/components/lux/CompaniesView.tsx",
+    "src/components/lux/GmapsScraperView.tsx",
+    "src/components/lux/WorkflowsView.tsx"
    ],
    "coberto_por_testes": 2
   }

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 308,
+ "total": 318,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -16,7 +16,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 414,
+   "linhas": 427,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -55,7 +55,7 @@
     "WorkflowStep"
    ],
    "export_default": null,
-   "linhas": 632,
+   "linhas": 637,
    "dominio": "components/automation",
    "hooks_locais": [],
    "tabelas": [],
@@ -95,6 +95,57 @@
    "tabelas": [
     "companies"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/admin/MfaDaPlataformaCard.tsx",
+   "exports": [
+    "MfaDaPlataformaCard"
+   ],
+   "export_default": null,
+   "linhas": 111,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useConfirm",
+    "usePoliticaMfaDaPlataforma"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/admin/NovidadesAdminCard.tsx",
+   "exports": [
+    "NovidadesAdminCard"
+   ],
+   "export_default": null,
+   "linhas": 300,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useConfirm",
+    "useNovidadesAdmin"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/admin/PapeisGlobaisCard.tsx",
+   "exports": [
+    "PapeisGlobaisCard"
+   ],
+   "export_default": null,
+   "linhas": 228,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useConfirm",
+    "usePapeisGlobais"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -447,7 +498,7 @@
     "LoginCard"
    ],
    "export_default": null,
-   "linhas": 218,
+   "linhas": 217,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth"
@@ -563,14 +614,14 @@
     "AutomationsRealtimeView"
    ],
    "export_default": "AutomationsRealtimeView",
-   "linhas": 84,
+   "linhas": 97,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAutomationsMonitor"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -711,7 +762,7 @@
     "CampaignTrackingDrawer"
    ],
    "export_default": null,
-   "linhas": 501,
+   "linhas": 564,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
@@ -767,12 +818,14 @@
     "CampaignsView"
    ],
    "export_default": null,
-   "linhas": 643,
+   "linhas": 658,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useAcaoDeAtalho",
     "useActiveOrganization",
     "useAuth",
     "useCan",
+    "useConfirmarAcao",
     "useDemo",
     "useUnsavedChanges"
    ],
@@ -808,12 +861,11 @@
     "CommandPalette"
    ],
    "export_default": null,
-   "linhas": 237,
+   "linhas": 270,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
-    "usePermissions",
-    "useResetOnChange"
+    "usePermissions"
    ],
    "tabelas": [
     "companies",
@@ -864,7 +916,7 @@
     "LifecycleFunnel"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 92,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -878,7 +930,7 @@
     "CompaniesMapView"
    ],
    "export_default": null,
-   "linhas": 225,
+   "linhas": 238,
    "dominio": "components/lux",
    "hooks_locais": [
     "useToast"
@@ -896,11 +948,13 @@
     "CompaniesView"
    ],
    "export_default": null,
-   "linhas": 640,
+   "linhas": 726,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useAcaoDeAtalho",
     "useActiveOrganization",
     "useCan",
+    "useCnpjEnrich",
     "useConfirm",
     "useDemo",
     "useResetOnChange",
@@ -960,6 +1014,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/company-detail/tabs/ConsentTab.tsx",
+   "exports": [
+    "ConsentTab"
+   ],
+   "export_default": null,
+   "linhas": 213,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useActiveOrganization",
+    "useConsentimentoEmpresa",
+    "useRegistrarConsentimento"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/company-detail/tabs/ContactsTab.tsx",
    "exports": [
     "ContactsTab"
@@ -984,7 +1056,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -1081,7 +1153,7 @@
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 421,
+   "linhas": 426,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -1105,7 +1177,7 @@
     "CompanyFiltersState"
    ],
    "export_default": null,
-   "linhas": 297,
+   "linhas": 314,
    "dominio": "components/lux",
    "hooks_locais": [
     "useIsMobile"
@@ -1261,7 +1333,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 30,
+   "usado_por": 38,
    "orfao": false
   },
   {
@@ -1330,7 +1402,7 @@
     "DealDetailDrawer"
    ],
    "export_default": null,
-   "linhas": 388,
+   "linhas": 398,
    "dominio": "components/lux",
    "hooks_locais": [
     "useConfirm",
@@ -1389,10 +1461,11 @@
     "LostReasonsDialog"
    ],
    "export_default": null,
-   "linhas": 176,
+   "linhas": 187,
    "dominio": "components/lux",
    "hooks_locais": [
     "useCan",
+    "useConfirmarAcao",
     "useLostReasonSeed",
     "useLostReasonStats",
     "useLostReasons"
@@ -1425,7 +1498,7 @@
     "DealsView"
    ],
    "export_default": null,
-   "linhas": 219,
+   "linhas": 246,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDealPredictions",
@@ -1450,7 +1523,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -1495,7 +1568,7 @@
     "EmailSuppressionsView"
    ],
    "export_default": null,
-   "linhas": 174,
+   "linhas": 188,
    "dominio": "components/lux",
    "hooks_locais": [
     "useEmailSuppressions"
@@ -1616,9 +1689,10 @@
     "GmapsScraperView"
    ],
    "export_default": null,
-   "linhas": 482,
+   "linhas": 497,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useAcaoDeAtalho",
     "useAuth"
    ],
    "tabelas": [],
@@ -1660,10 +1734,11 @@
     "ICPConfigView"
    ],
    "export_default": null,
-   "linhas": 519,
+   "linhas": 531,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
+    "useConfirmarAcao",
     "useICPConfig",
     "useResetOnChange",
     "useUnsavedChanges"
@@ -1681,7 +1756,7 @@
     "ApiDocsCard"
    ],
    "export_default": null,
-   "linhas": 51,
+   "linhas": 55,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -1697,11 +1772,12 @@
     "ApiKeysPanel"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 200,
    "dominio": "components/lux",
    "hooks_locais": [
     "useApiKeyRateUsage",
-    "useApiKeys"
+    "useApiKeys",
+    "useConfirmarAcao"
    ],
    "tabelas": [],
    "edges": [],
@@ -1728,10 +1804,11 @@
     "BiEmbedPanel"
    ],
    "export_default": null,
-   "linhas": 287,
+   "linhas": 298,
    "dominio": "components/lux",
    "hooks_locais": [
-    "useBiEmbedTokens"
+    "useBiEmbedTokens",
+    "useConfirmarAcao"
    ],
    "tabelas": [],
    "edges": [],
@@ -1937,9 +2014,10 @@
     "WebhooksPanel"
    ],
    "export_default": null,
-   "linhas": 212,
+   "linhas": 226,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useConfirmarAcao",
     "useWebhookDeliveries",
     "useWebhookHealth",
     "useWebhooks"
@@ -1966,13 +2044,15 @@
   {
    "arquivo": "src/components/lux/IntentSignalsView.tsx",
    "exports": [
-    "IntentSignalsView"
+    "IntentSignalsView",
+    "PAGINA_DE_SINAIS"
    ],
    "export_default": null,
-   "linhas": 626,
+   "linhas": 667,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
+    "useConfirmarAcao",
     "useDemo"
    ],
    "tabelas": [
@@ -1991,7 +2071,7 @@
     "KeyboardShortcutsDialog"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 149,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -2005,7 +2085,7 @@
     "Header"
    ],
    "export_default": null,
-   "linhas": 304,
+   "linhas": 306,
    "dominio": "components/lux",
    "hooks_locais": [
     "useNotificationCount"
@@ -2119,7 +2199,7 @@
     "LushaCreditUsagePanel"
    ],
    "export_default": null,
-   "linhas": 262,
+   "linhas": 263,
    "dominio": "components/lux",
    "hooks_locais": [
     "useLushaCreditUsage"
@@ -2149,15 +2229,15 @@
     "OracleV2Panel"
    ],
    "export_default": null,
-   "linhas": 910,
+   "linhas": 913,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
     "useAuth",
-    "useBitrixPull",
+    "useCrmPull",
     "useOracleEnrichContact",
     "useOraclePreflight",
-    "useOraclePushBitrix",
+    "useOraclePushCrm",
     "useOracleSearchDecisors"
    ],
    "tabelas": [
@@ -2192,9 +2272,10 @@
     "SessionsPanel"
    ],
    "export_default": null,
-   "linhas": 400,
+   "linhas": 408,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useActiveOrganization",
     "useResetOnChange",
     "useToast"
    ],
@@ -2227,9 +2308,10 @@
     "LushaIntelligenceView"
    ],
    "export_default": "LushaIntelligenceView",
-   "linhas": 2306,
+   "linhas": 2311,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useActiveOrganization",
     "useFeatureFlag",
     "usePermissions"
    ],
@@ -2415,7 +2497,7 @@
     "CircuitBreakerAlertSettingsCard"
    ],
    "export_default": null,
-   "linhas": 187,
+   "linhas": 193,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -2650,7 +2732,7 @@
     "JobDetailsSheet"
    ],
    "export_default": null,
-   "linhas": 705,
+   "linhas": 667,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -2812,7 +2894,7 @@
     "ReaperAlertSettingsCard"
    ],
    "export_default": null,
-   "linhas": 215,
+   "linhas": 216,
    "dominio": "components/lux",
    "hooks_locais": [
     "useReaperAlertSettings",
@@ -2901,6 +2983,23 @@
    "tabelas": [
     "retry_policy_advisories"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/monitoring/RotinasHttpPanel.tsx",
+   "exports": [
+    "RotinasHttpPanel"
+   ],
+   "export_default": null,
+   "linhas": 262,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useRotinasHttp",
+    "useTrabalhadoresDaRaspagem"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -2995,7 +3094,7 @@
     "SlaHistoryCard"
    ],
    "export_default": null,
-   "linhas": 403,
+   "linhas": 404,
    "dominio": "components/lux",
    "hooks_locais": [
     "useNow"
@@ -3044,7 +3143,7 @@
     "SlaRecommendationsCard"
    ],
    "export_default": null,
-   "linhas": 224,
+   "linhas": 225,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
@@ -3310,9 +3409,11 @@
     "ActivityHistory"
    ],
    "export_default": null,
-   "linhas": 75,
+   "linhas": 125,
    "dominio": "components/lux",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useWorkspaceActivity"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -3326,7 +3427,7 @@
     "ResendEntry"
    ],
    "export_default": null,
-   "linhas": 321,
+   "linhas": 337,
    "dominio": "components/lux",
    "hooks_locais": [
     "useNow"
@@ -3454,7 +3555,7 @@
     "OrganizationsView"
    ],
    "export_default": null,
-   "linhas": 691,
+   "linhas": 655,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -3629,7 +3730,7 @@
     "RecycleBinView"
    ],
    "export_default": null,
-   "linhas": 159,
+   "linhas": 163,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3657,10 +3758,11 @@
     "ScrapeResultsView"
    ],
    "export_default": null,
-   "linhas": 553,
+   "linhas": 583,
    "dominio": "components/lux",
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "useConfirmarAcao"
    ],
    "tabelas": [
     "companies",
@@ -3680,7 +3782,7 @@
     "OrgViolationAlertsPanel"
    ],
    "export_default": null,
-   "linhas": 312,
+   "linhas": 313,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization"
@@ -3715,7 +3817,7 @@
     "AccountDeletionPanel"
    ],
    "export_default": null,
-   "linhas": 246,
+   "linhas": 247,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAccountDeletion",
@@ -3732,10 +3834,11 @@
     "ActiveSessionsPanel"
    ],
    "export_default": null,
-   "linhas": 90,
+   "linhas": 110,
    "dominio": "components/lux",
    "hooks_locais": [
-    "useActiveSessions"
+    "useActiveSessions",
+    "useConfirmarAcao"
    ],
    "tabelas": [],
    "edges": [],
@@ -3831,14 +3934,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/settings/ExposicaoDeVisitanteCard.tsx",
+   "exports": [
+    "ExposicaoDeVisitanteCard"
+   ],
+   "export_default": null,
+   "linhas": 115,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/settings/IpAllowlistPanel.tsx",
    "exports": [
     "IpAllowlistPanel"
    ],
    "export_default": null,
-   "linhas": 139,
+   "linhas": 201,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useConfirmarAcao",
     "useIpAllowlist"
    ],
    "tabelas": [],
@@ -3956,11 +4074,26 @@
     "PushNotificationsPanel"
    ],
    "export_default": null,
-   "linhas": 172,
+   "linhas": 183,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useConfirmarAcao",
     "usePushSubscription"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/settings/RestosDeEmpresaApagadaCard.tsx",
+   "exports": [
+    "RestosDeEmpresaApagadaCard"
+   ],
+   "export_default": null,
+   "linhas": 156,
+   "dominio": "components/lux",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -4000,7 +4133,7 @@
     "RLSVerificationPanel"
    ],
    "export_default": null,
-   "linhas": 543,
+   "linhas": 549,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
@@ -4038,9 +4171,10 @@
     "WarmupPanel"
    ],
    "export_default": null,
-   "linhas": 223,
+   "linhas": 234,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useConfirmarAcao",
     "useWarmupProfile"
    ],
    "tabelas": [],
@@ -4054,7 +4188,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 483,
+   "linhas": 500,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -4200,9 +4334,10 @@
     "StatsGrid"
    ],
    "export_default": null,
-   "linhas": 377,
+   "linhas": 384,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useDashboardSparklines",
     "useDashboardStats"
    ],
    "tabelas": [],
@@ -4300,13 +4435,43 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/VoltarAoApp.tsx",
+   "exports": [
+    "VoltarAoApp"
+   ],
+   "export_default": null,
+   "linhas": 27,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 4,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/workflows/RunEventsTimeline.tsx",
+   "exports": [
+    "RunEventsTimeline"
+   ],
+   "export_default": null,
+   "linhas": 168,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useWorkflowRunEvents"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/workflows/RunHistoryDrawer.tsx",
    "exports": [
     "RunDoWorkflow",
     "RunHistoryDrawer"
    ],
    "export_default": null,
-   "linhas": 174,
+   "linhas": 202,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -4339,9 +4504,10 @@
     "WorkflowsView"
    ],
    "export_default": null,
-   "linhas": 366,
+   "linhas": 371,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useAcaoDeAtalho",
     "useActiveOrganization",
     "useCan",
     "useDemo"
@@ -4421,7 +4587,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 140,
+   "usado_por": 147,
    "orfao": false
   },
   {
@@ -4456,7 +4622,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 177,
+   "usado_por": 183,
    "orfao": false
   },
   {
@@ -4475,7 +4641,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 70,
+   "usado_por": 74,
    "orfao": false
   },
   {
@@ -4593,7 +4759,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 83,
+   "usado_por": 85,
    "orfao": false
   },
   {
@@ -4726,7 +4892,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 39,
+   "usado_por": 44,
    "orfao": false
   },
   {
@@ -4768,7 +4934,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 29,
+   "usado_por": 30,
    "orfao": false
   },
   {
@@ -4821,7 +4987,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "orfao": false
   },
   {
@@ -4956,7 +5122,7 @@
     "AcceptInvite"
    ],
    "export_default": "AcceptInvite",
-   "linhas": 105,
+   "linhas": 111,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"
@@ -4972,7 +5138,23 @@
     "AdminCompaniesView"
    ],
    "export_default": "AdminCompaniesView",
-   "linhas": 192,
+   "linhas": 195,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useDemo"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/AdminPlatform.tsx",
+   "exports": [
+    "AdminPlatform"
+   ],
+   "export_default": "AdminPlatform",
+   "linhas": 52,
    "dominio": "pages",
    "hooks_locais": [
     "useDemo"
@@ -4988,7 +5170,7 @@
     "CnpjSettingsPage"
    ],
    "export_default": "CnpjSettingsPage",
-   "linhas": 282,
+   "linhas": 301,
    "dominio": "pages",
    "hooks_locais": [
     "useCnpjAutoEnrichSetting",
@@ -5082,19 +5264,23 @@
     "AutomationMonitoring"
    ],
    "export_default": "AutomationMonitoring",
-   "linhas": 771,
+   "linhas": 930,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveOrganization",
     "useAuth",
     "useCan",
+    "useConfirm",
     "useDemo",
     "useRealtimeScrapeJobs",
     "useToast"
    ],
    "tabelas": [
     "automation_alerts",
-    "scrape_jobs"
+    "automation_steps",
+    "email_accounts",
+    "scrape_jobs",
+    "scrape_results"
    ],
    "edges": [],
    "usado_por": 1,
@@ -5134,7 +5320,7 @@
     "PrivacyPolicy"
    ],
    "export_default": "PrivacyPolicy",
-   "linhas": 105,
+   "linhas": 113,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

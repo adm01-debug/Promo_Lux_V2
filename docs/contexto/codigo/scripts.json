@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 76,
+ "total": 81,
  "scripts": [
   {
    "arquivo": "scripts/_db-guard.sh",
@@ -49,7 +49,7 @@
   {
    "arquivo": "scripts/check-anon-grants.sh",
    "descricao": "============================================================================= CI Guard -- escrita de `anon` em tabelas de `public` (etapa 023)",
-   "linhas": 84,
+   "linhas": 96,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -67,6 +67,19 @@
    ],
    "workflows": [
     "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-auth-gates.sh",
+   "descricao": "============================================================================= Guarda de comportamento — portões de autenticação (A-131)",
+   "linhas": 39,
+   "env": [],
+   "npm_scripts": [
+    "test:auth-gates"
+   ],
+   "workflows": [
+    "db-migrations.yml"
    ],
    "orfao": false
   },
@@ -94,9 +107,22 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/check-fila-sem-duplicata.sh",
+   "descricao": "============================================================================= Guarda de comportamento — dois workers não pegam a mesma tarefa (A-128)",
+   "linhas": 141,
+   "env": [],
+   "npm_scripts": [
+    "test:fila-corrida"
+   ],
+   "workflows": [
+    "db-migrations.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/check-function-grants.sh",
    "descricao": "============================================================================= CI Guard -- Grants de EXECUTE em funcoes do schema public",
-   "linhas": 133,
+   "linhas": 148,
    "env": [],
    "npm_scripts": [
     "test:grants"
@@ -164,7 +190,7 @@
   {
    "arquivo": "scripts/check-migrations.sh",
    "descricao": "--------------------------------------------------------------------------- check-migrations.sh",
-   "linhas": 172,
+   "linhas": 214,
    "env": [],
    "npm_scripts": [
     "db:lint"
@@ -196,6 +222,19 @@
    "npm_scripts": [],
    "workflows": [
     "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-reaper-dlq.sh",
+   "descricao": "============================================================================= Guarda de comportamento — item morto pelo reaper vai para a fila de erros (A-049)",
+   "linhas": 38,
+   "env": [],
+   "npm_scripts": [
+    "test:reaper-dlq"
+   ],
+   "workflows": [
+    "db-migrations.yml"
    ],
    "orfao": false
   },
@@ -680,7 +719,7 @@
   {
    "arquivo": "scripts/sql/check-anon-table-grants.sql",
    "descricao": null,
-   "linhas": 12,
+   "linhas": 15,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -689,7 +728,7 @@
   {
    "arquivo": "scripts/sql/check-anon-table-select.sql",
    "descricao": null,
-   "linhas": 11,
+   "linhas": 14,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -707,7 +746,16 @@
   {
    "arquivo": "scripts/sql/check-audit-triggers.sql",
    "descricao": null,
-   "linhas": 94,
+   "linhas": 153,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/check-auth-gates.sql",
+   "descricao": null,
+   "linhas": 1222,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -735,6 +783,15 @@
    "arquivo": "scripts/sql/check-queue-kind-coverage.sql",
    "descricao": null,
    "linhas": 58,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/check-reaper-dlq.sql",
+   "descricao": null,
+   "linhas": 156,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
