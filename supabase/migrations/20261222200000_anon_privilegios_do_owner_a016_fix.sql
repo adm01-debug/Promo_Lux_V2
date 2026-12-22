@@ -49,6 +49,6 @@ REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM anon;
 
 -- Leitura de visitante so pelas RPCs publicas.
 GRANT EXECUTE ON FUNCTION public.get_public_status()       TO anon;
-GRANT EXECUTE ON FUNCTION public.get_public_uptime()       TO anon;
+GRANT EXECUTE ON FUNCTION public.get_public_uptime(integer) TO anon;
 GRANT EXECUTE ON FUNCTION public.get_survey_by_token(text) TO anon;
-GRANT EXECUTE ON FUNCTION public.submit_survey_response(jsonb) TO anon;
+GRANT EXECUTE ON FUNCTION public.submit_survey_response(text, integer, text) TO anon;
