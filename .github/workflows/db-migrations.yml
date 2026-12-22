@@ -208,7 +208,7 @@ jobs:
       - name: Empacotar o schema num cluster Postgres
         env:
           IMG_BANCO: supabase/postgres:17.12.0.012
-          IMG_ALVO: ghcr.io/${{ github.repository }}/migrations-replay:main
+          IMG_ALVO: ghcr.io/${{ github.repository_owner }}/promo_lux_v2/migrations-replay:main
         run: |
           set -euo pipefail
           docker pull "$IMG_BANCO"
@@ -259,7 +259,7 @@ jobs:
 
       - name: Publicar a imagem
         env:
-          IMG_ALVO: ghcr.io/${{ github.repository }}/migrations-replay:main
+          IMG_ALVO: ghcr.io/${{ github.repository_owner }}/promo_lux_v2/migrations-replay:main
         run: docker push "$IMG_ALVO"
 
   # -------------------------------------------------------------------------
