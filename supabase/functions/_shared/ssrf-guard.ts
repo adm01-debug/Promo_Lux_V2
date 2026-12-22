@@ -16,7 +16,7 @@
 // A classificação de IP/host é pura e síncrona (testável fora do Deno); só
 // `assertSafeOutboundUrl` depende de Deno.resolveDns, então é a única parte
 // sem cobertura de teste unitário (mesma convenção de cookies.ts/
-// bitrix-client.ts, que também isolam a chamada Deno.env.get das partes
+// lusha-client.ts, que tambem isolam a chamada Deno.env.get das partes
 // puras testadas).
 // ============================================================================
 

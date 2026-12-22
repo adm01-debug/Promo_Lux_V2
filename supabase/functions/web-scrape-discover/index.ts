@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
   }
   const body = parsed.data;
 
-  // Dois modos, como no `bitrix-pull`: usuario (so a propria organizacao) e
+  // Dois modos, como no antigo `bitrix-pull`: usuario (so a propria organizacao) e
   // cron (organizacao no corpo, porque nao ha usuario logado). A checagem de
   // servico vem antes para o cron nao cair em "missing_authorization".
   let userId: string | null = null;

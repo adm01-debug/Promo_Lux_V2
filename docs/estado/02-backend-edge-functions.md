@@ -87,7 +87,7 @@ Sucessos/falhas de `cron.job_run_details`, janela até 2026-08-16 18:56 UTC.
 | 27 | `lusha-cookie-health` | 172 | monitoring | `vault_cookie_snapshots` 51 | 🟨 |
 | 28 | `oracle-search-decisors` | 737 | `useOracleV2` | `oracle_rate_limits` **0** | 🟨 |
 | 29 | `oracle-enrich-contact` | 352 | `useOracleV2` | — | 🟨 |
-| 30 | `oracle-push-bitrix` | 404 | `useOracleV2` | sem tabela de confirmação de push | 🟨 |
+| 30 | `oracle-push-bitrix` (removida na Onda 2 ? ver `docs/audits/PLANO_REMOCAO_BITRIX24.md`) | - | - | substituida por `oracle-push-crm` + `oracle-pull-crm` | - |
 | 31 | `oracle-cookies-preflight` | 229 | `useOracleV2` | — | 🟨 |
 | 32 | `cnpj-enrich` | 243 | `useCnpjEnrich` | `cnpj_enrich_cache` **0** | 🟨 |
 | 33 | `email-oauth-connect` | 154 | `EmailAccountsPanel` | `email_accounts` **0** | 🟨 |
