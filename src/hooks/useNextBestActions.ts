@@ -111,3 +111,37 @@ export function useDismissNextBestAction() {
     onError: (e: Error) => toast.error(`Falha ao dispensar: ${e.message}`),
   });
 }
+/**
+ * C8 / matriz 16: registra o toque no LinkedIn. O link do perfil ja abria numa
+ * nova aba, mas nada ficava gravado: o negocio continuava "sem contato" e a
+ * mesma pessoa voltava como prioridade alta na fila. Grava uma atividade do
+ * tipo `linkedin`, que passa a contar como ultimo contato no recalculo.
+ */
+export function useRegistrarToqueLinkedin() {
+  const qc = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (row: Pick<NextBestActionRow, "deal_id" | "stakeholder_name">) => {
+      const quem = row.stakeholder_name?.trim() || "contato";
+      const { error } = await supabase.from("deal_activities").insert({
+        deal_id: row.deal_id,
+        type: "linkedin",
+        title: `Toque no LinkedIn: ${quem}`,
+        content: null,
+        metadata: { kind: "linkedin_touch", canal: "linkedin" },
+      });
+      if (error) throw error;
+    },
+    onSuccess: (_d, row) => {
+      qc.invalidateQueries({ queryKey: ["deal_activities", row.deal_id] });
+      qc.invalidateQueries({ queryKey: ["next_best_actions"] });
+    },
+    onError: (e: Error) => {
+      // Registrar o toque e' util, nao pode travar a abordagem: o aviso aparece
+      // mas o usuario segue para o perfil.
+      toast.warning("Toque aberto, mas nao foi possivel registrar no historico", {
+        description: e.message,
+      });
+    },
+  });
+}
