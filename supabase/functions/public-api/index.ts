@@ -10,6 +10,10 @@
 //   POST   /deals                (write scope)
 //   GET    /stakeholders
 //   GET    /events?limit=&after=&table=&action=  (Zapier polling trigger)
+//   GET    /events/zapier?after=&table=&action=  (trigger Zapier por linha)
+//   GET|POST /events/subscriptions               (REST Hook: Zapier/Make/n8n)
+//   DELETE /events/subscriptions/:id             (desinscreve)
+//   POST    /webhooks/test                       (entrega de exemplo do "Test trigger")
 //   GET    /reports/:relatorio  (summary|funnel|sectors|sources|campaigns|scrapes|workflows)
 //
 // Gravacoes (POST/PATCH/DELETE) aceitam o cabecalho opcional `Idempotency-Key`:
@@ -316,6 +320,44 @@ Deno.serve(async (req) => {
     const supabase = createAdminClient();
     supabaseForLog = supabase;
 
+    // Assinatura de webhook e disparo de teste (gap G5) cobrem a MESMA quota por
+    // chave das leituras, com a MESMA RPC (`check_api_key_rate_limit`) e o mesmo
+    // fail-closed da etapa 038: sem decisao de quota nao se serve a chamada.
+    const contarChamadaDeIntegracao = async (hash: string): Promise<Response | null> => {
+      const { data: rl, error } = await supabase.rpc("check_api_key_rate_limit", { _key_hash: hash });
+      if (error) {
+        return await respond(
+          { error: "Rate limit service unavailable. Retry shortly." },
+          503,
+          "rate_limit_unavailable",
+          { "Retry-After": "5" },
+        );
+      }
+      const decisao = parseRateLimitDecision(rl);
+      if (decisao.available) noteRateLimitSuccess();
+      else if (!withinFailOpenTolerance()) {
+        return await respond(
+          { error: "Rate limit service unavailable. Retry shortly." },
+          503,
+          "rate_limit_unavailable",
+          { "Retry-After": "5" },
+        );
+      }
+      if (decisao.available && !decisao.allowed) {
+        return await respond(
+          {
+            error: "Rate limit exceeded. Retry after the current window resets.",
+            current_count: decisao.currentCount,
+            reset_at: decisao.resetAt,
+          },
+          429,
+          undefined,
+          { "Retry-After": retryAfterSeconds(decisao.resetAt) },
+        );
+      }
+      return null;
+    };
+
     // Path is something like /public-api/companies/:id — strip the function prefix
     const parts = url.pathname.split("/").filter(Boolean);
     const fnIdx = parts.indexOf("public-api");
@@ -417,6 +459,151 @@ Deno.serve(async (req) => {
         })),
         next_cursor: b.next_cursor ?? null,
       });
+    }
+
+    // ---- Trigger de polling do Zapier (gap G5) ---------------------------------
+    //
+    // `GET /events` devolve a pagina INTEIRA num campo `data`, e o Zapier itera
+    // por cima dela: ele cria um item por elemento do array. O caminho de um
+    // round-trip devolve os eventos dentro de `data` ja mapeados pelo codigo, e
+    // o caminho antigo devolve as linhas de `audit_logs` como vieram do banco.
+    // Nos dois casos o Zapier entrega UM item (o array) e o usuario nao consegue
+    // mapear campo nenhum.
+    //
+    // Aqui o corpo e' um ARRAY dos eventos do recorte pedido. Consequencia
+    // aceita: o Zapier ignora esse corpo e chama `_zapier` para descobrir as
+    // chaves; por isso a de-duplicacao e' por evento (`id` = chave da linha de
+    // `audit_logs`), e nao pelo cursor. O `next_cursor` sai no header
+    // `X-Next-Cursor` para quem quiser paginar a mao.
+    //
+    // Ordem crescente aqui (a paginacao do `/events` e' decrescente) porque o
+    // trigger precisa ver o mais antigo primeiro: com DESC, uma pagina com mais
+    // eventos que o limite entregaria o mais novo antes dos anteriores.
+    if (req.method === "GET" && resource === "events" && id === "zapier") {
+      const { data: boot, error: bootErr } = await supabase.rpc("public_api_eventos_zapier", {
+        _key_hash: keyHash,
+        _limit: Math.min(100, parseInt(url.searchParams.get("limit") ?? "25") || 25),
+        _after: url.searchParams.get("after") || null,
+        _table_name: url.searchParams.get("table") || null,
+        _action: url.searchParams.get("action") || null,
+      });
+      if (bootErr) {
+        const corr = novaCorrelacao();
+        return await respond(
+          corpoDeErroDeBanco(bootErr, "Falha ao iniciar a requisicao.", "inicio_falhou", corr),
+          500, bootErr.message, { "x-correlation-id": corr },
+        );
+      }
+      const b = (boot ?? {}) as OneRoundTripResult;
+      const rejected = await oneRoundTripRejection(b);
+      if (rejected) return rejected;
+
+      logCtx.api_key_id = b.key_id ?? null;
+      logCtx.user_id = b.user_id ?? null;
+      logCtx.api_key_prefix = b.prefix ?? null;
+      logCtx.organization_id = b.organization_id ?? null;
+      logCtx.resource = "events/zapier";
+
+      const eventos = (b.events ?? []) as Array<Record<string, unknown>>;
+      return await respond(
+        eventos.map((e) => ({
+          id: e.id,
+          action: e.action,
+          table: e.table,
+          record_id: e.record_id,
+          payload: e.payload ?? {},
+          occurred_at: e.occurred_at,
+        })),
+        200,
+        undefined,
+        b.next_cursor ? { "X-Next-Cursor": String(b.next_cursor) } : {},
+      );
+    }
+
+    // ---- REST Hook: assinatura de webhook por integracao (gap G5) --------------
+    //
+    // Zapier, Make e n8n assinam um webhook (`subscribe`) e o desfazem
+    // (`unsubscribe`) no ciclo de vida do Zap/cenario. O destino precisa ser
+    // publico: aceitar loopback ou faixa privada transformaria a API publica num
+    // SSRF contra a rede interna do Supabase. As RPCs fazem a checagem dentro do
+    // Postgres (mesma regra do `webhook-dispatcher`), para nao existirem dois
+    // criterios.
+    if ((req.method === "POST" || req.method === "DELETE") && resource === "events" && id === "subscriptions") {
+      const rl = await contarChamadaDeIntegracao(keyHash);
+      if (rl) return rl;
+      if (req.method === "DELETE") {
+        const alvo = url.searchParams.get("id");
+        if (!alvo) return await respond({ error: "Informe ?id= da assinatura" }, 400);
+        const { data: r, error } = await supabase.rpc("public_api_evento_desassinatura", {
+          _key_hash: keyHash,
+          _id: alvo,
+        });
+        if (error) {
+          const corr = novaCorrelacao();
+          return await respond(
+            corpoDeErroDeBanco(error, "Nao foi possivel remover a assinatura.", "gravacao_falhou", corr),
+            500, error.message, { "x-correlation-id": corr },
+          );
+        }
+        const b = (r ?? {}) as OneRoundTripResult;
+        const rejected = await oneRoundTripRejection(b);
+        if (rejected) return rejected;
+        if (b.status === 404) return await respond({ error: "Assinatura não encontrada" }, 404);
+        return await respond({ id: alvo, deleted: true });
+      }
+
+      const corpo = await req.json().catch(() => null) as { url?: unknown; table?: unknown; action?: unknown } | null;
+      const destino = typeof corpo?.url === "string" ? corpo.url.trim() : "";
+      if (!/^https?:\/\/[^\s]+$/i.test(destino) || destino.length > 2048) {
+        return await respond({ error: "Informe `url` http(s) pública de até 2048 caracteres" }, 400);
+      }
+      const { data: r, error } = await supabase.rpc("public_api_evento_assinatura", {
+        _key_hash: keyHash,
+        _url: destino,
+        _table_name: typeof corpo?.table === "string" ? corpo.table : null,
+        _action: typeof corpo?.action === "string" ? corpo.action : null,
+      });
+      if (error) {
+        const corr = novaCorrelacao();
+        return await respond(
+          corpoDeErroDeBanco(error, "Nao foi possivel criar a assinatura.", "gravacao_falhou", corr),
+          500, error.message, { "x-correlation-id": corr },
+        );
+      }
+      const b = (r ?? {}) as OneRoundTripResult;
+      const rejected = await oneRoundTripRejection(b);
+      if (rejected) return rejected;
+      if (b.status === 400) {
+        return await respond({ error: "O endereço precisa ser público e não pode ser da rede interna" }, 400);
+      }
+      const assinatura = (b.assinatura ?? {}) as Record<string, unknown>;
+      return await respond(assinatura, 201);
+    }
+
+    // ---- Teste do trigger: "pull the samples / send a test event" --------------
+    //
+    // O Zapier procura por uma rota cujo caminho termine em `_test` ou `test`
+    // para enviar um item de exemplo. Chamamos o proprio webhook `test` ja
+    // assinado pela organizacao, para que a entrega use exatamente o mesmo
+    // formato e a mesma assinatura HMAC da entrega real.
+    if (req.method === "POST" && resource === "webhooks" && id === "test") {
+      const rl = await contarChamadaDeIntegracao(keyHash);
+      if (rl) return rl;
+      const { data: r, error } = await supabase.rpc("public_api_evento_disparar_teste", { _key_hash: keyHash });
+      if (error) {
+        const corr = novaCorrelacao();
+        return await respond(
+          corpoDeErroDeBanco(error, "Nao foi possivel disparar o teste.", "gravacao_falhou", corr),
+          500, error.message, { "x-correlation-id": corr },
+        );
+      }
+      const b = (r ?? {}) as OneRoundTripResult;
+      const rejected = await oneRoundTripRejection(b);
+      if (rejected) return rejected;
+      if (b.status === 404) {
+        return await respond({ error: "Nenhum webhook 'test' assinado para esta organização" }, 404);
+      }
+      return await respond({ ok: true, entregues: b.entregues ?? 0 }, 202);
     }
 
     // GET lista (companies/deals/stakeholders) tambem fecha em UM round-trip
