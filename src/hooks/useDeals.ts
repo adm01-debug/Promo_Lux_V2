@@ -87,7 +87,7 @@ export function useDealStages() {
       }
       qc.invalidateQueries({ queryKey: ["deal_stages"] });
     })();
-  }, [user, activeOrgId, query.data, query.isLoading, qc]);
+  }, [user, activeOrgId, isDemoMode, query.data, query.isLoading, qc]);
 
   const createStage = useMutation({
     mutationFn: async (input: Partial<DealStage> & { name: string }) => {
