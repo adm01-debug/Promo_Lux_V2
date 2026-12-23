@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useMemo } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,10 +6,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Trash2, Phone, Mail as MailIcon, Calendar as CalIcon, FileText, Activity, Brain, Loader2, Mic, X, ChevronDown } from "lucide-react";
+import { Trash2, Phone, Mail as MailIcon, Calendar as CalIcon, FileText, Activity, Brain, Loader2, Mic, X, ChevronDown, Sparkles } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useDeals, useDealActivities, useDealStages, type Deal, type DealActivity } from "@/hooks/useDeals";
+import { useRecommendedContent } from "@/hooks/useRecommendedContent";
 import { useDemo } from "@/contexts/demo-context";
 import { useLostReasons } from "@/hooks/useLostReasons";
 import { useConfirm } from "@/hooks/confirm-context";
@@ -47,6 +48,23 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
   const { reasons } = useLostReasons();
   const lostStage = stages.find((s) => s.id === deal?.stage_id)?.type === "lost";
   const { data: activities = [], addActivity } = useDealActivities(deal?.id ?? null);
+  const etapaAtual = stages.find((s) => s.id === deal?.stage_id);
+  // Contrato de entrada memoizado: sem isto o cálculo de recomendação roda a
+  // cada render (o objeto literal muda de identidade sempre).
+  const alvoDoConteudo = useMemo(
+    () =>
+      deal
+        ? {
+            stageKind: etapaAtual?.type ?? ("open" as const),
+            stageProbability: etapaAtual?.probability ?? 0,
+            value: deal.value ?? 0,
+            priority: deal.priority,
+            tags: deal.tags ?? [],
+          }
+        : null,
+    [deal, etapaAtual?.type, etapaAtual?.probability],
+  );
+  const { recomendacoes } = useRecommendedContent(alvoDoConteudo);
   const confirm = useConfirm();
   const qc = useQueryClient();
   const [actType, setActType] = useState<DealActivity["type"]>("note");
@@ -207,6 +225,7 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
         <Tabs defaultValue="timeline" className="mt-6">
           <TabsList className="w-full">
             <TabsTrigger value="timeline" className="flex-1">Timeline</TabsTrigger>
+            <TabsTrigger value="conteudo" className="flex-1">Conteúdo</TabsTrigger>
             <TabsTrigger value="tasks" className="flex-1">Tarefas</TabsTrigger>
           </TabsList>
 
@@ -390,6 +409,43 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
                 <p className="text-xs text-muted-foreground text-center py-6">Nenhuma atividade ainda</p>
               )}
             </div>
+          </TabsContent>
+
+          <TabsContent value="conteudo" className="space-y-2 pt-3">
+            {recomendacoes.length === 0 ? (
+              <p className="text-xs text-muted-foreground text-center py-6">
+                Nenhum template sugerido para esta etapa
+              </p>
+            ) : (
+              recomendacoes.map((rec) => (
+                <div key={rec.template.id} className="p-3 rounded-lg border border-border/30 glass">
+                  <div className="flex items-start gap-2">
+                    <Sparkles className="h-3.5 w-3.5 text-primary mt-0.5 shrink-0" />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm text-foreground truncate">{rec.template.name}</p>
+                      {rec.template.subject && (
+                        <p className="text-xs text-muted-foreground mt-0.5 truncate">
+                          Assunto: {rec.template.subject}
+                        </p>
+                      )}
+                      <ul className="mt-1 space-y-0.5">
+                        {rec.reasons.map((r) => (
+                          <li key={r} className="text-[10px] text-muted-foreground">
+                            • {r}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <Badge variant="secondary" className="text-[10px] shrink-0">
+                      {rec.template.category}
+                    </Badge>
+                  </div>
+                </div>
+              ))
+            )}
+            <p className="text-[10px] text-muted-foreground text-center pt-1">
+              Sugestões calculadas a partir dos templates da sua organização
+            </p>
           </TabsContent>
 
           <TabsContent value="tasks" className="pt-3">

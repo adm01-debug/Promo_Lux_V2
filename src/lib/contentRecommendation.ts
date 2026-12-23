@@ -1,10 +1,10 @@
-// Recomendacao de conteudo por negocio (I8 da matriz enterprise).
+// Recomendação de conteúdo por negócio (I8 da matriz enterprise).
 //
-// O gap pedia "content recommendation" do tipo propensao de compra. Sem
-// provedor externo, o que da para entregar de verdade e indicar, entre os
-// templates e materiais que a organizacao JA tem, qual serve para aquele
-// negocio agora — e por que. Nada e inventado: toda recomendacao aponta para
-// um template real da org, com pontuacao deterministica e motivo legivel.
+// O gap pedia "content recommendation" do tipo propensão de compra. Sem
+// provedor externo, o que dá para entregar de verdade é indicar, entre os
+// templates e materiais que a organização JÁ tem, qual serve para aquele
+// negócio agora — e por quê. Nada é inventado: toda recomendação aponta para
+// um template real da org, com pontuação determinística e motivo legível.
 
 export type DealStageKind = "open" | "won" | "lost";
 
@@ -43,8 +43,8 @@ export const CATEGORIAS_POR_ETAPA: Record<string, string[]> = {
 };
 
 /**
- * Classifica a etapa em uma faixa de intencao com base na probabilidade
- * (funil customizavel do F3) e no estado terminal da etapa.
+ * Classifica a etapa em uma faixa de intenção com base na probabilidade
+ * (funil customizável do F3) e no estado terminal da etapa.
  */
 export function faixaDaEtapa(target: Pick<ContentTarget, "stageKind" | "stageProbability">): string {
   if (target.stageKind === "won") return "ganho";
@@ -65,8 +65,8 @@ const setorParaCategoria: Record<string, string> = {
 };
 
 /**
- * Pontua os candidatos para o negocio. Maior pontuacao = mais aderente.
- * Devolve no maximo `limite` itens e descarta o que nao pontuou nada.
+ * Pontua os candidatos para o negócio. Maior pontuação = mais aderente.
+ * Devolve no máximo `limite` itens e descarta o que não pontuou nada.
  */
 export function recomendarConteudo(
   target: ContentTarget,
@@ -97,11 +97,11 @@ export function recomendarConteudo(
     }
     if (target.stageKind === "lost" && categoria === "reativacao") {
       score += 20;
-      reasons.push("negocio perdido: reativacao e o caminho");
+      reasons.push("negócio perdido: reativação é o caminho");
     }
     if (Number(template.usage_count) > 0) {
       score += Math.min(10, Number(template.usage_count));
-      reasons.push(`ja usado ${template.usage_count}x pela equipe`);
+      reasons.push(`já usado ${template.usage_count}x pela equipe`);
     }
     if (template.subject) {
       score += 5;
@@ -116,11 +116,11 @@ export function recomendarConteudo(
     .slice(0, limite);
 }
 
-/** Templates de exemplo do modo demonstracao. */
+/** Templates de exemplo do modo demonstração. */
 export const DEMO_TEMPLATES: ContentCandidate[] = [
-  { id: "t-01", name: "Primeiro contato — apresentacao", category: "prospeccao", subject: "{{empresa}}: ideias rapidas", usage_count: 12, last_used_at: null },
+  { id: "t-01", name: "Primeiro contato — apresentação", category: "prospeccao", subject: "{{empresa}}: ideias rapidas", usage_count: 12, last_used_at: null },
   { id: "t-02", name: "Follow-up da proposta", category: "proposta", subject: "Proposta {{empresa}}", usage_count: 7, last_used_at: null },
-  { id: "t-03", name: "Agenda da reuniao tecnica", category: "reuniao", subject: "Antes da nossa reuniao", usage_count: 4, last_used_at: null },
-  { id: "t-04", name: "Reativacao 90 dias", category: "reativacao", subject: "Voltou a pensar em nos?", usage_count: 2, last_used_at: null },
-  { id: "t-05", name: "Checagem de acompanhamento", category: "follow-up", subject: "Alguma duvida?", usage_count: 9, last_used_at: null },
+  { id: "t-03", name: "Agenda da reunião técnica", category: "reuniao", subject: "Antes da nossa reunião", usage_count: 4, last_used_at: null },
+  { id: "t-04", name: "Reativação 90 dias", category: "reativacao", subject: "Voltou a pensar em nós?", usage_count: 2, last_used_at: null },
+  { id: "t-05", name: "Checagem de acompanhamento", category: "follow-up", subject: "Alguma dúvida?", usage_count: 9, last_used_at: null },
 ];
