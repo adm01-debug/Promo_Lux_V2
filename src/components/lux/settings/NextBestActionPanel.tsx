@@ -16,6 +16,7 @@ import {
   NBA_CHANNEL_LABEL,
   useDismissNextBestAction,
   useNextBestActions,
+  useRegistrarToqueLinkedin,
   useRefreshNextBestActions,
   type NextBestActionRow,
 } from "@/hooks/useNextBestActions";
@@ -36,7 +37,13 @@ function ChannelIcon({ channel }: { channel: NextBestActionRow["channel"] }) {
 }
 
 /** Contato clicavel no canal recomendado (mailto/tel/linkedin). */
-function ContactLink({ row }: { row: NextBestActionRow }) {
+function ContactLink({
+  row,
+  onToqueLinkedin,
+}: {
+  row: NextBestActionRow;
+  onToqueLinkedin?: (row: NextBestActionRow) => void;
+}) {
   const label = row.stakeholder_name ?? "Contato";
   if (row.channel === "email" && row.stakeholder_email) {
     return (
@@ -59,6 +66,7 @@ function ContactLink({ row }: { row: NextBestActionRow }) {
         href={row.stakeholder_linkedin}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => onToqueLinkedin?.(row)}
       >
         {label}
         <ExternalLink className="h-3 w-3" aria-hidden />
@@ -72,6 +80,7 @@ export function NextBestActionPanel() {
   const { data, isLoading, isError, error, refetch } = useNextBestActions(false);
   const refresh = useRefreshNextBestActions();
   const dismiss = useDismissNextBestAction();
+  const registrarToque = useRegistrarToqueLinkedin();
   const [compositor, setCompositor] = useState<NextBestActionRow | null>(null);
 
   const rows = useMemo(() => data ?? [], [data]);
@@ -164,7 +173,7 @@ export function NextBestActionPanel() {
                     </span>
                   </TableCell>
                   <TableCell>
-                    <ContactLink row={row} />
+                    <ContactLink row={row} onToqueLinkedin={(r) => registrarToque.mutate(r)} />
                   </TableCell>
                   <TableCell className="hidden max-w-xs text-xs text-muted-foreground lg:table-cell">
                     {row.reason}
