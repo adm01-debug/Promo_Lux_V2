@@ -2,6 +2,8 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
+import { useDemo } from "@/contexts/demo-context";
+import { DEMO_LEAD_SCORE_MODEL } from "@/lib/demoDealModelo";
 
 /** Nomes das features na mesma ordem usada por lead_score_features (SQL). */
 export const FEATURE_LABEL: Record<string, string> = {
@@ -34,11 +36,14 @@ export interface LeadScoreModel {
 /** Modelo de lead score ativo da organizacao (null quando ainda nao treinado). */
 export function useLeadScoreModel() {
   const { activeOrgId } = useActiveOrganization();
+  const { isDemoMode } = useDemo();
 
   return useQuery({
-    queryKey: ["lead_score_model", activeOrgId],
-    enabled: !!activeOrgId,
+    queryKey: ["lead_score_model", activeOrgId, isDemoMode],
+    enabled: isDemoMode || !!activeOrgId,
     queryFn: async () => {
+      // Demonstracao sem login: modelo de exemplo no mesmo formato da RPC.
+      if (isDemoMode) return DEMO_LEAD_SCORE_MODEL;
       // RPC em vez de select: a tabela nasce nesta migration e o types.ts e gerado do banco.
       const { data, error } = await supabase.rpc("lead_score_modelo_ativo", { _org_id: activeOrgId! });
       if (error) throw error;
@@ -54,10 +59,14 @@ export function useLeadScoreModel() {
 /** Treina (ou retreina) o modelo a partir dos deals ganhos e perdidos da org. */
 export function useTrainLeadScoreModel() {
   const { activeOrgId } = useActiveOrganization();
+  const { isDemoMode } = useDemo();
   const qc = useQueryClient();
 
   return useMutation({
     mutationFn: async () => {
+      // Sem organizacao gravada nao ha o que treinar: devolve o exemplo para a
+      // demonstracao nao gravar nada nem derrubar o botao.
+      if (isDemoMode) return DEMO_LEAD_SCORE_MODEL;
       if (!activeOrgId) throw new Error("Organizacao ativa nao definida");
       const { data, error } = await supabase.rpc("treinar_lead_score_modelo", { _org_id: activeOrgId });
       if (error) throw error;
@@ -80,10 +89,12 @@ export interface RefreshOrgScoresResult {
 /** Recalcula lead scores e previsoes de todos os contatos e deals da org. */
 export function useRefreshOrgScores() {
   const { activeOrgId } = useActiveOrganization();
+  const { isDemoMode } = useDemo();
   const qc = useQueryClient();
 
   return useMutation({
-    mutationFn: async () => {
+    mutationFn: async (): Promise<RefreshOrgScoresResult> => {
+      if (isDemoMode) return { leads_atualizados: 8, deals_atualizados: 10 };
       if (!activeOrgId) throw new Error("Organizacao ativa nao definida");
       const { data, error } = await supabase.rpc("refresh_org_scores", { _org_id: activeOrgId });
       if (error) throw error;

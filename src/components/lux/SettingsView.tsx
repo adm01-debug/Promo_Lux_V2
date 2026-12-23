@@ -10,6 +10,7 @@ import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useAuth } from "@/contexts/auth-context";
+import { useDemo } from "@/contexts/demo-context";
 import { toast } from "@/hooks/use-toast";
 import { useCan } from "@/hooks/usePermissions";
 import { ActiveSessionsPanel } from "@/components/lux/settings/ActiveSessionsPanel";
@@ -75,6 +76,7 @@ const DEFAULT_PREFS: NotifPrefs = {
 
 export const SettingsView = () => {
   const { user } = useAuth();
+  const { isDemoMode } = useDemo();
   const isAdmin = useCan("audit_logs", "view");
   const { setHasUnsavedChanges } = useUnsavedChanges();
   const [activeTab, setActiveTab] = useState<SettingsTab>("account");
@@ -202,10 +204,13 @@ export const SettingsView = () => {
             {tabs.map((tab) => (
               <button
                 key={tab.id}
+                // Na demonstracao so a aba da conta faz sentido: as demais
+                // dependem de organizacao gravada (chaves, politicas, permissoes).
+                disabled={isDemoMode && tab.id !== "account"}
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-all w-full text-left ${
                   activeTab === tab.id ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                }`}
+                } disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-muted-foreground`}
               >
                 {tab.icon}
                 {tab.label}
@@ -219,7 +224,8 @@ export const SettingsView = () => {
           {activeTab === "account" && (
             <div className="glass rounded-lg p-6 space-y-6">
               <h3 className="text-lg font-semibold text-foreground">Informações da Conta</h3>
-              <AvatarUploader nome={fullName} />
+              {/* Na demonstracao nao ha sessao: upload de avatar e senha ficam inertes. */}
+              {!isDemoMode && <AvatarUploader nome={fullName} />}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="settings-full-name" className="text-xs text-muted-foreground">Nome</Label>
@@ -235,6 +241,11 @@ export const SettingsView = () => {
                 <h4 className="text-sm font-medium text-foreground flex items-center gap-2">
                   <Shield className="h-4 w-4 text-primary" /> Alterar Senha
                 </h4>
+                {isDemoMode && (
+                  <p className="text-xs text-muted-foreground">
+                    Disponível depois de criar a conta: a demonstração não tem senha.
+                  </p>
+                )}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="settings-new-password" className="text-xs text-muted-foreground">Nova Senha</Label>
