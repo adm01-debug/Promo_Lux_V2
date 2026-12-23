@@ -2,6 +2,7 @@ import { useLoginForm } from "@/hooks/useLoginForm";
 import { FloatingParticles } from "@/components/lux/auth/FloatingParticles";
 import { GoogleLoadingOverlay } from "@/components/lux/auth/GoogleLoadingOverlay";
 import { LoginCard } from "@/components/lux/auth/LoginCard";
+import { VerificacaoAntirrobo } from "@/components/lux/auth/VerificacaoAntirrobo";
 import { GoldConfetti } from "@/components/lux/auth/GoldConfetti";
 import { AnimatePresence, motion } from "framer-motion";
 import { useDemo } from "@/contexts/demo-context";
@@ -51,6 +52,13 @@ export default function LoginPage() {
 
         <div className="relative z-10 flex flex-col items-center gap-4 w-full max-w-md">
           <LoginCard {...form} />
+          {form.captchaSiteKey && (
+            <VerificacaoAntirrobo
+              siteKey={form.captchaSiteKey}
+              rodada={form.captchaRodada}
+              onToken={form.setCaptchaToken}
+            />
+          )}
 
           {/* Demo mode button */}
           <motion.div
