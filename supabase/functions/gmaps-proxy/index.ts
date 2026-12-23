@@ -191,6 +191,13 @@ const ActionSchema = z.enum([
  * mesmo endereco dentro da mesma instancia da edge.
  */
 const LIMITE_GEOCODE_POR_HORA = 600;
+
+/**
+ * Teto da raspagem que vai direto à Places API quando o interruptor
+ * "Places API (New)" está ligado (cada keyword é uma consulta paga, tier "pro").
+ * Mesmo nome e mesmo teto da edge `gmaps-places-search`, que consome o mesmo recurso.
+ */
+const LIMITE_PLACES_DIRETO_POR_HORA = 240;
 const NOMINATIM_URL = "https://nominatim.openstreetmap.org/search";
 const NOMINATIM_USER_AGENT = Deno.env.get("NOMINATIM_USER_AGENT") ??
   "Promo-Lux-EdgeGeocode/1.0 (+https://promolux.com.br)";
@@ -873,50 +880,90 @@ serve(async (req) => {
         trace_id: traceId,
       };
 
-      try {
-        const isHealthy = await checkCircuitBreaker(supabase, "gmaps-api");
-        if (!isHealthy) throw new Error("Circuit breaker is open");
-
-        const res = await fetch(`${GMAPS_API_BASE}/jobs`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: body.name,
-            keywords: body.keywords,
-            lang: body.lang,
-            zoom: body.zoom,
-            lat: body.lat,
-            lon: body.lon,
-            fast_mode: body.fast_mode,
-            radius: body.radius,
-            depth: body.depth,
-            email: body.email,
-            max_time: body.max_time,
-            proxies: body.proxies,
-          }),
-          signal: AbortSignal.timeout(10000),
+      // Interruptor "Places API (New)" (PlacesApiNewToggle.tsx, flag
+      // use_places_api_new). Ligado: a raspagem pula o scraper externo e vai
+      // direto à Places API (paga), pelo mesmo caminho da contingência abaixo.
+      // Desligado: nada muda — scraper externo primeiro, Places só se ele falhar.
+      const { data: placesPrimeiro } = await supabase.rpc(
+        "is_places_api_new_enabled",
+      );
+      const placesDireto =
+        placesPrimeiro === true &&
+        !!Deno.env.get("GOOGLE_MAPS_API_KEY") &&
+        !!parsed.data.config.keywords?.length;
+      if (placesDireto) {
+        const limite = await checkFunctionRateLimit(supabase, {
+          functionName: "gmaps-places-search",
+          organizationId: userOrgId,
+          userId,
+          limitPerHour: LIMITE_PLACES_DIRETO_POR_HORA,
         });
-
-        if (res.ok) {
-          const result = await res.json();
-          externalId = result.id || result.ID;
-          responseBody = {
-            id: dbJob.id,
-            external_id: externalId,
-            status: "running",
-          };
-          await reportSuccess(supabase, "gmaps-api");
-
+        if (limite) {
           await supabase
             .from("scrape_jobs")
-            .update({ external_id: externalId, status: "running" })
+            .update({
+              status: "failed",
+              error_message: "Limite de consultas da Places API por hora atingido",
+              completed_at: new Date().toISOString(),
+            })
             .eq("id", dbJob.id);
-        } else {
+          return new Response(JSON.stringify(rateLimitResponseBody(limite)), {
+            status: limite.status,
+            headers: {
+              ...corsHeaders,
+              "Content-Type": "application/json",
+              "Retry-After": limite.retryAfter,
+            },
+          });
+        }
+      }
+
+      if (!placesDireto) {
+        try {
+          const isHealthy = await checkCircuitBreaker(supabase, "gmaps-api");
+          if (!isHealthy) throw new Error("Circuit breaker is open");
+
+          const res = await fetch(`${GMAPS_API_BASE}/jobs`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: body.name,
+              keywords: body.keywords,
+              lang: body.lang,
+              zoom: body.zoom,
+              lat: body.lat,
+              lon: body.lon,
+              fast_mode: body.fast_mode,
+              radius: body.radius,
+              depth: body.depth,
+              email: body.email,
+              max_time: body.max_time,
+              proxies: body.proxies,
+            }),
+            signal: AbortSignal.timeout(10000),
+          });
+
+          if (res.ok) {
+            const result = await res.json();
+            externalId = result.id || result.ID;
+            responseBody = {
+              id: dbJob.id,
+              external_id: externalId,
+              status: "running",
+            };
+            await reportSuccess(supabase, "gmaps-api");
+
+            await supabase
+              .from("scrape_jobs")
+              .update({ external_id: externalId, status: "running" })
+              .eq("id", dbJob.id);
+          } else {
+            await reportFailure(supabase, "gmaps-api");
+          }
+        } catch (err) {
+          log.error("gmaps_api_create_error", { error: (err as Error).message });
           await reportFailure(supabase, "gmaps-api");
         }
-      } catch (err) {
-        log.error("gmaps_api_create_error", { error: (err as Error).message });
-        await reportFailure(supabase, "gmaps-api");
       }
 
       // Fallback: o scraper externo nao devolveu external_id. Em vez de deixar
