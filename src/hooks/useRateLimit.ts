@@ -106,11 +106,16 @@ export function useRateLimit(configOrKey: string | RateLimitConfig, maybeConfig?
         body: purpose ? { identifier, purpose } : { identifier },
       });
 
-      if (error) throw error;
+      // 429 = conta que ja estava bloqueada. O SDK entrega como erro; tratar como
+      // falha da function liberava o login justamente durante o bloqueio.
+      const resposta = (error as { context?: Response } | null)?.context;
+      const jaBloqueado = resposta?.status === 429;
+      if (error && !jaBloqueado) throw error;
+      const resultado = jaBloqueado ? await resposta.json().catch(() => ({ locked: true })) : data;
 
-      if (data.locked) {
+      if (resultado.locked) {
         setLocked(true);
-        setRemainingSec(data.remainingSec || 900); // Default 15 min
+        setRemainingSec(resultado.remainingSec || 900); // Default 15 min
         return true;
       }
       return false;
