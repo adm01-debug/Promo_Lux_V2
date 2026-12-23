@@ -254,19 +254,32 @@ BEGIN
   END IF;
 
   -- Uma assinatura por (organizacao, url): o Zapier reenvia o subscribe ao
-  -- religar um Zap e nao pode virar webhook duplicado.
-  INSERT INTO public.webhook_subscriptions AS w
-    (organization_id, url, events, secret, active, source)
-  VALUES
-    (v_auth.organization_id, _url,
-     jsonb_build_object('table', _table_name, 'action', _action,
-                        'origem', 'public_api_rest_hook'),
-     encode(gen_random_bytes(24), 'hex'), true, 'public_api')
-  ON CONFLICT (organization_id, url) DO UPDATE
-    SET active = true,
-        events = EXCLUDED.events,
-        updated_at = now()
-  RETURNING w.id INTO v_id;
+  -- religar um Zap e nao pode virar webhook duplicado. Reaproveita a tabela
+  -- `webhooks` que o dispatcher ja consome (`webhook-dispatcher`, cron 1 min,
+  -- HMAC com `secret`), em vez de criar um segundo caminho de entrega.
+  SELECT id INTO v_id
+    FROM public.webhooks
+   WHERE organization_id = v_auth.organization_id
+     AND url = _url
+     AND deleted_at IS NULL
+   LIMIT 1;
+
+  IF v_id IS NOT NULL THEN
+    UPDATE public.webhooks
+       SET active = true, updated_at = now()
+     WHERE id = v_id;
+  ELSE
+    INSERT INTO public.webhooks (user_id, organization_id, name, url, events, active)
+    VALUES (
+      v_auth.user_id,
+      v_auth.organization_id,
+      'API publica: ' || split_part(regexp_replace(_url, '^[a-zA-Z]+://', ''), '/', 1),
+      _url,
+      ARRAY['create', 'update', 'delete'],
+      true
+    )
+    RETURNING id INTO v_id;
+  END IF;
 
   RETURN jsonb_build_object(
     'status', 200,
@@ -274,8 +287,7 @@ BEGIN
       'id', v_id,
       'url', _url,
       'table', _table_name,
-      'action', _action,
-      'created', true
+      'action', _action
     ),
     'key_id', v_auth.key_id,
     'organization_id', v_auth.organization_id
@@ -312,12 +324,17 @@ BEGIN
     RETURN jsonb_build_object('status', 404);
   END IF;
 
-  -- Desativa (nao apaga): o dispatcher deixa de entregar, e o historico de
-  -- entregas continua auditavel.
-  UPDATE public.webhook_subscriptions
+  -- Desativa (nao apaga): o dispatcher deixa de entregar e o historico de
+  -- entregas continua auditavel. Id malformado nao pode explodir a RPC.
+  IF _id !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN
+    RETURN jsonb_build_object('status', 404, 'key_id', v_auth.key_id);
+  END IF;
+
+  UPDATE public.webhooks
      SET active = false, updated_at = now()
-   WHERE id::TEXT = _id
-     AND organization_id = v_auth.organization_id;
+   WHERE id = _id::UUID
+     AND organization_id = v_auth.organization_id
+     AND deleted_at IS NULL;
   GET DIAGNOSTICS v_n = ROW_COUNT;
 
   RETURN jsonb_build_object(
@@ -357,23 +374,29 @@ BEGIN
     RETURN jsonb_build_object('status', 404);
   END IF;
 
+  -- Enfileira no MESMO formato que os triggers de evento gravam, para o
+  -- dispatcher entregar com o mesmo HMAC e o mesmo retry.
   INSERT INTO public.webhook_deliveries
-    (organization_id, event, payload, url, created_at)
-  SELECT s.organization_id,
+    (user_id, organization_id, webhook_id, event, payload, status, next_retry_at)
+  SELECT w.user_id,
+         w.organization_id,
+         w.id,
          'webhook.test',
          jsonb_build_object(
            'event', 'webhook.test',
            'sample', true,
-           'message', 'Entrega de teste solicitada pela API publica.',
-           'organization_id', s.organization_id,
-           'sent_at', now()
+           'data', jsonb_build_object(
+             'message', 'Entrega de teste solicitada pela API publica.',
+             'organization_id', w.organization_id
+           ),
+           'timestamp', now()
          ),
-         s.url,
+         'pending',
          now()
-    FROM public.webhook_subscriptions s
-   WHERE s.organization_id = v_auth.organization_id
-     AND s.active = true
-     AND (s.events->>'table') = 'test';
+    FROM public.webhooks w
+   WHERE w.organization_id = v_auth.organization_id
+     AND w.active = true
+     AND w.deleted_at IS NULL;
   GET DIAGNOSTICS v_n = ROW_COUNT;
 
   RETURN jsonb_build_object(
