@@ -1,0 +1,1 @@
+{"extends":"./tsconfig.app.json","include":["src/components/lux/lusha/OracleV2Panel.tsx","src/hooks/useOracleV2.ts","src/hooks/useReaperHistory.ts","src/components/lux/monitoring/ReaperHistoryPanel.tsx","src/components/lux/lusha/StatusBadge.tsx","src/vite-env.d.ts"]}

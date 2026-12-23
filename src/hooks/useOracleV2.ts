@@ -200,8 +200,6 @@ export function useOracleEnrichContact() {
     onError: (err: Error) => toast.error(`Enriquecimento falhou: ${err.message}`),
   });
 }
-
-
 // ============================================================================
 // Funil proprio (substitui o Bitrix24)
 // Mesmo formato de resposta do push antigo, para o painel nao precisar de dois
@@ -211,9 +209,7 @@ export function useOracleEnrichContact() {
 export interface PushCrmInput {
   contact_ids: string[];
   /** Empresa do app a vincular; vazio = casa pelo dominio do e-mail. */
-  crm_company_id?: string;
-  /** Responsavel no app (hoje so informativo). */
-  crm_owner_id?: string;
+  company_id?: string | null;
 }
 
 export interface PushCrmResultItem {
