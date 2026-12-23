@@ -33,19 +33,28 @@
 grant select on public.organizations        to authenticated;
 grant select on public.organization_members to authenticated;
 -- `email_accounts` guarda access_token/refresh_token: privilegio de TABELA
--- anula o de COLUNA (A-004). O front so lista as caixas, entao o grant e' por
--- coluna, nunca na tabela inteira.
-grant select (id, user_id, organization_id, provider, email_address, display_name,
-              is_shared, is_active, last_sync_at, created_at, updated_at)
+-- anula o de COLUNA (A-004). O front so lista/atualiza metadados, entao o grant
+-- e' por coluna; as colunas de token nunca voltam a aparecer aqui.
+grant select (id, organization_id, user_id, provider, email, display_name, expires_at,
+              scope, scope_type, active, last_polled_at, last_error, created_at, updated_at,
+              reconnect_attempts, reconnect_next_at, reconnect_max_attempts,
+              reconnect_required, reconnect_last_error, deleted_at)
   on public.email_accounts to authenticated;
+grant update (scope_type, user_id, display_name, active, deleted_at)
+  on public.email_accounts to authenticated;
+
+-- O privilegio de TABELA que sobrava das ACLs antigas devolvia access_token e
+-- refresh_token ao navegador (producao medida em 23/12/2026 20:36 UTC: SELECT
+-- de tabela para authenticated cobrindo as 25 colunas, tokens incluidos). Sai o
+-- de tabela, fica o de coluna acima.
+revoke select, insert, update on public.email_accounts from authenticated, anon;
 
 -- View de consentimento: security_invoker sobre `consent_records`, que ja tem
 -- select para authenticated (20261216020000, linha 131). A RLS da tabela base
 -- continua sendo o filtro; o grant so libera a view.
 grant select on public.consentimento_atual  to authenticated;
 
--- Diagnostico: idempotente, mas confirma o estado depois do grant.
-do $$
+-- Diagnostico: idempotente, mas confirma o estado depois do grant.do $$
 declare
   v_falta text[] := array[]::text[];
 begin
