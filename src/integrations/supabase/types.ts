@@ -5863,7 +5863,6 @@ export type Database = {
           webhook_requeued?: number
         }
         Relationships: []
-        Relationships: []
       }
       qa_test_runs: {
         Row: {
