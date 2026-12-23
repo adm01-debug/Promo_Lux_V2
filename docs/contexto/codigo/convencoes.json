@@ -7,12 +7,12 @@
    "src/pages (15)"
   ],
   "componentes": [
-   "src/components (297)",
+   "src/components (298)",
    "src/pages (15)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (120)",
+   "src/hooks (121)",
    "src/components (4)",
    "src/contexts (3)"
   ],
@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (341)",
+   "co-localizado (__tests__) (343)",
    "co-localizado (*.test) (34)",
    "e2e/ (20)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (318)"
+  ".tsx (319)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(seguranca): registra tentativas de login com resultado real (#732)",
    "docs(auditoria): re-scan de órfãos em src/ no commit a002ab1 (2026-12-23) (#731)",
    "docs(design): registra a auditoria de design e o plano de 150 etapas (#729)",
    "chore: atualiza o grafo do Graphify [auto] (#728)",
-   "fix(ci): incluir o próprio workflow no paths do push do db-migrations (#725)",
-   "fix(ci): restaura o replay com --clean --if-exists para a imagem de replay voltar a ser publicada (#723)"
+   "fix(ci): incluir o próprio workflow no paths do push do db-migrations (#725)"
   ]
  },
  "pr_template": null,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1029eca3ee97c47094e439e7fa715e9ade618d32",
+  "sha": "721ceb040efa447f5340e38522a0f683e300adc5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-23 15:51 UTC",
-  "files_total": 1982,
-  "code_files": 1716,
-  "code_lines": 247504
+  "generated_at": "2026-12-23 19:01 UTC",
+  "files_total": 1987,
+  "code_files": 1721,
+  "code_lines": 248312
  },
  "version": "1.3.2",
- "facts_hash": "3996238e8e81123a",
+ "facts_hash": "0f63bae32087afaf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,9 +276,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 728,
-   ".sql": 504,
-   ".tsx": 441,
+   ".ts": 730,
+   ".sql": 505,
+   ".tsx": 443,
    ".mjs": 30,
    ".py": 7,
    ".js": 5,
@@ -14327,6 +14327,91 @@
     "comment": "Log append-only de consentimento por titular e finalidade (H16 / LGPD art. 8º). Estado vigente = evento mais recente; ver view consentimento_atual.",
     "origin": "migration"
    },
+   "login_attempts": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+     },
+     {
+      "name": "email",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+     },
+     {
+      "name": "ip",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+     },
+     {
+      "name": "user_agent",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+     },
+     {
+      "name": "metodo",
+      "type": "text NOT NULL DEFAULT 'password'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+     },
+     {
+      "name": "resultado",
+      "type": "text NOT NULL DEFAULT 'pendente' CHECK (resultado IN ('pendente', 'sucesso', 'falha', 'bloqueado'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+     },
+     {
+      "name": "repeticoes",
+      "type": "integer NOT NULL DEFAULT 1",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+     },
+     {
+      "name": "ultima_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+     },
+     {
+      "name": "session_id",
+      "type": "uuid UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "comment": "Tentativas de login: quando, e-mail, IP, navegador, meio e resultado (sucesso, falha, bloqueado). O resultado vem das sessoes reais do Auth, nao da tela.",
+    "origin": "migration"
+   },
    "consentimento_atual": {
     "columns": [
      {
@@ -19448,6 +19533,16 @@
     "using": "auth.uid() = user_id",
     "check": "",
     "src": "supabase/migrations/20261217230400_download_de_export_so_do_proprio_arquivo_a006.sql"
+   },
+   {
+    "name": "Servico interno apenas",
+    "table": "login_attempts",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "false",
+    "check": "false",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
    }
   ],
   "triggers": [
@@ -26059,6 +26154,59 @@
      "unnest"
     ]
    },
+   "registrar_tentativa_login": {
+    "args": "p_email text, p_ip text, p_user_agent text, p_bloqueada boolean DEFAULT false, p_bloqueio_por_ip boolean DEFAULT false",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_email text := left(lower(btrim(coalesce(p_email, ''))), 254); v_ip text := nullif(nullif(left(btrim(coalesce(p_ip, '')), 64), ''), 'unknown'); v_repetida uuid; BEGIN IF v_email = '' THEN RAISE EXCEPTION 'email obrigatorio' USING ERRCODE = '22023'; END IF; IF p_bloqueada THEN SELECT a.id INTO v_repetida FROM public.login_attempts a WHERE a.resultado = 'bloqueado' AND a.created_at > now() - interval '15 minutes' AND a.ip IS NOT DISTINCT FROM v_ip AND (p_bloqueio_por_ip OR a.email = v_email) ORDER BY a.created_at DESC LIMIT 1; IF v_repetida IS NOT NULL THEN UPDATE public.login_attempts SET repeticoes = repeticoes + 1, ultima_em = now() WHERE id = v_repetida; RETURN; END IF; END IF; IN …",
+    "raises": [
+     "email obrigatorio"
+    ],
+    "tables": [
+     "auth",
+     "login_attempts",
+     "v_ip",
+     "v_repetida"
+    ]
+   },
+   "conciliar_tentativas_login": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_sessao record; v_login record; v_tentativa uuid; v_total integer := 0; v_n integer; BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('conciliar_tentativas_login')) THEN RETURN 0; END IF; FOR v_sessao IN SELECT s.id, s.user_id, s.created_at, host(s.ip) AS ip, s.user_agent, coalesce(lower(u.email), '(sem e-mail)') AS email, coalesce((SELECT c.authentication_method FROM auth.mfa_amr_claims c WHERE c.session_id = s.id AND c.authentication_method NOT IN ('totp', 'phone', 'webauthn') ORDER BY c.created_at LIMIT 1), 'outro') AS metodo FROM auth.sessions s JOIN auth.users u ON u.id = s.user_id WHERE s.created_at > now() - interval '7 days' AND NOT EXISTS (SELECT 1 FROM public.login_attempts …",
+    "raises": [],
+    "tables": [
+     "auth",
+     "login_attempts",
+     "v_sessao",
+     "v_tentativa"
+    ]
+   },
+   "read_login_attempts": {
+    "args": "_org_id uuid, _horas integer DEFAULT 168, _resultado text DEFAULT NULL, _limite integer DEFAULT 200",
+    "returns": "TABLE (\n  id uuid,\n  criado_em timestamptz,\n  ultima_em timestamptz,\n  email text,\n  conta_existe boolean,\n  ip text,\n  user_agent text,\n  metodo text,\n  resultado text,\n  repeticoes integer,\n  total_sucesso bigint,\n  total_falha bigint,\n  total_bloqueado bigint\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_plataforma boolean; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'sem sessao' USING ERRCODE = '42501'; END IF; IF NOT public.has_org_role(_org_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'apenas admin da organizacao pode ler tentativas de login' USING ERRCODE = '42501'; END IF; v_plataforma := public.has_role(auth.uid(), 'admin'::public.app_role); RETURN QUERY WITH visiveis AS ( SELECT a.* FROM public.login_attempts a WHERE a.created_at >= now() - make_interval(hours => least(greatest(coalesce(_horas, 168), 1), 8760)) AND ( EXISTS (SELECT 1 FROM public.organization_members m WHERE m.organization_id = _org_id AND m.user_id = a.user_id) OR (v_plataforma AND NOT …",
+    "raises": [
+     "sem sessao",
+     "apenas admin da organizacao pode ler tentativas de login"
+    ],
+    "tables": [
+     "login_attempts",
+     "organization_members",
+     "totais",
+     "visiveis"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -30064,6 +30212,30 @@
     "unique": false,
     "where": "WHERE crm_card_id IS NOT NULL",
     "src": "supabase/migrations/20261221210000_crm_proprio_no_lugar_do_bitrix.sql"
+   },
+   {
+    "name": "idx_login_attempts_created_at",
+    "table": "login_attempts",
+    "columns": "created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "name": "idx_login_attempts_user_id",
+    "table": "login_attempts",
+    "columns": "user_id, created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "name": "idx_login_attempts_pendentes",
+    "table": "login_attempts",
+    "columns": "email, created_at DESC",
+    "unique": false,
+    "where": "WHERE resultado = 'pendente'",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
    }
   ],
   "cron_jobs": [
@@ -30653,6 +30825,7 @@
    "supabase/migrations/20261221210000_crm_proprio_no_lugar_do_bitrix.sql",
    "supabase/migrations/20261222120000_anon_sem_leitura_em_tabela_sensivel.sql",
    "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql",
+   "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -30807,7 +30980,8 @@
    "bi_embed_tokens": "enabled",
    "audit_log_streams": "enabled",
    "audit_log_stream_deliveries": "enabled",
-   "consent_records": "enabled"
+   "consent_records": "enabled",
+   "login_attempts": "enabled"
   },
   "grants": [
    {
@@ -42089,6 +42263,70 @@
     "objkind": "function",
     "roles": "anon",
     "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "login_attempts",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "login_attempts",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_tentativa_login",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_tentativa_login",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "conciliar_tentativas_login",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "conciliar_tentativas_login",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "read_login_attempts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "read_login_attempts",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
    }
   ],
   "raises": [
@@ -43481,6 +43719,21 @@
     "function": "prevent_workflow_run_events_update",
     "msg": "workflow_run_events e append-only: UPDATE nao permitido (run %)",
     "src": "supabase/migrations/20261217231300_search_path_fixo_em_toda_funcao_a045.sql"
+   },
+   {
+    "function": "registrar_tentativa_login",
+    "msg": "email obrigatorio",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "function": "read_login_attempts",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "function": "read_login_attempts",
+    "msg": "apenas admin da organizacao pode ler tentativas de login",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
    }
   ],
   "seed": [],
@@ -43705,7 +43958,8 @@
    "column:sales_goals.user_id": "A-118: autor da meta. Nasce de auth.uid(); nao confundir com owner_id, que e o vendedor cobrado pela meta.",
    "column:lusha_contacts.crm_contact_id": "Contato do funil interno (stakeholders.id) equivalente ao antigo contato do Bitrix.",
    "column:lusha_contacts.crm_card_id": "Negocio no funil interno (deals.id) equivalente ao antigo card do Bitrix.",
-   "column:lusha_contacts.card_stage": "Nome da etapa do card no funil interno, atualizado pelo oracle-pull-crm."
+   "column:lusha_contacts.card_stage": "Nome da etapa do card no funil interno, atualizado pelo oracle-pull-crm.",
+   "table:login_attempts": "Tentativas de login: quando, e-mail, IP, navegador, meio e resultado (sucesso, falha, bloqueado). O resultado vem das sessoes reais do Auth, nao da tela."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -43908,6 +44162,7 @@
      "purge_dead_letter",
      "read_audit_logs_safe",
      "read_client_error_summary",
+     "read_login_attempts",
      "reatribuir_registros",
      "replay_dead_letter",
      "replay_dead_letter_batch",
@@ -43920,7 +44175,7 @@
      "source_quality_report",
      "transferir_propriedade"
     ],
-    "deps_count": 147
+    "deps_count": 149
    },
    {
     "path": "",
@@ -46623,7 +46878,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 453,
+  "components_count": 455,
   "hooks": [
    {
     "name": "useContacts",
@@ -47422,6 +47677,10 @@
     "file": "src/hooks/useTaskReminders.ts"
    },
    {
+    "name": "useTentativasLogin",
+    "file": "src/hooks/useTentativasLogin.ts"
+   },
+   {
     "name": "useThemeColors",
     "file": "src/hooks/useThemeColors.ts"
    },
@@ -47705,7 +47964,7 @@
   {
    "module": "scripts",
    "files": 68,
-   "lines": 20305,
+   "lines": 20420,
    "tables": [
     "a",
     "contacts",
@@ -47919,8 +48178,8 @@
   },
   {
    "module": "src/components",
-   "files": 453,
-   "lines": 74586,
+   "files": 455,
+   "lines": 74830,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -48178,8 +48437,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 163,
-   "lines": 19778,
+   "files": 165,
+   "lines": 19856,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -48425,7 +48684,7 @@
   {
    "module": "src/integrations",
    "files": 22,
-   "lines": 12202,
+   "lines": 12235,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -48657,7 +48916,7 @@
   {
    "module": "src/pages",
    "files": 19,
-   "lines": 3411,
+   "lines": 3422,
    "tables": [
     "automation_alerts",
     "automation_steps",
@@ -48777,7 +49036,7 @@
   {
    "module": "supabase/functions",
    "files": 296,
-   "lines": 52292,
+   "lines": 52313,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -49013,8 +49272,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 486,
-   "lines": 44603,
+   "files": 487,
+   "lines": 44909,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -53122,6 +53381,9 @@
    "read_client_error_summary": [
     "src/hooks/useErrosCliente.ts"
    ],
+   "read_login_attempts": [
+    "src/hooks/useTentativasLogin.ts"
+   ],
    "reatribuir_registros": [
     "src/hooks/useOrganizations.ts"
    ],
@@ -53150,6 +53412,9 @@
    "refresh_org_scores": [
     "src/hooks/useLeadScoreModel.ts",
     "src/hooks/useLeadScores.ts"
+   ],
+   "registrar_tentativa_login": [
+    "supabase/functions/auth-rate-limit/index.ts"
    ],
    "replay_dead_letter": [
     "src/hooks/useScrapeQueue.ts"
@@ -53711,6 +53976,7 @@
    "cron_job_esperado",
    "data_subject_requests",
    "lead_score_models",
+   "login_attempts",
    "next_best_actions",
    "oracle_rate_limits",
    "oracle_v2_health",
@@ -54605,6 +54871,16 @@
     "file": "src/hooks/useStatusPage.ts",
     "name": "ComponentState",
     "values": "operational | degraded | outage | unknown"
+   },
+   {
+    "file": "src/hooks/useTentativasLogin.ts",
+    "name": "ResultadoLogin",
+    "values": "pendente | sucesso | falha | bloqueado"
+   },
+   {
+    "file": "src/hooks/useTentativasLogin.ts",
+    "name": "FiltroResultado",
+    "values": "todos | sucesso | falha | bloqueado"
    },
    {
     "file": "src/hooks/useWebhooks.ts",
@@ -65944,6 +66220,51 @@
     "rule": "constraint consent_records_finalidade_check check ( finalidade in ( 'marketing_email', 'marketing_whatsapp', 'marketing_sms', 'enriquecimento', 'analytics', 'compartilhamento_terceiros' ) )"
    },
    {
+    "table": "login_attempts",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "login_attempts",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "login_attempts",
+    "column": "email",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "login_attempts",
+    "column": "user_id",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "login_attempts",
+    "column": "metodo",
+    "rule": "default 'password'"
+   },
+   {
+    "table": "login_attempts",
+    "column": "resultado",
+    "rule": "default 'pendente'; CHECK resultado IN ('pendente', 'sucesso', 'falha', 'bloqueado')"
+   },
+   {
+    "table": "login_attempts",
+    "column": "repeticoes",
+    "rule": "default 1"
+   },
+   {
+    "table": "login_attempts",
+    "column": "ultima_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "login_attempts",
+    "column": "session_id",
+    "rule": "único"
+   },
+   {
     "table": "org_leaderboard",
     "column": "activities",
     "rule": "obrigatório"
@@ -75328,6 +75649,46 @@
    {
     "file": "supabase/migrations/20261217233000_a049_reaper_grava_na_fila_de_erros.sql",
     "line": "AND updated_at < now() - interval '1800 seconds'"
+   },
+   {
+    "file": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "line": "AND a.created_at > now() - interval '15 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "line": "AND a.created_at BETWEEN u.last_sign_in_at - interval '3 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "line": "AND a.created_at BETWEEN v_login.last_sign_in_at - interval '3 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "line": "AND a.created_at BETWEEN v_sessao.created_at - interval '3 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "line": "AND u.last_sign_in_at + interval '5 seconds')"
+   },
+   {
+    "file": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "line": "AND v_login.last_sign_in_at + interval '5 seconds'"
+   },
+   {
+    "file": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "line": "AND v_sessao.created_at + interval '5 seconds'"
+   },
+   {
+    "file": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "line": "WHERE resultado = 'pendente' AND created_at < now() - interval '3 minutes';"
+   },
+   {
+    "file": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "line": "WHERE s.created_at > now() - interval '7 days'"
+   },
+   {
+    "file": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "line": "WHERE u.last_sign_in_at > now() - interval '1 day'"
    }
   ],
   "percents": [
@@ -78758,6 +79119,22 @@
     "name": "lista os trabalhadores da raspagem e marca o ocioso"
    },
    {
+    "file": "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx",
+    "name": "TentativasLoginPanel (AU13)"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx",
+    "name": "mostra quem tentou, o resultado e os totais do período"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx",
+    "name": "erro do servidor aparece como erro, não como lista vazia"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx",
+    "name": "não-administrador não vê nada"
+   },
+   {
     "file": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
     "name": "lerSchema"
    },
@@ -80312,6 +80689,18 @@
    {
     "file": "src/hooks/__tests__/useRateLimit.logic.test.ts",
     "name": "desbloqueio único, sem state changes espúrios, storage limpo"
+   },
+   {
+    "file": "src/hooks/__tests__/useRateLimit.registroLogin.test.ts",
+    "name": "checkServerRateLimit"
+   },
+   {
+    "file": "src/hooks/__tests__/useRateLimit.registroLogin.test.ts",
+    "name": "envia purpose quando é login"
+   },
+   {
+    "file": "src/hooks/__tests__/useRateLimit.registroLogin.test.ts",
+    "name": "não envia purpose nos demais usos"
    },
    {
     "file": "src/hooks/__tests__/useRateLimit.test.ts",
@@ -93267,6 +93656,16 @@
     "using": "auth.uid() = user_id",
     "check": "",
     "src": "supabase/migrations/20261217230400_download_de_export_so_do_proprio_arquivo_a006.sql"
+   },
+   {
+    "name": "Servico interno apenas",
+    "table": "login_attempts",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "false",
+    "check": "false",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
    }
   ],
   "db_triggers": [
@@ -99878,6 +100277,59 @@
      "unnest"
     ]
    },
+   "registrar_tentativa_login": {
+    "args": "p_email text, p_ip text, p_user_agent text, p_bloqueada boolean DEFAULT false, p_bloqueio_por_ip boolean DEFAULT false",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_email text := left(lower(btrim(coalesce(p_email, ''))), 254); v_ip text := nullif(nullif(left(btrim(coalesce(p_ip, '')), 64), ''), 'unknown'); v_repetida uuid; BEGIN IF v_email = '' THEN RAISE EXCEPTION 'email obrigatorio' USING ERRCODE = '22023'; END IF; IF p_bloqueada THEN SELECT a.id INTO v_repetida FROM public.login_attempts a WHERE a.resultado = 'bloqueado' AND a.created_at > now() - interval '15 minutes' AND a.ip IS NOT DISTINCT FROM v_ip AND (p_bloqueio_por_ip OR a.email = v_email) ORDER BY a.created_at DESC LIMIT 1; IF v_repetida IS NOT NULL THEN UPDATE public.login_attempts SET repeticoes = repeticoes + 1, ultima_em = now() WHERE id = v_repetida; RETURN; END IF; END IF; IN …",
+    "raises": [
+     "email obrigatorio"
+    ],
+    "tables": [
+     "auth",
+     "login_attempts",
+     "v_ip",
+     "v_repetida"
+    ]
+   },
+   "conciliar_tentativas_login": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_sessao record; v_login record; v_tentativa uuid; v_total integer := 0; v_n integer; BEGIN IF NOT pg_try_advisory_xact_lock(hashtext('conciliar_tentativas_login')) THEN RETURN 0; END IF; FOR v_sessao IN SELECT s.id, s.user_id, s.created_at, host(s.ip) AS ip, s.user_agent, coalesce(lower(u.email), '(sem e-mail)') AS email, coalesce((SELECT c.authentication_method FROM auth.mfa_amr_claims c WHERE c.session_id = s.id AND c.authentication_method NOT IN ('totp', 'phone', 'webauthn') ORDER BY c.created_at LIMIT 1), 'outro') AS metodo FROM auth.sessions s JOIN auth.users u ON u.id = s.user_id WHERE s.created_at > now() - interval '7 days' AND NOT EXISTS (SELECT 1 FROM public.login_attempts …",
+    "raises": [],
+    "tables": [
+     "auth",
+     "login_attempts",
+     "v_sessao",
+     "v_tentativa"
+    ]
+   },
+   "read_login_attempts": {
+    "args": "_org_id uuid, _horas integer DEFAULT 168, _resultado text DEFAULT NULL, _limite integer DEFAULT 200",
+    "returns": "TABLE (\n  id uuid,\n  criado_em timestamptz,\n  ultima_em timestamptz,\n  email text,\n  conta_existe boolean,\n  ip text,\n  user_agent text,\n  metodo text,\n  resultado text,\n  repeticoes integer,\n  total_sucesso bigint,\n  total_falha bigint,\n  total_bloqueado bigint\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_plataforma boolean; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'sem sessao' USING ERRCODE = '42501'; END IF; IF NOT public.has_org_role(_org_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'apenas admin da organizacao pode ler tentativas de login' USING ERRCODE = '42501'; END IF; v_plataforma := public.has_role(auth.uid(), 'admin'::public.app_role); RETURN QUERY WITH visiveis AS ( SELECT a.* FROM public.login_attempts a WHERE a.created_at >= now() - make_interval(hours => least(greatest(coalesce(_horas, 168), 1), 8760)) AND ( EXISTS (SELECT 1 FROM public.organization_members m WHERE m.organization_id = _org_id AND m.user_id = a.user_id) OR (v_plataforma AND NOT …",
+    "raises": [
+     "sem sessao",
+     "apenas admin da organizacao pode ler tentativas de login"
+    ],
+    "tables": [
+     "login_attempts",
+     "organization_members",
+     "totais",
+     "visiveis"
+    ]
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -101393,6 +101845,21 @@
     "function": "prevent_workflow_run_events_update",
     "msg": "workflow_run_events e append-only: UPDATE nao permitido (run %)",
     "src": "supabase/migrations/20261217231300_search_path_fixo_em_toda_funcao_a045.sql"
+   },
+   {
+    "function": "registrar_tentativa_login",
+    "msg": "email obrigatorio",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "function": "read_login_attempts",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "function": "read_login_attempts",
+    "msg": "apenas admin da organizacao pode ler tentativas de login",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
    }
   ],
   "db_generated": [],
@@ -104961,6 +105428,21 @@
      "service_role: true"
     ]
    },
+   "login_attempts": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: false"
+    ],
+    "INSERT": [
+     "authenticated: false"
+    ],
+    "UPDATE": [
+     "authenticated: false"
+    ],
+    "DELETE": [
+     "authenticated: false"
+    ]
+   },
    "lusha_contacts": {
     "rls": "enabled",
     "SELECT": [
@@ -106480,7 +106962,8 @@
    "supabase/migrations/20261217230900_aviso_de_plataforma_com_organizacao_a032.sql",
    "supabase/migrations/20261217231200_restos_de_empresa_apagada_a030.sql",
    "supabase/migrations/20261222120000_anon_sem_leitura_em_tabela_sensivel.sql",
-   "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql",
+   "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -106559,6 +107042,7 @@
    "complete_workflow_step",
    "compute_deal_prediction",
    "compute_lead_score",
+   "conciliar_tentativas_login",
    "consentimento_permite",
    "consume_warmup_slot",
    "count_audit_logs",
@@ -106695,6 +107179,7 @@
    "quer_notificacao",
    "read_audit_logs_safe",
    "read_client_error_summary",
+   "read_login_attempts",
    "reap_stuck_campaign_messages",
    "reap_stuck_queue_tasks",
    "reatribuir_registros",
@@ -106712,6 +107197,7 @@
    "refresh_next_best_actions",
    "refresh_org_scores",
    "registrar_reuniao_campanha",
+   "registrar_tentativa_login",
    "replay_dead_letter",
    "replay_dead_letter_batch",
    "replay_instagram_dead_letter_batch",
@@ -118083,6 +118569,70 @@
     "objkind": "function",
     "roles": "anon",
     "src": "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "login_attempts",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "login_attempts",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_tentativa_login",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_tentativa_login",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "conciliar_tentativas_login",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "conciliar_tentativas_login",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "read_login_attempts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "read_login_attempts",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
    }
   ],
   "guards": [
@@ -118965,6 +119515,9 @@
     "created_at",
     "created_by"
    ],
+   "login_attempts": [
+    "created_at"
+   ],
    "consentimento_atual": [
     "created_by"
    ],
@@ -119082,6 +119635,10 @@
    ],
    [
     "mirror_employees",
+    "email"
+   ],
+   [
+    "login_attempts",
     "email"
    ]
   ],
@@ -120279,7 +120836,7 @@
    "`consentimento_atual.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_extensions_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "12/159 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`",
+   "12/160 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -122380,10 +122937,11 @@
   },
   "scripts/sql/check-auth-gates.sql": {
    "path": "scripts/sql/check-auth-gates.sql",
-   "lines": 1222,
+   "lines": 1337,
    "temporal": [
     "SET last_attempt = now() - interval '20 minutes'",
     "SET last_attempt = now() - interval '20 minutes',",
+    "UPDATE public.login_attempts SET created_at = now() - interval '4 minutes'",
     "locked_until = now() - interval '5 minutes'"
    ],
    "uses_service_role": true
@@ -130110,6 +130668,13 @@
     }
    ]
   },
+  "src/components/lux/monitoring/TentativasLoginPanel.tsx": {
+   "path": "src/components/lux/monitoring/TentativasLoginPanel.tsx",
+   "lines": 161,
+   "exports": [
+    "function TentativasLoginPanel"
+   ]
+  },
   "src/components/lux/monitoring/VaultCookiesPanel.tsx": {
    "path": "src/components/lux/monitoring/VaultCookiesPanel.tsx",
    "lines": 516,
@@ -130445,6 +131010,17 @@
     "a janela escolhida vai para a RPC",
     "recusa do banco aparece como erro, nao como ",
     "lista os trabalhadores da raspagem e marca o ocioso"
+   ]
+  },
+  "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx": {
+   "path": "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx",
+   "lines": 83,
+   "is_test": true,
+   "tests": [
+    "TentativasLoginPanel (AU13)",
+    "mostra quem tentou, o resultado e os totais do período",
+    "erro do servidor aparece como erro, não como lista vazia",
+    "não-administrador não vê nada"
    ]
   },
   "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx": {
@@ -135845,7 +136421,7 @@
   },
   "src/hooks/useRateLimit.ts": {
    "path": "src/hooks/useRateLimit.ts",
-   "lines": 277,
+   "lines": 278,
    "exports": [
     "function useRateLimit"
    ],
@@ -136717,6 +137293,32 @@
    },
    "hooks": [
     "useTaskReminders"
+   ]
+  },
+  "src/hooks/useTentativasLogin.ts": {
+   "path": "src/hooks/useTentativasLogin.ts",
+   "lines": 47,
+   "exports": [
+    "type ResultadoLogin",
+    "type FiltroResultado",
+    "interface TentativaLogin",
+    "function useTentativasLogin"
+   ],
+   "rpc": [
+    "read_login_attempts"
+   ],
+   "enums": [
+    {
+     "name": "ResultadoLogin",
+     "values": "pendente | sucesso | falha | bloqueado"
+    },
+    {
+     "name": "FiltroResultado",
+     "values": "todos | sucesso | falha | bloqueado"
+    }
+   ],
+   "hooks": [
+    "useTentativasLogin"
    ]
   },
   "src/hooks/useThemeColors.ts": {
@@ -137719,6 +138321,16 @@
     "desbloqueio único, sem state changes espúrios, storage limpo"
    ]
   },
+  "src/hooks/__tests__/useRateLimit.registroLogin.test.ts": {
+   "path": "src/hooks/__tests__/useRateLimit.registroLogin.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "checkServerRateLimit",
+    "envia purpose quando é login",
+    "não envia purpose nos demais usos"
+   ]
+  },
   "src/hooks/__tests__/useRateLimit.test.ts": {
    "path": "src/hooks/__tests__/useRateLimit.test.ts",
    "lines": 47,
@@ -137930,7 +138542,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9803,
+   "lines": 9836,
    "exports": [
     "type Json",
     "type Database",
@@ -142568,7 +143180,7 @@
   },
   "src/pages/Monitoring.tsx": {
    "path": "src/pages/Monitoring.tsx",
-   "lines": 930,
+   "lines": 941,
    "exports": [
     "default AutomationMonitoring"
    ],
@@ -148117,10 +148729,11 @@
   },
   "supabase/functions/auth-rate-limit/index.ts": {
    "path": "supabase/functions/auth-rate-limit/index.ts",
-   "lines": 137,
+   "lines": 158,
    "rpc": [
     "check_auth_rate_limit",
-    "check_auth_rate_limit_distinct_ips"
+    "check_auth_rate_limit_distinct_ips",
+    "registrar_tentativa_login"
    ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -159342,6 +159955,23 @@
    "lines": 85,
    "uses_service_role": true
   },
+  "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql": {
+   "path": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+   "lines": 306,
+   "temporal": [
+    "AND a.created_at > now() - interval '15 minutes'",
+    "AND a.created_at BETWEEN u.last_sign_in_at - interval '3 minutes'",
+    "AND a.created_at BETWEEN v_login.last_sign_in_at - interval '3 minutes'",
+    "AND a.created_at BETWEEN v_sessao.created_at - interval '3 minutes'",
+    "AND u.last_sign_in_at + interval '5 seconds')",
+    "AND v_login.last_sign_in_at + interval '5 seconds'",
+    "AND v_sessao.created_at + interval '5 seconds'",
+    "WHERE resultado = 'pendente' AND created_at < now() - interval '3 minutes';",
+    "WHERE s.created_at > now() - interval '7 days'",
+    "WHERE u.last_sign_in_at > now() - interval '1 day'"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -159352,10 +159982,33 @@
   }
  },
  "git": {
-  "sha": "1029eca3ee97c47094e439e7fa715e9ade618d32",
+  "sha": "721ceb040efa447f5340e38522a0f683e300adc5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "721ceb0",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): registra tentativas de login com resultado real (#732)",
+    "files": [
+     "docs/DATA_DICTIONARY.md",
+     "docs/auditoria-planejado/06-backend-banco.md",
+     "docs/auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md",
+     "scripts/sql/authenticated-required.txt",
+     "scripts/sql/check-auth-gates.sql",
+     "src/components/lux/monitoring/TentativasLoginPanel.tsx",
+     "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx",
+     "src/hooks/__tests__/useRateLimit.registroLogin.test.ts",
+     "src/hooks/useLoginForm.ts",
+     "src/hooks/useRateLimit.ts",
+     "src/hooks/useTentativasLogin.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/Monitoring.tsx",
+     "supabase/functions/auth-rate-limit/index.ts",
+     "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+    ]
+   },
    {
     "sha": "1029eca",
     "date": "2026-12-23",
@@ -160082,22 +160735,16 @@
      "src/components/lux/LushaIntelligenceView.tsx",
      "src/components/lux/deals/DealDetailDrawer.tsx"
     ]
-   },
-   {
-    "sha": "32bdcb3",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(ai-agent): contexto do agente passa a ser da organizacao ativa (F23) (#678)",
-    "files": [
-     "src/components/lux/AIAgentView.tsx",
-     "supabase/functions/ai-agent/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     8
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    4
    ],
    [
     ".github/workflows/db-migrations.yml",
@@ -160116,10 +160763,6 @@
     3
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
     "src/integrations/supabase/withOrg.ts",
     3
    ],
@@ -160134,6 +160777,22 @@
    [
     "supabase/functions/gmaps-proxy/index.ts",
     3
+   ],
+   [
+    "docs/auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md",
+    2
+   ],
+   [
+    "scripts/sql/authenticated-required.txt",
+    2
+   ],
+   [
+    "scripts/sql/check-auth-gates.sql",
+    2
+   ],
+   [
+    "src/pages/Monitoring.tsx",
+    2
    ],
    [
     "graphify-out/GRAPH_REPORT.md",
@@ -160157,22 +160816,6 @@
    ],
    [
     "inventario/estado/edges.json",
-    2
-   ],
-   [
-    "src/components/lux/CampaignsView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/CompaniesMapView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/GmapsScraperView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/LushaIntelligenceView.tsx",
     2
    ]
   ]

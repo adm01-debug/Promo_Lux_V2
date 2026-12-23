@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1169)",
-   "SQL (504)",
+   "TypeScript (1173)",
+   "SQL (505)",
    "Markdown (130)",
    "JSON (42)",
    "JavaScript (33)",
@@ -654,7 +654,7 @@
   {
    "arquivo": "docs/DATA_DICTIONARY.md",
    "titulo": "Dicionário de Dados — negócio → tabela",
-   "linhas": 216
+   "linhas": 217
   },
   {
    "arquivo": "docs/ESTADO_ATUAL.md",

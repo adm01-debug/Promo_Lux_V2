@@ -1613,6 +1613,7 @@
     "useSnapshotHistory",
     "useState",
     "useSyncedState",
+    "useTentativasLogin",
     "useToast",
     "useTrabalhadoresDaRaspagem",
     "useTransferOwnership",
@@ -1711,6 +1712,7 @@
     "useScrapeQueueJobs",
     "useSetMemberActive",
     "useSyncedState",
+    "useTentativasLogin",
     "useToast",
     "useTrabalhadoresDaRaspagem",
     "useTransferOwnership",
@@ -1798,6 +1800,7 @@
     "purge_dead_letter",
     "read_audit_logs_safe",
     "read_client_error_summary",
+    "read_login_attempts",
     "reatribuir_registros",
     "replay_dead_letter",
     "replay_dead_letter_batch",
@@ -1833,7 +1836,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 147
+   "arquivos_puxados": 149
   },
   {
    "protegida": false,

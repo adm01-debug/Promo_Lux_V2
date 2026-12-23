@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 486,
+ "migrations": 487,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -176,6 +176,7 @@
   "compute_deal_prediction",
   "compute_lead_score",
   "compute_sla_backoff",
+  "conciliar_tentativas_login",
   "consentimento_permite",
   "consume_warmup_slot",
   "count_audit_logs",
@@ -339,6 +340,7 @@
   "quer_notificacao",
   "read_audit_logs_safe",
   "read_client_error_summary",
+  "read_login_attempts",
   "reap_stuck_campaign_messages",
   "reap_stuck_queue_tasks",
   "reatribuir_registros",
@@ -356,6 +358,7 @@
   "refresh_next_best_actions",
   "refresh_org_scores",
   "registrar_reuniao_campanha",
+  "registrar_tentativa_login",
   "replay_dead_letter",
   "replay_dead_letter_batch",
   "replay_instagram_dead_letter_batch",
@@ -1658,6 +1661,11 @@
    "agenda": "*/2 * * * *",
    "migration": "20261207213000_agenda_das_automacoes.sql",
    "chama_edge": "cnpj-enrich-worker"
+  },
+  {
+   "nome": "conciliar-tentativas-login",
+   "agenda": "* * * * *",
+   "migration": "20261223190000_registro_de_tentativas_de_login.sql"
   },
   {
    "nome": "crm-sync-6h",
@@ -13503,6 +13511,122 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "login_attempts": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "email": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "ip": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "metodo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'password'",
+     "ref": null
+    },
+    "repeticoes": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    },
+    "resultado": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pendente'",
+     "ref": null
+    },
+    "session_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ultima_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "user_agent": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Servico interno apenas",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_login_attempts_created_at",
+     "colunas": "created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_login_attempts_pendentes",
+     "colunas": "email, created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_login_attempts_user_id",
+     "colunas": "user_id, created_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "user_id->auth"
+   ],
+   "criada_em": "20261223190000_registro_de_tentativas_de_login.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "lusha_contacts": {
    "colunas": {
@@ -25610,6 +25734,11 @@
    "usada_em": 1
   },
   {
+   "nome": "read_login_attempts",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "reatribuir_registros",
    "definida": true,
    "usada_em": 1
@@ -25648,6 +25777,11 @@
    "nome": "refresh_org_scores",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "registrar_tentativa_login",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "replay_dead_letter",

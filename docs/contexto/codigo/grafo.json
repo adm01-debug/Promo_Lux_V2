@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 800,
- "arestas": 2880,
+ "nos": 802,
+ "arestas": 2891,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 183
+   "importado_por": 184
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 156
+   "importado_por": 157
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 147
+   "importado_por": 148
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
@@ -30,11 +30,11 @@
   },
   {
    "arquivo": "src/contexts/active-org-context.ts",
-   "importado_por": 82
+   "importado_por": 83
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 74
+   "importado_por": 75
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 51
+   "importado_por": 52
   },
   {
    "arquivo": "src/contexts/auth-context.ts",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/components/lux/DataError.tsx",
-   "importado_por": 39
+   "importado_por": 40
   },
   {
    "arquivo": "src/lib/write-guard.ts",
@@ -90,7 +90,7 @@
   },
   {
    "arquivo": "src/components/lux/EmptyState.tsx",
-   "importado_por": 28
+   "importado_por": 29
   },
   {
    "arquivo": "src/hooks/useOrganizations.ts",

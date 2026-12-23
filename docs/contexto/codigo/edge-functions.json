@@ -341,7 +341,7 @@
    "nome": "auth-rate-limit",
    "entrada": "supabase/functions/auth-rate-limit/index.ts",
    "arquivos": 1,
-   "linhas": 137,
+   "linhas": 158,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -349,7 +349,8 @@
    "tabelas": [],
    "rpcs": [
     "check_auth_rate_limit",
-    "check_auth_rate_limit_distinct_ips"
+    "check_auth_rate_limit_distinct_ips",
+    "registrar_tentativa_login"
    ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",

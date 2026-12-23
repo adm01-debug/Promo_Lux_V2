@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1029eca3ee` · branch `main` · 2026-12-23 15:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `721ceb040e` · branch `main` · 2026-12-23 19:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `automation_execution_logs` | Admins removem logs de automacao escopado por organizacao | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
 | `deals` | Members view deals | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
 | `workflows` | Members view workflows | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
-| … +117 linhas — lista completa em `context.json` | | | | | | |
+| … +118 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `api_request_logs` | `id` | PK; default gen_random_uuid() |
 | `api_request_logs` | `method` | obrigatório |
 | `api_request_logs` | `path` | obrigatório |
-| … +1118 linhas — lista completa em `context.json` | | |
+| … +1127 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1072,6 +1072,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `log_automation_event` | organization_id é obrigatório | `supabase/migrations/20261217230800_trava_central_sem_fail_open_a014.sql` |
 | `log_automation_event` | Acesso negado à organização | `supabase/migrations/20261217230800_trava_central_sem_fail_open_a014.sql` |
 | `prevent_workflow_run_events_update` | workflow_run_events e append-only: UPDATE nao permitido (run %) | `supabase/migrations/20261217231300_search_path_fixo_em_toda_funcao_a045.sql` |
+| `registrar_tentativa_login` | email obrigatorio | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
+| `read_login_attempts` | sem sessao | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
+| `read_login_attempts` | apenas admin da organizacao pode ler tentativas de login | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1482,6 +1485,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ReportFrequency | daily \| weekly \| monthly | `src/hooks/useScheduledReports.ts` |
 | Skin | gold \| blue \| green \| red \| purple \| orange | `src/hooks/useSkin.ts` |
 | ComponentState | operational \| degraded \| outage \| unknown | `src/hooks/useStatusPage.ts` |
+| ResultadoLogin | pendente \| sucesso \| falha \| bloqueado | `src/hooks/useTentativasLogin.ts` |
+| FiltroResultado | todos \| sucesso \| falha \| bloqueado | `src/hooks/useTentativasLogin.ts` |
 | WebhookHealth | ativo \| com-falhas \| desativado-por-erro | `src/hooks/useWebhooks.ts` |
 | WEBHOOK_EVENTS | "companies.insert", "companies.update", "companies.delete", "deals.insert", "deals.update", "deals.delete", "stakeholders.insert", "stakeholders.update", "stakeholders.delete", "security.org_violation_threshold", "scrape_jobs.completed", "scrape_jobs.failed", "workflows.completed", "workflows.failed … | `src/hooks/useWebhooks.ts` |
 | TipoDeEventoDoRun | run_claimed \| step_started \| step_completed \| step_failed \| run_completed \| run_failed \| run_paused \| run_resumed | `src/hooks/useWorkflowRunEvents.ts` |
@@ -2760,6 +2765,16 @@ _nenhum item encontrado_
 | `WHERE q.updated_at >= now() - interval '8 days' AND q.updated_at < now() - interval '24 hours'` | `supabase/migrations/20261217230900_aviso_de_plataforma_com_organizacao_a032.sql` |
 | `AND created_at < now() - interval '1200 seconds'` | `supabase/migrations/20261217233000_a049_reaper_grava_na_fila_de_erros.sql` |
 | `AND updated_at < now() - interval '1800 seconds'` | `supabase/migrations/20261217233000_a049_reaper_grava_na_fila_de_erros.sql` |
+| `AND a.created_at > now() - interval '15 minutes'` | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
+| `AND a.created_at BETWEEN u.last_sign_in_at - interval '3 minutes'` | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
+| `AND a.created_at BETWEEN v_login.last_sign_in_at - interval '3 minutes'` | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
+| `AND a.created_at BETWEEN v_sessao.created_at - interval '3 minutes'` | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
+| `AND u.last_sign_in_at + interval '5 seconds')` | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
+| `AND v_login.last_sign_in_at + interval '5 seconds'` | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
+| `AND v_sessao.created_at + interval '5 seconds'` | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
+| `WHERE resultado = 'pendente' AND created_at < now() - interval '3 minutes';` | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
+| `WHERE s.created_at > now() - interval '7 days'` | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
+| `WHERE u.last_sign_in_at > now() - interval '1 day'` | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
 
 ### H.3 Limites de paginação
 
@@ -3225,7 +3240,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3289 testes em 389 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3296 testes em 391 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3529,7 +3544,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx` | 4 | LostReasonsDialog — valor perdido por moeda (etapa 120) · nao soma moedas diferentes no valor perdido · mostra o valor do motivo por moeda ao lado da contagem · sem negocios perdidos, nao afirma valor nenhum |
 | `src/components/lux/__tests__/RunHistoryDrawer.test.tsx` | 4 | RunHistoryDrawer (gap F11) · lista todas as execucoes, nao so a ultima · abre a linha do tempo do run com os eventos gravados pelo motor (A-108) · entrega o id do run escolhido para ver os detalhes |
 | `src/components/lux/__tests__/WorkflowsView.test.tsx` | 4 | WorkflowsView · renders heading · renders create button · shows workflow cards when data loads |
-| … +89 linhas — lista completa em `context.json` | | |
+| … +91 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

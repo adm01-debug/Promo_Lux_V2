@@ -2104,6 +2104,16 @@
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/components/lux/monitoring/TentativasLoginPanel.tsx": [
+   "src/components/lux/DataError.tsx",
+   "src/components/lux/EmptyState.tsx",
+   "src/components/lux/permissions/PermissionGate.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/select.tsx",
+   "src/hooks/useTentativasLogin.ts"
+  ],
   "src/components/lux/monitoring/VaultCookiesPanel.tsx": [
    "src/components/lux/EmptyState.tsx",
    "src/components/lux/monitoring/PainelComEstado.tsx",
@@ -3113,6 +3123,10 @@
    "src/contexts/auth-context.ts",
    "src/integrations/supabase/withOrg.ts"
   ],
+  "src/hooks/useTentativasLogin.ts": [
+   "src/contexts/active-org-context.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useUnsavedChanges.tsx": [
    "src/hooks/unsaved-changes-context.ts"
   ],
@@ -3419,6 +3433,7 @@
    "src/components/lux/monitoring/SlaTrendChart.tsx",
    "src/components/lux/monitoring/SourceComparisonReport.tsx",
    "src/components/lux/monitoring/SystemRecoveryPanel.tsx",
+   "src/components/lux/monitoring/TentativasLoginPanel.tsx",
    "src/components/lux/monitoring/VaultCookiesPanel.tsx",
    "src/components/lux/monitoring/WebScrapeView.tsx",
    "src/components/ui/badge.tsx",

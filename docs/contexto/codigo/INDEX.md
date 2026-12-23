@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1029eca3ee97c47094e439e7fa715e9ade618d32` (2026-12-23T15:14:21Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `721ceb040efa447f5340e38522a0f683e300adc5` (2026-12-23T15:54:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1169), SQL (504), Markdown (130), JSON (42), JavaScript (33), Shell (27), YAML (15), Python (7)
+- linguagens: TypeScript (1173), SQL (505), Markdown (130), JSON (42), JavaScript (33), Shell (27), YAML (15), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 1957 |
-| arquivos_codigo | 1208 |
-| linhas_codigo | 198740 |
+| arquivos_total | 1962 |
+| arquivos_codigo | 1212 |
+| linhas_codigo | 199127 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
 | itens_menu | 35 |
 | modulos | 24 |
-| componentes | 318 |
-| hooks | 128 |
+| componentes | 319 |
+| hooks | 129 |
 | edge_functions | 79 |
-| tabelas | 148 |
-| migrations | 486 |
-| cron_jobs | 61 |
-| testes | 409 |
+| tabelas | 149 |
+| migrations | 487 |
+| cron_jobs | 62 |
+| testes | 411 |
 | workflows | 13 |
 | scripts | 81 |
 | docs_md | 130 |
 
 ## Onde ficam as coisas
 - telas: src/components (24), src/pages (15)
-- componentes: src/components (297), src/pages (15), src/contexts (3)
-- hooks: src/hooks (120), src/components (4), src/contexts (3)
+- componentes: src/components (298), src/pages (15), src/contexts (3)
+- hooks: src/hooks (121), src/components (4), src/contexts (3)
 - servicos_logica: src/lib (87), src/integrations (4), src/contexts (3)
-- testes: co-localizado (__tests__) (341), co-localizado (*.test) (34), e2e/ (20)
+- testes: co-localizado (__tests__) (343), co-localizado (*.test) (34), e2e/ (20)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (13), scripts/ci (5), scripts/inventario (4)
@@ -69,14 +69,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/lux | 27 | 24 | 297 | 205 | 44 | 119 |
+| components/lux | 27 | 24 | 298 | 206 | 44 | 119 |
 | components/ui | 0 | 0 | 32 | 1 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 13 | 0 | 4 |
-| hooks | 0 | 0 | 120 | 210 | 39 | 109 |
+| hooks | 0 | 0 | 121 | 211 | 39 | 109 |
 | lib | 0 | 0 | 62 | 142 | 39 | 88 |
 | lib/mcp | 0 | 0 | 7 | 0 | 0 | 3 |
 | lib/resilience | 0 | 0 | 5 | 0 | 0 | 0 |
-| pages | 5 | 15 | 15 | 215 | 47 | 120 |
+| pages | 5 | 15 | 15 | 216 | 47 | 120 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx (protegida)
@@ -217,6 +217,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `capture-dlq-health-hourly` 0 * * * * (20261124010000_cron_snapshot_org_guard.sql)
 - `circuit-breaker-alerts-every-5min` */5 * * * * → edge circuit-breaker-alerts (20261207213000_agenda_das_automacoes.sql)
 - `cnpj-enrich-worker-every-2min` */2 * * * * → edge cnpj-enrich-worker (20261207213000_agenda_das_automacoes.sql)
+- `conciliar-tentativas-login` * * * * * (20261223190000_registro_de_tentativas_de_login.sql)
 - `crm-sync-6h` 40 */6 * * * (20261213190000_cron_sync_crm_diario.sql)
 - `cron-http-archive-10min` */10 * * * * (20261125123000_cron_http_archive_7dias.sql)
 - `crons-parados-horario` 7 * * * * (20261130100000_alerta_cron_parado.sql)
@@ -300,15 +301,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12173 nós · 26745 arestas · 1080 comunidades · grafo do commit `1029eca3`
-- comunidades maiores: lucide-react (332), react (253), @tanstack/react-query (247), corsPara (184), ref_node_fs (154), gmaps-proxy/index.ts (149), vitest (119), cn (115), SettingsView.tsx (114), CompaniesView.tsx (111), exigirLinhaGravada (105), tooltip.tsx (102)
+- 12199 nós · 26818 arestas · 1102 comunidades · grafo do commit `721ceb04`
+- comunidades maiores: lucide-react (235), Monitoring.tsx (234), cn (166), corsPara (159), react (128), ref_node_fs (120), CompaniesView.tsx (115), use-toast.ts (114), ref_https (113), gmaps-proxy/index.ts (109), workflow-engine/index.ts (98), webhook-dispatcher/index.ts (88)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), corsPara() (supabase/functions/_shared/cors.ts), useDemo() (src/contexts/demo-context.ts), q() (scripts/supabase_snapshot/snapshot.py), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (49)
+- docs/qa/05-PROGRESSO.md (48)
 - docs/auditoria-planejado/02-gaps-enterprise.md (40)
-- src/integrations/supabase/types.ts (24)
+- src/integrations/supabase/types.ts (25)
 - package.json (17)
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (16)
 - src/components/lux/CompanyDetailModal.tsx (16)
@@ -412,7 +413,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUDITORIA_FIRECRAWL.md` — Auditoria de Paridade — LUX IA vs Firecrawl (216 linhas)
 - `docs/AUDITORIA_TECNICA_SCORECARD.md` (223 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Lux_V2 (124 linhas)
-- `docs/DATA_DICTIONARY.md` — Dicionário de Dados — negócio → tabela (216 linhas)
+- `docs/DATA_DICTIONARY.md` — Dicionário de Dados — negócio → tabela (217 linhas)
 - `docs/ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — LUX IA (203 linhas)
 - `docs/FUNCIONALIDADES.md` — LUX IA — Análise Executiva de Funcionalidades (455 linhas)
 - `docs/GAPS-ENTERPRISE.md` — LUX IA — Gaps Enterprise (435 linhas)
@@ -438,6 +439,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-23 `721ceb0` feat(seguranca): registra tentativas de login com resultado real (#732)
 - 2026-12-23 `1029eca` docs(auditoria): re-scan de órfãos em src/ no commit a002ab1 (2026-12-23) (#731)
 - 2026-12-23 `a002ab1` docs(design): registra a auditoria de design e o plano de 150 etapas (#729)
 - 2026-12-23 `57dc64e` chore: atualiza o grafo do Graphify [auto] (#728)
@@ -452,7 +454,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `e1fcc11` chore: inventario do estado real [auto] (#686)
 - 2026-12-21 `1c93bdf` fix(limpeza): implementa os achados B/C da auditoria de orfaos (secao 9.2) (#706)
 - 2026-12-21 `53895ea` fix(mapa): geocodificacao passa a rodar no servidor (F44) (#700)
-- 2026-12-21 `d3530a9` feat(gmaps/notificacoes): cancelar job sem apagar historico e deep links navegaveis (F14/F31) (#701)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

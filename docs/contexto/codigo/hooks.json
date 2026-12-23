@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 128,
+ "total": 129,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -126,7 +126,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 78,
+   "usado_por": 79,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/CampaignsView.tsx",
@@ -2695,7 +2695,7 @@
    "hooks_exportados": [
     "useRateLimit"
    ],
-   "linhas": 277,
+   "linhas": 278,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2712,7 +2712,7 @@
    "usado_por_arquivos": [
     "src/hooks/useLoginForm.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useRealtimeCompanies.ts",
@@ -3294,6 +3294,29 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/lux/DealsView.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useTentativasLogin.ts",
+   "hooks_exportados": [
+    "useTentativasLogin"
+   ],
+   "linhas": 47,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "read_login_attempts"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useActiveOrganization",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/monitoring/TentativasLoginPanel.tsx"
    ],
    "coberto_por_testes": 0
   },

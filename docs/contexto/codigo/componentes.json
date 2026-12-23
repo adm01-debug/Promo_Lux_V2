@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 318,
+ "total": 319,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -1333,7 +1333,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "orfao": false
   },
   {
@@ -1589,7 +1589,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "orfao": false
   },
   {
@@ -3232,6 +3232,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/monitoring/TentativasLoginPanel.tsx",
+   "exports": [
+    "TentativasLoginPanel"
+   ],
+   "export_default": null,
+   "linhas": 161,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useTentativasLogin"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/monitoring/VaultCookiesPanel.tsx",
    "exports": [
     "VaultCookiesPanel"
@@ -4587,7 +4603,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 147,
+   "usado_por": 148,
    "orfao": false
   },
   {
@@ -4622,7 +4638,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 183,
+   "usado_por": 184,
    "orfao": false
   },
   {
@@ -4641,7 +4657,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 74,
+   "usado_por": 75,
    "orfao": false
   },
   {
@@ -4841,7 +4857,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 51,
+   "usado_por": 52,
    "orfao": false
   },
   {
@@ -5264,7 +5280,7 @@
     "AutomationMonitoring"
    ],
    "export_default": "AutomationMonitoring",
-   "linhas": 930,
+   "linhas": 941,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveOrganization",

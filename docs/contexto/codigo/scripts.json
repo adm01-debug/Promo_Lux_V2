@@ -755,7 +755,7 @@
   {
    "arquivo": "scripts/sql/check-auth-gates.sql",
    "descricao": null,
-   "linhas": 1222,
+   "linhas": 1337,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

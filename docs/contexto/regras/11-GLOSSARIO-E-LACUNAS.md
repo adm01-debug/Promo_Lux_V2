@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1029eca3ee` · branch `main` · 2026-12-23 15:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `721ceb040e` · branch `main` · 2026-12-23 19:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -84,6 +84,7 @@
 | `job_exports` | Pedido de exportacao do resultado de uma raspagem (formato, estado e link do arquivo). | 8 colunas | migration |
 | `lead_score_models` | Modelo de lead score treinado por organizacao (I2). Pesos aprendidos da diferenca de media entre empresas com deal ganho e perdido. | 13 colunas | migration |
 | `lead_scores` | Nota de lead calculada por stakeholder, com a faixa (tier), os sinais que pesaram e a versao do modelo. | 11 colunas | migration |
+| `login_attempts` | Tentativas de login: quando, e-mail, IP, navegador, meio e resultado (sucesso, falha, bloqueado). O resultado vem das sessoes reais do Auth, nao da tela. | 11 colunas | migration |
 | `lusha_contacts` | Contato devolvido pelo Oraculo (Lusha): nome, cargo, area, e-mail, telefone e o payload bruto do provedor. | 60 colunas | migration |
 | `lusha_credit_usage_log` | Consumo de creditos do Oraculo por chamada: operacao, creditos cobrados e registros devolvidos. | 16 colunas | migration |
 | `lusha_dm_search_history` | Historico de busca de decisores por dominio ou LinkedIn, com quantos foram encontrados e quanto demorou. | 12 colunas | migration |
@@ -230,6 +231,8 @@
 | `ReportFrequency` (TS) | daily \| weekly \| monthly |  | `src/hooks/useScheduledReports.ts` |
 | `Skin` (TS) | gold \| blue \| green \| red \| purple \| orange |  | `src/hooks/useSkin.ts` |
 | `ComponentState` (TS) | operational \| degraded \| outage \| unknown |  | `src/hooks/useStatusPage.ts` |
+| `ResultadoLogin` (TS) | pendente \| sucesso \| falha \| bloqueado |  | `src/hooks/useTentativasLogin.ts` |
+| `FiltroResultado` (TS) | todos \| sucesso \| falha \| bloqueado |  | `src/hooks/useTentativasLogin.ts` |
 | `WebhookHealth` (TS) | ativo \| com-falhas \| desativado-por-erro |  | `src/hooks/useWebhooks.ts` |
 | `WEBHOOK_EVENTS` (TS) | "companies.insert", "companies.update", "companies.delete", "deals.insert", "deals.update", "deals.delete", "stakeholders.insert", "stakeholders.update", "stakeholders.delete", "security.org_violation_threshold", "scrape_jobs.completed", "scrape_jobs.failed", "workflows.completed", "workflows.failed … |  | `src/hooks/useWebhooks.ts` |
 | `TipoDeEventoDoRun` (TS) | run_claimed \| step_started \| step_completed \| step_failed \| run_completed \| run_failed \| run_paused \| run_resumed |  | `src/hooks/useWorkflowRunEvents.ts` |
@@ -500,7 +503,7 @@ _nenhum item encontrado_
 - `consentimento_atual.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_extensions_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 12/159 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`
+- 12/160 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes
