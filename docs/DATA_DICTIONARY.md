@@ -211,6 +211,7 @@ silenciosamente":
    comercial na tabela; cobrança por seat não tem onde ser registrada hoje.
 3. **Canal externo de alerta ausente** — todo alerta morre em `notifications`;
    ver §3 de [runbooks/INCIDENTE.md](./runbooks/INCIDENTE.md).
-4. **Auditoria de tentativa de login** — `auth.audit_log_entries` está vazio
-   (auditoria nativa do GoTrue desligada); os campos `ip_allowlist_enabled` /
-   `last_known_ip` existem mas dependem de código, não de log nativo.
+4. **Auditoria de tentativa de login** — resolvido por `login_attempts` (migration `20261223190000`):
+   a edge `auth-rate-limit` grava a tentativa e `conciliar_tentativas_login()` fecha o resultado pelas
+   sessões reais. Erro de senha enviado direto à API de Auth não passa por ali e não fica registrado.
+   Não há expurgo: prazo de guarda é decisão do dono.

@@ -30,7 +30,7 @@ Muitos "IMPLEMENTADO" são **doc defasado** (o doc diz que falta, o código já 
 1. `assert_service_or_admin()` criada e **nunca chamada** — guards SECURITY DEFINER seguem no padrão "auth.uid() IS NULL = confiável" (AB2/D3-4/AU14).
 2. `exec_sql`/`_qa_run_test`/`mcp_exec` (RCE histórico) só revogadas, **nunca dropadas** e fora do schema versionado (PR12).
 3. Registry RLS front × edge alinhado (42 tabelas no front, 41 no runner, 1 desvio intencional: `email_sync_log` depende de `email_accounts` fora do harness) e agora protegido por teste de sincronia (BS5) — falta ainda a comparação automática com `pg_catalog_rls_tables()`.
-4. Auditoria por trigger só em 8 tabelas; tentativas de login não vão para `audit_logs` (D3-1/AU13).
+4. Auditoria por trigger só em 8 tabelas; tentativas de login passaram a ter registro próprio em `login_attempts` em 2026-12-23 (D3-1/AU13).
 5. CORS `*` em 29 edges e Zod em só 16/63, contra "todas" nos docs (E2/E3).
 6. Alerta `job_completed` do workflow-engine não notifica nada (stub "In a real scenario") (E11).
 7. `lusha_credit_usage_log` sem nenhum escritor — consumo de crédito Lusha não auditado (D2-8/ST1).
@@ -229,7 +229,7 @@ Verificação por tabela: `CREATE TABLE` em `supabase/migrations/` + referência
 | AU10 | Google OAuth "via Lovable AI Gateway" | :45 | IMPLEMENTADO (via lib Lovable) / NÃO VERIFICÁVEL em produção | src/hooks/useLoginForm.ts:70 `lovable.auth.signInWithOAuth("google")`; src/integrations/lovable/index.ts:14 | Depende do broker OAuth da Lovable — AGENTS.md diz que a hospedagem Lovable está morta e a produção está na Vercel; funcionamento do login Google em `promo-lux-v2.vercel.app` NÃO VERIFICADO. |
 | AU11 | Sign-up anônimo desativado | :46, :65 | NÃO VERIFICÁVEL | Config de painel | — |
 | AU12 | SSO/SAML (Okta, Azure AD...) — I42 | :48-51, :70 | AUSENTE | `rg -i "signInWithSSO\|saml" src supabase` = 0 (existe edge `scim` para provisionamento, não SSO) | Login SSO no front + config de provider. |
-| AU13 | Login attempts auditados em `audit_logs` via trigger genérico | :55 | AUSENTE | Único trigger em `auth.users` é `AFTER INSERT` (cadastro) em supabase/migrations/20260329230948_*.sql:52; auth-rate-limit não grava em audit_logs | **Medido 2026-12-12:** `auth.audit_log_entries` sem eventos de login no período; triggers em `auth.users` são bloqueados por `scripts/check-migrations.sh` (schema gerenciado) → decisão do dono: ligar auditoria nativa do GoTrue ou abrir exceção. |
+| AU13 | Login attempts auditados em `audit_logs` via trigger genérico | :55 | IMPLEMENTADO (2026-12-23, caminho diferente) | Tabela `login_attempts` + edge `auth-rate-limit` + job `conciliar-tentativas-login` (`supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql`); aba Tentativas de Login em `src/pages/Monitoring.tsx` | Gatilho em `auth.*` é barrado por `scripts/check-migrations.sh`, e o hook de senha do Supabase exige plano Team. O resultado vem de `auth.sessions`. **Falta:** erro de senha enviado direto à API de Auth, fora da tela, não fica registrado (mesma raiz do A-021). |
 | AU14 | Guards explícitos `assert_service_or_admin()` (ADR-009) | :56 | PARCIAL (código morto) | ver AB2 — definida, nunca chamada | — |
 | AU15 | Monitoramento `v_sec_definer_anon_grants` (zero linhas = seguro) | :57 | IMPLEMENTADO (guarda condicional) | View em supabase/migrations/20260721083823_A1-*.sql; guarda scripts/check-anon-grants-view.sh rodando em .github/workflows/ci.yml:143 | Exige `SUPABASE_DB_URL`; sem ela sai verde sem consultar (AGENTS.md). |
 

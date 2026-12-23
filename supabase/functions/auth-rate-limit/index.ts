@@ -86,6 +86,24 @@ serve(async (req) => {
       remainingSec?: number;
     };
 
+    // AU13: histórico de tentativas de login. Só o login por senha pede registro
+    // (cadastro e "esqueci a senha" usam esta mesma edge). Falha ao gravar é
+    // logada e não derruba o login. O resultado (sucesso/falha) NÃO vem daqui nem
+    // da tela: quem decide é `conciliar_tentativas_login()`, pela sessão real.
+    const registrar = async (bloqueada: boolean, porIp = false) => {
+      if (body?.purpose !== "login") return;
+      const { error: registroError } = await supabaseAdmin.rpc("registrar_tentativa_login", {
+        p_email: identifier,
+        p_ip: callerIp,
+        p_user_agent: req.headers.get("user-agent") ?? "",
+        p_bloqueada: bloqueada,
+        p_bloqueio_por_ip: porIp,
+      });
+      if (registroError) {
+        console.error("[auth-rate-limit] tentativa de login não registrada:", registroError.message);
+      }
+    };
+
     // Etapa 036 — teto de identificadores distintos por IP.
     //
     // O chamador é o navegador (`src/hooks/useRateLimit.ts:99`), dentro do
@@ -103,12 +121,15 @@ serve(async (req) => {
         { p_identifier: identifier, p_caller_ip: callerIp, p_max_identifiers: MAX_DISTINCT_PER_IP },
       );
       if (!distinctError && (distinct as { exceeded?: boolean } | null)?.exceeded) {
+        await registrar(true, true);
         return new Response(
           JSON.stringify({ locked: true, remainingSec: WINDOW_MINUTES * 60 }),
           { headers: { ...corsHeaders, "Content-Type": "application/json" } },
         );
       }
     }
+
+    await registrar(!!(result.alreadyLocked || result.locked));
 
     // Bloqueio que ja valia antes desta chamada mantem o 429 historico. Quem
     // atinge o teto agora segue recebendo 200 com locked=true, que e o unico
