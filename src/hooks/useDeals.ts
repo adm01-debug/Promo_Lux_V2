@@ -10,6 +10,8 @@ import { proximoVencimento, type TaskRecurrence } from "@/lib/task-recurrence";
 import { mensagemDeErroDeEtapa } from "@/lib/deal-stage-erros";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
+import { useDemo } from "@/contexts/demo-context";
+import { DEMO_DEALS, DEMO_DEAL_STAGES } from "@/lib/demoDeals";
 
 export interface DealStage {
   id: string;
@@ -44,12 +46,14 @@ export interface Deal {
 export function useDealStages() {
   const { user } = useAuth();
   const { activeOrgId } = useActiveOrganization();
+  const { isDemoMode } = useDemo();
   const qc = useQueryClient();
 
   const query = useQuery({
-    queryKey: ["deal_stages", user?.id, activeOrgId],
-    enabled: !!user,
+    queryKey: ["deal_stages", user?.id, activeOrgId, isDemoMode],
+    enabled: isDemoMode || !!user,
     queryFn: async () => {
+      if (isDemoMode) return DEMO_DEAL_STAGES;
       const { data, error } = await db
         .from("deal_stages")
         .select("*")
@@ -67,6 +71,7 @@ export function useDealStages() {
   // chamada para que uma falha do banco também não repita a tentativa.
   const seedKeyRef = useRef<string | null>(null);
   useEffect(() => {
+    if (isDemoMode) return;
     if (!user || query.isLoading || query.data === undefined) return;
     if (query.data.length > 0) return;
     const seedKey = `${user.id}:${activeOrgId ?? "sem-organizacao"}`;
@@ -82,7 +87,7 @@ export function useDealStages() {
       }
       qc.invalidateQueries({ queryKey: ["deal_stages"] });
     })();
-  }, [user, activeOrgId, query.data, query.isLoading, qc]);
+  }, [user, activeOrgId, isDemoMode, query.data, query.isLoading, qc]);
 
   const createStage = useMutation({
     mutationFn: async (input: Partial<DealStage> & { name: string }) => {
@@ -143,15 +148,17 @@ export function useDealStages() {
 export function useDeals() {
   const { user } = useAuth();
   const { activeOrgId } = useActiveOrganization();
+  const { isDemoMode } = useDemo();
   const qc = useQueryClient();
 
   const query = useQuery({
-    queryKey: ["deals", user?.id, activeOrgId],
+    queryKey: ["deals", user?.id, activeOrgId, isDemoMode],
     // Etapa 110: o wrapper de organizacao recusa a leitura enquanto a org ativa
     // nao estiver resolvida (MissingOrgContextError). Sem esperar, a tela abria
     // em erro na primeira visita da sessao, antes de useMyOrganizations voltar.
-    enabled: !!user && !!activeOrgId,
+    enabled: isDemoMode || (!!user && !!activeOrgId),
     queryFn: async () => {
+      if (isDemoMode) return DEMO_DEALS;
       const { data, error } = await db
         .from("deals")
         .select("*")
