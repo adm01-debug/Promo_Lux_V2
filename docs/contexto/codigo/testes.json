@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 411,
+ "total": 412,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 387
+  "unit": 388
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 343
+   "arquivos": 344
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3320,6 +3320,15 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/request-ip.test.ts",
+   "tipo": "unit",
+   "linhas": 29,
+   "testa": [
+    "supabase/functions/_shared/request-ip.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts",
    "tipo": "unit",
    "linhas": 100,
@@ -4119,6 +4128,7 @@
   "supabase/functions/_shared/places-usage.ts": 1,
   "supabase/functions/_shared/qa-run-key.ts": 1,
   "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts": 1,
+  "supabase/functions/_shared/request-ip.ts": 1,
   "supabase/functions/_shared/retry-classification.ts": 1,
   "supabase/functions/_shared/rlsTableRegistry.ts": 1,
   "supabase/functions/_shared/role-rank.ts": 1,

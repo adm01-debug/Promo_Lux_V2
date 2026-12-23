@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "721ceb040efa447f5340e38522a0f683e300adc5",
+  "sha": "9b3fabbd4277a598d372631a2436cf6a4586c7b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-23 19:01 UTC",
-  "files_total": 1987,
-  "code_files": 1721,
-  "code_lines": 248312
+  "generated_at": "2026-12-23 19:50 UTC",
+  "files_total": 1988,
+  "code_files": 1722,
+  "code_lines": 248350
  },
  "version": "1.3.2",
- "facts_hash": "0f63bae32087afaf",
+ "facts_hash": "2153437a992715f6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 730,
+   ".ts": 731,
    ".sql": 505,
    ".tsx": 443,
    ".mjs": 30,
@@ -49035,8 +49035,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 296,
-   "lines": 52313,
+   "files": 297,
+   "lines": 52351,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -58491,6 +58491,10 @@
    {
     "file": "supabase/functions/_shared/request-ip.ts",
     "text": "um forjar o IP (e furar allowlist, rate limit por IP e registro de auditoria)."
+   },
+   {
+    "file": "supabase/functions/_shared/request-ip.ts",
+    "text": "muda a cada chamada (12 chamadas seguidas, 12 \"IPs\"), entao o limite por IP"
    },
    {
     "file": "supabase/functions/_shared/retry-classification.ts",
@@ -86921,6 +86925,18 @@
    {
     "file": "supabase/functions/_shared/__tests__/relatorio-semanal-respeita-preferencia.test.ts",
     "name": "relatorio diario e mensal seguem email_notifs"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/request-ip.test.ts",
+    "name": "usa o IP da Cloudflare, nao o do proxy interno nem o forjado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/request-ip.test.ts",
+    "name": "o mesmo visitante por proxies diferentes conta como um IP so"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/request-ip.test.ts",
+    "name": "sem Cloudflare, mantem a regra anterior"
    },
    {
     "file": "supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts",
@@ -145658,14 +145674,14 @@
   },
   "supabase/functions/_shared/request-ip.ts": {
    "path": "supabase/functions/_shared/request-ip.ts",
-   "lines": 24,
+   "lines": 33,
    "exports": [
     "function getClientIp"
    ],
    "rule_comments": [
-    "um forjar o IP (e furar allowlist, rate limit por IP e registro de auditoria)."
-   ],
-   "doc": "IP do cliente a partir dos cabecalhos de proxy do Supabase. `x-forwarded-for` e uma lista: o cliente pode mandar o proprio valor e o proxy acrescenta o IP real no FIM. Ler o primeiro elemento deixava qualquer um forjar o IP (e furar allowlist, rate limit por IP e registro de auditoria). O ultimo ele …"
+    "um forjar o IP (e furar allowlist, rate limit por IP e registro de auditoria).",
+    "muda a cada chamada (12 chamadas seguidas, 12 \"IPs\"), entao o limite por IP"
+   ]
   },
   "supabase/functions/_shared/retry-classification.ts": {
    "path": "supabase/functions/_shared/retry-classification.ts",
@@ -147681,6 +147697,16 @@
     "semanal bloqueia quando o dono desligou weekly_report",
     "semanal passa quando o dono ligou weekly_report",
     "relatorio diario e mensal seguem email_notifs"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/request-ip.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/request-ip.test.ts",
+   "lines": 29,
+   "is_test": true,
+   "tests": [
+    "usa o IP da Cloudflare, nao o do proxy interno nem o forjado",
+    "o mesmo visitante por proxies diferentes conta como um IP so",
+    "sem Cloudflare, mantem a regra anterior"
    ]
   },
   "supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts": {
@@ -159982,10 +160008,20 @@
   }
  },
  "git": {
-  "sha": "721ceb040efa447f5340e38522a0f683e300adc5",
+  "sha": "9b3fabbd4277a598d372631a2436cf6a4586c7b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "9b3fabb",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): usa o IP real do visitante nas funcoes (#733)",
+    "files": [
+     "supabase/functions/_shared/__tests__/request-ip.test.ts",
+     "supabase/functions/_shared/request-ip.ts"
+    ]
+   },
    {
     "sha": "721ceb0",
     "date": "2026-12-23",
@@ -160723,24 +160759,12 @@
      "src/components/lux/workflows/RunHistoryDrawer.tsx",
      "src/components/lux/workflows/WorkflowCard.tsx"
     ]
-   },
-   {
-    "sha": "9093742",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): ultimos 4 botoes de icone sem nome acessivel (F2) (#681)",
-    "files": [
-     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-     "src/components/lux/CompanyReviewsList.tsx",
-     "src/components/lux/LushaIntelligenceView.tsx",
-     "src/components/lux/deals/DealDetailDrawer.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    8
+    7
    ],
    [
     "src/integrations/supabase/types.ts",

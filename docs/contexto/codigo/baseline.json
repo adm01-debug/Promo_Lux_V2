@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "721ceb040efa447f5340e38522a0f683e300adc5",
+  "commit": "9b3fabbd4277a598d372631a2436cf6a4586c7b5",
   "branch": "main",
-  "data_commit": "2026-12-23T15:54:01-03:00",
+  "data_commit": "2026-12-23T16:27:21-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "9b3fabb",
+    "data": "2026-12-23",
+    "assunto": "fix(seguranca): usa o IP real do visitante nas funcoes (#733)"
+   },
    {
     "sha": "721ceb0",
     "data": "2026-12-23",
@@ -126,22 +131,17 @@
     "sha": "56b25fa",
     "data": "2026-12-17",
     "assunto": "docs(auditoria): varredura de orfaos em src/ no commit 82b18ac (continuacao de 2026-12-14) (#689)"
-   },
-   {
-    "sha": "29417eb",
-    "data": "2026-12-17",
-    "assunto": "feat(empresas): selo de visibilidade restrita na lista de empresas e campanhas (gap A4) (#688)"
    }
   ],
-  "arquivos_mudados_7d": 434,
+  "arquivos_mudados_7d": 436,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 889
+    "mudancas": 888
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 237
+    "mudancas": 239
    },
    {
     "pasta": "src/components/ui",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1962,
-  "arquivos_codigo": 1212,
-  "linhas_codigo": 199127,
+  "arquivos_total": 1963,
+  "arquivos_codigo": 1213,
+  "linhas_codigo": 199165,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 149,
   "migrations": 487,
   "cron_jobs": 62,
-  "testes": 411,
+  "testes": 412,
   "workflows": 13,
   "scripts": 81,
   "docs_md": 130
@@ -619,8 +619,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 296,
-   "linhas": 52313
+   "arquivos": 297,
+   "linhas": 52351
   },
   "tailwind.config.ts": {
    "arquivos": 1,

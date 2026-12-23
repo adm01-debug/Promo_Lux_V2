@@ -105,6 +105,7 @@
   "supabase/functions/_shared/__tests__/registro-de-pulo-do-relatorio.test.ts",
   "supabase/functions/_shared/__tests__/relatorio-agendado-nao-pula-calado.test.ts",
   "supabase/functions/_shared/__tests__/relatorio-semanal-respeita-preferencia.test.ts",
+  "supabase/functions/_shared/__tests__/request-ip.test.ts",
   "supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts",
   "supabase/functions/_shared/__tests__/reviews-na-gravacao.test.ts",
   "supabase/functions/_shared/__tests__/role-rank.test.ts",

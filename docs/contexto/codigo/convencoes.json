@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (343)",
+   "co-localizado (__tests__) (344)",
    "co-localizado (*.test) (34)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(seguranca): usa o IP real do visitante nas funcoes (#733)",
    "feat(seguranca): registra tentativas de login com resultado real (#732)",
    "docs(auditoria): re-scan de órfãos em src/ no commit a002ab1 (2026-12-23) (#731)",
    "docs(design): registra a auditoria de design e o plano de 150 etapas (#729)",
-   "chore: atualiza o grafo do Graphify [auto] (#728)",
-   "fix(ci): incluir o próprio workflow no paths do push do db-migrations (#725)"
+   "chore: atualiza o grafo do Graphify [auto] (#728)"
   ]
  },
  "pr_template": null,

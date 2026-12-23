@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `721ceb040e` · branch `main` · 2026-12-23 19:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b3fabbd42` · branch `main` · 2026-12-23 19:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3240,7 +3240,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3296 testes em 391 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3299 testes em 392 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3544,7 +3544,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx` | 4 | LostReasonsDialog — valor perdido por moeda (etapa 120) · nao soma moedas diferentes no valor perdido · mostra o valor do motivo por moeda ao lado da contagem · sem negocios perdidos, nao afirma valor nenhum |
 | `src/components/lux/__tests__/RunHistoryDrawer.test.tsx` | 4 | RunHistoryDrawer (gap F11) · lista todas as execucoes, nao so a ultima · abre a linha do tempo do run com os eventos gravados pelo motor (A-108) · entrega o id do run escolhido para ver os detalhes |
 | `src/components/lux/__tests__/WorkflowsView.test.tsx` | 4 | WorkflowsView · renders heading · renders create button · shows workflow cards when data loads |
-| … +91 linhas — lista completa em `context.json` | | |
+| … +92 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3927,6 +3927,7 @@ _nenhum item encontrado_
 | * Cliente minimo: so leitura por periodo e insert, ambos com service_role. */ | `supabase/functions/_shared/registro-de-pulo-do-relatorio.ts` |
 | * Limite da coluna `error_message` no painel: texto longo nao ajuda ninguem. */ | `supabase/functions/_shared/registro-de-pulo-do-relatorio.ts` |
 | um forjar o IP (e furar allowlist, rate limit por IP e registro de auditoria). | `supabase/functions/_shared/request-ip.ts` |
+| muda a cada chamada (12 chamadas seguidas, 12 "IPs"), entao o limite por IP | `supabase/functions/_shared/request-ip.ts` |
 | * A regra ? a mesma usada pelo worker de raspagem: erro de rede/timeout e | `supabase/functions/_shared/retry-classification.ts` |
 | (cedo demais) e 429 (limite de requisi??es), que s?o transit?rios e, no | `supabase/functions/_shared/retry-classification.ts` |
 | * 429 ? limite do destino: esperar mais do que o backoff normal. */ | `supabase/functions/_shared/retry-classification.ts` |
@@ -3936,5 +3937,4 @@ _nenhum item encontrado_
 | * Resultado de validação: ou o valor tipado, ou o detalhe para o erro SCIM. */ | `supabase/functions/_shared/scim-core.ts` |
 | a validação olha só o tipo do que é usado — corpo malformado vira 400 | `supabase/functions/_shared/scim-core.ts` |
 | * Papel usado quando alguém sai de um grupo e não pode ficar sem papel. */ | `supabase/functions/_shared/scim-core.ts` |
-| correspondente; sair leva ao papel mínimo (`viewer`), nunca à remoção do | `supabase/functions/_shared/scim-core.ts` |
-| … +205 linhas — lista completa em `context.json` | |
+| … +206 linhas — lista completa em `context.json` | |
