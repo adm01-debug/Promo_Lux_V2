@@ -2,6 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { RLS_TABLES, RLS_TABLES_EXEMPT, ENV_EXEMPT_TABLES, type AppEnv } from "../_shared/rlsTableRegistry.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
 import { entrarComo } from "./_fixtures.ts";
+import { CABECALHOS_SDK } from "../_shared/cors.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -20,7 +21,7 @@ function getCorsHeaders(req: Request) {
   const allowedOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
   return {
     "Access-Control-Allow-Origin": allowedOrigin,
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
+    "Access-Control-Allow-Headers": `${CABECALHOS_SDK}, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version`,
     "Vary": "Origin",
   };
 }
