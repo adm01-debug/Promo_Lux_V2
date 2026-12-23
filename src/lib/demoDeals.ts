@@ -1,9 +1,9 @@
-// Neg?cios e etapas de exemplo do modo demonstra??o (J8).
+// Negócios e etapas de exemplo do modo demonstração (J8).
 //
-// A view de Neg?cios ficava fora da demonstra??o (`DEMO_UNSUPPORTED_VIEWS` em
+// A view de Negócios ficava fora da demonstração (`DEMO_UNSUPPORTED_VIEWS` em
 // `src/lib/demoViews.ts`) porque `useDeals`/`useDealStages` tinham `enabled`
-// preso ? organiza??o ativa: sem login, a tela abria vazia. Este m?dulo entrega
-// um funil determin?stico no formato real de `Deal`/`DealStage`.
+// preso à organização ativa: sem login, a tela abria vazia. Este módulo entrega
+// um funil determinístico no formato real de `Deal`/`DealStage`.
 
 import type { Deal, DealStage } from "@/hooks/useDeals";
 
@@ -18,17 +18,17 @@ export const DEMO_DEAL_STAGES: DealStage[] = [
   { id: "ds-perdido", name: "Perdido", color: "#ef4444", position: 4, probability: 0, type: "lost" },
 ];
 
-const titulo = (empresa: string, assunto: string) => `${empresa} ? ${assunto}`;
+const titulo = (empresa: string, assunto: string) => `${empresa} — ${assunto}`;
 
 export const DEMO_DEALS: Deal[] = [
-  ["d-01", "TechNova Solutions", "Licen?as anuais 120 vagas", "ds-prop", 48000, "c01", 2, emDias(14), "high"],
+  ["d-01", "TechNova Solutions", "Licenças anuais 120 vagas", "ds-prop", 48000, "c01", 2, emDias(14), "high"],
   ["d-02", "DataPulse Analytics", "Piloto de BI 3 meses", "ds-qualif", 12500, "c02", 5, emDias(30), "medium"],
-  ["d-03", "CloudBridge Infra", "Migra??o de nuvem + suporte", "ds-novo", 96000, "c03", 8, emDias(60), "high"],
-  ["d-04", "FinEdge Pagamentos", "Automa??o de cobran?a", "ds-prop", 32500, "c04", 12, emDias(21), "medium"],
-  ["d-05", "RetailMax Commerce", "Integra??o de loja f?sica", "ds-ganho", 15200, "c06", 25, null, "medium"],
+  ["d-03", "CloudBridge Infra", "Migração de nuvem + suporte", "ds-novo", 96000, "c03", 8, emDias(60), "high"],
+  ["d-04", "FinEdge Pagamentos", "Automação de cobrança", "ds-prop", 32500, "c04", 12, emDias(21), "medium"],
+  ["d-05", "RetailMax Commerce", "Integração de loja física", "ds-ganho", 15200, "c06", 25, null, "medium"],
   ["d-06", "Agro Digital Plus", "Monitoramento de safra por IoT", "ds-qualif", 74000, "c08", 31, emDias(45), "high"],
-  ["d-07", "CyberShield Seguran?a", "Pentest trimestral", "ds-novo", 21800, "c09", 36, emDias(75), "low"],
-  ["d-08", "PayFlow Digital", "Antecipa??o de receb?veis", "ds-ganho", 56000, "c11", 40, null, "high"],
+  ["d-07", "CyberShield Segurança", "Pentest trimestral", "ds-novo", 21800, "c09", 36, emDias(75), "low"],
+  ["d-08", "PayFlow Digital", "Antecipação de recebíveis", "ds-ganho", 56000, "c11", 40, null, "high"],
   ["d-09", "NeoBank Brasil", "Onboarding digital de clientes", "ds-prop", 134000, "c12", 44, emDias(10), "high"],
   ["d-10", "GreenEnergy Solar", "Portal de projetos solares", "ds-perdido", 28800, "c07", 52, null, "low"],
 ].map(([id, empresa, assunto, stage, valor, companyId, diasAtras, fecha, prioridade], i) => ({
