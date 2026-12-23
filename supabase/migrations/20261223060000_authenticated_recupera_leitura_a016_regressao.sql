@@ -32,7 +32,12 @@
 
 grant select on public.organizations        to authenticated;
 grant select on public.organization_members to authenticated;
-grant select on public.email_accounts       to authenticated;
+-- `email_accounts` guarda access_token/refresh_token: privilegio de TABELA
+-- anula o de COLUNA (A-004). O front so lista as caixas, entao o grant e' por
+-- coluna, nunca na tabela inteira.
+grant select (id, user_id, organization_id, provider, email_address, display_name,
+              is_shared, is_active, last_sync_at, created_at, updated_at)
+  on public.email_accounts to authenticated;
 
 -- View de consentimento: security_invoker sobre `consent_records`, que ja tem
 -- select para authenticated (20261216020000, linha 131). A RLS da tabela base
