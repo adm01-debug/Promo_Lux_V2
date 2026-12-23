@@ -21,7 +21,7 @@ describe("shouldShowDemoNotice", () => {
   });
 
   it("cobre todas as views registradas: cada uma tem demonstração ou aviso", () => {
-    const comDemo = ["dashboard", "workflows", "companies", "intent", "campaigns", "stakeholders"];
+    const comDemo = ["dashboard", "workflows", "companies", "deals", "intent", "campaigns", "stakeholders"];
     for (const view of Object.keys(VIEW_MAP)) {
       const coberta = comDemo.includes(view) || DEMO_UNSUPPORTED_VIEWS.includes(view as never);
       expect(coberta, `view sem cobertura de demonstração: ${view}`).toBe(true);
