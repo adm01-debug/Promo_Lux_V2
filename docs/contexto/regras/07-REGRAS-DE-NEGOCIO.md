@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b3fabbd42` · branch `main` · 2026-12-23 19:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d5c492ac0` · branch `main` · 2026-12-23 20:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3044,6 +3044,7 @@ _nenhum item encontrado_
 | Organizacao ativa nao definida | `src/components/lux/analytics/useAtribuicao.ts` |
 | Organizacao ativa nao definida | `src/components/lux/analytics/usePipelineFunnel.ts` |
 |        aria-live= | `src/components/lux/auth/RateLimitWarning.tsx` |
+|  className= | `src/components/lux/auth/VerificacaoAntirrobo.tsx` |
 | Falha ao escrever os e-mails | `src/components/lux/campaigns/BulkEmailWriter.tsx` |
 | Campanha não selecionada | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
 | Erro ao montar a lista | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
@@ -3195,8 +3196,7 @@ _nenhum item encontrado_
 | Seu IP não está liberado | `src/hooks/useIpBlockedNotice.ts` |
 | Falha ao recalcular: ${e.message} | `src/hooks/useLeadScoreModel.ts` |
 | Falha ao treinar: ${e.message} | `src/hooks/useLeadScoreModel.ts` |
-| Organizacao ativa nao definida | `src/hooks/useLeadScoreModel.ts` |
-| … +189 linhas — lista completa em `context.json` | |
+| … +191 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3240,7 +3240,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3299 testes em 392 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3308 testes em 394 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3509,6 +3509,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCnpjAutoEnrichSetting.test.tsx` | 5 | useCnpjAutoEnrichSetting (A-114) · le a chave da organizacao, nao o localStorage · nao gasta credito enquanto a resposta nao chega · grava pela funcao da organizacao … |
 | `src/hooks/__tests__/useDashboardSparklines.test.tsx` | 5 | useDashboardSparklines (A-088) · le a serie real do banco, com a organizacao ativa · serie ausente vira null, nunca numero inventado · erro do banco nao vira serie … |
 | `src/hooks/__tests__/useDlqReplay.test.ts` | 5 | useDlqReplay · invoca instagram-dlq-replay com o payload correto e retorna o result · invoca web-dlq-replay quando motor é  · extrai a mensagem de FunctionsHttpError via context.text() … |
+| `src/hooks/__tests__/useLoginForm.captcha.test.ts` | 5 | useLoginForm — verificação antirrobô (A-021) · sem chave configurada, o login segue como antes · com chave e sem comprovante, não envia nem gasta tentativa · %s envia o comprovante e pede outro … |
 | `src/hooks/__tests__/usePapeisGlobais.test.tsx` | 5 | usePapeisGlobais (A-112) · lista os papeis pela RPC de administrador · grava a concessao com user_id e papel · propaga a recusa do banco ao revogar (ultimo administrador) … |
 | `src/hooks/__tests__/useRolePermissions.test.tsx` | 5 | useRolePermissions · aplica a mudanca antes da resposta do banco · desfaz a mudanca otimista e avisa quando a gravacao falha · desfaz a mudanca e avisa quando a RLS barra sem devolver erro … |
 | `src/integrations/supabase/__tests__/withOrg.trashRpc.test.ts` | 5 | lixeira passa pelas funcoes de administrador · db.trash chama lixeira_listar com org, tabela e coluna de rotulo · db.restore chama lixeira_restaurar e nao escreve na tabela · db.hardDelete chama lixeira_excluir_definitivo … |
@@ -3543,8 +3544,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/ICPConfigView.test.tsx` | 4 | useICPConfig (mocked) · returns activeConfig with criteria · returns isLoading false · returns save function |
 | `src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx` | 4 | LostReasonsDialog — valor perdido por moeda (etapa 120) · nao soma moedas diferentes no valor perdido · mostra o valor do motivo por moeda ao lado da contagem · sem negocios perdidos, nao afirma valor nenhum |
 | `src/components/lux/__tests__/RunHistoryDrawer.test.tsx` | 4 | RunHistoryDrawer (gap F11) · lista todas as execucoes, nao so a ultima · abre a linha do tempo do run com os eventos gravados pelo motor (A-108) · entrega o id do run escolhido para ver os detalhes |
-| `src/components/lux/__tests__/WorkflowsView.test.tsx` | 4 | WorkflowsView · renders heading · renders create button · shows workflow cards when data loads |
-| … +92 linhas — lista completa em `context.json` | | |
+| … +94 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3818,6 +3818,7 @@ _nenhum item encontrado_
 | Aqui ficam apenas transformações determinísticas — nada de I/O — para que | `src/lib/sourceQualityReport.ts` |
 | * Proximo vencimento de uma tarefa recorrente a partir da data de referencia. | `src/lib/ta[REDACTED].ts` |
 | * Compara apenas origem, ignorando caixa e barra final. */ | `src/lib/tracingBrowser.ts` |
+| * A-021: a trava de tentativas (`auth-rate-limit`) é chamada pela tela, então um | `src/lib/turnstile.ts` |
 | * Validacao das variaveis de ambiente exigidas na inicializacao do site. | `src/lib/validarEnv.ts` |
 | * Valida apenas a PRESENCA, nunca o conteudo: o ambiente de teste usa valores | `src/lib/validarEnv.ts` |
 | A regra de autorização mora no banco (`public.pode_ver_registro`); aqui ficam | `src/lib/visibility.ts` |
@@ -3936,5 +3937,4 @@ _nenhum item encontrado_
 | * Ambientes nos quais esta tabela ainda não existe ou deve ser ignorada no teste de isolamento. | `supabase/functions/_shared/rlsTableRegistry.ts` |
 | * Resultado de validação: ou o valor tipado, ou o detalhe para o erro SCIM. */ | `supabase/functions/_shared/scim-core.ts` |
 | a validação olha só o tipo do que é usado — corpo malformado vira 400 | `supabase/functions/_shared/scim-core.ts` |
-| * Papel usado quando alguém sai de um grupo e não pode ficar sem papel. */ | `supabase/functions/_shared/scim-core.ts` |
-| … +206 linhas — lista completa em `context.json` | |
+| … +207 linhas — lista completa em `context.json` | |

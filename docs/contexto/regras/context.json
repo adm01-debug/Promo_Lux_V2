@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9b3fabbd4277a598d372631a2436cf6a4586c7b5",
+  "sha": "4d5c492ac05be045964fdb57d04d0a11ebdfc102",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-23 19:50 UTC",
-  "files_total": 1988,
-  "code_files": 1722,
-  "code_lines": 248350
+  "generated_at": "2026-12-23 20:06 UTC",
+  "files_total": 1992,
+  "code_files": 1726,
+  "code_lines": 248706
  },
  "version": "1.3.2",
- "facts_hash": "2153437a992715f6",
+ "facts_hash": "19a12d2173ace40a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,9 +276,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 731,
+   ".ts": 733,
    ".sql": 505,
-   ".tsx": 443,
+   ".tsx": 445,
    ".mjs": 30,
    ".py": 7,
    ".js": 5,
@@ -44275,7 +44275,7 @@
      "auth-rate-limit"
     ],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 35
    }
   ],
   "edge_functions": [
@@ -45841,6 +45841,7 @@
     "tables": [
      "audit_logs",
      "companies",
+     "organization_members",
      "organizations",
      "profiles",
      "workflows"
@@ -46878,7 +46879,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 455,
+  "components_count": 457,
   "hooks": [
    {
     "name": "useContacts",
@@ -48120,7 +48121,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 488,
+   "lines": 490,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -48154,7 +48155,7 @@
   {
    "module": "src/__tests__",
    "files": 3,
-   "lines": 310,
+   "lines": 314,
    "tables": [],
    "exports": [
     "botoes-com-manipulador.test.ts: botoesSemManipulador"
@@ -48178,8 +48179,8 @@
   },
   {
    "module": "src/components",
-   "files": 455,
-   "lines": 74830,
+   "files": 457,
+   "lines": 74951,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -48437,8 +48438,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 165,
-   "lines": 19856,
+   "files": 166,
+   "lines": 20005,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -48747,8 +48748,8 @@
   },
   {
    "module": "src/lib",
-   "files": 148,
-   "lines": 14519,
+   "files": 149,
+   "lines": 14578,
    "tables": [
     "campaigns",
     "companies",
@@ -48894,6 +48895,7 @@
     "src/lib/taxaPorEtapa.test.ts",
     "src/lib/taxaPorEtapa.ts",
     "src/lib/tracingBrowser.ts",
+    "src/lib/turnstile.ts",
     "src/lib/utils.ts",
     "src/lib/validarEnv.ts",
     "src/lib/viewRegistry.ts",
@@ -48909,14 +48911,13 @@
     "src/lib/__tests__/bi-embed.test.ts",
     "src/lib/__tests__/campaign-start.test.ts",
     "src/lib/__tests__/campaigns.test.ts",
-    "src/lib/__tests__/cohort.test.ts",
-    "src/lib/__tests__/companyTimeline.test.ts"
+    "src/lib/__tests__/cohort.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 19,
-   "lines": 3422,
+   "lines": 3430,
    "tables": [
     "automation_alerts",
     "automation_steps",
@@ -49036,7 +49037,7 @@
   {
    "module": "supabase/functions",
    "files": 297,
-   "lines": 52351,
+   "lines": 52364,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -52941,6 +52942,9 @@
     "src/main.tsx",
     "supabase/functions/rls-tests/index.test.ts"
    ],
+   "VITE_TURNSTILE_SITE_KEY": [
+    "src/lib/turnstile.ts"
+   ],
    "VITE_VAPID_PUBLIC_KEY": [
     "src/lib/push-notifications.ts"
    ],
@@ -55817,6 +55821,10 @@
     "msg": "\n      aria-live="
    },
    {
+    "file": "src/components/lux/auth/VerificacaoAntirrobo.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/lux/campaigns/BulkEmailWriter.tsx",
     "msg": "Falha ao escrever os e-mails"
    },
@@ -56455,6 +56463,10 @@
    {
     "file": "src/hooks/useLoginForm.ts",
     "msg": "Segurança: Bloqueio Ativo"
+   },
+   {
+    "file": "src/hooks/useLoginForm.ts",
+    "msg": "Verificação de segurança em andamento"
    },
    {
     "file": "src/hooks/useLostReasons.ts",
@@ -58055,6 +58067,10 @@
    {
     "file": "src/lib/tracingBrowser.ts",
     "text": "* Compara apenas origem, ignorando caixa e barra final. */"
+   },
+   {
+    "file": "src/lib/turnstile.ts",
+    "text": "* A-021: a trava de tentativas (`auth-rate-limit`) é chamada pela tela, então um"
    },
    {
     "file": "src/lib/validarEnv.ts",
@@ -78195,6 +78211,22 @@
     "name": "exibe a recusa quando quem abriu nao e administrador da plataforma"
    },
    {
+    "file": "src/components/lux/auth/__tests__/VerificacaoAntirrobo.test.tsx",
+    "name": "VerificacaoAntirrobo"
+   },
+   {
+    "file": "src/components/lux/auth/__tests__/VerificacaoAntirrobo.test.tsx",
+    "name": "entrega o comprovante, limpa quando vence, renova e desmonta"
+   },
+   {
+    "file": "src/components/lux/auth/__tests__/VerificacaoAntirrobo.test.tsx",
+    "name": "avisa quando a verificação dá erro"
+   },
+   {
+    "file": "src/components/lux/auth/__tests__/VerificacaoAntirrobo.test.tsx",
+    "name": "avisa quando o script é bloqueado"
+   },
+   {
     "file": "src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx",
     "name": "CampaignMessagesDrawer"
    },
@@ -80113,6 +80145,26 @@
    {
     "file": "src/hooks/__tests__/useLeadScoreModel.test.ts",
     "name": "mostra erro quando a RPC falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useLoginForm.captcha.test.ts",
+    "name": "useLoginForm — verificação antirrobô (A-021)"
+   },
+   {
+    "file": "src/hooks/__tests__/useLoginForm.captcha.test.ts",
+    "name": "sem chave configurada, o login segue como antes"
+   },
+   {
+    "file": "src/hooks/__tests__/useLoginForm.captcha.test.ts",
+    "name": "com chave e sem comprovante, não envia nem gasta tentativa"
+   },
+   {
+    "file": "src/hooks/__tests__/useLoginForm.captcha.test.ts",
+    "name": "%s envia o comprovante e pede outro"
+   },
+   {
+    "file": "src/hooks/__tests__/useLoginForm.captcha.test.ts",
+    "name": "explica em português quando o serviço recusa o comprovante"
    },
    {
     "file": "src/hooks/__tests__/useLoginForm.forgotPassword.test.ts",
@@ -123332,7 +123384,7 @@
   },
   "src/vite-env.d.ts": {
    "path": "src/vite-env.d.ts",
-   "lines": 12,
+   "lines": 14,
    "doc": "/ <reference types=\"vite/client\" />"
   },
   "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx": {
@@ -123365,7 +123417,7 @@
   },
   "src/__tests__/cabecalhos-de-seguranca.test.ts": {
    "path": "src/__tests__/cabecalhos-de-seguranca.test.ts",
-   "lines": 71,
+   "lines": 75,
    "is_test": true,
    "tests": [
     "cabeçalhos de segurança do site (A-012)",
@@ -127274,6 +127326,30 @@
    ],
    "errors": [
     "\n      aria-live="
+   ]
+  },
+  "src/components/lux/auth/VerificacaoAntirrobo.tsx": {
+   "path": "src/components/lux/auth/VerificacaoAntirrobo.tsx",
+   "lines": 63,
+   "exports": [
+    "function VerificacaoAntirrobo"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
+  "src/components/lux/auth/__tests__/VerificacaoAntirrobo.test.tsx": {
+   "path": "src/components/lux/auth/__tests__/VerificacaoAntirrobo.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "VerificacaoAntirrobo",
+    "entrega o comprovante, limpa quando vence, renova e desmonta",
+    "avisa quando a verificação dá erro",
+    "avisa quando o script é bloqueado"
    ]
   },
   "src/components/lux/automations/AutomationEventsFeed.tsx": {
@@ -135303,7 +135379,7 @@
   },
   "src/hooks/useLoginForm.ts": {
    "path": "src/hooks/useLoginForm.ts",
-   "lines": 204,
+   "lines": 246,
    "exports": [
     "function useLoginForm"
    ],
@@ -135313,7 +135389,8 @@
     "Email inválido",
     "Erro no cadastro",
     "Erro no login",
-    "Segurança: Bloqueio Ativo"
+    "Segurança: Bloqueio Ativo",
+    "Verificação de segurança em andamento"
    ],
    "hooks": [
     "useLoginForm"
@@ -138036,6 +138113,18 @@
     "treina usando o retorno escalar da RPC e avisa a acuracia",
     "desembrulha o retorno em linha unica de refresh_org_scores",
     "mostra erro quando a RPC falha"
+   ]
+  },
+  "src/hooks/__tests__/useLoginForm.captcha.test.ts": {
+   "path": "src/hooks/__tests__/useLoginForm.captcha.test.ts",
+   "lines": 107,
+   "is_test": true,
+   "tests": [
+    "useLoginForm — verificação antirrobô (A-021)",
+    "sem chave configurada, o login segue como antes",
+    "com chave e sem comprovante, não envia nem gasta tentativa",
+    "%s envia o comprovante e pede outro",
+    "explica em português quando o serviço recusa o comprovante"
    ]
   },
   "src/hooks/__tests__/useLoginForm.forgotPassword.test.ts": {
@@ -141153,6 +141242,23 @@
     "* Compara apenas origem, ignorando caixa e barra final. */"
    ]
   },
+  "src/lib/turnstile.ts": {
+   "path": "src/lib/turnstile.ts",
+   "lines": 59,
+   "exports": [
+    "interface TurnstileOptions",
+    "interface TurnstileApi",
+    "function chaveTurnstile",
+    "function carregarTurnstile"
+   ],
+   "env": [
+    "VITE_TURNSTILE_SITE_KEY"
+   ],
+   "rule_comments": [
+    "* A-021: a trava de tentativas (`auth-rate-limit`) é chamada pela tela, então um"
+   ],
+   "doc": "Carrega o Turnstile (verificação antirrobô da Cloudflare) sob demanda. A-021: a trava de tentativas (`auth-rate-limit`) é chamada pela tela, então um robô que fala direto com o serviço de login a pulava. Com o CAPTCHA do Supabase Auth ligado, quem recusa é o próprio serviço de login; a tela só obtém …"
+  },
   "src/lib/utils.ts": {
    "path": "src/lib/utils.ts",
    "lines": 29,
@@ -143186,7 +143292,7 @@
   },
   "src/pages/Login.tsx": {
    "path": "src/pages/Login.tsx",
-   "lines": 89,
+   "lines": 97,
    "exports": [
     "function LoginPage"
    ],
@@ -154454,11 +154560,12 @@
   },
   "supabase/functions/rls-tests/_fixtures.ts": {
    "path": "supabase/functions/rls-tests/_fixtures.ts",
-   "lines": 229,
+   "lines": 241,
    "exports": [
     "interface FixtureContext",
     "interface UserFixture",
     "interface AdminUserFixture",
+    "function entrarComo",
     "function createNonAdminUserFixture",
     "function createAdminUserFixture"
    ],
@@ -154574,7 +154681,7 @@
   },
   "supabase/functions/rls-tests/index.ts": {
    "path": "supabase/functions/rls-tests/index.ts",
-   "lines": 498,
+   "lines": 499,
    "tables": [
     {
      "table": "audit_logs",
@@ -160008,10 +160115,31 @@
   }
  },
  "git": {
-  "sha": "9b3fabbd4277a598d372631a2436cf6a4586c7b5",
+  "sha": "4d5c492ac05be045964fdb57d04d0a11ebdfc102",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "4d5c492",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): prepara verificacao antirrobo no login (A-021) (#734)",
+    "files": [
+     "docs/auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md",
+     "index.html",
+     "src/__tests__/cabecalhos-de-seguranca.test.ts",
+     "src/components/lux/auth/VerificacaoAntirrobo.tsx",
+     "src/components/lux/auth/__tests__/VerificacaoAntirrobo.test.tsx",
+     "src/hooks/__tests__/useLoginForm.captcha.test.ts",
+     "src/hooks/useLoginForm.ts",
+     "src/lib/turnstile.ts",
+     "src/pages/Login.tsx",
+     "src/vite-env.d.ts",
+     "supabase/functions/rls-tests/_fixtures.ts",
+     "supabase/functions/rls-tests/index.ts",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "9b3fabb",
     "date": "2026-12-23",
@@ -160746,29 +160874,20 @@
     "files": [
      "docs/auditoria-planejado/01-funcionalidades-frontend.md"
     ]
-   },
-   {
-    "sha": "1313fbb",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(workflows): historico completo de execucoes no card (F11) (#675)",
-    "files": [
-     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-     "src/components/lux/__tests__/RunHistoryDrawer.test.tsx",
-     "src/components/lux/__tests__/WorkflowCard.test.tsx",
-     "src/components/lux/workflows/RunHistoryDrawer.tsx",
-     "src/components/lux/workflows/WorkflowCard.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    7
+    6
    ],
    [
     "src/integrations/supabase/types.ts",
     4
+   ],
+   [
+    "docs/auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md",
+    3
    ],
    [
     ".github/workflows/db-migrations.yml",
@@ -160803,7 +160922,27 @@
     3
    ],
    [
-    "docs/auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md",
+    "index.html",
+    2
+   ],
+   [
+    "src/__tests__/cabecalhos-de-seguranca.test.ts",
+    2
+   ],
+   [
+    "src/hooks/useLoginForm.ts",
+    2
+   ],
+   [
+    "supabase/functions/rls-tests/_fixtures.ts",
+    2
+   ],
+   [
+    "supabase/functions/rls-tests/index.ts",
+    2
+   ],
+   [
+    "vercel.json",
     2
    ],
    [
@@ -160816,30 +160955,6 @@
    ],
    [
     "src/pages/Monitoring.tsx",
-    2
-   ],
-   [
-    "graphify-out/GRAPH_REPORT.md",
-    2
-   ],
-   [
-    "graphify-out/manifest.json",
-    2
-   ],
-   [
-    "AGENTS.md",
-    2
-   ],
-   [
-    "docs/auditoria-planejado/02-gaps-enterprise.md",
-    2
-   ],
-   [
-    "docs/edge-functions.md",
-    2
-   ],
-   [
-    "inventario/estado/edges.json",
     2
    ]
   ]

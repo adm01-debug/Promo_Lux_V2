@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 319,
+ "total": 320,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -559,6 +559,20 @@
    ],
    "export_default": null,
    "linhas": 22,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/auth/VerificacaoAntirrobo.tsx",
+   "exports": [
+    "VerificacaoAntirrobo"
+   ],
+   "export_default": null,
+   "linhas": 63,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -5263,7 +5277,7 @@
     "LoginPage"
    ],
    "export_default": "LoginPage",
-   "linhas": 89,
+   "linhas": 97,
    "dominio": "pages",
    "hooks_locais": [
     "useDemo",

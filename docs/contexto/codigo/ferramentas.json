@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1174)",
+   "TypeScript (1178)",
    "SQL (505)",
    "Markdown (130)",
    "JSON (42)",
@@ -828,6 +828,7 @@
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
+   "VITE_TURNSTILE_SITE_KEY",
    "VITE_VAPID_PUBLIC_KEY"
   ],
   "usadas_nas_edges": [
@@ -910,6 +911,7 @@
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
+   "VITE_TURNSTILE_SITE_KEY",
    "VITE_VAPID_PUBLIC_KEY"
   ],
   "secrets_em_workflows": [
@@ -1052,6 +1054,10 @@
    },
    {
     "host": "ai.gateway.lovable.dev",
+    "arquivos": 2
+   },
+   {
+    "host": "challenges.cloudflare.com",
     "arquivos": 2
    },
    {
@@ -1627,7 +1633,7 @@
    },
    {
     "papel": "alert",
-    "ocorrencias": 15
+    "ocorrencias": 16
    },
    {
     "papel": "status",

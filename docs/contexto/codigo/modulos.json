@@ -150,9 +150,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 298,
-   "testes": 117,
-   "linhas": 60103,
+   "arquivos": 299,
+   "testes": 118,
+   "linhas": 60166,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -209,7 +209,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 266,
+   "componentes": 267,
    "hooks_locais": [
     "useAcaoDeAtalho",
     "useAccountDeletion",
@@ -707,6 +707,7 @@
     "VITE_APP_URL",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
+    "VITE_TURNSTILE_SITE_KEY",
     "VITE_VAPID_PUBLIC_KEY"
    ],
    "flags": [
@@ -1067,7 +1068,7 @@
    "modulo": "hooks",
    "arquivos": 121,
    "testes": 0,
-   "linhas": 14269,
+   "linhas": 14311,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1760,6 +1761,7 @@
     "VITE_APP_URL",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
+    "VITE_TURNSTILE_SITE_KEY",
     "VITE_VAPID_PUBLIC_KEY"
    ],
    "flags": [
@@ -1998,7 +2000,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 44,
+   "testes": 45,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -2109,9 +2111,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 62,
+   "arquivos": 63,
    "testes": 9,
-   "linhas": 6862,
+   "linhas": 6921,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2485,6 +2487,7 @@
     "VITE_APP_URL",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
+    "VITE_TURNSTILE_SITE_KEY",
     "VITE_VAPID_PUBLIC_KEY"
    ],
    "flags": [
@@ -2843,7 +2846,7 @@
    "modulo": "pages",
    "arquivos": 15,
    "testes": 1,
-   "linhas": 3186,
+   "linhas": 3194,
    "itens_menu": [
     "Central de Ajuda",
     "Empresas (Admin)",
@@ -3380,6 +3383,7 @@
     "VITE_APP_URL",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
+    "VITE_TURNSTILE_SITE_KEY",
     "VITE_VAPID_PUBLIC_KEY"
    ],
    "flags": [

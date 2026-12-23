@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 412,
+ "total": 414,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 388
+  "unit": 390
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 344
+   "arquivos": 346
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -295,7 +295,7 @@
   {
    "arquivo": "src/__tests__/cabecalhos-de-seguranca.test.ts",
    "tipo": "unit",
-   "linhas": 71,
+   "linhas": 75,
    "testa": [],
    "casos": 6
   },
@@ -971,6 +971,16 @@
     "src/hooks/useConfirm.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/lux/auth/__tests__/VerificacaoAntirrobo.test.tsx",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "src/components/lux/auth/VerificacaoAntirrobo.tsx",
+    "src/lib/turnstile.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/lux/campaigns/__tests__/CampaignMessagesDrawer.test.tsx",
@@ -1753,6 +1763,15 @@
     "src/hooks/useLeadScoreModel.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useLoginForm.captcha.test.ts",
+   "tipo": "unit",
+   "linhas": 107,
+   "testa": [
+    "src/hooks/useLoginForm.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/useLoginForm.forgotPassword.test.ts",
@@ -3847,6 +3866,7 @@
   "src/components/lux/admin/PapeisGlobaisCard.tsx": 1,
   "src/components/lux/ai-stream.ts": 1,
   "src/components/lux/analytics/ScheduledReportsTab.tsx": 1,
+  "src/components/lux/auth/VerificacaoAntirrobo.tsx": 1,
   "src/components/lux/automations/AutomationsRealtimeView.tsx": 1,
   "src/components/lux/campaigns/CampaignMessagesDrawer.tsx": 1,
   "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx": 1,
@@ -3966,7 +3986,7 @@
   "src/hooks/useInstagramResults.ts": 1,
   "src/hooks/useKeyboardShortcuts.ts": 1,
   "src/hooks/useLeadScoreModel.ts": 1,
-  "src/hooks/useLoginForm.ts": 1,
+  "src/hooks/useLoginForm.ts": 2,
   "src/hooks/useLushaCreditUsage.ts": 1,
   "src/hooks/useMembershipAuditLog.ts": 1,
   "src/hooks/useNavigationHistory.ts": 2,
@@ -4063,6 +4083,7 @@
   "src/lib/task-recurrence.ts": 1,
   "src/lib/taxaPorEtapa.ts": 1,
   "src/lib/tracingBrowser.ts": 1,
+  "src/lib/turnstile.ts": 1,
   "src/lib/utils.ts": 1,
   "src/lib/validarEnv.ts": 1,
   "src/lib/viewRegistry.ts": 2,
