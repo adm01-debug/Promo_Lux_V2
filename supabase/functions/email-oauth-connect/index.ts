@@ -5,12 +5,17 @@ import { corsPara } from "../_shared/cors.ts";
 const GMAIL_SCOPES = [
   "https://www.googleapis.com/auth/gmail.send",
   "https://www.googleapis.com/auth/gmail.readonly",
+  // Gap G8: a mesma conta que envia o e-mail passa a espelhar o evento da
+  // tarefa na agenda. `calendar.events` cobre criar/ler/alterar evento do
+  // calendario principal sem dar acesso a compartilhamento/agenda alheia.
+  "https://www.googleapis.com/auth/calendar.events",
   "https://www.googleapis.com/auth/userinfo.email",
   "openid",
 ];
 const OUTLOOK_SCOPES = [
   "https://graph.microsoft.com/Mail.Send",
   "https://graph.microsoft.com/Mail.Read",
+  "https://graph.microsoft.com/Calendars.ReadWrite",
   "openid",
   "email",
   "offline_access",
