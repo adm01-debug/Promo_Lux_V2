@@ -134,15 +134,21 @@ export async function acharConta(
   return dados.records?.[0]?.Id ?? null;
 }
 
+/**
+ * idExterno e o companies.salesforce_id ja gravado. Quando existe, e o alvo:
+ * o nome ou o site podem ter mudado la, e a busca por nome casaria outra conta.
+ */
 export async function gravarConta(
   tokens: Tokens,
   empresa: EmpresaParaCrm,
+  idExterno?: string | null,
 ): Promise<ResultadoConta> {
   const corpo = corpoDaConta(empresa);
   const nome = textoOuVazio(corpo.Name);
   if (!nome) throw new Error("empresa sem nome nao pode ir para o Salesforce");
 
-  const existente = await acharConta(tokens, nome, dominioDaEmpresa(empresa));
+  const ligado = textoOuVazio(idExterno);
+  const existente = ligado ?? await acharConta(tokens, nome, dominioDaEmpresa(empresa));
   const cabecalhos = {
     Authorization: `Bearer ${tokens.access_token}`,
     "Content-Type": "application/json",
@@ -180,4 +186,56 @@ export async function gravarConta(
     throw new Error(`criacao falhou (${res.status}): ${motivo}`);
   }
   return { id_externo: dados.id, acao: "criada" };
+}
+// --- Pull (bidirecional, gap G6 / R3.6) ------------------------------------
+// Contas alteradas no Salesforce desde last_synced_at. SOQL nao pagina
+// sozinho: o Salesforce devolve done e o 
+extRecordsUrl do proximo lote,
+// e e por ele que se anda. Casar pelo salesforce_id e o unico vinculo
+// confiavel -- conta local sem esse id veio do LUX (ou e nova) e sera
+// empurrada no proximo push.
+
+export interface ContaMudada {
+  Id: string;
+  Name?: string | null;
+  Phone?: string | null;
+  Industry?: string | null;
+  BillingCity?: string | null;
+}
+
+export async function contasAlteradas(
+  tokens: Tokens,
+  desdeIso: string,
+): Promise<ContaMudada[]> {
+  const desde = desdeIso.replace(/\.\d+Z$/, "Z");
+  const soql = "SELECT Id, Name, Phone, Industry, BillingCity FROM Account " +
+    "WHERE LastModifiedDate > " + desde + " ORDER BY LastModifiedDate DESC";
+  const saida: ContaMudada[] = [];
+  let proximaUrl: string | null = null;
+
+  do {
+    const alvo = proximaUrl ??
+      ${tokens.instance_url}/services/data/v59.0/query?q=;
+    const res = await fetchComPrazo(
+      alvo,
+      { headers: { Authorization: Bearer  } },
+      { prazoMs: PRAZOS_MS.oauth },
+    );
+    if (!res.ok) {
+      throw new Error(
+        consulta Salesforce falhou (): ,
+      );
+    }
+    const dados = (await res.json()) as {
+      done?: boolean;
+      nextRecordsUrl?: string;
+      records?: ContaMudada[];
+    };
+    for (const conta of dados.records ?? []) saida.push(conta);
+    proximaUrl = dados.done === false && dados.nextRecordsUrl
+      ? ${tokens.instance_url}
+      : null;
+  } while (proximaUrl);
+
+  return saida;
 }
