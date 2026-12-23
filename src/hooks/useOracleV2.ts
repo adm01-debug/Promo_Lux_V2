@@ -209,7 +209,9 @@ export function useOracleEnrichContact() {
 export interface PushCrmInput {
   contact_ids: string[];
   /** Empresa do app a vincular; vazio = casa pelo dominio do e-mail. */
-  company_id?: string | null;
+  crm_company_id?: string;
+  /** Responsavel no app (hoje so informativo). */
+  crm_owner_id?: string;
 }
 
 export interface PushCrmResultItem {
