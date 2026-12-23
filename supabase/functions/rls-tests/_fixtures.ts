@@ -55,6 +55,24 @@ export interface AdminUserFixture extends UserFixture {
   organizationSlug: string;
 }
 
+/**
+ * Login de teste feito com a credencial de servidor (A-021): com o CAPTCHA do
+ * Auth ligado, o login pela chave pública é recusado sem o comprovante da tela.
+ * A sessão resultante é a do usuário comum e vai para `userClient`; o cliente
+ * com a service key é descartado, para não misturar os dois acessos.
+ */
+export async function entrarComo(
+  ctx: FixtureContext,
+  userClient: SupabaseClient,
+  email: string,
+  password: string,
+) {
+  const servidor = createClient(ctx.supabaseUrl, ctx.serviceKey, CLIENT_OPTS);
+  const login = await servidor.auth.signInWithPassword({ email, password });
+  if (login.error) return login;
+  return await userClient.auth.setSession(login.data.session);
+}
+
 function makeIdSuffix(label: string): string {
   // Sufixo único e curto: timestamp + randômico — evita colisões entre
   // execuções paralelas do suite e mantém os emails legíveis nos logs.
@@ -93,10 +111,7 @@ export async function createNonAdminUserFixture(
   await admin.from("organization_members").delete().eq("user_id", userId);
 
   const userClient = createClient(ctx.supabaseUrl, ctx.anonKey, CLIENT_OPTS);
-  const { data: signIn, error: signErr } = await userClient.auth.signInWithPassword({
-    email,
-    password,
-  });
+  const { data: signIn, error: signErr } = await entrarComo(ctx, userClient, email, password);
   if (signErr || !signIn.session) {
     await safeRun(admin.auth.admin.deleteUser(userId));
     throw new Error(`createNonAdminUserFixture: signIn failed: ${signErr?.message}`);
@@ -192,10 +207,7 @@ export async function createAdminUserFixture(
   }
 
   const userClient = createClient(ctx.supabaseUrl, ctx.anonKey, CLIENT_OPTS);
-  const { data: signIn, error: signErr } = await userClient.auth.signInWithPassword({
-    email,
-    password,
-  });
+  const { data: signIn, error: signErr } = await entrarComo(ctx, userClient, email, password);
   if (signErr || !signIn.session) {
     await safeRun(admin.from("organization_members").delete().eq("organization_id", organizationId));
     await safeRun(admin.from("organizations").delete().eq("id", organizationId));
