@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Trash2, Plus, Bell, Calendar as CalIcon, Repeat, User, AlarmClock, CalendarPlus } from "lucide-react";
+import { Trash2, Plus, Bell, Calendar as CalIcon, Repeat, User, AlarmClock, CalendarPlus, CalendarSync } from "lucide-react";
 import { format, isPast, isToday } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useDealTasks } from "@/hooks/useDeals";
@@ -18,6 +18,8 @@ import { useConfirm } from "@/hooks/confirm-context";
 import { cn } from "@/lib/utils";
 import { TASK_RECURRENCE_LABEL, type TaskRecurrence } from "@/lib/task-recurrence";
 import { baixarIcs } from "@/lib/ical";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "@/hooks/use-toast";
 
 interface Props { dealId?: string | null; }
 
@@ -33,6 +35,8 @@ export function DealTasksPanel({ dealId }: Props) {
   const [dueAt, setDueAt] = useState("");
   const [remindAt, setRemindAt] = useState("");
   const [assignedTo, setAssignedTo] = useState<string>("");
+  // Tarefa que esta com a sincronizacao de agenda rodando (spinner no botao).
+  const [sincronizandoAgenda, setSincronizandoAgenda] = useState<Record<string, boolean>>({});
   const [recurrence, setRecurrence] = useState<TaskRecurrence>("none");
 
   // Nome legivel do responsavel: perfil quando a RLS permite, senao o id curto.
@@ -181,28 +185,71 @@ export function DealTasksPanel({ dealId }: Props) {
                 </DropdownMenu>
               )}
               {t.due_at && !t.completed && (
-                <Button
-                  size="icon" variant="ghost"
-                  aria-label={`Adicionar ao calendário: ${t.title}`}
-                  title="Adicionar ao calendário (.ics)"
-                  onClick={() => baixarIcs({
-                    uid: `deal-task-${t.id}`,
-                    inicio: new Date(t.due_at as string),
-                    titulo: t.title,
-                    descricao: t.description ?? null,
-                    alarmeMinutosAntes: t.remind_at
-                      ? Math.max(
-                          1,
-                          Math.round(
-                            (new Date(t.due_at as string).getTime() - new Date(t.remind_at).getTime()) / 60000,
-                          ),
-                        )
-                      : null,
-                  })}
-                  className="h-6 w-6"
-                >
-                  <CalendarPlus className="h-3 w-3" />
-                </Button>
+                <>
+                  <Button
+                    size="icon" variant="ghost"
+                    aria-label={`Sincronizar com a agenda: ${t.title}`}
+                    title="Sincronizar com Google Calendar / Outlook"
+                    onClick={async () => {
+                      setSincronizandoAgenda((s) => ({ ...s, [t.id]: true }));
+                      try {
+                        const { data: resp, error } = await supabase.functions.invoke<{
+                          error?: string;
+                          resultados?: Array<{ erro?: string } | { contas?: Array<{ erro?: string }> }>;
+                        }>("calendar-sync", { body: { action: "both", task_id: t.id } });
+                        if (error) {
+                          const ctx = (error as { context?: Response }).context;
+                          const body = ctx ? await ctx.json().catch(() => null) : null;
+                          throw new Error((body as { error?: string } | null)?.error ?? error.message);
+                        }
+                        if (resp?.error) throw new Error(resp.error);
+                        const falhas = (resp?.resultados ?? [])
+                          .flatMap((r) => ("contas" in r ? (r.contas ?? []) : [r]))
+                          .map((r) => r.erro)
+                          .filter(Boolean);
+                        if (falhas.length) throw new Error(falhas[0] as string);
+                        toast({
+                          title: "Agenda sincronizada",
+                          description: "A tarefa e o evento agora estão iguais nos dois lados.",
+                        });
+                      } catch (e) {
+                        toast({
+                          title: "Não foi possível sincronizar a agenda",
+                          description: e instanceof Error ? e.message : String(e),
+                          variant: "destructive",
+                        });
+                      } finally {
+                        setSincronizandoAgenda((s) => ({ ...s, [t.id]: false }));
+                      }
+                    }}
+                    disabled={sincronizandoAgenda[t.id]}
+                    className="h-6 w-6"
+                  >
+                    <CalendarSync className={cn("h-3 w-3", sincronizandoAgenda[t.id] && "animate-spin")} />
+                  </Button>
+                  <Button
+                    size="icon" variant="ghost"
+                    aria-label={`Adicionar ao calendário: ${t.title}`}
+                    title="Baixar arquivo .ics"
+                    onClick={() => baixarIcs({
+                      uid: `deal-task-${t.id}`,
+                      inicio: new Date(t.due_at as string),
+                      titulo: t.title,
+                      descricao: t.description ?? null,
+                      alarmeMinutosAntes: t.remind_at
+                        ? Math.max(
+                            1,
+                            Math.round(
+                              (new Date(t.due_at as string).getTime() - new Date(t.remind_at).getTime()) / 60000,
+                            ),
+                          )
+                        : null,
+                    })}
+                    className="h-6 w-6"
+                  >
+                    <CalendarPlus className="h-3 w-3" />
+                  </Button>
+                </>
               )}
               <Button
                 size="icon" variant="ghost"
