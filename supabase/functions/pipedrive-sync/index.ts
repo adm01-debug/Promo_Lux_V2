@@ -40,7 +40,7 @@ Deno.serve(async (req: Request) => {
 
   let orgId: string | undefined;
   let companyId: string | undefined;
-  let corpo: Record<string, unknown> = {};
+  let corpo: Record<string, unknown>;
 
   if (!isCronAuthorized(req)) {
     const token = (req.headers.get("authorization") ?? "").replace(
@@ -108,9 +108,15 @@ Deno.serve(async (req: Request) => {
   } | null = null;
 
   if (acao === "pull" || acao === "both") {
-    const desde = (integracao?.last_synced_at as string | null) ??
+    const desde =
+      (integracao?.last_synced_at as string | null) ??
       new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    pull = { organizations_read: 0, companies_updated: 0, unmatched: 0, errors: [] };
+    pull = {
+      organizations_read: 0,
+      companies_updated: 0,
+      unmatched: 0,
+      errors: [],
+    };
     try {
       const alteradas = await organizacoesAlteradas(apiToken, desde);
       pull.organizations_read = alteradas.length;
@@ -119,7 +125,11 @@ Deno.serve(async (req: Request) => {
         if (org.name !== undefined && org.name !== null && org.name !== "") {
           campos.name = org.name;
         }
-        if (org.address !== undefined && org.address !== null && org.address !== "") {
+        if (
+          org.address !== undefined &&
+          org.address !== null &&
+          org.address !== ""
+        ) {
           campos.location = org.address;
         }
         if (Object.keys(campos).length === 0) continue;

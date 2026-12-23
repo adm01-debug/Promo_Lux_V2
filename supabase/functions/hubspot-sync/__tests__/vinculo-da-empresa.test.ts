@@ -11,13 +11,24 @@ import { join } from "node:path";
 const fonte = readFileSync(join(__dirname, "..", "index.ts"), "utf8");
 
 const migration = readFileSync(
-  join(__dirname, "..", "..", "..", "..", "supabase", "migrations", "20261223030000_vinculo_externo_das_empresas_por_crm.sql"),
+  join(
+    __dirname,
+    "..",
+    "..",
+    "..",
+    "..",
+    "supabase",
+    "migrations",
+    "20261223030000_vinculo_externo_das_empresas_por_crm.sql",
+  ),
   "utf8",
 );
 
 describe("vinculo da empresa com o HubSpot", () => {
   it("o push grava o hubspot_id da empresa logo depois do upsert", () => {
-    const trecho = fonte.slice(fonte.indexOf("const { hs_id, action } = await upsertHubSpotCompany"));
+    const trecho = fonte.slice(
+      fonte.indexOf("const { hs_id, action } = await upsertHubSpotCompany"),
+    );
     expect(trecho.slice(0, 900)).toContain(".update({ hubspot_id: hs_id })");
     expect(trecho.slice(0, 900)).toContain('.eq("organization_id", orgId!)');
   });
@@ -30,7 +41,16 @@ describe("vinculo da empresa com o HubSpot", () => {
 
   it("o cron pede as duas maos para os tres provedores", () => {
     const cron = readFileSync(
-      join(__dirname, "..", "..", "..", "..", "supabase", "migrations", "20261213190000_cron_sync_crm_diario.sql"),
+      join(
+        __dirname,
+        "..",
+        "..",
+        "..",
+        "..",
+        "supabase",
+        "migrations",
+        "20261213190000_cron_sync_crm_diario.sql",
+      ),
       "utf8",
     );
     expect(cron).toContain("jsonb_build_object('action', 'both')");

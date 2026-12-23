@@ -100,9 +100,13 @@ export async function organizacoesAlteradas(
     url.searchParams.set("sort", "id");
     url.searchParams.set("limit", "500");
     if (cursor) url.searchParams.set("cursor", cursor);
-    const res = await fetchComPrazo(comToken(url.toString(), token), {}, {
-      prazoMs: PRAZOS_MS.oauth,
-    });
+    const res = await fetchComPrazo(
+      comToken(url.toString(), token),
+      {},
+      {
+        prazoMs: PRAZOS_MS.oauth,
+      },
+    );
     if (!res.ok) {
       throw new Error(
         `leitura de organizacoes falhou (${res.status}): ${(await res.text()).slice(0, 200)}`,
@@ -137,9 +141,10 @@ export async function gravarOrganizacao(
   if (!nome) throw new Error("empresa sem nome nao pode ir para o Pipedrive");
   const corpo = corpoDaOrganizacao(empresa);
   const jaLigado = textoOuVazio(idExterno);
-  const existente = jaLigado && /^\d+$/.test(jaLigado)
-    ? Number(jaLigado)
-    : await acharOrganizacao(token, nome, dominioDaEmpresa(empresa));
+  const existente =
+    jaLigado && /^\d+$/.test(jaLigado)
+      ? Number(jaLigado)
+      : await acharOrganizacao(token, nome, dominioDaEmpresa(empresa));
 
   if (existente) {
     const res = await fetchComPrazo(

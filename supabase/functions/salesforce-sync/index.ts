@@ -46,7 +46,7 @@ Deno.serve(async (req: Request) => {
 
   let orgId: string | undefined;
   let companyId: string | undefined;
-  let corpo: Record<string, unknown> = {};
+  let corpo: Record<string, unknown>;
 
   if (!isCronAuthorized(req)) {
     const token = (req.headers.get("authorization") ?? "").replace(
@@ -59,7 +59,10 @@ Deno.serve(async (req: Request) => {
     } = await supabase.auth.getUser(token);
     if (error || !user) return json(req, { error: "unauthorized" }, 401);
 
-    corpo = ((await req.json().catch(() => ({}))) ?? {}) as Record<string, unknown>;
+    corpo = ((await req.json().catch(() => ({}))) ?? {}) as Record<
+      string,
+      unknown
+    >;
     orgId = corpo.org_id as string | undefined;
     companyId = corpo.company_id as string | undefined;
     if (!orgId) return json(req, { error: "org_id obrigatorio" }, 400);
@@ -78,7 +81,10 @@ Deno.serve(async (req: Request) => {
       );
     }
   } else {
-    corpo = ((await req.json().catch(() => ({}))) ?? {}) as Record<string, unknown>;
+    corpo = ((await req.json().catch(() => ({}))) ?? {}) as Record<
+      string,
+      unknown
+    >;
     orgId = corpo.org_id as string | undefined;
     if (!orgId)
       return json(req, { error: "org_id obrigatorio em modo cron" }, 400);
@@ -126,7 +132,8 @@ Deno.serve(async (req: Request) => {
   } | null = null;
 
   if (acao === "pull" || acao === "both") {
-    const desde = (integracao?.last_synced_at as string | null) ??
+    const desde =
+      (integracao?.last_synced_at as string | null) ??
       new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
     pull = { accounts_read: 0, companies_updated: 0, unmatched: 0, errors: [] };
     try {

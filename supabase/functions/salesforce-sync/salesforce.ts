@@ -148,7 +148,8 @@ export async function gravarConta(
   if (!nome) throw new Error("empresa sem nome nao pode ir para o Salesforce");
 
   const ligado = textoOuVazio(idExterno);
-  const existente = ligado ?? await acharConta(tokens, nome, dominioDaEmpresa(empresa));
+  const existente =
+    ligado ?? (await acharConta(tokens, nome, dominioDaEmpresa(empresa)));
   const cabecalhos = {
     Authorization: `Bearer ${tokens.access_token}`,
     "Content-Type": "application/json",
@@ -195,7 +196,6 @@ export async function gravarConta(
 // confiavel -- conta local sem esse id veio do LUX (ou e nova) e sera
 // empurrada no proximo push.
 
-
 export interface ContaMudada {
   Id: string;
   Name?: string | null;
@@ -212,16 +212,18 @@ export async function contasAlteradas(
   const desde = desdeIso.replace(/\.\d+Z$/, "Z");
   const soql =
     "SELECT Id, Name, Phone, Industry, BillingCity FROM Account WHERE LastModifiedDate > " +
-    desde + " ORDER BY LastModifiedDate DESC";
+    desde +
+    " ORDER BY LastModifiedDate DESC";
 
   const saida: ContaMudada[] = [];
   let proximaUrl: string | null = null;
 
   do {
-    const alvo = proximaUrl ??
-      `${tokens.instance_url}/services/data/v59.0/query?q=${
-        encodeURIComponent(soql)
-      }`;
+    const alvo =
+      proximaUrl ??
+      `${tokens.instance_url}/services/data/v59.0/query?q=${encodeURIComponent(
+        soql,
+      )}`;
     const res = await fetchComPrazo(
       alvo,
       { headers: { Authorization: `Bearer ${tokens.access_token}` } },
@@ -229,9 +231,10 @@ export async function contasAlteradas(
     );
     if (!res.ok) {
       throw new Error(
-        `consulta Salesforce falhou (${res.status}): ${
-          (await res.text()).slice(0, 200)
-        }`,
+        `consulta Salesforce falhou (${res.status}): ${(await res.text()).slice(
+          0,
+          200,
+        )}`,
       );
     }
     const dados = (await res.json()) as {
@@ -240,11 +243,11 @@ export async function contasAlteradas(
       records?: ContaMudada[];
     };
     for (const conta of dados.records ?? []) saida.push(conta);
-    proximaUrl = dados.done === false && dados.nextRecordsUrl
-      ? `${tokens.instance_url}${dados.nextRecordsUrl}`
-      : null;
+    proximaUrl =
+      dados.done === false && dados.nextRecordsUrl
+        ? `${tokens.instance_url}${dados.nextRecordsUrl}`
+        : null;
   } while (proximaUrl);
 
   return saida;
 }
-
