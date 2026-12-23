@@ -51,7 +51,6 @@ interface OracleContact {
   enrichment_status: string | null;
   last_error: string | null;
   bitrix_contact_id: string | null;
-  bitrix_card_id: string | null;
   crm_contact_id: string | null;
   crm_card_id: string | null;
   card_stage: string | null;
@@ -94,7 +93,7 @@ export function OracleV2Panel() {
     queryFn: async (): Promise<OracleContact[]> => {
       const { data, error } = await supabase
         .from("lusha_contacts")
-        .select("id, full_name, job_title, department_en, linkedin_url, email, phone_formatted, enrichment_status, last_error, bitrix_contact_id, bitrix_card_id, crm_contact_id, crm_card_id, card_stage")
+        .select("id, full_name, job_title, department_en, linkedin_url, email, phone_formatted, enrichment_status, last_error, bitrix_contact_id, crm_contact_id, crm_card_id, card_stage")
         .eq("session_id", sessionId!)
         .order("created_at", { ascending: true });
       if (error) throw error;
@@ -625,17 +624,6 @@ function ContactRow({
             title="Abrir o funil de neg?cios"
           >
             <ExternalLink className="h-3 w-3" /> ver no funil
-          </a>
-        )}
-        {!contact.crm_card_id && contact.bitrix_card_id && (
-          <a
-            href={`https://promobrindes.bitrix24.com.br/crm/type/1328/details/${contact.bitrix_card_id}/`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 text-xs text-muted-foreground hover:underline"
-            title="Card enviado ao Bitrix antes da migração para o funil próprio"
-          >
-            <ExternalLink className="h-3 w-3" /> card antigo (Bitrix)
           </a>
         )}
         {contact.card_stage && (

@@ -77,7 +77,6 @@ function row(over: Partial<LushaCreditUsageRow> = {}): LushaCreditUsageRow {
     id: "lcu-1",
     organization_id: "org-1",
     user_id: "user-1",
-    bitrix_card_id: null,
     company_name: null,
     domain: null,
     endpoint: "/v2/person",
