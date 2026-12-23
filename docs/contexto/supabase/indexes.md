@@ -312,6 +312,11 @@ Uso e tamanho em `stats.md`.
 | public.lead_scores | idx_lead_scores_score | btree | organization_id, score | não | sim |  |
 | public.lead_scores | lead_scores_pkey | btree | id | sim | sim |  |
 | public.lead_scores | lead_scores_stakeholder_id_key | btree | stakeholder_id | sim | sim |  |
+| public.login_attempts | idx_login_attempts_created_at | btree | created_at | não | sim |  |
+| public.login_attempts | idx_login_attempts_pendentes | btree | email, created_at | não | sim | `(resultado = 'pendente'::text)` |
+| public.login_attempts | idx_login_attempts_user_id | btree | user_id, created_at | não | sim |  |
+| public.login_attempts | login_attempts_pkey | btree | id | sim | sim |  |
+| public.login_attempts | login_attempts_session_id_key | btree | session_id | sim | sim |  |
 | public.lusha_contacts | idx_lc_bitrix_card | btree | bitrix_card_id | não | sim | `(bitrix_card_id IS NOT NULL)` |
 | public.lusha_contacts | idx_lc_company_org | btree | organization_id, company_id, enrichment_status | não | sim |  |
 | public.lusha_contacts | idx_lc_dept_org | btree | organization_id, department_en, enrichment_status | não | sim |  |

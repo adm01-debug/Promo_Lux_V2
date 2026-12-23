@@ -80,6 +80,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.job_exports](tables/public/job_exports.md) | table | sim | 4 | 8 | não | Pedido de exportacao do resultado de uma raspagem (formato, estado e link do arquivo). |
 | [public.lead_score_models](tables/public/lead_score_models.md) | table | sim | 2 | 13 | não | Modelo de lead score treinado por organizacao (I2). Pesos aprendidos da diferenca de media entre empresas com deal ganho e perdido. |
 | [public.lead_scores](tables/public/lead_scores.md) | table | sim | 5 | 11 | não | Nota de lead calculada por stakeholder, com a faixa (tier), os sinais que pesaram e a versao do modelo. |
+| [public.login_attempts](tables/public/login_attempts.md) | table | sim | 1 | 11 | não | Tentativas de login: quando, e-mail, IP, navegador, meio e resultado (sucesso, falha, bloqueado). O resultado vem das sessoes reais do Auth, nao da tela. |
 | [public.lusha_contacts](tables/public/lusha_contacts.md) | table | sim | 5 | 62 | não | Contato devolvido pelo Oraculo (Lusha): nome, cargo, area, e-mail, telefone e o payload bruto do provedor. |
 | [public.lusha_credit_usage_log](tables/public/lusha_credit_usage_log.md) | table | sim | 2 | 16 | não | Consumo de creditos do Oraculo por chamada: operacao, creditos cobrados e registros devolvidos. |
 | [public.lusha_dm_search_history](tables/public/lusha_dm_search_history.md) | table | sim | 1 | 12 | sim | Historico de busca de decisores por dominio ou LinkedIn, com quantos foram encontrados e quanto demorou. |

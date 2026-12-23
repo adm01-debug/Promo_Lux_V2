@@ -12079,6 +12079,149 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "login_attempts",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "login_attempts",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "login_attempts",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "login_attempts",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ip",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "login_attempts",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_agent",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "login_attempts",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'password'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "metodo",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "login_attempts",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'pendente'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resultado",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "login_attempts",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "repeticoes",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "login_attempts",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultima_em",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "login_attempts",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "session_id",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "login_attempts",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "lusha_contacts",
         "type": "uuid"
       },
@@ -30298,6 +30441,76 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "login_attempts_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "login_attempts",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "resultado"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (resultado = ANY (ARRAY['pendente'::text, 'sucesso'::text, 'falha'::text, 'bloqueado'::text]))",
+        "name": "login_attempts_resultado_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "login_attempts",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "session_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (session_id)",
+        "name": "login_attempts_session_id_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "login_attempts",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+        "name": "login_attempts_user_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "login_attempts",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "enrichment_status",
           "email",
           "phone_formatted"
@@ -35716,6 +35929,15 @@
           "jobname": "crm-sync-6h",
           "schedule": "40 */6 * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.conciliar_tentativas_login();",
+          "database": "postgres",
+          "jobid": 278,
+          "jobname": "conciliar-tentativas-login",
+          "schedule": "* * * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -39096,6 +39318,47 @@
         "volatility": "immutable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [
+            "278:conciliar-tentativas-login"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Fecha tentativas de login pendentes comparando com auth.sessions. Job pg_cron conciliar-tentativas-login.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "06f669f3553168ae",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "conciliar_tentativas_login",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_org uuid, _email text, _finalidade text",
         "callers": {
           "code": [],
@@ -42147,7 +42410,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 85,
+          "code_total_files": 86,
           "cron": [],
           "db": [
             "public.apply_retry_advisory",
@@ -42180,6 +42443,7 @@
             "public.pii_scan",
             "public.read_audit_logs_safe",
             "public.read_client_error_summary",
+            "public.read_login_attempts",
             "public.reatribuir_registros",
             "public.replay_instagram_dead_letter_batch",
             "public.replay_web_dead_letter_batch",
@@ -42387,7 +42651,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 66,
+          "code_total_files": 67,
           "cron": [],
           "db": [
             "public.admin_apagar_novidade",
@@ -42409,6 +42673,7 @@
             "public.prune_db_health_snapshots",
             "public.prune_qa_reaper_runs",
             "public.prune_scheduled_report_runs",
+            "public.read_login_attempts",
             "public.refresh_org_scores",
             "public.set_places_api_new_flag",
             "public.set_require_admin_mfa_flag",
@@ -46388,6 +46653,45 @@
         "volatility": "stable"
       },
       {
+        "args": "_org_id uuid, _horas integer, _resultado text, _limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 4
+            },
+            {
+              "file": "src/hooks/useTentativasLogin.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Tentativas de login visiveis ao admin da organizacao, com totais do periodo.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "78302b35e66e6bfb",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "read_login_attempts",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, criado_em timestamp with time zone, ultima_em timestamp with time zone, email text, conta_existe boolean, ip text, user_agent text, metodo text, resultado text, repeticoes integer, total_sucesso bigint, total_falha bigint, total_bloqueado bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_stale_after_seconds integer",
         "callers": {
           "code": [
@@ -47077,6 +47381,45 @@
         "name": "registrar_reuniao_campanha",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_email text, p_ip text, p_user_agent text, p_bloqueada boolean, p_bloqueio_por_ip boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 8
+            },
+            {
+              "file": "supabase/functions/auth-rate-limit/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Grava uma tentativa de login por senha. So service_role (edge auth-rate-limit).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "7cea2e7edd01ffae",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_tentativa_login",
+        "owner": "postgres",
+        "returns": "void",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -50747,6 +51090,13 @@
           "schema": "public"
         },
         {
+          "arguments": "",
+          "function_name": "conciliar_tentativas_login",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
           "arguments": "_org uuid, _email text, _finalidade text",
           "function_name": "consentimento_permite",
           "grantee": "authenticated",
@@ -52630,6 +52980,20 @@
           "schema": "public"
         },
         {
+          "arguments": "_org_id uuid, _horas integer, _resultado text, _limite integer",
+          "function_name": "read_login_attempts",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_org_id uuid, _horas integer, _resultado text, _limite integer",
+          "function_name": "read_login_attempts",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
           "arguments": "p_stale_after_seconds integer",
           "function_name": "reap_stuck_campaign_messages",
           "grantee": "service_role",
@@ -52786,6 +53150,13 @@
         {
           "arguments": "p_company_id uuid, p_deal_id uuid",
           "function_name": "registrar_reuniao_campanha",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "p_email text, p_ip text, p_user_agent text, p_bloqueada boolean, p_bloqueio_por_ip boolean",
+          "function_name": "registrar_tentativa_login",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -54842,6 +55213,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "lead_scores"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "login_attempts"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "login_attempts"
         },
         {
           "grantee": "authenticated",
@@ -60825,6 +61208,78 @@
         "predicate": null,
         "schema": "public",
         "table": "lead_scores"
+      },
+      {
+        "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_login_attempts_created_at ON public.login_attempts USING btree (created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_login_attempts_created_at",
+        "predicate": null,
+        "schema": "public",
+        "table": "login_attempts"
+      },
+      {
+        "columns": [
+          "email",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_login_attempts_pendentes ON public.login_attempts USING btree (email, created_at DESC) WHERE (resultado = 'pendente'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_login_attempts_pendentes",
+        "predicate": "(resultado = 'pendente'::text)",
+        "schema": "public",
+        "table": "login_attempts"
+      },
+      {
+        "columns": [
+          "user_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_login_attempts_user_id ON public.login_attempts USING btree (user_id, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_login_attempts_user_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "login_attempts"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX login_attempts_pkey ON public.login_attempts USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "login_attempts_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "login_attempts"
+      },
+      {
+        "columns": [
+          "session_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX login_attempts_session_id_key ON public.login_attempts USING btree (session_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "login_attempts_session_id_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "login_attempts"
       },
       {
         "columns": [
@@ -69906,6 +70361,12 @@
         "statements": 13,
         "statements_sha": "1267e31d5b23c040",
         "version": "20261222200000"
+      },
+      {
+        "name": "registro_de_tentativas_de_login",
+        "statements": 23,
+        "statements_sha": "aa6f3948ab038c1c",
+        "version": "20261223190000"
       }
     ],
     "policies": [
@@ -72284,6 +72745,18 @@
         "table": "lead_scores",
         "using": "true",
         "with_check": "true"
+      },
+      {
+        "cmd": "ALL",
+        "name": "Servico interno apenas",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "login_attempts",
+        "using": "false",
+        "with_check": "false"
       },
       {
         "cmd": "DELETE",
@@ -76130,6 +76603,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "lead_scores",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Tentativas de login: quando, e-mail, IP, navegador, meio e resultado (sucesso, falha, bloqueado). O resultado vem das sessoes reais do Auth, nao da tela.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "login_attempts",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

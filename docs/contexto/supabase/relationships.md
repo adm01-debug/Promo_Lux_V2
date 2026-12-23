@@ -108,6 +108,7 @@
 | public.lead_score_models | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.lead_scores | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.lead_scores | stakeholder_id | public.stakeholders | id | CASCADE | NO ACTION |
+| public.login_attempts | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.lusha_contacts | company_id | public.companies | id | SET NULL | NO ACTION |
 | public.lusha_contacts | crm_card_id | public.deals | id | SET NULL | NO ACTION |
 | public.lusha_contacts | crm_contact_id | public.stakeholders | id | SET NULL | NO ACTION |

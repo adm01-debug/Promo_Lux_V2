@@ -490,3 +490,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261221210000 | [crm_proprio_no_lugar_do_bitrix](migrations/20261221210000_crm_proprio_no_lugar_do_bitrix.sql) | 14 |
 | 20261222120000 | [anon_sem_leitura_em_tabela_sensivel](migrations/20261222120000_anon_sem_leitura_em_tabela_sensivel.sql) | 28 |
 | 20261222200000 | [anon_privilegios_do_owner_a016_fix](migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql) | 13 |
+| 20261223190000 | [registro_de_tentativas_de_login](migrations/20261223190000_registro_de_tentativas_de_login.sql) | 23 |

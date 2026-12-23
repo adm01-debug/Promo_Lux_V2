@@ -232,6 +232,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.lead_scores | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lead_scores | ci_guards_ro | SELECT |
 | public.lead_scores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.login_attempts | ci_guards_ro | SELECT |
+| public.login_attempts | service_role | SELECT |
 | public.lusha_contacts | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lusha_contacts | ci_guards_ro | SELECT |
 | public.lusha_contacts | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -652,6 +654,7 @@ _nenhum_
 | public.compute_lead_score(_stakeholder_id uuid) | service_role | EXECUTE |
 | public.compute_sla_backoff(p_sla_seconds integer, p_attempt integer) | authenticated | EXECUTE |
 | public.compute_sla_backoff(p_sla_seconds integer, p_attempt integer) | service_role | EXECUTE |
+| public.conciliar_tentativas_login() | service_role | EXECUTE |
 | public.consentimento_permite(_org uuid, _email text, _finalidade text) | authenticated | EXECUTE |
 | public.consentimento_permite(_org uuid, _email text, _finalidade text) | service_role | EXECUTE |
 | public.consume_warmup_slot(_campaign_id uuid, _count integer) | service_role | EXECUTE |
@@ -921,6 +924,8 @@ _nenhum_
 | public.read_audit_logs_safe(_org_id uuid, _limit integer, _offset integer, _action text, _tables text[], _from timestamp with time zone, _to timestamp with time zone) | service_role | EXECUTE |
 | public.read_client_error_summary(_org_id uuid, _horas integer, _limite integer) | authenticated | EXECUTE |
 | public.read_client_error_summary(_org_id uuid, _horas integer, _limite integer) | service_role | EXECUTE |
+| public.read_login_attempts(_org_id uuid, _horas integer, _resultado text, _limite integer) | authenticated | EXECUTE |
+| public.read_login_attempts(_org_id uuid, _horas integer, _resultado text, _limite integer) | service_role | EXECUTE |
 | public.reap_stuck_campaign_messages(p_stale_after_seconds integer) | service_role | EXECUTE |
 | public.reap_stuck_queue_tasks(p_stale_after_seconds integer) | service_role | EXECUTE |
 | public.reatribuir_registros(p_org uuid, p_de uuid, p_para uuid) | authenticated | EXECUTE |
@@ -944,6 +949,7 @@ _nenhum_
 | public.refresh_org_scores(_org_id uuid) | authenticated | EXECUTE |
 | public.refresh_org_scores(_org_id uuid) | service_role | EXECUTE |
 | public.registrar_reuniao_campanha(p_company_id uuid, p_deal_id uuid) | service_role | EXECUTE |
+| public.registrar_tentativa_login(p_email text, p_ip text, p_user_agent text, p_bloqueada boolean, p_bloqueio_por_ip boolean) | service_role | EXECUTE |
 | public.replay_dead_letter(_dlq_id uuid) | authenticated | EXECUTE |
 | public.replay_dead_letter(_dlq_id uuid) | service_role | EXECUTE |
 | public.replay_dead_letter_batch(_organization_id uuid, _limit integer) | authenticated | EXECUTE |

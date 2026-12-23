@@ -203,6 +203,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.lead_scores | Members upsert own lead_scores | INSERT | PERMISSIVE | authenticated |  | `is_org_member(organization_id, auth.uid())` |
 | public.lead_scores | Members view lead_scores | SELECT | PERMISSIVE | authenticated | `(((organization_id IS NULL) AND (user_id = auth.uid())) OR is_org_member(organization_id, auth.uid()))` |  |
 | public.lead_scores | Service manage lead_scores | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.login_attempts | Servico interno apenas | ALL | PERMISSIVE | authenticated | `false` | `false` |
 | public.lusha_contacts | lc_delete | DELETE | PERMISSIVE | public | `((user_id = auth.uid()) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |  |
 | public.lusha_contacts | lc_insert | INSERT | PERMISSIVE | authenticated |  | `((user_id = auth.uid()) AND has_org_role(organization_id, auth.uid(), 'viewer'::app_role))` |
 | public.lusha_contacts | lc_select | SELECT | PERMISSIVE | public | `((user_id = auth.uid()) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |  |

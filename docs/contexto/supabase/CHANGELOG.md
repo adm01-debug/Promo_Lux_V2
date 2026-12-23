@@ -2,6 +2,20 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-23 19:18 UTC
+
+- **colunas** adicionado (11): `public.login_attempts.created_at`, `public.login_attempts.email`, `public.login_attempts.id`, `public.login_attempts.ip`, `public.login_attempts.metodo`, `public.login_attempts.repeticoes`, `public.login_attempts.resultado`, `public.login_attempts.session_id`, `public.login_attempts.ultima_em`, `public.login_attempts.user_agent`, `public.login_attempts.user_id`
+- **constraints** adicionado (4): `public.login_attempts.login_attempts_pkey`, `public.login_attempts.login_attempts_resultado_check`, `public.login_attempts.login_attempts_session_id_key`, `public.login_attempts.login_attempts_user_id_fkey`
+- **cron jobs** adicionado (1): `278:conciliar-tentativas-login`
+- **functions** adicionado (3): `public.conciliar_tentativas_login()`, `public.read_login_attempts(_org_id uuid, _horas integer, _resultado text, _limite integer)`, `public.registrar_tentativa_login(p_email text, p_ip text, p_user_agent text, p_bloqueada boolean, p_bloqueio_por_ip boolean)`
+- **functions** alterado (2): `public.has_org_role(_org_id uuid, _user_id uuid, _min_role app_role)`, `public.has_role(_user_id uuid, _role app_role)`
+- **grants** adicionado (2): `public.login_attempts:ci_guards_ro`, `public.login_attempts:service_role`
+- **grants de funcoes** adicionado (4): `public.conciliar_tentativas_login():service_role`, `public.read_login_attempts(_org_id uuid, _horas integer, _resultado text, _limite integer):authenticated`, `public.read_login_attempts(_org_id uuid, _horas integer, _resultado text, _limite integer):service_role`, `public.registrar_tentativa_login(p_email text, p_ip text, p_user_agent text, p_bloqueada boolean, p_bloqueio_por_ip boolean):service_role`
+- **indexes** adicionado (5): `public.idx_login_attempts_created_at`, `public.idx_login_attempts_pendentes`, `public.idx_login_attempts_user_id`, `public.login_attempts_pkey`, `public.login_attempts_session_id_key`
+- **migrations** adicionado (1): `20261223190000_registro_de_tentativas_de_login`
+- **policies (RLS)** adicionado (1): `public.login_attempts.Servico interno apenas`
+- **tabelas** adicionado (1): `public.login_attempts`
+
 ## 2026-12-23 17:44 UTC
 
 - **grants** adicionado (1): `public.consentimento_atual:authenticated`
