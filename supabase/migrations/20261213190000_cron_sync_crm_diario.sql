@@ -9,8 +9,9 @@
 -- Este job roda a cada 6 horas, fora do horario comercial, e percorre as
 -- organizacoes com a integracao habilitada em `org_integrations`. Cada
 -- chamada autentica com a service role do Vault (mesmo padrao dos outros
--- crons do repo) e usa `action: "both"` quando a function suporta o pull
--- (hoje, HubSpot): empurra o LUX e traz o que o time mudou no CRM.
+-- crons do repo) e usa `action: "both"` sempre: os tres provedores (HubSpot,
+-- Salesforce e Pipedrive) empurram o LUX e trazem o que o time mudou no CRM
+-- desde a ultima sincronizacao.
 --
 -- Cadencia (consolidacao da PR #606): o job da #606 (`hubspot-sync-6h`,
 -- `25 */6 * * *`) foi absorvido aqui — agendar os dois faria o HubSpot rodar
