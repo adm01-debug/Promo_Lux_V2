@@ -1,13 +1,19 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { DealTasksPanel } from "../DealTasksPanel";
 
 const estado = vi.hoisted(() => ({
   tarefas: [] as Array<Record<string, unknown>>,
   baixarIcs: vi.fn(),
+  invoke: vi.fn(),
+  toast: vi.fn(),
 }));
 
 vi.mock("@/lib/ical", () => ({ baixarIcs: estado.baixarIcs }));
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: { functions: { invoke: estado.invoke } },
+}));
+vi.mock("@/hooks/use-toast", () => ({ toast: estado.toast }));
 
 vi.mock("@/hooks/useDeals", () => ({
   useDealTasks: () => ({
@@ -40,6 +46,8 @@ const tarefaBase = {
 
 beforeEach(() => {
   estado.baixarIcs.mockClear();
+  estado.invoke.mockReset();
+  estado.toast.mockClear();
   estado.tarefas = [];
 });
 
@@ -80,5 +88,36 @@ describe("DealTasksPanel", () => {
     fireEvent.click(screen.getByLabelText("Adicionar ao calendário: Ligar para o cliente"));
 
     expect(estado.baixarIcs.mock.calls[0][0]).toMatchObject({ alarmeMinutosAntes: 60 });
+  });
+
+  it("sincroniza a tarefa com a agenda e avisa quando da certo", async () => {
+    estado.tarefas = [tarefaBase];
+    estado.invoke.mockResolvedValue({ data: { ok: true, resultados: [{ contas: [{ empurrou: "ev-1" }] }] }, error: null });
+    render(<DealTasksPanel dealId="deal-1" />);
+
+    fireEvent.click(screen.getByLabelText("Sincronizar com a agenda: Ligar para o cliente"));
+
+    await waitFor(() => expect(estado.invoke).toHaveBeenCalledWith("calendar-sync", {
+      body: { action: "both", task_id: "task-1" },
+    }));
+    await waitFor(() => expect(estado.toast).toHaveBeenCalledWith(expect.objectContaining({
+      title: "Agenda sincronizada",
+    })));
+  });
+
+  it("mostra o erro do provedor quando a agenda recusa", async () => {
+    estado.tarefas = [tarefaBase];
+    estado.invoke.mockResolvedValue({
+      data: { ok: true, resultados: [{ contas: [{ erro: "Renovacao de token falhou; reconecte a conta" }] }] },
+      error: null,
+    });
+    render(<DealTasksPanel dealId="deal-1" />);
+
+    fireEvent.click(screen.getByLabelText("Sincronizar com a agenda: Ligar para o cliente"));
+
+    await waitFor(() => expect(estado.toast).toHaveBeenCalledWith(expect.objectContaining({
+      title: "Não foi possível sincronizar a agenda",
+      description: "Renovacao de token falhou; reconecte a conta",
+    })));
   });
 });
