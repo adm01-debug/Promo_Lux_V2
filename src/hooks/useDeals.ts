@@ -12,6 +12,7 @@ import { exigirLinhaGravada } from "@/lib/write-guard";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 import { useDemo } from "@/contexts/demo-context";
 import { DEMO_DEALS, DEMO_DEAL_STAGES } from "@/lib/demoDeals";
+import { DEMO_ACTIVITY_ID, DEMO_DEAL_ACTIVITIES } from "@/lib/demoDealModelo";
 
 export interface DealStage {
   id: string;
@@ -277,12 +278,15 @@ export interface DealActivity {
 
 export function useDealActivities(dealId: string | null) {
   const { user } = useAuth();
+  const { isDemoMode } = useDemo();
   const qc = useQueryClient();
 
   const query = useQuery({
-    queryKey: ["deal_activities", dealId],
-    enabled: !!dealId && !!user,
+    queryKey: ["deal_activities", dealId, isDemoMode],
+    enabled: !!dealId && (isDemoMode || !!user),
     queryFn: async () => {
+      // Demonstracao sem login: historico de exemplo por negocio.
+      if (isDemoMode) return DEMO_DEAL_ACTIVITIES[dealId!] ?? [];
       const { data, error } = await db
         .from("deal_activities")
         .select("*")
@@ -296,6 +300,23 @@ export function useDealActivities(dealId: string | null) {
   const addActivity = useMutation({
     mutationFn: async (input: { type: DealActivity["type"]; title: string; content?: string }) => {
       if (!dealId) throw new Error("No deal selected");
+      // Sem organizacao gravada nao ha insert: a atividade vive so na sessao,
+      // para o drawer da demonstracao continuar respondendo ao "Adicionar".
+      if (isDemoMode) {
+        qc.setQueryData<DealActivity[]>(["deal_activities", dealId, isDemoMode], (antigas) => [
+          {
+            id: DEMO_ACTIVITY_ID,
+            deal_id: dealId,
+            type: input.type,
+            title: input.title,
+            content: input.content ?? null,
+            metadata: null,
+            created_at: new Date().toISOString(),
+          },
+          ...(antigas ?? []),
+        ]);
+        return;
+      }
       const { error } = await db.from("deal_activities").insert({
         deal_id: dealId,
         type: input.type,
@@ -305,7 +326,7 @@ export function useDealActivities(dealId: string | null) {
       if (error) throw error;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["deal_activities", dealId] });
+      if (!isDemoMode) qc.invalidateQueries({ queryKey: ["deal_activities", dealId] });
       toast.success("Atividade adicionada");
     },
     onError: (e: Error) =>
