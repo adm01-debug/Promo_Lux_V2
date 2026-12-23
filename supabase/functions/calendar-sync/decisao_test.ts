@@ -11,6 +11,7 @@ const TAREFA: Tarefa = {
   due_at: "2026-12-24T13:00:00.000Z",
   completed: false,
   updated_at: "2026-12-23T10:00:00.000Z",
+  organization_id: "org-1",
 };
 
 async function vinculoSincronizado(t: Tarefa): Promise<Vinculo> {
@@ -69,7 +70,7 @@ Deno.test("evento apagado na agenda nao e recriado", async () => {
   assertEquals(d, { empurrar: false, aceitar: false, motivo: "evento_apagado_no_provedor" });
 });
 
-Deno.test("le o evento do Google, inclusive concluido e cancelado", async () => {
+Deno.test("le o evento do Google, inclusive concluido e cancelado", () => {
   const e = eventoDoProvedor({
     id: "g1",
     summary: "Reuniao",
