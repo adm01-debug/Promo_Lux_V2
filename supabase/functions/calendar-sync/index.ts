@@ -46,7 +46,13 @@ Deno.serve(async (req) => {
     const auth = req.headers.get("Authorization") ?? "";
     const token = auth.replace(/^Bearer\s+/i, "");
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-    if (!serviceKey || token !== serviceKey) return json(req, { error: "Unauthorized" }, 401);
+    if (!token || !serviceKey) return json(req, { error: "Unauthorized" }, 401);
+
+    // Cron chama com a service_role; o painel chama com o JWT do usuario e so
+    // mexe nas tarefas da organizacao dele. Org vem sempre do que foi
+    // autenticado, nunca do corpo, quando quem chama e usuario.
+    const ehServico = token === serviceKey;
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey);
 
     const corpo = await req.json().catch(() => ({})) as {
       action?: unknown; task_id?: string; organization_id?: string; limit?: number;
@@ -54,14 +60,31 @@ Deno.serve(async (req) => {
     const acao = lerAcao(corpo.action);
     const limite = Math.min(Math.max(corpo.limit ?? 50, 1), 200);
 
-    const admin = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey);
+    let orgDoUsuario: string | null = null;
+    if (!ehServico) {
+      const userClient = createClient(
+        Deno.env.get("SUPABASE_URL")!,
+        Deno.env.get("SUPABASE_ANON_KEY")!,
+        { global: { headers: { Authorization: `Bearer ${token}` } } },
+      );
+      const { data: userRes, error: cErr } = await userClient.auth.getUser();
+      if (cErr || !userRes?.user) return json(req, { error: "Unauthorized" }, 401);
+      const { data: orgPadrao } = await userClient.rpc("default_org_for_current_user");
+      orgDoUsuario = (orgPadrao as string | null) ?? corpo.organization_id ?? null;
+      if (!orgDoUsuario) return json(req, { error: "Sem organizacao" }, 400);
+      const { data: membro } = await userClient.rpc("is_org_member", {
+        _org_id: orgDoUsuario,
+        _user_id: userRes.user.id,
+      });
+      if (!membro) return json(req, { error: "Sem acesso a organizacao" }, 403);
+    }
 
     if (corpo.task_id) {
-      const r = await sincronizarTarefa(admin, corpo.task_id, acao);
+      const r = await sincronizarTarefa(admin, corpo.task_id, acao, orgDoUsuario);
       return json(req, { ok: true, resultados: [r] });
     }
 
-    const contas = await contasAtivas(admin, corpo.organization_id);
+    const contas = await contasAtivas(admin, orgDoUsuario ?? corpo.organization_id);
     const resultados: unknown[] = [];
     for (const conta of contas) {
       try {
@@ -116,7 +139,7 @@ async function sincronizarConta(admin: SupabaseClient, conta: Conta, acao: Acao,
   return { tarefas: saida.length, resultados: saida };
 }
 
-async function sincronizarTarefa(admin: SupabaseClient, taskId: string, acao: Acao) {
+async function sincronizarTarefa(admin: SupabaseClient, taskId: string, acao: Acao, orgPermitida: string | null) {
   const { data: t, error } = await admin
     .from("deal_tasks")
     .select("id, title, description, due_at, completed, updated_at, organization_id")
@@ -125,6 +148,11 @@ async function sincronizarTarefa(admin: SupabaseClient, taskId: string, acao: Ac
   if (error) throw new Error(error.message);
   if (!t) throw new Error("Tarefa nao encontrada");
   const tarefa = t as Tarefa;
+  // Chamada de usuario: a service_role leria qualquer tarefa, entao o escopo
+  // de organizacao tem que ser conferido aqui e nao so na RLS.
+  if (orgPermitida && tarefa.organization_id !== orgPermitida) {
+    throw new Error("Tarefa nao encontrada");
+  }
   const contas = await contasAtivas(admin, tarefa.organization_id);
   const saida: unknown[] = [];
   for (const conta of contas) {

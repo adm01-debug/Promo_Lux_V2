@@ -87,7 +87,7 @@ Deno.test("le o evento do Google, inclusive concluido e cancelado", () => {
   assertEquals(e?.inicio, "2026-12-24T13:00:00.000Z");
 });
 
-Deno.test("le o evento do Outlook tratando horario sem fuso como UTC", async () => {
+Deno.test("le o evento do Outlook tratando horario sem fuso como UTC", () => {
   const e = eventoDoProvedor({
     id: "m1",
     subject: "Ligacao",
