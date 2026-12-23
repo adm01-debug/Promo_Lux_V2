@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1169)",
    "SQL (504)",
-   "Markdown (129)",
+   "Markdown (130)",
    "JSON (42)",
    "JavaScript (33)",
    "Shell (27)",
@@ -792,12 +792,12 @@
    "arquivos_md": 4
   },
   {
-   "pasta": "docs/pendencias",
+   "pasta": "docs/auditoria-orfaos",
    "arquivos_md": 3
   },
   {
-   "pasta": "docs/auditoria-orfaos",
-   "arquivos_md": 2
+   "pasta": "docs/pendencias",
+   "arquivos_md": 3
   },
   {
    "pasta": "docs/audits",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a002ab1f8f8fcd2dd16f9f9a4425b96e6241842c",
+  "commit": "1029eca3ee97c47094e439e7fa715e9ade618d32",
   "branch": "main",
-  "data_commit": "2026-12-23T13:17:21Z",
+  "data_commit": "2026-12-23T15:14:21Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "1029eca",
+    "data": "2026-12-23",
+    "assunto": "docs(auditoria): re-scan de órfãos em src/ no commit a002ab1 (2026-12-23) (#731)"
+   },
    {
     "sha": "a002ab1",
     "data": "2026-12-23",
@@ -126,18 +131,13 @@
     "sha": "82b18ac",
     "data": "2026-12-16",
     "assunto": "feat(auditoria): stream de audit log para SIEM (gap H10) (#662)"
-   },
-   {
-    "sha": "8aaf595",
-    "data": "2026-12-15",
-    "assunto": "feat(bi): BI embutido por token publico (gap F8) (#659)"
    }
   ],
-  "arquivos_mudados_7d": 421,
+  "arquivos_mudados_7d": 424,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 889
+    "mudancas": 888
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -184,15 +184,15 @@
     "mudancas": 16
    },
    {
-    "pasta": "supabase/config.toml",
-    "mudancas": 16
-   },
-   {
     "pasta": "package-lock.json",
     "mudancas": 15
    },
    {
     "pasta": "src/App.tsx",
+    "mudancas": 15
+   },
+   {
+    "pasta": "src/components/automation",
     "mudancas": 15
    }
   ],
@@ -222,10 +222,6 @@
     "mudancas": 16
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 16
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 15
    },
@@ -235,6 +231,10 @@
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 15
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1955,
+  "arquivos_total": 1957,
   "arquivos_codigo": 1208,
   "linhas_codigo": 198740,
   "rotas": 17,
@@ -331,7 +331,7 @@
   "testes": 409,
   "workflows": 13,
   "scripts": 81,
-  "docs_md": 129
+  "docs_md": 130
  },
  "por_pasta": {
   "commitlint.config.cjs": {

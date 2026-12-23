@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): re-scan de órfãos em src/ no commit a002ab1 (2026-12-23) (#731)",
    "docs(design): registra a auditoria de design e o plano de 150 etapas (#729)",
    "chore: atualiza o grafo do Graphify [auto] (#728)",
    "fix(ci): incluir o próprio workflow no paths do push do db-migrations (#725)",
-   "fix(ci): restaura o replay com --clean --if-exists para a imagem de replay voltar a ser publicada (#723)",
-   "fix: consolida great-gates (A-016) e o substituto do Bitrix numa branch sobre a main atual, com Database Guards rodando de verdade (#720)"
+   "fix(ci): restaura o replay com --clean --if-exists para a imagem de replay voltar a ser publicada (#723)"
   ]
  },
  "pr_template": null,

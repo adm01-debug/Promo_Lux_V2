@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "a002ab1f8f8fcd2dd16f9f9a4425b96e6241842c",
+  "sha": "1029eca3ee97c47094e439e7fa715e9ade618d32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-23 13:47 UTC",
-  "files_total": 1980,
+  "generated_at": "2026-12-23 15:51 UTC",
+  "files_total": 1982,
   "code_files": 1716,
   "code_lines": 247504
  },
@@ -159352,10 +159352,21 @@
   }
  },
  "git": {
-  "sha": "a002ab1f8f8fcd2dd16f9f9a4425b96e6241842c",
+  "sha": "1029eca3ee97c47094e439e7fa715e9ade618d32",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "1029eca",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): re-scan de órfãos em src/ no commit a002ab1 (2026-12-23) (#731)",
+    "files": [
+     "docs/auditoria-orfaos/2026-12-14/README.md",
+     "docs/auditoria-orfaos/2026-12-23/README.md",
+     "docs/auditoria-orfaos/2026-12-23/itens.csv"
+    ]
+   },
    {
     "sha": "a002ab1",
     "date": "2026-12-23",
@@ -160081,17 +160092,6 @@
      "src/components/lux/AIAgentView.tsx",
      "supabase/functions/ai-agent/index.ts"
     ]
-   },
-   {
-    "sha": "fd1defd",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(edges): tempo-limite em message-send e nas chamadas internas do workflow-engine (#677)",
-    "files": [
-     "supabase/functions/message-send/index.ts",
-     "supabase/functions/workflow-engine/execucao.ts",
-     "supabase/functions/workflow-engine/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -160136,14 +160136,6 @@
     3
    ],
    [
-    "supabase/functions/workflow-engine/execucao.ts",
-    3
-   ],
-   [
-    "supabase/functions/workflow-engine/index.ts",
-    3
-   ],
-   [
     "graphify-out/GRAPH_REPORT.md",
     2
    ],
@@ -160173,6 +160165,14 @@
    ],
    [
     "src/components/lux/CompaniesMapView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/GmapsScraperView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/LushaIntelligenceView.tsx",
     2
    ]
   ]
