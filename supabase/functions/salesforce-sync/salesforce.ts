@@ -195,6 +195,7 @@ export async function gravarConta(
 // confiavel -- conta local sem esse id veio do LUX (ou e nova) e sera
 // empurrada no proximo push.
 
+
 export interface ContaMudada {
   Id: string;
   Name?: string | null;

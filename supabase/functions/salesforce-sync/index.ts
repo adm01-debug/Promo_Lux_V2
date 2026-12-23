@@ -88,7 +88,7 @@ Deno.serve(async (req: Request) => {
 
   const { data: integracao } = await supabase
     .from("org_integrations")
-    .select("id, config")
+    .select("id, config, last_synced_at")
     .eq("organization_id", orgId)
     .eq("provider", "salesforce")
     .eq("enabled", true)
