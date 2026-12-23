@@ -200,6 +200,8 @@ export function useOracleEnrichContact() {
     onError: (err: Error) => toast.error(`Enriquecimento falhou: ${err.message}`),
   });
 }
+
+
 // ============================================================================
 // Funil proprio (substitui o Bitrix24)
 // Mesmo formato de resposta do push antigo, para o painel nao precisar de dois
