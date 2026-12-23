@@ -45,8 +45,13 @@ export async function versaoDoConteudo(e: Evento): Promise<string> {
     e.concluido,
     e.cancelado,
   ]);
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonico));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const buf = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(canonico),
+  );
+  return [...new Uint8Array(buf)]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
 }
 
 export function eventoDaTarefa(t: Tarefa, id: string): Evento {
@@ -87,27 +92,44 @@ export async function decidir(
   if (evento.cancelado) {
     // Evento apagado na agenda e decisao do usuario la; nao ressuscita criando
     // outro, senao a agenda vira zumbi. A tarefa fica sem vinculo.
-    return { empurrar: false, aceitar: false, motivo: "evento_apagado_no_provedor" };
+    return {
+      empurrar: false,
+      aceitar: false,
+      motivo: "evento_apagado_no_provedor",
+    };
   }
 
-  const versaoTarefa = await versaoDoConteudo(eventoDaTarefa(tarefa, evento.id));
+  const versaoTarefa = await versaoDoConteudo(
+    eventoDaTarefa(tarefa, evento.id),
+  );
   const versaoEvento = await versaoDoConteudo(evento);
 
   const tarefaMudou = versaoTarefa !== vinculo.versao_enviada;
   const eventoMudou = versaoEvento !== vinculo.versao_recebida;
 
-  if (!tarefaMudou && !eventoMudou) return { empurrar: false, aceitar: false, motivo: "sem_mudanca" };
+  if (!tarefaMudou && !eventoMudou)
+    return { empurrar: false, aceitar: false, motivo: "sem_mudanca" };
 
-  if (tarefaMudou && !eventoMudou) return { empurrar: true, aceitar: false, motivo: "tarefa_mudou" };
-  if (!tarefaMudou && eventoMudou) return { empurrar: false, aceitar: true, motivo: "evento_mudou" };
+  if (tarefaMudou && !eventoMudou)
+    return { empurrar: true, aceitar: false, motivo: "tarefa_mudou" };
+  if (!tarefaMudou && eventoMudou)
+    return { empurrar: false, aceitar: true, motivo: "evento_mudou" };
 
   // Os dois mudaram: vence o mais recente. `atualizadoEm` ausente conta como antigo.
   const tTarefa = Date.parse(tarefa.updated_at);
   const tEvento = evento.atualizadoEm ? Date.parse(evento.atualizadoEm) : 0;
   if (Number.isFinite(tEvento) && tEvento > tTarefa) {
-    return { empurrar: false, aceitar: true, motivo: "ambos_mudaram_evento_mais_recente" };
+    return {
+      empurrar: false,
+      aceitar: true,
+      motivo: "ambos_mudaram_evento_mais_recente",
+    };
   }
-  return { empurrar: true, aceitar: false, motivo: "ambos_mudaram_tarefa_mais_recente" };
+  return {
+    empurrar: true,
+    aceitar: false,
+    motivo: "ambos_mudaram_tarefa_mais_recente",
+  };
 }
 
 /** Corpo do evento no formato do Google Calendar (events.insert / events.update). */
@@ -135,13 +157,22 @@ export function corpoOutlook(e: Evento) {
 }
 
 /** Le um evento de qualquer um dos dois provedores para o formato comum. */
-export function eventoDoProvedor(bruto: Record<string, unknown>, provedor: Provedor): Evento | null {
+export function eventoDoProvedor(
+  bruto: Record<string, unknown>,
+  provedor: Provedor,
+): Evento | null {
   if (provedor === "gmail") {
-    const inicio = (bruto.start as { dateTime?: string; date?: string } | undefined);
-    const fim = (bruto.end as { dateTime?: string; date?: string } | undefined);
-    const inicioIso = inicio?.dateTime ?? (inicio?.date ? `${inicio.date}T00:00:00.000Z` : null);
+    const inicio = bruto.start as
+      { dateTime?: string; date?: string } | undefined;
+    const fim = bruto.end as { dateTime?: string; date?: string } | undefined;
+    const inicioIso =
+      inicio?.dateTime ??
+      (inicio?.date ? `${inicio.date}T00:00:00.000Z` : null);
     if (!inicioIso) return null;
-    const privado = (bruto.extendedProperties as { private?: Record<string, string> } | undefined)?.private;
+    const privado = (
+      bruto.extendedProperties as
+        { private?: Record<string, string> } | undefined
+    )?.private;
     return {
       id: String(bruto.id ?? ""),
       titulo: String(bruto.summary ?? ""),
@@ -164,10 +195,22 @@ export function eventoDoProvedor(bruto: Record<string, unknown>, provedor: Prove
     descricao: corpo?.content ? corpo.content : null,
     // Graph devolve sem fuso quando `timeZone` nao vem preenchido; tratamos como UTC,
     // que e o mesmo fuso em que empurramos.
-    inicio: new Date(/[zZ]|[+-]\d\d:\d\d$/.test(inicio.dateTime) ? inicio.dateTime : `${inicio.dateTime}Z`).toISOString(),
-    fim: fim?.dateTime ? new Date(/[zZ]|[+-]\d\d:\d\d$/.test(fim.dateTime) ? fim.dateTime : `${fim.dateTime}Z`).toISOString() : null,
+    inicio: new Date(
+      /[zZ]|[+-]\d\d:\d\d$/.test(inicio.dateTime)
+        ? inicio.dateTime
+        : `${inicio.dateTime}Z`,
+    ).toISOString(),
+    fim: fim?.dateTime
+      ? new Date(
+          /[zZ]|[+-]\d\d:\d\d$/.test(fim.dateTime)
+            ? fim.dateTime
+            : `${fim.dateTime}Z`,
+        ).toISOString()
+      : null,
     concluido: bruto.isCompleted === true,
-    atualizadoEm: bruto.lastModifiedDateTime ? String(bruto.lastModifiedDateTime) : null,
+    atualizadoEm: bruto.lastModifiedDateTime
+      ? String(bruto.lastModifiedDateTime)
+      : null,
     cancelado: bruto.isCancelled === true,
   };
 }
