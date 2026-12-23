@@ -224,7 +224,8 @@ export const SettingsView = () => {
           {activeTab === "account" && (
             <div className="glass rounded-lg p-6 space-y-6">
               <h3 className="text-lg font-semibold text-foreground">Informações da Conta</h3>
-              <AvatarUploader nome={fullName} />
+              {/* Na demonstracao nao ha sessao: upload de avatar e senha ficam inertes. */}
+              {!isDemoMode && <AvatarUploader nome={fullName} />}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="settings-full-name" className="text-xs text-muted-foreground">Nome</Label>
@@ -240,6 +241,11 @@ export const SettingsView = () => {
                 <h4 className="text-sm font-medium text-foreground flex items-center gap-2">
                   <Shield className="h-4 w-4 text-primary" /> Alterar Senha
                 </h4>
+                {isDemoMode && (
+                  <p className="text-xs text-muted-foreground">
+                    Disponível depois de criar a conta: a demonstração não tem senha.
+                  </p>
+                )}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="settings-new-password" className="text-xs text-muted-foreground">Nova Senha</Label>
