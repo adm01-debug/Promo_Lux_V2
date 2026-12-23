@@ -22,6 +22,8 @@ describe("useDeals -- invalidacao respeita a organizacao ativa (etapa 110)", () 
   });
 
   it("a leitura espera a organizacao ativa estar resolvida", () => {
-    expect(source).toContain("enabled: !!user && !!activeOrgId");
+    // A demo (J8) libera a leitura sem organizacao de proposito; fora dela a
+    // regra da etapa 110 continua igual.
+    expect(source).toContain("enabled: isDemoMode || (!!user && !!activeOrgId)");
   });
 });
