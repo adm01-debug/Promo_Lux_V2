@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-23 17:44 UTC
+
+- **grants** adicionado (1): `public.consentimento_atual:authenticated`
+- **grants** alterado (3): `public.email_accounts:authenticated`, `public.organization_members:authenticated`, `public.organizations:authenticated`
+
 ## 2026-12-23 12:47 UTC
 
 - **cron jobs** adicionado (1): `277:crm-sync-6h`

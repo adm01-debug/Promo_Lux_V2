@@ -107,20 +107,6 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |
-
-
-Grants por coluna:
-
-| coluna | role | privilégios |
-|---|---|---|
-| created_at | authenticated | SELECT |
-| deleted_at | authenticated | SELECT |
-| id | authenticated | SELECT |
-| organization_id | authenticated | SELECT |
-| role | authenticated | SELECT |
-| scim_active | authenticated | SELECT |
-| scim_external_id | authenticated | SELECT |
-| user_id | authenticated | SELECT |

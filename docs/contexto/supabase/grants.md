@@ -128,6 +128,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.consent_records | authenticated | INSERT, SELECT |
 | public.consent_records | ci_guards_ro | SELECT |
 | public.consent_records | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.consentimento_atual | authenticated | SELECT |
 | public.consentimento_atual | ci_guards_ro | SELECT |
 | public.cron_http_archive | ci_guards_ro | SELECT |
 | public.cron_http_archive | service_role | SELECT |
@@ -171,7 +172,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.dlq_health_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.dlq_health_snapshots | ci_guards_ro | SELECT |
 | public.dlq_health_snapshots | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.email_accounts | authenticated | DELETE |
+| public.email_accounts | authenticated | DELETE, SELECT |
 | public.email_accounts | ci_guards_ro | SELECT |
 | public.email_accounts | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.email_suppressions | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -308,10 +309,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.organization_invites | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.organization_invites | ci_guards_ro | SELECT |
 | public.organization_invites | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.organization_members | authenticated | DELETE, INSERT, UPDATE |
+| public.organization_members | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.organization_members | ci_guards_ro | SELECT |
 | public.organization_members | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.organizations | authenticated | DELETE, INSERT, UPDATE |
+| public.organizations | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.organizations | ci_guards_ro | SELECT |
 | public.organizations | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.partition_advisories | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -494,47 +495,29 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | coluna | role | privilégios |
 |---|---|---|
-| public.email_accounts.active | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.created_at | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.deleted_at | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.delta_link | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.display_name | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.email | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.expires_at | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.history_id | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.id | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.last_error | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.last_polled_at | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.organization_id | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.provider | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.reconnect_attempts | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.reconnect_base_delay_seconds | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.reconnect_last_error | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.reconnect_max_attempts | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.reconnect_next_at | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.reconnect_required | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.scope | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.scope_type | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.updated_at | authenticated | INSERT, SELECT, UPDATE |
-| public.email_accounts.user_id | authenticated | INSERT, SELECT, UPDATE |
-| public.organization_members.created_at | authenticated | SELECT |
-| public.organization_members.deleted_at | authenticated | SELECT |
-| public.organization_members.id | authenticated | SELECT |
-| public.organization_members.organization_id | authenticated | SELECT |
-| public.organization_members.role | authenticated | SELECT |
-| public.organization_members.scim_active | authenticated | SELECT |
-| public.organization_members.scim_external_id | authenticated | SELECT |
-| public.organization_members.user_id | authenticated | SELECT |
-| public.organizations.cnpj_auto_enrich_enabled | authenticated | SELECT |
-| public.organizations.created_at | authenticated | SELECT |
-| public.organizations.id | authenticated | SELECT |
-| public.organizations.ip_allowlist_enabled | authenticated | SELECT |
-| public.organizations.mfa_required | authenticated | SELECT |
-| public.organizations.name | authenticated | SELECT |
-| public.organizations.owner_id | authenticated | SELECT |
-| public.organizations.scim_token_hash | authenticated | SELECT |
-| public.organizations.slug | authenticated | SELECT |
-| public.organizations.updated_at | authenticated | SELECT |
+| public.email_accounts.active | authenticated | INSERT, UPDATE |
+| public.email_accounts.created_at | authenticated | INSERT, UPDATE |
+| public.email_accounts.deleted_at | authenticated | INSERT, UPDATE |
+| public.email_accounts.delta_link | authenticated | INSERT, UPDATE |
+| public.email_accounts.display_name | authenticated | INSERT, UPDATE |
+| public.email_accounts.email | authenticated | INSERT, UPDATE |
+| public.email_accounts.expires_at | authenticated | INSERT, UPDATE |
+| public.email_accounts.history_id | authenticated | INSERT, UPDATE |
+| public.email_accounts.id | authenticated | INSERT, UPDATE |
+| public.email_accounts.last_error | authenticated | INSERT, UPDATE |
+| public.email_accounts.last_polled_at | authenticated | INSERT, UPDATE |
+| public.email_accounts.organization_id | authenticated | INSERT, UPDATE |
+| public.email_accounts.provider | authenticated | INSERT, UPDATE |
+| public.email_accounts.reconnect_attempts | authenticated | INSERT, UPDATE |
+| public.email_accounts.reconnect_base_delay_seconds | authenticated | INSERT, UPDATE |
+| public.email_accounts.reconnect_last_error | authenticated | INSERT, UPDATE |
+| public.email_accounts.reconnect_max_attempts | authenticated | INSERT, UPDATE |
+| public.email_accounts.reconnect_next_at | authenticated | INSERT, UPDATE |
+| public.email_accounts.reconnect_required | authenticated | INSERT, UPDATE |
+| public.email_accounts.scope | authenticated | INSERT, UPDATE |
+| public.email_accounts.scope_type | authenticated | INSERT, UPDATE |
+| public.email_accounts.updated_at | authenticated | INSERT, UPDATE |
+| public.email_accounts.user_id | authenticated | INSERT, UPDATE |
 
 
 ## Sequences (roles da API)

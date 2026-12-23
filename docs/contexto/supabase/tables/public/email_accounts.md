@@ -152,7 +152,7 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE |
+| authenticated | DELETE, SELECT |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |
 
@@ -161,26 +161,26 @@ Grants por coluna:
 
 | coluna | role | privilégios |
 |---|---|---|
-| active | authenticated | INSERT, SELECT, UPDATE |
-| created_at | authenticated | INSERT, SELECT, UPDATE |
-| deleted_at | authenticated | INSERT, SELECT, UPDATE |
-| delta_link | authenticated | INSERT, SELECT, UPDATE |
-| display_name | authenticated | INSERT, SELECT, UPDATE |
-| email | authenticated | INSERT, SELECT, UPDATE |
-| expires_at | authenticated | INSERT, SELECT, UPDATE |
-| history_id | authenticated | INSERT, SELECT, UPDATE |
-| id | authenticated | INSERT, SELECT, UPDATE |
-| last_error | authenticated | INSERT, SELECT, UPDATE |
-| last_polled_at | authenticated | INSERT, SELECT, UPDATE |
-| organization_id | authenticated | INSERT, SELECT, UPDATE |
-| provider | authenticated | INSERT, SELECT, UPDATE |
-| reconnect_attempts | authenticated | INSERT, SELECT, UPDATE |
-| reconnect_base_delay_seconds | authenticated | INSERT, SELECT, UPDATE |
-| reconnect_last_error | authenticated | INSERT, SELECT, UPDATE |
-| reconnect_max_attempts | authenticated | INSERT, SELECT, UPDATE |
-| reconnect_next_at | authenticated | INSERT, SELECT, UPDATE |
-| reconnect_required | authenticated | INSERT, SELECT, UPDATE |
-| scope | authenticated | INSERT, SELECT, UPDATE |
-| scope_type | authenticated | INSERT, SELECT, UPDATE |
-| updated_at | authenticated | INSERT, SELECT, UPDATE |
-| user_id | authenticated | INSERT, SELECT, UPDATE |
+| active | authenticated | INSERT, UPDATE |
+| created_at | authenticated | INSERT, UPDATE |
+| deleted_at | authenticated | INSERT, UPDATE |
+| delta_link | authenticated | INSERT, UPDATE |
+| display_name | authenticated | INSERT, UPDATE |
+| email | authenticated | INSERT, UPDATE |
+| expires_at | authenticated | INSERT, UPDATE |
+| history_id | authenticated | INSERT, UPDATE |
+| id | authenticated | INSERT, UPDATE |
+| last_error | authenticated | INSERT, UPDATE |
+| last_polled_at | authenticated | INSERT, UPDATE |
+| organization_id | authenticated | INSERT, UPDATE |
+| provider | authenticated | INSERT, UPDATE |
+| reconnect_attempts | authenticated | INSERT, UPDATE |
+| reconnect_base_delay_seconds | authenticated | INSERT, UPDATE |
+| reconnect_last_error | authenticated | INSERT, UPDATE |
+| reconnect_max_attempts | authenticated | INSERT, UPDATE |
+| reconnect_next_at | authenticated | INSERT, UPDATE |
+| reconnect_required | authenticated | INSERT, UPDATE |
+| scope | authenticated | INSERT, UPDATE |
+| scope_type | authenticated | INSERT, UPDATE |
+| updated_at | authenticated | INSERT, UPDATE |
+| user_id | authenticated | INSERT, UPDATE |

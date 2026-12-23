@@ -211,22 +211,6 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |
-
-
-Grants por coluna:
-
-| coluna | role | privilégios |
-|---|---|---|
-| cnpj_auto_enrich_enabled | authenticated | SELECT |
-| created_at | authenticated | SELECT |
-| id | authenticated | SELECT |
-| ip_allowlist_enabled | authenticated | SELECT |
-| mfa_required | authenticated | SELECT |
-| name | authenticated | SELECT |
-| owner_id | authenticated | SELECT |
-| scim_token_hash | authenticated | SELECT |
-| slug | authenticated | SELECT |
-| updated_at | authenticated | SELECT |

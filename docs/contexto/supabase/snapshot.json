@@ -49506,289 +49506,163 @@
         {
           "column": "active",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "created_at",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "deleted_at",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "delta_link",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "display_name",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "email",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "expires_at",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "history_id",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "id",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "last_error",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "last_polled_at",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "organization_id",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "provider",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "reconnect_attempts",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "reconnect_base_delay_seconds",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "reconnect_last_error",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "reconnect_max_attempts",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "reconnect_next_at",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "reconnect_required",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "scope",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "scope_type",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "updated_at",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "user_id",
           "grantee": "authenticated",
-          "privileges": "INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
-        },
-        {
-          "column": "created_at",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organization_members"
-        },
-        {
-          "column": "deleted_at",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organization_members"
-        },
-        {
-          "column": "id",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organization_members"
-        },
-        {
-          "column": "organization_id",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organization_members"
-        },
-        {
-          "column": "role",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organization_members"
-        },
-        {
-          "column": "scim_active",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organization_members"
-        },
-        {
-          "column": "scim_external_id",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organization_members"
-        },
-        {
-          "column": "user_id",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organization_members"
-        },
-        {
-          "column": "cnpj_auto_enrich_enabled",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organizations"
-        },
-        {
-          "column": "created_at",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organizations"
-        },
-        {
-          "column": "id",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organizations"
-        },
-        {
-          "column": "ip_allowlist_enabled",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organizations"
-        },
-        {
-          "column": "mfa_required",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organizations"
-        },
-        {
-          "column": "name",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organizations"
-        },
-        {
-          "column": "owner_id",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organizations"
-        },
-        {
-          "column": "scim_token_hash",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organizations"
-        },
-        {
-          "column": "slug",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organizations"
-        },
-        {
-          "column": "updated_at",
-          "grantee": "authenticated",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "organizations"
         }
       ],
       "default_privileges": [
@@ -54346,6 +54220,12 @@
           "table": "consent_records"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "consentimento_atual"
+        },
+        {
           "grantee": "ci_guards_ro",
           "privileges": "SELECT",
           "schema": "public",
@@ -54605,7 +54485,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE",
+          "privileges": "DELETE, SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
@@ -55427,7 +55307,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, UPDATE",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "organization_members"
         },
@@ -55445,7 +55325,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, UPDATE",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "organizations"
         },
