@@ -25,7 +25,6 @@ export const DEMO_UNSUPPORTED_VIEWS: readonly View[] = [
   "scrape-results",
   "map",
   "organizations",
-  "deals",
   "integrations",
   "org-violations",
   "rls-discovery",
