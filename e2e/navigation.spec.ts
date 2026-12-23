@@ -127,10 +127,12 @@ test.describe("Demo Mode — Navigation", () => {
     await expect(page.getByText("Novo Workflow")).toHaveCount(0);
   });
 
-  // Analytics, Agente IA e Configurações estão em DEMO_UNSUPPORTED_VIEWS
+  // Analytics, Agente IA e Configurar IPC estão em DEMO_UNSUPPORTED_VIEWS
   // (src/lib/demoViews.ts): na demonstração o produto troca o conteúdo pelo
   // aviso de DemoNotice de propósito, porque não há dado de exemplo para elas.
   // O teste cobra esse comportamento real, não o conteúdo da sessão logada.
+  // `settings` saiu dessa lista: abre na aba da conta com leitura da própria
+  // sessão de demonstração (ver src/lib/demoViews.ts).
   // 15s porque cada view é React.lazy e o primeiro import, no vite dev,
   // transforma o grafo do módulo sob demanda.
   test("Analytics mostra o aviso de demonstração (sem dado de exemplo)", async ({ page }) => {
