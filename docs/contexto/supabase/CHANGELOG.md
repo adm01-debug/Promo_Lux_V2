@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-23 12:47 UTC
+
+- **cron jobs** adicionado (1): `277:crm-sync-6h`
+- **cron jobs** removido (1): `266:crm-sync-6h`
+
 ## 2026-12-22 21:26 UTC
 
 - **colunas** adicionado (28): `public.consent_records.base_legal`, `public.consent_records.company_id`, `public.consent_records.created_at`, `public.consent_records.created_by`, `public.consent_records.evidencia`, `public.consent_records.finalidade`, `public.consent_records.id`, `public.consent_records.organization_id`, `public.consent_records.origem`, `public.consent_records.stakeholder_id`, `public.consent_records.status`, `public.consent_records.subject_email`, `public.consentimento_atual.base_legal`, `public.consentimento_atual.company_id`, `public.consentimento_atual.created_by`, `public.consentimento_atual.decidido_em`, `public.consentimento_atual.evidencia`, `public.consentimento_atual.finalidade`, `public.consentimento_atual.organization_id`, `public.consentimento_atual.origem`, `public.consentimento_atual.stakeholder_id`, `public.consentimento_atual.status`, `public.consentimento_atual.subject_email`, `public.lusha_contacts.card_stage`, `public.lusha_contacts.crm_card_id`, `public.lusha_contacts.crm_contact_id`, `public.organization_invites.email`, `public.organizations.cnpj_auto_enrich_enabled`

@@ -35665,15 +35665,6 @@
         },
         {
           "active": true,
-          "command": "\n    with orgs as (\n      select distinct organization_id, provider\n      from public.org_integrations\n      where enabled\n        and provider in ('hubspot', 'salesforce', 'pipedrive')\n    ), chamadas as (\n      select net.http_post(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/' ||\n               (case provider\n                  when 'hubspot' then 'hubspot-sync'\n                  when 'salesforce' then 'salesforce-sync'\n                  else 'pipedrive-sync'\n                end),\n        headers := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        body := jsonb_build_object('org_id', organization_id)\n                || case when provider = 'hubspot'\n                        then jsonb_build_object('action', 'both')\n                        else '{}'::jsonb\n                   end,\n        timeout_milliseconds := 120000\n      ) as req\n      from orgs\n    )\n    select count(*) from chamadas;\n    ",
-          "database": "postgres",
-          "jobid": 266,
-          "jobname": "crm-sync-6h",
-          "schedule": "40 */6 * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "\n      select net.http_post(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/workflow-engine?action=resume&limit=10',\n        headers := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        body := jsonb_build_object('trigger', 'cron-resume', 'at', now()),\n        timeout_milliseconds := 120000\n      );\n    ",
           "database": "postgres",
           "jobid": 267,
@@ -35715,6 +35706,15 @@
           "jobid": 276,
           "jobname": "account-deletion-due-daily",
           "schedule": "40 4 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n    with orgs as (\n      select distinct organization_id, provider\n      from public.org_integrations\n      where enabled\n        and provider in ('hubspot', 'salesforce', 'pipedrive')\n    ), chamadas as (\n      select net.http_post(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/' ||\n               (case provider\n                  when 'hubspot' then 'hubspot-sync'\n                  when 'salesforce' then 'salesforce-sync'\n                  else 'pipedrive-sync'\n                end),\n        headers := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        body := jsonb_build_object('org_id', organization_id)\n                || jsonb_build_object('action', 'both'),\n        timeout_milliseconds := 120000\n      ) as req\n      from orgs\n    )\n    select count(*) from chamadas;\n    ",
+          "database": "postgres",
+          "jobid": 277,
+          "jobname": "crm-sync-6h",
+          "schedule": "40 */6 * * *",
           "username": "postgres"
         }
       ]
