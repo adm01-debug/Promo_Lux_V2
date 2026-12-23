@@ -201,6 +201,13 @@ export function useOracleEnrichContact() {
   });
 }
 
+
+// ============================================================================
+// Funil proprio (substitui o Bitrix24)
+// Mesmo formato de resposta do push antigo, para o painel nao precisar de dois
+// caminhos. Ver supabase/functions/oracle-push-crm/index.ts.
+// ============================================================================
+
 export interface PushCrmInput {
   contact_ids: string[];
   /** Empresa do app a vincular; vazio = casa pelo dominio do e-mail. */
