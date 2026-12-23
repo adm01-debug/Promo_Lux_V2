@@ -17,7 +17,6 @@ export interface LushaCreditUsageRow {
   id: string;
   organization_id: string;
   user_id: string | null;
-  bitrix_card_id: string | null;
   company_name: string | null;
   domain: string | null;
   endpoint: string;
@@ -58,7 +57,7 @@ export interface LushaCreditUsageSummary {
 }
 
 const USAGE_COLUMNS =
-  "id, organization_id, user_id, bitrix_card_id, company_name, domain, endpoint, operation, api_version, success, credits_charged, records_returned, request_id, error_code, created_at";
+  "id, organization_id, user_id, company_name, domain, endpoint, operation, api_version, success, credits_charged, records_returned, request_id, error_code, created_at";
 
 /** Primeiro instante do mês corrente (UTC) — início da janela exibida. */
 export function monthStartIso(now: Date = new Date()): string {
