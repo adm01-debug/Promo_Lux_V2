@@ -83,7 +83,7 @@ CREATE POLICY "public_api_event_stream_select_org" ON public.public_api_event_st
 GRANT SELECT ON public.public_api_event_stream TO authenticated;
 GRANT ALL ON public.public_api_event_stream TO service_role;
 -- A sequencia do IDENTITY precisa de grant proprio para o service_role.
-GRANT USAGE, SELECT ON SEQUENCE public.public_api_event_stream_seq_id_seq TO service_role;
+GRANT USAGE, SELECT ON SEQUENCE public.public_api_event_stream_seq_seq TO service_role;
 
 -- ---------------------------------------------------------------------------
 -- 1. Trigger de polling por linha
