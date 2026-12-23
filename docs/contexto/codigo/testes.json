@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 415,
+ "total": 416,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 391
+  "unit": 392
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 347
+   "arquivos": 348
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2912,6 +2912,15 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/cors-cabecalhos-guarda.test.ts",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [
+    "supabase/functions/_shared/cors.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
    "tipo": "unit",
    "linhas": 67,
@@ -4116,7 +4125,7 @@
   "supabase/functions/_shared/company-domain.ts": 1,
   "supabase/functions/_shared/company-validation.ts": 1,
   "supabase/functions/_shared/conversation-intel-core.ts": 1,
-  "supabase/functions/_shared/cors.ts": 2,
+  "supabase/functions/_shared/cors.ts": 3,
   "supabase/functions/_shared/crm-empresa.ts": 2,
   "supabase/functions/_shared/crm-funil.ts": 1,
   "supabase/functions/_shared/cron-auth.ts": 1,

@@ -3564,9 +3564,11 @@
    "supabase/functions/_shared/web-scrape/robots.ts"
   ],
   "supabase/functions/admin-list-companies/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/erro-resposta.ts"
   ],
   "supabase/functions/ai-agent/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/llm-config.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts"
@@ -3698,6 +3700,7 @@
   ],
   "supabase/functions/gmaps-proxy/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/gmaps-mapper.ts",
@@ -3711,6 +3714,7 @@
    "supabase/functions/_shared/tracing.ts"
   ],
   "supabase/functions/health/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/llm-config.ts",
    "supabase/functions/_shared/log-estruturado.ts"
@@ -3754,12 +3758,17 @@
    "supabase/functions/_shared/lead-score-context.ts",
    "supabase/functions/_shared/llm-config.ts"
   ],
+  "supabase/functions/lusha-cookie-health/index.ts": [
+   "supabase/functions/_shared/cors.ts"
+  ],
   "supabase/functions/lusha-decision-makers/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/lusha-credit-log.ts",
    "supabase/functions/_shared/org-credit-budget.ts"
   ],
   "supabase/functions/lusha-reveal/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/lusha-credit-log.ts",
    "supabase/functions/_shared/org-credit-budget.ts",
@@ -3767,6 +3776,7 @@
   ],
   "supabase/functions/lusha-search/index.ts": [
    "supabase/functions/_shared/api-rate-limit.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/departmentMap.ts",
    "supabase/functions/_shared/notification-preferences.ts"
   ],
@@ -3777,6 +3787,7 @@
    "supabase/functions/_shared/request-ip.ts"
   ],
   "supabase/functions/message-send/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/log-estruturado.ts"
@@ -3786,9 +3797,13 @@
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/news-signals.ts"
   ],
+  "supabase/functions/oracle-cookies-preflight/index.ts": [
+   "supabase/functions/_shared/cors.ts"
+  ],
   "supabase/functions/oracle-enrich-contact/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
    "supabase/functions/_shared/cookies.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/enrichment-waterfall.ts",
    "supabase/functions/_shared/leadcontact-client.ts",
    "supabase/functions/_shared/oracle-logger.ts",
@@ -3815,6 +3830,7 @@
    "supabase/functions/_shared/circuit-breaker.ts",
    "supabase/functions/_shared/company-domain.ts",
    "supabase/functions/_shared/cookies.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/lead-identity.ts",
    "supabase/functions/_shared/linkedin-url.ts",
    "supabase/functions/_shared/lusha-client.ts",
@@ -3888,6 +3904,7 @@
    "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/rls-tests/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/request-ip.ts",
    "supabase/functions/_shared/rlsTableRegistry.ts",
    "supabase/functions/rls-tests/_fixtures.ts"
@@ -4030,6 +4047,7 @@
   "supabase/functions/workflow-engine/index.ts": [
    "supabase/functions/_shared/aviso-por-push.ts",
    "supabase/functions/_shared/companies-upsert.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/domain/ipc/scoring.ts",
    "supabase/functions/_shared/email-da-organizacao.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1ce60ee2f2` · branch `main` · 2026-12-23 20:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `250d78137d` · branch `main` · 2026-12-23 21:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3240,7 +3240,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3313 testes em 395 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3316 testes em 396 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3544,7 +3544,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/GradientAvatar.test.tsx` | 4 | GradientAvatar · usa as iniciais quando não há src · troca para as iniciais quando a imagem falha (antes ficava ícone quebrado) · renderiza a imagem quando há src válido |
 | `src/components/lux/__tests__/ICPConfigView.test.tsx` | 4 | useICPConfig (mocked) · returns activeConfig with criteria · returns isLoading false · returns save function |
 | `src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx` | 4 | LostReasonsDialog — valor perdido por moeda (etapa 120) · nao soma moedas diferentes no valor perdido · mostra o valor do motivo por moeda ao lado da contagem · sem negocios perdidos, nao afirma valor nenhum |
-| … +95 linhas — lista completa em `context.json` | | |
+| … +96 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

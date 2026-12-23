@@ -57,6 +57,7 @@
   "supabase/functions/_shared/__tests__/company-validation.test.ts",
   "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
   "supabase/functions/_shared/__tests__/corpo-de-terceiro-com-teto.test.ts",
+  "supabase/functions/_shared/__tests__/cors-cabecalhos-guarda.test.ts",
   "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
   "supabase/functions/_shared/__tests__/cors.test.ts",
   "supabase/functions/_shared/__tests__/crm-empresa.test.ts",
@@ -223,7 +224,7 @@
    "nome": "admin-list-companies",
    "entrada": "supabase/functions/admin-list-companies/index.ts",
    "arquivos": 1,
-   "linhas": 146,
+   "linhas": 147,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -246,6 +247,7 @@
     "promo-lux-v2.vercel.app"
    ],
    "usa_shared": [
+    "cors.ts",
     "erro-resposta.ts"
    ],
    "chamada_pelo_front": [],
@@ -258,7 +260,7 @@
    "nome": "ai-agent",
    "entrada": "supabase/functions/ai-agent/index.ts",
    "arquivos": 1,
-   "linhas": 325,
+   "linhas": 326,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -285,6 +287,7 @@
     "promo-lux-v2.vercel.app"
    ],
    "usa_shared": [
+    "cors.ts",
     "fetch-timeout.ts",
     "llm-config.ts",
     "org-function-rate-limit.ts"
@@ -1256,6 +1259,7 @@
    ],
    "usa_shared": [
     "circuit-breaker.ts",
+    "cors.ts",
     "cron-auth.ts",
     "fetch-timeout.ts",
     "gmaps-mapper.ts",
@@ -1280,7 +1284,7 @@
    "nome": "health",
    "entrada": "supabase/functions/health/index.ts",
    "arquivos": 1,
-   "linhas": 163,
+   "linhas": 164,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1304,6 +1308,7 @@
     "promo-lux-v2.vercel.app"
    ],
    "usa_shared": [
+    "cors.ts",
     "cron-auth.ts",
     "llm-config.ts",
     "log-estruturado.ts"
@@ -1587,7 +1592,7 @@
    "nome": "lusha-cookie-health",
    "entrada": "supabase/functions/lusha-cookie-health/index.ts",
    "arquivos": 1,
-   "linhas": 194,
+   "linhas": 195,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1607,7 +1612,9 @@
     "promo-lux-v2.vercel.app",
     "supabase.atomicabr.com.br"
    ],
-   "usa_shared": [],
+   "usa_shared": [
+    "cors.ts"
+   ],
    "chamada_pelo_front": [
     "src/components/lux/lusha/LushaCookieHealthBanner.tsx"
    ],
@@ -1620,7 +1627,7 @@
    "nome": "lusha-decision-makers",
    "entrada": "supabase/functions/lusha-decision-makers/index.ts",
    "arquivos": 1,
-   "linhas": 872,
+   "linhas": 873,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1643,6 +1650,7 @@
     "promo-lux-v2.vercel.app"
    ],
    "usa_shared": [
+    "cors.ts",
     "fetch-timeout.ts",
     "lusha-credit-log.ts",
     "org-credit-budget.ts"
@@ -1659,7 +1667,7 @@
    "nome": "lusha-reveal",
    "entrada": "supabase/functions/lusha-reveal/index.ts",
    "arquivos": 2,
-   "linhas": 516,
+   "linhas": 517,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1683,6 +1691,7 @@
     "promo-lux-v2.vercel.app"
    ],
    "usa_shared": [
+    "cors.ts",
     "fetch-timeout.ts",
     "lusha-credit-log.ts",
     "org-credit-budget.ts"
@@ -1697,7 +1706,7 @@
    "nome": "lusha-search",
    "entrada": "supabase/functions/lusha-search/index.ts",
    "arquivos": 1,
-   "linhas": 657,
+   "linhas": 658,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1730,6 +1739,7 @@
    ],
    "usa_shared": [
     "api-rate-limit.ts",
+    "cors.ts",
     "departmentMap.ts",
     "notification-preferences.ts"
    ],
@@ -1816,7 +1826,7 @@
    "nome": "message-send",
    "entrada": "supabase/functions/message-send/index.ts",
    "arquivos": 1,
-   "linhas": 381,
+   "linhas": 382,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1844,6 +1854,7 @@
     "promo-lux-v2.vercel.app"
    ],
    "usa_shared": [
+    "cors.ts",
     "cron-auth.ts",
     "fetch-timeout.ts",
     "log-estruturado.ts"
@@ -1896,7 +1907,7 @@
    "nome": "oracle-cookies-preflight",
    "entrada": "supabase/functions/oracle-cookies-preflight/index.ts",
    "arquivos": 1,
-   "linhas": 227,
+   "linhas": 228,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1919,7 +1930,9 @@
     "promo-lux-v2.vercel.app",
     "supabase.atomicabr.com.br"
    ],
-   "usa_shared": [],
+   "usa_shared": [
+    "cors.ts"
+   ],
    "chamada_pelo_front": [
     "src/hooks/useOracleV2.ts"
    ],
@@ -1932,7 +1945,7 @@
    "nome": "oracle-enrich-contact",
    "entrada": "supabase/functions/oracle-enrich-contact/index.ts",
    "arquivos": 1,
-   "linhas": 462,
+   "linhas": 463,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1957,6 +1970,7 @@
    "usa_shared": [
     "circuit-breaker.ts",
     "cookies.ts",
+    "cors.ts",
     "enrichment-waterfall.ts",
     "leadcontact-client.ts",
     "oracle-logger.ts",
@@ -2050,7 +2064,7 @@
    "nome": "oracle-search-decisors",
    "entrada": "supabase/functions/oracle-search-decisors/index.ts",
    "arquivos": 1,
-   "linhas": 817,
+   "linhas": 818,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2081,6 +2095,7 @@
     "circuit-breaker.ts",
     "company-domain.ts",
     "cookies.ts",
+    "cors.ts",
     "lead-identity.ts",
     "linkedin-url.ts",
     "lusha-client.ts",
@@ -2495,7 +2510,7 @@
    "nome": "rls-tests",
    "entrada": "supabase/functions/rls-tests/index.ts",
    "arquivos": 2,
-   "linhas": 740,
+   "linhas": 741,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2524,6 +2539,7 @@
     "promo-lux-v2.vercel.app"
    ],
    "usa_shared": [
+    "cors.ts",
     "request-ip.ts",
     "rlsTableRegistry.ts"
    ],
@@ -3266,7 +3282,7 @@
    "nome": "workflow-engine",
    "entrada": "supabase/functions/workflow-engine/index.ts",
    "arquivos": 4,
-   "linhas": 3157,
+   "linhas": 3158,
    "verify_jwt": true,
    "metodos": [
     "DELETE",
@@ -3319,6 +3335,7 @@
    "usa_shared": [
     "aviso-por-push.ts",
     "companies-upsert.ts",
+    "cors.ts",
     "cron-auth.ts",
     "email-da-organizacao.ts",
     "erro-resposta.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1ce60ee2f29375a9f25f73a6bbf119709b776f32",
+  "sha": "250d78137d1c3316eba2c637f8a1618bc82d8354",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-23 20:19 UTC",
-  "files_total": 1993,
-  "code_files": 1727,
-  "code_lines": 248740
+  "generated_at": "2026-12-23 21:04 UTC",
+  "files_total": 1994,
+  "code_files": 1728,
+  "code_lines": 248790
  },
  "version": "1.3.2",
- "facts_hash": "c80e7177814e0aca",
+ "facts_hash": "782707ae72095e39",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 734,
+   ".ts": 735,
    ".sql": 505,
    ".tsx": 445,
    ".mjs": 30,
@@ -49036,8 +49036,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 298,
-   "lines": 52372,
+   "files": 299,
+   "lines": 52422,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -49139,7 +49139,7 @@
     "company-validation.ts: normalizeCnpj, isValidCnpj, validateCompanyPayload",
     "conversation-intel-core.ts: SegmentoTranscricao, TalkRatio, AnaliseNormalizada, MAX_AUDIO_BYTES, MAX_TRANSCRICAO_SEGMENTOS, FORMATOS_DE_AUDIO",
     "cookies.ts: ServicoCookie, VaultCookie, CookieVaultUnavailable, CookieNotReady, fetchAllCookies, getCookie",
-    "cors.ts: CorsHeaders, corsHeaders, ORIGENS_PERMITIDAS, origemPermitida, corsPara",
+    "cors.ts: CABECALHOS_SDK, CorsHeaders, corsHeaders, ORIGENS_PERMITIDAS, origemPermitida, corsPara",
     "crm-empresa.ts: EmpresaParaCrm, dominioDaEmpresa, textoOuVazio, inteiroOuVazio, semIndefinidos",
     "crm-funil.ts: CrmStatus, ContactParaCrm, ResultadoCrm, dominioDoEmail, digitosTelefone, chaveLinkedin",
     "cron-auth.ts: timingSafeEqual, requestToken, isCronAuthorized",
@@ -84829,6 +84829,18 @@
    {
     "file": "supabase/functions/_shared/__tests__/corpo-de-terceiro-com-teto.test.ts",
     "name": "${edge} não lê corpo de resposta sem teto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cors-cabecalhos-guarda.test.ts",
+    "name": "toda function aceita os cabecalhos que a tela envia"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cors-cabecalhos-guarda.test.ts",
+    "name": "a lista unica inclui traceparent"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cors-cabecalhos-guarda.test.ts",
+    "name": "nenhuma function escreve a lista a mao"
    },
    {
     "file": "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
@@ -144495,8 +144507,9 @@
   },
   "supabase/functions/_shared/cors.ts": {
    "path": "supabase/functions/_shared/cors.ts",
-   "lines": 117,
+   "lines": 122,
    "exports": [
+    "const CABECALHOS_SDK",
     "type CorsHeaders",
     "const corsHeaders",
     "const ORIGENS_PERMITIDAS",
@@ -146819,6 +146832,22 @@
     "${edge} não lê corpo de resposta sem teto"
    ]
   },
+  "supabase/functions/_shared/__tests__/cors-cabecalhos-guarda.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/cors-cabecalhos-guarda.test.ts",
+   "lines": 32,
+   "is_test": true,
+   "params": [
+    {
+     "name": "RAIZ",
+     "value": "\"supabase/functions\""
+    }
+   ],
+   "tests": [
+    "toda function aceita os cabecalhos que a tela envia",
+    "a lista unica inclui traceparent",
+    "nenhuma function escreve a lista a mao"
+   ]
+  },
   "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts": {
    "path": "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
    "lines": 67,
@@ -148602,7 +148631,7 @@
   },
   "supabase/functions/admin-list-companies/index.ts": {
    "path": "supabase/functions/admin-list-companies/index.ts",
-   "lines": 146,
+   "lines": 147,
    "tables": [
     {
      "table": "organization_members",
@@ -148656,7 +148685,7 @@
   },
   "supabase/functions/ai-agent/index.ts": {
    "path": "supabase/functions/ai-agent/index.ts",
-   "lines": 325,
+   "lines": 326,
    "tables": [
     {
      "table": "organization_members",
@@ -151116,7 +151145,7 @@
   },
   "supabase/functions/health/index.ts": {
    "path": "supabase/functions/health/index.ts",
-   "lines": 163,
+   "lines": 164,
    "tables": [
     {
      "table": "organizations",
@@ -151824,7 +151853,7 @@
   },
   "supabase/functions/lusha-cookie-health/index.ts": {
    "path": "supabase/functions/lusha-cookie-health/index.ts",
-   "lines": 194,
+   "lines": 195,
    "env": [
     "EXTERNAL_VAULT_ANON_KEY",
     "SUPABASE_ANON_KEY",
@@ -151890,7 +151919,7 @@
   },
   "supabase/functions/lusha-decision-makers/index.ts": {
    "path": "supabase/functions/lusha-decision-makers/index.ts",
-   "lines": 872,
+   "lines": 873,
    "tables": [
     {
      "table": "organization_members",
@@ -151970,7 +151999,7 @@
   },
   "supabase/functions/lusha-reveal/index.ts": {
    "path": "supabase/functions/lusha-reveal/index.ts",
-   "lines": 389,
+   "lines": 390,
    "rpc": [
     "check_oracle_rate_limit",
     "default_org_for_current_user"
@@ -152074,7 +152103,7 @@
   },
   "supabase/functions/lusha-search/index.ts": {
    "path": "supabase/functions/lusha-search/index.ts",
-   "lines": 657,
+   "lines": 658,
    "tables": [
     {
      "table": "organization_members",
@@ -152390,7 +152419,7 @@
   },
   "supabase/functions/message-send/index.ts": {
    "path": "supabase/functions/message-send/index.ts",
-   "lines": 381,
+   "lines": 382,
    "tables": [
     {
      "table": "message_logs",
@@ -152651,7 +152680,7 @@
   },
   "supabase/functions/oracle-cookies-preflight/index.ts": {
    "path": "supabase/functions/oracle-cookies-preflight/index.ts",
-   "lines": 227,
+   "lines": 228,
    "tables": [
     {
      "table": "automation_execution_logs",
@@ -152711,7 +152740,7 @@
   },
   "supabase/functions/oracle-enrich-contact/index.ts": {
    "path": "supabase/functions/oracle-enrich-contact/index.ts",
-   "lines": 462,
+   "lines": 463,
    "tables": [
     {
      "table": "enrichment_provider_pricing",
@@ -153184,7 +153213,7 @@
   },
   "supabase/functions/oracle-search-decisors/index.ts": {
    "path": "supabase/functions/oracle-search-decisors/index.ts",
-   "lines": 817,
+   "lines": 818,
    "tables": [
     {
      "table": "lusha_search_sessions",
@@ -154716,7 +154745,7 @@
   },
   "supabase/functions/rls-tests/index.ts": {
    "path": "supabase/functions/rls-tests/index.ts",
-   "lines": 499,
+   "lines": 500,
    "tables": [
     {
      "table": "audit_logs",
@@ -157137,7 +157166,7 @@
   },
   "supabase/functions/workflow-engine/index.ts": {
    "path": "supabase/functions/workflow-engine/index.ts",
-   "lines": 1085,
+   "lines": 1086,
    "tables": [
     {
      "table": "organization_members",
@@ -160150,10 +160179,34 @@
   }
  },
  "git": {
-  "sha": "1ce60ee2f29375a9f25f73a6bbf119709b776f32",
+  "sha": "250d78137d1c3316eba2c637f8a1618bc82d8354",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "250d781",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(functions): 14 funcoes voltam a atender a tela (#736)",
+    "files": [
+     "supabase/functions/_shared/__tests__/cors-cabecalhos-guarda.test.ts",
+     "supabase/functions/_shared/cors.ts",
+     "supabase/functions/admin-list-companies/index.ts",
+     "supabase/functions/ai-agent/index.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
+     "supabase/functions/health/index.ts",
+     "supabase/functions/lusha-cookie-health/index.ts",
+     "supabase/functions/lusha-decision-makers/index.ts",
+     "supabase/functions/lusha-reveal/index.ts",
+     "supabase/functions/lusha-search/index.ts",
+     "supabase/functions/message-send/index.ts",
+     "supabase/functions/oracle-cookies-preflight/index.ts",
+     "supabase/functions/oracle-enrich-contact/index.ts",
+     "supabase/functions/oracle-search-decisors/index.ts",
+     "supabase/functions/rls-tests/index.ts",
+     "supabase/functions/workflow-engine/index.ts"
+    ]
+   },
    {
     "sha": "1ce60ee",
     "date": "2026-12-23",
@@ -160889,29 +160942,6 @@
      "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
      "supabase/migrations/20261214231000_audit_stream_cron.sql"
     ]
-   },
-   {
-    "sha": "8aaf595",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(bi): BI embutido por token publico (gap F8) (#659)",
-    "files": [
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "src/App.tsx",
-     "src/components/lux/IntegrationsView.tsx",
-     "src/components/lux/integrations/BiEmbedPanel.tsx",
-     "src/hooks/useApiKeys.ts",
-     "src/hooks/useBiEmbedTokens.ts",
-     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-     "src/integrations/supabase/types.ts",
-     "src/integrations/supabase/withOrg.ts",
-     "src/lib/__tests__/bi-embed.test.ts",
-     "src/lib/bi-embed.ts",
-     "src/pages/EmbedBI.tsx",
-     "supabase/config.toml",
-     "supabase/functions/bi-embed/index.ts",
-     "supabase/migrations/20261214220000_bi_embed_f8.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -160920,11 +160950,27 @@
     5
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "supabase/functions/gmaps-proxy/index.ts",
     4
    ],
    [
+    "supabase/functions/lusha-search/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/rls-tests/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/workflow-engine/index.ts",
+    3
+   ],
+   [
     "docs/auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     3
    ],
    [
@@ -160932,19 +160978,7 @@
     3
    ],
    [
-    "src/App.tsx",
-    3
-   ],
-   [
     "src/components/lux/SettingsView.tsx",
-    3
-   ],
-   [
-    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    3
-   ],
-   [
-    "src/integrations/supabase/withOrg.ts",
     3
    ],
    [
@@ -160952,12 +160986,12 @@
     3
    ],
    [
-    "supabase/config.toml",
-    3
+    "supabase/functions/lusha-reveal/index.ts",
+    2
    ],
    [
-    "supabase/functions/gmaps-proxy/index.ts",
-    3
+    "supabase/functions/oracle-search-decisors/index.ts",
+    2
    ],
    [
     "src/hooks/__tests__/useRateLimit.registroLogin.test.ts",
@@ -160985,10 +161019,6 @@
    ],
    [
     "supabase/functions/rls-tests/_fixtures.ts",
-    2
-   ],
-   [
-    "supabase/functions/rls-tests/index.ts",
     2
    ],
    [

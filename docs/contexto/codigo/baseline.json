@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1ce60ee2f29375a9f25f73a6bbf119709b776f32",
+  "commit": "250d78137d1c3316eba2c637f8a1618bc82d8354",
   "branch": "main",
-  "data_commit": "2026-12-23T17:06:13-03:00",
+  "data_commit": "2026-12-23T17:31:13-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "250d781",
+    "data": "2026-12-23",
+    "assunto": "fix(functions): 14 funcoes voltam a atender a tela (#736)"
+   },
    {
     "sha": "1ce60ee",
     "data": "2026-12-23",
@@ -126,22 +131,17 @@
     "sha": "7a5eaab",
     "data": "2026-12-17",
     "assunto": "feat(auditoria): prévia do volume antes de baixar o export de auditoria (#692)"
-   },
-   {
-    "sha": "1772b1a",
-    "data": "2026-12-17",
-    "assunto": "fix(navegacao): aviso de alteracoes nao salvas nunca abria, por estar fora do provider (#691)"
    }
   ],
-  "arquivos_mudados_7d": 443,
+  "arquivos_mudados_7d": 453,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 889
+    "mudancas": 885
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 239
+    "mudancas": 241
    },
    {
     "pasta": "src/components/ui",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 73
+    "mudancas": 72
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 69
+    "mudancas": 68
    },
    {
     "pasta": "src/lib/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "package.json",
@@ -242,6 +242,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "mudancas": 14
+   },
+   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 13
    },
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 13
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1968,
-  "arquivos_codigo": 1218,
-  "linhas_codigo": 199553,
+  "arquivos_total": 1969,
+  "arquivos_codigo": 1219,
+  "linhas_codigo": 199603,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 149,
   "migrations": 487,
   "cron_jobs": 62,
-  "testes": 415,
+  "testes": 416,
   "workflows": 13,
   "scripts": 81,
   "docs_md": 130
@@ -619,8 +619,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 298,
-   "linhas": 52372
+   "arquivos": 299,
+   "linhas": 52422
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -674,7 +674,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/index.ts",
-   "linhas": 1085
+   "linhas": 1086
   },
   {
    "arquivo": "src/pages/Monitoring.tsx",
@@ -694,7 +694,7 @@
   },
   {
    "arquivo": "supabase/functions/lusha-decision-makers/index.ts",
-   "linhas": 872
+   "linhas": 873
   },
   {
    "arquivo": "supabase/functions/public-api/index.ts",
@@ -702,7 +702,7 @@
   },
   {
    "arquivo": "supabase/functions/oracle-search-decisors/index.ts",
-   "linhas": 817
+   "linhas": 818
   },
   {
    "arquivo": "src/components/lux/CompaniesView.tsx",
@@ -726,7 +726,7 @@
   },
   {
    "arquivo": "supabase/functions/lusha-search/index.ts",
-   "linhas": 657
+   "linhas": 658
   },
   {
    "arquivo": "src/components/lux/OrganizationsView.tsx",
