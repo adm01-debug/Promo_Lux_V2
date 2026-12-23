@@ -154,10 +154,10 @@
 | 11 | Tasks & reminders | ✅ | IMPLEMENTADO no código | Assignee, recorrência e snooze em `deal_tasks`; lembrete server-side por cron (B4) |
 | 16 | LinkedIn touches | ✅ | AUSENTE | `lusha-*`/`StakeholderFinderView` fazem **enriquecimento**; não há toque/outreach no LinkedIn (C8) |
 | 19 | Webhooks de saída | ✅ | IMPLEMENTADO (2026-12-13) | Cron versionado em `20261126170000_cron_webhook_dispatcher.sql:51` (`webhook-dispatcher-1min`, ativo em producao); o trigger `enqueue_webhook_event` nao enfileira webhook na lixeira (`20261207170000_webhook_na_lixeira_nao_dispara.sql:38`) e o dispatcher recusa entrega quando `deleted_at` esta preenchido (`supabase/functions/webhook-dispatcher/index.ts:174-175`) | — |
-| 20 | Zapier/Make app | ✅ | PARCIAL | Só polling `/events` (G5) |
+| 20 | Zapier/Make app | ✅ | IMPLEMENTADO (G5) | Polling `/events`, REST Hook de saida e rota de polling documentada |
 | 21 | HubSpot/Salesforce | 🟡 | IMPLEMENTADO (2026-12-23) | HubSpot, Salesforce e Pipedrive bidirecionais; cron `both` nos tres |
 | 22 | Slack | ✅ | IMPLEMENTADO | Adaptador de payload por provedor (Slack Block Kit/Teams/Discord) — G7 |
-| 24 | Mobile native | ✅ | PARCIAL | Só PWA, sem push (G11) |
+| 24 | Mobile native | ✅ | IMPLEMENTADO (web push) | PWA instalável com push próprio: `push-send` ACTIVE, `push_subscriptions` com RLS das próprias linhas, `usePushSubscription` + `PushNotificationsPanel` e `sw.js` tratando `push`/`notificationclick`. Secrets `VAPID_*` criados em 2026-12-23; o botão só liga depois de `VITE_VAPID_PUBLIC_KEY` no build da Vercel. App nativo iOS/Android segue fora de escopo (G11) |
 | 28 | Lead scoring ML | ✅ | IMPLEMENTADO | Modelo logistico treinado nos deals fechados (`lead_score_models`, `treinar_lead_score_modelo`, `lead_score_com_modelo`) — I2, PR #621 |
 | 29 | Conversation intel | ✅ | IMPLEMENTADO | Transcrição de áudio, sentiment e talk ratio (`conversation-intel` + `conversation-intel-core.ts`, #620) |
 | 30 | Email writer (AI) | ✅ | IMPLEMENTADO (2026-12-14) | Chat unitário (`ai-agent`), lote por destinatário (`email-writer-bulk`, PR #618) e **reescrita individual no drawer**: `CampaignRecipientsDrawer` mostra o e-mail gravado em `campaign_recipients.personalized_*`, reescreve só aquele contato (`recipient_ids` aceito pela edge), permite ajuste manual (com `personalized_step` do contato para o disparo usar o texto) e descarta a personalização | — |

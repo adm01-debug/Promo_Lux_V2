@@ -10,6 +10,7 @@ import { Trash2, Phone, Mail as MailIcon, Calendar as CalIcon, FileText, Activit
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useDeals, useDealActivities, useDealStages, type Deal, type DealActivity } from "@/hooks/useDeals";
+import { useDemo } from "@/contexts/demo-context";
 import { useLostReasons } from "@/hooks/useLostReasons";
 import { useConfirm } from "@/hooks/confirm-context";
 import { checkStageTransition } from "@/lib/deal-stages";
@@ -40,6 +41,7 @@ const SENTIMENT_COLORS: Record<string, string> = {
 };
 
 export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
+  const { isDemoMode } = useDemo();
   const { updateDeal, deleteDeal } = useDeals();
   const { data: stages = [] } = useDealStages();
   const { reasons } = useLostReasons();
@@ -235,7 +237,9 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
                 >Add</Button>
                 <Button
                   size="sm" variant="outline"
-                  disabled={(!actText.trim() && !audioLigacao) || intelMutation.isPending}
+                  // A analise roda em edge function com organizacao gravada: na
+                  // demonstracao o botao fica inerte em vez de falhar.
+                  disabled={(!actText.trim() && !audioLigacao) || intelMutation.isPending || isDemoMode}
                   onClick={() => intelMutation.mutate()}
                   title={audioLigacao ? "Transcrever e analisar a ligação" : "Analisar com IA"}
                 >
