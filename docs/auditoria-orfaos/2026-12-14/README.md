@@ -2,6 +2,7 @@
 
 > Documento de decisão para o dono. Linguagem de negócio; detalhe técnico só nas colunas de evidência.
 > Lista completa, item a item: [`itens.csv`](./itens.csv) (394 linhas, uma por item).
+> **Desatualizado:** os 3 itens "A LIGAR" e o deploy travado já foram resolvidos — estado atual em [`../2026-12-23/`](../2026-12-23/README.md).
 
 **394 itens órfãos. 5 são funcionalidades perdidas (A): 2 já foram ligadas no código e esperam deploy; 3 ainda faltam ligar.** Os outros 389 não pedem ação de produto: 12 são duplicatas de algo que já funciona (B), 11 são código morto (C) e 366 são intencionais (D: tipos, código gerado, auxiliares de teste, cópias da edge).
 

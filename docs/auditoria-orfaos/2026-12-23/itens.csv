@@ -1,0 +1,438 @@
+id,tipo_item,categoria,arquivo,linha,simbolo,evidencia,destino,classificado_em
+X-001,arquivo órfão,B,src/integrations/lovable/index.ts,,(arquivo inteiro),auto-gerado pela Lovable (linha 1); login real usa supabase.auth.signInWithOAuth em src/hooks/useLoginForm.ts:77 | importado por: ninguém,só relatório,2026-12-17
+X-002,arquivo órfão,D,src/lib/mcp/index.ts,,(arquivo inteiro),"vite.config.ts:5,20 mcpPlugin() gera supabase/functions/mcp/index.ts:1-5 a partir deste arquivo | importado por: ninguém",só relatório,2026-12-17
+X-003,arquivo órfão,D,src/lib/mcp/supabase.ts,,(arquivo inteiro),"importado por src/lib/mcp/tools/*; empacotado em supabase/functions/mcp/index.ts:12 | importado por: src/lib/mcp/tools/get-company.ts, src/lib/mcp/tools/get-dashboard-stats.ts, src/lib/mcp/tools/list-companies.ts, src/lib/mcp/tools/list-decision-makers.ts, src/lib/mcp/tools/list-scrape-jobs.ts",só relatório,2026-12-17
+X-004,arquivo órfão,D,src/lib/mcp/tools/get-company.ts,,(arquivo inteiro),supabase/functions/mcp/index.ts:70 | importado por: src/lib/mcp/index.ts,só relatório,2026-12-17
+X-005,arquivo órfão,D,src/lib/mcp/tools/get-dashboard-stats.ts,,(arquivo inteiro),supabase/functions/mcp/index.ts:138 | importado por: src/lib/mcp/index.ts,só relatório,2026-12-17
+X-006,arquivo órfão,D,src/lib/mcp/tools/list-companies.ts,,(arquivo inteiro),"supabase/functions/mcp/index.ts:8,29 | importado por: src/lib/mcp/index.ts",só relatório,2026-12-17
+X-007,arquivo órfão,D,src/lib/mcp/tools/list-decision-makers.ts,,(arquivo inteiro),supabase/functions/mcp/index.ts:182 | importado por: src/lib/mcp/index.ts,só relatório,2026-12-17
+X-008,arquivo órfão,D,src/lib/mcp/tools/list-scrape-jobs.ts,,(arquivo inteiro),supabase/functions/mcp/index.ts:101 | importado por: src/lib/mcp/index.ts,só relatório,2026-12-17
+X-009,arquivo órfão,D,src/vite-env.d.ts,,(arquivo inteiro),declaração ambiente de tipos Vite (ImportMetaEnv) | importado por: ninguém,só relatório,2026-12-14
+X-010,tipo exportado sem uso,D,src/components/automation/WorkflowEditor.tsx,53,WorkflowEditorProps,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-011,tipo exportado sem uso,D,src/components/automation/workflow-templates.ts,12,WorkflowTemplate,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-012,função/valor exportado sem uso,D,src/components/lux/ChangelogDialog.tsx,32,ChangelogDialog,export redundante de algo vivo,só relatório,2026-12-17
+X-013,export duplicado,D,src/components/lux/LushaIntelligenceView.tsx,,LushaIntelligenceView|default,mesmo componente exportado duas vezes; o uso vivo pega o export nomeado,só relatório,2026-12-14
+X-014,função/valor exportado sem uso,D,src/components/lux/LuxImage.tsx,93,default,export default redundante,só relatório,2026-12-17
+X-015,export duplicado,D,src/components/lux/LuxImage.tsx,,LuxImage|default,"Confirmado D. O componente é exportado com nome (:23) e como default (:93). Os usos de produção importam pelo nome: src/components/lux/CompanyTable.tsx:7, CompanyDetailModal.tsx:10, monitoring/AuditTr",só relatório,2026-12-14
+X-016,export duplicado,D,src/components/lux/OrgViolationsView.tsx,,OrgViolationsView|default,mesmo componente exportado duas vezes; o uso vivo pega o export nomeado,só relatório,2026-12-14
+X-017,função/valor exportado sem uso,B,src/components/lux/StepProgress.tsx,74,ActionFeedback,substituído por toast,só relatório,2026-12-17
+X-018,função/valor exportado sem uso,B,src/components/lux/ViewSkeleton.tsx,7,TableSkeleton,alias sem uso,só relatório,2026-12-17
+X-019,tipo exportado sem uso,D,src/components/lux/analytics/AnalyticsChartTooltip.tsx,1,TooltipPayloadItem,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-020,tipo exportado sem uso,D,src/components/lux/analytics/useAnalyticsData.ts,49,AnalyticsGrowthPoint,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-021,export duplicado,D,src/components/lux/automations/AutomationsRealtimeView.tsx,,AutomationsRealtimeView|default,Confirmado D. O componente é exportado com nome (:16) e como default (:83). Os usos vivos pegam o export com nome: src/pages/Monitoring.tsx:19 `import { AutomationsRealtimeView }` e src/lib/viewRegist,só relatório,2026-12-14
+X-022,função/valor exportado sem uso,B,src/components/lux/command-palette/commandPaletteData.ts,9,VIEW_ICONS,constante substituída,só relatório,2026-12-17
+X-023,função/valor exportado sem uso,D,src/components/lux/companies/CompanyTableRow.tsx,37,HighlightText,usado 4 vez(es) no próprio arquivo e em src/components/lux/__tests__/CompanyTableRow.test.tsx:7,só relatório,2026-12-14
+X-024,tipo exportado sem uso,D,src/components/lux/company-detail/strength.ts,3,Forca,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-025,tipo exportado sem uso,D,src/components/lux/company-detail/tabs/GoogleTab.tsx,5,GmbSnapshot,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-026,função/valor exportado sem uso,D,src/components/lux/company-filters-utils.ts,10,QUALIFIED_SCORE_THRESHOLD,cópia sincronizada com edge,só relatório,2026-12-17
+X-027,função/valor exportado sem uso,D,src/components/lux/company-filters-utils.ts,136,getScoreTier,usado 5 vez(es) no próprio arquivo e em src/components/lux/__tests__/company-filters-utils.test.ts:4,só relatório,2026-12-14
+X-028,função/valor exportado sem uso,C,src/components/lux/company-filters-utils.ts,150,getScoreTierLabel,Conferido: company-filters-utils.ts:150-151 `getScoreTierLabel = (score) => SCORE_TIER_LABEL[getScoreTier(score)]`. Só aparece em __tests__/company-filters-utils.test.ts:5 e :41-44. Nenhum dos 10 impo,só relatório,2026-12-14
+X-029,tipo exportado sem uso,D,src/components/lux/company-filters-utils.ts,153,ScoreStyleVariant,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-030,tipo exportado sem uso,D,src/components/lux/company-filters-utils.ts,84,ScoreTier,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-031,função/valor exportado sem uso,D,src/components/lux/company-filters-utils.ts,86,SCORE_TIER_LABEL,export redundante de código vivo,só relatório,2026-12-17
+X-032,tipo exportado sem uso,D,src/components/lux/lusha/DecisionMakersGrid.tsx,24,DecisionMakersGridProps,"Confirmado. O tipo define as props do componente (DecisionMakersGrid.tsx:365 `}: DecisionMakersGridProps) {`). Todos os hits em 'p' estão em DecisionMakersGrid.test-d.ts (:2 import type, :12, :16, :22",só relatório,2026-12-14
+X-033,tipo exportado sem uso,D,src/components/lux/lusha/SessionsPanel.tsx,59,RetryOutcome,usado em src/components/lux/lusha/SessionsPanel.test.tsx:5 e 2 vez(es) no próprio arquivo,só relatório,2026-12-14
+X-034,tipo exportado sem uso,D,src/components/lux/lusha/historyUtils.ts,20,HistoryFilters,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-035,função/valor exportado sem uso,D,src/components/lux/lusha/historyUtils.ts,27,STATUS_LABELS,export redundante de algo vivo,só relatório,2026-12-17
+X-036,função/valor exportado sem uso,D,src/components/lux/lusha/historyUtils.ts,59,normalizeDomain,"Confirmado. A função é usada internamente em historyUtils.ts:73 (`const d = normalizeDomain(domainInput);`), dentro de findRecentDuplicate, que é importado em LushaIntelligenceView.tsx:10. O export só",só relatório,2026-12-14
+X-037,função/valor exportado sem uso,D,src/components/lux/lusha/historyUtils.ts,91,sanitizeCsvCell,usado 3 vez(es) no próprio arquivo e em src/components/lux/lusha/__tests__/historyUtils.fuzz.test.ts:8,só relatório,2026-12-14
+X-038,função/valor exportado sem uso,D,src/components/lux/map/MapMarkerIcons.tsx,16,goldIcon,export redundante de código vivo,só relatório,2026-12-17
+X-039,função/valor exportado sem uso,D,src/components/lux/map/MapMarkerIcons.tsx,20,greenIcon,export redundante de código vivo,só relatório,2026-12-17
+X-040,função/valor exportado sem uso,D,src/components/lux/map/MapMarkerIcons.tsx,24,redIcon,export redundante de código vivo,só relatório,2026-12-17
+X-041,função/valor exportado sem uso,D,src/components/lux/monitoring/MonteCarloReportPanel.tsx,173,default,export default redundante,só relatório,2026-12-17
+X-042,export duplicado,D,src/components/lux/monitoring/MonteCarloReportPanel.tsx,,MonteCarloReportPanel|default,mesmo componente exportado duas vezes; o uso vivo pega o export nomeado,só relatório,2026-12-14
+X-043,função/valor exportado sem uso,D,src/components/lux/monitoring/ResilienceReport.tsx,283,default,export default redundante,só relatório,2026-12-17
+X-044,export duplicado,D,src/components/lux/monitoring/ResilienceReport.tsx,,ResilienceReport|default,Confirmado D. O componente é exportado com nome (:75) e como default (:283). Só o export com nome é usado em produção: src/pages/Monitoring.tsx:40 `import { ResilienceReport } from ...`. O default sob,só relatório,2026-12-14
+X-045,tipo exportado sem uso,D,src/components/lux/monitoring/SlaHistoryTrendChart.tsx,15,SlaHistoryPoint,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-046,tipo exportado sem uso,D,src/components/lux/monitoring/SlaRecommendationRowItem.tsx,48,SlaRecommendationRowItemProps,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-047,tipo exportado sem uso,D,src/components/lux/monitoring/SourceComparisonSummary.tsx,5,SourceComparisonSummaryProps,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-048,tipo exportado sem uso,D,src/components/lux/monitoring/SourceComparisonTable.tsx,7,SourceComparisonTableProps,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-049,função/valor exportado sem uso,D,src/components/lux/monitoring/SystemRecoveryPanel.tsx,407,default,export default redundante,só relatório,2026-12-17
+X-050,export duplicado,D,src/components/lux/monitoring/SystemRecoveryPanel.tsx,,SystemRecoveryPanel|default,mesmo componente exportado duas vezes; o uso vivo pega o export nomeado,só relatório,2026-12-14
+X-051,tipo exportado sem uso,D,src/components/lux/monitoring/circuitBreakerHistory.ts,15,PontoDeFalhas,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-052,tipo exportado sem uso,D,src/components/lux/monitoring/circuitBreakerHistory.ts,3,ResumoDoDisjuntor,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-053,função/valor exportado sem uso,B,src/components/lux/monitoring/cronFreshness.ts,106,staleCronNames,"Confirmado. A função (cronFreshness.ts:106-108) só é importada em __tests__/cronFreshness.test.ts:2,56. A tela viva SystemRecoveryPanel.tsx (importada em src/pages/Monitoring.tsx:43) importa só evalua",só relatório,2026-12-14
+X-054,tipo exportado sem uso,D,src/components/lux/monitoring/cronFreshness.ts,17,CronScheduleEntry,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-055,função/valor exportado sem uso,D,src/components/lux/monitoring/cronFreshness.ts,54,expectedIntervalSecs,usado 1 vez(es) no próprio arquivo e em src/components/lux/monitoring/__tests__/cronFreshness.test.ts:2,só relatório,2026-12-14
+X-056,tipo exportado sem uso,D,src/components/lux/monitoring/slaHistoryChartData.ts,16,SlaChartPoint,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-057,tipo exportado sem uso,D,src/components/lux/monitoring/slaHistoryChartData.ts,29,SlaChartData,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-058,tipo exportado sem uso,D,src/components/lux/monitoring/slaRiskAnalysis.ts,10,SlaRiskItem,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-059,tipo exportado sem uso,D,src/components/lux/organizations/InviteSection.tsx,14,InviteFilter,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-060,tipo exportado sem uso,D,src/components/lux/organizations/InviteSection.tsx,15,ResendEntry,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-061,tipo exportado sem uso,D,src/components/lux/organizations/MemberRow.tsx,17,OrgMember,usado em src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx:3 e 6 vez(es) no próprio arquivo,só relatório,2026-12-14
+X-062,export duplicado,D,src/components/lux/settings/RLSDiscoveryView.tsx,,RLSDiscoveryView|default,mesmo componente exportado duas vezes; o uso vivo pega o export nomeado,só relatório,2026-12-14
+X-063,função/valor exportado sem uso,D,src/components/ui/alert-dialog.tsx,94,AlertDialogPortal,export redundante de código vivo,só relatório,2026-12-17
+X-064,função/valor exportado sem uso,D,src/components/ui/alert-dialog.tsx,95,AlertDialogOverlay,gerado shadcn/ui,só relatório,2026-12-17
+X-065,tipo exportado sem uso,D,src/components/ui/badge.tsx,7,BadgeProps,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-066,função/valor exportado sem uso,D,src/components/ui/breadcrumb.tsx,89,BreadcrumbEllipsis,export redundante de código vivo,só relatório,2026-12-17
+X-067,tipo exportado sem uso,D,src/components/ui/button.tsx,8,ButtonProps,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-068,função/valor exportado sem uso,D,src/components/ui/card.tsx,43,CardFooter,export redundante de código vivo,só relatório,2026-12-17
+X-069,função/valor exportado sem uso,D,src/components/ui/command.tsx,131,CommandShortcut,export redundante de código vivo,só relatório,2026-12-17
+X-070,função/valor exportado sem uso,D,src/components/ui/dialog.tsx,90,DialogPortal,gerado shadcn/ui,só relatório,2026-12-17
+X-071,função/valor exportado sem uso,D,src/components/ui/dialog.tsx,91,DialogOverlay,export redundante de código vivo,só relatório,2026-12-17
+X-072,função/valor exportado sem uso,D,src/components/ui/dialog.tsx,92,DialogClose,export redundante de código vivo,só relatório,2026-12-17
+X-073,função/valor exportado sem uso,D,src/components/ui/dropdown-menu.tsx,168,DropdownMenuCheckboxItem,export redundante de código vivo,só relatório,2026-12-17
+X-074,função/valor exportado sem uso,D,src/components/ui/dropdown-menu.tsx,169,DropdownMenuRadioItem,export redundante de código vivo,só relatório,2026-12-17
+X-075,função/valor exportado sem uso,D,src/components/ui/dropdown-menu.tsx,172,DropdownMenuShortcut,export redundante de código vivo,só relatório,2026-12-17
+X-076,função/valor exportado sem uso,D,src/components/ui/dropdown-menu.tsx,173,DropdownMenuGroup,gerado shadcn/ui,só relatório,2026-12-17
+X-077,função/valor exportado sem uso,D,src/components/ui/dropdown-menu.tsx,174,DropdownMenuPortal,export redundante de código vivo,só relatório,2026-12-17
+X-078,função/valor exportado sem uso,D,src/components/ui/dropdown-menu.tsx,175,DropdownMenuSub,export redundante de código vivo,só relatório,2026-12-17
+X-079,função/valor exportado sem uso,D,src/components/ui/dropdown-menu.tsx,176,DropdownMenuSubContent,export redundante de código vivo,só relatório,2026-12-17
+X-080,função/valor exportado sem uso,D,src/components/ui/dropdown-menu.tsx,177,DropdownMenuSubTrigger,export redundante de código vivo,só relatório,2026-12-17
+X-081,função/valor exportado sem uso,D,src/components/ui/dropdown-menu.tsx,178,DropdownMenuRadioGroup,export redundante de código vivo,só relatório,2026-12-17
+X-082,função/valor exportado sem uso,D,src/components/ui/input-otp.tsx,61,InputOTPSeparator,export redundante de código vivo,só relatório,2026-12-17
+X-083,função/valor exportado sem uso,D,src/components/ui/scroll-area.tsx,38,ScrollBar,export redundante de código vivo,só relatório,2026-12-17
+X-084,função/valor exportado sem uso,D,src/components/ui/select.tsx,134,SelectGroup,export redundante de código vivo,só relatório,2026-12-17
+X-085,função/valor exportado sem uso,D,src/components/ui/select.tsx,138,SelectLabel,export redundante de código vivo,só relatório,2026-12-17
+X-086,função/valor exportado sem uso,D,src/components/ui/select.tsx,140,SelectSeparator,gerado shadcn/ui,só relatório,2026-12-17
+X-087,função/valor exportado sem uso,D,src/components/ui/select.tsx,141,SelectScrollUpButton,export redundante de código vivo,só relatório,2026-12-17
+X-088,função/valor exportado sem uso,D,src/components/ui/select.tsx,142,SelectScrollDownButton,export redundante de código vivo,só relatório,2026-12-17
+X-089,função/valor exportado sem uso,D,src/components/ui/sheet.tsx,101,SheetFooter,export redundante de código vivo,só relatório,2026-12-17
+X-090,função/valor exportado sem uso,D,src/components/ui/sheet.tsx,103,SheetOverlay,export redundante de código vivo,só relatório,2026-12-17
+X-091,função/valor exportado sem uso,D,src/components/ui/sheet.tsx,104,SheetPortal,export redundante de código vivo,só relatório,2026-12-17
+X-092,função/valor exportado sem uso,D,src/components/ui/sheet.tsx,98,SheetClose,gerado shadcn/ui,só relatório,2026-12-17
+X-093,função/valor exportado sem uso,D,src/components/ui/table.tsx,72,TableFooter,export redundante de código vivo,só relatório,2026-12-17
+X-094,tipo exportado sem uso,D,src/components/ui/textarea.tsx,5,TextareaProps,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-095,função/valor exportado sem uso,D,src/components/ui/toast.tsx,110,ToastAction,gerado shadcn/ui,só relatório,2026-12-17
+X-096,tipo exportado sem uso,D,src/contexts/active-org-context.ts,4,ActiveOrgContextValue,usado em src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx:4 e 3 vez(es) no próprio arquivo,só relatório,2026-12-14
+X-097,tipo exportado sem uso,D,src/contexts/auth-context.ts,4,AuthContextType,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-098,tipo exportado sem uso,D,src/contexts/demo-context.ts,3,DemoContextType,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-099,tipo exportado sem uso,D,src/hooks/confirm-context.ts,11,ConfirmFn,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-100,tipo exportado sem uso,D,src/hooks/unsaved-changes-context.ts,3,UnsavedChangesContextType,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-101,função/valor exportado sem uso,D,src/hooks/use-toast.ts,72,reducer,export redundante de código vivo,só relatório,2026-12-17
+X-102,tipo exportado sem uso,D,src/hooks/useAccountDeletion.ts,155,DeletionDsarStatus,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-103,tipo exportado sem uso,D,src/hooks/useAccountDeletion.ts,22,AccountDeletionStatus,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-104,tipo exportado sem uso,D,src/hooks/useAccountDeletion.ts,24,AccountDeletionRequest,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-105,função/valor exportado sem uso,D,src/hooks/useAccountDeletion.ts,58,parseAccountDeletionRequest,export redundante de código vivo,só relatório,2026-12-17
+X-106,tipo exportado sem uso,D,src/hooks/useActiveSessions.ts,6,ActiveSession,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-107,tipo exportado sem uso,D,src/hooks/useApiKeys.ts,16,ApiKey,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-108,tipo exportado sem uso,D,src/hooks/useApiLatencyAlertSettings.ts,70,ApiLatencyAlertHistoryItem,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-109,tipo exportado sem uso,D,src/hooks/useAuditLogExport.ts,7,AuditLogRow,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-110,tipo exportado sem uso,D,src/hooks/useAuditLogStreams.ts,49,SalvarStreamInput,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-111,função/valor exportado sem uso,D,src/hooks/useAuditTrail.ts,24,AUTOMATION_TABLES,usado 1 vez(es) no próprio arquivo e em src/hooks/__tests__/useAuditTrail.test.ts:44,só relatório,2026-12-14
+X-112,tipo exportado sem uso,D,src/hooks/useAuditTrail.ts,59,AuditTrailRow,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-113,tipo exportado sem uso,D,src/hooks/useAuditTrail.ts,63,AuditTrailResult,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-114,função/valor exportado sem uso,D,src/hooks/useAuditTrail.ts,69,fetchAuditTrail,também em supabase/migrations/20261126000000_audit_logs_escopo_organizacao.sql:7,só relatório,2026-12-14
+X-115,tipo exportado sem uso,D,src/hooks/useCampaignMessages.ts,4,DeliveryStatus,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-116,função/valor exportado sem uso,D,src/hooks/useChangelog.ts,36,markChangelogSeen,export redundante de código vivo,só relatório,2026-12-17
+X-117,tipo exportado sem uso,D,src/hooks/useChecklistPrimeirosPassos.ts,12,PassoDoChecklist,usado em src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx:4 e 3 vez(es) no próprio arquivo,só relatório,2026-12-14
+X-118,tipo exportado sem uso,D,src/hooks/useCircuitBreakerAlerts.ts,61,CircuitBreakerAlertHistoryItem,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-119,função/valor exportado sem uso,D,src/hooks/useCircuitBreakers.ts,47,motivoDeFalhaAoReiniciar,"rg -n -w motivoDeFalhaAoReiniciar src supabase e2e scripts -> src/hooks/useCircuitBreakers.ts:47 (definicao), :69 toast.error(motivoDeFalhaAoReiniciar(err.message)) (uso interno vivo); src/hooks/__tests__/motivoDeFalhaAoReiniciar.test.ts:3,9,16,22 (teste). Nenhum outro arquivo de producao. git log -S -> f3749ef3 (#720; historico esmagado, ver AGENTS.md).",só relatório,2026-12-23 (novo)
+X-120,função/valor exportado sem uso,D,src/hooks/useCnpjAutoEnrichSetting.ts,11,CHAVE_CNPJ_AUTO_ENRICH,"rg -n -w CHAVE_CNPJ_AUTO_ENRICH src supabase e2e scripts -> só no próprio arquivo: useCnpjAutoEnrichSetting.ts:11 (definição), :32 (queryKey do useQuery), :60 (invalidateQueries no onSuccess). Nenhum teste nem outro arquivo de produção usa; o literal ""org-cnpj-auto-enrich"" também só aparece em :11. git log -S: f3749ef3 (#720, commit esmagado/reimportado).",só relatório,2026-12-23 (novo)
+X-121,tipo exportado sem uso,D,src/hooks/useCnpjEnrich.ts,37,CnpjEnrichStatus,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-122,tipo exportado sem uso,D,src/hooks/useCnpjEnrichFailures.ts,26,CnpjEnrichFailure,usado em src/hooks/__tests__/useCnpjEnrichFailures.test.ts:64 e 1 vez(es) no próprio arquivo,só relatório,2026-12-14
+X-123,tipo exportado sem uso,D,src/hooks/useCompanyDetails.ts,25,CompanyDetails,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-124,tipo exportado sem uso,D,src/hooks/useCompanyReviews.ts,37,CompanyReviewInput,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-125,tipo exportado sem uso,D,src/hooks/useCompanySocialSignals.ts,16,SocialSignals,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-126,tipo exportado sem uso,D,src/hooks/useConsentimento.ts,113,RegistrarConsentimentoInput,rg -n -w RegistrarConsentimentoInput: src/hooks/useConsentimento.ts:129 (mutationFn de useRegistrarConsentimento). useRegistrarConsentimento é importado em produção. git log -S: f3749ef3 (#720).,só relatório,2026-12-23 (novo)
+X-127,tipo exportado sem uso,D,src/hooks/useConsentimento.ts,62,ConsentimentoEvento,"rg -n -w ConsentimentoEvento -> useConsentimento.ts:62 (interface), :71 (historico: ConsentimentoEvento[]), :107 (cast do retorno da consulta). Zero uso externo ou em teste. git log -S: f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-128,tipo exportado sem uso,D,src/hooks/useConsentimento.ts,67,ConsentimentoEmpresa,rg -n -w ConsentimentoEmpresa -> só src/hooks/useConsentimento.ts:67 (def) e :83 (useQuery<ConsentimentoEmpresa>). Zero uso externo. git log -S: f3749ef3 (#720).,só relatório,2026-12-23 (novo)
+X-129,função/valor exportado sem uso,B,src/hooks/useDashboardData.ts,156,useRecentCompanies,"Confirmado, com complemento. src/hooks/useDashboardData.ts:156-175 busca companies por created_at desc com limit 6. O painel (src/components/lux/DashboardView.tsx:6 e :194 '<CompanyTable />') usa src/",só relatório,2026-12-14
+X-130,tipo exportado sem uso,D,src/hooks/useDashboardData.ts,178,ActivityItem,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-131,tipo exportado sem uso,D,src/hooks/useDashboardLayout.ts,14,DashboardWidget,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-132,função/valor exportado sem uso,D,src/hooks/useDashboardSparklines.ts,15,CHAVE_SERIES_DO_PAINEL,"rg -n -w CHAVE_SERIES_DO_PAINEL -> src/hooks/useDashboardSparklines.ts:15 (definicao), :39 queryKey: [CHAVE_SERIES_DO_PAINEL, activeOrgId, DIAS_DA_SERIE]. Zero uso fora do arquivo, zero teste. git log -S -> f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-133,função/valor exportado sem uso,D,src/hooks/useDashboardSparklines.ts,16,DIAS_DA_SERIE,"rg -n -w DIAS_DA_SERIE -> useDashboardSparklines.ts:16 (definição), :39 (queryKey), :46 (p_dias da RPC); src/hooks/__tests__/useDashboardSparklines.test.tsx:17 (import) e :48 (asserção p_dias). Nenhum outro arquivo de produção. git log -S: f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-134,tipo exportado sem uso,D,src/hooks/useDashboardSparklines.ts,6,SeriesDoPainel,"rg -n -w SeriesDoPainel -> só src/hooks/useDashboardSparklines.ts:6 (definição) e :38 (useQuery<SeriesDoPainel | null>). Zero uso externo. git log -S: f3749ef3 (#720, histórico esmagado).",só relatório,2026-12-23 (novo)
+X-135,tipo exportado sem uso,D,src/hooks/useDbHealth.ts,22,HealthAlert,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-136,tipo exportado sem uso,D,src/hooks/useDbHealth.ts,4,DbHealthSnapshot,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-137,tipo exportado sem uso,D,src/hooks/useDealPredictions.ts,6,DealPrediction,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-138,tipo exportado sem uso,D,src/hooks/useDeals.ts,311,DealTask,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-139,tipo exportado sem uso,D,src/hooks/useDlqAlertSettings.ts,75,DlqAlertHistoryItem,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-140,tipo exportado sem uso,D,src/hooks/useDlqHealth.ts,4,DlqHealthMetrics,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-141,tipo exportado sem uso,D,src/hooks/useDlqHealth.ts,64,DlqTrendPoint,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-142,tipo exportado sem uso,D,src/hooks/useDlqItems.ts,6,DlqItem,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-143,tipo exportado sem uso,D,src/hooks/useDlqReplay.ts,114,DlqMetrics,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-144,tipo exportado sem uso,D,src/hooks/useDlqReplay.ts,14,DlqReplayInput,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-145,tipo exportado sem uso,D,src/hooks/useDlqReplay.ts,22,DlqReplayItem,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-146,tipo exportado sem uso,D,src/hooks/useDlqReplay.ts,8,DlqReplayResult,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-147,tipo exportado sem uso,D,src/hooks/useDsar.ts,11,DsarRequest,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-148,tipo exportado sem uso,D,src/hooks/useDsar.ts,27,DsarSlaAlert,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-149,tipo exportado sem uso,D,src/hooks/useDsar.ts,9,DsarStatus,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-150,tipo exportado sem uso,D,src/hooks/useEmailAccountAuditLog.ts,49,EmailAccountAuditPage,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-151,tipo exportado sem uso,D,src/hooks/useEmailSuppressions.ts,18,EmailSuppression,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-152,tipo exportado sem uso,D,src/hooks/useEmailTemplates.ts,41,EmailTemplateStat,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-153,tipo exportado sem uso,D,src/hooks/useErrosCliente.ts,10,ErroClienteResumo,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-154,função/valor exportado sem uso,D,src/hooks/useErrosCliente.ts,30,horasDoPeriodo,função interna exportada,só relatório,2026-12-17
+X-155,função/valor exportado sem uso,D,src/hooks/useErrosCliente.ts,34,carregarErrosCliente,export redundante de código vivo,só relatório,2026-12-17
+X-156,função/valor exportado sem uso,D,src/hooks/useEspelhoEntidades.ts,120,ESPELHO_NAO_CRIADO,export redundante de código vivo,só relatório,2026-12-17
+X-157,função/valor exportado sem uso,D,src/hooks/useEspelhoEntidades.ts,121,ESPELHO_NAO_CRIADO_POSTGREST,usado 1 vez(es) no próprio arquivo e em src/hooks/__tests__/useEspelhoEntidades.test.ts:2,só relatório,2026-12-14
+X-158,tipo exportado sem uso,D,src/hooks/useEspelhoEntidades.ts,22,EspelhoOrigem,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-159,tipo exportado sem uso,D,src/hooks/useEspelhoEntidades.ts,31,FornecedorEspelho,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-160,tipo exportado sem uso,D,src/hooks/useEspelhoEntidades.ts,53,TransportadoraEspelho,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-161,tipo exportado sem uso,D,src/hooks/useEspelhoEntidades.ts,86,ColaboradorEspelho,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-162,função/valor exportado sem uso,D,src/hooks/useFeatureFlags.ts,14,useFeatureFlags,"Confirmado. src/hooks/useFeatureFlags.ts:38 'const { data: flags } = useFeatureFlags();' dentro de useFeatureFlag, importado em produção por src/components/lux/monitoring/WebScrapeExtractPanel.tsx:7 e",só relatório,2026-12-14
+X-163,tipo exportado sem uso,D,src/hooks/useFeatureFlags.ts,6,FeatureFlag,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-164,tipo exportado sem uso,D,src/hooks/useICPConfig.ts,18,ICPConfig,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-165,função/valor exportado sem uso,D,src/hooks/useInstagramResults.ts,115,flattenInstagramResult,usado 2 vez(es) no próprio arquivo e em src/hooks/__tests__/useInstagramResults.test.ts:29,só relatório,2026-12-14
+X-166,função/valor exportado sem uso,D,src/hooks/useInstagramResults.ts,143,summarizeInstagramResults,usado 1 vez(es) no próprio arquivo e em src/hooks/__tests__/useInstagramResults.test.ts:31,só relatório,2026-12-14
+X-167,função/valor exportado sem uso,D,src/hooks/useInstagramResults.ts,201,INSTAGRAM_RESULTS_LIMIT,export redundante de código vivo,só relatório,2026-12-17
+X-168,tipo exportado sem uso,D,src/hooks/useInstagramResults.ts,22,InstagramResultRow,"Confirmado D. Tipo das funções do próprio arquivo: src/hooks/useInstagramResults.ts:115, 144, 167, 177 e 182. O teste src/hooks/__tests__/useInstagramResults.test.ts também o usa.",só relatório,2026-12-14
+X-169,tipo exportado sem uso,D,src/hooks/useInstagramResults.ts,45,InstagramQueueRow,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-170,tipo exportado sem uso,D,src/hooks/useInstagramResults.ts,57,InstagramResultsSummary,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-171,tipo exportado sem uso,D,src/hooks/useInstagramResults.ts,67,InstagramResultRecord,usado em src/hooks/__tests__/useInstagramResults.test.ts:33 e 2 vez(es) no próprio arquivo,só relatório,2026-12-14
+X-172,tipo exportado sem uso,D,src/hooks/useIpAllowlist.ts,20,IpDeMembro,"rg -n -w IpDeMembro -> src/hooks/useIpAllowlist.ts:20 (interface), :84 Promise<IpDeMembro[]>, :87 cast do resultado da RPC org_member_last_ips. O hook esta vivo: useIpAllowlist (:39) e importado em src/components/lux/settings/IpAllowlistPanel.tsx:9. git log -S -> f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-173,tipo exportado sem uso,D,src/hooks/useIpAllowlist.ts,27,IpStatus,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-174,tipo exportado sem uso,D,src/hooks/useIpAllowlist.ts,9,IpRule,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-175,tipo exportado sem uso,D,src/hooks/useIpBlockedNotice.ts,24,IpAccess,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-176,tipo exportado sem uso,D,src/hooks/useLeadScoreModel.ts,19,LeadScoreModel,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-177,tipo exportado sem uso,D,src/hooks/useLeadScoreModel.ts,75,RefreshOrgScoresResult,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-178,tipo exportado sem uso,D,src/hooks/useLeadScores.ts,16,LeadTier,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-179,função/valor exportado sem uso,B,src/hooks/useLeadScores.ts,18,TIER_LABEL,constante duplicada,só relatório,2026-12-17
+X-180,tipo exportado sem uso,D,src/hooks/useLeadScores.ts,8,LeadScore,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-181,tipo exportado sem uso,D,src/hooks/useLeaderboard.ts,12,LeaderboardRow,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-182,função/valor exportado sem uso,B,src/hooks/useLostReasons.ts,125,isLostStage,helper substituído por checagem inline,só relatório,2026-12-17
+X-183,função/valor exportado sem uso,D,src/hooks/useLostReasons.ts,130,DEFAULT_LOST_REASONS,constante interna,só relatório,2026-12-17
+X-184,tipo exportado sem uso,D,src/hooks/useLostReasons.ts,15,LostReason,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-185,tipo exportado sem uso,D,src/hooks/useLostReasons.ts,24,LostReasonStat,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-186,tipo exportado sem uso,D,src/hooks/useLushaCreditUsage.ts,141,LushaCreditUsageResult,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-187,tipo exportado sem uso,D,src/hooks/useLushaCreditUsage.ts,16,LushaCreditUsageRow,também em supabase/functions/_shared/lusha-credit-log.ts:13,só relatório,2026-12-14
+X-188,tipo exportado sem uso,D,src/hooks/useLushaCreditUsage.ts,34,LushaCreditByUser,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-189,tipo exportado sem uso,D,src/hooks/useLushaCreditUsage.ts,44,LushaCreditByOperation,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-190,tipo exportado sem uso,D,src/hooks/useLushaCreditUsage.ts,50,LushaCreditUsageSummary,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-191,função/valor exportado sem uso,D,src/hooks/useLushaCreditUsage.ts,64,monthStartIso,também em supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql:80,só relatório,2026-12-14
+X-192,função/valor exportado sem uso,D,src/hooks/useLushaCreditUsage.ts,79,summarizeLushaCreditUsage,usado 1 vez(es) no próprio arquivo e em src/hooks/__tests__/useLushaCreditUsage.test.ts:70,só relatório,2026-12-14
+X-193,tipo exportado sem uso,D,src/hooks/useMFA.ts,14,MFAEnrollData,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-194,tipo exportado sem uso,D,src/hooks/useMFA.ts,24,AssuranceLevel,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-195,tipo exportado sem uso,D,src/hooks/useMFA.ts,5,MFAFactor,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-196,tipo exportado sem uso,D,src/hooks/useMembershipAuditLog.ts,24,MembershipAuditPage,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-197,função/valor exportado sem uso,B,src/hooks/useMembershipAuditLog.ts,69,useMembershipAuditLog,versão não paginada substituída,só relatório,2026-12-17
+X-198,tipo exportado sem uso,D,src/hooks/useMessageChannels.ts,26,SalvarCanalInput,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-199,tipo exportado sem uso,D,src/hooks/useMessageChannels.ts,36,EnviarMensagemInput,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-200,função/valor exportado sem uso,D,src/hooks/useNavigationHistory.ts,64,ALL_VIEWS,"Confirmado D. Usada no próprio hook: src/hooks/useNavigationHistory.ts:67 (isValidView) e :148-150 (prefetch das views vizinhas). O teste src/hooks/__tests__/useEspelhoEntidades.test.ts:5,20 a importa",só relatório,2026-12-14
+X-201,tipo exportado sem uso,D,src/hooks/useNavigationHistory.ts,8,NavigationDirection,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-202,tipo exportado sem uso,D,src/hooks/useNovidadesAdmin.ts,14,NovidadeParaSalvar,rg -n -w NovidadeParaSalvar -> useNovidadesAdmin.ts:14 (interface) e :60 (tipo do parâmetro do mutationFn). Zero uso em teste ou em outro arquivo. git log -S: f3749ef3 (#720).,só relatório,2026-12-23 (novo)
+X-203,função/valor exportado sem uso,D,src/hooks/useNovidadesAdmin.ts,23,CHAVE_NOVIDADES_ADMIN,rg -n -w CHAVE_NOVIDADES_ADMIN: src/hooks/useNovidadesAdmin.ts:39 (queryKey) e :54 (invalidateQueries). Nenhum uso fora do arquivo. git log -S: f3749ef3 (#720).,só relatório,2026-12-23 (novo)
+X-204,função/valor exportado sem uso,D,src/hooks/useNovidadesAdmin.ts,24,LIMITE_DE_NOVIDADES,"rg -n -w LIMITE_DE_NOVIDADES -> src/hooks/useNovidadesAdmin.ts:24 (definicao = 50), :47 .limit(LIMITE_DE_NOVIDADES). Zero uso externo ou em teste. git log -S -> f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-205,tipo exportado sem uso,D,src/hooks/useOAuthSandboxSnapshots.ts,92,SnapshotDiffEntry,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-206,tipo exportado sem uso,D,src/hooks/useOracleV2.ts,12,OracleServiceReport,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-207,tipo exportado sem uso,D,src/hooks/useOracleV2.ts,148,EnrichContactInput,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-208,tipo exportado sem uso,D,src/hooks/useOracleV2.ts,152,EnrichResultItem,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-209,tipo exportado sem uso,D,src/hooks/useOracleV2.ts,160,EnrichContactResponse,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-210,tipo exportado sem uso,D,src/hooks/useOracleV2.ts,211,PushCrmInput,rg -n -w PushCrmInput -> useOracleV2.ts:211 (interface) e :237 (tipo do parâmetro do mutationFn do push para o CRM). Zero uso externo ou em teste. git log -S: f3749ef3 (#720).,só relatório,2026-12-23 (novo)
+X-211,tipo exportado sem uso,D,src/hooks/useOracleV2.ts,22,OraclePreflightResponse,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-212,tipo exportado sem uso,D,src/hooks/useOracleV2.ts,228,PushCrmResponse,"rg -n -w PushCrmResponse -> só src/hooks/useOracleV2.ts:228 (def), :237 (Promise<PushCrmResponse>) e :238 (supabase.functions.invoke<PushCrmResponse>). Zero uso externo. git log -S: f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-213,tipo exportado sem uso,D,src/hooks/useOracleV2.ts,276,PullCrmResultItem,rg -n -w PullCrmResultItem: src/hooks/useOracleV2.ts:284 (campo results de PullCrmResponse). useCrmPull é importado em produção. git log -S: f3749ef3 (#720).,só relatório,2026-12-23 (novo)
+X-214,tipo exportado sem uso,D,src/hooks/useOracleV2.ts,283,PullCrmResponse,"rg -n -w PullCrmResponse -> src/hooks/useOracleV2.ts:283 (interface), :291 retorno de mutationFn, :292 generico de supabase.functions.invoke('oracle-pull-crm'). O hook useCrmPull (:288) esta vivo em src/components/lux/lusha/OracleV2Panel.tsx:32,67. git log -S -> f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-215,tipo exportado sem uso,D,src/hooks/useOracleV2.ts,51,SearchDecisorsInput,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-216,tipo exportado sem uso,D,src/hooks/useOracleV2.ts,63,ApolloFallbackReport,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-217,tipo exportado sem uso,D,src/hooks/useOracleV2.ts,77,SearchDecisorsResponse,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-218,tipo exportado sem uso,D,src/hooks/useOrgCreditBudget.ts,19,OrgCreditBudget,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-219,função/valor exportado sem uso,D,src/hooks/useOrgCreditBudget.ts,29,ORG_CREDIT_BUDGET_UNSET,usado 1 vez(es) no próprio arquivo e em src/hooks/__tests__/useOrgCreditBudget.test.ts:3,só relatório,2026-12-14
+X-220,função/valor exportado sem uso,D,src/hooks/useOrgCreditBudget.ts,61,parseOrgCreditBudget,Confirmado D. Usado no próprio hook: src/hooks/useOrgCreditBudget.ts:101 e :114 `return parseOrgCreditBudget(data)`. O export é para src/hooks/__tests__/useOrgCreditBudget.test.ts.,só relatório,2026-12-14
+X-221,tipo exportado sem uso,D,src/hooks/useOrgRateLimit.ts,5,OrgRateLimit,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-222,tipo exportado sem uso,D,src/hooks/useOrganizations.ts,241,ResultadoReatribuicao,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-223,tipo exportado sem uso,D,src/hooks/usePapeisGlobais.ts,15,UsuarioComPapeis,rg -n -w UsuarioComPapeis: src/hooks/usePapeisGlobais.ts:37 (useQuery<UsuarioComPapeis[]>) e :46 (cast). Nenhum outro arquivo. usePapeisGlobais é importado em produção. git log -S: f3749ef3 (#720).,só relatório,2026-12-23 (novo)
+X-224,função/valor exportado sem uso,D,src/hooks/usePapeisGlobais.ts,21,CHAVE_PAPEIS_GLOBAIS,"rg -n -w CHAVE_PAPEIS_GLOBAIS -> src/hooks/usePapeisGlobais.ts:21 (def), :38 (queryKey), :55 (invalidateQueries). Nenhum outro arquivo. git log -S: f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-225,tipo exportado sem uso,D,src/hooks/usePiiRules.ts,17,PiiRule,usado em src/hooks/__tests__/usePiiRules.test.ts:10 e 4 vez(es) no próprio arquivo,só relatório,2026-12-14
+X-226,tipo exportado sem uso,D,src/hooks/usePiiRules.ts,23,PiiScanRow,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-227,tipo exportado sem uso,D,src/hooks/usePiiRules.ts,7,PiiCategory,usado 4 vez(es) no próprio arquivo,só relatório,2026-12-14
+X-228,tipo exportado sem uso,D,src/hooks/usePlacesApiUsage.ts,5,PlacesApiUsage,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-229,função/valor exportado sem uso,D,src/hooks/usePoliticaMfaDaPlataforma.ts,5,CHAVE_MFA_DA_PLATAFORMA,"rg -n -w CHAVE_MFA_DA_PLATAFORMA -> src/hooks/usePoliticaMfaDaPlataforma.ts:5 (definicao), :21 queryKey (leitura), :41 queryKey (invalidacao apos salvar). Zero uso externo. git log -S -> f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-230,tipo exportado sem uso,D,src/hooks/usePushSubscription.ts,16,PushSubscriptionRow,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-231,tipo exportado sem uso,D,src/hooks/useReaperAlertSettings.ts,20,ReaperAlertSettingsErrors,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-232,tipo exportado sem uso,D,src/hooks/useReaperAlerts.ts,4,ReaperAlertReason,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-233,tipo exportado sem uso,D,src/hooks/useReaperAlerts.ts,6,ReaperAlert,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-234,tipo exportado sem uso,D,src/hooks/useReaperHistory.ts,4,ReaperRun,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-235,função/valor exportado sem uso,D,src/hooks/useRolePermissions.ts,137,MANAGED_ENTITIES,re-export redundante,só relatório,2026-12-17
+X-236,função/valor exportado sem uso,D,src/hooks/useRolePermissions.ts,138,MANAGED_ROLES,re-export redundante,só relatório,2026-12-17
+X-237,tipo exportado sem uso,D,src/hooks/useRolePermissions.ts,9,RolePermissionRow,usado em src/hooks/__tests__/useRolePermissions.test.tsx:6 e 4 vez(es) no próprio arquivo,só relatório,2026-12-14
+X-238,função/valor exportado sem uso,D,src/hooks/useRotinasHttp.ts,33,CHAVE_ROTINAS_HTTP,"rg -n -w CHAVE_ROTINAS_HTTP -> src/hooks/useRotinasHttp.ts:33 (def), :43 (queryKey: [CHAVE_ROTINAS_HTTP, horas]). Nenhum outro arquivo. git log -S: f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-239,função/valor exportado sem uso,D,src/hooks/useRotinasHttp.ts,34,CHAVE_TRABALHADORES,"rg -n -w CHAVE_TRABALHADORES: src/hooks/useRotinasHttp.ts:64 (queryKey em useTrabalhadoresDaRaspagem, :62). Nenhum uso externo. git log -S: f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-240,tipo exportado sem uso,D,src/hooks/useSalesGoals.ts,12,GoalProgress,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-241,função/valor exportado sem uso,D,src/hooks/useSalesGoals.ts,76,motivoDeFalhaAoCriarMeta,"rg -n -w motivoDeFalhaAoCriarMeta -> src/hooks/useSalesGoals.ts:76 (definicao), :115 description: motivoDeFalhaAoCriarMeta(e.message) (uso vivo no toast de erro); src/hooks/__tests__/motivoDeFalhaAoCriarMeta.test.ts:2,6,13,19,24 (teste A-118). git log -S -> f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-242,tipo exportado sem uso,D,src/hooks/useScheduledReports.ts,12,ScheduledReport,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-243,tipo exportado sem uso,D,src/hooks/useScheduledReports.ts,26,ReportRun,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-244,tipo exportado sem uso,D,src/hooks/useScheduledReports.ts,35,ReportInput,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-245,tipo exportado sem uso,D,src/hooks/useScrapeQueue.ts,24,DeadLetterItem,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-246,tipo exportado sem uso,D,src/hooks/useScrapeQueueJobs.ts,17,ScrapeQueueJobProgress,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-247,tipo exportado sem uso,D,src/hooks/useStatusPage.ts,27,PublicStatus,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-248,tipo exportado sem uso,D,src/hooks/useStatusPage.ts,34,UptimeDay,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-249,tipo exportado sem uso,D,src/hooks/useStatusPage.ts,8,StatusComponent,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-250,tipo exportado sem uso,D,src/hooks/useWarmupProfile.ts,14,WarmupProfile,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-251,tipo exportado sem uso,D,src/hooks/useWarmupProfile.ts,29,WarmupState,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-252,tipo exportado sem uso,D,src/hooks/useWebScrape.ts,20,WebScrapeResult,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-253,tipo exportado sem uso,D,src/hooks/useWebScrape.ts,36,EnqueueOptions,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-254,tipo exportado sem uso,D,src/hooks/useWebScrape.ts,90,WebScrapePaginaDescoberta,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-255,tipo exportado sem uso,D,src/hooks/useWebScrape.ts,95,WebScrapeDescoberta,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-256,tipo exportado sem uso,D,src/hooks/useWebhooks.ts,23,WebhookDelivery,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-257,tipo exportado sem uso,D,src/hooks/useWebhooks.ts,57,WebhookHealth,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-258,tipo exportado sem uso,D,src/hooks/useWebhooks.ts,59,WebhookHealthInfo,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-259,tipo exportado sem uso,D,src/hooks/useWorkspaceActivity.ts,24,AtividadeDoWorkspace,rg -n -w AtividadeDoWorkspace -> useWorkspaceActivity.ts:24 (interface) e :117 (tipo de retorno do queryFn). Zero uso externo ou em teste. git log -S: f3749ef3 (#720).,só relatório,2026-12-23 (novo)
+X-260,tipo exportado sem uso,D,src/integrations/supabase/types.ts,9728,Enums,Confirmado. src/integrations/supabase/types.ts:8640 'export type Enums<' é helper gerado pela Supabase CLI. Os hits fora do arquivo são colisão de nome: src/hooks/useOrganizations.ts:7 e src/hooks/use,só relatório,2026-12-14
+X-261,tipo exportado sem uso,D,src/integrations/supabase/types.ts,9745,CompositeTypes,usado 6 vez(es) no próprio arquivo,só relatório,2026-12-14
+X-262,função/valor exportado sem uso,D,src/integrations/supabase/types.ts,9762,Constants,Confirmado. src/integrations/supabase/types.ts:8674 'export const Constants = {' é a saída padrão do `supabase gen types`. grep -rn 'Constants' em src/ fora de types.ts: zero ocorrências.,só relatório,2026-12-14
+X-263,função/valor exportado sem uso,D,src/integrations/supabase/withOrg.ts,194,EXEMPT_TABLES,usado 1 vez(es) no próprio arquivo e em src/integrations/supabase/__tests__/withOrg.registry.test.ts:4,só relatório,2026-12-14
+X-264,função/valor exportado sem uso,D,src/integrations/supabase/withOrg.ts,214,ORG_UNSCOPED_TABLES,Confirmado. src/integrations/supabase/withOrg.ts:185-194 descreve o Set como decisão consciente verificada pelo teste de sincronia. Uso real só em src/integrations/supabase/__tests__/withOrg.registry.,só relatório,2026-12-14
+X-265,função/valor exportado sem uso,D,src/integrations/supabase/withOrg.ts,372,fromOrg,export redundante de código vivo,só relatório,2026-12-17
+X-266,função/valor exportado sem uso,D,src/integrations/supabase/withOrg.ts,468,TRASH_LABEL_COLUMN,também em supabase/migrations/20261202060900_lixeira_acesso_admin.sql:71,só relatório,2026-12-14
+X-267,tipo exportado sem uso,D,src/integrations/supabase/withOrg.ts,484,TrashRow,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-268,função/valor exportado sem uso,D,src/integrations/supabase/withOrg.ts,87,ORG_SCOPED_TABLES,também em supabase/functions/send-scheduled-reports/index.ts:329,só relatório,2026-12-14
+X-269,tipo exportado sem uso,D,src/lib/acaoDeAtalho.ts,18,AcaoDeAtalho,"rg -n -w AcaoDeAtalho: src/lib/acaoDeAtalho.ts:26,29,32,37,61,69 — tipa pedirAcaoDeAtalho/acaoDeAtalhoPendente. Nenhum import externo do tipo; pedirAcaoDeAtalho é usado em produção. git log -S: f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-270,função/valor exportado sem uso,D,src/lib/acaoDeAtalho.ts,37,acaoDeAtalhoPendente,"Comentário em acaoDeAtalho.ts:36: ""Só para teste: o pedido que ainda não foi atendido."" rg -n -w acaoDeAtalhoPendente -> definição em :37; usado em src/lib/__tests__/acaoDeAtalho.test.tsx:5,20,44 e src/components/lux/__tests__/CommandPalette.busca.test.tsx:11,127,149. Produção usa outras funções do módulo (pedirAcaoDeAtalho em CommandPalette.tsx:14; useAcaoDeAtalho em GmapsScraperView.tsx:2, CompaniesView.tsx:3, CampaignsView.tsx:2, WorkflowsView.tsx:4). git log -S: f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-271,função/valor exportado sem uso,D,src/lib/acaoDeAtalho.ts,42,limparAcaoDeAtalho,"src/lib/acaoDeAtalho.ts:41 comentário '/** Só para teste: descarta o pedido guardado. */'. rg -n -w limparAcaoDeAtalho -> src/lib/__tests__/acaoDeAtalho.test.tsx:6,10; src/components/lux/__tests__/CommandPalette.busca.test.tsx:11,82,87. Nenhum uso em produção (por design). git log -S: f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-272,tipo exportado sem uso,D,src/lib/api/enrichmentCost.ts,13,ResumoDeCusto,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-273,tipo exportado sem uso,D,src/lib/api/enrichmentCost.ts,27,PrecoDeProvider,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-274,tipo exportado sem uso,D,src/lib/api/gmaps.ts,40,CreateJobRequest,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-275,tipo exportado sem uso,D,src/lib/api/gmaps.ts,5,ScrapeJob,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-276,tipo exportado sem uso,D,src/lib/api/workflows.ts,18,WorkflowRunResults,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-277,função/valor exportado sem uso,D,src/lib/apiRateLimit.ts,18,PERCENTUAL_DE_ATENCAO,"Confirmado D. Usada no próprio arquivo: src/lib/apiRateLimit.ts:81 `consumo.percentualDoLimite >= PERCENTUAL_DE_ATENCAO`. Fora dele, só em src/lib/__tests__/apiRateLimit.test.ts.",só relatório,2026-12-14
+X-278,tipo exportado sem uso,D,src/lib/attribution.ts,27,CampanhaAtribuida,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-279,tipo exportado sem uso,D,src/lib/attribution.ts,36,Atribuicao,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-280,função/valor exportado sem uso,D,src/lib/audio-ligacao.ts,10,MAX_AUDIO_BYTES_UI,usado 2 vez(es) no próprio arquivo e em src/lib/__tests__/audio-ligacao.test.ts:3,só relatório,2026-12-14
+X-281,função/valor exportado sem uso,D,src/lib/audio-ligacao.ts,12,MIMES_DE_AUDIO_ACEITOS,export redundante de código vivo,só relatório,2026-12-17
+X-282,tipo exportado sem uso,D,src/lib/audio-ligacao.ts,30,ValidacaoDeArquivo,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-283,tipo exportado sem uso,D,src/lib/audio-ligacao.ts,70,TalkRatioComoTexto,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-284,tipo exportado sem uso,D,src/lib/bi-embed.ts,100,KpiBI,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-285,tipo exportado sem uso,D,src/lib/bi-embed.ts,156,BarraBI,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-286,tipo exportado sem uso,D,src/lib/bi-embed.ts,24,ParametrosBI,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-287,tipo exportado sem uso,D,src/lib/campaign-start.ts,26,SituacaoDeInicio,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-288,função/valor exportado sem uso,D,src/lib/campaigns.ts,28,isCampaignStatus,export redundante de código vivo,só relatório,2026-12-17
+X-289,tipo exportado sem uso,D,src/lib/campaigns.ts,32,CampaignTransitionResult,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-290,função/valor exportado sem uso,D,src/lib/campaigns.ts,82,campaignHasEmailStep,Confirmado D. Usado no próprio arquivo: src/lib/campaigns.ts:95 `if (campaignHasEmailStep(sequence)) return { allowed: true }`. O export é para src/lib/__tests__/campaigns.test.ts.,só relatório,2026-12-14
+X-291,tipo exportado sem uso,D,src/lib/cnpjEnrichPatch.ts,4,EmpresaEnriquecivel,rg -n -w EmpresaEnriquecivel -> só src/lib/cnpjEnrichPatch.ts:4 (def) e :19 (parâmetro de camposDoEnriquecimento). A função viva camposDoEnriquecimento é importada em src/components/lux/CompanyDetailModal.tsx:40 e src/components/lux/CompaniesView.tsx:35. git log -S: f3749ef3 (#720).,só relatório,2026-12-23 (novo)
+X-292,tipo exportado sem uso,D,src/lib/cohort.ts,10,EmpresaDaCoorte,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-293,tipo exportado sem uso,D,src/lib/cohort.ts,15,EventoDaCoorte,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-294,função/valor exportado sem uso,D,src/lib/cohort.ts,30,mesDaCoorte,usado 2 vez(es) no próprio arquivo e em src/lib/__tests__/cohort.test.ts:3,só relatório,2026-12-14
+X-295,função/valor exportado sem uso,D,src/lib/cohort.ts,37,mesesDeDiferenca,usado 1 vez(es) no próprio arquivo e em src/lib/__tests__/cohort.test.ts:3,só relatório,2026-12-14
+X-296,tipo exportado sem uso,D,src/lib/companyFacets.ts,31,LinhaDeEmpresa,"rg -n -w LinhaDeEmpresa: src/lib/companyFacets.ts:73,74,92 (contar/contagensDeLinhas). contagensDeLinhas é importado em produção. git log -S: f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-297,tipo exportado sem uso,D,src/lib/companyTimeline.ts,19,FonteTimeline,usado em src/lib/__tests__/companyTimeline.test.ts:2 e 1 vez(es) no próprio arquivo,só relatório,2026-12-14
+X-298,função/valor exportado sem uso,D,src/lib/companyTimeline.ts,34,EVENTO_CAMPANHA,export redundante de código vivo,só relatório,2026-12-17
+X-299,tipo exportado sem uso,D,src/lib/csv.ts,7,CsvValue,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-300,função/valor exportado sem uso,D,src/lib/dashboard-layout.ts,22,ocultosDaOrdem,usado 1 vez(es) no próprio arquivo e em src/lib/__tests__/dashboard-layout.test.ts:2,só relatório,2026-12-14
+X-301,tipo exportado sem uso,D,src/lib/deal-stages.ts,14,StageType,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-302,tipo exportado sem uso,D,src/lib/deal-stages.ts,16,StageLike,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-303,função/valor exportado sem uso,D,src/lib/deal-stages.ts,24,isClosedStageType,usado 3 vez(es) no próprio arquivo e em src/lib/__tests__/deal-stages.test.ts:2,só relatório,2026-12-14
+X-304,tipo exportado sem uso,D,src/lib/deal-stages.ts,28,TransitionCheck,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-305,função/valor exportado sem uso,D,src/lib/demoRotas.ts,9,DEMO_ROUTES_SEM_DADOS,constante interna,só relatório,2026-12-17
+X-306,função/valor exportado sem uso,D,src/lib/demoViews.ts,19,DEMO_UNSUPPORTED_VIEWS,usado 1 vez(es) no próprio arquivo e em e2e/navigation.spec.ts:130,só relatório,2026-12-14
+X-307,tipo exportado sem uso,D,src/lib/dlq/aggregations.ts,10,AlertHistoryPoint,Confirmado D. Tipo do parâmetro das funções do próprio arquivo: src/lib/dlq/aggregations.ts:44 (computePeriodStats) e :66 (computeDailyFrequency). O teste src/lib/dlq/__tests__/aggregations.test.ts ta,só relatório,2026-12-14
+X-308,tipo exportado sem uso,D,src/lib/dlq/aggregations.ts,110,PeriodDelta,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-309,tipo exportado sem uso,D,src/lib/dlq/aggregations.ts,146,TrendChartPoint,usado em src/lib/dlq/__tests__/aggregations.test.ts:13 e 3 vez(es) no próprio arquivo,só relatório,2026-12-14
+X-310,tipo exportado sem uso,D,src/lib/dlq/aggregations.ts,155,AlertDotSource,Confirmado D. Usado no próprio arquivo: src/lib/dlq/aggregations.ts:165 (`AlertDot extends AlertDotSource`) e :180. O teste src/lib/dlq/__tests__/aggregations.test.ts também o usa.,só relatório,2026-12-14
+X-311,tipo exportado sem uso,D,src/lib/dlq/aggregations.ts,165,AlertDot,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-312,tipo exportado sem uso,D,src/lib/dlq/aggregations.ts,17,TrendPoint,usado em src/lib/dlq/__tests__/aggregations.test.ts:12 e 1 vez(es) no próprio arquivo,só relatório,2026-12-14
+X-313,tipo exportado sem uso,D,src/lib/dlq/aggregations.ts,210,SpikePoint,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-314,tipo exportado sem uso,D,src/lib/dlq/aggregations.ts,218,SpikeDetectionOptions,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-315,função/valor exportado sem uso,D,src/lib/dlq/aggregations.ts,231,detectSpikes,usado 1 vez(es) no próprio arquivo e em src/lib/dlq/__tests__/aggregations.test.ts:9,só relatório,2026-12-14
+X-316,tipo exportado sem uso,D,src/lib/dlq/aggregations.ts,253,CorrelatableLog,usado em src/lib/dlq/__tests__/aggregations.test.ts:15 e 2 vez(es) no próprio arquivo,só relatório,2026-12-14
+X-317,tipo exportado sem uso,D,src/lib/dlq/aggregations.ts,262,SpikeCorrelation,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-318,tipo exportado sem uso,D,src/lib/dlq/aggregations.ts,269,CorrelationOptions,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-319,tipo exportado sem uso,D,src/lib/dlq/aggregations.ts,36,PeriodStats,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-320,tipo exportado sem uso,D,src/lib/dlq/aggregations.ts,57,DailyFrequencyPoint,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-321,tipo exportado sem uso,D,src/lib/dlq/classify.ts,17,DlqReasonLabel,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-322,função/valor exportado sem uso,B,src/lib/dlq/classify.ts,67,dlqCategoryRetryable,helper duplicado,só relatório,2026-12-17
+X-323,tipo exportado sem uso,D,src/lib/emailErrorMessages.ts,12,EmailErrorKind,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-324,tipo exportado sem uso,D,src/lib/emailErrorMessages.ts,13,EmailErrorSeverity,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-325,tipo exportado sem uso,D,src/lib/emailErrorMessages.ts,15,EmailErrorInfo,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-326,tipo exportado sem uso,D,src/lib/enrichFailureMessages.ts,14,EnrichFailureSeverity,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-327,tipo exportado sem uso,D,src/lib/enrichFailureMessages.ts,16,EnrichFailureInfo,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-328,tipo exportado sem uso,D,src/lib/exportAnalyticsPDF.ts,14,OpcoesRelatorioAnalytics,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-329,função/valor exportado sem uso,D,src/lib/exportAnalyticsXLSX.ts,10,soma,"Conferido: a função é usada dentro do próprio módulo, em exportAnalyticsXLSX.ts:100-104 (`soma(listaCampanhas…, ""prospects"" | ""sent"" | ""opened"" | ""replied"" | ""meetings"")`), dentro de exportAnalyticsXL",só relatório,2026-12-14
+X-330,função/valor exportado sem uso,D,src/lib/exportAnalyticsXLSX.ts,15,agruparPorSoma,usado 2 vez(es) no próprio arquivo e em src/lib/xlsx.test.ts:3,só relatório,2026-12-14
+X-331,função/valor exportado sem uso,D,src/lib/exportAnalyticsXLSX.ts,34,porSetor,"Confirmado D. Usado no próprio arquivo: src/lib/exportAnalyticsXLSX.ts:149 `{ nome: ""Empresas por setor"", linhas: porSetor(listaEmpresas) }`. O export é para src/lib/xlsx.test.ts.",só relatório,2026-12-14
+X-332,função/valor exportado sem uso,D,src/lib/exportAnalyticsXLSX.ts,70,nomeArquivoAnalytics,usado 1 vez(es) no próprio arquivo e em src/lib/xlsx.test.ts:3,só relatório,2026-12-14
+X-333,função/valor exportado sem uso,D,src/lib/exportCSV.ts,6,DANGEROUS_PREFIXES,constante interna,só relatório,2026-12-17
+X-334,tipo exportado sem uso,D,src/lib/geo.ts,12,Ponto,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-335,função/valor exportado sem uso,D,src/lib/geo.ts,14,distanciaKm,usado 1 vez(es) no próprio arquivo e em src/lib/__tests__/geo.test.ts:2,só relatório,2026-12-14
+X-336,função/valor exportado sem uso,D,src/lib/graficosParaPDF.ts,32,tituloDoGrafico,"rg -n -w tituloDoGrafico -> src/lib/graficosParaPDF.ts:32 (definicao), :86 capturados.push({ titulo: tituloDoGrafico(svg, indice), png }) (uso interno em capturarGraficos); src/lib/graficosParaPDF.test.ts:2,25,32 (teste). git log -S -> dfa7970d feat(analytics): PDF leva snapshot dos graficos (#670).",só relatório,2026-12-23 (novo)
+X-337,função/valor exportado sem uso,D,src/lib/graficosParaPDF.ts,40,svgParaXml,"rg -n -w svgParaXml -> graficosParaPDF.ts:40 (definição), :85 (desenhaPng(svgParaXml(...)) dentro de capturarGraficos); graficosParaPDF.test.ts:2 (import) e :39. Nenhum outro arquivo de produção. git log -S: dfa7970d feat(analytics): PDF leva snapshot dos graficos (#670).",só relatório,2026-12-23 (novo)
+X-338,tipo exportado sem uso,D,src/lib/helpContent.ts,19,HelpCategory,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-339,tipo exportado sem uso,D,src/lib/helpContent.ts,25,HelpArticle,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-340,função/valor exportado sem uso,D,src/lib/helpContent.ts,308,normalizarTermo,usado 2 vez(es) no próprio arquivo e em src/lib/helpContent.test.ts:7,só relatório,2026-12-14
+X-341,função/valor exportado sem uso,D,src/lib/helpContent.ts,33,HELP_CATEGORIES,usado 2 vez(es) no próprio arquivo e em src/lib/helpContent.test.ts:4,só relatório,2026-12-14
+X-342,função/valor exportado sem uso,D,src/lib/helpContent.ts,71,HELP_ARTICLES,usado 2 vez(es) no próprio arquivo e em src/lib/helpContent.test.ts:3,só relatório,2026-12-14
+X-343,tipo exportado sem uso,D,src/lib/ical.ts,11,EventoIcal,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-344,função/valor exportado sem uso,D,src/lib/ical.ts,129,nomeArquivoIcs,"Confirmado D. Usado no próprio arquivo: src/lib/ical.ts:147 `link.download = nomeArquivoIcs(evento.titulo, evento.uid)`. O export é para src/lib/__tests__/ical.test.ts.",só relatório,2026-12-14
+X-345,função/valor exportado sem uso,D,src/lib/ical.ts,31,escaparTextoIcal,usado 3 vez(es) no próprio arquivo e em src/lib/__tests__/ical.test.ts:5,só relatório,2026-12-14
+X-346,função/valor exportado sem uso,D,src/lib/ical.ts,40,dataIcal,usado 3 vez(es) no próprio arquivo e em src/lib/__tests__/ical.test.ts:3,só relatório,2026-12-14
+X-347,função/valor exportado sem uso,D,src/lib/ical.ts,58,dobrarLinhaIcal,usado 1 vez(es) no próprio arquivo e em src/lib/__tests__/ical.test.ts:4,só relatório,2026-12-14
+X-348,função/valor exportado sem uso,D,src/lib/ical.ts,88,montarIcs,usado 1 vez(es) no próprio arquivo e em src/lib/__tests__/ical.test.ts:6,só relatório,2026-12-14
+X-349,tipo exportado sem uso,D,src/lib/jobReportCsv.ts,13,EtapaDoRelatorio,"rg -n -w EtapaDoRelatorio -> src/lib/jobReportCsv.ts:13 (interface), :78 parametro de montarRelatorioDoJob, :138 parametro de baixarRelatorioDoJob. As funcoes estao vivas: src/pages/Monitoring.tsx:85 e src/components/lux/monitoring/JobDetailsSheet.tsx:6 importam baixarRelatorioDoJob; quem chama passa o array sem citar o tipo pelo nome. git log -S -> f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-350,tipo exportado sem uso,D,src/lib/jobReportCsv.ts,21,EmpresaDoRelatorio,rg -n -w EmpresaDoRelatorio -> jobReportCsv.ts:21 (interface) e :33 (campo companies?: EmpresaDoRelatorio | null de outro tipo do mesmo arquivo). Zero uso externo ou em teste. git log -S: f3749ef3 (#720).,só relatório,2026-12-23 (novo)
+X-351,tipo exportado sem uso,D,src/lib/jobReportCsv.ts,32,ResultadoDoRelatorio,"rg -n -w ResultadoDoRelatorio -> só src/lib/jobReportCsv.ts:32 (def), :79 e :139 (parâmetros de montarRelatorioDoJob e baixarRelatorioDoJob). Zero uso externo. git log -S: f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-352,tipo exportado sem uso,D,src/lib/jobReportCsv.ts,4,JobDoRelatorio,"rg -n -w JobDoRelatorio: src/lib/jobReportCsv.ts:49,77,137 (parâmetros das funções do CSV). Nenhum outro arquivo. git log -S: f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-353,função/valor exportado sem uso,D,src/lib/jobReportCsv.ts,76,montarRelatorioDoJob,"rg -n -w montarRelatorioDoJob -> src/lib/jobReportCsv.ts:141 (usado por baixarRelatorioDoJob, que é chamado em produção em src/pages/Monitoring.tsx:85,300 e src/components/lux/monitoring/JobDetailsSheet.tsx:6,140); src/lib/__tests__/jobReportCsv.test.ts:2,13-75 (teste). git log -S: f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-354,tipo exportado sem uso,D,src/lib/lusha/departmentMap.data.ts,154,DepartmentResolution,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-355,função/valor exportado sem uso,D,src/lib/lusha/departmentMap.data.ts,163,resolveDepartments,Confirmado. A função está em departmentMap.data.ts:163 e o arquivo é idêntico ao da edge (diff vazio). A versão de edge está viva em lusha-search/index.ts:346 (`resolveDepartments(input.departments)`),só relatório,2026-12-14
+X-356,função/valor exportado sem uso,D,src/lib/lusha/departmentMap.data.ts,180,findPtLabelForEn,"Confirmado. A função está em departmentMap.data.ts:180 e o arquivo é idêntico ao da edge. Em produção, a edge usa a sua cópia: lusha-search/index.ts:4 a importa e :482 a chama (`findPtLabelForEn(deptE",só relatório,2026-12-14
+X-357,função/valor exportado sem uso,D,src/lib/lusha/departmentMap.data.ts,8,DEPT_MAP,"Confirmado: `diff src/lib/lusha/departmentMap.data.ts supabase/functions/_shared/departmentMap.ts` sai vazio (arquivos idênticos). A cópia de edge está viva: lusha-search/index.ts:4 a importa, e o fro",só relatório,2026-12-14
+X-358,tipo exportado sem uso,D,src/lib/lusha/departmentMap.ts,10,DepartmentResolution,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-359,função/valor exportado sem uso,D,src/lib/lusha/departmentMap.ts,6,DEPT_MAP,barrel/re-export de cópia sincronizada,só relatório,2026-12-17
+X-360,função/valor exportado sem uso,D,src/lib/lusha/departmentMap.ts,8,resolveDepartments,barrel/re-export de cópia sincronizada,só relatório,2026-12-17
+X-361,função/valor exportado sem uso,D,src/lib/lusha/departmentMap.ts,9,findPtLabelForEn,cópia sincronizada com edge,só relatório,2026-12-17
+X-362,função/valor exportado sem uso,D,src/lib/mensagensDeErro.ts,212,textoDoErro,"rg -n -w textoDoErro src supabase e2e scripts: uso interno src/lib/mensagensDeErro.ts:200 (traduzirErroTecnico chama textoDoErro); teste src/lib/__tests__/mensagensDeErro.test.ts:4,94. Nenhum outro arquivo de produção importa. traduzirErroTecnico é usado em 17 arquivos de produção. git log -S: f3749ef3 (#720, histórico esmagado).",só relatório,2026-12-23 (novo)
+X-363,tipo exportado sem uso,D,src/lib/mfa-policy.ts,41,MfaFactorLike,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-364,tipo exportado sem uso,D,src/lib/mfa-policy.ts,73,OrgMfaPolicy,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-365,função/valor exportado sem uso,D,src/lib/monitoringJobStatus.ts,23,TERMINAIS,"rg -n -w TERMINAIS -> src/lib/monitoringJobStatus.ts:23 (definicao ['completed','failed','cancelled']), :26 usada em podeCancelar. podeCancelar esta viva em src/pages/Monitoring.tsx:89. Zero uso externo ou em teste. git log -S -> f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-366,função/valor exportado sem uso,D,src/lib/monitoringJobStatus.ts,8,ROTULO_DO_STATUS,"rg -n -w ROTULO_DO_STATUS: uso interno src/lib/monitoringJobStatus.ts:19 (rotuloDoStatus); teste src/lib/__tests__/monitoringJobStatus.test.ts:5,21. rotuloDoStatus é usado em src/pages/Monitoring.tsx. git log -S: f3749ef3 (#720).",só relatório,2026-12-23 (novo)
+X-367,função/valor exportado sem uso,D,src/lib/orgErrorHandler.ts,248,touchCorrelationId,export redundante de código vivo,só relatório,2026-12-17
+X-368,função/valor exportado sem uso,D,src/lib/orgErrorHandler.ts,263,resetCorrelationId,usado 1 vez(es) no próprio arquivo e em src/lib/__tests__/orgErrorHandler.audit.test.ts:35,só relatório,2026-12-14
+X-369,função/valor exportado sem uso,D,src/lib/orgErrorHandler.ts,331,MISSING_OP_COPY,usado 1 vez(es) no próprio arquivo e em src/lib/__tests__/orgErrorHandler.mensagens.test.ts:2,só relatório,2026-12-14
+X-370,função/valor exportado sem uso,D,src/lib/orgErrorHandler.ts,362,copyForMissing,usado 2 vez(es) no próprio arquivo e em src/lib/__tests__/orgErrorHandler.mensagens.test.ts:2,só relatório,2026-12-14
+X-371,função/valor exportado sem uso,D,src/lib/orgErrorHandler.ts,377,MISMATCH_OP_COPY,usado 1 vez(es) no próprio arquivo e em src/lib/__tests__/orgErrorHandler.mensagens.test.ts:2,só relatório,2026-12-14
+X-372,função/valor exportado sem uso,D,src/lib/orgErrorHandler.ts,408,copyForMismatch,"Confirmado D. Chamado no próprio arquivo, dentro do handler vivo: src/lib/orgErrorHandler.ts:534 e :560 `const { title, description } = copyForMismatch(err)`. O export serve a src/lib/__tests__/orgErr",só relatório,2026-12-14
+X-373,tipo exportado sem uso,D,src/lib/pipeline-funnel.ts,27,EstagioDoFunil,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-374,função/valor exportado sem uso,D,src/lib/push-notifications.ts,36,urlBase64ParaBytes,"rg -n -w urlBase64ParaBytes -> push-notifications.ts:36 (definição), :82 (applicationServerKey: urlBase64ParaBytes(chavePublica()!) na inscrição Web Push); push-notifications.test.ts:5,8,11,17,23. Nenhum outro arquivo de produção. git log -S: 33014043 feat(push): notificacoes Web Push no PWA (G11) (#651).",só relatório,2026-12-23 (novo)
+X-375,tipo exportado sem uso,D,src/lib/push-notifications.ts,61,AssinaturaPush,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-376,tipo exportado sem uso,D,src/lib/redirectUriChecklist.ts,28,ChecklistReport,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-377,função/valor exportado sem uso,D,src/lib/redirectUriChecklist.ts,50,normalizeRedirectUri,export redundante de código vivo,só relatório,2026-12-17
+X-378,função/valor exportado sem uso,D,src/lib/reportarErro.ts,100,resetarEnvioDeErros,"Confirmado. src/lib/reportarErro.ts:99-103: '/** Zera o contador — usado por teste. */ export function resetarEnvioDeErros(): void { enviados = 0; ultimoEnvio = 0; }'. grep -rnw em src/, supabase/, e2",só relatório,2026-12-14
+X-379,função/valor exportado sem uso,D,src/lib/reportarErro.ts,25,descreverErro,usado 1 vez(es) no próprio arquivo e em src/lib/__tests__/reportarErro.test.ts:2,só relatório,2026-12-14
+X-380,tipo exportado sem uso,D,src/lib/reportarErro.ts,44,ReportarErroOptions,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-381,função/valor exportado sem uso,D,src/lib/resilience/autotune.ts,108,evaluatePolicy,usado 3 vez(es) no próprio arquivo e em src/lib/resilience/autotune.test.ts:5,só relatório,2026-12-14
+X-382,função/valor exportado sem uso,D,src/lib/resilience/autotune.ts,141,enumeratePolicies,Confirmado D. Usado no próprio arquivo: src/lib/resilience/autotune.ts:186 `const policies = enumeratePolicies(grid)`. O export é para src/lib/resilience/autotune.test.ts.,só relatório,2026-12-14
+X-383,função/valor exportado sem uso,D,src/lib/resilience/autotune.ts,35,DEFAULT_SLA_BANDS,usado 1 vez(es) no próprio arquivo e em src/lib/resilience/autotune.test.ts:7,só relatório,2026-12-14
+X-384,tipo exportado sem uso,D,src/lib/resilience/autotune.ts,42,TuningWeights,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-385,função/valor exportado sem uso,D,src/lib/resilience/autotune.ts,48,DEFAULT_WEIGHTS,export redundante de código vivo,só relatório,2026-12-17
+X-386,tipo exportado sem uso,D,src/lib/resilience/autotune.ts,55,PolicyGrid,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-387,função/valor exportado sem uso,D,src/lib/resilience/autotune.ts,62,DEFAULT_POLICY_GRID,usado 2 vez(es) no próprio arquivo e em src/lib/resilience/autotune.test.ts:8,só relatório,2026-12-14
+X-388,função/valor exportado sem uso,D,src/lib/resilience/autotune.ts,94,scorePolicy,usado 1 vez(es) no próprio arquivo e em src/lib/resilience/autotune.test.ts:6,só relatório,2026-12-14
+X-389,função/valor exportado sem uso,D,src/lib/resilience/compareReport.ts,61,IMPROVE_SUCCESS_DELTA,export redundante de código vivo,só relatório,2026-12-17
+X-390,função/valor exportado sem uso,D,src/lib/resilience/compareReport.ts,62,IMPROVE_P95_PCT,export redundante de código vivo,só relatório,2026-12-17
+X-391,função/valor exportado sem uso,D,src/lib/resilience/simulator.ts,80,mulberry32,cópia sincronizada com edge,só relatório,2026-12-17
+X-392,função/valor exportado sem uso,D,src/lib/resilience/simulator.ts,92,backoffSecs,Confirmado D. Usado no próprio arquivo: src/lib/resilience/simulator.ts:218-219. O export é para src/lib/resilience/simulator.test.ts.,só relatório,2026-12-14
+X-393,função/valor exportado sem uso,D,src/lib/sanitize.ts,23,stripTags,também em supabase/functions/_shared/web-scrape/html-to-markdown.ts:70,só relatório,2026-12-14
+X-394,função/valor exportado sem uso,C,src/lib/sanitize.ts,33,sanitizeInput,"Conferido: sanitize.ts:33 `sanitizeInput(input: string, maxLength = 1000)`. Só é usada em src/lib/__tests__/sanitize.test.ts:2 e :54-69. Em produção, @/lib/sanitize tem só 3 importadores: SafeHTML.tsx",só relatório,2026-12-14
+X-395,função/valor exportado sem uso,C,src/lib/sanitize.ts,46,sanitizeEmail,"Conferido: sanitize.ts:46 `sanitizeEmail` aparece só em src/lib/__tests__/sanitize.test.ts:2 e :103-125. Nenhum dos 3 importadores de produção de @/lib/sanitize (SafeHTML.tsx:1, CompanyDetailModal.tsx",só relatório,2026-12-14
+X-396,tipo exportado sem uso,D,src/lib/schemas/auth.ts,53,LoginInput,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-397,tipo exportado sem uso,D,src/lib/schemas/auth.ts,54,SignupInput,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-398,tipo exportado sem uso,D,src/lib/schemas/auth.ts,55,ResetEmailInput,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-399,tipo exportado sem uso,D,src/lib/schemas/auth.ts,56,NewPasswordInput,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-400,função/valor exportado sem uso,D,src/lib/schemas/campaign.ts,3,campaignSchema,export redundante de código vivo,só relatório,2026-12-17
+X-401,tipo exportado sem uso,D,src/lib/schemas/campaign.ts,8,CampaignFormData,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-402,tipo exportado sem uso,D,src/lib/schemas/company.ts,40,CompanyFormData,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-403,tipo exportado sem uso,D,src/lib/schemas/scrapeJob.ts,24,ScrapeJobFormData,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-404,função/valor exportado sem uso,D,src/lib/schemas/scrapeJob.ts,3,scrapeJobSchema,export redundante de código vivo,só relatório,2026-12-17
+X-405,tipo exportado sem uso,D,src/lib/signal-groups.ts,14,GrupoDeSinais,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-406,tipo exportado sem uso,D,src/lib/signal-groups.ts,7,SinalAgrupavel,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-407,tipo exportado sem uso,D,src/lib/social-signals.ts,215,ResultadoSentimento,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-408,função/valor exportado sem uso,D,src/lib/social-signals.ts,227,classificarSentimento,"rg -n -w classificarSentimento src supabase e2e scripts -> src/lib/social-signals.ts:320 (const sentimento = classificarSentimento(legenda), uso interno no parser de posts); src/lib/social-signals.test.ts:3,32,34-51 (teste). Nenhum outro arquivo de produção importa. git log -S: 7ba9bb82 feat(crm): aba Social na ficha da empresa com posts, sentimento e engajamento (D6) (#646).",só relatório,2026-12-23 (novo)
+X-409,função/valor exportado sem uso,D,src/lib/social-signals.ts,257,taxaEngajamento,"rg -n -w taxaEngajamento: uso interno src/lib/social-signals.ts:361 (.map(p => taxaEngajamento(...))); teste src/lib/social-signals.test.ts:8,57-64. Sem outro importador de produção. git log -S: 7ba9bb82 feat(crm): aba Social na ficha da empresa (#646).",só relatório,2026-12-23 (novo)
+X-410,tipo exportado sem uso,D,src/lib/taxaPorEtapa.ts,14,ConversaoEtapa,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-411,tipo exportado sem uso,D,src/lib/taxaPorEtapa.ts,9,EtapaFunil,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-412,função/valor exportado sem uso,D,src/lib/tracingBrowser.ts,26,TRACEPARENT_HEADER,export redundante de código vivo,só relatório,2026-12-17
+X-413,função/valor exportado sem uso,D,src/lib/tracingBrowser.ts,32,mesmaOrigem,usado 1 vez(es) no próprio arquivo e em src/lib/__tests__/tracingBrowser.test.ts:5,só relatório,2026-12-14
+X-414,função/valor exportado sem uso,D,src/lib/tracingBrowser.ts,42,ehChamadaDeEdgeFunction,usado 1 vez(es) no próprio arquivo e em src/lib/__tests__/tracingBrowser.test.ts:4,só relatório,2026-12-14
+X-415,tipo exportado sem uso,D,src/lib/tracingBrowser.ts,46,InstrumentarOpcoes,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-416,função/valor exportado sem uso,D,src/lib/utils.ts,11,generateTraceId,cópia sincronizada com edge,só relatório,2026-12-17
+X-417,função/valor exportado sem uso,D,src/lib/utils.ts,17,generateSpanId,cópia sincronizada com edge,só relatório,2026-12-17
+X-418,tipo exportado sem uso,D,src/lib/validarEnv.ts,14,EnvLike,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-419,função/valor exportado sem uso,D,src/lib/validarEnv.ts,20,VARIAVEIS_OBRIGATORIAS,"Confirmado D. Usado no próprio arquivo: src/lib/validarEnv.ts:26 (type VariavelObrigatoria) e :38 (VARIAVEIS_OBRIGATORIAS.filter). Fora do arquivo, só aparece em src/lib/__tests__/validarEnv.test.ts. ",só relatório,2026-12-14
+X-420,tipo exportado sem uso,D,src/lib/validarEnv.ts,26,VariavelObrigatoria,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-421,função/valor exportado sem uso,D,src/lib/validarEnv.ts,37,variaveisAusentes,usado 1 vez(es) no próprio arquivo e em src/lib/__tests__/validarEnv.test.ts:3,só relatório,2026-12-14
+X-422,função/valor exportado sem uso,D,src/lib/validarEnv.ts,45,mensagemConfiguracaoAusente,usado 1 vez(es) no próprio arquivo e em src/lib/__tests__/validarEnv.test.ts:4,só relatório,2026-12-14
+X-423,tipo exportado sem uso,D,src/lib/visibility.ts,4,VisibilidadeRegistro,"tipo TypeScript — some no build, sem efeito em runtime",só relatório,2026-12-17
+X-424,função/valor exportado sem uso,D,src/lib/workflows/agenda.ts,9,JANELA_PADRAO_MINUTOS,constante espelho do motor (edge),só relatório,2026-12-17
+X-425,função/valor exportado sem uso,D,src/lib/workflows/eventos.ts,47,ehEventoDeWorkflow,export redundante de código vivo,só relatório,2026-12-17
+X-426,função/valor exportado sem uso,D,src/lib/xlsx.ts,123,nomeAbaValido,usado 1 vez(es) no próprio arquivo e em src/lib/xlsx.test.ts:2,só relatório,2026-12-14
+X-427,função/valor exportado sem uso,D,src/lib/xlsx.ts,169,gerarXlsxBytes,usado 1 vez(es) no próprio arquivo e em src/lib/xlsx.test.ts:2,só relatório,2026-12-14
+X-428,função/valor exportado sem uso,D,src/lib/xlsx.ts,21,crc32,usado 1 vez(es) no próprio arquivo e em src/lib/xlsx.test.ts:2,só relatório,2026-12-14
+X-429,rota sem link,D,src/App.tsx,211,/login,alvo do redirecionamento do ProtectedRoute,só relatório,2026-12-17 (reconferido)
+X-430,rota sem link,D,src/App.tsx,221,/.lovable/oauth/consent,"consentimento OAuth do MCP, chega por redirecionamento",só relatório,2026-12-17 (reconferido)
+X-431,rota sem link,D,src/App.tsx,229,/reset-password,alvo do e-mail de recuperação (useLoginForm.ts monta ${origin}/reset-password),só relatório,2026-12-17 (reconferido)
+X-432,rota sem link,D,src/App.tsx,237,/invite/:token,alvo do e-mail de convite,só relatório,2026-12-17 (reconferido)
+X-433,rota sem link,D,src/App.tsx,301,/survey/:token,alvo do e-mail de pesquisa,só relatório,2026-12-17 (reconferido)
+X-434,rota sem link,D,src/App.tsx,332,/lusha,redirecionamento antigo para ?view=lusha,só relatório,2026-12-17 (reconferido)
+X-435,rota sem link,D,src/App.tsx,333,/espelho,redirecionamento antigo para ?view=espelho,só relatório,2026-12-17 (reconferido)
+X-436,rota sem link,D,src/App.tsx,335,/embed/bi,alvo do iframe; snippet gerado na aba BI embutido,só relatório,2026-12-17 (reconferido)
+X-437,funcionalidade perdida (varredura profunda),A,src/components/lux/PlacesApiNewToggle.tsx,11,use_places_api_new,interruptor grava a flag e nenhum caminho de raspagem a lia; só a edge gmaps-places-search (sem chamador) lia,AGUARDANDO APROVAÇÃO (custo) — PR #730,2026-12-17 (P-04)
