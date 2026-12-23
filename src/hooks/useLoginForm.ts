@@ -38,7 +38,7 @@ export function useLoginForm() {
 
   const locked = isLocked();
 
-  const guardRate = async () => {
+  const guardRate = async (purpose?: "login") => {
     // 1. Check local storage first (instant)
     const status = checkAndRecord();
     if (status.locked) {
@@ -50,7 +50,7 @@ export function useLoginForm() {
 
     // 2. Check server-side for stronger enforcement
     if (email) {
-      const isServerLocked = await checkServerRateLimit(email);
+      const isServerLocked = await checkServerRateLimit(email, purpose);
       if (isServerLocked) {
         const msg = "Acesso temporariamente bloqueado por segurança (servidor).";
         setLockMsg(msg);
@@ -93,7 +93,7 @@ export function useLoginForm() {
 
   const handleEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (await guardRate()) return;
+    if (await guardRate("login")) return;
 
     const result = loginSchema.safeParse({ email, password });
     if (!result.success) {
