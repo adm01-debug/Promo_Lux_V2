@@ -67,23 +67,79 @@ export async function acharOrganizacao(
   return item.id;
 }
 
+// --- Pull (bidirecional, gap G6 / R3.6) ------------------------------------
+// Ate aqui o Pipedrive era mao unica (LUX -> Pipedrive). O pull le o que o time
+// mudou *la* desde `last_synced_at` e atualiza a empresa no LUX. Casar pelo
+// `pipedrive_id` e o unico vinculo confiavel -- empresa local sem esse id veio
+// do LUX (ou e nova) e sera empurrada no proximo push, nunca pisada por um
+// homonimo. O Pipedrive pagina por cursor (`additional_data.next_cursor`).
+
+interface OrganizacaoMudada {
+  id: number;
+  name?: string;
+  address?: string | null;
+  owner_id?: number | null;
+  active_flag?: boolean;
+}
+
+/**
+ * `GET /organizations/collection` com `since` lista so as organizacoes que
+ * mudaram desde a data, ja paginando por cursor. E o unico caminho que o
+ * Pipedrive oferece para "alterado depois de": o filtro de /organizations nao
+ * tem campo de data, e a busca por termo nao filtra por data.
+ */
+export async function organizacoesAlteradas(
+  token: string,
+  desdeIso: string,
+): Promise<OrganizacaoMudada[]> {
+  const saida: OrganizacaoMudada[] = [];
+  let cursor: string | null = null;
+  do {
+    const url = new URL(`${API}/organizations/collection`);
+    url.searchParams.set("since", desdeIso);
+    url.searchParams.set("sort", "id");
+    url.searchParams.set("limit", "500");
+    if (cursor) url.searchParams.set("cursor", cursor);
+    const res = await fetchComPrazo(comToken(url.toString(), token), {}, {
+      prazoMs: PRAZOS_MS.oauth,
+    });
+    if (!res.ok) {
+      throw new Error(
+        `leitura de organizacoes falhou (${res.status}): ${(await res.text()).slice(0, 200)}`,
+      );
+    }
+    const dados = (await res.json()) as {
+      data?: OrganizacaoMudada[] | null;
+      additional_data?: { next_cursor?: string | null };
+    };
+    for (const org of dados.data ?? []) saida.push(org);
+    cursor = dados.additional_data?.next_cursor ?? null;
+  } while (cursor);
+  return saida;
+}
+
 export interface ResultadoOrganizacao {
   id_externo: string;
   acao: "criada" | "atualizada";
 }
 
+/**
+ * `idExterno` e o `companies.pipedrive_id` ja gravado: quando existe, e ele o
+ * alvo -- nome e site podem ter mudado do lado de la, e a busca por nome
+ * erraria o alvo (ou criaria duplicata). Sem ele, cai na busca por nome.
+ */
 export async function gravarOrganizacao(
   token: string,
   empresa: EmpresaParaCrm,
+  idExterno?: string | null,
 ): Promise<ResultadoOrganizacao> {
   const nome = textoOuVazio(empresa.name);
   if (!nome) throw new Error("empresa sem nome nao pode ir para o Pipedrive");
   const corpo = corpoDaOrganizacao(empresa);
-  const existente = await acharOrganizacao(
-    token,
-    nome,
-    dominioDaEmpresa(empresa),
-  );
+  const jaLigado = textoOuVazio(idExterno);
+  const existente = jaLigado && /^\d+$/.test(jaLigado)
+    ? Number(jaLigado)
+    : await acharOrganizacao(token, nome, dominioDaEmpresa(empresa));
 
   if (existente) {
     const res = await fetchComPrazo(
