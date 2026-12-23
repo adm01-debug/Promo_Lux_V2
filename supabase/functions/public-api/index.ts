@@ -152,6 +152,9 @@ type OneRoundTripResult = {
   next_cursor?: string | null;
   items?: Array<Record<string, unknown>> | null;
   total?: number | null;
+  // G5 (REST Hook / test trigger)
+  assinatura?: Record<string, unknown> | null;
+  entregues?: number | null;
 };
 
 // Autentica a API key e devolve metadados + decisao de rate limit em UM

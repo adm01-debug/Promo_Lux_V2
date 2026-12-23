@@ -89,10 +89,17 @@ Deno.test("gravacao exige o cabecalho de idempotencia", () => {
 // Gap G5: as tres rotas que as plataformas de automacao procuram. Se uma
 // delas sair da spec, o app some do Zapier/Make/n8n sem erro nenhum.
 Deno.test("a spec cobre o trigger, o REST Hook e o test trigger", () => {
-  for (const rota of ["/events/zapier", "/events/subscriptions", "/webhooks/test"]) {
+  for (const rota of [
+    "/events/zapier",
+    "/events/subscriptions",
+    "/webhooks/test",
+  ]) {
     assert(paths.includes(rota), `falta ${rota}`);
   }
-  const zapier = PUBLIC_API_SPEC.paths["/events/zapier"] as Record<string, unknown>;
+  const zapier = PUBLIC_API_SPEC.paths["/events/zapier"] as Record<
+    string,
+    unknown
+  >;
   assert(zapier.get, "falta GET /events/zapier");
   const assinaturas = PUBLIC_API_SPEC.paths["/events/subscriptions"] as Record<
     string,
@@ -100,7 +107,10 @@ Deno.test("a spec cobre o trigger, o REST Hook e o test trigger", () => {
   >;
   assert(assinaturas.post, "falta POST /events/subscriptions");
   assert(assinaturas.delete, "falta DELETE /events/subscriptions");
-  const teste = PUBLIC_API_SPEC.paths["/webhooks/test"] as Record<string, unknown>;
+  const teste = PUBLIC_API_SPEC.paths["/webhooks/test"] as Record<
+    string,
+    unknown
+  >;
   assert(teste.post, "falta POST /webhooks/test");
 });
 

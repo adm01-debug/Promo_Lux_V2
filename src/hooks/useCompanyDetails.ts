@@ -32,14 +32,25 @@ export interface CompanyDetails {
 /**
  * Busca dados reais da empresa (contatos, sinais, timeline e tech stack)
  * escopados pela organização ativa. Substitui os mocks do modal de detalhes.
+ *
+ * Em modo demonstração não existe organização logada e a consulta ficaria
+ * desabilitada, deixando as abas vazias; nesse caso devolve o exemplo de
+ * `detalhesDeExemplo` para a posição da empresa em `demoIndex`.
  */
-export function useCompanyDetails(companyId: string | null | undefined, enabled: boolean) {
+export function useCompanyDetails(
+  companyId: string | null | undefined,
+  enabled: boolean,
+  demo?: { ativo: boolean; indice: number },
+) {
   const orgId = getActiveOrgId();
+  const demoAtivo = !!demo?.ativo;
 
   return useQuery<CompanyDetails>({
-    queryKey: ["company-details", companyId, orgId],
-    enabled: !!companyId && !!orgId && enabled,
+    queryKey: ["company-details", companyId, orgId, demoAtivo],
+    enabled: !!companyId && enabled && (demoAtivo || !!orgId),
+    ...(demoAtivo ? { queryFn: async () => detalhesDeExemplo(demo?.indice ?? 0) } : {}),
     queryFn: async () => {
+      if (demoAtivo) return detalhesDeExemplo(demo?.indice ?? 0);
       const [contactsRes, signalsRes, companyRes, dealsRes, recipientsRes] = await Promise.all([
         db
           .from("stakeholders")

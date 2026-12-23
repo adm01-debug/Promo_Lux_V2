@@ -183,7 +183,8 @@ const buildPaths = () => {
           {
             name: "after",
             in: "query",
-            description: "Cursor devolvido em X-Next-Cursor (ou o `id` do ultimo evento).",
+            description:
+              "Cursor devolvido em X-Next-Cursor (ou o `id` do ultimo evento).",
             schema: { type: "string" },
           },
           {
@@ -233,7 +234,10 @@ const buildPaths = () => {
                 properties: {
                   url: { type: "string", format: "uri" },
                   table: { type: "string", enum: [...ALLOWED_TABLES] },
-                  action: { type: "string", enum: ["insert", "update", "delete"] },
+                  action: {
+                    type: "string",
+                    enum: ["insert", "update", "delete"],
+                  },
                 },
               },
             },
@@ -241,7 +245,10 @@ const buildPaths = () => {
         },
         responses: {
           201: { description: "Assinatura criada ou reativada." },
-          400: { description: "URL ausente, longa demais ou apontando para rede interna." },
+          400: {
+            description:
+              "URL ausente, longa demais ou apontando para rede interna.",
+          },
           401: unauthorized,
           429: rateLimited,
         },
@@ -250,12 +257,19 @@ const buildPaths = () => {
         summary: "Desfaz o REST Hook (unsubscribe)",
         security: apiKeySecurity,
         parameters: [
-          { name: "id", in: "query", required: true, schema: { type: "string", format: "uuid" } },
+          {
+            name: "id",
+            in: "query",
+            required: true,
+            schema: { type: "string", format: "uuid" },
+          },
         ],
         responses: {
           200: { description: "Assinatura desativada." },
           401: unauthorized,
-          404: { description: "Assinatura inexistente ou de outra organizacao." },
+          404: {
+            description: "Assinatura inexistente ou de outra organizacao.",
+          },
           429: rateLimited,
         },
       },

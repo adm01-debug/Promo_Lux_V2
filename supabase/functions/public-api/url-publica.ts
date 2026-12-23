@@ -12,8 +12,11 @@ export function ehUrlPublica(url: string | null | undefined): boolean {
   // IPv6 literal vem em colchetes e o ":" dentro dele nao separa porta:
   // `[::1]` nao pode virar host `[` na divisao por ":".
   const comPorta = semEsquema.split("/")[0];
-  const host = (comPorta.startsWith("[") ? comPorta.slice(0, comPorta.indexOf("]") + 1) : comPorta.split(":")[0])
-    .toLowerCase();
+  const host = (
+    comPorta.startsWith("[")
+      ? comPorta.slice(0, comPorta.indexOf("]") + 1)
+      : comPorta.split(":")[0]
+  ).toLowerCase();
   if (host === "") return false;
   if (/\.(local|internal|localdomain)$/.test(host)) return false;
   if (["localhost", "::1", "[::1]"].includes(host)) return false;
@@ -28,6 +31,7 @@ export function ehUrlPublica(url: string | null | undefined): boolean {
     if (a === 100 && b >= 64 && b <= 127) return false;
   }
   const limpo = host.replace(/^\[|\]$/g, "");
-  if (limpo === "::1" || /^f[cd]/.test(limpo) || /^fe[89ab]/.test(limpo)) return false;
+  if (limpo === "::1" || /^f[cd]/.test(limpo) || /^fe[89ab]/.test(limpo))
+    return false;
   return true;
 }
