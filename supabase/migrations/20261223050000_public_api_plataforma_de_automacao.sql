@@ -70,6 +70,9 @@ DROP TRIGGER IF EXISTS trg_public_api_event_stream_espelhar ON public.audit_logs
 CREATE TRIGGER trg_public_api_event_stream_espelhar
   AFTER INSERT ON public.audit_logs
   FOR EACH ROW EXECUTE FUNCTION public.public_api_event_stream_espelhar();
+-- Funcao de trigger nao e' chamavel por API: sem o revoke o replay a expunha a
+-- anon (o default de CREATE FUNCTION e' EXECUTE para PUBLIC).
+REVOKE EXECUTE ON FUNCTION public.public_api_event_stream_espelhar() FROM PUBLIC, anon, authenticated;
 
 ALTER TABLE public.public_api_event_stream ENABLE ROW LEVEL SECURITY;
 

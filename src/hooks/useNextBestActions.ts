@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { db } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
 
@@ -123,7 +124,7 @@ export function useRegistrarToqueLinkedin() {
   return useMutation({
     mutationFn: async (row: Pick<NextBestActionRow, "deal_id" | "stakeholder_name">) => {
       const quem = row.stakeholder_name?.trim() || "contato";
-      const { error } = await supabase.from("deal_activities").insert({
+      const { error } = await db.from("deal_activities").insert({
         deal_id: row.deal_id,
         type: "linkedin",
         title: `Toque no LinkedIn: ${quem}`,
