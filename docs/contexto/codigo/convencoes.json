@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: atualiza o grafo do Graphify [auto] (#728)",
    "fix(ci): incluir o próprio workflow no paths do push do db-migrations (#725)",
    "fix(ci): restaura o replay com --clean --if-exists para a imagem de replay voltar a ser publicada (#723)",
    "fix: consolida great-gates (A-016) e o substituto do Bitrix numa branch sobre a main atual, com Database Guards rodando de verdade (#720)",
-   "infra: regera o grafo do Graphify todo dia e entrega por PR (#717)",
-   "feat(permissoes): expoe a hierarquia de papeis no usePermissions (A3) (#713)"
+   "infra: regera o grafo do Graphify todo dia e entrega por PR (#717)"
   ]
  },
  "pr_template": null,

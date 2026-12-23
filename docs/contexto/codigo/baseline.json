@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6d0d370e019a7a596f6d7181f274ae8c32765c07",
+  "commit": "57dc64e967a1922a55af5fc20aeb21c39b17c220",
   "branch": "main",
-  "data_commit": "2026-12-22T19:52:58-03:00",
+  "data_commit": "2026-12-23T06:31:40Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "57dc64e",
+    "data": "2026-12-23",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#728)"
+   },
    {
     "sha": "6d0d370",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "f20de18",
     "data": "2026-12-14",
     "assunto": "docs(auditoria): fecha 7 itens ja implementados no codigo (F12 F15 F19 F43 C4 C5 QA3) (#680)"
-   },
-   {
-    "sha": "1313fbb",
-    "data": "2026-12-14",
-    "assunto": "feat(workflows): historico completo de execucoes no card (F11) (#675)"
    }
   ],
-  "arquivos_mudados_7d": 423,
+  "arquivos_mudados_7d": 417,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -286,22 +286,22 @@
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/lux/OrganizationsView.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "AGENTS.md",
     "mudancas": 9
+   },
+   {
+    "arquivo": "docs/LGPD.md",
+    "mudancas": 9
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 294
+    "commits": 293
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 1
+    "commits": 2
    }
   ]
  },
