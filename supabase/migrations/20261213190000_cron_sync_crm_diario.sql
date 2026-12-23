@@ -90,11 +90,10 @@ begin
           'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),
           'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')
         ),
+        -- Os tres provedores agora tem pull: o cron pede as duas maos para
+        -- nao deixar alteracao feita no CRM parada ate alguem apertar o botao.
         body := jsonb_build_object('org_id', organization_id)
-                || case when provider = 'hubspot'
-                        then jsonb_build_object('action', 'both')
-                        else '{}'::jsonb
-                   end,
+                || jsonb_build_object('action', 'both'),
         timeout_milliseconds := 120000
       ) as req
       from orgs
