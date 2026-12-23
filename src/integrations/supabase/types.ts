@@ -5815,8 +5815,8 @@ export type Database = {
       }
       qa_reaper_runs: {
         Row: {
-          bitrix_requeued: number
           cnpj_requeued: number
+          crm_requeued: number
           duration_ms: number | null
           id: string
           instagram_dead: number
@@ -5831,8 +5831,8 @@ export type Database = {
           webhook_requeued: number
         }
         Insert: {
-          bitrix_requeued?: number
           cnpj_requeued?: number
+          crm_requeued?: number
           duration_ms?: number | null
           id?: string
           instagram_dead?: number
@@ -5847,8 +5847,8 @@ export type Database = {
           webhook_requeued?: number
         }
         Update: {
-          bitrix_requeued?: number
           cnpj_requeued?: number
+          crm_requeued?: number
           duration_ms?: number | null
           id?: string
           instagram_dead?: number
@@ -5862,6 +5862,7 @@ export type Database = {
           webhook_failed?: number
           webhook_requeued?: number
         }
+        Relationships: []
         Relationships: []
       }
       qa_test_runs: {
