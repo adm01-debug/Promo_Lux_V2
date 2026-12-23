@@ -16,6 +16,7 @@ import {
   NBA_CHANNEL_LABEL,
   useDismissNextBestAction,
   useNextBestActions,
+  useRegistrarToqueLinkedin,
   useRefreshNextBestActions,
   type NextBestActionRow,
 } from "@/hooks/useNextBestActions";
@@ -79,6 +80,7 @@ export function NextBestActionPanel() {
   const { data, isLoading, isError, error, refetch } = useNextBestActions(false);
   const refresh = useRefreshNextBestActions();
   const dismiss = useDismissNextBestAction();
+  const registrarToque = useRegistrarToqueLinkedin();
   const [compositor, setCompositor] = useState<NextBestActionRow | null>(null);
 
   const rows = useMemo(() => data ?? [], [data]);
@@ -171,7 +173,7 @@ export function NextBestActionPanel() {
                     </span>
                   </TableCell>
                   <TableCell>
-                    <ContactLink row={row} />
+                    <ContactLink row={row} onToqueLinkedin={(r) => registrarToque.mutate(r)} />
                   </TableCell>
                   <TableCell className="hidden max-w-xs text-xs text-muted-foreground lg:table-cell">
                     {row.reason}
