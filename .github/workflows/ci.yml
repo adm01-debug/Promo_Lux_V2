@@ -380,6 +380,21 @@ jobs:
         continue-on-error: ${{ github.event_name == 'pull_request' }}
         run: bash scripts/check-anon-grants.sh
 
+      # A-016, regressao de 23/12/2026: em producao, 33 erros
+      # `permission denied` em 30 segundos porque `authenticated` perdeu SELECT
+      # em organization_members, role_permissions e na view consentimento_atual.
+      # Nenhum guard olhava este lado (anon e EXECUTE de funcao ja eram cobertos).
+      # O guard parte do estado ja corrigido por
+      # 20261223060000_authenticated_recupera_leitura_a016_regressao.sql, entao
+      # em PR le producao e precisa ver a coluna concedida; a migration do proprio
+      # PR e que a concede, por isso o mesmo continue-on-error de PR.
+      - name: Verify authenticated table/view grants (A-016)
+        env:
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        run: bash scripts/check-auth-grants.sh
+
       - name: Verify SECURITY DEFINER allowlist (ADR-009)
         env:
           SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
