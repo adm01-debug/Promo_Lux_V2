@@ -7,6 +7,9 @@ const rpc = vi.hoisted(() => vi.fn());
 const toastWarning = vi.hoisted(() => vi.fn());
 
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { from, rpc } }));
+vi.mock("@/contexts/active-org-context", () => ({
+  useActiveOrganization: () => ({ activeOrgId: "org-1" }),
+}));
 vi.mock("sonner", () => ({ toast: { warning: toastWarning, success: vi.fn(), error: vi.fn() } }));
 
 import { NextBestActionPanel } from "../NextBestActionPanel";
