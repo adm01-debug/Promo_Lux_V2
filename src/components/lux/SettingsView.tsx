@@ -10,6 +10,7 @@ import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useAuth } from "@/contexts/auth-context";
+import { useDemo } from "@/contexts/demo-context";
 import { toast } from "@/hooks/use-toast";
 import { useCan } from "@/hooks/usePermissions";
 import { ActiveSessionsPanel } from "@/components/lux/settings/ActiveSessionsPanel";
@@ -75,6 +76,7 @@ const DEFAULT_PREFS: NotifPrefs = {
 
 export const SettingsView = () => {
   const { user } = useAuth();
+  const { isDemoMode } = useDemo();
   const isAdmin = useCan("audit_logs", "view");
   const { setHasUnsavedChanges } = useUnsavedChanges();
   const [activeTab, setActiveTab] = useState<SettingsTab>("account");
@@ -202,10 +204,13 @@ export const SettingsView = () => {
             {tabs.map((tab) => (
               <button
                 key={tab.id}
+                // Na demonstracao so a aba da conta faz sentido: as demais
+                // dependem de organizacao gravada (chaves, politicas, permissoes).
+                disabled={isDemoMode && tab.id !== "account"}
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-all w-full text-left ${
                   activeTab === tab.id ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                }`}
+                } disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-muted-foreground`}
               >
                 {tab.icon}
                 {tab.label}
