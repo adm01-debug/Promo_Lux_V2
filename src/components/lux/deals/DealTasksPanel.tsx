@@ -205,7 +205,7 @@ export function DealTasksPanel({ dealId }: Props) {
                         if (resp?.error) throw new Error(resp.error);
                         const falhas = (resp?.resultados ?? [])
                           .flatMap((r) => ("contas" in r ? (r.contas ?? []) : [r]))
-                          .map((r) => r.erro)
+                          .map((r) => ("erro" in r ? r.erro : undefined))
                           .filter(Boolean);
                         if (falhas.length) throw new Error(falhas[0] as string);
                         toast({
