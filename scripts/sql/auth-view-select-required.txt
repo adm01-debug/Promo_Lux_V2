@@ -1,0 +1,10 @@
+# Views que o frontend consulta direto por PostgREST e que `authenticated`
+# PRECISA poder ler. Guard: scripts/sql/check-auth-view-select.sql.
+#
+# Regressao de 23/12/2026 (A-016): depois de
+# 20261222200000_anon_privilegios_do_owner_a016_fix.sql o default ACL do dono
+# do schema passou a nascer sem SELECT para `authenticated`, e as views criadas
+# antes disso (que nunca tiveram GRANT explicito em migration) perderam a
+# leitura. `consentimento_atual` quebrou `useConsentimento` e gerou erro em
+# producao. Corrigido em 20261223060000_authenticated_recupera_leitura_a016_regressao.sql.
+consentimento_atual
