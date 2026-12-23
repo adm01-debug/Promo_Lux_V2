@@ -39,7 +39,7 @@ export function ReaperHistoryPanel() {
         r.web_requeued +
         (r.webhook_requeued ?? 0) +
         (r.cnpj_requeued ?? 0) +
-        (r.bitrix_requeued ?? 0),
+        (r.crm_requeued ?? 0),
       0,
     );
     const totalDead = runs.reduce(
@@ -63,7 +63,7 @@ export function ReaperHistoryPanel() {
         scrape: r.scrape_requeued + r.scrape_dead,
         web: r.web_requeued + r.web_dead,
         integracoes:
-          (r.webhook_requeued ?? 0) + (r.webhook_failed ?? 0) + (r.cnpj_requeued ?? 0) + (r.bitrix_requeued ?? 0),
+          (r.webhook_requeued ?? 0) + (r.webhook_failed ?? 0) + (r.cnpj_requeued ?? 0) + (r.crm_requeued ?? 0),
       }));
   }, [runs]);
 
@@ -184,11 +184,15 @@ export function ReaperHistoryPanel() {
               <QueueBox name="Web scrape" requeued={lastRun.web_requeued} dead={lastRun.web_dead} />
               <QueueBox name="Webhooks" requeued={lastRun.webhook_requeued ?? 0} dead={lastRun.webhook_failed ?? 0} />
               <QueueBox name="Enriquecimento CNPJ" requeued={lastRun.cnpj_requeued ?? 0} dead={0} />
-              <QueueBox name="Envio ao Bitrix" requeued={lastRun.bitrix_requeued ?? 0} dead={0} />
+              <QueueBox
+                name="Envio ao funil"
+                requeued={lastRun.crm_requeued ?? 0}
+                dead={0}
+              />
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
               Webhooks: entrega em "enviando" há mais de 20 min volta para nova tentativa; acima do
-              limite de tentativas vai para falha definitiva. CNPJ e Bitrix voltam para a fila após
+              limite de tentativas vai para falha definitiva. CNPJ e funil voltam para a fila após
               30 min sem conclusão.
             </p>
           </CardContent>
@@ -220,7 +224,7 @@ export function ReaperHistoryPanel() {
                     <td className="text-right font-mono">{r.scrape_requeued}/{r.scrape_dead}</td>
                     <td className="text-right font-mono">{r.web_requeued}/{r.web_dead}</td>
                     <td className="text-right font-mono">
-                      {(r.webhook_requeued ?? 0) + (r.cnpj_requeued ?? 0) + (r.bitrix_requeued ?? 0)}/
+                      {(r.webhook_requeued ?? 0) + (r.cnpj_requeued ?? 0) + (r.crm_requeued ?? 0)}/
                       {r.webhook_failed ?? 0}
                     </td>
                     <td className="text-right font-mono text-muted-foreground">{r.duration_ms ?? "—"}</td>
