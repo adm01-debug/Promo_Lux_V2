@@ -1,6 +1,6 @@
 # Runbook — Disaster Recovery
 
-**Última atualização:** 2026-12-17 (seções 1 e 2 conferidas contra o banco)
+**Última atualização:** 2026-12-23 (seção 0.1 medida contra o banco; seções 1 e 2 conferidas em 2026-12-17)
 **Alvo:** RPO ≤ 15 min · RTO ≤ 30 min
 
 ## 0. Diagnóstico inicial (30 s)
@@ -17,6 +17,25 @@ SELECT public.system_recovery_health();
 ```
 
 O payload traz: crons ativos + última execução, backlog das filas, DLQs pendentes, idade dos snapshots.
+
+## 0.1. Ponto de recuperação (PITR / WAL)
+
+Medido em produção em **2026-12-23**: o WAL está sendo arquivado sem falha
+(`pg_stat_archiver`: 105.637 segmentos, `failed_count = 0`,
+`archive_mode = on`, `archive_timeout = 120s`). É isso que permite o Supabase
+oferecer restauração a qualquer minuto dentro da janela do plano. Os snapshots
+diários e a janela de PITR são configurados no painel (Settings → Backups) — o
+banco não expõe essa informação por SQL, então **a janela contratada não é
+verificável daqui**; confirmar no painel a cada renovação do plano.
+
+Regra prática: enquanto `archive_mode = on` e `failed_count` ficar em 0, o RPO
+de minutos é atingível. `failed_count` subindo sinaliza risco — abrir chamado
+no Supabase antes de qualquer deploy grande.
+
+```sql
+SELECT archived_count, failed_count, last_archived_time, last_failed_time
+FROM pg_stat_archiver;
+```
 
 ## 1. Rehidratação de crons
 
