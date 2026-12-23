@@ -7,6 +7,7 @@ const rpc = vi.hoisted(() => vi.fn());
 const toastWarning = vi.hoisted(() => vi.fn());
 
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { from, rpc } }));
+vi.mock("@/integrations/supabase/withOrg", () => ({ db: { from } }));
 vi.mock("@/contexts/active-org-context", () => ({
   useActiveOrganization: () => ({ activeOrgId: "org-1" }),
 }));
