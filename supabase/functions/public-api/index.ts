@@ -134,6 +134,8 @@ type ApiKeyAuth = {
   prefix: string | null;
   organization_id: string | null;
   rateLimit: unknown;
+  assinatura?: Record<string, unknown> | null;
+  entregues?: number;
 };
 
 // Payload das RPCs de um round-trip (public_api_me / public_api_events / public_api_list).
@@ -321,10 +323,14 @@ Deno.serve(async (req) => {
     supabaseForLog = supabase;
 
     // Assinatura de webhook e disparo de teste (gap G5) cobrem a MESMA quota por
-    // chave das leituras, com a MESMA RPC (`check_api_key_rate_limit`) e o mesmo
-    // fail-closed da etapa 038: sem decisao de quota nao se serve a chamada.
+    // chave das leituras, com a MESMA RPC que elas (`authenticate_api_key`: valida
+    // a chave, marca `last_used_at` e conta) e o mesmo fail-closed da etapa 038:
+    // sem decisao de quota nao se serve a chamada.
     const contarChamadaDeIntegracao = async (hash: string): Promise<Response | null> => {
-      const { data: rl, error } = await supabase.rpc("check_api_key_rate_limit", { _key_hash: hash });
+      const { data: rl, error } = await supabase.rpc("authenticate_api_key", {
+        _key_hash: hash,
+        _limit: API_RATE_LIMIT_PER_HOUR,
+      });
       if (error) {
         return await respond(
           { error: "Rate limit service unavailable. Retry shortly." },
@@ -725,7 +731,7 @@ Deno.serve(async (req) => {
       return await respond({ data: resultado.data });
     }
 
-    if (!resource) return await respond({ error: "Resource required (me|companies|deals|stakeholders|events|reports)" }, 400);
+    if (!resource) return await respond({ error: "Resource required (me|companies|deals|stakeholders|events|reports|webhooks)" }, 400);
 
     if (!ALLOWED_TABLES.includes(resource as AllowedTable)) {
       return await respond({ error: "Unknown resource" }, 404);
