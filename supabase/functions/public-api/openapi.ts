@@ -169,6 +169,123 @@ const buildPaths = () => {
         },
       },
     },
+    // Gap G5: o que Zapier, Make e n8n leem para montar o trigger de polling,
+    // o REST Hook e o "test trigger". A rota termina em `zapier` de proposito:
+    // e' assim que o Zapier reconhece um trigger de polling por item.
+    "/events/zapier": {
+      get: {
+        summary: "Trigger de polling (um item por evento)",
+        description:
+          "Devolve os eventos da organizacao em ordem CRESCENTE, um objeto por evento. " +
+          "O cursor vai no header `X-Next-Cursor`; mande-o de volta em `after`.",
+        security: apiKeySecurity,
+        parameters: [
+          {
+            name: "after",
+            in: "query",
+            description:
+              "Cursor devolvido em X-Next-Cursor (ou o `id` do ultimo evento).",
+            schema: { type: "string" },
+          },
+          {
+            name: "limit",
+            in: "query",
+            schema: { type: "integer", minimum: 1, maximum: 100, default: 25 },
+          },
+          {
+            name: "table",
+            in: "query",
+            schema: { type: "string", enum: [...ALLOWED_TABLES] },
+          },
+          {
+            name: "action",
+            in: "query",
+            schema: { type: "string", enum: ["insert", "update", "delete"] },
+          },
+        ],
+        responses: {
+          200: {
+            description: "Eventos em ordem crescente.",
+            headers: {
+              "X-Next-Cursor": { schema: { type: "string" } },
+            },
+            content: {
+              "application/json": {
+                schema: { type: "array", items: { type: "object" } },
+              },
+            },
+          },
+          401: unauthorized,
+          429: rateLimited,
+        },
+      },
+    },
+    "/events/subscriptions": {
+      post: {
+        summary: "Assina um REST Hook (Zapier/Make/n8n subscribe)",
+        security: apiKeySecurity,
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                required: ["url"],
+                properties: {
+                  url: { type: "string", format: "uri" },
+                  table: { type: "string", enum: [...ALLOWED_TABLES] },
+                  action: {
+                    type: "string",
+                    enum: ["insert", "update", "delete"],
+                  },
+                },
+              },
+            },
+          },
+        },
+        responses: {
+          201: { description: "Assinatura criada ou reativada." },
+          400: {
+            description:
+              "URL ausente, longa demais ou apontando para rede interna.",
+          },
+          401: unauthorized,
+          429: rateLimited,
+        },
+      },
+      delete: {
+        summary: "Desfaz o REST Hook (unsubscribe)",
+        security: apiKeySecurity,
+        parameters: [
+          {
+            name: "id",
+            in: "query",
+            required: true,
+            schema: { type: "string", format: "uuid" },
+          },
+        ],
+        responses: {
+          200: { description: "Assinatura desativada." },
+          401: unauthorized,
+          404: {
+            description: "Assinatura inexistente ou de outra organizacao.",
+          },
+          429: rateLimited,
+        },
+      },
+    },
+    "/webhooks/test": {
+      post: {
+        summary: "Envia uma entrega de exemplo (Test trigger)",
+        security: apiKeySecurity,
+        responses: {
+          202: { description: "Entrega de exemplo enfileirada." },
+          401: unauthorized,
+          404: { description: "Nenhum webhook ativo na organizacao." },
+          429: rateLimited,
+        },
+      },
+    },
     "/reports/{relatorio}": {
       get: {
         summary: "Relatorios agregados da organizacao",
