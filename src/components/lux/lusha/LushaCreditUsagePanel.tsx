@@ -241,7 +241,7 @@ export function LushaCreditUsagePanel() {
                         {row.success ? "ok" : row.error_code ?? "falha"}
                       </Badge>
                       <span className="font-medium">
-                        {row.company_name ?? row.domain ?? row.bitrix_card_id ?? "sem empresa"}
+                        {row.company_name ?? row.domain ?? "sem empresa"}
                       </span>
                       <span className="text-muted-foreground">
                         {numberFormat.format(row.credits_charged)} crédito(s) ·{" "}
