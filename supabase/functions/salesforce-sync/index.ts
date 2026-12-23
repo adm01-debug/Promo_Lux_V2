@@ -1,11 +1,12 @@
-// Salesforce sync edge function (item 40 da reverificacao).
-// Empurra EMPRESAS da organizacao para o objeto Account do Salesforce, one-way
-// como o HubSpot. Contas e oportunidades de volta (bidirecional) nao entram
-// aqui: exigiriam escolher o dono de cada registro e como resolver conflito, e
-// isso e decisao de negocio, nao de codigo.
+// Salesforce sync edge function (item 40 da reverificacao; gap G6 / R3.6).
+// Empurra EMPRESAS da organizacao para o objeto Account do Salesforce e, no
+// pull, traz de volta Name/Phone/Industry/BillingCity das contas alteradas,
+// casando pelo companies.salesforce_id. Oportunidade (Opportunity) nao entra
+// no pull: dealstage -> deals.status exige traduzir dois vocabularios
+// diferentes por palpite, e isso moveria negocio de etapa sem o vendedor pedir.
 //
 // Auth:
-//  - Cron: header CRON_SERVICE_KEY (isCronAuthorized). Body: { org_id }.
+//  - Cron: header CRON_SERVICE_KEY (isCronAuthorized). Body: { org_id, action? }.
 //  - Admin JWT: Authorization Bearer <user jwt>, body { org_id, company_id? }.
 //
 // Config: org admin guarda instance_url + Connected App (client_id,
@@ -16,7 +17,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 import type { EmpresaParaCrm } from "../_shared/crm-empresa.ts";
-import { gravarConta, obterToken } from "./salesforce.ts";
+import { contasAlteradas, gravarConta, obterToken } from "./salesforce.ts";
 import type { ConfigSalesforce } from "./salesforce.ts";
 
 const json = (req: Request, body: unknown, status = 200) =>
@@ -26,7 +27,13 @@ const json = (req: Request, body: unknown, status = 200) =>
   });
 
 const CAMPOS =
-  "id, name, website, phone, email, location, sector, description, employees, revenue, cnpj, linkedin_url, raw_data";
+  "id, name, website, phone, email, location, sector, description, employees, revenue, cnpj, linkedin_url, raw_data, salesforce_id";
+
+// "push" (padrao) empurra o LUX para o Salesforce; "pull" traz o que mudou la;
+// "both" faz os dois. Acao desconhecida cai em "push", igual ao hubspot-sync.
+function lerAcao(valor: unknown): "push" | "pull" | "both" {
+  return valor === "pull" || valor === "both" ? valor : "push";
+}
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS")
@@ -39,6 +46,7 @@ Deno.serve(async (req: Request) => {
 
   let orgId: string | undefined;
   let companyId: string | undefined;
+  let corpo: Record<string, unknown>;
 
   if (!isCronAuthorized(req)) {
     const token = (req.headers.get("authorization") ?? "").replace(
@@ -51,12 +59,12 @@ Deno.serve(async (req: Request) => {
     } = await supabase.auth.getUser(token);
     if (error || !user) return json(req, { error: "unauthorized" }, 401);
 
-    const body = (await req.json().catch(() => ({}))) as {
-      org_id?: string;
-      company_id?: string;
-    };
-    orgId = body.org_id;
-    companyId = body.company_id;
+    corpo = ((await req.json().catch(() => ({}))) ?? {}) as Record<
+      string,
+      unknown
+    >;
+    orgId = corpo.org_id as string | undefined;
+    companyId = corpo.company_id as string | undefined;
     if (!orgId) return json(req, { error: "org_id obrigatorio" }, 400);
 
     const { data: member } = await supabase
@@ -73,15 +81,20 @@ Deno.serve(async (req: Request) => {
       );
     }
   } else {
-    const body = (await req.json().catch(() => ({}))) as { org_id?: string };
-    orgId = body.org_id;
+    corpo = ((await req.json().catch(() => ({}))) ?? {}) as Record<
+      string,
+      unknown
+    >;
+    orgId = corpo.org_id as string | undefined;
     if (!orgId)
       return json(req, { error: "org_id obrigatorio em modo cron" }, 400);
   }
 
+  const acao = lerAcao(corpo.action);
+
   const { data: integracao } = await supabase
     .from("org_integrations")
-    .select("id, config")
+    .select("id, config, last_synced_at")
     .eq("organization_id", orgId)
     .eq("provider", "salesforce")
     .eq("enabled", true)
@@ -95,7 +108,7 @@ Deno.serve(async (req: Request) => {
       400,
     );
 
-  let tokens;
+  let tokens: Awaited<ReturnType<typeof obterToken>>;
   try {
     tokens = await obterToken(config);
   } catch (err) {
@@ -110,6 +123,68 @@ Deno.serve(async (req: Request) => {
       .eq("id", integracao.id);
   }
 
+  // --- Pull: contas alteradas no Salesforce desde a ultima sincronizacao ----
+  let pull: {
+    accounts_read: number;
+    companies_updated: number;
+    unmatched: number;
+    errors: string[];
+  } | null = null;
+
+  if (acao === "pull" || acao === "both") {
+    const desde =
+      (integracao?.last_synced_at as string | null) ??
+      new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    pull = { accounts_read: 0, companies_updated: 0, unmatched: 0, errors: [] };
+    try {
+      const contas = await contasAlteradas(tokens, desde);
+      pull.accounts_read = contas.length;
+      for (const conta of contas) {
+        const campos: Record<string, unknown> = {};
+        if (conta.Name) campos.name = conta.Name;
+        if (conta.Phone) campos.phone = conta.Phone;
+        if (conta.Industry) campos.sector = conta.Industry;
+        if (conta.BillingCity) campos.location = conta.BillingCity;
+        if (Object.keys(campos).length === 0) continue;
+        const { data: atualizadas, error } = await supabase
+          .from("companies")
+          .update(campos)
+          .eq("organization_id", orgId)
+          .eq("salesforce_id", conta.Id)
+          .is("deleted_at", null)
+          .select("id");
+        if (error) {
+          pull.errors.push(`conta ${conta.Id}: ${error.message}`);
+          continue;
+        }
+        if (!atualizadas || atualizadas.length === 0) {
+          // Conta que nasceu no Salesforce nao entra sozinha no banco: importar
+          // e decisao do time, nao do cron.
+          pull.unmatched++;
+          continue;
+        }
+        pull.companies_updated++;
+      }
+    } catch (err) {
+      pull.errors.push(`leitura do Salesforce: ${(err as Error).message}`);
+    }
+  }
+
+  if (acao === "pull") {
+    await supabase
+      .from("org_integrations")
+      .update({ last_synced_at: new Date().toISOString() })
+      .eq("organization_id", orgId)
+      .eq("provider", "salesforce");
+    return json(req, {
+      org_id: orgId,
+      action: "pull",
+      pull,
+      synced_at: new Date().toISOString(),
+    });
+  }
+
+  // --- Push: LUX -> Salesforce, agora casando pelo id ja gravado -----------
   let consulta = supabase
     .from("companies")
     .select(CAMPOS)
@@ -129,16 +204,34 @@ Deno.serve(async (req: Request) => {
   };
 
   for (const empresa of empresas ?? []) {
+    const alvo = empresa as unknown as EmpresaParaCrm & {
+      salesforce_id?: string | null;
+    };
     try {
-      const { acao } = await gravarConta(
+      const gravada = await gravarConta(
         tokens,
-        empresa as unknown as EmpresaParaCrm,
+        alvo,
+        alvo.salesforce_id ?? null,
       );
-      if (acao === "criada") resultado.criadas++;
+      if (gravada.acao === "criada") resultado.criadas++;
       else resultado.atualizadas++;
+      // Grava o vinculo: e ele que faz o pull achar a empresa e o proximo push
+      // atualizar a mesma conta em vez de casar por nome.
+      if (!alvo.salesforce_id || alvo.salesforce_id !== gravada.id_externo) {
+        const { error } = await supabase
+          .from("companies")
+          .update({ salesforce_id: gravada.id_externo })
+          .eq("organization_id", orgId)
+          .eq("id", alvo.id);
+        if (error) {
+          resultado.erros.push(
+            `${alvo.name}: sincronizou, mas o vinculo nao foi gravado (${error.message})`,
+          );
+        }
+      }
     } catch (err) {
       resultado.falhas++;
-      resultado.erros.push(`${empresa.name}: ${(err as Error).message}`);
+      resultado.erros.push(`${alvo.name}: ${(err as Error).message}`);
     }
   }
 
@@ -150,8 +243,10 @@ Deno.serve(async (req: Request) => {
 
   return json(req, {
     org_id: orgId,
+    action: acao,
     companies_synced: (empresas ?? []).length,
     ...resultado,
+    ...(pull ? { pull } : {}),
     synced_at: new Date().toISOString(),
   });
 });

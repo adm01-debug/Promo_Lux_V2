@@ -9,8 +9,9 @@
 -- Este job roda a cada 6 horas, fora do horario comercial, e percorre as
 -- organizacoes com a integracao habilitada em `org_integrations`. Cada
 -- chamada autentica com a service role do Vault (mesmo padrao dos outros
--- crons do repo) e usa `action: "both"` quando a function suporta o pull
--- (hoje, HubSpot): empurra o LUX e traz o que o time mudou no CRM.
+-- crons do repo) e usa `action: "both"` sempre: os tres provedores (HubSpot,
+-- Salesforce e Pipedrive) empurram o LUX e trazem o que o time mudou no CRM
+-- desde a ultima sincronizacao.
 --
 -- Cadencia (consolidacao da PR #606): o job da #606 (`hubspot-sync-6h`,
 -- `25 */6 * * *`) foi absorvido aqui — agendar os dois faria o HubSpot rodar
@@ -90,11 +91,10 @@ begin
           'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),
           'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')
         ),
+        -- Os tres provedores agora tem pull: o cron pede as duas maos para
+        -- nao deixar alteracao feita no CRM parada ate alguem apertar o botao.
         body := jsonb_build_object('org_id', organization_id)
-                || case when provider = 'hubspot'
-                        then jsonb_build_object('action', 'both')
-                        else '{}'::jsonb
-                   end,
+                || jsonb_build_object('action', 'both'),
         timeout_milliseconds := 120000
       ) as req
       from orgs
