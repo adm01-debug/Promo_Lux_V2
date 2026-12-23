@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "57dc64e967a1922a55af5fc20aeb21c39b17c220",
+  "commit": "a002ab1f8f8fcd2dd16f9f9a4425b96e6241842c",
   "branch": "main",
-  "data_commit": "2026-12-23T06:31:40Z",
+  "data_commit": "2026-12-23T13:17:21Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a002ab1",
+    "data": "2026-12-23",
+    "assunto": "docs(design): registra a auditoria de design e o plano de 150 etapas (#729)"
+   },
    {
     "sha": "57dc64e",
     "data": "2026-12-23",
@@ -126,18 +131,13 @@
     "sha": "8aaf595",
     "data": "2026-12-15",
     "assunto": "feat(bi): BI embutido por token publico (gap F8) (#659)"
-   },
-   {
-    "sha": "f20de18",
-    "data": "2026-12-14",
-    "assunto": "docs(auditoria): fecha 7 itens ja implementados no codigo (F12 F15 F19 F43 C4 C5 QA3) (#680)"
    }
   ],
-  "arquivos_mudados_7d": 417,
+  "arquivos_mudados_7d": 421,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 890
+    "mudancas": 889
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1951,
+  "arquivos_total": 1955,
   "arquivos_codigo": 1208,
   "linhas_codigo": 198740,
   "rotas": 17,
@@ -331,7 +331,7 @@
   "testes": 409,
   "workflows": 13,
   "scripts": 81,
-  "docs_md": 125
+  "docs_md": 129
  },
  "por_pasta": {
   "commitlint.config.cjs": {

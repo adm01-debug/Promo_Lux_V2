@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "57dc64e967a1922a55af5fc20aeb21c39b17c220",
+  "sha": "a002ab1f8f8fcd2dd16f9f9a4425b96e6241842c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-23 06:36 UTC",
-  "files_total": 1976,
+  "generated_at": "2026-12-23 13:47 UTC",
+  "files_total": 1980,
   "code_files": 1716,
   "code_lines": 247504
  },
@@ -159352,10 +159352,22 @@
   }
  },
  "git": {
-  "sha": "57dc64e967a1922a55af5fc20aeb21c39b17c220",
+  "sha": "a002ab1f8f8fcd2dd16f9f9a4425b96e6241842c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "a002ab1",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(design): registra a auditoria de design e o plano de 150 etapas (#729)",
+    "files": [
+     "docs/auditoria-design/AUDITORIA.md",
+     "docs/auditoria-design/BRIEFING.md",
+     "docs/auditoria-design/PADRAO-ALVO.md",
+     "docs/auditoria-design/PLANO-150.md"
+    ]
+   },
    {
     "sha": "57dc64e",
     "date": "2026-12-23",
@@ -160080,24 +160092,12 @@
      "supabase/functions/workflow-engine/execucao.ts",
      "supabase/functions/workflow-engine/index.ts"
     ]
-   },
-   {
-    "sha": "776b4a6",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(sinais): seletor de empresa grava company_id no sinal (F9) (#674)",
-    "files": [
-     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-     "src/components/lux/CompanyPicker.tsx",
-     "src/components/lux/IntentSignalsView.tsx",
-     "src/components/lux/__tests__/CompanyPicker.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    9
+    8
    ],
    [
     ".github/workflows/db-migrations.yml",
