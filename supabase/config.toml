@@ -25,6 +25,9 @@ verify_jwt = true
 [functions.oracle-pull-crm]
 verify_jwt = true
 
+[functions.profile-avatar]
+verify_jwt = true
+
 [functions.cnpj-enrich-worker]
 verify_jwt = true
 
