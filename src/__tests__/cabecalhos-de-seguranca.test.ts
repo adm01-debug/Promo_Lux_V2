@@ -34,7 +34,11 @@ describe("cabeçalhos de segurança do site (A-012)", () => {
 
   it("não libera script embutido nem os domínios da Lovable (morta)", () => {
     expect(csp).not.toContain("'unsafe-inline' https://cdn.gpteng.co");
-    expect(csp.match(/script-src [^;]*/)?.[0]).toBe("script-src 'self'");
+    expect(csp.match(/script-src [^;]*/)?.[0]).toBe(
+      // Única exceção: a verificação antirrobô do login (A-021).
+      "script-src 'self' https://challenges.cloudflare.com",
+    );
+    expect(csp).toContain("frame-src https://challenges.cloudflare.com;");
     expect(csp).not.toContain("cdn.gpteng.co");
     expect(csp).not.toContain("ai.gateway.lovable.dev");
   });

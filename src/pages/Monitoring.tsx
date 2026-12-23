@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { History, Terminal, CheckCircle2, XCircle, Clock, Search, Filter, ExternalLink, ShieldCheck, Calendar, Building2, RefreshCw, MoreVertical, Download, Bell, Mail, Settings2, Database, AlertTriangle } from "lucide-react";
+import { History, Terminal, CheckCircle2, XCircle, Clock, Search, Filter, ExternalLink, ShieldCheck, Calendar, Building2, RefreshCw, MoreVertical, Download, Bell, Mail, Settings2, Database, AlertTriangle, LogIn } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -26,6 +26,7 @@ import { DemoNotice } from "@/components/lux/DemoNotice";
 import { useDemo } from "@/contexts/demo-context";
 
 import { ErrosClientePanel } from "@/components/lux/monitoring/ErrosClientePanel";
+import { TentativasLoginPanel } from "@/components/lux/monitoring/TentativasLoginPanel";
 import { ApiLatencyPanel } from "@/components/lux/monitoring/ApiLatencyPanel";
 import { ApiLatencyAlertSettingsCard } from "@/components/lux/monitoring/ApiLatencyAlertSettingsCard";
 import { CircuitBreakerAlertSettingsCard } from "@/components/lux/monitoring/CircuitBreakerAlertSettingsCard";
@@ -545,6 +546,12 @@ const AutomationMonitoring = () => {
             </TabsTrigger>
           )}
           {podeVerAuditoria && (
+            <TabsTrigger value="login-attempts" className="gap-2">
+              <LogIn className="h-4 w-4" />
+              Tentativas de Login
+            </TabsTrigger>
+          )}
+          {podeVerAuditoria && (
             <TabsTrigger value="client-errors" className="gap-2">
               <AlertTriangle className="h-4 w-4" />
               Erros do Cliente
@@ -826,6 +833,10 @@ const AutomationMonitoring = () => {
 
         <TabsContent value="audit">
           <AuditTrailPanel />
+        </TabsContent>
+
+        <TabsContent value="login-attempts">
+          <TentativasLoginPanel />
         </TabsContent>
 
         <TabsContent value="client-errors">

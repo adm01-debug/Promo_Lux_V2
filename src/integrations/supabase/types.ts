@@ -8073,6 +8073,29 @@ export type Database = {
           usuarios_afetados: number
         }[]
       }
+      read_login_attempts: {
+        Args: {
+          _horas?: number
+          _limite?: number
+          _org_id: string
+          _resultado?: string
+        }
+        Returns: {
+          conta_existe: boolean
+          criado_em: string
+          email: string
+          id: string
+          ip: string
+          metodo: string
+          repeticoes: number
+          resultado: string
+          total_bloqueado: number
+          total_falha: number
+          total_sucesso: number
+          ultima_em: string
+          user_agent: string
+        }[]
+      }
       lixeira_listar: {
         Args: {
           _coluna_rotulo: string
@@ -8097,6 +8120,16 @@ export type Database = {
       reatribuir_registros: {
         Args: { p_de: string; p_org: string; p_para: string }
         Returns: Json
+      }
+      registrar_tentativa_login: {
+        Args: {
+          p_bloqueada?: boolean
+          p_bloqueio_por_ip?: boolean
+          p_email: string
+          p_ip: string
+          p_user_agent: string
+        }
+        Returns: undefined
       }
       set_places_api_new_flag: {
         Args: { _enabled: boolean }

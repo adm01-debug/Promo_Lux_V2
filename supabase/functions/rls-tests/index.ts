@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { RLS_TABLES, RLS_TABLES_EXEMPT, ENV_EXEMPT_TABLES, type AppEnv } from "../_shared/rlsTableRegistry.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
+import { entrarComo } from "./_fixtures.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -176,7 +177,7 @@ Deno.serve(async (req) => {
   // Helper: get authenticated client
   async function getAuthClient(email: string, password: string) {
     const client = createClient(supabaseUrl, anonKey);
-    const { error } = await client.auth.signInWithPassword({ email, password });
+    const { error } = await entrarComo({ supabaseUrl, anonKey, serviceKey }, client, email, password);
     if (error) throw new Error(`Failed to sign in ${email}: ${error.message}`);
     return client;
   }

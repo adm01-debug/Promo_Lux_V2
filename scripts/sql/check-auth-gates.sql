@@ -1218,4 +1218,119 @@ BEGIN
 END;
 $$;
 
+-- ---------------------------------------------------------------------------
+-- 26. AU13: registro de tentativas de login
+-- ---------------------------------------------------------------------------
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _outra uuid := gen_random_uuid();
+  _ana uuid := gen_random_uuid();
+  _bia uuid := gen_random_uuid();
+  _s1 uuid := gen_random_uuid();
+  _s2 uuid := gen_random_uuid();
+  _n integer;
+  _txt text;
+BEGIN
+  INSERT INTO auth.users (id, email) VALUES (_ana, 'Ana-AU13@exemplo.com'), (_bia, 'bia-au13@exemplo.com');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'AU13', 'au13-' || _org, _ana), (_outra, 'AU13 b', 'au13-' || _outra, _bia);
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _ana, 'admin'), (_outra, _bia, 'admin') ON CONFLICT DO NOTHING;
+  DELETE FROM public.user_roles WHERE user_id IN (_ana, _bia);
+
+  -- robo e dona da conta ao mesmo tempo: o sucesso e de quem tem o IP da sessao
+  PERFORM public.registrar_tentativa_login('ana-au13@exemplo.com', '203.0.113.7', 'Chrome');
+  PERFORM public.registrar_tentativa_login('ana-au13@exemplo.com', '198.51.100.66', 'robo');
+  PERFORM public.registrar_tentativa_login('ninguem-au13@exemplo.com', '198.51.100.66', 'robo');
+  INSERT INTO auth.sessions (id, user_id, created_at, updated_at, ip, user_agent)
+  VALUES (_s1, _ana, now(), now(), '203.0.113.7', 'Chrome');
+  INSERT INTO auth.mfa_amr_claims (id, session_id, created_at, updated_at, authentication_method)
+  VALUES (gen_random_uuid(), _s1, now(), now(), 'password');
+  PERFORM public.conciliar_tentativas_login();
+
+  SELECT string_agg(ip || '=' || resultado, ' ' ORDER BY ip) INTO _txt
+    FROM public.login_attempts WHERE email = 'ana-au13@exemplo.com';
+  IF _txt IS DISTINCT FROM '198.51.100.66=pendente 203.0.113.7=sucesso' THEN
+    RAISE EXCEPTION 'FALHOU 26a: sucesso casado com a tentativa errada: %', _txt;
+  END IF;
+
+  -- passados 3 minutos sem sessao, e falha; e rodar de novo nao duplica o sucesso
+  UPDATE public.login_attempts SET created_at = now() - interval '4 minutes'
+   WHERE resultado = 'pendente';
+  PERFORM public.conciliar_tentativas_login();
+  PERFORM public.conciliar_tentativas_login();
+  SELECT count(*) FILTER (WHERE resultado = 'falha') * 10 + count(*) FILTER (WHERE resultado = 'sucesso')
+    INTO _n FROM public.login_attempts WHERE email LIKE '%-au13@exemplo.com';
+  IF _n IS DISTINCT FROM 21 THEN
+    RAISE EXCEPTION 'FALHOU 26b: esperado 2 falhas e 1 sucesso, veio %', _n;
+  END IF;
+
+  -- login por Google nao passa pela edge: tem que aparecer pela sessao
+  INSERT INTO auth.sessions (id, user_id, created_at, updated_at, ip, user_agent)
+  VALUES (_s2, _bia, now(), now(), '192.0.2.5', 'Safari');
+  INSERT INTO auth.mfa_amr_claims (id, session_id, created_at, updated_at, authentication_method)
+  VALUES (gen_random_uuid(), _s2, now(), now(), 'oauth');
+  PERFORM public.conciliar_tentativas_login();
+  IF NOT EXISTS (SELECT 1 FROM public.login_attempts
+                  WHERE session_id = _s2 AND metodo = 'oauth' AND resultado = 'sucesso' AND ip = '192.0.2.5') THEN
+    RAISE EXCEPTION 'FALHOU 26c: login sem tentativa previa nao foi registrado';
+  END IF;
+
+  -- entrou e saiu antes da rotina passar: sem sessao, vale o last_sign_in_at
+  DELETE FROM public.login_attempts WHERE user_id = _ana;
+  DELETE FROM auth.sessions WHERE id = _s1;
+  PERFORM public.registrar_tentativa_login('ana-au13@exemplo.com', '203.0.113.7', 'Chrome');
+  UPDATE auth.users SET last_sign_in_at = now() WHERE id = _ana;
+  PERFORM public.conciliar_tentativas_login();
+  IF NOT EXISTS (SELECT 1 FROM public.login_attempts WHERE user_id = _ana AND resultado = 'sucesso') THEN
+    RAISE EXCEPTION 'FALHOU 26d: login seguido de logout rapido virou falha';
+  END IF;
+
+  -- robo insistindo durante o bloqueio soma na mesma linha
+  FOR _n IN 1..5 LOOP
+    PERFORM public.registrar_tentativa_login('ana-au13@exemplo.com', '198.51.100.66', 'robo', true);
+  END LOOP;
+  FOR _n IN 1..5 LOOP
+    PERFORM public.registrar_tentativa_login('x' || _n || '-au13@exemplo.com', '198.51.100.99', 'robo', true, true);
+  END LOOP;
+  SELECT string_agg(repeticoes::text, ',') INTO _txt FROM public.login_attempts WHERE resultado = 'bloqueado';
+  IF _txt IS DISTINCT FROM '5,5' THEN
+    RAISE EXCEPTION 'FALHOU 26e: bloqueio repetido deveria somar em 2 linhas de 5, veio %', _txt;
+  END IF;
+
+  -- leitura: admin ve so a propria organizacao, e nao ve e-mail sem conta
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _ana, 'role', 'authenticated')::text, true);
+  PERFORM set_config('request.jwt.claim.sub', _ana::text, true);
+  SELECT string_agg(DISTINCT r.email, ',') INTO _txt FROM public.read_login_attempts(_org) r;
+  IF _txt IS DISTINCT FROM 'ana-au13@exemplo.com' THEN
+    RAISE EXCEPTION 'FALHOU 26f: admin comum viu tentativas de fora da organizacao: %', _txt;
+  END IF;
+  BEGIN
+    PERFORM * FROM public.read_login_attempts(_outra);
+    RAISE EXCEPTION 'FALHOU 26g: leu tentativas de outra organizacao';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  -- admin da plataforma tambem ve e-mail sem conta
+  INSERT INTO public.user_roles (user_id, role) VALUES (_ana, 'admin');
+  IF NOT EXISTS (SELECT 1 FROM public.read_login_attempts(_org) r
+                  WHERE r.email = 'ninguem-au13@exemplo.com' AND NOT r.conta_existe AND r.resultado = 'falha') THEN
+    RAISE EXCEPTION 'FALHOU 26h: admin da plataforma nao ve tentativa em conta inexistente';
+  END IF;
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+
+  IF has_function_privilege('anon', 'public.registrar_tentativa_login(text,text,text,boolean,boolean)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.registrar_tentativa_login(text,text,text,boolean,boolean)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.conciliar_tentativas_login()', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.read_login_attempts(uuid,integer,text,integer)', 'EXECUTE')
+     OR has_table_privilege('anon', 'public.login_attempts', 'SELECT')
+     OR has_table_privilege('authenticated', 'public.login_attempts', 'SELECT') THEN
+    RAISE EXCEPTION 'FALHOU 26i: visitante ou usuario comum alcanca o registro de login direto';
+  END IF;
+
+  RAISE NOTICE 'OK: tentativas de login registradas, conciliadas e isoladas por organizacao';
+END;
+$$;
+
 ROLLBACK;
