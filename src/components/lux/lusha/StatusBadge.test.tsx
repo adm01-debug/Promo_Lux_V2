@@ -9,12 +9,8 @@ const CASES: Array<{ status: string; label: string; family: Family }> = [
   { status: "pending_enrichment", label: "Pendente", family: "amber" },
   { status: "enriching", label: "Enriquecendo…", family: "amber" },
   { status: "enriched", label: "Enriquecido", family: "emerald" },
-  { status: "pushing_bitrix", label: "Enviando ao Bitrix…", family: "primary" },
-  { status: "sent_to_bitrix", label: "Enviado ao Bitrix", family: "primary" },
-  { status: "bitrix_duplicate", label: "Já existia no Bitrix", family: "muted" },
   { status: "not_found", label: "Sem dados", family: "muted" },
   { status: "error", label: "Erro", family: "destructive" },
-  { status: "error_bitrix", label: "Erro no Bitrix", family: "destructive" },
   { status: "error_auth", label: "Erro", family: "destructive" },
   { status: "error_rate_limit", label: "Erro", family: "destructive" },
   { status: "error_other", label: "Erro", family: "destructive" },
@@ -33,14 +29,14 @@ describe("StatusBadge — contrato visual (R34)", () => {
     },
   );
 
-  it("cobre exatamente as 13 chaves conhecidas do map", () => {
+  it("cobre exatamente as 9 chaves conhecidas do map", () => {
     // Guard contra remoção acidental de estados. Se o map crescer, atualize CASES.
-    expect(CASES).toHaveLength(13);
+    expect(CASES).toHaveLength(9);
   });
 
   it("agrupa todos os estados error* sob label 'Erro' + classe destructive", () => {
     const errorStates = CASES.filter((c) => c.status.startsWith("error"));
-    expect(errorStates).toHaveLength(5);
+    expect(errorStates).toHaveLength(4);
     for (const c of errorStates) {
       expect(c.family).toBe("destructive");
     }
