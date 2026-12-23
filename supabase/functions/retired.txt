@@ -29,3 +29,12 @@ migrate-helper
 latency-alerts
 api-latency-alerts
 audit-logs-prune
+#
+# Edges do Bitrix24 -- substituidas pelo funil proprio. So depois de o
+# substituto estar provado: oracle-push-crm/oracle-pull-crm (ACTIVE, v2) cobrem
+# push e conferencia de volta; o painel Oracle v2 perdeu o link de card antigo
+# e o reaper deixou de citar os status `*_bitrix`. Medido em producao antes do
+# pedido de remocao: 0 contatos em status `*_bitrix`, 0 com `bitrix_card_id`,
+# `lusha_credit_usage_log` vazia. Os dados historicos ficam nas colunas.
+oracle-push-bitrix
+bitrix-pull
