@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4d5c492ac05be045964fdb57d04d0a11ebdfc102",
+  "commit": "1ce60ee2f29375a9f25f73a6bbf119709b776f32",
   "branch": "main",
-  "data_commit": "2026-12-23T16:51:53-03:00",
+  "data_commit": "2026-12-23T17:06:13-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "1ce60ee",
+    "data": "2026-12-23",
+    "assunto": "fix(seguranca): a trava de login volta a valer para quem usa a tela (#735)"
+   },
    {
     "sha": "4d5c492",
     "data": "2026-12-23",
@@ -126,18 +131,13 @@
     "sha": "1772b1a",
     "data": "2026-12-17",
     "assunto": "fix(navegacao): aviso de alteracoes nao salvas nunca abria, por estar fora do provider (#691)"
-   },
-   {
-    "sha": "f6f114d",
-    "data": "2026-12-17",
-    "assunto": "chore(limpeza): remove codigo morto e a constante de disjuntor divergente (auditoria de orfaos) (#690)"
    }
   ],
-  "arquivos_mudados_7d": 442,
+  "arquivos_mudados_7d": 443,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 890
+    "mudancas": 889
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 68
+    "mudancas": 69
    },
    {
     "pasta": "src/lib/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1967,
-  "arquivos_codigo": 1217,
-  "linhas_codigo": 199519,
+  "arquivos_total": 1968,
+  "arquivos_codigo": 1218,
+  "linhas_codigo": 199553,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 149,
   "migrations": 487,
   "cron_jobs": 62,
-  "testes": 414,
+  "testes": 415,
   "workflows": 13,
   "scripts": 81,
   "docs_md": 130
@@ -592,7 +592,7 @@
   },
   "src/hooks": {
    "arquivos": 166,
-   "linhas": 20005
+   "linhas": 20031
   },
   "src/integrations": {
    "arquivos": 22,
@@ -619,8 +619,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 297,
-   "linhas": 52364
+   "arquivos": 298,
+   "linhas": 52372
   },
   "tailwind.config.ts": {
    "arquivos": 1,

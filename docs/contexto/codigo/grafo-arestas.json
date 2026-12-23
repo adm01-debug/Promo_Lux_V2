@@ -3579,6 +3579,7 @@
    "supabase/functions/_shared/ssrf-guard.ts"
   ],
   "supabase/functions/auth-rate-limit/index.ts": [
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/request-ip.ts"
   ],
   "supabase/functions/bi-embed/index.ts": [

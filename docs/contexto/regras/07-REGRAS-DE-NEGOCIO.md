@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d5c492ac0` · branch `main` · 2026-12-23 20:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1ce60ee2f2` · branch `main` · 2026-12-23 20:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3240,7 +3240,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3308 testes em 394 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3313 testes em 395 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3511,6 +3511,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDlqReplay.test.ts` | 5 | useDlqReplay · invoca instagram-dlq-replay com o payload correto e retorna o result · invoca web-dlq-replay quando motor é  · extrai a mensagem de FunctionsHttpError via context.text() … |
 | `src/hooks/__tests__/useLoginForm.captcha.test.ts` | 5 | useLoginForm — verificação antirrobô (A-021) · sem chave configurada, o login segue como antes · com chave e sem comprovante, não envia nem gasta tentativa · %s envia o comprovante e pede outro … |
 | `src/hooks/__tests__/usePapeisGlobais.test.tsx` | 5 | usePapeisGlobais (A-112) · lista os papeis pela RPC de administrador · grava a concessao com user_id e papel · propaga a recusa do banco ao revogar (ultimo administrador) … |
+| `src/hooks/__tests__/useRateLimit.registroLogin.test.ts` | 5 | checkServerRateLimit · envia purpose quando é login · não envia purpose nos demais usos · respeita o bloqueio que já valia (429), em vez de deixar passar … |
 | `src/hooks/__tests__/useRolePermissions.test.tsx` | 5 | useRolePermissions · aplica a mudanca antes da resposta do banco · desfaz a mudanca otimista e avisa quando a gravacao falha · desfaz a mudanca e avisa quando a RLS barra sem devolver erro … |
 | `src/integrations/supabase/__tests__/withOrg.trashRpc.test.ts` | 5 | lixeira passa pelas funcoes de administrador · db.trash chama lixeira_listar com org, tabela e coluna de rotulo · db.restore chama lixeira_restaurar e nao escreve na tabela · db.hardDelete chama lixeira_excluir_definitivo … |
 | `src/lib/__tests__/acaoDeAtalho.test.tsx` | 5 | acaoDeAtalho (A-090) · a tela que monta depois da navegação ainda recebe o pedido · a tela já montada recebe o pedido pelo evento · pedido de outra tela ou de outra ação é ignorado … |
@@ -3543,8 +3544,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/GradientAvatar.test.tsx` | 4 | GradientAvatar · usa as iniciais quando não há src · troca para as iniciais quando a imagem falha (antes ficava ícone quebrado) · renderiza a imagem quando há src válido |
 | `src/components/lux/__tests__/ICPConfigView.test.tsx` | 4 | useICPConfig (mocked) · returns activeConfig with criteria · returns isLoading false · returns save function |
 | `src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx` | 4 | LostReasonsDialog — valor perdido por moeda (etapa 120) · nao soma moedas diferentes no valor perdido · mostra o valor do motivo por moeda ao lado da contagem · sem negocios perdidos, nao afirma valor nenhum |
-| `src/components/lux/__tests__/RunHistoryDrawer.test.tsx` | 4 | RunHistoryDrawer (gap F11) · lista todas as execucoes, nao so a ultima · abre a linha do tempo do run com os eventos gravados pelo motor (A-108) · entrega o id do run escolhido para ver os detalhes |
-| … +94 linhas — lista completa em `context.json` | | |
+| … +95 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

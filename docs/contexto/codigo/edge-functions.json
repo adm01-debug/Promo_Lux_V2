@@ -342,7 +342,7 @@
    "nome": "auth-rate-limit",
    "entrada": "supabase/functions/auth-rate-limit/index.ts",
    "arquivos": 1,
-   "linhas": 158,
+   "linhas": 140,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -359,10 +359,9 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "promo-lux-v2.vercel.app"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "cors.ts",
     "request-ip.ts"
    ],
    "chamada_pelo_front": [
@@ -371,7 +370,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "bi-embed",
