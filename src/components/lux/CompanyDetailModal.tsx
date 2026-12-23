@@ -15,6 +15,7 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "@/hooks/use-toast";
 import { useCompanyDetails } from "@/hooks/useCompanyDetails";
+import { useDemo } from "@/contexts/demo-context";
 import { useCnpjEnrich } from "@/hooks/useCnpjEnrich";
 import { useCompanyLifecycle } from "@/hooks/useCompanyLifecycle";
 import { useActiveOrganization } from "@/contexts/active-org-context";
@@ -65,10 +66,13 @@ interface CompanyDetailModalProps {
   company: Company | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** Posição da empresa na lista demo, para escolher o conjunto de exemplo. */
+  demoIndex?: number;
 }
 
-export const CompanyDetailModal = ({ company, open, onOpenChange }: CompanyDetailModalProps) => {
-  const { data, isLoading } = useCompanyDetails(company?.id, open && !!company);
+export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 }: CompanyDetailModalProps) => {
+  const { isDemoMode } = useDemo();
+  const { data, isLoading } = useCompanyDetails(company?.id, open && !!company, { ativo: isDemoMode, indice: demoIndex });
   const { data: ciclo, isLoading: cicloCarregando } = useCompanyLifecycle(company?.id, open && !!company);
   const queryClient = useQueryClient();
   const { activeOrgId } = useActiveOrganization();
