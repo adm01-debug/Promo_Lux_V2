@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useRateLimit } from "@/hooks/useRateLimit";
 import { toast } from "@/hooks/use-toast";
+import { chaveTurnstile } from "@/lib/turnstile";
 import { loginSchema, resetEmailSchema, signupSchema } from "@/lib/schemas/auth";
 /**
  * Destino pós-autenticação. Quando o usuário chega ao login vindo da tela de
@@ -30,6 +31,33 @@ export function useLoginForm() {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [shakeError, setShakeError] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
+
+  // A-021: comprovante antirrobô exigido pelo próprio serviço de login.
+  const captchaSiteKey = chaveTurnstile();
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaRodada, setCaptchaRodada] = useState(0);
+
+  /** Vem antes de `guardRate`: esperar a verificação não gasta tentativa. */
+  const semComprovante = () => {
+    if (!captchaSiteKey || captchaToken) return false;
+    toast({
+      title: "Verificação de segurança em andamento",
+      description: "Aguarde alguns segundos e tente de novo.",
+      variant: "destructive",
+    });
+    return true;
+  };
+  const opcaoCaptcha = captchaToken ? { captchaToken } : {};
+  /** O comprovante vale uma vez só: pede outro depois de cada envio. */
+  const renovarComprovante = () => {
+    if (!captchaSiteKey) return;
+    setCaptchaToken(null);
+    setCaptchaRodada((n) => n + 1);
+  };
+  const mensagemDeErro = (error: { message: string; code?: string }) =>
+    error.code === "captcha_failed"
+      ? "A verificação de segurança não foi aceita. Aguarde alguns segundos e tente de novo."
+      : error.message;
 
   const triggerShake = useCallback(() => {
     setShakeError(true);
@@ -93,6 +121,7 @@ export function useLoginForm() {
 
   const handleEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (semComprovante()) return;
     if (await guardRate("login")) return;
 
     const result = loginSchema.safeParse({ email, password });
@@ -104,21 +133,27 @@ export function useLoginForm() {
 
     setIsSubmitting(true);
     try {
-      const { error } = await supabase.auth.signInWithPassword({ email: result.data.email, password: result.data.password });
+      const { error } = await supabase.auth.signInWithPassword({
+        email: result.data.email,
+        password: result.data.password,
+        options: opcaoCaptcha,
+      });
       if (error) {
         triggerShake();
-        toast({ title: "Erro no login", description: error.message, variant: "destructive" });
+        toast({ title: "Erro no login", description: mensagemDeErro(error), variant: "destructive" });
         return;
       }
       setShowConfetti(true);
       toast({ title: "Bem-vindo de volta! 🎉", description: "Login realizado com sucesso." });
     } finally {
+      renovarComprovante();
       setIsSubmitting(false);
     }
   };
 
   const handleEmailSignup = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (semComprovante()) return;
     if (await guardRate()) return;
 
     const result = signupSchema.safeParse({ email, password });
@@ -133,11 +168,11 @@ export function useLoginForm() {
       const { error } = await supabase.auth.signUp({
         email: result.data.email,
         password: result.data.password,
-        options: { emailRedirectTo: postAuthRedirect() },
+        options: { emailRedirectTo: postAuthRedirect(), ...opcaoCaptcha },
       });
       if (error) {
         triggerShake();
-        toast({ title: "Erro no cadastro", description: error.message, variant: "destructive" });
+        toast({ title: "Erro no cadastro", description: mensagemDeErro(error), variant: "destructive" });
       } else {
         toast({
           title: "Verifique seu email ✉️",
@@ -147,12 +182,14 @@ export function useLoginForm() {
         setPassword("");
       }
     } finally {
+      renovarComprovante();
       setIsSubmitting(false);
     }
   };
 
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (semComprovante()) return;
     if (await guardRate()) return;
     const parsed = resetEmailSchema.safeParse({ email: resetEmail });
     if (!parsed.success) {
@@ -165,9 +202,10 @@ export function useLoginForm() {
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(trimmed, {
         redirectTo: `${window.location.origin}/reset-password`,
+        ...opcaoCaptcha,
       });
       if (error) {
-        toast({ title: "Erro", description: error.message, variant: "destructive" });
+        toast({ title: "Erro", description: mensagemDeErro(error), variant: "destructive" });
       } else {
         toast({
           title: "Email enviado ✉️",
@@ -177,6 +215,7 @@ export function useLoginForm() {
         setResetEmail("");
       }
     } finally {
+      renovarComprovante();
       setIsSubmitting(false);
     }
   };
@@ -199,5 +238,8 @@ export function useLoginForm() {
     handleEmailLogin,
     handleEmailSignup,
     handleForgotPassword,
+    captchaSiteKey,
+    captchaRodada,
+    setCaptchaToken,
   };
 }
