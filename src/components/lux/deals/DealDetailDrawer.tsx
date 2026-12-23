@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Trash2, Phone, Mail as MailIcon, Calendar as CalIcon, FileText, Activity, Brain, Loader2, Mic, X, ChevronDown, Sparkles } from "lucide-react";
+import { Trash2, Phone, Mail as MailIcon, Calendar as CalIcon, FileText, Activity, Brain, Loader2, Mic, UserPlus, X, ChevronDown, Sparkles } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useDeals, useDealActivities, useDealStages, type Deal, type DealActivity } from "@/hooks/useDeals";
@@ -34,7 +34,7 @@ interface Props {
 }
 
 const TYPE_ICONS: Record<DealActivity["type"], React.ElementType> = {
-  note: FileText, call: Phone, email: MailIcon, meeting: CalIcon, stage_change: Activity, system: Activity, conversation_intel: Brain,
+  note: FileText, call: Phone, email: MailIcon, meeting: CalIcon, stage_change: Activity, system: Activity, linkedin: UserPlus, conversation_intel: Brain,
 };
 
 const SENTIMENT_COLORS: Record<string, string> = {

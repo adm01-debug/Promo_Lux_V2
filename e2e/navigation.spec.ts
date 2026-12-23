@@ -157,11 +157,11 @@ test.describe("Demo Mode — Navigation", () => {
     });
   });
 
-  test("Configurações mostra o aviso de demonstração (sem dado de exemplo)", async ({ page }) => {
+  test("Configurações abre a conta da demonstração (não é view sem dado de exemplo)", async ({ page }) => {
     await page.getByRole("button", { name: /Configurações/ }).first().click();
-    await expect(page.getByText(/não está disponível na demonstração/).first()).toBeVisible({
-      timeout: 15000,
-    });
+    await expect(page.getByRole("heading", { name: "Configurações" })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByRole("heading", { name: "Informações da Conta" })).toBeVisible();
+    await expect(page.getByText(/não está disponível na demonstração/)).toHaveCount(0);
   });
 
   test("Configurar IPC mostra o aviso de demonstração (sem dado de exemplo)", async ({ page }) => {

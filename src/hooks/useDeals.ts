@@ -269,7 +269,7 @@ export function useDeals() {
 export interface DealActivity {
   id: string;
   deal_id: string;
-  type: "note" | "call" | "email" | "meeting" | "stage_change" | "system" | "conversation_intel";
+  type: "note" | "call" | "email" | "meeting" | "stage_change" | "system" | "linkedin" | "conversation_intel";
   title: string;
   content: string | null;
   metadata: unknown;
