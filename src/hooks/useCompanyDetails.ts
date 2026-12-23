@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { montarTimeline, type CompanyTimelineEntry } from "@/lib/companyTimeline";
+import { detalhesDeExemplo } from "@/lib/demoCompanyDetails";
 
 export type { CompanyTimelineEntry };
 
