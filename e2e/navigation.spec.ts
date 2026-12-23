@@ -127,10 +127,12 @@ test.describe("Demo Mode — Navigation", () => {
     await expect(page.getByText("Novo Workflow")).toHaveCount(0);
   });
 
-  // Analytics, Agente IA e Configurações estão em DEMO_UNSUPPORTED_VIEWS
+  // Analytics, Agente IA e Configurar IPC estão em DEMO_UNSUPPORTED_VIEWS
   // (src/lib/demoViews.ts): na demonstração o produto troca o conteúdo pelo
   // aviso de DemoNotice de propósito, porque não há dado de exemplo para elas.
   // O teste cobra esse comportamento real, não o conteúdo da sessão logada.
+  // `settings` saiu dessa lista: abre na aba da conta com leitura da própria
+  // sessão de demonstração (ver src/lib/demoViews.ts).
   // 15s porque cada view é React.lazy e o primeiro import, no vite dev,
   // transforma o grafo do módulo sob demanda.
   test("Analytics mostra o aviso de demonstração (sem dado de exemplo)", async ({ page }) => {
@@ -155,11 +157,11 @@ test.describe("Demo Mode — Navigation", () => {
     });
   });
 
-  test("Configurações mostra o aviso de demonstração (sem dado de exemplo)", async ({ page }) => {
+  test("Configurações abre a conta da demonstração (não é view sem dado de exemplo)", async ({ page }) => {
     await page.getByRole("button", { name: /Configurações/ }).first().click();
-    await expect(page.getByText(/não está disponível na demonstração/).first()).toBeVisible({
-      timeout: 15000,
-    });
+    await expect(page.getByRole("heading", { name: "Configurações" })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByRole("heading", { name: "Informações da Conta" })).toBeVisible();
+    await expect(page.getByText(/não está disponível na demonstração/)).toHaveCount(0);
   });
 
   test("Configurar IPC mostra o aviso de demonstração (sem dado de exemplo)", async ({ page }) => {
