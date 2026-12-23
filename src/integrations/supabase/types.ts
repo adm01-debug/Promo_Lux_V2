@@ -7849,6 +7849,20 @@ export type Database = {
       }
     }
     Functions: {
+      public_api_evento_assinatura: {
+        Args: { _action?: string; _key_hash: string; _table_name?: string; _url: string }
+        Returns: Json
+      }
+      public_api_evento_desassinatura: {
+        Args: { _id: string; _key_hash: string }
+        Returns: Json
+      }
+      public_api_evento_disparar_teste: { Args: { _key_hash: string }; Returns: Json }
+      public_api_eventos_zapier: {
+        Args: { _action?: string; _after?: string; _key_hash: string; _limit?: number; _table_name?: string }
+        Returns: Json
+      }
+      public_api_url_publica: { Args: { _url: string }; Returns: boolean }
       audit_stream_commit: {
         Args: {
           _duration_ms: number

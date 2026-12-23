@@ -212,6 +212,12 @@ export const EXEMPT_TABLES = new Set<string>([
  * silenciosos quando novas tabelas multi-tenant são criadas.
  */
 export const ORG_UNSCOPED_TABLES = new Set<string>([
+  // Vinculo tarefa<->evento de calendario (G8): gravado/lido pelo `calendar-sync`
+  // com service_role; o front so consulta por deal/tarefa via RPC.
+  "deal_task_calendar_links",
+  // Espelho de `audit_logs` para o polling da API publica (G5): escrito pelo
+  // trigger de auditoria e lido pela RPC `public_api_eventos_zapier`.
+  "public_api_event_stream",
   "api_latency_alert_history",  // leitura via supabase.from + RLS (useApiLatencyAlertSettings)
   "api_latency_alert_settings", // leitura/escrita via supabase.from + RLS (useApiLatencyAlertSettings)
   "api_latency_snapshots",      // acesso via RPC api_latency_trend/stats (SECURITY DEFINER)
