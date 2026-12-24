@@ -35,6 +35,17 @@ grant select on public.organization_members to authenticated;
 -- `email_accounts` guarda access_token/refresh_token: privilegio de TABELA
 -- anula o de COLUNA (A-004). O front so lista/atualiza metadados, entao o grant
 -- e' por coluna; as colunas de token nunca voltam a aparecer aqui.
+--
+-- ORDEM IMPORTA: o `revoke` de TABELA vem ANTES do `grant` por coluna. Revogando
+-- depois, o Postgres reescreve o grantor das concessoes de coluna e o
+-- `has_any_column_privilege` deixa de enxergar o acesso (medido no replay:
+-- 23 colunas liberadas e o check reprovando).
+--
+-- O privilegio de TABELA que sobrava das ACLs antigas devolvia access_token e
+-- refresh_token ao navegador (producao medida em 23/12/2026 20:36 UTC: SELECT
+-- de tabela para authenticated cobrindo as 25 colunas, tokens incluidos).
+revoke select, insert, update on public.email_accounts from authenticated, anon;
+
 grant select (id, organization_id, user_id, provider, email, display_name, expires_at,
               scope, scope_type, active, last_polled_at, last_error, created_at, updated_at,
               reconnect_attempts, reconnect_next_at, reconnect_max_attempts,
@@ -42,12 +53,6 @@ grant select (id, organization_id, user_id, provider, email, display_name, expir
   on public.email_accounts to authenticated;
 grant update (scope_type, user_id, display_name, active, deleted_at)
   on public.email_accounts to authenticated;
-
--- O privilegio de TABELA que sobrava das ACLs antigas devolvia access_token e
--- refresh_token ao navegador (producao medida em 23/12/2026 20:36 UTC: SELECT
--- de tabela para authenticated cobrindo as 25 colunas, tokens incluidos). Sai o
--- de tabela, fica o de coluna acima.
-revoke select, insert, update on public.email_accounts from authenticated, anon;
 
 -- View de consentimento: security_invoker sobre `consent_records`, que ja tem
 -- select para authenticated (20261216020000, linha 131). A RLS da tabela base
