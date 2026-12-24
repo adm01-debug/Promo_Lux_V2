@@ -111,7 +111,7 @@ export function useApiKeys() {
  * isso a leitura vai direto no cliente Supabase em vez do `db` com escopo de
  * organização. A RLS entrega apenas as linhas das chaves do usuário logado.
  */
-export function useApiKeyRateUsage(keyIds: string[]) {
+export function useApiKeyRateUsage(keyIds: string[], limitePorHora?: number) {
   const desde = useMemo(() => {
     const d = new Date();
     d.setHours(d.getHours() - 24);
@@ -119,7 +119,7 @@ export function useApiKeyRateUsage(keyIds: string[]) {
   }, []);
 
   return useQuery({
-    queryKey: ["api_key_rate_usage", keyIds.join(","), desde.toISOString()],
+    queryKey: ["api_key_rate_usage", keyIds.join(","), desde.toISOString(), limitePorHora ?? null],
     enabled: keyIds.length > 0,
     queryFn: async () => {
       const { data, error } = await supabase
@@ -139,7 +139,7 @@ export function useApiKeyRateUsage(keyIds: string[]) {
       const agora = new Date();
       const consumo = new Map<string, ConsumoDaChave>();
       for (const [id, janelas] of porChave) {
-        consumo.set(id, calcularConsumoDaChave(janelas, agora));
+        consumo.set(id, calcularConsumoDaChave(janelas, agora, limitePorHora));
       }
       return consumo;
     },

@@ -19,9 +19,10 @@ import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 export function ApiKeysPanel() {
   const { data: keys = [], createKey, revokeKey, deleteKey } = useApiKeys();
-  const { data: consumoPorChave } = useApiKeyRateUsage(keys.map((k) => k.id));
+
   const { data: quota } = useQuotaDaApi();
   const limitePorHora = quota?.limite_por_hora ?? LIMITE_REQUISICOES_POR_HORA;
+  const { data: consumoPorChave } = useApiKeyRateUsage(keys.map((k) => k.id), limitePorHora);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [scopes, setScopes] = useState<string[]>(["read"]);
@@ -195,9 +196,9 @@ function ConsumoDaLinha({ consumo, ativa, limite }: { consumo?: ConsumoDaChave; 
       <Badge
         variant={emAtencao ? "destructive" : "outline"}
         className="text-[9px]"
-        title={`Limite de ${LIMITE_REQUISICOES_POR_HORA} requisições por hora`}
+        title={`Limite de ${limite.toLocaleString("pt-BR")} requisições por hora`}
       >
-        {consumo.requisicoesNaHora}/{LIMITE_REQUISICOES_POR_HORA} na hora
+        {consumo.requisicoesNaHora}/{limite.toLocaleString("pt-BR")} na hora
       </Badge>
       {consumo.picoAnterior > 0 && (
         <span className="text-[10px] text-muted-foreground">
