@@ -58,6 +58,7 @@ pg_columns_for_insert
 pii_redact_text
 pii_scan
 purge_dead_letter
+read_login_attempts
 refresh_next_best_actions
 refresh_org_scores
 replay_dead_letter

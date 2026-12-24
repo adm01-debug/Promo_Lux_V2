@@ -1,27 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { corsPara } from "../_shared/cors.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
-
-const ALLOWED_ORIGINS = [
-  "https://promo-lux-v2.vercel.app",
-  "http://localhost:8080",
-  "http://localhost:8081",
-  "http://localhost:8082",
-  "http://localhost:5173",
-  "http://127.0.0.1:8080",
-  "http://127.0.0.1:8081",
-  "http://127.0.0.1:8082",
-  "http://127.0.0.1:5173",
-];
-function corsFor(req: Request) {
-  const origin = req.headers.get("Origin") ?? "";
-  const allowed = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
-  return {
-    "Access-Control-Allow-Origin": allowed,
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-    "Vary": "Origin",
-  };
-}
 
 const MAX_ATTEMPTS = 5;
 const WINDOW_MINUTES = 15;
@@ -31,7 +11,9 @@ const MAX_DISTINCT_PER_IP = 10;
 const MAX_IDENTIFIER_LEN = 254; // limite de email por RFC 5321
 
 serve(async (req) => {
-  const corsHeaders = corsFor(req);
+  // Lista unica do SDK: com uma lista propria, o navegador passou a barrar a
+  // chamada (cabecalho `traceparent`) e a trava ficou inerte para quem usa a tela.
+  const corsHeaders = corsPara(req);
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
@@ -86,6 +68,24 @@ serve(async (req) => {
       remainingSec?: number;
     };
 
+    // AU13: histórico de tentativas de login. Só o login por senha pede registro
+    // (cadastro e "esqueci a senha" usam esta mesma edge). Falha ao gravar é
+    // logada e não derruba o login. O resultado (sucesso/falha) NÃO vem daqui nem
+    // da tela: quem decide é `conciliar_tentativas_login()`, pela sessão real.
+    const registrar = async (bloqueada: boolean, porIp = false) => {
+      if (body?.purpose !== "login") return;
+      const { error: registroError } = await supabaseAdmin.rpc("registrar_tentativa_login", {
+        p_email: identifier,
+        p_ip: callerIp,
+        p_user_agent: req.headers.get("user-agent") ?? "",
+        p_bloqueada: bloqueada,
+        p_bloqueio_por_ip: porIp,
+      });
+      if (registroError) {
+        console.error("[auth-rate-limit] tentativa de login não registrada:", registroError.message);
+      }
+    };
+
     // Etapa 036 — teto de identificadores distintos por IP.
     //
     // O chamador é o navegador (`src/hooks/useRateLimit.ts:99`), dentro do
@@ -103,12 +103,15 @@ serve(async (req) => {
         { p_identifier: identifier, p_caller_ip: callerIp, p_max_identifiers: MAX_DISTINCT_PER_IP },
       );
       if (!distinctError && (distinct as { exceeded?: boolean } | null)?.exceeded) {
+        await registrar(true, true);
         return new Response(
           JSON.stringify({ locked: true, remainingSec: WINDOW_MINUTES * 60 }),
           { headers: { ...corsHeaders, "Content-Type": "application/json" } },
         );
       }
     }
+
+    await registrar(!!(result.alreadyLocked || result.locked));
 
     // Bloqueio que ja valia antes desta chamada mantem o 429 historico. Quem
     // atinge o teto agora segue recebendo 200 com locked=true, que e o unico

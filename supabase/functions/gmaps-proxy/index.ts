@@ -65,6 +65,7 @@ import {
   loadIpcCriteria,
   saveScrapeResults,
 } from "../_shared/scrape-results-save.ts";
+import { CABECALHOS_SDK } from "../_shared/cors.ts";
 
 const GMAPS_API_BASE = "https://gmaps.atomicabr.com.br/api/v1";
 
@@ -87,8 +88,7 @@ function getCorsHeaders(req: Request) {
     : ALLOWED_ORIGINS[0];
   return {
     "Access-Control-Allow-Origin": allowedOrigin,
-    "Access-Control-Allow-Headers":
-      "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, idempotency-key",
+    "Access-Control-Allow-Headers": `${CABECALHOS_SDK}, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version, idempotency-key`,
     "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
     "Vary": "Origin",
   };

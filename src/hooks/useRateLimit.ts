@@ -94,7 +94,7 @@ export function useRateLimit(configOrKey: string | RateLimitConfig, maybeConfig?
    * Verifica o rate limit no servidor via Edge Function.
    * Chamada em momentos críticos (login, signup, password reset).
    */
-  const checkServerRateLimit = useCallback(async (identifier: string) => {
+  const checkServerRateLimit = useCallback(async (identifier: string, purpose?: "login") => {
     try {
       // Etapa 036: esta função NÃO exige credencial de serviço. O chamador é o
       // próprio navegador, antes de existir sessão (login), então segredo aqui
@@ -102,14 +102,20 @@ export function useRateLimit(configOrKey: string | RateLimitConfig, maybeConfig?
       // (e-mail + IP do chamador) calculado no servidor e o teto de
       // identificadores distintos por IP — ver `auth-rate-limit/index.ts`.
       const { data, error } = await supabase.functions.invoke("auth-rate-limit", {
-        body: { identifier },
+        // `purpose: "login"` faz o servidor registrar a tentativa (AU13).
+        body: purpose ? { identifier, purpose } : { identifier },
       });
 
-      if (error) throw error;
+      // 429 = conta que ja estava bloqueada. O SDK entrega como erro; tratar como
+      // falha da function liberava o login justamente durante o bloqueio.
+      const resposta = (error as { context?: Response } | null)?.context;
+      const jaBloqueado = resposta?.status === 429;
+      if (error && !jaBloqueado) throw error;
+      const resultado = jaBloqueado ? await resposta.json().catch(() => ({ locked: true })) : data;
 
-      if (data.locked) {
+      if (resultado.locked) {
         setLocked(true);
-        setRemainingSec(data.remainingSec || 900); // Default 15 min
+        setRemainingSec(resultado.remainingSec || 900); // Default 15 min
         return true;
       }
       return false;

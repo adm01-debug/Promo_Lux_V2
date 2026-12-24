@@ -28,9 +28,14 @@
  * - `apikey`         — chave pública do projeto
  * - `content-type`   — padrão HTTP
  * - `x-retry-count`  — número da tentativa, mandado pelo postgrest-js
- * - `traceparent` / `tracestate` / `baggage` — contexto de rastreamento (W3C)
+ * - `traceparent` / `tracestate` / `baggage` — contexto de rastreamento (W3C).
+ *   `traceparent` vai em TODA chamada da tela (`src/lib/tracingBrowser.ts`):
+ *   funcao que nao o libera fica inacessivel pelo navegador.
+ *
+ * Funcao que restringe metodos ou aceita cabecalho extra mantem a propria
+ * resposta CORS, mas monta a lista a partir desta constante.
  */
-const CABECALHOS_SDK = [
+export const CABECALHOS_SDK = [
   "authorization",
   "x-client-info",
   "apikey",
