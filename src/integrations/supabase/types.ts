@@ -5815,8 +5815,8 @@ export type Database = {
       }
       qa_reaper_runs: {
         Row: {
-          bitrix_requeued: number
           cnpj_requeued: number
+          crm_requeued: number
           duration_ms: number | null
           id: string
           instagram_dead: number
@@ -5831,8 +5831,8 @@ export type Database = {
           webhook_requeued: number
         }
         Insert: {
-          bitrix_requeued?: number
           cnpj_requeued?: number
+          crm_requeued?: number
           duration_ms?: number | null
           id?: string
           instagram_dead?: number
@@ -5847,8 +5847,8 @@ export type Database = {
           webhook_requeued?: number
         }
         Update: {
-          bitrix_requeued?: number
           cnpj_requeued?: number
+          crm_requeued?: number
           duration_ms?: number | null
           id?: string
           instagram_dead?: number
@@ -7849,6 +7849,20 @@ export type Database = {
       }
     }
     Functions: {
+      public_api_evento_assinatura: {
+        Args: { _action?: string; _key_hash: string; _table_name?: string; _url: string }
+        Returns: Json
+      }
+      public_api_evento_desassinatura: {
+        Args: { _id: string; _key_hash: string }
+        Returns: Json
+      }
+      public_api_evento_disparar_teste: { Args: { _key_hash: string }; Returns: Json }
+      public_api_eventos_zapier: {
+        Args: { _action?: string; _after?: string; _key_hash: string; _limit?: number; _table_name?: string }
+        Returns: Json
+      }
+      public_api_url_publica: { Args: { _url: string }; Returns: boolean }
       audit_stream_commit: {
         Args: {
           _duration_ms: number
@@ -7908,6 +7922,16 @@ export type Database = {
           p_window_minutes?: number
         }
         Returns: Json
+      }
+      minha_quota_api: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          organization_id: string
+          plan_slug: string | null
+          plan_name: string | null
+          limite_por_hora: number
+          override_aplicado: boolean
+        }[]
       }
       check_org_credit_budget: {
         Args: { _org_id: string; _provider?: string; _units?: number }

@@ -27,6 +27,9 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
+          // E046/E048: `text-primary` usa o papel de TEXTO, que carrega a
+          // luminosidade minima de 4,5:1 sem alterar o fundo dos botoes.
+          text: "hsl(var(--primary-text, var(--primary)))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
@@ -35,6 +38,7 @@ export default {
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
+          text: "hsl(var(--destructive-text, var(--destructive)))",
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",
@@ -55,10 +59,12 @@ export default {
         success: {
           DEFAULT: "hsl(var(--success))",
           foreground: "hsl(var(--success-foreground))",
+          text: "hsl(var(--success-text, var(--success)))",
         },
         warning: {
           DEFAULT: "hsl(var(--warning))",
           foreground: "hsl(var(--warning-foreground))",
+          text: "hsl(var(--warning-text, var(--warning)))",
         },
         // A-098: `text-info`, `bg-info/15` e `border-info/30` apareciam em 29
         // lugares do front sem existir aqui — o Tailwind nao gerava regra
@@ -66,6 +72,7 @@ export default {
         info: {
           DEFAULT: "hsl(var(--info))",
           foreground: "hsl(var(--info-foreground))",
+          text: "hsl(var(--info-text, var(--info)))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

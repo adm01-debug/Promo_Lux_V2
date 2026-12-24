@@ -110,6 +110,11 @@ AS $function$
 $function$;
 
 -- --- lixeira_tabela_permitida ---
+-- CORRIGIDA (A-045 x R1.5): esta funcao foi copiada do catalogo ANTES de
+-- `20261216010000_lixeira_templates_relatorios.sql` e por isso voltou a lista
+-- antiga de 8 tabelas, desfazendo a R1.5. Aqui ela mantem as 12 que casam com
+-- SOFT_DELETE_TABLE_LIST de src/integrations/supabase/withOrg.ts, agora com o
+-- search_path fixo que e o proposito desta migration.
 CREATE OR REPLACE FUNCTION public.lixeira_tabela_permitida(_tabela text)
  RETURNS boolean
  LANGUAGE sql
@@ -118,9 +123,17 @@ CREATE OR REPLACE FUNCTION public.lixeira_tabela_permitida(_tabela text)
 AS $function$
   SELECT _tabela IN (
     'companies','deals','campaigns','workflows',
-    'email_suppressions','email_accounts','api_keys','webhooks'
+    'email_suppressions','email_accounts','api_keys','webhooks',
+    'email_templates','scheduled_reports',
+    'teams','message_channels'
   );
 $function$;
+
+revoke all on function public.lixeira_tabela_permitida(text) from public;
+revoke all on function public.lixeira_tabela_permitida(text) from anon, authenticated;
+
+comment on function public.lixeira_tabela_permitida(text) is
+  'Tabelas com lixeira (ADR-008). Precisa casar com SOFT_DELETE_TABLE_LIST de src/integrations/supabase/withOrg.ts: tabela fora daqui nao pode ser listada, restaurada nem expurgada pela Lixeira.';
 
 -- --- mascarar_contato_lusha ---
 CREATE OR REPLACE FUNCTION public.mascarar_contato_lusha(_valor text)

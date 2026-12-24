@@ -523,6 +523,16 @@ Deno.serve(async (req: Request) => {
       hsPorEmpresa.set(company.id as string, hs_id);
       if (action === "created") results.created++;
       else results.updated++;
+      // Grava o vinculo aqui, igual a negocios e contatos ja faziam: sem
+      // companies.hubspot_id o pull nunca acha a empresa para atualizar.
+      if (company.hubspot_id !== hs_id) {
+        const { error } = await supabase
+          .from("companies")
+          .update({ hubspot_id: hs_id })
+          .eq("organization_id", orgId!)
+          .eq("id", company.id as string);
+        if (error) results.errors.push(`${company.name}: vinculo nao gravado (${error.message})`);
+      }
     } catch (err) {
       results.failed++;
       results.errors.push(`${company.name}: ${(err as Error).message}`);

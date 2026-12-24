@@ -22,6 +22,7 @@ import { checkStageTransition } from "@/lib/deal-stages";
 import { LostReasonPromptDialog } from "./deals/LostReasonPromptDialog";
 import { AcoesDoDiaPanel } from "./deals/AcoesDoDiaPanel";
 import { toast } from "sonner";
+import { useDemo } from "@/contexts/demo-context";
 import { DataError } from "@/components/lux/DataError";
 
 export function DealsView() {
@@ -59,9 +60,15 @@ export function DealsView() {
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
 
+  // Em demonstração não há banco: mover um cartão mostraria erro de gravação
+  // em vez de "explicar" o funil. Segura a ação com um aviso claro.
+  const { isDemoMode } = useDemo();
+  const updateDealNaTela = isDemoMode
+    ? { ...updateDeal, mutate: () => toast.info("Modo demonstração", { description: "Mover negócios exige uma conta real." }) }
+    : updateDeal;
+
   const dealsByStage = useMemo(() => {
-    const map: Record<string, Deal[]> = {};
-    for (const s of stages) map[s.id] = [];
+    const map: Record<string, Deal[]> = {};    for (const s of stages) map[s.id] = [];
     for (const d of deals) {
       if (map[d.stage_id]) map[d.stage_id].push(d);
     }
@@ -120,7 +127,7 @@ export function DealsView() {
       return;
     }
 
-    updateDeal.mutate({ id: dragged.id, stage_id: targetStageId, version: dragged.version });
+    updateDealNaTela.mutate({ id: dragged.id, stage_id: targetStageId, version: dragged.version });
   };
 
   return (
@@ -231,7 +238,7 @@ export function DealsView() {
         onCancel={() => setPendingLost(null)}
         onConfirm={(lostReasonId, notes) => {
           if (!pendingLost) return;
-          updateDeal.mutate({
+          updateDealNaTela.mutate({
             id: pendingLost.deal.id,
             stage_id: pendingLost.stageId,
             lost_reason_id: lostReasonId,

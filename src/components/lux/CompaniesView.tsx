@@ -703,7 +703,12 @@ export const CompaniesView = () => {
         </div>
       </div>
 
-      <CompanyDetailModal company={selectedCompany} open={modalOpen} onOpenChange={setModalOpen} />
+      <CompanyDetailModal
+        company={selectedCompany}
+        open={modalOpen}
+        onOpenChange={setModalOpen}
+        demoIndex={selectedCompany ? Math.max(0, DEMO_COMPANIES_FULL.findIndex((c) => c.id === selectedCompany.id)) : 0}
+      />
       <EditCompanyDialog company={editCompany} open={editOpen} onOpenChange={setEditOpen} />
 
       <AlertDialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>

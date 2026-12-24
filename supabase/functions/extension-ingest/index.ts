@@ -24,7 +24,6 @@ import {
 
 const SCOPE_EXTENSAO = "extension";
 const SCOPE_GENERICO = "write";
-const LIMITE_HORA = 300;
 const TABELA_EMPRESA = "companies";
 const TABELA_PESSOA = "stakeholders";
 
@@ -76,7 +75,6 @@ async function autenticar(
 }> {
   const { data, error } = await admin.rpc("authenticate_api_key", {
     _key_hash: keyHash,
-    _limit: LIMITE_HORA,
   });
   if (error) throw error;
   const linha = (data ?? [])[0] as

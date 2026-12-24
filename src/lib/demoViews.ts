@@ -5,7 +5,8 @@ import type { View } from "@/hooks/useNavigationHistory";
  * explicativo em vez de uma tela vazia (ver `DemoNotice`).
  *
  * As views com demonstração são: dashboard, workflows, companies, intent,
- * campaigns e stakeholders. Toda view nova entra nesta lista até receber
+ * campaigns, stakeholders e deals — mais `settings`, que abre na aba da conta
+ * (leitura da própria sessão). Toda view nova entra nesta lista até receber
  * dados de exemplo próprios.
  *
  * Etapa 092 (G4-2): esta lista cobre as views de dentro de `/`. As páginas com
@@ -20,12 +21,10 @@ export const DEMO_UNSUPPORTED_VIEWS: readonly View[] = [
   "icp",
   "ai-agent",
   "analytics",
-  "settings",
   "gmaps",
   "scrape-results",
   "map",
   "organizations",
-  "deals",
   "integrations",
   "org-violations",
   "rls-discovery",

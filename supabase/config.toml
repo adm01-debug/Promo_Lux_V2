@@ -25,6 +25,9 @@ verify_jwt = true
 [functions.oracle-pull-crm]
 verify_jwt = true
 
+[functions.profile-avatar]
+verify_jwt = true
+
 [functions.cnpj-enrich-worker]
 verify_jwt = true
 
@@ -143,6 +146,13 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.email-poll-replies]
+verify_jwt = false
+
+# Sincroniza a tarefa do deal com o evento no Google Calendar / Outlook (gap
+# G8). Chamada por cron (service_role) e pelo botao do painel (JWT do usuario).
+# A propria funcao confere o Bearer: service_role passa direto, JWT de usuario
+# e validado antes de tocar em qualquer tarefa.
+[functions.calendar-sync]
 verify_jwt = false
 
 [functions.gmaps-proxy]

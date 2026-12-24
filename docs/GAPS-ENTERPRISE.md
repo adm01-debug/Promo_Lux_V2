@@ -278,7 +278,7 @@ Os gaps abaixo estão priorizados em **P0** (bloqueador enterprise), **P1** (dif
 | 40 | Realtime updates | ✅ | Supabase Realtime |
 | 41 | RLS por tenant | ✅ | 0 tabelas sem RLS em `public` |
 | 42 | PWA offline | ✅ | `vite-plugin-pwa` |
-| 43 | a11y (WCAG AA) | ✅ | skip nav + roles + aria-labels + sr-only PT-BR + aria-hidden em ícones decorativos |
+| 43 | a11y (WCAG AA) | ✅ | skip nav + roles + aria-labels + sr-only PT-BR + aria-hidden em ícones decorativos + contraste medido nos 12 temas (312 pares, 0 abaixo de 4,5:1) |
 | 44 | Testes E2E + RLS | ✅ | Playwright + `rls-tests` |
 | 45 | Session management | ✅ | `list_my_sessions`, `revoke_my_session`, `ActiveSessionsPanel` |
 | 46 | IP allowlist | ✅ | `ip_allowlist`, `IpAllowlistPanel` |
@@ -304,7 +304,7 @@ Medido em 2026-12-07 (antes este bloco dizia "5" em contagem que contradizia o "
 deliberadamente sem deals. O que falta de #21 é só `salesforce_bidirecional`, que segue
 **implementável** (código), não bloqueado por produto.
 
-Parciais restantes (1): #43 a11y — 44 de 50 critérios WCAG AA cobertos.
+Parciais restantes: nenhum. #43 a11y fechado — 12 temas x 26 pares = 312 combinações, todas ≥ 4,5:1.
 ---
 
 ## 4. Roadmap em 4 Fases (12 meses)

@@ -150,6 +150,14 @@
       "reason": "Etapa 023 (seguimento): guard de grants de tabela do anon. Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-909977c776e6adf1",
+      "kind": "legacy",
+      "files": ["scripts/check-auth-grants.sh"],
+      "manual": ["bash", "scripts/check-auth-grants.sh"],
+      "triggers": ["manual"],
+      "reason": "A-016 (regressao 23/12/2026): guard de leitura do authenticated em tabelas e views de public; sem ele, 33 erros 'permission denied' em producao passaram sem nenhum check vermelho. Legado mantido no fluxo existente; referencias literais: .github/workflows/ci.yml. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-3090e300ba85f482",
       "kind": "legacy",
       "files": ["scripts/check-audit-triggers.sh"],
@@ -259,7 +267,7 @@
       "files": ["scripts/_db-guard.sh"],
       "manual": ["bash", "scripts/_db-guard.sh"],
       "triggers": ["manual"],
-      "callers": ["scripts/check-anon-grants-view.sh", "scripts/check-anon-grants.sh"],
+      "callers": ["scripts/check-anon-grants-view.sh", "scripts/check-anon-grants.sh", "scripts/check-auth-grants.sh"],
       "reason": "Etapa 001: helper carregado por source nos seis guardas do job db-guards (.github/workflows/ci.yml) para falhar o build quando SUPABASE_DB_URL nao existe com CI/GITHUB_ACTIONS definida. O caller listado e o guard que o carrega; os outros quatro (check-audit-triggers, check-function-grants, check-queue-kind-coverage, check-security-definer) usam o mesmo source."
     },
     {
