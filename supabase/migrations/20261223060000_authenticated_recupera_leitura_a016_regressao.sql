@@ -32,7 +32,28 @@
 
 grant select on public.organizations        to authenticated;
 grant select on public.organization_members to authenticated;
-grant select on public.email_accounts       to authenticated;
+-- `email_accounts` guarda access_token/refresh_token: privilegio de TABELA
+-- anula o de COLUNA (A-004). O front so lista/atualiza metadados, entao o grant
+-- e' por coluna; as colunas de token nunca voltam a aparecer aqui.
+--
+-- ORDEM IMPORTA: o `revoke` de TABELA vem ANTES do `grant` por coluna. Revogando
+-- depois, o Postgres reescreve o grantor das concessoes de coluna e o
+-- `has_any_column_privilege` deixa de enxergar o acesso (medido no replay:
+-- 23 colunas liberadas e o check reprovando).
+--
+-- O privilegio de TABELA que sobrava das ACLs antigas devolvia access_token e
+-- refresh_token ao navegador (producao medida em 23/12/2026 20:36 UTC: SELECT
+-- de tabela para authenticated cobrindo as 25 colunas, tokens incluidos).
+revoke select, insert, update on public.email_accounts from authenticated, anon;
+
+grant select (id, organization_id, user_id, provider, email, display_name, expires_at,
+              scope, history_id, delta_link, scope_type, active, last_polled_at, last_error,
+              created_at, updated_at, reconnect_attempts, reconnect_next_at,
+              reconnect_max_attempts, reconnect_base_delay_seconds, reconnect_required,
+              reconnect_last_error, deleted_at)
+  on public.email_accounts to authenticated;
+grant update (scope_type, user_id, display_name, active, deleted_at)
+  on public.email_accounts to authenticated;
 
 -- View de consentimento: security_invoker sobre `consent_records`, que ja tem
 -- select para authenticated (20261216020000, linha 131). A RLS da tabela base
@@ -50,7 +71,10 @@ begin
   if not has_table_privilege('authenticated', 'public.organization_members', 'SELECT') then
     v_falta := v_falta || 'organization_members'::text;
   end if;
-  if not has_table_privilege('authenticated', 'public.email_accounts', 'SELECT') then
+  -- Aqui so a leitura de coluna e' exigida. O SELECT de TABELA que ainda sobra
+  -- neste ponto vem da heranca da criacao da tabela e e' fechado pelo revoke
+  -- acima; quem garante que ele nao voltou e' a 20261223090000 (A-016 c9).
+  if not has_any_column_privilege('authenticated', 'public.email_accounts', 'SELECT') then
     v_falta := v_falta || 'email_accounts'::text;
   end if;
   if not has_table_privilege('authenticated', 'public.consentimento_atual', 'SELECT') then
