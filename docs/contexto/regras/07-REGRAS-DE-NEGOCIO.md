@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `432ba8d97c` · branch `main` · 2026-12-24 14:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a96b80998a` · branch `main` · 2026-12-24 17:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1642,10 +1642,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), // Reescrita individual: o drawer de destinatarios pede UM destinatario por // vez e o texto precisa ser refeito mesmo que ele ja tenha personalizacao. recipient_ids: z.array(z.string().uuid()).min(1).max(LIMITE_POR_LOTE).optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }
   ```
-- **BodySchema** (`supabase/functions/gmaps-places-search/index.ts`, z.object):
-  ```ts
-  { query: z.string().min(2).max(500), max_results: z.number().int().min(1).max(20).optional(), language: z.string().min(2).max(5).default("pt-BR"), }
-  ```
 - **CreateJobSchema** (`supabase/functions/gmaps-proxy/index.ts`, z.object):
   ```ts
   { name: z.string().min(1).max(255), keywords: z.array(z.string().min(1).max(200)).min(1).max(20), lang: z.string().min(2).max(5).optional(), zoom: z.number().optional(), lat: z.string().optional(), lon: z.string().optional(), fast_mode: z.boolean().optional(), radius: z.number().optional(), depth: z.number().optional(), email: z.boolean().optional(), max_time: z.number().optional(), proxies: z.array(z.string()).optional(), }
@@ -2515,8 +2511,6 @@ _nenhum item encontrado_
 | `SCOPE_GENERICO` | `"write"` | `supabase/functions/extension-ingest/index.ts` |
 | `TABELA_EMPRESA` | `"companies"` | `supabase/functions/extension-ingest/index.ts` |
 | `TABELA_PESSOA` | `"stakeholders"` | `supabase/functions/extension-ingest/index.ts` |
-| `LIMITE_POR_HORA` | `240` | `supabase/functions/gmaps-places-search/index.ts` |
-| `GATEWAY` | `"https://connector-gateway.lovable.dev/google_maps"` | `supabase/functions/gmaps-places-search/index.ts` |
 | `CB_THRESHOLD` | `5` | `supabase/functions/gmaps-proxy/index.ts` |
 | `CB_RESET_TIMEOUT` | `60000` | `supabase/functions/gmaps-proxy/index.ts` |
 | `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/gmaps-proxy/index.ts` |
@@ -3956,4 +3950,4 @@ _nenhum item encontrado_
 | * Cliente minimo: so leitura por periodo e insert, ambos com service_role. */ | `supabase/functions/_shared/registro-de-pulo-do-relatorio.ts` |
 | * Limite da coluna `error_message` no painel: texto longo nao ajuda ninguem. */ | `supabase/functions/_shared/registro-de-pulo-do-relatorio.ts` |
 | um forjar o IP (e furar allowlist, rate limit por IP e registro de auditoria). | `supabase/functions/_shared/request-ip.ts` |
-| … +223 linhas — lista completa em `context.json` | |
+| … +222 linhas — lista completa em `context.json` | |

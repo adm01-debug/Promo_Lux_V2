@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "432ba8d97caf7094cbb80bb2a11641f9f02e4cf6",
+  "sha": "a96b80998a27d300a02fdf73630b8f6bef5a64a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-24 14:06 UTC",
-  "files_total": 2034,
-  "code_files": 1766,
-  "code_lines": 253870
+  "generated_at": "2026-12-24 17:45 UTC",
+  "files_total": 2033,
+  "code_files": 1765,
+  "code_lines": 253709
  },
  "version": "1.3.2",
- "facts_hash": "3cc3e6c52c588327",
+ "facts_hash": "06027fa86f91734c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 756,
+   ".ts": 755,
    ".sql": 520,
    ".tsx": 447,
    ".mjs": 30,
@@ -45828,29 +45828,6 @@
     "idempotency": false
    },
    {
-    "name": "gmaps-places-search",
-    "file": "supabase/functions/gmaps-places-search/index.ts",
-    "methods": [
-     "OPTIONS"
-    ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [],
-    "env": [
-     "GOOGLE_MAPS_API_KEY",
-     "LOVABLE_API_KEY",
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "Melhoria #3 — Google Places API (New) via connector gateway. Alternativa oficial ao scraping HTML. Só executa se o feature flag `use_places_api_new` estiver ativo e o conector Google Maps linkado (variáveis LOVABLE_API_KEY + GOOGLE_MAPS_API_KEY presentes). POST body: { query: string; max_results?: n …",
-    "errors": [],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
-   },
-   {
     "name": "gmaps-proxy",
     "file": "supabase/functions/gmaps-proxy/index.ts",
     "methods": [
@@ -49964,8 +49941,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 308,
-   "lines": 54406,
+   "files": 307,
+   "lines": 54245,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -53422,7 +53399,6 @@
    "GOOGLE_MAPS_API_KEY": [
     "supabase/functions/_shared/__tests__/places-fallback.test.ts",
     "supabase/functions/_shared/places-fallback.ts",
-    "supabase/functions/gmaps-places-search/index.ts",
     "supabase/functions/gmaps-proxy/index.ts",
     "supabase/functions/health/index.ts"
    ],
@@ -53459,8 +53435,7 @@
    ],
    "LOVABLE_API_KEY": [
     "supabase/functions/_shared/apify-gateway.ts",
-    "supabase/functions/_shared/apollo-client.ts",
-    "supabase/functions/gmaps-places-search/index.ts"
+    "supabase/functions/_shared/apollo-client.ts"
    ],
    "LUSHA_API_KEY": [
     "supabase/functions/lusha-decision-makers/index.ts",
@@ -53598,7 +53573,6 @@
     "supabase/functions/email-verify/index.ts",
     "supabase/functions/email-writer-bulk/index.ts",
     "supabase/functions/export-scrape-job/index.ts",
-    "supabase/functions/gmaps-places-search/index.ts",
     "supabase/functions/gmaps-proxy/index.ts",
     "supabase/functions/instagram-connection-status/index.ts",
     "supabase/functions/instagram-dlq-replay/index.ts",
@@ -53691,7 +53665,6 @@
     "supabase/functions/error-report/index.ts",
     "supabase/functions/export-scrape-job/index.ts",
     "supabase/functions/extension-ingest/index.ts",
-    "supabase/functions/gmaps-places-search/index.ts",
     "supabase/functions/gmaps-proxy/index.ts",
     "supabase/functions/health/index.ts",
     "supabase/functions/hubspot-sync/index.ts",
@@ -53777,7 +53750,6 @@
     "supabase/functions/error-report/index.ts",
     "supabase/functions/export-scrape-job/index.ts",
     "supabase/functions/extension-ingest/index.ts",
-    "supabase/functions/gmaps-places-search/index.ts",
     "supabase/functions/gmaps-proxy/index.ts",
     "supabase/functions/health/index.ts",
     "supabase/functions/hubspot-sync/index.ts",
@@ -54109,7 +54081,6 @@
     "supabase/functions/calendar-sync/index.ts",
     "supabase/functions/email-oauth-callback/index.ts",
     "supabase/functions/email-oauth-connect/index.ts",
-    "supabase/functions/gmaps-places-search/index.ts",
     "supabase/functions/lusha-reveal/index.ts",
     "supabase/functions/mcp/index.ts",
     "supabase/functions/message-send/index.ts",
@@ -54251,7 +54222,6 @@
     "supabase/functions/calendar-sync/index.ts"
    ],
    "is_places_api_new_enabled": [
-    "supabase/functions/gmaps-places-search/index.ts",
     "supabase/functions/gmaps-proxy/index.ts"
    ],
    "lead_score_modelo_ativo": [
@@ -54389,8 +54359,7 @@
     "src/lib/orgErrorHandler.ts"
    ],
    "record_places_api_call": [
-    "supabase/functions/_shared/places-usage.ts",
-    "supabase/functions/gmaps-places-search/index.ts"
+    "supabase/functions/_shared/places-usage.ts"
    ],
    "record_vault_cookie_snapshots": [
     "supabase/functions/vault-cookie-health/index.ts"
@@ -55156,14 +55125,6 @@
     "name": "BodySchema",
     "kind": "object",
     "body": "{ campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), // Reescrita individual: o drawer de destinatarios pede UM destinatario por // vez e o texto precisa ser refeito mesmo que ele ja tenha personalizacao. recipient_ids: z.array(z.string().uuid()).min(1).max(LIMITE_POR_LOTE).optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "supabase/functions/gmaps-places-search/index.ts",
-    "name": "BodySchema",
-    "kind": "object",
-    "body": "{ query: z.string().min(2).max(500), max_results: z.number().int().min(1).max(20).optional(), language: z.string().min(2).max(5).default(\"pt-BR\"), }",
     "refines": [],
     "chain": []
    },
@@ -59961,10 +59922,6 @@
    {
     "file": "supabase/functions/extension-ingest/normalize.ts",
     "text": "por palavra-chave, do mais alto para o mais baixo -- \"Head of Sales\" nao pode"
-   },
-   {
-    "file": "supabase/functions/gmaps-places-search/index.ts",
-    "text": "Falha silenciosa: contabilidade não deve derrubar a resposta."
    },
    {
     "file": "supabase/functions/gmaps-proxy/index.ts",
@@ -68618,16 +68575,6 @@
     "file": "supabase/functions/extension-ingest/index.ts",
     "name": "TABELA_PESSOA",
     "value": "\"stakeholders\""
-   },
-   {
-    "file": "supabase/functions/gmaps-places-search/index.ts",
-    "name": "LIMITE_POR_HORA",
-    "value": "240"
-   },
-   {
-    "file": "supabase/functions/gmaps-places-search/index.ts",
-    "name": "GATEWAY",
-    "value": "\"https://connector-gateway.lovable.dev/google_maps\""
    },
    {
     "file": "supabase/functions/gmaps-proxy/index.ts",
@@ -108761,7 +108708,6 @@
    "supabase/functions/error-report/index.ts",
    "supabase/functions/export-scrape-job/index.ts",
    "supabase/functions/extension-ingest/index.ts",
-   "supabase/functions/gmaps-places-search/index.ts",
    "supabase/functions/gmaps-proxy/index.ts",
    "supabase/functions/health/index.ts",
    "supabase/functions/hubspot-sync/__tests__/contatos-e-pull.test.ts",
@@ -153537,46 +153483,6 @@
     "reconhece c-level e retorna nulo sem cargo"
    ]
   },
-  "supabase/functions/gmaps-places-search/index.ts": {
-   "path": "supabase/functions/gmaps-places-search/index.ts",
-   "lines": 161,
-   "rpc": [
-    "default_org_for_current_user",
-    "is_places_api_new_enabled",
-    "record_places_api_call"
-   ],
-   "env": [
-    "GOOGLE_MAPS_API_KEY",
-    "LOVABLE_API_KEY",
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "zod": [
-    {
-     "name": "BodySchema",
-     "kind": "object",
-     "body": "{ query: z.string().min(2).max(500), max_results: z.number().int().min(1).max(20).optional(), language: z.string().min(2).max(5).default(\"pt-BR\"), }",
-     "refines": [],
-     "chain": []
-    }
-   ],
-   "params": [
-    {
-     "name": "LIMITE_POR_HORA",
-     "value": "240"
-    },
-    {
-     "name": "GATEWAY",
-     "value": "\"https://connector-gateway.lovable.dev/google_maps\""
-    }
-   ],
-   "rule_comments": [
-    "Falha silenciosa: contabilidade não deve derrubar a resposta."
-   ],
-   "doc": "Melhoria #3 — Google Places API (New) via connector gateway. Alternativa oficial ao scraping HTML. Só executa se o feature flag `use_places_api_new` estiver ativo e o conector Google Maps linkado (variáveis LOVABLE_API_KEY + GOOGLE_MAPS_API_KEY presentes). POST body: { query: string; max_results?: n …",
-   "uses_service_role": true
-  },
   "supabase/functions/gmaps-proxy/index.ts": {
    "path": "supabase/functions/gmaps-proxy/index.ts",
    "lines": 1486,
@@ -163249,10 +163155,21 @@
   }
  },
  "git": {
-  "sha": "432ba8d97caf7094cbb80bb2a11641f9f02e4cf6",
+  "sha": "a96b80998a27d300a02fdf73630b8f6bef5a64a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "a96b809",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "chore(functions): aposenta a edge gmaps-places-search, sem chamador (#746)",
+    "files": [
+     "supabase/config.toml",
+     "supabase/functions/gmaps-places-search/index.ts",
+     "supabase/functions/retired.txt"
+    ]
+   },
    {
     "sha": "432ba8d",
     "date": "2026-12-24",
@@ -164064,26 +163981,6 @@
      "src/lib/api/gmaps.ts",
      "supabase/functions/gmaps-proxy/index.ts"
     ]
-   },
-   {
-    "sha": "d3530a9",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(gmaps/notificacoes): cancelar job sem apagar historico e deep links navegaveis (F14/F31) (#701)",
-    "files": [
-     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-     "src/components/lux/GmapsScraperView.tsx",
-     "src/components/lux/NotificationsPanel.tsx",
-     "src/hooks/__tests__/useRealtimeCompanies.test.ts",
-     "src/hooks/__tests__/useRealtimeScrapeJobs.test.ts",
-     "src/hooks/useRealtimeCompanies.ts",
-     "src/hooks/useRealtimeScrapeJobs.ts",
-     "src/lib/api/gmaps.ts",
-     "supabase/functions/gmaps-proxy/index.ts",
-     "supabase/functions/lusha-search/index.ts",
-     "supabase/functions/workflow-engine/execucao.ts",
-     "supabase/functions/workflow-engine/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -164096,16 +163993,16 @@
     5
    ],
    [
-    "supabase/functions/gmaps-proxy/index.ts",
-    5
-   ],
-   [
     ".github/workflows/db-migrations.yml",
     4
    ],
    [
-    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "supabase/functions/gmaps-proxy/index.ts",
     4
+   ],
+   [
+    "supabase/config.toml",
+    3
    ],
    [
     "docs/audits/PLANO_REMOCAO_BITRIX24.md",
@@ -164140,15 +164037,7 @@
     3
    ],
    [
-    "supabase/functions/lusha-search/index.ts",
-    3
-   ],
-   [
     "supabase/functions/rls-tests/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/workflow-engine/index.ts",
     3
    ],
    [
@@ -164156,8 +164045,12 @@
     3
    ],
    [
-    "src/lib/api/gmaps.ts",
+    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     3
+   ],
+   [
+    "supabase/functions/retired.txt",
+    2
    ],
    [
     "docs/GAPS-ENTERPRISE.md",
@@ -164165,6 +164058,10 @@
    ],
    [
     "docs/resgate-bd-docker/README.md",
+    2
+   ],
+   [
+    ".github/workflows/ci.yml",
     2
    ]
   ]

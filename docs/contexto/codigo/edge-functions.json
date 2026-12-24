@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 80,
+ "total": 79,
  "verify_jwt_false": [
   "admin-list-companies",
   "audit-stream-runner",
@@ -1225,44 +1225,6 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 1
-  },
-  {
-   "nome": "gmaps-places-search",
-   "entrada": "supabase/functions/gmaps-places-search/index.ts",
-   "arquivos": 1,
-   "linhas": 161,
-   "verify_jwt": true,
-   "metodos": [
-    "OPTIONS"
-   ],
-   "tabelas": [],
-   "rpcs": [
-    "default_org_for_current_user",
-    "is_places_api_new_enabled",
-    "record_places_api_call"
-   ],
-   "env": [
-    "GOOGLE_MAPS_API_KEY",
-    "LOVABLE_API_KEY",
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [
-    "connector-gateway.lovable.dev"
-   ],
-   "usa_shared": [
-    "cors.ts",
-    "fetch-timeout.ts",
-    "org-function-rate-limit.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": true,
-   "testes": 0
   },
   {
    "nome": "gmaps-proxy",

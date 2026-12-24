@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(functions): aposenta a edge gmaps-places-search, sem chamador (#746)",
    "chore(deps)(deps-dev): Bump the desenvolvimento group across 1 directory with 11 updates (#697)",
    "chore(deps)(deps): Bump the producao-minor-patch group across 1 directory with 35 updates (#698)",
    "docs(bitrix): registra o encerramento da substituicao com as medicoes (#743)",
-   "chore(deps)(deps): Bump framer-motion from 14.14.0 to 15.0.3 (#657)",
-   "chore(deps)(deps): Bump sonner from 1.7.4 to 2.0.8 (#658)"
+   "chore(deps)(deps): Bump framer-motion from 14.14.0 to 15.0.3 (#657)"
   ]
  },
  "pr_template": null,

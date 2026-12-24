@@ -25866,7 +25866,7 @@
   {
    "nome": "default_org_for_current_user",
    "definida": true,
-   "usada_em": 11
+   "usada_em": 10
   },
   {
    "nome": "default_role_permissions",
@@ -26051,7 +26051,7 @@
   {
    "nome": "is_places_api_new_enabled",
    "definida": true,
-   "usada_em": 2
+   "usada_em": 1
   },
   {
    "nome": "lead_score_modelo_ativo",
@@ -26261,7 +26261,7 @@
   {
    "nome": "record_places_api_call",
    "definida": true,
-   "usada_em": 2
+   "usada_em": 1
   },
   {
    "nome": "record_vault_cookie_snapshots",

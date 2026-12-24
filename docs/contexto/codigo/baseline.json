@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "432ba8d97caf7094cbb80bb2a11641f9f02e4cf6",
+  "commit": "a96b80998a27d300a02fdf73630b8f6bef5a64a7",
   "branch": "main",
-  "data_commit": "2026-12-24T10:47:33-03:00",
+  "data_commit": "2026-12-24T17:31:57Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a96b809",
+    "data": "2026-12-24",
+    "assunto": "chore(functions): aposenta a edge gmaps-places-search, sem chamador (#746)"
+   },
    {
     "sha": "432ba8d",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "5f6bf1f",
     "data": "2026-12-21",
     "assunto": "feat(perfil): upload de avatar no bucket avatars via edge (F25) (#702)"
-   },
-   {
-    "sha": "cf35985",
-    "data": "2026-12-21",
-    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#708)"
    }
   ],
-  "arquivos_mudados_7d": 507,
+  "arquivos_mudados_7d": 508,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 896
+    "mudancas": 891
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -184,11 +184,11 @@
     "mudancas": 20
    },
    {
-    "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 16
+    "pasta": "supabase/config.toml",
+    "mudancas": 17
    },
    {
-    "pasta": "supabase/config.toml",
+    "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     "mudancas": 16
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -218,15 +218,15 @@
     "mudancas": 20
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 17
+   },
+   {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     "mudancas": 16
    },
    {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 16
    },
    {
@@ -250,10 +250,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 13
    },
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/lux/CompaniesView.tsx",
     "mudancas": 12
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2009,
-  "arquivos_codigo": 1242,
-  "linhas_codigo": 203016,
+  "arquivos_total": 2008,
+  "arquivos_codigo": 1241,
+  "linhas_codigo": 202855,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -324,7 +324,7 @@
   "modulos": 24,
   "componentes": 320,
   "hooks": 130,
-  "edge_functions": 80,
+  "edge_functions": 79,
   "tabelas": 152,
   "migrations": 499,
   "cron_jobs": 63,
@@ -619,8 +619,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 308,
-   "linhas": 54406
+   "arquivos": 307,
+   "linhas": 54245
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -804,7 +804,6 @@
    "Nova Raspagem Google Maps -> new-scrape"
   ],
   "edges_orfas": [
-   "gmaps-places-search",
    "health",
    "instagram-dlq-replay",
    "lusha-reveal",

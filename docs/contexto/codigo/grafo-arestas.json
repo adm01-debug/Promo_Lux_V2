@@ -3735,11 +3735,6 @@
    "supabase/functions/_shared/company-domain.ts",
    "supabase/functions/_shared/linkedin-url.ts"
   ],
-  "supabase/functions/gmaps-places-search/index.ts": [
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/fetch-timeout.ts",
-   "supabase/functions/_shared/org-function-rate-limit.ts"
-  ],
   "supabase/functions/gmaps-proxy/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
    "supabase/functions/_shared/cors.ts",
