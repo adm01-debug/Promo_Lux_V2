@@ -121,12 +121,12 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.qa_ingest_tokens](tables/public/qa_ingest_tokens.md) | table | sim | 0 | 7 | não | Tokens de ingestao do pipeline de QA (somente hash SHA-256). Sem policies de RLS: acesso exclusivo da edge function qa-ingest-run via service_role. |
 | [public.qa_reaper_runs](tables/public/qa_reaper_runs.md) | table | sim | 2 | 15 | não | Cada rodada do limpador: quantas tarefas voltaram para a fila e quantas foram dadas como mortas, por tipo de fila. |
 | [public.qa_test_runs](tables/public/qa_test_runs.md) | table | sim | 2 | 15 | não | Resultado de uma rodada de testes registrada pelo CI: quantidade, falhas, cobertura e o commit. |
-| [public.queue_sla_defaults](tables/public/queue_sla_defaults.md) | table | sim | 4 | 7 | não | Prazo padrao de cada tipo de fila e se ele pode ser ajustado automaticamente. |
+| [public.queue_sla_defaults](tables/public/queue_sla_defaults.md) | table | sim | 5 | 7 | não | Prazo padrao de cada tipo de fila e se ele pode ser ajustado automaticamente. |
 | [public.queue_sla_history](tables/public/queue_sla_history.md) | table | sim | 1 | 7 | não | Historico de mudanca do prazo de cada fila, com quem mudou e de onde veio a mudanca. |
 | [public.reaper_alert_history](tables/public/reaper_alert_history.md) | table | sim | 2 | 10 | não | Alertas do limpador de tarefas travadas ja disparados, com o que foi encontrado. |
 | [public.reaper_alert_settings](tables/public/reaper_alert_settings.md) | table | sim | 3 | 9 | não | Quando o limpador de tarefas travadas deve alertar: minimo de itens mortos por rodada e horas sem rodar. |
 | [public.retry_policy_advisories](tables/public/retry_policy_advisories.md) | table | sim | 1 | 20 | não | Sugestao de nova politica de retentativa calculada a partir do historico, com a taxa de sucesso esperada e a confianca. |
-| [public.robots_cache](tables/public/robots_cache.md) | table | sim | 1 | 5 | não | Cache do robots.txt por host, com validade, para respeitar o que cada site permite raspar. |
+| [public.robots_cache](tables/public/robots_cache.md) | table | sim | 2 | 5 | não | Cache do robots.txt por host, com validade, para respeitar o que cada site permite raspar. |
 | [public.role_permissions](tables/public/role_permissions.md) | table | sim | 5 | 11 | não | Matriz de permissoes por papel e recurso (ver, criar, alterar, excluir, gerenciar). O menu, a tela e o banco leem daqui. |
 | [public.sales_goals](tables/public/sales_goals.md) | table | sim | 4 | 11 | não | Metas e cotas por membro (GAPS-ENTERPRISE:147). |
 | [public.satisfaction_responses](tables/public/satisfaction_responses.md) | table | sim | 3 | 12 | não | Resposta de pesquisa de satisfacao (nota e comentario), com o token de uso unico do convite. |
@@ -137,11 +137,11 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.scrape_jobs](tables/public/scrape_jobs.md) | table | sim | 5 | 18 | sim | Tarefa de raspagem pedida pelo usuario (Google Maps e afins): configuracao, estado, quantidade de resultados e erro. |
 | [public.scrape_queue](tables/public/scrape_queue.md) | table | sim | 1 | 20 | sim | Fila de trabalho da raspagem: payload, tentativas, proxima tentativa, reserva do worker e prioridade. |
 | [public.scrape_results](tables/public/scrape_results.md) | table | sim | 6 | 8 | não | Resultado bruto de uma raspagem, ligado a tarefa e a empresa criada, com a marca de ja processado. |
-| [public.scrape_worker_state](tables/public/scrape_worker_state.md) | table | sim | 1 | 6 | não | Estado de cada worker de fila: quando pode rodar de novo, tamanho do ultimo lote e quantos lotes vieram vazios. |
+| [public.scrape_worker_state](tables/public/scrape_worker_state.md) | table | sim | 2 | 6 | não | Estado de cada worker de fila: quando pode rodar de novo, tamanho do ultimo lote e quantos lotes vieram vazios. |
 | [public.sla_alert_history](tables/public/sla_alert_history.md) | table | sim | 1 | 9 | não | Alertas de prazo ja disparados, com taxa de violacao e percentis do momento. |
 | [public.sla_alert_settings](tables/public/sla_alert_settings.md) | table | sim | 4 | 8 | não | Percentual de violacao de prazo que dispara alerta, a janela observada e a amostra minima. |
 | [public.sla_autotune_runs](tables/public/sla_autotune_runs.md) | table | sim | 1 | 7 | não | Cada ajuste automatico de prazo de fila: valor antigo, novo, se foi aplicado e o motivo. |
-| [public.sla_snapshots](tables/public/sla_snapshots.md) | table | sim | 1 | 13 | não | Foto periodica do cumprimento de prazo por fila: amostra, violacoes e percentis de espera. |
+| [public.sla_snapshots](tables/public/sla_snapshots.md) | table | sim | 2 | 13 | não | Foto periodica do cumprimento de prazo por fila: amostra, violacoes e percentis de espera. |
 | [public.stakeholders](tables/public/stakeholders.md) | table | sim | 5 | 22 | não | Pessoa de contato dentro de uma empresa prospectada (cargo, area, senioridade, e-mail, telefone, LinkedIn). |
 | [public.team_members](tables/public/team_members.md) | table | sim | 3 | 5 | não | Membros de um time (public.teams). Usado por pode_ver_registro para visibilidade = team. |
 | [public.teams](tables/public/teams.md) | table | sim | 4 | 6 | não | Times dentro de uma organização; base do compartilhamento com visibilidade = team (gap A4). |

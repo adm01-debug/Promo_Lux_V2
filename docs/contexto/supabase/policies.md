@@ -307,6 +307,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.queue_sla_defaults | queue_sla_defaults_so_admin_edita | UPDATE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.queue_sla_defaults | queue_sla_defaults_so_admin_grava | INSERT | PERMISSIVE | authenticated |  | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.queue_sla_defaults | queue_sla_defaults_so_admin_le | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.queue_sla_defaults | queue_sla_defaults_svc | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.queue_sla_history | queue_sla_history_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.reaper_alert_history | reaper_alert_history_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.reaper_alert_history | service_role manages reaper history | ALL | PERMISSIVE | service_role | `true` | `true` |
@@ -315,6 +316,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.reaper_alert_settings | service_role manages reaper settings | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.retry_policy_advisories | Advisories select scoped | SELECT | PERMISSIVE | authenticated | `(((organization_id IS NULL) AND has_role(auth.uid(), 'admin'::app_role)) OR ((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` |  |
 | public.robots_cache | robots_cache_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.robots_cache | robots_cache_svc | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.role_permissions | Admins delete role_permissions | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.role_permissions | Admins insert role_permissions | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.role_permissions | Admins update role_permissions | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
@@ -351,6 +353,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.scrape_results | Service can manage scrape_results | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.scrape_results | Users can delete own scrape_results | DELETE | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.scrape_worker_state | scrape_worker_state_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.scrape_worker_state | scrape_worker_state_svc | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.sla_alert_history | sla_alert_history_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.sla_alert_settings | sla_alert_settings_admin_delete | DELETE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.sla_alert_settings | sla_alert_settings_admin_insert | INSERT | PERMISSIVE | authenticated |  | `has_role(auth.uid(), 'admin'::app_role)` |
@@ -358,6 +361,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.sla_alert_settings | sla_alert_settings_admin_update | UPDATE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.sla_autotune_runs | sla_autotune_runs_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.sla_snapshots | sla_snapshots_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.sla_snapshots | sla_snapshots_svc | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.stakeholders | Matriz permite apagar stakeholders | DELETE | PERMISSIVE | authenticated | `has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'delete'::text)` |  |
 | public.stakeholders | Matriz permite atualizar stakeholders | UPDATE | PERMISSIVE | authenticated | `has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'update'::text)` | `(has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'delete'::text)))` |
 | public.stakeholders | Matriz permite inserir stakeholders | INSERT | PERMISSIVE | authenticated |  | `has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'create'::text)` |

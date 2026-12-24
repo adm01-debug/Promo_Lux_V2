@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 10:17 UTC
+
+- **migrations** adicionado (1): `20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura`
+- **policies (RLS)** adicionado (4): `public.queue_sla_defaults.queue_sla_defaults_svc`, `public.robots_cache.robots_cache_svc`, `public.scrape_worker_state.scrape_worker_state_svc`, `public.sla_snapshots.sla_snapshots_svc`
+
 ## 2026-12-24 05:46 UTC
 
 - **functions** alterado (15): `public.api_org_quota(_org_id uuid)`, `public.authenticate_api_key(_key_hash text, _limit integer)`, `public.compute_sla_backoff(p_sla_seconds integer, p_attempt integer)`, `public.default_org_for_current_user()`, `public.has_org_role(_org_id uuid, _user_id uuid, _min_role app_role)`, `public.is_org_member(_org_id uuid, _user_id uuid)`, `public.minha_quota_api()`, `public.public_api_event_stream_espelhar()`, `public.public_api_evento_assinatura(_key_hash text, _url text, _table_name text, _action text)`, `public.public_api_evento_desassinatura(_key_hash text, _id text)`, `public.public_api_evento_disparar_teste(_key_hash text)`, `public.public_api_eventos_zapier(_key_hash text, _limit integer, _after text, _table_name text, _action text)`, `public.public_api_url_publica(_url text)`, `public.sistema_saude_atual()`, `public.update_updated_at_column()`
