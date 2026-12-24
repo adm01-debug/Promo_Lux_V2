@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6511bc256c` · branch `main` · 2026-12-24 03:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbae029086` · branch `main` · 2026-12-24 05:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -43,7 +43,7 @@
 | `cnpj_enrich_cache` | Cache da consulta por CNPJ por provedor, com validade e contagem de acertos, para nao pagar duas vezes pelo mesmo dado. | 7 colunas | migration |
 | `cnpj_enrich_queue` | Fila de enriquecimento por CNPJ: estado, tentativas, proxima tentativa e o retorno do provedor. | 12 colunas | migration |
 | `cnpj_enrich_rate_state` | Controle de ritmo das chamadas de CNPJ por provedor (janela e quantidade no periodo). | 5 colunas | migration |
-| `companies` | Empresa prospectada: cadastro, contato, dados de enriquecimento, nota IPC e ciclo de vida. E o registro central da prospeccao. | 60 colunas | migration |
+| `companies` | Empresa prospectada: cadastro, contato, dados de enriquecimento, nota IPC e ciclo de vida. E o registro central da prospeccao. | 61 colunas | migration |
 | `company_lifecycle_history` | Uma linha por mudanca de estagio de ciclo de vida da empresa. Serve de funil e de trilha de auditoria. | 7 colunas | migration |
 | `company_reviews` | Avaliacoes publicas da empresa (nota, texto e resposta do dono) trazidas do Google Maps. | 12 colunas | migration |
 | `company_score_history` | Etapa 098: uma linha por mudanca de ipc_score, para auditar e desfazer recalculo. | 8 colunas | migration |
@@ -59,6 +59,7 @@
 | `deal_lost_reasons` | Catálogo de motivos de perda por organização (GAPS-ENTERPRISE:83). | 9 colunas | migration |
 | `deal_predictions` | Previsao calculada para a negociacao: probabilidade de ganho, data provavel de fechamento, valor ponderado e o que pesou. | 12 colunas | migration |
 | `deal_stages` | Etapas do funil da organizacao (nome, cor, ordem e probabilidade) usadas no quadro de negociacoes. | 10 colunas | migration |
+| `deal_task_calendar_links` | Vinculo bidirecional entre deal_tasks e o evento no Google Calendar / Outlook. versao_enviada/versao_recebida sao hashes do conteudo empurrado e do conteudo lido, usados para nao sobrescrever dos dois lados ao mesmo tempo. | 11 colunas | migration |
 | `deal_tasks` | Tarefa ligada a uma negociacao: titulo, prazo, lembrete, prioridade e conclusao. | 17 colunas | migration |
 | `deals` | Negociacao do funil de vendas: valor, etapa, empresa, contato, previsao de fechamento e tags. | 22 colunas | migration |
 | `dlq_alert_history` | Alertas de fila de erros ja disparados, com os numeros do momento. | 8 colunas | migration |
@@ -113,13 +114,15 @@
 | `org_violation_alerts` | Histórico de alertas de taxa de OrgMismatchError. Evento webhook: security.org_violation_threshold | 11 colunas | migration |
 | `organization_invites` | Convites para entrar na organizacao: token de uso unico, papel oferecido, validade e se foi aceito ou revogado. | 11 colunas | migration |
 | `organization_members` | Vinculo de uma pessoa com uma organizacao e o papel dela (admin, manager, sdr, viewer). E a tabela que todas as politicas de acesso consultam. | 9 colunas | migration |
-| `organizations` | Workspace (empresa cliente) que separa todos os dados do produto; guarda dono, apelido na URL, exigencia de MFA, bloqueio por IP e enriquecimento automatico por CNPJ. | 11 colunas | migration |
+| `organizations` | Workspace (empresa cliente) que separa todos os dados do produto; guarda dono, apelido na URL, exigencia de MFA, bloqueio por IP e enriquecimento automatico por CNPJ. | 12 colunas | migration |
 | `partition_advisories` | Aviso gerado quando uma tabela passou do limite da regra de particionamento, com a recomendacao e o aceite. | 13 colunas | migration |
 | `partition_policies` | Regra que diz a partir de quantas linhas ou bytes uma tabela deveria ser particionada. | 10 colunas | migration |
 | `pg_net_health_snapshots` | Foto periodica das chamadas HTTP feitas de dentro do banco (pg_net): volume, erros, latencia e fila. | 9 colunas | migration |
 | `pii_redaction_rules` | Quais categorias de dado pessoal devem ser mascaradas ou removidas, por organizacao. | 7 colunas | migration |
 | `places_api_usage` | Consumo mensal da API de Places por faixa de preco e o custo estimado em dolar. | 10 colunas | migration |
+| `plans` | Catalogo de planos comerciais. Hoje so o teto de API por hora e aplicado. | 8 colunas | migration |
 | `profiles` | Dados do usuario que nao ficam no `auth.users`: nome exibido, avatar, tema escolhido, preferencias de notificacao e se concluiu o onboarding. | 8 colunas | migration |
+| `public_api_event_stream` | G5: events de audit_logs com ordem total (seq) para o trigger de polling do Zapier. | 10 colunas | migration |
 | `push_subscriptions` | Assinaturas Web Push (PWA) por navegador e usuario. Escrita so pelo proprio dono da assinatura; envio pela edge push-send com service_role. | 9 colunas | migration |
 | `qa_ingest_tokens` | Tokens de ingestao do pipeline de QA (somente hash SHA-256). Sem policies de RLS: acesso exclusivo da edge function qa-ingest-run via service_role. | 7 colunas | migration |
 | `qa_reaper_runs` | Cada rodada do limpador: quantas tarefas voltaram para a fila e quantas foram dadas como mortas, por tipo de fila. | 14 colunas | migration |
@@ -241,6 +244,7 @@
 | `RELATORIOS_BI` (TS) | "summary", "funnel", "sectors", "sources", "campaigns", "scrapes", "workflows", |  | `src/lib/bi-embed.ts` |
 | `SituacaoDeInicio` (TS) | sem-data \| agendada \| iniciada |  | `src/lib/campaign-start.ts` |
 | `CampaignStatus` (TS) | active \| paused \| draft \| completed |  | `src/lib/campaigns.ts` |
+| `DealStageKind` (TS) | open \| won \| lost |  | `src/lib/contentRecommendation.ts` |
 | `DashboardLargura` (TS) | full \| half |  | `src/lib/dashboard-layout.ts` |
 | `StageType` (TS) | open \| won \| lost |  | `src/lib/deal-stages.ts` |
 | `EmailErrorKind` (TS) | auth \| sync |  | `src/lib/emailErrorMessages.ts` |
@@ -296,6 +300,7 @@
 | `ScrapeJobStatus` (TS) | pending \| running \| working \| completed \| failed \| cancelled |  | `supabase/functions/_shared/domain/scrape-job-machine.ts` |
 | `CriterioId` (TS) | sector \| location \| employees \| revenue \| online_presence |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | `NivelPresencaOnline` (TS) | strong \| medium \| any |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
+| `Provedor` (TS) | gmail \| outlook |  | `supabase/functions/calendar-sync/calendario.ts` |
 | `ALLOWED_TABLES` (TS) | "companies", "deals", "stakeholders" |  | `supabase/functions/public-api/index-constants.ts` |
 | `RELATORIOS` (TS) | "summary", "funnel", "sectors", "sources", "campaigns", "scrapes", "workflows", |  | `supabase/functions/public-api/reports.ts` |
 | `Frequencia` (TS) | daily \| weekly \| monthly |  | `supabase/functions/send-scheduled-reports/agenda.ts` |
@@ -331,6 +336,8 @@ _nenhum item encontrado_
 | status | valor `unchanged` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-pull-crm/index.ts` |
 | status | valor `circuit_open` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook-dispatcher/index.ts` |
 | status | valor `preflight` para `phase` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-cookies-preflight/index.ts` |
+| status | valor `ds-ganho` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/demoDeals.ts` |
+| status | valor `ds-perdido` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/demoDeals.ts` |
 | status | valor `startActorRun` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/apify-gateway.ts` |
 | status | valor `getDatasetItems` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/apify-gateway.ts` |
 | status | valor `needs_review` para `delivery_status` usado no código não existe em nenhum enum do banco/TS | `filtra:src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
@@ -369,7 +376,8 @@ _nenhum item encontrado_
 | status | valor `job_exports` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/index.ts` |
 | status | valor `storage` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/index.ts`<br>`escreve:supabase/functions/prune-job-exports/index.ts` |
 | status | valor `save` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/workflow-engine/execucao.ts` |
-| coluna | coluna `hubspot_id` usada no código não existe no schema de `companies` |  |
+| coluna | coluna `pipedrive_id` usada no código não existe no schema de `companies` |  |
+| coluna | coluna `salesforce_id` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `card_stage` usada no código não existe no schema de `lusha_contacts` |  |
 | coluna | coluna `crm_card_id` usada no código não existe no schema de `lusha_contacts` |  |
 | coluna | coluna `phone` usada no código não existe no schema de `profiles` |  |
@@ -503,7 +511,7 @@ _nenhum item encontrado_
 - `consentimento_atual.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_extensions_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 12/160 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`
+- 12/163 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

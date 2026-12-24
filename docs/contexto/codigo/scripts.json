@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 81,
+ "total": 84,
  "scripts": [
   {
    "arquivo": "scripts/_db-guard.sh",
@@ -80,6 +80,17 @@
    ],
    "workflows": [
     "db-migrations.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-auth-grants.sh",
+   "descricao": "============================================================================= CI Guard -- leitura de `authenticated` em public (A-016, regressao 23/12)",
+   "linhas": 56,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
    ],
    "orfao": false
   },
@@ -756,6 +767,24 @@
    "arquivo": "scripts/sql/check-auth-gates.sql",
    "descricao": null,
    "linhas": 1337,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/check-auth-table-select.sql",
+   "descricao": null,
+   "linhas": 44,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/check-auth-view-select.sql",
+   "descricao": null,
+   "linhas": 17,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

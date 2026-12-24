@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 100,
+ "total": 104,
  "por_camada": {
   "contexts": 3,
   "integrations": 4,
-  "lib": 88,
+  "lib": 92,
   "python": 5
  },
  "arquivos": [
@@ -367,7 +367,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 29,
+   "usado_por": 36,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -421,7 +421,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 156,
+   "usado_por": 157,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -449,7 +449,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 9836,
+   "linhas": 9860,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -490,7 +490,7 @@
     "setOrgErrorListener"
    ],
    "export_default": null,
-   "linhas": 548,
+   "linhas": 554,
    "tabelas": [],
    "rpcs": [
     "lixeira_excluir_definitivo",
@@ -503,7 +503,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 83,
+   "usado_por": 84,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -657,7 +657,7 @@
     "consumoEmAtencao"
    ],
    "export_default": null,
-   "linhas": 82,
+   "linhas": 84,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -952,6 +952,37 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/contentRecommendation.ts",
+   "camada": "lib",
+   "exports": [
+    "CATEGORIAS_POR_ETAPA",
+    "ContentCandidate",
+    "ContentRecommendation",
+    "ContentTarget",
+    "DEMO_TEMPLATES",
+    "DealStageKind",
+    "faixaDaEtapa",
+    "recomendarConteudo"
+   ],
+   "export_default": null,
+   "linhas": 127,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
    "usado_por": 1,
    "usado_por_modulos": [
     "hooks"
@@ -1089,6 +1120,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/demoCompanyDetails.ts",
+   "camada": "lib",
+   "exports": [
+    "DemoCompanyDetails",
+    "detalhesDeExemplo"
+   ],
+   "export_default": null,
+   "linhas": 102,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/demoData.ts",
    "camada": "lib",
    "exports": [
@@ -1118,12 +1173,62 @@
     "CFO",
     "CTO"
    ],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components/lux",
+    "hooks",
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/demoDealModelo.ts",
+   "camada": "lib",
+   "exports": [
+    "DEMO_ACTIVITY_ID",
+    "DEMO_DEAL_ACTIVITIES",
+    "DEMO_LEAD_SCORE_MODEL"
+   ],
+   "export_default": null,
+   "linhas": 96,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/demoDeals.ts",
+   "camada": "lib",
+   "exports": [
+    "DEMO_DEALS",
+    "DEMO_DEAL_STAGES"
+   ],
+   "export_default": null,
+   "linhas": 54,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -1158,7 +1263,7 @@
     "shouldShowDemoNotice"
    ],
    "export_default": null,
-   "linhas": 42,
+   "linhas": 41,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1171,7 +1276,7 @@
    "usado_por_modulos": [
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

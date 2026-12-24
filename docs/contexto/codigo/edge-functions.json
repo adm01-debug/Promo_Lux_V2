@@ -2,11 +2,12 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 79,
+ "total": 80,
  "verify_jwt_false": [
   "admin-list-companies",
   "audit-stream-runner",
   "bi-embed",
+  "calendar-sync",
   "campaign-dispatch",
   "campaign-enqueue-recipients",
   "circuit-breaker-alerts",
@@ -408,6 +409,48 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 1
+  },
+  {
+   "nome": "calendar-sync",
+   "entrada": "supabase/functions/calendar-sync/index.ts",
+   "arquivos": 3,
+   "linhas": 885,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "deal_task_calendar_links",
+    "deal_tasks",
+    "email_accounts"
+   ],
+   "rpcs": [
+    "default_org_for_current_user",
+    "is_org_member"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "graph.microsoft.com",
+    "login.microsoftonline.com",
+    "oauth2.googleapis.com",
+    "www.googleapis.com"
+   ],
+   "usa_shared": [
+    "cors.ts",
+    "fetch-timeout.ts",
+    "log-estruturado.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
   },
   {
    "nome": "campaign-dispatch",
@@ -827,7 +870,7 @@
    "nome": "email-oauth-connect",
    "entrada": "supabase/functions/email-oauth-connect/index.ts",
    "arquivos": 1,
-   "linhas": 183,
+   "linhas": 188,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1149,7 +1192,7 @@
    "nome": "extension-ingest",
    "entrada": "supabase/functions/extension-ingest/index.ts",
    "arquivos": 2,
-   "linhas": 521,
+   "linhas": 519,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1325,7 +1368,7 @@
    "nome": "hubspot-sync",
    "entrada": "supabase/functions/hubspot-sync/index.ts",
    "arquivos": 2,
-   "linhas": 728,
+   "linhas": 738,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1358,7 +1401,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "instagram-connection-status",
@@ -2195,8 +2238,8 @@
   {
    "nome": "pipedrive-sync",
    "entrada": "supabase/functions/pipedrive-sync/index.ts",
-   "arquivos": 2,
-   "linhas": 263,
+   "arquivos": 3,
+   "linhas": 515,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2293,8 +2336,8 @@
   {
    "nome": "public-api",
    "entrada": "supabase/functions/public-api/index.ts",
-   "arquivos": 4,
-   "linhas": 1373,
+   "arquivos": 6,
+   "linhas": 1761,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -2311,6 +2354,10 @@
    "rpcs": [
     "authenticate_api_key",
     "check_api_key_rate_limit",
+    "public_api_evento_assinatura",
+    "public_api_evento_desassinatura",
+    "public_api_evento_disparar_teste",
+    "public_api_eventos_zapier",
     "public_api_list",
     "touch_api_key",
     "verify_api_key"
@@ -2321,7 +2368,13 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [],
+   "hosts_externos": [
+    "hooks.zapier.com",
+    "printer.local",
+    "servidor.internal",
+    "webhook.site",
+    "x.com"
+   ],
    "usa_shared": [
     "api-rate-limit.ts",
     "company-validation.ts",
@@ -2556,8 +2609,8 @@
   {
    "nome": "salesforce-sync",
    "entrada": "supabase/functions/salesforce-sync/index.ts",
-   "arquivos": 2,
-   "linhas": 342,
+   "arquivos": 3,
+   "linhas": 607,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2574,7 +2627,9 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [],
+   "hosts_externos": [
+    "x.my.salesforce.com"
+   ],
    "usa_shared": [
     "cors.ts",
     "crm-empresa.ts",

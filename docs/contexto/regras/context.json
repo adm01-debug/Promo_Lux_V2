@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6511bc256c94842822ce1e69f1416f5c1592b33c",
+  "sha": "bbae029086009bc78f38dff62dcb7af7bbfaae2c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-24 03:40 UTC",
-  "files_total": 1995,
-  "code_files": 1729,
-  "code_lines": 248883
+  "generated_at": "2026-12-24 05:40 UTC",
+  "files_total": 2031,
+  "code_files": 1763,
+  "code_lines": 253750
  },
  "version": "1.3.2",
- "facts_hash": "99bad46f0f6c4eeb",
+ "facts_hash": "9c60a948985e0bf6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,9 +276,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 736,
-   ".sql": 505,
-   ".tsx": 445,
+   ".ts": 755,
+   ".sql": 518,
+   ".tsx": 447,
    ".mjs": 30,
    ".py": 7,
    ".js": 5,
@@ -309,6 +309,7 @@
     "circuit-breaker-alerts",
     "dlq-alerts",
     "email-poll-replies",
+    "calendar-sync",
     "gmaps-proxy",
     "pg-net-watchdog",
     "prune-job-exports",
@@ -523,6 +524,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql"
+     },
+     {
+      "name": "hubspot_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223030000_vinculo_externo_das_empresas_por_crm.sql"
      },
      {
       "name": "business_status",
@@ -2036,6 +2044,13 @@
       "src": "supabase/migrations/20261217010000_org_cnpj_auto_enrich_a114.sql"
      },
      {
+      "name": "plan_id",
+      "type": "uuid REFERENCES public.plans(id) ON DELETE SET NULL",
+      "fk": "plans.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+     },
+     {
       "name": "last_known_ip",
       "type": "string | null",
       "fk": "",
@@ -2604,7 +2619,9 @@
       "src": "supabase/migrations/20260422204526_286c913d-1700-481d-81e7-69451cae177c.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint deal_activities_type_check CHECK (type = ANY (ARRAY['note','call','email','meeting','stage_change','system','linkedin']))"
+    ],
     "src": "supabase/migrations/20260422202642_9410556c-61fb-4602-976b-7856c033c13d.sql",
     "comment": "Historico de interacoes de uma negociacao (ligacao, reuniao, nota), em ordem de tempo.",
     "origin": "migration"
@@ -8882,11 +8899,11 @@
       "src": "supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql"
      },
      {
-      "name": "bitrix_requeued",
-      "type": "number not null",
+      "name": "crm_requeued",
+      "type": "INT NOT NULL DEFAULT 0",
       "fk": "",
       "generated": "",
-      "src": "src/integrations/supabase/types.ts"
+      "src": "supabase/migrations/20261223010000_reaper_destrava_envio_ao_funil_proprio.sql"
      },
      {
       "name": "cnpj_requeued",
@@ -14327,6 +14344,171 @@
     "comment": "Log append-only de consentimento por titular e finalidade (H16 / LGPD art. 8º). Estado vigente = evento mais recente; ver view consentimento_atual.",
     "origin": "migration"
    },
+   "deal_task_calendar_links": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+     },
+     {
+      "name": "task_id",
+      "type": "uuid NOT NULL REFERENCES public.deal_tasks(id) ON DELETE CASCADE",
+      "fk": "deal_tasks.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+     },
+     {
+      "name": "email_account_id",
+      "type": "uuid NOT NULL REFERENCES public.email_accounts(id) ON DELETE CASCADE",
+      "fk": "email_accounts.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+     },
+     {
+      "name": "evento_id",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+     },
+     {
+      "name": "versao_enviada",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+     },
+     {
+      "name": "versao_recebida",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+     },
+     {
+      "name": "last_synced_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+     },
+     {
+      "name": "last_error",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT deal_task_calendar_links_unico UNIQUE (task_id, email_account_id)"
+    ],
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql",
+    "comment": "Vinculo bidirecional entre deal_tasks e o evento no Google Calendar / Outlook. versao_enviada/versao_recebida sao hashes do conteudo empurrado e do conteudo lido, usados para nao sobrescrever dos dois lados ao mesmo tempo.",
+    "origin": "migration"
+   },
+   "public_api_event_stream": {
+    "columns": [
+     {
+      "name": "seq",
+      "type": "BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+     },
+     {
+      "name": "audit_id",
+      "type": "UUID NOT NULL UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "UUID",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+     },
+     {
+      "name": "actor_id",
+      "type": "UUID",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+     },
+     {
+      "name": "table_name",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+     },
+     {
+      "name": "action",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+     },
+     {
+      "name": "record_id",
+      "type": "UUID",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+     },
+     {
+      "name": "new_data",
+      "type": "JSONB",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+     },
+     {
+      "name": "metadata",
+      "type": "JSONB",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+    "comment": "G5: events de audit_logs com ordem total (seq) para o trigger de polling do Zapier.",
+    "origin": "migration"
+   },
    "login_attempts": {
     "columns": [
      {
@@ -14410,6 +14592,70 @@
     "constraints": [],
     "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
     "comment": "Tentativas de login: quando, e-mail, IP, navegador, meio e resultado (sucesso, falha, bloqueado). O resultado vem das sessoes reais do Auth, nao da tela.",
+    "origin": "migration"
+   },
+   "plans": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+     },
+     {
+      "name": "slug",
+      "type": "text NOT NULL UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+     },
+     {
+      "name": "name",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+     },
+     {
+      "name": "api_rate_limit_per_hour",
+      "type": "integer NOT NULL CHECK (api_rate_limit_per_hour > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+     },
+     {
+      "name": "ordem",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
+    "comment": "Catalogo de planos comerciais. Hoje so o teto de API por hora e aplicado.",
     "origin": "migration"
    },
    "consentimento_atual": {
@@ -19535,6 +19781,66 @@
     "src": "supabase/migrations/20261217230400_download_de_export_so_do_proprio_arquivo_a006.sql"
    },
    {
+    "name": "Members view task calendar links",
+    "table": "deal_task_calendar_links",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "SDR+ insert task calendar links",
+    "table": "deal_task_calendar_links",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'sdr')",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "SDR+ update task calendar links",
+    "table": "deal_task_calendar_links",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'sdr')",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'sdr')",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "Admins delete task calendar links",
+    "table": "deal_task_calendar_links",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "Service task calendar links",
+    "table": "deal_task_calendar_links",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "public_api_event_stream_select_org",
+    "table": "public_api_event_stream",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "organization_id IS NOT NULL AND public.is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
     "name": "Servico interno apenas",
     "table": "login_attempts",
     "cmd": "ALL",
@@ -19543,6 +19849,26 @@
     "using": "false",
     "check": "false",
     "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "name": "plans_select_authenticated",
+    "table": "plans",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "name": "service_role_full_plans",
+    "table": "plans",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
    }
   ],
   "triggers": [
@@ -21039,6 +21365,33 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261217230300_convite_vale_so_para_o_email_convidado_a005.sql"
+   },
+   {
+    "name": "trg_dtc_links_updated",
+    "when": "BEFORE UPDATE",
+    "table": "deal_task_calendar_links",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "trg_public_api_event_stream_espelhar",
+    "when": "AFTER INSERT",
+    "table": "audit_logs",
+    "function": "public_api_event_stream_espelhar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "name": "trg_plans_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "plans",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
    }
   ],
   "functions": {
@@ -22571,10 +22924,10 @@
     "args": "p_stale_after_seconds integer DEFAULT 900",
     "returns": "qa_reaper_runs",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217233000_a049_reaper_grava_na_fila_de_erros.sql",
+    "src": "supabase/migrations/20261223010000_reaper_destrava_envio_ao_funil_proprio.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_started TIMESTAMPTZ := clock_timestamp(); v_ig_requeued INT := 0; v_ig_dead INT := 0; v_sq_requeued INT := 0; v_sq_dead INT := 0; v_ws_requeued INT := 0; v_ws_dead INT := 0; v_wh_requeued INT := 0; v_wh_failed INT := 0; v_cnpj_requeued INT := 0; v_bitrix_requeued INT := 0; v_ig_dead_ids UUID[] := '{}'; v_sq_dead_ids UUID[] := '{}'; v_ws_dead_ids UUID[] := '{}'; v_row public.qa_reaper_runs; BEGIN WITH stuck AS ( SELECT id, attempt, max_attempts, sla_seconds FROM public.instagram_scrape_queue WHERE status = 'running' AND locked_at IS NOT NULL AND locked_at < now() - make_interval( secs => LEAST(14400, GREATEST(120, COALESCE(sla_seconds * 3, p_stale_after_seconds))) ) FOR UPDATE SKIP …",
+    "body": "DECLARE v_started TIMESTAMPTZ := clock_timestamp(); v_ig_requeued INT := 0; v_ig_dead INT := 0; v_sq_requeued INT := 0; v_sq_dead INT := 0; v_ws_requeued INT := 0; v_ws_dead INT := 0; v_wh_requeued INT := 0; v_wh_failed INT := 0; v_cnpj_requeued INT := 0; v_crm_requeued INT := 0; v_ig_dead_ids UUID[] := '{}'; v_sq_dead_ids UUID[] := '{}'; v_ws_dead_ids UUID[] := '{}'; v_row public.qa_reaper_runs; BEGIN WITH stuck AS ( SELECT id, attempt, max_attempts, sla_seconds FROM public.instagram_scrape_queue WHERE status = 'running' AND locked_at IS NOT NULL AND locked_at < now() - make_interval( secs => LEAST(14400, GREATEST(120, COALESCE(sla_seconds * 3, p_stale_after_seconds))) ) FOR UPDATE SKIP LOC …",
     "raises": [],
     "tables": [
      "SKIP",
@@ -22590,8 +22943,8 @@
      "scrape_jobs",
      "scrape_queue",
      "stuck",
-     "v_bitrix_requeued",
      "v_cnpj_requeued",
+     "v_crm_requeued",
      "v_ig_requeued",
      "v_row",
      "v_sq_requeued",
@@ -23973,13 +24326,13 @@
     ]
    },
    "authenticate_api_key": {
-    "args": "_key_hash text, _limit integer DEFAULT 600",
-    "returns": "TABLE(key_id uuid, user_id uuid, scopes text[], prefix text, organization_id uuid, allowed boolean, current_count integer, reset_at timestamp with time zone)",
+    "args": "_key_hash TEXT, _limit INTEGER DEFAULT NULL",
+    "returns": "TABLE(\n  key_id UUID,\n  user_id UUID,\n  scopes TEXT[],\n  prefix TEXT,\n  organization_id UUID,\n  allowed BOOLEAN,\n  current_count INTEGER,\n  reset_at TIMESTAMPTZ\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207160000_chave_excluida_nao_autentica.sql",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_key RECORD; v_window TIMESTAMPTZ := date_trunc('hour', now()); v_org_count INTEGER; BEGIN SELECT k.id, k.user_id, k.scopes, k.prefix, k.organization_id INTO v_key FROM public.api_keys k WHERE k.key_hash = _key_hash AND k.active = true AND k.deleted_at IS NULL AND (k.expires_at IS NULL OR k.expires_at > now()) LIMIT 1; IF NOT FOUND THEN RETURN; END IF; UPDATE public.api_keys SET last_used_at = now() WHERE id = v_key.id; INSERT INTO public.api_rate_limits (api_key_id, window_start, count) VALUES (v_key.id, v_window, 1) ON CONFLICT (api_key_id, window_start) DO UPDATE SET count = public.api_rate_limits.count + 1, updated_at = now(); INSERT INTO public.api_org_rate_limits (organization …",
+    "body": "DECLARE v_key RECORD; v_window TIMESTAMPTZ := date_trunc('hour', now()); v_org_count INTEGER; v_limit INTEGER; BEGIN SELECT k.id, k.user_id, k.scopes, k.prefix, k.organization_id INTO v_key FROM public.api_keys k WHERE k.key_hash = _key_hash AND k.active = true AND (k.expires_at IS NULL OR k.expires_at > now()) LIMIT 1; IF NOT FOUND THEN RETURN; END IF; UPDATE public.api_keys SET last_used_at = now() WHERE id = v_key.id; INSERT INTO public.api_rate_limits (api_key_id, window_start, count) VALUES (v_key.id, v_window, 1) ON CONFLICT (api_key_id, window_start) DO UPDATE SET count = public.api_rate_limits.count + 1, updated_at = now(); INSERT INTO public.api_org_rate_limits (organization_id, win …",
     "raises": [],
     "tables": [
      "SET",
@@ -24391,10 +24744,10 @@
     "args": "_tabela text",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261217231300_search_path_fixo_em_toda_funcao_a045.sql",
+    "src": "supabase/migrations/20261223020000_lixeira_tabela_permitida_12_tabelas.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "SELECT _tabela IN ( 'companies','deals','campaigns','workflows', 'email_suppressions','email_accounts','api_keys','webhooks' );",
+    "body": "SELECT _tabela IN ( 'companies','deals','campaigns','workflows', 'email_suppressions','email_accounts','api_keys','webhooks', 'email_templates','scheduled_reports', 'teams','message_channels' );",
     "raises": [],
     "tables": []
    },
@@ -26154,6 +26507,94 @@
      "unnest"
     ]
    },
+   "public_api_event_stream_espelhar": {
+    "args": "",
+    "returns": "TRIGGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN INSERT INTO public.public_api_event_stream (audit_id, organization_id, actor_id, table_name, action, record_id, new_data, metadata, created_at) VALUES (NEW.id, NEW.organization_id, NEW.actor_id, NEW.table_name, NEW.action::TEXT, NEW.record_id, NEW.new_data, NEW.metadata, NEW.created_at) ON CONFLICT (audit_id) DO NOTHING; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "public_api_event_stream"
+    ]
+   },
+   "public_api_eventos_zapier": {
+    "args": "_key_hash TEXT, _limit INTEGER DEFAULT 25, _after TEXT DEFAULT NULL, _table_name TEXT DEFAULT NULL, _action TEXT DEFAULT NULL",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_auth RECORD; v_limit INTEGER := least(greatest(coalesce(_limit, 25), 1), 100); v_after BIGINT; v_events JSONB; v_last BIGINT; v_count INTEGER; BEGIN PERFORM set_config('TimeZone', 'UTC', true); SELECT * INTO v_auth FROM public.authenticate_api_key(_key_hash, 600); IF v_auth.key_id IS NULL THEN RETURN jsonb_build_object('status', 401); END IF; IF v_auth.allowed IS NOT TRUE THEN RETURN jsonb_build_object('status', 429, 'current_count', v_auth.current_count, 'reset_at', v_auth.reset_at); END IF; BEGIN v_after := NULLIF(regexp_replace(coalesce(_after, ''), '\\D', '', 'g'), '')::BIGINT; EXCEPTION WHEN OTHERS THEN v_after := NULL; END; WITH page AS MATERIALIZED ( SELECT e.seq, e.audit_id, …",
+    "raises": [],
+    "tables": [
+     "authenticate_api_key",
+     "page",
+     "public_api_event_stream",
+     "v_auth",
+     "v_events"
+    ]
+   },
+   "public_api_url_publica": {
+    "args": "_url TEXT",
+    "returns": "BOOLEAN",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_host TEXT; v_ip INET; BEGIN IF _url IS NULL OR length(_url) > 2048 OR _url !~* '^https?://' THEN RETURN false; END IF; v_host := lower(split_part(regexp_replace(_url, '^[a-zA-Z]+://', ''), '/', 1)); IF left(v_host, 1) = '[' THEN v_host := left(v_host, position(']' in v_host)); ELSE v_host := split_part(v_host, ':', 1); END IF; IF v_host = '' OR v_host ~ '\\.(local|internal|localdomain)$' OR v_host IN ('localhost', '[::1]') THEN RETURN false; END IF; BEGIN v_ip := btrim(v_host, '[]')::INET; EXCEPTION WHEN OTHERS THEN RETURN true; END; RETURN NOT ( v_ip <<= '10.0.0.0/8'::INET OR v_ip <<= '172.16.0.0/12'::INET OR v_ip <<= '192.168.0.0/16'::INET OR v_ip <<= '127.0.0.0/8'::INET OR v_ip < …",
+    "raises": [],
+    "tables": []
+   },
+   "public_api_evento_assinatura": {
+    "args": "_key_hash TEXT, _url TEXT, _table_name TEXT DEFAULT NULL, _action TEXT DEFAULT NULL",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_auth RECORD; v_id UUID; BEGIN PERFORM set_config('TimeZone', 'UTC', true); SELECT * INTO v_auth FROM public.authenticate_api_key(_key_hash, 600); IF v_auth.key_id IS NULL THEN RETURN jsonb_build_object('status', 401); END IF; IF v_auth.allowed IS NOT TRUE THEN RETURN jsonb_build_object('status', 429, 'current_count', v_auth.current_count, 'reset_at', v_auth.reset_at); END IF; IF v_auth.organization_id IS NULL THEN RETURN jsonb_build_object('status', 400); END IF; IF NOT public.public_api_url_publica(_url) THEN RETURN jsonb_build_object('status', 400); END IF; SELECT id INTO v_id FROM public.webhooks WHERE organization_id = v_auth.organization_id AND url = _url AND deleted_at IS NUL …",
+    "raises": [],
+    "tables": [
+     "authenticate_api_key",
+     "v_auth",
+     "v_id",
+     "webhooks"
+    ]
+   },
+   "public_api_evento_desassinatura": {
+    "args": "_key_hash TEXT, _id TEXT",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_auth RECORD; v_n INTEGER; BEGIN PERFORM set_config('TimeZone', 'UTC', true); SELECT * INTO v_auth FROM public.authenticate_api_key(_key_hash, 600); IF v_auth.key_id IS NULL THEN RETURN jsonb_build_object('status', 401); END IF; IF v_auth.allowed IS NOT TRUE THEN RETURN jsonb_build_object('status', 429, 'current_count', v_auth.current_count, 'reset_at', v_auth.reset_at); END IF; IF v_auth.organization_id IS NULL THEN RETURN jsonb_build_object('status', 404); END IF; IF _id !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN RETURN jsonb_build_object('status', 404, 'key_id', v_auth.key_id); END IF; UPDATE public.webhooks SET active = false, updated_at = now() WH …",
+    "raises": [],
+    "tables": [
+     "authenticate_api_key",
+     "v_auth",
+     "webhooks"
+    ]
+   },
+   "public_api_evento_disparar_teste": {
+    "args": "_key_hash TEXT",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_auth RECORD; v_n INTEGER := 0; BEGIN PERFORM set_config('TimeZone', 'UTC', true); SELECT * INTO v_auth FROM public.authenticate_api_key(_key_hash, 600); IF v_auth.key_id IS NULL THEN RETURN jsonb_build_object('status', 401); END IF; IF v_auth.allowed IS NOT TRUE THEN RETURN jsonb_build_object('status', 429, 'current_count', v_auth.current_count, 'reset_at', v_auth.reset_at); END IF; IF v_auth.organization_id IS NULL THEN RETURN jsonb_build_object('status', 404); END IF; INSERT INTO public.webhook_deliveries (user_id, organization_id, webhook_id, event, payload, status, next_retry_at) SELECT w.user_id, w.organization_id, w.id, 'webhook.test', jsonb_build_object( 'event', 'webhook.te …",
+    "raises": [],
+    "tables": [
+     "authenticate_api_key",
+     "v_auth",
+     "webhook_deliveries",
+     "webhooks"
+    ]
+   },
    "registrar_tentativa_login": {
     "args": "p_email text, p_ip text, p_user_agent text, p_bloqueada boolean DEFAULT false, p_bloqueio_por_ip boolean DEFAULT false",
     "returns": "void",
@@ -26205,6 +26646,34 @@
      "organization_members",
      "totais",
      "visiveis"
+    ]
+   },
+   "api_org_quota": {
+    "args": "_org_id uuid",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COALESCE( (SELECT o.api_rate_limit_override FROM public.organizations o WHERE o.id = _org_id), (SELECT p.api_rate_limit_per_hour FROM public.organizations o JOIN public.plans p ON p.id = o.plan_id WHERE o.id = _org_id AND p.ativo), 600 );",
+    "raises": [],
+    "tables": [
+     "organizations",
+     "plans"
+    ]
+   },
+   "minha_quota_api": {
+    "args": "",
+    "returns": "TABLE(\n  organization_id uuid,\n  plan_slug text,\n  plan_name text,\n  limite_por_hora integer,\n  override_aplicado boolean\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT o.id, p.slug, p.name, public.api_org_quota(o.id), o.api_rate_limit_override IS NOT NULL FROM public.organizations o LEFT JOIN public.plans p ON p.id = o.plan_id WHERE public.is_org_member(o.id, auth.uid());",
+    "raises": [],
+    "tables": [
+     "organizations",
+     "plans"
     ]
    },
    "atuar_como": {
@@ -30214,6 +30683,70 @@
     "src": "supabase/migrations/20261221210000_crm_proprio_no_lugar_do_bitrix.sql"
    },
    {
+    "name": "companies_org_hubspot_id_idx",
+    "table": "companies",
+    "columns": "organization_id, hubspot_id",
+    "unique": false,
+    "where": "where hubspot_id is not null",
+    "src": "supabase/migrations/20261223030000_vinculo_externo_das_empresas_por_crm.sql"
+   },
+   {
+    "name": "companies_org_salesforce_id_idx",
+    "table": "companies",
+    "columns": "organization_id, salesforce_id",
+    "unique": false,
+    "where": "where salesforce_id is not null",
+    "src": "supabase/migrations/20261223030000_vinculo_externo_das_empresas_por_crm.sql"
+   },
+   {
+    "name": "companies_org_pipedrive_id_idx",
+    "table": "companies",
+    "columns": "organization_id, pipedrive_id",
+    "unique": false,
+    "where": "where pipedrive_id is not null",
+    "src": "supabase/migrations/20261223030000_vinculo_externo_das_empresas_por_crm.sql"
+   },
+   {
+    "name": "idx_dtc_links_org",
+    "table": "deal_task_calendar_links",
+    "columns": "organization_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "idx_dtc_links_conta",
+    "table": "deal_task_calendar_links",
+    "columns": "email_account_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "ux_dtc_links_evento",
+    "table": "deal_task_calendar_links",
+    "columns": "email_account_id, evento_id",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "idx_deal_tasks_org_due",
+    "table": "deal_tasks",
+    "columns": "organization_id, due_at",
+    "unique": false,
+    "where": "WHERE due_at IS NOT NULL AND completed = false",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "idx_public_api_event_stream_org_seq",
+    "table": "public_api_event_stream",
+    "columns": "organization_id, seq",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
     "name": "idx_login_attempts_created_at",
     "table": "login_attempts",
     "columns": "created_at DESC",
@@ -30825,7 +31358,18 @@
    "supabase/migrations/20261221210000_crm_proprio_no_lugar_do_bitrix.sql",
    "supabase/migrations/20261222120000_anon_sem_leitura_em_tabela_sensivel.sql",
    "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql",
+   "supabase/migrations/20261223010000_reaper_destrava_envio_ao_funil_proprio.sql",
+   "supabase/migrations/20261223020000_lixeira_tabela_permitida_12_tabelas.sql",
+   "supabase/migrations/20261223030000_vinculo_externo_das_empresas_por_crm.sql",
+   "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql",
+   "supabase/migrations/20261223041000_cron_calendario_bidirecional.sql",
+   "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+   "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql",
+   "supabase/migrations/20261223070000_rls_fecha_tabelas_sem_policy_r1_2.sql",
+   "supabase/migrations/20261223080000_toque_linkedin_no_negocio_c8.sql",
+   "supabase/migrations/20261223090000_authenticated_dml_a016_reconstrucao_c9.sql",
    "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+   "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -30981,7 +31525,10 @@
    "audit_log_streams": "enabled",
    "audit_log_stream_deliveries": "enabled",
    "consent_records": "enabled",
-   "login_attempts": "enabled"
+   "deal_task_calendar_links": "enabled",
+   "public_api_event_stream": "enabled",
+   "login_attempts": "enabled",
+   "plans": "enabled"
   },
   "grants": [
    {
@@ -41954,6 +42501,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "lixeira_tabela_permitida",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261217231300_search_path_fixo_em_toda_funcao_a045.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lixeira_tabela_permitida",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261217231300_search_path_fixo_em_toda_funcao_a045.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "select",
     "object": "api_rate_limits",
     "objkind": "table",
@@ -42267,6 +42830,198 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "lixeira_tabela_permitida",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261223020000_lixeira_tabela_permitida_12_tabelas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lixeira_tabela_permitida",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261223020000_lixeira_tabela_permitida_12_tabelas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "deal_task_calendar_links",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "deal_task_calendar_links",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_event_stream_espelhar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "public_api_event_stream",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public_api_event_stream",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage, select",
+    "object": "public_api_event_stream_seq_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_eventos_zapier",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "public_api_eventos_zapier",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_url_publica",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_evento_assinatura",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "public_api_evento_assinatura",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_evento_desassinatura",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "public_api_evento_desassinatura",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_evento_disparar_teste",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "public_api_evento_disparar_teste",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "organizations",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "organization_members",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select, insert, update",
+    "object": "email_accounts",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "consentimento_atual",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "health_checks",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223070000_rls_fecha_tabelas_sem_policy_r1_2.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "health_checks",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223070000_rls_fecha_tabelas_sem_policy_r1_2.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select, insert, update",
+    "object": "email_accounts",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261223090000_authenticated_dml_a016_reconstrucao_c9.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "login_attempts",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
@@ -42327,6 +43082,78 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "plans",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "plans",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "plans",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "api_org_quota",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "api_org_quota",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "minha_quota_api",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "minha_quota_api",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
    }
   ],
   "raises": [
@@ -43959,7 +44786,17 @@
    "column:lusha_contacts.crm_contact_id": "Contato do funil interno (stakeholders.id) equivalente ao antigo contato do Bitrix.",
    "column:lusha_contacts.crm_card_id": "Negocio no funil interno (deals.id) equivalente ao antigo card do Bitrix.",
    "column:lusha_contacts.card_stage": "Nome da etapa do card no funil interno, atualizado pelo oracle-pull-crm.",
-   "table:login_attempts": "Tentativas de login: quando, e-mail, IP, navegador, meio e resultado (sucesso, falha, bloqueado). O resultado vem das sessoes reais do Auth, nao da tela."
+   "column:companies.hubspot_id": "Id da empresa no HubSpot; chave do pull bidirecional (hubspot-sync).",
+   "column:companies.salesforce_id": "Id da conta no Salesforce; evita recasar empresa homonima no push (salesforce-sync).",
+   "column:companies.pipedrive_id": "Id da organizacao no Pipedrive; evita recasar empresa homonima no push (pipedrive-sync).",
+   "table:deal_task_calendar_links": "Vinculo bidirecional entre deal_tasks e o evento no Google Calendar / Outlook. versao_enviada/versao_recebida sao hashes do conteudo empurrado e do conteudo lido, usados para nao sobrescrever dos dois lados ao mesmo tempo.",
+   "table:public_api_event_stream": "G5: events de audit_logs com ordem total (seq) para o trigger de polling do Zapier.",
+   "column:public_api_event_stream.seq": "Cursor do trigger: sempre crescente, nunca reaproveitado (IDENTITY).",
+   "table:login_attempts": "Tentativas de login: quando, e-mail, IP, navegador, meio e resultado (sucesso, falha, bloqueado). O resultado vem das sessoes reais do Auth, nao da tela.",
+   "table:plans": "Catalogo de planos comerciais. Hoje so o teto de API por hora e aplicado.",
+   "column:plans.api_rate_limit_per_hour": "Requisicoes por hora somando todas as chaves da organizacao.",
+   "column:organizations.plan_id": "Plano vigente da organizacao (G4). NULL = teto padrao de 600 req/h.",
+   "column:organizations.api_rate_limit_override": "Teto negociado a mao, em req/h. Quando preenchido vence o plano."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -44397,6 +45234,40 @@
     "invokes": [],
     "doc": "",
     "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "calendar-sync",
+    "file": "supabase/functions/calendar-sync/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "deal_task_calendar_links",
+     "deal_tasks",
+     "email_accounts"
+    ],
+    "env": [
+     "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "Sincroniza a tarefa do deal com o evento no Google Calendar / Outlook. Antes disso a tarefa so virava um arquivo .ics baixado na mao: mudar a tarefa depois nao mexia no evento, e o evento nunca voltava. Agora o vinculo fica em `deal_task_calendar_links` e a decisao de quem manda em cada campo esta e …",
+    "errors": [
+     "Atualizar evento falhou (${r.status}): ${bruto?.error?.message ?? ",
+     "Conta sem refresh token; reconecte",
+     "Criar evento falhou (${r.status}): ${bruto?.error?.message ?? ",
+     "Ler evento falhou (${r.status}): ${bruto?.error?.message ?? ",
+     "OAuth nao configurado para ${conta.provider}",
+     "Provedor nao devolveu id do evento",
+     "Renovacao de token falhou (${tokens?.error ?? r.status}); reconecte a conta",
+     "Tarefa nao encontrada"
+    ],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -45883,7 +46754,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Salesforce sync edge function (item 40 da reverificacao). Empurra EMPRESAS da organizacao para o objeto Account do Salesforce, one-way como o HubSpot. Contas e oportunidades de volta (bidirecional) nao entram aqui: exigiriam escolher o dono de cada registro e como resolver conflito, e isso e decisao …",
+    "doc": "Salesforce sync edge function (item 40 da reverificacao; gap G6 / R3.6). Empurra EMPRESAS da organizacao para o objeto Account do Salesforce e, no pull, traz de volta Name/Phone/Industry/BillingCity das contas alteradas, casando pelo companies.salesforce_id. Oportunidade (Opportunity) nao entra no p …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -46879,7 +47750,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 457,
+  "components_count": 460,
   "hooks": [
    {
     "name": "useContacts",
@@ -46943,6 +47814,10 @@
    },
    {
     "name": "useApiKeyRateUsage",
+    "file": "src/hooks/useApiKeys.ts"
+   },
+   {
+    "name": "useQuotaDaApi",
     "file": "src/hooks/useApiKeys.ts"
    },
    {
@@ -47334,6 +48209,10 @@
     "file": "src/hooks/useNextBestActions.ts"
    },
    {
+    "name": "useRegistrarToqueLinkedin",
+    "file": "src/hooks/useNextBestActions.ts"
+   },
+   {
     "name": "useNotificationCount",
     "file": "src/hooks/useNotificationCount.ts"
    },
@@ -47544,6 +48423,10 @@
    {
     "name": "useRecentViews",
     "file": "src/hooks/useRecentViews.ts"
+   },
+   {
+    "name": "useRecommendedContent",
+    "file": "src/hooks/useRecommendedContent.ts"
    },
    {
     "name": "useResilienceComparison",
@@ -47810,7 +48693,7 @@
   {
    "module": "(raiz)",
    "files": 7,
-   "lines": 380,
+   "lines": 387,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -47878,7 +48761,7 @@
   {
    "module": "e2e",
    "files": 20,
-   "lines": 2431,
+   "lines": 2433,
    "tables": [
     "companies",
     "dlq_health_snapshots",
@@ -47964,8 +48847,8 @@
   },
   {
    "module": "scripts",
-   "files": 68,
-   "lines": 20420,
+   "files": 70,
+   "lines": 20481,
    "tables": [
     "a",
     "contacts",
@@ -48104,6 +48987,8 @@
     "scripts/sql/check-audit-trail-readers.sql",
     "scripts/sql/check-audit-triggers.sql",
     "scripts/sql/check-auth-gates.sql",
+    "scripts/sql/check-auth-table-select.sql",
+    "scripts/sql/check-auth-view-select.sql",
     "scripts/sql/check-chave-hubspot.sql",
     "scripts/sql/check-dsar-erasure.sql",
     "scripts/sql/check-queue-kind-coverage.sql",
@@ -48179,8 +49064,8 @@
   },
   {
    "module": "src/components",
-   "files": 457,
-   "lines": 74951,
+   "files": 460,
+   "lines": 75273,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -48438,8 +49323,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 166,
-   "lines": 20031,
+   "files": 168,
+   "lines": 20317,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -48540,7 +49425,7 @@
     "use-toast.ts: reducer",
     "useAccountDeletion.ts: DELETION_CONFIRMATION_PHRASE, AccountDeletionStatus, AccountDeletionRequest, parseAccountDeletionRequest, useAccountDeletion, DeletionDsarStatus",
     "useActiveSessions.ts: ActiveSession, useActiveSessions, describeUserAgent",
-    "useApiKeys.ts: ApiKey, sha256Hex, generateKey, useApiKeys, useApiKeyRateUsage",
+    "useApiKeys.ts: ApiKey, sha256Hex, generateKey, useApiKeys, useApiKeyRateUsage, QuotaDaApi",
     "useApiLatency.ts: ApiLatencyStat, LatencySeverity, LATENCY_THRESHOLDS, latencySeverity, useApiLatency, ApiLatencyTrendPoint",
     "useApiLatencyAlertSettings.ts: ApiLatencyAlertSettings, API_LATENCY_ALERT_DEFAULTS, useApiLatencyAlertSettings, useSaveApiLatencyAlertSettings, ApiLatencyAlertHistoryItem, useApiLatencyAlertHistory",
     "useAuditLogExport.ts: AuditLogRow, AuditFilters, MAX_EXPORT_ROWS, useAuditLogExport",
@@ -48685,7 +49570,7 @@
   {
    "module": "src/integrations",
    "files": 22,
-   "lines": 12235,
+   "lines": 12265,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -48748,8 +49633,8 @@
   },
   {
    "module": "src/lib",
-   "files": 149,
-   "lines": 14578,
+   "files": 157,
+   "lines": 15295,
    "tables": [
     "campaigns",
     "companies",
@@ -48771,12 +49656,16 @@
     "cohort.ts: EmpresaDaCoorte, EventoDaCoorte, LinhaDeCoorte, mesDaCoorte, mesesDeDiferenca, montarCoortes",
     "companyFacets.ts: ContagemDeValor, ContagensDeEmpresas, LinhaDeEmpresa, lerContagens, contagensDeLinhas, comoFacetas",
     "companyTimeline.ts: CompanyTimelineEntry, FonteTimeline, EVENTO_CAMPANHA, montarTimeline",
+    "contentRecommendation.ts: DealStageKind, ContentCandidate, ContentTarget, ContentRecommendation, CATEGORIAS_POR_ETAPA, faixaDaEtapa",
     "csv.ts: CsvValue, buildCsv, downloadCsv",
     "dashboard-layout.ts: DashboardLargura, LARGURA_PADRAO, normalizarLargura, visiveis, ocultosDaOrdem, reordenarVisiveis",
     "deal-stage-erros.ts: mensagemDeErroDeEtapa",
     "deal-stages.ts: StageType, StageLike, isClosedStageType, TransitionCheck, checkStageTransition",
     "deepLink.ts: navigateToPath",
+    "demoCompanyDetails.ts: DemoCompanyDetails, detalhesDeExemplo",
     "demoData.ts: DEMO_STATS, DEMO_PERFORMANCE, DEMO_COMPANIES, DEMO_ACTIVITY, DEMO_WORKFLOWS, DEMO_FUNNEL",
+    "demoDealModelo.ts: DEMO_LEAD_SCORE_MODEL, DEMO_DEAL_ACTIVITIES, DEMO_ACTIVITY_ID",
+    "demoDeals.ts: DEMO_DEAL_STAGES, DEMO_DEALS",
     "demoRotas.ts: DEMO_ROUTES_SEM_DADOS, precisaDeAvisoDemo",
     "demoViews.ts: DEMO_UNSUPPORTED_VIEWS, shouldShowDemoNotice",
     "dsar.ts: diasDeAtraso, listaDeTexto, resumoDoApagamento",
@@ -48794,11 +49683,7 @@
     "helpLinks.ts: HELP_DESTINATIONS",
     "ical.ts: EventoIcal, escaparTextoIcal, dataIcal, dobrarLinhaIcal, montarIcs, nomeArquivoIcs",
     "jobReportCsv.ts: JobDoRelatorio, EtapaDoRelatorio, EmpresaDoRelatorio, ResultadoDoRelatorio, montarRelatorioDoJob, baixarRelatorioDoJob",
-    "mensagensDeErro.ts: traduzirErroTecnico, textoDoErro, mensagemDeErro",
-    "mfa-policy.ts: AdminMfaPolicy, ADMIN_MFA_POLICY_OFF, parseAdminMfaPolicy, MfaFactorLike, hasVerifiedTotpFactor, adminMfaEnrollmentRequired",
-    "money.ts: CurrencyTotal, groupByCurrency, formatMoney, formatCurrencyTotals, parseCurrencyTotals, mergeCurrencyTotals",
-    "monitoringJobStatus.ts: ROTULO_DO_STATUS, rotuloDoStatus, TERMINAIS, podeCancelar",
-    "motivoDeEntregaDeWebhook.ts: explicarMotivoDaEntrega"
+    "mensagensDeErro.ts: traduzirErroTecnico, textoDoErro, mensagemDeErro"
    ],
    "docs": [
     "apiRateLimit.ts: Consumo da API pública por chave (tabela `api_rate_limits`). A janela é de uma hora e quem incrementa o contador é `public.check_api_key_rate_limit`, chamada só pela edge `public-api` a cada requisição autenticada. A tabela tem política de SELECT para o dono da chave (`users_view_own_api_rate_limits …",
@@ -48819,6 +49704,7 @@
     "jspdf-autotable",
     "node:fs",
     "node:path",
+    "node:url",
     "react",
     "sonner",
     "tailwind-merge",
@@ -48844,12 +49730,16 @@
     "src/lib/cohort.ts",
     "src/lib/companyFacets.ts",
     "src/lib/companyTimeline.ts",
+    "src/lib/contentRecommendation.ts",
     "src/lib/csv.ts",
     "src/lib/dashboard-layout.ts",
     "src/lib/deal-stage-erros.ts",
     "src/lib/deal-stages.ts",
     "src/lib/deepLink.ts",
+    "src/lib/demoCompanyDetails.ts",
     "src/lib/demoData.ts",
+    "src/lib/demoDealModelo.ts",
+    "src/lib/demoDeals.ts",
     "src/lib/demoRotas.ts",
     "src/lib/demoViews.ts",
     "src/lib/dsar.ts",
@@ -48907,11 +49797,7 @@
     "src/lib/__tests__/acaoDeAtalho.test.tsx",
     "src/lib/__tests__/apiRateLimit.test.ts",
     "src/lib/__tests__/attribution.test.ts",
-    "src/lib/__tests__/audio-ligacao.test.ts",
-    "src/lib/__tests__/bi-embed.test.ts",
-    "src/lib/__tests__/campaign-start.test.ts",
-    "src/lib/__tests__/campaigns.test.ts",
-    "src/lib/__tests__/cohort.test.ts"
+    "src/lib/__tests__/audio-ligacao.test.ts"
    ]
   },
   {
@@ -49036,8 +49922,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 300,
-   "lines": 52515,
+   "files": 308,
+   "lines": 54406,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -49061,6 +49947,8 @@
     "consentimento_atual",
     "deal_activities",
     "deal_stages",
+    "deal_task_calendar_links",
+    "deal_tasks",
     "deals",
     "dlq_alert_history",
     "dlq_alert_settings",
@@ -49273,8 +50161,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 487,
-   "lines": 44909,
+   "files": 498,
+   "lines": 46460,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49760,7 +50648,9 @@
      "supabase/functions/gmaps-proxy/index.ts",
      "supabase/functions/hubspot-sync/index.ts",
      "supabase/functions/news-signals-collect/index.ts",
+     "supabase/functions/pipedrive-sync/index.ts",
      "supabase/functions/rls-tests/index.ts",
+     "supabase/functions/salesforce-sync/index.ts",
      "supabase/functions/workflow-engine/execucao.ts",
      "supabase/functions/workflow-engine/index.ts"
     ],
@@ -49864,6 +50754,7 @@
     ],
     "insert": [
      "src/hooks/useDeals.ts",
+     "src/hooks/useNextBestActions.ts",
      "supabase/functions/_shared/crm-funil.ts",
      "supabase/functions/conversation-intel/index.ts"
     ]
@@ -49913,18 +50804,34 @@
      "src/hooks/useDeals.ts"
     ]
    },
+   "deal_task_calendar_links": {
+    "select": [
+     "supabase/functions/calendar-sync/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/calendar-sync/index.ts"
+    ],
+    "delete": [
+     "supabase/functions/calendar-sync/index.ts"
+    ],
+    "update": [
+     "supabase/functions/calendar-sync/index.ts"
+    ]
+   },
    "deal_tasks": {
     "select": [
      "src/hooks/useCompanyDetails.ts",
      "src/hooks/useDeals.ts",
-     "src/hooks/useTaskReminders.ts"
+     "src/hooks/useTaskReminders.ts",
+     "supabase/functions/calendar-sync/index.ts"
     ],
     "insert": [
      "src/hooks/useDeals.ts"
     ],
     "update": [
      "src/hooks/useDeals.ts",
-     "src/hooks/useTaskReminders.ts"
+     "src/hooks/useTaskReminders.ts",
+     "supabase/functions/calendar-sync/index.ts"
     ],
     "ref": [
      "src/hooks/useDeals.ts"
@@ -49991,6 +50898,7 @@
      "src/components/lux/integrations/EmailAccountsPanel.tsx",
      "src/pages/Monitoring.tsx",
      "supabase/functions/_shared/email-da-organizacao.ts",
+     "supabase/functions/calendar-sync/index.ts",
      "supabase/functions/campaign-dispatch/index.ts",
      "supabase/functions/email-oauth-callback/index.ts",
      "supabase/functions/email-oauth-disconnect/index.ts",
@@ -50000,6 +50908,7 @@
     "update": [
      "src/components/lux/integrations/EmailAccountsPanel.tsx",
      "supabase/functions/_shared/email-da-organizacao.ts",
+     "supabase/functions/calendar-sync/index.ts",
      "supabase/functions/campaign-dispatch/index.ts",
      "supabase/functions/email-oauth-callback/index.ts",
      "supabase/functions/email-oauth-disconnect/index.ts",
@@ -51467,10 +52376,12 @@
     "open_hours",
     "organization_id",
     "phone",
+    "pipedrive_id",
     "rating",
     "raw_data",
     "revenue",
     "review_count",
+    "salesforce_id",
     "sector",
     "source",
     "starred",
@@ -51570,6 +52481,14 @@
     "type",
     "user_id"
    ],
+   "deal_task_calendar_links": [
+    "email_account_id",
+    "evento_id",
+    "last_synced_at",
+    "task_id",
+    "versao_enviada",
+    "versao_recebida"
+   ],
    "deal_tasks": [
     "completed",
     "created_at",
@@ -51577,10 +52496,12 @@
     "description",
     "due_at",
     "id",
+    "organization_id",
     "remind_at",
     "reminded",
     "snoozed_until",
     "title",
+    "updated_at",
     "user_id"
    ],
    "deals": [
@@ -51779,7 +52700,6 @@
     "tier"
    ],
    "lusha_contacts": [
-    "bitrix_card_id",
     "bitrix_contact_id",
     "card_stage",
     "company_email_domain",
@@ -51998,8 +52918,8 @@
     "token_hash"
    ],
    "qa_reaper_runs": [
-    "bitrix_requeued",
     "cnpj_requeued",
+    "crm_requeued",
     "duration_ms",
     "id",
     "instagram_dead",
@@ -52622,6 +53542,7 @@
     "supabase/functions/admin-list-companies/index.ts",
     "supabase/functions/ai-agent/index.ts",
     "supabase/functions/audit-stream-runner/index.ts",
+    "supabase/functions/calendar-sync/index.ts",
     "supabase/functions/campaign-dispatch/index.ts",
     "supabase/functions/campaign-enqueue-recipients/index.ts",
     "supabase/functions/cnpj-enrich/index.ts",
@@ -52710,6 +53631,7 @@
     "supabase/functions/audit-stream-runner/index.ts",
     "supabase/functions/auth-rate-limit/index.ts",
     "supabase/functions/bi-embed/index.ts",
+    "supabase/functions/calendar-sync/index.ts",
     "supabase/functions/campaign-dispatch/index.ts",
     "supabase/functions/campaign-enqueue-recipients/index.ts",
     "supabase/functions/circuit-breaker-alerts/index.ts",
@@ -52793,6 +53715,7 @@
     "supabase/functions/audit-stream-runner/index.ts",
     "supabase/functions/auth-rate-limit/index.ts",
     "supabase/functions/bi-embed/index.ts",
+    "supabase/functions/calendar-sync/index.ts",
     "supabase/functions/campaign-dispatch/index.ts",
     "supabase/functions/campaign-enqueue-recipients/index.ts",
     "supabase/functions/circuit-breaker-alerts/index.ts",
@@ -53141,6 +54064,7 @@
    "default_org_for_current_user": [
     "src/lib/mcp/tools/get-dashboard-stats.ts",
     "supabase/functions/ai-agent/index.ts",
+    "supabase/functions/calendar-sync/index.ts",
     "supabase/functions/email-oauth-callback/index.ts",
     "supabase/functions/email-oauth-connect/index.ts",
     "supabase/functions/gmaps-places-search/index.ts",
@@ -53281,6 +54205,9 @@
    "is_admin": [
     "scripts/ai-context/gerar.unit.mjs"
    ],
+   "is_org_member": [
+    "supabase/functions/calendar-sync/index.ts"
+   ],
    "is_places_api_new_enabled": [
     "supabase/functions/gmaps-places-search/index.ts",
     "supabase/functions/gmaps-proxy/index.ts"
@@ -53323,6 +54250,9 @@
    ],
    "message_channel_secret": [
     "supabase/functions/message-send/index.ts"
+   ],
+   "minha_quota_api": [
+    "src/hooks/useApiKeys.ts"
    ],
    "my_account_deletion_request": [
     "src/hooks/useAccountDeletion.ts"
@@ -53367,6 +54297,18 @@
    ],
    "pii_scan": [
     "src/hooks/usePiiRules.ts"
+   ],
+   "public_api_evento_assinatura": [
+    "supabase/functions/public-api/index.ts"
+   ],
+   "public_api_evento_desassinatura": [
+    "supabase/functions/public-api/index.ts"
+   ],
+   "public_api_evento_disparar_teste": [
+    "supabase/functions/public-api/index.ts"
+   ],
+   "public_api_eventos_zapier": [
+    "supabase/functions/public-api/index.ts"
    ],
    "public_api_list": [
     "supabase/functions/public-api/index.ts"
@@ -53903,6 +54845,7 @@
    "deals": [
     "deal_activities",
     "deal_tasks",
+    "deal_task_calendar_links",
     "deal_predictions",
     "next_best_actions"
    ],
@@ -53923,7 +54866,8 @@
     "campaign_replies"
    ],
    "email_accounts": [
-    "email_sync_log"
+    "email_sync_log",
+    "deal_task_calendar_links"
    ],
    "workflow_runs": [
     "automation_steps",
@@ -53949,6 +54893,9 @@
    ],
    "audit_log_streams": [
     "audit_log_stream_deliveries"
+   ],
+   "deal_tasks": [
+    "deal_task_calendar_links"
    ]
   },
   "tables_only_in_code": [
@@ -53989,6 +54936,8 @@
    "org_function_rate_limits",
    "org_retry_policies",
    "pii_redaction_rules",
+   "plans",
+   "public_api_event_stream",
    "sales_goal_progress",
    "v_extensions_audit",
    "v_lusha_cache_stats",
@@ -53998,7 +54947,11 @@
   "columns_unknown": [
    {
     "table": "companies",
-    "column": "hubspot_id"
+    "column": "pipedrive_id"
+   },
+   {
+    "table": "companies",
+    "column": "salesforce_id"
    },
    {
     "table": "lusha_contacts",
@@ -54278,7 +55231,7 @@
     "file": "supabase/functions/oracle-search-decisors/index.ts",
     "name": "InputSchema",
     "kind": "object",
-    "body": "{ company_name: z.string().min(2).max(200), departments: z.array(z.string().min(1).max(80)).min(1).max(20), organization_id: z.string().uuid(), company_id: z.string().uuid().optional(), session_id: z.string().uuid().optional(), max_per_department: z.number().int().min(1).max(50).default(25), bitrix_company_id: z.string().min(1).max(32).optional(), bitrix_user_id: z.string().min(1).max(32).optional(), }",
+    "body": "{ company_name: z.string().min(2).max(200), departments: z.array(z.string().min(1).max(80)).min(1).max(20), organization_id: z.string().uuid(), company_id: z.string().uuid().optional(), session_id: z.string().uuid().optional(), max_per_department: z.number().int().min(1).max(50).default(25), // Aceitos e IGNORADOS: o funil proprio nao usa id de card do Bitrix. Ficam no // contrato so para nao quebrar chamador antigo; nada e gravado a partir deles. bitrix_company_id: z.string().min(1).max(32).optional(), bitrix_user_id: z.string().min(1).max(32).optional(), }",
     "refines": [],
     "chain": []
    },
@@ -54928,6 +55881,11 @@
     "values": "active | paused | draft | completed"
    },
    {
+    "file": "src/lib/contentRecommendation.ts",
+    "name": "DealStageKind",
+    "values": "open | won | lost"
+   },
+   {
     "file": "src/lib/dashboard-layout.ts",
     "name": "DashboardLargura",
     "values": "full | half"
@@ -55201,6 +56159,11 @@
     "file": "supabase/functions/_shared/domain/ipc/scoring.ts",
     "name": "NivelPresencaOnline",
     "values": "strong | medium | any"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/calendario.ts",
+    "name": "Provedor",
+    "values": "gmail | outlook"
    },
    {
     "file": "supabase/functions/public-api/index-constants.ts",
@@ -55898,6 +56861,10 @@
     "msg": "Não foi possível ler o arquivo de áudio"
    },
    {
+    "file": "src/components/lux/deals/DealTasksPanel.tsx",
+    "msg": "Não foi possível sincronizar a agenda"
+   },
+   {
     "file": "src/components/lux/integrations/AuthUrlConfirmDialog.tsx",
     "msg": "Não foi possível copiar"
    },
@@ -56494,6 +57461,10 @@
     "msg": "Organizacao ativa nao definida"
    },
    {
+    "file": "src/hooks/useNextBestActions.ts",
+    "msg": "Toque aberto, mas nao foi possivel registrar no historico"
+   },
+   {
     "file": "src/hooks/useOracleV2.ts",
     "msg": "Busca de decisores falhou: ${msg}"
    },
@@ -56902,6 +57873,38 @@
     "msg": "AI_API_KEY/LOVABLE_API_KEY ausente"
    },
    {
+    "file": "supabase/functions/calendar-sync/index.ts",
+    "msg": "Atualizar evento falhou (${r.status}): ${bruto?.error?.message ?? "
+   },
+   {
+    "file": "supabase/functions/calendar-sync/index.ts",
+    "msg": "Conta sem refresh token; reconecte"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/index.ts",
+    "msg": "Criar evento falhou (${r.status}): ${bruto?.error?.message ?? "
+   },
+   {
+    "file": "supabase/functions/calendar-sync/index.ts",
+    "msg": "Ler evento falhou (${r.status}): ${bruto?.error?.message ?? "
+   },
+   {
+    "file": "supabase/functions/calendar-sync/index.ts",
+    "msg": "OAuth nao configurado para ${conta.provider}"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/index.ts",
+    "msg": "Provedor nao devolveu id do evento"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/index.ts",
+    "msg": "Renovacao de token falhou (${tokens?.error ?? r.status}); reconecte a conta"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/index.ts",
+    "msg": "Tarefa nao encontrada"
+   },
+   {
     "file": "supabase/functions/campaign-dispatch/index.ts",
     "msg": "Gmail send [${res.status}]: ${JSON.stringify(data)}"
    },
@@ -57059,6 +58062,10 @@
    },
    {
     "file": "supabase/functions/pipedrive-sync/pipedrive.ts",
+    "msg": "leitura de organizacoes falhou (${res.status}): ${(await res.text()).slice(0, 200)}"
+   },
+   {
+    "file": "supabase/functions/pipedrive-sync/pipedrive.ts",
     "msg": "pesquisa Pipedrive falhou (${res.status}): ${(await res.text()).slice(0, 200)}"
    },
    {
@@ -57120,6 +58127,10 @@
    {
     "file": "supabase/functions/salesforce-sync/salesforce.ts",
     "msg": "configure refresh_token + client_id (Connected App) ou cole um access_token"
+   },
+   {
+    "file": "supabase/functions/salesforce-sync/salesforce.ts",
+    "msg": "consulta Salesforce falhou (${res.status}): ${(await res.text()).slice(\n          0,\n          200,\n        )}"
    },
    {
     "file": "supabase/functions/salesforce-sync/salesforce.ts",
@@ -57746,6 +58757,10 @@
     "text": "fire-and-forget — o salvamento do negócio não pode depender do motor."
    },
    {
+    "file": "src/hooks/useDeals.ts",
+    "text": "Demonstracao sem login: historico de exemplo por negocio."
+   },
+   {
     "file": "src/hooks/useEmailTemplates.ts",
     "text": "* Incrementa usage_count. Best-effort: falhar aqui nao deve travar o envio. */"
    },
@@ -57776,6 +58791,14 @@
    {
     "file": "src/hooks/useMembershipAuditLog.ts",
     "text": "* Backward-compatible single-page fetch (used by callers that pass a flat limit)."
+   },
+   {
+    "file": "src/hooks/useNextBestActions.ts",
+    "text": "nova aba, mas nada ficava gravado: o negocio continuava \"sem contato\" e a"
+   },
+   {
+    "file": "src/hooks/useNextBestActions.ts",
+    "text": "Registrar o toque e' util, nao pode travar a abordagem: o aviso aparece"
    },
    {
     "file": "src/hooks/useNotificationCount.ts",
@@ -57856,6 +58879,10 @@
    {
     "file": "src/hooks/useReaperAlertSettings.ts",
     "text": "SELECT/UPDATE liberados por RLS apenas para quem tem o papel global `admin`."
+   },
+   {
+    "file": "src/hooks/useRecommendedContent.ts",
+    "text": "* Recomenda conteúdo (I8) para um negócio a partir dos templates da própria"
    },
    {
     "file": "src/hooks/useRolePermissions.ts",
@@ -57950,6 +58977,22 @@
     "text": "Negocio fechado: so entra quando o negocio foi ganho ou perdido de fato. Sem"
    },
    {
+    "file": "src/lib/contentRecommendation.ts",
+    "text": "Recomendação de conteúdo por negócio (I8 da matriz enterprise)."
+   },
+   {
+    "file": "src/lib/contentRecommendation.ts",
+    "text": "negócio agora — e por quê. Nada é inventado: toda recomendação aponta para"
+   },
+   {
+    "file": "src/lib/contentRecommendation.ts",
+    "text": "* Pontua os candidatos para o negócio. Maior pontuação = mais aderente."
+   },
+   {
+    "file": "src/lib/contentRecommendation.ts",
+    "text": "Devolve no máximo `limite` itens e descarta o que não pontuou nada."
+   },
+   {
     "file": "src/lib/dashboard-layout.ts",
     "text": "visível. Manter isso fora do componente deixa a regra testável."
    },
@@ -57976,6 +59019,10 @@
    {
     "file": "src/lib/deal-stages.ts",
     "text": "o caminho é criar um novo negócio ou usar o fluxo dedicado quando existir."
+   },
+   {
+    "file": "src/lib/demoDealModelo.ts",
+    "text": "// `LeadScoreModelPanel` e o historico do negocio dependiam de organizacao ativa"
    },
    {
     "file": "src/lib/demoViews.ts",
@@ -58686,6 +59733,14 @@
     "text": "limite). Com ele, um IP só alcança MAX_DISTINCT_PER_IP identificadores"
    },
    {
+    "file": "supabase/functions/calendar-sync/calendario.ts",
+    "text": "* Regra que evita sobrescrita cruzada: cada lado e comparado com a versao que"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/index.ts",
+    "text": "// body: { action?: \"push\" | \"pull\" | \"both\", task_id?: string, organization_id?: string, limit?: number }"
+   },
+   {
     "file": "supabase/functions/campaign-dispatch/index.ts",
     "text": "{ campaign_id } processa apenas aquela campanha (trigger manual)."
    },
@@ -59087,10 +60142,6 @@
    },
    {
     "file": "supabase/functions/public-api/index.ts",
-    "text": "Limite de requisições por API key por hora (janela fixa, server-side)"
-   },
-   {
-    "file": "supabase/functions/public-api/index.ts",
     "text": "Só os campos de negócio legítimos abaixo passam; tudo mais é descartado"
    },
    {
@@ -59104,6 +60155,14 @@
    {
     "file": "supabase/functions/public-api/index.ts",
     "text": "constraint, as vezes o proprio SQL) nao pode ir para quem chama a API. O"
+   },
+   {
+    "file": "supabase/functions/public-api/index.ts",
+    "text": "eventos que o limite entregaria o mais novo antes dos anteriores."
+   },
+   {
+    "file": "supabase/functions/public-api/index.ts",
+    "text": "Postgres (mesma regra do `webhook-dispatcher`), para nao existirem dois"
    },
    {
     "file": "supabase/functions/public-api/index.ts",
@@ -59134,6 +60193,18 @@
     "text": "* nenhuma escrita: relatorio e somente leitura, o rate limit da chave ja"
    },
    {
+    "file": "supabase/functions/public-api/url-publica.ts",
+    "text": "Gap G5: mesma regra de `public.public_api_url_publica()` (migration"
+   },
+   {
+    "file": "supabase/functions/public-api/url-publica.ts",
+    "text": "a RPC faz sem subir Postgres. Se a regra mudar, mude nos dois."
+   },
+   {
+    "file": "supabase/functions/public-api/url-publica.ts",
+    "text": "`[::1]` nao pode virar host `[` na divisao por \":\"."
+   },
+   {
     "file": "supabase/functions/qa-ingest-run/index.ts",
     "text": "Devolvido em texto claro uma única vez; o banco guarda apenas o hash."
    },
@@ -59147,7 +60218,11 @@
    },
    {
     "file": "supabase/functions/salesforce-sync/index.ts",
-    "text": "isso e decisao de negocio, nao de codigo."
+    "text": "diferentes por palpite, e isso moveria negocio de etapa sem o vendedor pedir."
+   },
+   {
+    "file": "supabase/functions/salesforce-sync/pull-e-vinculo_test.ts",
+    "text": "`nextRecordsUrl` ser seguida (o SOQL devolve no maximo 2000 registros por"
    },
    {
     "file": "supabase/functions/salesforce-sync/salesforce.ts",
@@ -60086,6 +61161,11 @@
     "rule": "default true"
    },
    {
+    "table": "organizations",
+    "column": "plan_id",
+    "rule": "FK → plans.id ON DELETE SET NULL"
+   },
+   {
     "table": "organization_members",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -60364,6 +61444,11 @@
     "table": "deal_activities",
     "column": "organization_id",
     "rule": "default public.default_org_for_current_user()"
+   },
+   {
+    "table": "deal_activities",
+    "column": "(tabela)",
+    "rule": "constraint deal_activities_type_check CHECK (type = ANY (ARRAY['note','call','email','meeting','stage_change','system','linkedin']))"
    },
    {
     "table": "deal_tasks",
@@ -63327,8 +64412,8 @@
    },
    {
     "table": "qa_reaper_runs",
-    "column": "bitrix_requeued",
-    "rule": "obrigatório"
+    "column": "crm_requeued",
+    "rule": "default 0"
    },
    {
     "table": "qa_reaper_runs",
@@ -66241,6 +67326,61 @@
     "rule": "constraint consent_records_finalidade_check check ( finalidade in ( 'marketing_email', 'marketing_whatsapp', 'marketing_sms', 'enriquecimento', 'analytics', 'compartilhamento_terceiros' ) )"
    },
    {
+    "table": "deal_task_calendar_links",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "deal_task_calendar_links",
+    "column": "organization_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "deal_task_calendar_links",
+    "column": "task_id",
+    "rule": "obrigatório; FK → deal_tasks.id ON DELETE CASCADE"
+   },
+   {
+    "table": "deal_task_calendar_links",
+    "column": "email_account_id",
+    "rule": "obrigatório; FK → email_accounts.id ON DELETE CASCADE"
+   },
+   {
+    "table": "deal_task_calendar_links",
+    "column": "evento_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "deal_task_calendar_links",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "deal_task_calendar_links",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "deal_task_calendar_links",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT deal_task_calendar_links_unico UNIQUE (task_id, email_account_id)"
+   },
+   {
+    "table": "public_api_event_stream",
+    "column": "seq",
+    "rule": "PK"
+   },
+   {
+    "table": "public_api_event_stream",
+    "column": "audit_id",
+    "rule": "obrigatório; único"
+   },
+   {
+    "table": "public_api_event_stream",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
     "table": "login_attempts",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -66284,6 +67424,46 @@
     "table": "login_attempts",
     "column": "session_id",
     "rule": "único"
+   },
+   {
+    "table": "plans",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "plans",
+    "column": "slug",
+    "rule": "obrigatório; único"
+   },
+   {
+    "table": "plans",
+    "column": "name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "plans",
+    "column": "api_rate_limit_per_hour",
+    "rule": "obrigatório; CHECK api_rate_limit_per_hour > 0"
+   },
+   {
+    "table": "plans",
+    "column": "ordem",
+    "rule": "default 0"
+   },
+   {
+    "table": "plans",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "plans",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "plans",
+    "column": "updated_at",
+    "rule": "default now()"
    },
    {
     "table": "org_leaderboard",
@@ -67273,6 +68453,21 @@
     "value": "254"
    },
    {
+    "file": "supabase/functions/calendar-sync/calendario.ts",
+    "name": "DURACAO_PADRAO_MS",
+    "value": "30"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/index.ts",
+    "name": "GOOGLE",
+    "value": "\"https://www.googleapis.com/calendar/v3\""
+   },
+   {
+    "file": "supabase/functions/calendar-sync/index.ts",
+    "name": "GRAPH",
+    "value": "\"https://graph.microsoft.com/v1.0\""
+   },
+   {
     "file": "supabase/functions/campaign-dispatch/index.ts",
     "name": "BATCH_PER_CAMPAIGN",
     "value": "25"
@@ -67371,11 +68566,6 @@
     "file": "supabase/functions/extension-ingest/index.ts",
     "name": "SCOPE_GENERICO",
     "value": "\"write\""
-   },
-   {
-    "file": "supabase/functions/extension-ingest/index.ts",
-    "name": "LIMITE_HORA",
-    "value": "300"
    },
    {
     "file": "supabase/functions/extension-ingest/index.ts",
@@ -67601,11 +68791,6 @@
     "file": "supabase/functions/prune-job-exports/index.ts",
     "name": "MAX_ENTRADAS",
     "value": "50"
-   },
-   {
-    "file": "supabase/functions/public-api/index.ts",
-    "name": "API_RATE_LIMIT_PER_HOUR",
-    "value": "600"
    },
    {
     "file": "supabase/functions/public-api/reports.ts",
@@ -70171,6 +71356,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/useNextBestActions.ts",
+    "field": "type",
+    "value": "linkedin",
+    "kind": "escreve"
+   },
+   {
     "file": "src/hooks/useOracleV2.ts",
     "field": "status",
     "value": "enriched",
@@ -70469,6 +71660,18 @@
     "field": "type",
     "value": "won",
     "kind": "compara"
+   },
+   {
+    "file": "src/lib/demoCompanyDetails.ts",
+    "field": "type",
+    "value": "call",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/demoCompanyDetails.ts",
+    "field": "type",
+    "value": "meeting",
+    "kind": "escreve"
    },
    {
     "file": "src/lib/demoData.ts",
@@ -70907,6 +72110,84 @@
     "field": "type",
     "value": "enrichment",
     "kind": "escreve"
+   },
+   {
+    "file": "src/lib/demoDealModelo.ts",
+    "field": "type",
+    "value": "conversation_intel",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/demoDealModelo.ts",
+    "field": "type",
+    "value": "meeting",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/demoDealModelo.ts",
+    "field": "type",
+    "value": "email",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/demoDealModelo.ts",
+    "field": "type",
+    "value": "call",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/demoDealModelo.ts",
+    "field": "type",
+    "value": "note",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/demoDeals.ts",
+    "field": "type",
+    "value": "open",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/demoDeals.ts",
+    "field": "type",
+    "value": "open",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/demoDeals.ts",
+    "field": "type",
+    "value": "open",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/demoDeals.ts",
+    "field": "type",
+    "value": "won",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/demoDeals.ts",
+    "field": "type",
+    "value": "lost",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/demoDeals.ts",
+    "field": "stage",
+    "value": "ds-ganho",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/demoDeals.ts",
+    "field": "stage",
+    "value": "ds-perdido",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/demoDeals.ts",
+    "field": "stage",
+    "value": "ds-perdido",
+    "kind": "compara"
    },
    {
     "file": "src/lib/enrichFailureMessages.ts",
@@ -71903,6 +73184,18 @@
     "field": "status",
     "value": "blocked",
     "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/calendario.ts",
+    "field": "status",
+    "value": "cancelled",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/decisao_test.ts",
+    "field": "status",
+    "value": "cancelled",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
@@ -73641,6 +74934,78 @@
    {
     "file": "supabase/functions/public-api/openapi.ts",
     "field": "type",
+    "value": "integer",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/public-api/openapi.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/public-api/openapi.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/public-api/openapi.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/public-api/openapi.ts",
+    "field": "type",
+    "value": "array",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/public-api/openapi.ts",
+    "field": "type",
+    "value": "object",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/public-api/openapi.ts",
+    "field": "type",
+    "value": "object",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/public-api/openapi.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/public-api/openapi.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/public-api/openapi.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/public-api/openapi.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/public-api/openapi.ts",
+    "field": "type",
+    "value": "string",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/public-api/openapi.ts",
+    "field": "type",
     "value": "object",
     "kind": "escreve"
    },
@@ -74529,12 +75894,6 @@
     "body": "if (!Number.isInteger(input.start_per_day) || input.start_per_day < 1) return \"Envios no dia 1 deve ser >= 1.\"; if (!Number.isInteger(input.daily_increment) || input.daily_increment < 0) return \"Incremento diário inválido.\"; if (!Number.isInteger(input.max_per_day) || input.max_per_day < input.start_per_day) return \"Teto diário deve ser >= envios do dia 1.\"; if (!Number.isInteger(input.ramp_days) || input.ramp_days < 1) return \"Duração do ramp-up deve ser >= 1 dia.\"; if (input.allowed_weekdays.l …"
    },
    {
-    "file": "src/lib/apiRateLimit.ts",
-    "name": "calcularConsumoDaChave",
-    "params": "janelas: readonly JanelaDeRateLimit[], agora: Date,",
-    "body": "const inicioDaHora = new Date(agora); inicioDaHora.setUTCMinutes(0, 0, 0); let requisicoesNaHora = 0; let picoAnterior = 0; for (const janela of janelas) { const inicio = new Date(janela.window_start); if (Number.isNaN(inicio.getTime())) continue; if (inicio.getTime() === inicioDaHora.getTime()) { requisicoesNaHora += janela.count; } else if (inicio.getTime() < inicioDaHora.getTime()) { picoAnterior = Math.max(picoAnterior, janela.count); } } const reiniciaEm = new Date(inicioDaHora); reiniciaEm …"
-   },
-   {
     "file": "src/lib/attribution.ts",
     "name": "calcularAtribuicao",
     "params": "toques: ToqueDeCampanha[], negocios: NegocioFechado[], modelo: ModeloAtribuicao = \"ultimo\",",
@@ -74907,6 +76266,12 @@
     "body": "void leitor.cancel(motivo);"
    },
    {
+    "file": "supabase/functions/calendar-sync/index.ts",
+    "name": "tokenValido",
+    "params": "admin: SupabaseClient, conta: Conta,",
+    "body": "const expira = conta.expires_at ? new Date(conta.expires_at).getTime() : 0; if (expira > Date.now() + 30_000 && conta.access_token) return conta.access_token; if (!conta.refresh_token) throw new Error(\"Conta sem refresh token; reconecte\"); const google = conta.provider === \"gmail\"; const tokenUrl = google ? \"https://oauth2.googleapis.com/token\" : \"https://login.microsoftonline.com/common/oauth2/v2.0/token\"; const clientId = Deno.env.get(google ? \"GOOGLE_OAUTH_CLIENT_ID\" : \"MS_OAUTH_CLIENT_ID\") ? …"
+   },
+   {
     "file": "supabase/functions/cnpj-enrich/index.ts",
     "name": "calc",
     "params": "base: string, weights: number[]",
@@ -75123,6 +76488,10 @@
     "line": "export const TRACKING_MAX_AGE_SECONDS = 90 * 24 * 60 * 60;"
    },
    {
+    "file": "supabase/functions/calendar-sync/calendario.ts",
+    "line": "const DURACAO_PADRAO_MS = 30 * 60 * 1000;"
+   },
+   {
     "file": "supabase/functions/campaign-dispatch/index.ts",
     "line": "_next_action_at: new Date(Date.now() + 60 * 60 * 1000).toISOString(),"
    },
@@ -75161,6 +76530,14 @@
    {
     "file": "supabase/functions/lusha-search/index.ts",
     "line": "await new Promise(r => setTimeout(r, 1500));"
+   },
+   {
+    "file": "supabase/functions/pipedrive-sync/index.ts",
+    "line": "new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
+    "file": "supabase/functions/salesforce-sync/index.ts",
+    "line": "new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();"
    },
    {
     "file": "supabase/functions/webhook-dispatcher/index.ts",
@@ -75683,6 +77060,18 @@
     "line": "AND updated_at < now() - interval '1800 seconds'"
    },
    {
+    "file": "supabase/migrations/20261223010000_reaper_destrava_envio_ao_funil_proprio.sql",
+    "line": "AND created_at < now() - interval '1200 seconds'"
+   },
+   {
+    "file": "supabase/migrations/20261223010000_reaper_destrava_envio_ao_funil_proprio.sql",
+    "line": "AND updated_at < now() - interval '1800 seconds'"
+   },
+   {
+    "file": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+    "line": "WHERE a.created_at > now() - interval '30 days'"
+   },
+   {
     "file": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
     "line": "AND a.created_at > now() - interval '15 minutes'"
    },
@@ -75721,6 +77110,10 @@
    {
     "file": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
     "line": "WHERE u.last_sign_in_at > now() - interval '1 day'"
+   },
+   {
+    "file": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
+    "line": "(v_window + interval '1 hour');"
    }
   ],
   "percents": [
@@ -76360,7 +77753,7 @@
    },
    {
     "file": "e2e/navigation.spec.ts",
-    "name": "Configurações mostra o aviso de demonstração (sem dado de exemplo)"
+    "name": "Configurações abre a conta da demonstração (não é view sem dado de exemplo)"
    },
    {
     "file": "e2e/navigation.spec.ts",
@@ -77671,6 +79064,14 @@
     "name": "A-091: as 30 abas do monitoramento quebram em varias linhas"
    },
    {
+    "file": "src/components/lux/__tests__/PageTransition.cascata.test.tsx",
+    "name": "PageTransition em cascata"
+   },
+   {
+    "file": "src/components/lux/__tests__/PageTransition.cascata.test.tsx",
+    "name": "desenha a página com as seções dentro"
+   },
+   {
     "file": "src/components/lux/__tests__/PlacesApiNewToggle.test.tsx",
     "name": "PlacesApiNewToggle"
    },
@@ -78427,6 +79828,14 @@
     "name": "converte o lembrete em alarme antes do vencimento"
    },
    {
+    "file": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
+    "name": "sincroniza a tarefa com a agenda e avisa quando da certo"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
+    "name": "mostra o erro do provedor quando a agenda recusa"
+   },
+   {
     "file": "src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts",
     "name": "resumirMotivo"
    },
@@ -78688,7 +80097,7 @@
    },
    {
     "file": "src/components/lux/lusha/StatusBadge.test.tsx",
-    "name": "cobre exatamente as 13 chaves conhecidas do map"
+    "name": "cobre exatamente as 9 chaves conhecidas do map"
    },
    {
     "file": "src/components/lux/lusha/StatusBadge.test.tsx",
@@ -79515,6 +80924,18 @@
     "name": "desativa o fator ativo via unenroll() do hook"
    },
    {
+    "file": "src/components/lux/settings/__tests__/NextBestActionPanel.toque-linkedin.test.tsx",
+    "name": "NextBestActionPanel - toque de LinkedIn (item 16 da matriz)"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/NextBestActionPanel.toque-linkedin.test.tsx",
+    "name": "abrir o perfil registra a atividade do tipo linkedin no negocio"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/NextBestActionPanel.toque-linkedin.test.tsx",
+    "name": "falha ao registrar apenas avisa, sem impedir a abordagem"
+   },
+   {
     "file": "src/components/lux/settings/__tests__/OrgMfaPolicyPanel.test.tsx",
     "name": "OrgMfaPolicyPanel — exigencia de segundo fator por organizacao"
    },
@@ -79905,6 +81326,30 @@
    {
     "file": "src/hooks/__tests__/useDealsSeed.test.ts",
     "name": "todas as mutacoes de negocio expostas tratam erro"
+   },
+   {
+    "file": "src/hooks/__tests__/useDemoDealData.test.ts",
+    "name": "negocios no modo demonstracao"
+   },
+   {
+    "file": "src/hooks/__tests__/useDemoDealData.test.ts",
+    "name": "lista o historico de exemplo sem exigir sessao"
+   },
+   {
+    "file": "src/hooks/__tests__/useDemoDealData.test.ts",
+    "name": "negocio sem historico de exemplo devolve lista vazia, nao undefined"
+   },
+   {
+    "file": "src/hooks/__tests__/useDemoDealData.test.ts",
+    "name": "adicionar atividade na demonstracao nao grava no banco e aparece na sessao"
+   },
+   {
+    "file": "src/hooks/__tests__/useDemoDealData.test.ts",
+    "name": "o painel do modelo mostra o modelo de exemplo sem organizacao ativa"
+   },
+   {
+    "file": "src/hooks/__tests__/useDemoDealData.test.ts",
+    "name": "treinar e recalcular na demonstracao respondem sem chamar o banco"
    },
    {
     "file": "src/hooks/__tests__/useDlqReplay.test.ts",
@@ -81999,6 +83444,14 @@
     "name": "ignora janelas com data inválida e horas futuras"
    },
    {
+    "file": "src/lib/__tests__/apiRateLimit.test.ts",
+    "name": "usa o teto do plano no percentual consumido"
+   },
+   {
+    "file": "src/lib/__tests__/apiRateLimit.test.ts",
+    "name": "acusa atencao quando o plano menor e quase esgotado"
+   },
+   {
     "file": "src/lib/__tests__/attribution.test.ts",
     "name": "calcularAtribuicao"
    },
@@ -82335,6 +83788,50 @@
     "name": "diz de qual campanha veio o evento"
    },
    {
+    "file": "src/lib/__tests__/contentRecommendation.test.ts",
+    "name": "faixaDaEtapa"
+   },
+   {
+    "file": "src/lib/__tests__/contentRecommendation.test.ts",
+    "name": "usa o estado terminal da etapa antes da probabilidade"
+   },
+   {
+    "file": "src/lib/__tests__/contentRecommendation.test.ts",
+    "name": "fatia o funil aberto pela probabilidade"
+   },
+   {
+    "file": "src/lib/__tests__/contentRecommendation.test.ts",
+    "name": "trata probabilidade ausente como abertura"
+   },
+   {
+    "file": "src/lib/__tests__/contentRecommendation.test.ts",
+    "name": "recomendarConteudo"
+   },
+   {
+    "file": "src/lib/__tests__/contentRecommendation.test.ts",
+    "name": "coloca a categoria da etapa no topo"
+   },
+   {
+    "file": "src/lib/__tests__/contentRecommendation.test.ts",
+    "name": "descarta o que não pontuou e respeita o limite"
+   },
+   {
+    "file": "src/lib/__tests__/contentRecommendation.test.ts",
+    "name": "dá motivo legível para cada recomendação"
+   },
+   {
+    "file": "src/lib/__tests__/contentRecommendation.test.ts",
+    "name": "negócio perdido é empurrado para reativação"
+   },
+   {
+    "file": "src/lib/__tests__/contentRecommendation.test.ts",
+    "name": "considera o setor da empresa quando informado"
+   },
+   {
+    "file": "src/lib/__tests__/contentRecommendation.test.ts",
+    "name": "aceita os templates de demonstração sem quebrar"
+   },
+   {
     "file": "src/lib/__tests__/csv.test.ts",
     "name": "buildCsv"
    },
@@ -82447,6 +83944,42 @@
     "name": "reconhece apenas ganho e perdido"
    },
    {
+    "file": "src/lib/__tests__/demoCompanyDetails.test.ts",
+    "name": "detalhesDeExemplo"
+   },
+   {
+    "file": "src/lib/__tests__/demoCompanyDetails.test.ts",
+    "name": "preenche as quatro abas do modal, sem depender do banco"
+   },
+   {
+    "file": "src/lib/__tests__/demoCompanyDetails.test.ts",
+    "name": "todo contato tem nome e papel, e todo sinal tem texto legivel"
+   },
+   {
+    "file": "src/lib/__tests__/demoCompanyDetails.test.ts",
+    "name": "e deterministico: a mesma empresa mostra sempre o mesmo conteudo"
+   },
+   {
+    "file": "src/lib/__tests__/demoDeals.test.ts",
+    "name": "funil do modo demonstracao"
+   },
+   {
+    "file": "src/lib/__tests__/demoDeals.test.ts",
+    "name": "a tela de negocios mostra o funil em vez do aviso de demo"
+   },
+   {
+    "file": "src/lib/__tests__/demoDeals.test.ts",
+    "name": "todo negocio aponta para uma etapa existente"
+   },
+   {
+    "file": "src/lib/__tests__/demoDeals.test.ts",
+    "name": "tem pelo menos um negocio aberto, um ganho e um perdido"
+   },
+   {
+    "file": "src/lib/__tests__/demoDeals.test.ts",
+    "name": "negocio fechado tem data de fechamento e negocio aberto nao tem"
+   },
+   {
     "file": "src/lib/__tests__/demoViews.test.ts",
     "name": "shouldShowDemoNotice"
    },
@@ -82457,6 +83990,10 @@
    {
     "file": "src/lib/__tests__/demoViews.test.ts",
     "name": "não avisa nas views que têm dados de exemplo"
+   },
+   {
+    "file": "src/lib/__tests__/demoViews.test.ts",
+    "name": "abre Configuracoes na demonstração: a aba da conta le só a própria sessão"
    },
    {
     "file": "src/lib/__tests__/demoViews.test.ts",
@@ -83413,6 +84950,18 @@
    {
     "file": "src/lib/__tests__/task-recurrence.test.ts",
     "name": "nao muta a data de referencia"
+   },
+   {
+    "file": "src/lib/__tests__/temaContraste.test.ts",
+    "name": "contraste dos temas (WCAG AA)"
+   },
+   {
+    "file": "src/lib/__tests__/temaContraste.test.ts",
+    "name": "cobre os 12 temas do produto"
+   },
+   {
+    "file": "src/lib/__tests__/temaContraste.test.ts",
+    "name": "mantem todo par texto/fundo em pelo menos 4,5:1"
    },
    {
     "file": "src/lib/__tests__/tracingBrowser.test.ts",
@@ -88635,6 +90184,22 @@
     "name": "pagina os negocios em vez de travar no primeiro lote"
    },
    {
+    "file": "supabase/functions/hubspot-sync/__tests__/vinculo-da-empresa.test.ts",
+    "name": "vinculo da empresa com o HubSpot"
+   },
+   {
+    "file": "supabase/functions/hubspot-sync/__tests__/vinculo-da-empresa.test.ts",
+    "name": "o push grava o hubspot_id da empresa logo depois do upsert"
+   },
+   {
+    "file": "supabase/functions/hubspot-sync/__tests__/vinculo-da-empresa.test.ts",
+    "name": "a migration cria a coluna que o pull usa"
+   },
+   {
+    "file": "supabase/functions/hubspot-sync/__tests__/vinculo-da-empresa.test.ts",
+    "name": "o cron pede as duas maos para os tres provedores"
+   },
+   {
     "file": "supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts",
     "name": "corpo do lusha-reveal"
    },
@@ -88841,6 +90406,10 @@
    {
     "file": "supabase/functions/public-api/publicApiSpec.test.ts",
     "name": "gravacao exige o cabecalho de idempotencia"
+   },
+   {
+    "file": "supabase/functions/public-api/publicApiSpec.test.ts",
+    "name": "a spec cobre o trigger, o REST Hook e o test trigger"
    },
    {
     "file": "supabase/functions/public-api/publicApiSpec.test.ts",
@@ -93786,6 +95355,66 @@
     "src": "supabase/migrations/20261217230400_download_de_export_so_do_proprio_arquivo_a006.sql"
    },
    {
+    "name": "Members view task calendar links",
+    "table": "deal_task_calendar_links",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "SDR+ insert task calendar links",
+    "table": "deal_task_calendar_links",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'sdr')",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "SDR+ update task calendar links",
+    "table": "deal_task_calendar_links",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'sdr')",
+    "check": "public.has_org_role(organization_id, auth.uid(), 'sdr')",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "Admins delete task calendar links",
+    "table": "deal_task_calendar_links",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_org_role(organization_id, auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "Service task calendar links",
+    "table": "deal_task_calendar_links",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "public_api_event_stream_select_org",
+    "table": "public_api_event_stream",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "organization_id IS NOT NULL AND public.is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
     "name": "Servico interno apenas",
     "table": "login_attempts",
     "cmd": "ALL",
@@ -93794,6 +95423,26 @@
     "using": "false",
     "check": "false",
     "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "name": "plans_select_authenticated",
+    "table": "plans",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "name": "service_role_full_plans",
+    "table": "plans",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
    }
   ],
   "db_triggers": [
@@ -95290,6 +96939,33 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261217230300_convite_vale_so_para_o_email_convidado_a005.sql"
+   },
+   {
+    "name": "trg_dtc_links_updated",
+    "when": "BEFORE UPDATE",
+    "table": "deal_task_calendar_links",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "name": "trg_public_api_event_stream_espelhar",
+    "when": "AFTER INSERT",
+    "table": "audit_logs",
+    "function": "public_api_event_stream_espelhar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "name": "trg_plans_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "plans",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
    }
   ],
   "db_functions": {
@@ -96822,10 +98498,10 @@
     "args": "p_stale_after_seconds integer DEFAULT 900",
     "returns": "qa_reaper_runs",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217233000_a049_reaper_grava_na_fila_de_erros.sql",
+    "src": "supabase/migrations/20261223010000_reaper_destrava_envio_ao_funil_proprio.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_started TIMESTAMPTZ := clock_timestamp(); v_ig_requeued INT := 0; v_ig_dead INT := 0; v_sq_requeued INT := 0; v_sq_dead INT := 0; v_ws_requeued INT := 0; v_ws_dead INT := 0; v_wh_requeued INT := 0; v_wh_failed INT := 0; v_cnpj_requeued INT := 0; v_bitrix_requeued INT := 0; v_ig_dead_ids UUID[] := '{}'; v_sq_dead_ids UUID[] := '{}'; v_ws_dead_ids UUID[] := '{}'; v_row public.qa_reaper_runs; BEGIN WITH stuck AS ( SELECT id, attempt, max_attempts, sla_seconds FROM public.instagram_scrape_queue WHERE status = 'running' AND locked_at IS NOT NULL AND locked_at < now() - make_interval( secs => LEAST(14400, GREATEST(120, COALESCE(sla_seconds * 3, p_stale_after_seconds))) ) FOR UPDATE SKIP …",
+    "body": "DECLARE v_started TIMESTAMPTZ := clock_timestamp(); v_ig_requeued INT := 0; v_ig_dead INT := 0; v_sq_requeued INT := 0; v_sq_dead INT := 0; v_ws_requeued INT := 0; v_ws_dead INT := 0; v_wh_requeued INT := 0; v_wh_failed INT := 0; v_cnpj_requeued INT := 0; v_crm_requeued INT := 0; v_ig_dead_ids UUID[] := '{}'; v_sq_dead_ids UUID[] := '{}'; v_ws_dead_ids UUID[] := '{}'; v_row public.qa_reaper_runs; BEGIN WITH stuck AS ( SELECT id, attempt, max_attempts, sla_seconds FROM public.instagram_scrape_queue WHERE status = 'running' AND locked_at IS NOT NULL AND locked_at < now() - make_interval( secs => LEAST(14400, GREATEST(120, COALESCE(sla_seconds * 3, p_stale_after_seconds))) ) FOR UPDATE SKIP LOC …",
     "raises": [],
     "tables": [
      "SKIP",
@@ -96841,8 +98517,8 @@
      "scrape_jobs",
      "scrape_queue",
      "stuck",
-     "v_bitrix_requeued",
      "v_cnpj_requeued",
+     "v_crm_requeued",
      "v_ig_requeued",
      "v_row",
      "v_sq_requeued",
@@ -98224,13 +99900,13 @@
     ]
    },
    "authenticate_api_key": {
-    "args": "_key_hash text, _limit integer DEFAULT 600",
-    "returns": "TABLE(key_id uuid, user_id uuid, scopes text[], prefix text, organization_id uuid, allowed boolean, current_count integer, reset_at timestamp with time zone)",
+    "args": "_key_hash TEXT, _limit INTEGER DEFAULT NULL",
+    "returns": "TABLE(\n  key_id UUID,\n  user_id UUID,\n  scopes TEXT[],\n  prefix TEXT,\n  organization_id UUID,\n  allowed BOOLEAN,\n  current_count INTEGER,\n  reset_at TIMESTAMPTZ\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207160000_chave_excluida_nao_autentica.sql",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_key RECORD; v_window TIMESTAMPTZ := date_trunc('hour', now()); v_org_count INTEGER; BEGIN SELECT k.id, k.user_id, k.scopes, k.prefix, k.organization_id INTO v_key FROM public.api_keys k WHERE k.key_hash = _key_hash AND k.active = true AND k.deleted_at IS NULL AND (k.expires_at IS NULL OR k.expires_at > now()) LIMIT 1; IF NOT FOUND THEN RETURN; END IF; UPDATE public.api_keys SET last_used_at = now() WHERE id = v_key.id; INSERT INTO public.api_rate_limits (api_key_id, window_start, count) VALUES (v_key.id, v_window, 1) ON CONFLICT (api_key_id, window_start) DO UPDATE SET count = public.api_rate_limits.count + 1, updated_at = now(); INSERT INTO public.api_org_rate_limits (organization …",
+    "body": "DECLARE v_key RECORD; v_window TIMESTAMPTZ := date_trunc('hour', now()); v_org_count INTEGER; v_limit INTEGER; BEGIN SELECT k.id, k.user_id, k.scopes, k.prefix, k.organization_id INTO v_key FROM public.api_keys k WHERE k.key_hash = _key_hash AND k.active = true AND (k.expires_at IS NULL OR k.expires_at > now()) LIMIT 1; IF NOT FOUND THEN RETURN; END IF; UPDATE public.api_keys SET last_used_at = now() WHERE id = v_key.id; INSERT INTO public.api_rate_limits (api_key_id, window_start, count) VALUES (v_key.id, v_window, 1) ON CONFLICT (api_key_id, window_start) DO UPDATE SET count = public.api_rate_limits.count + 1, updated_at = now(); INSERT INTO public.api_org_rate_limits (organization_id, win …",
     "raises": [],
     "tables": [
      "SET",
@@ -98642,10 +100318,10 @@
     "args": "_tabela text",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261217231300_search_path_fixo_em_toda_funcao_a045.sql",
+    "src": "supabase/migrations/20261223020000_lixeira_tabela_permitida_12_tabelas.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "SELECT _tabela IN ( 'companies','deals','campaigns','workflows', 'email_suppressions','email_accounts','api_keys','webhooks' );",
+    "body": "SELECT _tabela IN ( 'companies','deals','campaigns','workflows', 'email_suppressions','email_accounts','api_keys','webhooks', 'email_templates','scheduled_reports', 'teams','message_channels' );",
     "raises": [],
     "tables": []
    },
@@ -100405,6 +102081,94 @@
      "unnest"
     ]
    },
+   "public_api_event_stream_espelhar": {
+    "args": "",
+    "returns": "TRIGGER",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN INSERT INTO public.public_api_event_stream (audit_id, organization_id, actor_id, table_name, action, record_id, new_data, metadata, created_at) VALUES (NEW.id, NEW.organization_id, NEW.actor_id, NEW.table_name, NEW.action::TEXT, NEW.record_id, NEW.new_data, NEW.metadata, NEW.created_at) ON CONFLICT (audit_id) DO NOTHING; RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "public_api_event_stream"
+    ]
+   },
+   "public_api_eventos_zapier": {
+    "args": "_key_hash TEXT, _limit INTEGER DEFAULT 25, _after TEXT DEFAULT NULL, _table_name TEXT DEFAULT NULL, _action TEXT DEFAULT NULL",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_auth RECORD; v_limit INTEGER := least(greatest(coalesce(_limit, 25), 1), 100); v_after BIGINT; v_events JSONB; v_last BIGINT; v_count INTEGER; BEGIN PERFORM set_config('TimeZone', 'UTC', true); SELECT * INTO v_auth FROM public.authenticate_api_key(_key_hash, 600); IF v_auth.key_id IS NULL THEN RETURN jsonb_build_object('status', 401); END IF; IF v_auth.allowed IS NOT TRUE THEN RETURN jsonb_build_object('status', 429, 'current_count', v_auth.current_count, 'reset_at', v_auth.reset_at); END IF; BEGIN v_after := NULLIF(regexp_replace(coalesce(_after, ''), '\\D', '', 'g'), '')::BIGINT; EXCEPTION WHEN OTHERS THEN v_after := NULL; END; WITH page AS MATERIALIZED ( SELECT e.seq, e.audit_id, …",
+    "raises": [],
+    "tables": [
+     "authenticate_api_key",
+     "page",
+     "public_api_event_stream",
+     "v_auth",
+     "v_events"
+    ]
+   },
+   "public_api_url_publica": {
+    "args": "_url TEXT",
+    "returns": "BOOLEAN",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_host TEXT; v_ip INET; BEGIN IF _url IS NULL OR length(_url) > 2048 OR _url !~* '^https?://' THEN RETURN false; END IF; v_host := lower(split_part(regexp_replace(_url, '^[a-zA-Z]+://', ''), '/', 1)); IF left(v_host, 1) = '[' THEN v_host := left(v_host, position(']' in v_host)); ELSE v_host := split_part(v_host, ':', 1); END IF; IF v_host = '' OR v_host ~ '\\.(local|internal|localdomain)$' OR v_host IN ('localhost', '[::1]') THEN RETURN false; END IF; BEGIN v_ip := btrim(v_host, '[]')::INET; EXCEPTION WHEN OTHERS THEN RETURN true; END; RETURN NOT ( v_ip <<= '10.0.0.0/8'::INET OR v_ip <<= '172.16.0.0/12'::INET OR v_ip <<= '192.168.0.0/16'::INET OR v_ip <<= '127.0.0.0/8'::INET OR v_ip < …",
+    "raises": [],
+    "tables": []
+   },
+   "public_api_evento_assinatura": {
+    "args": "_key_hash TEXT, _url TEXT, _table_name TEXT DEFAULT NULL, _action TEXT DEFAULT NULL",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_auth RECORD; v_id UUID; BEGIN PERFORM set_config('TimeZone', 'UTC', true); SELECT * INTO v_auth FROM public.authenticate_api_key(_key_hash, 600); IF v_auth.key_id IS NULL THEN RETURN jsonb_build_object('status', 401); END IF; IF v_auth.allowed IS NOT TRUE THEN RETURN jsonb_build_object('status', 429, 'current_count', v_auth.current_count, 'reset_at', v_auth.reset_at); END IF; IF v_auth.organization_id IS NULL THEN RETURN jsonb_build_object('status', 400); END IF; IF NOT public.public_api_url_publica(_url) THEN RETURN jsonb_build_object('status', 400); END IF; SELECT id INTO v_id FROM public.webhooks WHERE organization_id = v_auth.organization_id AND url = _url AND deleted_at IS NUL …",
+    "raises": [],
+    "tables": [
+     "authenticate_api_key",
+     "v_auth",
+     "v_id",
+     "webhooks"
+    ]
+   },
+   "public_api_evento_desassinatura": {
+    "args": "_key_hash TEXT, _id TEXT",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_auth RECORD; v_n INTEGER; BEGIN PERFORM set_config('TimeZone', 'UTC', true); SELECT * INTO v_auth FROM public.authenticate_api_key(_key_hash, 600); IF v_auth.key_id IS NULL THEN RETURN jsonb_build_object('status', 401); END IF; IF v_auth.allowed IS NOT TRUE THEN RETURN jsonb_build_object('status', 429, 'current_count', v_auth.current_count, 'reset_at', v_auth.reset_at); END IF; IF v_auth.organization_id IS NULL THEN RETURN jsonb_build_object('status', 404); END IF; IF _id !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN RETURN jsonb_build_object('status', 404, 'key_id', v_auth.key_id); END IF; UPDATE public.webhooks SET active = false, updated_at = now() WH …",
+    "raises": [],
+    "tables": [
+     "authenticate_api_key",
+     "v_auth",
+     "webhooks"
+    ]
+   },
+   "public_api_evento_disparar_teste": {
+    "args": "_key_hash TEXT",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_auth RECORD; v_n INTEGER := 0; BEGIN PERFORM set_config('TimeZone', 'UTC', true); SELECT * INTO v_auth FROM public.authenticate_api_key(_key_hash, 600); IF v_auth.key_id IS NULL THEN RETURN jsonb_build_object('status', 401); END IF; IF v_auth.allowed IS NOT TRUE THEN RETURN jsonb_build_object('status', 429, 'current_count', v_auth.current_count, 'reset_at', v_auth.reset_at); END IF; IF v_auth.organization_id IS NULL THEN RETURN jsonb_build_object('status', 404); END IF; INSERT INTO public.webhook_deliveries (user_id, organization_id, webhook_id, event, payload, status, next_retry_at) SELECT w.user_id, w.organization_id, w.id, 'webhook.test', jsonb_build_object( 'event', 'webhook.te …",
+    "raises": [],
+    "tables": [
+     "authenticate_api_key",
+     "v_auth",
+     "webhook_deliveries",
+     "webhooks"
+    ]
+   },
    "registrar_tentativa_login": {
     "args": "p_email text, p_ip text, p_user_agent text, p_bloqueada boolean DEFAULT false, p_bloqueio_por_ip boolean DEFAULT false",
     "returns": "void",
@@ -100456,6 +102220,34 @@
      "organization_members",
      "totais",
      "visiveis"
+    ]
+   },
+   "api_org_quota": {
+    "args": "_org_id uuid",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT COALESCE( (SELECT o.api_rate_limit_override FROM public.organizations o WHERE o.id = _org_id), (SELECT p.api_rate_limit_per_hour FROM public.organizations o JOIN public.plans p ON p.id = o.plan_id WHERE o.id = _org_id AND p.ativo), 600 );",
+    "raises": [],
+    "tables": [
+     "organizations",
+     "plans"
+    ]
+   },
+   "minha_quota_api": {
+    "args": "",
+    "returns": "TABLE(\n  organization_id uuid,\n  plan_slug text,\n  plan_name text,\n  limite_por_hora integer,\n  override_aplicado boolean\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT o.id, p.slug, p.name, public.api_org_quota(o.id), o.api_rate_limit_override IS NOT NULL FROM public.organizations o LEFT JOIN public.plans p ON p.id = o.plan_id WHERE public.is_org_member(o.id, auth.uid());",
+    "raises": [],
+    "tables": [
+     "organizations",
+     "plans"
     ]
    },
    "atuar_como": {
@@ -103292,6 +105084,7 @@
       "escreve:src/components/lux/CampaignsView.tsx",
       "escreve:src/components/lux/campaigns/CampaignFormFields.tsx",
       "escreve:src/components/lux/campaigns/EmailTemplatePicker.tsx",
+      "escreve:src/lib/demoDealModelo.ts",
       "escreve:supabase/functions/campaign-dispatch/index.ts",
       "escreve:supabase/functions/email-writer-bulk/index.ts",
       "escreve:supabase/functions/workflow-engine/execucao.ts"
@@ -103387,16 +105180,19 @@
      "won": [
       "compara:src/lib/deal-stages.ts",
       "escreve:src/components/lux/analytics/usePipelineFunnel.ts",
+      "escreve:src/lib/demoDeals.ts",
       "filtra:src/components/lux/analytics/useAtribuicao.ts"
      ],
      "column": [
       "escreve:src/components/lux/deals/DealColumn.tsx"
      ],
      "lost": [
-      "compara:src/components/lux/deals/DealDetailDrawer.tsx"
+      "compara:src/components/lux/deals/DealDetailDrawer.tsx",
+      "escreve:src/lib/demoDeals.ts"
      ],
      "conversation_intel": [
-      "compara:src/components/lux/deals/DealDetailDrawer.tsx"
+      "compara:src/components/lux/deals/DealDetailDrawer.tsx",
+      "escreve:src/lib/demoDealModelo.ts"
      ],
      "certifications": [
       "escreve:src/components/lux/lusha/DecisionMakersGrid.test-d.ts",
@@ -103426,14 +105222,19 @@
      ],
      "open": [
       "escreve:src/hooks/useDeals.ts",
+      "escreve:src/lib/demoDeals.ts",
       "filtra:supabase/functions/_shared/crm-funil.ts"
      ],
      "note": [
       "escreve:src/hooks/useDeals.ts",
+      "escreve:src/lib/demoDealModelo.ts",
       "escreve:supabase/functions/_shared/rlsTableRegistry.ts"
      ],
      "totp": [
       "escreve:src/hooks/useMFA.ts"
+     ],
+     "linkedin": [
+      "escreve:src/hooks/useNextBestActions.ts"
      ],
      "signal": [
       "escreve:src/lib/companyTimeline.ts",
@@ -103452,6 +105253,14 @@
      ],
      "discovery": [
       "escreve:src/lib/companyTimeline.ts"
+     ],
+     "call": [
+      "escreve:src/lib/demoCompanyDetails.ts",
+      "escreve:src/lib/demoDealModelo.ts"
+     ],
+     "meeting": [
+      "escreve:src/lib/demoCompanyDetails.ts",
+      "escreve:src/lib/demoDealModelo.ts"
      ],
      "system": [
       "escreve:src/lib/demoData.ts",
@@ -103754,10 +105563,12 @@
       "compara:src/components/lux/LushaIntelligenceView.tsx",
       "compara:src/components/lux/settings/AccountDeletionPanel.tsx",
       "compara:src/pages/Monitoring.tsx",
+      "compara:supabase/functions/calendar-sync/calendario.ts",
       "compara:supabase/functions/gmaps-proxy/index.ts",
       "escreve:src/components/lux/LushaIntelligenceView.tsx",
       "escreve:src/components/lux/monitoring/JobDetailsSheet.tsx",
       "escreve:src/pages/Monitoring.tsx",
+      "escreve:supabase/functions/calendar-sync/decisao_test.ts",
       "escreve:supabase/functions/gmaps-proxy/index.ts"
      ],
      "SUBSCRIBED": [
@@ -104194,6 +106005,12 @@
     "stage": {
      "enrichment": [
       "compara:src/components/lux/automations/AutomationStageBadge.tsx"
+     ],
+     "ds-ganho": [
+      "compara:src/lib/demoDeals.ts"
+     ],
+     "ds-perdido": [
+      "compara:src/lib/demoDeals.ts"
      ],
      "startActorRun": [
       "escreve:supabase/functions/_shared/apify-gateway.ts"
@@ -105172,6 +106989,25 @@
      "authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')"
     ]
    },
+   "deal_task_calendar_links": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.is_org_member(organization_id, auth.uid())",
+     "service_role: true"
+    ],
+    "INSERT": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr')",
+     "service_role: true"
+    ],
+    "UPDATE": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr')",
+     "service_role: true"
+    ],
+    "DELETE": [
+     "authenticated: public.has_org_role(organization_id, auth.uid(), 'admin')",
+     "service_role: true"
+    ]
+   },
    "deal_tasks": {
     "rls": "enabled",
     "SELECT": [
@@ -106025,6 +107861,22 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "plans": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: true",
+     "service_role: true"
+    ],
+    "INSERT": [
+     "service_role: true"
+    ],
+    "UPDATE": [
+     "service_role: true"
+    ],
+    "DELETE": [
+     "service_role: true"
+    ]
+   },
    "profiles": {
     "rls": "enabled",
     "SELECT": [
@@ -106039,6 +107891,15 @@
     "DELETE": [
      "authenticated: id = auth.uid()"
     ]
+   },
+   "public_api_event_stream": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: organization_id IS NOT NULL AND public.is_org_member(organization_id, auth.uid())"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "push_subscriptions": {
     "rls": "enabled",
@@ -106762,6 +108623,7 @@
    "supabase/functions/audit-stream-runner/index.ts",
    "supabase/functions/auth-rate-limit/index.ts",
    "supabase/functions/bi-embed/index.ts",
+   "supabase/functions/calendar-sync/index.ts",
    "supabase/functions/campaign-dispatch/index.ts",
    "supabase/functions/campaign-enqueue-recipients/index.ts",
    "supabase/functions/circuit-breaker-alerts/index.ts",
@@ -106807,6 +108669,7 @@
    "supabase/functions/profile-avatar/index.ts",
    "supabase/functions/prune-job-exports/index.ts",
    "supabase/functions/public-api/index.ts",
+   "supabase/functions/public-api/url-publica.ts",
    "supabase/functions/purge-soft-deleted/index.ts",
    "supabase/functions/push-send/index.ts",
    "supabase/functions/qa-ingest-run/index.ts",
@@ -107091,7 +108954,13 @@
    "supabase/migrations/20261217231200_restos_de_empresa_apagada_a030.sql",
    "supabase/migrations/20261222120000_anon_sem_leitura_em_tabela_sensivel.sql",
    "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql",
-   "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql",
+   "supabase/migrations/20261223041000_cron_calendario_bidirecional.sql",
+   "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+   "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql",
+   "supabase/migrations/20261223070000_rls_fecha_tabelas_sem_policy_r1_2.sql",
+   "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
+   "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -107110,6 +108979,7 @@
    "api_latency_percentiles",
    "api_latency_stats",
    "api_latency_trend",
+   "api_org_quota",
    "apollo_cache_get",
    "apollo_cache_put",
    "apollo_rate_consume",
@@ -107259,6 +109129,7 @@
    "message_channel_passphrase",
    "message_channel_save",
    "message_channel_secret",
+   "minha_quota_api",
    "my_account_deletion_request",
    "my_deletion_dsar_status",
    "notificar_tarefas_vencidas",
@@ -107299,6 +109170,11 @@
    "prune_qa_reaper_runs",
    "prune_rate_limit_windows",
    "prune_scheduled_report_runs",
+   "public_api_event_stream_espelhar",
+   "public_api_evento_assinatura",
+   "public_api_evento_desassinatura",
+   "public_api_evento_disparar_teste",
+   "public_api_eventos_zapier",
    "public_api_events",
    "public_api_list",
    "public_api_me",
@@ -107399,6 +109275,7 @@
    "circuit-breaker-alerts",
    "dlq-alerts",
    "email-poll-replies",
+   "calendar-sync",
    "gmaps-proxy",
    "pg-net-watchdog",
    "prune-job-exports",
@@ -118388,6 +120265,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "lixeira_tabela_permitida",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261217231300_search_path_fixo_em_toda_funcao_a045.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lixeira_tabela_permitida",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261217231300_search_path_fixo_em_toda_funcao_a045.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "select",
     "object": "api_rate_limits",
     "objkind": "table",
@@ -118701,6 +120594,198 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "lixeira_tabela_permitida",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261223020000_lixeira_tabela_permitida_12_tabelas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lixeira_tabela_permitida",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261223020000_lixeira_tabela_permitida_12_tabelas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "deal_task_calendar_links",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "deal_task_calendar_links",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_event_stream_espelhar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "public_api_event_stream",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public_api_event_stream",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage, select",
+    "object": "public_api_event_stream_seq_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_eventos_zapier",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "public_api_eventos_zapier",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_url_publica",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_evento_assinatura",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "public_api_evento_assinatura",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_evento_desassinatura",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "public_api_evento_desassinatura",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_evento_disparar_teste",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "public_api_evento_disparar_teste",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "organizations",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "organization_members",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select, insert, update",
+    "object": "email_accounts",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "consentimento_atual",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "health_checks",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223070000_rls_fecha_tabelas_sem_policy_r1_2.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "health_checks",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223070000_rls_fecha_tabelas_sem_policy_r1_2.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select, insert, update",
+    "object": "email_accounts",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261223090000_authenticated_dml_a016_reconstrucao_c9.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "login_attempts",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
@@ -118761,6 +120846,78 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "plans",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "plans",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "plans",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "api_org_quota",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "api_org_quota",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "minha_quota_api",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "minha_quota_api",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
    }
   ],
   "guards": [
@@ -118965,6 +121122,8 @@
    "audit_log_streams",
    "audit_log_stream_deliveries",
    "consent_records",
+   "deal_task_calendar_links",
+   "public_api_event_stream",
    "consentimento_atual",
    "deal_lost_reason_stats",
    "org_leaderboard",
@@ -119158,6 +121317,10 @@
    [
     "audit_log_streams",
     "is_active"
+   ],
+   [
+    "plans",
+    "ativo"
    ],
    [
     "satisfaction_stats",
@@ -119643,8 +121806,19 @@
     "created_at",
     "created_by"
    ],
+   "deal_task_calendar_links": [
+    "created_at",
+    "updated_at"
+   ],
+   "public_api_event_stream": [
+    "created_at"
+   ],
    "login_attempts": [
     "created_at"
+   ],
+   "plans": [
+    "created_at",
+    "updated_at"
    ],
    "consentimento_atual": [
     "created_by"
@@ -120012,6 +122186,20 @@
    },
    {
     "kind": "status",
+    "msg": "valor `ds-ganho` para `stage` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/lib/demoDeals.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `ds-perdido` para `stage` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/lib/demoDeals.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `startActorRun` para `stage` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/_shared/apify-gateway.ts"
@@ -120284,7 +122472,12 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `hubspot_id` usada no código não existe no schema de `companies`",
+    "msg": "coluna `pipedrive_id` usada no código não existe no schema de `companies`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `salesforce_id` usada no código não existe no schema de `companies`",
     "where": []
    },
    {
@@ -120964,7 +123157,7 @@
    "`consentimento_atual.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_extensions_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "12/160 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`",
+   "12/163 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -121013,7 +123206,7 @@
   },
   "tailwind.config.ts": {
    "path": "tailwind.config.ts",
-   "lines": 114,
+   "lines": 121,
    "rule_comments": [
     "lugares do front sem existir aqui — o Tailwind nao gerava regra"
    ]
@@ -121449,7 +123642,7 @@
   },
   "e2e/navigation.spec.ts": {
    "path": "e2e/navigation.spec.ts",
-   "lines": 358,
+   "lines": 360,
    "is_test": true,
    "rule_comments": [
     "testável em modo demo — cobrimos aqui apenas o gate, que é o",
@@ -121459,6 +123652,7 @@
     "await expect(breadcrumb.getByText(\"Automação\")).toBeVisible({ timeout: 5000 });",
     "await expect(breadcrumb.getByText(\"Prospecção\")).toBeVisible({ timeout: 5000 });",
     "await expect(page.getByPlaceholder(/Digite|Search|Buscar/i).first()).toBeVisible({ timeout: 3000 });",
+    "await expect(page.getByRole(\"heading\", { name: \"Configurações\" })).toBeVisible({ timeout: 15000 });",
     "await expect(page.getByText(\"Campanhas de Outreach\")).toBeVisible({ timeout: 5000 });",
     "await expect(page.getByText(\"Configurações\").first()).toBeVisible({ timeout: 3000 });",
     "await expect(page.getByText(\"Empresas Identificadas\")).toBeVisible({ timeout: 5000 });",
@@ -121487,7 +123681,7 @@
     "Analytics mostra o aviso de demonstração (sem dado de exemplo)",
     "navigates to Campanhas and shows campaigns",
     "Agente IA mostra o aviso de demonstração (sem dado de exemplo)",
-    "Configurações mostra o aviso de demonstração (sem dado de exemplo)",
+    "Configurações abre a conta da demonstração (não é view sem dado de exemplo)",
     "Configurar IPC mostra o aviso de demonstração (sem dado de exemplo)",
     "navigates to Stakeholders",
     "navega em sequência pelas views com dado de demonstração",
@@ -123074,6 +125268,14 @@
    ],
    "uses_service_role": true
   },
+  "scripts/sql/check-auth-table-select.sql": {
+   "path": "scripts/sql/check-auth-table-select.sql",
+   "lines": 44
+  },
+  "scripts/sql/check-auth-view-select.sql": {
+   "path": "scripts/sql/check-auth-view-select.sql",
+   "lines": 17
+  },
   "scripts/sql/check-chave-hubspot.sql": {
    "path": "scripts/sql/check-chave-hubspot.sql",
    "lines": 101,
@@ -124132,7 +126334,7 @@
   },
   "src/components/lux/CompaniesView.tsx": {
    "path": "src/components/lux/CompaniesView.tsx",
-   "lines": 726,
+   "lines": 731,
    "exports": [
     "const CompaniesView"
    ],
@@ -124214,7 +126416,7 @@
   },
   "src/components/lux/CompanyDetailModal.tsx": {
    "path": "src/components/lux/CompanyDetailModal.tsx",
-   "lines": 426,
+   "lines": 430,
    "exports": [
     "const CompanyDetailModal"
    ],
@@ -124385,7 +126587,7 @@
   },
   "src/components/lux/DealsView.tsx": {
    "path": "src/components/lux/DealsView.tsx",
-   "lines": 246,
+   "lines": 253,
    "exports": [
     "function DealsView"
    ],
@@ -125258,9 +127460,10 @@
   },
   "src/components/lux/PageTransition.tsx": {
    "path": "src/components/lux/PageTransition.tsx",
-   "lines": 52,
+   "lines": 65,
    "exports": [
-    "function PageTransition"
+    "function PageTransition",
+    "function MotionSection"
    ]
   },
   "src/components/lux/PlacesApiNewToggle.tsx": {
@@ -125482,7 +127685,7 @@
   },
   "src/components/lux/SettingsView.tsx": {
    "path": "src/components/lux/SettingsView.tsx",
-   "lines": 500,
+   "lines": 511,
    "exports": [
     "const SettingsView"
    ],
@@ -125897,6 +128100,13 @@
     "negocio fechado —, entao a tela so le e filtra; nunca escreve o estagio."
    ]
   },
+  "src/components/lux/motion-variants.ts": {
+   "path": "src/components/lux/motion-variants.ts",
+   "lines": 12,
+   "exports": [
+    "const itemVariants"
+   ]
+  },
   "src/components/lux/view-skeleton-map.tsx": {
    "path": "src/components/lux/view-skeleton-map.tsx",
    "lines": 45,
@@ -126273,7 +128483,7 @@
   },
   "src/components/lux/__tests__/ConfirmacaoDestrutiva.test.tsx": {
    "path": "src/components/lux/__tests__/ConfirmacaoDestrutiva.test.tsx",
-   "lines": 127,
+   "lines": 128,
    "is_test": true,
    "tests": [
     "confirmação em ação destrutiva (A-094)",
@@ -126575,6 +128785,15 @@
     "avisa quando ligar o chaos falha",
     "avisa quando salvar as preferencias de alerta falha",
     "A-091: as 30 abas do monitoramento quebram em varias linhas"
+   ]
+  },
+  "src/components/lux/__tests__/PageTransition.cascata.test.tsx": {
+   "path": "src/components/lux/__tests__/PageTransition.cascata.test.tsx",
+   "lines": 18,
+   "is_test": true,
+   "tests": [
+    "PageTransition em cascata",
+    "desenha a página com as seções dentro"
    ]
   },
   "src/components/lux/__tests__/PlacesApiNewToggle.test.tsx": {
@@ -128280,7 +130499,7 @@
   },
   "src/components/lux/deals/DealDetailDrawer.tsx": {
    "path": "src/components/lux/deals/DealDetailDrawer.tsx",
-   "lines": 398,
+   "lines": 458,
    "exports": [
     "function DealDetailDrawer"
    ],
@@ -128309,9 +130528,12 @@
   },
   "src/components/lux/deals/DealTasksPanel.tsx": {
    "path": "src/components/lux/deals/DealTasksPanel.tsx",
-   "lines": 233,
+   "lines": 280,
    "exports": [
     "function DealTasksPanel"
+   ],
+   "errors": [
+    "Não foi possível sincronizar a agenda"
    ],
    "temporal": [
     "until: new Date(Date.now() + dias * 24 * 60 * 60 * 1000).toISOString(),"
@@ -128366,14 +130588,16 @@
   },
   "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx": {
    "path": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
-   "lines": 84,
+   "lines": 123,
    "is_test": true,
    "tests": [
     "DealTasksPanel",
     "oferece adicionar ao calendario a tarefa com vencimento",
     "nao oferece calendario para tarefa concluida",
     "nao oferece calendario para tarefa sem vencimento",
-    "converte o lembrete em alarme antes do vencimento"
+    "converte o lembrete em alarme antes do vencimento",
+    "sincroniza a tarefa com a agenda e avisa quando da certo",
+    "mostra o erro do provedor quando a agenda recusa"
    ]
   },
   "src/components/lux/icons/LinkedinIcon.tsx": {
@@ -128395,7 +130619,7 @@
   },
   "src/components/lux/integrations/ApiKeysPanel.tsx": {
    "path": "src/components/lux/integrations/ApiKeysPanel.tsx",
-   "lines": 200,
+   "lines": 213,
    "exports": [
     "function ApiKeysPanel"
    ],
@@ -129093,7 +131317,7 @@
   },
   "src/components/lux/lusha/OracleV2Panel.tsx": {
    "path": "src/components/lux/lusha/OracleV2Panel.tsx",
-   "lines": 913,
+   "lines": 901,
    "exports": [
     "function OracleV2Panel"
    ],
@@ -129105,7 +131329,6 @@
    ],
    "table_cols": {
     "lusha_contacts": [
-     "bitrix_card_id",
      "bitrix_contact_id",
      "card_stage",
      "crm_card_id",
@@ -129306,12 +131529,12 @@
   },
   "src/components/lux/lusha/StatusBadge.test.tsx": {
    "path": "src/components/lux/lusha/StatusBadge.test.tsx",
-   "lines": 83,
+   "lines": 79,
    "is_test": true,
    "tests": [
     "StatusBadge — contrato visual (R34)",
     "renderiza status ",
-    "cobre exatamente as 13 chaves conhecidas do map",
+    "cobre exatamente as 9 chaves conhecidas do map",
     "agrupa todos os estados error* sob label ",
     "agrupa pending e pending_enrichment sob label ",
     "StatusBadge — fallbacks (R34)",
@@ -130384,7 +132607,7 @@
   },
   "src/components/lux/monitoring/ReaperHistoryPanel.tsx": {
    "path": "src/components/lux/monitoring/ReaperHistoryPanel.tsx",
-   "lines": 267,
+   "lines": 271,
    "exports": [
     "function ReaperHistoryPanel"
    ]
@@ -131900,7 +134123,7 @@
   },
   "src/components/lux/settings/NextBestActionPanel.tsx": {
    "path": "src/components/lux/settings/NextBestActionPanel.tsx",
-   "lines": 211,
+   "lines": 220,
    "exports": [
     "function NextBestActionPanel"
    ]
@@ -132169,6 +134392,16 @@
     "MFASetup usa o hook useMFA",
     "cadastra via enroll() do hook e confirma via verify()",
     "desativa o fator ativo via unenroll() do hook"
+   ]
+  },
+  "src/components/lux/settings/__tests__/NextBestActionPanel.toque-linkedin.test.tsx": {
+   "path": "src/components/lux/settings/__tests__/NextBestActionPanel.toque-linkedin.test.tsx",
+   "lines": 94,
+   "is_test": true,
+   "tests": [
+    "NextBestActionPanel - toque de LinkedIn (item 16 da matriz)",
+    "abrir o perfil registra a atividade do tipo linkedin no negocio",
+    "falha ao registrar apenas avisa, sem impedir a abordagem"
    ]
   },
   "src/components/lux/settings/__tests__/OrgMfaPolicyPanel.test.tsx": {
@@ -132560,7 +134793,7 @@
   },
   "src/components/ui/toast.tsx": {
    "path": "src/components/ui/toast.tsx",
-   "lines": 112
+   "lines": 113
   },
   "src/components/ui/toaster.tsx": {
    "path": "src/components/ui/toaster.tsx",
@@ -132901,13 +135134,15 @@
   },
   "src/hooks/useApiKeys.ts": {
    "path": "src/hooks/useApiKeys.ts",
-   "lines": 146,
+   "lines": 186,
    "exports": [
     "interface ApiKey",
     "function sha256Hex",
     "function generateKey",
     "function useApiKeys",
-    "function useApiKeyRateUsage"
+    "function useApiKeyRateUsage",
+    "interface QuotaDaApi",
+    "function useQuotaDaApi"
    ],
    "tables": [
     {
@@ -132948,6 +135183,9 @@
      "window_start"
     ]
    },
+   "rpc": [
+    "minha_quota_api"
+   ],
    "errors": [
     "Erro ao criar chave",
     "Não foi possível excluir a chave",
@@ -132958,7 +135196,8 @@
    ],
    "hooks": [
     "useApiKeys",
-    "useApiKeyRateUsage"
+    "useApiKeyRateUsage",
+    "useQuotaDaApi"
    ],
    "calc_fns": [
     {
@@ -133756,7 +135995,7 @@
   },
   "src/hooks/useCompanyDetails.ts": {
    "path": "src/hooks/useCompanyDetails.ts",
-   "lines": 157,
+   "lines": 169,
    "exports": [
     "interface CompanyStakeholder",
     "interface CompanySignal",
@@ -134355,7 +136594,7 @@
   },
   "src/hooks/useDeals.ts": {
    "path": "src/hooks/useDeals.ts",
-   "lines": 426,
+   "lines": 454,
    "exports": [
     "interface DealStage",
     "interface Deal",
@@ -134477,7 +136716,8 @@
    "rule_comments": [
     "Auto-seed default stages. Roda no máximo uma vez por montagem e por",
     "negocio na errada.",
-    "fire-and-forget — o salvamento do negócio não pode depender do motor."
+    "fire-and-forget — o salvamento do negócio não pode depender do motor.",
+    "Demonstracao sem login: historico de exemplo por negocio."
    ],
    "hooks": [
     "useDealStages",
@@ -135337,7 +137577,7 @@
   },
   "src/hooks/useLeadScoreModel.ts": {
    "path": "src/hooks/useLeadScoreModel.ts",
-   "lines": 100,
+   "lines": 111,
    "exports": [
     "const FEATURE_LABEL",
     "interface LeadScoreModel",
@@ -135542,7 +137782,7 @@
   },
   "src/hooks/useLushaCreditUsage.ts": {
    "path": "src/hooks/useLushaCreditUsage.ts",
-   "lines": 184,
+   "lines": 183,
    "exports": [
     "interface LushaCreditUsageRow",
     "interface LushaCreditByUser",
@@ -135751,7 +137991,7 @@
   },
   "src/hooks/useNextBestActions.ts": {
    "path": "src/hooks/useNextBestActions.ts",
-   "lines": 113,
+   "lines": 148,
    "exports": [
     "type NbaActionType",
     "type NbaChannel",
@@ -135760,7 +138000,14 @@
     "const NBA_CHANNEL_LABEL",
     "function useNextBestActions",
     "function useRefreshNextBestActions",
-    "function useDismissNextBestAction"
+    "function useDismissNextBestAction",
+    "function useRegistrarToqueLinkedin"
+   ],
+   "tables": [
+    {
+     "table": "deal_activities",
+     "op": "insert"
+    }
    ],
    "rpc": [
     "dismiss_next_best_action",
@@ -135770,7 +138017,8 @@
    "errors": [
     "Falha ao dispensar: ${e.message}",
     "Falha ao recalcular: ${e.message}",
-    "Organizacao ativa nao definida"
+    "Organizacao ativa nao definida",
+    "Toque aberto, mas nao foi possivel registrar no historico"
    ],
    "enums": [
     {
@@ -135782,10 +138030,22 @@
      "values": "email | phone | linkedin | in_person"
     }
    ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "linkedin",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "nova aba, mas nada ficava gravado: o negocio continuava \"sem contato\" e a",
+    "Registrar o toque e' util, nao pode travar a abordagem: o aviso aparece"
+   ],
    "hooks": [
     "useNextBestActions",
     "useRefreshNextBestActions",
-    "useDismissNextBestAction"
+    "useDismissNextBestAction",
+    "useRegistrarToqueLinkedin"
    ]
   },
   "src/hooks/useNotificationCount.ts": {
@@ -135949,7 +138209,7 @@
   },
   "src/hooks/useOracleV2.ts": {
    "path": "src/hooks/useOracleV2.ts",
-   "lines": 313,
+   "lines": 311,
    "exports": [
     "interface OracleServiceReport",
     "interface OraclePreflightResponse",
@@ -136780,8 +139040,8 @@
    ],
    "table_cols": {
     "qa_reaper_runs": [
-     "bitrix_requeued",
      "cnpj_requeued",
+     "crm_requeued",
      "duration_ms",
      "id",
      "instagram_dead",
@@ -136815,6 +139075,19 @@
    ],
    "hooks": [
     "useRecentViews"
+   ]
+  },
+  "src/hooks/useRecommendedContent.ts": {
+   "path": "src/hooks/useRecommendedContent.ts",
+   "lines": 42,
+   "exports": [
+    "function useRecommendedContent"
+   ],
+   "rule_comments": [
+    "* Recomenda conteúdo (I8) para um negócio a partir dos templates da própria"
+   ],
+   "hooks": [
+    "useRecommendedContent"
    ]
   },
   "src/hooks/useResilienceComparison.ts": {
@@ -138026,11 +140299,12 @@
   },
   "src/hooks/__tests__/useDealsInvalidation.test.ts": {
    "path": "src/hooks/__tests__/useDealsInvalidation.test.ts",
-   "lines": 28,
+   "lines": 30,
    "is_test": true,
    "rule_comments": [
     "* Etapa 110 (G29-3): a chave das queries de negocio inclui a organizacao ativa",
-    "duas empresas criava o negocio e a tela continuava mostrando a lista velha."
+    "duas empresas criava o negocio e a tela continuava mostrando a lista velha.",
+    "regra da etapa 110 continua igual."
    ],
    "tests": [
     "useDeals -- invalidacao respeita a organizacao ativa (etapa 110)",
@@ -138054,6 +140328,26 @@
     "useDeals - mutacoes avisam o motivo da falha (etapa 199)",
     "mostra o motivo quando a remocao do negocio falha",
     "todas as mutacoes de negocio expostas tratam erro"
+   ]
+  },
+  "src/hooks/__tests__/useDemoDealData.test.ts": {
+   "path": "src/hooks/__tests__/useDemoDealData.test.ts",
+   "lines": 120,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "recalcular",
+     "params": "recalc.result.current as unknown as { mutationFn: (",
+     "body": "Promise<unknown> }).mutationFn;"
+    }
+   ],
+   "tests": [
+    "negocios no modo demonstracao",
+    "lista o historico de exemplo sem exigir sessao",
+    "negocio sem historico de exemplo devolve lista vazia, nao undefined",
+    "adicionar atividade na demonstracao nao grava no banco e aparece na sessao",
+    "o painel do modelo mostra o modelo de exemplo sem organizacao ativa",
+    "treinar e recalcular na demonstracao respondem sem chamar o banco"
    ]
   },
   "src/hooks/__tests__/useDlqReplay.test.ts": {
@@ -138200,7 +140494,7 @@
   },
   "src/hooks/__tests__/useLushaCreditUsage.test.ts": {
    "path": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
-   "lines": 230,
+   "lines": 229,
    "is_test": true,
    "tests": [
     "monthStartIso",
@@ -138709,7 +141003,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9836,
+   "lines": 9860,
    "exports": [
     "type Json",
     "type Database",
@@ -138756,7 +141050,7 @@
   },
   "src/integrations/supabase/withOrg.ts": {
    "path": "src/integrations/supabase/withOrg.ts",
-   "lines": 548,
+   "lines": 554,
    "exports": [
     "const ACTIVE_ORG_STORAGE_KEY",
     "function setActiveOrgId",
@@ -139455,7 +141749,7 @@
   },
   "src/lib/apiRateLimit.ts": {
    "path": "src/lib/apiRateLimit.ts",
-   "lines": 82,
+   "lines": 84,
    "exports": [
     "const LIMITE_REQUISICOES_POR_HORA",
     "const PERCENTUAL_DE_ATENCAO",
@@ -139479,14 +141773,7 @@
     "* Limite de requisições por hora da API pública. */",
     "* Percentual do limite já consumido (0–100, arredondado). */"
    ],
-   "doc": "Consumo da API pública por chave (tabela `api_rate_limits`). A janela é de uma hora e quem incrementa o contador é `public.check_api_key_rate_limit`, chamada só pela edge `public-api` a cada requisição autenticada. A tabela tem política de SELECT para o dono da chave (`users_view_own_api_rate_limits …",
-   "calc_fns": [
-    {
-     "name": "calcularConsumoDaChave",
-     "params": "janelas: readonly JanelaDeRateLimit[], agora: Date,",
-     "body": "const inicioDaHora = new Date(agora); inicioDaHora.setUTCMinutes(0, 0, 0); let requisicoesNaHora = 0; let picoAnterior = 0; for (const janela of janelas) { const inicio = new Date(janela.window_start); if (Number.isNaN(inicio.getTime())) continue; if (inicio.getTime() === inicioDaHora.getTime()) { requisicoesNaHora += janela.count; } else if (inicio.getTime() < inicioDaHora.getTime()) { picoAnterior = Math.max(picoAnterior, janela.count); } } const reiniciaEm = new Date(inicioDaHora); reiniciaEm …"
-    }
-   ]
+   "doc": "Consumo da API pública por chave (tabela `api_rate_limits`). A janela é de uma hora e quem incrementa o contador é `public.check_api_key_rate_limit`, chamada só pela edge `public-api` a cada requisição autenticada. A tabela tem política de SELECT para o dono da chave (`users_view_own_api_rate_limits …"
   },
   "src/lib/attribution.ts": {
    "path": "src/lib/attribution.ts",
@@ -139824,6 +142111,33 @@
    ],
    "doc": "Timeline unificada da empresa (B3 do `docs/auditoria-planejado/02-gaps-enterprise.md`). Antes a aba \"Timeline\" do modal só mostrava a criação da empresa, o enriquecimento e os sinais de intenção — negócios, atividades do CRM, tarefas e o que aconteceu nas campanhas (enviado/aberto/clicado/respondido …"
   },
+  "src/lib/contentRecommendation.ts": {
+   "path": "src/lib/contentRecommendation.ts",
+   "lines": 127,
+   "exports": [
+    "type DealStageKind",
+    "type ContentCandidate",
+    "type ContentTarget",
+    "type ContentRecommendation",
+    "const CATEGORIAS_POR_ETAPA",
+    "function faixaDaEtapa",
+    "function recomendarConteudo",
+    "const DEMO_TEMPLATES"
+   ],
+   "enums": [
+    {
+     "name": "DealStageKind",
+     "values": "open | won | lost"
+    }
+   ],
+   "rule_comments": [
+    "Recomendação de conteúdo por negócio (I8 da matriz enterprise).",
+    "negócio agora — e por quê. Nada é inventado: toda recomendação aponta para",
+    "* Pontua os candidatos para o negócio. Maior pontuação = mais aderente.",
+    "Devolve no máximo `limite` itens e descarta o que não pontuou nada."
+   ],
+   "doc": "Recomendação de conteúdo por negócio (I8 da matriz enterprise). O gap pedia \"content recommendation\" do tipo propensão de compra. Sem provedor externo, o que dá para entregar de verdade é indicar, entre os templates e materiais que a organização JÁ tem, qual serve para aquele negócio agora — e por q …"
+  },
   "src/lib/csv.ts": {
    "path": "src/lib/csv.ts",
    "lines": 37,
@@ -139911,6 +142225,27 @@
     "const navigateToPath"
    ],
    "doc": "Navega para uma rota real do SPA pelo mesmo canal dos deep links de notificação (`lux:deep-link`), que o `DeepLinkBridge` (`src/App.tsx`) converte em `navigate()` do react-router — mantém o SPA, sem recarregar a página nem perder o cache das consultas."
+  },
+  "src/lib/demoCompanyDetails.ts": {
+   "path": "src/lib/demoCompanyDetails.ts",
+   "lines": 102,
+   "exports": [
+    "interface DemoCompanyDetails",
+    "const detalhesDeExemplo"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "call",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "meeting",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "Dados de exemplo da aba de detalhes da empresa no modo demonstração (J8). Antes, abrir uma empresa no modo demo mostrava o cabeçalho preenchido e as abas Contatos/Sinais/Timeline vazias, porque `useCompanyDetails` só consultava o banco e em demo não há organização logada. Aqui cada empresa de `DEMO_ …"
   },
   "src/lib/demoData.ts": {
    "path": "src/lib/demoData.ts",
@@ -140296,6 +142631,97 @@
     }
    ]
   },
+  "src/lib/demoDealModelo.ts": {
+   "path": "src/lib/demoDealModelo.ts",
+   "lines": 96,
+   "exports": [
+    "const DEMO_LEAD_SCORE_MODEL",
+    "const DEMO_DEAL_ACTIVITIES",
+    "const DEMO_ACTIVITY_ID"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "conversation_intel",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "meeting",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "email",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "call",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "note",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "// `LeadScoreModelPanel` e o historico do negocio dependiam de organizacao ativa"
+   ],
+   "doc": "Modelo de lead score e atividades de exemplo do modo demonstração (I2/I5). `LeadScoreModelPanel` e o historico do negocio dependiam de organizacao ativa e de deals fechados no banco: sem login a tela mostrava \"nenhum modelo\" e o drawer nao listava nada. Aqui ficam os dados no mesmo formato das RPCs …"
+  },
+  "src/lib/demoDeals.ts": {
+   "path": "src/lib/demoDeals.ts",
+   "lines": 54,
+   "exports": [
+    "const DEMO_DEAL_STAGES",
+    "const DEMO_DEALS"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "open",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "open",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "open",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "won",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "lost",
+     "kind": "escreve"
+    },
+    {
+     "field": "stage",
+     "value": "ds-ganho",
+     "kind": "compara"
+    },
+    {
+     "field": "stage",
+     "value": "ds-perdido",
+     "kind": "compara"
+    },
+    {
+     "field": "stage",
+     "value": "ds-perdido",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Negócios e etapas de exemplo do modo demonstração (J8). A view de Negócios ficava fora da demonstração (`DEMO_UNSUPPORTED_VIEWS` em `src/lib/demoViews.ts`) porque `useDeals`/`useDealStages` tinham `enabled` preso à organização ativa: sem login, a tela abria vazia. Este módulo entrega um funil determ …"
+  },
   "src/lib/demoRotas.ts": {
    "path": "src/lib/demoRotas.ts",
    "lines": 18,
@@ -140307,7 +142733,7 @@
   },
   "src/lib/demoViews.ts": {
    "path": "src/lib/demoViews.ts",
-   "lines": 42,
+   "lines": 41,
    "exports": [
     "const DEMO_UNSUPPORTED_VIEWS",
     "const shouldShowDemoNotice"
@@ -141490,7 +143916,7 @@
   },
   "src/lib/__tests__/apiRateLimit.test.ts": {
    "path": "src/lib/__tests__/apiRateLimit.test.ts",
-   "lines": 86,
+   "lines": 111,
    "is_test": true,
    "params": [
     {
@@ -141506,7 +143932,9 @@
     "avisa no ponto de atenção",
     "zera sempre na hora cheia seguinte",
     "trata chave sem uso registrado como consumo zero",
-    "ignora janelas com data inválida e horas futuras"
+    "ignora janelas com data inválida e horas futuras",
+    "usa o teto do plano no percentual consumido",
+    "acusa atencao quando o plano menor e quase esgotado"
    ]
   },
   "src/lib/__tests__/attribution.test.ts": {
@@ -141642,6 +144070,24 @@
     "diz de qual campanha veio o evento"
    ]
   },
+  "src/lib/__tests__/contentRecommendation.test.ts": {
+   "path": "src/lib/__tests__/contentRecommendation.test.ts",
+   "lines": 100,
+   "is_test": true,
+   "tests": [
+    "faixaDaEtapa",
+    "usa o estado terminal da etapa antes da probabilidade",
+    "fatia o funil aberto pela probabilidade",
+    "trata probabilidade ausente como abertura",
+    "recomendarConteudo",
+    "coloca a categoria da etapa no topo",
+    "descarta o que não pontuou e respeita o limite",
+    "dá motivo legível para cada recomendação",
+    "negócio perdido é empurrado para reativação",
+    "considera o setor da empresa quando informado",
+    "aceita os templates de demonstração sem quebrar"
+   ]
+  },
   "src/lib/__tests__/csv.test.ts": {
    "path": "src/lib/__tests__/csv.test.ts",
    "lines": 44,
@@ -141698,14 +144144,38 @@
     "reconhece apenas ganho e perdido"
    ]
   },
+  "src/lib/__tests__/demoCompanyDetails.test.ts": {
+   "path": "src/lib/__tests__/demoCompanyDetails.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "detalhesDeExemplo",
+    "preenche as quatro abas do modal, sem depender do banco",
+    "todo contato tem nome e papel, e todo sinal tem texto legivel",
+    "e deterministico: a mesma empresa mostra sempre o mesmo conteudo"
+   ]
+  },
+  "src/lib/__tests__/demoDeals.test.ts": {
+   "path": "src/lib/__tests__/demoDeals.test.ts",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "funil do modo demonstracao",
+    "a tela de negocios mostra o funil em vez do aviso de demo",
+    "todo negocio aponta para uma etapa existente",
+    "tem pelo menos um negocio aberto, um ganho e um perdido",
+    "negocio fechado tem data de fechamento e negocio aberto nao tem"
+   ]
+  },
   "src/lib/__tests__/demoViews.test.ts": {
    "path": "src/lib/__tests__/demoViews.test.ts",
-   "lines": 30,
+   "lines": 34,
    "is_test": true,
    "tests": [
     "shouldShowDemoNotice",
     "avisa nas views sem dados de exemplo quando a demonstração está ativa",
     "não avisa nas views que têm dados de exemplo",
+    "abre Configuracoes na demonstração: a aba da conta le só a própria sessão",
     "não avisa fora da demonstração",
     "cobre todas as views registradas: cada uma tem demonstração ou aviso"
    ]
@@ -142177,6 +144647,16 @@
     "avanca um dia, uma semana e um mes",
     "mensal em dia 31 nao transborda para o mes seguinte",
     "nao muta a data de referencia"
+   ]
+  },
+  "src/lib/__tests__/temaContraste.test.ts": {
+   "path": "src/lib/__tests__/temaContraste.test.ts",
+   "lines": 150,
+   "is_test": true,
+   "tests": [
+    "contraste dos temas (WCAG AA)",
+    "cobre os 12 temas do produto",
+    "mantem todo par texto/fundo em pelo menos 4,5:1"
    ]
   },
   "src/lib/__tests__/tracingBrowser.test.ts": {
@@ -148999,6 +151479,185 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/calendar-sync/calendario.ts": {
+   "path": "supabase/functions/calendar-sync/calendario.ts",
+   "lines": 227,
+   "exports": [
+    "type Provedor",
+    "interface Tarefa",
+    "interface Evento",
+    "interface Vinculo",
+    "function versaoDoConteudo",
+    "function eventoDaTarefa",
+    "interface Decisao",
+    "function decidir",
+    "function corpoGoogle",
+    "function corpoOutlook",
+    "function eventoDoProvedor",
+    "function tarefaDoEvento"
+   ],
+   "enums": [
+    {
+     "name": "Provedor",
+     "values": "gmail | outlook"
+    }
+   ],
+   "params": [
+    {
+     "name": "DURACAO_PADRAO_MS",
+     "value": "30"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "cancelled",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Regra que evita sobrescrita cruzada: cada lado e comparado com a versao que"
+   ],
+   "doc": "Traducao entre a tarefa do deal e o evento no provedor, para os dois lados. Nada aqui toca a rede: o que e decidido (empurrar? aceitar? ignorar?) sai pronto para o `index.ts` so executar. Assim o risco da sincronizacao fica coberto por teste offline, e nao por tentativa contra a API do provedor.",
+   "temporal": [
+    "const DURACAO_PADRAO_MS = 30 * 60 * 1000;"
+   ]
+  },
+  "supabase/functions/calendar-sync/decisao_test.ts": {
+   "path": "supabase/functions/calendar-sync/decisao_test.ts",
+   "lines": 165,
+   "status_values": [
+    {
+     "field": "status",
+     "value": "cancelled",
+     "kind": "escreve"
+    }
+   ]
+  },
+  "supabase/functions/calendar-sync/index.ts": {
+   "path": "supabase/functions/calendar-sync/index.ts",
+   "lines": 493,
+   "tables": [
+    {
+     "table": "email_accounts",
+     "op": "select"
+    },
+    {
+     "table": "deal_tasks",
+     "op": "select"
+    },
+    {
+     "table": "deal_tasks",
+     "op": "select"
+    },
+    {
+     "table": "deal_task_calendar_links",
+     "op": "select"
+    },
+    {
+     "table": "deal_task_calendar_links",
+     "op": "insert"
+    },
+    {
+     "table": "deal_task_calendar_links",
+     "op": "delete"
+    },
+    {
+     "table": "deal_task_calendar_links",
+     "op": "delete"
+    },
+    {
+     "table": "deal_tasks",
+     "op": "update"
+    },
+    {
+     "table": "deal_task_calendar_links",
+     "op": "update"
+    },
+    {
+     "table": "deal_task_calendar_links",
+     "op": "update"
+    },
+    {
+     "table": "deal_task_calendar_links",
+     "op": "update"
+    },
+    {
+     "table": "email_accounts",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "email_accounts": [
+     "access_token",
+     "active",
+     "email",
+     "expires_at",
+     "id",
+     "organization_id",
+     "provider",
+     "refresh_token"
+    ],
+    "deal_tasks": [
+     "completed",
+     "description",
+     "due_at",
+     "id",
+     "organization_id",
+     "title",
+     "updated_at"
+    ],
+    "deal_task_calendar_links": [
+     "email_account_id",
+     "evento_id",
+     "last_synced_at",
+     "task_id",
+     "versao_enviada",
+     "versao_recebida"
+    ]
+   },
+   "rpc": [
+    "default_org_for_current_user",
+    "is_org_member"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "Atualizar evento falhou (${r.status}): ${bruto?.error?.message ?? ",
+    "Conta sem refresh token; reconecte",
+    "Criar evento falhou (${r.status}): ${bruto?.error?.message ?? ",
+    "Ler evento falhou (${r.status}): ${bruto?.error?.message ?? ",
+    "OAuth nao configurado para ${conta.provider}",
+    "Provedor nao devolveu id do evento",
+    "Renovacao de token falhou (${tokens?.error ?? r.status}); reconecte a conta",
+    "Tarefa nao encontrada"
+   ],
+   "params": [
+    {
+     "name": "GOOGLE",
+     "value": "\"https://www.googleapis.com/calendar/v3\""
+    },
+    {
+     "name": "GRAPH",
+     "value": "\"https://graph.microsoft.com/v1.0\""
+    }
+   ],
+   "rule_comments": [
+    "// body: { action?: \"push\" | \"pull\" | \"both\", task_id?: string, organization_id?: string, limit?: number }"
+   ],
+   "doc": "Sincroniza a tarefa do deal com o evento no Google Calendar / Outlook. Antes disso a tarefa so virava um arquivo .ics baixado na mao: mudar a tarefa depois nao mexia no evento, e o evento nunca voltava. Agora o vinculo fica em `deal_task_calendar_links` e a decisao de quem manda em cada campo esta e …",
+   "calc_fns": [
+    {
+     "name": "tokenValido",
+     "params": "admin: SupabaseClient, conta: Conta,",
+     "body": "const expira = conta.expires_at ? new Date(conta.expires_at).getTime() : 0; if (expira > Date.now() + 30_000 && conta.access_token) return conta.access_token; if (!conta.refresh_token) throw new Error(\"Conta sem refresh token; reconecte\"); const google = conta.provider === \"gmail\"; const tokenUrl = google ? \"https://oauth2.googleapis.com/token\" : \"https://login.microsoftonline.com/common/oauth2/v2.0/token\"; const clientId = Deno.env.get(google ? \"GOOGLE_OAUTH_CLIENT_ID\" : \"MS_OAUTH_CLIENT_ID\") ? …"
+    }
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/campaign-dispatch/index.ts": {
    "path": "supabase/functions/campaign-dispatch/index.ts",
    "lines": 1211,
@@ -149993,7 +152652,7 @@
   },
   "supabase/functions/email-oauth-connect/index.ts": {
    "path": "supabase/functions/email-oauth-connect/index.ts",
-   "lines": 183,
+   "lines": 188,
    "tables": [
     {
      "table": "oauth_state_nonces",
@@ -150655,7 +153314,7 @@
   },
   "supabase/functions/extension-ingest/index.ts": {
    "path": "supabase/functions/extension-ingest/index.ts",
-   "lines": 321,
+   "lines": 319,
    "dyn_from": 6,
    "rpc": [
     "authenticate_api_key"
@@ -150672,10 +153331,6 @@
     {
      "name": "SCOPE_GENERICO",
      "value": "\"write\""
-    },
-    {
-     "name": "LIMITE_HORA",
-     "value": "300"
     },
     {
      "name": "TABELA_EMPRESA",
@@ -151302,7 +153957,7 @@
   },
   "supabase/functions/hubspot-sync/index.ts": {
    "path": "supabase/functions/hubspot-sync/index.ts",
-   "lines": 679,
+   "lines": 689,
    "tables": [
     {
      "table": "companies",
@@ -151329,6 +153984,10 @@
      "op": "select"
     },
     {
+     "table": "companies",
+     "op": "update"
+    },
+    {
      "table": "deals",
      "op": "select"
     },
@@ -151353,6 +154012,7 @@
     "companies": [
      "deleted_at",
      "hubspot_id",
+     "id",
      "organization_id"
     ],
     "deals": [
@@ -151533,6 +154193,17 @@
    "pagination": [
     "100",
     "200"
+   ]
+  },
+  "supabase/functions/hubspot-sync/__tests__/vinculo-da-empresa.test.ts": {
+   "path": "supabase/functions/hubspot-sync/__tests__/vinculo-da-empresa.test.ts",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "vinculo da empresa com o HubSpot",
+    "o push grava o hubspot_id da empresa logo depois do upsert",
+    "a migration cria a coluna que o pull usa",
+    "o cron pede as duas maos para os tres provedores"
    ]
   },
   "supabase/functions/instagram-connection-status/index.ts": {
@@ -153352,7 +156023,7 @@
     {
      "name": "InputSchema",
      "kind": "object",
-     "body": "{ company_name: z.string().min(2).max(200), departments: z.array(z.string().min(1).max(80)).min(1).max(20), organization_id: z.string().uuid(), company_id: z.string().uuid().optional(), session_id: z.string().uuid().optional(), max_per_department: z.number().int().min(1).max(50).default(25), bitrix_company_id: z.string().min(1).max(32).optional(), bitrix_user_id: z.string().min(1).max(32).optional(), }",
+     "body": "{ company_name: z.string().min(2).max(200), departments: z.array(z.string().min(1).max(80)).min(1).max(20), organization_id: z.string().uuid(), company_id: z.string().uuid().optional(), session_id: z.string().uuid().optional(), max_per_department: z.number().int().min(1).max(50).default(25), // Aceitos e IGNORADOS: o funil proprio nao usa id de card do Bitrix. Ficam no // contrato so para nao quebrar chamador antigo; nada e gravado a partir deles. bitrix_company_id: z.string().min(1).max(32).optional(), bitrix_user_id: z.string().min(1).max(32).optional(), }",
      "refines": [],
      "chain": []
     }
@@ -153780,7 +156451,7 @@
   },
   "supabase/functions/pipedrive-sync/index.ts": {
    "path": "supabase/functions/pipedrive-sync/index.ts",
-   "lines": 136,
+   "lines": 240,
    "tables": [
     {
      "table": "organization_members",
@@ -153792,7 +156463,19 @@
     },
     {
      "table": "companies",
+     "op": "select,update"
+    },
+    {
+     "table": "org_integrations",
+     "op": "update"
+    },
+    {
+     "table": "companies",
      "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "update"
     },
     {
      "table": "org_integrations",
@@ -153808,12 +156491,15 @@
     "org_integrations": [
      "config",
      "enabled",
+     "last_synced_at",
      "organization_id",
      "provider"
     ],
     "companies": [
      "deleted_at",
-     "organization_id"
+     "id",
+     "organization_id",
+     "pipedrive_id"
     ]
    },
    "env": [
@@ -153831,6 +156517,9 @@
     "admin"
    ],
    "doc": "Pipedrive sync edge function (item 40 da reverificacao). Empurra EMPRESAS da organizacao como organizacoes no Pipedrive, one-way como o HubSpot. A API do Pipedrive autentica por `api_token` na query string; o token fica em org_integrations (provider='pipedrive') e nunca volta ao navegador por esta f …",
+   "temporal": [
+    "new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();"
+   ],
    "pagination": [
     "100"
    ],
@@ -153838,11 +156527,12 @@
   },
   "supabase/functions/pipedrive-sync/pipedrive.ts": {
    "path": "supabase/functions/pipedrive-sync/pipedrive.ts",
-   "lines": 127,
+   "lines": 188,
    "exports": [
     "function comToken",
     "function corpoDaOrganizacao",
     "function acharOrganizacao",
+    "function organizacoesAlteradas",
     "interface ResultadoOrganizacao",
     "function gravarOrganizacao"
    ],
@@ -153850,6 +156540,7 @@
     "atualizacao falhou (${res.status}): ${(await res.text()).slice(0, 200)}",
     "criacao falhou (${res.status}): ${dados.error_info ?? dados.error ?? ",
     "empresa sem nome nao pode ir para o Pipedrive",
+    "leitura de organizacoes falhou (${res.status}): ${(await res.text()).slice(0, 200)}",
     "pesquisa Pipedrive falhou (${res.status}): ${(await res.text()).slice(0, 200)}"
    ],
    "params": [
@@ -153859,6 +156550,10 @@
     }
    ],
    "doc": "Transporte do Pipedrive: busca de organizacao e upsert. O Pipedrive aceita `api_token` na query string em vez de cabeçalho. Isso é intencional: o token vai por query porque é o modo que a API aceita para chamada de servidor; o valor nunca é gravado em log nem devolvido ao navegador por esta função."
+  },
+  "supabase/functions/pipedrive-sync/pull-e-vinculo_test.ts": {
+   "path": "supabase/functions/pipedrive-sync/pull-e-vinculo_test.ts",
+   "lines": 87
   },
   "supabase/functions/profile-avatar/index.ts": {
    "path": "supabase/functions/profile-avatar/index.ts",
@@ -154046,7 +156741,7 @@
   },
   "supabase/functions/public-api/index.ts": {
    "path": "supabase/functions/public-api/index.ts",
-   "lines": 824,
+   "lines": 1019,
    "tables": [
     {
      "table": "api_keys",
@@ -154091,6 +156786,10 @@
    "rpc": [
     "authenticate_api_key",
     "check_api_key_rate_limit",
+    "public_api_evento_assinatura",
+    "public_api_evento_desassinatura",
+    "public_api_evento_disparar_teste",
+    "public_api_eventos_zapier",
     "public_api_list",
     "touch_api_key",
     "verify_api_key"
@@ -154099,20 +156798,15 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "params": [
-    {
-     "name": "API_RATE_LIMIT_PER_HOUR",
-     "value": "600"
-    }
-   ],
    "rule_comments": [
     "GET    /companies?limit=&offset=",
     "GET    /events?limit=&after=&table=&action=  (Zapier polling trigger)",
-    "Limite de requisições por API key por hora (janela fixa, server-side)",
     "Só os campos de negócio legítimos abaixo passam; tudo mais é descartado",
     "Etapas 118 e 119: validacao no servidor. O formulario ja validava, mas a API",
     "Autentica a API key e devolve metadados + decisao de rate limit em UM",
     "constraint, as vezes o proprio SQL) nao pode ir para quem chama a API. O",
+    "eventos que o limite entregaria o mais novo antes dos anteriores.",
+    "Postgres (mesma regra do `webhook-dispatcher`), para nao existirem dois",
     "historico logo abaixo - min(Number(limit ?? 50), 200) e max(Number(offset",
     "(?limit=abc, ?limit=0, ?limit=-5) cai no caminho antigo, para nao trocar o",
     "Rate limit server-side por API key (janela fixa de 1h, RPC atômica)",
@@ -154135,7 +156829,7 @@
   },
   "supabase/functions/public-api/openapi.ts": {
    "path": "supabase/functions/public-api/openapi.ts",
-   "lines": 269,
+   "lines": 386,
    "exports": [
     "const PUBLIC_API_SPEC"
    ],
@@ -154232,6 +156926,66 @@
     },
     {
      "field": "type",
+     "value": "integer",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "array",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "object",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "object",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "string",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
      "value": "object",
      "kind": "escreve"
     },
@@ -154258,7 +157012,7 @@
   },
   "supabase/functions/public-api/publicApiSpec.test.ts": {
    "path": "supabase/functions/public-api/publicApiSpec.test.ts",
-   "lines": 97,
+   "lines": 125,
    "is_test": true,
    "doc": "A especificacao OpenAPI tem de descrever exatamente o que o roteador de `public-api` aceita. Sem esta guarda, uma rota nova passa a existir no codigo e continua invisivel para quem integra pelo `openapi.json`.",
    "tests": [
@@ -154268,6 +157022,7 @@
     "relatorios agregados estao na spec com os nomes reais",
     "toda operacao declara resposta de credencial recusada e de quota",
     "gravacao exige o cabecalho de idempotencia",
+    "a spec cobre o trigger, o REST Hook e o test trigger",
     "a spec inteira e serializavel (o endpoint devolve JSON puro)"
    ]
   },
@@ -154340,6 +157095,24 @@
      "body": "const empresas = nome === \"sectors\" || nome === \"sources\" || nome === \"summary\" ? await lerTudo(client, \"companies\", COLUNAS.companies, orgColuna, orgValor) : { linhas: [] as Linha[], erro: null }; const campanhas = nome === \"funnel\" || nome === \"campaigns\" || nome === \"summary\" ? await lerTudo(client, \"campaigns\", COLUNAS.campaigns, orgColuna, orgValor) : { linhas: [] as Linha[], erro: null }; const raspagens = nome === \"scrapes\" || nome === \"summary\" ? await lerTudo(client, \"scrape_jobs\", COLU …"
     }
    ]
+  },
+  "supabase/functions/public-api/url-publica.ts": {
+   "path": "supabase/functions/public-api/url-publica.ts",
+   "lines": 38,
+   "exports": [
+    "function ehUrlPublica"
+   ],
+   "rule_comments": [
+    "Gap G5: mesma regra de `public.public_api_url_publica()` (migration",
+    "a RPC faz sem subir Postgres. Se a regra mudar, mude nos dois.",
+    "`[::1]` nao pode virar host `[` na divisao por \":\"."
+   ],
+   "doc": "Gap G5: mesma regra de `public.public_api_url_publica()` (migration 20261223050000), em TypeScript puro, para o teste offline poder afirmar o que a RPC faz sem subir Postgres. Se a regra mudar, mude nos dois. Por que a checagem existe: a edge roda com service_role e a assinatura de webhook e' feita …",
+   "uses_service_role": true
+  },
+  "supabase/functions/public-api/url-publica_test.ts": {
+   "path": "supabase/functions/public-api/url-publica_test.ts",
+   "lines": 38
   },
   "supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts": {
    "path": "supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts",
@@ -154972,7 +157745,7 @@
   },
   "supabase/functions/salesforce-sync/index.ts": {
    "path": "supabase/functions/salesforce-sync/index.ts",
-   "lines": 158,
+   "lines": 253,
    "tables": [
     {
      "table": "organization_members",
@@ -154988,7 +157761,19 @@
     },
     {
      "table": "companies",
+     "op": "select,update"
+    },
+    {
+     "table": "org_integrations",
+     "op": "update"
+    },
+    {
+     "table": "companies",
      "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "update"
     },
     {
      "table": "org_integrations",
@@ -155005,12 +157790,15 @@
      "config",
      "enabled",
      "id",
+     "last_synced_at",
      "organization_id",
      "provider"
     ],
     "companies": [
      "deleted_at",
-     "organization_id"
+     "id",
+     "organization_id",
+     "salesforce_id"
     ]
    },
    "env": [
@@ -155028,17 +157816,27 @@
     "admin"
    ],
    "rule_comments": [
-    "isso e decisao de negocio, nao de codigo."
+    "diferentes por palpite, e isso moveria negocio de etapa sem o vendedor pedir."
    ],
-   "doc": "Salesforce sync edge function (item 40 da reverificacao). Empurra EMPRESAS da organizacao para o objeto Account do Salesforce, one-way como o HubSpot. Contas e oportunidades de volta (bidirecional) nao entram aqui: exigiriam escolher o dono de cada registro e como resolver conflito, e isso e decisao …",
+   "doc": "Salesforce sync edge function (item 40 da reverificacao; gap G6 / R3.6). Empurra EMPRESAS da organizacao para o objeto Account do Salesforce e, no pull, traz de volta Name/Phone/Industry/BillingCity das contas alteradas, casando pelo companies.salesforce_id. Oportunidade (Opportunity) nao entra no p …",
+   "temporal": [
+    "new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();"
+   ],
    "pagination": [
     "100"
    ],
    "uses_service_role": true
   },
+  "supabase/functions/salesforce-sync/pull-e-vinculo_test.ts": {
+   "path": "supabase/functions/salesforce-sync/pull-e-vinculo_test.ts",
+   "lines": 100,
+   "rule_comments": [
+    "`nextRecordsUrl` ser seguida (o SOQL devolve no maximo 2000 registros por"
+   ]
+  },
   "supabase/functions/salesforce-sync/salesforce.ts": {
    "path": "supabase/functions/salesforce-sync/salesforce.ts",
-   "lines": 184,
+   "lines": 254,
    "exports": [
     "interface ConfigSalesforce",
     "interface Tokens",
@@ -155046,11 +157844,14 @@
     "function corpoDaConta",
     "interface ResultadoConta",
     "function acharConta",
-    "function gravarConta"
+    "function gravarConta",
+    "interface ContaMudada",
+    "function contasAlteradas"
    ],
    "errors": [
     "atualizacao falhou (${res.status}): ${(await res.text()).slice(0, 200)}",
     "configure refresh_token + client_id (Connected App) ou cole um access_token",
+    "consulta Salesforce falhou (${res.status}): ${(await res.text()).slice(\n          0,\n          200,\n        )}",
     "consulta Salesforce falhou (${res.status}): ${(await res.text()).slice(0, 200)}",
     "criacao falhou (${res.status}): ${motivo}",
     "empresa sem nome nao pode ir para o Salesforce",
@@ -160186,7 +162987,7 @@
   },
   "supabase/migrations/20261217231300_search_path_fixo_em_toda_funcao_a045.sql": {
    "path": "supabase/migrations/20261217231300_search_path_fixo_em_toda_funcao_a045.sql",
-   "lines": 259
+   "lines": 272
   },
   "supabase/migrations/20261217231400_meta_de_vendas_grava_de_fato_a118.sql": {
    "path": "supabase/migrations/20261217231400_meta_de_vendas_grava_de_fato_a118.sql",
@@ -160214,6 +163015,58 @@
    "lines": 85,
    "uses_service_role": true
   },
+  "supabase/migrations/20261223010000_reaper_destrava_envio_ao_funil_proprio.sql": {
+   "path": "supabase/migrations/20261223010000_reaper_destrava_envio_ao_funil_proprio.sql",
+   "lines": 358,
+   "temporal": [
+    "AND created_at < now() - interval '1200 seconds'",
+    "AND updated_at < now() - interval '1800 seconds'"
+   ]
+  },
+  "supabase/migrations/20261223020000_lixeira_tabela_permitida_12_tabelas.sql": {
+   "path": "supabase/migrations/20261223020000_lixeira_tabela_permitida_12_tabelas.sql",
+   "lines": 39
+  },
+  "supabase/migrations/20261223030000_vinculo_externo_das_empresas_por_crm.sql": {
+   "path": "supabase/migrations/20261223030000_vinculo_externo_das_empresas_por_crm.sql",
+   "lines": 38
+  },
+  "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql": {
+   "path": "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql",
+   "lines": 80,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261223041000_cron_calendario_bidirecional.sql": {
+   "path": "supabase/migrations/20261223041000_cron_calendario_bidirecional.sql",
+   "lines": 90,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql": {
+   "path": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+   "lines": 426,
+   "temporal": [
+    "WHERE a.created_at > now() - interval '30 days'"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql": {
+   "path": "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql",
+   "lines": 103,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261223070000_rls_fecha_tabelas_sem_policy_r1_2.sql": {
+   "path": "supabase/migrations/20261223070000_rls_fecha_tabelas_sem_policy_r1_2.sql",
+   "lines": 35,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261223080000_toque_linkedin_no_negocio_c8.sql": {
+   "path": "supabase/migrations/20261223080000_toque_linkedin_no_negocio_c8.sql",
+   "lines": 27
+  },
+  "supabase/migrations/20261223090000_authenticated_dml_a016_reconstrucao_c9.sql": {
+   "path": "supabase/migrations/20261223090000_authenticated_dml_a016_reconstrucao_c9.sql",
+   "lines": 112
+  },
   "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql": {
    "path": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
    "lines": 306,
@@ -160231,6 +163084,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql": {
+   "path": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
+   "lines": 230,
+   "temporal": [
+    "(v_window + interval '1 hour');"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -160241,10 +163102,111 @@
   }
  },
  "git": {
-  "sha": "6511bc256c94842822ce1e69f1416f5c1592b33c",
+  "sha": "bbae029086009bc78f38dff62dcb7af7bbfaae2c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "bbae029",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(reaper): destrava o envio ao funil proprio e limpa os residuos do Bitrix (#727)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/GAPS-ENTERPRISE.md",
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "docs/prod-readiness.md",
+     "docs/runbooks/disaster-recovery.md",
+     "e2e/navigation.spec.ts",
+     "scripts/automation.config.json",
+     "scripts/check-auth-grants.sh",
+     "scripts/sql/auth-view-select-required.txt",
+     "scripts/sql/check-auth-table-select.sql",
+     "scripts/sql/check-auth-view-select.sql",
+     "src/components/lux/CompaniesView.tsx",
+     "src/components/lux/CompanyDetailModal.tsx",
+     "src/components/lux/DealsView.tsx",
+     "src/components/lux/PageTransition.tsx",
+     "src/components/lux/SettingsView.tsx",
+     "src/components/lux/__tests__/ConfirmacaoDestrutiva.test.tsx",
+     "src/components/lux/__tests__/PageTransition.cascata.test.tsx",
+     "src/components/lux/deals/DealDetailDrawer.tsx",
+     "src/components/lux/deals/DealTasksPanel.tsx",
+     "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
+     "src/components/lux/integrations/ApiKeysPanel.tsx",
+     "src/components/lux/lusha/LushaCreditUsagePanel.tsx",
+     "src/components/lux/lusha/OracleV2Panel.tsx",
+     "src/components/lux/lusha/StatusBadge.test.tsx",
+     "src/components/lux/monitoring/ReaperHistoryPanel.tsx",
+     "src/components/lux/motion-variants.ts",
+     "src/components/lux/settings/NextBestActionPanel.tsx",
+     "src/components/lux/settings/__tests__/NextBestActionPanel.toque-linkedin.test.tsx",
+     "src/components/ui/toast.tsx",
+     "src/hooks/__tests__/useDealsInvalidation.test.ts",
+     "src/hooks/__tests__/useDemoDealData.test.ts",
+     "src/hooks/__tests__/useLushaCreditUsage.test.ts",
+     "src/hooks/useApiKeys.ts",
+     "src/hooks/useCompanyDetails.ts",
+     "src/hooks/useDeals.ts",
+     "src/hooks/useLeadScoreModel.ts",
+     "src/hooks/useLushaCreditUsage.ts",
+     "src/hooks/useNextBestActions.ts",
+     "src/hooks/useOracleV2.ts",
+     "src/hooks/useReaperHistory.ts",
+     "src/hooks/useRecommendedContent.ts",
+     "src/index.css",
+     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+     "src/integrations/supabase/types.ts",
+     "src/integrations/supabase/withOrg.ts",
+     "src/lib/__tests__/apiRateLimit.test.ts",
+     "src/lib/__tests__/contentRecommendation.test.ts",
+     "src/lib/__tests__/demoCompanyDetails.test.ts",
+     "src/lib/__tests__/demoDeals.test.ts",
+     "src/lib/__tests__/demoViews.test.ts",
+     "src/lib/__tests__/temaContraste.test.ts",
+     "src/lib/apiRateLimit.ts",
+     "src/lib/contentRecommendation.ts",
+     "src/lib/demoCompanyDetails.ts",
+     "src/lib/demoDealModelo.ts",
+     "src/lib/demoDeals.ts",
+     "src/lib/demoViews.ts",
+     "supabase/config.toml",
+     "supabase/functions/calendar-sync/calendario.ts",
+     "supabase/functions/calendar-sync/decisao_test.ts",
+     "supabase/functions/calendar-sync/index.ts",
+     "supabase/functions/email-oauth-connect/index.ts",
+     "supabase/functions/extension-ingest/index.ts",
+     "supabase/functions/hubspot-sync/__tests__/vinculo-da-empresa.test.ts",
+     "supabase/functions/hubspot-sync/index.ts",
+     "supabase/functions/oracle-search-decisors/index.ts",
+     "supabase/functions/pipedrive-sync/index.ts",
+     "supabase/functions/pipedrive-sync/pipedrive.ts",
+     "supabase/functions/pipedrive-sync/pull-e-vinculo_test.ts",
+     "supabase/functions/public-api/index.ts",
+     "supabase/functions/public-api/openapi.ts",
+     "supabase/functions/public-api/publicApiSpec.test.ts",
+     "supabase/functions/public-api/url-publica.ts",
+     "supabase/functions/public-api/url-publica_test.ts",
+     "supabase/functions/retired.txt",
+     "supabase/functions/salesforce-sync/index.ts",
+     "supabase/functions/salesforce-sync/pull-e-vinculo_test.ts",
+     "supabase/functions/salesforce-sync/salesforce.ts",
+     "supabase/migrations/20261213190000_cron_sync_crm_diario.sql",
+     "supabase/migrations/20261217231300_search_path_fixo_em_toda_funcao_a045.sql",
+     "supabase/migrations/20261223010000_reaper_destrava_envio_ao_funil_proprio.sql",
+     "supabase/migrations/20261223020000_lixeira_tabela_permitida_12_tabelas.sql",
+     "supabase/migrations/20261223030000_vinculo_externo_das_empresas_por_crm.sql",
+     "supabase/migrations/20261223040000_calendario_bidirecional_por_tarefa.sql",
+     "supabase/migrations/20261223041000_cron_calendario_bidirecional.sql",
+     "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+     "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql",
+     "supabase/migrations/20261223070000_rls_fecha_tabelas_sem_policy_r1_2.sql",
+     "supabase/migrations/20261223080000_toque_linkedin_no_negocio_c8.sql",
+     "supabase/migrations/20261223090000_authenticated_dml_a016_reconstrucao_c9.sql",
+     "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
+     "tailwind.config.ts"
+    ]
+   },
    {
     "sha": "6511bc2",
     "date": "2026-12-24",
@@ -160982,19 +163944,6 @@
      "docs/auditoria-orfaos/2026-12-17/scripts/knip.json",
      "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs"
     ]
-   },
-   {
-    "sha": "29417eb",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(empresas): selo de visibilidade restrita na lista de empresas e campanhas (gap A4) (#688)",
-    "files": [
-     "src/components/lux/CampaignsView.tsx",
-     "src/components/lux/SeloVisibilidade.tsx",
-     "src/components/lux/__tests__/CompanyTableRow.test.tsx",
-     "src/components/lux/__tests__/SeloVisibilidade.test.tsx",
-     "src/components/lux/companies/CompanyTableRow.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -161005,6 +163954,18 @@
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     5
+   ],
+   [
+    "src/components/lux/SettingsView.tsx",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
+    "supabase/functions/oracle-search-decisors/index.ts",
+    3
    ],
    [
     "supabase/functions/lusha-search/index.ts",
@@ -161031,51 +163992,39 @@
     3
    ],
    [
-    "supabase/functions/lusha-reveal/index.ts",
+    ".github/workflows/ci.yml",
     2
    ],
    [
-    "supabase/functions/oracle-search-decisors/index.ts",
+    "docs/auditoria-planejado/02-gaps-enterprise.md",
     2
    ],
    [
-    "src/hooks/__tests__/useRateLimit.registroLogin.test.ts",
+    "docs/runbooks/disaster-recovery.md",
     2
    ],
    [
-    "src/hooks/useRateLimit.ts",
+    "scripts/automation.config.json",
     2
    ],
    [
-    "supabase/functions/auth-rate-limit/index.ts",
+    "src/components/lux/CompaniesView.tsx",
     2
    ],
    [
-    "index.html",
+    "src/components/lux/CompanyDetailModal.tsx",
     2
    ],
    [
-    "src/__tests__/cabecalhos-de-seguranca.test.ts",
+    "src/components/lux/DealsView.tsx",
     2
    ],
    [
-    "src/hooks/useLoginForm.ts",
+    "src/components/lux/PageTransition.tsx",
     2
    ],
    [
-    "supabase/functions/rls-tests/_fixtures.ts",
-    2
-   ],
-   [
-    "vercel.json",
-    2
-   ],
-   [
-    "scripts/sql/authenticated-required.txt",
-    2
-   ],
-   [
-    "scripts/sql/check-auth-gates.sql",
+    "src/components/lux/__tests__/ConfirmacaoDestrutiva.test.tsx",
     2
    ]
   ]

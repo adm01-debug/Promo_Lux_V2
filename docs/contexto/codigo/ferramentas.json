@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1181)",
-   "SQL (505)",
+   "TypeScript (1202)",
+   "SQL (518)",
    "Markdown (130)",
    "JSON (42)",
    "JavaScript (33)",
-   "Shell (27)",
+   "Shell (28)",
    "YAML (15)",
    "Python (7)"
   ],
@@ -232,6 +232,7 @@
     "scripts/check-anon-grants-view.sh",
     "scripts/check-anon-grants.sh",
     "scripts/check-audit-triggers.sh",
+    "scripts/check-auth-grants.sh",
     "scripts/check-encoding.sh",
     "scripts/check-function-grants.sh",
     "scripts/check-hardcoded-secrets.sh",
@@ -973,7 +974,15 @@
     "arquivos": 16
    },
    {
+    "host": "www.linkedin.com",
+    "arquivos": 8
+   },
+   {
     "host": "exemplo.com",
+    "arquivos": 7
+   },
+   {
+    "host": "graph.microsoft.com",
     "arquivos": 7
    },
    {
@@ -981,7 +990,7 @@
     "arquivos": 7
    },
    {
-    "host": "www.linkedin.com",
+    "host": "oauth2.googleapis.com",
     "arquivos": 7
    },
    {
@@ -989,11 +998,7 @@
     "arquivos": 6
    },
    {
-    "host": "graph.microsoft.com",
-    "arquivos": 6
-   },
-   {
-    "host": "oauth2.googleapis.com",
+    "host": "login.microsoftonline.com",
     "arquivos": 6
    },
    {
@@ -1001,19 +1006,15 @@
     "arquivos": 6
    },
    {
+    "host": "x.com",
+    "arquivos": 6
+   },
+   {
     "host": "br.linkedin.com",
     "arquivos": 5
    },
    {
-    "host": "login.microsoftonline.com",
-    "arquivos": 5
-   },
-   {
     "host": "supabase.atomicabr.com.br",
-    "arquivos": 5
-   },
-   {
-    "host": "x.com",
     "arquivos": 5
    },
    {
@@ -1042,6 +1043,10 @@
    },
    {
     "host": "connector-gateway.lovable.dev",
+    "arquivos": 3
+   },
+   {
+    "host": "www.googleapis.com",
     "arquivos": 3
    },
    {
@@ -1106,10 +1111,6 @@
    },
    {
     "host": "www.acme.com",
-    "arquivos": 2
-   },
-   {
-    "host": "www.googleapis.com",
     "arquivos": 2
    },
    {
@@ -1361,6 +1362,10 @@
     "arquivos": 1
    },
    {
+    "host": "hooks.zapier.com",
+    "arquivos": 1
+   },
+   {
     "host": "horizonte.eng.br",
     "arquivos": 1
    },
@@ -1386,6 +1391,10 @@
    },
    {
     "host": "logo.clearbit.com",
+    "arquivos": 1
+   },
+   {
+    "host": "lux.app",
     "arquivos": 1
    },
    {
@@ -1445,6 +1454,10 @@
     "arquivos": 1
    },
    {
+    "host": "printer.local",
+    "arquivos": 1
+   },
+   {
     "host": "production.invalid",
     "arquivos": 1
    },
@@ -1458,10 +1471,6 @@
    },
    {
     "host": "projeto.supabase.co.evil.com",
-    "arquivos": 1
-   },
-   {
-    "host": "promobrindes.bitrix24.com.br",
     "arquivos": 1
    },
    {
@@ -1505,6 +1514,10 @@
     "arquivos": 1
    },
    {
+    "host": "servidor.internal",
+    "arquivos": 1
+   },
+   {
     "host": "siem.empresa.com",
     "arquivos": 1
    },
@@ -1545,7 +1558,15 @@
     "arquivos": 1
    },
    {
+    "host": "webhook.site",
+    "arquivos": 1
+   },
+   {
     "host": "www.ambev.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "x.my.salesforce.com",
     "arquivos": 1
    },
    {
@@ -1578,6 +1599,7 @@
    "admin-list-companies",
    "audit-stream-runner",
    "bi-embed",
+   "calendar-sync",
    "campaign-dispatch",
    "campaign-enqueue-recipients",
    "circuit-breaker-alerts",
@@ -1772,6 +1794,7 @@
    "default_role_permissions",
    "has_org_role",
    "has_role",
+   "is_org_member",
    "is_places_api_new_enabled",
    "set_require_admin_mfa_flag"
   ],

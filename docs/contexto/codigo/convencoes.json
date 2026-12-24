@@ -12,24 +12,24 @@
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (121)",
+   "src/hooks (122)",
    "src/components (4)",
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (88)",
+   "src/lib (92)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (349)",
+   "co-localizado (__tests__) (357)",
    "co-localizado (*.test) (34)",
    "e2e/ (20)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/sql (13)",
+   "scripts/sql (15)",
    "scripts/ci (5)",
    "scripts/inventario (4)"
   ],
@@ -41,9 +41,9 @@
  "nomenclatura": {
   "componentes": "PascalCase (90%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (74%)",
+  "servicos": "camelCase (75%)",
   "edge_functions": "kebab-case (96%)",
-  "tabelas": "snake_case (92%)"
+  "tabelas": "snake_case (91%)"
  },
  "barrels_index": 0,
  "extensao_componentes": [
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(reaper): destrava o envio ao funil proprio e limpa os residuos do Bitrix (#727)",
    "feat(gmaps): interruptor \"Places API (New)\" passa a valer na raspagem (#730)",
    "fix(functions): 14 funcoes voltam a atender a tela (#736)",
    "fix(seguranca): a trava de login volta a valer para quem usa a tela (#735)",
-   "feat(seguranca): prepara verificacao antirrobo no login (A-021) (#734)",
-   "fix(seguranca): usa o IP real do visitante nas funcoes (#733)"
+   "feat(seguranca): prepara verificacao antirrobo no login (A-021) (#734)"
   ]
  },
  "pr_template": null,

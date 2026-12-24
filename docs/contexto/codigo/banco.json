@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 487,
+ "migrations": 498,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
  "avisos": [
-  "49 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "52 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -109,6 +109,7 @@
   "api_latency_percentiles",
   "api_latency_stats",
   "api_latency_trend",
+  "api_org_quota",
   "apollo_cache_get",
   "apollo_cache_put",
   "apollo_rate_consume",
@@ -284,6 +285,7 @@
   "message_channel_passphrase",
   "message_channel_save",
   "message_channel_secret",
+  "minha_quota_api",
   "my_account_deletion_request",
   "my_deletion_dsar_status",
   "nba_recommend",
@@ -332,9 +334,15 @@
   "prune_qa_reaper_runs",
   "prune_rate_limit_windows",
   "prune_scheduled_report_runs",
+  "public_api_event_stream_espelhar",
+  "public_api_evento_assinatura",
+  "public_api_evento_desassinatura",
+  "public_api_evento_disparar_teste",
+  "public_api_eventos_zapier",
   "public_api_events",
   "public_api_list",
   "public_api_me",
+  "public_api_url_publica",
   "purge_dead_letter",
   "purge_soft_deleted",
   "quer_notificacao",
@@ -482,6 +490,13 @@
    "evento": "insert",
    "tabela": "audit_logs",
    "funcao": "garante_org_existente_no_log"
+  },
+  {
+   "nome": "trg_public_api_event_stream_espelhar",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "audit_logs",
+   "funcao": "public_api_event_stream_espelhar"
   },
   {
    "nome": "tr_update_auth_rate_limits_updated_at",
@@ -775,6 +790,13 @@
    "quando": "before",
    "evento": "update",
    "tabela": "deal_stages",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_dtc_links_updated",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "deal_task_calendar_links",
    "funcao": "update_updated_at_column"
   },
   {
@@ -1240,6 +1262,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_plans_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "plans",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "trigger_ponto_ajustes_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1622,6 +1651,12 @@
    "agenda": "*/5 * * * *",
    "migration": "20261214231000_audit_stream_cron.sql",
    "chama_edge": "audit-stream-runner"
+  },
+  {
+   "nome": "calendar-sync-30min",
+   "agenda": "*/30 * * * *",
+   "migration": "20261223041000_cron_calendario_bidirecional.sql",
+   "chama_edge": "calendar-sync"
   },
   {
    "nome": "campaign-dispatch-10min",
@@ -3799,7 +3834,8 @@
    ],
    "triggers": [
     "audit_logs_append_only",
-    "garante_org_existente_no_log"
+    "garante_org_existente_no_log",
+    "trg_public_api_event_stream_espelhar"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -7361,6 +7397,13 @@
      "default": null,
      "ref": null
     },
+    "hubspot_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": true,
@@ -7522,6 +7565,13 @@
      "default": null,
      "ref": null
     },
+    "pipedrive_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "place_id": {
      "tipo": "text",
      "nn": false,
@@ -7580,6 +7630,13 @@
     },
     "review_count": {
      "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "salesforce_id": {
+     "tipo": "text",
      "nn": false,
      "pk": false,
      "default": null,
@@ -7709,9 +7766,24 @@
      "unico": false
     },
     {
+     "nome": "companies_org_hubspot_id_idx",
+     "colunas": "organization_id, hubspot_id",
+     "unico": false
+    },
+    {
+     "nome": "companies_org_pipedrive_id_idx",
+     "colunas": "organization_id, pipedrive_id",
+     "unico": false
+    },
+    {
      "nome": "companies_org_place_id_uk",
      "colunas": "organization_id, place_id",
      "unico": true
+    },
+    {
+     "nome": "companies_org_salesforce_id_idx",
+     "colunas": "organization_id, salesforce_id",
+     "unico": false
     },
     {
      "nome": "companies_rating_idx",
@@ -7912,7 +7984,11 @@
     "website": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "hubspot_id",
+     "salesforce_id",
+     "pipedrive_id"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 23,
@@ -9226,7 +9302,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "_shared",
     "conversation-intel"
@@ -9674,6 +9750,151 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "deal_task_calendar_links": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "email_account_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "email_accounts"
+    },
+    "evento_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "last_error": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_synced_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "task_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "deal_tasks"
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "versao_enviada": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "versao_recebida": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Admins delete task calendar links",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Members view task calendar links",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "SDR+ insert task calendar links",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "SDR+ update task calendar links",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Service task calendar links",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_dtc_links_conta",
+     "colunas": "email_account_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_dtc_links_org",
+     "colunas": "organization_id",
+     "unico": false
+    },
+    {
+     "nome": "ux_dtc_links_evento",
+     "colunas": "email_account_id, evento_id",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "email_account_id->email_accounts",
+    "task_id->deal_tasks"
+   ],
+   "criada_em": "20261223040000_calendario_bidirecional_por_tarefa.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "calendar-sync"
+   ],
+   "triggers": [
+    "trg_dtc_links_updated"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "deal_tasks": {
    "colunas": {
     "assigned_to": {
@@ -9835,6 +10056,11 @@
      "unico": false
     },
     {
+     "nome": "idx_deal_tasks_org_due",
+     "colunas": "organization_id, due_at",
+     "unico": false
+    },
+    {
      "nome": "idx_deal_tasks_responsavel",
      "colunas": "organization_id, assigned_to, completed",
      "unico": false
@@ -9875,7 +10101,9 @@
     "so_no_types": []
    },
    "usada_no_front": 3,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "calendar-sync"
+   ],
    "triggers": [
     "trg_deal_tasks_updated"
    ],
@@ -10795,6 +11023,7 @@
    "usada_no_front": 2,
    "usada_em_edges": [
     "_shared",
+    "calendar-sync",
     "campaign-dispatch",
     "email-oauth-callback",
     "email-oauth-disconnect",
@@ -11819,6 +12048,12 @@
      "nome": "Health checks are viewable by authenticated users",
      "comando": "select",
      "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "health_checks_select_authenticated",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -18186,6 +18421,13 @@
   },
   "organizations": {
    "colunas": {
+    "api_rate_limit_override": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "cnpj_auto_enrich_enabled": {
      "tipo": "boolean",
      "nn": true,
@@ -18242,6 +18484,13 @@
      "default": null,
      "ref": null
     },
+    "plan_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "plans"
+    },
     "scim_token_hash": {
      "tipo": "text",
      "nn": false,
@@ -18292,7 +18541,9 @@
     }
    ],
    "indices": [],
-   "fks": [],
+   "fks": [
+    "plan_id->plans"
+   ],
    "criada_em": "20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql",
    "colunas_types": {
     "cnpj_auto_enrich_enabled": "boolean",
@@ -18308,7 +18559,10 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "plan_id",
+     "api_rate_limit_override"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 3,
@@ -18917,6 +19171,91 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "plans": {
+   "colunas": {
+    "api_rate_limit_per_hour": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ordem": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "slug": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "plans_select_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "service_role_full_plans",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261223210000_quota_api_publica_por_plano_g4.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_plans_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "profiles": {
    "colunas": {
     "avatar_url": {
@@ -19035,6 +19374,103 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "public_api_event_stream": {
+   "colunas": {
+    "action": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "actor_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "audit_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "metadata": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "new_data": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "record_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "seq": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "table_name": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "public_api_event_stream_select_org",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_public_api_event_stream_org_seq",
+     "colunas": "organization_id, seq",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261223050000_public_api_plataforma_de_automacao.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "push_subscriptions": {
    "colunas": {
@@ -19276,6 +19712,13 @@
      "default": "0",
      "ref": null
     },
+    "crm_requeued": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
     "duration_ms": {
      "tipo": "int",
      "nn": false,
@@ -19392,8 +19835,8 @@
    "fks": [],
    "criada_em": "20260723134028_4f3b5c29-1e04-4d63-95d1-2bb0f069e917.sql",
    "colunas_types": {
-    "bitrix_requeued": "number",
     "cnpj_requeued": "number",
+    "crm_requeued": "number",
     "duration_ms": "number | null",
     "id": "string",
     "instagram_dead": "number",
@@ -19408,7 +19851,9 @@
     "webhook_requeued": "number"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "bitrix_requeued"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -25396,7 +25841,7 @@
   {
    "nome": "default_org_for_current_user",
    "definida": true,
-   "usada_em": 10
+   "usada_em": 11
   },
   {
    "nome": "default_role_permissions",
@@ -25574,6 +26019,11 @@
    "usada_em": 1
   },
   {
+   "nome": "is_org_member",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "is_places_api_new_enabled",
    "definida": true,
    "usada_em": 2
@@ -25644,6 +26094,11 @@
    "usada_em": 1
   },
   {
+   "nome": "minha_quota_api",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "my_account_deletion_request",
    "definida": true,
    "usada_em": 1
@@ -25705,6 +26160,26 @@
   },
   {
    "nome": "pii_scan",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "public_api_evento_assinatura",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "public_api_evento_desassinatura",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "public_api_evento_disparar_teste",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "public_api_eventos_zapier",
    "definida": true,
    "usada_em": 1
   },

@@ -962,7 +962,7 @@
     "CompaniesView"
    ],
    "export_default": null,
-   "linhas": 726,
+   "linhas": 731,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",
@@ -1167,13 +1167,14 @@
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 426,
+   "linhas": 430,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
     "useCnpjEnrich",
     "useCompanyDetails",
-    "useCompanyLifecycle"
+    "useCompanyLifecycle",
+    "useDemo"
    ],
    "tabelas": [
     "companies"
@@ -1416,14 +1417,16 @@
     "DealDetailDrawer"
    ],
    "export_default": null,
-   "linhas": 398,
+   "linhas": 458,
    "dominio": "components/lux",
    "hooks_locais": [
     "useConfirm",
     "useDealActivities",
     "useDealStages",
     "useDeals",
-    "useLostReasons"
+    "useDemo",
+    "useLostReasons",
+    "useRecommendedContent"
    ],
    "tabelas": [],
    "edges": [
@@ -1438,7 +1441,7 @@
     "DealTasksPanel"
    ],
    "export_default": null,
-   "linhas": 233,
+   "linhas": 280,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -1512,12 +1515,13 @@
     "DealsView"
    ],
    "export_default": null,
-   "linhas": 246,
+   "linhas": 253,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDealPredictions",
     "useDealStages",
     "useDeals",
+    "useDemo",
     "useLeadScores",
     "useTaskReminders"
    ],
@@ -1786,12 +1790,13 @@
     "ApiKeysPanel"
    ],
    "export_default": null,
-   "linhas": 200,
+   "linhas": 213,
    "dominio": "components/lux",
    "hooks_locais": [
     "useApiKeyRateUsage",
     "useApiKeys",
-    "useConfirmarAcao"
+    "useConfirmarAcao",
+    "useQuotaDaApi"
    ],
    "tabelas": [],
    "edges": [],
@@ -2243,7 +2248,7 @@
     "OracleV2Panel"
    ],
    "export_default": null,
-   "linhas": 913,
+   "linhas": 901,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -2925,7 +2930,7 @@
     "ReaperHistoryPanel"
    ],
    "export_default": null,
-   "linhas": 267,
+   "linhas": 271,
    "dominio": "components/lux",
    "hooks_locais": [
     "usePermissions",
@@ -3664,10 +3669,11 @@
   {
    "arquivo": "src/components/lux/PageTransition.tsx",
    "exports": [
+    "MotionSection",
     "PageTransition"
    ],
    "export_default": null,
-   "linhas": 52,
+   "linhas": 65,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4050,12 +4056,13 @@
     "NextBestActionPanel"
    ],
    "export_default": null,
-   "linhas": 211,
+   "linhas": 220,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDismissNextBestAction",
     "useNextBestActions",
-    "useRefreshNextBestActions"
+    "useRefreshNextBestActions",
+    "useRegistrarToqueLinkedin"
    ],
    "tabelas": [],
    "edges": [],
@@ -4218,11 +4225,12 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 500,
+   "linhas": 511,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
     "useCan",
+    "useDemo",
     "useUnsavedChanges"
    ],
    "tabelas": [
@@ -5032,7 +5040,7 @@
     "ToastViewport"
    ],
    "export_default": null,
-   "linhas": 112,
+   "linhas": 113,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],

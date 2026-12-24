@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 804,
- "arestas": 2910,
+ "nos": 817,
+ "arestas": 2941,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 157
+   "importado_por": 158
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
-   "importado_por": 106
+   "importado_por": 107
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 77
+   "importado_por": 78
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 71
+   "importado_por": 72
   },
   {
    "arquivo": "src/components/ui/label.tsx",
@@ -69,16 +69,16 @@
    "importado_por": 40
   },
   {
+   "arquivo": "src/contexts/demo-context.ts",
+   "importado_por": 38
+  },
+  {
    "arquivo": "src/lib/write-guard.ts",
    "importado_por": 38
   },
   {
    "arquivo": "supabase/functions/_shared/cron-auth.ts",
    "importado_por": 36
-  },
-  {
-   "arquivo": "src/contexts/demo-context.ts",
-   "importado_por": 31
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -102,7 +102,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/fetch-timeout.ts",
-   "importado_por": 26
+   "importado_por": 27
   },
   {
    "arquivo": "src/hooks/usePermissions.ts",
@@ -122,7 +122,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/log-estruturado.ts",
-   "importado_por": 19
+   "importado_por": 20
   },
   {
    "arquivo": "src/components/lux/monitoring/PainelComEstado.tsx",
@@ -166,7 +166,7 @@
   }
  ],
  "ciclos": {
-  "total": 7,
+  "total": 8,
   "maiores": [
    {
     "tamanho": 9,
@@ -180,6 +180,15 @@
      "src/hooks/useNavigationHistory.ts",
      "src/lib/acaoDeAtalho.ts",
      "src/lib/viewRegistry.ts"
+    ]
+   },
+   {
+    "tamanho": 4,
+    "arquivos": [
+     "src/hooks/useDeals.ts",
+     "src/hooks/useLeadScoreModel.ts",
+     "src/lib/demoDealModelo.ts",
+     "src/lib/demoDeals.ts"
     ]
    },
    {
@@ -238,7 +247,11 @@
   "public/sw.js",
   "src/components/lux/lusha/DecisionMakersGrid.test-d.ts",
   "src/integrations/lovable/index.ts",
-  "src/lib/mcp/index.ts"
+  "src/lib/mcp/index.ts",
+  "supabase/functions/calendar-sync/decisao_test.ts",
+  "supabase/functions/pipedrive-sync/pull-e-vinculo_test.ts",
+  "supabase/functions/public-api/url-publica_test.ts",
+  "supabase/functions/salesforce-sync/pull-e-vinculo_test.ts"
  ],
  "modulos_mais_acoplados": [
   {

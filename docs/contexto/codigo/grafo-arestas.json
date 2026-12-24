@@ -311,6 +311,7 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/tabs.tsx",
    "src/contexts/active-org-context.ts",
+   "src/contexts/demo-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/useCnpjEnrich.ts",
    "src/hooks/useCompanyDetails.ts",
@@ -405,6 +406,7 @@
    "src/components/lux/deals/StagesManagerDialog.tsx",
    "src/components/lux/permissions/PermissionGate.tsx",
    "src/components/ui/button.tsx",
+   "src/contexts/demo-context.ts",
    "src/hooks/useDealPredictions.ts",
    "src/hooks/useDeals.ts",
    "src/hooks/useLeadScores.ts",
@@ -700,6 +702,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/exportCSV.ts"
   ],
+  "src/components/lux/PageTransition.tsx": [
+   "src/components/lux/motion-variants.ts"
+  ],
   "src/components/lux/PlacesApiNewToggle.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -789,6 +794,7 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/switch.tsx",
    "src/contexts/auth-context.ts",
+   "src/contexts/demo-context.ts",
    "src/hooks/unsaved-changes-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/usePermissions.ts",
@@ -1298,9 +1304,11 @@
    "src/components/ui/sheet.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/textarea.tsx",
+   "src/contexts/demo-context.ts",
    "src/hooks/confirm-context.ts",
    "src/hooks/useDeals.ts",
    "src/hooks/useLostReasons.ts",
+   "src/hooks/useRecommendedContent.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/audio-ligacao.ts",
    "src/lib/deal-stages.ts"
@@ -1315,8 +1323,10 @@
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
    "src/hooks/confirm-context.ts",
+   "src/hooks/use-toast.ts",
    "src/hooks/useDeals.ts",
    "src/hooks/useOrganizations.ts",
+   "src/integrations/supabase/client.ts",
    "src/lib/ical.ts",
    "src/lib/task-recurrence.ts",
    "src/lib/utils.ts"
@@ -2736,7 +2746,8 @@
   ],
   "src/hooks/useCompanyDetails.ts": [
    "src/integrations/supabase/withOrg.ts",
-   "src/lib/companyTimeline.ts"
+   "src/lib/companyTimeline.ts",
+   "src/lib/demoCompanyDetails.ts"
   ],
   "src/hooks/useCompanyFirmographics.ts": [
    "src/integrations/supabase/withOrg.ts"
@@ -2803,10 +2814,13 @@
   "src/hooks/useDeals.ts": [
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
+   "src/contexts/demo-context.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/api/workflows.ts",
    "src/lib/deal-stage-erros.ts",
+   "src/lib/demoDealModelo.ts",
+   "src/lib/demoDeals.ts",
    "src/lib/mensagensDeErro.ts",
    "src/lib/task-recurrence.ts",
    "src/lib/write-guard.ts"
@@ -2895,7 +2909,9 @@
   ],
   "src/hooks/useLeadScoreModel.ts": [
    "src/contexts/active-org-context.ts",
-   "src/integrations/supabase/client.ts"
+   "src/contexts/demo-context.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/demoDealModelo.ts"
   ],
   "src/hooks/useLeadScores.ts": [
    "src/contexts/auth-context.ts",
@@ -2947,7 +2963,8 @@
   ],
   "src/hooks/useNextBestActions.ts": [
    "src/contexts/active-org-context.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/withOrg.ts"
   ],
   "src/hooks/useNotificationCount.ts": [
    "src/contexts/demo-context.ts",
@@ -3064,6 +3081,11 @@
   ],
   "src/hooks/useRecentViews.ts": [
    "src/hooks/useNavigationHistory.ts"
+  ],
+  "src/hooks/useRecommendedContent.ts": [
+   "src/contexts/demo-context.ts",
+   "src/hooks/useEmailTemplates.ts",
+   "src/lib/contentRecommendation.ts"
   ],
   "src/hooks/useResilienceComparison.ts": [
    "src/lib/resilience/compareReport.ts"
@@ -3201,8 +3223,19 @@
   "src/lib/csv.ts": [
    "src/lib/exportCSV.ts"
   ],
+  "src/lib/demoCompanyDetails.ts": [
+   "src/lib/companyTimeline.ts",
+   "src/lib/demoData.ts"
+  ],
   "src/lib/demoData.ts": [
    "src/hooks/useDashboardData.ts"
+  ],
+  "src/lib/demoDealModelo.ts": [
+   "src/hooks/useDeals.ts",
+   "src/hooks/useLeadScoreModel.ts"
+  ],
+  "src/lib/demoDeals.ts": [
+   "src/hooks/useDeals.ts"
   ],
   "src/lib/demoViews.ts": [
    "src/hooks/useNavigationHistory.ts"
@@ -3589,6 +3622,15 @@
    "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/public-api/reports.ts"
   ],
+  "supabase/functions/calendar-sync/decisao_test.ts": [
+   "supabase/functions/calendar-sync/calendario.ts"
+  ],
+  "supabase/functions/calendar-sync/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/calendar-sync/calendario.ts"
+  ],
   "supabase/functions/campaign-dispatch/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
@@ -3860,6 +3902,9 @@
    "supabase/functions/_shared/crm-empresa.ts",
    "supabase/functions/_shared/fetch-timeout.ts"
   ],
+  "supabase/functions/pipedrive-sync/pull-e-vinculo_test.ts": [
+   "supabase/functions/pipedrive-sync/pipedrive.ts"
+  ],
   "supabase/functions/profile-avatar/index.ts": [
    "supabase/functions/_shared/cors.ts"
   ],
@@ -3880,6 +3925,9 @@
   "supabase/functions/public-api/openapi.ts": [
    "supabase/functions/public-api/index-constants.ts",
    "supabase/functions/public-api/reports.ts"
+  ],
+  "supabase/functions/public-api/url-publica_test.ts": [
+   "supabase/functions/public-api/url-publica.ts"
   ],
   "supabase/functions/purge-soft-deleted/index.ts": [
    "supabase/functions/_shared/cron-auth.ts",
@@ -3913,6 +3961,9 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/crm-empresa.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/salesforce-sync/salesforce.ts"
+  ],
+  "supabase/functions/salesforce-sync/pull-e-vinculo_test.ts": [
    "supabase/functions/salesforce-sync/salesforce.ts"
   ],
   "supabase/functions/salesforce-sync/salesforce.ts": [
