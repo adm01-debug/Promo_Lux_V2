@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "564d458fbd2caf715174fa0336b147e28ebf51a4",
+  "sha": "269c013a4dae2991555c81c50f3ffd01587d7c89",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-24 10:56 UTC",
+  "generated_at": "2026-12-24 11:11 UTC",
   "files_total": 2034,
   "code_files": 1766,
   "code_lines": 253870
@@ -163249,10 +163249,20 @@
   }
  },
  "git": {
-  "sha": "564d458fbd2caf715174fa0336b147e28ebf51a4",
+  "sha": "269c013a4dae2991555c81c50f3ffd01587d7c89",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "269c013",
+    "date": "2026-12-24",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps): Bump sonner from 1.7.4 to 2.0.8 (#658)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "564d458",
     "date": "2026-12-24",
@@ -164075,17 +164085,6 @@
      "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
      "src/components/lux/monitoring/__tests__/ChaosEngineeringPanel.test.tsx"
     ]
-   },
-   {
-    "sha": "7a5eaab",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): prévia do volume antes de baixar o export de auditoria (#692)",
-    "files": [
-     "src/components/lux/settings/AuditLogExportPanel.tsx",
-     "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
-     "src/hooks/useAuditLogExport.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -164150,6 +164149,14 @@
     3
    ],
    [
+    "package-lock.json",
+    2
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
     "docs/GAPS-ENTERPRISE.md",
     2
    ],
@@ -164159,14 +164166,6 @@
    ],
    [
     "docs/resgate-bd-docker/README.md",
-    2
-   ],
-   [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    "docs/auditoria-planejado/02-gaps-enterprise.md",
     2
    ]
   ]

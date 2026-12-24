@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "564d458fbd2caf715174fa0336b147e28ebf51a4",
+  "commit": "269c013a4dae2991555c81c50f3ffd01587d7c89",
   "branch": "main",
-  "data_commit": "2026-12-24T07:42:41-03:00",
+  "data_commit": "2026-12-24T11:08:16Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "269c013",
+    "data": "2026-12-24",
+    "assunto": "chore(deps)(deps): Bump sonner from 1.7.4 to 2.0.8 (#658)"
+   },
    {
     "sha": "564d458",
     "data": "2026-12-24",
@@ -126,11 +131,6 @@
     "sha": "53895ea",
     "data": "2026-12-21",
     "assunto": "fix(mapa): geocodificacao passa a rodar no servidor (F44) (#700)"
-   },
-   {
-    "sha": "d3530a9",
-    "data": "2026-12-21",
-    "assunto": "feat(gmaps/notificacoes): cancelar job sem apagar historico e deep links navegaveis (F14/F31) (#701)"
    }
   ],
   "arquivos_mudados_7d": 505,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 241
+    "mudancas": 239
    },
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -177,14 +177,14 @@
    },
    {
     "pasta": "package.json",
+    "mudancas": 18
+   },
+   {
+    "pasta": "package-lock.json",
     "mudancas": 17
    },
    {
     "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 16
-   },
-   {
-    "pasta": "package-lock.json",
     "mudancas": 16
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -211,6 +211,10 @@
    },
    {
     "arquivo": "package.json",
+    "mudancas": 18
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 17
    },
    {
@@ -219,10 +223,6 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 16
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 7
    },
    {
     "autor": "github-actions[bot]",
