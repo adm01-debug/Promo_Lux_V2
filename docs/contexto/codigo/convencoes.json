@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: atualiza o grafo do Graphify [auto] (#741)",
    "fix(reaper): destrava o envio ao funil proprio e limpa os residuos do Bitrix (#727)",
    "feat(gmaps): interruptor \"Places API (New)\" passa a valer na raspagem (#730)",
    "fix(functions): 14 funcoes voltam a atender a tela (#736)",
-   "fix(seguranca): a trava de login volta a valer para quem usa a tela (#735)",
-   "feat(seguranca): prepara verificacao antirrobo no login (A-021) (#734)"
+   "fix(seguranca): a trava de login volta a valer para quem usa a tela (#735)"
   ]
  },
  "pr_template": null,
