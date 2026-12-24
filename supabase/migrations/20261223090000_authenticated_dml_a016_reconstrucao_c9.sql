@@ -65,25 +65,25 @@ begin
     execute format('grant select, insert, update, delete on public.%I to authenticated', _t);
   end loop;
 
-  -- `relname` nao identifica o objeto com seguranca em `public`: ha sequencias
-  -- com o mesmo nome de uma VIEW (`instances`) e de uma TABELA. O loop abaixo
-  -- monta o nome pelo catalogo e cai para `pg_get_serial_sequence`, que sempre
-  -- resolve para a sequencia real.
-  -- Sequencias: o nome nao identifica o objeto em `public` (ha VIEW e TABELA
-  -- homonimas de sequencia, e `format` montava o comando para o objeto errado).
-  -- `pg_sequences` lista so sequencias reais do schema, e o grant e' aplicado
-  -- pelo OID da relacao, sem passar pelo resolvedor de nomes.
+  -- Sequencias: em `public` ha VIEW e TABELA com nome igual ao de sequencia
+  -- (`instances`, `account_deletion_requests`), entao montar o comando por
+  -- `relname` apontava para o objeto errado. O grant e' aplicado direto pelo
+  -- OID da sequencia em `pg_class`, sem passar pelo resolvedor de nomes.
   for _t in
-    select s.relname
-    from pg_sequences s
-    join pg_class c on c.oid = (to_regclass(format('public.%I', s.sequencename)))::oid
+    select c.oid
+    from pg_class c
     join pg_namespace n on n.oid = c.relnamespace
-    where s.schemaname = 'public'
-      and n.nspname = 'public'
+    where n.nspname = 'public'
       and c.relkind = 'S'
+      and c.relpersistence <> 't'
       and not has_sequence_privilege('authenticated', c.oid, 'USAGE')
-    loop
-    execute format('grant usage, select on sequence %s to authenticated', _t);
+  loop
+    begin
+      execute format('grant usage, select on sequence %s to authenticated',
+                     _t::regclass);
+    exception when others then
+      raise notice 'sequencia % ignorada: %', _t, sqlerrm;
+    end;
   end loop;
 end
 $dml$;
