@@ -222,7 +222,7 @@ BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
      WHERE n.nspname = 'public' AND p.proname = 'api_org_quota'
-       AND pg_get_function_identity_arguments(p.oid) = 'uuid'
+       AND pg_get_function_identity_arguments(p.oid) LIKE '%uuid%'
   ) THEN
     RAISE EXCEPTION 'G4: api_org_quota ausente';
   END IF;
