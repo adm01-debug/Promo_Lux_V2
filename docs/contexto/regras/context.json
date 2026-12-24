@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0a958a9c19f1b4a7a9759ac733e6ec0f05f33b0c",
+  "sha": "ead6116598db863e125d77a5c6ac56376abc6765",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-24 12:08 UTC",
+  "generated_at": "2026-12-24 13:43 UTC",
   "files_total": 2034,
   "code_files": 1766,
   "code_lines": 253870
  },
  "version": "1.3.2",
- "facts_hash": "33c85396210e3fba",
+ "facts_hash": "59fd7e8869949dde",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22,12 +22,12 @@
     "in": "package.json"
    },
    "@supabase/supabase-js": {
-    "version": "^2.120.0",
+    "version": "^2.120.1",
     "role": "Supabase (DB/Auth/Storage/Functions)",
     "in": "package.json"
    },
    "@tanstack/react-query": {
-    "version": "^5.108.5",
+    "version": "^5.108.9",
     "role": "Cache/fetch de dados (TanStack Query)",
     "in": "package.json"
    },
@@ -42,7 +42,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^1.89.0",
+    "version": "^1.94.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -163249,10 +163249,30 @@
   }
  },
  "git": {
-  "sha": "0a958a9c19f1b4a7a9759ac733e6ec0f05f33b0c",
+  "sha": "ead6116598db863e125d77a5c6ac56376abc6765",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "ead6116",
+    "date": "2026-12-24",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps): Bump the producao-minor-patch group across 1 directory with 35 updates (#698)",
+    "files": [
+     "package-lock.json",
+     "package.json",
+     "supabase/functions/mcp/index.ts"
+    ]
+   },
+   {
+    "sha": "05c9b9b",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "docs(bitrix): registra o encerramento da substituicao com as medicoes (#743)",
+    "files": [
+     "docs/audits/PLANO_REMOCAO_BITRIX24.md"
+    ]
+   },
    {
     "sha": "0a958a9",
     "date": "2026-12-24",
@@ -164064,27 +164084,6 @@
      "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
      "supabase/functions/instagram-worker-health/index.ts"
     ]
-   },
-   {
-    "sha": "58fe01c",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(configuracoes): tela inteira caia sem modelo de lead score treinado (#696)",
-    "files": [
-     "src/hooks/__tests__/useLeadScoreModel.test.ts",
-     "src/hooks/useLeadScoreModel.ts"
-    ]
-   },
-   {
-    "sha": "8f1b426",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): varredura profunda de órfãos, 4 funcionalidades perdidas (#694)",
-    "files": [
-     "AGENTS.md",
-     "docs/auditoria-orfaos/2026-12-17/README.md",
-     "docs/auditoria-orfaos/2026-12-17/itens.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -164097,15 +164096,19 @@
     5
    ],
    [
+    "package-lock.json",
+    4
+   ],
+   [
+    "package.json",
+    4
+   ],
+   [
     ".github/workflows/db-migrations.yml",
     4
    ],
    [
-    "package-lock.json",
-    3
-   ],
-   [
-    "package.json",
+    "docs/audits/PLANO_REMOCAO_BITRIX24.md",
     3
    ],
    [
@@ -164158,10 +164161,6 @@
    ],
    [
     "docs/GAPS-ENTERPRISE.md",
-    2
-   ],
-   [
-    "docs/audits/PLANO_REMOCAO_BITRIX24.md",
     2
    ],
    [

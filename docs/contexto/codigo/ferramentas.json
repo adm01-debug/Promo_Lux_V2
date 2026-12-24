@@ -109,8 +109,8 @@
   "dependencias": 64,
   "dev_dependencias": 30,
   "principais": {
-   "@supabase/supabase-js": "^2.120.0",
-   "@tanstack/react-query": "^5.108.5",
+   "@supabase/supabase-js": "^2.120.1",
+   "@tanstack/react-query": "^5.108.9",
    "date-fns": "^4.1.0",
    "framer-motion": "^15.0.3",
    "next-themes": "0.4",
@@ -951,12 +951,12 @@
    {
     "pacote": "@tanstack/react-query",
     "servico": "react-query",
-    "versao": "^5.108.5"
+    "versao": "^5.108.9"
    },
    {
     "pacote": "@supabase/supabase-js",
     "servico": "Supabase",
-    "versao": "^2.120.0"
+    "versao": "^2.120.1"
    },
    {
     "pacote": "zod",

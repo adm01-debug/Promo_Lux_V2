@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0a958a9c19f1b4a7a9759ac733e6ec0f05f33b0c",
+  "commit": "ead6116598db863e125d77a5c6ac56376abc6765",
   "branch": "main",
-  "data_commit": "2026-12-24T11:22:51Z",
+  "data_commit": "2026-12-24T10:37:15-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "ead6116",
+    "data": "2026-12-24",
+    "assunto": "chore(deps)(deps): Bump the producao-minor-patch group across 1 directory with 35 updates (#698)"
+   },
+   {
+    "sha": "05c9b9b",
+    "data": "2026-12-24",
+    "assunto": "docs(bitrix): registra o encerramento da substituicao com as medicoes (#743)"
+   },
    {
     "sha": "0a958a9",
     "data": "2026-12-24",
@@ -121,23 +131,13 @@
     "sha": "4488c93",
     "data": "2026-12-21",
     "assunto": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#712)"
-   },
-   {
-    "sha": "e1fcc11",
-    "data": "2026-12-21",
-    "assunto": "chore: inventario do estado real [auto] (#686)"
-   },
-   {
-    "sha": "1c93bdf",
-    "data": "2026-12-21",
-    "assunto": "fix(limpeza): implementa os achados B/C da auditoria de orfaos (secao 9.2) (#706)"
    }
   ],
-  "arquivos_mudados_7d": 505,
+  "arquivos_mudados_7d": 506,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 898
+    "mudancas": 896
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,23 +153,23 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 71
+    "mudancas": 70
    },
    {
     "pasta": "src/lib/__tests__",
     "mudancas": 59
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 43
-   },
-   {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
     "mudancas": 41
    },
    {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 41
+   },
+   {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -177,11 +177,11 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -198,11 +198,11 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 43
+    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "mudancas": 41
    },
    {
-    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 41
    },
    {
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -246,10 +246,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
-    "mudancas": 14
-   },
-   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 13
    },
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 13
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 288
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 9
    },
    {
     "autor": "github-actions[bot]",

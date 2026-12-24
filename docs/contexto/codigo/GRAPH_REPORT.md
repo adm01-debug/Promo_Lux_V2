@@ -1,7 +1,7 @@
 # Graph Report - Promo_Lux_V2  (2026-12-24)
 
 ## Corpus Check
-- 1970 files · ~1,485,659 words
+- 1970 files · ~1,485,809 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 26 file(s) not represented in the graph (top: (none) 14, .toml 5, .csv 3)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0a958a9c`
+- Built from commit: `ead61165`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1318,7 +1318,7 @@ Nodes (23): idx_robots_cache_expires, idx_web_scrape_dl_org, idx_web_scrape_dl_p
 
 ### Community 102 - "useOracleV2.ts"
 Cohesion: 0.08
-Nodes (25): 1.1 Edge functions, 1.2 Banco (tabelas/colunas), 1.3 Front-end, 1.4 Documentação, 1. Mapa exaustivo do que ainda depende do Bitrix24, 2. O que o substituto já cobre, 3. O que falta (em ordem) ? atualizado em 2026-12-21, 4. O que de fato falta para encerrar (+17 more)
+Nodes (25): 1.1 Edge functions, 1.2 Banco (tabelas/colunas), 1.3 Front-end, 1.4 Documentação, 1. Mapa exaustivo do que ainda depende do Bitrix24, 2. O que o substituto já cobre, 3. O que falta (em ordem) ? atualizado em 2026-12-21, 4. Encerramento (24/12/2026) (+17 more)
 
 ### Community 103 - "oracle-push-crm/index.ts"
 Cohesion: 0.13
