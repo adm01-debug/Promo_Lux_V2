@@ -1,6 +1,5 @@
 import { motion, Variants } from "framer-motion";
 import type { ReactNode } from "react";
-import { itemVariants } from "./motion-variants";
 
 const pageVariants: Variants = {
   initial: { opacity: 0, y: 16, scale: 0.97, filter: "blur(6px)" },
@@ -46,18 +45,6 @@ export function PageTransition({ children, className, viewKey }: PageTransitionP
       exit="exit"
       className={className}
     >
-      {children}
-    </motion.div>
-  );
-}
-
-/**
- * MotionSection — wrapper para elementos que devem entrar em cascata dentro de
- * uma página (recebe as variants `initial`/`animate` do contêiner pai).
- */
-export function MotionSection({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <motion.div variants={itemVariants} className={className}>
       {children}
     </motion.div>
   );
