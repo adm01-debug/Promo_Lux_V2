@@ -7923,6 +7923,16 @@ export type Database = {
         }
         Returns: Json
       }
+      minha_quota_api: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          organization_id: string
+          plan_slug: string | null
+          plan_name: string | null
+          limite_por_hora: number
+          override_aplicado: boolean
+        }[]
+      }
       check_org_credit_budget: {
         Args: { _org_id: string; _provider?: string; _units?: number }
         Returns: {

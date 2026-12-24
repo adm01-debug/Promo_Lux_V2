@@ -8,6 +8,7 @@ import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import {
+  LIMITE_REQUISICOES_POR_HORA,
   calcularConsumoDaChave,
   type ConsumoDaChave,
   type JanelaDeRateLimit,
@@ -110,7 +111,7 @@ export function useApiKeys() {
  * isso a leitura vai direto no cliente Supabase em vez do `db` com escopo de
  * organização. A RLS entrega apenas as linhas das chaves do usuário logado.
  */
-export function useApiKeyRateUsage(keyIds: string[]) {
+export function useApiKeyRateUsage(keyIds: string[], limitePorHora?: number) {
   const desde = useMemo(() => {
     const d = new Date();
     d.setHours(d.getHours() - 24);
@@ -118,7 +119,7 @@ export function useApiKeyRateUsage(keyIds: string[]) {
   }, []);
 
   return useQuery({
-    queryKey: ["api_key_rate_usage", keyIds.join(","), desde.toISOString()],
+    queryKey: ["api_key_rate_usage", keyIds.join(","), desde.toISOString(), limitePorHora ?? null],
     enabled: keyIds.length > 0,
     queryFn: async () => {
       const { data, error } = await supabase
@@ -138,9 +139,47 @@ export function useApiKeyRateUsage(keyIds: string[]) {
       const agora = new Date();
       const consumo = new Map<string, ConsumoDaChave>();
       for (const [id, janelas] of porChave) {
-        consumo.set(id, calcularConsumoDaChave(janelas, agora));
+        consumo.set(id, calcularConsumoDaChave(janelas, agora, limitePorHora));
       }
       return consumo;
+    },
+  });
+}
+
+
+/**
+ * Plano e teto efetivo da API p?blica da organiza??o (gap G4).
+ *
+ * Quem decide o teto ? o banco (`api_org_quota`: override > plano > 600); a tela
+ * s? exibe. `minha_quota_api` resolve a organiza??o pelo usu?rio logado e devolve
+ * `null` quando n?o h? v?nculo -- a? o painel cai no padr?o de 600/h.
+ */
+export interface QuotaDaApi {
+  plan_slug: string | null;
+  plan_name: string | null;
+  limite_por_hora: number;
+  override_aplicado: boolean;
+}
+
+export function useQuotaDaApi() {
+  const { activeOrgId } = useActiveOrganization();
+
+  return useQuery({
+    queryKey: ["api_quota", activeOrgId],
+    enabled: !!activeOrgId,
+    staleTime: 60_000,
+    queryFn: async (): Promise<QuotaDaApi> => {
+      const { data, error } = await supabase.rpc("minha_quota_api");
+      if (error) throw error;
+      const linha = (Array.isArray(data) ? data[0] : data) as
+        | Partial<QuotaDaApi>
+        | undefined;
+      return {
+        plan_slug: linha?.plan_slug ?? null,
+        plan_name: linha?.plan_name ?? null,
+        limite_por_hora: linha?.limite_por_hora ?? LIMITE_REQUISICOES_POR_HORA,
+        override_aplicado: linha?.override_aplicado ?? false,
+      };
     },
   });
 }

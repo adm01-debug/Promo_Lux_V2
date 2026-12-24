@@ -83,4 +83,28 @@ describe("calcularConsumoDaChave", () => {
     expect(consumo.requisicoesNaHora).toBe(3);
     expect(consumo.picoAnterior).toBe(0);
   });
+
+
+  // Gap G4: o teto deixou de ser fixo em 600/h e virou o plano da organizacao.
+  it("usa o teto do plano no percentual consumido", () => {
+    const consumo = calcularConsumoDaChave(
+      [janela("2026-12-12T13:00:00.000Z", 3000)],
+      new Date("2026-12-12T13:30:00.000Z"),
+      12000,
+    );
+
+    expect(consumo.percentualDoLimite).toBe(25);
+    expect(consumoEmAtencao(consumo)).toBe(false);
+  });
+
+  it("acusa atencao quando o plano menor e quase esgotado", () => {
+    const consumo = calcularConsumoDaChave(
+      [janela("2026-12-12T13:00:00.000Z", 600)],
+      new Date("2026-12-12T13:30:00.000Z"),
+      LIMITE_REQUISICOES_POR_HORA,
+    );
+
+    expect(consumo.percentualDoLimite).toBe(100);
+    expect(consumoEmAtencao(consumo)).toBe(true);
+  });
 });
