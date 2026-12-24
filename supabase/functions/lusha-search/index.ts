@@ -4,6 +4,7 @@ import { z } from "https://esm.sh/zod@3.23.8";
 import { resolveDepartments, findPtLabelForEn } from "../_shared/departmentMap.ts";
 import { noteRateLimitSuccess, withinFailOpenTolerance } from "../_shared/api-rate-limit.ts";
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
+import { CABECALHOS_SDK } from "../_shared/cors.ts";
 
 // ── Quota diária por usuário (server-side) ──
 const DAILY_SEARCH_QUOTA = Number(Deno.env.get("LUSHA_DAILY_QUOTA") ?? "50");
@@ -26,7 +27,7 @@ function getCorsHeaders(req: Request) {
   const allowed = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
   return {
     "Access-Control-Allow-Origin": allowed,
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Headers": CABECALHOS_SDK,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Vary": "Origin",
   };

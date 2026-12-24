@@ -10,6 +10,7 @@ import {
   budgetRefusalStatus,
   checkOrgCreditBudget,
 } from "../_shared/org-credit-budget.ts";
+import { CABECALHOS_SDK } from "../_shared/cors.ts";
 
 const LUSHA_API_KEY = Deno.env.get("LUSHA_API_KEY") ?? "";
 const LUSHA_API_URL = "https://api.lusha.com/v3/contacts/decision-makers";
@@ -37,7 +38,7 @@ function corsHeadersFor(req: Request) {
   const allowed = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
   return {
     "Access-Control-Allow-Origin": allowed,
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-correlation-id",
+    "Access-Control-Allow-Headers": `${CABECALHOS_SDK}, x-correlation-id`,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Vary": "Origin",
   };

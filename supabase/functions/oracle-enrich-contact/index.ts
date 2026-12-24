@@ -29,6 +29,7 @@ import {
   type PassoDoWaterfall,
   type TabelaDePrecos,
 } from "../_shared/enrichment-waterfall.ts";
+import { CABECALHOS_SDK } from "../_shared/cors.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -46,7 +47,7 @@ function corsFor(req: Request) {
   const allowed = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
   return {
     "Access-Control-Allow-Origin": allowed,
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Headers": CABECALHOS_SDK,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Vary": "Origin",
   };
