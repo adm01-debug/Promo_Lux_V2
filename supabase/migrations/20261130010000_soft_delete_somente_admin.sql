@@ -45,7 +45,12 @@ BEGIN
   END IF;
 
   -- Nada a vigiar, ou chamada de automacao/servico.
-  IF (NOT v_entrando AND NOT v_saindo) OR v_uid IS NULL THEN
+  -- R1.7: `excluir_workspace` apaga o conteudo de uma organizacao inteira.
+  -- Antes de apagar a organizacao, as tabelas com lixeira sao colocadas na
+  -- lixeira em lote; sem esta saida o admin que pediu a exclusao levaria 42501
+  -- em cada linha. O escape e um GUC de transacao que so a RPC seta.
+  IF (NOT v_entrando AND NOT v_saindo) OR v_uid IS NULL
+     OR current_setting('lux.exclusao_de_workspace', true) = 'on' THEN
     RETURN NEW;
   END IF;
 
