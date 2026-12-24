@@ -37341,8 +37341,13 @@
       {
         "args": "_org_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.authenticate_api_key",
@@ -38264,7 +38269,7 @@
             },
             {
               "file": "supabase/functions/public-api/index.ts",
-              "hits": 1
+              "hits": 2
             },
             {
               "file": "supabase/migrations/20261124220000_public_api_roundtrip_unico.sql",
@@ -38281,9 +38286,17 @@
             {
               "file": "supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.public_api_evento_assinatura",
@@ -39982,9 +39995,13 @@
             {
               "file": "supabase/migrations/20261217233000_a049_reaper_grava_na_fila_de_erros.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261223010000_reaper_destrava_envio_ao_funil_proprio.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.reap_stuck_queue_tasks"
@@ -40469,6 +40486,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/calendar-sync/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/email-oauth-callback/index.ts",
               "hits": 1
             },
@@ -40571,13 +40592,9 @@
             {
               "file": "supabase/migrations/20261217070000_gatilhos_gravam_organizacao_da_linha.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261217230900_aviso_de_plataforma_com_organizacao_a032.sql",
-              "hits": 2
             }
           ],
-          "code_total_files": 30,
+          "code_total_files": 31,
           "cron": [],
           "db": [
             "public.audit_stream_save",
@@ -43105,7 +43122,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 86,
+          "code_total_files": 87,
           "cron": [],
           "db": [
             "public.apply_retry_advisory",
@@ -43751,6 +43768,10 @@
               "hits": 3
             },
             {
+              "file": "supabase/functions/calendar-sync/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql",
               "hits": 3
             },
@@ -43861,13 +43882,9 @@
             {
               "file": "supabase/migrations/20260723114921_c4f4d58e-b702-490c-bb58-304662fdca7e.sql",
               "hits": 2
-            },
-            {
-              "file": "supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql",
-              "hits": 8
             }
           ],
-          "code_total_files": 74,
+          "code_total_files": 78,
           "cron": [],
           "db": [
             "public.api_latency_stats",
@@ -45085,8 +45102,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useApiKeys.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -47081,8 +47103,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -47113,8 +47140,13 @@
       {
         "args": "_key_hash text, _url text, _table_name text, _action text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/public-api/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -47143,8 +47175,13 @@
       {
         "args": "_key_hash text, _id text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/public-api/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -47173,8 +47210,13 @@
       {
         "args": "_key_hash text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/public-api/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -47203,8 +47245,13 @@
       {
         "args": "_key_hash text, _limit integer, _after text, _table_name text, _action text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/public-api/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -47328,8 +47375,17 @@
       {
         "args": "_url text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/public-api/url-publica.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261223050000_public_api_plataforma_de_automacao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.public_api_evento_assinatura"
@@ -49222,9 +49278,13 @@
             {
               "file": "src/components/lux/layout/Sidebar.tsx",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -50209,7 +50269,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 53,
+          "code_total_files": 55,
           "cron": [],
           "db": [],
           "triggers": [
