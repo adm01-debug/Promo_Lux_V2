@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps)(deps): Bump framer-motion from 14.14.0 to 15.0.3 (#657)",
    "chore(deps)(deps): Bump sonner from 1.7.4 to 2.0.8 (#658)",
    "chore(deps)(deps): Bump hono from 4.13.18 to 4.13.28 (#726)",
    "fix(mapa): csp dos icones do leaflet, replay publico no db-guards e rls de 3 tabelas (#742)",
-   "chore: atualiza o grafo do Graphify [auto] (#741)",
-   "fix(reaper): destrava o envio ao funil proprio e limpa os residuos do Bitrix (#727)"
+   "chore: atualiza o grafo do Graphify [auto] (#741)"
   ]
  },
  "pr_template": null,

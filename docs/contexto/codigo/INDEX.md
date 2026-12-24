@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `269c013a4dae2991555c81c50f3ffd01587d7c89` (2026-12-24T11:08:16Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0a958a9c19f1b4a7a9759ac733e6ec0f05f33b0c` (2026-12-24T11:22:51Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -303,27 +303,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12410 nós · 27302 arestas · 1121 comunidades · grafo do commit `269c013a`
+- 12410 nós · 27302 arestas · 1121 comunidades · grafo do commit `0a958a9c`
 - comunidades maiores: Monitoring.tsx (211), CampaignsView.tsx (176), react (167), lucide-react (155), cn (150), framer-motion (144), vitest (120), ref_node_fs (117), corsPara (114), fetchComPrazo (100), useAuth (95), withOrg.ts (86)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (44)
+- docs/qa/05-PROGRESSO.md (43)
 - docs/auditoria-planejado/02-gaps-enterprise.md (41)
 - src/integrations/supabase/types.ts (25)
-- package.json (18)
-- package-lock.json (17)
-- src/components/lux/CompanyDetailModal.tsx (17)
+- package.json (19)
+- package-lock.json (18)
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (16)
+- src/components/lux/CompanyDetailModal.tsx (16)
 - supabase/config.toml (16)
 - src/App.tsx (15)
 - src/components/lux/CampaignsView.tsx (15)
 - src/integrations/supabase/withOrg.ts (15)
 - src/integrations/supabase/__tests__/org-scoped-tables.fixture.json (14)
 - supabase/functions/workflow-engine/index.ts (14)
-- .github/workflows/ci.yml (13)
 - docs/auditoria-planejado/08-reverificacao-2026-12-05.md (13)
+- src/components/lux/CompaniesView.tsx (13)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -441,6 +441,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-24 `0a958a9` chore(deps)(deps): Bump framer-motion from 14.14.0 to 15.0.3 (#657)
 - 2026-12-24 `269c013` chore(deps)(deps): Bump sonner from 1.7.4 to 2.0.8 (#658)
 - 2026-12-24 `564d458` chore(deps)(deps): Bump hono from 4.13.18 to 4.13.28 (#726)
 - 2026-12-24 `2057706` fix(mapa): csp dos icones do leaflet, replay publico no db-guards e rls de 3 tabelas (#742)
@@ -455,7 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `1029eca` docs(auditoria): re-scan de órfãos em src/ no commit a002ab1 (2026-12-23) (#731)
 - 2026-12-23 `a002ab1` docs(design): registra a auditoria de design e o plano de 150 etapas (#729)
 - 2026-12-23 `57dc64e` chore: atualiza o grafo do Graphify [auto] (#728)
-- 2026-12-22 `6d0d370` fix(ci): incluir o próprio workflow no paths do push do db-migrations (#725)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

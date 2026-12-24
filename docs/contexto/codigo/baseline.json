@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "269c013a4dae2991555c81c50f3ffd01587d7c89",
+  "commit": "0a958a9c19f1b4a7a9759ac733e6ec0f05f33b0c",
   "branch": "main",
-  "data_commit": "2026-12-24T11:08:16Z",
+  "data_commit": "2026-12-24T11:22:51Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "0a958a9",
+    "data": "2026-12-24",
+    "assunto": "chore(deps)(deps): Bump framer-motion from 14.14.0 to 15.0.3 (#657)"
+   },
    {
     "sha": "269c013",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "1c93bdf",
     "data": "2026-12-21",
     "assunto": "fix(limpeza): implementa os achados B/C da auditoria de orfaos (secao 9.2) (#706)"
-   },
-   {
-    "sha": "53895ea",
-    "data": "2026-12-21",
-    "assunto": "fix(mapa): geocodificacao passa a rodar no servidor (F44) (#700)"
    }
   ],
   "arquivos_mudados_7d": 505,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 904
+    "mudancas": 898
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -177,11 +177,11 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -211,18 +211,18 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 16
    },
    {
@@ -250,10 +250,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 13
    },
@@ -270,6 +266,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
     "mudancas": 12
    },
@@ -278,34 +278,34 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Index.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 10
    },
    {
     "arquivo": "src/components/lux/OrganizationsView.tsx",
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/Index.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/db-migrations.yml",
+    "mudancas": 9
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 289
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 8
    },
    {
     "autor": "github-actions[bot]",

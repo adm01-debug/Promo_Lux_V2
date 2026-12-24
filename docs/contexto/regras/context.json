@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "269c013a4dae2991555c81c50f3ffd01587d7c89",
+  "sha": "0a958a9c19f1b4a7a9759ac733e6ec0f05f33b0c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-24 11:11 UTC",
+  "generated_at": "2026-12-24 12:08 UTC",
   "files_total": 2034,
   "code_files": 1766,
   "code_lines": 253870
@@ -163249,10 +163249,20 @@
   }
  },
  "git": {
-  "sha": "269c013a4dae2991555c81c50f3ffd01587d7c89",
+  "sha": "0a958a9c19f1b4a7a9759ac733e6ec0f05f33b0c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "0a958a9",
+    "date": "2026-12-24",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps): Bump framer-motion from 14.14.0 to 15.0.3 (#657)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "269c013",
     "date": "2026-12-24",
@@ -164075,16 +164085,6 @@
      "docs/auditoria-orfaos/2026-12-17/README.md",
      "docs/auditoria-orfaos/2026-12-17/itens.csv"
     ]
-   },
-   {
-    "sha": "184993a",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(monitoramento): switch do chaos ficava desabilitado para sempre (#693)",
-    "files": [
-     "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
-     "src/components/lux/monitoring/__tests__/ChaosEngineeringPanel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -164099,6 +164099,14 @@
    [
     ".github/workflows/db-migrations.yml",
     4
+   ],
+   [
+    "package-lock.json",
+    3
+   ],
+   [
+    "package.json",
+    3
    ],
    [
     "index.html",
@@ -164147,14 +164155,6 @@
    [
     "src/lib/api/gmaps.ts",
     3
-   ],
-   [
-    "package-lock.json",
-    2
-   ],
-   [
-    "package.json",
-    2
    ],
    [
     "docs/GAPS-ENTERPRISE.md",
