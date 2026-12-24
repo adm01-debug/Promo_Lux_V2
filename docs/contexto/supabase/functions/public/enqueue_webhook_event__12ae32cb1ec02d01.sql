@@ -11,6 +11,11 @@ DECLARE
   v_org_id  uuid;
   wh        record;
 BEGIN
+  -- R1.7: workspace sendo apagado nao dispara webhook (a linha vai embora).
+  IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN
+    RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END;
+  END IF;
+
   v_event := TG_TABLE_NAME || '.' || lower(TG_OP);
   IF TG_OP = 'DELETE' THEN
     v_user_id := OLD.user_id;

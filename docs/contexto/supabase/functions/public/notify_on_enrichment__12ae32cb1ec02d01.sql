@@ -5,6 +5,11 @@ CREATE OR REPLACE FUNCTION public.notify_on_enrichment()
  SET search_path TO 'public'
 AS $function$
 BEGIN
+  -- R1.7: notificacao para linha de workspace sendo apagado nao serve a ninguem.
+  IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN
+    RETURN NEW;
+  END IF;
+
   IF NEW.enriched = true AND (OLD.enriched IS NULL OR OLD.enriched = false)
      AND public.quer_notificacao(NEW.user_id, 'enrichment') THEN
     INSERT INTO public.notifications (organization_id, user_id, type, title, message, metadata)

@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 23:12 UTC
+
+- **colunas** adicionado (9): `public.organizations_deleted_audit.audit_logs`, `public.organizations_deleted_audit.created_at`, `public.organizations_deleted_audit.deleted_by`, `public.organizations_deleted_audit.id`, `public.organizations_deleted_audit.organization_id`, `public.organizations_deleted_audit.organization_name`, `public.organizations_deleted_audit.organization_slug`, `public.organizations_deleted_audit.owner_id`, `public.organizations_deleted_audit.total_audit_logs`
+- **constraints** adicionado (1): `public.organizations_deleted_audit.organizations_deleted_audit_pkey`
+- **functions** adicionado (1): `public.excluir_workspace(p_org uuid, p_confirmacao text)`
+- **functions** alterado (7): `public.audit_logs_append_only()`, `public.enqueue_webhook_event()`, `public.log_deal_stage_change()`, `public.notify_on_enrichment()`, `public.propaga_soft_delete_stakeholders()`, `public.prune_audit_logs(retention_days integer)`, `public.trg_reuniao_campanha()`
+- **grants** adicionado (2): `public.organizations_deleted_audit:ci_guards_ro`, `public.organizations_deleted_audit:service_role`
+- **grants de funcoes** adicionado (2): `public.excluir_workspace(p_org uuid, p_confirmacao text):authenticated`, `public.excluir_workspace(p_org uuid, p_confirmacao text):service_role`
+- **indexes** adicionado (2): `public.organizations_deleted_audit_org_idx`, `public.organizations_deleted_audit_pkey`
+- **lints** adicionado (1): `rls_no_policies:public.organizations_deleted_audit`
+- **tabelas** adicionado (1): `public.organizations_deleted_audit`
+
 ## 2026-12-24 19:37 UTC
 
 - **functions** alterado (1): `public.is_org_member(_org_id uuid, _user_id uuid)`

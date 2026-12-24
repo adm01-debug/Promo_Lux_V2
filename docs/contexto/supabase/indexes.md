@@ -444,6 +444,8 @@ Uso e tamanho em `stats.md`.
 | public.organization_members | organization_members_pkey | btree | id | sim | sim |  |
 | public.organizations | organizations_pkey | btree | id | sim | sim |  |
 | public.organizations | organizations_slug_key | btree | slug | sim | sim |  |
+| public.organizations_deleted_audit | organizations_deleted_audit_org_idx | btree | organization_id | não | sim |  |
+| public.organizations_deleted_audit | organizations_deleted_audit_pkey | btree | id | sim | sim |  |
 | public.partition_advisories | idx_partition_advisories_policy_id | btree | policy_id | não | sim |  |
 | public.partition_advisories | idx_partition_advisories_table_created | btree | table_name, created_at | não | sim |  |
 | public.partition_advisories | idx_partition_advisories_unacked | btree | table_name | não | sim | `(acknowledged_at IS NULL)` |

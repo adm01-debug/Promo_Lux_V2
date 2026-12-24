@@ -17682,6 +17682,123 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "organizations_deleted_audit",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "organizations_deleted_audit",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_name",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "organizations_deleted_audit",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_slug",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "organizations_deleted_audit",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "owner_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "organizations_deleted_audit",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "audit_logs",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "organizations_deleted_audit",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "total_audit_logs",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "organizations_deleted_audit",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "deleted_by",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "organizations_deleted_audit",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "organizations_deleted_audit",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "partition_advisories",
         "type": "uuid"
       },
@@ -33186,6 +33303,23 @@
         ],
         "deferrable": false,
         "definition": "PRIMARY KEY (id)",
+        "name": "organizations_deleted_audit_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "organizations_deleted_audit",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
         "name": "partition_advisories_pkey",
         "on_delete": null,
         "on_update": null,
@@ -37914,7 +38048,9 @@
           ],
           "code_total_files": 1,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.excluir_workspace"
+          ],
           "triggers": [
             "public.audit_logs.audit_logs_append_only"
           ],
@@ -41310,7 +41446,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c586619eaa876860",
+        "definition_sha": "69ec6b22a5f3e4fd",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -41709,6 +41845,36 @@
         "name": "evaluate_vault_cookie_alerts",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_org uuid, p_confirmacao text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "R1.7: apaga um workspace inteiro (somente o dono, nome exato como confirmacao). Arquiva a auditoria em organizations_deleted_audit, poe o conteudo de negocio na lixeira, expurga audit_logs (append-only, com o GUC de purga) e remove os filhos sem cascata na ordem de dependencia.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "bd6c0dad4519052b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "excluir_workspace",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -44860,7 +45026,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1b658512b26efc88",
+        "definition_sha": "f27bd68b8d1f28d9",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -45431,7 +45597,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "cb64cf2e05a3ee8c",
+        "definition_sha": "e55994e9bb8baafd",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -46353,7 +46519,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "71f50165e6d51c8c",
+        "definition_sha": "8a53bcf23470fe06",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -46488,7 +46654,8 @@
             "137:daily-log-retention"
           ],
           "db": [
-            "public.audit_logs_append_only"
+            "public.audit_logs_append_only",
+            "public.excluir_workspace"
           ],
           "triggers": [],
           "views": []
@@ -50002,7 +50169,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a36a0b36ae86169a",
+        "definition_sha": "5a4aa80e477b6029",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -52517,6 +52684,20 @@
         {
           "arguments": "",
           "function_name": "evaluate_vault_cookie_alerts",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "p_org uuid, p_confirmacao text",
+          "function_name": "excluir_workspace",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "p_org uuid, p_confirmacao text",
+          "function_name": "excluir_workspace",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -56837,6 +57018,18 @@
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "organizations"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "organizations_deleted_audit"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "organizations_deleted_audit"
         },
         {
           "grantee": "authenticated",
@@ -64274,6 +64467,34 @@
       },
       {
         "columns": [
+          "organization_id"
+        ],
+        "definition": "CREATE INDEX organizations_deleted_audit_org_idx ON public.organizations_deleted_audit USING btree (organization_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "organizations_deleted_audit_org_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "organizations_deleted_audit"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX organizations_deleted_audit_pkey ON public.organizations_deleted_audit USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "organizations_deleted_audit_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "organizations_deleted_audit"
+      },
+      {
+        "columns": [
           "policy_id"
         ],
         "definition": "CREATE INDEX idx_partition_advisories_policy_id ON public.partition_advisories USING btree (policy_id)",
@@ -66946,6 +67167,12 @@
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.oauth_state_nonces",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.organizations_deleted_audit",
         "severity": "MÉDIA"
       },
       {
@@ -78670,6 +78897,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "organizations",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "R1.7: recorte da auditoria de um workspace excluido por excluir_workspace(). audit_logs e append-only e e expurgada para a FK nao travar o DELETE; este arquivo e a trilha que sobra. Leitura apenas por service_role (governanca).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "organizations_deleted_audit",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

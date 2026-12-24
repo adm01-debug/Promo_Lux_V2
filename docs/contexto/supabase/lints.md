@@ -14,6 +14,7 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | MÉDIA | rls_no_policies | public.cron_http_archive | RLS ligado sem policies: inacessível via API (só service_role). |
 | MÉDIA | rls_no_policies | public.cron_job_esperado | RLS ligado sem policies: inacessível via API (só service_role). |
 | MÉDIA | rls_no_policies | public.oauth_state_nonces | RLS ligado sem policies: inacessível via API (só service_role). |
+| MÉDIA | rls_no_policies | public.organizations_deleted_audit | RLS ligado sem policies: inacessível via API (só service_role). |
 | MÉDIA | rls_no_policies | public.qa_ingest_tokens | RLS ligado sem policies: inacessível via API (só service_role). |
 | BAIXA | fk_without_index | public.campaign_meetings.campaign_meetings_campaign_id_fkey | FK sem índice nas colunas ['campaign_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.campaign_meetings.campaign_meetings_deal_id_fkey | FK sem índice nas colunas ['deal_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |

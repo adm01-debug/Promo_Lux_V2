@@ -5,6 +5,11 @@ CREATE OR REPLACE FUNCTION public.trg_reuniao_campanha()
  SET search_path TO 'public'
 AS $function$
 BEGIN
+  -- R1.7: campanha de reuniao nao nasce para workspace sendo apagado.
+  IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN
+    RETURN NEW;
+  END IF;
+
   IF NEW.lifecycle_stage = 'cliente'
      AND OLD.lifecycle_stage IS DISTINCT FROM 'cliente' THEN
     PERFORM public.registrar_reuniao_campanha(

@@ -327,6 +327,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.organizations | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.organizations | ci_guards_ro | SELECT |
 | public.organizations | service_role | DELETE, INSERT, SELECT, UPDATE |
+| public.organizations_deleted_audit | ci_guards_ro | SELECT |
+| public.organizations_deleted_audit | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.partition_advisories | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.partition_advisories | ci_guards_ro | SELECT |
 | public.partition_advisories | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -738,6 +740,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.evaluate_partition_policies() | authenticated | EXECUTE |
 | public.evaluate_partition_policies() | service_role | EXECUTE |
 | public.evaluate_vault_cookie_alerts() | service_role | EXECUTE |
+| public.excluir_workspace(p_org uuid, p_confirmacao text) | authenticated | EXECUTE |
+| public.excluir_workspace(p_org uuid, p_confirmacao text) | service_role | EXECUTE |
 | public.export_audit_logs(_org_id uuid, _from timestamp with time zone, _to timestamp with time zone, _action text, _table_name text, _actor_id uuid, _after_created_at timestamp with time zone, _after_id uuid, _limit integer) | authenticated | EXECUTE |
 | public.export_audit_logs(_org_id uuid, _from timestamp with time zone, _to timestamp with time zone, _action text, _table_name text, _actor_id uuid, _after_created_at timestamp with time zone, _after_id uuid, _limit integer) | service_role | EXECUTE |
 | public.export_subject_data(_org_id uuid, _subject_email text, _subject_user_id uuid, _subject_handles text[], _subject_urls text[]) | authenticated | EXECUTE |
