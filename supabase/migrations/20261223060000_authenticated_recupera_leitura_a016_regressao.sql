@@ -71,8 +71,7 @@ begin
     v_falta := v_falta || 'organization_members'::text;
   end if;
   -- Aqui so a leitura de coluna e' exigida. O SELECT de TABELA que ainda sobra
-  -- neste ponto vem da heranca da criacao da tabela e e' fechado pelo 
-evoke
+  -- neste ponto vem da heranca da criacao da tabela e e' fechado pelo revoke
   -- acima; quem garante que ele nao voltou e' a 20261223090000 (A-016 c9).
   if not has_any_column_privilege('authenticated', 'public.email_accounts', 'SELECT') then
     v_falta := v_falta || 'email_accounts'::text;
