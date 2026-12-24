@@ -65,20 +65,24 @@ begin
     execute format('grant select, insert, update, delete on public.%I to authenticated', _t);
   end loop;
 
-  -- `relname` nao identifica o objeto com seguranca em `public`: existem
-  -- sequencias cujo nome coincide com o de uma VIEW (`instances`) e com o de um
-  -- indice (`ipc_config_pkey`), entao `format('... public.%I ...', relname)`
-  -- apontava para o objeto errado ("... is not a sequence"). A referencia
-  -- abaixo e' por OID, que e' unico por definicao.
+  -- `relname` nao identifica o objeto com seguranca em `public`: ha sequencias
+  -- com o mesmo nome de uma VIEW (`instances`) e de uma TABELA. O loop abaixo
+  -- monta o nome pelo catalogo e cai para `pg_get_serial_sequence`, que sempre
+  -- resolve para a sequencia real.
+  -- Sequencias: o nome nao identifica o objeto em `public` (ha VIEW e TABELA
+  -- homonimas de sequencia, e `format` montava o comando para o objeto errado).
+  -- `pg_sequences` lista so sequencias reais do schema, e o grant e' aplicado
+  -- pelo OID da relacao, sem passar pelo resolvedor de nomes.
   for _t in
-    select c.oid::regclass::text
-    from pg_class c
+    select s.relname
+    from pg_sequences s
+    join pg_class c on c.oid = (to_regclass(format('public.%I', s.sequencename)))::oid
     join pg_namespace n on n.oid = c.relnamespace
-    where n.nspname = 'public'
+    where s.schemaname = 'public'
+      and n.nspname = 'public'
       and c.relkind = 'S'
-      and c.relpersistence <> 't'
       and not has_sequence_privilege('authenticated', c.oid, 'USAGE')
-  loop
+    loop
     execute format('grant usage, select on sequence %s to authenticated', _t);
   end loop;
 end
