@@ -64,23 +64,6 @@ begin
   loop
     execute format('grant select, insert, update, delete on public.%I to authenticated', _t);
   end loop;
-
-  -- Sequencias: em `public` ha VIEW e TABELA com nome igual ao de sequencia
-  -- (`instances`, `account_deletion_requests`), entao montar o comando por
-  -- `relname` apontava para o objeto errado. O grant e' aplicado direto pelo
-  -- OID da sequencia em `pg_class`, sem passar pelo resolvedor de nomes.
-  for _t in
-    select (quote_ident(n.nspname) || '.' || quote_ident(c.relname)) as nome
-    from pg_class c
-    join pg_namespace n on n.oid = c.relnamespace
-    where n.nspname = 'public'
-      and c.relkind = 'S'
-      and c.relpersistence <> 't'
-      and c.oid::regclass::oid = c.oid
-      and not has_sequence_privilege('authenticated', c.oid, 'USAGE')
-  loop
-    execute 'grant usage, select on sequence ' || _t || ' to authenticated';
-  end loop;
 end
 $dml$;
 
