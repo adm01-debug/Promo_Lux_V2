@@ -304,7 +304,7 @@ Medido em 2026-12-07 (antes este bloco dizia "5" em contagem que contradizia o "
 deliberadamente sem deals. O que falta de #21 é só `salesforce_bidirecional`, que segue
 **implementável** (código), não bloqueado por produto.
 
-Parciais restantes: nenhum. #43 a11y fechado — 12 temas × 26 pares = 312 combinações, todas ≥ 4,5:1.
+Parciais restantes: nenhum. #43 a11y fechado — 12 temas x 26 pares = 312 combinações, todas ≥ 4,5:1.
 ---
 
 ## 4. Roadmap em 4 Fases (12 meses)
