@@ -3029,7 +3029,7 @@
     "ScrapeLatencyPanel"
    ],
    "export_default": null,
-   "linhas": 107,
+   "linhas": 106,
    "dominio": "components/lux",
    "hooks_locais": [
     "useApiLatency",

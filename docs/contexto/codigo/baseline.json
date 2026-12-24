@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cc41b81454c29744e333ab775263be66805ad61f",
+  "commit": "c1e0b38d217a40510a972faa83d6bf7e8bd1b268",
   "branch": "main",
-  "data_commit": "2026-12-24T18:18:14Z",
+  "data_commit": "2026-12-24T18:54:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "c1e0b38",
+    "data": "2026-12-24",
+    "assunto": "chore(monitoramento): tira a gmaps-places-search do painel de latência (#748)"
+   },
    {
     "sha": "cc41b81",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "5a6dc92",
     "data": "2026-12-22",
     "assunto": "infra: regera o grafo do Graphify todo dia e entrega por PR (#717)"
-   },
-   {
-    "sha": "64dbda5",
-    "data": "2026-12-21",
-    "assunto": "feat(permissoes): expoe a hierarquia de papeis no usePermissions (A3) (#713)"
    }
   ],
-  "arquivos_mudados_7d": 508,
+  "arquivos_mudados_7d": 509,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 893
+    "mudancas": 894
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -258,10 +258,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 12
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2007,
   "arquivos_codigo": 1240,
-  "linhas_codigo": 202830,
+  "linhas_codigo": 202829,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -584,7 +584,7 @@
   },
   "src/components": {
    "arquivos": 459,
-   "linhas": 75248
+   "linhas": 75247
   },
   "src/contexts": {
    "arquivos": 10,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cc41b81454c29744e333ab775263be66805ad61f` (2026-12-24T18:18:14Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c1e0b38d217a40510a972faa83d6bf7e8bd1b268` (2026-12-24T18:54:56Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2007 |
 | arquivos_codigo | 1240 |
-| linhas_codigo | 202830 |
+| linhas_codigo | 202829 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -302,14 +302,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12400 nós · 27276 arestas · 1110 comunidades · grafo do commit `cc41b814`
+- 12400 nós · 27276 arestas · 1110 comunidades · grafo do commit `c1e0b38d`
 - comunidades maiores: react (286), @tanstack/react-query (252), lucide-react (246), framer-motion (159), cn (147), corsPara (128), LushaIntelligenceView.tsx (123), ref_node_fs (123), workflow-engine/index.ts (118), fetchComPrazo (95), public-api/index.ts (84), gerar.mjs (79)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditoria-planejado/02-gaps-enterprise.md (41)
-- docs/qa/05-PROGRESSO.md (38)
+- docs/qa/05-PROGRESSO.md (37)
 - src/integrations/supabase/types.ts (25)
 - package.json (21)
 - package-lock.json (20)
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-24 `c1e0b38` chore(monitoramento): tira a gmaps-places-search do painel de latência (#748)
 - 2026-12-24 `cc41b81` chore(ui): remove o MotionSection, que voltou sem uso (#749)
 - 2026-12-24 `a96b809` chore(functions): aposenta a edge gmaps-places-search, sem chamador (#746)
 - 2026-12-24 `432ba8d` chore(deps)(deps-dev): Bump the desenvolvimento group across 1 directory with 11 updates (#697)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `6511bc2` feat(gmaps): interruptor "Places API (New)" passa a valer na raspagem (#730)
 - 2026-12-23 `250d781` fix(functions): 14 funcoes voltam a atender a tela (#736)
 - 2026-12-23 `1ce60ee` fix(seguranca): a trava de login volta a valer para quem usa a tela (#735)
-- 2026-12-23 `4d5c492` feat(seguranca): prepara verificacao antirrobo no login (A-021) (#734)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
