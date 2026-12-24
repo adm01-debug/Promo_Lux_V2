@@ -270,6 +270,12 @@ jobs:
   db-guards:
     name: Database Guards (Grants/RLS + Audit Triggers)
     runs-on: ubuntu-latest
+    # Baixar a imagem de replay do ghcr.io exige autenticacao enquanto o
+    # pacote nao for publico. O token do repository com `read` no repositorio
+    # nao tem `packages`, entao o escopo e pedido aqui, no job que precisa.
+    permissions:
+      contents: read
+      packages: read
     # workflow_dispatch so existe em branch do proprio repositorio (fork nao tem dispatch)
     # e exige permissao de escrita - mesma garantia de um PR interno. PR de fork segue fora.
     if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
@@ -310,13 +316,24 @@ jobs:
         #
         # Aqui, quando producao nao esta acessivel (schedule, ou pull request
         # sem a URL resolvida), os guardas rodam contra o schema completo
-        # montado pelo job `shadow` do db-migrations.yml (repositorio publico
-        # na ghcr.io). O step falha se a imagem nao existir em vez de pular a
-        # verificacao, e deixa no resumo o alvo usado.
+        # montado pelo job `shadow` do db-migrations.yml. O step falha se a
+        # imagem nao existir em vez de pular a verificacao, e deixa no resumo o
+        # alvo usado.
+        #
+        # Visibilidade (24/12/2026): o job `publicar-replay` tenta deixar o
+        # pacote publico via API, mas o `GITHUB_TOKEN` do workflow so tem
+        # `packages: write` — a API de visibilidade exige administracao do
+        # pacote e responde 404. O pacote continuou privado e o pull anonimo
+        # devolvia 401, o que derrubava este check em toda PR do dependabot.
+        # Como este job so roda em push/dispatch ou PR do proprio repositorio
+        # (ver `if:`), ha `GITHUB_TOKEN` disponivel: autentica no ghcr com ele
+        # e so cai no pull anonimo se o login nao resolver.
         id: alvo
         env:
           URL_BANCO: ${{ secrets.SUPABASE_DB_URL }}
           E_SCHEDULE: ${{ github.event_name == 'schedule' }}
+          GHCR_ATOR: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           if [ -n "${URL_BANCO:-}" ] && [ "${E_SCHEDULE}" != "true" ]; then
@@ -326,10 +343,21 @@ jobs:
             exit 0
           fi
           img="ghcr.io/${GITHUB_REPOSITORY,,}/migrations-replay:main"
-          if ! docker pull "$img"; then
-            echo "::error title=Database Guards sem alvo::producao nao esta acessivel neste evento e a imagem de replay ($img) nao existe ou nao esta publica. Os guardas NAO rodaram."
+          autenticado=nao
+          if [ -n "${GHCR_TOKEN:-}" ]; then
+            if echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ATOR" --password-stdin >/dev/null 2>&1; then
+              autenticado=sim
+            fi
+          fi
+          if ! docker pull "$img" && [ "$autenticado" = "sim" ]; then
+            docker logout ghcr.io >/dev/null 2>&1 || true
+            autenticado=nao
+          fi
+          if ! docker image inspect "$img" >/dev/null 2>&1; then
+            echo "::error title=Database Guards sem alvo::producao nao esta acessivel neste evento e a imagem de replay ($img) nao pode ser baixada (login ghcr: $autenticado). Os guardas NAO rodaram."
             exit 1
           fi
+          echo "imagem de replay obtida (login ghcr: $autenticado)"
           docker rm -f db-replay >/dev/null 2>&1 || true
           docker run -d --name db-replay -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 54322:5432 "$img"
           for _ in $(seq 1 60); do
