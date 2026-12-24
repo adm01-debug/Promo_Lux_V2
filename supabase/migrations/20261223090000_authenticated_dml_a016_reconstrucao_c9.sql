@@ -70,20 +70,16 @@ begin
   -- `relname` apontava para o objeto errado. O grant e' aplicado direto pelo
   -- OID da sequencia em `pg_class`, sem passar pelo resolvedor de nomes.
   for _t in
-    select c.oid
+    select (quote_ident(n.nspname) || '.' || quote_ident(c.relname)) as nome
     from pg_class c
     join pg_namespace n on n.oid = c.relnamespace
     where n.nspname = 'public'
       and c.relkind = 'S'
       and c.relpersistence <> 't'
+      and c.oid::regclass::oid = c.oid
       and not has_sequence_privilege('authenticated', c.oid, 'USAGE')
   loop
-    begin
-      execute format('grant usage, select on sequence %s to authenticated',
-                     _t::regclass);
-    exception when others then
-      raise notice 'sequencia % ignorada: %', _t, sqlerrm;
-    end;
+    execute 'grant usage, select on sequence ' || _t || ' to authenticated';
   end loop;
 end
 $dml$;
