@@ -20,7 +20,9 @@ vi.mock("@/integrations/supabase/client", () => ({
 import { useDeleteOrganization } from "../useOrganizations";
 
 function wrapper({ children }: { children: ReactNode }) {
-  const qc = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+  const qc = new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+  });
   return createElement(QueryClientProvider, { client: qc }, children);
 }
 
@@ -31,10 +33,17 @@ describe("useDeleteOrganization", () => {
 
   it("chama excluir_workspace com o id e o nome exato digitado", async () => {
     rpcMock.mockResolvedValue({
-      data: { organizacao: "org-1", nome: "Acme", membros: 2, audit_logs_arquivados: 41 },
+      data: {
+        organizacao: "org-1",
+        nome: "Acme",
+        membros: 2,
+        audit_logs_arquivados: 41,
+      },
       error: null,
     });
-    const { result } = renderHook(() => useDeleteOrganization("org-1"), { wrapper });
+    const { result } = renderHook(() => useDeleteOrganization("org-1"), {
+      wrapper,
+    });
 
     result.current.mutate("Acme");
 
@@ -44,7 +53,11 @@ describe("useDeleteOrganization", () => {
       p_org: "org-1",
       p_confirmacao: "Acme",
     });
-    expect(result.current.data).toMatchObject({ nome: "Acme", membros: 2, audit_logs_arquivados: 41 });
+    expect(result.current.data).toMatchObject({
+      nome: "Acme",
+      membros: 2,
+      audit_logs_arquivados: 41,
+    });
   });
 
   it("propaga o erro do banco em vez de fingir sucesso", async () => {
@@ -52,16 +65,22 @@ describe("useDeleteOrganization", () => {
       data: null,
       error: { message: "para excluir, digite o nome exato do workspace" },
     });
-    const { result } = renderHook(() => useDeleteOrganization("org-1"), { wrapper });
+    const { result } = renderHook(() => useDeleteOrganization("org-1"), {
+      wrapper,
+    });
 
     result.current.mutate("nome errado");
 
     await waitFor(() => expect(result.current.isError).toBe(true));
-    expect((result.current.error as Error).message).toBe("para excluir, digite o nome exato do workspace");
+    expect((result.current.error as Error).message).toBe(
+      "para excluir, digite o nome exato do workspace",
+    );
   });
 
   it("recusa chamar a RPC sem workspace ativo", async () => {
-    const { result } = renderHook(() => useDeleteOrganization(null), { wrapper });
+    const { result } = renderHook(() => useDeleteOrganization(null), {
+      wrapper,
+    });
 
     result.current.mutate("Acme");
 
