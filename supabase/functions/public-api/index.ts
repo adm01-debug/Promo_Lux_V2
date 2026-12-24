@@ -174,7 +174,7 @@ class RateLimitUnavailableError extends Error {
 async function authenticateApiKey(supabase: SupabaseApiClient, keyHash: string): Promise<ApiKeyAuth | null> {
   const { data, error } = await supabase.rpc("authenticate_api_key", {
     _key_hash: keyHash,
-      });
+  });
 
   if (!error) {
     const row = (data ?? [])[0] as {
@@ -213,7 +213,7 @@ async function authenticateApiKey(supabase: SupabaseApiClient, keyHash: string):
   await supabase.rpc("touch_api_key", { _key_id: legacy.key_id });
   const { data: rl, error: rlErr } = await supabase.rpc("check_api_key_rate_limit", {
     _api_key_id: legacy.key_id,
-      });
+  });
   if (!rlErr) noteRateLimitSuccess();
   const { data: meta } = await supabase
     .from("api_keys")
@@ -244,7 +244,7 @@ Deno.serve(async (req) => {
     if (req.method === "GET" && (alvo === "openapi.json" || alvo === "public-api.json")) {
       return new Response(JSON.stringify(PUBLIC_API_SPEC), {
         headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "public, max-age=300" },
-      });
+    });
     }
   }
 
@@ -332,7 +332,7 @@ Deno.serve(async (req) => {
     const contarChamadaDeIntegracao = async (hash: string): Promise<Response | null> => {
       const { data: rl, error } = await supabase.rpc("authenticate_api_key", {
         _key_hash: hash,
-              });
+      });
       if (error) {
         return await respond(
           { error: "Rate limit service unavailable. Retry shortly." },
@@ -466,7 +466,7 @@ Deno.serve(async (req) => {
           occurred_at: e.occurred_at,
         })),
         next_cursor: b.next_cursor ?? null,
-      });
+    });
     }
 
     // ---- Trigger de polling do Zapier (gap G5) ---------------------------------
@@ -494,7 +494,7 @@ Deno.serve(async (req) => {
         _after: url.searchParams.get("after") || null,
         _table_name: url.searchParams.get("table") || null,
         _action: url.searchParams.get("action") || null,
-      });
+    });
       if (bootErr) {
         const corr = novaCorrelacao();
         return await respond(
@@ -570,7 +570,7 @@ Deno.serve(async (req) => {
         _url: destino,
         _table_name: typeof corpo?.table === "string" ? corpo.table : null,
         _action: typeof corpo?.action === "string" ? corpo.action : null,
-      });
+    });
       if (error) {
         const corr = novaCorrelacao();
         return await respond(
