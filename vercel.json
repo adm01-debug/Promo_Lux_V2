@@ -10,7 +10,8 @@
       "claude_pink/**": false,
       "copilot/**": false,
       "contexto": false,
-      "trem": false
+      "trem": false,
+      "dependabot/**": false
     }
   },
   "rewrites": [
