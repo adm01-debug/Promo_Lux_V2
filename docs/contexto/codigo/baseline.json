@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a96b80998a27d300a02fdf73630b8f6bef5a64a7",
+  "commit": "cc41b81454c29744e333ab775263be66805ad61f",
   "branch": "main",
-  "data_commit": "2026-12-24T17:31:57Z",
+  "data_commit": "2026-12-24T18:18:14Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "cc41b81",
+    "data": "2026-12-24",
+    "assunto": "chore(ui): remove o MotionSection, que voltou sem uso (#749)"
+   },
    {
     "sha": "a96b809",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "64dbda5",
     "data": "2026-12-21",
     "assunto": "feat(permissoes): expoe a hierarquia de papeis no usePermissions (A3) (#713)"
-   },
-   {
-    "sha": "5f6bf1f",
-    "data": "2026-12-21",
-    "assunto": "feat(perfil): upload de avatar no bucket avatars via edge (F25) (#702)"
    }
   ],
   "arquivos_mudados_7d": 508,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 891
+    "mudancas": 893
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2008,
-  "arquivos_codigo": 1241,
-  "linhas_codigo": 202855,
+  "arquivos_total": 2007,
+  "arquivos_codigo": 1240,
+  "linhas_codigo": 202830,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -583,8 +583,8 @@
    "linhas": 314
   },
   "src/components": {
-   "arquivos": 460,
-   "linhas": 75273
+   "arquivos": 459,
+   "linhas": 75248
   },
   "src/contexts": {
    "arquivos": 10,

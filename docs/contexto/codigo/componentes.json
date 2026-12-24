@@ -3669,11 +3669,10 @@
   {
    "arquivo": "src/components/lux/PageTransition.tsx",
    "exports": [
-    "MotionSection",
     "PageTransition"
    ],
    "export_default": null,
-   "linhas": 65,
+   "linhas": 52,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],

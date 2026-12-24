@@ -702,9 +702,6 @@
    "src/integrations/supabase/client.ts",
    "src/lib/exportCSV.ts"
   ],
-  "src/components/lux/PageTransition.tsx": [
-   "src/components/lux/motion-variants.ts"
-  ],
   "src/components/lux/PlacesApiNewToggle.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
