@@ -8,6 +8,7 @@ import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "sonner";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import {
+  LIMITE_REQUISICOES_POR_HORA,
   calcularConsumoDaChave,
   type ConsumoDaChave,
   type JanelaDeRateLimit,
@@ -141,6 +142,44 @@ export function useApiKeyRateUsage(keyIds: string[]) {
         consumo.set(id, calcularConsumoDaChave(janelas, agora));
       }
       return consumo;
+    },
+  });
+}
+
+
+/**
+ * Plano e teto efetivo da API p?blica da organiza??o (gap G4).
+ *
+ * Quem decide o teto ? o banco (`api_org_quota`: override > plano > 600); a tela
+ * s? exibe. `minha_quota_api` resolve a organiza??o pelo usu?rio logado e devolve
+ * `null` quando n?o h? v?nculo -- a? o painel cai no padr?o de 600/h.
+ */
+export interface QuotaDaApi {
+  plan_slug: string | null;
+  plan_name: string | null;
+  limite_por_hora: number;
+  override_aplicado: boolean;
+}
+
+export function useQuotaDaApi() {
+  const orgId = useActiveOrganization().activeOrg?.id ?? null;
+
+  return useQuery({
+    queryKey: ["api_quota", orgId],
+    enabled: !!orgId,
+    staleTime: 60_000,
+    queryFn: async (): Promise<QuotaDaApi> => {
+      const { data, error } = await supabase.rpc("minha_quota_api");
+      if (error) throw error;
+      const linha = (Array.isArray(data) ? data[0] : data) as
+        | Partial<QuotaDaApi>
+        | undefined;
+      return {
+        plan_slug: linha?.plan_slug ?? null,
+        plan_name: linha?.plan_name ?? null,
+        limite_por_hora: linha?.limite_por_hora ?? LIMITE_REQUISICOES_POR_HORA,
+        override_aplicado: linha?.override_aplicado ?? false,
+      };
     },
   });
 }

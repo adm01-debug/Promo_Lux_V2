@@ -44,6 +44,8 @@ export interface ConsumoDaChave {
 export function calcularConsumoDaChave(
   janelas: readonly JanelaDeRateLimit[],
   agora: Date,
+  /** Teto da organiza??o (gap G4). Sem informar, usa o padr?o de 600/h. */
+  limite: number = LIMITE_REQUISICOES_POR_HORA,
 ): ConsumoDaChave {
   const inicioDaHora = new Date(agora);
   inicioDaHora.setUTCMinutes(0, 0, 0);
@@ -71,7 +73,7 @@ export function calcularConsumoDaChave(
     reiniciaEm,
     percentualDoLimite: Math.min(
       100,
-      Math.round((requisicoesNaHora / LIMITE_REQUISICOES_POR_HORA) * 100),
+      Math.round((requisicoesNaHora / Math.max(1, limite)) * 100),
     ),
   };
 }
