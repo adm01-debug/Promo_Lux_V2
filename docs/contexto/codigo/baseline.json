@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ead6116598db863e125d77a5c6ac56376abc6765",
+  "commit": "432ba8d97caf7094cbb80bb2a11641f9f02e4cf6",
   "branch": "main",
-  "data_commit": "2026-12-24T10:37:15-03:00",
+  "data_commit": "2026-12-24T10:47:33-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "432ba8d",
+    "data": "2026-12-24",
+    "assunto": "chore(deps)(deps-dev): Bump the desenvolvimento group across 1 directory with 11 updates (#697)"
+   },
    {
     "sha": "ead6116",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "cf35985",
     "data": "2026-12-21",
     "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#708)"
-   },
-   {
-    "sha": "4488c93",
-    "data": "2026-12-21",
-    "assunto": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#712)"
    }
   ],
-  "arquivos_mudados_7d": 506,
+  "arquivos_mudados_7d": 507,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -177,11 +177,11 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 288
+    "commits": 287
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 9
+    "commits": 10
    },
    {
     "autor": "github-actions[bot]",
