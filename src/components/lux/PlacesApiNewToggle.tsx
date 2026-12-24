@@ -82,15 +82,15 @@ export const PlacesApiNewToggle = () => {
                     </button>
                   </TooltipTrigger>
                   <TooltipContent side="bottom" className="max-w-xs text-xs">
-                    Quando ativa, o worker roteia buscas para a Places API (New) da Google via conector,
-                    entregando 36+ campos por lugar (rating, reviews, horários, coordenadas, tipos de negócio).
-                    Requer conexão Google Maps Platform. Custo por chamada pode variar por SKU.
+                    Quando ativa, toda nova raspagem vai direto para a Places API (New) da Google, sem passar
+                    pelo scraper externo. Cada palavra-chave é uma consulta paga (até 20 lugares), com teto de
+                    240 consultas por hora por organização. Desativada, a Places API só entra se o scraper falhar.
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
             </div>
             <p className="text-[11px] text-muted-foreground mt-0.5 truncate">
-              Roteia novas buscas para o endpoint moderno com paridade de 36 campos.
+              Novas raspagens vão direto para a Places API (consulta paga).
             </p>
           </div>
         </div>
