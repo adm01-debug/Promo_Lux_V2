@@ -1,17 +1,17 @@
 # Graph Report - Promo_Lux_V2  (2026-12-24)
 
 ## Corpus Check
-- 1968 files · ~1,485,087 words
+- 1969 files · ~1,485,454 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 26 file(s) not represented in the graph (top: (none) 14, .toml 5, .csv 3)
 
 ## Summary
-- 12400 nodes · 27276 edges · 1110 communities (623 shown, 487 thin omitted)
+- 12401 nodes · 27276 edges · 1111 communities (623 shown, 488 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 1376 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c1e0b38d`
+- Built from commit: `df2d52ac`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -896,7 +896,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (1110 total, 487 thin omitted)
+## Communities (1111 total, 488 thin omitted)
 
 ### Community 0 - "react"
 Cohesion: 0.03
@@ -3392,16 +3392,16 @@ Nodes (3): idx_retry_policy_advisories_applied_by, idx_retry_policy_advisories_r
 
 ## Knowledge Gaps
 - **3740 isolated node(s):** `session-start.sh script`, `PATH`, `version`, `sdk_version`, `path` (+3735 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5698 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **487 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5699 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **488 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `vitest` connect `vitest` to `useEmailSuppressions.test.ts`, `@tanstack/react-query`, `lucide-react`, `AdminCompanies.demo.test.tsx`, `cn`, `cabecalhos-de-seguranca.test.ts`, `LushaIntelligenceView.tsx`, `ref_node_fs`, `workflow-engine/index.ts`, `corsPara`, `fetchComPrazo`, `public-api/index.ts`, `webhook-dispatcher/index.ts`, `tooltip.tsx`, `@testing-library/react`, `isCronAuthorized`, `package.json`, `ref_https`, `WorkflowsView.tsx`, `useInstagramResults.ts`, `CompaniesView.tsx`, `send-scheduled-reports/index.ts`, `Login.tsx`, `oracle-enrich-contact/index.ts`, `personalizarModelo`, `email-verify/index.ts`, `withOrg.ts`, `DeliveriesDrawer`, `DlqAlertSettingsCard.test.tsx`, `PageTransition.tsx`, `AvatarUploader.test.tsx`, `orgErrorHandler.ts`, `ProxyFormDialog.test.tsx`, `NextBestActionPanel.tsx`, `botoes-com-manipulador.test.ts`, `escopo-e-disparo-manual.test.ts`, `ConfirmProvider`, `salesforce.ts`, `DlqHealthCard.tsx`, `CampaignsView.test.tsx`, `graphify-local.mjs`, `useDemo`, `CompaniesMapView.tsx`, `PermissionsMatrix.tsx`, `ref_node_child_process`, `web-scrape-worker/index.ts`, `scoring.ts`, `ai-agent/index.ts`, `social-signals.ts`, `main.tsx`, `CampaignsView.tsx`, `news-signals.ts`, `oracle-search-decisors/index.ts`, `lusha-reveal/index.ts`, `DealTasksPanel`, `useDashboardData.ts`, `aggregations.ts`, `lusha-client.ts`, `lusha-decision-makers/index.ts`, `ONDA 8 — Higiene: código morto, CI e observabilidade (278–300)`, `useNavigationHistory.ts`, `ref_node_url`, `react-router-dom`, `View`, `Index.tsx`, `AuthContext.tsx`, `CommandPalette.tsx`, `EmbedBI.tsx`, `company-filters-utils.ts`, `ExposicaoDeVisitanteCard.test.tsx`, `useDashboardSparklines.test.tsx`, `useRealtimeScrapeJobs.test.ts`, `Analisado`, `SourceComparisonSummary.tsx`, `edgeFunctionError.ts`, `conversation-intel-core.ts`, `exportAnalyticsXLSX.ts`, `email-writer-bulk/index.ts`, `useStatusPage.ts`, `CompanyFilters.tsx`, `orgCacheKeys.test.ts`, `descadastro.ts`, `DealDetailDrawer`, `Onda 3 — Integridade de dados e regras de negócio`, `instagram-worker/index.ts`, `scrape-queue-worker/index.ts`, `useCompanyDetails.ts`, `LushaIntelligenceView`, `useDsar.ts`, `exportAnalyticsPDF.ts`, `useLushaCreditUsage.ts`, `scrape-results-save.ts`, `8. Correções a relatórios anteriores desta mesma auditoria`, `IntentSignalsView`, `useDashboardLayout.ts`, `scenarios.ts`, `enrichmentCost.ts`, `useResilienceSimulator.ts`, `apollo-cache.ts`, `WebScrapeExtractPanel.tsx`, `MutationsErroAviso.test.tsx`, `RotinasHttpPanel.tsx`, `CampaignsView`, `StakeholderCard.tsx`, `Onda 2 — Fluxos principais quebrados`, `ConsentTab.tsx`, `useRateLimit.logic.test.ts`, `02 — MATRIZ DE CENÁRIOS POR JORNADA`, `demoDeals.ts`, `useCohort.ts`, `trashLabelColumns.test.ts`, `AppBreadcrumbs.tsx`, `CircuitBreakerHistoryCard.test.tsx`, `useDlqReplay.ts`, `useReaperAlertSettings.test.ts`, `workflows/eventos.ts`, `lead-identity.ts`, `ContagensDeFiltros.test.tsx`, `useAuditTrail.ts`, `useCnpjEnrichFailures.ts`, `compareReport.ts`, `DocFalso`, `vault-cookie-health/index.ts`, `notification-preferences.ts`, `omkar-gmaps-config.ts`, `site-email.ts`, `sanitize.ts`, `jobReportCsv.ts`, `acaoDeAtalho.ts`, `SlaHistoryTrendChart.tsx`, `useDbHealth.ts`, `autotune.ts`, `enrichment-waterfall.test.ts`, `usePipelineFunnel.ts`, `useScheduledReports.ts`, `useRecommendedContent.ts`, `workflow-engine/agenda.ts`, `useAtribuicao.ts`, `CampaignMessagesDrawer.test.tsx`, `withOrg.switching.test.ts`, `normalize.ts`, `send-window.ts`, `ical.ts`, `apiRateLimit.ts`, `useOrgCreditBudget.ts`, `campaign-enqueue-recipients/index.ts`, `forma-resposta.ts`, `WorkflowEditor`, `vite.config.ts`, `LifecycleFunnel.tsx`, `SignalsTab.tsx`, `SidebarFooter.test.tsx`, `downloadCSV`, `helpContent.ts`, `deno-asserts.ts`, `orgErrorHandler.e2e.test.ts`, `TimelineTab.tsx`, `taxaPorEtapa.ts`, `ContactsTab.tsx`, `CompanyFilters.test.tsx`, `SlaHistoryCard`, `useWorkspaceActivity.ts`, `deal-stages.ts`, `enrichFailureMessages.ts`, `validation.test.ts`, `tracking-links.ts`, `StakeholderEditDialog`, `DealsView.currency.test.tsx`, `withOrg.maliciousFilters.test.ts`, `classify.ts`, `lusha/departmentMap.ts`, `AutomationMonitoring`, `DecisionMakersGrid.test.tsx`, `CompanyPicker.test.tsx`, `shouldInjectChaos`, `RestosDeEmpresaApagadaCard.test.tsx`, `RunHistoryDrawer.test.tsx`?**
-  _High betweenness centrality (0.185) - this node is a cross-community bridge._
+  _High betweenness centrality (0.184) - this node is a cross-community bridge._
 - **Why does `react` connect `react` to `useEmailSuppressions.test.ts`, `@tanstack/react-query`, `lucide-react`, `framer-motion`, `cn`, `useScheduledReports.ts`, `ContactsTab.tsx`, `LushaIntelligenceView.tsx`, `CompanyFilters.test.tsx`, `ActiveSessionsPanel.tsx`, `CompaniesView`, `useWebScrape.ts`, `useDsar.ts`, `PerformanceChart.tsx`, `tooltip.tsx`, `useRecommendedContent.ts`, `@testing-library/react`, `useLushaCreditUsage.ts`, `package.json`, `WorkflowsView.tsx`, `useInstagramResults.ts`, `CompaniesView.tsx`, `useDashboardLayout.ts`, `Login.tsx`, `AutomationStatusPanel.tsx`, `useResilienceSimulator.ts`, `DlqAlertSettingsCard.test.tsx`, `WebScrapeExtractPanel.tsx`, `OnboardingTour.tsx`, `MutationsErroAviso.test.tsx`, `orgErrorHandler.ts`, `NextBestActionPanel.tsx`, `PageTransition.tsx`, `StatsGrid.tsx`, `RotinasHttpPanel.tsx`, `ConfirmProvider`, `DlqHealthCard.tsx`, `DealsView.currency.test.tsx`, `CampaignsView.test.tsx`, `StakeholderCard.tsx`, `CompaniesMapView.tsx`, `useDemo`, `ConsentTab.tsx`, `PermissionsMatrix.tsx`, `PasswordStrengthMeter.tsx`, `social-signals.ts`, `MonitoringView.tsx`, `CampaignsView.tsx`, `VaultCookiesPanel.tsx`, `SidebarFooter.test.tsx`, `AppBreadcrumbs.tsx`, `SatisfactionTab.tsx`, `App.tsx`, `useDlqReplay.ts`, `useReaperAlertSettings.test.ts`, `useDashboardData.ts`, `ConversionTab.tsx`, `CompanyPicker.test.tsx`, `useNavigationHistory.ts`, `View`, `Index.tsx`, `AuthContext.tsx`, `CommandPalette.tsx`, `EmbedBI.tsx`, `company-filters-utils.ts`, `useDashboardSparklines.test.tsx`, `sanitize.ts`, `MobileBottomNav.tsx`, `acaoDeAtalho.ts`, `TimelineTab.tsx`, `SlaHistoryTrendChart.tsx`, `CompanyFilters.tsx`, `orgCacheKeys.test.ts`, `AuditLogStreamPanel.tsx`, `useStatusPage.ts`, `RunHistoryDrawer.test.tsx`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Why does `useActiveOrganization()` connect `@tanstack/react-query` to `react`, `useWebScrape.ts`, `lucide-react`, `framer-motion`, `cn`, `LushaIntelligenceView.tsx`, `CompaniesView`, `public-api/index.ts`, `LushaIntelligenceView`, `useDsar.ts`, `tooltip.tsx`, `useLushaCreditUsage.ts`, `useAtribuicao.ts`, `Itens IMPLEMENTADO (prova de cobertura)`, `8. Correções a relatórios anteriores desta mesma auditoria`, `WorkflowsView.tsx`, `useInstagramResults.ts`, `CompaniesView.tsx`, `enrichmentCost.ts`, `useDashboardLayout.ts`, `ONDA 3 — Integridade de dados e regras de negócio (093–142)`, `withOrg.ts`, `StatsGrid.tsx`, `PlacesApiUsageCard.tsx`, `NextBestActionPanel.tsx`, `useOrgCreditBudget.ts`, `AutomationMonitoring`, `DlqHealthCard.tsx`, `CampaignsView`, `useDemo`, `ConsentTab.tsx`, `PermissionsMatrix.tsx`, `social-signals.ts`, `MonitoringView.tsx`, `CampaignsView.tsx`, `useCohort.ts`, `DealTasksPanel`, `useOracleV2.ts`, `SatisfactionTab.tsx`, `useDlqReplay.ts`, `aggregations.ts`, `useDashboardData.ts`, `useAuditTrail.ts`, `View`, `useCnpjEnrichFailures.ts`, `Index.tsx`, `Reverificação — o que dos docs ainda não está implementado (2026-12-05)`, `AuthContext.tsx`, `CommandPalette.tsx`, `sendGmail`, `useAnalyticsData.ts`, `acaoDeAtalho.ts`, `AuditLogStreamPanel.tsx`, `orgCacheKeys.test.ts`, `Onda 3 — Integridade de dados e regras de negócio`, `usePipelineFunnel.ts`, `useScheduledReports.ts`?**
   _High betweenness centrality (0.037) - this node is a cross-community bridge._
 - **What connects `session-start.sh script`, `PATH`, `version` to the rest of the system?**

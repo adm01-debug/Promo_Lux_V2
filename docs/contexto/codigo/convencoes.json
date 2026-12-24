@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(rls): criar workspace devolvia 403 porque o returning esbarrava no SELECT (#747)",
    "chore(monitoramento): tira a gmaps-places-search do painel de latência (#748)",
    "chore(ui): remove o MotionSection, que voltou sem uso (#749)",
    "chore(functions): aposenta a edge gmaps-places-search, sem chamador (#746)",
-   "chore(deps)(deps-dev): Bump the desenvolvimento group across 1 directory with 11 updates (#697)",
-   "chore(deps)(deps): Bump the producao-minor-patch group across 1 directory with 35 updates (#698)"
+   "chore(deps)(deps-dev): Bump the desenvolvimento group across 1 directory with 11 updates (#697)"
   ]
  },
  "pr_template": null,

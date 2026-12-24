@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c1e0b38d217a40510a972faa83d6bf7e8bd1b268",
+  "commit": "df2d52ac80949cff6b22357cb4c065396d493ba0",
   "branch": "main",
-  "data_commit": "2026-12-24T18:54:56Z",
+  "data_commit": "2026-12-24T16:26:57-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "df2d52a",
+    "data": "2026-12-24",
+    "assunto": "fix(rls): criar workspace devolvia 403 porque o returning esbarrava no SELECT (#747)"
+   },
    {
     "sha": "c1e0b38",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "f3749ef",
     "data": "2026-12-22",
     "assunto": "fix: consolida great-gates (A-016) e o substituto do Bitrix numa branch sobre a main atual, com Database Guards rodando "
-   },
-   {
-    "sha": "5a6dc92",
-    "data": "2026-12-22",
-    "assunto": "infra: regera o grafo do Graphify todo dia e entrega por PR (#717)"
    }
   ],
-  "arquivos_mudados_7d": 509,
+  "arquivos_mudados_7d": 510,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2007,
+  "arquivos_total": 2008,
   "arquivos_codigo": 1240,
   "linhas_codigo": 202829,
   "rotas": 17,
@@ -326,7 +326,7 @@
   "hooks": 130,
   "edge_functions": 79,
   "tabelas": 152,
-  "migrations": 499,
+  "migrations": 500,
   "cron_jobs": 63,
   "testes": 426,
   "workflows": 13,

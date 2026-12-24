@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c1e0b38d21` · branch `main` · 2026-12-24 19:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df2d52ac80` · branch `main` · 2026-12-24 19:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -33,7 +33,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `agent_chat_messages` | Users can delete own messages | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
 | `profiles` | Users can delete own profile | DELETE | authenticated | permissive | `id = auth.uid()` |  |
 | `realtime.messages` | Users can only listen to own channels | SELECT | authenticated | permissive | `realtime.topic() = ('private:' \|\| auth.uid()::text)` |  |
-| `organizations` | Members can view their organizations | SELECT | authenticated | permissive | `public.is_org_member(id, auth.uid())` |  |
 | `organizations` | Authenticated users can create organizations | INSERT | authenticated | permissive |  | `owner_id = auth.uid()` |
 | `audit_logs` | Service can manage audit logs | ALL | service_role | permissive | `true` | `true` |
 | `deals` | Service manage deals | ALL | service_role | permissive | `true` | `true` |
@@ -311,6 +310,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `automation_execution_logs` | Admins removem logs de automacao escopado por organizacao | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
 | `deals` | Members view deals | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
 | `workflows` | Members view workflows | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
+| `api_keys` | Admins view api_keys | SELECT | authenticated | permissive | `has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND deleted_at IS NULL` |  |
 | … +130 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)

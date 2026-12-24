@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c1e0b38d21` · branch `main` · 2026-12-24 19:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df2d52ac80` · branch `main` · 2026-12-24 19:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -123,7 +123,7 @@
 | `org_violation_alerts` | enabled | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin') | — | — | — |
 | `organization_invites` | enabled | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND created_by = auth.uid() AND email IS NOT NULL  | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.aal2_quando_mfa_obrigatorio() | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.aal2_quando_mfa_obrigatorio() |
 | `organization_members` | enabled | authenticated: is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.aal2_quando_mfa_obrigatorio() | authenticated: public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.aal2_quando_mfa_obrigatorio() | authenticated: ( public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.aal2_quando_mfa_obrigatorio() ) OR us |
-| `organizations` | enabled | authenticated: public.is_org_member(id, auth.uid()) | authenticated: owner_id = auth.uid() | authenticated: public.has_org_role(id, auth.uid(), 'admin'::public.app_role) AND public.aal2_quando_mfa_obrigatorio() | authenticated: owner_id = auth.uid() AND public.aal2_quando_mfa_obrigatorio() |
+| `organizations` | enabled | authenticated: public.is_org_member(id, auth.uid()) OR owner_id = auth.uid() | authenticated: owner_id = auth.uid() | authenticated: public.has_org_role(id, auth.uid(), 'admin'::public.app_role) AND public.aal2_quando_mfa_obrigatorio() | authenticated: owner_id = auth.uid() AND public.aal2_quando_mfa_obrigatorio() |
 | `partition_advisories` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | — | authenticated: public.has_role(auth.uid(), 'admin') | — |
 | `partition_policies` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `pg_net_health_snapshots` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | — | — | — |
