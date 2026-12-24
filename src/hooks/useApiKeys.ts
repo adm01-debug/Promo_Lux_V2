@@ -162,11 +162,11 @@ export interface QuotaDaApi {
 }
 
 export function useQuotaDaApi() {
-  const orgId = useActiveOrganization().activeOrg?.id ?? null;
+  const { activeOrgId } = useActiveOrganization();
 
   return useQuery({
-    queryKey: ["api_quota", orgId],
-    enabled: !!orgId,
+    queryKey: ["api_quota", activeOrgId],
+    enabled: !!activeOrgId,
     staleTime: 60_000,
     queryFn: async (): Promise<QuotaDaApi> => {
       const { data, error } = await supabase.rpc("minha_quota_api");

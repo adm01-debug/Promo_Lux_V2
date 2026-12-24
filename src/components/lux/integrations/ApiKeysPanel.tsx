@@ -54,6 +54,16 @@ export function ApiKeysPanel() {
       <div className="flex justify-between items-center">
         <p className="text-xs text-muted-foreground">
           Use chaves de API para autenticar requisições ao endpoint <code className="text-primary">/public-api</code>.
+          {quota && (
+            <>
+              {" "}Seu plano
+              <Badge variant="outline" className="ml-1 align-middle text-[9px]">
+                {quota.plan_name ?? "Sem plano"}
+              </Badge>
+              {" "}libera {limitePorHora.toLocaleString("pt-BR")} requisições por hora
+              {quota.override_aplicado ? " (limite negociado)" : ""}.
+            </>
+          )}
         </p>
         <Button size="sm" onClick={() => setOpen(true)}>
           <Plus className="h-3.5 w-3.5 mr-1" /> Nova chave
