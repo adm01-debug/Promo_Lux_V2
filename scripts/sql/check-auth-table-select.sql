@@ -32,5 +32,12 @@ WITH exigidas(tabela) AS (
 SELECT e.tabela
 FROM exigidas e
 WHERE to_regclass('public.' || e.tabela) IS NOT NULL
-  AND NOT has_table_privilege('authenticated', to_regclass('public.' || e.tabela), 'SELECT')
+  -- `email_accounts` e' de proposito so de COLUNA (A-004): tem access_token e
+  -- refresh_token, e privilegio de tabela devolveria os dois ao navegador.
+  -- Para ela basta o resto do contrato: leitura de coluna de metadado.
+  AND NOT (
+    has_table_privilege('authenticated', to_regclass('public.' || e.tabela), 'SELECT')
+    OR (e.tabela = 'email_accounts'
+        AND has_any_column_privilege('authenticated', to_regclass('public.email_accounts'), 'SELECT'))
+  )
 ORDER BY 1;
