@@ -43884,7 +43884,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 78,
+          "code_total_files": 79,
           "cron": [],
           "db": [
             "public.api_latency_stats",
@@ -71828,6 +71828,12 @@
         "statements": 8,
         "statements_sha": "b10e8521e78a649c",
         "version": "20261224090000"
+      },
+      {
+        "name": "criar_workspace_devolve_linha_do_owner",
+        "statements": 2,
+        "statements_sha": "4b6441651e25e1ca",
+        "version": "20261224170000"
       }
     ],
     "policies": [
@@ -75140,7 +75146,7 @@
         ],
         "schema": "public",
         "table": "organizations",
-        "using": "is_org_member(id, auth.uid())",
+        "using": "(is_org_member(id, auth.uid()) OR (owner_id = auth.uid()))",
         "with_check": null
       },
       {

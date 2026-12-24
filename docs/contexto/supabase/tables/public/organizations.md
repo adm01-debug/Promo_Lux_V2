@@ -187,7 +187,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `is_org_member(id, auth.uid())` |
+| USING | `(is_org_member(id, auth.uid()) OR (owner_id = auth.uid()))` |
 | WITH CHECK |  |
 
 ### `Owner can delete organization`

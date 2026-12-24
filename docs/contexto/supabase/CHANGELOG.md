@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 19:37 UTC
+
+- **functions** alterado (1): `public.is_org_member(_org_id uuid, _user_id uuid)`
+- **migrations** adicionado (1): `20261224170000_criar_workspace_devolve_linha_do_owner`
+- **policies (RLS)** alterado (1): `public.organizations.Members can view their organizations`
+
 ## 2026-12-24 17:54 UTC
 
 - **functions** alterado (3): `public.default_org_for_current_user()`, `public.is_places_api_new_enabled()`, `public.record_places_api_call(_organization_id uuid, _tier text, _calls integer)`

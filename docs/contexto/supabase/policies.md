@@ -280,7 +280,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.organization_members | Members can view co-members | SELECT | PERMISSIVE | authenticated | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |  |
 | public.organizations | Admins can update organizations | UPDATE | PERMISSIVE | authenticated | `(has_org_role(id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` | `(has_org_role(id, auth.uid(), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 | public.organizations | Authenticated users can create organizations | INSERT | PERMISSIVE | authenticated |  | `(owner_id = auth.uid())` |
-| public.organizations | Members can view their organizations | SELECT | PERMISSIVE | authenticated | `is_org_member(id, auth.uid())` |  |
+| public.organizations | Members can view their organizations | SELECT | PERMISSIVE | authenticated | `(is_org_member(id, auth.uid()) OR (owner_id = auth.uid()))` |  |
 | public.organizations | Owner can delete organization | DELETE | PERMISSIVE | authenticated | `((owner_id = auth.uid()) AND aal2_quando_mfa_obrigatorio())` |  |
 | public.partition_advisories | Admins reconhecem recomendações de partição | UPDATE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.partition_advisories | Admins veem recomendações de partição | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
