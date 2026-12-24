@@ -47,9 +47,10 @@ grant select on public.organization_members to authenticated;
 revoke select, insert, update on public.email_accounts from authenticated, anon;
 
 grant select (id, organization_id, user_id, provider, email, display_name, expires_at,
-              scope, scope_type, active, last_polled_at, last_error, created_at, updated_at,
-              reconnect_attempts, reconnect_next_at, reconnect_max_attempts,
-              reconnect_required, reconnect_last_error, deleted_at)
+              scope, history_id, delta_link, scope_type, active, last_polled_at, last_error,
+              created_at, updated_at, reconnect_attempts, reconnect_next_at,
+              reconnect_max_attempts, reconnect_base_delay_seconds, reconnect_required,
+              reconnect_last_error, deleted_at)
   on public.email_accounts to authenticated;
 grant update (scope_type, user_id, display_name, active, deleted_at)
   on public.email_accounts to authenticated;
