@@ -236,9 +236,6 @@ verify_jwt = true
 [functions.email-verify]
 verify_jwt = true
 
-[functions.gmaps-places-search]
-verify_jwt = true
-
 [functions.health]
 verify_jwt = true
 
