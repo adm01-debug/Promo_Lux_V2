@@ -40,7 +40,12 @@ BEGIN
 
   -- Daqui para baixo a linha ja estava na lixeira: restaurar ou reescrever a
   -- data e ato administrativo. Sem JWT = service_role/cron.
-  IF auth.uid() IS NULL THEN
+  --
+  -- R1.7: `excluir_workspace` reescreve a data de linhas que ja estao na
+  -- lixeira (o `deleted_at is null` do lote so pega as que nao estavam). O
+  -- GUC de transacao e a saida para essa RPC; a regra nao muda em nenhuma
+  -- outra via.
+  IF auth.uid() IS NULL OR current_setting('lux.exclusao_de_workspace', true) = 'on' THEN
     RETURN NEW;
   END IF;
 

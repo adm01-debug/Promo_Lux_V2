@@ -5472,6 +5472,42 @@ export type Database = {
         }
         Relationships: []
       }
+      organizations_deleted_audit: {
+        Row: {
+          audit_logs: Json
+          created_at: string
+          deleted_by: string | null
+          id: string
+          organization_id: string
+          organization_name: string
+          organization_slug: string | null
+          owner_id: string | null
+          total_audit_logs: number
+        }
+        Insert: {
+          audit_logs?: Json
+          created_at?: string
+          deleted_by?: string | null
+          id?: string
+          organization_id: string
+          organization_name: string
+          organization_slug?: string | null
+          owner_id?: string | null
+          total_audit_logs?: number
+        }
+        Update: {
+          audit_logs?: Json
+          created_at?: string
+          deleted_by?: string | null
+          id?: string
+          organization_id?: string
+          organization_name?: string
+          organization_slug?: string | null
+          owner_id?: string | null
+          total_audit_logs?: number
+        }
+        Relationships: []
+      }
       org_integrations: {
         Row: {
           config: Json
@@ -9256,6 +9292,10 @@ export type Database = {
       generate_scim_token: {
         Args: { p_org_id: string }
         Returns: string
+      }
+      excluir_workspace: {
+        Args: { p_confirmacao: string; p_org: string }
+        Returns: Json
       }
       transferir_propriedade: {
         Args: { p_novo_dono: string; p_org: string }
