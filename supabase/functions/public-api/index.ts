@@ -55,8 +55,10 @@ async function sha256Hex(input: string): Promise<string> {
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// Limite de requisições por API key por hora (janela fixa, server-side)
-const API_RATE_LIMIT_PER_HOUR = 600;
+// Gap G4: o teto por hora deixou de ser constante da edge e passou a ser do
+// PLANO da organizacao (`public.api_org_quota`: override > plano > 600). A edge
+// chama `authenticate_api_key` sem `_limit` para o banco decidir; o fallback de
+// 600 continua no caminho legado (instancia sem `authenticate_api_key`).
 
 
 // Lixeira (ADR-008): `companies` e `deals` tem `deleted_at`; `stakeholders`
@@ -172,8 +174,7 @@ class RateLimitUnavailableError extends Error {
 async function authenticateApiKey(supabase: SupabaseApiClient, keyHash: string): Promise<ApiKeyAuth | null> {
   const { data, error } = await supabase.rpc("authenticate_api_key", {
     _key_hash: keyHash,
-    _limit: API_RATE_LIMIT_PER_HOUR,
-  });
+      });
 
   if (!error) {
     const row = (data ?? [])[0] as {
@@ -212,8 +213,7 @@ async function authenticateApiKey(supabase: SupabaseApiClient, keyHash: string):
   await supabase.rpc("touch_api_key", { _key_id: legacy.key_id });
   const { data: rl, error: rlErr } = await supabase.rpc("check_api_key_rate_limit", {
     _api_key_id: legacy.key_id,
-    _limit: API_RATE_LIMIT_PER_HOUR,
-  });
+      });
   if (!rlErr) noteRateLimitSuccess();
   const { data: meta } = await supabase
     .from("api_keys")
@@ -332,8 +332,7 @@ Deno.serve(async (req) => {
     const contarChamadaDeIntegracao = async (hash: string): Promise<Response | null> => {
       const { data: rl, error } = await supabase.rpc("authenticate_api_key", {
         _key_hash: hash,
-        _limit: API_RATE_LIMIT_PER_HOUR,
-      });
+              });
       if (error) {
         return await respond(
           { error: "Rate limit service unavailable. Retry shortly." },
