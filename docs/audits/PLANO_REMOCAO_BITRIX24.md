@@ -118,9 +118,38 @@ Regra do dono: **nenhuma integração com o Bitrix24 é desligada antes de o sub
    em todo o codigo (`*.ts`, `*.tsx`, `*.toml`, `*.yml`, `*.json`, fora de
    `docs/`) retorna **zero** ocorrencias. Nao ha credencial viva do Bitrix.
 
-## 4. O que de fato falta para encerrar
+## 4. Encerramento (24/12/2026)
 
-Apenas **uma** acao, e ela nao e de codigo: aprovar o Environment `production` do
-workflow `Functions Retirement` (run `51518640576`), que remove do ar as duas
-function ja inexistentes no repositorio. Enquanto isso nao acontece, elas seguem
-publicadas e sem chamador.
+**Remocao concluida.** O Environment `production` do run `51518640576`
+(`Functions Retirement`) foi aprovado em 24/12/2026 e o run terminou
+`completed / success`.
+
+Medido na Management API do projeto `pttzwlbidamibjssqiqb` antes e depois:
+
+| Grandeza | Antes | Depois |
+|---|---|---|
+| Functions no projeto | 82 | **80** |
+| `bitrix-pull` | `ACTIVE` | **removida** |
+| `oracle-push-bitrix` | `ACTIVE` | **removida** |
+| `oracle-pull-crm` (substituto) | `ACTIVE` | `ACTIVE` |
+| `oracle-push-crm` (substituto) | `ACTIVE` | `ACTIVE` |
+
+Pre-condicao que autorizou a remocao, medida em producao na tabela
+`lusha_contacts` (nao `contatos`):
+
+- `com_card = 0` e `com_contact_id = 0` — nenhum contato dependia do card do
+  Bitrix;
+- `sync_30d = 0` — nenhuma sincronizacao nos ultimos 30 dias;
+- `total_contatos = 12` (nenhum removido);
+- `log_creditos = 0` e `reaper_requeue = 0`.
+
+Ultimas conferencias:
+
+- Busca por chamada de API ao Bitrix (`bitrix24.`, `.bitrix.`, `bx24`,
+  `BITRIX_WEBHOOK`) em `src/`, `supabase/` e `scripts/` na `main`: **zero**
+  ocorrencias.
+- O que restou com a palavra "bitrix" e somente historico: colunas legadas
+  (`bitrix_contact_id`, `bitrix_card_id`, `bitrix_stage_id`) e rotulos de UI
+  de estados antigos do funil. Nenhuma delas abre chamada externa.
+
+Nao ha pendencias abertas de substituicao do Bitrix neste repositorio.
