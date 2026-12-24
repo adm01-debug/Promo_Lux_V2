@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "250d78137d1c3316eba2c637f8a1618bc82d8354",
+  "sha": "6511bc256c94842822ce1e69f1416f5c1592b33c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-23 21:04 UTC",
-  "files_total": 1994,
-  "code_files": 1728,
-  "code_lines": 248790
+  "generated_at": "2026-12-24 03:40 UTC",
+  "files_total": 1995,
+  "code_files": 1729,
+  "code_lines": 248883
  },
  "version": "1.3.2",
- "facts_hash": "782707ae72095e39",
+ "facts_hash": "99bad46f0f6c4eeb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 735,
+   ".ts": 736,
    ".sql": 505,
    ".tsx": 445,
    ".mjs": 30,
@@ -49036,8 +49036,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 299,
-   "lines": 52422,
+   "files": 300,
+   "lines": 52515,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -53282,7 +53282,8 @@
     "scripts/ai-context/gerar.unit.mjs"
    ],
    "is_places_api_new_enabled": [
-    "supabase/functions/gmaps-places-search/index.ts"
+    "supabase/functions/gmaps-places-search/index.ts",
+    "supabase/functions/gmaps-proxy/index.ts"
    ],
    "lead_score_modelo_ativo": [
     "src/hooks/useLeadScoreModel.ts"
@@ -67418,6 +67419,11 @@
    },
    {
     "file": "supabase/functions/gmaps-proxy/index.ts",
+    "name": "LIMITE_PLACES_DIRETO_POR_HORA",
+    "value": "240"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
     "name": "GEOCODE_CACHE_MAX",
     "value": "500"
    },
@@ -72286,6 +72292,12 @@
     "file": "supabase/functions/gmaps-proxy/index.ts",
     "field": "status",
     "value": "pending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "failed",
     "kind": "escreve"
    },
    {
@@ -88429,6 +88441,22 @@
    {
     "file": "supabase/functions/gmaps-proxy/__tests__/geocode-version.test.ts",
     "name": "conta conflito quando o update casa zero linhas"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/interruptor-places.test.ts",
+    "name": "gmaps-proxy: interruptor Places API (New)"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/interruptor-places.test.ts",
+    "name": "lê a flag antes de chamar o scraper externo"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/interruptor-places.test.ts",
+    "name": "com a flag ligada, cobra o teto por hora antes da consulta paga"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/interruptor-places.test.ts",
+    "name": "a consulta direta reaproveita o gravador da contingência"
    },
    {
     "file": "supabase/functions/gmaps-proxy/__tests__/nao-importa-jobs-alheios.test.ts",
@@ -150754,7 +150782,7 @@
   },
   "supabase/functions/gmaps-proxy/index.ts": {
    "path": "supabase/functions/gmaps-proxy/index.ts",
-   "lines": 1439,
+   "lines": 1486,
    "tables": [
     {
      "table": "scrape_jobs",
@@ -150807,6 +150835,10 @@
     {
      "table": "scrape_jobs",
      "op": "select"
+    },
+    {
+     "table": "scrape_jobs",
+     "op": "update"
     },
     {
      "table": "scrape_jobs",
@@ -150904,6 +150936,9 @@
      "version"
     ]
    },
+   "rpc": [
+    "is_places_api_new_enabled"
+   ],
    "env": [
     "GOOGLE_MAPS_API_KEY",
     "NOMINATIM_USER_AGENT",
@@ -150969,6 +151004,10 @@
      "value": "600"
     },
     {
+     "name": "LIMITE_PLACES_DIRETO_POR_HORA",
+     "value": "240"
+    },
+    {
      "name": "GEOCODE_CACHE_MAX",
      "value": "500"
     }
@@ -150992,6 +151031,11 @@
     {
      "field": "status",
      "value": "pending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
      "kind": "escreve"
     },
     {
@@ -151107,6 +151151,24 @@
     "le a version da empresa na consulta",
     "filtra o update pela version lida",
     "conta conflito quando o update casa zero linhas"
+   ]
+  },
+  "supabase/functions/gmaps-proxy/__tests__/interruptor-places.test.ts": {
+   "path": "supabase/functions/gmaps-proxy/__tests__/interruptor-places.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "params": [
+    {
+     "name": "LIMITE_PLACES_DIRETO_POR_HORA",
+     "value": "240"
+    }
+   ],
+   "doc": "Teste estrutural do interruptor \"Places API (New)\" no create do proxy (P-04). O interruptor (src/components/lux/PlacesApiNewToggle.tsx) grava a flag use_places_api_new, mas nenhum caminho de raspagem a lia: ligar ou desligar não mudava nada. O create passa a ler a flag antes do scraper externo e, co …",
+   "tests": [
+    "gmaps-proxy: interruptor Places API (New)",
+    "lê a flag antes de chamar o scraper externo",
+    "com a flag ligada, cobra o teto por hora antes da consulta paga",
+    "a consulta direta reaproveita o gravador da contingência"
    ]
   },
   "supabase/functions/gmaps-proxy/__tests__/nao-importa-jobs-alheios.test.ts": {
@@ -160179,10 +160241,21 @@
   }
  },
  "git": {
-  "sha": "250d78137d1c3316eba2c637f8a1618bc82d8354",
+  "sha": "6511bc256c94842822ce1e69f1416f5c1592b33c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "6511bc2",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(gmaps): interruptor \"Places API (New)\" passa a valer na raspagem (#730)",
+    "files": [
+     "src/components/lux/PlacesApiNewToggle.tsx",
+     "supabase/functions/gmaps-proxy/__tests__/interruptor-places.test.ts",
+     "supabase/functions/gmaps-proxy/index.ts"
+    ]
+   },
    {
     "sha": "250d781",
     "date": "2026-12-23",
@@ -160922,36 +160995,16 @@
      "src/components/lux/__tests__/SeloVisibilidade.test.tsx",
      "src/components/lux/companies/CompanyTableRow.tsx"
     ]
-   },
-   {
-    "sha": "82b18ac",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): stream de audit log para SIEM (gap H10) (#662)",
-    "files": [
-     "src/components/lux/SettingsView.tsx",
-     "src/components/lux/settings/AuditLogStreamPanel.tsx",
-     "src/hooks/useAuditLogStreams.ts",
-     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-     "src/integrations/supabase/types.ts",
-     "src/integrations/supabase/withOrg.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
-     "supabase/functions/_shared/audit-stream-format.ts",
-     "supabase/functions/audit-stream-runner/index.ts",
-     "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
-     "supabase/migrations/20261214231000_audit_stream_cron.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "supabase/functions/gmaps-proxy/index.ts",
     5
    ],
    [
-    "supabase/functions/gmaps-proxy/index.ts",
-    4
+    "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    5
    ],
    [
     "supabase/functions/lusha-search/index.ts",
@@ -160970,15 +161023,7 @@
     3
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
     ".github/workflows/db-migrations.yml",
-    3
-   ],
-   [
-    "src/components/lux/SettingsView.tsx",
     3
    ],
    [
@@ -161023,6 +161068,14 @@
    ],
    [
     "vercel.json",
+    2
+   ],
+   [
+    "scripts/sql/authenticated-required.txt",
+    2
+   ],
+   [
+    "scripts/sql/check-auth-gates.sql",
     2
    ]
   ]

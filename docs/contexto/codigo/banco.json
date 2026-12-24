@@ -25576,7 +25576,7 @@
   {
    "nome": "is_places_api_new_enabled",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "lead_score_modelo_ativo",

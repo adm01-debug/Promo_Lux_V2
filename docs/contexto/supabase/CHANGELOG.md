@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 03:43 UTC
+
+- **functions** alterado (1): `public.is_places_api_new_enabled()`
+
 ## 2026-12-23 19:18 UTC
 
 - **colunas** adicionado (11): `public.login_attempts.created_at`, `public.login_attempts.email`, `public.login_attempts.id`, `public.login_attempts.ip`, `public.login_attempts.metodo`, `public.login_attempts.repeticoes`, `public.login_attempts.resultado`, `public.login_attempts.session_id`, `public.login_attempts.ultima_em`, `public.login_attempts.user_agent`, `public.login_attempts.user_id`

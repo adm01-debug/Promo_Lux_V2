@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 416,
+ "total": 417,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 392
+  "unit": 393
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 348
+   "arquivos": 349
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3630,6 +3630,13 @@
    "arquivo": "supabase/functions/gmaps-proxy/__tests__/geocode-version.test.ts",
    "tipo": "unit",
    "linhas": 43,
+   "testa": [],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/gmaps-proxy/__tests__/interruptor-places.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
    "testa": [],
    "casos": 3
   },

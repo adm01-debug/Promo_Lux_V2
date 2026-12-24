@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "250d78137d1c3316eba2c637f8a1618bc82d8354",
+  "commit": "6511bc256c94842822ce1e69f1416f5c1592b33c",
   "branch": "main",
-  "data_commit": "2026-12-23T17:31:13-03:00",
+  "data_commit": "2026-12-24T03:07:57Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "6511bc2",
+    "data": "2026-12-24",
+    "assunto": "feat(gmaps): interruptor \"Places API (New)\" passa a valer na raspagem (#730)"
+   },
    {
     "sha": "250d781",
     "data": "2026-12-23",
@@ -126,18 +131,13 @@
     "sha": "184993a",
     "data": "2026-12-17",
     "assunto": "fix(monitoramento): switch do chaos ficava desabilitado para sempre (#693)"
-   },
-   {
-    "sha": "7a5eaab",
-    "data": "2026-12-17",
-    "assunto": "feat(auditoria): prévia do volume antes de baixar o export de auditoria (#692)"
    }
   ],
-  "arquivos_mudados_7d": 453,
+  "arquivos_mudados_7d": 436,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 885
+    "mudancas": 886
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -184,15 +184,15 @@
     "mudancas": 16
    },
    {
+    "pasta": "supabase/functions/gmaps-proxy",
+    "mudancas": 16
+   },
+   {
     "pasta": "package-lock.json",
     "mudancas": 15
    },
    {
     "pasta": "src/App.tsx",
-    "mudancas": 15
-   },
-   {
-    "pasta": "src/components/automation",
     "mudancas": 15
    }
   ],
@@ -290,11 +290,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 9
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+    "mudancas": 10
    },
    {
-    "arquivo": "docs/LGPD.md",
+    "arquivo": "AGENTS.md",
     "mudancas": 9
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1969,
-  "arquivos_codigo": 1219,
-  "linhas_codigo": 199603,
+  "arquivos_total": 1970,
+  "arquivos_codigo": 1220,
+  "linhas_codigo": 199696,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 149,
   "migrations": 487,
   "cron_jobs": 62,
-  "testes": 416,
+  "testes": 417,
   "workflows": 13,
   "scripts": 81,
   "docs_md": 130
@@ -619,8 +619,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 299,
-   "linhas": 52422
+   "arquivos": 300,
+   "linhas": 52515
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -658,7 +658,7 @@
   },
   {
    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-   "linhas": 1439
+   "linhas": 1486
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
