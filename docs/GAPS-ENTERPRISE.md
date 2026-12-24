@@ -301,8 +301,12 @@ Medido em 2026-12-07 (antes este bloco dizia "5" em contagem que contradizia o "
 `scim` (5) **existe** — edge `scim` com 7 rotas (ServiceProviderConfig + Users CRUD),
 `generate_scim_token`/`verify_scim_token` em produção e `ScimPanel` montado em
 `SettingsView.tsx:403`. `hubspot_sync` (21) existe como `hubspot-sync` (empresas, one-way),
-deliberadamente sem deals. O que falta de #21 é só `salesforce_bidirecional`, que segue
-**implementável** (código), não bloqueado por produto.
+deliberadamente sem deals. `salesforce_bidirecional` **também está entregue**: a edge
+`salesforce-sync` (`supabase/functions/salesforce-sync/index.ts:34`) aceita `push` (padrão),
+`pull` e `both`; o pull traz `Name/Phone/Industry/BillingCity` das contas alteradas desde a
+última sincronização por SOQL (`:126`) e traduz `dealstage` → `deals.status` (`:5`). Conta que
+nasceu no Salesforce **não** entra sozinha no banco — o código marca `unmatched` e deixa a
+importação como decisão do time (`:161`). Conferido em 2026-12-24.
 
 Parciais restantes: nenhum. #43 a11y fechado — 12 temas x 26 pares = 312 combinações, todas ≥ 4,5:1.
 ---
