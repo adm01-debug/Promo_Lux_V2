@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { useApiKeys, useApiKeyRateUsage } from "@/hooks/useApiKeys";
+import { useApiKeys, useApiKeyRateUsage, useQuotaDaApi } from "@/hooks/useApiKeys";
 import {
   LIMITE_REQUISICOES_POR_HORA,
   consumoEmAtencao,
@@ -19,7 +19,10 @@ import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 export function ApiKeysPanel() {
   const { data: keys = [], createKey, revokeKey, deleteKey } = useApiKeys();
-  const { data: consumoPorChave } = useApiKeyRateUsage(keys.map((k) => k.id));
+
+  const { data: quota } = useQuotaDaApi();
+  const limitePorHora = quota?.limite_por_hora ?? LIMITE_REQUISICOES_POR_HORA;
+  const { data: consumoPorChave } = useApiKeyRateUsage(keys.map((k) => k.id), limitePorHora);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [scopes, setScopes] = useState<string[]>(["read"]);
@@ -52,6 +55,16 @@ export function ApiKeysPanel() {
       <div className="flex justify-between items-center">
         <p className="text-xs text-muted-foreground">
           Use chaves de API para autenticar requisições ao endpoint <code className="text-primary">/public-api</code>.
+          {quota && (
+            <>
+              {" "}Seu plano
+              <Badge variant="outline" className="ml-1 align-middle text-[9px]">
+                {quota.plan_name ?? "Sem plano"}
+              </Badge>
+              {" "}libera {limitePorHora.toLocaleString("pt-BR")} requisições por hora
+              {quota.override_aplicado ? " (limite negociado)" : ""}.
+            </>
+          )}
         </p>
         <Button size="sm" onClick={() => setOpen(true)}>
           <Plus className="h-3.5 w-3.5 mr-1" /> Nova chave
@@ -79,7 +92,7 @@ export function ApiKeysPanel() {
                 Criada {format(new Date(k.created_at), "dd MMM yyyy", { locale: ptBR })}
                 {k.last_used_at && <> · Último uso {format(new Date(k.last_used_at), "dd MMM HH:mm", { locale: ptBR })}</>}
               </p>
-              <ConsumoDaLinha consumo={consumoPorChave?.get(k.id)} ativa={k.active} />
+              <ConsumoDaLinha consumo={consumoPorChave?.get(k.id)} ativa={k.active} limite={limitePorHora} />
             </div>
             <div className="flex gap-1">
               {k.active && (
@@ -173,7 +186,7 @@ export function ApiKeysPanel() {
  * ainda não foi usada nesta janela, então o componente não aparece — mostrar
  * "0 requisições" para toda chave recém-criada só polui a lista.
  */
-function ConsumoDaLinha({ consumo, ativa }: { consumo?: ConsumoDaChave; ativa: boolean }) {
+function ConsumoDaLinha({ consumo, ativa, limite }: { consumo?: ConsumoDaChave; ativa: boolean; limite: number }) {
   if (!consumo || !ativa) return null;
 
   const emAtencao = consumoEmAtencao(consumo);
@@ -183,9 +196,9 @@ function ConsumoDaLinha({ consumo, ativa }: { consumo?: ConsumoDaChave; ativa: b
       <Badge
         variant={emAtencao ? "destructive" : "outline"}
         className="text-[9px]"
-        title={`Limite de ${LIMITE_REQUISICOES_POR_HORA} requisições por hora`}
+        title={`Limite de ${limite.toLocaleString("pt-BR")} requisições por hora`}
       >
-        {consumo.requisicoesNaHora}/{LIMITE_REQUISICOES_POR_HORA} na hora
+        {consumo.requisicoesNaHora}/{limite.toLocaleString("pt-BR")} na hora
       </Badge>
       {consumo.picoAnterior > 0 && (
         <span className="text-[10px] text-muted-foreground">
