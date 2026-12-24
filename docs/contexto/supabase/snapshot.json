@@ -40498,10 +40498,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/gmaps-places-search/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/functions/lusha-reveal/index.ts",
               "hits": 1
             },
@@ -40592,9 +40588,13 @@
             {
               "file": "supabase/migrations/20261217070000_gatilhos_gravam_organizacao_da_linha.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261217230900_aviso_de_plataforma_com_organizacao_a032.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 31,
+          "code_total_files": 30,
           "cron": [],
           "db": [
             "public.audit_stream_save",
@@ -43956,15 +43956,11 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/gmaps-places-search/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/functions/gmaps-proxy/index.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -48032,13 +48028,9 @@
             {
               "file": "supabase/functions/_shared/places-usage.ts",
               "hits": 1
-            },
-            {
-              "file": "supabase/functions/gmaps-places-search/index.ts",
-              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],

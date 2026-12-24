@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 17:54 UTC
+
+- **functions** alterado (3): `public.default_org_for_current_user()`, `public.is_places_api_new_enabled()`, `public.record_places_api_call(_organization_id uuid, _tier text, _calls integer)`
+
 ## 2026-12-24 10:17 UTC
 
 - **migrations** adicionado (1): `20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura`
