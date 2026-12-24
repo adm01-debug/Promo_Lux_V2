@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useResetOnChange } from "@/hooks/useSyncedState";
-import { Building2, Plus, Users, Shield, Loader2, Undo2 } from "lucide-react";
+import { Building2, Plus, Users, Shield, Loader2, Undo2, Trash2, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,7 +19,8 @@ import { useAuth } from "@/contexts/auth-context";
 import {
   useMyOrganizations, useActiveOrganization, useOrgMembers, useOrgInvites,
   useCreateOrganization, useCreateInvite, useRevokeInvite,
-  useUpdateMemberRole, useRemoveMember, useSetMemberActive, useTransferOwnership, type AppRole,
+  useUpdateMemberRole, useRemoveMember, useSetMemberActive, useTransferOwnership,
+  useDeleteOrganization, type AppRole,
 } from "@/hooks/useOrganizations";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { DataError } from "@/components/lux/DataError";
@@ -49,6 +50,7 @@ export const OrganizationsView = () => {
   const removeMember = useRemoveMember(activeOrgId);
   const setMemberActive = useSetMemberActive(activeOrgId);
   const transferOwnership = useTransferOwnership(activeOrgId);
+  const deleteOrg = useDeleteOrganization(activeOrgId);
 
   const [newOrgName, setNewOrgName] = useState("");
   const [newOrgOpen, setNewOrgOpen] = useState(false);
@@ -63,6 +65,9 @@ export const OrganizationsView = () => {
   const [inviteFilter, setInviteFilter] = useState<"all" | "pending" | "accepted" | "revoked" | "expired">("all");
   const [revokeTarget, setRevokeTarget] = useState<{ id: string; role: AppRole; token: string } | null>(null);
   const [revokingId, setRevokingId] = useState<string | null>(null);
+  // R1.7: exclusão do workspace (só o dono). O nome digitado é a confirmação.
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteConfirm, setDeleteConfirm] = useState("");
 
   // Histórico local de reenvios por token original do convite.
   // Mantido em localStorage por organização, pois o backend não persiste essa relação.
@@ -170,8 +175,23 @@ export const OrganizationsView = () => {
     });
   };
 
-  const handleCreate = async () => {
-    const name = newOrgName.trim();
+  const handleDeleteWorkspace = () => {
+    deleteOrg.mutate(deleteConfirm, {
+      onSuccess: (r) => {
+        toast({
+          title: "Workspace excluído",
+          description: `"${r.nome}" foi apagado com ${r.membros} membro(s). A auditoria ficou arquivada para governança.`,
+        });
+        setDeleteOpen(false);
+        setDeleteConfirm("");
+      },
+      onError: (e) => {
+        toast({ title: "Erro ao excluir workspace", description: (e as Error).message, variant: "destructive" });
+      },
+    });
+  };
+
+  const handleCreate = async () => {    const name = newOrgName.trim();
     if (name.length < 2) {
       toast({ title: "Nome muito curto", variant: "destructive" });
       return;
