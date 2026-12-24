@@ -20,7 +20,6 @@
     --info-text: var(--info);
   }
 
-  /* ===== GOLD SKIN (default) ===== (mantido abaixo) */
   /* ===== GOLD SKIN (default) ===== */
   .dark[data-skin="gold"], .dark:not([data-skin]) {
     --background: 225 30% 3%;
