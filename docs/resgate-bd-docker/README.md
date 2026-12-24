@@ -15,3 +15,15 @@ Backup completo (esquema + dados logicos de todos os bancos auditados): `D:\Back
 | `b2f33feb8967.sql` | 1 | FUNCTION:seed_sem_lock |
 | `b60d2e10edf9.sql` | 1 | FUNCTION:verificar_crons_parados_nova |
 | `c799f719c87a.sql` | 1 | FUNCTION:prova_ro |
+| `9e7a70f208e9.sql` | 1 | POLICY `*_svc` em 7 tabelas |
+
+## Destino de cada resgate (revisado em 2026-12-24)
+
+| Item | Veredito |
+|---|---|
+| `seed_sem_lock`, `verificar_crons_parados_nova`, `prova_ro` | Sondas de teste do agente. Nao promovidas. |
+| `9e7a70f208e9` (7 policies de `service_role`) | **Promovidas** para a migration `20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql`. Em producao, 3 tabelas do lote ja tinham policy equivalente; faltavam `robots_cache`, `scrape_worker_state`, `sla_snapshots` e `queue_sla_defaults`. |
+
+`service_role` tem `rolbypassrls = true` (medido em 2026-12-24), entao a ausencia dessas policies nunca
+quebrou escrita. A promocao serve para alinhar ao padrao das outras ~40 tabelas e para nao haver quebra
+silenciosa caso o bypass seja revogado.

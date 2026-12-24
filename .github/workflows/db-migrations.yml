@@ -262,6 +262,30 @@ jobs:
           IMG_ALVO: ghcr.io/${{ github.repository_owner }}/promo_lux_v2/migrations-replay:main
         run: docker push "$IMG_ALVO"
 
+      # O `db-guards` do ci.yml roda em PR de fork e de dependabot, onde nao ha
+      # `secrets.GITHUB_TOKEN` do repo para autenticar no ghcr. Pacote privado =
+      # `docker pull` devolve 403 e o guarda falha de proposito ("imagem de
+      # replay nao existe ou nao esta publica"), como nos runs 51127298584 e
+      # 51138925094. Cada push cria o pacote como privado, entao a visibilidade
+      # e reafirmada aqui, depois do push. Idempotente: ja publico = no-op.
+      - name: Deixar o pacote de replay publico
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PACOTE: ${{ github.repository_owner }}/promo_lux_v2/migrations-replay
+        run: |
+          # O pacote pode demorar alguns segundos para aparecer na API.
+          for _ in 1 2 3 4 5; do
+            if gh api -X PATCH \
+              -H "Accept: application/vnd.github+json" \
+              "orgs/${{ github.repository_owner }}/packages/container/migrations-replay" \
+              -f visibility=public >/dev/null 2>&1; then
+              echo "pacote publico"
+              exit 0
+            fi
+            sleep 6
+          done
+          echo "::warning title=Pacote de replay segue privado::nao foi possivel publicar $PACOTE; o Database Guards em PR de dependabot vai falhar ate alguem ajustar a visibilidade no painel do pacote."
+
   # -------------------------------------------------------------------------
   # 3. Plano (dry-run) contra o banco alvo. Em PR o alvo é SEMPRE staging.
   # -------------------------------------------------------------------------
