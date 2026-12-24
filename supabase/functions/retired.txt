@@ -38,3 +38,8 @@ audit-logs-prune
 # `lusha_credit_usage_log` vazia. Os dados historicos ficam nas colunas.
 oracle-push-bitrix
 bitrix-pull
+#
+# gmaps-places-search -- busca direta na Places API sem nenhum chamador no app.
+# O mesmo caminho vive em gmaps-proxy (acao create com o interruptor ligado,
+# PR #730) via _shared/places-fallback.ts, com o mesmo teto de 240/h.
+gmaps-places-search
