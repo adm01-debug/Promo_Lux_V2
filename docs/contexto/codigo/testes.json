@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 425,
+ "total": 426,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 401
+  "unit": 402
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 357
+   "arquivos": 358
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2246,6 +2246,13 @@
     "src/lib/contentRecommendation.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/lib/__tests__/cspImagensDoMapa.test.ts",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/lib/__tests__/csv.test.ts",

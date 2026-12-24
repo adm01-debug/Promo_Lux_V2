@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 498,
+ "migrations": 499,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -20099,7 +20099,14 @@
     }
    },
    "rls": true,
-   "policies": [],
+   "policies": [
+    {
+     "nome": "queue_sla_defaults_svc",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20260726155237_a262859f-a87b-4824-ab59-51e0702db5ee.sql",
@@ -20740,6 +20747,12 @@
      "nome": "robots_cache_read_all",
      "comando": "select",
      "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "robots_cache_svc",
+     "comando": "all",
+     "para": "service_role",
      "tipo": "permissive"
     }
    ],
@@ -22527,6 +22540,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "scrape_worker_state_svc",
+     "comando": "all",
+     "para": "service_role",
+     "tipo": "permissive"
+    },
+    {
      "nome": "worker state readable by authenticated",
      "comando": "select",
      "para": "authenticated",
@@ -22971,6 +22990,12 @@
      "nome": "sla_snapshots_auth_select",
      "comando": "select",
      "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sla_snapshots_svc",
+     "comando": "all",
+     "para": "service_role",
      "tipo": "permissive"
     }
    ],

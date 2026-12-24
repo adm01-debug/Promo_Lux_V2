@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "92e0d7206f73cd8c96d464e7f0972878cde8463d",
+  "commit": "2057706762fd8da5907c0af51b0c9e0682de23a8",
   "branch": "main",
-  "data_commit": "2026-12-24T07:33:18Z",
+  "data_commit": "2026-12-24T09:56:42Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "2057706",
+    "data": "2026-12-24",
+    "assunto": "fix(mapa): csp dos icones do leaflet, replay publico no db-guards e rls de 3 tabelas (#742)"
+   },
    {
     "sha": "92e0d72",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "11d1350",
     "data": "2026-12-21",
     "assunto": "fix(cors): fecha o curinga restante e o buraco da guarda (F37) (#699)"
-   },
-   {
-    "sha": "58fe01c",
-    "data": "2026-12-17",
-    "assunto": "fix(configuracoes): tela inteira caia sem modelo de lead score treinado (#696)"
    }
   ],
-  "arquivos_mudados_7d": 501,
+  "arquivos_mudados_7d": 504,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2006,
-  "arquivos_codigo": 1241,
-  "linhas_codigo": 202951,
+  "arquivos_total": 2009,
+  "arquivos_codigo": 1242,
+  "linhas_codigo": 203016,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -326,9 +326,9 @@
   "hooks": 130,
   "edge_functions": 80,
   "tabelas": 152,
-  "migrations": 498,
+  "migrations": 499,
   "cron_jobs": 63,
-  "testes": 425,
+  "testes": 426,
   "workflows": 13,
   "scripts": 84,
   "docs_md": 130
@@ -599,8 +599,8 @@
    "linhas": 12265
   },
   "src/lib": {
-   "arquivos": 157,
-   "linhas": 15295
+   "arquivos": 158,
+   "linhas": 15360
   },
   "src/main.tsx": {
    "arquivos": 1,

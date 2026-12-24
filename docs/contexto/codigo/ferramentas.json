@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1202)",
-   "SQL (518)",
+   "TypeScript (1203)",
+   "SQL (520)",
    "Markdown (130)",
    "JSON (42)",
    "JavaScript (33)",
@@ -670,7 +670,7 @@
   {
    "arquivo": "docs/GAPS-ENTERPRISE.md",
    "titulo": "LUX IA — Gaps Enterprise",
-   "linhas": 435
+   "linhas": 439
   },
   {
    "arquivo": "docs/LGPD-DPA.md",

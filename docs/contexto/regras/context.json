@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "92e0d7206f73cd8c96d464e7f0972878cde8463d",
+  "sha": "2057706762fd8da5907c0af51b0c9e0682de23a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-24 07:57 UTC",
-  "files_total": 2031,
-  "code_files": 1763,
-  "code_lines": 253750
+  "generated_at": "2026-12-24 10:32 UTC",
+  "files_total": 2034,
+  "code_files": 1766,
+  "code_lines": 253870
  },
  "version": "1.3.2",
- "facts_hash": "9c60a948985e0bf6",
+ "facts_hash": "33c85396210e3fba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,8 +276,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 755,
-   ".sql": 518,
+   ".ts": 756,
+   ".sql": 520,
    ".tsx": 447,
    ".mjs": 30,
    ".py": 7,
@@ -19869,6 +19869,46 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "name": "robots_cache_svc",
+    "table": "robots_cache",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql"
+   },
+   {
+    "name": "scrape_worker_state_svc",
+    "table": "scrape_worker_state",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql"
+   },
+   {
+    "name": "sla_snapshots_svc",
+    "table": "sla_snapshots",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql"
+   },
+   {
+    "name": "queue_sla_defaults_svc",
+    "table": "queue_sla_defaults",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql"
    }
   ],
   "triggers": [
@@ -31370,6 +31410,7 @@
    "supabase/migrations/20261223090000_authenticated_dml_a016_reconstrucao_c9.sql",
    "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
    "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
+   "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -48735,8 +48776,8 @@
   },
   {
    "module": "docs",
-   "files": 6,
-   "lines": 505,
+   "files": 7,
+   "lines": 524,
    "tables": [],
    "exports": [
     "openapi.ts: LUX_OPENAPI_SPEC"
@@ -48753,6 +48794,7 @@
     "docs/openapi.ts",
     "docs/auditoria-orfaos/2026-12-17/scripts/jsx-scan.mjs",
     "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs",
+    "docs/resgate-bd-docker/9e7a70f208e9.sql",
     "docs/resgate-bd-docker/b2f33feb8967.sql",
     "docs/resgate-bd-docker/b60d2e10edf9.sql",
     "docs/resgate-bd-docker/c799f719c87a.sql"
@@ -49633,8 +49675,8 @@
   },
   {
    "module": "src/lib",
-   "files": 157,
-   "lines": 15295,
+   "files": 158,
+   "lines": 15360,
    "tables": [
     "campaigns",
     "companies",
@@ -50161,8 +50203,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 498,
-   "lines": 46460,
+   "files": 499,
+   "lines": 46496,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -83832,6 +83874,18 @@
     "name": "aceita os templates de demonstração sem quebrar"
    },
    {
+    "file": "src/lib/__tests__/cspImagensDoMapa.test.ts",
+    "name": "CSP de producao cobre as imagens do mapa"
+   },
+   {
+    "file": "src/lib/__tests__/cspImagensDoMapa.test.ts",
+    "name": "todo dominio de icone do Leaflet esta liberado em img-src"
+   },
+   {
+    "file": "src/lib/__tests__/cspImagensDoMapa.test.ts",
+    "name": "mantem as protecoes que nao podem cair"
+   },
+   {
     "file": "src/lib/__tests__/csv.test.ts",
     "name": "buildCsv"
    },
@@ -95443,6 +95497,46 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "name": "robots_cache_svc",
+    "table": "robots_cache",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql"
+   },
+   {
+    "name": "scrape_worker_state_svc",
+    "table": "scrape_worker_state",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql"
+   },
+   {
+    "name": "sla_snapshots_svc",
+    "table": "sla_snapshots",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql"
+   },
+   {
+    "name": "queue_sla_defaults_svc",
+    "table": "queue_sla_defaults",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql"
    }
   ],
   "db_triggers": [
@@ -107960,16 +108054,20 @@
    "queue_sla_defaults": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: true",
+     "service_role: true"
     ],
     "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
+     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)",
+     "service_role: true"
     ],
     "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)"
+     "authenticated: public.has_role(auth.uid(), 'admin'::app_role)",
+     "service_role: true"
     ],
     "DELETE": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role)"
+     "authenticated: has_role(auth.uid(), 'admin'::app_role)",
+     "service_role: true"
     ]
    },
    "queue_sla_history": {
@@ -108028,11 +108126,18 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: true",
-     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)",
+     "service_role: true"
     ],
-    "INSERT": [],
-    "UPDATE": [],
-    "DELETE": []
+    "INSERT": [
+     "service_role: true"
+    ],
+    "UPDATE": [
+     "service_role: true"
+    ],
+    "DELETE": [
+     "service_role: true"
+    ]
    },
    "role_permissions": {
     "rls": "enabled",
@@ -108212,11 +108317,18 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: true",
-     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)",
+     "service_role: true"
     ],
-    "INSERT": [],
-    "UPDATE": [],
-    "DELETE": []
+    "INSERT": [
+     "service_role: true"
+    ],
+    "UPDATE": [
+     "service_role: true"
+    ],
+    "DELETE": [
+     "service_role: true"
+    ]
    },
    "sla_alert_history": {
     "rls": "enabled",
@@ -108255,11 +108367,18 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: true",
-     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)",
+     "service_role: true"
     ],
-    "INSERT": [],
-    "UPDATE": [],
-    "DELETE": []
+    "INSERT": [
+     "service_role: true"
+    ],
+    "UPDATE": [
+     "service_role: true"
+    ],
+    "DELETE": [
+     "service_role: true"
+    ]
    },
    "stakeholders": {
     "rls": "enabled",
@@ -108584,6 +108703,7 @@
    }
   ],
   "service_role_files": [
+   "docs/resgate-bd-docker/9e7a70f208e9.sql",
    "e2e/dlq-web-smoke.spec.ts",
    "e2e/instagram-dlq-replay.spec.ts",
    "e2e/instagram-worker-smoke.spec.ts",
@@ -108960,7 +109080,8 @@
    "supabase/migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql",
    "supabase/migrations/20261223070000_rls_fecha_tabelas_sem_policy_r1_2.sql",
    "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
-   "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
+   "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -123258,6 +123379,11 @@
    "env": [
     "REPO_ROOT"
    ]
+  },
+  "docs/resgate-bd-docker/9e7a70f208e9.sql": {
+   "path": "docs/resgate-bd-docker/9e7a70f208e9.sql",
+   "lines": 19,
+   "uses_service_role": true
   },
   "docs/resgate-bd-docker/b2f33feb8967.sql": {
    "path": "docs/resgate-bd-docker/b2f33feb8967.sql",
@@ -144088,6 +144214,22 @@
     "aceita os templates de demonstração sem quebrar"
    ]
   },
+  "src/lib/__tests__/cspImagensDoMapa.test.ts": {
+   "path": "src/lib/__tests__/cspImagensDoMapa.test.ts",
+   "lines": 65,
+   "is_test": true,
+   "errors": [
+    "vercel.json sem Content-Security-Policy em /(.*)"
+   ],
+   "rule_comments": [
+    "// Causa raiz deste teste: `img-src` listava apenas tiles do OpenStreetMap,"
+   ],
+   "tests": [
+    "CSP de producao cobre as imagens do mapa",
+    "todo dominio de icone do Leaflet esta liberado em img-src",
+    "mantem as protecoes que nao podem cair"
+   ]
+  },
   "src/lib/__tests__/csv.test.ts": {
    "path": "src/lib/__tests__/csv.test.ts",
    "lines": 44,
@@ -163092,6 +163234,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql": {
+   "path": "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql",
+   "lines": 36,
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -163102,10 +163249,27 @@
   }
  },
  "git": {
-  "sha": "92e0d7206f73cd8c96d464e7f0972878cde8463d",
+  "sha": "2057706762fd8da5907c0af51b0c9e0682de23a8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "2057706",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(mapa): csp dos icones do leaflet, replay publico no db-guards e rls de 3 tabelas (#742)",
+    "files": [
+     ".github/workflows/db-migrations.yml",
+     "docs/GAPS-ENTERPRISE.md",
+     "docs/audits/PLANO_REMOCAO_BITRIX24.md",
+     "docs/resgate-bd-docker/9e7a70f208e9.sql",
+     "docs/resgate-bd-docker/README.md",
+     "index.html",
+     "src/lib/__tests__/cspImagensDoMapa.test.ts",
+     "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "92e0d72",
     "date": "2026-12-24",
@@ -163923,23 +164087,6 @@
      "src/App.tsx",
      "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx"
     ]
-   },
-   {
-    "sha": "f6f114d",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "chore(limpeza): remove codigo morto e a constante de disjuntor divergente (auditoria de orfaos) (#690)",
-    "files": [
-     "src/components/lux/PageTransition.tsx",
-     "src/components/lux/lusha/LushaCookieHealthBanner.tsx",
-     "src/components/lux/motion-variants.ts",
-     "src/lib/constants.ts",
-     "src/lib/mcp/supabase.ts",
-     "src/lib/orgErrorHandler.ts",
-     "src/lib/resilience/scenarios.ts",
-     "src/lib/resilience/simulator.ts",
-     "supabase/functions/_shared/domain/ipc/scoring.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -163950,6 +164097,18 @@
    [
     "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     5
+   ],
+   [
+    ".github/workflows/db-migrations.yml",
+    4
+   ],
+   [
+    "index.html",
+    3
+   ],
+   [
+    "vercel.json",
+    3
    ],
    [
     "graphify-out/GRAPH_REPORT.md",
@@ -163988,12 +164147,20 @@
     3
    ],
    [
-    ".github/workflows/db-migrations.yml",
+    "src/lib/api/gmaps.ts",
     3
    ],
    [
-    "src/lib/api/gmaps.ts",
-    3
+    "docs/GAPS-ENTERPRISE.md",
+    2
+   ],
+   [
+    "docs/audits/PLANO_REMOCAO_BITRIX24.md",
+    2
+   ],
+   [
+    "docs/resgate-bd-docker/README.md",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -164001,26 +164168,6 @@
    ],
    [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
-    2
-   ],
-   [
-    "docs/runbooks/disaster-recovery.md",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
-    2
-   ],
-   [
-    "src/components/lux/CompaniesView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/CompanyDetailModal.tsx",
-    2
-   ],
-   [
-    "src/components/lux/DealsView.tsx",
     2
    ]
   ]
