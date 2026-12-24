@@ -111,6 +111,16 @@ Regra do dono: **nenhuma integração com o Bitrix24 é desligada antes de o sub
    `oracle-pull-crm`, sem segredo externo). `docs/estado/*` s?o fotos datadas
    da medi??o de 2026-12-05/06 e receberam nota de atualiza??o; n?o reescritos.
    `docs/schema-tabelas-principais.md` reflete o schema real (colunas hist?ricas).
-6. **Env/segredos**: remover `BITRIX_*` do Vault/Secrets. N?o feito ainda ?
-   depende do dono (mexer em segredo de produ??o) e nenhuma edge os l? agora.
+6. ~~Env/segredos~~ **LIMPO, conferido em 2026-12-24.** Nenhum segredo `BITRIX_*`
+   existe no projeto `pttzwlbidamibjssqiqb`: a lista de secrets da Management API
+   tem 19 entradas e nenhuma e `BITRIX_*`; `vault.secrets` tem apenas
+   `PUBLIC_API_SMOKE_KEY` e `SUPABASE_SERVICE_ROLE_KEY`. Busca por `BITRIX_`
+   em todo o codigo (`*.ts`, `*.tsx`, `*.toml`, `*.yml`, `*.json`, fora de
+   `docs/`) retorna **zero** ocorrencias. Nao ha credencial viva do Bitrix.
 
+## 4. O que de fato falta para encerrar
+
+Apenas **uma** acao, e ela nao e de codigo: aprovar o Environment `production` do
+workflow `Functions Retirement` (run `51518640576`), que remove do ar as duas
+function ja inexistentes no repositorio. Enquanto isso nao acontece, elas seguem
+publicadas e sem chamador.
