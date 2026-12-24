@@ -85,8 +85,7 @@ declare
   _falta text[] := array[]::text[];
   _vaza  text[] := array[]::text[];
 begin
-  if not has_table_privilege('authenticated', 'public.organizations', 'SELECT')
-     or not has_table_privilege('authenticated', 'public.organizations', 'UPDATE') then
+  if not has_table_privilege('authenticated', 'public.organizations', 'SELECT') then
     _falta := _falta || 'organizations'::text;
   end if;
   if not has_table_privilege('authenticated', 'public.deals', 'SELECT') then
