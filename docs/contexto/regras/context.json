@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2057706762fd8da5907c0af51b0c9e0682de23a8",
+  "sha": "564d458fbd2caf715174fa0336b147e28ebf51a4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-24 10:32 UTC",
+  "generated_at": "2026-12-24 10:56 UTC",
   "files_total": 2034,
   "code_files": 1766,
   "code_lines": 253870
@@ -163249,10 +163249,19 @@
   }
  },
  "git": {
-  "sha": "2057706762fd8da5907c0af51b0c9e0682de23a8",
+  "sha": "564d458fbd2caf715174fa0336b147e28ebf51a4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "564d458",
+    "date": "2026-12-24",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps): Bump hono from 4.13.18 to 4.13.28 (#726)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "2057706",
     "date": "2026-12-24",
@@ -164076,16 +164085,6 @@
      "src/components/lux/settings/AuditLogExportPanel.tsx",
      "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx",
      "src/hooks/useAuditLogExport.ts"
-    ]
-   },
-   {
-    "sha": "1772b1a",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(navegacao): aviso de alteracoes nao salvas nunca abria, por estar fora do provider (#691)",
-    "files": [
-     "src/App.tsx",
-     "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx"
     ]
    }
   ],
