@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
-import { MotionSection, PageTransition } from "@/components/lux/PageTransition";
+import { PageTransition } from "@/components/lux/PageTransition";
 
 describe("PageTransition em cascata", () => {
   it("desenha a página com as seções dentro", () => {
     const { container } = render(
       <PageTransition viewKey="deals">
-        <MotionSection className="bloco-1">A</MotionSection>
-        <MotionSection className="bloco-2">B</MotionSection>
+        <div className="bloco-1">A</div>
+        <div className="bloco-2">B</div>
       </PageTransition>,
     );
     expect(container.textContent).toContain("A");
