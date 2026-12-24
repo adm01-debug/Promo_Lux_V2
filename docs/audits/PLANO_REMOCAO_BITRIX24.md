@@ -58,8 +58,10 @@ Regra do dono: **nenhuma integração com o Bitrix24 é desligada antes de o sub
 
 ## 3. O que falta (em ordem) ? atualizado em 2026-12-21
 
-1. **Aplicar a migration** `20261221210000_crm_proprio_no_lugar_do_bitrix.sql`
-   (PR #714, Regra 8 ? depende do dono) e regenerar os tipos TS.
+1. ~~Aplicar a migration~~ **APLICADA em producao.** `20261221210000_crm_proprio_no_lugar_do_bitrix.sql`
+   entrou pela PR #727 (`bbae02908`) e as colunas existem: medido em 2026-12-24,
+   `crm_contact_id` e `crm_card_id` presentes em `lusha_contacts`. Funil proprio
+   ativo com 8 `stakeholders` e 6 `deals`.
 2. ~~Migration de dados hist?ricos~~ **N?o h? dado a migrar.** Medido em produ??o
    em 2026-12-21 via PostgREST (service key):
    | Consulta | Resultado |
@@ -82,7 +84,25 @@ Regra do dono: **nenhuma integração com o Bitrix24 é desligada antes de o sub
    `useOraclePushBitrix` / `useBitrixPull` / `oracleV2Helpers.ts` (e testes),
    as se??es correspondentes em `supabase/config.toml`, o smoke de produ??o
    passou a chamar `oracle-push-crm` e o invent?rio de edges foi regenerado.
-   A UI do Oracle v2 j? usava `useOraclePushCrm` / `useCrmPull` desde a #714.
+   A UI do Oracle v2 ja usava `useOraclePushCrm` / `useCrmPull` desde a #714.
+
+   **Codigo removido do repositorio? Sim. Removido de producao? AINDA NAO.**
+   Medido em 2026-12-24: `supabase/functions/` nao tem nenhum diretorio `*bitrix*`
+   nem `_shared/*bitrix*` (sobraram apenas as colunas historicas no banco), mas as
+   duas functions continuam **ACTIVE** no projeto `pttzwlbidamibjssqiqb`.
+
+   Por que ainda estao la: `supabase functions deploy` roda sem `--prune`, entao
+   function publicada fora do repositorio fica intacta. A remocao depende do workflow
+   `functions-retirement.yml`, que lista `oracle-push-bitrix` e `bitrix-pull` em
+   `supabase/functions/retired.txt` e roda no Environment `production` -- ou seja,
+   espera aprovacao humana. O run do merge (`51518640576`) esta em `waiting` desde
+   2026-12-24 05:33.
+
+   Pre-condicao remedida em 2026-12-24, `lusha_contacts` (12 linhas): `bitrix_card_id`
+   preenchido = **0**, `bitrix_contact_id` preenchido = **0**, sincronizados nos ultimos
+   30 dias = **0**, `lusha_credit_usage_log` = **0** linhas, `qa_reaper_runs.bitrix_requeued`
+   somado = **0**. Nenhum dado vivo depende das duas functions.
+
 4. **Reaper**: n?o precisa mudar. O que ele faz ? devolver `pushing_bitrix` (nome
    do status hist?rico) para `enriched`; sem as edges antigas ele apenas destrava
    um registro preso e **n?o chama o Bitrix**. Como `pushing_bitrix` = 0 linhas,
