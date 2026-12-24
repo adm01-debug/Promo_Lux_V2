@@ -9,6 +9,8 @@ CREATE TEMP TABLE exigidas(nome text) ON COMMIT DROP;
 INSERT INTO exigidas(nome)
 SELECT unnest(string_to_array(:'views', ','));
 
+ANALYZE exigidas;
+
 SELECT e.nome || ':zumbi' AS desvio
 FROM exigidas e
 WHERE to_regclass('public.' || e.nome) IS NULL
