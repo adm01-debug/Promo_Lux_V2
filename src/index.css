@@ -8,6 +8,19 @@
     --radius: 0.75rem;
   }
 
+  /* E046/E048 — papel TEXTO das cores semanticas. --primary/--destructive sao usadas
+     como FUNDO (texto branco) e como cor de TEXTO; em alguns temas escuros o fundo
+     fica escuro demais para servir de texto legivel. Estes tokens carregam o papel de
+     texto e, quando o tema nao os define, caem no token base. */
+  :root {
+    --primary-text: var(--primary);
+    --destructive-text: var(--destructive);
+    --success-text: var(--success);
+    --warning-text: var(--warning);
+    --info-text: var(--info);
+  }
+
+  /* ===== GOLD SKIN (default) ===== (mantido abaixo) */
   /* ===== GOLD SKIN (default) ===== */
   .dark[data-skin="gold"], .dark:not([data-skin]) {
     --background: 225 30% 3%;
@@ -24,7 +37,7 @@
     --muted-foreground: 220 15% 65%;
     --accent: 45 100% 50%;
     --accent-foreground: 225 30% 3%;
-    --destructive: 0 85% 56%;
+    --destructive: 0 85% 49.2%;
     --destructive-foreground: 0 0% 100%;
     --border: 225 20% 20%;
     --input: 225 20% 20%;
@@ -44,6 +57,7 @@
     --sidebar-accent-foreground: 48 15% 92%;
     --sidebar-border: 225 20% 20%;
     --sidebar-ring: 45 100% 55%;
+    --destructive-text: 0 85% 56%;
   }
 
   .light[data-skin="gold"], .light:not([data-skin]) {
@@ -99,7 +113,7 @@
     --muted-foreground: 215 15% 65%;
     --accent: 200 100% 50%;
     --accent-foreground: 222 30% 3%;
-    --destructive: 0 85% 56%;
+    --destructive: 0 85% 49.2%;
     --destructive-foreground: 0 0% 100%;
     --border: 222 20% 20%;
     --input: 222 20% 20%;
@@ -119,6 +133,7 @@
     --sidebar-accent-foreground: 210 15% 92%;
     --sidebar-border: 222 20% 20%;
     --sidebar-ring: 210 100% 58%;
+    --destructive-text: 0 85% 56%;
   }
 
   .light[data-skin="blue"] {
@@ -194,6 +209,7 @@
     --sidebar-accent-foreground: 150 15% 92%;
     --sidebar-border: 160 20% 20%;
     --sidebar-ring: 155 85% 50%;
+    --destructive-text: 0 85% 56%;
   }
 
   .light[data-skin="green"] {
@@ -249,7 +265,7 @@
     --muted-foreground: 0 12% 60%;
     --accent: 350 90% 47.8%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 30 85% 55.9%;
+    --destructive: 30 85% 49.2%;
     --destructive-foreground: 0 0% 100%;
     --border: 0 16% 20%;
     --input: 0 16% 20%;
@@ -269,6 +285,8 @@
     --sidebar-accent-foreground: 0 12% 92%;
     --sidebar-border: 0 16% 20%;
     --sidebar-ring: 0 85% 58%;
+    --primary-text: 0 85% 56%;
+    --destructive-text: 30 85% 56%;
   }
 
   .light[data-skin="red"] {
@@ -344,6 +362,8 @@
     --sidebar-accent-foreground: 260 15% 92%;
     --sidebar-border: 270 20% 20%;
     --sidebar-ring: 270 85% 60%;
+    --primary-text: 270 85% 56%;
+    --destructive-text: 0 85% 56%;
   }
 
   .light[data-skin="purple"] {
@@ -399,7 +419,7 @@
     --muted-foreground: 20 15% 60%;
     --accent: 15 100% 50%;
     --accent-foreground: 20 30% 3%;
-    --destructive: 0 85% 55.9%;
+    --destructive: 0 85% 49.2%;
     --destructive-foreground: 0 0% 100%;
     --border: 20 20% 20%;
     --input: 20 20% 20%;
@@ -419,6 +439,7 @@
     --sidebar-accent-foreground: 25 15% 92%;
     --sidebar-border: 20 20% 20%;
     --sidebar-ring: 25 95% 55%;
+    --destructive-text: 0 85% 56%;
   }
 
   .light[data-skin="orange"] {
