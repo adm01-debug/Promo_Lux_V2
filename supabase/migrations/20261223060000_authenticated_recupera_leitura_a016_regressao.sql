@@ -54,7 +54,8 @@ revoke select, insert, update on public.email_accounts from authenticated, anon;
 -- continua sendo o filtro; o grant so libera a view.
 grant select on public.consentimento_atual  to authenticated;
 
--- Diagnostico: idempotente, mas confirma o estado depois do grant.do $$
+-- Diagnostico: idempotente, mas confirma o estado depois do grant.
+do $$
 declare
   v_falta text[] := array[]::text[];
 begin
@@ -64,7 +65,8 @@ begin
   if not has_table_privilege('authenticated', 'public.organization_members', 'SELECT') then
     v_falta := v_falta || 'organization_members'::text;
   end if;
-  if not has_table_privilege('authenticated', 'public.email_accounts', 'SELECT') then
+  if not has_any_column_privilege('authenticated', 'public.email_accounts', 'SELECT')
+     or has_table_privilege('authenticated', 'public.email_accounts', 'SELECT') then
     v_falta := v_falta || 'email_accounts'::text;
   end if;
   if not has_table_privilege('authenticated', 'public.consentimento_atual', 'SELECT') then
