@@ -8,6 +8,18 @@
     --radius: 0.75rem;
   }
 
+  /* E046/E048 — papel TEXTO das cores semanticas. --primary/--destructive sao usadas
+     como FUNDO (texto branco) e como cor de TEXTO; em alguns temas escuros o fundo
+     fica escuro demais para servir de texto legivel. Estes tokens carregam o papel de
+     texto e, quando o tema nao os define, caem no token base. */
+  :root {
+    --primary-text: var(--primary);
+    --destructive-text: var(--destructive);
+    --success-text: var(--success);
+    --warning-text: var(--warning);
+    --info-text: var(--info);
+  }
+
   /* ===== GOLD SKIN (default) ===== */
   .dark[data-skin="gold"], .dark:not([data-skin]) {
     --background: 225 30% 3%;
@@ -24,12 +36,12 @@
     --muted-foreground: 220 15% 65%;
     --accent: 45 100% 50%;
     --accent-foreground: 225 30% 3%;
-    --destructive: 0 85% 58%;
+    --destructive: 0 85% 49.2%;
     --destructive-foreground: 0 0% 100%;
     --border: 225 20% 20%;
     --input: 225 20% 20%;
     --ring: 45 100% 55%;
-    --success: 142 80% 50%;
+    --success: 142 80% 56%;
     --success-foreground: 225 30% 3%;
     --warning: 38 100% 55%;
     --warning-foreground: 225 30% 3%;
@@ -44,6 +56,7 @@
     --sidebar-accent-foreground: 48 15% 92%;
     --sidebar-border: 225 20% 20%;
     --sidebar-ring: 45 100% 55%;
+    --destructive-text: 0 85% 56%;
   }
 
   .light[data-skin="gold"], .light:not([data-skin]) {
@@ -54,7 +67,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 225 30% 10%;
     --primary: 40 90% 38%;
-    --primary-foreground: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
     --secondary: 42 20% 92%;
     --secondary-foreground: 225 25% 15%;
     --muted: 42 18% 93%;
@@ -67,20 +80,25 @@
     --input: 42 20% 82%;
     --ring: 40 90% 38%;
     --success: 142 68% 32%;
-    --success-foreground: 0 0% 100%;
+    --success-foreground: 0 0% 0%;
     --warning: 38 88% 42%;
-    --warning-foreground: 225 30% 10%;
+    --warning-foreground: 0 0% 0%;
     --info: 210 82% 38%;
     --info-foreground: 0 0% 100%;
     --lux-glow: 40 90% 38%;
     --sidebar-background: 43 22% 96%;
     --sidebar-foreground: 225 25% 15%;
     --sidebar-primary: 40 90% 38%;
-    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-primary-foreground: 0 0% 0%;
     --sidebar-accent: 42 22% 90%;
     --sidebar-accent-foreground: 225 25% 15%;
     --sidebar-border: 42 20% 82%;
     --sidebar-ring: 40 90% 38%;
+    --primary-text: 40 90% 31.3%;
+    --destructive-text: 0 72% 43%;
+    --success-text: 142 68% 30.3%;
+    --warning-text: 38 88% 30%;
+    --info-text: 210 82% 38%;
   }
 
   /* ===== BLUE NEON SKIN ===== */
@@ -99,12 +117,12 @@
     --muted-foreground: 215 15% 65%;
     --accent: 200 100% 50%;
     --accent-foreground: 222 30% 3%;
-    --destructive: 0 85% 58%;
+    --destructive: 0 85% 49.2%;
     --destructive-foreground: 0 0% 100%;
     --border: 222 20% 20%;
     --input: 222 20% 20%;
     --ring: 210 100% 58%;
-    --success: 142 80% 50%;
+    --success: 142 80% 56%;
     --success-foreground: 222 30% 3%;
     --warning: 38 100% 55%;
     --warning-foreground: 222 30% 3%;
@@ -119,6 +137,7 @@
     --sidebar-accent-foreground: 210 15% 92%;
     --sidebar-border: 222 20% 20%;
     --sidebar-ring: 210 100% 58%;
+    --destructive-text: 0 85% 56%;
   }
 
   .light[data-skin="blue"] {
@@ -144,7 +163,7 @@
     --success: 142 72% 28%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 38%;
-    --warning-foreground: 222 35% 8%;
+    --warning-foreground: 0 0% 0%;
     --info: 210 82% 38%;
     --info-foreground: 0 0% 100%;
     --lux-glow: 210 90% 40%;
@@ -156,6 +175,11 @@
     --sidebar-accent-foreground: 222 25% 15%;
     --sidebar-border: 210 16% 78%;
     --sidebar-ring: 210 90% 40%;
+    --primary-text: 210 90% 32%;
+    --destructive-text: 0 75% 40%;
+    --success-text: 142 72% 28%;
+    --warning-text: 38 92% 30%;
+    --info-text: 210 82% 38%;
   }
 
   /* ===== GREEN EMERALD SKIN ===== */
@@ -166,20 +190,20 @@
     --card-foreground: 150 20% 96%;
     --popover: 160 26% 7%;
     --popover-foreground: 150 20% 96%;
-    --primary: 155 85% 50%;
+    --primary: 155 85% 55.1%;
     --primary-foreground: 160 30% 3%;
     --secondary: 160 22% 13%;
     --secondary-foreground: 150 15% 92%;
     --muted: 160 20% 10%;
     --muted-foreground: 155 15% 60%;
-    --accent: 145 90% 45%;
+    --accent: 145 90% 49.5%;
     --accent-foreground: 160 30% 3%;
-    --destructive: 0 85% 58%;
+    --destructive: 0 85% 49.2%;
     --destructive-foreground: 0 0% 100%;
     --border: 160 20% 20%;
     --input: 160 20% 20%;
     --ring: 155 85% 50%;
-    --success: 142 80% 50%;
+    --success: 142 80% 56%;
     --success-foreground: 160 30% 3%;
     --warning: 38 100% 55%;
     --warning-foreground: 160 30% 3%;
@@ -194,6 +218,7 @@
     --sidebar-accent-foreground: 150 15% 92%;
     --sidebar-border: 160 20% 20%;
     --sidebar-ring: 155 85% 50%;
+    --destructive-text: 0 85% 57.7%;
   }
 
   .light[data-skin="green"] {
@@ -204,7 +229,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 160 35% 8%;
     --primary: 155 80% 30%;
-    --primary-foreground: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
     --secondary: 150 16% 90%;
     --secondary-foreground: 160 25% 15%;
     --muted: 150 14% 92%;
@@ -219,18 +244,23 @@
     --success: 142 72% 28%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 38%;
-    --warning-foreground: 160 35% 8%;
+    --warning-foreground: 0 0% 0%;
     --info: 210 82% 38%;
     --info-foreground: 0 0% 100%;
     --lux-glow: 155 80% 30%;
     --sidebar-background: 150 18% 95%;
     --sidebar-foreground: 160 25% 15%;
     --sidebar-primary: 155 80% 30%;
-    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-primary-foreground: 0 0% 0%;
     --sidebar-accent: 150 16% 88%;
     --sidebar-accent-foreground: 160 25% 15%;
     --sidebar-border: 150 16% 78%;
     --sidebar-ring: 155 80% 30%;
+    --primary-text: 155 80% 26%;
+    --destructive-text: 0 75% 40%;
+    --success-text: 142 72% 28%;
+    --warning-text: 38 92% 30%;
+    --info-text: 210 82% 38%;
   }
 
   /* ===== RED RUBY SKIN ===== */
@@ -241,20 +271,20 @@
     --card-foreground: 0 15% 96%;
     --popover: 0 20% 7%;
     --popover-foreground: 0 15% 96%;
-    --primary: 0 85% 58%;
+    --primary: 0 85% 49.2%;
     --primary-foreground: 0 0% 100%;
     --secondary: 0 18% 13%;
     --secondary-foreground: 0 12% 92%;
     --muted: 0 16% 10%;
     --muted-foreground: 0 12% 60%;
-    --accent: 350 90% 52%;
+    --accent: 350 90% 47.8%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 30 85% 55%;
+    --destructive: 30 85% 37%;
     --destructive-foreground: 0 0% 100%;
     --border: 0 16% 20%;
     --input: 0 16% 20%;
     --ring: 0 85% 58%;
-    --success: 142 80% 50%;
+    --success: 142 80% 56%;
     --success-foreground: 0 25% 3%;
     --warning: 38 100% 55%;
     --warning-foreground: 0 25% 3%;
@@ -263,12 +293,14 @@
     --lux-glow: 0 85% 58%;
     --sidebar-background: 0 25% 4%;
     --sidebar-foreground: 0 12% 92%;
-    --sidebar-primary: 0 85% 58%;
+    --sidebar-primary: 0 85% 49.2%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 0 18% 13%;
     --sidebar-accent-foreground: 0 12% 92%;
     --sidebar-border: 0 16% 20%;
     --sidebar-ring: 0 85% 58%;
+    --primary-text: 0 85% 56%;
+    --destructive-text: 30 85% 56%;
   }
 
   .light[data-skin="red"] {
@@ -287,14 +319,14 @@
     --accent: 350 75% 35%;
     --accent-foreground: 0 0% 100%;
     --destructive: 30 75% 45%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive-foreground: 0 0% 0%;
     --border: 0 14% 78%;
     --input: 0 14% 78%;
     --ring: 0 78% 40%;
     --success: 142 72% 28%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 38%;
-    --warning-foreground: 0 30% 8%;
+    --warning-foreground: 0 0% 0%;
     --info: 210 82% 38%;
     --info-foreground: 0 0% 100%;
     --lux-glow: 0 78% 40%;
@@ -306,6 +338,11 @@
     --sidebar-accent-foreground: 0 22% 15%;
     --sidebar-border: 0 14% 78%;
     --sidebar-ring: 0 78% 40%;
+    --primary-text: 0 78% 34%;
+    --destructive-text: 30 75% 32%;
+    --success-text: 142 72% 28%;
+    --warning-text: 38 92% 30%;
+    --info-text: 210 82% 38%;
   }
 
   /* ===== PURPLE SKIN ===== */
@@ -316,20 +353,20 @@
     --card-foreground: 260 20% 96%;
     --popover: 270 26% 7%;
     --popover-foreground: 260 20% 96%;
-    --primary: 270 85% 60%;
+    --primary: 270 85% 48.7%;
     --primary-foreground: 0 0% 100%;
     --secondary: 270 22% 13%;
     --secondary-foreground: 260 15% 92%;
     --muted: 270 20% 10%;
     --muted-foreground: 265 15% 60%;
-    --accent: 280 90% 55%;
+    --accent: 280 90% 47.9%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 85% 58%;
+    --destructive: 0 85% 49.2%;
     --destructive-foreground: 0 0% 100%;
     --border: 270 20% 20%;
     --input: 270 20% 20%;
     --ring: 270 85% 60%;
-    --success: 142 80% 50%;
+    --success: 142 80% 56%;
     --success-foreground: 270 30% 3%;
     --warning: 38 100% 55%;
     --warning-foreground: 270 30% 3%;
@@ -338,12 +375,14 @@
     --lux-glow: 270 85% 60%;
     --sidebar-background: 270 30% 4%;
     --sidebar-foreground: 260 15% 92%;
-    --sidebar-primary: 270 85% 60%;
+    --sidebar-primary: 270 85% 48.7%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 270 22% 13%;
     --sidebar-accent-foreground: 260 15% 92%;
     --sidebar-border: 270 20% 20%;
     --sidebar-ring: 270 85% 60%;
+    --primary-text: 270 85% 64%;
+    --destructive-text: 0 85% 56%;
   }
 
   .light[data-skin="purple"] {
@@ -369,7 +408,7 @@
     --success: 142 72% 28%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 38%;
-    --warning-foreground: 270 35% 8%;
+    --warning-foreground: 0 0% 0%;
     --info: 210 82% 38%;
     --info-foreground: 0 0% 100%;
     --lux-glow: 270 75% 45%;
@@ -381,6 +420,11 @@
     --sidebar-accent-foreground: 270 22% 15%;
     --sidebar-border: 270 14% 78%;
     --sidebar-ring: 270 75% 45%;
+    --primary-text: 270 75% 38%;
+    --destructive-text: 0 75% 40%;
+    --success-text: 142 72% 28%;
+    --warning-text: 38 92% 30%;
+    --info-text: 210 82% 38%;
   }
 
   /* ===== ORANGE SKIN ===== */
@@ -399,12 +443,12 @@
     --muted-foreground: 20 15% 60%;
     --accent: 15 100% 50%;
     --accent-foreground: 20 30% 3%;
-    --destructive: 0 85% 58%;
+    --destructive: 0 85% 49.2%;
     --destructive-foreground: 0 0% 100%;
     --border: 20 20% 20%;
     --input: 20 20% 20%;
     --ring: 25 95% 55%;
-    --success: 142 80% 50%;
+    --success: 142 80% 56%;
     --success-foreground: 20 30% 3%;
     --warning: 45 100% 55%;
     --warning-foreground: 20 30% 3%;
@@ -419,6 +463,7 @@
     --sidebar-accent-foreground: 25 15% 92%;
     --sidebar-border: 20 20% 20%;
     --sidebar-ring: 25 95% 55%;
+    --destructive-text: 0 85% 56%;
   }
 
   .light[data-skin="orange"] {
@@ -429,7 +474,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 20 35% 8%;
     --primary: 25 90% 40%;
-    --primary-foreground: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
     --secondary: 25 16% 90%;
     --secondary-foreground: 20 25% 15%;
     --muted: 25 14% 92%;
@@ -444,18 +489,23 @@
     --success: 142 72% 28%;
     --success-foreground: 0 0% 100%;
     --warning: 45 92% 38%;
-    --warning-foreground: 20 35% 8%;
+    --warning-foreground: 0 0% 0%;
     --info: 210 82% 38%;
     --info-foreground: 0 0% 100%;
     --lux-glow: 25 90% 40%;
     --sidebar-background: 25 18% 95%;
     --sidebar-foreground: 20 25% 15%;
     --sidebar-primary: 25 90% 40%;
-    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-primary-foreground: 0 0% 0%;
     --sidebar-accent: 25 16% 88%;
     --sidebar-accent-foreground: 20 25% 15%;
     --sidebar-border: 25 16% 78%;
     --sidebar-ring: 25 90% 40%;
+    --primary-text: 25 90% 32%;
+    --destructive-text: 0 75% 40%;
+    --success-text: 142 72% 28%;
+    --warning-text: 45 92% 27%;
+    --info-text: 210 82% 38%;
   }
 }
 
