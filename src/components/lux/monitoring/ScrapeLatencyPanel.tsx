@@ -12,7 +12,6 @@ import {
 const SCRAPE_ENDPOINTS = new Set([
   "scrape-queue-worker",
   "gmaps-proxy",
-  "gmaps-places-search",
 ]);
 
 export const ScrapeLatencyPanel = () => {
