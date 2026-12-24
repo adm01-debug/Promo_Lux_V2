@@ -25,6 +25,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.api_latency_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.api_latency_snapshots | ci_guards_ro | SELECT |
 | public.api_latency_snapshots | service_role | DELETE, INSERT, SELECT, UPDATE |
+| public.api_org_rate_limits | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.api_org_rate_limits | ci_guards_ro | SELECT |
 | public.api_org_rate_limits | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.api_rate_limits | authenticated | SELECT |
@@ -102,6 +103,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.circuit_breakers | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.circuit_breakers | ci_guards_ro | SELECT |
 | public.circuit_breakers | service_role | DELETE, INSERT, SELECT, UPDATE |
+| public.client_error_reports | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.client_error_reports | ci_guards_ro | SELECT |
 | public.client_error_reports | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.cnpj_enrich_cache | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -130,8 +132,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.consent_records | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.consentimento_atual | authenticated | SELECT |
 | public.consentimento_atual | ci_guards_ro | SELECT |
+| public.cron_http_archive | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.cron_http_archive | ci_guards_ro | SELECT |
 | public.cron_http_archive | service_role | SELECT |
+| public.cron_job_esperado | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.cron_job_esperado | ci_guards_ro | SELECT |
 | public.cron_job_esperado | service_role | SELECT |
 | public.dashboard_layouts | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -157,6 +161,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.deal_stages | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.deal_stages | ci_guards_ro | SELECT |
 | public.deal_stages | service_role | DELETE, INSERT, SELECT, UPDATE |
+| public.deal_task_calendar_links | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.deal_task_calendar_links | ci_guards_ro | SELECT |
+| public.deal_task_calendar_links | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.deal_tasks | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.deal_tasks | ci_guards_ro | SELECT |
 | public.deal_tasks | service_role | DELETE, INSERT, SELECT, UPDATE |
@@ -172,7 +179,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.dlq_health_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.dlq_health_snapshots | ci_guards_ro | SELECT |
 | public.dlq_health_snapshots | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.email_accounts | authenticated | DELETE, SELECT |
+| public.email_accounts | authenticated | DELETE |
 | public.email_accounts | ci_guards_ro | SELECT |
 | public.email_accounts | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.email_suppressions | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -196,7 +203,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.feature_flags | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.feature_flags | ci_guards_ro | SELECT |
 | public.feature_flags | service_role | DELETE, INSERT, SELECT, UPDATE |
-| public.health_checks | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.health_checks | authenticated | SELECT |
 | public.health_checks | ci_guards_ro | SELECT |
 | public.health_checks | service_role | DELETE, INSERT, SELECT, UPDATE |
 | public.idempotency_keys | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -232,6 +239,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.lead_scores | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.lead_scores | ci_guards_ro | SELECT |
 | public.lead_scores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.login_attempts | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.login_attempts | ci_guards_ro | SELECT |
 | public.login_attempts | service_role | SELECT |
 | public.lusha_contacts | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -276,6 +284,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.oauth_sandbox_snapshots | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.oauth_sandbox_snapshots | ci_guards_ro | SELECT |
 | public.oauth_sandbox_snapshots | service_role | DELETE, INSERT, SELECT, UPDATE |
+| public.oauth_state_nonces | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.oauth_state_nonces | ci_guards_ro | SELECT |
 | public.oauth_state_nonces | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.oracle_rate_limits | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -285,6 +294,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.org_credit_budgets | authenticated | SELECT |
 | public.org_credit_budgets | ci_guards_ro | SELECT |
 | public.org_credit_budgets | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.org_function_rate_limits | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.org_function_rate_limits | ci_guards_ro | SELECT |
 | public.org_function_rate_limits | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.org_integrations | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -331,12 +341,19 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.places_api_usage | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.places_api_usage | ci_guards_ro | SELECT |
 | public.places_api_usage | service_role | DELETE, INSERT, SELECT, UPDATE |
+| public.plans | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.plans | ci_guards_ro | SELECT |
+| public.plans | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.profiles | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.profiles | ci_guards_ro | SELECT |
 | public.profiles | service_role | DELETE, INSERT, SELECT, UPDATE |
+| public.public_api_event_stream | authenticated | SELECT |
+| public.public_api_event_stream | ci_guards_ro | SELECT |
+| public.public_api_event_stream | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.push_subscriptions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.push_subscriptions | ci_guards_ro | SELECT |
 | public.push_subscriptions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.qa_ingest_tokens | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.qa_ingest_tokens | ci_guards_ro | SELECT |
 | public.qa_ingest_tokens | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.qa_reaper_runs | authenticated | SELECT |
@@ -497,34 +514,36 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | coluna | role | privilégios |
 |---|---|---|
-| public.email_accounts.active | authenticated | INSERT, UPDATE |
-| public.email_accounts.created_at | authenticated | INSERT, UPDATE |
-| public.email_accounts.deleted_at | authenticated | INSERT, UPDATE |
-| public.email_accounts.delta_link | authenticated | INSERT, UPDATE |
-| public.email_accounts.display_name | authenticated | INSERT, UPDATE |
-| public.email_accounts.email | authenticated | INSERT, UPDATE |
-| public.email_accounts.expires_at | authenticated | INSERT, UPDATE |
-| public.email_accounts.history_id | authenticated | INSERT, UPDATE |
-| public.email_accounts.id | authenticated | INSERT, UPDATE |
-| public.email_accounts.last_error | authenticated | INSERT, UPDATE |
-| public.email_accounts.last_polled_at | authenticated | INSERT, UPDATE |
-| public.email_accounts.organization_id | authenticated | INSERT, UPDATE |
-| public.email_accounts.provider | authenticated | INSERT, UPDATE |
-| public.email_accounts.reconnect_attempts | authenticated | INSERT, UPDATE |
-| public.email_accounts.reconnect_base_delay_seconds | authenticated | INSERT, UPDATE |
-| public.email_accounts.reconnect_last_error | authenticated | INSERT, UPDATE |
-| public.email_accounts.reconnect_max_attempts | authenticated | INSERT, UPDATE |
-| public.email_accounts.reconnect_next_at | authenticated | INSERT, UPDATE |
-| public.email_accounts.reconnect_required | authenticated | INSERT, UPDATE |
-| public.email_accounts.scope | authenticated | INSERT, UPDATE |
-| public.email_accounts.scope_type | authenticated | INSERT, UPDATE |
-| public.email_accounts.updated_at | authenticated | INSERT, UPDATE |
-| public.email_accounts.user_id | authenticated | INSERT, UPDATE |
+| public.email_accounts.active | authenticated | SELECT, UPDATE |
+| public.email_accounts.created_at | authenticated | SELECT |
+| public.email_accounts.deleted_at | authenticated | SELECT, UPDATE |
+| public.email_accounts.delta_link | authenticated | SELECT |
+| public.email_accounts.display_name | authenticated | SELECT, UPDATE |
+| public.email_accounts.email | authenticated | SELECT |
+| public.email_accounts.expires_at | authenticated | SELECT |
+| public.email_accounts.history_id | authenticated | SELECT |
+| public.email_accounts.id | authenticated | SELECT |
+| public.email_accounts.last_error | authenticated | SELECT |
+| public.email_accounts.last_polled_at | authenticated | SELECT |
+| public.email_accounts.organization_id | authenticated | SELECT |
+| public.email_accounts.provider | authenticated | SELECT |
+| public.email_accounts.reconnect_attempts | authenticated | SELECT |
+| public.email_accounts.reconnect_base_delay_seconds | authenticated | SELECT |
+| public.email_accounts.reconnect_last_error | authenticated | SELECT |
+| public.email_accounts.reconnect_max_attempts | authenticated | SELECT |
+| public.email_accounts.reconnect_next_at | authenticated | SELECT |
+| public.email_accounts.reconnect_required | authenticated | SELECT |
+| public.email_accounts.scope | authenticated | SELECT |
+| public.email_accounts.scope_type | authenticated | SELECT, UPDATE |
+| public.email_accounts.updated_at | authenticated | SELECT |
+| public.email_accounts.user_id | authenticated | SELECT, UPDATE |
 
 
 ## Sequences (roles da API)
 
-_nenhum_
+| sequence | role | privilégios |
+|---|---|---|
+| public.public_api_event_stream_seq_seq | service_role | USAGE, SELECT |
 
 
 ## Funcoes (EXECUTE)
@@ -562,6 +581,8 @@ _nenhum_
 | public.api_latency_stats(_hours integer, _limit integer) | service_role | EXECUTE |
 | public.api_latency_trend(_hours integer, _bucket_minutes integer) | authenticated | EXECUTE |
 | public.api_latency_trend(_hours integer, _bucket_minutes integer) | service_role | EXECUTE |
+| public.api_org_quota(_org_id uuid) | authenticated | EXECUTE |
+| public.api_org_quota(_org_id uuid) | service_role | EXECUTE |
 | public.apollo_cache_get(p_key text) | service_role | EXECUTE |
 | public.apollo_cache_put(p_key text, p_domain text, p_status text, p_payload jsonb, p_contact_count integer, p_ttl_seconds integer) | service_role | EXECUTE |
 | public.apollo_rate_consume() | service_role | EXECUTE |
@@ -841,6 +862,8 @@ _nenhum_
 | public.message_channel_save(_channel_id uuid, _channel text, _name text, _account_ref text, _from_number text, _secret text) | service_role | EXECUTE |
 | public.message_channel_secret(_channel_id uuid) | authenticated | EXECUTE |
 | public.message_channel_secret(_channel_id uuid) | service_role | EXECUTE |
+| public.minha_quota_api() | authenticated | EXECUTE |
+| public.minha_quota_api() | service_role | EXECUTE |
 | public.my_account_deletion_request() | authenticated | EXECUTE |
 | public.my_account_deletion_request() | service_role | EXECUTE |
 | public.my_deletion_dsar_status() | authenticated | EXECUTE |
@@ -912,9 +935,15 @@ _nenhum_
 | public.prune_qa_reaper_runs(_retention_days integer) | service_role | EXECUTE |
 | public.prune_rate_limit_windows(retention_days integer) | service_role | EXECUTE |
 | public.prune_scheduled_report_runs(_retention_days integer) | service_role | EXECUTE |
+| public.public_api_event_stream_espelhar() | service_role | EXECUTE |
+| public.public_api_evento_assinatura(_key_hash text, _url text, _table_name text, _action text) | service_role | EXECUTE |
+| public.public_api_evento_desassinatura(_key_hash text, _id text) | service_role | EXECUTE |
+| public.public_api_evento_disparar_teste(_key_hash text) | service_role | EXECUTE |
+| public.public_api_eventos_zapier(_key_hash text, _limit integer, _after text, _table_name text, _action text) | service_role | EXECUTE |
 | public.public_api_events(_key_hash text, _limit integer, _after uuid, _table_name text, _action text) | service_role | EXECUTE |
 | public.public_api_list(_key_hash text, _table_name text, _limit integer, _offset integer, _name text, _sector text) | service_role | EXECUTE |
 | public.public_api_me(_key_hash text) | service_role | EXECUTE |
+| public.public_api_url_publica(_url text) | service_role | EXECUTE |
 | public.purge_dead_letter(_replayed_retention_days integer, _stale_retention_days integer) | authenticated | EXECUTE |
 | public.purge_dead_letter(_replayed_retention_days integer, _stale_retention_days integer) | service_role | EXECUTE |
 | public.purge_soft_deleted() | service_role | EXECUTE |
@@ -1072,7 +1101,8 @@ _nenhum_
 | graphql_public | supabase_admin | sequences | postgres=rwU/supabase_admin, anon=rwU/supabase_admin, authenticated=rwU/supabase_admin, service_role=rwU/supabase_admin |
 | graphql_public | supabase_admin | tables | postgres=arwdDxtm/supabase_admin, anon=arwdDxtm/supabase_admin, authenticated=arwdDxtm/supabase_admin, service_role=arwdDxtm/supabase_admin |
 | public | postgres | functions | service_role=X/postgres |
-| public | postgres | tables | ci_guards_ro=r/postgres |
+| public | postgres | sequences | authenticated=rU/postgres |
+| public | postgres | tables | authenticated=arwd/postgres, ci_guards_ro=r/postgres |
 | realtime | supabase_admin | functions | postgres=X/supabase_admin, dashboard_user=X/supabase_admin |
 | realtime | supabase_admin | sequences | postgres=rwU/supabase_admin, dashboard_user=rwU/supabase_admin |
 | realtime | supabase_admin | tables | postgres=a*r*wdDxtm/supabase_admin, dashboard_user=arwdDxtm/supabase_admin |

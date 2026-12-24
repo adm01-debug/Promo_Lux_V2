@@ -29,13 +29,17 @@
 | 9 | `scim_token_hash` | `text` | sim |  |  | SHA-256 do bearer token SCIM da org; comparado pelo edge function scim |
 | 10 | `mfa_required` | `boolean` | não | `false` |  | H3: organizacao exige segundo fator (TOTP) de todos os membros. Entra desligada; liga/desliga por set_org_mfa_required(). |
 | 11 | `cnpj_auto_enrich_enabled` | `boolean` | não | `true` |  | A-114: organizacao consulta o CNPJa automaticamente ao digitar um CNPJ valido. Entra ligada; liga/desliga por set_org_cnpj_auto_enrich(). |
+| 12 | `plan_id` | `uuid` | sim |  |  | Plano vigente da organizacao (G4). NULL = teto padrao de 600 req/h. |
+| 13 | `api_rate_limit_override` | `integer` | sim |  |  | Teto negociado a mao, em req/h. Quando preenchido vence o plano. |
 
 
 ## Constraints
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| organizations_api_rate_limit_override_check | CHECK | `CHECK (api_rate_limit_override IS NULL OR api_rate_limit_override > 0)` |  |  | sim |
 | organizations_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| organizations_plan_id_fkey | FOREIGN KEY | `FOREIGN KEY (plan_id) REFERENCES plans(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | organizations_slug_key | UNIQUE | `UNIQUE (slug)` |  |  | sim |
 
 

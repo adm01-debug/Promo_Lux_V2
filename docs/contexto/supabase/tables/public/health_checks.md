@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 0 |
+| policies | 1 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -43,8 +43,15 @@
 
 ## Policies (RLS)
 
-> ⚠️ RLS habilitado **sem policies**: nenhum acesso via API (anon/authenticated).
+### `health_checks_select_authenticated`
 
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `true` |
+| WITH CHECK |  |
 
 
 ## Triggers
@@ -56,6 +63,6 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | SELECT |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

@@ -37,7 +37,7 @@
 | deal_activities_deal_id_fkey | FOREIGN KEY | `FOREIGN KEY (deal_id) REFERENCES deals(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | deal_activities_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE NOT VALID` | CASCADE | NO ACTION | não |
 | deal_activities_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| deal_activities_type_check | CHECK | `CHECK (type = ANY (ARRAY['note'::text, 'call'::text, 'email'::text, 'meeting'::text, 'stage_change'::text, 'system'::text]))` |  |  | sim |
+| deal_activities_type_check | CHECK | `CHECK (type = ANY (ARRAY['note'::text, 'call'::text, 'email'::text, 'meeting'::text, 'stage_change'::text, 'system'::text, 'linkedin'::text]))` |  |  | sim |
 
 
 ## Índices

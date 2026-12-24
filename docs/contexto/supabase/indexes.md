@@ -150,7 +150,10 @@ Uso e tamanho em `stats.md`.
 | public.cnpj_enrich_queue | idx_cnpj_queue_processing | btree | updated_at | não | sim | `(status = 'processing'::text)` |
 | public.cnpj_enrich_rate_state | cnpj_enrich_rate_state_pkey | btree | source | sim | sim |  |
 | public.companies | companies_latlon_idx | btree | latitude, longitude | não | sim | `((latitude IS NOT NULL) AND (longitude IS NOT NULL))` |
+| public.companies | companies_org_hubspot_id_idx | btree | organization_id, hubspot_id | não | sim | `(hubspot_id IS NOT NULL)` |
+| public.companies | companies_org_pipedrive_id_idx | btree | organization_id, pipedrive_id | não | sim | `(pipedrive_id IS NOT NULL)` |
 | public.companies | companies_org_place_id_uk | btree | organization_id, place_id | sim | sim |  |
+| public.companies | companies_org_salesforce_id_idx | btree | organization_id, salesforce_id | não | sim | `(salesforce_id IS NOT NULL)` |
 | public.companies | companies_pkey | btree | id | sim | sim |  |
 | public.companies | companies_rating_idx | btree | rating | não | sim | `(deleted_at IS NULL)` |
 | public.companies | companies_review_count_idx | btree | review_count | não | sim | `(deleted_at IS NULL)` |
@@ -219,9 +222,15 @@ Uso e tamanho em `stats.md`.
 | public.deal_stages | deal_stages_pkey | btree | id | sim | sim |  |
 | public.deal_stages | idx_deal_stages_org | btree | organization_id | não | sim |  |
 | public.deal_stages | idx_deal_stages_user_pos | btree | user_id, position | não | sim |  |
+| public.deal_task_calendar_links | deal_task_calendar_links_pkey | btree | id | sim | sim |  |
+| public.deal_task_calendar_links | deal_task_calendar_links_unico | btree | task_id, email_account_id | sim | sim |  |
+| public.deal_task_calendar_links | idx_dtc_links_conta | btree | email_account_id | não | sim |  |
+| public.deal_task_calendar_links | idx_dtc_links_org | btree | organization_id | não | sim |  |
+| public.deal_task_calendar_links | ux_dtc_links_evento | btree | email_account_id, evento_id | sim | sim |  |
 | public.deal_tasks | deal_tasks_pkey | btree | id | sim | sim |  |
 | public.deal_tasks | idx_deal_tasks_deal | btree | deal_id | não | sim |  |
 | public.deal_tasks | idx_deal_tasks_org | btree | organization_id | não | sim |  |
+| public.deal_tasks | idx_deal_tasks_org_due | btree | organization_id, due_at | não | sim | `((due_at IS NOT NULL) AND (completed = false))` |
 | public.deal_tasks | idx_deal_tasks_responsavel | btree | organization_id, assigned_to, completed | não | sim |  |
 | public.deal_tasks | idx_deal_tasks_user_due | btree | user_id, due_at | não | sim |  |
 | public.deals | deals_org_hubspot_id_uk | btree | organization_id, hubspot_id | sim | sim | `(hubspot_id IS NOT NULL)` |
@@ -450,7 +459,12 @@ Uso e tamanho em `stats.md`.
 | public.places_api_usage | places_api_usage_org_month_idx | btree | organization_id, month | não | sim |  |
 | public.places_api_usage | places_api_usage_organization_id_month_key | btree | organization_id, month | sim | sim |  |
 | public.places_api_usage | places_api_usage_pkey | btree | id | sim | sim |  |
+| public.plans | plans_pkey | btree | id | sim | sim |  |
+| public.plans | plans_slug_key | btree | slug | sim | sim |  |
 | public.profiles | profiles_pkey | btree | id | sim | sim |  |
+| public.public_api_event_stream | idx_public_api_event_stream_org_seq | btree | organization_id, seq | não | sim |  |
+| public.public_api_event_stream | public_api_event_stream_audit_id_key | btree | audit_id | sim | sim |  |
+| public.public_api_event_stream | public_api_event_stream_pkey | btree | seq | sim | sim |  |
 | public.push_subscriptions | idx_push_subscriptions_org | btree | organization_id | não | sim |  |
 | public.push_subscriptions | idx_push_subscriptions_user | btree | user_id | não | sim |  |
 | public.push_subscriptions | push_subscriptions_endpoint_key | btree | endpoint | sim | sim |  |

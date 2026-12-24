@@ -122,6 +122,11 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.deal_stages | Admins manage deal_stages insert | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.deal_stages | Admins manage deal_stages update | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.deal_stages | Members view deal_stages | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.deal_task_calendar_links | Admins delete task calendar links | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
+| public.deal_task_calendar_links | Members view task calendar links | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.deal_task_calendar_links | SDR+ insert task calendar links | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
+| public.deal_task_calendar_links | SDR+ update task calendar links | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
+| public.deal_task_calendar_links | Service task calendar links | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.deal_tasks | Admins delete deal_tasks | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.deal_tasks | Members view deal_tasks | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.deal_tasks | SDR+ insert deal_tasks | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
@@ -165,6 +170,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.feature_flags | Admins update feature flags | UPDATE | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) AND COALESCE(((auth.jwt() ->> 'aal'::text) = 'aal2'::text), false))` | `(has_role(auth.uid(), 'admin'::app_role) AND COALESCE(((auth.jwt() ->> 'aal'::text) = 'aal2'::text), false))` |
 | public.feature_flags | Authenticated users view global feature flags | SELECT | PERMISSIVE | authenticated | `(organization_id IS NULL)` |  |
 | public.feature_flags | Users can view their org feature flags | SELECT | PERMISSIVE | public | `(auth.uid() IN ( SELECT organization_members.user_id    FROM organization_members   WHERE (organization_members.organization_id = feature_flags.organization_id)))` |  |
+| public.health_checks | health_checks_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.idempotency_keys | Users can insert their own idempotency keys | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
 | public.idempotency_keys | Users can view their own idempotency keys | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.incidents | Admins delete incidents | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
@@ -282,10 +288,13 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.pg_net_health_snapshots | admins read pg_net snapshots | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.pii_redaction_rules | pii_rules_write_admin | ALL | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.places_api_usage | Members can read org places usage | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.plans | plans_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.plans | service_role_full_plans | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.profiles | Users can delete own profile | DELETE | PERMISSIVE | authenticated | `(id = auth.uid())` |  |
 | public.profiles | Users can insert own profile | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = id)` |
 | public.profiles | Users can update own profile | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = id)` |  |
 | public.profiles | Users can view own profile | SELECT | PERMISSIVE | authenticated | `(auth.uid() = id)` |  |
+| public.public_api_event_stream | public_api_event_stream_select_org | SELECT | PERMISSIVE | authenticated | `((organization_id IS NOT NULL) AND is_org_member(organization_id, auth.uid()))` |  |
 | public.push_subscriptions | push_subscriptions_delete_own | DELETE | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.push_subscriptions | push_subscriptions_insert_own | INSERT | PERMISSIVE | authenticated |  | `((user_id = auth.uid()) AND is_org_member(organization_id, auth.uid()))` |
 | public.push_subscriptions | push_subscriptions_select_own | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) AND is_org_member(organization_id, auth.uid()))` |  |

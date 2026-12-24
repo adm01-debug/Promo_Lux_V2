@@ -15,7 +15,7 @@ DECLARE
   v_wh_requeued INT := 0;
   v_wh_failed INT := 0;
   v_cnpj_requeued INT := 0;
-  v_bitrix_requeued INT := 0;
+  v_crm_requeued INT := 0;
   -- A-049: ids mortos NESTA execucao. A versao anterior tentava achar as
   -- linhas por `updated_at >= v_started`, mas `v_started` e clock_timestamp()
   -- e o UPDATE grava now() (hora de inicio da transacao, sempre ANTERIOR),
@@ -275,27 +275,27 @@ BEGIN
   )
   SELECT count(*) INTO v_cnpj_requeued FROM requeue;
 
-  -- --- lusha_contacts (etapa 060) ---
-  -- Estado anterior e 'enriched' (ver comentario do cabecalho). bitrix_contact_id
-  -- nulo faz parte da condicao da trava original, entao e mantida: contato que
-  -- ja chegou ao Bitrix nao volta para a fila de envio.
+  -- --- lusha_contacts (etapa 060, funil proprio) ---
+  -- Estado anterior e 'enriched'. crm_contact_id nulo faz parte da condicao da
+  -- trava original, entao e mantida: contato que ja chegou ao funil nao volta
+  -- para a fila de envio.
   WITH stuck AS (
     SELECT id
       FROM public.lusha_contacts
-     WHERE enrichment_status = 'pushing_bitrix'
-       AND bitrix_contact_id IS NULL
+     WHERE enrichment_status = 'pushing_crm'
+       AND crm_contact_id IS NULL
        AND updated_at < now() - interval '1800 seconds'
      FOR UPDATE SKIP LOCKED
   ),
   requeue AS (
     UPDATE public.lusha_contacts c
        SET enrichment_status = 'enriched',
-           last_error = 'envio ao Bitrix interrompido — destravado pelo reaper e devolvido a fila'
+           last_error = 'envio ao funil interrompido: destravado pelo reaper e devolvido a fila'
       FROM stuck s
      WHERE c.id = s.id
      RETURNING c.id
   )
-  SELECT count(*) INTO v_bitrix_requeued FROM requeue;
+  SELECT count(*) INTO v_crm_requeued FROM requeue;
 
   INSERT INTO public.qa_reaper_runs (
     stale_after_seconds,
@@ -303,7 +303,7 @@ BEGIN
     scrape_requeued,    scrape_dead,
     web_requeued,       web_dead,
     webhook_requeued,   webhook_failed,
-    cnpj_requeued,      bitrix_requeued,
+    cnpj_requeued,      crm_requeued,
     duration_ms
   ) VALUES (
     p_stale_after_seconds,
@@ -311,7 +311,7 @@ BEGIN
     v_sq_requeued, v_sq_dead,
     v_ws_requeued, v_ws_dead,
     v_wh_requeued, v_wh_failed,
-    v_cnpj_requeued, v_bitrix_requeued,
+    v_cnpj_requeued, v_crm_requeued,
     EXTRACT(MILLISECOND FROM (clock_timestamp() - v_started))::INT
   )
   RETURNING * INTO v_row;

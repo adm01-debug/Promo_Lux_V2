@@ -61,6 +61,7 @@
 |---|---|---|---|
 | public.campaign_messages | campaign_messages_email_account_id_fkey | email_account_id | SET NULL |
 | public.campaign_replies | campaign_replies_email_account_id_fkey | email_account_id | SET NULL |
+| public.deal_task_calendar_links | deal_task_calendar_links_email_account_id_fkey | email_account_id | CASCADE |
 | public.email_sync_log | email_sync_log_email_account_id_fkey | email_account_id | CASCADE |
 
 
@@ -152,7 +153,7 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, SELECT |
+| authenticated | DELETE |
 | ci_guards_ro | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |
 
@@ -161,26 +162,26 @@ Grants por coluna:
 
 | coluna | role | privilégios |
 |---|---|---|
-| active | authenticated | INSERT, UPDATE |
-| created_at | authenticated | INSERT, UPDATE |
-| deleted_at | authenticated | INSERT, UPDATE |
-| delta_link | authenticated | INSERT, UPDATE |
-| display_name | authenticated | INSERT, UPDATE |
-| email | authenticated | INSERT, UPDATE |
-| expires_at | authenticated | INSERT, UPDATE |
-| history_id | authenticated | INSERT, UPDATE |
-| id | authenticated | INSERT, UPDATE |
-| last_error | authenticated | INSERT, UPDATE |
-| last_polled_at | authenticated | INSERT, UPDATE |
-| organization_id | authenticated | INSERT, UPDATE |
-| provider | authenticated | INSERT, UPDATE |
-| reconnect_attempts | authenticated | INSERT, UPDATE |
-| reconnect_base_delay_seconds | authenticated | INSERT, UPDATE |
-| reconnect_last_error | authenticated | INSERT, UPDATE |
-| reconnect_max_attempts | authenticated | INSERT, UPDATE |
-| reconnect_next_at | authenticated | INSERT, UPDATE |
-| reconnect_required | authenticated | INSERT, UPDATE |
-| scope | authenticated | INSERT, UPDATE |
-| scope_type | authenticated | INSERT, UPDATE |
-| updated_at | authenticated | INSERT, UPDATE |
-| user_id | authenticated | INSERT, UPDATE |
+| active | authenticated | SELECT, UPDATE |
+| created_at | authenticated | SELECT |
+| deleted_at | authenticated | SELECT, UPDATE |
+| delta_link | authenticated | SELECT |
+| display_name | authenticated | SELECT, UPDATE |
+| email | authenticated | SELECT |
+| expires_at | authenticated | SELECT |
+| history_id | authenticated | SELECT |
+| id | authenticated | SELECT |
+| last_error | authenticated | SELECT |
+| last_polled_at | authenticated | SELECT |
+| organization_id | authenticated | SELECT |
+| provider | authenticated | SELECT |
+| reconnect_attempts | authenticated | SELECT |
+| reconnect_base_delay_seconds | authenticated | SELECT |
+| reconnect_last_error | authenticated | SELECT |
+| reconnect_max_attempts | authenticated | SELECT |
+| reconnect_next_at | authenticated | SELECT |
+| reconnect_required | authenticated | SELECT |
+| scope | authenticated | SELECT |
+| scope_type | authenticated | SELECT, UPDATE |
+| updated_at | authenticated | SELECT |
+| user_id | authenticated | SELECT, UPDATE |

@@ -101,6 +101,7 @@
 |---|---|---|---|---|---|
 | audit_logs_append_only | BEFORE | DELETE OR UPDATE | ROW | enabled | public.audit_logs_append_only |
 | garante_org_existente_no_log | BEFORE | INSERT | ROW | enabled | public.garante_org_existente_no_log |
+| trg_public_api_event_stream_espelhar | AFTER | INSERT | ROW | enabled | public.public_api_event_stream_espelhar |
 
 
 ## Grants

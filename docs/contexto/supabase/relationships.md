@@ -69,6 +69,8 @@
 | public.deal_predictions | deal_id | public.deals | id | CASCADE | NO ACTION |
 | public.deal_predictions | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.deal_stages | organization_id | public.organizations | id | RESTRICT | NO ACTION |
+| public.deal_task_calendar_links | email_account_id | public.email_accounts | id | CASCADE | NO ACTION |
+| public.deal_task_calendar_links | task_id | public.deal_tasks | id | CASCADE | NO ACTION |
 | public.deal_tasks | assigned_to | auth.users | id | SET NULL | NO ACTION |
 | public.deal_tasks | deal_id | public.deals | id | CASCADE | NO ACTION |
 | public.deal_tasks | organization_id | public.organizations | id | CASCADE | NO ACTION |
@@ -150,6 +152,7 @@
 | public.organization_invites | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.organization_members | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.organization_members | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.organizations | plan_id | public.plans | id | SET NULL | NO ACTION |
 | public.partition_advisories | policy_id | public.partition_policies | id | SET NULL | NO ACTION |
 | public.pii_redaction_rules | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.places_api_usage | organization_id | public.organizations | id | CASCADE | NO ACTION |

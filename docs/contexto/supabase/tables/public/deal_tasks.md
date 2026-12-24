@@ -49,6 +49,13 @@
 | deal_tasks_recurrence_check | CHECK | `CHECK (recurrence = ANY (ARRAY['none'::text, 'daily'::text, 'weekly'::text, 'monthly'::text]))` |  |  | sim |
 
 
+## Referenciada por (FKs de outras tabelas)
+
+| tabela | constraint | colunas | on delete |
+|---|---|---|---|
+| public.deal_task_calendar_links | deal_task_calendar_links_task_id_fkey | task_id | CASCADE |
+
+
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |
@@ -56,6 +63,7 @@
 | deal_tasks_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX deal_tasks_pkey ON public.deal_tasks USING btree (id)` |
 | idx_deal_tasks_deal | btree | deal_id | não | sim |  | `CREATE INDEX idx_deal_tasks_deal ON public.deal_tasks USING btree (deal_id)` |
 | idx_deal_tasks_org | btree | organization_id | não | sim |  | `CREATE INDEX idx_deal_tasks_org ON public.deal_tasks USING btree (organization_id)` |
+| idx_deal_tasks_org_due | btree | organization_id, due_at | não | sim | `((due_at IS NOT NULL) AND (completed = false))` | `CREATE INDEX idx_deal_tasks_org_due ON public.deal_tasks USING btree (organization_id, due_at) WHERE ((due_at IS NOT NULL) AND (completed = false))` |
 | idx_deal_tasks_responsavel | btree | organization_id, assigned_to, completed | não | sim |  | `CREATE INDEX idx_deal_tasks_responsavel ON public.deal_tasks USING btree (organization_id, assigned_to, completed)` |
 | idx_deal_tasks_user_due | btree | user_id, due_at | não | sim |  | `CREATE INDEX idx_deal_tasks_user_due ON public.deal_tasks USING btree (user_id, due_at)` |
 

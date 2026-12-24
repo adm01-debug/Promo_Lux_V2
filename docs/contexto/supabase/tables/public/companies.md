@@ -79,6 +79,9 @@
 | 58 | `parent_company` | `text` | sim |  |  | Empresa-mae ou grupo economico |
 | 59 | `visibility` | `text` | não | `'org'::text` |  | private = só o dono; team = membros de um time do dono; org = toda a organização (default). |
 | 60 | `last_news_collect_at` | `timestamp with time zone` | sim |  |  | Última coleta automática de sinais de notícia (edge news-signals-collect). Usada como fila: a coleta pega as empresas com data mais antiga. |
+| 61 | `hubspot_id` | `text` | sim |  |  | Id da empresa no HubSpot; chave do pull bidirecional (hubspot-sync). |
+| 62 | `salesforce_id` | `text` | sim |  |  | Id da conta no Salesforce; evita recasar empresa homonima no push (salesforce-sync). |
+| 63 | `pipedrive_id` | `text` | sim |  |  | Id da organizacao no Pipedrive; evita recasar empresa homonima no push (pipedrive-sync). |
 
 
 ## Constraints
@@ -117,7 +120,10 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | companies_latlon_idx | btree | latitude, longitude | não | sim | `((latitude IS NOT NULL) AND (longitude IS NOT NULL))` | `CREATE INDEX companies_latlon_idx ON public.companies USING btree (latitude, longitude) WHERE ((latitude IS NOT NULL) AND (longitude IS NOT NULL))` |
+| companies_org_hubspot_id_idx | btree | organization_id, hubspot_id | não | sim | `(hubspot_id IS NOT NULL)` | `CREATE INDEX companies_org_hubspot_id_idx ON public.companies USING btree (organization_id, hubspot_id) WHERE (hubspot_id IS NOT NULL)` |
+| companies_org_pipedrive_id_idx | btree | organization_id, pipedrive_id | não | sim | `(pipedrive_id IS NOT NULL)` | `CREATE INDEX companies_org_pipedrive_id_idx ON public.companies USING btree (organization_id, pipedrive_id) WHERE (pipedrive_id IS NOT NULL)` |
 | companies_org_place_id_uk | btree | organization_id, place_id | sim | sim |  | `CREATE UNIQUE INDEX companies_org_place_id_uk ON public.companies USING btree (organization_id, place_id)` |
+| companies_org_salesforce_id_idx | btree | organization_id, salesforce_id | não | sim | `(salesforce_id IS NOT NULL)` | `CREATE INDEX companies_org_salesforce_id_idx ON public.companies USING btree (organization_id, salesforce_id) WHERE (salesforce_id IS NOT NULL)` |
 | companies_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX companies_pkey ON public.companies USING btree (id)` |
 | companies_rating_idx | btree | rating | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX companies_rating_idx ON public.companies USING btree (rating DESC NULLS LAST) WHERE (deleted_at IS NULL)` |
 | companies_review_count_idx | btree | review_count | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX companies_review_count_idx ON public.companies USING btree (review_count DESC NULLS LAST) WHERE (deleted_at IS NULL)` |

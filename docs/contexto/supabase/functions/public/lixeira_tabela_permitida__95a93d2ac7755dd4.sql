@@ -6,6 +6,8 @@ CREATE OR REPLACE FUNCTION public.lixeira_tabela_permitida(_tabela text)
 AS $function$
   SELECT _tabela IN (
     'companies','deals','campaigns','workflows',
-    'email_suppressions','email_accounts','api_keys','webhooks'
+    'email_suppressions','email_accounts','api_keys','webhooks',
+    'email_templates','scheduled_reports',
+    'teams','message_channels'
   );
 $function$

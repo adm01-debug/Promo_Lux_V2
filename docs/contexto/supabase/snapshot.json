@@ -6311,6 +6311,45 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Id da empresa no HubSpot; chave do pull bidirecional (hubspot-sync).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "hubspot_id",
+        "nullable": true,
+        "position": 61,
+        "schema": "public",
+        "table": "companies",
+        "type": "text"
+      },
+      {
+        "comment": "Id da conta no Salesforce; evita recasar empresa homonima no push (salesforce-sync).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "salesforce_id",
+        "nullable": true,
+        "position": 62,
+        "schema": "public",
+        "table": "companies",
+        "type": "text"
+      },
+      {
+        "comment": "Id da organizacao no Pipedrive; evita recasar empresa homonima no push (pipedrive-sync).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pipedrive_id",
+        "nullable": true,
+        "position": 63,
+        "schema": "public",
+        "table": "companies",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -8233,6 +8272,149 @@
         "schema": "public",
         "table": "deal_stages",
         "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "task_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email_account_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "versao_enviada",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "versao_recebida",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_synced_at",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_error",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -17465,6 +17647,32 @@
         "type": "boolean"
       },
       {
+        "comment": "Plano vigente da organizacao (G4). NULL = teto padrao de 600 req/h.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "plan_id",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "organizations",
+        "type": "uuid"
+      },
+      {
+        "comment": "Teto negociado a mao, em req/h. Quando preenchido vence o plano.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "api_rate_limit_override",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "organizations",
+        "type": "integer"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -18103,6 +18311,110 @@
       },
       {
         "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "plans",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "slug",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "plans",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "name",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "plans",
+        "type": "text"
+      },
+      {
+        "comment": "Requisicoes por hora somando todas as chaves da organizacao.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "api_rate_limit_per_hour",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "plans",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ordem",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "plans",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "plans",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "plans",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "plans",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": null,
         "generated": null,
         "identity": null,
@@ -18204,6 +18516,136 @@
         "schema": "public",
         "table": "profiles",
         "type": "boolean"
+      },
+      {
+        "comment": "Cursor do trigger: sempre crescente, nunca reaproveitado (IDENTITY).",
+        "default": null,
+        "generated": null,
+        "identity": "a",
+        "is_enum": false,
+        "name": "seq",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "public_api_event_stream",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "audit_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "public_api_event_stream",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "organization_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "public_api_event_stream",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "actor_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "public_api_event_stream",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "table_name",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "public_api_event_stream",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "action",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "public_api_event_stream",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "record_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "public_api_event_stream",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "new_data",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "public_api_event_stream",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "metadata",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "public_api_event_stream",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "public_api_event_stream",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -18591,6 +19033,19 @@
         "name": "bitrix_requeued",
         "nullable": false,
         "position": 14,
+        "schema": "public",
+        "table": "qa_reaper_runs",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "crm_requeued",
+        "nullable": false,
+        "position": 15,
         "schema": "public",
         "table": "qa_reaper_runs",
         "type": "integer"
@@ -28323,7 +28778,7 @@
           "type"
         ],
         "deferrable": false,
-        "definition": "CHECK (type = ANY (ARRAY['note'::text, 'call'::text, 'email'::text, 'meeting'::text, 'stage_change'::text, 'system'::text]))",
+        "definition": "CHECK (type = ANY (ARRAY['note'::text, 'call'::text, 'email'::text, 'meeting'::text, 'stage_change'::text, 'system'::text, 'linkedin'::text]))",
         "name": "deal_activities_type_check",
         "on_delete": null,
         "on_update": null,
@@ -28563,6 +29018,79 @@
         "schema": "public",
         "table": "deal_stages",
         "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "email_account_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (email_account_id) REFERENCES email_accounts(id) ON DELETE CASCADE",
+        "name": "deal_task_calendar_links_email_account_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "email_accounts",
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "deal_task_calendar_links_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "task_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (task_id) REFERENCES deal_tasks(id) ON DELETE CASCADE",
+        "name": "deal_task_calendar_links_task_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "deal_tasks",
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "task_id",
+          "email_account_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (task_id, email_account_id)",
+        "name": "deal_task_calendar_links_unico",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "type": "UNIQUE",
         "validated": true
       },
       {
@@ -32584,6 +33112,23 @@
       },
       {
         "columns": [
+          "api_rate_limit_override"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (api_rate_limit_override IS NULL OR api_rate_limit_override > 0)",
+        "name": "organizations_api_rate_limit_override_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "organizations",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -32597,6 +33142,25 @@
         "schema": "public",
         "table": "organizations",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "plan_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (plan_id) REFERENCES plans(id) ON DELETE SET NULL",
+        "name": "organizations_plan_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "plans",
+        "schema": "public",
+        "table": "organizations",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -32898,6 +33462,57 @@
       },
       {
         "columns": [
+          "api_rate_limit_per_hour"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (api_rate_limit_per_hour > 0)",
+        "name": "plans_api_rate_limit_per_hour_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "plans",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "plans_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "plans",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "slug"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (slug)",
+        "name": "plans_slug_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "plans",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -32929,6 +33544,40 @@
         "ref_table": null,
         "schema": "public",
         "table": "profiles",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "audit_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (audit_id)",
+        "name": "public_api_event_stream_audit_id_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "public_api_event_stream",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "seq"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (seq)",
+        "name": "public_api_event_stream_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "public_api_event_stream",
         "type": "PRIMARY KEY",
         "validated": true
       },
@@ -35938,6 +36587,15 @@
           "jobname": "conciliar-tentativas-login",
           "schedule": "* * * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n    with orgs as (\n      -- So organizacao que tem conta de e-mail conectada tem agenda para\n      -- sincronizar; as outras gerariam chamada que sai sem fazer nada.\n      select distinct organization_id\n      from public.email_accounts\n      where active\n    ), chamadas as (\n      select net.http_post(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/calendar-sync',\n        headers := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        body := jsonb_build_object(\n          'action', 'both',\n          'organization_id', organization_id,\n          'limit', 50\n        ),\n        timeout_milliseconds := 120000\n      ) as req\n      from orgs\n    )\n    select count(*) from chamadas;\n    ",
+          "database": "postgres",
+          "jobid": 279,
+          "jobname": "calendar-sync-30min",
+          "schedule": "*/30 * * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -36675,6 +37333,39 @@
         "name": "api_latency_trend",
         "owner": "postgres",
         "returns": "TABLE(bucket timestamp with time zone, requests bigint, errors bigint, error_rate numeric, p50_ms numeric, p95_ms numeric)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_org_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.authenticate_api_key",
+            "public.minha_quota_api"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b7c91f03e07c7e98",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "api_org_quota",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -37595,6 +38286,10 @@
           "code_total_files": 6,
           "cron": [],
           "db": [
+            "public.public_api_evento_assinatura",
+            "public.public_api_evento_desassinatura",
+            "public.public_api_evento_disparar_teste",
+            "public.public_api_eventos_zapier",
             "public.public_api_events",
             "public.public_api_list",
             "public.public_api_me"
@@ -37607,7 +38302,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "f1a1a49350f87c11",
+        "definition_sha": "9968096b2522bec3",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -43201,6 +43896,7 @@
             "public.list_next_best_actions",
             "public.log_automation_event",
             "public.mark_email_template_used",
+            "public.minha_quota_api",
             "public.org_cnpj_auto_enrich",
             "public.org_mfa_policy",
             "public.pode_ver_registro",
@@ -43875,7 +44571,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "3165735c87367416",
+        "definition_sha": "29fea8898c1607c5",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -44381,6 +45077,36 @@
         "name": "message_channel_secret",
         "owner": "postgres",
         "returns": "TABLE(id uuid, organization_id uuid, channel text, name text, account_ref text, from_number text, is_active boolean, secret_plain text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "632fe0ca8308bab0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "minha_quota_api",
+        "owner": "postgres",
+        "returns": "TABLE(organization_id uuid, plan_slug text, plan_name text, limite_por_hora integer, override_aplicado boolean)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -46353,6 +47079,158 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.audit_logs.trg_public_api_event_stream_espelhar"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "e6edcd0da16b183f",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "public_api_event_stream_espelhar",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_key_hash text, _url text, _table_name text, _action text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "6c5dc99e9333f332",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "public_api_evento_assinatura",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_key_hash text, _id text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "a6de3b5e38e8ec78",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "public_api_evento_desassinatura",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_key_hash text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "545b84199271ae4c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "public_api_evento_disparar_teste",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_key_hash text, _limit integer, _after text, _table_name text, _action text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "cbc0c6371fb69e87",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "public_api_eventos_zapier",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_key_hash text, _limit integer, _after uuid, _table_name text, _action text",
         "callers": {
           "code": [],
@@ -46446,6 +47324,38 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "_url text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.public_api_evento_assinatura"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, extensions"
+        ],
+        "definition": null,
+        "definition_sha": "676a5890461a7c24",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "public_api_url_publica",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "_replayed_retention_days integer, _stale_retention_days integer",
@@ -46766,7 +47676,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d3dbdfe1a44c626a",
+        "definition_sha": "5f1ffed1cf19878c",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -49318,6 +50228,7 @@
             "public.deal_lost_reasons.trg_deal_lost_reasons_updated",
             "public.deal_predictions.trg_deal_predictions_updated",
             "public.deal_stages.trg_deal_stages_updated",
+            "public.deal_task_calendar_links.trg_dtc_links_updated",
             "public.deal_tasks.trg_deal_tasks_updated",
             "public.deals.trg_deals_updated",
             "public.email_accounts.trg_email_accounts_updated",
@@ -49343,6 +50254,7 @@
             "public.organizations.update_organizations_updated_at",
             "public.partition_policies.trg_partition_policies_updated_at",
             "public.places_api_usage.trg_places_api_usage_updated_at",
+            "public.plans.trg_plans_updated_at",
             "public.profiles.trg_profiles_updated_at",
             "public.queue_sla_defaults.update_queue_sla_defaults_updated_at",
             "public.reaper_alert_settings.trg_reaper_alert_settings_updated_at",
@@ -49853,161 +50765,161 @@
         {
           "column": "active",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "created_at",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "deleted_at",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "delta_link",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "display_name",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "email",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "expires_at",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "history_id",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "id",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "last_error",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "last_polled_at",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "organization_id",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "provider",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "reconnect_attempts",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "reconnect_base_delay_seconds",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "reconnect_last_error",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "reconnect_max_attempts",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "reconnect_next_at",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "reconnect_required",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "scope",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "scope_type",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "updated_at",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "email_accounts"
         },
         {
           "column": "user_id",
           "grantee": "authenticated",
-          "privileges": "INSERT, UPDATE",
+          "privileges": "SELECT, UPDATE",
           "schema": "public",
           "table": "email_accounts"
         }
@@ -50164,6 +51076,15 @@
         },
         {
           "acl": [
+            "authenticated=rU/postgres"
+          ],
+          "object_type": "sequences",
+          "owner_role": "postgres",
+          "schema": "public"
+        },
+        {
+          "acl": [
+            "authenticated=arwd/postgres",
             "ci_guards_ro=r/postgres"
           ],
           "object_type": "tables",
@@ -50445,6 +51366,20 @@
         {
           "arguments": "_hours integer, _bucket_minutes integer",
           "function_name": "api_latency_trend",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_org_id uuid",
+          "function_name": "api_org_quota",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_org_id uuid",
+          "function_name": "api_org_quota",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -52404,6 +53339,20 @@
         },
         {
           "arguments": "",
+          "function_name": "minha_quota_api",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
+          "function_name": "minha_quota_api",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
           "function_name": "my_account_deletion_request",
           "grantee": "authenticated",
           "privileges": "EXECUTE",
@@ -52900,6 +53849,41 @@
           "schema": "public"
         },
         {
+          "arguments": "",
+          "function_name": "public_api_event_stream_espelhar",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_key_hash text, _url text, _table_name text, _action text",
+          "function_name": "public_api_evento_assinatura",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_key_hash text, _id text",
+          "function_name": "public_api_evento_desassinatura",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_key_hash text",
+          "function_name": "public_api_evento_disparar_teste",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_key_hash text, _limit integer, _after text, _table_name text, _action text",
+          "function_name": "public_api_eventos_zapier",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
           "arguments": "_key_hash text, _limit integer, _after uuid, _table_name text, _action text",
           "function_name": "public_api_events",
           "grantee": "service_role",
@@ -52916,6 +53900,13 @@
         {
           "arguments": "_key_hash text",
           "function_name": "public_api_me",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_url text",
+          "function_name": "public_api_url_publica",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -53866,7 +54857,14 @@
           "schema": "public"
         }
       ],
-      "sequences": [],
+      "sequences": [
+        {
+          "grantee": "service_role",
+          "privileges": "USAGE, SELECT",
+          "schema": "public",
+          "sequence": "public_api_event_stream_seq_seq"
+        }
+      ],
       "tables": [
         {
           "grantee": "authenticated",
@@ -53977,6 +54975,12 @@
           "table": "api_latency_snapshots"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "api_org_rate_limits"
+        },
+        {
           "grantee": "ci_guards_ro",
           "privileges": "SELECT",
           "schema": "public",
@@ -54439,6 +55443,12 @@
           "table": "circuit_breakers"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "client_error_reports"
+        },
+        {
           "grantee": "ci_guards_ro",
           "privileges": "SELECT",
           "schema": "public",
@@ -54607,6 +55617,12 @@
           "table": "consentimento_atual"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "cron_http_archive"
+        },
+        {
           "grantee": "ci_guards_ro",
           "privileges": "SELECT",
           "schema": "public",
@@ -54617,6 +55633,12 @@
           "privileges": "SELECT",
           "schema": "public",
           "table": "cron_http_archive"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "cron_job_esperado"
         },
         {
           "grantee": "ci_guards_ro",
@@ -54772,6 +55794,24 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
+          "table": "deal_task_calendar_links"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "deal_task_calendar_links"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "deal_task_calendar_links"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
           "table": "deal_tasks"
         },
         {
@@ -54860,7 +55900,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, SELECT",
+          "privileges": "DELETE",
           "schema": "public",
           "table": "email_accounts"
         },
@@ -55004,7 +56044,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "health_checks"
         },
@@ -55217,6 +56257,12 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "lead_scores"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "login_attempts"
         },
         {
           "grantee": "ci_guards_ro",
@@ -55481,6 +56527,12 @@
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "oauth_sandbox_snapshots"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "oauth_state_nonces"
         },
         {
           "grantee": "ci_guards_ro",
@@ -55537,6 +56589,12 @@
           "table": "org_credit_budgets"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "org_function_rate_limits"
+        },
+        {
           "grantee": "ci_guards_ro",
           "privileges": "SELECT",
           "schema": "public",
@@ -55816,6 +56874,24 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
+          "table": "plans"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "plans"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "plans"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
           "table": "profiles"
         },
         {
@@ -55829,6 +56905,24 @@
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "profiles"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "public_api_event_stream"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "public_api_event_stream"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "public_api_event_stream"
         },
         {
           "grantee": "authenticated",
@@ -55847,6 +56941,12 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "push_subscriptions"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "qa_ingest_tokens"
         },
         {
           "grantee": "ci_guards_ro",
@@ -58875,6 +59975,36 @@
       {
         "columns": [
           "organization_id",
+          "hubspot_id"
+        ],
+        "definition": "CREATE INDEX companies_org_hubspot_id_idx ON public.companies USING btree (organization_id, hubspot_id) WHERE (hubspot_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "companies_org_hubspot_id_idx",
+        "predicate": "(hubspot_id IS NOT NULL)",
+        "schema": "public",
+        "table": "companies"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "pipedrive_id"
+        ],
+        "definition": "CREATE INDEX companies_org_pipedrive_id_idx ON public.companies USING btree (organization_id, pipedrive_id) WHERE (pipedrive_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "companies_org_pipedrive_id_idx",
+        "predicate": "(pipedrive_id IS NOT NULL)",
+        "schema": "public",
+        "table": "companies"
+      },
+      {
+        "columns": [
+          "organization_id",
           "place_id"
         ],
         "definition": "CREATE UNIQUE INDEX companies_org_place_id_uk ON public.companies USING btree (organization_id, place_id)",
@@ -58884,6 +60014,21 @@
         "method": "btree",
         "name": "companies_org_place_id_uk",
         "predicate": null,
+        "schema": "public",
+        "table": "companies"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "salesforce_id"
+        ],
+        "definition": "CREATE INDEX companies_org_salesforce_id_idx ON public.companies USING btree (organization_id, salesforce_id) WHERE (salesforce_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "companies_org_salesforce_id_idx",
+        "predicate": "(salesforce_id IS NOT NULL)",
         "schema": "public",
         "table": "companies"
       },
@@ -59872,6 +61017,78 @@
         "columns": [
           "id"
         ],
+        "definition": "CREATE UNIQUE INDEX deal_task_calendar_links_pkey ON public.deal_task_calendar_links USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "deal_task_calendar_links_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "deal_task_calendar_links"
+      },
+      {
+        "columns": [
+          "task_id",
+          "email_account_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX deal_task_calendar_links_unico ON public.deal_task_calendar_links USING btree (task_id, email_account_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "deal_task_calendar_links_unico",
+        "predicate": null,
+        "schema": "public",
+        "table": "deal_task_calendar_links"
+      },
+      {
+        "columns": [
+          "email_account_id"
+        ],
+        "definition": "CREATE INDEX idx_dtc_links_conta ON public.deal_task_calendar_links USING btree (email_account_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_dtc_links_conta",
+        "predicate": null,
+        "schema": "public",
+        "table": "deal_task_calendar_links"
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "definition": "CREATE INDEX idx_dtc_links_org ON public.deal_task_calendar_links USING btree (organization_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_dtc_links_org",
+        "predicate": null,
+        "schema": "public",
+        "table": "deal_task_calendar_links"
+      },
+      {
+        "columns": [
+          "email_account_id",
+          "evento_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX ux_dtc_links_evento ON public.deal_task_calendar_links USING btree (email_account_id, evento_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ux_dtc_links_evento",
+        "predicate": null,
+        "schema": "public",
+        "table": "deal_task_calendar_links"
+      },
+      {
+        "columns": [
+          "id"
+        ],
         "definition": "CREATE UNIQUE INDEX deal_tasks_pkey ON public.deal_tasks USING btree (id)",
         "is_primary": true,
         "is_unique": true,
@@ -59907,6 +61124,21 @@
         "method": "btree",
         "name": "idx_deal_tasks_org",
         "predicate": null,
+        "schema": "public",
+        "table": "deal_tasks"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "due_at"
+        ],
+        "definition": "CREATE INDEX idx_deal_tasks_org_due ON public.deal_tasks USING btree (organization_id, due_at) WHERE ((due_at IS NOT NULL) AND (completed = false))",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_deal_tasks_org_due",
+        "predicate": "((due_at IS NOT NULL) AND (completed = false))",
         "schema": "public",
         "table": "deal_tasks"
       },
@@ -63207,6 +64439,34 @@
         "columns": [
           "id"
         ],
+        "definition": "CREATE UNIQUE INDEX plans_pkey ON public.plans USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "plans_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "plans"
+      },
+      {
+        "columns": [
+          "slug"
+        ],
+        "definition": "CREATE UNIQUE INDEX plans_slug_key ON public.plans USING btree (slug)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "plans_slug_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "plans"
+      },
+      {
+        "columns": [
+          "id"
+        ],
         "definition": "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)",
         "is_primary": true,
         "is_unique": true,
@@ -63216,6 +64476,49 @@
         "predicate": null,
         "schema": "public",
         "table": "profiles"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "seq"
+        ],
+        "definition": "CREATE INDEX idx_public_api_event_stream_org_seq ON public.public_api_event_stream USING btree (organization_id, seq)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_public_api_event_stream_org_seq",
+        "predicate": null,
+        "schema": "public",
+        "table": "public_api_event_stream"
+      },
+      {
+        "columns": [
+          "audit_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX public_api_event_stream_audit_id_key ON public.public_api_event_stream USING btree (audit_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "public_api_event_stream_audit_id_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "public_api_event_stream"
+      },
+      {
+        "columns": [
+          "seq"
+        ],
+        "definition": "CREATE UNIQUE INDEX public_api_event_stream_pkey ON public.public_api_event_stream USING btree (seq)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "public_api_event_stream_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "public_api_event_stream"
       },
       {
         "columns": [
@@ -65590,12 +66893,6 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
-        "object": "public.health_checks",
-        "severity": "MÉDIA"
-      },
-      {
-        "code": "rls_no_policies",
-        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.oauth_state_nonces",
         "severity": "MÉDIA"
       },
@@ -65663,6 +66960,12 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['organization_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.oauth_state_nonces.oauth_state_nonces_organization_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['plan_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.organizations.organizations_plan_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -66233,6 +67536,30 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.deal_stages.Members view deal_stages",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.deal_task_calendar_links.Admins delete task calendar links",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.deal_task_calendar_links.Members view task calendar links",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.deal_task_calendar_links.SDR+ insert task calendar links",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.deal_task_calendar_links.SDR+ update task calendar links",
         "severity": "BAIXA"
       },
       {
@@ -67097,6 +68424,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.profiles.Users can view own profile",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.public_api_event_stream.public_api_event_stream_select_org",
         "severity": "BAIXA"
       },
       {
@@ -70367,10 +71700,76 @@
         "version": "20261222200000"
       },
       {
+        "name": "reaper_destrava_envio_ao_funil_proprio",
+        "statements": 3,
+        "statements_sha": "3650cb16276f1da2",
+        "version": "20261223010000"
+      },
+      {
+        "name": "lixeira_tabela_permitida_12_tabelas",
+        "statements": 4,
+        "statements_sha": "cf581fdf0a662715",
+        "version": "20261223020000"
+      },
+      {
+        "name": "vinculo_externo_das_empresas_por_crm",
+        "statements": 7,
+        "statements_sha": "5047d55b18791841",
+        "version": "20261223030000"
+      },
+      {
+        "name": "calendario_bidirecional_por_tarefa",
+        "statements": 21,
+        "statements_sha": "726a7edf69152fea",
+        "version": "20261223040000"
+      },
+      {
+        "name": "cron_calendario_bidirecional",
+        "statements": 1,
+        "statements_sha": "36be65722ee87d07",
+        "version": "20261223041000"
+      },
+      {
+        "name": "public_api_plataforma_de_automacao",
+        "statements": 29,
+        "statements_sha": "15740c1f5238d308",
+        "version": "20261223050000"
+      },
+      {
+        "name": "authenticated_recupera_leitura_a016_regressao",
+        "statements": 8,
+        "statements_sha": "73c3895fd029c10a",
+        "version": "20261223060000"
+      },
+      {
+        "name": "rls_fecha_tabelas_sem_policy_r1_2",
+        "statements": 4,
+        "statements_sha": "40e00ff4f83e9ed6",
+        "version": "20261223070000"
+      },
+      {
+        "name": "toque_linkedin_no_negocio_c8",
+        "statements": 2,
+        "statements_sha": "cb95c14af6f1f40a",
+        "version": "20261223080000"
+      },
+      {
+        "name": "authenticated_dml_a016_reconstrucao_c9",
+        "statements": 5,
+        "statements_sha": "8fa00c5456270fc1",
+        "version": "20261223090000"
+      },
+      {
         "name": "registro_de_tentativas_de_login",
         "statements": 23,
         "statements_sha": "aa6f3948ab038c1c",
         "version": "20261223190000"
+      },
+      {
+        "name": "quota_api_publica_por_plano_g4",
+        "statements": 28,
+        "statements_sha": "b51d50c8e8173d2a",
+        "version": "20261223210000"
       }
     ],
     "policies": [
@@ -71780,6 +73179,66 @@
       },
       {
         "cmd": "DELETE",
+        "name": "Admins delete task calendar links",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Members view task calendar links",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "using": "is_org_member(organization_id, auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "SDR+ insert task calendar links",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "using": null,
+        "with_check": "has_org_role(organization_id, auth.uid(), 'sdr'::app_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "SDR+ update task calendar links",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "using": "has_org_role(organization_id, auth.uid(), 'sdr'::app_role)",
+        "with_check": "has_org_role(organization_id, auth.uid(), 'sdr'::app_role)"
+      },
+      {
+        "cmd": "ALL",
+        "name": "Service task calendar links",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "service_role"
+        ],
+        "schema": "public",
+        "table": "deal_task_calendar_links",
+        "using": "true",
+        "with_check": "true"
+      },
+      {
+        "cmd": "DELETE",
         "name": "Admins delete deal_tasks",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -72292,6 +73751,18 @@
         "schema": "public",
         "table": "feature_flags",
         "using": "(auth.uid() IN ( SELECT organization_members.user_id\n   FROM organization_members\n  WHERE (organization_members.organization_id = feature_flags.organization_id)))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "health_checks_select_authenticated",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "health_checks",
+        "using": "true",
         "with_check": null
       },
       {
@@ -73699,6 +75170,30 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "plans_select_authenticated",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "plans",
+        "using": "true",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "service_role_full_plans",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "service_role"
+        ],
+        "schema": "public",
+        "table": "plans",
+        "using": "true",
+        "with_check": "true"
+      },
+      {
         "cmd": "DELETE",
         "name": "Users can delete own profile",
         "permissive": "PERMISSIVE",
@@ -73744,6 +75239,18 @@
         "schema": "public",
         "table": "profiles",
         "using": "(auth.uid() = id)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "public_api_event_stream_select_org",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "public_api_event_stream",
+        "using": "((organization_id IS NOT NULL) AND is_org_member(organization_id, auth.uid()))",
         "with_check": null
       },
       {
@@ -75432,6 +76939,15 @@
         "owned_by": "_v3_audit.main.id",
         "schema": "_v3_audit",
         "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
+        "name": "public_api_event_stream_seq_seq",
+        "owned_by": "public.public_api_event_stream.seq",
+        "schema": "public",
+        "start_value": 1
       }
     ],
     "server": {
@@ -76247,6 +77763,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "deal_stages",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Vinculo bidirecional entre deal_tasks e o evento no Google Calendar / Outlook. versao_enviada/versao_recebida sao hashes do conteudo empurrado e do conteudo lido, usados para nao sobrescrever dos dois lados ao mesmo tempo.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "deal_task_calendar_links",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -77112,11 +78643,41 @@
         "schema": "public"
       },
       {
+        "comment": "Catalogo de planos comerciais. Hoje so o teto de API por hora e aplicado.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "plans",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Dados do usuario que nao ficam no `auth.users`: nome exibido, avatar, tema escolhido, preferencias de notificacao e se concluiu o onboarding.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
         "name": "profiles",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "G5: events de audit_logs com ordem total (seq) para o trigger de polling do Zapier.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "public_api_event_stream",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -77861,6 +79422,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_public_api_event_stream_espelhar AFTER INSERT ON audit_logs FOR EACH ROW EXECUTE FUNCTION public_api_event_stream_espelhar()",
+        "events": "INSERT",
+        "function": "public.public_api_event_stream_espelhar",
+        "level": "ROW",
+        "name": "trg_public_api_event_stream_espelhar",
+        "schema": "public",
+        "status": "enabled",
+        "table": "audit_logs",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER tr_update_auth_rate_limits_updated_at BEFORE UPDATE ON auth_rate_limits FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -78375,6 +79947,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "deal_stages",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_dtc_links_updated BEFORE UPDATE ON deal_task_calendar_links FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "trg_dtc_links_updated",
+        "schema": "public",
+        "status": "enabled",
+        "table": "deal_task_calendar_links",
         "timing": "BEFORE"
       },
       {
@@ -79310,6 +80893,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "places_api_usage",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_plans_updated_at BEFORE UPDATE ON plans FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "trg_plans_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "plans",
         "timing": "BEFORE"
       },
       {

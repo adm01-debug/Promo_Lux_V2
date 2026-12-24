@@ -32,6 +32,7 @@
 | 12 | `webhook_failed` | `integer` | não | `0` |  |  |
 | 13 | `cnpj_requeued` | `integer` | não | `0` |  |  |
 | 14 | `bitrix_requeued` | `integer` | não | `0` |  |  |
+| 15 | `crm_requeued` | `integer` | não | `0` |  |  |
 
 
 ## Constraints

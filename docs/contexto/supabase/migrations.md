@@ -490,4 +490,15 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261221210000 | [crm_proprio_no_lugar_do_bitrix](migrations/20261221210000_crm_proprio_no_lugar_do_bitrix.sql) | 14 |
 | 20261222120000 | [anon_sem_leitura_em_tabela_sensivel](migrations/20261222120000_anon_sem_leitura_em_tabela_sensivel.sql) | 28 |
 | 20261222200000 | [anon_privilegios_do_owner_a016_fix](migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql) | 13 |
+| 20261223010000 | [reaper_destrava_envio_ao_funil_proprio](migrations/20261223010000_reaper_destrava_envio_ao_funil_proprio.sql) | 3 |
+| 20261223020000 | [lixeira_tabela_permitida_12_tabelas](migrations/20261223020000_lixeira_tabela_permitida_12_tabelas.sql) | 4 |
+| 20261223030000 | [vinculo_externo_das_empresas_por_crm](migrations/20261223030000_vinculo_externo_das_empresas_por_crm.sql) | 7 |
+| 20261223040000 | [calendario_bidirecional_por_tarefa](migrations/20261223040000_calendario_bidirecional_por_tarefa.sql) | 21 |
+| 20261223041000 | [cron_calendario_bidirecional](migrations/20261223041000_cron_calendario_bidirecional.sql) | 1 |
+| 20261223050000 | [public_api_plataforma_de_automacao](migrations/20261223050000_public_api_plataforma_de_automacao.sql) | 29 |
+| 20261223060000 | [authenticated_recupera_leitura_a016_regressao](migrations/20261223060000_authenticated_recupera_leitura_a016_regressao.sql) | 8 |
+| 20261223070000 | [rls_fecha_tabelas_sem_policy_r1_2](migrations/20261223070000_rls_fecha_tabelas_sem_policy_r1_2.sql) | 4 |
+| 20261223080000 | [toque_linkedin_no_negocio_c8](migrations/20261223080000_toque_linkedin_no_negocio_c8.sql) | 2 |
+| 20261223090000 | [authenticated_dml_a016_reconstrucao_c9](migrations/20261223090000_authenticated_dml_a016_reconstrucao_c9.sql) | 5 |
 | 20261223190000 | [registro_de_tentativas_de_login](migrations/20261223190000_registro_de_tentativas_de_login.sql) | 23 |
+| 20261223210000 | [quota_api_publica_por_plano_g4](migrations/20261223210000_quota_api_publica_por_plano_g4.sql) | 28 |
