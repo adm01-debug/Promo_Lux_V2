@@ -65,21 +65,21 @@ begin
     execute format('grant select, insert, update, delete on public.%I to authenticated', _t);
   end loop;
 
-  --  sozinho nao basta:  e' unico no catalogo, mas a
-  -- role pode nao ter acesso a sequencia por outro motivo. O cast explicito
-  -- evita que o format monte o comando com o nome de uma VIEW homonima
-  -- (medido no replay: 'instances' is not a sequence).
+  -- `relname` nao identifica o objeto com seguranca em `public`: existem
+  -- sequencias cujo nome coincide com o de uma VIEW (`instances`) e com o de um
+  -- indice (`ipc_config_pkey`), entao `format('... public.%I ...', relname)`
+  -- apontava para o objeto errado ("... is not a sequence"). A referencia
+  -- abaixo e' por OID, que e' unico por definicao.
   for _t in
-    select c.relname
+    select c.oid::regclass::text
     from pg_class c
     join pg_namespace n on n.oid = c.relnamespace
     where n.nspname = 'public'
       and c.relkind = 'S'
       and c.relpersistence <> 't'
-      and c.oid::regclass::text = 'public.' || quote_ident(c.relname)
       and not has_sequence_privilege('authenticated', c.oid, 'USAGE')
   loop
-    execute format('grant usage, select on sequence public.%I to authenticated', _t);
+    execute format('grant usage, select on sequence %s to authenticated', _t);
   end loop;
 end
 $dml$;
