@@ -92,8 +92,8 @@ begin
   if not has_table_privilege('authenticated', 'public.deals', 'SELECT') then
     _falta := _falta || 'deals'::text;
   end if;
-  if not has_table_privilege('authenticated', 'public.contacts', 'SELECT') then
-    _falta := _falta || 'contacts'::text;
+  if not has_table_privilege('authenticated', 'public.mirror_contacts', 'SELECT') then
+    _falta := _falta || 'mirror_contacts'::text;
   end if;
   if has_table_privilege('authenticated', 'public.email_accounts', 'SELECT') then
     _vaza := _vaza || 'email_accounts(select de tabela)'::text;
