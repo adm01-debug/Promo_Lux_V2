@@ -70,8 +70,11 @@ begin
   if not has_table_privilege('authenticated', 'public.organization_members', 'SELECT') then
     v_falta := v_falta || 'organization_members'::text;
   end if;
-  if not has_any_column_privilege('authenticated', 'public.email_accounts', 'SELECT')
-     or has_table_privilege('authenticated', 'public.email_accounts', 'SELECT') then
+  -- Aqui so a leitura de coluna e' exigida. O SELECT de TABELA que ainda sobra
+  -- neste ponto vem da heranca da criacao da tabela e e' fechado pelo 
+evoke
+  -- acima; quem garante que ele nao voltou e' a 20261223090000 (A-016 c9).
+  if not has_any_column_privilege('authenticated', 'public.email_accounts', 'SELECT') then
     v_falta := v_falta || 'email_accounts'::text;
   end if;
   if not has_table_privilege('authenticated', 'public.consentimento_atual', 'SELECT') then
