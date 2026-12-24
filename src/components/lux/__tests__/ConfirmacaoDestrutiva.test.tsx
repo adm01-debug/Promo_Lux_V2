@@ -35,6 +35,7 @@ vi.mock("@/hooks/useApiKeys", () => ({
     deleteKey: { mutate: deleteKey, isPending: false },
   }),
   useApiKeyRateUsage: () => ({ data: new Map() }),
+  useQuotaDaApi: () => ({ data: undefined }),
 }));
 
 vi.mock("@/hooks/useActiveSessions", () => ({
