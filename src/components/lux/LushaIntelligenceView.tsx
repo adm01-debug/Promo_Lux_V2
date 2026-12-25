@@ -121,7 +121,7 @@ export const LushaIntelligenceView = () => {
     queryKey: ["lusha-dm-history", activeOrgId],
     queryFn: async () => {
       const { data, error } = await consultarHistoricoLusha(
-        (nome) => supabase.from(nome) as unknown as HistoryQueryBuilder,
+        supabase.from("lusha_dm_search_history") as unknown as HistoryQueryBuilder,
         activeOrgId as string,
       );
       if (error) throw error;

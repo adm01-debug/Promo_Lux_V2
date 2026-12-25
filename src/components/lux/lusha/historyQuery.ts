@@ -27,10 +27,10 @@ export interface HistoryQueryBuilder {
 }
 
 export function consultarHistoricoLusha(
-  tabela: (nome: string) => HistoryQueryBuilder,
+  tabela: HistoryQueryBuilder,
   organizationId: string,
 ) {
-  return tabela("lusha_dm_search_history")
+  return tabela
     .select("*")
     .eq("organization_id", organizationId)
     .order("created_at", { ascending: false })
