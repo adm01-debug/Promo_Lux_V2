@@ -194,6 +194,7 @@ const SOFT_DELETE_WITH_ACTIVE_FLAG: ReadonlySet<string> = new Set([
 export const EXEMPT_TABLES = new Set<string>([
   "profiles",
   "organizations",
+  "organizations_deleted_audit", // arquivo da RPC excluir_workspace: org_id e o da org removida (ja inexistente); RLS libera so para super_admin
   "organization_members",
   "organization_invites",
   "changelog_entries",      // changelog global: leitura para todo autenticado (RLS)
