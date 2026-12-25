@@ -702,6 +702,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/exportCSV.ts"
   ],
+  "src/components/lux/PageTransition.tsx": [
+   "src/components/lux/motion-variants.ts"
+  ],
   "src/components/lux/PlacesApiNewToggle.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -3495,6 +3498,7 @@
    "src/lib/write-guard.ts"
   ],
   "src/pages/NotFound.tsx": [
+   "src/components/lux/PageTransition.tsx",
    "src/components/ui/button.tsx"
   ],
   "src/pages/OAuthConsent.tsx": [

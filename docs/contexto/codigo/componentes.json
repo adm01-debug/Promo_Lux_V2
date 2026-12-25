@@ -3670,15 +3670,16 @@
   {
    "arquivo": "src/components/lux/PageTransition.tsx",
    "exports": [
+    "MotionSection",
     "PageTransition"
    ],
    "export_default": null,
-   "linhas": 52,
+   "linhas": 65,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -5330,7 +5331,7 @@
     "NotFound"
    ],
    "export_default": "NotFound",
-   "linhas": 39,
+   "linhas": 40,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "74ecf3ec9c9dfeba9660b6a0e477fc0bb7459c45",
+  "commit": "5ff9fdc5c97e25cdcda52b1c8476198448cc1ad1",
   "branch": "main",
-  "data_commit": "2026-12-24T23:00:50-03:00",
+  "data_commit": "2026-12-24T23:59:12-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "5ff9fdc",
+    "data": "2026-12-24",
+    "assunto": "feat(ux): animacao em cascata do PageTransition volta a funcionar (#752)"
+   },
    {
     "sha": "74ecf3e",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "57dc64e",
     "data": "2026-12-23",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#728)"
-   },
-   {
-    "sha": "6d0d370",
-    "data": "2026-12-22",
-    "assunto": "fix(ci): incluir o próprio workflow no paths do push do db-migrations (#725)"
    }
   ],
   "arquivos_mudados_7d": 513,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 892
+    "mudancas": 894
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2010,
-  "arquivos_codigo": 1241,
-  "linhas_codigo": 203096,
+  "arquivos_total": 2011,
+  "arquivos_codigo": 1242,
+  "linhas_codigo": 203134,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -583,8 +583,8 @@
    "linhas": 314
   },
   "src/components": {
-   "arquivos": 459,
-   "linhas": 75347
+   "arquivos": 460,
+   "linhas": 75384
   },
   "src/contexts": {
    "arquivos": 10,
@@ -608,7 +608,7 @@
   },
   "src/pages": {
    "arquivos": 19,
-   "linhas": 3430
+   "linhas": 3431
   },
   "src/test": {
    "arquivos": 4,

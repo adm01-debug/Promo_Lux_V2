@@ -800,11 +800,11 @@
   {
    "arquivo": "src/components/lux/__tests__/PageTransition.cascata.test.tsx",
    "tipo": "unit",
-   "linhas": 18,
+   "linhas": 26,
    "testa": [
     "src/components/lux/PageTransition.tsx"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "src/components/lux/__tests__/PlacesApiNewToggle.test.tsx",

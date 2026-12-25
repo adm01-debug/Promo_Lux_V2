@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ux): animacao em cascata do PageTransition volta a funcionar (#752)",
    "feat(workspaces): excluir workspace passa a funcionar de verdade (#751)",
    "fix(ci): autentica no ghcr para o guarda do banco conseguir baixar a imagem de replay (#744)",
    "fix(rls): criar workspace devolvia 403 porque o returning esbarrava no SELECT (#747)",
-   "chore(monitoramento): tira a gmaps-places-search do painel de latência (#748)",
-   "chore(ui): remove o MotionSection, que voltou sem uso (#749)"
+   "chore(monitoramento): tira a gmaps-places-search do painel de latência (#748)"
   ]
  },
  "pr_template": null,
