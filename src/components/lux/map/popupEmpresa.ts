@@ -7,7 +7,10 @@ import { escapeHtml, sanitizeUrl } from "@/lib/sanitize";
  * vindo do banco entra escapado. Sem isso, um `name`/`website` com `<script>` ou
  * `javascript:` executa no navegador de quem abre o mapa.
  */
-export function popupDaEmpresa(company: CompanyWithCoords): string {
+export function popupDaEmpresa(
+  company: CompanyWithCoords,
+  aoUsarComoCentro?: () => void,
+): string {
   const nome = escapeHtml(company.name ?? "");
   const setor = company.sector ? `<p style="color:#888;margin:2px 0">${escapeHtml(company.sector)}</p>` : "";
   const local = company.location ? `<p style="margin:2px 0">📍 ${escapeHtml(company.location)}</p>` : "";
@@ -34,6 +37,7 @@ export function popupDaEmpresa(company: CompanyWithCoords): string {
             <span style="font-weight:600">IPC Score</span>
             <span style="font-family:monospace;font-weight:700;color:${isQualifiedScore(company.ipc_score) ? "#22c55e" : "#d4a520"}">${formatScore(company.ipc_score)}</span>
           </div>
+          <button type="button" data-acao="usar-como-centro" style="margin-top:6px;width:100%;padding:4px 6px;border-radius:4px;border:1px solid #d4a520;background:transparent;color:#d4a520;font-size:11px;cursor:pointer">Usar como centro do raio</button>
         </div>
       `;
 }
