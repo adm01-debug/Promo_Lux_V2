@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3c05458fc65528332594cbc53052e1ee8aac29bf",
+  "sha": "1a69e65e704b338893c20cab83936a909c6d699d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-25 16:11 UTC",
-  "files_total": 2066,
-  "code_files": 1772,
-  "code_lines": 254592
+  "generated_at": "2026-12-25 16:43 UTC",
+  "files_total": 2067,
+  "code_files": 1773,
+  "code_lines": 254676
  },
  "version": "1.3.2",
- "facts_hash": "6199bce1fbbdeaab",
+ "facts_hash": "0cac70d639924ba9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "languages": {
    ".ts": 759,
    ".sql": 523,
-   ".tsx": 447,
+   ".tsx": 448,
    ".mjs": 30,
    ".py": 7,
    ".js": 5,
@@ -47949,7 +47949,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 462,
+  "components_count": 463,
   "hooks": [
    {
     "name": "useContacts",
@@ -49268,8 +49268,8 @@
   },
   {
    "module": "src/components",
-   "files": 462,
-   "lines": 75480,
+   "files": 463,
+   "lines": 75564,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -58870,6 +58870,14 @@
    {
     "file": "src/components/lux/permissions/PermissionsMatrix.tsx",
     "text": "* Habilita a edição (somente admin da organização). */"
+   },
+   {
+    "file": "src/components/lux/permissions/PermissionsMatrix.tsx",
+    "text": "aplica `has_permission` as tabelas de negocio. Integracoes, membros e"
+   },
+   {
+    "file": "src/components/lux/permissions/PermissionsMatrix.tsx",
+    "text": "prometia uma permissao que o sistema nao entregava ? por isso ficam travadas"
    },
    {
     "file": "src/components/lux/security/OrgViolationAlertsPanel.tsx",
@@ -81037,6 +81045,22 @@
    {
     "file": "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
     "name": "nao oferece a acao quando o observador nao pode escrever"
+   },
+   {
+    "file": "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
+    "name": "matriz de permissoes travadas (A-008 / etapa 12)"
+   },
+   {
+    "file": "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
+    "name": "%s aparece travada com explicacao"
+   },
+   {
+    "file": "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
+    "name": "%s nao tem botao clicavel mesmo com a matriz editavel"
+   },
+   {
+    "file": "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
+    "name": "uma entidade de negocio continua editavel"
    },
    {
     "file": "src/components/lux/settings/__tests__/AccountDeletionPanel.test.tsx",
@@ -134239,12 +134263,28 @@
   },
   "src/components/lux/permissions/PermissionsMatrix.tsx": {
    "path": "src/components/lux/permissions/PermissionsMatrix.tsx",
-   "lines": 201,
+   "lines": 226,
    "exports": [
     "const PermissionsMatrix"
    ],
    "rule_comments": [
-    "* Habilita a edição (somente admin da organização). */"
+    "* Habilita a edição (somente admin da organização). */",
+    "aplica `has_permission` as tabelas de negocio. Integracoes, membros e",
+    "prometia uma permissao que o sistema nao entregava ? por isso ficam travadas"
+   ]
+  },
+  "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx": {
+   "path": "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "rule_comments": [
+    "* A-008 (etapa 12) ? a matriz nao pode prometer permissao que o banco nao"
+   ],
+   "tests": [
+    "matriz de permissoes travadas (A-008 / etapa 12)",
+    "%s aparece travada com explicacao",
+    "%s nao tem botao clicavel mesmo com a matriz editavel",
+    "uma entidade de negocio continua editavel"
    ]
   },
   "src/components/lux/security/OrgViolationAlertsPanel.tsx": {
@@ -163623,10 +163663,20 @@
   }
  },
  "git": {
-  "sha": "3c05458fc65528332594cbc53052e1ee8aac29bf",
+  "sha": "1a69e65e704b338893c20cab83936a909c6d699d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "1a69e65",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(permissoes): travar na matriz as linhas que o banco nao aplica (E012 / A-008) (#759)",
+    "files": [
+     "src/components/lux/permissions/PermissionsMatrix.tsx",
+     "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx"
+    ]
+   },
    {
     "sha": "3c05458",
     "date": "2026-12-25",
@@ -164095,16 +164145,6 @@
      "docs/auditoria-design/PADRAO-ALVO.md",
      "docs/auditoria-design/PLANO-150.md"
     ]
-   },
-   {
-    "sha": "57dc64e",
-    "date": "2026-12-23",
-    "author": "github-actions[bot]",
-    "subject": "chore: atualiza o grafo do Graphify [auto] (#728)",
-    "files": [
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json"
-    ]
    }
   ],
   "hot_files": [
@@ -164118,14 +164158,6 @@
    ],
    [
     "src/hooks/useLoginForm.ts",
-    3
-   ],
-   [
-    "graphify-out/GRAPH_REPORT.md",
-    3
-   ],
-   [
-    "graphify-out/manifest.json",
     3
    ],
    [
@@ -164150,6 +164182,14 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    2
+   ],
+   [
+    "graphify-out/GRAPH_REPORT.md",
+    2
+   ],
+   [
+    "graphify-out/manifest.json",
     2
    ],
    [
