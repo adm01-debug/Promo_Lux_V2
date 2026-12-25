@@ -226,7 +226,7 @@ describe("avisos de erro nas mutacoes (etapa 215)", () => {
     fireEvent.click(screen.getByText("Test Workflow"));
     fireEvent.click(await screen.findByRole("button", { name: /Remover/ }));
     // A-094: remover o workflow pede confirma??o antes de ir ao banco.
-    fireEvent.click(await screen.findByRole("button", { name: /Excluir automa??o/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Excluir automa/ }));
 
     await waitFor(() => expect(toast).toHaveBeenCalled());
     const aviso = ultimoAviso();
