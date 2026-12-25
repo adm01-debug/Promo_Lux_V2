@@ -11,7 +11,11 @@ test.describe("Auth — Login Page", () => {
     await expect(page.getByRole("heading", { name: "LUX IA" })).toBeVisible();
     await expect(page.locator("text=SALES INTELLIGENCE PLATFORM")).toBeVisible();
     await expect(page.getByPlaceholder("seu@email.com")).toBeVisible();
-    await expect(page.getByText("Entrar com Google")).toBeVisible();
+    // E030: o botão do Google só aparece com VITE_GOOGLE_LOGIN_ENABLED=true.
+    // O E2E roda sem a variável (o provedor está desligado no Supabase), então
+    // o que vale garantir é que a tela entre direto pelo formulário.
+    await expect(page.getByText("Entrar com Google")).toHaveCount(0);
+    await expect(page.getByRole("tab", { name: "Entrar" })).toBeVisible();
   });
 
   test("renders both Entrar and Criar Conta tabs", async ({ page }) => {
