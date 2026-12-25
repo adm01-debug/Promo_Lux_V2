@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 13:30 UTC
+
+- **functions** alterado (1): `public.verificar_crons_parados()`
+
 ## 2026-12-25 13:27 UTC
 
 - **cron jobs** alterado (13): `104:prune-scheduled-report-runs-monthly`, `112:prune-dlq-health-snapshots-daily`, `113:prune-api-latency-snapshots-daily`, `114:purge-dead-letter-daily`, `137:daily-log-retention`, `139:daily-health-checks-retention`, `13:daily-campaign-logs-retention`, `143:prune-db-health-snapshots-daily`, `144:prune-circuit-breaker-snapshots-daily`, `14:pg-net-snapshots-prune-weekly`, `178:job-exports-retencao-diaria`, `182:purge-soft-deleted-daily`, `72:prune-qa-reaper-runs-daily`

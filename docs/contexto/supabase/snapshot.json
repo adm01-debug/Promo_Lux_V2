@@ -50765,9 +50765,13 @@
             {
               "file": "supabase/migrations/20261212020000_versionar_crons_producao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261225120000_pausa_rotinas_de_expurgo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "142:crons-parados-horario"
           ],

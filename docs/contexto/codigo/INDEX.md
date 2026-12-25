@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2c026eb0b3da1b6e7f6b11d904687fa4dae4625a` (2026-12-25T06:02:28-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `83f0cdc051d09e3241c66eb4b42f544134f39abf` (2026-12-25T10:22:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1203), SQL (522), Markdown (154), JSON (42), JavaScript (33), Shell (28), YAML (15), Python (7)
+- linguagens: TypeScript (1203), SQL (523), Markdown (154), JSON (42), JavaScript (33), Shell (28), YAML (15), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2036 |
+| arquivos_total | 2037 |
 | arquivos_codigo | 1242 |
 | linhas_codigo | 203134 |
 | rotas | 17 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 130 |
 | edge_functions | 79 |
 | tabelas | 153 |
-| migrations | 501 |
+| migrations | 502 |
 | cron_jobs | 63 |
 | testes | 427 |
 | workflows | 13 |
@@ -302,14 +302,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12731 nós · 27637 arestas · 1130 comunidades · grafo do commit `2c026eb0`
+- 12732 nós · 27637 arestas · 1131 comunidades · grafo do commit `83f0cdc0`
 - comunidades maiores: button.tsx (239), lucide-react (201), react (199), cn (173), LushaIntelligenceView.tsx (129), ref_node_fs (128), CampaignsView.tsx (123), corsPara (117), useActiveOrganization (103), fetchComPrazo (90), webhook-dispatcher/index.ts (87), public-api/index.ts (87)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditoria-planejado/02-gaps-enterprise.md (41)
-- docs/qa/05-PROGRESSO.md (33)
+- docs/qa/05-PROGRESSO.md (32)
 - src/integrations/supabase/types.ts (26)
 - package.json (21)
 - package-lock.json (20)
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-25 `83f0cdc` chore(db): pausa rotinas de expurgo (#755)
 - 2026-12-25 `2c026eb` docs(plano): adiciona o plano de execução em 200 etapas (#754)
 - 2026-12-25 `08d9a41` chore: atualiza o grafo do Graphify [auto] (#753)
 - 2026-12-24 `5ff9fdc` feat(ux): animacao em cascata do PageTransition volta a funcionar (#752)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `05c9b9b` docs(bitrix): registra o encerramento da substituicao com as medicoes (#743)
 - 2026-12-24 `0a958a9` chore(deps)(deps): Bump framer-motion from 14.14.0 to 15.0.3 (#657)
 - 2026-12-24 `269c013` chore(deps)(deps): Bump sonner from 1.7.4 to 2.0.8 (#658)
-- 2026-12-24 `564d458` chore(deps)(deps): Bump hono from 4.13.18 to 4.13.28 (#726)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

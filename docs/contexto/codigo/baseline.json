@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2c026eb0b3da1b6e7f6b11d904687fa4dae4625a",
+  "commit": "83f0cdc051d09e3241c66eb4b42f544134f39abf",
   "branch": "main",
-  "data_commit": "2026-12-25T06:02:28-03:00",
+  "data_commit": "2026-12-25T10:22:28-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "83f0cdc",
+    "data": "2026-12-25",
+    "assunto": "chore(db): pausa rotinas de expurgo (#755)"
+   },
    {
     "sha": "2c026eb",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "721ceb0",
     "data": "2026-12-23",
     "assunto": "feat(seguranca): registra tentativas de login com resultado real (#732)"
-   },
-   {
-    "sha": "1029eca",
-    "data": "2026-12-23",
-    "assunto": "docs(auditoria): re-scan de órfãos em src/ no commit a002ab1 (2026-12-23) (#731)"
    }
   ],
-  "arquivos_mudados_7d": 538,
+  "arquivos_mudados_7d": 539,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2036,
+  "arquivos_total": 2037,
   "arquivos_codigo": 1242,
   "linhas_codigo": 203134,
   "rotas": 17,
@@ -326,7 +326,7 @@
   "hooks": 130,
   "edge_functions": 79,
   "tabelas": 153,
-  "migrations": 501,
+  "migrations": 502,
   "cron_jobs": 63,
   "testes": 427,
   "workflows": 13,
