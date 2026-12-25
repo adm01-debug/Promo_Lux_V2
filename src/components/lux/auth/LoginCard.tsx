@@ -28,6 +28,7 @@ interface LoginCardProps {
   resetEmail: string;
   setResetEmail: (v: string) => void;
   googleLoading: boolean;
+  googleHabilitado: boolean;
   locked: { locked: boolean; remainingSec: number };
   rateLimitMsg: string | null;
   shakeError: boolean;
@@ -61,7 +62,7 @@ export function LoginCard(props: LoginCardProps) {
     email, setEmail, password, setPassword,
     isSubmitting, authTab, setAuthTab,
     showForgotPassword, setShowForgotPassword,
-    resetEmail, setResetEmail, googleLoading,
+    resetEmail, setResetEmail, googleLoading, googleHabilitado,
     locked, rateLimitMsg, shakeError,
     handleGoogleLogin, handleEmailLogin, handleEmailSignup, handleForgotPassword,
   } = props;
@@ -108,16 +109,20 @@ export function LoginCard(props: LoginCardProps) {
         )}
       </AnimatePresence>
 
-      <motion.div variants={fadeUp}>
-        <GoogleLoginButton onClick={handleGoogleLogin} disabled={locked.locked || googleLoading} loading={googleLoading} />
-      </motion.div>
+      {googleHabilitado && (
+        <>
+          <motion.div variants={fadeUp}>
+            <GoogleLoginButton onClick={handleGoogleLogin} disabled={locked.locked || googleLoading} loading={googleLoading} />
+          </motion.div>
 
-      <motion.div variants={fadeUp} className="relative">
-        <Separator className="bg-border/30" />
-        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-3 text-[10px] uppercase tracking-widest text-muted-foreground select-none">
-          ou
-        </span>
-      </motion.div>
+          <motion.div variants={fadeUp} className="relative">
+            <Separator className="bg-border/30" />
+            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-3 text-[10px] uppercase tracking-widest text-muted-foreground select-none">
+              ou
+            </span>
+          </motion.div>
+        </>
+      )}
 
       <motion.div variants={fadeUp}>
         <Tabs value={authTab} onValueChange={(v) => setAuthTab(v as "login" | "signup")} className="w-full">
