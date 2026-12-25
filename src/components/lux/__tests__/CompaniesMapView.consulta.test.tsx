@@ -1,4 +1,4 @@
-﻿import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { SupabaseCall } from "@/test/mockSupabaseClient";
@@ -45,6 +45,9 @@ vi.mock("react-leaflet", () => ({
     <div>{children}</div>
   ),
   TileLayer: () => null,
+  Circle: () => null,
+  useMap: () => ({ getContainer: () => document.createElement("div") }),
+  useMapEvents: () => null,
 }));
 
 import { CompaniesMapView } from "../CompaniesMapView";
