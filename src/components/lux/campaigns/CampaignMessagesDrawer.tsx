@@ -64,7 +64,9 @@ function rotuloDaEtapa(sequence: unknown, stepIndex: number): string | null {
 
 function csv(linhas: CampaignMessageRow[]): string {
   const cabecalho = ["Status", "Canal", "Etapa", "Assunto", "Destinatario", "E-mail", "Enviado em", "Erro", "Provedor"];
-  const celula = (v: string) => `"${v.replace(/"/g, '""')}"`;
+  // E050: neutraliza formula antes de escapar as aspas — assunto e erro vem
+  // de fora e abrem a planilha como formula se comecarem com =, +, -, @.
+  const celula = (v: string) => `"${sanitizeCell(v).replace(/"/g, '""')}"`;
   const corpo = linhas.map((m) =>
     [
       rotuloStatus[m.delivery_status ?? ""] ?? m.delivery_status ?? "",

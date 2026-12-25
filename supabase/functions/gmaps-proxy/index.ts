@@ -1325,7 +1325,8 @@ serve(async (req) => {
       ];
       const escape = (v: unknown) => {
         if (v === null || v === undefined) return "";
-        const s = String(v).replace(/"/g, '""');
+        // E050: neutraliza formula antes de escapar as aspas.
+        const s = sanitizeCell(String(v)).replace(/"/g, '""');
         return /[",\n\r]/.test(s) ? `"${s}"` : s;
       };
       const csv = [
