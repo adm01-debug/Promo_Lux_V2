@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 72
+   "importado_por": 71
   },
   {
    "arquivo": "src/components/ui/label.tsx",
@@ -169,13 +169,14 @@
   "total": 8,
   "maiores": [
    {
-    "tamanho": 9,
+    "tamanho": 10,
     "arquivos": [
      "src/components/lux/CampaignsView.tsx",
      "src/components/lux/CompaniesView.tsx",
      "src/components/lux/DashboardView.tsx",
      "src/components/lux/GmapsScraperView.tsx",
      "src/components/lux/QuickActions.tsx",
+     "src/components/lux/StakeholderFinderView.tsx",
      "src/components/lux/WorkflowsView.tsx",
      "src/hooks/useNavigationHistory.ts",
      "src/lib/acaoDeAtalho.ts",

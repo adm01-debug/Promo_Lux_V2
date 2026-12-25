@@ -387,12 +387,12 @@
   {
    "arquivo": "src/components/lux/__tests__/CommandPalette.busca.test.tsx",
    "tipo": "unit",
-   "linhas": 152,
+   "linhas": 219,
    "testa": [
     "src/components/lux/CommandPalette.tsx",
     "src/lib/acaoDeAtalho.ts"
    ],
-   "casos": 3
+   "casos": 5
   },
   {
    "arquivo": "src/components/lux/__tests__/CompaniesMapView.conflito.test.tsx",

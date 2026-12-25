@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `88b5de9619` · branch `main` · 2026-12-25 17:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fcd60dbfbf` · branch `main` · 2026-12-25 18:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3048,6 +3048,7 @@ _nenhum item encontrado_
 | Não foi possível reiniciar o tour | `src/components/lux/SettingsView.tsx` |
 | Erro ao abrir stakeholder | `src/components/lux/StakeholderFinderView.tsx` |
 | Erro no score IA | `src/components/lux/StakeholderFinderView.tsx` |
+| Stakeholder não encontrado | `src/components/lux/StakeholderFinderView.tsx` |
 | Erro ao executar | `src/components/lux/WorkflowsView.tsx` |
 | Erro ao ligar ou desligar o fluxo | `src/components/lux/WorkflowsView.tsx` |
 | Erro ao remover o workflow | `src/components/lux/WorkflowsView.tsx` |
@@ -3212,8 +3213,7 @@ _nenhum item encontrado_
 | Falha ao alterar | `src/hooks/useIpAllowlist.ts` |
 | Falha ao remover | `src/hooks/useIpAllowlist.ts` |
 | Organização não selecionada | `src/hooks/useIpAllowlist.ts` |
-| Seu IP não está liberado | `src/hooks/useIpBlockedNotice.ts` |
-| … +205 linhas — lista completa em `context.json` | |
+| … +206 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3257,7 +3257,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3386 testes em 410 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3388 testes em 410 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3462,6 +3462,7 @@ _nenhum item encontrado_
 | `e2e/mobile-screens.spec.ts` | 6 | Celular — telas principais · painel inicial mostra o bloco de visao geral no celular · lista de empresas cabe na largura do celular sem rolagem horizontal · lista de empresas troca os botoes por menu de acoes no celular … |
 | `src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx` | 6 | AppBreadcrumbs - avançar (F30) · sem histórico para frente não mostra o botão Avançar · com histórico para frente mostra o botão e dispara onGoForward · Alt+ArrowRight dispara onGoForward quando há histórico para frente … |
 | `src/components/lux/__tests__/CampaignsView.test.tsx` | 6 | CampaignsView · renders heading · renders create button · shows campaign card when data loads … |
+| `src/components/lux/__tests__/CommandPalette.busca.test.tsx` | 6 | CommandPalette — busca no servidor (A-090) · abre com o texto do cabeçalho e manda o termo ao servidor · escolher a empresa pede a abertura dela, não só a troca de tela · ações rápidas pedem o formulário da tela de destino … |
 | `src/components/lux/__tests__/DemoRouteBanner.test.tsx` | 6 | DemoRouteBanner · aparece nas rotas de página própria sem dados de exemplo · ignora barra final na comparação da rota · não aparece fora da demonstração nem em rotas cobertas por dados de exemplo … |
 | `src/components/lux/__tests__/EmptyState.test.tsx` | 6 | EmptyState · renders title and description · renders action button when actionLabel and onAction provided · renders multiple action buttons … |
 | `src/components/lux/__tests__/LuxImage.test.tsx` | 6 | LuxImage · mostra fallback quando não há src · mostra o ícone de fallback (não o texto N/A) quando o consumidor passa fallbackIcon · troca para o fallback quando a imagem falha (antes ficava um buraco vazio) … |
@@ -3557,7 +3558,6 @@ _nenhum item encontrado_
 | `src/components/automation/__tests__/WorkflowEditor.template.test.tsx` | 4 | WorkflowEditor - template no passo de e-mail · copia assunto e corpo do template e guarda a referencia · usa a primeira etapa da sequencia quando o template nao tem assunto/corpo · mostra a biblioteca de templates dentro da configuracao do passo de e-mail |
 | `src/components/automation/__tests__/workflow-templates.test.ts` | 4 | modelos de workflow · todo modelo tem passos e nome proprio · todo passo de modelo tem fase que o motor executa · clonar troca os ids e nao compartilha o config |
 | `src/components/lux/SafeHTML.test.tsx` | 4 | SafeHTML XSS Protection · should escape script tags · should escape event handlers · should convert newlines to <br /> |
-| `src/components/lux/__tests__/CommandPalette.busca.test.tsx` | 4 | CommandPalette — busca no servidor (A-090) · abre com o texto do cabeçalho e manda o termo ao servidor · escolher a empresa pede a abertura dela, não só a troca de tela · ações rápidas pedem o formulário da tela de destino |
 | `src/components/lux/__tests__/CompaniesViewDelete.test.tsx` | 4 | CompaniesView — falha ao excluir empresa (etapas 204/205) · mostra um resumo e registra o detalhe quando a exclusão individual falha por permissão · não promete motivo técnico: falha genérica vira resumo neutro · invalida os indicadores do painel depois da exclusão em lote |
 | `src/components/lux/__tests__/CompaniesViewEnrich.test.tsx` | 4 | CompaniesView — enriquecer em massa chama o provedor (A-113) · consulta o CNPJ no provedor e grava só o que voltou, com version · nao marca como enriquecida a empresa sem CNPJ cadastrado · nao marca como enriquecida quando o provedor nao devolve dado |
 | `src/components/lux/__tests__/CompanyPicker.test.tsx` | 4 | CompanyPicker (gap F9) · grava o company_id da empresa escolhida, não só o nome · mostra a empresa vinculada no gatilho · com permitirTexto oferece nome livre (company_id nulo) para empresa fora do CRM |

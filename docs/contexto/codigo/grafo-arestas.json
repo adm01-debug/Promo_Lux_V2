@@ -237,7 +237,6 @@
    "src/components/lux/layout/nav-items.ts",
    "src/components/ui/command.tsx",
    "src/contexts/active-org-context.ts",
-   "src/hooks/use-toast.ts",
    "src/hooks/useNavigationHistory.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/useRecentViews.ts",
@@ -819,6 +818,7 @@
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/acaoDeAtalho.ts",
    "src/lib/demoData.ts"
   ],
   "src/components/lux/StatsGrid.tsx": [

@@ -875,7 +875,7 @@
     "CommandPalette"
    ],
    "export_default": null,
-   "linhas": 270,
+   "linhas": 269,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -4302,9 +4302,10 @@
     "StakeholderFinderView"
    ],
    "export_default": null,
-   "linhas": 546,
+   "linhas": 606,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useAcaoDeAtalho",
     "useActiveOrganization",
     "useDemo",
     "useLeadScores",
@@ -4325,7 +4326,7 @@
     "StakeholderCard"
    ],
    "export_default": null,
-   "linhas": 168,
+   "linhas": 169,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4529,7 +4530,7 @@
     "WorkflowCard"
    ],
    "export_default": null,
-   "linhas": 343,
+   "linhas": 344,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4543,7 +4544,7 @@
     "WorkflowsView"
    ],
    "export_default": null,
-   "linhas": 371,
+   "linhas": 384,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",

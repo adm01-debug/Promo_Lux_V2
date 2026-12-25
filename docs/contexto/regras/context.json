@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "88b5de961951995fdc6f539203498181fbbff5b5",
+  "sha": "fcd60dbfbf2ad873aec96a2bc4b839c8be614fa7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-25 17:33 UTC",
+  "generated_at": "2026-12-25 18:20 UTC",
   "files_total": 2068,
   "code_files": 1774,
-  "code_lines": 254793
+  "code_lines": 254934
  },
  "version": "1.3.2",
- "facts_hash": "796f10458eb8636f",
+ "facts_hash": "25e8bf35f336311a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -49269,7 +49269,7 @@
   {
    "module": "src/components",
    "files": 464,
-   "lines": 75681,
+   "lines": 75822,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -56930,6 +56930,10 @@
    {
     "file": "src/components/lux/StakeholderFinderView.tsx",
     "msg": "Erro no score IA"
+   },
+   {
+    "file": "src/components/lux/StakeholderFinderView.tsx",
+    "msg": "Stakeholder não encontrado"
    },
    {
     "file": "src/components/lux/WorkflowsView.tsx",
@@ -78417,6 +78421,14 @@
    {
     "file": "src/components/lux/__tests__/CommandPalette.busca.test.tsx",
     "name": "ações rápidas pedem o formulário da tela de destino"
+   },
+   {
+    "file": "src/components/lux/__tests__/CommandPalette.busca.test.tsx",
+    "name": "escolher um stakeholder pede a abertura dele, não só a troca de tela"
+   },
+   {
+    "file": "src/components/lux/__tests__/CommandPalette.busca.test.tsx",
+    "name": "escolher um workflow pede a abertura do cartão, não só a troca de tela"
    },
    {
     "file": "src/components/lux/__tests__/CompaniesMapView.conflito.test.tsx",
@@ -126755,7 +126767,7 @@
   },
   "src/components/lux/CommandPalette.tsx": {
    "path": "src/components/lux/CommandPalette.tsx",
-   "lines": 270,
+   "lines": 269,
    "exports": [
     "const CommandPalette"
    ],
@@ -128277,7 +128289,7 @@
   },
   "src/components/lux/StakeholderFinderView.tsx": {
    "path": "src/components/lux/StakeholderFinderView.tsx",
-   "lines": 546,
+   "lines": 606,
    "exports": [
     "const StakeholderFinderView"
    ],
@@ -128293,10 +128305,19 @@
     {
      "table": "stakeholders",
      "op": "select"
+    },
+    {
+     "table": "stakeholders",
+     "op": "select"
+    },
+    {
+     "table": "stakeholders",
+     "op": "select"
     }
    ],
    "table_cols": {
     "stakeholders": [
+     "confidence_score",
      "department",
      "email",
      "full_name",
@@ -128313,7 +128334,8 @@
    ],
    "errors": [
     "Erro ao abrir stakeholder",
-    "Erro no score IA"
+    "Erro no score IA",
+    "Stakeholder não encontrado"
    ],
    "params": [
     {
@@ -128443,7 +128465,7 @@
   },
   "src/components/lux/WorkflowsView.tsx": {
    "path": "src/components/lux/WorkflowsView.tsx",
-   "lines": 371,
+   "lines": 384,
    "exports": [
     "const WorkflowsView"
    ],
@@ -128711,13 +128733,15 @@
   },
   "src/components/lux/__tests__/CommandPalette.busca.test.tsx": {
    "path": "src/components/lux/__tests__/CommandPalette.busca.test.tsx",
-   "lines": 152,
+   "lines": 219,
    "is_test": true,
    "tests": [
     "CommandPalette — busca no servidor (A-090)",
     "abre com o texto do cabeçalho e manda o termo ao servidor",
     "escolher a empresa pede a abertura dela, não só a troca de tela",
-    "ações rápidas pedem o formulário da tela de destino"
+    "ações rápidas pedem o formulário da tela de destino",
+    "escolher um stakeholder pede a abertura dele, não só a troca de tela",
+    "escolher um workflow pede a abertura do cartão, não só a troca de tela"
    ]
   },
   "src/components/lux/__tests__/CompaniesMapView.conflito.test.tsx": {
@@ -135045,7 +135069,7 @@
   },
   "src/components/lux/stakeholders/StakeholderCard.tsx": {
    "path": "src/components/lux/stakeholders/StakeholderCard.tsx",
-   "lines": 168,
+   "lines": 169,
    "exports": [
     "const StakeholderCard"
    ],
@@ -135174,7 +135198,7 @@
   },
   "src/components/lux/workflows/WorkflowCard.tsx": {
    "path": "src/components/lux/workflows/WorkflowCard.tsx",
-   "lines": 343,
+   "lines": 344,
    "exports": [
     "const WorkflowCard"
    ],
@@ -163700,10 +163724,24 @@
   }
  },
  "git": {
-  "sha": "88b5de961951995fdc6f539203498181fbbff5b5",
+  "sha": "fcd60dbfbf2ad873aec96a2bc4b839c8be614fa7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "fcd60db",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(paleta): ctrl+k abre o contato e a automacao escolhidos (#764)",
+    "files": [
+     "src/components/lux/CommandPalette.tsx",
+     "src/components/lux/StakeholderFinderView.tsx",
+     "src/components/lux/WorkflowsView.tsx",
+     "src/components/lux/__tests__/CommandPalette.busca.test.tsx",
+     "src/components/lux/stakeholders/StakeholderCard.tsx",
+     "src/components/lux/workflows/WorkflowCard.tsx"
+    ]
+   },
    {
     "sha": "88b5de9",
     "date": "2026-12-25",
@@ -164168,17 +164206,6 @@
      "src/pages/Monitoring.tsx",
      "supabase/functions/auth-rate-limit/index.ts",
      "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
-    ]
-   },
-   {
-    "sha": "1029eca",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): re-scan de órfãos em src/ no commit a002ab1 (2026-12-23) (#731)",
-    "files": [
-     "docs/auditoria-orfaos/2026-12-14/README.md",
-     "docs/auditoria-orfaos/2026-12-23/README.md",
-     "docs/auditoria-orfaos/2026-12-23/itens.csv"
     ]
    }
   ],

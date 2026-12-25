@@ -352,14 +352,13 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 71,
+   "usado_por": 70,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
     "src/components/lux/AnalyticsView.tsx",
     "src/components/lux/AutomationsList.tsx",
     "src/components/lux/CampaignsView.tsx",
-    "src/components/lux/CommandPalette.tsx",
     "src/components/lux/CompaniesMapView.tsx",
     "src/components/lux/CompaniesView.tsx",
     "src/components/lux/CompanyDetailModal.tsx",
@@ -383,7 +382,8 @@
     "src/components/lux/company-detail/tabs/SocialTab.tsx",
     "src/components/lux/deals/DealTasksPanel.tsx",
     "src/components/lux/integrations/AuthUrlConfirmDialog.tsx",
-    "src/components/lux/integrations/DisconnectAccountDialog.tsx"
+    "src/components/lux/integrations/DisconnectAccountDialog.tsx",
+    "src/components/lux/integrations/DryRunLogsPanel.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -3616,12 +3616,13 @@
     "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/lux/CampaignsView.tsx",
     "src/components/lux/CommandPalette.tsx",
     "src/components/lux/CompaniesView.tsx",
     "src/components/lux/GmapsScraperView.tsx",
+    "src/components/lux/StakeholderFinderView.tsx",
     "src/components/lux/WorkflowsView.tsx"
    ],
    "coberto_por_testes": 2

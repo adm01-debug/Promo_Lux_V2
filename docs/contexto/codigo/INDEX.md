@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `88b5de961951995fdc6f539203498181fbbff5b5` (2026-12-25T17:20:00Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fcd60dbfbf2ad873aec96a2bc4b839c8be614fa7` (2026-12-25T18:02:33Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,11 +36,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2043 |
 | arquivos_codigo | 1247 |
-| linhas_codigo | 203459 |
+| linhas_codigo | 203600 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
-| itens_menu | 35 |
+| itens_menu | 32 |
 | modulos | 24 |
 | componentes | 320 |
 | hooks | 130 |
@@ -279,7 +279,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): APIFY_API_KEY, APIFY_TOKEN, APOLLO_API_KEY, BRIGHTDATA_API_TOKEN, CNPJA_API_KEY, DP_SECRET_KEY, GMAPS_OMKAR_API_KEY, GOOGLE_MAPS_API_KEY, GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, HIKER_API_KEY, LOVABLE_API_KEY, LUSHA_API_KEY, MCP_SECRET, MS_OAUTH_CLIENT_ID, MS_OAUTH_CLIENT_SECRET, QA_INGEST_TOKEN, SINGU_SECRET_KEY, TRACKING_SIGNING_SECRET, VITE_GOOGLE_LOGIN_ENABLED
 
 ## Permissões / papéis
-- papéis no código: admin (29), alert (16), status (13), user (7), viewer (7), button (6), dialog (5), manager (5), system (5), sdr (4), group (3), main (3), presentation (3), CEO (2), CTO (2), img (2), menu (2), owner (2), CFO (1), Diretora (1), agent (1), combobox (1), link (1), listitem (1), log (1), member (1), navigation (1), progressbar (1), region (1), separator (1)
+- papéis no código: admin (29), alert (16), status (13), user (7), viewer (7), button (6), dialog (5), manager (5), system (5), sdr (4), group (3), main (3), presentation (3), CEO (2), CTO (2), img (2), menu (2), owner (2), CFO (1), Compras (1), Diretora (1), agent (1), combobox (1), link (1), listitem (1), log (1), member (1), navigation (1), progressbar (1), region (1), separator (1)
 - enums de papel: app_role: admin|sdr|viewer|manager
 - guards: nenhum · rotas protegidas: 6 · públicas: /*, /ajuda, /embed/bi, /invite/:token, /login, /privacidade, /reset-password, /status, /survey/:token
 - feature flags: FEATURE_LABEL, oracle_v2
@@ -287,7 +287,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Alertas (baseline.json → alertas)
 - rotas_sem_arquivo: 0
 - componentes_ambiguos: 0
-- menu_sem_destino: 3 — ex.: Criar Workflow -> new-workflow, Nova Campanha -> new-campaign, Nova Raspagem Google Maps -> new-scrape
+- menu_sem_destino: 0
 - edges_orfas: 8 — ex.: health, instagram-dlq-replay, lusha-reveal
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 0
@@ -302,8 +302,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12758 nós · 27678 arestas · 1136 comunidades · grafo do commit `88b5de96`
-- comunidades maiores: react (270), useActiveOrganization (269), button.tsx (261), LushaIntelligenceView.tsx (150), vitest (142), lucide-react (140), ref_node_fs (138), cn (131), db (127), ref_https (125), snapshot.py (101), withOrg.ts (92)
+- 12758 nós · 27680 arestas · 1128 comunidades · grafo do commit `fcd60dbf`
+- comunidades maiores: @tanstack/react-query (317), react (299), Monitoring.tsx (230), LushaIntelligenceView.tsx (174), useDemo (155), vitest (142), ref_node_fs (138), @testing-library/react (133), ref_https (125), cn (104), withOrg.ts (102), snapshot.py (101)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -311,8 +311,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/auditoria-planejado/02-gaps-enterprise.md (41)
 - docs/qa/05-PROGRESSO.md (32)
 - src/integrations/supabase/types.ts (26)
-- package.json (21)
 - package-lock.json (20)
+- package.json (20)
 - supabase/config.toml (17)
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (16)
 - src/integrations/supabase/withOrg.ts (16)
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-25 `fcd60db` feat(paleta): ctrl+k abre o contato e a automacao escolhidos (#764)
 - 2026-12-25 `88b5de9` fix(instagram): painel le a fila no formato que a funcao devolve (E048 / I05-A3) (#763)
 - 2026-12-25 `1a69e65` fix(permissoes): travar na matriz as linhas que o banco nao aplica (E012 / A-008) (#759)
 - 2026-12-25 `3c05458` fix(login): esconder o botao Entrar com Google onde o provedor esta desligado (#756)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `c1e0b38` chore(monitoramento): tira a gmaps-places-search do painel de latência (#748)
 - 2026-12-24 `cc41b81` chore(ui): remove o MotionSection, que voltou sem uso (#749)
 - 2026-12-24 `a96b809` chore(functions): aposenta a edge gmaps-places-search, sem chamador (#746)
-- 2026-12-24 `432ba8d` chore(deps)(deps-dev): Bump the desenvolvimento group across 1 directory with 11 updates (#697)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
