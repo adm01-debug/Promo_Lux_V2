@@ -222,6 +222,8 @@ export const CompanyFilters = ({
         {filters.search && (
           <button
             onClick={() => onSearchChange("")}
+            aria-label="Limpar a busca"
+            title="Limpar a busca"
             className="absolute right-2 top-1/2 -translate-y-1/2 h-4 w-4 rounded-full bg-muted flex items-center justify-center hover:bg-destructive/20 transition-colors"
           >
             <X className="h-2.5 w-2.5 text-muted-foreground" />

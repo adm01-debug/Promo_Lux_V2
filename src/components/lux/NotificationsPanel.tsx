@@ -328,7 +328,9 @@ export const NotificationsPanel = ({ open, onClose }: NotificationsPanelProps) =
                             e.stopPropagation();
                             dismiss(n.id);
                           }}
-                          className="text-muted-foreground/30 hover:text-foreground flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                          aria-label={`Dispensar aviso: ${n.title}`}
+                          title="Dispensar aviso"
+                          className="text-muted-foreground/30 hover:text-foreground flex-shrink-0 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity rounded-sm"
                         >
                           <X className="h-3.5 w-3.5" />
                         </button>
