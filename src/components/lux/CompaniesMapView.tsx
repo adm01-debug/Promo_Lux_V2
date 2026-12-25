@@ -37,11 +37,21 @@ function coordsOf(c: CoordSource): { lat: number; lng: number } | null {
   return extractCoords(null, c.latitude ?? c.lat, c.longitude ?? c.lng);
 }
 
+/**
+ * Centro do raio escolhido no mapa. `null` = usa a primeira empresa desenhada,
+ * que era o comportamento antes de A-107. O "ponto" e o nome aparecem no filtro
+ * para o vendedor saber de onde a distancia esta sendo medida.
+ */
+type CentroEscolhido = { lat: number; lng: number; rotulo: string };
+
 export const CompaniesMapView = () => {
   const [minScore, setMinScore] = useState(0);
   const [selectedSector, setSelectedSector] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [radiusKm, setRadiusKm] = useState(0);
+  const [centroEscolhido, setCentroEscolhido] = useState<CentroEscolhido | null>(null);
+  const [enderecoDoCentro, setEnderecoDoCentro] = useState("");
+  const [buscandoEndereco, setBuscandoEndereco] = useState(false);
   const [showFilters, setShowFilters] = useState(true);
   const [geocodingCount, setGeocodingCount] = useState(0);
   const [isGeocoding, setIsGeocoding] = useState(false);
@@ -138,14 +148,14 @@ export const CompaniesMapView = () => {
   }, [allMappable]);
 
   /**
-   * Centro do raio: a primeira empresa com coordenada. É a mesma referência que
-   * o `MapContainer` usa em `center`, então o recorte corresponde ao que a tela
-   * mostra — sem um pino extra que o usuário teria de arrastar.
+   * Centro do raio: o ponto escolhido no mapa (empresa, clique ou endereco).
+   * Sem escolha, cai na primeira empresa com coordenada -- o comportamento
+   * antigo, para quem nunca abriu o seletor nao perder o recorte.
    */
-  const center = useMemo(
-    () => (allMappable.length > 0 ? { lat: allMappable[0].lat, lng: allMappable[0].lng } : null),
-    [allMappable],
-  );
+  const center = useMemo(() => {
+    if (centroEscolhido) return { lat: centroEscolhido.lat, lng: centroEscolhido.lng };
+    return allMappable.length > 0 ? { lat: allMappable[0].lat, lng: allMappable[0].lng } : null;
+  }, [allMappable, centroEscolhido]);
 
   const filtered = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
@@ -163,11 +173,57 @@ export const CompaniesMapView = () => {
   const hasActiveFilters =
     minScore > 0 || selectedSector !== "all" || searchQuery.trim() !== "" || radiusKm > 0;
 
+  const usarEmpresaComoCentro = useCallback(
+    (empresa: CompanyWithCoords) => {
+      setCentroEscolhido({ lat: empresa.lat, lng: empresa.lng, rotulo: empresa.name });
+      toast({ title: `Centro do raio: ${empresa.name}` });
+    },
+    [toast],
+  );
+
+  const usarPontoComoCentro = useCallback(
+    (lat: number, lng: number) => {
+      setCentroEscolhido({
+        lat,
+        lng,
+        rotulo: `${lat.toFixed(4)}, ${lng.toFixed(4)}`,
+      });
+    },
+    [],
+  );
+
+  const buscarEnderecoComoCentro = useCallback(async () => {
+    const texto = enderecoDoCentro.trim();
+    if (!texto) return;
+    setBuscandoEndereco(true);
+    try {
+      // Reaproveita a acao `geocode` da edge: ja espaca as chamadas no limite
+      // do Nominatim. Sem `company_ids`, nada e gravado no banco.
+      const { resultados } = await gmapsApi.geocode({ locations: [texto] });
+      const achado = resultados.find((r) => r.lat != null && r.lng != null);
+      if (!achado) {
+        toast({ title: "Endereco nao encontrado", variant: "destructive" });
+        return;
+      }
+      setCentroEscolhido({ lat: achado.lat as number, lng: achado.lng as number, rotulo: texto });
+    } catch (err) {
+      toast({
+        title: "Falha ao buscar o endereco",
+        description: err instanceof Error ? err.message : undefined,
+        variant: "destructive",
+      });
+    } finally {
+      setBuscandoEndereco(false);
+    }
+  }, [enderecoDoCentro, toast]);
+
   const clearFilters = () => {
     setMinScore(0);
     setSelectedSector("all");
     setSearchQuery("");
     setRadiusKm(0);
+    setCentroEscolhido(null);
+    setEnderecoDoCentro("");
   };
 
   return (
@@ -208,6 +264,10 @@ export const CompaniesMapView = () => {
           selectedSector={selectedSector} onSectorChange={setSelectedSector}
           sectors={sectors} filteredCount={filtered.length}
           radiusKm={radiusKm} onRadiusChange={setRadiusKm} center={center}
+          centroRotulo={centroEscolhido?.rotulo ?? null}
+          endereco={enderecoDoCentro} onEnderecoChange={setEnderecoDoCentro}
+          onBuscarEndereco={buscarEnderecoComoCentro} buscandoEndereco={buscandoEndereco}
+          onLimparCentro={() => setCentroEscolhido(null)}
         />
       )}
 
