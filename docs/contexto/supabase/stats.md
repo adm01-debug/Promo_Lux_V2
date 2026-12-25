@@ -6,8 +6,8 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | métrica | valor |
 |---|---|
-| tamanho | 619.1 MB |
-| schema public | 286.0 MB |
+| tamanho | 619.5 MB |
+| schema public | 286.3 MB |
 | schema _v3_audit | 424.0 KB |
 | schema _mcp_audit_test | 32.0 KB |
 
@@ -16,33 +16,33 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
-| public.audit_logs | ~53.4k | 115.6 MB | 87.8 MB | 14.5 MB | 0 | ~400 | ~18.9k | 2026-12-25 |
-| public.public_api_event_stream | ~59k | 61.5 MB | 53.8 MB | 6.2 MB | ~2.9k | 3 | ~62.8k | 2026-12-24 |
-| public.qa_reaper_runs | ~44.2k | 26.5 MB | 13.3 MB | 13.2 MB | 0 | ~20 | ~1.7k | 2026-12-24 |
-| public.api_request_logs | ~37k | 17.3 MB | 8.4 MB | 8.8 MB | 0 | ~8.3k | ~9.1k | 2026-12-22 |
-| public.cron_http_archive | ~94.1k | 16.4 MB | 10.0 MB | 6.4 MB | ~11.4k | ~20 | ~2.1M | 2026-12-24 |
+| public.audit_logs | ~53.4k | 115.7 MB | 87.8 MB | 14.5 MB | 0 | ~400 | ~18.9k | 2026-12-25 |
+| public.public_api_event_stream | ~59k | 61.7 MB | 53.9 MB | 6.2 MB | ~2.9k | 3 | ~62.9k | 2026-12-24 |
+| public.qa_reaper_runs | ~44.2k | 26.5 MB | 13.3 MB | 13.2 MB | ~1.4k | ~20 | ~1.7k | 2026-12-24 |
+| public.api_request_logs | ~37k | 17.4 MB | 8.5 MB | 8.8 MB | 0 | ~8.3k | ~9.1k | 2026-12-22 |
+| public.cron_http_archive | ~94.1k | 16.4 MB | 10.0 MB | 6.4 MB | ~11.9k | ~20 | ~2.1M | 2026-12-24 |
 | public.circuit_breaker_snapshots | ~69.1k | 8.9 MB | 6.1 MB | 2.8 MB | ~4.6k | ~40 | 3 | 2026-12-24 |
 | public.db_health_snapshots | ~8.8k | 7.5 MB | 4.6 MB | 2.9 MB | ~290 | ~20 | ~42.6k | 2026-12-24 |
 | public.api_latency_snapshots | ~14.1k | 4.6 MB | 1.9 MB | 2.7 MB | ~270 | ~340 | ~43.5k | 2026-12-22 |
-| public.notifications | ~7.2k | 4.3 MB | 2.9 MB | 1.4 MB | 0 | ~390 | ~24.9k | 2026-12-22 |
+| public.notifications | ~7.2k | 4.4 MB | 2.9 MB | 1.4 MB | 0 | ~390 | ~24.9k | 2026-12-22 |
 | public.mirror_suppliers | ~1.9k | 3.5 MB | 2.5 MB | 640.0 KB | 0 | ~60 | ~81.7k | 2026-12-25 |
 | public.scrape_results | ~2.2k | 2.8 MB | 2.3 MB | 488.0 KB | 0 | ~30 | ~1.5k | 2026-12-17 |
 | public.dlq_health_snapshots | ~8.5k | 2.3 MB | 888.0 KB | 1.4 MB | ~670 | ~2.2k | ~8.8k | 2026-12-22 |
 | public.mirror_contacts | ~1.9k | 1.9 MB | 1.5 MB | 344.0 KB | 0 | ~10 | ~53.7k | 2026-12-25 |
-| public.companies | ~90 | 1.1 MB | 280.0 KB | 848.0 KB | ~20 | ~4.1k | ~13.4k | 2026-12-24 |
+| public.companies | ~90 | 1.1 MB | 280.0 KB | 848.0 KB | ~40 | ~4.1k | ~13.5k | 2026-12-24 |
 | public.mirror_carriers | ~390 | 640.0 KB | 464.0 KB | 136.0 KB | 0 | ~60 | ~16.3k | 2026-12-25 |
-| public.lusha_contacts | ~10 | 512.0 KB | 16.0 KB | 464.0 KB | ~40 | ~38.2k | ~92.8k |  |
-| public.automation_steps | ~730 | 448.0 KB | 256.0 KB | 152.0 KB | ~80 | ~1.2k | ~790 | 2026-12-23 |
+| public.lusha_contacts | ~10 | 512.0 KB | 16.0 KB | 464.0 KB | ~40 | ~38.2k | ~93k |  |
+| public.automation_steps | ~730 | 448.0 KB | 256.0 KB | 152.0 KB | ~90 | ~1.2k | ~800 | 2026-12-23 |
 | _v3_audit.main | ~5k | 424.0 KB | 256.0 KB | 128.0 KB | 0 | ~30 | 4 | 2026-07-24 |
 | public.pg_net_health_snapshots | ~1.4k | 424.0 KB | 176.0 KB | 216.0 KB | 0 | ~10 | ~30 | 2026-12-17 |
-| public.workflow_runs | ~120 | 384.0 KB | 192.0 KB | 152.0 KB | ~50 | ~130 | ~50.4k | 2026-12-24 |
+| public.workflow_runs | ~120 | 384.0 KB | 192.0 KB | 152.0 KB | ~60 | ~130 | ~50.6k | 2026-12-24 |
 | public.workflow_run_events | ~490 | 328.0 KB | 96.0 KB | 200.0 KB | 0 | ~20 | ~1k |  |
-| public.scrape_jobs | ~110 | 296.0 KB | 64.0 KB | 192.0 KB | ~10 | ~1.1k | ~9.6k | 2026-12-23 |
-| public.api_keys | 2 | 232.0 KB | 96.0 KB | 96.0 KB | ~20 | ~19.1k | ~35.2k | 2026-12-24 |
+| public.scrape_jobs | ~110 | 296.0 KB | 64.0 KB | 192.0 KB | ~20 | ~1.1k | ~9.7k | 2026-12-23 |
+| public.api_keys | 2 | 232.0 KB | 96.0 KB | 96.0 KB | ~20 | ~19.1k | ~35.3k | 2026-12-24 |
 | public.scrape_queue | ~30 | 232.0 KB | 56.0 KB | 136.0 KB | ~40 | ~1.5k | ~1.2M | 2026-07-30 |
-| public.api_rate_limits | ~190 | 224.0 KB | 32.0 KB | 160.0 KB | ~50 | ~40 | ~23.7k | 2026-12-24 |
+| public.api_rate_limits | ~170 | 224.0 KB | 32.0 KB | 160.0 KB | ~20 | ~40 | ~23.7k | 2026-12-25 |
 | public.automation_execution_logs | 0 | 200.0 KB | 8.0 KB | 184.0 KB | ~10 | ~280 | ~20 |  |
-| public.deals | 6 | 192.0 KB | 8.0 KB | 144.0 KB | ~20 | ~13.9k | ~130 | 2026-08-01 |
+| public.deals | 6 | 192.0 KB | 8.0 KB | 144.0 KB | ~20 | ~14k | ~130 | 2026-08-01 |
 | public.role_permissions | ~220 | 184.0 KB | 24.0 KB | 120.0 KB | 0 | ~20 | ~3.5k | 2026-12-25 |
 | public.vault_cookie_snapshots | ~490 | 176.0 KB | 56.0 KB | 88.0 KB | 0 | ~60 | ~120 |  |
 | public.campaign_events | 0 | 168.0 KB | 8.0 KB | 152.0 KB | 5 | ~170 | ~50 |  |
@@ -56,28 +56,28 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.organization_members | 2 | 136.0 KB | 8.0 KB | 88.0 KB | 0 | ~69.3k | ~3.6k | 2026-12-25 |
 | public.organizations_deleted_audit | 0 | 136.0 KB | 8.0 KB | 32.0 KB | 4 | 4 | 4 |  |
 | public.mirror_employees | ~20 | 128.0 KB | 40.0 KB | 48.0 KB | ~30 | ~20 | ~930 | 2026-12-22 |
-| public.web_scrape_queue | 0 | 128.0 KB | 8.0 KB | 112.0 KB | ~10 | ~340.4k | ~46.4k |  |
-| public.instagram_scrape_queue | 0 | 120.0 KB | 8.0 KB | 104.0 KB | 4 | ~546.7k | ~92.9k |  |
+| public.web_scrape_queue | 0 | 128.0 KB | 8.0 KB | 112.0 KB | ~10 | ~340.6k | ~46.4k |  |
+| public.instagram_scrape_queue | 0 | 120.0 KB | 8.0 KB | 104.0 KB | 4 | ~546.9k | ~92.9k |  |
 | public.vault_cookie_alert_history | ~240 | 120.0 KB | 32.0 KB | 56.0 KB | 0 | ~70 | ~440 |  |
-| public.webhook_deliveries | 0 | 120.0 KB | 0 B | 96.0 KB | 0 | ~98k | ~130.6k | 2026-08-31 |
+| public.webhook_deliveries | 0 | 120.0 KB | 0 B | 96.0 KB | 0 | ~98.2k | ~130.8k | 2026-08-31 |
 | public.campaigns | 3 | 104.0 KB | 8.0 KB | 88.0 KB | ~20 | ~27.5k | ~4.7k |  |
-| public.api_org_rate_limits | ~190 | 96.0 KB | 32.0 KB | 32.0 KB | ~60 | ~10 | ~17.5k | 2026-12-24 |
-| public.auth_rate_limits | ~20 | 96.0 KB | 8.0 KB | 48.0 KB | 4 | ~240 | ~90 | 2026-12-24 |
+| public.api_org_rate_limits | ~170 | 96.0 KB | 32.0 KB | 32.0 KB | ~10 | ~10 | ~17.5k | 2026-12-25 |
+| public.auth_rate_limits | ~20 | 96.0 KB | 8.0 KB | 48.0 KB | ~20 | ~240 | ~90 | 2026-12-24 |
 | public.campaign_messages | 0 | 96.0 KB | 0 B | 88.0 KB | 0 | ~40 | ~6.6k |  |
 | public.circuit_breaker_alert_history | ~50 | 96.0 KB | 16.0 KB | 48.0 KB | 1 | ~20 | ~5.8k |  |
-| public.login_attempts | 0 | 96.0 KB | 8.0 KB | 80.0 KB | ~10 | 9 | ~5.2k |  |
+| public.login_attempts | 0 | 96.0 KB | 8.0 KB | 80.0 KB | ~10 | 9 | ~5.6k |  |
 | public.webhooks | 0 | 96.0 KB | 8.0 KB | 80.0 KB | ~10 | ~30 | ~6.1k |  |
 | public.email_sync_log | 0 | 88.0 KB | 0 B | 80.0 KB | 0 | ~160 | ~30 |  |
-| public.places_api_usage | 1 | 88.0 KB | 8.0 KB | 48.0 KB | ~40 | ~40 | ~120 | 2026-12-19 |
+| public.places_api_usage | 1 | 88.0 KB | 8.0 KB | 48.0 KB | ~40 | ~40 | ~130 | 2026-12-19 |
 | public.qa_test_runs | 0 | 88.0 KB | 8.0 KB | 72.0 KB | 2 | ~20 | 4 |  |
 | public.api_latency_alert_history | ~100 | 80.0 KB | 16.0 KB | 32.0 KB | ~10 | ~50 | ~1.3k |  |
-| public.cnpj_enrich_queue | 9 | 80.0 KB | 8.0 KB | 64.0 KB | ~40 | ~25.8k | ~151.8k |  |
+| public.cnpj_enrich_queue | 9 | 80.0 KB | 8.0 KB | 64.0 KB | ~40 | ~25.9k | ~151.9k |  |
 | public.dashboard_layouts | 1 | 80.0 KB | 8.0 KB | 64.0 KB | ~10 | ~60 | ~20 |  |
 | public.deal_predictions | 6 | 80.0 KB | 8.0 KB | 64.0 KB | ~10 | ~60 | ~220 |  |
 | public.deal_stages | ~10 | 80.0 KB | 8.0 KB | 64.0 KB | ~20 | ~2.8k | ~510 |  |
 | public.email_suppressions | 0 | 80.0 KB | 8.0 KB | 64.0 KB | ~10 | ~30 | ~120 |  |
 | public.lead_scores | 8 | 80.0 KB | 8.0 KB | 64.0 KB | ~20 | ~70 | ~290 |  |
-| public.organizations | 1 | 80.0 KB | 8.0 KB | 32.0 KB | ~30 | ~28.3k | ~145.7k | 2026-12-24 |
+| public.organizations | 1 | 80.0 KB | 8.0 KB | 32.0 KB | ~30 | ~28.6k | ~145.7k | 2026-12-24 |
 | public.scheduled_reports | ~30 | 80.0 KB | 8.0 KB | 64.0 KB | 2 | ~860 | ~60 |  |
 | public.sla_autotune_runs | ~110 | 80.0 KB | 16.0 KB | 32.0 KB | 0 | ~30 | ~30 |  |
 | public.campaign_replies | 0 | 72.0 KB | 0 B | 64.0 KB | 0 | ~30 | ~40 |  |
@@ -93,16 +93,16 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.mirror_origins | 2 | 64.0 KB | 8.0 KB | 16.0 KB | ~20 | ~4.3k | ~70 | 2026-12-22 |
 | public.oracle_rate_limits | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~20 | ~20 | ~70 |  |
 | public.pii_redaction_rules | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 9 | ~900 |  |
-| public.scrape_worker_state | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~10 | ~285.5k | ~110 | 2026-12-25 |
+| public.scrape_worker_state | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~30 | ~285.6k | ~110 | 2026-12-25 |
 | public.sla_snapshots | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 2 | ~20 | 3 |  |
 | public.web_scrape_dead_letter | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~5.8k | ~300 |  |
-| public.deal_tasks | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~4k | ~60 |  |
+| public.deal_tasks | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~4.1k | ~60 |  |
 | public.email_accounts | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~42.6k | ~42.6k |  |
 | public.satisfaction_responses | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~20 | ~50 |  |
-| public.scheduled_report_runs | 0 | 56.0 KB | 8.0 KB | 40.0 KB | 0 | ~10 | ~990 |  |
+| public.scheduled_report_runs | 0 | 56.0 KB | 8.0 KB | 40.0 KB | 0 | ~10 | ~1k |  |
 | public.cnpj_enrich_cache | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | ~10 | 4 |  |
 | public.deal_task_calendar_links | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | 5 | 0 |  |
-| public.feature_flags | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | ~1.2k | ~433.3k |  |
+| public.feature_flags | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | ~1.2k | ~433.4k |  |
 | public.job_exports | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | ~120 |  |
 | public.lusha_dm_search_history | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | ~40 |  |
 | public.next_best_actions | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~10 | ~50 |  |
@@ -135,7 +135,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.circuit_breakers | 0 | 32.0 KB | 8.0 KB | 16.0 KB | ~40 | ~21k | ~36.6k |  |
 | public.cnpj_enrich_rate_state | 1 | 32.0 KB | 8.0 KB | 16.0 KB | ~50 | ~10 | ~100 |  |
 | public.consent_records | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~30 |  |
-| public.cron_job_esperado | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 5 | ~28.1k |  |
+| public.cron_job_esperado | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 5 | ~28.2k |  |
 | public.data_subject_requests | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~40 |  |
 | public.dlq_alert_settings | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~2.2k | ~7.4k |  |
 | public.health_checks | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~80 | 0 |  |
@@ -155,7 +155,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.campaign_meetings | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~30 |  |
 | public.campaign_warmup_state | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~40 |  |
 | public.circuit_breaker_alert_settings | 0 | 24.0 KB | 8.0 KB | 16.0 KB | 0 | ~10 | ~9.6k |  |
-| public.instagram_scrape_dead_letter | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~4.7k | ~280 |  |
+| public.instagram_scrape_dead_letter | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~4.7k | ~290 |  |
 | public.oauth_state_nonces | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~40 | 4 |  |
 | public.org_credit_budgets | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 7 | ~20 |  |
 | public.org_function_rate_limits | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 7 | 0 |  |
@@ -205,21 +205,21 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~4.3k | ~35M | 8179.20 | `select archive_cron_http_results() as resultado -- source: POST /v1/projects/:ref/database/query -- user: scoped_pat:c3341510-cd5e-4153-86d1-814c0a1a1a73 -- date: 2026-11-25T12:43:45.069Z` |
-| postgres | ~212.6k | ~5.8M | 27.15 | `SELECT public.reap_stuck_queue_tasks($1)` |
-| postgres | ~1.3k | ~2.7M | 2066.87 | `WITH cp AS MATERIALIZED ( SELECT table_schema, table_name, column_name, grantee, privilege_type FROM information_schema.column_privileges WHERE grantee NOT IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14,` |
-| postgres | ~42.5k | ~2M | 46.46 | `SELECT public.capture_db_health_snapshot()` |
-| postgres | ~1.3k | ~1.9M | 1490.11 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| postgres | ~540 | ~1.9M | 3482.39 | `select public.verificar_crons_parados()` |
+| postgres | ~4.3k | ~35M | 8171.14 | `select archive_cron_http_results() as resultado -- source: POST /v1/projects/:ref/database/query -- user: scoped_pat:c3341510-cd5e-4153-86d1-814c0a1a1a73 -- date: 2026-11-25T12:43:45.069Z` |
+| postgres | ~212.7k | ~5.8M | 27.16 | `SELECT public.reap_stuck_queue_tasks($1)` |
+| postgres | ~1.3k | ~2.7M | 2067.13 | `WITH cp AS MATERIALIZED ( SELECT table_schema, table_name, column_name, grantee, privilege_type FROM information_schema.column_privileges WHERE grantee NOT IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14,` |
+| postgres | ~42.5k | ~2M | 46.47 | `SELECT public.capture_db_health_snapshot()` |
+| postgres | ~1.3k | ~2M | 1491.51 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| postgres | ~550 | ~1.9M | 3479.47 | `select public.verificar_crons_parados()` |
 | postgres | ~227.6k | ~1.4M | 6.10 | `SELECT net.http_post(url:=$1,headers:=$2::jsonb,body:=concat($3,now(),$4)::jsonb)` |
 | postgres | ~356.6k | ~1.1M | 2.99 | `SELECT net.http_post(url:=$1,headers:=$2::jsonb,body:=$3::jsonb)` |
 | postgres | ~164.6k | ~718.1k | 4.36 | `SELECT net.http_get(url:=$1,headers:=$2::jsonb)` |
-| service_role | ~8.7k | ~672.3k | 76.88 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_key_hash", "_limit", "_after", "_table_name", "_action" FROM json_to_record(pgrst_payload.json_data) AS ` |
+| service_role | ~8.8k | ~673.1k | 76.89 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_key_hash", "_limit", "_after", "_table_name", "_action" FROM json_to_record(pgrst_payload.json_data) AS ` |
 | postgres | ~94.9k | ~583.2k | 6.15 | `SELECT net.http_post(url:=$1,headers:=$2::jsonb,body:=jsonb_build_object($3,$4,$5,now()))` |
-| service_role | ~8.7k | ~554.6k | 63.52 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_key_hash", "_table_name", "_limit", "_offset", "_name", "_sector" FROM json_to_record(pgrst_payload.json` |
-| postgres | ~63.3k | ~498.3k | 7.87 | `select net.http_post( url:=$1, headers:=($2::jsonb \|\| jsonb_build_object($3, (select decrypted_secret from vault.decrypted_secrets where name = $4), $5, $6 \|\| (select decrypted_secret from vault.decrypted_secrets where n` |
-| postgres | ~51.8k | ~425.2k | 8.20 | `select net.http_post( url := $1, headers := jsonb_build_object( $2, $3, $4, (select decrypted_secret from vault.decrypted_secrets where name = $5), $6, $7 \|\| (select decrypted_secret from vault.decrypted_secrets where na` |
-| postgres | ~57.3k | ~404.5k | 7.06 | `SELECT net.http_post( url := $1, headers := jsonb_build_object( $2, $3, $4, (select decrypted_secret from vault.decrypted_secrets where name = $5), $6, $7 \|\| (select decrypted_secret from vault.decrypted_secrets where na` |
+| service_role | ~8.7k | ~555k | 63.51 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_key_hash", "_table_name", "_limit", "_offset", "_name", "_sector" FROM json_to_record(pgrst_payload.json` |
+| postgres | ~63.4k | ~498.9k | 7.87 | `select net.http_post( url:=$1, headers:=($2::jsonb \|\| jsonb_build_object($3, (select decrypted_secret from vault.decrypted_secrets where name = $4), $5, $6 \|\| (select decrypted_secret from vault.decrypted_secrets where n` |
+| postgres | ~52k | ~426.3k | 8.20 | `select net.http_post( url := $1, headers := jsonb_build_object( $2, $3, $4, (select decrypted_secret from vault.decrypted_secrets where name = $5), $6, $7 \|\| (select decrypted_secret from vault.decrypted_secrets where na` |
+| postgres | ~57.4k | ~405k | 7.06 | `SELECT net.http_post( url := $1, headers := jsonb_build_object( $2, $3, $4, (select decrypted_secret from vault.decrypted_secrets where name = $5), $6, $7 \|\| (select decrypted_secret from vault.decrypted_secrets where na` |
 
 
 ## Conexões
