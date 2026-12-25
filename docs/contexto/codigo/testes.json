@@ -928,7 +928,7 @@
   {
    "arquivo": "src/components/lux/__tests__/StatsGrid.test.tsx",
    "tipo": "unit",
-   "linhas": 223,
+   "linhas": 221,
    "testa": [
     "src/components/lux/StatsGrid.tsx",
     "src/components/ui/tooltip.tsx",

@@ -1498,7 +1498,7 @@
     "StagesManagerDialog"
    ],
    "export_default": null,
-   "linhas": 76,
+   "linhas": 75,
    "dominio": "components/lux",
    "hooks_locais": [
     "useConfirm",
@@ -4374,7 +4374,7 @@
     "StatsGrid"
    ],
    "export_default": null,
-   "linhas": 390,
+   "linhas": 392,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDashboardSparklines",
@@ -4420,7 +4420,7 @@
     "ThemeToggle"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 85,
    "dominio": "components/lux",
    "hooks_locais": [
     "useSkin"

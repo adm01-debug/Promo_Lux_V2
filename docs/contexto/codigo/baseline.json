@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ab3cf8cac22f6c9abf40e62b5bc16bea1e8071e3",
+  "commit": "989006644b3d220f674d68afab4524bddd3e1f45",
   "branch": "main",
-  "data_commit": "2026-12-25T21:57:47Z",
+  "data_commit": "2026-12-25T23:15:44Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "9890066",
+    "data": "2026-12-25",
+    "assunto": "feat(design): cores do tema e barreira contra cor fixa (E092 / A-098) (#770)"
+   },
    {
     "sha": "ab3cf8c",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "0a958a9",
     "data": "2026-12-24",
     "assunto": "chore(deps)(deps): Bump framer-motion from 14.14.0 to 15.0.3 (#657)"
-   },
-   {
-    "sha": "269c013",
-    "data": "2026-12-24",
-    "assunto": "chore(deps)(deps): Bump sonner from 1.7.4 to 2.0.8 (#658)"
    }
   ],
-  "arquivos_mudados_7d": 566,
+  "arquivos_mudados_7d": 634,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 910
+    "mudancas": 982
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 71
+    "mudancas": 69
    },
    {
     "pasta": "src/lib/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -234,12 +234,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "arquivo": "src/App.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 14
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "mudancas": 15
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
@@ -258,15 +258,15 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/lux/SettingsView.tsx",
-    "mudancas": 13
-   },
-   {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
     "mudancas": 12
    },
    {
     "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 12
    },
    {
@@ -278,10 +278,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/lux/OrganizationsView.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 11
    },
@@ -290,11 +286,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/Index.tsx",
+    "arquivo": "src/components/lux/OrganizationsView.tsx",
     "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/db-migrations.yml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "AGENTS.md",
     "mudancas": 9
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2048,
   "arquivos_codigo": 1252,
-  "linhas_codigo": 204164,
+  "linhas_codigo": 204237,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -416,7 +416,7 @@
   },
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 43
+   "linhas": 95
   },
   "extension/background.js": {
    "arquivos": 1,
@@ -584,7 +584,7 @@
   },
   "src/components": {
    "arquivos": 465,
-   "linhas": 76124
+   "linhas": 76127
   },
   "src/contexts": {
    "arquivos": 10,
@@ -592,7 +592,7 @@
   },
   "src/hooks": {
    "arquivos": 169,
-   "linhas": 20447
+   "linhas": 20454
   },
   "src/integrations": {
    "arquivos": 22,
@@ -600,7 +600,7 @@
   },
   "src/lib": {
    "arquivos": 161,
-   "linhas": 15514
+   "linhas": 15515
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -624,7 +624,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 121
+   "linhas": 131
   },
   "vite.config.ts": {
    "arquivos": 1,

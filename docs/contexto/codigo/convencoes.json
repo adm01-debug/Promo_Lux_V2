@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(design): cores do tema e barreira contra cor fixa (E092 / A-098) (#770)",
    "fix(painel): cartoes param de afirmar tendencia que nao foi medida (E045) (#761)",
    "fix(empresa): ficha mostra as iniciais no lugar do logo bloqueado (E054 / I05-I15) (#766)",
    "fix(seguranca): planilha exportada nao executa formula vinda de fora (#765)",
-   "test(e2e): login das provas com a verificacao antirrobo ligada (E028 / A-021) (#760)",
-   "fix(ui): telas de lista mostram falha em vez de vazio (E046 / A-096) (#758)"
+   "test(e2e): login das provas com a verificacao antirrobo ligada (E028 / A-021) (#760)"
   ]
  },
  "pr_template": null,

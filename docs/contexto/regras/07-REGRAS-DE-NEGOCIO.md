@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab3cf8cac2` · branch `main` · 2026-12-25 22:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `989006644b` · branch `main` · 2026-12-25 23:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1883,7 +1883,7 @@ _nenhum item encontrado_
   ```
 - **computeStatus(snap: SnapshotRow | undefined)** — `src/components/lux/monitoring/VaultCookiesPanel.tsx`
   ```
-  if (!snap) { return { label: "Sem dados", icon: ShieldQuestion, badge: "border-muted-foreground/40 text-muted-foreground bg-muted/10", dot: "bg-muted-foreground", desc: "Nenhuma checagem registrada ainda.", }; } if (!snap.vault_available) { return { label: "Vault indisponível", icon: ShieldAlert, badge: "border-red-500/40 text-red-400 bg-red-500/10", dot: "bg-red-400", desc: snap.error_message ?? "Sem detalhes.", }; } if (snap.is_healthy === false) { return { label: "Não saudável", icon: ShieldA …
+  if (!snap) { return { label: "Sem dados", icon: ShieldQuestion, badge: "border-muted-foreground/40 text-muted-foreground bg-muted/10", dot: "bg-muted-foreground", desc: "Nenhuma checagem registrada ainda.", }; } if (!snap.vault_available) { return { label: "Vault indisponível", icon: ShieldAlert, badge: "border-destructive/40 text-destructive-text bg-destructive/10", dot: "bg-destructive", desc: snap.error_message ?? "Sem detalhes.", }; } if (snap.is_healthy === false) { return { label: "Não sau …
   ```
 - **invalida()** — `src/components/lux/organizations/TeamsSection.tsx`
   ```
@@ -2432,7 +2432,7 @@ _nenhum item encontrado_
 | `CORRELATION_WINDOW_MS` | `5` | `src/lib/orgErrorHandler.ts` |
 | `AUDIT_THROTTLE_MS` | `1000` | `src/lib/orgErrorHandler.ts` |
 | `SEM_ETAPA` | `"sem-etapa"` | `src/lib/pipeline-funnel.ts` |
-| `COR_PADRAO` | `"hsl(215, 12%, 50%)"` | `src/lib/pipeline-funnel.ts` |
+| `COR_PADRAO` | `"hsl(var(--muted-foreground))"` | `src/lib/pipeline-funnel.ts` |
 | `MAX_ENVIOS_POR_SESSAO` | `5` | `src/lib/reportarErro.ts` |
 | `INTERVALO_MINIMO_MS` | `1000` | `src/lib/reportarErro.ts` |
 | `TRACEPARENT_HEADER` | `"traceparent"` | `src/lib/tracingBrowser.ts` |
