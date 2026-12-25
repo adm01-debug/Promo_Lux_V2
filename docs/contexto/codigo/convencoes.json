@@ -17,7 +17,7 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (92)",
+   "src/lib (93)",
    "src/integrations (4)",
    "src/contexts (3)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (90%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (75%)",
+  "servicos": "camelCase (74%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(login): esconder o botao Entrar com Google onde o provedor esta desligado (#756)",
    "fix(oraculo): historico de busca de decisores passa a seguir a empresa ativa (#757)",
    "chore(db): pausa rotinas de expurgo (#755)",
    "docs(plano): adiciona o plano de execução em 200 etapas (#754)",
-   "chore: atualiza o grafo do Graphify [auto] (#753)",
-   "feat(ux): animacao em cascata do PageTransition volta a funcionar (#752)"
+   "chore: atualiza o grafo do Graphify [auto] (#753)"
   ]
  },
  "pr_template": null,

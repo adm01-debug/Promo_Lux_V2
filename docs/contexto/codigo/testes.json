@@ -42,7 +42,7 @@
   {
    "arquivo": "e2e/auth.spec.ts",
    "tipo": "e2e",
-   "linhas": 87,
+   "linhas": 97,
    "testa": [
     "playwright-fixture.ts"
    ],
@@ -150,7 +150,7 @@
   {
    "arquivo": "e2e/navigation.spec.ts",
    "tipo": "e2e",
-   "linhas": 360,
+   "linhas": 362,
    "testa": [
     "playwright-fixture.ts"
    ],

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1205)",
+   "TypeScript (1206)",
    "SQL (523)",
    "Markdown (155)",
    "JSON (42)",
@@ -831,6 +831,7 @@
    "SUPABASE_PUBLISHABLE_KEY",
    "SUPABASE_URL",
    "VITE_APP_URL",
+   "VITE_GOOGLE_LOGIN_ENABLED",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
@@ -914,6 +915,7 @@
    "SUPABASE_PUBLISHABLE_KEY",
    "SUPABASE_URL",
    "VITE_APP_URL",
+   "VITE_GOOGLE_LOGIN_ENABLED",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
@@ -1598,7 +1600,8 @@
    "MS_OAUTH_CLIENT_SECRET",
    "QA_INGEST_TOKEN",
    "SINGU_SECRET_KEY",
-   "TRACKING_SIGNING_SECRET"
+   "TRACKING_SIGNING_SECRET",
+   "VITE_GOOGLE_LOGIN_ENABLED"
   ],
   "webhooks_recebidos": [
    "admin-list-companies",

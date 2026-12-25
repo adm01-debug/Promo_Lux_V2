@@ -498,7 +498,7 @@
     "LoginCard"
    ],
    "export_default": null,
-   "linhas": 217,
+   "linhas": 222,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth"

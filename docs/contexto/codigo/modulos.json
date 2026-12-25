@@ -154,7 +154,7 @@
    "modulo": "components/lux",
    "arquivos": 301,
    "testes": 121,
-   "linhas": 60483,
+   "linhas": 60488,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -1078,7 +1078,7 @@
    "modulo": "hooks",
    "arquivos": 122,
    "testes": 0,
-   "linhas": 14515,
+   "linhas": 14518,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1779,6 +1779,7 @@
    "env": [
     "DEV",
     "VITE_APP_URL",
+    "VITE_GOOGLE_LOGIN_ENABLED",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
     "VITE_TURNSTILE_SITE_KEY",
@@ -2133,9 +2134,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 67,
+   "arquivos": 68,
    "testes": 9,
-   "linhas": 7301,
+   "linhas": 7314,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2513,6 +2514,7 @@
    "env": [
     "PROD",
     "VITE_APP_URL",
+    "VITE_GOOGLE_LOGIN_ENABLED",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
     "VITE_TURNSTILE_SITE_KEY",
@@ -3415,6 +3417,7 @@
     "DEV",
     "PROD",
     "VITE_APP_URL",
+    "VITE_GOOGLE_LOGIN_ENABLED",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
     "VITE_TURNSTILE_SITE_KEY",
