@@ -8,6 +8,7 @@
  */
 import { test, expect } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
+import { sessaoPorCredencialDeServidor } from "./helpers/supabase";
 
 const URL = process.env.VITE_SUPABASE_URL ?? "";
 const SR  = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
@@ -66,14 +67,23 @@ test.describe("DLQ web — smoke", () => {
     //    Ela exige auth.uid() (participação na organização), então o cliente
     //    service_role acima não serve: autentica um usuário de teste e usa o
     //    JWT dele. Sem E2E_TEST_EMAIL/E2E_TEST_PASSWORD o passo é pulado.
-    const email = process.env.E2E_TEST_EMAIL ?? "";
+﻿    const email = process.env.E2E_TEST_EMAIL ?? "";
     const password = process.env.E2E_TEST_PASSWORD ?? "";
     test.skip(!email || !password, "replay exige E2E_TEST_EMAIL/E2E_TEST_PASSWORD (auth.uid)");
     const userClient = createClient(URL, process.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? process.env.VITE_SUPABASE_ANON_KEY ?? "", {
       auth: { persistSession: false },
     });
-    const { error: signErr } = await userClient.auth.signInWithPassword({ email, password });
-    expect(signErr, signErr?.message).toBeNull();
+    // A-021 (etapa 28): com o CAPTCHA ligado no Supabase Auth, o login pela
+    // chave publica e recusado sem o comprovante da tela. A sessao vem da
+    // credencial de servidor (mesmo caminho de supabase/functions/rls-tests).
+    const sessao = await sessaoPorCredencialDeServidor({ email, password });
+    if (sessao) {
+      const { error: setErr } = await userClient.auth.setSession(sessao);
+      expect(setErr, setErr?.message).toBeNull();
+    } else {
+      const { error: signErr } = await userClient.auth.signInWithPassword({ email, password });
+      expect(signErr, signErr?.message).toBeNull();
+    }
     const { data: replayed, error: replayErr } = await userClient.rpc("replay_web_dead_letter_batch", {
       _organization_id: ORG,
       _limit: 10,
