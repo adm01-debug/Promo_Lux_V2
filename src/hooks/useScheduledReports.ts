@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 export type ReportMetric = "conversion" | "enrichment" | "pipeline" | "campaigns";
