@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5ff9fdc5c97e25cdcda52b1c8476198448cc1ad1",
+  "commit": "08d9a419296c5eb658add346659b3b3d822a8d4f",
   "branch": "main",
-  "data_commit": "2026-12-24T23:59:12-03:00",
+  "data_commit": "2026-12-25T06:41:20Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "08d9a41",
+    "data": "2026-12-25",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#753)"
+   },
    {
     "sha": "5ff9fdc",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "a002ab1",
     "data": "2026-12-23",
     "assunto": "docs(design): registra a auditoria de design e o plano de 150 etapas (#729)"
-   },
-   {
-    "sha": "57dc64e",
-    "data": "2026-12-23",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#728)"
    }
   ],
   "arquivos_mudados_7d": 513,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 894
+    "mudancas": 893
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -238,12 +238,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 15
    },
    {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    "mudancas": 15
+    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -258,10 +258,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
     "mudancas": 12
    },
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 12
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 287
+    "commits": 286
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 3
+    "commits": 4
    }
   ]
  },

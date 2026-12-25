@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "5ff9fdc5c97e25cdcda52b1c8476198448cc1ad1",
+  "sha": "08d9a419296c5eb658add346659b3b3d822a8d4f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-25 03:01 UTC",
+  "generated_at": "2026-12-25 06:57 UTC",
   "files_total": 2036,
   "code_files": 1768,
   "code_lines": 254400
@@ -163558,10 +163558,20 @@
   }
  },
  "git": {
-  "sha": "5ff9fdc5c97e25cdcda52b1c8476198448cc1ad1",
+  "sha": "08d9a419296c5eb658add346659b3b3d822a8d4f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "08d9a41",
+    "date": "2026-12-25",
+    "author": "github-actions[bot]",
+    "subject": "chore: atualiza o grafo do Graphify [auto] (#753)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "5ff9fdc",
     "date": "2026-12-24",
@@ -164359,16 +164369,6 @@
     "files": [
      ".github/workflows/graphify-diario.yml"
     ]
-   },
-   {
-    "sha": "64dbda5",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(permissoes): expoe a hierarquia de papeis no usePermissions (A3) (#713)",
-    "files": [
-     "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
-     "src/hooks/usePermissions.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -164387,6 +164387,14 @@
    [
     ".github/workflows/db-migrations.yml",
     4
+   ],
+   [
+    "graphify-out/GRAPH_REPORT.md",
+    3
+   ],
+   [
+    "graphify-out/manifest.json",
+    3
    ],
    [
     "src/components/lux/PageTransition.tsx",
@@ -164443,14 +164451,6 @@
    [
     "supabase/functions/rls-tests/index.ts",
     3
-   ],
-   [
-    "docs/auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md",
-    3
-   ],
-   [
-    "src/pages/NotFound.tsx",
-    2
    ]
   ]
  }

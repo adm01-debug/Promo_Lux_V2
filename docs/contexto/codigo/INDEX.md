@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5ff9fdc5c97e25cdcda52b1c8476198448cc1ad1` (2026-12-24T23:59:12-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `08d9a419296c5eb658add346659b3b3d822a8d4f` (2026-12-25T06:41:20Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -302,7 +302,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12424 nós · 27315 arestas · 1096 comunidades · grafo do commit `5ff9fdc5`
+- 12424 nós · 27315 arestas · 1096 comunidades · grafo do commit `08d9a419`
 - comunidades maiores: react (267), Monitoring.tsx (245), @tanstack/react-query (203), ref_node_fs (164), cn (139), ref_https (133), vitest (131), DataError (125), Itens IMPLEMENTADO (prova de cobertura) (95), lucide-react (89), public-api/index.ts (87), useActiveOrganization (85)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -318,8 +318,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/lux/CompanyDetailModal.tsx (16)
 - src/integrations/supabase/withOrg.ts (16)
 - src/App.tsx (15)
-- src/components/lux/CampaignsView.tsx (15)
 - src/integrations/supabase/__tests__/org-scoped-tables.fixture.json (15)
+- src/components/lux/CampaignsView.tsx (14)
 - .github/workflows/ci.yml (13)
 - docs/auditoria-planejado/08-reverificacao-2026-12-05.md (13)
 - src/components/lux/SettingsView.tsx (13)
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-25 `08d9a41` chore: atualiza o grafo do Graphify [auto] (#753)
 - 2026-12-24 `5ff9fdc` feat(ux): animacao em cascata do PageTransition volta a funcionar (#752)
 - 2026-12-24 `74ecf3e` feat(workspaces): excluir workspace passa a funcionar de verdade (#751)
 - 2026-12-24 `a89eb00` fix(ci): autentica no ghcr para o guarda do banco conseguir baixar a imagem de replay (#744)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `269c013` chore(deps)(deps): Bump sonner from 1.7.4 to 2.0.8 (#658)
 - 2026-12-24 `564d458` chore(deps)(deps): Bump hono from 4.13.18 to 4.13.28 (#726)
 - 2026-12-24 `2057706` fix(mapa): csp dos icones do leaflet, replay publico no db-guards e rls de 3 tabelas (#742)
-- 2026-12-24 `92e0d72` chore: atualiza o grafo do Graphify [auto] (#741)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
