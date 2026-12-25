@@ -15,7 +15,10 @@ import { join, relative } from "node:path";
 // (`{...props}`), caso em que o chamador é responsável por passá-lo.
 const TEM_NOME = /(?:aria-label|ariaLabel|title)\s*=|\{\.\.\./;
 
-function atributosDe(src: string, inicioTag: number): { attrs: string; fim: number } | null {
+function atributosDe(
+  src: string,
+  inicioTag: number,
+): { attrs: string; fim: number } | null {
   let i = inicioTag + 1;
   let chaves = 0;
   let aspas: string | null = null;
@@ -81,7 +84,9 @@ function infracoes(): string[] {
       pos = src.indexOf("<Button", fim);
       if (!/size=["']icon["']/.test(attrs)) continue;
       if (TEM_NOME.test(attrs)) continue;
-      achados.push(`${rel}:${src.slice(0, fim).split("\n").length} <Button size="icon"> sem aria-label`);
+      achados.push(
+        `${rel}:${src.slice(0, fim).split("\n").length} <Button size="icon"> sem aria-label`,
+      );
     }
 
     // <button> nativo cujo conteúdo é só ícone
@@ -91,12 +96,17 @@ function infracoes(): string[] {
       if (!tag) break;
       const { attrs, fim } = tag;
       const fechamento = src.indexOf("</button>", fim);
-      if (fechamento < 0) { pos = src.indexOf("<button", fim); continue; }
+      if (fechamento < 0) {
+        pos = src.indexOf("<button", fim);
+        continue;
+      }
       const corpo = src.slice(fim + 1, fechamento);
       pos = src.indexOf("<button", fechamento);
       if (!ehSoIcone(corpo)) continue;
       if (TEM_NOME.test(attrs)) continue;
-      achados.push(`${rel}:${src.slice(0, fim).split("\n").length} <button> só-ícone sem aria-label`);
+      achados.push(
+        `${rel}:${src.slice(0, fim).split("\n").length} <button> só-ícone sem aria-label`,
+      );
     }
   }
   return achados;
@@ -105,6 +115,9 @@ function infracoes(): string[] {
 describe("E090 — botão só-ícone tem nome acessível", () => {
   it("nenhum botão de ícone fica sem aria-label ou title", () => {
     const achados = infracoes();
-    expect(achados, `Botões sem nome acessível:\n${achados.join("\n")}`).toEqual([]);
+    expect(
+      achados,
+      `Botões sem nome acessível:\n${achados.join("\n")}`,
+    ).toEqual([]);
   });
 });

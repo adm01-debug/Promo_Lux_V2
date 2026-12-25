@@ -9,7 +9,12 @@ import type { KeyboardEvent } from "react";
  */
 export function tecladoComoBotao(acao: () => void) {
   return (evento: KeyboardEvent<HTMLElement>) => {
-    if (evento.key !== "Enter" && evento.key !== " " && evento.key !== "Spacebar") return;
+    if (
+      evento.key !== "Enter" &&
+      evento.key !== " " &&
+      evento.key !== "Spacebar"
+    )
+      return;
     // O cartão do negócio vive dentro de um arrastável: o teclado não deve
     // iniciar arraste nem vazar para o elemento pai.
     evento.preventDefault();
