@@ -26,8 +26,8 @@ describe("StakeholderCard utilities", () => {
   });
 
   it("getScoreGradient returns gradient classes", () => {
-    expect(getScoreGradient(90)).toContain("emerald");
-    expect(getScoreGradient(50)).toContain("amber");
+    expect(getScoreGradient(90)).toContain("success");
+    expect(getScoreGradient(50)).toContain("warning");
     expect(getScoreGradient(30)).toContain("red");
   });
 });
