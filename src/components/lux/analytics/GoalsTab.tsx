@@ -26,6 +26,7 @@ import {
   type GoalPeriod,
 } from "@/hooks/useSalesGoals";
 import { useCan } from "@/hooks/usePermissions";
+import { DataError } from "@/components/lux/DataError";
 
 const formatCurrency = (v: number, currency = "BRL") =>
   v.toLocaleString("pt-BR", { style: "currency", currency, maximumFractionDigits: 0 });
@@ -160,6 +161,10 @@ export const GoalsTab = () => {
       { onSuccess: () => setOpen(false) },
     );
   };
+
+  if (isError) {
+    return <DataError message={error instanceof Error ? error.message : undefined} onRetry={() => refetch()} />;
+  }
 
   return (
     <div className="space-y-5">
