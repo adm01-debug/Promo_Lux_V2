@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { toast } from "@/hooks/use-toast";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import {
   useOAuthSandboxSnapshots,
   useSaveOAuthSnapshot,
@@ -28,6 +29,7 @@ interface OAuthSnapshotsPanelProps {
  * resultados lado a lado para destacar diferenças (provider, redirect URI, scopes).
  */
 export function OAuthSnapshotsPanel({ pending }: OAuthSnapshotsPanelProps) {
+  const confirmarAcao = useConfirmarAcao();
   const { isAdmin } = usePermissions();
   const { data: snapshots = [], isLoading, isError, error, refetch } = useOAuthSandboxSnapshots();
   const save = useSaveOAuthSnapshot();
