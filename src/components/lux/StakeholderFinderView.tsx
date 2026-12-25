@@ -331,8 +331,7 @@ export const StakeholderFinderView = () => {
     setTimeout(() => setCopiedEmail(null), 2000);
   };
 
-  const clearFilters = () => { setSelectedDepts(new Set()); setSelectedSeniority(new Set()); setSearch(""); };
-  const totalFilters = selectedDepts.size + selectedSeniority.size;
+  const clearFilters = () => { setSelectedDepts(new Set()); setSelectedSeniority(new Set()); setSearch(""); };  const totalFilters = selectedDepts.size + selectedSeniority.size;
 
   const decisores = resumo?.decisores ?? 0;
   const comEmail = resumo?.comEmail ?? 0;
