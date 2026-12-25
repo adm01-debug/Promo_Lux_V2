@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useResetOnChange } from "@/hooks/useSyncedState";
-import { Building2, Plus, Users, Shield, Loader2, Undo2 } from "lucide-react";
+import { Building2, Plus, Users, Shield, Loader2, Undo2, Trash2, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,7 +19,8 @@ import { useAuth } from "@/contexts/auth-context";
 import {
   useMyOrganizations, useActiveOrganization, useOrgMembers, useOrgInvites,
   useCreateOrganization, useCreateInvite, useRevokeInvite,
-  useUpdateMemberRole, useRemoveMember, useSetMemberActive, useTransferOwnership, type AppRole,
+  useUpdateMemberRole, useRemoveMember, useSetMemberActive, useTransferOwnership,
+  useDeleteOrganization, type AppRole,
 } from "@/hooks/useOrganizations";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { DataError } from "@/components/lux/DataError";
@@ -49,6 +50,7 @@ export const OrganizationsView = () => {
   const removeMember = useRemoveMember(activeOrgId);
   const setMemberActive = useSetMemberActive(activeOrgId);
   const transferOwnership = useTransferOwnership(activeOrgId);
+  const deleteOrg = useDeleteOrganization(activeOrgId);
 
   const [newOrgName, setNewOrgName] = useState("");
   const [newOrgOpen, setNewOrgOpen] = useState(false);
@@ -63,6 +65,9 @@ export const OrganizationsView = () => {
   const [inviteFilter, setInviteFilter] = useState<"all" | "pending" | "accepted" | "revoked" | "expired">("all");
   const [revokeTarget, setRevokeTarget] = useState<{ id: string; role: AppRole; token: string } | null>(null);
   const [revokingId, setRevokingId] = useState<string | null>(null);
+  // R1.7: exclusão do workspace (só o dono). O nome digitado é a confirmação.
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteConfirm, setDeleteConfirm] = useState("");
 
   // Histórico local de reenvios por token original do convite.
   // Mantido em localStorage por organização, pois o backend não persiste essa relação.
@@ -118,6 +123,9 @@ export const OrganizationsView = () => {
   const myMembership = (members ?? []).find(m => m.user_id === user?.id);
   const isAdmin = myMembership?.role === "admin";
   const myRole = (myMembership?.role as AppRole | undefined) ?? null;
+  // R1.7: só o dono (organizations.owner_id) pode excluir o workspace — a RPC
+  // recusa qualquer outro, e a tela nem oferece a ação.
+  const isOwner = !!user?.id && activeOrg?.organizations.owner_id === user.id;
 
   const filteredMembers = (members ?? []).filter((m) => {
     if (memberFilter === "all") return true;
@@ -170,8 +178,23 @@ export const OrganizationsView = () => {
     });
   };
 
-  const handleCreate = async () => {
-    const name = newOrgName.trim();
+  const handleDeleteWorkspace = () => {
+    deleteOrg.mutate(deleteConfirm, {
+      onSuccess: (r) => {
+        toast({
+          title: "Workspace excluído",
+          description: `"${r.nome}" foi apagado com ${r.membros} membro(s). A auditoria ficou arquivada para governança.`,
+        });
+        setDeleteOpen(false);
+        setDeleteConfirm("");
+      },
+      onError: (e) => {
+        toast({ title: "Erro ao excluir workspace", description: (e as Error).message, variant: "destructive" });
+      },
+    });
+  };
+
+  const handleCreate = async () => {    const name = newOrgName.trim();
     if (name.length < 2) {
       toast({ title: "Nome muito curto", variant: "destructive" });
       return;
@@ -550,6 +573,41 @@ export const OrganizationsView = () => {
                   <PermissionsMatrix currentRole={myRole} editable={myRole === "admin"} />
                 </div>
               </div>
+
+              {/* R1.7: zona de perigo — exclusão definitiva, só pelo dono. */}
+              {isOwner && (
+                <div className="glass rounded-lg overflow-hidden border border-destructive/40">
+                  <div className="p-4 border-b border-destructive/30 bg-destructive/5">
+                    <h3 className="font-semibold text-destructive text-sm flex items-center gap-2">
+                      <AlertTriangle className="h-4 w-4" />
+                      Zona de perigo
+                    </h3>
+                    <p className="text-[11px] text-muted-foreground mt-1">
+                      Ações que não podem ser desfeitas pelo sistema.
+                    </p>
+                  </div>
+                  <div className="p-4 flex items-start justify-between gap-4 flex-wrap">
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-foreground">Excluir este workspace</p>
+                      <p className="text-xs text-muted-foreground mt-1 max-w-lg">
+                        Apaga "{activeOrg.organizations.name}" e tudo dentro dele: empresas, negócios,
+                        contatos, campanhas, automações, convites e membros. Nada pode ser restaurado pela
+                        tela. A trilha de auditoria fica arquivada para governança.
+                      </p>
+                    </div>
+                    <Button
+                      variant="destructive"
+                      size="sm"
+                      className="gap-1.5 shrink-0"
+                      onClick={() => { setDeleteConfirm(""); setDeleteOpen(true); }}
+                      data-testid="danger-delete-workspace"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                      Excluir workspace
+                    </Button>
+                  </div>
+                </div>
+              )}
             </>
           )}
         </>
@@ -577,6 +635,48 @@ export const OrganizationsView = () => {
             <AlertDialogCancel disabled={transferOwnership.isPending}>Cancelar</AlertDialogCancel>
             <AlertDialogAction onClick={handleTransferOwnership} disabled={transferOwnership.isPending}>
               Transferir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={deleteOpen} onOpenChange={(o) => { setDeleteOpen(o); if (!o) setDeleteConfirm(""); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir "{activeOrg?.organizations.name}" definitivamente?</AlertDialogTitle>
+            <AlertDialogDescription asChild>
+              <div className="space-y-3">
+                <p>
+                  Tudo dentro deste workspace será apagado: empresas, negócios, contatos, campanhas,
+                  automações, convites e membros. Não existe desfazer pela tela — a trilha de auditoria
+                  fica arquivada apenas para governança.
+                </p>
+                <div className="space-y-1.5">
+                  <Label htmlFor="delete-org-confirm" className="text-xs">
+                    Digite <span className="font-mono font-semibold text-foreground">{activeOrg?.organizations.name}</span> para confirmar
+                  </Label>
+                  <Input
+                    id="delete-org-confirm"
+                    value={deleteConfirm}
+                    onChange={(e) => setDeleteConfirm(e.target.value)}
+                    autoComplete="off"
+                    placeholder={activeOrg?.organizations.name ?? ""}
+                    data-testid="danger-delete-confirm"
+                  />
+                </div>
+              </div>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleteOrg.isPending}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(e) => { e.preventDefault(); handleDeleteWorkspace(); }}
+              disabled={deleteOrg.isPending || deleteConfirm.trim() !== (activeOrg?.organizations.name ?? "")}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              data-testid="danger-delete-submit"
+            >
+              {deleteOrg.isPending && <Loader2 className="h-4 w-4 mr-1.5 animate-spin" />}
+              Excluir para sempre
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

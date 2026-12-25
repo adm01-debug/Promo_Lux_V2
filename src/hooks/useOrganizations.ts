@@ -290,6 +290,40 @@ export function useTransferOwnership(orgId: string | null) {
   });
 }
 
+export interface ResultadoExclusaoWorkspace {
+  organizacao: string;
+  nome: string;
+  membros: number;
+  audit_logs_arquivados: number;
+}
+
+// R1.7: exclui o workspace inteiro (somente o dono, nome exato como confirmação).
+// O DELETE direto em `organizations` nunca funcionou: a policy filtra a linha
+// (HTTP 200 com `[]`) e, por baixo, `audit_logs` e a FK `RESTRICT` travavam.
+// Toda a operação vive em `excluir_workspace`, que arquiva a auditoria em
+// `organizations_deleted_audit` antes de expurgar.
+export function useDeleteOrganization(orgId: string | null) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (confirmacao: string): Promise<ResultadoExclusaoWorkspace> => {
+      if (!orgId) throw new Error("Workspace ausente");
+      // RPC nova ainda nao esta nos tipos gerados (types.ts vem do banco de producao);
+      // mesmo padrao `as never` de useTransferOwnership acima.
+      const { data, error } = await supabase.rpc("excluir_workspace" as never, {
+        p_org: orgId,
+        p_confirmacao: confirmacao,
+      } as never);
+      if (error) throw error;
+      return data as unknown as ResultadoExclusaoWorkspace;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["my-organizations"] });
+      qc.invalidateQueries({ queryKey: ["org-members", orgId] });
+      qc.invalidateQueries({ queryKey: ["workspace-activity"] });
+    },
+  });
+}
+
 export function useRemoveMember(orgId: string | null) {
   const qc = useQueryClient();
   return useMutation({
