@@ -5,7 +5,16 @@ import "leaflet.markercluster";
 import { CompanyWithCoords, getMarkerIcon } from "./MapMarkerIcons";
 import { popupDaEmpresa } from "./popupEmpresa";
 
-export const MarkerClusterLayer = ({ companies }: { companies: CompanyWithCoords[] }) => {
+export const MarkerClusterLayer = ({
+  companies,
+  onUsarComoCentro,
+  travarEnquadramento,
+}: {
+  companies: CompanyWithCoords[];
+  onUsarComoCentro?: (empresa: CompanyWithCoords) => void;
+  /** Com centro escolhido, nao reenquadra a cada filtro: o usuario pode ter dado zoom. */
+  travarEnquadramento?: boolean;
+}) => {
   const map = useMap();
   const clusterRef = useRef<L.MarkerClusterGroup | null>(null);
 
@@ -44,18 +53,24 @@ export const MarkerClusterLayer = ({ companies }: { companies: CompanyWithCoords
       },
     });
 
+    const markerPorId = new Map<string, L.Marker>();
+
     companies.forEach((company) => {
       const marker = L.marker([company.lat, company.lng], {
         icon: getMarkerIcon(company.ipc_score ?? 0),
       });
+      // O popup e HTML: o botao "usar como centro" chega por delegacao no
+      // container do mapa (ver CompaniesMapView), nao por handler React.
       marker.bindPopup(popupDaEmpresa(company));
+      markerPorId.set(company.id, marker);
       cluster.addLayer(marker);
     });
 
     map.addLayer(cluster);
     clusterRef.current = cluster;
+    clusterRef.current.__marcadores = markerPorId;
 
-    if (companies.length > 0) {
+    if (companies.length > 0 && !travarEnquadramento) {
       const bounds = L.latLngBounds(companies.map((c) => [c.lat, c.lng]));
       map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
     }
@@ -63,7 +78,7 @@ export const MarkerClusterLayer = ({ companies }: { companies: CompanyWithCoords
     return () => {
       if (clusterRef.current) map.removeLayer(clusterRef.current);
     };
-  }, [companies, map]);
+  }, [companies, map, onUsarComoCentro, travarEnquadramento]);
 
   return null;
 };
