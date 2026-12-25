@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "08d9a419296c5eb658add346659b3b3d822a8d4f",
+  "sha": "2c026eb0b3da1b6e7f6b11d904687fa4dae4625a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-25 06:57 UTC",
-  "files_total": 2036,
+  "generated_at": "2026-12-25 09:13 UTC",
+  "files_total": 2061,
   "code_files": 1768,
   "code_lines": 254400
  },
@@ -163558,10 +163558,43 @@
   }
  },
  "git": {
-  "sha": "08d9a419296c5eb658add346659b3b3d822a8d4f",
+  "sha": "2c026eb0b3da1b6e7f6b11d904687fa4dae4625a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "2c026eb",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "docs(plano): adiciona o plano de execução em 200 etapas (#754)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
+     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-0-preparacao.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-1-acesso-e-publicacao-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-1-acesso-e-publicacao-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-1-acesso-e-publicacao-3.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-2-tela-diz-a-verdade-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-2-tela-diz-a-verdade-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-3-gasto-e-integracoes-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-3-gasto-e-integracoes-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-3-gasto-e-integracoes-3.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-4-uso-diario-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-4-uso-diario-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-5-publicacao-e-rotinas-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-5-publicacao-e-rotinas-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-5-publicacao-e-rotinas-3.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-6-banco-e-funcoes-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-6-banco-e-funcoes-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-7-provas-automaticas-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-7-provas-automaticas-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-8-lgpd-singu-limpeza-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-8-lgpd-singu-limpeza-2.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-9-fechamento-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-9-fechamento-2.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
    {
     "sha": "08d9a41",
     "date": "2026-12-25",
@@ -164359,15 +164392,6 @@
      "tailwind.config.ts",
      "vercel.json",
      "vitest.config.ts"
-    ]
-   },
-   {
-    "sha": "5a6dc92",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "infra: regera o grafo do Graphify todo dia e entrega por PR (#717)",
-    "files": [
-     ".github/workflows/graphify-diario.yml"
     ]
    }
   ],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "08d9a419296c5eb658add346659b3b3d822a8d4f",
+  "commit": "2c026eb0b3da1b6e7f6b11d904687fa4dae4625a",
   "branch": "main",
-  "data_commit": "2026-12-25T06:41:20Z",
+  "data_commit": "2026-12-25T06:02:28-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "2c026eb",
+    "data": "2026-12-25",
+    "assunto": "docs(plano): adiciona o plano de execução em 200 etapas (#754)"
+   },
    {
     "sha": "08d9a41",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "1029eca",
     "data": "2026-12-23",
     "assunto": "docs(auditoria): re-scan de órfãos em src/ no commit a002ab1 (2026-12-23) (#731)"
-   },
-   {
-    "sha": "a002ab1",
-    "data": "2026-12-23",
-    "assunto": "docs(design): registra a auditoria de design e o plano de 150 etapas (#729)"
    }
   ],
-  "arquivos_mudados_7d": 513,
+  "arquivos_mudados_7d": 538,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 893
+    "mudancas": 889
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -176,6 +176,10 @@
     "mudancas": 23
    },
    {
+    "pasta": "docs/plano-execucao-2026-12-25/etapas",
+    "mudancas": 22
+   },
+   {
     "pasta": "package.json",
     "mudancas": 21
    },
@@ -189,10 +193,6 @@
    },
    {
     "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 16
-   },
-   {
-    "pasta": "supabase/functions/gmaps-proxy",
     "mudancas": 16
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2011,
+  "arquivos_total": 2036,
   "arquivos_codigo": 1242,
   "linhas_codigo": 203134,
   "rotas": 17,
@@ -331,7 +331,7 @@
   "testes": 427,
   "workflows": 13,
   "scripts": 84,
-  "docs_md": 130
+  "docs_md": 154
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -835,8 +835,7 @@
   ],
   "scripts_orfaos": [
    "scripts/sql/check-audit-trail-readers.sql",
-   "scripts/sql/check-chave-hubspot.sql",
-   "scripts/sql/check-dsar-erasure.sql"
+   "scripts/sql/check-chave-hubspot.sql"
   ],
   "env_usadas_nao_declaradas": [
    "DEV",

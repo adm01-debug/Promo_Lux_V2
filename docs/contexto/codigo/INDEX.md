@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `08d9a419296c5eb658add346659b3b3d822a8d4f` (2026-12-25T06:41:20Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2c026eb0b3da1b6e7f6b11d904687fa4dae4625a` (2026-12-25T06:02:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1203), SQL (522), Markdown (130), JSON (42), JavaScript (33), Shell (28), YAML (15), Python (7)
+- linguagens: TypeScript (1203), SQL (522), Markdown (154), JSON (42), JavaScript (33), Shell (28), YAML (15), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2011 |
+| arquivos_total | 2036 |
 | arquivos_codigo | 1242 |
 | linhas_codigo | 203134 |
 | rotas | 17 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 427 |
 | workflows | 13 |
 | scripts | 84 |
-| docs_md | 130 |
+| docs_md | 154 |
 
 ## Onde ficam as coisas
 - telas: src/components (24), src/pages (15)
@@ -296,14 +296,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 2 — ex.: create_dsar_request, export_subject_data
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 1 — ex.: Toaster
-- scripts_orfaos: 3 — ex.: scripts/sql/check-audit-trail-readers.sql, scripts/sql/check-chave-hubspot.sql, scripts/sql/check-dsar-erasure.sql
+- scripts_orfaos: 2 — ex.: scripts/sql/check-audit-trail-readers.sql, scripts/sql/check-chave-hubspot.sql
 - env_usadas_nao_declaradas: 10 — ex.: DEV, PROD, SUPABASE_PUBLISHABLE_KEY
 - ciclos_de_import: 8
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12424 nós · 27315 arestas · 1096 comunidades · grafo do commit `08d9a419`
-- comunidades maiores: react (267), Monitoring.tsx (245), @tanstack/react-query (203), ref_node_fs (164), cn (139), ref_https (133), vitest (131), DataError (125), Itens IMPLEMENTADO (prova de cobertura) (95), lucide-react (89), public-api/index.ts (87), useActiveOrganization (85)
+- 12731 nós · 27637 arestas · 1130 comunidades · grafo do commit `2c026eb0`
+- comunidades maiores: button.tsx (239), lucide-react (201), react (199), cn (173), LushaIntelligenceView.tsx (129), ref_node_fs (128), CampaignsView.tsx (123), corsPara (117), useActiveOrganization (103), fetchComPrazo (90), webhook-dispatcher/index.ts (87), public-api/index.ts (87)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -436,10 +436,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/state-machines.md` — Ciclo de vida: lead, negócio e campanha (196 linhas)
 - `docs/validation-inventory.md` — Inventário de validação de payload das edge functions (SC20) (152 linhas)
 - `docs/webhooks.md` — Webhooks — Guia de Integração (160 linhas)
-- subpastas de docs/: docs/adr (29), docs/auditoria-planejado (14), docs/qa (13), docs/agentes (7), docs/estado (6), docs/runbooks (5), docs/auditoria-design (4), docs/auditoria-orfaos (3), docs/pendencias (3), docs/audits (1), docs/contexto (1), docs/lgpd (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/adr (29), docs/plano-execucao-2026-12-25 (24), docs/auditoria-planejado (14), docs/qa (13), docs/agentes (7), docs/estado (6), docs/runbooks (5), docs/auditoria-design (4), docs/auditoria-orfaos (3), docs/pendencias (3), docs/audits (1), docs/contexto (1), docs/lgpd (1), docs/resgate-bd-docker (1)
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-25 `2c026eb` docs(plano): adiciona o plano de execução em 200 etapas (#754)
 - 2026-12-25 `08d9a41` chore: atualiza o grafo do Graphify [auto] (#753)
 - 2026-12-24 `5ff9fdc` feat(ux): animacao em cascata do PageTransition volta a funcionar (#752)
 - 2026-12-24 `74ecf3e` feat(workspaces): excluir workspace passa a funcionar de verdade (#751)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `0a958a9` chore(deps)(deps): Bump framer-motion from 14.14.0 to 15.0.3 (#657)
 - 2026-12-24 `269c013` chore(deps)(deps): Bump sonner from 1.7.4 to 2.0.8 (#658)
 - 2026-12-24 `564d458` chore(deps)(deps): Bump hono from 4.13.18 to 4.13.28 (#726)
-- 2026-12-24 `2057706` fix(mapa): csp dos icones do leaflet, replay publico no db-guards e rls de 3 tabelas (#742)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

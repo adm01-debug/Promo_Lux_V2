@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(plano): adiciona o plano de execução em 200 etapas (#754)",
    "chore: atualiza o grafo do Graphify [auto] (#753)",
    "feat(ux): animacao em cascata do PageTransition volta a funcionar (#752)",
    "feat(workspaces): excluir workspace passa a funcionar de verdade (#751)",
-   "fix(ci): autentica no ghcr para o guarda do banco conseguir baixar a imagem de replay (#744)",
-   "fix(rls): criar workspace devolvia 403 porque o returning esbarrava no SELECT (#747)"
+   "fix(ci): autentica no ghcr para o guarda do banco conseguir baixar a imagem de replay (#744)"
   ]
  },
  "pr_template": null,

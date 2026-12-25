@@ -806,7 +806,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/sql/check-queue-kind-coverage.sql",
