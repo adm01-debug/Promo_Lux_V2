@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "df2d52ac80949cff6b22357cb4c065396d493ba0",
+  "sha": "a89eb009a6cf5c7221d7bef584a58d512dfb779b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-24 19:29 UTC",
+  "generated_at": "2026-12-25 01:46 UTC",
   "files_total": 2033,
   "code_files": 1765,
   "code_lines": 253731
@@ -163152,10 +163152,19 @@
   }
  },
  "git": {
-  "sha": "df2d52ac80949cff6b22357cb4c065396d493ba0",
+  "sha": "a89eb009a6cf5c7221d7bef584a58d512dfb779b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "a89eb00",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(ci): autentica no ghcr para o guarda do banco conseguir baixar a imagem de replay (#744)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
    {
     "sha": "df2d52a",
     "date": "2026-12-24",
@@ -163951,18 +163960,6 @@
      "docs/resgate-bd-docker/b60d2e10edf9.sql",
      "docs/resgate-bd-docker/c799f719c87a.sql"
     ]
-   },
-   {
-    "sha": "4488c93",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "chore: versiona o grafo do Graphify no GitHub (padrão do ecossistema) (#712)",
-    "files": [
-     ".gitignore",
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json",
-     "scripts/graphify/README.md"
-    ]
    }
   ],
   "hot_files": [
@@ -163979,6 +163976,10 @@
     4
    ],
    [
+    ".github/workflows/ci.yml",
+    3
+   ],
+   [
     "supabase/config.toml",
     3
    ],
@@ -163992,14 +163993,6 @@
    ],
    [
     "vercel.json",
-    3
-   ],
-   [
-    "graphify-out/GRAPH_REPORT.md",
-    3
-   ],
-   [
-    "graphify-out/manifest.json",
     3
    ],
    [
@@ -164044,6 +164037,10 @@
    ],
    [
     "docs/GAPS-ENTERPRISE.md",
+    2
+   ],
+   [
+    "docs/resgate-bd-docker/README.md",
     2
    ]
   ]

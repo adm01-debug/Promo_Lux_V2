@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `df2d52ac80949cff6b22357cb4c065396d493ba0` (2026-12-24T16:26:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a89eb009a6cf5c7221d7bef584a58d512dfb779b` (2026-12-24T22:34:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -302,14 +302,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12401 nós · 27276 arestas · 1111 comunidades · grafo do commit `df2d52ac`
+- 12401 nós · 27276 arestas · 1111 comunidades · grafo do commit `a89eb009`
 - comunidades maiores: react (286), @tanstack/react-query (252), lucide-react (246), framer-motion (159), cn (147), corsPara (128), LushaIntelligenceView.tsx (123), ref_node_fs (123), workflow-engine/index.ts (118), fetchComPrazo (95), public-api/index.ts (84), gerar.mjs (79)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditoria-planejado/02-gaps-enterprise.md (41)
-- docs/qa/05-PROGRESSO.md (36)
+- docs/qa/05-PROGRESSO.md (35)
 - src/integrations/supabase/types.ts (25)
 - package.json (21)
 - package-lock.json (20)
@@ -320,9 +320,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/lux/CampaignsView.tsx (15)
 - src/integrations/supabase/withOrg.ts (15)
 - src/integrations/supabase/__tests__/org-scoped-tables.fixture.json (14)
+- .github/workflows/ci.yml (13)
 - docs/auditoria-planejado/08-reverificacao-2026-12-05.md (13)
 - src/components/lux/SettingsView.tsx (13)
-- supabase/functions/campaign-dispatch/index.ts (13)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-24 `a89eb00` fix(ci): autentica no ghcr para o guarda do banco conseguir baixar a imagem de replay (#744)
 - 2026-12-24 `df2d52a` fix(rls): criar workspace devolvia 403 porque o returning esbarrava no SELECT (#747)
 - 2026-12-24 `c1e0b38` chore(monitoramento): tira a gmaps-places-search do painel de latência (#748)
 - 2026-12-24 `cc41b81` chore(ui): remove o MotionSection, que voltou sem uso (#749)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `92e0d72` chore: atualiza o grafo do Graphify [auto] (#741)
 - 2026-12-24 `bbae029` fix(reaper): destrava o envio ao funil proprio e limpa os residuos do Bitrix (#727)
 - 2026-12-24 `6511bc2` feat(gmaps): interruptor "Places API (New)" passa a valer na raspagem (#730)
-- 2026-12-23 `250d781` fix(functions): 14 funcoes voltam a atender a tela (#736)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

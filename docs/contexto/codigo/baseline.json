@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "df2d52ac80949cff6b22357cb4c065396d493ba0",
+  "commit": "a89eb009a6cf5c7221d7bef584a58d512dfb779b",
   "branch": "main",
-  "data_commit": "2026-12-24T16:26:57-03:00",
+  "data_commit": "2026-12-24T22:34:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a89eb00",
+    "data": "2026-12-24",
+    "assunto": "fix(ci): autentica no ghcr para o guarda do banco conseguir baixar a imagem de replay (#744)"
+   },
    {
     "sha": "df2d52a",
     "data": "2026-12-24",
@@ -126,18 +131,13 @@
     "sha": "d0b2ccb",
     "data": "2026-12-22",
     "assunto": "fix(ci): restaura o replay com --clean --if-exists para a imagem de replay voltar a ser publicada (#723)"
-   },
-   {
-    "sha": "f3749ef",
-    "data": "2026-12-22",
-    "assunto": "fix: consolida great-gates (A-016) e o substituto do Bitrix numa branch sobre a main atual, com Database Guards rodando "
    }
   ],
-  "arquivos_mudados_7d": 510,
+  "arquivos_mudados_7d": 509,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 894
+    "mudancas": 893
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -246,6 +246,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
+   },
+   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 13
    },
@@ -256,10 +260,6 @@
    {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 13
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
    },
    {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
