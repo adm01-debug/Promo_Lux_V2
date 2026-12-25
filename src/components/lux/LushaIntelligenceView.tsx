@@ -8,6 +8,7 @@ import { downloadCSV } from "@/lib/exportCSV";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 import { filterHistory, formatDurationMs, findRecentDuplicate, buildHistoryCsvRows, type DMHistoryEntry as DMHistoryEntryShared } from "@/components/lux/lusha/historyUtils";
+import { consultarHistoricoLusha, type HistoryQueryBuilder } from "@/components/lux/lusha/historyQuery";
 import { LushaCookieHealthBanner } from "@/components/lux/lusha/LushaCookieHealthBanner";
 import { OracleV2Panel } from "@/components/lux/lusha/OracleV2Panel";
 import { OracleV2ErrorBoundary } from "@/components/lux/lusha/OracleV2ErrorBoundary";
@@ -119,12 +120,10 @@ export const LushaIntelligenceView = () => {
   const { data: dmHistory = [] } = useQuery({
     queryKey: ["lusha-dm-history", activeOrgId],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("lusha_dm_search_history")
-        .select("*")
-        .eq("organization_id", activeOrgId)
-        .order("created_at", { ascending: false })
-        .limit(200);
+      const { data, error } = await consultarHistoricoLusha(
+        (nome) => supabase.from(nome) as unknown as HistoryQueryBuilder,
+        activeOrgId as string,
+      );
       if (error) throw error;
       return ((data ?? []) as DMHistoryRow[]).map(rowToEntry);
     },
