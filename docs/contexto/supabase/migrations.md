@@ -504,3 +504,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261223210000 | [quota_api_publica_por_plano_g4](migrations/20261223210000_quota_api_publica_por_plano_g4.sql) | 28 |
 | 20261224090000 | [policy_service_role_nas_3_tabelas_sem_cobertura](migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql) | 8 |
 | 20261224170000 | [criar_workspace_devolve_linha_do_owner](migrations/20261224170000_criar_workspace_devolve_linha_do_owner.sql) | 2 |
+| 20261224180000 | [excluir_workspace_arquiva_auditoria](migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql) | 15 |

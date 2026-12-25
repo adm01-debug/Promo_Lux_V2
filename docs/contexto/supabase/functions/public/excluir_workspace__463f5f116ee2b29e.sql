@@ -106,27 +106,19 @@ begin
   delete from public.feature_flags f where f.organization_id = p_org;
   delete from public.client_error_reports r where r.organization_id = p_org;
 
-  raise warning 'ANTES_ORG_LOGS=%', (select count(*) from public.audit_logs where organization_id = p_org);
-    raise warning 'GUC_PURGE=[%]', current_setting('lux.audit_logs_purge', true);
-    raise warning 'DELETES: % % % %', 
-      (select count(*) from public.companies where organization_id = p_org),
-      (select count(*) from public.deals where organization_id = p_org),
-      (select count(*) from public.stakeholders where organization_id = p_org),
-      (select count(*) from public.api_keys where organization_id = p_org);
-  delete from public.organizations o where o.id = p_org and (select count(*) from public.audit_logs where organization_id = p_org) = 0;
-
   -- Exclusao do workspace e, por definicao, exclusao em massa legitima
   -- (`authenticated` nao tem DELETE direto nestas tabelas). O caminho
   -- suportado pela lixeira (`lixeira_excluir_definitivo`) passa pelo mesmo
   -- guarda, entao liberar sozinho o dono aqui mantem a regra de uma excecao.
   perform set_config('lux.exclusao_em_massa', 'on', true);
-  raise warning 'RPC_MARCA_XYZ';
   -- O GUC de purga fica ligado ate o fim da transacao: a cascata apaga as
   -- tabelas filhas, e o gatilho de auditoria de cada uma grava um evento que
   -- referencia o organization_id que esta indo embora -- o que violaria a FK.
   -- Aqui nao ha o que auditar: o workspace inteiro saiu, e a trilha dele esta
   -- arquivada em organizations_deleted_audit.
-  perform set_config('lux.exclusao_de_workspace', 'off', true);
+  perform set_config('lux.audit_logs_purge', 'on', true);
+
+  delete from public.organizations o where o.id = p_org;
 
   return jsonb_build_object(
     'organizacao', v_org.id,

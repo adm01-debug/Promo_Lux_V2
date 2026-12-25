@@ -38044,9 +38044,13 @@
             {
               "file": "supabase/migrations/20261213140000_audit_logs_append_only.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.excluir_workspace"
@@ -41853,8 +41857,17 @@
       {
         "args": "p_org uuid, p_confirmacao text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useOrganizations.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41865,7 +41878,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "bd6c0dad4519052b",
+        "definition_sha": "f46cb2f3b1ba2520",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -46647,9 +46660,13 @@
             {
               "file": "supabase/migrations/20261217231200_restos_de_empresa_apagada_a030.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [
             "137:daily-log-retention"
           ],
@@ -47679,9 +47696,13 @@
             {
               "file": "supabase/migrations/20261217110000_avisos_do_banco_respeitam_a_preferencia.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.notificar_tarefas_vencidas",
@@ -48484,9 +48505,13 @@
             {
               "file": "supabase/migrations/20261206200000_reuniao_da_campanha.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.recontar_reunioes_campanha",
@@ -72061,6 +72086,12 @@
         "statements": 2,
         "statements_sha": "4b6441651e25e1ca",
         "version": "20261224170000"
+      },
+      {
+        "name": "excluir_workspace_arquiva_auditoria",
+        "statements": 15,
+        "statements_sha": "3721bac30a19b377",
+        "version": "20261224180000"
       }
     ],
     "policies": [

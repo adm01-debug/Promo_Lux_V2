@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 02:22 UTC
+
+- **functions** alterado (5): `public.audit_logs_append_only()`, `public.excluir_workspace(p_org uuid, p_confirmacao text)`, `public.prune_audit_logs(retention_days integer)`, `public.quer_notificacao(_user_id uuid, _type text)`, `public.registrar_reuniao_campanha(p_company_id uuid, p_deal_id uuid)`
+- **migrations** adicionado (1): `20261224180000_excluir_workspace_arquiva_auditoria`
+
 ## 2026-12-24 23:12 UTC
 
 - **colunas** adicionado (9): `public.organizations_deleted_audit.audit_logs`, `public.organizations_deleted_audit.created_at`, `public.organizations_deleted_audit.deleted_by`, `public.organizations_deleted_audit.id`, `public.organizations_deleted_audit.organization_id`, `public.organizations_deleted_audit.organization_name`, `public.organizations_deleted_audit.organization_slug`, `public.organizations_deleted_audit.owner_id`, `public.organizations_deleted_audit.total_audit_logs`
