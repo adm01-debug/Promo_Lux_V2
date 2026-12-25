@@ -17,6 +17,7 @@ import { AnimatePresence } from "framer-motion";
 import { StakeholderCard } from "./stakeholders/StakeholderCard";
 import { StakeholderListRow } from "./stakeholders/StakeholderListRow";
 import { useLeadScores } from "@/hooks/useLeadScores";
+import { useAcaoDeAtalho } from "@/lib/acaoDeAtalho";
 import { StakeholderEditDialog, type StakeholderEditavel } from "./stakeholders/StakeholderEditDialog";
 
 /**
@@ -331,7 +332,67 @@ export const StakeholderFinderView = () => {
     setTimeout(() => setCopiedEmail(null), 2000);
   };
 
-  const clearFilters = () => { setSelectedDepts(new Set()); setSelectedSeniority(new Set()); setSearch(""); };  const totalFilters = selectedDepts.size + selectedSeniority.size;
+  const clearFilters = () => { setSelectedDepts(new Set()); setSelectedSeniority(new Set()); setSearch(""); };
+
+  // E049: escolher um stakeholder na paleta de comandos (Ctrl+K) só trocava de
+  // tela. Aqui o contato é localizado pelo id — a linha pode estar em outra
+  // página ou escondida por um filtro ativo, então os filtros são limpos e a
+  // página é refeita pela posição do contato na lista sem filtro.
+  useAcaoDeAtalho("stakeholders", "abrir", async (dados) => {
+    const id = typeof dados?.id === "string" ? dados.id : null;
+    if (!id) return;
+    setSelectedDepts(new Set());
+    setSelectedSeniority(new Set());
+    setSearch("");
+    try {
+      const posicao = isDemoMode
+        ? (DEMO_STAKEHOLDERS as Stakeholder[]).findIndex((s) => s.id === id)
+        : await (async () => {
+            const alvo = await db
+              .from("stakeholders")
+              .select("id, confidence_score")
+              .eq("id", id)
+              .maybeSingle();
+            if (alvo.error || !alvo.data) return -1;
+            const score = alvo.data.confidence_score ?? null;
+            const anteriores = db
+              .from("stakeholders")
+              .select("id", { count: "exact", head: true })
+              .order("confidence_score", { ascending: false, nullsFirst: false })
+              .order("id", { ascending: true });
+            // Mesma ordenação da lista: score desc, id asc. Conta quantos vêm antes.
+            const filtro =
+              score === null
+                ? anteriores.is("confidence_score", null).lt("id", id)
+                : anteriores.or(
+                    `confidence_score.gt.${score},and(confidence_score.eq.${score},id.lt.${id})`,
+                  );
+            const { count, error } = await filtro;
+            if (error) throw error;
+            return count ?? 0;
+          })();
+      if (posicao < 0) {
+        toast({
+          title: "Stakeholder não encontrado",
+          description: "O contato pode ter sido removido.",
+          variant: "destructive",
+        });
+        return;
+      }
+      setViewMode("grid");
+      setCurrentPage(Math.floor(posicao / ITENS_POR_PAGINA) + 1);
+      setExpandedId(id);
+      requestAnimationFrame(() => {
+        document
+          .querySelector(`[data-stakeholder-id="${id}"]`)
+          ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    } catch {
+      // Sem a posição exata, ao menos abre o cartão na página em que estiver.
+      setExpandedId(id);
+    }
+  });
+  const totalFilters = selectedDepts.size + selectedSeniority.size;
 
   const decisores = resumo?.decisores ?? 0;
   const comEmail = resumo?.comEmail ?? 0;
