@@ -40,6 +40,10 @@ export function WebhooksPanel() {
     setOpen(false); setName(""); setUrl(""); setEvents([]);
   };
 
+  if (isError) {
+    return <DataError message={error instanceof Error ? error.message : undefined} onRetry={() => refetch()} />;
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">

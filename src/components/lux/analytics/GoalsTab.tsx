@@ -121,7 +121,7 @@ export const GoalsTab = () => {
   const { activeOrgId } = useActiveOrganization();
   const { data: members } = useOrgMembers(activeOrgId);
   const [period, setPeriod] = useState<GoalPeriod>("month");
-  const { data: goals, isLoading } = useSalesGoals(period);
+  const { data: goals, isLoading, isError, error, refetch } = useSalesGoals(period);
   // A RLS de `sales_goals` exige admin para editar e remover; quem nao pode
   // criar tambem nao gerencia, e vice-versa. Criar segue `sdr+`.
   const podeCriarMeta = useCan("deals", "create");
