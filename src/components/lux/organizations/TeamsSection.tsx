@@ -8,6 +8,7 @@ import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useToast } from "@/hooks/use-toast";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 interface TeamsSectionProps {
   orgId: string | null;
@@ -39,6 +40,7 @@ const nomeDoMembro = (
  * configurar na prática, então esta tela é parte da funcionalidade, não um extra.
  */
 export const TeamsSection = ({ orgId, membros, canManage }: TeamsSectionProps) => {
+  const confirmarAcao = useConfirmarAcao();
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -295,7 +297,14 @@ export const TeamsSection = ({ orgId, membros, canManage }: TeamsSectionProps) =
                           variant="ghost"
                           className="h-8 w-8 text-destructive hover:text-destructive"
                           disabled={excluirTime.isPending}
-                          onClick={() => excluirTime.mutate(time.id)}
+                          onClick={() => void confirmarAcao(
+                            {
+                              titulo: `Excluir o time "${time.name}"?`,
+                              descricao: "O time e os vínculos de membros somem, sem volta. As pessoas continuam na organização.",
+                              rotulo: "Excluir time",
+                            },
+                            () => excluirTime.mutate(time.id),
+                          )}
                           aria-label="Excluir time"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
