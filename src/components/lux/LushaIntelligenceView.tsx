@@ -8,6 +8,7 @@ import { downloadCSV } from "@/lib/exportCSV";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 import { filterHistory, formatDurationMs, findRecentDuplicate, buildHistoryCsvRows, type DMHistoryEntry as DMHistoryEntryShared } from "@/components/lux/lusha/historyUtils";
+import { consultarHistoricoLusha, type HistoryQueryBuilder } from "@/components/lux/lusha/historyQuery";
 import { LushaCookieHealthBanner } from "@/components/lux/lusha/LushaCookieHealthBanner";
 import { OracleV2Panel } from "@/components/lux/lusha/OracleV2Panel";
 import { OracleV2ErrorBoundary } from "@/components/lux/lusha/OracleV2ErrorBoundary";
@@ -117,16 +118,16 @@ export const LushaIntelligenceView = () => {
   });
 
   const { data: dmHistory = [] } = useQuery({
-    queryKey: ["lusha-dm-history"],
+    queryKey: ["lusha-dm-history", activeOrgId],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("lusha_dm_search_history")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(200);
+      const { data, error } = await consultarHistoricoLusha(
+        supabase.from("lusha_dm_search_history") as unknown as HistoryQueryBuilder,
+        activeOrgId as string,
+      );
       if (error) throw error;
       return ((data ?? []) as DMHistoryRow[]).map(rowToEntry);
     },
+    enabled: !!activeOrgId,
     staleTime: 30_000,
   });
 
@@ -157,7 +158,7 @@ export const LushaIntelligenceView = () => {
             event: "*",
             schema: "public",
             table: "lusha_dm_search_history",
-            filter: `user_id=eq.${uid}`,
+            filter: `organization_id=eq.${activeOrgId}`,
           },
           scheduleInvalidate,
         )
@@ -174,7 +175,7 @@ export const LushaIntelligenceView = () => {
       if (debounceId) clearTimeout(debounceId);
       if (canalAtual) supabase.removeChannel(canalAtual);
     };
-  }, [queryClient]);
+  }, [queryClient, activeOrgId]);
 
   // Ref do id da linha da busca em andamento — permite atualizar o mesmo registro
   // conforme a busca avança pelas fases (queued → processing → done/failed/cancelled).
@@ -190,6 +191,7 @@ export const LushaIntelligenceView = () => {
           .from("lusha_dm_search_history")
           .insert({
             user_id: uid,
+            organization_id: activeOrgId,
             domain: entry.domain,
             linkedin_url: entry.linkedin,
             status: "queued",
@@ -205,7 +207,7 @@ export const LushaIntelligenceView = () => {
         return null;
       }
     },
-    [queryClient],
+    [queryClient, activeOrgId],
   );
 
   const updateHistory = useCallback(
