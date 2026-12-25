@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1a69e65e704b338893c20cab83936a909c6d699d",
+  "commit": "88b5de961951995fdc6f539203498181fbbff5b5",
   "branch": "main",
-  "data_commit": "2026-12-25T16:17:53Z",
+  "data_commit": "2026-12-25T17:20:00Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "88b5de9",
+    "data": "2026-12-25",
+    "assunto": "fix(instagram): painel le a fila no formato que a funcao devolve (E048 / I05-A3) (#763)"
+   },
    {
     "sha": "1a69e65",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "250d781",
     "data": "2026-12-23",
     "assunto": "fix(functions): 14 funcoes voltam a atender a tela (#736)"
-   },
-   {
-    "sha": "1ce60ee",
-    "data": "2026-12-23",
-    "assunto": "fix(seguranca): a trava de login volta a valer para quem usa a tela (#735)"
    }
   ],
-  "arquivos_mudados_7d": 546,
+  "arquivos_mudados_7d": 548,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 893
+    "mudancas": 891
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -226,15 +226,15 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-    "mudancas": 16
-   },
-   {
     "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 16
    },
    {
     "arquivo": "src/App.tsx",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 15
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2042,
-  "arquivos_codigo": 1246,
-  "linhas_codigo": 203342,
+  "arquivos_total": 2043,
+  "arquivos_codigo": 1247,
+  "linhas_codigo": 203459,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 502,
   "cron_jobs": 63,
-  "testes": 429,
+  "testes": 430,
   "workflows": 13,
   "scripts": 84,
   "docs_md": 155
@@ -583,8 +583,8 @@
    "linhas": 314
   },
   "src/components": {
-   "arquivos": 463,
-   "linhas": 75564
+   "arquivos": 464,
+   "linhas": 75681
   },
   "src/contexts": {
    "arquivos": 10,

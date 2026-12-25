@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (361)",
+   "co-localizado (__tests__) (362)",
    "co-localizado (*.test) (34)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(instagram): painel le a fila no formato que a funcao devolve (E048 / I05-A3) (#763)",
    "fix(permissoes): travar na matriz as linhas que o banco nao aplica (E012 / A-008) (#759)",
    "fix(login): esconder o botao Entrar com Google onde o provedor esta desligado (#756)",
    "fix(oraculo): historico de busca de decisores passa a seguir a empresa ativa (#757)",
-   "chore(db): pausa rotinas de expurgo (#755)",
-   "docs(plano): adiciona o plano de execução em 200 etapas (#754)"
+   "chore(db): pausa rotinas de expurgo (#755)"
   ]
  },
  "pr_template": null,
