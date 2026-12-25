@@ -3,6 +3,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "
 import { useQuery } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { baixarRelatorioDoJob } from "@/lib/jobReportCsv";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { supabase } from "@/integrations/supabase/client";
