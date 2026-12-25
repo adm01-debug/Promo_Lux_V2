@@ -2,6 +2,7 @@ import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { Home, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { MotionSection } from "@/components/lux/PageTransition";
 
 const NotFound = () => {
   const location = useLocation();
@@ -12,7 +13,7 @@ const NotFound = () => {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-6">
-      <div className="glass rounded-2xl border border-border/50 p-8 max-w-md w-full text-center space-y-4">
+      <MotionSection className="glass rounded-2xl border border-border/50 p-8 max-w-md w-full text-center space-y-4">
         <div className="text-6xl font-bold text-primary glow-text">404</div>
         <h1 className="text-xl font-semibold text-foreground">Página não encontrada</h1>
         <p className="text-sm text-muted-foreground">
@@ -30,7 +31,7 @@ const NotFound = () => {
             </Link>
           </Button>
         </div>
-      </div>
+      </MotionSection>
     </div>
   );
 };
