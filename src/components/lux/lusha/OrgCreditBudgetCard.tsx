@@ -1,4 +1,5 @@
 import { useResetOnChange } from "@/hooks/useSyncedState";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { Loader2, ShieldCheck, TriangleAlert, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -121,7 +122,14 @@ export function OrgCreditBudgetCard() {
                   variant="outline"
                   size="sm"
                   disabled={saveBudget.isPending}
-                  onClick={() => saveBudget.mutate(null)}
+                  onClick={() => void confirmarAcao(
+                    {
+                      titulo: "Remover o teto de créditos?",
+                      descricao: "Sem teto, a coleta volta a consumir créditos sem limite diário.",
+                      rotulo: "Remover teto",
+                    },
+                    () => saveBudget.mutate(null),
+                  )}
                 >
                   Remover teto
                 </Button>
