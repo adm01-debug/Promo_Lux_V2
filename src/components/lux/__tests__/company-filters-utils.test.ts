@@ -2,7 +2,7 @@
 import {
   getScoreRange,
   getScoreTier,
-  getScoreTierLabel,
+  SCORE_TIER_LABEL,
   getScoreTextClass,
   getScoreBgClass,
   getScoreGlowClass,
@@ -38,10 +38,10 @@ describe("classificacao de empresa por nota", () => {
   });
 
   it("o rotulo acompanha o nivel", () => {
-    expect(getScoreTierLabel(95)).toBe("Excelente");
-    expect(getScoreTierLabel(80)).toBe("Bom");
-    expect(getScoreTierLabel(65)).toBe("Regular");
-    expect(getScoreTierLabel(10)).toBe("Baixo");
+    expect(SCORE_TIER_LABEL[getScoreTier(95)]).toBe("Excelente");
+    expect(SCORE_TIER_LABEL[getScoreTier(80)]).toBe("Bom");
+    expect(SCORE_TIER_LABEL[getScoreTier(65)]).toBe("Regular");
+    expect(SCORE_TIER_LABEL[getScoreTier(10)]).toBe("Baixo");
   });
 
   it("as variantes de fundo diferem so no contorno, nao no nivel", () => {
