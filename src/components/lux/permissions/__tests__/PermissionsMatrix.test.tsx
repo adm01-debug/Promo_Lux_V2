@@ -28,12 +28,17 @@ const linha = (rotulo: string) =>
 
 describe("matriz de permissoes travadas (A-008 / etapa 12)", () => {
   it.each([
-    ["API & Webhooks", "S\u00f3 o administrador libera integra\u00e7\u00f5es e chaves de API."],
+    [
+      "API & Webhooks",
+      "S\u00f3 o administrador libera integra\u00e7\u00f5es e chaves de API.",
+    ],
     ["Membros", "S\u00f3 o administrador adiciona ou altera membros."],
     ["Convites", "S\u00f3 o administrador envia e revoga convites."],
   ])("%s aparece travada com explicacao", (rotulo, motivo) => {
     render(<PermissionsMatrix editable />);
-    expect(within(linha(rotulo)).getByLabelText(`${rotulo}: ${motivo}`)).toBeInTheDocument();
+    expect(
+      within(linha(rotulo)).getByLabelText(`${rotulo}: ${motivo}`),
+    ).toBeInTheDocument();
   });
 
   it.each(["API & Webhooks", "Membros", "Convites"])(
@@ -46,6 +51,8 @@ describe("matriz de permissoes travadas (A-008 / etapa 12)", () => {
 
   it("uma entidade de negocio continua editavel", () => {
     render(<PermissionsMatrix editable />);
-    expect(within(linha("Deals")).getAllByRole("button").length).toBeGreaterThan(0);
+    expect(
+      within(linha("Deals")).getAllByRole("button").length,
+    ).toBeGreaterThan(0);
   });
 });
