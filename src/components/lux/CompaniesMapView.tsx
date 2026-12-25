@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, useCallback, useRef } from "react";
 import { MapContainer, TileLayer } from "react-leaflet";
+import type { Marker as MarcadorLeaflet } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import "leaflet.markercluster/dist/MarkerCluster.Default.css";
@@ -12,6 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 import { extractCoords, CompanyWithCoords } from "./map/MapMarkerIcons";
 import { gmapsApi } from "@/lib/api/gmaps";
 import { MarkerClusterLayer } from "./map/MarkerClusterLayer";
+import { RaioNoMapa } from "./map/RaioNoMapa";
 import { MapFilters } from "./map/MapFilters";
 import { dentroDoRaio } from "@/lib/geo";
 
@@ -37,17 +39,33 @@ function coordsOf(c: CoordSource): { lat: number; lng: number } | null {
   return extractCoords(null, c.latitude ?? c.lat, c.longitude ?? c.lng);
 }
 
+/**
+ * Centro do raio escolhido no mapa. `null` = usa a primeira empresa desenhada,
+ * que era o comportamento antes de A-107. O "ponto" e o nome aparecem no filtro
+ * para o vendedor saber de onde a distancia esta sendo medida.
+ */
+type CentroEscolhido = { lat: number; lng: number; rotulo: string };
+
 export const CompaniesMapView = () => {
   const [minScore, setMinScore] = useState(0);
   const [selectedSector, setSelectedSector] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [radiusKm, setRadiusKm] = useState(0);
+  const [centroEscolhido, setCentroEscolhido] = useState<CentroEscolhido | null>(null);
+  const [enderecoDoCentro, setEnderecoDoCentro] = useState("");
+  const [buscandoEndereco, setBuscandoEndereco] = useState(false);
   const [showFilters, setShowFilters] = useState(true);
   const [geocodingCount, setGeocodingCount] = useState(0);
   const [isGeocoding, setIsGeocoding] = useState(false);
   // Empresas já enviadas ao geocoder nesta montagem: evita reenviar em laço
   // quando a gravação não acontece (endereço não encontrado ou conflito de versão).
   const geocodeTentadosRef = useRef<Set<string>>(new Set());
+  // Marcadores desenhados pelo cluster: o popup e HTML do Leaflet, entao o
+  // clique no botao chega por delegacao e precisa do marcador certo.
+  const marcadoresRef = useRef<Map<string, MarcadorLeaflet>>(new Map());
+  const registrarMarcadores = useCallback((porId: Map<string, MarcadorLeaflet>) => {
+    marcadoresRef.current = porId;
+  }, []);
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -138,14 +156,14 @@ export const CompaniesMapView = () => {
   }, [allMappable]);
 
   /**
-   * Centro do raio: a primeira empresa com coordenada. É a mesma referência que
-   * o `MapContainer` usa em `center`, então o recorte corresponde ao que a tela
-   * mostra — sem um pino extra que o usuário teria de arrastar.
+   * Centro do raio: o ponto escolhido no mapa (empresa, clique ou endereco).
+   * Sem escolha, cai na primeira empresa com coordenada -- o comportamento
+   * antigo, para quem nunca abriu o seletor nao perder o recorte.
    */
-  const center = useMemo(
-    () => (allMappable.length > 0 ? { lat: allMappable[0].lat, lng: allMappable[0].lng } : null),
-    [allMappable],
-  );
+  const center = useMemo(() => {
+    if (centroEscolhido) return { lat: centroEscolhido.lat, lng: centroEscolhido.lng };
+    return allMappable.length > 0 ? { lat: allMappable[0].lat, lng: allMappable[0].lng } : null;
+  }, [allMappable, centroEscolhido]);
 
   const filtered = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
@@ -163,11 +181,57 @@ export const CompaniesMapView = () => {
   const hasActiveFilters =
     minScore > 0 || selectedSector !== "all" || searchQuery.trim() !== "" || radiusKm > 0;
 
+  const usarEmpresaComoCentro = useCallback(
+    (empresa: CompanyWithCoords) => {
+      setCentroEscolhido({ lat: empresa.lat, lng: empresa.lng, rotulo: empresa.name });
+      toast({ title: `Centro do raio: ${empresa.name}` });
+    },
+    [toast],
+  );
+
+  const usarPontoComoCentro = useCallback(
+    (lat: number, lng: number) => {
+      setCentroEscolhido({
+        lat,
+        lng,
+        rotulo: `${lat.toFixed(4)}, ${lng.toFixed(4)}`,
+      });
+    },
+    [],
+  );
+
+  const buscarEnderecoComoCentro = useCallback(async () => {
+    const texto = enderecoDoCentro.trim();
+    if (!texto) return;
+    setBuscandoEndereco(true);
+    try {
+      // Reaproveita a acao `geocode` da edge: ja espaca as chamadas no limite
+      // do Nominatim. Sem `company_ids`, nada e gravado no banco.
+      const { resultados } = await gmapsApi.geocode({ locations: [texto] });
+      const achado = resultados.find((r) => r.lat != null && r.lng != null);
+      if (!achado) {
+        toast({ title: "Endereco nao encontrado", variant: "destructive" });
+        return;
+      }
+      setCentroEscolhido({ lat: achado.lat as number, lng: achado.lng as number, rotulo: texto });
+    } catch (err) {
+      toast({
+        title: "Falha ao buscar o endereco",
+        description: err instanceof Error ? err.message : undefined,
+        variant: "destructive",
+      });
+    } finally {
+      setBuscandoEndereco(false);
+    }
+  }, [enderecoDoCentro, toast]);
+
   const clearFilters = () => {
     setMinScore(0);
     setSelectedSector("all");
     setSearchQuery("");
     setRadiusKm(0);
+    setCentroEscolhido(null);
+    setEnderecoDoCentro("");
   };
 
   return (
@@ -208,6 +272,10 @@ export const CompaniesMapView = () => {
           selectedSector={selectedSector} onSectorChange={setSelectedSector}
           sectors={sectors} filteredCount={filtered.length}
           radiusKm={radiusKm} onRadiusChange={setRadiusKm} center={center}
+          centroRotulo={centroEscolhido?.rotulo ?? null}
+          endereco={enderecoDoCentro} onEnderecoChange={setEnderecoDoCentro}
+          onBuscarEndereco={buscarEnderecoComoCentro} buscandoEndereco={buscandoEndereco}
+          onLimparCentro={() => setCentroEscolhido(null)}
         />
       )}
 
@@ -228,10 +296,68 @@ export const CompaniesMapView = () => {
               attribution='&copy; <a href="https://carto.com/">CARTO</a>'
               url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
             />
-            <MarkerClusterLayer companies={filtered} />
+            <MarkerClusterLayer
+              companies={filtered}
+              registrarMarcadores={registrarMarcadores}
+              travarEnquadramento={centroEscolhido !== null}
+            />
+            {center && (
+              <RaioNoMapa ponto={center} raioKm={radiusKm} onEscolher={usarPontoComoCentro} />
+            )}
+            <BotaoCentroDoPopup
+              empresas={allMappable}
+              marcadores={marcadoresRef}
+              onEscolher={usarEmpresaComoCentro}
+            />
           </MapContainer>
         )}
       </div>
     </div>
   );
+};
+
+/**
+ * O popup do Leaflet e HTML puro: nao da para pendurar onClick de React nele.
+ * Este componente escuta o clique no container do mapa e descobre o marcador
+ * aberto, reaproveitando o indice que o cluster registrou.
+ */
+const BotaoCentroDoPopup = ({
+  empresas,
+  marcadores,
+  onEscolher,
+}: {
+  empresas: CompanyWithCoords[];
+  marcadores: React.MutableRefObject<Map<string, MarcadorLeaflet>>;
+  onEscolher: (empresa: CompanyWithCoords) => void;
+}) => {
+  const containerRef = useRef<HTMLElement | null>(null);
+  const escolherRef = useRef(onEscolher);
+  const empresasRef = useRef(empresas);
+  useEffect(() => {
+    escolherRef.current = onEscolher;
+    empresasRef.current = empresas;
+  }, [onEscolher, empresas]);
+
+  useEffect(() => {
+    const container = document.querySelector(".leaflet-container");
+    if (!(container instanceof HTMLElement)) return;
+    containerRef.current = container;
+
+    const aoClicar = (evento: MouseEvent) => {
+      const alvo = evento.target;
+      if (!(alvo instanceof HTMLElement)) return;
+      if (alvo.dataset.acao !== "usar-como-centro") return;
+      // O ultimo marcador aberto e o dono do popup visivel.
+      const aberto = Array.from(marcadores.current.entries()).find(([, m]) => m.isPopupOpen());
+      if (!aberto) return;
+      const empresa = empresasRef.current.find((e) => e.id === aberto[0]);
+      if (empresa) escolherRef.current(empresa);
+      aberto[1].closePopup();
+    };
+
+    container.addEventListener("click", aoClicar);
+    return () => container.removeEventListener("click", aoClicar);
+  }, [marcadores]);
+
+  return null;
 };
