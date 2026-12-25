@@ -80,11 +80,10 @@ describe("StatsGrid — P1 Visual Differentiation", () => {
     
     // Each card should have unique border styling
     const classNames = Array.from(cards).map(c => c.className);
-    // Workflows = primary, Empresas = info, Pipeline = success, Conversão = warning (E062)
+    // Workflows = primary, Pipeline = success, Conversão = info (E062)
     expect(classNames.some(c => c.includes("border-primary"))).toBe(true);
-    expect(classNames.some(c => c.includes("border-info"))).toBe(true);
     expect(classNames.some(c => c.includes("border-success"))).toBe(true);
-    expect(classNames.some(c => c.includes("border-warning"))).toBe(true);
+    expect(classNames.some(c => c.includes("border-info"))).toBe(true);
   });
 
   it("renders unique icon backgrounds per card", () => {
@@ -94,9 +93,8 @@ describe("StatsGrid — P1 Visual Differentiation", () => {
     
     const classes = Array.from(iconContainers).map(el => el.className);
     expect(classes.some(c => c.includes("bg-primary"))).toBe(true);
-    expect(classes.some(c => c.includes("bg-info"))).toBe(true);
     expect(classes.some(c => c.includes("bg-success"))).toBe(true);
-    expect(classes.some(c => c.includes("bg-warning"))).toBe(true);
+    expect(classes.some(c => c.includes("bg-info"))).toBe(true);
   });
 
   it("shows progress bar for the conversion card", () => {
@@ -112,9 +110,9 @@ describe("StatsGrid — P1 Visual Differentiation", () => {
     expect(container.querySelectorAll(".bg-emerald-500").length).toBe(0);
   });
 
-  it("shows scrape progress bar with warning color", () => {
+  it("shows scrape progress bar with info color", () => {
     const { container } = render(<StatsGrid />, { wrapper });
-    const skyBars = container.querySelectorAll(".bg-warning");
+    const skyBars = container.querySelectorAll(".bg-info");
     expect(skyBars.length).toBeGreaterThanOrEqual(1);
   });
 
