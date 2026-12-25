@@ -56,11 +56,13 @@ const RAIZ = join(process.cwd(), "src");
 const NAO_E_TEXTO =
   /\b(?:className|key|type|href|target|rel|onClick|onKeyDown|disabled|style|value|name|placeholder)=|aria-|<[A-Z][A-Za-z0-9]*\s*\/?>/g;
 
-/** Elemento sem nenhum texto renderizado visível. */
+/** Elemento sem nenhum texto renderizado visível nem texto em expressão JSX. */
 const ehSoIcone = (corpo: string) => {
   const semAtributos = corpo.replace(NAO_E_TEXTO, " ");
   const semTags = semAtributos.replace(/<[^>]*>/g, " ");
-  // Texto solto precisa de pelo menos 2 letras ou 1 dígito para contar como rótulo.
+  // Texto solto (`{c}`, `{h}`, `{n}`, `{p}`) conta como rótulo.
+  if (/\{[^}]*\}/.test(semTags)) return false;
+  // Texto literal precisa de pelo menos 2 letras ou 1 dígito para contar como rótulo.
   return !/[A-Za-zÀ-ÿ]{2,}|\d/.test(semTags);
 };
 
