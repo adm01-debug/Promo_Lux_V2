@@ -5,6 +5,7 @@
 // tem acesso ao bucket) e o caminho fica em job_exports.file_url, alem de voltar
 // direto na resposta do modo criar.
 import { corsPara } from "../_shared/cors.ts";
+import { sanitizeCell } from "../_shared/csv.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -23,9 +24,10 @@ const json = (status: number, body: unknown, req: Request) =>
 
 const esc = (v: unknown): string => {
   if (v === null || v === undefined) return "";
-  let s = typeof v === "string" ? v : typeof v === "object" ? JSON.stringify(v) : String(v);
-  if (/[;"\n\r]/.test(s)) s = `"${s.replace(/"/g, '""')}"`;
-  return s;
+  const raw = typeof v === "string" ? v : typeof v === "object" ? JSON.stringify(v) : String(v);
+  // E050: neutraliza formula antes de escapar as aspas.
+  const s = sanitizeCell(raw);
+  return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
 const slug = (s: string) =>

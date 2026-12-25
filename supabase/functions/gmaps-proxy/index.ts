@@ -4,6 +4,7 @@ import {
   type SupabaseClient,
 } from "https://esm.sh/@supabase/supabase-js@2";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { sanitizeCell } from "../_shared/csv.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import {
   checkFunctionRateLimit,
@@ -1324,7 +1325,8 @@ serve(async (req) => {
       ];
       const escape = (v: unknown) => {
         if (v === null || v === undefined) return "";
-        const s = String(v).replace(/"/g, '""');
+        // E050: neutraliza formula antes de escapar as aspas.
+        const s = sanitizeCell(String(v)).replace(/"/g, '""');
         return /[",\n\r]/.test(s) ? `"${s}"` : s;
       };
       const csv = [
