@@ -3,7 +3,7 @@ import { render } from "@testing-library/react";
 import { MotionSection, PageTransition } from "@/components/lux/PageTransition";
 
 describe("PageTransition em cascata", () => {
-  it("desenha a p?gina com as se??es dentro", () => {
+  it("desenha a página com as seções dentro", () => {
     const { container } = render(
       <PageTransition viewKey="deals">
         <MotionSection className="bloco-1">A</MotionSection>
