@@ -41,7 +41,7 @@ begin
     -- O proprio vigia e ignorado: ele so passa a ter execucao na hora
     -- seguinte ao agendamento, e acusar a si mesmo no primeiro ciclo geraria
     -- um aviso falso garantido em toda instalacao nova.
-    where j.jobname is distinct from 'crons-parados-horario'
+    where j.active and j.jobname is distinct from 'crons-parados-horario'
   loop
     v_limite := greatest(
       coalesce(v_job.intervalo_minutos * 3, 0),

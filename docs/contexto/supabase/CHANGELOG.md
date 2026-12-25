@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 13:27 UTC
+
+- **cron jobs** alterado (13): `104:prune-scheduled-report-runs-monthly`, `112:prune-dlq-health-snapshots-daily`, `113:prune-api-latency-snapshots-daily`, `114:purge-dead-letter-daily`, `137:daily-log-retention`, `139:daily-health-checks-retention`, `13:daily-campaign-logs-retention`, `143:prune-db-health-snapshots-daily`, `144:prune-circuit-breaker-snapshots-daily`, `14:pg-net-snapshots-prune-weekly`, `178:job-exports-retencao-diaria`, `182:purge-soft-deleted-daily`, `72:prune-qa-reaper-runs-daily`
+- **functions** alterado (1): `public.verificar_crons_parados()`
+- **migrations** adicionado (1): `20261225120000_pausa_rotinas_de_expurgo`
+
 ## 2026-12-25 02:22 UTC
 
 - **functions** alterado (5): `public.audit_logs_append_only()`, `public.excluir_workspace(p_org uuid, p_confirmacao text)`, `public.prune_audit_logs(retention_days integer)`, `public.quer_notificacao(_user_id uuid, _type text)`, `public.registrar_reuniao_campanha(p_company_id uuid, p_deal_id uuid)`

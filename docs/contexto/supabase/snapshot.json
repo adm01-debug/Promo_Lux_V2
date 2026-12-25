@@ -36228,7 +36228,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\nSELECT public.prune_campaign_events(365); SELECT public.prune_email_sync_log(30);\n",
           "database": "postgres",
           "jobid": 13,
@@ -36237,7 +36237,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\nSELECT public.prune_pg_net_health_snapshots(90);\n",
           "database": "postgres",
           "jobid": 14,
@@ -36264,7 +36264,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\nSELECT public.prune_qa_reaper_runs(30);\n",
           "database": "postgres",
           "jobid": 72,
@@ -36273,7 +36273,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\nSELECT public.prune_scheduled_report_runs(180);\n",
           "database": "postgres",
           "jobid": 104,
@@ -36309,7 +36309,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\nSELECT public.prune_dlq_health_snapshots();\n",
           "database": "postgres",
           "jobid": 112,
@@ -36318,7 +36318,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\nSELECT public.prune_api_latency_snapshots();\n",
           "database": "postgres",
           "jobid": 113,
@@ -36327,7 +36327,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\nSELECT public.purge_dead_letter();\n",
           "database": "postgres",
           "jobid": 114,
@@ -36390,7 +36390,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\nSELECT public.prune_api_request_logs(90); SELECT public.prune_audit_logs(1827); SELECT public.prune_automation_execution_logs(60);\n",
           "database": "postgres",
           "jobid": 137,
@@ -36399,7 +36399,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\nSELECT public.prune_health_checks(90);\n",
           "database": "postgres",
           "jobid": 139,
@@ -36426,7 +36426,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\nselect public.prune_db_health_snapshots(30);\n",
           "database": "postgres",
           "jobid": 143,
@@ -36435,7 +36435,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\nselect public.prune_circuit_breaker_snapshots(30);\n",
           "database": "postgres",
           "jobid": 144,
@@ -36507,7 +36507,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\nselect net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/prune-job-exports',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'retencao_dias', 90, 'at', now()::text)\n        );\n",
           "database": "postgres",
           "jobid": 178,
@@ -36543,7 +36543,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\n    SELECT net.http_post(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/purge-soft-deleted',headers:=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),body:=concat('{\"time\":\"',now(),'\"}')::jsonb);\n  ",
           "database": "postgres",
           "jobid": 182,
@@ -50780,7 +50780,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "87055e4add476dfc",
+        "definition_sha": "db8a24325e31e4cd",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -72092,6 +72092,12 @@
         "statements": 15,
         "statements_sha": "3721bac30a19b377",
         "version": "20261224180000"
+      },
+      {
+        "name": "pausa_rotinas_de_expurgo",
+        "statements": 2,
+        "statements_sha": "e69f46dade9abebf",
+        "version": "20261225120000"
       }
     ],
     "policies": [
