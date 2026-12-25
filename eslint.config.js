@@ -82,6 +82,12 @@ export default tseslint.config(
       "src/lib/bi-embed.ts",
       "src/components/lux/map/popupEmpresa.ts",
       "src/components/lux/map/MarkerClusterLayer.tsx",
+      // O <input type="color"> so aceita #rrggbb: o hex e o formato do controle,
+      // nao uma cor escrita a mao.
+      "src/components/lux/deals/StagesManagerDialog.tsx",
+      // Dublês de teste: o valor mockado nunca vai para a tela.
+      "src/components/lux/__tests__/DashboardView.test.tsx",
+      "src/components/lux/__tests__/DealsView.currency.test.tsx",
     ],
     rules: { "no-restricted-syntax": "off" },
   },
