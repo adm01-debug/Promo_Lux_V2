@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { MessageSquareHeart, Plus, Trash2, Link2, ThumbsUp, ThumbsDown, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { DataError } from "@/components/lux/DataError";
 import {
   KIND_LABEL,
   useCreateSurvey,
@@ -65,7 +66,7 @@ const Breakdown = ({ survey }: { survey: SurveyStats }) => {
 };
 
 export const SatisfactionTab = () => {
-  const { data: surveys, isLoading } = useSurveys();
+  const { data: surveys, isLoading, isError, error, refetch } = useSurveys();
   const createSurvey = useCreateSurvey();
   const toggleSurvey = useToggleSurvey();
   const deleteSurvey = useDeleteSurvey();
@@ -82,6 +83,10 @@ export const SatisfactionTab = () => {
     if (!form.name.trim() || !form.question.trim()) return;
     createSurvey.mutate(form, { onSuccess: () => { setOpen(false); setForm((f) => ({ ...f, name: "" })); } });
   };
+
+  if (isError) {
+    return <DataError message={error instanceof Error ? error.message : undefined} onRetry={() => refetch()} />;
+  }
 
   return (
     <div className="space-y-5">
