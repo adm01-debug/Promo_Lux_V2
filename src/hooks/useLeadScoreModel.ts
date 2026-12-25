@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { useDemo } from "@/contexts/demo-context";
 import { DEMO_LEAD_SCORE_MODEL } from "@/lib/demoDealModelo";
 

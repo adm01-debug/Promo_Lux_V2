@@ -3,7 +3,7 @@ import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { generateKey, sha256Hex } from "@/hooks/useApiKeys";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { RELATORIOS_BI, type RelatorioBI } from "@/lib/bi-embed";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
