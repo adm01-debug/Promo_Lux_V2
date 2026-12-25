@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 /**
@@ -29,7 +29,10 @@ const refetch = vi.hoisted(() => vi.fn());
 
 vi.mock("@/integrations/supabase/withOrg", () => ({
   db: {
-    trash: vi.fn(async () => ({ data: [], error: null })),
+    trash: vi.fn(async () => {
+      if (estado.lixeira.isError) return { data: [], error: estado.lixeira.error };
+      return { data: [], error: null };
+    }),
     restore: vi.fn(),
     hardDelete: vi.fn(),
   },
@@ -37,80 +40,53 @@ vi.mock("@/integrations/supabase/withOrg", () => ({
   getActiveOrgId: () => "org-1",
 }));
 
-vi.mock("@/hooks/useApiKeys", () => ({
-  useApiKeys: () => ({
-    data: [],
-    isLoading: false,
-    isError: estado.chaves.isError,
-    error: estado.chaves.error,
-    refetch,
-    createKey: { mutateAsync: vi.fn() },
-    revokeKey: { mutate: vi.fn() },
-    deleteKey: { mutate: vi.fn() },
-  }),
-  useQuotaDaApi: () => ({ data: null }),
+const falso = (chave: keyof typeof estado) => ({
+  data: [],
+  isLoading: false,
+  isError: estado[chave].isError,
+  error: estado[chave].error,
+  refetch,
+});
+
+vi.mock("@/hooks/useApiKeys", async (orig) => ({
+  ...(await orig<Record<string, unknown>>()),
+  useApiKeys: () => ({ ...falso("chaves"), createKey: { mutateAsync: vi.fn() }, revokeKey: { mutate: vi.fn() }, deleteKey: { mutate: vi.fn() } }),
+  useQuotaDaApi: () => ({ ...falso("chaves"), data: null }),
   useApiKeyRateUsage: () => ({ data: {} }),
-  LIMITE_REQUISICOES_POR_HORA: 1000,
-  consumoEmAtencao: () => false,
 }));
 
-vi.mock("@/hooks/useWebhooks", () => ({
-  useWebhooks: () => ({
-    data: [],
-    isLoading: false,
-    isError: estado.webhooks.isError,
-    error: estado.webhooks.error,
-    refetch,
-    createWebhook: { mutate: vi.fn() },
-    updateWebhook: { mutate: vi.fn() },
-    deleteWebhook: { mutate: vi.fn() },
-  }),
+vi.mock("@/hooks/useWebhooks", async (orig) => ({
+  ...(await orig<Record<string, unknown>>()),
+  useWebhooks: () => ({ ...falso("webhooks"), createWebhook: { mutate: vi.fn() }, updateWebhook: { mutate: vi.fn() }, deleteWebhook: { mutate: vi.fn() } }),
   useWebhookHealth: () => ({ data: {} }),
   useWebhookDeliveries: () => ({ data: [], replay: { mutate: vi.fn() } }),
-  resumirMotivo: () => "",
-  WEBHOOK_EVENTS: [],
 }));
 
-vi.mock("@/hooks/useSalesGoals", () => ({
-  useSalesGoals: () => ({
-    data: [],
-    isLoading: false,
-    isError: estado.metas.isError,
-    error: estado.metas.error,
-    refetch,
-  }),
+vi.mock("@/hooks/useSalesGoals", async (orig) => ({
+  ...(await orig<Record<string, unknown>>()),
+  useSalesGoals: () => falso("metas"),
+  useCreateGoal: () => ({ mutate: vi.fn(), isPending: false }),
+  useUpdateGoal: () => ({ mutate: vi.fn() }),
+  useDeleteGoal: () => ({ mutate: vi.fn() }),
 }));
 
-vi.mock("@/hooks/useLeaderboard", () => ({
-  useLeaderboard: () => ({
-    data: [],
-    isLoading: false,
-    isError: estado.ranking.isError,
-    error: estado.ranking.error,
-    refetch,
-  }),
+vi.mock("@/hooks/useLeaderboard", async (orig) => ({
+  ...(await orig<Record<string, unknown>>()),
+  useLeaderboard: () => falso("ranking"),
 }));
 
-vi.mock("@/hooks/useSatisfaction", () => ({
-  useSurveys: () => ({
-    data: [],
-    isLoading: false,
-    isError: estado.satisfacao.isError,
-    error: estado.satisfacao.error,
-    refetch,
-  }),
+vi.mock("@/hooks/useSatisfaction", async (orig) => ({
+  ...(await orig<Record<string, unknown>>()),
+  useSurveys: () => falso("satisfacao"),
   useCreateSurvey: () => ({ mutate: vi.fn(), isPending: false }),
   useToggleSurvey: () => ({ mutate: vi.fn() }),
+  useDeleteSurvey: () => ({ mutate: vi.fn() }),
+  useCreateSurveyInvite: () => ({ mutate: vi.fn() }),
 }));
 
-vi.mock("@/hooks/useOAuthSandboxSnapshots", () => ({
-  useOAuthSandboxSnapshots: () => ({
-    data: [],
-    isLoading: false,
-    isError: estado.snapshots.isError,
-    error: estado.snapshots.error,
-    refetch,
-  }),
+vi.mock("@/hooks/useOAuthSandboxSnapshots", async (orig) => ({
+  ...(await orig<Record<string, unknown>>()),
+  useOAuthSandboxSnapshots: () => falso("snapshots"),
   useSaveOAuthSnapshot: () => ({ mutate: vi.fn() }),
   useDeleteOAuthSnapshot: () => ({ mutate: vi.fn() }),
 }));
@@ -171,7 +147,7 @@ describe("telas de lista mostram falha em vez de vazio (A-096 / etapa 46)", () =
     state_falhar("lixeira", "timeout");
     render(<RecycleBinView />, { wrapper: envolver() });
 
-    (await screen.findByText("Tentar novamente")).click();
+    fireEvent.click(await screen.findByText("Tentar novamente"));
     expect(refetch).toHaveBeenCalled();
   });
 
