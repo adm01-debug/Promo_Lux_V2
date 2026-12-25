@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, useCallback, useRef } from "react";
 import { MapContainer, TileLayer } from "react-leaflet";
+import type { Marker as MarcadorLeaflet } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import "leaflet.markercluster/dist/MarkerCluster.Default.css";
@@ -61,8 +62,8 @@ export const CompaniesMapView = () => {
   const geocodeTentadosRef = useRef<Set<string>>(new Set());
   // Marcadores desenhados pelo cluster: o popup e HTML do Leaflet, entao o
   // clique no botao chega por delegacao e precisa do marcador certo.
-  const marcadoresRef = useRef<Map<string, import("leaflet").Marker>>(new Map());
-  const registrarMarcadores = useCallback((porId: Map<string, import("leaflet").Marker>) => {
+  const marcadoresRef = useRef<Map<string, MarcadorLeaflet>>(new Map());
+  const registrarMarcadores = useCallback((porId: Map<string, MarcadorLeaflet>) => {
     marcadoresRef.current = porId;
   }, []);
   const queryClient = useQueryClient();
@@ -302,10 +303,59 @@ export const CompaniesMapView = () => {
             />
             {center && (
               <RaioNoMapa ponto={center} raioKm={radiusKm} onEscolher={usarPontoComoCentro} />
+            <BotaoCentroDoPopup
+              empresas={allMappable}
+              marcadores={marcadoresRef}
+              onEscolher={usarEmpresaComoCentro}
+            />
             )}
           </MapContainer>
         )}
       </div>
     </div>
   );
+};
+
+/**
+ * O popup do Leaflet e HTML puro: nao da para pendurar onClick de React nele.
+ * Este componente escuta o clique no container do mapa e descobre o marcador
+ * aberto, reaproveitando o indice que o cluster registrou.
+ */
+const BotaoCentroDoPopup = ({
+  empresas,
+  marcadores,
+  onEscolher,
+}: {
+  empresas: CompanyWithCoords[];
+  marcadores: React.MutableRefObject<Map<string, MarcadorLeaflet>>;
+  onEscolher: (empresa: CompanyWithCoords) => void;
+}) => {
+  const containerRef = useRef<HTMLElement | null>(null);
+  const escolherRef = useRef(onEscolher);
+  escolherRef.current = onEscolher;
+  const empresasRef = useRef(empresas);
+  empresasRef.current = empresas;
+
+  useEffect(() => {
+    const container = document.querySelector(".leaflet-container");
+    if (!(container instanceof HTMLElement)) return;
+    containerRef.current = container;
+
+    const aoClicar = (evento: MouseEvent) => {
+      const alvo = evento.target;
+      if (!(alvo instanceof HTMLElement)) return;
+      if (alvo.dataset.acao !== "usar-como-centro") return;
+      // O ultimo marcador aberto e o dono do popup visivel.
+      const aberto = Array.from(marcadores.current.entries()).find(([, m]) => m.isPopupOpen());
+      if (!aberto) return;
+      const empresa = empresasRef.current.find((e) => e.id === aberto[0]);
+      if (empresa) escolherRef.current(empresa);
+      aberto[1].closePopup();
+    };
+
+    container.addEventListener("click", aoClicar);
+    return () => container.removeEventListener("click", aoClicar);
+  }, [marcadores]);
+
+  return null;
 };
