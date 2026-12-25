@@ -32,7 +32,8 @@ const modulo = SonnerModulo as unknown as {
   toast?: unknown;
   default?: { toast?: unknown };
 };
-const sonner = (modulo.toast ?? modulo.default?.toast) as SonnerTipo | undefined;
+const sonner = (modulo.toast ?? modulo.default?.toast) as
+  SonnerTipo | undefined;
 
 const semAviso = (() => undefined) as unknown as SonnerTipo;
 const base = (sonner ?? semAviso) as SonnerTipo;
@@ -42,7 +43,9 @@ const chamar = (nome: string, ...args: unknown[]) => {
 };
 
 /** Traduz a mensagem e, se houver, a descrição — sem perder os outros campos. */
-function traduzir(opcoes?: ExternalToast | string): ExternalToast | string | undefined {
+function traduzir(
+  opcoes?: ExternalToast | string,
+): ExternalToast | string | undefined {
   if (opcoes == null) return opcoes;
   if (typeof opcoes === "string") return traduzirErroTecnico(opcoes);
   const traduzidas: ExternalToast = { ...opcoes };
@@ -54,12 +57,16 @@ function traduzir(opcoes?: ExternalToast | string): ExternalToast | string | und
 
 /** Mensagem já amigável: não passa pela tradução (evita mexer em texto nosso). */
 function direto(mensagem: unknown, opcoes?: ExternalToast) {
-  return chamar("call", mensagem, opcoes) ?? chamar("default", mensagem, opcoes);
+  return (
+    chamar("call", mensagem, opcoes) ?? chamar("default", mensagem, opcoes)
+  );
 }
 
 const toast = Object.assign(
   (mensagem: unknown, opcoes?: ExternalToast) =>
-    typeof base === "function" ? (base as unknown as Chamavel)(mensagem as never, opcoes as never) : undefined,
+    typeof base === "function"
+      ? (base as unknown as Chamavel)(mensagem as never, opcoes as never)
+      : undefined,
   {
     success: (m: unknown, o?: ExternalToast) => chamar("success", m, o),
     info: (m: unknown, o?: ExternalToast) => chamar("info", m, o),
@@ -74,7 +81,8 @@ const toast = Object.assign(
      * completo continua indo para o console por `reportarErro`.
      */
     error(mensagem: unknown, opcoes?: ExternalToast) {
-      const principal = typeof mensagem === "string" ? traduzirErroTecnico(mensagem) : mensagem;
+      const principal =
+        typeof mensagem === "string" ? traduzirErroTecnico(mensagem) : mensagem;
       return chamar("error", principal, traduzir(opcoes));
     },
   },
