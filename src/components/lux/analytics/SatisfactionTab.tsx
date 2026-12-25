@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { MessageSquareHeart, Plus, Trash2, Link2, ThumbsUp, ThumbsDown, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DataError } from "@/components/lux/DataError";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import {
   KIND_LABEL,
   useCreateSurvey,
@@ -66,6 +67,7 @@ const Breakdown = ({ survey }: { survey: SurveyStats }) => {
 };
 
 export const SatisfactionTab = () => {
+  const confirmarAcao = useConfirmarAcao();
   const { data: surveys, isLoading, isError, error, refetch } = useSurveys();
   const createSurvey = useCreateSurvey();
   const toggleSurvey = useToggleSurvey();
