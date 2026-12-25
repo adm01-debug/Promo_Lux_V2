@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ee514497826e07379bc635cc441c462317f10ee7",
+  "commit": "4712982bdf3f3567415b6fb119e647c222590afa",
   "branch": "main",
-  "data_commit": "2026-12-25T18:31:19Z",
+  "data_commit": "2026-12-25T18:54:00Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "4712982",
+    "data": "2026-12-25",
+    "assunto": "test(e2e): login das provas com a verificacao antirrobo ligada (E028 / A-021) (#760)"
+   },
    {
     "sha": "ee51449",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "92e0d72",
     "data": "2026-12-24",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#741)"
-   },
-   {
-    "sha": "bbae029",
-    "data": "2026-12-24",
-    "assunto": "fix(reaper): destrava o envio ao funil proprio e limpa os residuos do Bitrix (#727)"
    }
   ],
-  "arquivos_mudados_7d": 555,
+  "arquivos_mudados_7d": 557,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -142,10 +142,6 @@
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 239
-   },
-   {
-    "pasta": "src/components/ui",
-    "mudancas": 78
    },
    {
     "pasta": "src/integrations/supabase",
@@ -162,6 +158,10 @@
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
     "mudancas": 41
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 36
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2044,
   "arquivos_codigo": 1248,
-  "linhas_codigo": 203861,
+  "linhas_codigo": 203928,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -360,11 +360,11 @@
   },
   "e2e/dlq-web-smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 92
+   "linhas": 102
   },
   "e2e/helpers": {
    "arquivos": 4,
-   "linhas": 442
+   "linhas": 499
   },
   "e2e/instagram-dlq-replay.spec.ts": {
    "arquivos": 1,

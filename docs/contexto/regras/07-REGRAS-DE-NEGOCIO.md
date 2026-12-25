@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee51449782` · branch `main` · 2026-12-25 18:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4712982bdf` · branch `main` · 2026-12-25 18:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2915,6 +2915,8 @@ _nenhum item encontrado_
 |---|---|
 | [lushaMocks] mock  | `e2e/helpers/lushaMocks.ts` |
 | Login E2E falhou para ${creds.email}: ${error.message} | `e2e/helpers/supabase.ts` |
+| Login E2E por credencial de servidor falhou para ${creds.email}: ${error?.message ??  | `e2e/helpers/supabase.ts` |
+| Sessao E2E nao aplicada para ${creds.email}: ${error.message} | `e2e/helpers/supabase.ts` |
 | [e2e] defina ${names.join( | `e2e/helpers/supabase.ts` |
 | [e2e] não foi possível falar com o backend (código ${error.code ??  | `e2e/helpers/supabase.ts` |
 | falha fixture | `scripts/automation.unit.mjs` |
@@ -3211,9 +3213,7 @@ _nenhum item encontrado_
 | Erro ao salvar | `src/hooks/useICPConfig.ts` |
 | Falha ao adicionar | `src/hooks/useIpAllowlist.ts` |
 | Falha ao alterar | `src/hooks/useIpAllowlist.ts` |
-| Falha ao remover | `src/hooks/useIpAllowlist.ts` |
-| Organização não selecionada | `src/hooks/useIpAllowlist.ts` |
-| … +206 linhas — lista completa em `context.json` | |
+| … +208 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

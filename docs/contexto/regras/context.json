@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ee514497826e07379bc635cc441c462317f10ee7",
+  "sha": "4712982bdf3f3567415b6fb119e647c222590afa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-25 18:40 UTC",
+  "generated_at": "2026-12-25 18:59 UTC",
   "files_total": 2069,
   "code_files": 1775,
-  "code_lines": 255195
+  "code_lines": 255262
  },
  "version": "1.3.2",
- "facts_hash": "57b4b62d4254095c",
+ "facts_hash": "dd2546238cee0587",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -48965,7 +48965,7 @@
   {
    "module": "e2e",
    "files": 20,
-   "lines": 2445,
+   "lines": 2512,
    "tables": [
     "companies",
     "dlq_health_snapshots",
@@ -53535,6 +53535,9 @@
    "E2E_ORACLE_TIMEOUT": [
     "e2e/oracle-decisor-flow.spec.ts"
    ],
+   "E2E_SUPABASE_SERVICE_ROLE_KEY": [
+    "e2e/helpers/supabase.ts"
+   ],
    "E2E_TEST_EMAIL": [
     "e2e/companies-crud.spec.ts",
     "e2e/dlq-web-smoke.spec.ts",
@@ -56398,6 +56401,14 @@
    {
     "file": "e2e/helpers/supabase.ts",
     "msg": "Login E2E falhou para ${creds.email}: ${error.message}"
+   },
+   {
+    "file": "e2e/helpers/supabase.ts",
+    "msg": "Login E2E por credencial de servidor falhou para ${creds.email}: ${error?.message ?? "
+   },
+   {
+    "file": "e2e/helpers/supabase.ts",
+    "msg": "Sessao E2E nao aplicada para ${creds.email}: ${error.message}"
    },
    {
     "file": "e2e/helpers/supabase.ts",
@@ -109101,6 +109112,7 @@
   "service_role_files": [
    "docs/resgate-bd-docker/9e7a70f208e9.sql",
    "e2e/dlq-web-smoke.spec.ts",
+   "e2e/helpers/supabase.ts",
    "e2e/instagram-dlq-replay.spec.ts",
    "e2e/instagram-worker-smoke.spec.ts",
    "scripts/ai-context/cenarios.mjs",
@@ -123903,7 +123915,7 @@
   },
   "e2e/dlq-web-smoke.spec.ts": {
    "path": "e2e/dlq-web-smoke.spec.ts",
-   "lines": 92,
+   "lines": 102,
    "is_test": true,
    "tables": [
     {
@@ -124429,7 +124441,7 @@
   },
   "e2e/helpers/supabase.ts": {
    "path": "e2e/helpers/supabase.ts",
-   "lines": 97,
+   "lines": 154,
    "exports": [
     "const SUPABASE_URL",
     "const SUPABASE_ANON_KEY",
@@ -124437,9 +124449,11 @@
     "interface TestUserCreds",
     "function getTenantCreds",
     "function authedClient",
+    "function sessaoPorCredencialDeServidor",
     "function isReadBlocked"
    ],
    "env": [
+    "E2E_SUPABASE_SERVICE_ROLE_KEY",
     "E2E_USER_A_EMAIL",
     "E2E_USER_A_PASSWORD",
     "E2E_USER_B_EMAIL",
@@ -124447,13 +124461,16 @@
    ],
    "errors": [
     "Login E2E falhou para ${creds.email}: ${error.message}",
+    "Login E2E por credencial de servidor falhou para ${creds.email}: ${error?.message ?? ",
+    "Sessao E2E nao aplicada para ${creds.email}: ${error.message}",
     "[e2e] defina ${names.join(",
     "[e2e] não foi possível falar com o backend (código ${error.code ?? "
    ],
    "rule_comments": [
     "* Uma leitura é considerada \"bloqueada por RLS\" **apenas** quando a Data API",
     "responde recusando o acesso (permissão/JWT) ou quando responde com zero"
-   ]
+   ],
+   "uses_service_role": true
   },
   "extension/background.js": {
    "path": "extension/background.js",
@@ -163781,10 +163798,20 @@
   }
  },
  "git": {
-  "sha": "ee514497826e07379bc635cc441c462317f10ee7",
+  "sha": "4712982bdf3f3567415b6fb119e647c222590afa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "4712982",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "test(e2e): login das provas com a verificacao antirrobo ligada (E028 / A-021) (#760)",
+    "files": [
+     "e2e/dlq-web-smoke.spec.ts",
+     "e2e/helpers/supabase.ts"
+    ]
+   },
    {
     "sha": "ee51449",
     "date": "2026-12-25",
@@ -164246,16 +164273,6 @@
      "supabase/functions/rls-tests/_fixtures.ts",
      "supabase/functions/rls-tests/index.ts",
      "vercel.json"
-    ]
-   },
-   {
-    "sha": "9b3fabb",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): usa o IP real do visitante nas funcoes (#733)",
-    "files": [
-     "supabase/functions/_shared/__tests__/request-ip.test.ts",
-     "supabase/functions/_shared/request-ip.ts"
     ]
    }
   ],

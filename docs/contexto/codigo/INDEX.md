@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ee514497826e07379bc635cc441c462317f10ee7` (2026-12-25T18:31:19Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4712982bdf3f3567415b6fb119e647c222590afa` (2026-12-25T18:54:00Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2044 |
 | arquivos_codigo | 1248 |
-| linhas_codigo | 203861 |
+| linhas_codigo | 203928 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -302,8 +302,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12767 nós · 27716 arestas · 1139 comunidades · grafo do commit `ee514497`
-- comunidades maiores: Monitoring.tsx (285), react (224), cn (186), ref_node_fs (158), CampaignsView.tsx (150), vitest (135), @tanstack/react-query (130), ref_https (127), workflow-engine/index.ts (119), useActiveOrganization (114), button.tsx (113), tooltip.tsx (105)
+- 12769 nós · 27722 arestas · 1127 comunidades · grafo do commit `4712982b`
+- comunidades maiores: react (273), lucide-react (257), ref_https (220), workflow-engine/index.ts (143), @tanstack/react-query (143), ref_node_fs (138), gmaps-proxy/index.ts (123), cn (121), DealDetailDrawer.tsx (114), vitest (110), usePermissions (103), useAuth (90)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-25 `4712982` test(e2e): login das provas com a verificacao antirrobo ligada (E028 / A-021) (#760)
 - 2026-12-25 `ee51449` fix(ui): telas de lista mostram falha em vez de vazio (E046 / A-096) (#758)
 - 2026-12-25 `fcd60db` feat(paleta): ctrl+k abre o contato e a automacao escolhidos (#764)
 - 2026-12-25 `88b5de9` fix(instagram): painel le a fila no formato que a funcao devolve (E048 / I05-A3) (#763)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `a89eb00` fix(ci): autentica no ghcr para o guarda do banco conseguir baixar a imagem de replay (#744)
 - 2026-12-24 `df2d52a` fix(rls): criar workspace devolvia 403 porque o returning esbarrava no SELECT (#747)
 - 2026-12-24 `c1e0b38` chore(monitoramento): tira a gmaps-places-search do painel de latência (#748)
-- 2026-12-24 `cc41b81` chore(ui): remove o MotionSection, que voltou sem uso (#749)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

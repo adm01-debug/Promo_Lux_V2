@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee51449782` · branch `main` · 2026-12-25 18:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4712982bdf` · branch `main` · 2026-12-25 18:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -183,10 +183,11 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 379 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 380 arquivo(s)
 
 - `docs/resgate-bd-docker/9e7a70f208e9.sql`
 - `e2e/dlq-web-smoke.spec.ts`
+- `e2e/helpers/supabase.ts`
 - `e2e/instagram-dlq-replay.spec.ts`
 - `e2e/instagram-worker-smoke.spec.ts`
 - `scripts/ai-context/cenarios.mjs`
@@ -334,8 +335,7 @@
 - `supabase/migrations/20260712185444_c1c9c166-656a-49ca-8a1d-67dee4fddea0.sql`
 - `supabase/migrations/20260712192158_582dac30-4c90-451a-88ff-99ea40438c03.sql`
 - `supabase/migrations/20260712192505_fabf24d3-3e91-43d9-8eb4-da7c7ba504e0.sql`
-- `supabase/migrations/20260712193650_6a6d3b0a-39c4-4681-8273-82b2c2880329.sql`
-- … +229 (lista completa em `context.json`)
+- … +230 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
