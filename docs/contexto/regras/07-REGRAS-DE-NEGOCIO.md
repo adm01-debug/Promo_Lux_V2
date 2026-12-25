@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a071a2eae5` · branch `main` · 2026-12-25 19:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `932b9bc0ec` · branch `main` · 2026-12-25 20:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3257,7 +3257,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3410 testes em 414 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3411 testes em 414 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3317,6 +3317,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/orgErrorHandler.test.ts` | 14 | handleOrgError → toast · dispara toast específico para INSERT sem org · dispara toast específico para UPDATE sem org · dispara toast específico para DELETE sem org … |
 | `supabase/functions/_shared/__tests__/audit-stream-format.test.ts` | 14 | formatarEventos · devolve string vazia sem eventos · ndjson produz uma linha JSON por evento · json produz array valido … |
 | `supabase/functions/extension-ingest/__tests__/normalize.test.ts` | 14 | canonizarLinkedinUrl · descarta query string, idioma e barra final · mantem URL fora do padrao apenas sem sujeira · normalizarPerfil … |
+| `src/components/lux/__tests__/StakeholderCard.test.tsx` | 13 | StakeholderCard utilities · getInitials returns first+last initials · getInitials devolve vazio para nome ausente · getSeniority returns correct config … |
 | `src/components/lux/__tests__/WorkflowCard.test.tsx` | 13 | WorkflowCard · renders workflow name and description · renders status badge · calls onToggleExpand when clicked … |
 | `src/hooks/__tests__/useLushaCreditUsage.test.ts` | 13 | monthStartIso · devolve o primeiro dia do mês em UTC · não recua de mês no último instante do mês · summarizeLushaCreditUsage … |
 | `src/hooks/__tests__/useRealtimeScrapeJobs.test.ts` | 13 | useRealtimeScrapeJobs · uses private channel name scoped to org id · applies organization_id filter for UPDATE events only · does not subscribe when user is null … |
@@ -3329,7 +3330,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/leadcontact-client.test.ts` | 13 | assertLeadContactOk · deixa passar resposta sem code · deixa passar code 0 · deixa passar code 200 … |
 | `e2e/companies-crud.spec.ts` | 12 | Companies — List & Filters (Demo) · loads company list with header controls · real-time search filters list · filters panel exposes sector and IPC score facets … |
 | `src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts` | 12 | aplicaFiltrosServidor · sem filtro nenhum, nao adiciona nada a consulta · busca cobre nome, setor, localizacao e e-mail · escapa virgula e aspas no termo buscado … |
-| `src/components/lux/__tests__/StakeholderCard.test.tsx` | 12 | StakeholderCard utilities · getInitials returns first+last initials · getSeniority returns correct config · getScoreGradient returns gradient classes … |
 | `src/hooks/__tests__/useAuditTrail.test.ts` | 12 | fetchAuditTrail · lê pelo leitor mascarado com a organização ativa · pagina via _limit/_offset a partir de page/pageSize (1-indexada) · envia o período como timestamps ISO inclusivos … |
 | `src/lib/__tests__/exportCSV.test.ts` | 12 | sanitizeCell · prefixes formula injection with a quote · does not corrupt legitimate negative numbers · still blocks a non-numeric string that merely starts with - … |
 | `supabase/functions/_shared/__tests__/site-email.test.ts` | 12 | extrairEmails · descarta arquivo, dominio de lixo e caixa que nao responde · escolherEmail · prefere o dominio do site e depois o prefixo comercial … |

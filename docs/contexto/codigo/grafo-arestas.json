@@ -292,7 +292,6 @@
    "src/lib/write-guard.ts"
   ],
   "src/components/lux/CompanyDetailModal.tsx": [
-   "src/components/lux/LuxImage.tsx",
    "src/components/lux/company-detail/CopyButton.tsx",
    "src/components/lux/company-detail/FirmographicsPanel.tsx",
    "src/components/lux/company-detail/tabs/ConsentTab.tsx",
@@ -304,6 +303,7 @@
    "src/components/lux/company-detail/tabs/TechStackTab.tsx",
    "src/components/lux/company-detail/tabs/TimelineTab.tsx",
    "src/components/lux/company-filters-utils.ts",
+   "src/components/lux/stakeholders/stakeholder-utils.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",

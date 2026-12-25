@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a071a2eae56dd63b0ed21090f47470222e0cb70f",
+  "sha": "932b9bc0ec21958c771e01ea850d1dd0c1b83883",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-25 19:38 UTC",
+  "generated_at": "2026-12-25 20:20 UTC",
   "files_total": 2073,
   "code_files": 1779,
-  "code_lines": 255460
+  "code_lines": 255463
  },
  "version": "1.3.2",
- "facts_hash": "56a3937c40e375ce",
+ "facts_hash": "ba1d7bf5c8575717",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -49269,7 +49269,7 @@
   {
    "module": "src/components",
    "files": 465,
-   "lines": 76086,
+   "lines": 76089,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -79548,6 +79548,10 @@
    {
     "file": "src/components/lux/__tests__/StakeholderCard.test.tsx",
     "name": "getInitials returns first+last initials"
+   },
+   {
+    "file": "src/components/lux/__tests__/StakeholderCard.test.tsx",
+    "name": "getInitials devolve vazio para nome ausente"
    },
    {
     "file": "src/components/lux/__tests__/StakeholderCard.test.tsx",
@@ -127053,7 +127057,7 @@
   },
   "src/components/lux/CompanyDetailModal.tsx": {
    "path": "src/components/lux/CompanyDetailModal.tsx",
-   "lines": 430,
+   "lines": 425,
    "exports": [
     "const CompanyDetailModal"
    ],
@@ -129555,11 +129559,15 @@
   },
   "src/components/lux/__tests__/StakeholderCard.test.tsx": {
    "path": "src/components/lux/__tests__/StakeholderCard.test.tsx",
-   "lines": 92,
+   "lines": 99,
    "is_test": true,
+   "rule_comments": [
+    "E054: empresa sem nome (ou com espaços) não pode quebrar a ficha."
+   ],
    "tests": [
     "StakeholderCard utilities",
     "getInitials returns first+last initials",
+    "getInitials devolve vazio para nome ausente",
     "getSeniority returns correct config",
     "getScoreGradient returns gradient classes",
     "StakeholderCard",
@@ -135273,7 +135281,7 @@
   },
   "src/components/lux/stakeholders/stakeholder-utils.ts": {
    "path": "src/components/lux/stakeholders/stakeholder-utils.ts",
-   "lines": 26,
+   "lines": 27,
    "exports": [
     "const getSeniority",
     "const getScoreGradient",
@@ -163895,10 +163903,21 @@
   }
  },
  "git": {
-  "sha": "a071a2eae56dd63b0ed21090f47470222e0cb70f",
+  "sha": "932b9bc0ec21958c771e01ea850d1dd0c1b83883",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "932b9bc",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(empresa): ficha mostra as iniciais no lugar do logo bloqueado (E054 / I05-I15) (#766)",
+    "files": [
+     "src/components/lux/CompanyDetailModal.tsx",
+     "src/components/lux/__tests__/StakeholderCard.test.tsx",
+     "src/components/lux/stakeholders/stakeholder-utils.ts"
+    ]
+   },
    {
     "sha": "a071a2e",
     "date": "2026-12-25",
@@ -164355,18 +164374,6 @@
      "supabase/functions/rls-tests/index.ts",
      "supabase/functions/workflow-engine/index.ts"
     ]
-   },
-   {
-    "sha": "1ce60ee",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): a trava de login volta a valer para quem usa a tela (#735)",
-    "files": [
-     "src/hooks/__tests__/useRateLimit.registroLogin.test.ts",
-     "src/hooks/useRateLimit.ts",
-     "supabase/functions/auth-rate-limit/__tests__/preflight.test.ts",
-     "supabase/functions/auth-rate-limit/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -164393,6 +164400,10 @@
    [
     "src/components/lux/motion-variants.ts",
     3
+   ],
+   [
+    "src/components/lux/CompanyDetailModal.tsx",
+    2
    ],
    [
     "src/components/lux/integrations/ApiKeysPanel.tsx",
@@ -164444,10 +164455,6 @@
    ],
    [
     "docs/GAPS-ENTERPRISE.md",
-    2
-   ],
-   [
-    "supabase/functions/oracle-search-decisors/index.ts",
     2
    ]
   ]

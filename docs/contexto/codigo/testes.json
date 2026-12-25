@@ -890,12 +890,12 @@
   {
    "arquivo": "src/components/lux/__tests__/StakeholderCard.test.tsx",
    "tipo": "unit",
-   "linhas": 92,
+   "linhas": 99,
    "testa": [
     "src/components/lux/stakeholders/StakeholderCard.tsx",
     "src/components/lux/stakeholders/stakeholder-utils.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "src/components/lux/__tests__/StakeholderCriacao.test.tsx",

@@ -4,13 +4,13 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "a071a2eae56dd63b0ed21090f47470222e0cb70f",
+ "commit_do_grafo": "932b9bc0ec21958c771e01ea850d1dd0c1b83883",
  "grafo_atual": true,
  "nos": 12781,
- "arestas": 27758,
- "comunidades_total": 1157,
+ "arestas": 27759,
+ "comunidades_total": 1158,
  "relacoes": {
-  "calls": 3461,
+  "calls": 3462,
   "cites": 30,
   "contains": 9565,
   "defines": 20,
@@ -28,15 +28,15 @@
   "triggers": 166
  },
  "origem": {
-  "EXTRACTED": 26361,
+  "EXTRACTED": 26362,
   "INFERRED": 1397
  },
  "comunidades": [
   {
    "id": 0,
    "nome": "@tanstack/react-query",
-   "nos": 313,
-   "callables": 199,
+   "nos": 290,
+   "callables": 177,
    "arquivos": 94,
    "exemplos_arquivos": [
     "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -45,7 +45,7 @@
     "package.json",
     "src/components/lux/ICPConfigView.tsx",
     "src/components/lux/IntentSignalsView.tsx",
-    "src/components/lux/OrganizationsView.tsx",
+    "src/components/lux/MessageComposerDialog.tsx",
     "src/components/lux/PlacesApiNewToggle.tsx"
    ]
   },
@@ -69,8 +69,8 @@
   {
    "id": 2,
    "nome": "button.tsx",
-   "nos": 252,
-   "callables": 107,
+   "nos": 248,
+   "callables": 104,
    "arquivos": 67,
    "exemplos_arquivos": [
     "src/components/automation/WorkflowEditor.tsx",
@@ -86,9 +86,9 @@
   {
    "id": 3,
    "nome": "badge.tsx",
-   "nos": 162,
-   "callables": 85,
-   "arquivos": 42,
+   "nos": 195,
+   "callables": 109,
+   "arquivos": 45,
    "exemplos_arquivos": [
     "package.json",
     "src/components/lux/AIAgentView.tsx",
@@ -170,6 +170,23 @@
   },
   {
    "id": 8,
+   "nome": "OrganizationsView.tsx",
+   "nos": 95,
+   "callables": 59,
+   "arquivos": 22,
+   "exemplos_arquivos": [
+    "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "docs/estado/01-frontend.md",
+    "docs/qa/04-PLANO.md",
+    "src/components/lux/CompanyReviewsList.tsx",
+    "src/components/lux/OrganizationsView.tsx",
+    "src/components/lux/analytics/GoalsTab.tsx",
+    "src/components/lux/integrations/EmailAccountsAuditPanel.tsx",
+    "src/components/lux/organizations/InviteSection.tsx"
+   ]
+  },
+  {
+   "id": 9,
    "nome": "campaign-dispatch/index.ts",
    "nos": 90,
    "callables": 60,
@@ -186,7 +203,7 @@
    ]
   },
   {
-   "id": 9,
+   "id": 10,
    "nome": "public-api/index.ts",
    "nos": 90,
    "callables": 55,
@@ -203,7 +220,7 @@
    ]
   },
   {
-   "id": 10,
+   "id": 11,
    "nome": "webhook-dispatcher/index.ts",
    "nos": 85,
    "callables": 48,
@@ -220,7 +237,7 @@
    ]
   },
   {
-   "id": 11,
+   "id": 12,
    "nome": "tooltip.tsx",
    "nos": 83,
    "callables": 25,
@@ -237,7 +254,7 @@
    ]
   },
   {
-   "id": 12,
+   "id": 13,
    "nome": "gerar.mjs",
    "nos": 79,
    "callables": 13,
@@ -247,7 +264,7 @@
    ]
   },
   {
-   "id": 13,
+   "id": 14,
    "nome": "workflow-engine/index.ts",
    "nos": 77,
    "callables": 44,
@@ -264,7 +281,7 @@
    ]
   },
   {
-   "id": 14,
+   "id": 15,
    "nome": "fetchComPrazo",
    "nos": 76,
    "callables": 48,
@@ -281,7 +298,7 @@
    ]
   },
   {
-   "id": 15,
+   "id": 16,
    "nome": "generate.py",
    "nos": 73,
    "callables": 64,
@@ -291,7 +308,7 @@
    ]
   },
   {
-   "id": 16,
+   "id": 17,
    "nome": "@testing-library/react",
    "nos": 73,
    "callables": 17,
@@ -308,7 +325,7 @@
    ]
   },
   {
-   "id": 17,
+   "id": 18,
    "nome": "vitest",
    "nos": 67,
    "callables": 15,
@@ -325,7 +342,7 @@
    ]
   },
   {
-   "id": 18,
+   "id": 19,
    "nome": "dependencies",
    "nos": 65,
    "callables": 0,
@@ -335,7 +352,7 @@
    ]
   },
   {
-   "id": 19,
+   "id": 20,
    "nome": "package.json",
    "nos": 63,
    "callables": 0,
@@ -347,7 +364,7 @@
    ]
   },
   {
-   "id": 20,
+   "id": 21,
    "nome": "log-estruturado.ts",
    "nos": 63,
    "callables": 42,
@@ -364,7 +381,7 @@
    ]
   },
   {
-   "id": 21,
+   "id": 22,
    "nome": "graphify-local.mjs",
    "nos": 61,
    "callables": 36,
@@ -378,7 +395,7 @@
    ]
   },
   {
-   "id": 22,
+   "id": 23,
    "nome": "scripts",
    "nos": 61,
    "callables": 0,
@@ -388,7 +405,7 @@
    ]
   },
   {
-   "id": 23,
+   "id": 24,
    "nome": "Login.tsx",
    "nos": 59,
    "callables": 23,
@@ -405,7 +422,7 @@
    ]
   },
   {
-   "id": 24,
+   "id": 25,
    "nome": "gmaps-proxy/index.ts",
    "nos": 57,
    "callables": 29,
@@ -422,7 +439,7 @@
    ]
   },
   {
-   "id": 25,
+   "id": 26,
    "nome": "lib.mjs",
    "nos": 55,
    "callables": 45,
@@ -434,7 +451,7 @@
    ]
   },
   {
-   "id": 26,
+   "id": 27,
    "nome": "ref_node_child_process",
    "nos": 54,
    "callables": 15,
@@ -448,23 +465,6 @@
     "scripts/inventario/mudou-conteudo.unit.mjs",
     "scripts/lib/seguranca-processo.unit.mjs",
     "scripts/maintenance/typecheck.mjs"
-   ]
-  },
-  {
-   "id": 27,
-   "nome": "SettingsView.tsx",
-   "nos": 54,
-   "callables": 32,
-   "arquivos": 11,
-   "exemplos_arquivos": [
-    "src/components/lux/SettingsView.tsx",
-    "src/components/lux/StickySaveBar.tsx",
-    "src/components/lux/settings/ActiveSessionsPanel.tsx",
-    "src/components/lux/settings/AuditLogStreamPanel.tsx",
-    "src/components/lux/settings/ExposicaoDeVisitanteCard.tsx",
-    "src/components/lux/settings/RLSRegistryCoverage.tsx",
-    "src/components/lux/settings/WarmupPanel.tsx",
-    "src/components/lux/settings/crm-conectores.ts"
    ]
   },
   {
@@ -911,23 +911,6 @@
   },
   {
    "id": 59,
-   "nome": "CompanyReviewsList.tsx",
-   "nos": 39,
-   "callables": 23,
-   "arquivos": 9,
-   "exemplos_arquivos": [
-    "src/components/lux/CompanyReviewsList.tsx",
-    "src/components/lux/integrations/EmailAccountsAuditPanel.tsx",
-    "src/components/lux/organizations/InviteSection.tsx",
-    "src/components/lux/organizations/MemberRow.tsx",
-    "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
-    "src/components/lux/settings/AvatarUploader.tsx",
-    "src/components/ui/avatar.tsx",
-    "src/hooks/useCompanyReviews.ts"
-   ]
-  },
-  {
-   "id": 60,
    "nome": "oracle-search-decisors/index.ts",
    "nos": 39,
    "callables": 29,
@@ -941,7 +924,7 @@
    ]
   },
   {
-   "id": 61,
+   "id": 60,
    "nome": "orgErrorHandler.ts",
    "nos": 38,
    "callables": 24,
@@ -956,7 +939,7 @@
    ]
   },
   {
-   "id": 62,
+   "id": 61,
    "nome": "CommandPalette.tsx",
    "nos": 38,
    "callables": 17,
@@ -973,7 +956,7 @@
    ]
   },
   {
-   "id": 63,
+   "id": 62,
    "nome": "DlqHealthCard.tsx",
    "nos": 38,
    "callables": 22,
@@ -988,7 +971,7 @@
    ]
   },
   {
-   "id": 64,
+   "id": 63,
    "nome": "CircuitBreakerAlertSettingsCard.tsx",
    "nos": 37,
    "callables": 21,
@@ -1005,7 +988,7 @@
    ]
   },
   {
-   "id": 65,
+   "id": 64,
    "nome": "ONDA 4 — Funcionalidades incompletas (143–180)",
    "nos": 37,
    "callables": 0,
@@ -1015,7 +998,7 @@
    ]
   },
   {
-   "id": 66,
+   "id": 65,
    "nome": "Campanhas & Email",
    "nos": 37,
    "callables": 0,
@@ -1025,7 +1008,7 @@
    ]
   },
   {
-   "id": 67,
+   "id": 66,
    "nome": "social-signals.ts",
    "nos": 37,
    "callables": 25,
@@ -1038,7 +1021,7 @@
    ]
   },
   {
-   "id": 68,
+   "id": 67,
    "nome": "leadcontact-client.ts",
    "nos": 37,
    "callables": 27,
@@ -1054,7 +1037,7 @@
    ]
   },
   {
-   "id": 69,
+   "id": 68,
    "nome": "WebScrapeView.tsx",
    "nos": 36,
    "callables": 25,
@@ -1071,7 +1054,7 @@
    ]
   },
   {
-   "id": 70,
+   "id": 69,
    "nome": ".metadata",
    "nos": 35,
    "callables": 34,
@@ -1081,7 +1064,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 70,
    "nome": "news-signals.ts",
    "nos": 34,
    "callables": 24,
@@ -1094,7 +1077,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 71,
    "nome": "2. Inventário em números",
    "nos": 33,
    "callables": 0,
@@ -1104,7 +1087,7 @@
    ]
   },
   {
-   "id": 73,
+   "id": 72,
    "nome": "apify-gateway.ts",
    "nos": 33,
    "callables": 22,
@@ -1117,7 +1100,7 @@
    ]
   },
   {
-   "id": 74,
+   "id": 73,
    "nome": "email-writer-bulk/index.ts",
    "nos": 33,
    "callables": 21,
@@ -1131,7 +1114,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 74,
    "nome": "scim-core.ts",
    "nos": 33,
    "callables": 20,
@@ -1143,7 +1126,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 75,
    "nome": "scrape-queue-worker/index.ts",
    "nos": 32,
    "callables": 22,
@@ -1160,24 +1143,7 @@
    ]
   },
   {
-   "id": 77,
-   "nome": "GoalsTab.tsx",
-   "nos": 32,
-   "callables": 16,
-   "arquivos": 9,
-   "exemplos_arquivos": [
-    "docs/estado/01-frontend.md",
-    "docs/qa/04-PLANO.md",
-    "src/components/lux/analytics/GoalsTab.tsx",
-    "src/components/lux/monitoring/TentativasLoginPanel.tsx",
-    "src/components/lux/permissions/PermissionGate.tsx",
-    "src/hooks/__tests__/motivoDeFalhaAoCriarMeta.test.ts",
-    "src/hooks/usePermissions.ts",
-    "src/hooks/useSalesGoals.ts"
-   ]
-  },
-  {
-   "id": 78,
+   "id": 76,
    "nome": "ONDA 8 — Higiene: código morto, CI e observabilidade (278–300)",
    "nos": 31,
    "callables": 3,
@@ -1191,7 +1157,7 @@
    ]
   },
   {
-   "id": 79,
+   "id": 77,
    "nome": "useOracleV2.ts",
    "nos": 31,
    "callables": 18,
@@ -1202,6 +1168,28 @@
     "docs/audits/PLANO_REMOCAO_BITRIX24.md",
     "src/components/lux/lusha/OracleV2Panel.tsx",
     "src/hooks/useOracleV2.ts"
+   ]
+  },
+  {
+   "id": 78,
+   "nome": "devDependencies",
+   "nos": 31,
+   "callables": 0,
+   "arquivos": 1,
+   "exemplos_arquivos": [
+    "package.json"
+   ]
+  },
+  {
+   "id": 79,
+   "nome": "aggregations.ts",
+   "nos": 31,
+   "callables": 28,
+   "arquivos": 3,
+   "exemplos_arquivos": [
+    "src/components/lux/monitoring/DlqAlertSettingsCard.tsx",
+    "src/lib/dlq/__tests__/aggregations.test.ts",
+    "src/lib/dlq/aggregations.ts"
    ]
   }
  ],
@@ -1435,7 +1423,7 @@
    "rotulo": "SettingsView.tsx",
    "arquivo": "src/components/lux/SettingsView.tsx",
    "grau": 84,
-   "comunidade": "SettingsView.tsx"
+   "comunidade": "@tanstack/react-query"
   },
   {
    "id": "src_components_ui_card",
@@ -1498,7 +1486,7 @@
    "rotulo": "OrganizationsView.tsx",
    "arquivo": "src/components/lux/OrganizationsView.tsx",
    "grau": 76,
-   "comunidade": "@tanstack/react-query"
+   "comunidade": "OrganizationsView.tsx"
   },
   {
    "id": "ref_node_path",
@@ -1575,7 +1563,7 @@
    "rotulo": "GoalsTab.tsx",
    "arquivo": "src/components/lux/analytics/GoalsTab.tsx",
    "grau": 65,
-   "comunidade": "GoalsTab.tsx"
+   "comunidade": "OrganizationsView.tsx"
   },
   {
    "id": "src_components_ui_card_cardtitle",
@@ -2057,7 +2045,7 @@
   "docs/AUTOMACAO_LOCAL.md": "Automação local — Promo_Lux_V2",
   "docs/DATA_DICTIONARY.md": "Dicionário de Dados — negócio → tabela",
   "docs/ESTADO_ATUAL.md": "ESTADO ATUAL DO SISTEMA — LUX IA",
-  "docs/FUNCIONALIDADES.md": "CompaniesView.tsx",
+  "docs/FUNCIONALIDADES.md": "StakeholderCard.tsx",
   "docs/GAPS-ENTERPRISE.md": "Itens IMPLEMENTADO (prova de cobertura)",
   "docs/LGPD-DPA.md": "fetchComPrazo",
   "docs/LGPD-DPIA.md": "DPIA — Avaliação de Impacto à Proteção de Dados (LGPD art. 38 / ANPD)",
@@ -2113,14 +2101,14 @@
   "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs": "scan.mjs",
   "docs/auditoria-orfaos/2026-12-23/README.md": "8. Correções a relatórios anteriores desta mesma auditoria",
   "docs/auditoria-planejado/00-RESUMO.md": "auditoria-planejado/00-RESUMO.md",
-  "docs/auditoria-planejado/01-funcionalidades-frontend.md": "CompaniesView.tsx",
+  "docs/auditoria-planejado/01-funcionalidades-frontend.md": "sanitize.ts",
   "docs/auditoria-planejado/02-gaps-enterprise.md": "@tanstack/react-query",
   "docs/auditoria-planejado/03-qa-plano-001-147.md": "helpers/supabase.ts",
   "docs/auditoria-planejado/04-qa-plano-148-300-achados-cenarios.md": "@tanstack/react-query",
   "docs/auditoria-planejado/05-integracoes-lgpd.md": "Itens AUSENTE / PARCIAL / NÃO VERIFICÁVEL (detalhe)",
   "docs/auditoria-planejado/06-backend-banco.md": "10 gaps mais graves",
   "docs/auditoria-planejado/07-adrs-infra-pendencias.md": "Fatos transversais (provados, usados em vários itens)",
-  "docs/auditoria-planejado/08-reverificacao-2026-12-05.md": "CompaniesView.tsx",
+  "docs/auditoria-planejado/08-reverificacao-2026-12-05.md": "Itens AUSENTE / PARCIAL / NÃO VERIFICÁVEL (detalhe)",
   "docs/auditoria-planejado/09-verificacao-banco-front-2026-12-12.md": "WebScrapeExtractPanel.test.tsx",
   "docs/auditoria-planejado/10-situacao-real-dos-achados-2026-12-12.md": "AuthContext.tsx",
   "docs/auditoria-planejado/11-auditoria-descartes-2026-12-13.md": "Auditoria dos descartes — 103 PRs fechadas e branches (2026-12-13)",
@@ -2151,7 +2139,7 @@
   "docs/plano-execucao-2026-12-25/etapas/onda-1-acesso-e-publicacao-1.md": "PermissionsMatrix.tsx",
   "docs/plano-execucao-2026-12-25/etapas/onda-1-acesso-e-publicacao-2.md": "Onda 1: Publicação presa e acesso indevido — E015 a E023",
   "docs/plano-execucao-2026-12-25/etapas/onda-1-acesso-e-publicacao-3.md": "PLANO_200_ETAPAS.md",
-  "docs/plano-execucao-2026-12-25/etapas/onda-2-tela-diz-a-verdade-1.md": "execucao.ts",
+  "docs/plano-execucao-2026-12-25/etapas/onda-2-tela-diz-a-verdade-1.md": "Onda 2: A tela mostra a verdade — E034 a E043",
   "docs/plano-execucao-2026-12-25/etapas/onda-2-tela-diz-a-verdade-2.md": "PLANO_200_ETAPAS.md",
   "docs/plano-execucao-2026-12-25/etapas/onda-3-gasto-e-integracoes-1.md": "org-credit-budget.ts",
   "docs/plano-execucao-2026-12-25/etapas/onda-3-gasto-e-integracoes-2.md": "Onda 3: Gasto, campanhas e integrações — E068 a E078",
@@ -2335,7 +2323,7 @@
   "scripts/supabase_snapshot/README.md": "supabase-snapshot",
   "scripts/supabase_snapshot/snapshot.py": "main",
   "scripts/supabase_snapshot/test_snapshot.py": "SnapshotCallerFreshnessTests",
-  "src/App.tsx": "App.tsx",
+  "src/App.tsx": "ProtectedRoute",
   "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx": "unsaved-changes-context.ts",
   "src/__tests__/botoes-com-manipulador.test.ts": "botoes-com-manipulador.test.ts",
   "src/__tests__/cabecalhos-de-seguranca.test.ts": "cabecalhos-de-seguranca.test.ts",
@@ -2362,13 +2350,13 @@
   "src/components/lux/ChangelogDialog.tsx": "utils.ts",
   "src/components/lux/CommandPalette.tsx": "View",
   "src/components/lux/CompaniesMapView.tsx": "CompaniesMapView.tsx",
-  "src/components/lux/CompaniesView.tsx": "CompaniesView.tsx",
+  "src/components/lux/CompaniesView.tsx": "LifecycleFunnel.tsx",
   "src/components/lux/CompanyDetailModal.tsx": "badge.tsx",
   "src/components/lux/CompanyFilters.tsx": "CompanyFilters.tsx",
   "src/components/lux/CompanyOpenHours.tsx": "CompanyOpenHours.tsx",
   "src/components/lux/CompanyPagination.tsx": "CompaniesView.tsx",
   "src/components/lux/CompanyPicker.tsx": "CommandPalette.tsx",
-  "src/components/lux/CompanyReviewsList.tsx": "CompanyReviewsList.tsx",
+  "src/components/lux/CompanyReviewsList.tsx": "OrganizationsView.tsx",
   "src/components/lux/CompanyTable.tsx": "company-filters-utils.ts",
   "src/components/lux/ConnectionStatus.tsx": "Index.tsx",
   "src/components/lux/DashboardView.tsx": "utils.ts",
@@ -2399,7 +2387,7 @@
   "src/components/lux/OrgErrorBanner.tsx": "orgErrorHandler.ts",
   "src/components/lux/OrgProxiesView.tsx": "cn",
   "src/components/lux/OrgViolationsView.tsx": "react",
-  "src/components/lux/OrganizationsView.tsx": "@tanstack/react-query",
+  "src/components/lux/OrganizationsView.tsx": "OrganizationsView.tsx",
   "src/components/lux/PageTransition.tsx": "PageTransition.tsx",
   "src/components/lux/PlacesApiNewToggle.tsx": "@tanstack/react-query",
   "src/components/lux/PlacesApiUsageCard.tsx": "cn",
@@ -2408,13 +2396,13 @@
   "src/components/lux/RecycleBinView.tsx": "cn",
   "src/components/lux/SafeHTML.test.tsx": "sanitize.ts",
   "src/components/lux/SafeHTML.tsx": "sanitize.ts",
-  "src/components/lux/ScrapeResultsView.tsx": "@tanstack/react-query",
+  "src/components/lux/ScrapeResultsView.tsx": "badge.tsx",
   "src/components/lux/SeloVisibilidade.tsx": "button.tsx",
-  "src/components/lux/SettingsView.tsx": "SettingsView.tsx",
+  "src/components/lux/SettingsView.tsx": "@tanstack/react-query",
   "src/components/lux/StakeholderFinderView.tsx": "StakeholderFinderView",
   "src/components/lux/StatsGrid.tsx": "StatsGrid.tsx",
   "src/components/lux/StepProgress.tsx": "8. Correções a relatórios anteriores desta mesma auditoria",
-  "src/components/lux/StickySaveBar.tsx": "SettingsView.tsx",
+  "src/components/lux/StickySaveBar.tsx": "button.tsx",
   "src/components/lux/ThemeToggle.tsx": "CircuitBreakerAlertSettingsCard.tsx",
   "src/components/lux/TopProgressBar.tsx": "ONDA 8 — Higiene: código morto, CI e observabilidade (278–300)",
   "src/components/lux/UnsavedChangesDialog.tsx": "unsaved-changes-context.ts",
@@ -2579,7 +2567,7 @@
   "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx": "@testing-library/react",
   "src/components/lux/icons/LinkedinIcon.tsx": "StakeholderCard.tsx",
   "src/components/lux/integrations/ApiDocsCard.tsx": "Itens IMPLEMENTADO (prova de cobertura)",
-  "src/components/lux/integrations/ApiKeysPanel.tsx": "GAPS-ENTERPRISE.md (§2.7 Integrações & API)",
+  "src/components/lux/integrations/ApiKeysPanel.tsx": "@tanstack/react-query",
   "src/components/lux/integrations/AuthUrlConfirmDialog.tsx": "button.tsx",
   "src/components/lux/integrations/BiEmbedPanel.tsx": "EmbedBI.tsx",
   "src/components/lux/integrations/DeliverabilityCheckDialog.tsx": "button.tsx",
@@ -2682,7 +2670,7 @@
   "src/components/lux/monitoring/SourceComparisonSummary.tsx": "sourceQualityReport.ts",
   "src/components/lux/monitoring/SourceComparisonTable.tsx": "sourceQualityReport.ts",
   "src/components/lux/monitoring/SystemRecoveryPanel.tsx": "react",
-  "src/components/lux/monitoring/TentativasLoginPanel.tsx": "GoalsTab.tsx",
+  "src/components/lux/monitoring/TentativasLoginPanel.tsx": "TentativasLoginPanel.tsx",
   "src/components/lux/monitoring/VaultCookiesPanel.tsx": "VaultCookiesPanel.tsx",
   "src/components/lux/monitoring/WebScrapeExtractPanel.tsx": "WebScrapeView.tsx",
   "src/components/lux/monitoring/WebScrapeView.tsx": "WebScrapeView.tsx",
@@ -2719,23 +2707,23 @@
   "src/components/lux/onboarding/tour-position.ts": "OnboardingTour.tsx",
   "src/components/lux/organizations/ActivityHistory.tsx": "ActivityHistory.tsx",
   "src/components/lux/organizations/InviteSection.tsx": "button.tsx",
-  "src/components/lux/organizations/MemberRow.tsx": "CompanyReviewsList.tsx",
+  "src/components/lux/organizations/MemberRow.tsx": "OrganizationsView.tsx",
   "src/components/lux/organizations/MembershipAuditDetailSheet.tsx": "badge.tsx",
   "src/components/lux/organizations/MembershipAuditLog.tsx": "button.tsx",
-  "src/components/lux/organizations/TeamsSection.tsx": "@tanstack/react-query",
+  "src/components/lux/organizations/TeamsSection.tsx": "OrganizationsView.tsx",
   "src/components/lux/organizations/TransferRecordsDialog.tsx": "button.tsx",
-  "src/components/lux/organizations/WorkspaceSelector.tsx": "@tanstack/react-query",
+  "src/components/lux/organizations/WorkspaceSelector.tsx": "OrganizationsView.tsx",
   "src/components/lux/organizations/WorkspaceSwitcher.tsx": "cn",
-  "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx": "CompanyReviewsList.tsx",
+  "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx": "OrganizationsView.tsx",
   "src/components/lux/permissions/PermissionGate.tsx": "PermissionsMatrix.tsx",
   "src/components/lux/permissions/PermissionsMatrix.tsx": "PermissionsMatrix.tsx",
   "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx": "@testing-library/react",
   "src/components/lux/security/OrgViolationAlertsPanel.tsx": "react",
   "src/components/lux/settings/AccountDeletionPanel.tsx": "useAccountDeletion.ts",
-  "src/components/lux/settings/ActiveSessionsPanel.tsx": "SettingsView.tsx",
+  "src/components/lux/settings/ActiveSessionsPanel.tsx": "ActiveSessionsPanel.tsx",
   "src/components/lux/settings/AuditLogExportPanel.tsx": "@tanstack/react-query",
-  "src/components/lux/settings/AuditLogStreamPanel.tsx": "SettingsView.tsx",
-  "src/components/lux/settings/AvatarUploader.tsx": "CompanyReviewsList.tsx",
+  "src/components/lux/settings/AuditLogStreamPanel.tsx": "AuditLogStreamPanel.tsx",
+  "src/components/lux/settings/AvatarUploader.tsx": "OrganizationsView.tsx",
   "src/components/lux/settings/CrmPanel.tsx": "@tanstack/react-query",
   "src/components/lux/settings/DsarPanel.tsx": "useDsar.ts",
   "src/components/lux/settings/ExposicaoDeVisitanteCard.tsx": "@tanstack/react-query",
@@ -2748,11 +2736,11 @@
   "src/components/lux/settings/PiiMaskingPanel.tsx": "Itens IMPLEMENTADO (prova de cobertura)",
   "src/components/lux/settings/PushNotificationsPanel.tsx": "usePushSubscription.ts",
   "src/components/lux/settings/RLSDiscoveryView.tsx": "button.tsx",
-  "src/components/lux/settings/RLSRegistryCoverage.tsx": "SettingsView.tsx",
-  "src/components/lux/settings/RLSVerificationPanel.tsx": "button.tsx",
+  "src/components/lux/settings/RLSRegistryCoverage.tsx": "badge.tsx",
+  "src/components/lux/settings/RLSVerificationPanel.tsx": "badge.tsx",
   "src/components/lux/settings/RestosDeEmpresaApagadaCard.tsx": "@tanstack/react-query",
   "src/components/lux/settings/ScimPanel.tsx": "Reverificação — o que dos docs ainda não está implementado (2026-12-05)",
-  "src/components/lux/settings/WarmupPanel.tsx": "SettingsView.tsx",
+  "src/components/lux/settings/WarmupPanel.tsx": "@tanstack/react-query",
   "src/components/lux/settings/__tests__/AccountDeletionPanel.test.tsx": "@testing-library/react",
   "src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx": "@testing-library/react",
   "src/components/lux/settings/__tests__/AvatarUploader.test.tsx": "AvatarUploader.test.tsx",
@@ -2763,7 +2751,7 @@
   "src/components/lux/settings/__tests__/OrgMfaPolicyPanel.test.tsx": "vitest",
   "src/components/lux/settings/__tests__/RestosDeEmpresaApagadaCard.test.tsx": "RestosDeEmpresaApagadaCard.test.tsx",
   "src/components/lux/settings/__tests__/ScimPanel.test.tsx": "@testing-library/react",
-  "src/components/lux/settings/crm-conectores.ts": "SettingsView.tsx",
+  "src/components/lux/settings/crm-conectores.ts": "@tanstack/react-query",
   "src/components/lux/skeletons/DashboardSkeleton.tsx": "view-skeleton-map.tsx",
   "src/components/lux/skeletons/SkeletonPrimitives.tsx": "view-skeleton-map.tsx",
   "src/components/lux/skeletons/ViewSkeletons.tsx": "view-skeleton-map.tsx",
@@ -2778,7 +2766,7 @@
   "src/components/lux/workflows/WorkflowCard.tsx": "button.tsx",
   "src/components/ui/alert-dialog.tsx": "cn",
   "src/components/ui/alert.tsx": "react",
-  "src/components/ui/avatar.tsx": "CompanyReviewsList.tsx",
+  "src/components/ui/avatar.tsx": "OrganizationsView.tsx",
   "src/components/ui/badge-variants.ts": "badge.tsx",
   "src/components/ui/badge.tsx": "badge.tsx",
   "src/components/ui/breadcrumb.tsx": "AppBreadcrumbs.tsx",
@@ -2819,7 +2807,7 @@
   "src/contexts/auth-context.ts": "@tanstack/react-query",
   "src/contexts/demo-context.ts": "utils.ts",
   "src/hooks/__tests__/contagemTotalListas.test.ts": "useEmailAccountAuditLog.ts",
-  "src/hooks/__tests__/motivoDeFalhaAoCriarMeta.test.ts": "GoalsTab.tsx",
+  "src/hooks/__tests__/motivoDeFalhaAoCriarMeta.test.ts": "OrganizationsView.tsx",
   "src/hooks/__tests__/motivoDeFalhaAoReiniciar.test.ts": "CircuitBreakerPanel.tsx",
   "src/hooks/__tests__/orgCacheKeys.test.ts": "@tanstack/react-query",
   "src/hooks/__tests__/orgGateQueries.test.ts": "useAuditTrail.ts",
@@ -2870,12 +2858,12 @@
   "src/hooks/use-mobile.tsx": "use-mobile.tsx",
   "src/hooks/use-toast.ts": "badge.tsx",
   "src/hooks/useAccountDeletion.ts": "useAccountDeletion.ts",
-  "src/hooks/useActiveSessions.ts": "SettingsView.tsx",
+  "src/hooks/useActiveSessions.ts": "ActiveSessionsPanel.tsx",
   "src/hooks/useApiKeys.ts": "@tanstack/react-query",
   "src/hooks/useApiLatency.ts": "ApiLatencyPanel.tsx",
   "src/hooks/useApiLatencyAlertSettings.ts": "CircuitBreakerAlertSettingsCard.tsx",
   "src/hooks/useAuditLogExport.ts": "@tanstack/react-query",
-  "src/hooks/useAuditLogStreams.ts": "SettingsView.tsx",
+  "src/hooks/useAuditLogStreams.ts": "AuditLogStreamPanel.tsx",
   "src/hooks/useAuditTrail.ts": "useAuditTrail.ts",
   "src/hooks/useAutomationLogs.ts": "DlqHealthCard.tsx",
   "src/hooks/useAutomationsMonitor.ts": "getActiveOrgId",
@@ -2887,12 +2875,12 @@
   "src/hooks/useCircuitBreakerAlerts.ts": "CircuitBreakerHistoryCard.test.tsx",
   "src/hooks/useCircuitBreakers.ts": "CircuitBreakerPanel.tsx",
   "src/hooks/useCnpjAutoEnrichSetting.ts": "@tanstack/react-query",
-  "src/hooks/useCnpjEnrich.ts": "CompaniesView.tsx",
+  "src/hooks/useCnpjEnrich.ts": "useCnpjEnrich.ts",
   "src/hooks/useCnpjEnrichFailures.ts": "useCnpjEnrich.ts",
   "src/hooks/useCompanyDetails.ts": "ConsentTab.tsx",
   "src/hooks/useCompanyFirmographics.ts": "button.tsx",
   "src/hooks/useCompanyLifecycle.ts": "lifecycleLabel",
-  "src/hooks/useCompanyReviews.ts": "CompanyReviewsList.tsx",
+  "src/hooks/useCompanyReviews.ts": "OrganizationsView.tsx",
   "src/hooks/useCompanySocialSignals.ts": "social-signals.ts",
   "src/hooks/useConfirm.tsx": "cn",
   "src/hooks/useConfirmarAcao.ts": "button.tsx",
@@ -2930,7 +2918,7 @@
   "src/hooks/useLostReasons.ts": "@tanstack/react-query",
   "src/hooks/useLushaCreditUsage.ts": "useLushaCreditUsage.ts",
   "src/hooks/useMFA.ts": "@tanstack/react-query",
-  "src/hooks/useMembershipAuditLog.ts": "@tanstack/react-query",
+  "src/hooks/useMembershipAuditLog.ts": "badge.tsx",
   "src/hooks/useMessageChannels.ts": "@tanstack/react-query",
   "src/hooks/useNavigationHistory.ts": "View",
   "src/hooks/useNextBestActions.ts": "useNextBestActions.ts",
@@ -2943,7 +2931,7 @@
   "src/hooks/useOrgMfaPolicy.ts": "AuthContext.tsx",
   "src/hooks/useOrgProxies.ts": "@tanstack/react-query",
   "src/hooks/useOrgRateLimit.ts": "WebScrapeView.tsx",
-  "src/hooks/useOrganizations.ts": "@tanstack/react-query",
+  "src/hooks/useOrganizations.ts": "button.tsx",
   "src/hooks/usePapeisGlobais.ts": "useConfirm",
   "src/hooks/usePartitionAdvisories.ts": "VaultCookiesPanel.tsx",
   "src/hooks/usePermissions.ts": "react",
@@ -2976,12 +2964,12 @@
   "src/hooks/useSwipeGesture.ts": "Index.tsx",
   "src/hooks/useSyncedState.ts": "react",
   "src/hooks/useTaskReminders.ts": "@tanstack/react-query",
-  "src/hooks/useTentativasLogin.ts": "GoalsTab.tsx",
+  "src/hooks/useTentativasLogin.ts": "TentativasLoginPanel.tsx",
   "src/hooks/useThemeColors.ts": "PerformanceChart.tsx",
   "src/hooks/useUnsavedChanges.tsx": "unsaved-changes-context.ts",
   "src/hooks/useVirtualCompanies.ts": "CompanyTable.integration.test.tsx",
   "src/hooks/useVirtualization.ts": "CompanyTable.integration.test.tsx",
-  "src/hooks/useWarmupProfile.ts": "sanitize.ts",
+  "src/hooks/useWarmupProfile.ts": "@tanstack/react-query",
   "src/hooks/useWebScrape.ts": "sanitize.ts",
   "src/hooks/useWebhooks.ts": "@tanstack/react-query",
   "src/hooks/useWeeklyPerformance.ts": "utils.ts",
@@ -3063,7 +3051,7 @@
   "src/lib/api/enrichmentCost.ts": "EnrichmentCostPanel.tsx",
   "src/lib/api/gmaps.ts": "CompaniesMapView.tsx",
   "src/lib/api/workflows.ts": "button.tsx",
-  "src/lib/apiRateLimit.ts": "GAPS-ENTERPRISE.md (§2.7 Integrações & API)",
+  "src/lib/apiRateLimit.ts": "apiRateLimit.ts",
   "src/lib/attribution.ts": "useAtribuicao.ts",
   "src/lib/audio-ligacao.ts": "DealDetailDrawer",
   "src/lib/bi-embed.ts": "EmbedBI.tsx",
@@ -3381,7 +3369,7 @@
   "supabase/functions/_shared/workflow-phases.ts": "execucao.ts",
   "supabase/functions/_shared/workflow-steps.ts": "execucao.ts",
   "supabase/functions/admin-list-companies/index.ts": "ref_https",
-  "supabase/functions/ai-agent/index.ts": "useAccountDeletion.ts",
+  "supabase/functions/ai-agent/index.ts": "public-api/index.ts",
   "supabase/functions/audit-stream-runner/index.ts": "webhook-dispatcher/index.ts",
   "supabase/functions/auth-rate-limit/__tests__/preflight.test.ts": "ref_https",
   "supabase/functions/auth-rate-limit/index.ts": "ref_https",

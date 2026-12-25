@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a071a2eae56dd63b0ed21090f47470222e0cb70f",
+  "commit": "932b9bc0ec21958c771e01ea850d1dd0c1b83883",
   "branch": "main",
-  "data_commit": "2026-12-25T19:14:22Z",
+  "data_commit": "2026-12-25T20:04:05Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "932b9bc",
+    "data": "2026-12-25",
+    "assunto": "fix(empresa): ficha mostra as iniciais no lugar do logo bloqueado (E054 / I05-I15) (#766)"
+   },
    {
     "sha": "a071a2e",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "564d458",
     "data": "2026-12-24",
     "assunto": "chore(deps)(deps): Bump hono from 4.13.18 to 4.13.28 (#726)"
-   },
-   {
-    "sha": "2057706",
-    "data": "2026-12-24",
-    "assunto": "fix(mapa): csp dos icones do leaflet, replay publico no db-guards e rls de 3 tabelas (#742)"
    }
   ],
-  "arquivos_mudados_7d": 564,
+  "arquivos_mudados_7d": 566,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 906
+    "mudancas": 908
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -226,20 +226,20 @@
     "mudancas": 16
    },
    {
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+    "mudancas": 16
+   },
+   {
     "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 16
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-    "mudancas": 15
-   },
-   {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 15
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 14
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2048,
   "arquivos_codigo": 1252,
-  "linhas_codigo": 204126,
+  "linhas_codigo": 204129,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -584,7 +584,7 @@
   },
   "src/components": {
    "arquivos": 465,
-   "linhas": 76086
+   "linhas": 76089
   },
   "src/contexts": {
    "arquivos": 10,

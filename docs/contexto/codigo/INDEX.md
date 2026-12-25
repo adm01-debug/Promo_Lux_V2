@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a071a2eae56dd63b0ed21090f47470222e0cb70f` (2026-12-25T19:14:22Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `932b9bc0ec21958c771e01ea850d1dd0c1b83883` (2026-12-25T20:04:05Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2048 |
 | arquivos_codigo | 1252 |
-| linhas_codigo | 204126 |
+| linhas_codigo | 204129 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -302,8 +302,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12781 nós · 27758 arestas · 1157 comunidades · grafo do commit `a071a2ea`
-- comunidades maiores: @tanstack/react-query (313), react (266), button.tsx (252), badge.tsx (162), ref_https (158), ref_node_fs (122), cn (120), utils.ts (105), campaign-dispatch/index.ts (90), public-api/index.ts (90), webhook-dispatcher/index.ts (85), tooltip.tsx (83)
+- 12781 nós · 27759 arestas · 1158 comunidades · grafo do commit `932b9bc0`
+- comunidades maiores: @tanstack/react-query (290), react (266), button.tsx (248), badge.tsx (195), ref_https (158), ref_node_fs (122), cn (120), utils.ts (105), OrganizationsView.tsx (95), campaign-dispatch/index.ts (90), public-api/index.ts (90), webhook-dispatcher/index.ts (85)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -315,10 +315,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (20)
 - supabase/config.toml (17)
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (16)
+- src/components/lux/CompanyDetailModal.tsx (16)
 - src/integrations/supabase/withOrg.ts (16)
-- src/App.tsx (15)
-- src/components/lux/CompanyDetailModal.tsx (15)
 - src/integrations/supabase/__tests__/org-scoped-tables.fixture.json (15)
+- src/App.tsx (14)
 - src/components/lux/CampaignsView.tsx (14)
 - .github/workflows/ci.yml (13)
 - docs/auditoria-planejado/08-reverificacao-2026-12-05.md (13)
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-25 `932b9bc` fix(empresa): ficha mostra as iniciais no lugar do logo bloqueado (E054 / I05-I15) (#766)
 - 2026-12-25 `a071a2e` fix(seguranca): planilha exportada nao executa formula vinda de fora (#765)
 - 2026-12-25 `4712982` test(e2e): login das provas com a verificacao antirrobo ligada (E028 / A-021) (#760)
 - 2026-12-25 `ee51449` fix(ui): telas de lista mostram falha em vez de vazio (E046 / A-096) (#758)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `5ff9fdc` feat(ux): animacao em cascata do PageTransition volta a funcionar (#752)
 - 2026-12-24 `74ecf3e` feat(workspaces): excluir workspace passa a funcionar de verdade (#751)
 - 2026-12-24 `a89eb00` fix(ci): autentica no ghcr para o guarda do banco conseguir baixar a imagem de replay (#744)
-- 2026-12-24 `df2d52a` fix(rls): criar workspace devolvia 403 porque o returning esbarrava no SELECT (#747)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
