@@ -281,7 +281,7 @@ export const WorkflowsView = () => {
                         <div className={cn("rounded-md border px-2 py-1.5 flex items-center gap-1.5 whitespace-nowrap", stepColors[step.type])}>
                           {stepIcons[step.type]}<span className="text-[10px] font-medium">{step.label}</span>
                         </div>
-                        {i < selectedSteps.length - 1 && <ArrowRight className="h-3 w-3 text-muted-foreground/40 flex-shrink-0" />}
+                        {i < selectedSteps.length - 1 && <ArrowRight className="h-3 w-3 text-muted-foreground flex-shrink-0" />}
                       </div>
                     ))}
                   </div>

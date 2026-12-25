@@ -197,7 +197,7 @@ export function InstagramConnectionPanel() {
                 <div className="space-y-1.5 pt-2 border-t border-border/40">
                   <div className="text-muted-foreground font-medium">Como configurar</div>
                   <p className="text-foreground/80">{docs.where}</p>
-                  <p className="text-muted-foreground/80">{p.hint}</p>
+                  <p className="text-muted-foreground">{p.hint}</p>
                   <a
                     href={docs.url}
                     target="_blank"

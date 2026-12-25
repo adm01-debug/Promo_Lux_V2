@@ -119,7 +119,7 @@ export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onTog
                 <div className={cn("h-7 w-7 rounded-md flex items-center justify-center border", stepColors[step.type])}>
                   {stepIcons[step.type] || <Globe className="h-3.5 w-3.5" />}
                 </div>
-                {si < steps.length - 1 && <ArrowRight className="h-3 w-3 text-muted-foreground/50" />}
+                {si < steps.length - 1 && <ArrowRight className="h-3 w-3 text-muted-foreground" />}
               </div>
             ))}
           </div>
@@ -157,7 +157,7 @@ export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onTog
                       </div>
                       {step.provider && <p className="text-[10px] opacity-70">{step.provider}</p>}
                     </div>
-                    {si < steps.length - 1 && <ArrowRight className="h-4 w-4 text-muted-foreground/40 flex-shrink-0" />}
+                    {si < steps.length - 1 && <ArrowRight className="h-4 w-4 text-muted-foreground flex-shrink-0" />}
                   </motion.div>
                 ))}
               </div>

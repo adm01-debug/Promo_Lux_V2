@@ -406,7 +406,7 @@ export const StakeholderFinderView = () => {
           <h2 className="text-2xl font-bold text-foreground flex items-center gap-2"><Users className="h-6 w-6 text-primary" /> Stakeholder Finder</h2>
           <p className="text-sm text-muted-foreground mt-1">Descubra decisores e influenciadores — {stakeholdersTotal} stakeholders mapeados</p>
           {resumo?.truncado && (
-            <p className="text-[10px] text-muted-foreground/70 mt-0.5">
+            <p className="text-[10px] text-muted-foreground mt-0.5">
               Cartões de resumo e contagens dos filtros calculados sobre os primeiros {TETO_AMOSTRA_RESUMO.toLocaleString("pt-BR")} stakeholders; a lista e o total acima vêm completos do servidor.
             </p>
           )}
@@ -513,7 +513,7 @@ export const StakeholderFinderView = () => {
             <ViewSkeleton />
           ) : filtered.length === 0 ? (
             <div className="glass rounded-lg p-12 text-center">
-              <UserX className="h-10 w-10 text-muted-foreground/30 mx-auto" />
+              <UserX className="h-10 w-10 text-muted-foreground mx-auto" />
               <p className="text-sm text-muted-foreground mt-2">Nenhum stakeholder encontrado</p>
               {totalFilters > 0 && <button onClick={clearFilters} className="text-xs text-primary hover:underline mt-1">Limpar filtros</button>}
             </div>

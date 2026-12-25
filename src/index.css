@@ -6,6 +6,14 @@
 @layer base {
   :root {
     --radius: 0.75rem;
+    /* E049: uma amostra de cada pele, lida pelo seletor de pele do topo.
+       Fica fora dos temas de proposito: a bolinha mostra a pele, nao o tema. */
+    --skin-gold: 45 100% 55%;
+    --skin-blue: 210 100% 58%;
+    --skin-green: 155 85% 50%;
+    --skin-red: 0 85% 58%;
+    --skin-purple: 270 85% 60%;
+    --skin-orange: 25 95% 55%;
   }
 
   /* E046/E048 — papel TEXTO das cores semanticas. --primary/--destructive sao usadas

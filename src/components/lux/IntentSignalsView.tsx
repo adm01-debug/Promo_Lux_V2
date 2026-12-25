@@ -598,7 +598,7 @@ export const IntentSignalsView = () => {
                         </div>
                         <p className="text-sm text-foreground">{sig.signal}</p>
                         {sig.details && <p className="text-xs text-muted-foreground mt-1">{sig.details}</p>}
-                        <p className="text-[10px] text-muted-foreground/60 mt-1">
+                        <p className="text-[10px] text-muted-foreground mt-1">
                           {(() => {
                             try { return formatDistanceToNow(new Date(sig.created_at), { addSuffix: true, locale: ptBR }); }
                             catch { return sig.created_at; }

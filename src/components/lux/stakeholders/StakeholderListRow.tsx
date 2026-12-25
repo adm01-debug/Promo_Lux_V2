@@ -85,7 +85,7 @@ export const StakeholderListRow = ({ stakeholder: s, index, copiedEmail, onCopyE
             </a>
           )}
           {!s.email && !s.linkedin_url && !onEdit && (
-            <span className="text-[9px] text-muted-foreground/40">—</span>
+            <span className="text-[9px] text-muted-foreground">—</span>
           )}
           {onEdit && (
             <button

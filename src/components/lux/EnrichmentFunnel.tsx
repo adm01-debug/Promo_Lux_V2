@@ -147,7 +147,7 @@ export const EnrichmentFunnel = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 + i * 0.15 }}
                 >
-                  <ArrowDown className="h-3 w-3 text-muted-foreground/40" />
+                  <ArrowDown className="h-3 w-3 text-muted-foreground" />
                 </motion.div>
               </div>
             )}

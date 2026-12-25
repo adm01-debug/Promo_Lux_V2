@@ -150,7 +150,7 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
           </a>
         )}
         {!s.email && !s.linkedin_url && (
-          <span className="text-[10px] text-muted-foreground/50 italic">Sem dados de contato</span>
+          <span className="text-[10px] text-muted-foreground italic">Sem dados de contato</span>
         )}
       </div>
 

@@ -105,7 +105,7 @@ export const DashboardView = ({ onNavigate }: DashboardViewProps) => {
                   <p className="text-xs text-muted-foreground">
                     Não foi possível carregar o desempenho dos últimos 7 dias.
                   </p>
-                  <p className="text-[10px] text-muted-foreground/70">
+                  <p className="text-[10px] text-muted-foreground">
                     Os números ficam ocultos para não exibir zeros falsos.
                   </p>
                 </div>
