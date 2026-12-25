@@ -7,7 +7,12 @@ function tabelaFalsa(resultado: { data: unknown; error: unknown }) {
     select: vi.fn((...a: unknown[]) => (chamadas.push(["select", a]), builder)),
     eq: vi.fn((...a: unknown[]) => (chamadas.push(["eq", a]), builder)),
     order: vi.fn((...a: unknown[]) => (chamadas.push(["order", a]), builder)),
-    limit: vi.fn((...a: unknown[]) => (chamadas.push(["limit", a]), Promise.resolve(resultado))),
+    limit: vi.fn(
+      (...a: unknown[]) => (
+        chamadas.push(["limit", a]),
+        Promise.resolve(resultado)
+      ),
+    ),
   };
   return { builder, chamadas };
 }
@@ -26,7 +31,10 @@ describe("consultarHistoricoLusha (A-183)", () => {
 
     await consultarHistoricoLusha(builder as never, "org-1");
 
-    expect(chamadas).toContainEqual(["order", ["created_at", { ascending: false }]]);
+    expect(chamadas).toContainEqual([
+      "order",
+      ["created_at", { ascending: false }],
+    ]);
     expect(chamadas).toContainEqual(["limit", [200]]);
   });
 
