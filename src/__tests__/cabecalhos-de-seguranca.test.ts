@@ -9,13 +9,18 @@ import { describe, expect, it } from "vitest";
  */
 const raiz = process.cwd();
 const vercel = JSON.parse(readFileSync(`${raiz}/vercel.json`, "utf8")) as {
-  headers?: Array<{ source: string; headers: Array<{ key: string; value: string }> }>;
+  headers?: Array<{
+    source: string;
+    headers: Array<{ key: string; value: string }>;
+  }>;
 };
 const html = readFileSync(`${raiz}/index.html`, "utf8");
 
 function cabecalho(nome: string): string {
   const grupo = (vercel.headers ?? []).find((h) => h.source === "/(.*)");
-  const achado = (grupo?.headers ?? []).find((h) => h.key.toLowerCase() === nome.toLowerCase());
+  const achado = (grupo?.headers ?? []).find(
+    (h) => h.key.toLowerCase() === nome.toLowerCase(),
+  );
   return achado?.value ?? "";
 }
 
@@ -44,9 +49,13 @@ describe("cabeçalhos de segurança do site (A-012)", () => {
   });
 
   it("mantém os cabeçalhos que o navegador ignora em meta tag", () => {
-    expect(cabecalho("Strict-Transport-Security")).toContain("max-age=31536000");
+    expect(cabecalho("Strict-Transport-Security")).toContain(
+      "max-age=31536000",
+    );
     expect(cabecalho("X-Content-Type-Options")).toBe("nosniff");
-    expect(cabecalho("Referrer-Policy")).toBe("strict-origin-when-cross-origin");
+    expect(cabecalho("Referrer-Policy")).toBe(
+      "strict-origin-when-cross-origin",
+    );
     // A meta de HSTS saiu: o navegador so respeita o cabeçalho.
     expect(html).not.toContain('http-equiv="Strict-Transport-Security"');
   });

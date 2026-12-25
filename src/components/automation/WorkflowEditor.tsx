@@ -29,7 +29,10 @@ import {
 import { cn } from "@/lib/utils";
 import { EmailTemplatePicker } from "@/components/lux/campaigns/EmailTemplatePicker";
 import { configDoPassoDeEmail } from "@/components/automation/email-step-template";
-import { WORKFLOW_TEMPLATES, passosDoModelo } from "@/components/automation/workflow-templates";
+import {
+  WORKFLOW_TEMPLATES,
+  passosDoModelo,
+} from "@/components/automation/workflow-templates";
 
 export type StepType =
   | "email"
@@ -462,7 +465,6 @@ export function WorkflowEditor({
     });
   }, []);
 
-
   return (
     <div className={cn("space-y-3", className)}>
       {!readOnly && steps.length === 0 && (
@@ -533,7 +535,11 @@ export function WorkflowEditor({
                       variant="ghost"
                       size="sm"
                       className="h-6 w-6 p-0"
-                      aria-label={isExpanded ? `Fechar ajustes do passo ${idx + 1}` : `Abrir ajustes do passo ${idx + 1}`}
+                      aria-label={
+                        isExpanded
+                          ? `Fechar ajustes do passo ${idx + 1}`
+                          : `Abrir ajustes do passo ${idx + 1}`
+                      }
                       aria-expanded={isExpanded}
                       onClick={() => setExpandedId(isExpanded ? null : step.id)}
                     >

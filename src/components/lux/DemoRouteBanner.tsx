@@ -26,12 +26,19 @@ export const DemoRouteBanner = () => {
         <Eye className="h-4 w-4 text-primary" aria-hidden="true" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-xs font-semibold text-foreground">Você está na demonstração</p>
+        <p className="text-xs font-semibold text-foreground">
+          Você está na demonstração
+        </p>
         <p className="text-[11px] text-muted-foreground mt-0.5">
-          Esta tela usa os dados da sua conta e por isso aparece sem conteúdo aqui. Crie uma conta para usá-la.
+          Esta tela usa os dados da sua conta e por isso aparece sem conteúdo
+          aqui. Crie uma conta para usá-la.
         </p>
         <div className="flex flex-wrap gap-2 mt-2">
-          <Button size="sm" className="h-7 text-xs gap-1" onClick={() => navigate("/login")}>
+          <Button
+            size="sm"
+            className="h-7 text-xs gap-1"
+            onClick={() => navigate("/login")}
+          >
             <LogIn className="h-3 w-3" aria-hidden="true" />
             Criar conta
           </Button>
