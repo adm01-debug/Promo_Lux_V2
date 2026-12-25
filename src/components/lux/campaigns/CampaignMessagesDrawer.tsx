@@ -13,6 +13,7 @@ import {
 } from "@/hooks/useCampaignMessages";
 import { Download, Inbox, Loader2, RefreshCw, Search } from "lucide-react";
 import type { Tables } from "@/integrations/supabase/types";
+import { sanitizeCell } from "@/lib/exportCSV";
 
 interface CampaignMessagesDrawerProps {
   campaign: Tables<"campaigns"> | null;

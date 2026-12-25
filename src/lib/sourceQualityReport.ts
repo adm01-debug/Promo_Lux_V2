@@ -118,7 +118,8 @@ const CSV_HEADERS = [
 ] as const;
 
 const csvCell = (value: string | number | null): string => {
-  const raw = value === null || value === undefined ? "" : String(value);
+  // E050: neutraliza formula antes de escapar as aspas.
+  const raw = value === null || value === undefined ? "" : sanitizeCell(value);
   return /[",;\n]/.test(raw) ? `"${raw.replace(/"/g, '""')}"` : raw;
 };
 
