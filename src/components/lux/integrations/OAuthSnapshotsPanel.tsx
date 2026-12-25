@@ -146,7 +146,14 @@ export function OAuthSnapshotsPanel({ pending }: OAuthSnapshotsPanelProps) {
             key={s.id}
             snap={s}
             isAdmin={isAdmin}
-            onDelete={() => remove.mutate(s.id)}
+            onDelete={() => void confirmarAcao(
+              {
+                titulo: "Excluir este snapshot?",
+                descricao: `O snapshot "${s.label}" deixa de estar disponível para comparação, sem volta.`,
+                rotulo: "Excluir snapshot",
+              },
+              () => remove.mutate(s.id),
+            )}
             onSelectLeft={() => {
               setLeftId(s.id);
               if (rightId && rightId !== s.id) setCompareOpen(true);
