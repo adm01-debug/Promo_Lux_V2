@@ -4374,7 +4374,7 @@
     "StatsGrid"
    ],
    "export_default": null,
-   "linhas": 384,
+   "linhas": 390,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDashboardSparklines",

@@ -928,14 +928,14 @@
   {
    "arquivo": "src/components/lux/__tests__/StatsGrid.test.tsx",
    "tipo": "unit",
-   "linhas": 194,
+   "linhas": 223,
    "testa": [
     "src/components/lux/StatsGrid.tsx",
     "src/components/ui/tooltip.tsx",
     "src/hooks/useDashboardData.ts",
     "src/hooks/useDashboardSparklines.ts"
    ],
-   "casos": 16
+   "casos": 19
   },
   {
    "arquivo": "src/components/lux/__tests__/VoltarAoApp.test.tsx",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "932b9bc0ec21958c771e01ea850d1dd0c1b83883",
+  "commit": "ab3cf8cac22f6c9abf40e62b5bc16bea1e8071e3",
   "branch": "main",
-  "data_commit": "2026-12-25T20:04:05Z",
+  "data_commit": "2026-12-25T21:57:47Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "ab3cf8c",
+    "data": "2026-12-25",
+    "assunto": "fix(painel): cartoes param de afirmar tendencia que nao foi medida (E045) (#761)"
+   },
    {
     "sha": "932b9bc",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "269c013",
     "data": "2026-12-24",
     "assunto": "chore(deps)(deps): Bump sonner from 1.7.4 to 2.0.8 (#658)"
-   },
-   {
-    "sha": "564d458",
-    "data": "2026-12-24",
-    "assunto": "chore(deps)(deps): Bump hono from 4.13.18 to 4.13.28 (#726)"
    }
   ],
   "arquivos_mudados_7d": 566,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 908
+    "mudancas": 910
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -188,12 +188,12 @@
     "mudancas": 20
    },
    {
-    "pasta": "supabase/config.toml",
+    "pasta": "supabase/functions/gmaps-proxy",
     "mudancas": 17
    },
    {
-    "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 17
+    "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "mudancas": 16
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -218,10 +218,6 @@
     "mudancas": 20
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 17
-   },
-   {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     "mudancas": 16
    },
@@ -231,6 +227,10 @@
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 16
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2048,
   "arquivos_codigo": 1252,
-  "linhas_codigo": 204129,
+  "linhas_codigo": 204164,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -584,7 +584,7 @@
   },
   "src/components": {
    "arquivos": 465,
-   "linhas": 76089
+   "linhas": 76124
   },
   "src/contexts": {
    "arquivos": 10,

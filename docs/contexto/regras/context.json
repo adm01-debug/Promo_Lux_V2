@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "932b9bc0ec21958c771e01ea850d1dd0c1b83883",
+  "sha": "ab3cf8cac22f6c9abf40e62b5bc16bea1e8071e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-25 20:20 UTC",
+  "generated_at": "2026-12-25 22:43 UTC",
   "files_total": 2073,
   "code_files": 1779,
-  "code_lines": 255463
+  "code_lines": 255498
  },
  "version": "1.3.2",
- "facts_hash": "ba1d7bf5c8575717",
+ "facts_hash": "22ead73d250a8dcf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -49269,7 +49269,7 @@
   {
    "module": "src/components",
    "files": 465,
-   "lines": 76089,
+   "lines": 76124,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -77472,6 +77472,10 @@
     "line": "transition={{ delay: Math.min(i * 0.02, 0.3) }}"
    },
    {
+    "file": "src/components/lux/StatsGrid.tsx",
+    "line": "// entre 0 e 15%, e ainda vinha com a seta para baixo. O rotulo agora"
+   },
+   {
     "file": "src/components/lux/analytics/PipelineFunnelCard.tsx",
     "line": "transition={{ delay: i * 0.05, duration: 0.5 }}"
    },
@@ -79720,6 +79724,18 @@
    {
     "file": "src/components/lux/__tests__/StatsGrid.test.tsx",
     "name": "A-088: conversao zero nao e "
+   },
+   {
+    "file": "src/components/lux/__tests__/StatsGrid.test.tsx",
+    "name": "E045: conversao entre 0 e 15% nao afirma crescimento"
+   },
+   {
+    "file": "src/components/lux/__tests__/StatsGrid.test.tsx",
+    "name": "E045: sem chave nem webhook, o cartao nao diz API Ativa"
+   },
+   {
+    "file": "src/components/lux/__tests__/StatsGrid.test.tsx",
+    "name": "E045: workflows em execucao nao aparecem como crescimento"
    },
    {
     "file": "src/components/lux/__tests__/VoltarAoApp.test.tsx",
@@ -128494,7 +128510,7 @@
   },
   "src/components/lux/StatsGrid.tsx": {
    "path": "src/components/lux/StatsGrid.tsx",
-   "lines": 384,
+   "lines": 390,
    "exports": [
     "const StatsGrid"
    ],
@@ -128509,6 +128525,9 @@
      "value": "spring",
      "kind": "escreve"
     }
+   ],
+   "percents": [
+    "// entre 0 e 15%, e ainda vinha com a seta para baixo. O rotulo agora"
    ]
   },
   "src/components/lux/StepProgress.tsx": {
@@ -129618,7 +129637,7 @@
   },
   "src/components/lux/__tests__/StatsGrid.test.tsx": {
    "path": "src/components/lux/__tests__/StatsGrid.test.tsx",
-   "lines": 194,
+   "lines": 223,
    "is_test": true,
    "tests": [
     "StatsGrid — P1 Visual Differentiation",
@@ -129637,7 +129656,10 @@
     "A-088: desenha a serie real e nao uma onda calculada do numero atual",
     "A-088: sem serie do banco, nenhum cartao ganha grafico",
     "A-088: serie curta demais nao vira grafico",
-    "A-088: conversao zero nao e "
+    "A-088: conversao zero nao e ",
+    "E045: conversao entre 0 e 15% nao afirma crescimento",
+    "E045: sem chave nem webhook, o cartao nao diz API Ativa",
+    "E045: workflows em execucao nao aparecem como crescimento"
    ]
   },
   "src/components/lux/__tests__/VoltarAoApp.test.tsx": {
@@ -163903,10 +163925,20 @@
   }
  },
  "git": {
-  "sha": "932b9bc0ec21958c771e01ea850d1dd0c1b83883",
+  "sha": "ab3cf8cac22f6c9abf40e62b5bc16bea1e8071e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "ab3cf8c",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(painel): cartoes param de afirmar tendencia que nao foi medida (E045) (#761)",
+    "files": [
+     "src/components/lux/StatsGrid.tsx",
+     "src/components/lux/__tests__/StatsGrid.test.tsx"
+    ]
+   },
    {
     "sha": "932b9bc",
     "date": "2026-12-25",
@@ -164350,30 +164382,6 @@
      "supabase/functions/gmaps-proxy/__tests__/interruptor-places.test.ts",
      "supabase/functions/gmaps-proxy/index.ts"
     ]
-   },
-   {
-    "sha": "250d781",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(functions): 14 funcoes voltam a atender a tela (#736)",
-    "files": [
-     "supabase/functions/_shared/__tests__/cors-cabecalhos-guarda.test.ts",
-     "supabase/functions/_shared/cors.ts",
-     "supabase/functions/admin-list-companies/index.ts",
-     "supabase/functions/ai-agent/index.ts",
-     "supabase/functions/gmaps-proxy/index.ts",
-     "supabase/functions/health/index.ts",
-     "supabase/functions/lusha-cookie-health/index.ts",
-     "supabase/functions/lusha-decision-makers/index.ts",
-     "supabase/functions/lusha-reveal/index.ts",
-     "supabase/functions/lusha-search/index.ts",
-     "supabase/functions/message-send/index.ts",
-     "supabase/functions/oracle-cookies-preflight/index.ts",
-     "supabase/functions/oracle-enrich-contact/index.ts",
-     "supabase/functions/oracle-search-decisors/index.ts",
-     "supabase/functions/rls-tests/index.ts",
-     "supabase/functions/workflow-engine/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -164384,10 +164392,6 @@
    [
     "package.json",
     4
-   ],
-   [
-    "supabase/functions/gmaps-proxy/index.ts",
-    3
    ],
    [
     "src/components/lux/PageTransition.tsx",
@@ -164403,6 +164407,10 @@
    ],
    [
     "src/components/lux/CompanyDetailModal.tsx",
+    2
+   ],
+   [
+    "supabase/functions/gmaps-proxy/index.ts",
     2
    ],
    [
