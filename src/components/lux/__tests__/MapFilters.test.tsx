@@ -23,6 +23,12 @@ describe("MapFilters", () => {
     radiusKm: 0,
     onRadiusChange: vi.fn(),
     center: { lat: -23.55, lng: -46.63 } as { lat: number; lng: number } | null,
+    centroRotulo: null as string | null,
+    endereco: "",
+    onEnderecoChange: vi.fn(),
+    onBuscarEndereco: vi.fn(),
+    buscandoEndereco: false,
+    onLimparCentro: vi.fn(),
   };
 
   it("renders search input and filter count", () => {
@@ -58,7 +64,22 @@ describe("MapFilters", () => {
 
   it("explica a referência quando há centro no mapa", () => {
     render(<MapFilters {...defaultProps} />);
-    expect(screen.getByText(/do centro do mapa até cada empresa/i)).toBeInTheDocument();
+    expect(screen.getByText(/primeira empresa do mapa/i)).toBeInTheDocument();
+  });
+
+  it("mostra o centro escolhido e permite voltar ao automático", () => {
+    const onLimparCentro = vi.fn();
+    render(<MapFilters {...defaultProps} centroRotulo="Curitiba" onLimparCentro={onLimparCentro} />);
+    expect(screen.getByText("Curitiba")).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText(/Voltar ao centro automático/i));
+    expect(onLimparCentro).toHaveBeenCalled();
+  });
+
+  it("busca o endereço digitado ao enviar", () => {
+    const onBuscarEndereco = vi.fn();
+    render(<MapFilters {...defaultProps} endereco="Ponta Grossa" onBuscarEndereco={onBuscarEndereco} />);
+    fireEvent.click(screen.getByRole("button", { name: "Buscar" }));
+    expect(onBuscarEndereco).toHaveBeenCalled();
   });
 
   it("renderiza a legenda e conta", () => {
