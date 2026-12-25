@@ -58,7 +58,7 @@ export function getTenantCreds(): { a: TestUserCreds | null; b: TestUserCreds | 
 }
 
 /** Cria um client autenticado como o usuário indicado. Lança se o login falhar. */
-﻿/**
+/**
  * Cria um client autenticado como o usuario indicado. Lanca se o login falhar.
  *
  * Usa a credencial de servidor quando ela existe (ver acima): assim a prova
@@ -80,7 +80,7 @@ export async function authedClient(creds: TestUserCreds): Promise<SupabaseClient
 }
 
 
-﻿/**
+/**
  * A-021 (etapa 28): login das provas com a verificacao antirrobo ligada.
  *
  * Quando o CAPTCHA do Supabase Auth estiver ativo, `signInWithPassword` com a

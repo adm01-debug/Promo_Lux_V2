@@ -67,7 +67,7 @@ test.describe("DLQ web — smoke", () => {
     //    Ela exige auth.uid() (participação na organização), então o cliente
     //    service_role acima não serve: autentica um usuário de teste e usa o
     //    JWT dele. Sem E2E_TEST_EMAIL/E2E_TEST_PASSWORD o passo é pulado.
-﻿    const email = process.env.E2E_TEST_EMAIL ?? "";
+    const email = process.env.E2E_TEST_EMAIL ?? "";
     const password = process.env.E2E_TEST_PASSWORD ?? "";
     test.skip(!email || !password, "replay exige E2E_TEST_EMAIL/E2E_TEST_PASSWORD (auth.uid)");
     const userClient = createClient(URL, process.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? process.env.VITE_SUPABASE_ANON_KEY ?? "", {
