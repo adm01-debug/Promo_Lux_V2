@@ -31,21 +31,21 @@ const STATE_META: Record<
   closed: {
     label: "Fechado (saudável)",
     icon: ShieldCheck,
-    badge: "border-success/40 text-text-success bg-success/10",
+    badge: "border-success/40 text-success-text bg-success/10",
     dot: "bg-success",
     desc: "Tráfego fluindo normalmente para o provedor.",
   },
   open: {
     label: "Aberto (bloqueado)",
     icon: ShieldAlert,
-    badge: "border-destructive/40 text-text-destructive bg-destructive/10",
+    badge: "border-destructive/40 text-destructive-text bg-destructive/10",
     dot: "bg-destructive",
     desc: "Provedor degradado — chamadas suspensas, tarefas adiadas.",
   },
   "half-open": {
     label: "Meio-aberto (sondando)",
     icon: ShieldQuestion,
-    badge: "border-warning/40 text-text-warning bg-warning/10",
+    badge: "border-warning/40 text-warning-text bg-warning/10",
     dot: "bg-warning",
     desc: "Testando recuperação com uma sonda antes de reabrir o fluxo.",
   },
@@ -113,7 +113,7 @@ function BreakerCard({ cb }: { cb: CircuitBreaker }) {
             </div>
             <div className="mt-1 font-mono text-lg font-semibold">
               {probe ? (
-                <span className={cn(probe.overdue ? "text-text-warning" : "text-foreground")}>
+                <span className={cn(probe.overdue ? "text-warning-text" : "text-foreground")}>
                   {probe.label}
                 </span>
               ) : (
@@ -130,7 +130,7 @@ function BreakerCard({ cb }: { cb: CircuitBreaker }) {
           <div className="space-y-0.5">
             {cb.opened_at && (
               <p className="flex items-center gap-1">
-                <AlertTriangle className="h-3 w-3 text-text-destructive" />
+                <AlertTriangle className="h-3 w-3 text-destructive-text" />
                 Aberto em {format(new Date(cb.opened_at), "dd/MM HH:mm:ss", { locale: ptBR })}
               </p>
             )}
@@ -210,7 +210,7 @@ export function CircuitBreakerPanel() {
         conteudoVazio={
           <Card className="glass-card">
             <CardContent className="flex flex-col items-center justify-center gap-2 py-12 text-center">
-            <ShieldCheck className="h-10 w-10 text-text-success" />
+            <ShieldCheck className="h-10 w-10 text-success-text" />
               <p className="font-medium">Nenhum disjuntor registrado ainda</p>
               <p className="text-sm text-muted-foreground">
                 Os disjuntores aparecem automaticamente na primeira chamada a um serviço externo.

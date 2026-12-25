@@ -226,7 +226,7 @@ const DecisionMakerRow = memo(function DecisionMakerRow({
                     <Badge
                       key={a}
                       variant="secondary"
-                      className="text-[10px] px-1.5 py-0 bg-warning/10 text-warning-text dark:text-text-warning border border-warning/20"
+                      className="text-[10px] px-1.5 py-0 bg-warning/10 text-warning-text dark:text-warning-text border border-warning/20"
                     >
                       🏆 {a}
                     </Badge>
@@ -234,7 +234,7 @@ const DecisionMakerRow = memo(function DecisionMakerRow({
                   {dm.linkedinAwards.length > 2 && (
                     <Badge
                       variant="secondary"
-                      className="text-[10px] px-1.5 py-0 bg-warning/10 text-warning-text dark:text-text-warning border border-warning/20"
+                      className="text-[10px] px-1.5 py-0 bg-warning/10 text-warning-text dark:text-warning-text border border-warning/20"
                     >
                       +{dm.linkedinAwards.length - 2}
                     </Badge>

@@ -1200,10 +1200,10 @@ export const LushaIntelligenceView = () => {
   const seniorityBadge = (s: string) => {
     const key = (s || "").toLowerCase();
     if (key.includes("c") && (key.includes("suite") || key.includes("level") || key === "cxo"))
-      return "bg-primary/15 text-text-primary border-primary/40";
-    if (key.includes("vp") || key.includes("vice")) return "bg-info/15 text-text-info border-info/40";
-    if (key.includes("director") || key.includes("head")) return "bg-success/15 text-text-success border-success/40";
-    if (key.includes("manager")) return "bg-warning/15 text-text-warning border-warning/40";
+      return "bg-primary/15 text-primary-text border-primary/40";
+    if (key.includes("vp") || key.includes("vice")) return "bg-info/15 text-info-text border-info/40";
+    if (key.includes("director") || key.includes("head")) return "bg-success/15 text-success-text border-success/40";
+    if (key.includes("manager")) return "bg-warning/15 text-warning-text border-warning/40";
     return "bg-muted text-muted-foreground border-border/50";
   };
 
@@ -1287,10 +1287,10 @@ export const LushaIntelligenceView = () => {
           role="alert"
           className="flex items-start gap-3 rounded-xl border border-warning/40 bg-warning/10 p-4"
         >
-          <AlertTriangle className="h-5 w-5 text-text-warning shrink-0 mt-0.5" />
+          <AlertTriangle className="h-5 w-5 text-warning-text shrink-0 mt-0.5" />
           <div className="flex-1 text-sm">
-            <p className="font-medium text-text-warning">Conexão com o Oráculo indisponível</p>
-            <p className="text-text-warning/80 mt-0.5">{cookieAlert}</p>
+            <p className="font-medium text-warning-text">Conexão com o Oráculo indisponível</p>
+            <p className="text-warning-text/80 mt-0.5">{cookieAlert}</p>
           </div>
         </div>
       )}
@@ -1477,9 +1477,9 @@ export const LushaIntelligenceView = () => {
             {recentDuplicate && !dmMutation.isPending && (
               <div
                 role="status"
-                className="flex items-start gap-2 rounded-md border border-warning/40 bg-warning/5 px-3 py-2 text-xs text-text-warning"
+                className="flex items-start gap-2 rounded-md border border-warning/40 bg-warning/5 px-3 py-2 text-xs text-warning-text"
               >
-                <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0 text-text-warning" />
+                <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0 text-warning-text" />
                 <div className="flex-1">
                   <span className="font-medium">Domínio já consultado</span>{" "}
                   {formatDistanceToNow(new Date(recentDuplicate.finishedAt), { addSuffix: true, locale: ptBR })}
@@ -1488,7 +1488,7 @@ export const LushaIntelligenceView = () => {
                   )}
                   . Você pode <button
                     type="button"
-                    className="underline hover:text-text-warning"
+                    className="underline hover:text-warning-text"
                     onClick={() => {
                       setResultsTab("history");
                       setHighlightedHistoryId(recentDuplicate.id);
@@ -1767,13 +1767,13 @@ export const LushaIntelligenceView = () => {
                     {filteredHistory.map((h) => {
                       const badge =
                         h.status === "done"
-                          ? { cls: "bg-success/15 text-text-success border-success/30", label: "Concluído", Icon: CheckCircle2 }
+                          ? { cls: "bg-success/15 text-success-text border-success/30", label: "Concluído", Icon: CheckCircle2 }
                           : h.status === "cancelled"
                           ? { cls: "bg-muted text-muted-foreground border-border/50", label: "Cancelado", Icon: X }
                           : h.status === "processing"
                           ? { cls: "bg-primary/15 text-primary border-primary/30", label: "Processando", Icon: Loader2 }
                           : h.status === "queued"
-                          ? { cls: "bg-warning/15 text-text-warning border-warning/30", label: "Em fila", Icon: Clock }
+                          ? { cls: "bg-warning/15 text-warning-text border-warning/30", label: "Em fila", Icon: Clock }
                           : { cls: "bg-destructive/15 text-destructive border-destructive/30", label: "Falhou", Icon: XCircle };
                       const queuedForRetry = autoRetryQueue.includes(h.domain);
                       return (
@@ -2067,7 +2067,7 @@ export const LushaIntelligenceView = () => {
                     : "Nenhuma busca ainda"}
               </CardTitle>
               {lastResult?.departments_skipped && lastResult.departments_skipped.length > 0 && (
-                <CardDescription className="text-text-warning">
+                <CardDescription className="text-warning-text">
                   Departamentos não mapeados: {lastResult.departments_skipped.join(", ")}
                 </CardDescription>
               )}

@@ -44,7 +44,7 @@ const Breakdown = ({ survey }: { survey: SurveyStats }) => {
     survey.kind === "nps"
       ? [
           { label: "Promotores", n: Number(survey.promoters), Icon: ThumbsUp, cls: "text-success-text" },
-          { label: "Neutros", n: Number(survey.passives), Icon: Minus, cls: "text-text-muted-foreground" },
+          { label: "Neutros", n: Number(survey.passives), Icon: Minus, cls: "text-muted-foreground" },
           { label: "Detratores", n: Number(survey.detractors), Icon: ThumbsDown, cls: "text-destructive" },
         ]
       : [

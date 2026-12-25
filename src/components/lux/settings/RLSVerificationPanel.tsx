@@ -43,10 +43,10 @@ interface ParsedTest extends TestResult {
 }
 
 const OP_STYLES: Record<RuleOp, string> = {
-  SELECT:   "bg-info/15 text-text-info border-info/30",
-  INSERT:   "bg-success/15 text-text-success border-success/30",
-  UPDATE:   "bg-warning/15 text-text-warning border-warning/30",
-  DELETE:   "bg-destructive/15 text-text-destructive border-destructive/30",
+  SELECT:   "bg-info/15 text-info-text border-info/30",
+  INSERT:   "bg-success/15 text-success-text border-success/30",
+  UPDATE:   "bg-warning/15 text-warning-text border-warning/30",
+  DELETE:   "bg-destructive/15 text-destructive-text border-destructive/30",
   COVERAGE: "bg-primary/15 text-primary border-primary/30",
   SETUP:    "bg-muted text-muted-foreground border-border",
 };

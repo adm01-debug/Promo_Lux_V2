@@ -35,7 +35,7 @@ const formatValue = (
 
 const medal = (idx: number) => {
   if (idx === 0) return { Icon: Trophy, className: "text-warning-text" };
-  if (idx === 1) return { Icon: Medal, className: "text-text-muted-foreground" };
+  if (idx === 1) return { Icon: Medal, className: "text-muted-foreground" };
   if (idx === 2) return { Icon: Award, className: "text-warning-text" };
   return null;
 };

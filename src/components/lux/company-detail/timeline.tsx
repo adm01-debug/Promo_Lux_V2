@@ -14,11 +14,11 @@ export const timelineIcons: Record<string, React.ReactNode> = {
 };
 
 export const timelineColors: Record<string, string> = {
-  outreach: "bg-info/20 text-text-info border-info/30",
-  engagement: "bg-success/20 text-text-success border-success/30",
-  enrichment: "bg-primary/20 text-text-primary border-primary/30",
+  outreach: "bg-info/20 text-info-text border-info/30",
+  engagement: "bg-success/20 text-success-text border-success/30",
+  enrichment: "bg-primary/20 text-primary-text border-primary/30",
   qualification: "bg-primary/20 text-primary border-primary/30",
-  workflow: "bg-warning/20 text-text-warning border-warning/30",
-  discovery: "bg-primary/20 text-text-primary border-primary/30",
-  signal: "bg-primary/20 text-text-primary border-primary/30",
+  workflow: "bg-warning/20 text-warning-text border-warning/30",
+  discovery: "bg-primary/20 text-primary-text border-primary/30",
+  signal: "bg-primary/20 text-primary-text border-primary/30",
 };

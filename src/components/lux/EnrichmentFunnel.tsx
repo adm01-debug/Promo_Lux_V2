@@ -85,8 +85,8 @@ export const EnrichmentFunnel = () => {
   const base = Math.max(d.total, 1);
 
   const stages = [
-    { label: "Raspadas", value: d.total, icon: <Database className="h-4 w-4" />, color: "text-text-info", bg: "bg-info/10", bar: "from-info to-info", pct: 100 },
-    { label: "Enriquecidas", value: d.enriched, icon: <Database className="h-4 w-4" />, color: "text-text-primary", bg: "bg-primary/10", bar: "from-primary to-primary", pct: Math.round((d.enriched / base) * 100) },
+    { label: "Raspadas", value: d.total, icon: <Database className="h-4 w-4" />, color: "text-info-text", bg: "bg-info/10", bar: "from-info to-info", pct: 100 },
+    { label: "Enriquecidas", value: d.enriched, icon: <Database className="h-4 w-4" />, color: "text-primary-text", bg: "bg-primary/10", bar: "from-primary to-primary", pct: Math.round((d.enriched / base) * 100) },
     { label: "Filtradas IPC", value: d.highScore, icon: <Filter className="h-4 w-4" />, color: "text-primary", bg: "bg-primary/10", bar: "from-primary to-accent", pct: Math.round((d.highScore / base) * 100) },
     { label: "Qualificadas", value: d.qualified, icon: <CheckCircle2 className="h-4 w-4" />, color: "text-success", bg: "bg-success/10", bar: "from-success to-success", pct: Math.round((d.qualified / base) * 100) },
   ];

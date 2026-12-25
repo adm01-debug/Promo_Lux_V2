@@ -95,7 +95,7 @@ function computeStatus(snap: SnapshotRow | undefined): StatusMeta {
     return {
       label: "Vault indisponível",
       icon: ShieldAlert,
-      badge: "border-destructive/40 text-text-destructive bg-destructive/10",
+      badge: "border-destructive/40 text-destructive-text bg-destructive/10",
       dot: "bg-destructive",
       desc: snap.error_message ?? "Sem detalhes.",
     };
@@ -104,7 +104,7 @@ function computeStatus(snap: SnapshotRow | undefined): StatusMeta {
     return {
       label: "Não saudável",
       icon: ShieldAlert,
-      badge: "border-destructive/40 text-text-destructive bg-destructive/10",
+      badge: "border-destructive/40 text-destructive-text bg-destructive/10",
       dot: "bg-destructive",
       desc: "Cookie marcado como não saudável pelo provedor.",
     };
@@ -113,7 +113,7 @@ function computeStatus(snap: SnapshotRow | undefined): StatusMeta {
     return {
       label: "Expirado",
       icon: ShieldAlert,
-      badge: "border-destructive/40 text-text-destructive bg-destructive/10",
+      badge: "border-destructive/40 text-destructive-text bg-destructive/10",
       dot: "bg-destructive",
       desc: "Renovar cookie imediatamente.",
     };
@@ -122,7 +122,7 @@ function computeStatus(snap: SnapshotRow | undefined): StatusMeta {
     return {
       label: "Expira em breve",
       icon: ShieldAlert,
-      badge: "border-destructive/40 text-text-destructive bg-destructive/10",
+      badge: "border-destructive/40 text-destructive-text bg-destructive/10",
       dot: "bg-destructive",
       desc: "Menos de 2 dias — renovação urgente.",
     };
@@ -131,7 +131,7 @@ function computeStatus(snap: SnapshotRow | undefined): StatusMeta {
     return {
       label: "Atenção",
       icon: ShieldQuestion,
-      badge: "border-warning/40 text-text-warning bg-warning/10",
+      badge: "border-warning/40 text-warning-text bg-warning/10",
       dot: "bg-warning",
       desc: "Menos de 7 dias para expirar.",
     };
@@ -139,7 +139,7 @@ function computeStatus(snap: SnapshotRow | undefined): StatusMeta {
   return {
     label: "Saudável",
     icon: ShieldCheck,
-    badge: "border-success/40 text-text-success bg-success/10",
+    badge: "border-success/40 text-success-text bg-success/10",
     dot: "bg-success",
     desc: "Cookie válido e operacional.",
   };
@@ -324,7 +324,7 @@ function CookieCard({ servico, snap }: CookieCardProps) {
             <span
               className={cn(
                 "font-mono font-medium",
-                failuresLast20 === 0 ? "text-text-success" : "text-text-warning",
+                failuresLast20 === 0 ? "text-success-text" : "text-warning-text",
               )}
             >
               {history.isLoading ? "…" : `${failuresLast20}/${history.data?.length ?? 0}`}
@@ -356,7 +356,7 @@ function AlertHistoryTable({
       vazio={rows.length === 0}
       conteudoVazio={
         <div className="flex flex-col items-center justify-center py-8 text-muted-foreground">
-          <CheckCircle2 className="h-8 w-8 mb-2 text-text-success" />
+          <CheckCircle2 className="h-8 w-8 mb-2 text-success-text" />
           <p className="text-sm">Nenhum alerta disparado nos registros recentes.</p>
         </div>
       }
@@ -386,9 +386,9 @@ function AlertHistoryTable({
             >
               <div className="flex items-center gap-3">
                 {isCritical ? (
-                  <XCircle className="h-4 w-4 text-text-destructive shrink-0" />
+                  <XCircle className="h-4 w-4 text-destructive-text shrink-0" />
                 ) : (
-                  <AlertTriangle className="h-4 w-4 text-text-warning shrink-0" />
+                  <AlertTriangle className="h-4 w-4 text-warning-text shrink-0" />
                 )}
                 <div>
                   <div className="font-mono text-foreground">
@@ -397,7 +397,7 @@ function AlertHistoryTable({
                     <span
                       className={cn(
                         "text-xs uppercase",
-                        isCritical ? "text-text-destructive" : "text-text-warning",
+                        isCritical ? "text-destructive-text" : "text-warning-text",
                       )}
                     >
                       {r.severity}

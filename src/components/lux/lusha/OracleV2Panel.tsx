@@ -423,7 +423,7 @@ function VaultHealthBanner({
       <div
         role="status"
         aria-live="polite"
-        className="flex items-center gap-2 rounded-lg border border-success/40 bg-success/10 px-3 py-2 text-xs text-success-text dark:text-text-success"
+        className="flex items-center gap-2 rounded-lg border border-success/40 bg-success/10 px-3 py-2 text-xs text-success-text dark:text-success-text"
       >
         <CheckCircle2 className="h-4 w-4" />
         Vault de cookies OK: Lusha, LeadContact e LinkedIn prontos.
@@ -437,7 +437,7 @@ function VaultHealthBanner({
       <div
         role="status"
         aria-live="polite"
-        className="flex items-start gap-3 rounded-lg border border-warning/50 bg-warning/10 px-4 py-3 text-sm text-warning-text dark:text-text-warning"
+        className="flex items-start gap-3 rounded-lg border border-warning/50 bg-warning/10 px-4 py-3 text-sm text-warning-text dark:text-warning-text"
       >
         <ShieldAlert className="h-5 w-5 shrink-0 mt-0.5" />
         <div className="flex-1 space-y-1">
@@ -639,7 +639,7 @@ function PushResultLine({ result }: { result: PushCrmResultItem }) {
   const map: Record<PushCrmResultItem["status"], { label: string; className: string }> = {
     sent_to_crm: {
       label: "Enviado ao funil e negocio aberto",
-      className: "text-success-text dark:text-text-success",
+      className: "text-success-text dark:text-success-text",
     },
     crm_duplicate: {
       label: `Ja existia no funil${result.matched_by ? ` - casou por ${result.matched_by}` : ""}`,
@@ -673,9 +673,9 @@ function PushProgressBar({
   const pct = total > 0 ? Math.round((processed / total) * 100) : 0;
 
   const chips: Array<{ label: string; value: number; className: string }> = [
-    { label: "Enviados", value: sent, className: "text-success-text dark:text-text-success" },
+    { label: "Enviados", value: sent, className: "text-success-text dark:text-success-text" },
     { label: "Duplicados", value: duplicates, className: "text-muted-foreground" },
-    { label: "Sem dado", value: skipped, className: "text-warning-text dark:text-text-warning" },
+    { label: "Sem dado", value: skipped, className: "text-warning-text dark:text-warning-text" },
     { label: "Erros", value: errors, className: "text-destructive" },
     { label: "Restantes", value: pending, className: "text-primary" },
   ];
@@ -721,9 +721,9 @@ function PushResultSummary({
 }) {
   const { sent, duplicates, errors, sem_dado } = result.summary;
   const items: Array<{ label: string; value: number; className: string }> = [
-    { label: "No funil", value: sent, className: "text-success-text dark:text-text-success" },
+    { label: "No funil", value: sent, className: "text-success-text dark:text-success-text" },
     { label: "Já existiam", value: duplicates, className: "text-muted-foreground" },
-    { label: "Sem email/telefone", value: sem_dado, className: "text-warning-text dark:text-text-warning" },
+    { label: "Sem email/telefone", value: sem_dado, className: "text-warning-text dark:text-warning-text" },
     { label: "Erros", value: errors, className: "text-destructive" },
   ];
   return (

@@ -37,6 +37,34 @@ export default tseslint.config(
       // valer como erro para travar regressao (dependencia de efeito/estado
       // esquecida nao pode mais passar em CI como warning).
       "react-hooks/exhaustive-deps": "error",
+      // E146 (A-098): a paleta crua nao acompanha as 6 peles nem o tema claro,
+      // e entrou sem barreira em 492 usos. Verde, amarelo, vermelho e azul
+      // passam a vir de success/warning/destructive/info. Excecoes: o logo do
+      // Google (cores da marca) e o confete dourado (cor literal por desenho).
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "Literal[value=/(?:^|\\s)(?:bg|text|border|ring|from|to|via|fill|stroke|divide|outline|decoration|shadow|accent|caret)-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc)-\\d{2,3}/]",
+          message:
+            "Paleta crua do Tailwind: use success, warning, destructive, info, primary ou muted-foreground (E146).",
+        },
+        {
+          selector: "Literal[value=/#[0-9a-fA-F]{6}\\b/]",
+          message:
+            "Cor hexadecimal escrita a mao nao acompanha o tema: use hsl(var(--token)) ou as cores de categoria (E146).",
+        },
+        {
+          selector: "Literal[value=/hsl\\(\\s*\\d/]",
+          message:
+            "hsl() literal nao acompanha o tema: use hsl(var(--token)) (E146).",
+        },
+        {
+          selector: "Literal[value=/(?:^|\\s)text-muted-foreground\\/\\d+/]",
+          message:
+            "Texto suave com opacidade fica abaixo de 3:1 de contraste: use text-muted-foreground (E146).",
+        },
+      ],
     },
   },
 );
