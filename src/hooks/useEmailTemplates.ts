@@ -5,7 +5,7 @@ import { exigirLinhaGravada } from "@/lib/write-guard";
 import type { Json } from "@/integrations/supabase/types";
 import type { SequenceStep } from "@/components/lux/campaigns/CampaignFormFields";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 export type EmailTemplate = {

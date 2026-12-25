@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
 import { getActiveOrgId } from "@/integrations/supabase/withOrg";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 export interface LeadScore {

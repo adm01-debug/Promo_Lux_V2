@@ -1,9 +1,9 @@
 /**
- * Consulta do hist?rico do Or?culo, isolada do componente para permitir teste.
+ * Consulta do histórico do Oráculo, isolada do componente para permitir teste.
  *
- * A-183: o hist?rico ? do trabalho da equipe, n?o do navegador ? por isso a
+ * A-183: o histórico ? do trabalho da equipe, não do navegador ? por isso a
  * leitura ? filtrada pela empresa ativa. Antes a consulta trazia as linhas de
- * todas as empresas em que o usu?rio ? membro.
+ * todas as empresas em que o usuário é membro.
  */
 
 export interface HistoryRowLike {
@@ -18,7 +18,7 @@ export interface HistoryRowLike {
   duration_ms: number | null;
 }
 
-/** Cadeia m?nima do cliente Supabase usada aqui (facilita o teste). */
+/** Cadeia mínima do cliente Supabase usada aqui (facilita o teste). */
 export interface HistoryQueryBuilder {
   select: (cols: string) => HistoryQueryBuilder;
   eq: (col: string, value: string) => HistoryQueryBuilder;

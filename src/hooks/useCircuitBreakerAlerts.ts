@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { exigirLinhaGravada } from "@/lib/write-guard";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 
 /**
  * Configuração global (singleton) dos alertas de disjuntor. Somente admins
