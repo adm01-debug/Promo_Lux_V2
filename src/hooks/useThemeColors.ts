@@ -58,18 +58,18 @@ function hslToString(raw: string): string {
   return `hsl(${v})`;
 }
 
-// Fallback vazio: quem consome ja usa var(--token) e o tema resolve.
+// Fallback por token: o navegador resolve var(--token) ao computar o estilo.
 const fallback = {
-  primary: "",
-  primaryFg: "",
-  success: "",
-  destructive: "",
-  warning: "",
-  muted: "",
-  mutedFg: "",
-  foreground: "",
-  background: "",
-  border: "",
-  card: "",
-  categorias: ["", "", "", "", "", ""],
+  primary: "hsl(var(--primary))",
+  primaryFg: "hsl(var(--primary-foreground))",
+  success: "hsl(var(--success))",
+  destructive: "hsl(var(--destructive))",
+  warning: "hsl(var(--warning))",
+  muted: "hsl(var(--muted))",
+  mutedFg: "hsl(var(--muted-foreground))",
+  foreground: "hsl(var(--foreground))",
+  background: "hsl(var(--background))",
+  border: "hsl(var(--border))",
+  card: "hsl(var(--card))",
+  categorias: [1, 2, 3, 4, 5, 6].map((n) => `hsl(var(--categoria-${n}))`),
 };
