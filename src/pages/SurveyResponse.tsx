@@ -78,7 +78,7 @@ const SurveyResponse = () => {
       <div className="min-h-screen grid place-items-center bg-background p-4">
         <Card className="max-w-md w-full">
           <CardContent className="py-10 text-center space-y-3">
-            <CheckCircle2 className="h-10 w-10 mx-auto text-emerald-500" />
+            <CheckCircle2 className="h-10 w-10 mx-auto text-success-text" />
             <p className="text-base font-semibold">Obrigado pela resposta!</p>
             <p className="text-sm text-muted-foreground">
               Sua opinião ajuda a melhorar nosso atendimento.

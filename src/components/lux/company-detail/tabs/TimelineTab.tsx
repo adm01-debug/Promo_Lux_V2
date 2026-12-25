@@ -30,7 +30,7 @@ export const TimelineTab = ({ timeline, isLoading }: TimelineTabProps) => {
             <div className="flex-1 pb-1">
               <p className="text-sm font-medium text-foreground leading-tight">{entry.action}</p>
               <p className="text-[10px] text-muted-foreground mt-0.5">{entry.detail}</p>
-              <p className="text-[10px] text-muted-foreground/60 mt-1">{entry.date}</p>
+              <p className="text-[10px] text-muted-foreground mt-1">{entry.date}</p>
             </div>
           </motion.div>
         ))}

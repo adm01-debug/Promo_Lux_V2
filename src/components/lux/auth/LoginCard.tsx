@@ -182,7 +182,7 @@ export function LoginCard(props: LoginCardProps) {
 
       {/* Etapa 068: a pagina publica de status passa a ter porta de entrada.
           Abre em outra aba para nao descartar o que o usuario ja digitou. */}
-      <motion.p variants={fadeUp} className="text-[11px] text-muted-foreground/70 text-center">
+      <motion.p variants={fadeUp} className="text-[11px] text-muted-foreground text-center">
         <a
           href="/status"
           target="_blank"
@@ -194,7 +194,7 @@ export function LoginCard(props: LoginCardProps) {
         </a>
       </motion.p>
 
-      <motion.p variants={fadeUp} className="text-[11px] text-muted-foreground/70 text-center leading-relaxed">
+      <motion.p variants={fadeUp} className="text-[11px] text-muted-foreground text-center leading-relaxed">
         {/* A-155: a frase pedia concordância com "termos de uso" que não existem
             (era um <button> sem ação e não há rota). Enquanto o dono não publicar
             os termos, o aviso cita só o documento que existe e tem página. */}

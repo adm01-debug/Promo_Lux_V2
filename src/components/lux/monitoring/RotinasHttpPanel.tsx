@@ -56,7 +56,7 @@ function LinhaDeRotina({ rotina }: { rotina: ResumoDeRotina }) {
           )}
           {falhas > 0 && rotina.ultimo_erro && (
             <p
-              className="truncate text-xs text-muted-foreground/80"
+              className="truncate text-xs text-muted-foreground"
               title={rotina.ultimo_erro}
             >
               Último erro: {rotina.ultimo_erro}

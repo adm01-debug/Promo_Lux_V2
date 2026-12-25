@@ -39,7 +39,7 @@ function KpiCard({
     tone === "critical"
       ? "border-destructive/40 text-destructive"
       : tone === "warn"
-        ? "border-amber-500/40 text-amber-500"
+        ? "border-warning/40 text-warning-text"
         : "border-border text-foreground";
   return (
     <div className={`rounded-md border ${toneCls} bg-card/40 px-3 py-2`}>

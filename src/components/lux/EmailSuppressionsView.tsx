@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 
 const REASON_STYLES: Record<SuppressionReason, string> = {
   unsubscribe: "bg-muted text-muted-foreground",
-  bounce: "bg-amber-500/15 text-amber-500",
+  bounce: "bg-warning/15 text-warning-text",
   complaint: "bg-destructive/15 text-destructive",
   manual: "bg-primary/15 text-primary",
 };

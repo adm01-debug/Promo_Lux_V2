@@ -39,10 +39,10 @@ const FORM_VAZIO: FormState = {
 };
 
 const STATUS_ENTREGA: Record<AuditStreamDelivery["status"], { rotulo: string; classe: string }> = {
-  sent: { rotulo: "Enviado", classe: "text-emerald-500" },
+  sent: { rotulo: "Enviado", classe: "text-success-text" },
   empty: { rotulo: "Sem novidades", classe: "text-muted-foreground" },
   failed: { rotulo: "Falhou", classe: "text-destructive" },
-  blocked: { rotulo: "Bloqueado", classe: "text-amber-500" },
+  blocked: { rotulo: "Bloqueado", classe: "text-warning-text" },
 };
 
 function separarLista(bruto: string): string[] {
