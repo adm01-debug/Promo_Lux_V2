@@ -280,7 +280,7 @@
     "GoalsTab"
    ],
    "export_default": null,
-   "linhas": 343,
+   "linhas": 348,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -302,7 +302,7 @@
     "LeaderboardTab"
    ],
    "export_default": null,
-   "linhas": 179,
+   "linhas": 184,
    "dominio": "components/lux",
    "hooks_locais": [
     "useLeaderboard"
@@ -334,7 +334,7 @@
     "SatisfactionTab"
    ],
    "export_default": null,
-   "linhas": 230,
+   "linhas": 235,
    "dominio": "components/lux",
    "hooks_locais": [
     "useCreateSurvey",
@@ -1348,7 +1348,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 39,
+   "usado_por": 46,
    "orfao": false
   },
   {
@@ -1790,7 +1790,7 @@
     "ApiKeysPanel"
    ],
    "export_default": null,
-   "linhas": 213,
+   "linhas": 218,
    "dominio": "components/lux",
    "hooks_locais": [
     "useApiKeyRateUsage",
@@ -1998,7 +1998,7 @@
     "OAuthSnapshotsPanel"
    ],
    "export_default": null,
-   "linhas": 328,
+   "linhas": 333,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDeleteOAuthSnapshot",
@@ -2033,7 +2033,7 @@
     "WebhooksPanel"
    ],
    "export_default": null,
-   "linhas": 226,
+   "linhas": 231,
    "dominio": "components/lux",
    "hooks_locais": [
     "useConfirmarAcao",
@@ -3767,7 +3767,7 @@
     "RecycleBinView"
    ],
    "export_default": null,
-   "linhas": 163,
+   "linhas": 168,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],

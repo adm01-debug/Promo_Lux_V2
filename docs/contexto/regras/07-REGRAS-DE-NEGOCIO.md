@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fcd60dbfbf` · branch `main` · 2026-12-25 18:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee51449782` · branch `main` · 2026-12-25 18:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3257,7 +3257,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3388 testes em 410 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3398 testes em 411 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3351,6 +3351,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/scrape-job-machine.test.ts` | 11 | maquina de estados de scrape_jobs · caminho feliz: pending -> running -> completed · recusa pular a execucao · recusa ressuscitar job entregue … |
 | `supabase/functions/lusha-reveal/__tests__/resposta-da-lusha.test.ts` | 11 | contrato da resposta da Lusha (V2 Person) · mapeia a resposta completa de um decisor · contato com erro entra na lista só com o motivo, sem derrubar os outros · erro só com código usa o código; erro vazio vira reveal_failed … |
 | `src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx` | 10 | CompanyDetailModal — acoes do rodape · le os dados do Google Meu Negocio escopados pela organizacao ativa · nao exibe mais o botao Iniciar Sequencia (sem motor de sequencias) · Enviar Email abre o cliente de e-mail do contato principal … |
+| `src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx` | 10 | telas de lista mostram falha em vez de vazio (A-096 / etapa 46) · lixeira: falha do banco aparece no lugar do spinner · lixeira: o aviso oferece tentar de novo · chaves de API: erro n?o deixa a tela como se n?o houvesse chave … |
 | `src/components/lux/lusha/StatusBadge.test.tsx` | 10 | StatusBadge — contrato visual (R34) · renderiza status  · cobre exatamente as 9 chaves conhecidas do map · agrupa todos os estados error* sob label  … |
 | `src/hooks/__tests__/usePersistedFilters.test.ts` | 10 | usePersistedFilters · returns default state on first render · persists state updates to localStorage · restores state from localStorage … |
 | `src/lib/__tests__/apiRateLimit.test.ts` | 10 | calcularConsumoDaChave · soma apenas as linhas da hora corrente · converte a contagem em percentual do limite, arredondado · limita o percentual a 100 quando a cota estoura … |
@@ -3560,8 +3561,7 @@ _nenhum item encontrado_
 | `src/components/lux/SafeHTML.test.tsx` | 4 | SafeHTML XSS Protection · should escape script tags · should escape event handlers · should convert newlines to <br /> |
 | `src/components/lux/__tests__/CompaniesViewDelete.test.tsx` | 4 | CompaniesView — falha ao excluir empresa (etapas 204/205) · mostra um resumo e registra o detalhe quando a exclusão individual falha por permissão · não promete motivo técnico: falha genérica vira resumo neutro · invalida os indicadores do painel depois da exclusão em lote |
 | `src/components/lux/__tests__/CompaniesViewEnrich.test.tsx` | 4 | CompaniesView — enriquecer em massa chama o provedor (A-113) · consulta o CNPJ no provedor e grava só o que voltou, com version · nao marca como enriquecida a empresa sem CNPJ cadastrado · nao marca como enriquecida quando o provedor nao devolve dado |
-| `src/components/lux/__tests__/CompanyPicker.test.tsx` | 4 | CompanyPicker (gap F9) · grava o company_id da empresa escolhida, não só o nome · mostra a empresa vinculada no gatilho · com permitirTexto oferece nome livre (company_id nulo) para empresa fora do CRM |
-| … +110 linhas — lista completa em `context.json` | | |
+| … +111 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

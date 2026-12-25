@@ -5164,7 +5164,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 66
+   "arquivos_puxados": 67
   },
   {
    "id": "intent",
@@ -5712,7 +5712,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 11
+   "arquivos_puxados": 12
   },
   {
    "id": "rls-discovery",

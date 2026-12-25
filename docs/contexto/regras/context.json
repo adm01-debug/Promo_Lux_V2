@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fcd60dbfbf2ad873aec96a2bc4b839c8be614fa7",
+  "sha": "ee514497826e07379bc635cc441c462317f10ee7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-25 18:20 UTC",
-  "files_total": 2068,
-  "code_files": 1774,
-  "code_lines": 254934
+  "generated_at": "2026-12-25 18:40 UTC",
+  "files_total": 2069,
+  "code_files": 1775,
+  "code_lines": 255195
  },
  "version": "1.3.2",
- "facts_hash": "25e8bf35f336311a",
+ "facts_hash": "57b4b62d4254095c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -278,7 +278,7 @@
   "languages": {
    ".ts": 759,
    ".sql": 523,
-   ".tsx": 449,
+   ".tsx": 450,
    ".mjs": 30,
    ".py": 7,
    ".js": 5,
@@ -47949,7 +47949,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 464,
+  "components_count": 465,
   "hooks": [
    {
     "name": "useContacts",
@@ -49268,8 +49268,8 @@
   },
   {
    "module": "src/components",
-   "files": 464,
-   "lines": 75822,
+   "files": 465,
+   "lines": 76083,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -79089,6 +79089,46 @@
    {
     "file": "src/components/lux/__tests__/ErroVersusVazio.test.tsx",
     "name": "automações: sem erro as abas continuam na tela"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
+    "name": "telas de lista mostram falha em vez de vazio (A-096 / etapa 46)"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
+    "name": "lixeira: falha do banco aparece no lugar do spinner"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
+    "name": "lixeira: o aviso oferece tentar de novo"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
+    "name": "chaves de API: erro n?o deixa a tela como se n?o houvesse chave"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
+    "name": "webhooks: erro aparece antes do bot?o de criar"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
+    "name": "metas: erro n?o vira quadro de cotas zerado"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
+    "name": "ranking: erro n?o vira p?dio vazio"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
+    "name": "satisfa??o: erro n?o vira "
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
+    "name": "snapshots: erro n?o vira lista vazia"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
+    "name": "snapshots: sem erro continua sem aviso de falha"
    },
    {
     "file": "src/components/lux/__tests__/ErrorBoundary.test.tsx",
@@ -128060,7 +128100,7 @@
   },
   "src/components/lux/RecycleBinView.tsx": {
    "path": "src/components/lux/RecycleBinView.tsx",
-   "lines": 163,
+   "lines": 168,
    "exports": [
     "const RecycleBinView"
    ],
@@ -129162,6 +129202,23 @@
     "automações: sem erro as abas continuam na tela"
    ]
   },
+  "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx": {
+   "path": "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
+   "lines": 226,
+   "is_test": true,
+   "tests": [
+    "telas de lista mostram falha em vez de vazio (A-096 / etapa 46)",
+    "lixeira: falha do banco aparece no lugar do spinner",
+    "lixeira: o aviso oferece tentar de novo",
+    "chaves de API: erro n?o deixa a tela como se n?o houvesse chave",
+    "webhooks: erro aparece antes do bot?o de criar",
+    "metas: erro n?o vira quadro de cotas zerado",
+    "ranking: erro n?o vira p?dio vazio",
+    "satisfa??o: erro n?o vira ",
+    "snapshots: erro n?o vira lista vazia",
+    "snapshots: sem erro continua sem aviso de falha"
+   ]
+  },
   "src/components/lux/__tests__/ErrorBoundary.test.tsx": {
    "path": "src/components/lux/__tests__/ErrorBoundary.test.tsx",
    "lines": 77,
@@ -129729,7 +129786,7 @@
   },
   "src/components/lux/analytics/GoalsTab.tsx": {
    "path": "src/components/lux/analytics/GoalsTab.tsx",
-   "lines": 343,
+   "lines": 348,
    "exports": [
     "const GoalsTab"
    ],
@@ -129746,7 +129803,7 @@
   },
   "src/components/lux/analytics/LeaderboardTab.tsx": {
    "path": "src/components/lux/analytics/LeaderboardTab.tsx",
-   "lines": 179,
+   "lines": 184,
    "exports": [
     "const LeaderboardTab"
    ]
@@ -129763,7 +129820,7 @@
   },
   "src/components/lux/analytics/SatisfactionTab.tsx": {
    "path": "src/components/lux/analytics/SatisfactionTab.tsx",
-   "lines": 230,
+   "lines": 235,
    "exports": [
     "const SatisfactionTab"
    ]
@@ -131160,7 +131217,7 @@
   },
   "src/components/lux/integrations/ApiKeysPanel.tsx": {
    "path": "src/components/lux/integrations/ApiKeysPanel.tsx",
-   "lines": 213,
+   "lines": 218,
    "exports": [
     "function ApiKeysPanel"
    ],
@@ -131413,7 +131470,7 @@
   },
   "src/components/lux/integrations/OAuthSnapshotsPanel.tsx": {
    "path": "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
-   "lines": 328,
+   "lines": 333,
    "exports": [
     "function OAuthSnapshotsPanel"
    ],
@@ -131437,7 +131494,7 @@
   },
   "src/components/lux/integrations/WebhooksPanel.tsx": {
    "path": "src/components/lux/integrations/WebhooksPanel.tsx",
-   "lines": 226,
+   "lines": 231,
    "exports": [
     "function WebhooksPanel"
    ],
@@ -163724,10 +163781,26 @@
   }
  },
  "git": {
-  "sha": "fcd60dbfbf2ad873aec96a2bc4b839c8be614fa7",
+  "sha": "ee514497826e07379bc635cc441c462317f10ee7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "ee51449",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(ui): telas de lista mostram falha em vez de vazio (E046 / A-096) (#758)",
+    "files": [
+     "src/components/lux/RecycleBinView.tsx",
+     "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
+     "src/components/lux/analytics/GoalsTab.tsx",
+     "src/components/lux/analytics/LeaderboardTab.tsx",
+     "src/components/lux/analytics/SatisfactionTab.tsx",
+     "src/components/lux/integrations/ApiKeysPanel.tsx",
+     "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
+     "src/components/lux/integrations/WebhooksPanel.tsx"
+    ]
+   },
    {
     "sha": "fcd60db",
     "date": "2026-12-25",
@@ -164184,29 +164257,6 @@
      "supabase/functions/_shared/__tests__/request-ip.test.ts",
      "supabase/functions/_shared/request-ip.ts"
     ]
-   },
-   {
-    "sha": "721ceb0",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): registra tentativas de login com resultado real (#732)",
-    "files": [
-     "docs/DATA_DICTIONARY.md",
-     "docs/auditoria-planejado/06-backend-banco.md",
-     "docs/auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md",
-     "scripts/sql/authenticated-required.txt",
-     "scripts/sql/check-auth-gates.sql",
-     "src/components/lux/monitoring/TentativasLoginPanel.tsx",
-     "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx",
-     "src/hooks/__tests__/useRateLimit.registroLogin.test.ts",
-     "src/hooks/useLoginForm.ts",
-     "src/hooks/useRateLimit.ts",
-     "src/hooks/useTentativasLogin.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/Monitoring.tsx",
-     "supabase/functions/auth-rate-limit/index.ts",
-     "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -164217,10 +164267,6 @@
    [
     "package.json",
     4
-   ],
-   [
-    "src/hooks/useLoginForm.ts",
-    3
    ],
    [
     "src/components/lux/PageTransition.tsx",
@@ -164235,11 +164281,15 @@
     3
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
+    "src/components/lux/integrations/ApiKeysPanel.tsx",
+    2
    ],
    [
     "e2e/navigation.spec.ts",
+    2
+   ],
+   [
+    "src/hooks/useLoginForm.ts",
     2
    ],
    [
@@ -164255,11 +164305,11 @@
     2
    ],
    [
-    "scripts/sql/authenticated-required.txt",
+    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     2
    ],
    [
-    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "src/integrations/supabase/types.ts",
     2
    ],
    [

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fcd60dbfbf2ad873aec96a2bc4b839c8be614fa7",
+  "commit": "ee514497826e07379bc635cc441c462317f10ee7",
   "branch": "main",
-  "data_commit": "2026-12-25T18:02:33Z",
+  "data_commit": "2026-12-25T18:31:19Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "ee51449",
+    "data": "2026-12-25",
+    "assunto": "fix(ui): telas de lista mostram falha em vez de vazio (E046 / A-096) (#758)"
+   },
    {
     "sha": "fcd60db",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "bbae029",
     "data": "2026-12-24",
     "assunto": "fix(reaper): destrava o envio ao funil proprio e limpa os residuos do Bitrix (#727)"
-   },
-   {
-    "sha": "6511bc2",
-    "data": "2026-12-24",
-    "assunto": "feat(gmaps): interruptor \"Places API (New)\" passa a valer na raspagem (#730)"
    }
   ],
-  "arquivos_mudados_7d": 550,
+  "arquivos_mudados_7d": 555,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 897
+    "mudancas": 905
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2043,
-  "arquivos_codigo": 1247,
-  "linhas_codigo": 203600,
+  "arquivos_total": 2044,
+  "arquivos_codigo": 1248,
+  "linhas_codigo": 203861,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 502,
   "cron_jobs": 63,
-  "testes": 430,
+  "testes": 431,
   "workflows": 13,
   "scripts": 84,
   "docs_md": 155
@@ -583,8 +583,8 @@
    "linhas": 314
   },
   "src/components": {
-   "arquivos": 464,
-   "linhas": 75822
+   "arquivos": 465,
+   "linhas": 76083
   },
   "src/contexts": {
    "arquivos": 10,

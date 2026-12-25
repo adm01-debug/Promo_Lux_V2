@@ -732,6 +732,7 @@
    "src/hooks/useNavigationHistory.ts"
   ],
   "src/components/lux/RecycleBinView.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/tabs.tsx",
@@ -936,6 +937,7 @@
    "src/components/lux/analytics/AnimatedDonut.tsx"
   ],
   "src/components/lux/analytics/GoalsTab.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -952,6 +954,7 @@
    "src/lib/money.ts"
   ],
   "src/components/lux/analytics/LeaderboardTab.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -967,6 +970,7 @@
    "src/lib/pipeline-funnel.ts"
   ],
   "src/components/lux/analytics/SatisfactionTab.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -1358,6 +1362,7 @@
    "src/hooks/useDeals.ts"
   ],
   "src/components/lux/integrations/ApiKeysPanel.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
@@ -1485,6 +1490,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/components/lux/integrations/OAuthSnapshotsPanel.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
@@ -1505,6 +1511,7 @@
    "src/lib/redirectUriChecklist.ts"
   ],
   "src/components/lux/integrations/WebhooksPanel.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
