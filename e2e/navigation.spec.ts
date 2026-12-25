@@ -11,7 +11,9 @@ test.describe("Login Page", () => {
     await expect(page.getByRole("heading", { name: "LUX IA" })).toBeVisible();
     await expect(page.locator("text=SALES INTELLIGENCE PLATFORM")).toBeVisible();
     await expect(page.getByPlaceholder("seu@email.com")).toBeVisible();
-    await expect(page.getByText("Entrar com Google")).toBeVisible();
+    // E030: o botão do Google depende de VITE_GOOGLE_LOGIN_ENABLED; nesta suíte
+    // roda desligado, então a entrada é pelo formulário.
+    await expect(page.getByText("Entrar com Google")).toHaveCount(0);
     await expect(page.getByRole("tab", { name: "Criar Conta" })).toBeVisible();
     await expect(page.getByText("Esqueceu a senha?")).toBeVisible();
   });

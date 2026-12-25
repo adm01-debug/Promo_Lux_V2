@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useRateLimit } from "@/hooks/useRateLimit";
 import { toast } from "@/hooks/use-toast";
 import { chaveTurnstile } from "@/lib/turnstile";
+import { loginGoogleHabilitado } from "@/lib/google-auth";
 import { loginSchema, resetEmailSchema, signupSchema } from "@/lib/schemas/auth";
 /**
  * Destino pós-autenticação. Quando o usuário chega ao login vindo da tela de
@@ -29,6 +30,7 @@ export function useLoginForm() {
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
   const [googleLoading, setGoogleLoading] = useState(false);
+  const googleHabilitado = loginGoogleHabilitado();
   const [shakeError, setShakeError] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
 
@@ -230,6 +232,7 @@ export function useLoginForm() {
     showForgotPassword, setShowForgotPassword,
     resetEmail, setResetEmail,
     googleLoading,
+    googleHabilitado,
     locked,
     rateLimitMsg,
     shakeError,

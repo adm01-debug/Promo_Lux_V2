@@ -11,7 +11,11 @@ test.describe("Auth — Login Page", () => {
     await expect(page.getByRole("heading", { name: "LUX IA" })).toBeVisible();
     await expect(page.locator("text=SALES INTELLIGENCE PLATFORM")).toBeVisible();
     await expect(page.getByPlaceholder("seu@email.com")).toBeVisible();
-    await expect(page.getByText("Entrar com Google")).toBeVisible();
+    // E030: o botão do Google só aparece com VITE_GOOGLE_LOGIN_ENABLED=true.
+    // O E2E roda sem a variável (o provedor está desligado no Supabase), então
+    // o que vale garantir é que a tela entre direto pelo formulário.
+    await expect(page.getByText("Entrar com Google")).toHaveCount(0);
+    await expect(page.getByRole("tab", { name: "Entrar" })).toBeVisible();
   });
 
   test("renders both Entrar and Criar Conta tabs", async ({ page }) => {
@@ -55,10 +59,16 @@ test.describe("Auth — Login Page", () => {
     }
   });
 
-  test("Google login button is enabled and visible", async ({ page }) => {
+  test("Google login button respects VITE_GOOGLE_LOGIN_ENABLED", async ({ page }) => {
+    // E030: sem a variável o provedor está desligado no Supabase e o botão não
+    // pode aparecer. Com a variável em "true", ele precisa estar clicável.
     const btn = page.getByRole("button", { name: /Entrar com Google/ });
-    await expect(btn).toBeVisible();
-    await expect(btn).toBeEnabled();
+    if (process.env.VITE_GOOGLE_LOGIN_ENABLED === "true") {
+      await expect(btn).toBeVisible();
+      await expect(btn).toBeEnabled();
+    } else {
+      await expect(btn).toHaveCount(0);
+    }
   });
 
   test("redirects unauthenticated users from protected routes to /login", async ({ page }) => {
