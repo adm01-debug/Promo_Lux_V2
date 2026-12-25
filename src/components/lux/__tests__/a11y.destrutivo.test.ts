@@ -40,9 +40,19 @@ const arquivosTsx = (pasta: string): string[] =>
 const PADRAO_MUTATE_DIRETO = /onClick=\{\(\)\s*=>\s*[A-Za-z_$][\w$]*\.mutate\(/g;
 
 const contextoDoBotao = (bruto: string, indice: number): string => {
-  const inicioJanela = Math.max(0, indice - 200);
+  // `<Button` sem o `>` interno do `.map(...)`: a comparação tem que ser com a
+  // tag, então o `<Button>` ou `<Button ` real é procurado, não o texto.
+  let abre = -1;
+  for (const marca of ["<Button>", "<Button ", "<button", "<motion"]) {
+    const achado = bruto.lastIndexOf(marca, indice);
+    if (achado > abre) abre = marca.startsWith("<Button") ? achado : Math.max(abre, achado);
+  }
+  const inicioTag = abre >= 0 ? abre : Math.max(0, indice - 200);
+  const fimTag = bruto.indexOf(">", indice);
   const fim = bruto.indexOf("</Button>", indice);
-  return bruto.slice(inicioJanela, fim >= 0 ? fim + "</Button>".length : indice + 400);
+  const fimCru = bruto.indexOf("</button>", indice);
+  const fechamento = fim >= 0 ? fim : fimCru;
+  return bruto.slice(inicioTag, fechamento >= 0 ? fechamento + 9 : Math.max(fimTag, indice) + 200);
 };
 
 // `<button>` cru: o recorte vai do `<button` ao `</button>`.
@@ -60,9 +70,16 @@ describe("ação destrutiva não dispara mutação direto no clique (A-094 / E09
     for (const arquivo of arquivosTsx(RAIZ)) {
       const bruto = readFileSync(arquivo, "utf8");
       for (const achado of bruto.matchAll(PADRAO_MUTATE_DIRETO)) {
-        const trecho = contextoDoBotao(bruto, achado.index ?? 0);
-        if (!PALAVRAS_DESTRUTIVAS.test(trecho)) continue;
-        const linha = bruto.slice(0, achado.index ?? 0).split("\n").length;
+        const indice = achado.index ?? 0;
+        const trecho = contextoDoBotao(bruto, indice);
+        if (estaDentroDeBotaoCru(bruto, indice)) {
+          // Botão cru: o texto dele é curto, então só reprova quando a janela
+          // toda fala em apagar.
+          if (!PALAVRAS_DESTRUTIVAS.test(trecho)) continue;
+        } else if (!PALAVRAS_DESTRUTIVAS.test(trecho)) {
+          continue;
+        }
+        const linha = bruto.slice(0, indice).split("\n").length;
         infratores.push(`${arquivo.replace(process.cwd() + "/", "")}:${linha}`);
       }
     }
