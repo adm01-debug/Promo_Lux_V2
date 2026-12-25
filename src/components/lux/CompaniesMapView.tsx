@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { extractCoords, CompanyWithCoords } from "./map/MapMarkerIcons";
 import { gmapsApi } from "@/lib/api/gmaps";
 import { MarkerClusterLayer } from "./map/MarkerClusterLayer";
+import { RaioNoMapa } from "./map/RaioNoMapa";
 import { MapFilters } from "./map/MapFilters";
 import { dentroDoRaio } from "@/lib/geo";
 
@@ -58,6 +59,12 @@ export const CompaniesMapView = () => {
   // Empresas já enviadas ao geocoder nesta montagem: evita reenviar em laço
   // quando a gravação não acontece (endereço não encontrado ou conflito de versão).
   const geocodeTentadosRef = useRef<Set<string>>(new Set());
+  // Marcadores desenhados pelo cluster: o popup e HTML do Leaflet, entao o
+  // clique no botao chega por delegacao e precisa do marcador certo.
+  const marcadoresRef = useRef<Map<string, import("leaflet").Marker>>(new Map());
+  const registrarMarcadores = useCallback((porId: Map<string, import("leaflet").Marker>) => {
+    marcadoresRef.current = porId;
+  }, []);
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -288,7 +295,14 @@ export const CompaniesMapView = () => {
               attribution='&copy; <a href="https://carto.com/">CARTO</a>'
               url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
             />
-            <MarkerClusterLayer companies={filtered} />
+            <MarkerClusterLayer
+              companies={filtered}
+              registrarMarcadores={registrarMarcadores}
+              travarEnquadramento={centroEscolhido !== null}
+            />
+            {center && (
+              <RaioNoMapa ponto={center} raioKm={radiusKm} onEscolher={usarPontoComoCentro} />
+            )}
           </MapContainer>
         )}
       </div>

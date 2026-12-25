@@ -7,11 +7,12 @@ import { popupDaEmpresa } from "./popupEmpresa";
 
 export const MarkerClusterLayer = ({
   companies,
-  onUsarComoCentro,
+  registrarMarcadores,
   travarEnquadramento,
 }: {
   companies: CompanyWithCoords[];
-  onUsarComoCentro?: (empresa: CompanyWithCoords) => void;
+  /** Marcadores por id, para o pai abrir o popup certo e ler a empresa. */
+  registrarMarcadores?: (porId: Map<string, L.Marker>) => void;
   /** Com centro escolhido, nao reenquadra a cada filtro: o usuario pode ter dado zoom. */
   travarEnquadramento?: boolean;
 }) => {
@@ -54,6 +55,7 @@ export const MarkerClusterLayer = ({
     });
 
     const markerPorId = new Map<string, L.Marker>();
+    registrarMarcadores?.(markerPorId);
 
     companies.forEach((company) => {
       const marker = L.marker([company.lat, company.lng], {
@@ -68,7 +70,7 @@ export const MarkerClusterLayer = ({
 
     map.addLayer(cluster);
     clusterRef.current = cluster;
-    clusterRef.current.__marcadores = markerPorId;
+
 
     if (companies.length > 0 && !travarEnquadramento) {
       const bounds = L.latLngBounds(companies.map((c) => [c.lat, c.lng]));
@@ -78,7 +80,7 @@ export const MarkerClusterLayer = ({
     return () => {
       if (clusterRef.current) map.removeLayer(clusterRef.current);
     };
-  }, [companies, map, onUsarComoCentro, travarEnquadramento]);
+  }, [companies, map, registrarMarcadores, travarEnquadramento]);
 
   return null;
 };
