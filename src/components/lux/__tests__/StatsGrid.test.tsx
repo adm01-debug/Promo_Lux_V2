@@ -80,11 +80,10 @@ describe("StatsGrid — P1 Visual Differentiation", () => {
     
     // Each card should have unique border styling
     const classNames = Array.from(cards).map(c => c.className);
-    // Workflows = violet, Empresas = primary, Pipeline = emerald, Conversão = sky
-    expect(classNames.some(c => c.includes("border-violet"))).toBe(true);
+    // Workflows = primary, Pipeline = success, Conversão = info (E062)
     expect(classNames.some(c => c.includes("border-primary"))).toBe(true);
-    expect(classNames.some(c => c.includes("border-emerald"))).toBe(true);
-    expect(classNames.some(c => c.includes("border-sky"))).toBe(true);
+    expect(classNames.some(c => c.includes("border-success"))).toBe(true);
+    expect(classNames.some(c => c.includes("border-info"))).toBe(true);
   });
 
   it("renders unique icon backgrounds per card", () => {
@@ -93,10 +92,9 @@ describe("StatsGrid — P1 Visual Differentiation", () => {
     expect(iconContainers.length).toBeGreaterThanOrEqual(4);
     
     const classes = Array.from(iconContainers).map(el => el.className);
-    expect(classes.some(c => c.includes("bg-violet"))).toBe(true);
     expect(classes.some(c => c.includes("bg-primary"))).toBe(true);
-    expect(classes.some(c => c.includes("bg-emerald"))).toBe(true);
-    expect(classes.some(c => c.includes("bg-sky"))).toBe(true);
+    expect(classes.some(c => c.includes("bg-success"))).toBe(true);
+    expect(classes.some(c => c.includes("bg-info"))).toBe(true);
   });
 
   it("shows progress bar for the conversion card", () => {
@@ -112,9 +110,9 @@ describe("StatsGrid — P1 Visual Differentiation", () => {
     expect(container.querySelectorAll(".bg-emerald-500").length).toBe(0);
   });
 
-  it("shows scrape progress bar with sky color", () => {
+  it("shows scrape progress bar with info color", () => {
     const { container } = render(<StatsGrid />, { wrapper });
-    const skyBars = container.querySelectorAll(".bg-sky-500");
+    const skyBars = container.querySelectorAll(".bg-info");
     expect(skyBars.length).toBeGreaterThanOrEqual(1);
   });
 

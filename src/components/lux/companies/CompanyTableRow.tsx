@@ -73,7 +73,7 @@ export const CompanyTableRow = ({ company, index, isSelected, searchQuery, onSel
       <Checkbox checked={isSelected} onCheckedChange={onSelect} className="h-4 w-4" />
     </td>
     <td className="p-3" onClick={(e) => { e.stopPropagation(); onToggleStar(company.id, !company.starred); }}>
-      <Star className={`h-4 w-4 cursor-pointer transition-all duration-200 hover:scale-125 ${company.starred ? "text-primary fill-primary" : "text-muted-foreground/30 hover:text-primary/50"}`} />
+      <Star className={`h-4 w-4 cursor-pointer transition-all duration-200 hover:scale-125 ${company.starred ? "text-primary fill-primary" : "text-muted-foreground hover:text-primary/50"}`} />
     </td>
     <td className="p-3">
       <div className="flex items-center gap-2">

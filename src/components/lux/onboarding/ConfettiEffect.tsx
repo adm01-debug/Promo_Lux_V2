@@ -4,11 +4,11 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const COLORS = [
   "hsl(var(--primary))",
-  "hsl(142 80% 50%)",
-  "hsl(270 70% 60%)",
-  "hsl(38 100% 55%)",
-  "hsl(200 80% 60%)",
-  "hsl(340 80% 60%)",
+  "hsl(var(--success))",
+  "hsl(var(--categoria-2))",
+  "hsl(var(--warning))",
+  "hsl(var(--info))",
+  "hsl(var(--categoria-5))",
 ];
 
 interface Particle {

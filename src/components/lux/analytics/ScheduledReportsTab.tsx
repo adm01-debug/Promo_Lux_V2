@@ -186,11 +186,11 @@ export const ScheduledReportsTab = () => {
                 </div>
                 <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5 flex-wrap">
                   <Clock className="h-3 w-3" /> {describeSchedule(r)}
-                  <span className="text-muted-foreground/50">·</span>
+                  <span className="text-muted-foreground">·</span>
                   <Mail className="h-3 w-3" /> {r.recipients.length} destinatário(s)
                   {r.last_sent_at && (
                     <>
-                      <span className="text-muted-foreground/50">·</span>
+                      <span className="text-muted-foreground">·</span>
                       último envio {new Date(r.last_sent_at).toLocaleDateString("pt-BR")}
                     </>
                   )}

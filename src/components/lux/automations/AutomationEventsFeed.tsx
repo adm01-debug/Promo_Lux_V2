@@ -15,7 +15,7 @@ function levelIcon(level: string | null, status: string | null) {
 
 function levelTone(level: string | null, status: string | null) {
   if (level === "error" || status === "failed") return "text-destructive";
-  if (level === "warn") return "text-yellow-500";
+  if (level === "warn") return "text-warning-text";
   if (status === "succeeded" || status === "completed") return "text-primary";
   return "text-muted-foreground";
 }

@@ -83,11 +83,11 @@ export default function CnpjSettingsPage() {
           ) : status ? (
             <div className="flex flex-wrap items-center gap-3">
               {status.hasKey ? (
-                <Badge className="bg-emerald-500/15 text-emerald-500 border-emerald-500/30">
+                <Badge className="bg-success/15 text-success-text border-success/30">
                   <CheckCircle2 className="mr-1 h-3.5 w-3.5" /> Chave configurada
                 </Badge>
               ) : (
-                <Badge variant="outline" className="border-amber-500/50 text-amber-500">
+                <Badge variant="outline" className="border-warning/50 text-warning-text">
                   <AlertCircle className="mr-1 h-3.5 w-3.5" /> Sem chave privada
                 </Badge>
               )}
@@ -267,7 +267,7 @@ function EnrichFailuresCard() {
                       className={
                         motivo.severity === "error"
                           ? "border-destructive/50 text-destructive"
-                          : "border-amber-500/50 text-amber-500"
+                          : "border-warning/50 text-warning-text"
                       }
                     >
                       {motivo.title}

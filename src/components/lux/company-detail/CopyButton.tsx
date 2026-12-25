@@ -13,7 +13,7 @@ export const CopyButton = ({ text }: { text: string }) => {
     <button
       onClick={handleCopy}
       aria-label={copied ? "Copiado" : `Copiar ${text}`}
-      className="text-muted-foreground/50 hover:text-foreground transition-colors"
+      className="text-muted-foreground hover:text-foreground transition-colors"
     >
       {copied ? (
         <Check className="h-3 w-3 text-success" aria-hidden="true" />
