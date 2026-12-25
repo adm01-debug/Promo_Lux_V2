@@ -58,7 +58,13 @@ vi.mock("@/integrations/supabase/withOrg", () => ({
                 },
               ]
             : t === "workflows"
-              ? [{ id: "wf-2", name: "Funil Varejo", description: "Raspa e enriquece" }]
+              ? [
+                  {
+                    id: "wf-2",
+                    name: "Funil Varejo",
+                    description: "Raspa e enriquece",
+                  },
+                ]
               : [],
       ),
   },
@@ -142,7 +148,8 @@ describe("CommandPalette — busca no servidor (A-090)", () => {
     });
   });
 
-  it("ações rápidas pedem o formulário da tela de destino", async () => {    const onNavigate = renderPaleta();
+  it("ações rápidas pedem o formulário da tela de destino", async () => {
+    const onNavigate = renderPaleta();
 
     await act(async () => {
       window.dispatchEvent(

@@ -8,7 +8,6 @@ import { RecentView } from "@/hooks/useRecentViews";
 import { db } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { useQuery } from "@tanstack/react-query";
-import { toast } from "@/hooks/use-toast";
 import { VIEW_LABELS, sections, helpItems } from "./command-palette/commandPaletteData";
 import { filtroOuPorTexto } from "./companies/companyListFilters";
 import { pedirAcaoDeAtalho } from "@/lib/acaoDeAtalho";
