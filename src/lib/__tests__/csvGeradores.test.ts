@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { buildReportCsv, type SourceQualityRow } from "../sourceQualityReport";
 import { buildCsv } from "../csv";
-import { jobReportCsv } from "../jobReportCsv";
+import { montarRelatorioDoJob } from "../jobReportCsv";
 
 /**
  * E050 / A-089: os geradores de planilha do app não podem abrir fórmula vinda
@@ -45,12 +45,12 @@ describe("buildCsv — fórmula neutralizada", () => {
   });
 });
 
-describe("jobReportCsv — fórmula neutralizada", () => {
+describe("montarRelatorioDoJob — fórmula neutralizada", () => {
   it("neutraliza nome de empresa e de etapa", () => {
-    const csv = jobReportCsv(
+    const csv = montarRelatorioDoJob(
       { id: "j1", name: "=1+1" },
       [{ name: "@SUM", status: "ok" }],
-      [{ id: "c1", name: "+empresa" }],
+      [{ companies: { id: "c1", name: "+empresa" } }],
     );
     expect(csv).toContain("'=1+1");
     expect(csv).toContain("'@SUM");
