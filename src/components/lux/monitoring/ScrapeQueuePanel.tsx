@@ -4,6 +4,7 @@ import { useScrapeQueueJobs } from "@/hooks/useScrapeQueueJobs";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -46,6 +47,7 @@ const statusMeta: Record<ScrapeQueueItem["status"], { label: string; className: 
 };
 
 export function ScrapeQueuePanel() {
+  const confirmarAcao = useConfirmarAcao();
   const { data: queue, isLoading } = useScrapeQueue();
   const { data: dlq } = useDeadLetterQueue();
   // Etapa 269: progresso real (estado + resultados) de cada tarefa visível.
@@ -198,7 +200,14 @@ export function ScrapeQueuePanel() {
                 variant="ghost"
                 className="gap-1.5 h-8 text-muted-foreground hover:text-destructive"
                 disabled={purge.isPending}
-                onClick={() => purge.mutate()}
+                onClick={() => void confirmarAcao(
+                  {
+                    titulo: "Expurgar a fila de falhas agora?",
+                    descricao: `As ${pendingDlq.length} falhas definitivas somem sem serem reprocessadas, sem volta.`,
+                    rotulo: "Expurgar agora",
+                  },
+                  () => purge.mutate(),
+                )}
               >
                 <Trash2 className={cn("h-3.5 w-3.5", purge.isPending && "animate-pulse")} />
                 Expurgar agora
