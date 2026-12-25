@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { getSeniority, getScoreGradient, getInitials } from "./stakeholder-utils";
 import { Flame, Snowflake, ThermometerSun } from "lucide-react";
+import { tecladoComoBotao } from "@/lib/tecladoDeBotao";
 
 interface Stakeholder {
   id: string;
@@ -63,6 +64,10 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
       )}
       onClick={onToggleExpand}
       aria-expanded={isExpanded}
+      role="button"
+      tabIndex={0}
+      aria-label={`${isExpanded ? "Recolher" : "Expandir"} contato ${s.full_name}`}
+      onKeyDown={tecladoComoBotao(onToggleExpand)}
     >
       {/* Score bar at top */}
       <div className="absolute top-0 left-0 right-0 h-0.5">
