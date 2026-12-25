@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 /**
@@ -63,12 +64,27 @@ describe("cabeçalhos de segurança do site (A-012)", () => {
     // Fontes do Google vem por @import em src/index.css.
     expect(csp).toContain("https://fonts.googleapis.com");
     expect(csp).toContain("https://fonts.gstatic.com");
-    // Supabase (REST + realtime), raspagem de mapas e geocodificacao.
+    // Supabase (REST + realtime, inclusive a geocodificacao via gmaps-proxy) e
+    // raspagem de mapas.
     expect(csp).toContain("https://*.supabase.co");
     expect(csp).toContain("wss://*.supabase.co");
     expect(csp).toContain("https://gmaps.atomicabr.com.br");
-    expect(csp).toContain("https://nominatim.openstreetmap.org");
     // Tiles do mapa.
     expect(csp).toContain("https://*.tile.openstreetmap.org");
+  });
+
+  it("o navegador não fala com o Nominatim: a geocodificação é no servidor (A-073)", () => {
+    expect(csp).not.toContain("nominatim.openstreetmap.org");
+
+    // Sem os comentários, que podem citar o serviço; testes ficam de fora.
+    const impressora = ts.createPrinter({ removeComments: true });
+    const comChamada = readdirSync(`${raiz}/src`, { recursive: true, encoding: "utf8" })
+      .filter((f) => /\.tsx?$/.test(f) && !/(^|\/)(__tests__|test)\/|\.(test|spec)\./.test(f))
+      .filter((f) => {
+        const texto = readFileSync(`${raiz}/src/${f}`, "utf8");
+        const fonte = ts.createSourceFile(f, texto, ts.ScriptTarget.Latest);
+        return impressora.printFile(fonte).includes("nominatim.openstreetmap.org");
+      });
+    expect(comChamada).toEqual([]);
   });
 });
