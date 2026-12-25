@@ -25,7 +25,7 @@ const row = (over: Partial<SourceQualityRow>): SourceQualityRow => ({
 describe("buildReportCsv — fórmula neutralizada", () => {
   it("neutraliza a fonte vinda de fora e mantém números negativos", () => {
     const csv = buildReportCsv([
-      row({ source: "=HYPERLINK(\"http://x\")" }),
+      row({ source: '=HYPERLINK("http://x")' }),
       row({ source: "@import", total: -5 }),
     ]);
     expect(csv).toContain("'=HYPERLINK");
@@ -37,7 +37,13 @@ describe("buildReportCsv — fórmula neutralizada", () => {
 
 describe("buildCsv — fórmula neutralizada", () => {
   it("neutraliza texto externo sem corromper número", () => {
-    const csv = buildCsv(["nome", "delta"], [["=cmd", -5], ["+soma", -12.34]]);
+    const csv = buildCsv(
+      ["nome", "delta"],
+      [
+        ["=cmd", -5],
+        ["+soma", -12.34],
+      ],
+    );
     expect(csv).toContain("'=cmd");
     expect(csv).toContain("'+soma");
     expect(csv).toContain("-5");

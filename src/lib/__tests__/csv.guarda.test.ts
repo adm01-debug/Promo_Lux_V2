@@ -47,7 +47,8 @@ function arquivos(dir: string, achados: string[] = []): string[] {
     if (IGNORAR.has(entrada)) continue;
     const caminho = join(dir, entrada);
     if (statSync(caminho).isDirectory()) arquivos(caminho, achados);
-    else if (/\.(ts|tsx|mts)$/.test(entrada) && !/\.test\./.test(entrada)) achados.push(caminho);
+    else if (/\.(ts|tsx|mts)$/.test(entrada) && !/\.test\./.test(entrada))
+      achados.push(caminho);
   }
   return achados;
 }

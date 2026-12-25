@@ -12,7 +12,11 @@ export const DANGEROUS_PREFIXES = ["=", "+", "-", "@", "\t", "\r"];
 
 export function sanitizeCell(value: unknown): string {
   const str = value === null || value === undefined ? "" : String(value);
-  if (str.length > 0 && DANGEROUS_PREFIXES.some((p) => str.startsWith(p)) && Number.isNaN(Number(str))) {
+  if (
+    str.length > 0 &&
+    DANGEROUS_PREFIXES.some((p) => str.startsWith(p)) &&
+    Number.isNaN(Number(str))
+  ) {
     return `'${str}`;
   }
   return str;
