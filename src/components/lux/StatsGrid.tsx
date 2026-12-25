@@ -333,11 +333,14 @@ export const StatsGrid = memo(({ onNavigate }: StatsGridProps) => {
       subtitle: "Qualificadas / Total",
       icon: <TrendingUp className="h-5 w-5" />,
       // A-088: "Em crescimento" aparecia até com conversão zero.
+      // E045: "Em crescimento" era um texto fixo para qualquer conversao
+      // entre 0 e 15%, e ainda vinha com a seta para baixo. O rotulo agora
+      // descreve a faixa, sem afirmar uma tendencia que nao foi medida.
       trend:
         s.conversionRate >= 15
           ? "Excelente"
           : s.conversionRate > 0
-            ? "Em crescimento"
+            ? "Abaixo de 15%"
             : "Sem conversão",
       trendUp: s.conversionRate >= 15,
       progress: s.conversionRate,
@@ -351,7 +354,8 @@ export const StatsGrid = memo(({ onNavigate }: StatsGridProps) => {
       rawNumber: s.activeWorkflows,
       subtitle: `${s.runningWorkflows} em execução`,
       icon: <Zap className="h-5 w-5" />,
-      trend: s.activeWorkflows > 0 ? `+${s.runningWorkflows}` : undefined,
+      // E045: o "+N" parecia crescimento; o numero e de execucoes em andamento.
+      trend: s.runningWorkflows > 0 ? `${s.runningWorkflows} em execução` : undefined,
       trendUp: true,
       onClick: () => onNavigate?.("workflows"),
       // Sem gráfico: não há histórico de ativação/desativação de fluxo.
@@ -363,8 +367,9 @@ export const StatsGrid = memo(({ onNavigate }: StatsGridProps) => {
       rawNumber: s.totalApiKeys + s.totalWebhooks,
       subtitle: `${s.totalApiKeys} chaves · ${s.totalWebhooks} hooks`,
       icon: <Activity className="h-5 w-5" />,
-      trend: "API Ativa",
-      trendUp: true,
+      // E045: sem chave nem webhook cadastrado nao existe API ativa.
+      trend: s.totalApiKeys + s.totalWebhooks > 0 ? "API Ativa" : "Nenhuma integração",
+      trendUp: s.totalApiKeys + s.totalWebhooks > 0,
       onClick: () => onNavigate?.("integrations"),
       sparkData: serieUtil(series?.integrations),
       sparkColor: "#94a3b8", // slate

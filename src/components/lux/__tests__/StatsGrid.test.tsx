@@ -190,4 +190,33 @@ describe("StatsGrid — P1 Visual Differentiation", () => {
     expect(screen.getByText("Sem conversão")).toBeInTheDocument();
     expect(screen.queryByText("Em crescimento")).not.toBeInTheDocument();
   });
+  it("E045: conversao entre 0 e 15% nao afirma crescimento", () => {
+    vi.mocked(useDashboardStats).mockReturnValue({
+      data: { ...mockStats, conversionRate: 8 },
+      isLoading: false,
+    } as ReturnType<typeof useDashboardStats>);
+    render(<StatsGrid />, { wrapper });
+    expect(screen.getByText("Abaixo de 15%")).toBeInTheDocument();
+    expect(screen.queryByText("Em crescimento")).not.toBeInTheDocument();
+  });
+
+  it("E045: sem chave nem webhook, o cartao nao diz API Ativa", () => {
+    vi.mocked(useDashboardStats).mockReturnValue({
+      data: { ...mockStats, totalApiKeys: 0, totalWebhooks: 0 },
+      isLoading: false,
+    } as ReturnType<typeof useDashboardStats>);
+    render(<StatsGrid />, { wrapper });
+    expect(screen.getByText("Nenhuma integração")).toBeInTheDocument();
+    expect(screen.queryByText("API Ativa")).not.toBeInTheDocument();
+  });
+
+  it("E045: workflows em execucao nao aparecem como crescimento", () => {
+    vi.mocked(useDashboardStats).mockReturnValue({
+      data: { ...mockStats, activeWorkflows: 3, runningWorkflows: 2 },
+      isLoading: false,
+    } as ReturnType<typeof useDashboardStats>);
+    render(<StatsGrid />, { wrapper });
+    expect(screen.getByText("2 em execução")).toBeInTheDocument();
+    expect(screen.queryByText("+2")).not.toBeInTheDocument();
+  });
 });
