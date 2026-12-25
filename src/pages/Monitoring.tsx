@@ -113,7 +113,11 @@ const AutomationMonitoring = () => {
   // organização -- enxerga. O admin de uma organização usa o console para
   // operar o dia a dia, não para derrubar componentes de propósito.
   const { role, papelConhecido } = usePermissions();
-  const ehAdminDaPlataforma = papelConhecido && !activeOrgId && role === "admin";
+  const ehAdminDaPlataforma = decidirAdminDaPlataforma({
+    papelConhecido,
+    papel: role,
+    organizacaoAtiva: activeOrgId,
+  });
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [periodFilter, setPeriodFilter] = useState<string>("7"); // days
@@ -657,8 +661,7 @@ const AutomationMonitoring = () => {
             <Gauge className="h-4 w-4" />
             Rate Limits
           </TabsTrigger>
-          <TabsTrigger value="web-scrape" className="gap-2">
-            <Globe className="h-4 w-4" />
+          <TabsTrigger value="web-scrape" className="gap-2">            <Globe className="h-4 w-4" />
             Web Scrape
           </TabsTrigger>
           <TabsTrigger value="instagram" className="gap-2">

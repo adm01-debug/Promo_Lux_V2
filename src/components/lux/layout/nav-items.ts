@@ -117,7 +117,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "org-violations", label: "Violações de Org", icon: ShieldAlert },
   // E093 / A-103: RLS Discovery é ferramenta de engenharia, não item do dia a
   // dia; fica junto do console técnico, no grupo Laboratório.
-  { id: "rls-discovery", label: "RLS Discovery", icon: ShieldCheck, group: "Laboratório" },
+  { id: "rls-discovery", label: "RLS Discovery", icon: ShieldCheck, section: "Laboratório" },
   { id: "monitoring", label: "Status do Sistema", icon: Activity },
   // A-102: duas telas diferentes com nome parecido. "Status do Sistema" é o
   // resumo que todo mundo vê; esta é o console técnico de ~29 abas, só admin.
