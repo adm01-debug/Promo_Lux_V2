@@ -89,7 +89,7 @@ function QueueRow({ s }: { s: QueueSnapshot }) {
   const Icon = s.kind === "web" ? Globe : Layers;
   const label = s.kind === "web" ? "Motor Web Nativo" : "Fila de Scrape (legada)";
   const sevColor =
-    sev === "critical" ? "text-destructive" : sev === "warn" ? "text-warning-text" : "text-success-text";
+    sev === "critical" ? "text-destructive" : sev === "warn" ? "text-amber-500" : "text-emerald-500";
 
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-border/60 bg-secondary/30 p-4 md:flex-row md:items-center md:justify-between">
@@ -112,7 +112,7 @@ function QueueRow({ s }: { s: QueueSnapshot }) {
         </div>
         {s.kind === "web" && (
           <div className="flex items-center gap-1.5">
-            <CheckCircle2 className="h-4 w-4 text-success-text" />
+            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
             <span className="text-muted-foreground">Sucesso 24h:</span>
             <span className="font-mono font-semibold text-foreground">
               {fmtPct(s.success24h)}{" "}

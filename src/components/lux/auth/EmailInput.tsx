@@ -16,7 +16,7 @@ export function EmailInput({ id, value, onChange, autoFocus }: EmailInputProps) 
         Email
       </Label>
       <div className="relative">
-        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary/70 transition-colors duration-200" />
+        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/50 group-focus-within:text-primary/70 transition-colors duration-200" />
         <Input
           id={id}
           type="email"

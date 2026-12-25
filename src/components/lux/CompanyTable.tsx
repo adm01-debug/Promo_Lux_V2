@@ -173,13 +173,13 @@ export const CompanyTable = () => {
                                   <Star className="h-2.5 w-2.5 fill-warning" />
                                   {(company as { rating: number }).rating.toFixed(1)}
                                   {(company as { review_count?: number | null }).review_count ? (
-                                    <span className="text-muted-foreground">({(company as { review_count: number }).review_count})</span>
+                                    <span className="text-muted-foreground/60">({(company as { review_count: number }).review_count})</span>
                                   ) : null}
                                 </span>
                               )}
                             </div>
                             {company.cnpj && (
-                              <span className="text-[10px] text-muted-foreground font-mono block mt-0.5 truncate">
+                              <span className="text-[10px] text-muted-foreground/60 font-mono block mt-0.5 truncate">
                                 {company.cnpj}
                               </span>
                             )}

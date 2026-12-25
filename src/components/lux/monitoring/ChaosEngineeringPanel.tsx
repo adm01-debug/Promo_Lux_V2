@@ -119,7 +119,7 @@ export function ChaosEngineeringPanel() {
       <Card className="glass-card">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Zap className="h-4 w-4 text-warning-text" />
+            <Zap className="h-4 w-4 text-amber-500" />
             Chaos Engineering — Fila de Scraping
           </CardTitle>
           <CardDescription>

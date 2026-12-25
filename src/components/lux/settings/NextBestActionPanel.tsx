@@ -25,7 +25,7 @@ const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" 
 
 function priorityClass(priority: number) {
   if (priority >= 70) return "bg-destructive/15 text-destructive border-destructive/30";
-  if (priority >= 45) return "bg-warning/15 text-warning-text border-warning/30 dark:text-warning-text";
+  if (priority >= 45) return "bg-amber-500/15 text-amber-700 border-amber-500/30 dark:text-amber-400";
   return "bg-muted text-muted-foreground";
 }
 

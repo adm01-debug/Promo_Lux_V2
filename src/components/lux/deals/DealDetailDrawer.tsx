@@ -313,7 +313,7 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
                 </div>
                 {!!intelResult.summary && <p className="text-muted-foreground">{intelResult.summary as string}</p>}
                 {Array.isArray(intelResult.buying_signals) && intelResult.buying_signals.length > 0 && (
-                  <div><span className="font-medium text-success-text">Sinais:</span> {(intelResult.buying_signals as string[]).join("; ")}</div>
+                  <div><span className="font-medium text-green-600">Sinais:</span> {(intelResult.buying_signals as string[]).join("; ")}</div>
                 )}
                 {Array.isArray(intelResult.action_items) && intelResult.action_items.length > 0 && (
                   <div><span className="font-medium">Ações:</span> {(intelResult.action_items as string[]).join("; ")}</div>

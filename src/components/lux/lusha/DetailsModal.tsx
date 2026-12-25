@@ -53,7 +53,7 @@ export function DetailsModal({
                 emoji: "🏆",
                 title: "Prêmios",
                 items: dm.linkedinAwards ?? [],
-                color: "text-warning-text",
+                color: "text-amber-500",
               },
             }[type];
 

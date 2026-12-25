@@ -9,9 +9,9 @@ interface PasswordStrengthMeterProps {
 const strengthMap = [
   { score: 0, label: "", colorClass: "", barColor: "" },
   { score: 1, label: "Fraca", colorClass: "text-destructive", barColor: "bg-destructive", Icon: ShieldAlert },
-  { score: 2, label: "Razoável", colorClass: "text-warning-text", barColor: "bg-warning", Icon: Shield },
-  { score: 3, label: "Boa", colorClass: "text-warning-text", barColor: "bg-warning", Icon: Shield },
-  { score: 4, label: "Forte", colorClass: "text-success-text", barColor: "bg-success", Icon: ShieldCheck },
+  { score: 2, label: "Razoável", colorClass: "text-orange-400", barColor: "bg-orange-400", Icon: Shield },
+  { score: 3, label: "Boa", colorClass: "text-yellow-400", barColor: "bg-yellow-400", Icon: Shield },
+  { score: 4, label: "Forte", colorClass: "text-emerald-400", barColor: "bg-emerald-400", Icon: ShieldCheck },
   { score: 5, label: "Excelente", colorClass: "text-primary", barColor: "bg-primary", Icon: ShieldCheck },
 ];
 
@@ -77,7 +77,7 @@ export function PasswordStrengthMeter({ password }: PasswordStrengthMeterProps) 
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 className={`flex items-center gap-0.5 text-[9px] transition-colors duration-200 ${
-                  met ? "text-success-text" : "text-muted-foreground"
+                  met ? "text-emerald-400" : "text-muted-foreground/50"
                 }`}
               >
                 {met ? <Check className="h-2.5 w-2.5" /> : <X className="h-2.5 w-2.5" />}

@@ -135,11 +135,11 @@ export function useAnalyticsData() {
       const totalMeetings = allCampaigns.reduce((a, c) => a + (c.meetings || 0), 0);
 
       const funnelData = [
-        { name: "Prospects", value: totalProspects, fill: "hsl(var(--info))" },
-        { name: "Enviados", value: totalSent, fill: "hsl(var(--primary))" },
-        { name: "Abertos", value: totalOpened, fill: "hsl(var(--categoria-2))" },
-        { name: "Respondidos", value: totalReplied, fill: "hsl(var(--success))" },
-        { name: "Reuniões", value: totalMeetings, fill: "hsl(var(--categoria-5))" },
+        { name: "Prospects", value: totalProspects, fill: "hsl(210, 80%, 60%)" },
+        { name: "Enviados", value: totalSent, fill: "hsl(45, 100%, 58%)" },
+        { name: "Abertos", value: totalOpened, fill: "hsl(280, 70%, 55%)" },
+        { name: "Respondidos", value: totalReplied, fill: "hsl(142, 71%, 45%)" },
+        { name: "Reuniões", value: totalMeetings, fill: "hsl(340, 70%, 55%)" },
       ];
 
       // ROI per campaign

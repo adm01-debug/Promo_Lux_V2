@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { DataError } from "@/components/lux/DataError";
 import { useScheduledReports, type ReportMetric, type ReportFrequency } from "@/hooks/useScheduledReports";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 const METRIC_LABEL: Record<ReportMetric, string> = {
   conversion: "Conversão & ROI",
@@ -78,6 +79,7 @@ const EMPTY_FORM: FormState = {
 };
 
 export const ScheduledReportsTab = () => {
+  const confirmarAcao = useConfirmarAcao();
   const { data, isLoading, error, refetch, runs, create, update, toggleActive, remove, sendNow } = useScheduledReports();
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -186,11 +188,11 @@ export const ScheduledReportsTab = () => {
                 </div>
                 <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5 flex-wrap">
                   <Clock className="h-3 w-3" /> {describeSchedule(r)}
-                  <span className="text-muted-foreground">·</span>
+                  <span className="text-muted-foreground/50">·</span>
                   <Mail className="h-3 w-3" /> {r.recipients.length} destinatário(s)
                   {r.last_sent_at && (
                     <>
-                      <span className="text-muted-foreground">·</span>
+                      <span className="text-muted-foreground/50">·</span>
                       último envio {new Date(r.last_sent_at).toLocaleDateString("pt-BR")}
                     </>
                   )}
@@ -217,7 +219,14 @@ export const ScheduledReportsTab = () => {
                 <Button variant="ghost" size="sm" onClick={() => openEdit(r)}>Editar</Button>
                 <Button
                   variant="ghost" size="icon"
-                  onClick={() => remove.mutate(r.id)}
+                  onClick={() => void confirmarAcao(
+                    {
+                      titulo: "Excluir este relatório agendado?",
+                      descricao: `"${r.name ?? "Relatório"}" e o histórico de envios somem, sem volta.`,
+                      rotulo: "Excluir relatório",
+                    },
+                    () => remove.mutate(r.id),
+                  )}
                   aria-label="Excluir relatório"
                   className="text-muted-foreground hover:text-destructive"
                 >

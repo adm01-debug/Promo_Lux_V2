@@ -24,7 +24,7 @@ export const MarkerClusterLayer = ({ companies }: { companies: CompanyWithCoords
         else if (count > 10) size = "medium";
         return L.divIcon({
           html: `<div style="
-            background: hsl(var(--primary));
+            background: hsl(45, 100%, 48%);
             color: #0A0D14;
             border-radius: 50%;
             width: ${size === "large" ? 48 : size === "medium" ? 40 : 32}px;

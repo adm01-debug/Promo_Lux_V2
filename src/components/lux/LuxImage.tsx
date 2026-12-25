@@ -49,7 +49,7 @@ export function LuxImage({
         aria-hidden
       >
         {fallbackIcon ?? (
-          <span className="text-muted-foreground text-[10px] uppercase font-bold tracking-widest">
+          <span className="text-muted-foreground/40 text-[10px] uppercase font-bold tracking-widest">
             N/A
           </span>
         )}

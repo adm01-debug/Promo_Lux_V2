@@ -15,8 +15,8 @@ import type { GapSeverity } from "@/lib/resilience/report";
 
 const severityStyle: Record<GapSeverity, string> = {
   critical: "border-destructive/50 bg-destructive/10 text-destructive",
-  warning: "border-warning/40 bg-warning/10 text-warning-text",
-  info: "border-info/40 bg-info/10 text-info-text",
+  warning: "border-amber-500/40 bg-amber-500/10 text-amber-500",
+  info: "border-sky-500/40 bg-sky-500/10 text-sky-500",
 };
 
 const severityIcon: Record<GapSeverity, typeof AlertTriangle> = {
@@ -112,12 +112,12 @@ export function ResilienceSimulatorPanel() {
             <Kpi
               label="Sem gaps"
               value={`${report.passing}/${report.totalScenarios}`}
-              tone="text-success-text"
+              tone="text-emerald-500"
             />
             <Kpi
               label="Críticos"
               value={String(report.summary.critical)}
-              tone={report.summary.critical > 0 ? "text-destructive" : "text-success-text"}
+              tone={report.summary.critical > 0 ? "text-destructive" : "text-emerald-500"}
             />
             <Kpi
               label="Sucesso médio"
@@ -129,7 +129,7 @@ export function ResilienceSimulatorPanel() {
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
                 {report.gaps.length === 0 ? (
-                  <ShieldCheck className="h-4 w-4 text-success-text" />
+                  <ShieldCheck className="h-4 w-4 text-emerald-500" />
                 ) : (
                   <ShieldAlert className="h-4 w-4 text-destructive" />
                 )}

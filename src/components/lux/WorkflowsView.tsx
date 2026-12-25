@@ -24,13 +24,14 @@ import { DEMO_WORKFLOWS } from "@/lib/demoData";
 import { toast } from "@/hooks/use-toast";
 import { WorkflowCard } from "./workflows/WorkflowCard";
 import { useCan } from "@/hooks/usePermissions";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import type { GatilhoDeWorkflow } from "@/lib/workflows/eventos";
 
 const stepColors: Record<string, string> = {
-  source: "bg-info/20 text-info-text border-info/30",
-  enrich: "bg-primary/20 text-primary-text border-primary/30",
-  filter: "bg-warning/20 text-warning-text border-warning/30",
-  action: "bg-success/20 text-success-text border-success/30",
+  source: "bg-blue-500/20 text-blue-400 border-blue-500/30",
+  enrich: "bg-purple-500/20 text-purple-400 border-purple-500/30",
+  filter: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+  action: "bg-green-500/20 text-green-400 border-green-500/30",
 };
 
 const stepIcons: Record<string, React.ReactNode> = {
@@ -62,6 +63,7 @@ const phaseOptions: { phase: WorkflowPhase; label: string; hint: string }[] = [
 ];
 
 export const WorkflowsView = () => {
+  const confirmarAcao = useConfirmarAcao();
   const { isDemoMode } = useDemo();
   const { activeOrgId } = useActiveOrganization();
   const canCreate = useCan("workflows", "create");
@@ -281,7 +283,7 @@ export const WorkflowsView = () => {
                         <div className={cn("rounded-md border px-2 py-1.5 flex items-center gap-1.5 whitespace-nowrap", stepColors[step.type])}>
                           {stepIcons[step.type]}<span className="text-[10px] font-medium">{step.label}</span>
                         </div>
-                        {i < selectedSteps.length - 1 && <ArrowRight className="h-3 w-3 text-muted-foreground flex-shrink-0" />}
+                        {i < selectedSteps.length - 1 && <ArrowRight className="h-3 w-3 text-muted-foreground/40 flex-shrink-0" />}
                       </div>
                     ))}
                   </div>
@@ -364,7 +366,14 @@ export const WorkflowsView = () => {
               onToggleStatus={(id, status) => toggleMutation.mutate({ id, status })}
               onUpdateSchedule={(id, minutos) => scheduleMutation.mutate({ id, minutos })}
               onUpdateTriggers={(id, gatilhos) => triggersMutation.mutate({ id, gatilhos })}
-              onDelete={(id) => deleteMutation.mutate(id)}
+              onDelete={(id) => void confirmarAcao(
+                {
+                  titulo: "Excluir esta automação?",
+                  descricao: `"${workflows.find((w) => w.id === id)?.name ?? "Automação"}" deixa de rodar e o histórico dela some, sem volta.`,
+                  rotulo: "Excluir automação",
+                },
+                () => deleteMutation.mutate(id),
+              )}
               onViewRun={(runId) => { setSelectedRunId(runId); setRunDetailsOpen(true); }}
               canEdit={canEdit}
               canDelete={canDelete}

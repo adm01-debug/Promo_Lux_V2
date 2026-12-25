@@ -265,7 +265,7 @@ export const ImportCompaniesDialog = () => {
                 <span className="truncate">{h.file_name ?? "arquivo.csv"}</span>
                 <span className="shrink-0 tabular-nums">
                   {h.inserted_count} ok · {h.skipped_count} dup · {h.invalid_count} inv
-                  <span className="ml-2 text-muted-foreground">
+                  <span className="ml-2 text-muted-foreground/60">
                     {new Date(h.created_at).toLocaleDateString("pt-BR")}
                   </span>
                 </span>

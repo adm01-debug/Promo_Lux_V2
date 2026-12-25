@@ -172,7 +172,7 @@ export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
                             className={`h-6 w-6 mx-auto rounded flex items-center justify-center transition-colors ${
                               active
                                 ? "bg-success/15 text-success hover:bg-success/25"
-                                : "bg-muted/30 text-muted-foreground hover:bg-muted/50"
+                                : "bg-muted/30 text-muted-foreground/50 hover:bg-muted/50"
                             }`}
                           >
                             {active ? <Check className="h-3.5 w-3.5" /> : <X className="h-3.5 w-3.5" />}
@@ -197,7 +197,7 @@ export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
                                       : "bg-success/15 text-success"
                                     : isMe
                                       ? "bg-destructive/15 text-destructive ring-1 ring-destructive/30"
-                                      : "bg-muted/30 text-muted-foreground"
+                                      : "bg-muted/30 text-muted-foreground/50"
                                 }`}
                               >
                                 {ok ? <Check className="h-3 w-3" /> : <X className="h-3 w-3" />}

@@ -409,7 +409,7 @@ export const ICPConfigView = () => {
                    </div>
                  </div>
                </div>
-               <Settings2 className="h-4 w-4 text-muted-foreground group-hover:text-primary/50 transition-colors" />
+               <Settings2 className="h-4 w-4 text-muted-foreground/40 group-hover:text-primary/50 transition-colors" />
              </div>
  
              {/* Weight slider */}

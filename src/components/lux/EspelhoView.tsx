@@ -40,8 +40,8 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 const STATUS_STYLE: Record<string, string> = {
-  ok: "bg-success/15 text-success-text",
-  parcial: "bg-warning/15 text-warning-text",
+  ok: "bg-emerald-500/15 text-emerald-500",
+  parcial: "bg-amber-500/15 text-amber-500",
   falha: "bg-destructive/15 text-destructive",
 };
 
@@ -192,7 +192,7 @@ export function EspelhoView() {
                 {data.origens.map((o) => (
                   <div key={o.key} className="flex items-start gap-3 rounded-xl border border-border/60 p-3">
                     {o.last_status === "ok" ? (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-success-text" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                     ) : (
                       <MinusCircle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                     )}
@@ -292,7 +292,7 @@ export function EspelhoView() {
                           <span className="text-xs text-muted-foreground">{f.categoria}</span>
                         ) : null}
                         {f.homologado ? (
-                          <Badge className="border-0 bg-success/15 text-success-text">homologado</Badge>
+                          <Badge className="border-0 bg-emerald-500/15 text-emerald-500">homologado</Badge>
                         ) : null}
                         {f.tem_integracao ? (
                           <Badge className="border-0 bg-primary/15 text-primary">integrado</Badge>
@@ -341,7 +341,7 @@ export function EspelhoView() {
                           <span className="text-xs text-muted-foreground">{t.tipo_transporte}</span>
                         ) : null}
                         {t.transportadora_validada ? (
-                          <Badge className="border-0 bg-success/15 text-success-text">validada</Badge>
+                          <Badge className="border-0 bg-emerald-500/15 text-emerald-500">validada</Badge>
                         ) : null}
                         {t.homologado ? (
                           <Badge className="border-0 bg-primary/15 text-primary">homologada</Badge>
@@ -392,7 +392,7 @@ export function EspelhoView() {
                           "shrink-0 border-0",
                           c.entity_kind === "fornecedor"
                             ? "bg-primary/15 text-primary"
-                            : "bg-warning/15 text-warning-text",
+                            : "bg-amber-500/15 text-amber-500",
                         )}
                       >
                         {c.entity_kind === "fornecedor" ? "fornecedor" : "transportadora"}
@@ -435,7 +435,7 @@ export function EspelhoView() {
                           className={cn(
                             "border-0",
                             col.status.toLowerCase() === "ativo"
-                              ? "bg-success/15 text-success-text"
+                              ? "bg-emerald-500/15 text-emerald-500"
                               : "bg-muted text-muted-foreground",
                           )}
                         >

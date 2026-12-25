@@ -43,7 +43,7 @@ const Stars = ({ value }: { value: number | null }) => {
         <Star
           key={n}
           className={`h-3 w-3 ${
-            n <= rating ? "fill-warning text-warning" : "text-muted-foreground"
+            n <= rating ? "fill-warning text-warning" : "text-muted-foreground/30"
           }`}
         />
       ))}
@@ -148,7 +148,7 @@ export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
                   <Star
                     className={cn(
                       "h-5 w-5 transition-colors",
-                      n <= nota ? "fill-warning text-warning" : "text-muted-foreground",
+                      n <= nota ? "fill-warning text-warning" : "text-muted-foreground/30",
                     )}
                   />
                 </button>
@@ -194,7 +194,7 @@ export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
   if (reviews.length === 0) {
     return (
       <div className="py-6 text-center space-y-3">
-        <MessageSquare className="h-8 w-8 text-muted-foreground mx-auto" />
+        <MessageSquare className="h-8 w-8 text-muted-foreground/40 mx-auto" />
         <p className="text-xs text-muted-foreground">
           Nenhuma avaliação registrada para esta empresa.
         </p>

@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/hooks/use-toast";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { lerRespostaEmStream } from "./ai-stream";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 
@@ -88,6 +89,7 @@ function MessageBubble({ msg }: { msg: AgentMessage }) {
 }
 
 export const AIAgentView = () => {
+  const confirmarAcao = useConfirmarAcao();
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   // O contexto do agente é da organização ativa: sem enviar o id, a function
@@ -228,7 +230,14 @@ export const AIAgentView = () => {
           variant="ghost"
           size="sm"
           className="gap-1.5 text-xs"
-          onClick={() => clearMutation.mutate()}
+          onClick={() => void confirmarAcao(
+            {
+              titulo: "Limpar a conversa?",
+              descricao: "Todas as mensagens desta conversa somem, sem volta.",
+              rotulo: "Limpar conversa",
+            },
+            () => clearMutation.mutate(),
+          )}
         >
           <Trash2 className="h-3.5 w-3.5" /> Limpar
         </Button>

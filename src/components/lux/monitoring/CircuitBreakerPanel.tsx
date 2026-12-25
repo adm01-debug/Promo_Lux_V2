@@ -31,22 +31,22 @@ const STATE_META: Record<
   closed: {
     label: "Fechado (saudável)",
     icon: ShieldCheck,
-    badge: "border-success/40 text-success-text bg-success/10",
-    dot: "bg-success",
+    badge: "border-emerald-500/40 text-emerald-400 bg-emerald-500/10",
+    dot: "bg-emerald-400",
     desc: "Tráfego fluindo normalmente para o provedor.",
   },
   open: {
     label: "Aberto (bloqueado)",
     icon: ShieldAlert,
-    badge: "border-destructive/40 text-destructive-text bg-destructive/10",
-    dot: "bg-destructive",
+    badge: "border-red-500/40 text-red-400 bg-red-500/10",
+    dot: "bg-red-400",
     desc: "Provedor degradado — chamadas suspensas, tarefas adiadas.",
   },
   "half-open": {
     label: "Meio-aberto (sondando)",
     icon: ShieldQuestion,
-    badge: "border-warning/40 text-warning-text bg-warning/10",
-    dot: "bg-warning",
+    badge: "border-amber-500/40 text-amber-400 bg-amber-500/10",
+    dot: "bg-amber-400",
     desc: "Testando recuperação com uma sonda antes de reabrir o fluxo.",
   },
 };
@@ -99,7 +99,7 @@ function BreakerCard({ cb }: { cb: CircuitBreaker }) {
               <div
                 className={cn(
                   "h-full rounded-full transition-all",
-                  failurePct >= 100 ? "bg-destructive" : failurePct >= 60 ? "bg-warning" : "bg-success",
+                  failurePct >= 100 ? "bg-red-400" : failurePct >= 60 ? "bg-amber-400" : "bg-emerald-400",
                 )}
                 style={{ width: `${failurePct}%` }}
               />
@@ -113,7 +113,7 @@ function BreakerCard({ cb }: { cb: CircuitBreaker }) {
             </div>
             <div className="mt-1 font-mono text-lg font-semibold">
               {probe ? (
-                <span className={cn(probe.overdue ? "text-warning-text" : "text-foreground")}>
+                <span className={cn(probe.overdue ? "text-amber-400" : "text-foreground")}>
                   {probe.label}
                 </span>
               ) : (
@@ -130,7 +130,7 @@ function BreakerCard({ cb }: { cb: CircuitBreaker }) {
           <div className="space-y-0.5">
             {cb.opened_at && (
               <p className="flex items-center gap-1">
-                <AlertTriangle className="h-3 w-3 text-destructive-text" />
+                <AlertTriangle className="h-3 w-3 text-red-400" />
                 Aberto em {format(new Date(cb.opened_at), "dd/MM HH:mm:ss", { locale: ptBR })}
               </p>
             )}
@@ -210,7 +210,7 @@ export function CircuitBreakerPanel() {
         conteudoVazio={
           <Card className="glass-card">
             <CardContent className="flex flex-col items-center justify-center gap-2 py-12 text-center">
-            <ShieldCheck className="h-10 w-10 text-success-text" />
+            <ShieldCheck className="h-10 w-10 text-emerald-400" />
               <p className="font-medium">Nenhum disjuntor registrado ainda</p>
               <p className="text-sm text-muted-foreground">
                 Os disjuntores aparecem automaticamente na primeira chamada a um serviço externo.

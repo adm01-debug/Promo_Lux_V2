@@ -35,7 +35,7 @@ const iconMap: Record<string, React.ReactNode> = {
   scrape: <Zap className="h-4 w-4 text-success" />,
   enrichment: <Building2 className="h-4 w-4 text-accent-foreground" />,
   system: <CheckCircle2 className="h-4 w-4 text-muted-foreground" />,
-  task_due: <AlarmClock className="h-4 w-4 text-warning-text" />,
+  task_due: <AlarmClock className="h-4 w-4 text-amber-500" />,
 };
 
 const typeLabels: Record<string, string> = {
@@ -265,10 +265,10 @@ export const NotificationsPanel = ({ open, onClose }: NotificationsPanelProps) =
                       animate={{ scale: [1, 1.05, 1], rotate: [0, 3, -3, 0] }}
                       transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                     >
-                      <Bell className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
+                      <Bell className="h-8 w-8 text-muted-foreground/30 mx-auto mb-3" />
                     </motion.div>
                     <p className="text-sm text-muted-foreground">Nenhuma notificação</p>
-                    <p className="text-[11px] text-muted-foreground mt-1">Atividades do workspace aparecerão aqui</p>
+                    <p className="text-[11px] text-muted-foreground/60 mt-1">Atividades do workspace aparecerão aqui</p>
                   </motion.div>
                 ) : (
                   <div className="divide-y divide-border/20">
@@ -313,11 +313,11 @@ export const NotificationsPanel = ({ open, onClose }: NotificationsPanelProps) =
                           </div>
                           <p className="text-[11px] text-muted-foreground mt-1 line-clamp-2">{n.message}</p>
                           <div className="flex items-center gap-2 mt-1.5">
-                            <Clock className="h-3 w-3 text-muted-foreground" />
-                            <span className="text-[10px] text-muted-foreground">{timeAgo(n.created_at)}</span>
+                            <Clock className="h-3 w-3 text-muted-foreground/50" />
+                            <span className="text-[10px] text-muted-foreground/60">{timeAgo(n.created_at)}</span>
                             <Badge
                               variant="outline"
-                              className="text-[9px] px-1 py-0 h-4 border-border/30 text-muted-foreground"
+                              className="text-[9px] px-1 py-0 h-4 border-border/30 text-muted-foreground/60"
                             >
                               {typeLabels[n.type] ?? n.type}
                             </Badge>
@@ -328,7 +328,7 @@ export const NotificationsPanel = ({ open, onClose }: NotificationsPanelProps) =
                             e.stopPropagation();
                             dismiss(n.id);
                           }}
-                          className="text-muted-foreground hover:text-foreground flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="text-muted-foreground/30 hover:text-foreground flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
                         >
                           <X className="h-3.5 w-3.5" />
                         </button>

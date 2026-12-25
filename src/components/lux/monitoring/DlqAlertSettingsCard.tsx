@@ -389,7 +389,7 @@ export function DlqAlertSettingsCard() {
                               h.delta > 0
                                 ? "text-destructive"
                                 : h.delta < 0
-                                ? "text-success-text"
+                                ? "text-emerald-500"
                                 : "text-muted-foreground"
                             )}
                             title={

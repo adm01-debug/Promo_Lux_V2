@@ -135,11 +135,11 @@ function filtraEmMemoria(
 
 const seniorityConfig: Record<string, { label: string; icon: React.ReactNode; color: string; priority: number }> = {
   "c-level": { label: "C-Level", icon: <Crown className="h-3 w-3" />, color: "bg-primary/20 text-primary border-primary/40", priority: 1 },
-  "vp": { label: "VP", icon: <Shield className="h-3 w-3" />, color: "bg-warning/20 text-warning-text border-warning/40", priority: 2 },
-  "director": { label: "Diretor", icon: <Target className="h-3 w-3" />, color: "bg-success/20 text-success-text border-success/40", priority: 3 },
-  "manager": { label: "Gerente", icon: <Briefcase className="h-3 w-3" />, color: "bg-info/20 text-info-text border-info/40", priority: 4 },
-  "coordinator": { label: "Coordenador", icon: <UserCheck className="h-3 w-3" />, color: "bg-primary/20 text-primary-text border-primary/40", priority: 5 },
-  "senior": { label: "Sênior", icon: <TrendingUp className="h-3 w-3" />, color: "bg-info/20 text-info-text border-info/40", priority: 6 },
+  "vp": { label: "VP", icon: <Shield className="h-3 w-3" />, color: "bg-amber-500/20 text-amber-400 border-amber-500/40", priority: 2 },
+  "director": { label: "Diretor", icon: <Target className="h-3 w-3" />, color: "bg-emerald-500/20 text-emerald-400 border-emerald-500/40", priority: 3 },
+  "manager": { label: "Gerente", icon: <Briefcase className="h-3 w-3" />, color: "bg-blue-500/20 text-blue-400 border-blue-500/40", priority: 4 },
+  "coordinator": { label: "Coordenador", icon: <UserCheck className="h-3 w-3" />, color: "bg-violet-500/20 text-violet-400 border-violet-500/40", priority: 5 },
+  "senior": { label: "Sênior", icon: <TrendingUp className="h-3 w-3" />, color: "bg-cyan-500/20 text-cyan-400 border-cyan-500/40", priority: 6 },
   "analyst": { label: "Analista", icon: <Eye className="h-3 w-3" />, color: "bg-muted text-muted-foreground border-border/50", priority: 7 },
   "unknown": { label: "Outro", icon: <Users className="h-3 w-3" />, color: "bg-muted text-muted-foreground border-border/50", priority: 8 },
 };
@@ -406,7 +406,7 @@ export const StakeholderFinderView = () => {
           <h2 className="text-2xl font-bold text-foreground flex items-center gap-2"><Users className="h-6 w-6 text-primary" /> Stakeholder Finder</h2>
           <p className="text-sm text-muted-foreground mt-1">Descubra decisores e influenciadores — {stakeholdersTotal} stakeholders mapeados</p>
           {resumo?.truncado && (
-            <p className="text-[10px] text-muted-foreground mt-0.5">
+            <p className="text-[10px] text-muted-foreground/70 mt-0.5">
               Cartões de resumo e contagens dos filtros calculados sobre os primeiros {TETO_AMOSTRA_RESUMO.toLocaleString("pt-BR")} stakeholders; a lista e o total acima vêm completos do servidor.
             </p>
           )}
@@ -447,7 +447,7 @@ export const StakeholderFinderView = () => {
         {[
           { label: "Decisores", value: decisores, sub: "C-Level + VP + Dir", color: "text-primary", icon: <Crown className="h-4 w-4 text-primary" /> },
           { label: "Com Email", value: comEmail, sub: `${Math.round((comEmail / Math.max(stakeholdersTotal, 1)) * 100)}% cobertura`, color: "text-success", icon: <Mail className="h-4 w-4 text-success" /> },
-          { label: "Com LinkedIn", value: comLinkedin, sub: `${Math.round((comLinkedin / Math.max(stakeholdersTotal, 1)) * 100)}% perfis`, color: "text-info-text", icon: <Linkedin className="h-4 w-4 text-info-text" /> },
+          { label: "Com LinkedIn", value: comLinkedin, sub: `${Math.round((comLinkedin / Math.max(stakeholdersTotal, 1)) * 100)}% perfis`, color: "text-blue-400", icon: <Linkedin className="h-4 w-4 text-blue-400" /> },
           { label: "Score Médio", value: avgScore, sub: "Confiança de dados", color: "text-primary", icon: <Zap className="h-4 w-4 text-primary" /> },
         ].map((stat) => (
           <div key={stat.label} className="glass rounded-lg p-4 group hover:border-primary/30 transition-colors">
@@ -513,7 +513,7 @@ export const StakeholderFinderView = () => {
             <ViewSkeleton />
           ) : filtered.length === 0 ? (
             <div className="glass rounded-lg p-12 text-center">
-              <UserX className="h-10 w-10 text-muted-foreground mx-auto" />
+              <UserX className="h-10 w-10 text-muted-foreground/30 mx-auto" />
               <p className="text-sm text-muted-foreground mt-2">Nenhum stakeholder encontrado</p>
               {totalFilters > 0 && <button onClick={clearFilters} className="text-xs text-primary hover:underline mt-1">Limpar filtros</button>}
             </div>
