@@ -354,8 +354,9 @@ export const StatsGrid = memo(({ onNavigate }: StatsGridProps) => {
       rawNumber: s.activeWorkflows,
       subtitle: `${s.runningWorkflows} em execução`,
       icon: <Zap className="h-5 w-5" />,
-      // E045: o "+N" parecia crescimento; o numero e de execucoes em andamento.
-      trend: s.runningWorkflows > 0 ? `${s.runningWorkflows} em execução` : undefined,
+      // E045: o "+N" parecia crescimento. O subtitulo ja diz quantas execucoes
+      // estao em andamento, entao o rotulo diz o que falta para ligar o resto.
+      trend: s.activeWorkflows > s.runningWorkflows ? `${s.activeWorkflows - s.runningWorkflows} sem execução` : undefined,
       trendUp: true,
       onClick: () => onNavigate?.("workflows"),
       // Sem gráfico: não há histórico de ativação/desativação de fluxo.

@@ -216,7 +216,7 @@ describe("StatsGrid — P1 Visual Differentiation", () => {
       isLoading: false,
     } as ReturnType<typeof useDashboardStats>);
     render(<StatsGrid />, { wrapper });
-    expect(screen.getByText("2 em execução")).toBeInTheDocument();
+    expect(screen.getByText("1 sem execução")).toBeInTheDocument();
     expect(screen.queryByText("+2")).not.toBeInTheDocument();
   });
 });
