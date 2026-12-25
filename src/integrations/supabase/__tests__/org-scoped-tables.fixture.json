@@ -78,6 +78,7 @@
     "org_violation_alerts",
     "organization_invites",
     "organization_members",
+    "organizations_deleted_audit",
     "pii_redaction_rules",
     "places_api_usage",
     "public_api_event_stream",
