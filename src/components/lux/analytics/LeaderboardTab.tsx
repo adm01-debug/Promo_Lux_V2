@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Trophy, Medal, Award, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { DataError } from "@/components/lux/DataError";
 import {
   formatCurrencyTotals,
   formatMoney,
@@ -50,7 +51,7 @@ const initials = (name: string | null) =>
 export const LeaderboardTab = () => {
   const [metric, setMetric] = useState<LeaderboardMetric>("won_value");
   const [months, setMonths] = useState(1);
-  const { data, isLoading } = useLeaderboard(months);
+  const { data, isLoading, isError, error, refetch } = useLeaderboard(months);
 
   const ranked = useMemo(() => rankBy(data ?? [], metric), [data, metric]);
   const top = ranked[0];
@@ -73,6 +74,10 @@ export const LeaderboardTab = () => {
     if (total <= 0) return null;
     return (value / total) * 100;
   };
+
+  if (isError) {
+    return <DataError message={error instanceof Error ? error.message : undefined} onRetry={() => refetch()} />;
+  }
 
   return (
     <div className="space-y-5">
