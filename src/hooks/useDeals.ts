@@ -352,6 +352,39 @@ export interface DealTask {
   snoozed_until: string | null;
 }
 
+/**
+ * G02-Q1 / E091 — Desfazer da exclusão de tarefa.
+ *
+ * `deal_tasks` não tem lixeira, então desfazer é reinserir a linha lida antes
+ * do delete. Só os campos que a tela edita vão no insert: `id`, `created_at` e
+ * `organization_id` são do banco. Um campo novo que apareça na tabela fica de
+ * fora de propósito — copiar `select("*")` às cegas quebraria o insert quando a
+ * coluna não for gravável.
+ */
+export const CAMPOS_RESTAURAVEIS_DA_TAREFA = [
+  "deal_id",
+  "title",
+  "description",
+  "due_at",
+  "remind_at",
+  "priority",
+  "assigned_to",
+  "recurrence",
+  "completed",
+  "completed_at",
+  "snoozed_until",
+] as const satisfies readonly (keyof DealTask)[];
+
+export function tarefaParaReinserir(original: DealTask): Record<string, unknown> {
+  const linha: Record<string, unknown> = {};
+  for (const campo of CAMPOS_RESTAURAVEIS_DA_TAREFA) {
+    linha[campo] = original[campo] ?? null;
+  }
+  // `title` é NOT NULL no banco, então nunca vira `null`.
+  linha.title = original.title;
+  return linha;
+}
+
 export function useDealTasks(dealId?: string | null) {
   const { user } = useAuth();
   const { activeOrgId } = useActiveOrganization();
@@ -455,19 +488,7 @@ export function useDealTasks(dealId?: string | null) {
           onClick: () => {
             void db
               .from("deal_tasks")
-              .insert({
-                deal_id: original.deal_id,
-                title: original.title,
-                description: original.description,
-                due_at: original.due_at,
-                remind_at: original.remind_at,
-                priority: original.priority,
-                assigned_to: original.assigned_to,
-                recurrence: original.recurrence,
-                completed: original.completed,
-                completed_at: original.completed_at,
-                snoozed_until: original.snoozed_until,
-              })
+              .insert(tarefaParaReinserir(original))
               .then(({ error }) => {
                 if (error) {
                   toast.error("Não foi possível desfazer", { description: traduzirErroTecnico(error) });
