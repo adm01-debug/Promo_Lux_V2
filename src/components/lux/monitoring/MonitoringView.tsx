@@ -180,7 +180,7 @@ export const MonitoringView = memo(() => {
         <Card className="glass shadow-sm">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Banco de Dados</CardTitle>
-            <Database className="h-4 w-4 text-blue-500" />
+            <Database className="h-4 w-4 text-info-text" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{loadingDb ? "..." : fmtPct(dbSnapshot?.connection_pct, 1)}</div>

@@ -145,24 +145,26 @@ interface StatCardProps {
 }
 
 const CARD_STYLES: Record<string, string> = {
-  "Workflows Ativos": "border-violet-500/20",
+  "Workflows Ativos": "border-primary/20",
   "Total de Empresas": "border-primary/40 shadow-[0_0_24px_-6px_hsl(var(--primary)/0.2)]",
-  "Receita em Pipeline": "border-emerald-500/20",
-  "Taxa de Conversão": "border-sky-500/20",
+  "Receita em Pipeline": "border-success/20",
+  "Taxa de Conversão": "border-info/20",
 };
 
 const ICON_BG: Record<string, string> = {
-  "Workflows Ativos": "bg-violet-500/10 text-violet-400",
+  "Workflows Ativos": "bg-primary/10 text-primary-text",
   "Total de Empresas": "bg-primary/10 text-primary",
-  "Receita em Pipeline": "bg-emerald-500/10 text-emerald-400",
-  "Taxa de Conversão": "bg-sky-500/10 text-sky-400",
+  "Receita em Pipeline": "bg-success/10 text-success-text",
+  "Taxa de Conversão": "bg-info/10 text-info-text",
 };
 
+// E049: a linha do sparkline segue a pele escolhida; antes eram 4 cores
+// escritas a mao que ficavam iguais no tema claro e no escuro.
 const SPARK_COLORS: Record<string, string> = {
-  "Workflows Ativos": "#8b5cf6",
-  "Total de Empresas": "hsl(45, 100%, 55%)",
-  "Receita em Pipeline": "#10b981",
-  "Taxa de Conversão": "#0ea5e9",
+  "Workflows Ativos": "hsl(var(--categoria-2))",
+  "Total de Empresas": "hsl(var(--primary))",
+  "Receita em Pipeline": "hsl(var(--categoria-3))",
+  "Taxa de Conversão": "hsl(var(--categoria-1))",
 };
 
 const StatCard = ({ title, value, rawNumber, subtitle, icon, trend, trendUp = true, progress, onClick, featured, suffix, sparkData, sparkColor }: StatCardProps) => (
@@ -247,7 +249,7 @@ const StatCard = ({ title, value, rawNumber, subtitle, icon, trend, trendUp = tr
         <motion.div
           className={cn(
             "h-full rounded-full",
-            title === "Receita em Pipeline" ? "bg-emerald-500" : title === "Taxa de Conversão" ? "bg-sky-500" : "bg-primary"
+            title === "Receita em Pipeline" ? "bg-success" : title === "Taxa de Conversão" ? "bg-info" : "bg-primary"
           )}
           initial={{ width: 0 }}
           animate={{ width: `${progress}%` }}
@@ -373,7 +375,7 @@ export const StatsGrid = memo(({ onNavigate }: StatsGridProps) => {
       trendUp: s.totalApiKeys + s.totalWebhooks > 0,
       onClick: () => onNavigate?.("integrations"),
       sparkData: serieUtil(series?.integrations),
-      sparkColor: "#94a3b8", // slate
+      sparkColor: "hsl(var(--muted-foreground))",
     },
   ];
 

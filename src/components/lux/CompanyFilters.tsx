@@ -69,7 +69,7 @@ const FacetGroup = forwardRef<HTMLDivElement, {
                       </motion.div>
                       {item.label}
                     </span>
-                    <span className={`font-mono text-[10px] ${isSelected ? "text-primary" : "text-muted-foreground/50"}`}>
+                    <span className={`font-mono text-[10px] ${isSelected ? "text-primary" : "text-muted-foreground"}`}>
                       {item.count}
                     </span>
                   </motion.button>

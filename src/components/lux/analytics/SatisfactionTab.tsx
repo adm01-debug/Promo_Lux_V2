@@ -43,12 +43,12 @@ const Breakdown = ({ survey }: { survey: SurveyStats }) => {
   const rows =
     survey.kind === "nps"
       ? [
-          { label: "Promotores", n: Number(survey.promoters), Icon: ThumbsUp, cls: "text-emerald-500" },
-          { label: "Neutros", n: Number(survey.passives), Icon: Minus, cls: "text-slate-400" },
+          { label: "Promotores", n: Number(survey.promoters), Icon: ThumbsUp, cls: "text-success-text" },
+          { label: "Neutros", n: Number(survey.passives), Icon: Minus, cls: "text-muted-foreground" },
           { label: "Detratores", n: Number(survey.detractors), Icon: ThumbsDown, cls: "text-destructive" },
         ]
       : [
-          { label: "Positivos (4-5)", n: Number(survey.promoters) + Number(survey.passives), Icon: ThumbsUp, cls: "text-emerald-500" },
+          { label: "Positivos (4-5)", n: Number(survey.promoters) + Number(survey.passives), Icon: ThumbsUp, cls: "text-success-text" },
           { label: "Críticos (0-3)", n: Number(survey.detractors), Icon: ThumbsDown, cls: "text-destructive" },
         ];
   return (

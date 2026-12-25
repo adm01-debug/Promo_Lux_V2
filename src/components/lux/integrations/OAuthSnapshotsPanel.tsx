@@ -236,7 +236,7 @@ function SnapshotRow({
         <p className="text-[10px] text-muted-foreground mt-0.5 truncate font-mono" title={snap.redirect_uri_normalized}>
           {snap.redirect_uri_normalized}
         </p>
-        <p className="text-[10px] text-muted-foreground/70 mt-0.5">
+        <p className="text-[10px] text-muted-foreground mt-0.5">
           {new Date(snap.created_at).toLocaleString("pt-BR")} · {snap.scopes.length} scopes
           {snap.notes && <span className="ml-1 italic">· {snap.notes}</span>}
         </p>
