@@ -6,6 +6,8 @@
  * possam ser testadas isoladamente.
  */
 
+import { sanitizeCell } from "./exportCSV";
+
 /** Fontes de contato suportadas no relatório. */
 export type ContactSource = "lusha" | "apollo" | string;
 
