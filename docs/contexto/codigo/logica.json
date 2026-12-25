@@ -449,7 +449,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 9860,
+   "linhas": 9900,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -490,7 +490,7 @@
     "setOrgErrorListener"
    ],
    "export_default": null,
-   "linhas": 554,
+   "linhas": 555,
    "tabelas": [],
    "rpcs": [
     "lixeira_excluir_definitivo",

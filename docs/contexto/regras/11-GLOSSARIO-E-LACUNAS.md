@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a89eb009a6` · branch `main` · 2026-12-25 01:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `74ecf3ec9c` · branch `main` · 2026-12-25 02:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -115,6 +115,7 @@
 | `organization_invites` | Convites para entrar na organizacao: token de uso unico, papel oferecido, validade e se foi aceito ou revogado. | 11 colunas | migration |
 | `organization_members` | Vinculo de uma pessoa com uma organizacao e o papel dela (admin, manager, sdr, viewer). E a tabela que todas as politicas de acesso consultam. | 9 colunas | migration |
 | `organizations` | Workspace (empresa cliente) que separa todos os dados do produto; guarda dono, apelido na URL, exigencia de MFA, bloqueio por IP e enriquecimento automatico por CNPJ. | 12 colunas | migration |
+| `organizations_deleted_audit` | R1.7: recorte da auditoria de um workspace excluido por excluir_workspace(). audit_logs e append-only e e expurgada para a FK nao travar o DELETE; este arquivo e a trilha que sobra. Leitura apenas por service_role (governanca). | 9 colunas | migration |
 | `partition_advisories` | Aviso gerado quando uma tabela passou do limite da regra de particionamento, com a recomendacao e o aceite. | 13 colunas | migration |
 | `partition_policies` | Regra que diz a partir de quantas linhas ou bytes uma tabela deveria ser particionada. | 10 colunas | migration |
 | `pg_net_health_snapshots` | Foto periodica das chamadas HTTP feitas de dentro do banco (pg_net): volume, erros, latencia e fila. | 9 colunas | migration |
@@ -511,7 +512,7 @@ _nenhum item encontrado_
 - `consentimento_atual.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_extensions_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 12/163 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`
+- 12/164 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

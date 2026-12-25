@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 500,
+ "migrations": 501,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -215,6 +215,7 @@
   "evaluate_org_violation_alerts",
   "evaluate_partition_policies",
   "evaluate_vault_cookie_alerts",
+  "excluir_workspace",
   "export_audit_logs",
   "exposicao_de_visitante",
   "fail_scrape_task",
@@ -18581,6 +18582,104 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "organizations_deleted_audit": {
+   "colunas": {
+    "audit_logs": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "deleted_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "organization_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "organization_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "organization_slug": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "owner_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "total_audit_logs": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "organizations_deleted_audit_org_idx",
+     "colunas": "organization_id",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261224180000_excluir_workspace_arquiva_auditoria.sql",
+   "colunas_types": {
+    "audit_logs": "Json",
+    "created_at": "string",
+    "deleted_by": "string | null",
+    "id": "string",
+    "organization_id": "string",
+    "organization_name": "string",
+    "organization_slug": "string | null",
+    "owner_id": "string | null",
+    "total_audit_logs": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "partition_advisories": {
    "colunas": {
     "acknowledged_at": {
@@ -25940,6 +26039,11 @@
   },
   {
    "nome": "evaluate_vault_cookie_alerts",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "excluir_workspace",
    "definida": true,
    "usada_em": 1
   },

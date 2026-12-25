@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 426,
+ "total": 427,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 402
+  "unit": 403
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 358
+   "arquivos": 359
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1835,6 +1835,15 @@
    "linhas": 57,
    "testa": [
     "src/hooks/useOnboardingState.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useOrganizations.deleteOrg.test.ts",
+   "tipo": "unit",
+   "linhas": 92,
+   "testa": [
+    "src/hooks/useOrganizations.ts"
    ],
    "casos": 3
   },
@@ -4102,6 +4111,7 @@
   "src/hooks/useOnboardingState.ts": 1,
   "src/hooks/useOracleV2.ts": 1,
   "src/hooks/useOrgCreditBudget.ts": 1,
+  "src/hooks/useOrganizations.ts": 1,
   "src/hooks/usePapeisGlobais.ts": 1,
   "src/hooks/usePermissions.ts": 1,
   "src/hooks/usePersistedFilters.ts": 1,
@@ -4347,7 +4357,6 @@
    "src/hooks/useMessageChannels.ts",
    "src/hooks/useMFA.ts",
    "src/hooks/useNextBestActions.ts",
-   "src/hooks/useOrganizations.ts",
    "src/hooks/useOrgMfaPolicy.ts",
    "src/hooks/useOrgProxies.ts",
    "src/hooks/useOrgRateLimit.ts",

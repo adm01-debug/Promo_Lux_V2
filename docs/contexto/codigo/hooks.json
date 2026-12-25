@@ -2299,6 +2299,7 @@
     "useActiveOrganization",
     "useCreateInvite",
     "useCreateOrganization",
+    "useDeleteOrganization",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -2309,7 +2310,7 @@
     "useTransferOwnership",
     "useUpdateMemberRole"
    ],
-   "linhas": 308,
+   "linhas": 342,
    "dominio": "hooks",
    "tabelas": [
     "organization_invites",
@@ -2318,6 +2319,7 @@
     "profiles"
    ],
    "rpcs": [
+    "excluir_workspace",
     "reatribuir_registros",
     "transferir_propriedade"
    ],
@@ -2360,7 +2362,7 @@
     "src/hooks/useRolePermissions.ts",
     "src/hooks/useVirtualCompanies.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useOrgCreditBudget.ts",

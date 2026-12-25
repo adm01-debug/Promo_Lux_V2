@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a89eb009a6cf5c7221d7bef584a58d512dfb779b",
+  "sha": "74ecf3ec9c9dfeba9660b6a0e477fc0bb7459c45",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-25 01:46 UTC",
-  "files_total": 2033,
-  "code_files": 1765,
-  "code_lines": 253731
+  "generated_at": "2026-12-25 02:07 UTC",
+  "files_total": 2035,
+  "code_files": 1767,
+  "code_lines": 254362
  },
  "version": "1.3.2",
- "facts_hash": "6e8fc957661c2b55",
+ "facts_hash": "869e867b9365a6b3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,8 +276,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 754,
-   ".sql": 521,
+   ".ts": 755,
+   ".sql": 522,
    ".tsx": 447,
    ".mjs": 30,
    ".py": 7,
@@ -14658,6 +14658,77 @@
     "comment": "Catalogo de planos comerciais. Hoje so o teto de API por hora e aplicado.",
     "origin": "migration"
    },
+   "organizations_deleted_audit": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+     },
+     {
+      "name": "organization_name",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+     },
+     {
+      "name": "organization_slug",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+     },
+     {
+      "name": "owner_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+     },
+     {
+      "name": "audit_logs",
+      "type": "jsonb not null default '[]'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+     },
+     {
+      "name": "total_audit_logs",
+      "type": "integer not null default 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+     },
+     {
+      "name": "deleted_by",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
+    "comment": "R1.7: recorte da auditoria de um workspace excluido por excluir_workspace(). audit_logs e append-only e e expurgada para a FK nao travar o DELETE; este arquivo e a trilha que sobra. Leitura apenas por service_role (governanca).",
+    "origin": "migration"
+   },
    "consentimento_atual": {
     "columns": [
      {
@@ -21463,10 +21534,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217110000_avisos_do_banco_respeitam_a_preferencia.sql",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.enriched = true AND (OLD.enriched IS NULL OR OLD.enriched = false) AND public.quer_notificacao(NEW.user_id, 'enrichment') THEN INSERT INTO public.notifications (organization_id, user_id, type, title, message, metadata) VALUES ( NEW.organization_id, NEW.user_id, 'enrichment', 'Empresa enriquecida', 'A empresa \"' || NEW.name || '\" foi enriquecida com sucesso.', jsonb_build_object('company_id', NEW.id, 'company_name', NEW.name) ); END IF; RETURN NEW; END;",
+    "body": "BEGIN IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN RETURN NEW; END IF; IF NEW.enriched = true AND (OLD.enriched IS NULL OR OLD.enriched = false) AND public.quer_notificacao(NEW.user_id, 'enrichment') THEN INSERT INTO public.notifications (organization_id, user_id, type, title, message, metadata) VALUES ( NEW.organization_id, NEW.user_id, 'enrichment', 'Empresa enriquecida', 'A empresa \"' || NEW.name || '\" foi enriquecida com sucesso.', jsonb_build_object('company_id', NEW.id, 'company_name', NEW.name) ); END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "notifications"
@@ -21598,10 +21669,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217070000_gatilhos_gravam_organizacao_da_linha.sql",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE old_name text; new_name text; BEGIN IF NEW.stage_id IS DISTINCT FROM OLD.stage_id THEN SELECT name INTO old_name FROM public.deal_stages WHERE id = OLD.stage_id; SELECT name INTO new_name FROM public.deal_stages WHERE id = NEW.stage_id; INSERT INTO public.deal_activities (organization_id, user_id, deal_id, type, title, content, metadata) VALUES (NEW.organization_id, NEW.user_id, NEW.id, 'stage_change', 'Estágio alterado', COALESCE(old_name,'?') || ' → ' || COALESCE(new_name,'?'), jsonb_build_object('from', OLD.stage_id, 'to', NEW.stage_id)); END IF; RETURN NEW; END",
+    "body": "DECLARE old_name text; new_name text; BEGIN IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN RETURN NEW; END IF; IF NEW.stage_id IS DISTINCT FROM OLD.stage_id THEN SELECT name INTO old_name FROM public.deal_stages WHERE id = OLD.stage_id; SELECT name INTO new_name FROM public.deal_stages WHERE id = NEW.stage_id; INSERT INTO public.deal_activities (organization_id, user_id, deal_id, type, title, content, metadata) VALUES (NEW.organization_id, NEW.user_id, NEW.id, 'stage_change', 'Estagio alterado', COALESCE(old_name,'?') || ' -> ' || COALESCE(new_name,'?'), jsonb_build_object('from', OLD.stage_id, 'to', NEW.stage_id)); END IF; RETURN NEW; END",
     "raises": [],
     "tables": [
      "OLD",
@@ -21660,10 +21731,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207170000_webhook_na_lixeira_nao_dispara.sql",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_event text; v_payload jsonb; v_user_id uuid; v_org_id uuid; wh record; BEGIN v_event := TG_TABLE_NAME || '.' || lower(TG_OP); IF TG_OP = 'DELETE' THEN v_user_id := OLD.user_id; v_org_id := OLD.organization_id; v_payload := jsonb_build_object('event', v_event, 'data', to_jsonb(OLD), 'timestamp', now()); ELSE v_user_id := NEW.user_id; v_org_id := NEW.organization_id; v_payload := jsonb_build_object('event', v_event, 'data', to_jsonb(NEW), 'timestamp', now()); END IF; FOR wh IN SELECT id FROM public.webhooks WHERE user_id = v_user_id AND organization_id = v_org_id AND active = true AND deleted_at IS NULL AND v_event = ANY(events) LOOP INSERT INTO public.webhook_deliveries (user_id, or …",
+    "body": "DECLARE v_event text; v_payload jsonb; v_user_id uuid; v_org_id uuid; wh record; BEGIN IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END; END IF; v_event := TG_TABLE_NAME || '.' || lower(TG_OP); IF TG_OP = 'DELETE' THEN v_user_id := OLD.user_id; v_org_id := OLD.organization_id; v_payload := jsonb_build_object('event', v_event, 'data', to_jsonb(OLD), 'timestamp', now()); ELSE v_user_id := NEW.user_id; v_org_id := NEW.organization_id; v_payload := jsonb_build_object('event', v_event, 'data', to_jsonb(NEW), 'timestamp', now()); END IF; FOR wh IN SELECT id FROM public.webhooks WHERE user_id = v_user_id AND organization_id = …",
     "raises": [],
     "tables": [
      "webhook_deliveries",
@@ -24853,10 +24924,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217220000_exclusao_pela_api_volta_a_funcionar_a228.sql",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.deleted_at IS NOT NULL AND OLD.deleted_at IS NULL THEN UPDATE public.stakeholders SET deleted_at = NEW.deleted_at WHERE company_id = NEW.id AND deleted_at IS NULL; ELSIF NEW.deleted_at IS NULL AND OLD.deleted_at IS NOT NULL THEN UPDATE public.stakeholders SET deleted_at = NULL WHERE company_id = NEW.id AND deleted_at = OLD.deleted_at; END IF; RETURN NEW; END;",
+    "body": "BEGIN IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN RETURN NEW; END IF; IF NEW.deleted_at IS NOT NULL AND OLD.deleted_at IS NULL THEN UPDATE public.stakeholders SET deleted_at = NEW.deleted_at WHERE company_id = NEW.id AND deleted_at IS NULL; ELSIF NEW.deleted_at IS NULL AND OLD.deleted_at IS NOT NULL THEN UPDATE public.stakeholders SET deleted_at = NULL WHERE company_id = NEW.id AND deleted_at = OLD.deleted_at; END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "stakeholders"
@@ -25499,10 +25570,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206200000_reuniao_da_campanha.sql",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.lifecycle_stage = 'cliente' AND OLD.lifecycle_stage IS DISTINCT FROM 'cliente' THEN PERFORM public.registrar_reuniao_campanha( NEW.id, (SELECT d.id FROM public.deals d WHERE d.company_id = NEW.id AND d.organization_id = NEW.organization_id AND d.deleted_at IS NULL AND EXISTS (SELECT 1 FROM public.deal_stages s WHERE s.id = d.stage_id AND s.type = 'won') ORDER BY d.closed_at DESC NULLS LAST LIMIT 1) ); END IF; RETURN NEW; END;",
+    "body": "BEGIN IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN RETURN NEW; END IF; IF NEW.lifecycle_stage = 'cliente' AND OLD.lifecycle_stage IS DISTINCT FROM 'cliente' THEN PERFORM public.registrar_reuniao_campanha( NEW.id, (SELECT d.id FROM public.deals d WHERE d.company_id = NEW.id AND d.organization_id = NEW.organization_id AND d.deleted_at IS NULL AND EXISTS (SELECT 1 FROM public.deal_stages s WHERE s.id = d.stage_id AND s.type = 'won') ORDER BY d.closed_at DESC NULLS LAST LIMIT 1) ); END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "deal_stages",
@@ -25650,7 +25721,7 @@
     "src": "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF TG_OP <> 'UPDATE' THEN RETURN NEW; END IF; IF NEW.deleted_at IS NOT DISTINCT FROM OLD.deleted_at THEN RETURN NEW; END IF; IF OLD.deleted_at IS NULL THEN RETURN NEW; END IF; IF auth.uid() IS NULL THEN RETURN NEW; END IF; IF NOT public.has_org_role(NEW.organization_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'somente admin pode restaurar ou alterar a exclusao de um registro na lixeira (tabela %)', TG_TABLE_NAME USING ERRCODE = '42501'; END IF; RETURN NEW; END;",
+    "body": "BEGIN IF TG_OP <> 'UPDATE' THEN RETURN NEW; END IF; IF NEW.deleted_at IS NOT DISTINCT FROM OLD.deleted_at THEN RETURN NEW; END IF; IF OLD.deleted_at IS NULL THEN RETURN NEW; END IF; IF auth.uid() IS NULL OR current_setting('lux.exclusao_de_workspace', true) = 'on' THEN RETURN NEW; END IF; IF NOT public.has_org_role(NEW.organization_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'somente admin pode restaurar ou alterar a exclusao de um registro na lixeira (tabela %)', TG_TABLE_NAME USING ERRCODE = '42501'; END IF; RETURN NEW; END;",
     "raises": [
      "somente admin pode restaurar ou alterar a exclusao de um registro na lixeira (tabela %)"
     ],
@@ -26714,6 +26785,46 @@
     "tables": [
      "organizations",
      "plans"
+    ]
+   },
+   "excluir_workspace": {
+    "args": "p_org uuid, p_confirmacao text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_uid uuid := auth.uid(); v_org public.organizations%rowtype; v_audit jsonb; v_total integer; v_membros integer; begin if v_uid is null then raise exception 'sem sessao' using errcode = '42501'; end if; select * into v_org from public.organizations where id = p_org; if not found then raise exception 'workspace nao encontrado' using errcode = '22023'; end if; if v_org.owner_id is distinct from v_uid then raise exception 'somente o dono do workspace pode excluir' using errcode = '42501'; end if; if coalesce(btrim(p_confirmacao), '') <> v_org.name then raise exception 'para excluir, digite o nome exato do workspace' using errcode = '22023'; end if; perform set_config('lux.exclusao_de_wo …",
+    "raises": [
+     "sem sessao",
+     "workspace nao encontrado",
+     "somente o dono do workspace pode excluir",
+     "para excluir, digite o nome exato do workspace"
+    ],
+    "tables": [
+     "api_keys",
+     "audit_logs",
+     "campaigns",
+     "client_error_reports",
+     "companies",
+     "deal_lost_reasons",
+     "deal_stages",
+     "deals",
+     "email_accounts",
+     "feature_flags",
+     "ipc_config",
+     "lusha_contacts",
+     "organization_members",
+     "organizations",
+     "organizations_deleted_audit",
+     "profiles",
+     "stakeholders",
+     "v_audit",
+     "v_membros",
+     "v_org",
+     "v_uid",
+     "webhooks",
+     "workflows"
     ]
    },
    "atuar_como": {
@@ -30809,6 +30920,14 @@
     "unique": false,
     "where": "WHERE resultado = 'pendente'",
     "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "name": "organizations_deleted_audit_org_idx",
+    "table": "organizations_deleted_audit",
+    "columns": "organization_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
    }
   ],
   "cron_jobs": [
@@ -31412,6 +31531,7 @@
    "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
    "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql",
    "supabase/migrations/20261224170000_criar_workspace_devolve_linha_do_owner.sql",
+   "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -31570,7 +31690,8 @@
    "deal_task_calendar_links": "enabled",
    "public_api_event_stream": "enabled",
    "login_attempts": "enabled",
-   "plans": "enabled"
+   "plans": "enabled",
+   "organizations_deleted_audit": "enabled"
   },
   "grants": [
    {
@@ -43196,6 +43317,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "organizations_deleted_audit",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "organizations_deleted_audit",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "excluir_workspace",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "excluir_workspace",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
    }
   ],
   "raises": [
@@ -44603,6 +44756,26 @@
     "function": "read_login_attempts",
     "msg": "apenas admin da organizacao pode ler tentativas de login",
     "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "function": "excluir_workspace",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "function": "excluir_workspace",
+    "msg": "workspace nao encontrado",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "function": "excluir_workspace",
+    "msg": "somente o dono do workspace pode excluir",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "function": "excluir_workspace",
+    "msg": "para excluir, digite o nome exato do workspace",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
    }
   ],
   "seed": [],
@@ -44838,7 +45011,8 @@
    "table:plans": "Catalogo de planos comerciais. Hoje so o teto de API por hora e aplicado.",
    "column:plans.api_rate_limit_per_hour": "Requisicoes por hora somando todas as chaves da organizacao.",
    "column:organizations.plan_id": "Plano vigente da organizacao (G4). NULL = teto padrao de 600 req/h.",
-   "column:organizations.api_rate_limit_override": "Teto negociado a mao, em req/h. Quando preenchido vence o plano."
+   "column:organizations.api_rate_limit_override": "Teto negociado a mao, em req/h. Quando preenchido vence o plano.",
+   "table:organizations_deleted_audit": "R1.7: recorte da auditoria de um workspace excluido por excluir_workspace(). audit_logs e append-only e e expurgada para a FK nao travar o DELETE; este arquivo e a trilha que sobra. Leitura apenas por service_role (governanca)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -44856,6 +45030,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "excluir_workspace",
      "reatribuir_registros",
      "transferir_propriedade"
     ],
@@ -44903,6 +45078,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "excluir_workspace",
      "lixeira_excluir_definitivo",
      "lixeira_listar",
      "lixeira_restaurar",
@@ -44951,6 +45127,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "default_role_permissions",
+     "excluir_workspace",
      "get_dashboard_stats",
      "lixeira_excluir_definitivo",
      "lixeira_listar",
@@ -45030,6 +45207,7 @@
      "dlq_health_metrics",
      "dlq_health_trend",
      "evaluate_partition_policies",
+     "excluir_workspace",
      "get_public_status",
      "get_public_uptime",
      "list_pii_rules",
@@ -45135,6 +45313,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "excluir_workspace",
      "get_survey_by_token",
      "lixeira_excluir_definitivo",
      "lixeira_listar",
@@ -48348,6 +48527,10 @@
     "file": "src/hooks/useOrganizations.ts"
    },
    {
+    "name": "useDeleteOrganization",
+    "file": "src/hooks/useOrganizations.ts"
+   },
+   {
     "name": "useRemoveMember",
     "file": "src/hooks/useOrganizations.ts"
    },
@@ -49085,7 +49268,7 @@
   {
    "module": "src/components",
    "files": 459,
-   "lines": 75247,
+   "lines": 75347,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -49343,8 +49526,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 168,
-   "lines": 20317,
+   "files": 169,
+   "lines": 20443,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -49590,7 +49773,7 @@
   {
    "module": "src/integrations",
    "files": 22,
-   "lines": 12265,
+   "lines": 12306,
    "tables": [
     "automation_alerts",
     "changelog_entries",
@@ -50181,8 +50364,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 500,
-   "lines": 46544,
+   "files": 501,
+   "lines": 46908,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -54136,6 +54319,9 @@
    "evaluate_vault_cookie_alerts": [
     "supabase/functions/vault-cookie-health/index.ts"
    ],
+   "excluir_workspace": [
+    "src/hooks/useOrganizations.ts"
+   ],
    "export_audit_logs": [
     "src/hooks/useAuditLogExport.ts"
    ],
@@ -54947,6 +55133,7 @@
    "org_credit_budgets",
    "org_function_rate_limits",
    "org_retry_policies",
+   "organizations_deleted_audit",
    "pii_redaction_rules",
    "plans",
    "public_api_event_stream",
@@ -56646,6 +56833,10 @@
    },
    {
     "file": "src/components/lux/OrganizationsView.tsx",
+    "msg": "Erro ao excluir workspace"
+   },
+   {
+    "file": "src/components/lux/OrganizationsView.tsx",
     "msg": "Erro ao reenviar"
    },
    {
@@ -57547,6 +57738,10 @@
    {
     "file": "src/hooks/useOrganizations.ts",
     "msg": "Org ou usuário ausente"
+   },
+   {
+    "file": "src/hooks/useOrganizations.ts",
+    "msg": "Workspace ausente"
    },
    {
     "file": "src/hooks/usePiiRules.ts",
@@ -58827,6 +59022,10 @@
    {
     "file": "src/hooks/useOrganizations.ts",
     "text": "A7: troca o dono da organizacao (somente o dono atual)."
+   },
+   {
+    "file": "src/hooks/useOrganizations.ts",
+    "text": "R1.7: exclui o workspace inteiro (somente o dono, nome exato como confirmação)."
    },
    {
     "file": "src/hooks/usePapeisGlobais.ts",
@@ -60447,6 +60646,10 @@
    {
     "file": "supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql",
     "text": "FROM (%s) AS consulta LIMIT %s) AS t',"
+   },
+   {
+    "file": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
+    "text": "conteudo de negocio vai para a lixeira (`deleted_at`) antes de sair, como"
    }
   ],
   "db_constraints": [
@@ -67463,6 +67666,36 @@
    {
     "table": "plans",
     "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "organizations_deleted_audit",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "organizations_deleted_audit",
+    "column": "organization_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "organizations_deleted_audit",
+    "column": "organization_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "organizations_deleted_audit",
+    "column": "audit_logs",
+    "rule": "default '[]'::jsonb"
+   },
+   {
+    "table": "organizations_deleted_audit",
+    "column": "total_audit_logs",
+    "rule": "default 0"
+   },
+   {
+    "table": "organizations_deleted_audit",
+    "column": "created_at",
     "rule": "default now()"
    },
    {
@@ -81758,6 +81991,22 @@
     "name": "devolve null sem teto ou com teto zero (evita divisão por zero)"
    },
    {
+    "file": "src/hooks/__tests__/useOrganizations.deleteOrg.test.ts",
+    "name": "useDeleteOrganization"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrganizations.deleteOrg.test.ts",
+    "name": "chama excluir_workspace com o id e o nome exato digitado"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrganizations.deleteOrg.test.ts",
+    "name": "propaga o erro do banco em vez de fingir sucesso"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrganizations.deleteOrg.test.ts",
+    "name": "recusa chamar a RPC sem workspace ativo"
+   },
+   {
     "file": "src/hooks/__tests__/usePapeisGlobais.test.tsx",
     "name": "usePapeisGlobais (A-112)"
    },
@@ -91183,6 +91432,10 @@
    {
     "file": "supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql",
     "call": "notify"
+   },
+   {
+    "file": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
+    "call": "notify_on_enrichment"
    }
   ],
   "db_policies": [
@@ -97039,10 +97292,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217110000_avisos_do_banco_respeitam_a_preferencia.sql",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.enriched = true AND (OLD.enriched IS NULL OR OLD.enriched = false) AND public.quer_notificacao(NEW.user_id, 'enrichment') THEN INSERT INTO public.notifications (organization_id, user_id, type, title, message, metadata) VALUES ( NEW.organization_id, NEW.user_id, 'enrichment', 'Empresa enriquecida', 'A empresa \"' || NEW.name || '\" foi enriquecida com sucesso.', jsonb_build_object('company_id', NEW.id, 'company_name', NEW.name) ); END IF; RETURN NEW; END;",
+    "body": "BEGIN IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN RETURN NEW; END IF; IF NEW.enriched = true AND (OLD.enriched IS NULL OR OLD.enriched = false) AND public.quer_notificacao(NEW.user_id, 'enrichment') THEN INSERT INTO public.notifications (organization_id, user_id, type, title, message, metadata) VALUES ( NEW.organization_id, NEW.user_id, 'enrichment', 'Empresa enriquecida', 'A empresa \"' || NEW.name || '\" foi enriquecida com sucesso.', jsonb_build_object('company_id', NEW.id, 'company_name', NEW.name) ); END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "notifications"
@@ -97174,10 +97427,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217070000_gatilhos_gravam_organizacao_da_linha.sql",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE old_name text; new_name text; BEGIN IF NEW.stage_id IS DISTINCT FROM OLD.stage_id THEN SELECT name INTO old_name FROM public.deal_stages WHERE id = OLD.stage_id; SELECT name INTO new_name FROM public.deal_stages WHERE id = NEW.stage_id; INSERT INTO public.deal_activities (organization_id, user_id, deal_id, type, title, content, metadata) VALUES (NEW.organization_id, NEW.user_id, NEW.id, 'stage_change', 'Estágio alterado', COALESCE(old_name,'?') || ' → ' || COALESCE(new_name,'?'), jsonb_build_object('from', OLD.stage_id, 'to', NEW.stage_id)); END IF; RETURN NEW; END",
+    "body": "DECLARE old_name text; new_name text; BEGIN IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN RETURN NEW; END IF; IF NEW.stage_id IS DISTINCT FROM OLD.stage_id THEN SELECT name INTO old_name FROM public.deal_stages WHERE id = OLD.stage_id; SELECT name INTO new_name FROM public.deal_stages WHERE id = NEW.stage_id; INSERT INTO public.deal_activities (organization_id, user_id, deal_id, type, title, content, metadata) VALUES (NEW.organization_id, NEW.user_id, NEW.id, 'stage_change', 'Estagio alterado', COALESCE(old_name,'?') || ' -> ' || COALESCE(new_name,'?'), jsonb_build_object('from', OLD.stage_id, 'to', NEW.stage_id)); END IF; RETURN NEW; END",
     "raises": [],
     "tables": [
      "OLD",
@@ -97236,10 +97489,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207170000_webhook_na_lixeira_nao_dispara.sql",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_event text; v_payload jsonb; v_user_id uuid; v_org_id uuid; wh record; BEGIN v_event := TG_TABLE_NAME || '.' || lower(TG_OP); IF TG_OP = 'DELETE' THEN v_user_id := OLD.user_id; v_org_id := OLD.organization_id; v_payload := jsonb_build_object('event', v_event, 'data', to_jsonb(OLD), 'timestamp', now()); ELSE v_user_id := NEW.user_id; v_org_id := NEW.organization_id; v_payload := jsonb_build_object('event', v_event, 'data', to_jsonb(NEW), 'timestamp', now()); END IF; FOR wh IN SELECT id FROM public.webhooks WHERE user_id = v_user_id AND organization_id = v_org_id AND active = true AND deleted_at IS NULL AND v_event = ANY(events) LOOP INSERT INTO public.webhook_deliveries (user_id, or …",
+    "body": "DECLARE v_event text; v_payload jsonb; v_user_id uuid; v_org_id uuid; wh record; BEGIN IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END; END IF; v_event := TG_TABLE_NAME || '.' || lower(TG_OP); IF TG_OP = 'DELETE' THEN v_user_id := OLD.user_id; v_org_id := OLD.organization_id; v_payload := jsonb_build_object('event', v_event, 'data', to_jsonb(OLD), 'timestamp', now()); ELSE v_user_id := NEW.user_id; v_org_id := NEW.organization_id; v_payload := jsonb_build_object('event', v_event, 'data', to_jsonb(NEW), 'timestamp', now()); END IF; FOR wh IN SELECT id FROM public.webhooks WHERE user_id = v_user_id AND organization_id = …",
     "raises": [],
     "tables": [
      "webhook_deliveries",
@@ -100429,10 +100682,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217220000_exclusao_pela_api_volta_a_funcionar_a228.sql",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.deleted_at IS NOT NULL AND OLD.deleted_at IS NULL THEN UPDATE public.stakeholders SET deleted_at = NEW.deleted_at WHERE company_id = NEW.id AND deleted_at IS NULL; ELSIF NEW.deleted_at IS NULL AND OLD.deleted_at IS NOT NULL THEN UPDATE public.stakeholders SET deleted_at = NULL WHERE company_id = NEW.id AND deleted_at = OLD.deleted_at; END IF; RETURN NEW; END;",
+    "body": "BEGIN IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN RETURN NEW; END IF; IF NEW.deleted_at IS NOT NULL AND OLD.deleted_at IS NULL THEN UPDATE public.stakeholders SET deleted_at = NEW.deleted_at WHERE company_id = NEW.id AND deleted_at IS NULL; ELSIF NEW.deleted_at IS NULL AND OLD.deleted_at IS NOT NULL THEN UPDATE public.stakeholders SET deleted_at = NULL WHERE company_id = NEW.id AND deleted_at = OLD.deleted_at; END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "stakeholders"
@@ -101075,10 +101328,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206200000_reuniao_da_campanha.sql",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.lifecycle_stage = 'cliente' AND OLD.lifecycle_stage IS DISTINCT FROM 'cliente' THEN PERFORM public.registrar_reuniao_campanha( NEW.id, (SELECT d.id FROM public.deals d WHERE d.company_id = NEW.id AND d.organization_id = NEW.organization_id AND d.deleted_at IS NULL AND EXISTS (SELECT 1 FROM public.deal_stages s WHERE s.id = d.stage_id AND s.type = 'won') ORDER BY d.closed_at DESC NULLS LAST LIMIT 1) ); END IF; RETURN NEW; END;",
+    "body": "BEGIN IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN RETURN NEW; END IF; IF NEW.lifecycle_stage = 'cliente' AND OLD.lifecycle_stage IS DISTINCT FROM 'cliente' THEN PERFORM public.registrar_reuniao_campanha( NEW.id, (SELECT d.id FROM public.deals d WHERE d.company_id = NEW.id AND d.organization_id = NEW.organization_id AND d.deleted_at IS NULL AND EXISTS (SELECT 1 FROM public.deal_stages s WHERE s.id = d.stage_id AND s.type = 'won') ORDER BY d.closed_at DESC NULLS LAST LIMIT 1) ); END IF; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "deal_stages",
@@ -101226,7 +101479,7 @@
     "src": "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF TG_OP <> 'UPDATE' THEN RETURN NEW; END IF; IF NEW.deleted_at IS NOT DISTINCT FROM OLD.deleted_at THEN RETURN NEW; END IF; IF OLD.deleted_at IS NULL THEN RETURN NEW; END IF; IF auth.uid() IS NULL THEN RETURN NEW; END IF; IF NOT public.has_org_role(NEW.organization_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'somente admin pode restaurar ou alterar a exclusao de um registro na lixeira (tabela %)', TG_TABLE_NAME USING ERRCODE = '42501'; END IF; RETURN NEW; END;",
+    "body": "BEGIN IF TG_OP <> 'UPDATE' THEN RETURN NEW; END IF; IF NEW.deleted_at IS NOT DISTINCT FROM OLD.deleted_at THEN RETURN NEW; END IF; IF OLD.deleted_at IS NULL THEN RETURN NEW; END IF; IF auth.uid() IS NULL OR current_setting('lux.exclusao_de_workspace', true) = 'on' THEN RETURN NEW; END IF; IF NOT public.has_org_role(NEW.organization_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'somente admin pode restaurar ou alterar a exclusao de um registro na lixeira (tabela %)', TG_TABLE_NAME USING ERRCODE = '42501'; END IF; RETURN NEW; END;",
     "raises": [
      "somente admin pode restaurar ou alterar a exclusao de um registro na lixeira (tabela %)"
     ],
@@ -102290,6 +102543,46 @@
     "tables": [
      "organizations",
      "plans"
+    ]
+   },
+   "excluir_workspace": {
+    "args": "p_org uuid, p_confirmacao text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_uid uuid := auth.uid(); v_org public.organizations%rowtype; v_audit jsonb; v_total integer; v_membros integer; begin if v_uid is null then raise exception 'sem sessao' using errcode = '42501'; end if; select * into v_org from public.organizations where id = p_org; if not found then raise exception 'workspace nao encontrado' using errcode = '22023'; end if; if v_org.owner_id is distinct from v_uid then raise exception 'somente o dono do workspace pode excluir' using errcode = '42501'; end if; if coalesce(btrim(p_confirmacao), '') <> v_org.name then raise exception 'para excluir, digite o nome exato do workspace' using errcode = '22023'; end if; perform set_config('lux.exclusao_de_wo …",
+    "raises": [
+     "sem sessao",
+     "workspace nao encontrado",
+     "somente o dono do workspace pode excluir",
+     "para excluir, digite o nome exato do workspace"
+    ],
+    "tables": [
+     "api_keys",
+     "audit_logs",
+     "campaigns",
+     "client_error_reports",
+     "companies",
+     "deal_lost_reasons",
+     "deal_stages",
+     "deals",
+     "email_accounts",
+     "feature_flags",
+     "ipc_config",
+     "lusha_contacts",
+     "organization_members",
+     "organizations",
+     "organizations_deleted_audit",
+     "profiles",
+     "stakeholders",
+     "v_audit",
+     "v_membros",
+     "v_org",
+     "v_uid",
+     "webhooks",
+     "workflows"
     ]
    },
    "atuar_como": {
@@ -103822,6 +104115,26 @@
     "function": "read_login_attempts",
     "msg": "apenas admin da organizacao pode ler tentativas de login",
     "src": "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql"
+   },
+   {
+    "function": "excluir_workspace",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "function": "excluir_workspace",
+    "msg": "workspace nao encontrado",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "function": "excluir_workspace",
+    "msg": "somente o dono do workspace pode excluir",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "function": "excluir_workspace",
+    "msg": "para excluir, digite o nome exato do workspace",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
    }
   ],
   "db_generated": [],
@@ -107843,6 +108156,13 @@
      "authenticated: owner_id = auth.uid() AND public.aal2_quando_mfa_obrigatorio()"
     ]
    },
+   "organizations_deleted_audit": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "partition_advisories": {
     "rls": "enabled",
     "SELECT": [
@@ -109028,7 +109348,8 @@
    "supabase/migrations/20261223070000_rls_fecha_tabelas_sem_policy_r1_2.sql",
    "supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql",
    "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
-   "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql"
+   "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql",
+   "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -109139,6 +109460,7 @@
    "evaluate_org_violation_alerts",
    "evaluate_partition_policies",
    "evaluate_vault_cookie_alerts",
+   "excluir_workspace",
    "export_audit_logs",
    "exposicao_de_visitante",
    "fail_scrape_task",
@@ -120986,6 +121308,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "organizations_deleted_audit",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "organizations_deleted_audit",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "excluir_workspace",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "excluir_workspace",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
    }
   ],
   "guards": [
@@ -121192,6 +121546,7 @@
    "consent_records",
    "deal_task_calendar_links",
    "public_api_event_stream",
+   "organizations_deleted_audit",
    "consentimento_atual",
    "deal_lost_reason_stats",
    "org_leaderboard",
@@ -121888,6 +122243,10 @@
     "created_at",
     "updated_at"
    ],
+   "organizations_deleted_audit": [
+    "created_at",
+    "deleted_by"
+   ],
    "consentimento_atual": [
     "created_by"
    ],
@@ -122088,6 +122447,11 @@
     "enrichment_provider_runs",
     "cost_actual",
     "numeric(12,"
+   ],
+   [
+    "organizations_deleted_audit",
+    "total_audit_logs",
+    "integer"
    ],
    [
     "deal_lost_reason_stats",
@@ -123225,7 +123589,7 @@
    "`consentimento_atual.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_extensions_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "12/163 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`",
+   "12/164 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -127495,7 +127859,7 @@
   },
   "src/components/lux/OrganizationsView.tsx": {
    "path": "src/components/lux/OrganizationsView.tsx",
-   "lines": 655,
+   "lines": 755,
    "exports": [
     "const OrganizationsView"
    ],
@@ -127505,6 +127869,7 @@
    "errors": [
     "E-mail invalido",
     "Erro ao criar",
+    "Erro ao excluir workspace",
     "Erro ao reenviar",
     "Erro ao transferir",
     "Falha ao alterar papel",
@@ -138452,7 +138817,7 @@
   },
   "src/hooks/useOrganizations.ts": {
    "path": "src/hooks/useOrganizations.ts",
-   "lines": 308,
+   "lines": 342,
    "exports": [
     "type AppRole",
     "interface OrgMembership",
@@ -138469,6 +138834,8 @@
     "interface ResultadoReatribuicao",
     "function useReassignRecords",
     "function useTransferOwnership",
+    "interface ResultadoExclusaoWorkspace",
+    "function useDeleteOrganization",
     "function useRemoveMember"
    ],
    "tables": [
@@ -138551,17 +138918,20 @@
     ]
    },
    "rpc": [
+    "excluir_workspace",
     "reatribuir_registros",
     "transferir_propriedade"
    ],
    "errors": [
     "Informe o e-mail de quem vai receber o convite.",
     "Não autenticado",
-    "Org ou usuário ausente"
+    "Org ou usuário ausente",
+    "Workspace ausente"
    ],
    "rule_comments": [
     "e não pode esperar a janela global de 2 min (src/App.tsx:51).",
-    "A7: troca o dono da organizacao (somente o dono atual)."
+    "A7: troca o dono da organizacao (somente o dono atual).",
+    "R1.7: exclui o workspace inteiro (somente o dono, nome exato como confirmação)."
    ],
    "hooks": [
     "useMyOrganizations",
@@ -138574,6 +138944,7 @@
     "useSetMemberActive",
     "useReassignRecords",
     "useTransferOwnership",
+    "useDeleteOrganization",
     "useRemoveMember"
    ]
   },
@@ -140620,6 +140991,17 @@
     "devolve null sem teto ou com teto zero (evita divisão por zero)"
    ]
   },
+  "src/hooks/__tests__/useOrganizations.deleteOrg.test.ts": {
+   "path": "src/hooks/__tests__/useOrganizations.deleteOrg.test.ts",
+   "lines": 92,
+   "is_test": true,
+   "tests": [
+    "useDeleteOrganization",
+    "chama excluir_workspace com o id e o nome exato digitado",
+    "propaga o erro do banco em vez de fingir sucesso",
+    "recusa chamar a RPC sem workspace ativo"
+   ]
+  },
   "src/hooks/__tests__/usePapeisGlobais.test.tsx": {
    "path": "src/hooks/__tests__/usePapeisGlobais.test.tsx",
    "lines": 75,
@@ -141068,7 +141450,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9860,
+   "lines": 9900,
    "exports": [
     "type Json",
     "type Database",
@@ -141115,7 +141497,7 @@
   },
   "src/integrations/supabase/withOrg.ts": {
    "path": "src/integrations/supabase/withOrg.ts",
-   "lines": 554,
+   "lines": 555,
    "exports": [
     "const ACTIVE_ORG_STORAGE_KEY",
     "function setActiveOrgId",
@@ -161960,7 +162342,7 @@
   },
   "supabase/migrations/20261130010000_soft_delete_somente_admin.sql": {
    "path": "supabase/migrations/20261130010000_soft_delete_somente_admin.sql",
-   "lines": 98,
+   "lines": 103,
    "role_checks": [
     "admin"
    ],
@@ -162622,7 +163004,7 @@
   },
   "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql": {
    "path": "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql",
-   "lines": 94,
+   "lines": 99,
    "uses_service_role": true
   },
   "supabase/migrations/20261212150000_metas_e_ranking_por_moeda.sql": {
@@ -163142,6 +163524,17 @@
    "path": "supabase/migrations/20261224170000_criar_workspace_devolve_linha_do_owner.sql",
    "lines": 48
   },
+  "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql": {
+   "path": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
+   "lines": 354,
+   "rule_comments": [
+    "conteudo de negocio vai para a lixeira (`deleted_at`) antes de sair, como"
+   ],
+   "side_effects": [
+    "notify_on_enrichment"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -163152,10 +163545,28 @@
   }
  },
  "git": {
-  "sha": "a89eb009a6cf5c7221d7bef584a58d512dfb779b",
+  "sha": "74ecf3ec9c9dfeba9660b6a0e477fc0bb7459c45",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "74ecf3e",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(workspaces): excluir workspace passa a funcionar de verdade (#751)",
+    "files": [
+     "scripts/sql/authenticated-required.txt",
+     "src/components/lux/OrganizationsView.tsx",
+     "src/hooks/__tests__/useOrganizations.deleteOrg.test.ts",
+     "src/hooks/useOrganizations.ts",
+     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+     "src/integrations/supabase/types.ts",
+     "src/integrations/supabase/withOrg.ts",
+     "supabase/migrations/20261130010000_soft_delete_somente_admin.sql",
+     "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql",
+     "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+    ]
+   },
    {
     "sha": "a89eb00",
     "date": "2026-12-24",
@@ -163948,18 +164359,6 @@
      "supabase/functions/profile-avatar/index.ts",
      "supabase/migrations/20261214290000_avatar_perfil_f25.sql"
     ]
-   },
-   {
-    "sha": "cf35985",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#708)",
-    "files": [
-     "docs/resgate-bd-docker/README.md",
-     "docs/resgate-bd-docker/b2f33feb8967.sql",
-     "docs/resgate-bd-docker/b60d2e10edf9.sql",
-     "docs/resgate-bd-docker/c799f719c87a.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -163972,8 +164371,24 @@
     5
    ],
    [
+    "src/integrations/supabase/types.ts",
+    4
+   ],
+   [
     ".github/workflows/db-migrations.yml",
     4
+   ],
+   [
+    "scripts/sql/authenticated-required.txt",
+    3
+   ],
+   [
+    "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    3
+   ],
+   [
+    "src/integrations/supabase/withOrg.ts",
+    3
    ],
    [
     ".github/workflows/ci.yml",
@@ -164000,10 +164415,6 @@
     3
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
     "supabase/functions/oracle-search-decisors/index.ts",
     3
    ],
@@ -164020,27 +164431,15 @@
     3
    ],
    [
+    "src/components/lux/OrganizationsView.tsx",
+    2
+   ],
+   [
+    "src/hooks/useOrganizations.ts",
+    2
+   ],
+   [
     "src/components/lux/PageTransition.tsx",
-    2
-   ],
-   [
-    "src/components/lux/__tests__/PageTransition.cascata.test.tsx",
-    2
-   ],
-   [
-    "src/components/lux/motion-variants.ts",
-    2
-   ],
-   [
-    "supabase/functions/retired.txt",
-    2
-   ],
-   [
-    "docs/GAPS-ENTERPRISE.md",
-    2
-   ],
-   [
-    "docs/resgate-bd-docker/README.md",
     2
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a89eb009a6` · branch `main` · 2026-12-25 01:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `74ecf3ec9c` · branch `main` · 2026-12-25 02:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `campaign_replies` | `received_at` | obrigatório |
 | `campaign_replies` | `created_at` | default now() |
 | `api_request_logs` | `id` | PK; default gen_random_uuid() |
-| … +1148 linhas — lista completa em `context.json` | | |
+| … +1154 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1078,6 +1078,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_tentativa_login` | email obrigatorio | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
 | `read_login_attempts` | sem sessao | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
 | `read_login_attempts` | apenas admin da organizacao pode ler tentativas de login | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
+| `excluir_workspace` | sem sessao | `supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql` |
+| `excluir_workspace` | workspace nao encontrado | `supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql` |
+| `excluir_workspace` | somente o dono do workspace pode excluir | `supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql` |
+| `excluir_workspace` | para excluir, digite o nome exato do workspace | `supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3021,6 +3025,7 @@ _nenhum item encontrado_
 | ; import { EmptyState } from  | `src/components/lux/OrgViolationsView.tsx` |
 | E-mail invalido | `src/components/lux/OrganizationsView.tsx` |
 | Erro ao criar | `src/components/lux/OrganizationsView.tsx` |
+| Erro ao excluir workspace | `src/components/lux/OrganizationsView.tsx` |
 | Erro ao reenviar | `src/components/lux/OrganizationsView.tsx` |
 | Erro ao transferir | `src/components/lux/OrganizationsView.tsx` |
 | Falha ao alterar papel | `src/components/lux/OrganizationsView.tsx` |
@@ -3208,8 +3213,7 @@ _nenhum item encontrado_
 | Falha ao remover | `src/hooks/useIpAllowlist.ts` |
 | Organização não selecionada | `src/hooks/useIpAllowlist.ts` |
 | Seu IP não está liberado | `src/hooks/useIpBlockedNotice.ts` |
-| Falha ao recalcular: ${e.message} | `src/hooks/useLeadScoreModel.ts` |
-| … +203 linhas — lista completa em `context.json` | |
+| … +205 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3253,7 +3257,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3367 testes em 406 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3371 testes em 407 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3557,7 +3561,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/CompaniesViewEnrich.test.tsx` | 4 | CompaniesView — enriquecer em massa chama o provedor (A-113) · consulta o CNPJ no provedor e grava só o que voltou, com version · nao marca como enriquecida a empresa sem CNPJ cadastrado · nao marca como enriquecida quando o provedor nao devolve dado |
 | `src/components/lux/__tests__/CompanyPicker.test.tsx` | 4 | CompanyPicker (gap F9) · grava o company_id da empresa escolhida, não só o nome · mostra a empresa vinculada no gatilho · com permitirTexto oferece nome livre (company_id nulo) para empresa fora do CRM |
 | `src/components/lux/__tests__/DealsView.currency.test.tsx` | 4 | DealsView — total por moeda (etapa 120) · mostra um total rotulado por moeda, nunca a soma das duas · mostra o total ponderado tambem por moeda · mantem um total unico quando todos os negocios estao na mesma moeda |
-| … +106 linhas — lista completa em `context.json` | | |
+| … +107 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3645,6 +3649,7 @@ _nenhum item encontrado_
 | `notify_on_enrichment` | `supabase/migrations/20261217110000_avisos_do_banco_respeitam_a_preferencia.sql` |
 | `notify_on_workflow_complete` | `supabase/migrations/20261217110000_avisos_do_banco_respeitam_a_preferencia.sql` |
 | `notify` | `supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql` |
+| `notify_on_enrichment` | `supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql` |
 
 ## N. Regras citadas em comentários do código
 
@@ -3767,6 +3772,7 @@ _nenhum item encontrado_
 | HTTP 429 do rate-limit por organização vem com Retry-After em segundos. | `src/hooks/useOracleV2.ts` |
 | e não pode esperar a janela global de 2 min (src/App.tsx:51). | `src/hooks/useOrganizations.ts` |
 | A7: troca o dono da organizacao (somente o dono atual). | `src/hooks/useOrganizations.ts` |
+| R1.7: exclui o workspace inteiro (somente o dono, nome exato como confirmação). | `src/hooks/useOrganizations.ts` |
 | nenhum administrador voltam como erro, e a tela apenas mostra a mensagem. | `src/hooks/usePapeisGlobais.ts` |
 | * A permissão vem de `public.role_permissions` (editável pelo admin). Enquanto a | `src/hooks/usePermissions.ts` |
 | * `papelConhecido` existe porque esse fallback não pode valer antes de sabermos | `src/hooks/usePermissions.ts` |
@@ -3949,5 +3955,4 @@ _nenhum item encontrado_
 | // Regra: registrar nunca derruba o lote. Pular e dizer por que ja e o | `supabase/functions/_shared/registro-de-pulo-do-relatorio.ts` |
 | * Cliente minimo: so leitura por periodo e insert, ambos com service_role. */ | `supabase/functions/_shared/registro-de-pulo-do-relatorio.ts` |
 | * Limite da coluna `error_message` no painel: texto longo nao ajuda ninguem. */ | `supabase/functions/_shared/registro-de-pulo-do-relatorio.ts` |
-| um forjar o IP (e furar allowlist, rate limit por IP e registro de auditoria). | `supabase/functions/_shared/request-ip.ts` |
-| … +222 linhas — lista completa em `context.json` | |
+| … +224 linhas — lista completa em `context.json` | |

@@ -3590,13 +3590,14 @@
     "OrganizationsView"
    ],
    "export_default": null,
-   "linhas": 655,
+   "linhas": 755,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
     "useAuth",
     "useCreateInvite",
     "useCreateOrganization",
+    "useDeleteOrganization",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
