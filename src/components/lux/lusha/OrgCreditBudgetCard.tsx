@@ -27,6 +27,7 @@ const numberFormat = new Intl.NumberFormat("pt-BR");
  * que liga a recusa das chamadas pagas que o ultrapassariam.
  */
 export function OrgCreditBudgetCard() {
+  const confirmarAcao = useConfirmarAcao();
   const { isAdmin } = usePermissions();
   const { budget, isLoading, isError, refetch, saveBudget } = useOrgCreditBudget();
   // O campo comeca do teto gravado e so passa a existir quando ele muda.

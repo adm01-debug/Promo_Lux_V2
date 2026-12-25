@@ -32,13 +32,25 @@ const arquivosTsx = (pasta: string): string[] =>
 
 // Recorta o atributo `onClick={() => x.mutate(...)}` e o começo da tag, para
 // saber se o botão é destrutivo pelo texto que está por perto.
+//
+// A janela parte de `indice - 200` de propósito: o `<Button>` pode estar
+// longe (o `onClick` é que é o gatilho) e nunca deve subir até o `<Button>`
+// anterior. Ela termina no `</Button>`. Uma tag crua `<button>` também conta,
+// porque é assim que o aviso de "Reconectar" (EmailAccountsPanel) é montado.
 const PADRAO_MUTATE_DIRETO = /onClick=\{\(\)\s*=>\s*[A-Za-z_$][\w$]*\.mutate\(/g;
 
 const contextoDoBotao = (bruto: string, indice: number): string => {
-  const inicio = bruto.lastIndexOf("<Button", indice);
-  const inicioTag = inicio >= 0 ? inicio : Math.max(0, indice - 400);
+  const inicioJanela = Math.max(0, indice - 200);
   const fim = bruto.indexOf("</Button>", indice);
-  return bruto.slice(inicioTag, fim >= 0 ? fim + "</Button>".length : indice + 400);
+  return bruto.slice(inicioJanela, fim >= 0 ? fim + "</Button>".length : indice + 400);
+};
+
+// `<button>` cru: o recorte vai do `<button` ao `</button>`.
+const estaDentroDeBotaoCru = (bruto: string, indice: number): boolean => {
+  const abre = bruto.lastIndexOf("<button", indice);
+  if (abre < 0) return false;
+  const fecha = bruto.indexOf("</button>", abre);
+  return fecha < 0 || fecha > indice;
 };
 
 describe("ação destrutiva não dispara mutação direto no clique (A-094 / E091)", () => {
