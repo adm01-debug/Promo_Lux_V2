@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { explicarMotivoDaEntrega } from "@/lib/motivoDeEntregaDeWebhook";
+import { DataError } from "@/components/lux/DataError";
 
 const STATUS_COLORS: Record<string, string> = {
   success: "bg-success/20 text-success",
@@ -24,7 +25,7 @@ const STATUS_COLORS: Record<string, string> = {
 };
 
 export function WebhooksPanel() {
-  const { data: hooks = [], createWebhook, updateWebhook, deleteWebhook } = useWebhooks();
+  const { data: hooks = [], createWebhook, updateWebhook, deleteWebhook, isError, error, refetch } = useWebhooks();
   const { data: saude = {} } = useWebhookHealth(hooks);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
@@ -38,6 +39,10 @@ export function WebhooksPanel() {
     await createWebhook.mutateAsync({ name: name.trim(), url: url.trim(), events });
     setOpen(false); setName(""); setUrl(""); setEvents([]);
   };
+
+  if (isError) {
+    return <DataError message={error instanceof Error ? error.message : undefined} onRetry={() => refetch()} />;
+  }
 
   return (
     <div className="space-y-4">

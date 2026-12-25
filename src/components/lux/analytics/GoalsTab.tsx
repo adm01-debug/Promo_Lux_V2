@@ -26,6 +26,7 @@ import {
   type GoalPeriod,
 } from "@/hooks/useSalesGoals";
 import { useCan } from "@/hooks/usePermissions";
+import { DataError } from "@/components/lux/DataError";
 
 const formatCurrency = (v: number, currency = "BRL") =>
   v.toLocaleString("pt-BR", { style: "currency", currency, maximumFractionDigits: 0 });
@@ -121,7 +122,7 @@ export const GoalsTab = () => {
   const { activeOrgId } = useActiveOrganization();
   const { data: members } = useOrgMembers(activeOrgId);
   const [period, setPeriod] = useState<GoalPeriod>("month");
-  const { data: goals, isLoading } = useSalesGoals(period);
+  const { data: goals, isLoading, isError, error, refetch } = useSalesGoals(period);
   // A RLS de `sales_goals` exige admin para editar e remover; quem nao pode
   // criar tambem nao gerencia, e vice-versa. Criar segue `sdr+`.
   const podeCriarMeta = useCan("deals", "create");
@@ -160,6 +161,10 @@ export const GoalsTab = () => {
       { onSuccess: () => setOpen(false) },
     );
   };
+
+  if (isError) {
+    return <DataError message={error instanceof Error ? error.message : undefined} onRetry={() => refetch()} />;
+  }
 
   return (
     <div className="space-y-5">

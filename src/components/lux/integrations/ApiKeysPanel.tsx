@@ -16,9 +16,10 @@ import {
 } from "@/lib/apiRateLimit";
 import { toast } from "sonner";
 import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
+import { DataError } from "@/components/lux/DataError";
 
 export function ApiKeysPanel() {
-  const { data: keys = [], createKey, revokeKey, deleteKey } = useApiKeys();
+  const { data: keys = [], createKey, revokeKey, deleteKey, isError, error, refetch } = useApiKeys();
 
   const { data: quota } = useQuotaDaApi();
   const limitePorHora = quota?.limite_por_hora ?? LIMITE_REQUISICOES_POR_HORA;
@@ -49,6 +50,10 @@ export function ApiKeysPanel() {
     setOpen(false);
     setCreatedKey(null);
   };
+
+  if (isError) {
+    return <DataError message={error instanceof Error ? error.message : undefined} onRetry={() => refetch()} />;
+  }
 
   return (
     <div className="space-y-4">

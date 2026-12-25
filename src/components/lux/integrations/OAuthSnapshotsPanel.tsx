@@ -16,6 +16,7 @@ import {
 } from "@/hooks/useOAuthSandboxSnapshots";
 import { usePermissions } from "@/hooks/usePermissions";
 import { Trash2, Save, GitCompare, Clock, AlertCircle, CheckCircle2, ArrowRight } from "lucide-react";
+import { DataError } from "@/components/lux/DataError";
 
 interface OAuthSnapshotsPanelProps {
   /** Resultado atual do dry-run — habilita o botão "Salvar snapshot". */
@@ -28,7 +29,7 @@ interface OAuthSnapshotsPanelProps {
  */
 export function OAuthSnapshotsPanel({ pending }: OAuthSnapshotsPanelProps) {
   const { isAdmin } = usePermissions();
-  const { data: snapshots = [], isLoading } = useOAuthSandboxSnapshots();
+  const { data: snapshots = [], isLoading, isError, error, refetch } = useOAuthSandboxSnapshots();
   const save = useSaveOAuthSnapshot();
   const remove = useDeleteOAuthSnapshot();
 
@@ -61,6 +62,10 @@ export function OAuthSnapshotsPanel({ pending }: OAuthSnapshotsPanelProps) {
       },
     );
   };
+
+  if (isError) {
+    return <DataError message={error instanceof Error ? error.message : undefined} onRetry={() => refetch()} />;
+  }
 
   return (
     <div className="glass rounded-lg p-4 space-y-4">
