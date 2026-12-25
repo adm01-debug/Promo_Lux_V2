@@ -428,12 +428,57 @@ export function useDealTasks(dealId?: string | null) {
 
   const deleteTask = useMutation({
     mutationFn: async (id: string) => {
+      // G02-Q1 / E091: guardar a linha antes de apagar para poder recriar no
+      // "Desfazer". A tabela não tem coluna de lixeira, então o desfazer é um
+      // insert com os mesmos campos.
+      const { data: original, error: lerErro } = await db
+        .from("deal_tasks")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle();
+      if (lerErro) throw lerErro;
       const { error } = await db.from("deal_tasks").delete().eq("id", id);
       if (error) throw error;
+      return (original ?? null) as DealTask | null;
     },
-    onSuccess: () => {
+    onSuccess: (original) => {
       qc.invalidateQueries({ queryKey: ["deal_tasks"] });
-      toast.success("Tarefa removida");
+      if (!original) {
+        toast.success("Tarefa removida");
+        return;
+      }
+      toast.success("Tarefa removida", {
+        description: original.title,
+        duration: 8000,
+        action: {
+          label: "Desfazer",
+          onClick: () => {
+            void db
+              .from("deal_tasks")
+              .insert({
+                deal_id: original.deal_id,
+                title: original.title,
+                description: original.description,
+                due_at: original.due_at,
+                remind_at: original.remind_at,
+                priority: original.priority,
+                assigned_to: original.assigned_to,
+                recurrence: original.recurrence,
+                completed: original.completed,
+                completed_at: original.completed_at,
+                snoozed_until: original.snoozed_until,
+              })
+              .then(({ error }) => {
+                if (error) {
+                  toast.error("Não foi possível desfazer", { description: traduzirErroTecnico(error) });
+                  return;
+                }
+                qc.invalidateQueries({ queryKey: ["deal_tasks"] });
+                toast.success("Tarefa restaurada");
+              });
+          },
+        },
+      });
     },
     onError: (e: Error) => toast.error("Não foi possível remover a tarefa", { description: traduzirErroTecnico(e) }),
   });
