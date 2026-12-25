@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, X, Shield, RotateCcw, Loader2 } from "lucide-react";
+import { Check, X, Shield, RotateCcw, Loader2, Lock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +20,20 @@ const ROLE_COLOR: Record<AppRole, string> = {
   manager: "bg-success/15 text-success border-success/30",
   sdr: "bg-info/15 text-info border-info/30",
   viewer: "bg-muted/30 text-muted-foreground border-border/40",
+};
+
+/**
+ * A-008 (etapa 12): a matriz deixa editar qualquer entidade, mas o banco so
+ * aplica `has_permission` as tabelas de negocio. Integracoes, membros e
+ * convites continuam presos ao administrador pelas politicas de
+ * `organization_members` / `api_keys` / `invitations`. Editar essas linhas aqui
+ * prometia uma permissao que o sistema nao entregava ? por isso ficam travadas
+ * e explicadas, em vez de sumirem da tela.
+ */
+const MOTIVO_TRAVADA: Partial<Record<Entity, string>> = {
+  integrations: "Só o administrador libera integrações e chaves de API.",
+  members: "Só o administrador adiciona ou altera membros.",
+  invites: "Só o administrador envia e revoga convites.",
 };
 
 const FLAG: Record<Action, PermissionFlag> = {
@@ -130,11 +144,21 @@ export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
               </tr>
             </thead>
             <tbody className="divide-y divide-border/20">
-              {ENTITIES.map((e) => (
+              {ENTITIES.map((e) => {
+                const trave = MOTIVO_TRAVADA[e];
+                return (
                 <tr key={e} className="hover:bg-secondary/20 transition-colors">
-                  <td className="px-3 py-2 font-medium text-foreground text-xs">{ENTITY_LABEL[e]}</td>
+                  <td className="px-3 py-2 font-medium text-foreground text-xs">
+                    {ENTITY_LABEL[e]}
+                    {trave == null ? null : (
+                      <Lock
+                        className="inline h-3 w-3 ml-1.5 text-muted-foreground"
+                        aria-label={`${ENTITY_LABEL[e]}: ${trave}`}
+                      />
+                    )}
+                  </td>
                   {ACTIONS.map((a) => {
-                    if (editable) {
+                    if (editable && trave == null) {
                       const active = valueFor(e, a, selectedRole);
                       return (
                         <td key={a} className="px-3 py-2 text-center">
@@ -185,7 +209,8 @@ export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
                     );
                   })}
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
