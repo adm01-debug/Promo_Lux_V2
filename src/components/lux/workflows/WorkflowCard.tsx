@@ -102,6 +102,7 @@ export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onTog
 
   return (
     <motion.div
+      data-workflow-id={wf.id}
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.06 }}
