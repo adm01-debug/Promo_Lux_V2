@@ -5,7 +5,7 @@ import { useActiveOrganization } from "@/contexts/active-org-context";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Copy, RefreshCw, Shield, AlertTriangle, CheckCircle2, Eye, EyeOff } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { cn } from "@/lib/utils";
 
 export function ScimPanel() {

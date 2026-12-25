@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Gauge, Loader2, Save } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { useOrgRateLimit, useUpsertOrgRateLimit } from "@/hooks/useOrgRateLimit";
 
 export const OrgRateLimitsView = () => {

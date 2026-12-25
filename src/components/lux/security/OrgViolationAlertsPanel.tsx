@@ -10,7 +10,7 @@ import { useState } from "react";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Bell, Save, Zap, AlertTriangle } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 

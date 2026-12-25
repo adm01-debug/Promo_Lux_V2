@@ -549,7 +549,7 @@ export const IntentSignalsView = () => {
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-medium text-sm text-foreground truncate">{grupo.empresa}</span>
                           <Badge variant="outline" className={`text-[10px] ${strengthColors[grupo.forca] || strengthColors.medium}`}>
-                            {grupo.forca === "high" ? "?? Alta" : grupo.forca === "medium" ? "M?dia" : "Baixa"}
+                            {grupo.forca === "high" ? "?? Alta" : grupo.forca === "medium" ? "Média" : "Baixa"}
                           </Badge>
                           {tipoPredominante && (
                             <Badge variant="outline" className={`text-[10px] ${configGrupo.color}`}>
