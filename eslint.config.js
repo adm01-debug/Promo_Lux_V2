@@ -67,4 +67,22 @@ export default tseslint.config(
       ],
     },
   },
+  // As excecoes ficam restritas ao arquivo, para nao abrir a porta no resto da base.
+  {
+    files: [
+      // Cores oficiais da marca Google (nao se trocam por token).
+      "src/components/lux/auth/GoogleLoginButton.tsx",
+      // Confete dourado: a cor literal e o desenho.
+      "src/components/lux/auth/GoldConfetti.tsx",
+      // Strings de canvas/HTML que ficam fora do CSS do app (PDF, popup do
+      // Leaflet, relatorio exportado, iframe de BI): nao alcancam o tema.
+      "src/lib/graficosParaPDF.ts",
+      "src/lib/exportAnalyticsPDF.ts",
+      "src/lib/exportRLSReport.ts",
+      "src/lib/bi-embed.ts",
+      "src/components/lux/map/popupEmpresa.ts",
+      "src/components/lux/map/MarkerClusterLayer.tsx",
+    ],
+    rules: { "no-restricted-syntax": "off" },
+  },
 );
