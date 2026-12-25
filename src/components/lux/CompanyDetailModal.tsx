@@ -214,14 +214,11 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
     }
   };
 
-  // `new URL()` lança com string vazia e derrubava o modal inteiro.
-  const logoHost = (() => {
-    try {
-      return new URL(company.website || "").hostname || null;
-    } catch {
-      return null;
-    }
-  })();
+  // E054 / I05-I15: o logo vinha de `logo.clearbit.com`, mas a política de
+  // conteúdo do site não libera esse domínio — o navegador bloqueava e a ficha
+  // mostrava sempre o ícone padrão. Sem contratar serviço de logo, o lugar
+  // passa a mostrar as iniciais da empresa.
+  const iniciais = getInitials(company.name || "");
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -231,14 +228,12 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
         <div className="p-6 pb-4 flex-shrink-0">
           <DialogHeader>
             <div className="flex items-start gap-4">
-              <div className="h-14 w-14 rounded-xl bg-secondary flex items-center justify-center flex-shrink-0 overflow-hidden">
-                {logoHost ? (
-                  <LuxImage
-                    src={`https://logo.clearbit.com/${logoHost}`}
-                    alt={company.name ? `Logo de ${company.name}` : ""}
-                    className="h-full w-full object-cover"
-                    fallbackIcon={<Building2 className="h-7 w-7 text-primary" />}
-                  />
+              <div
+                className="h-14 w-14 rounded-xl bg-secondary flex items-center justify-center flex-shrink-0 overflow-hidden"
+                aria-hidden="true"
+              >
+                {iniciais ? (
+                  <span className="text-lg font-bold text-primary tracking-tight">{iniciais}</span>
                 ) : (
                   <Building2 className="h-7 w-7 text-primary" />
                 )}
