@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 
 /** Polls deal_tasks every 60s and fires a toast when remind_at passes. */
 export function useTaskReminders() {

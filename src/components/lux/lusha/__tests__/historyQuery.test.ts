@@ -18,7 +18,7 @@ function tabelaFalsa(resultado: { data: unknown; error: unknown }) {
 }
 
 describe("consultarHistoricoLusha (A-183)", () => {
-  it("filtra o hist?rico pela empresa ativa", async () => {
+  it("filtra o histórico pela empresa ativa", async () => {
     const { builder, chamadas } = tabelaFalsa({ data: [], error: null });
 
     await consultarHistoricoLusha(builder as never, "org-1");
@@ -26,7 +26,7 @@ describe("consultarHistoricoLusha (A-183)", () => {
     expect(chamadas).toContainEqual(["eq", ["organization_id", "org-1"]]);
   });
 
-  it("mant?m a ordem mais recente primeiro e o teto de 200 linhas", async () => {
+  it("mantém a ordem mais recente primeiro e o teto de 200 linhas", async () => {
     const { builder, chamadas } = tabelaFalsa({ data: [], error: null });
 
     await consultarHistoricoLusha(builder as never, "org-1");
@@ -39,7 +39,7 @@ describe("consultarHistoricoLusha (A-183)", () => {
   });
 
   it("devolve o erro do banco para a tela poder mostrar a falha", async () => {
-    const erro = { message: "sem permiss?o" };
+    const erro = { message: "sem permissão" };
     const { builder } = tabelaFalsa({ data: null, error: erro });
 
     const r = await consultarHistoricoLusha(builder as never, "org-1");

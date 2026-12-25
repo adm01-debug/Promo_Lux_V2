@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 import { useSyncedState } from "@/hooks/useSyncedState";
 import { BellRing, Save, Undo2 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
