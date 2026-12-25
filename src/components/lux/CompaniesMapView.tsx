@@ -303,12 +303,12 @@ export const CompaniesMapView = () => {
             />
             {center && (
               <RaioNoMapa ponto={center} raioKm={radiusKm} onEscolher={usarPontoComoCentro} />
+            )}
             <BotaoCentroDoPopup
               empresas={allMappable}
               marcadores={marcadoresRef}
               onEscolher={usarEmpresaComoCentro}
             />
-            )}
           </MapContainer>
         )}
       </div>
