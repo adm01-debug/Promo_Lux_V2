@@ -159,7 +159,7 @@ export const LushaIntelligenceView = () => {
             event: "*",
             schema: "public",
             table: "lusha_dm_search_history",
-            filter: `user_id=eq.${uid}`,
+            filter: `organization_id=eq.${activeOrgId}`,
           },
           scheduleInvalidate,
         )
@@ -176,7 +176,7 @@ export const LushaIntelligenceView = () => {
       if (debounceId) clearTimeout(debounceId);
       if (canalAtual) supabase.removeChannel(canalAtual);
     };
-  }, [queryClient]);
+  }, [queryClient, activeOrgId]);
 
   // Ref do id da linha da busca em andamento — permite atualizar o mesmo registro
   // conforme a busca avança pelas fases (queued → processing → done/failed/cancelled).
@@ -246,7 +246,7 @@ export const LushaIntelligenceView = () => {
       await supabase.from("lusha_dm_search_history").delete().eq("user_id", uid);
       queryClient.invalidateQueries({ queryKey: ["lusha-dm-history"] });
     } catch { /* ignore */ }
-  }, [queryClient]);
+  }, [queryClient, activeOrgId]);
 
   // ── Exclusão individual de item do histórico ──
   const deleteHistoryEntry = useCallback(async (id: string) => {
@@ -272,7 +272,7 @@ export const LushaIntelligenceView = () => {
         variant: "destructive",
       });
     }
-  }, [queryClient]);
+  }, [queryClient, activeOrgId]);
 
   // ── Estado do dialog de confirmação de exclusão ──
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
