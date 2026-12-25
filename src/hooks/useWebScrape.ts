@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 
 export interface WebScrapeTask {
   id: string;

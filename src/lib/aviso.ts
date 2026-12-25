@@ -3,7 +3,7 @@
  *
  * O `use-toast` j? traduzia o erro técnico, mas 57 arquivos chamam o `sonner`
  * direto e repassavam a mensagem crua do banco ("duplicate key value violates
- * unique constraint ...", "JWT expired"). Quem usa n?o é dev.
+ * unique constraint ...", "JWT expired"). Quem usa não é dev.
  *
  * Este módulo expõe a MESMA API do `sonner` (`toast.success`, `.error`,
  * `.info`, `.warning`, `.message`, `.dismiss`, `.custom`, `.promise`, `.loading`)
@@ -11,7 +11,7 @@
  * `toast.error` traduz o texto principal e a `description` antes de exibir.
  *
  * Nunca inventamos uma frase para um erro desconhecido: `traduzirErroTecnico`
- * devolve o texto original quando n?o reconhece o padr?o.
+ * devolve o texto original quando não reconhece o padrão.
  */
 import { toast as sonner, type ExternalToast } from "@/lib/aviso";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
@@ -27,7 +27,7 @@ function traduzir(opcoes?: ExternalToast | string): ExternalToast | string | und
   return traduzidas;
 }
 
-/** Mensagem j? amigável: n?o passa pela tradução (evita mexer em texto nosso). */
+/** Mensagem já amigável: não passa pela tradução (evita mexer em texto nosso). */
 function direto(mensagem: unknown, opcoes?: ExternalToast) {
   return sonner(mensagem as never, opcoes);
 }

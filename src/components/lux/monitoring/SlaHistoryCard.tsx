@@ -16,7 +16,7 @@ import {
 import { downloadCSV } from "@/lib/exportCSV";
 import { SlaHistoryTrendChart } from "./SlaHistoryTrendChart";
 import { detectSlaRisk } from "./slaRiskAnalysis";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { History, ArrowRight, Download, Loader2, AlertTriangle, Wand2 } from "lucide-react";
 import { mensagemDeErro, traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
