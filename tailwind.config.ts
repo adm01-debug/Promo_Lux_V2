@@ -74,6 +74,16 @@ export default {
           foreground: "hsl(var(--info-foreground))",
           text: "hsl(var(--info-text, var(--info)))",
         },
+        // E049: cores de grafico e etiqueta. Antes existiam 22 hex e 59 hsl()
+        // escritos no componente, que nao acompanhavam a pele escolhida.
+        categoria: {
+          1: "hsl(var(--categoria-1))",
+          2: "hsl(var(--categoria-2))",
+          3: "hsl(var(--categoria-3))",
+          4: "hsl(var(--categoria-4))",
+          5: "hsl(var(--categoria-5))",
+          6: "hsl(var(--categoria-6))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
