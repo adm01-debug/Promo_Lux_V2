@@ -52,29 +52,24 @@ function readColors() {
 
 function hslToString(raw: string): string {
   const v = raw.trim();
-  if (!v) return "hsl(0 0% 50%)";
+  // Sem valor no CSS nao ha cor: devolve vazio e deixa o CSS resolver.
+  if (!v) return "";
   if (v.startsWith("hsl")) return v;
   return `hsl(${v})`;
 }
 
+// Fallback vazio: quem consome ja usa var(--token) e o tema resolve.
 const fallback = {
-  primary: "hsl(45 100% 55%)",
-  primaryFg: "hsl(225 30% 3%)",
-  success: "hsl(142 80% 50%)",
-  destructive: "hsl(0 85% 58%)",
-  warning: "hsl(38 100% 55%)",
-  muted: "hsl(225 20% 10%)",
-  mutedFg: "hsl(220 15% 60%)",
-  foreground: "hsl(48 20% 96%)",
-  background: "hsl(225 30% 3%)",
-  border: "hsl(225 20% 20%)",
-  card: "hsl(225 26% 7%)",
-  categorias: [
-    "hsl(205 85% 62%)",
-    "hsl(265 80% 68%)",
-    "hsl(145 65% 52%)",
-    "hsl(30 95% 60%)",
-    "hsl(330 80% 65%)",
-    "hsl(185 80% 55%)",
-  ],
+  primary: "",
+  primaryFg: "",
+  success: "",
+  destructive: "",
+  warning: "",
+  muted: "",
+  mutedFg: "",
+  foreground: "",
+  background: "",
+  border: "",
+  card: "",
+  categorias: ["", "", "", "", "", ""],
 };
