@@ -1,9 +1,9 @@
 etapa,titulo,onda,ids_auditoria,tipo,risco,esforco,depende_de,paralelizavel_com,decisao,aprovacao_humana,status,agente,pr,deploy,data_conclusao
-E001,Reconferir o HEAD da main e marcar os itens que outra pessoa já resolveu,0,todos,verificação,R0,P,,,,não,pendente,,,,
-E002,"Confirmar acessos: conector do GitHub, banco, painel do Supabase e Vercel",0,A-010 A-026 A-138 A-149 A-160 G02-G11,verificação,R0,P,E001,,,não,pendente,,,,
-E003,"Ler no painel a configuração de login, tempo real e servidor MCP",0,A-010 A-026 B06-AU4 F01-F33 A-081 A-226,verificação,R0,P,E002,,,não,pendente,,,,
-E004,Medir no banco os números que decidem as etapas condicionais,0,A-024 A-038 A-039 A-113 I05-O1 A-144,verificação,R0,P,E002,,,não,pendente,,,,
-E005,"Conferir segredos só pelo nome, a chave de push da Vercel e o site antigo",0,I05-S6 G02-G11 DPEN-S5-3,verificação,R0,P,E002,,,não,pendente,,,,
+E001,Reconferir o HEAD da main e marcar os itens que outra pessoa já resolveu,0,todos,verificação,R0,P,,,,não,concluida,copilot,,,2026-12-25
+E002,"Confirmar acessos: conector do GitHub, banco, painel do Supabase e Vercel",0,A-010 A-026 A-138 A-149 A-160 G02-G11,verificação,R0,P,E001,,,não,concluida,copilot,,,2026-12-25
+E003,"Ler no painel a configuração de login, tempo real e servidor MCP",0,A-010 A-026 B06-AU4 F01-F33 A-081 A-226,verificação,R0,P,E002,,,não,concluida,copilot,,,2026-12-25
+E004,Medir no banco os números que decidem as etapas condicionais,0,A-024 A-038 A-039 A-113 I05-O1 A-144,verificação,R0,P,E002,,,não,concluida,copilot,,,2026-12-25
+E005,"Conferir segredos só pelo nome, a chave de push da Vercel e o site antigo",0,I05-S6 G02-G11 DPEN-S5-3,verificação,R0,P,E002,,,não,concluida,copilot,,,2026-12-25
 E006,Aprovar a publicação parada das funções e tirar do ar as aposentadas,1,A-137 A-084 O23-gmaps-places-search A-145,config,R3,P,E001,E008 E009 E010 E011,D01,sim,pendente,,,,
 E007,Fechar a consulta administrativa por MCP só para admin da plataforma,1,A-001,migration,R3,P,E006,E012 E013 E015 E017,,sim,pendente,,,,
 E008,Conciliar as funções que decidem o vínculo do membro,1,A-015,migration,R3,M,E001,E006 E012 E013 E015,,sim,pendente,,,,

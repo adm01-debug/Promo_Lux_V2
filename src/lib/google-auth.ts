@@ -6,5 +6,7 @@
  * ent?o ligar o Google no painel ? s? cadastrar a vari?vel e publicar.
  */
 export function loginGoogleHabilitado(): boolean {
-  return import.meta.env.VITE_GOOGLE_LOGIN_ENABLED?.trim().toLowerCase() === "true";
+  return (
+    import.meta.env.VITE_GOOGLE_LOGIN_ENABLED?.trim().toLowerCase() === "true"
+  );
 }
