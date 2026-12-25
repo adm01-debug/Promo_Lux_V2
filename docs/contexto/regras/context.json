@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4712982bdf3f3567415b6fb119e647c222590afa",
+  "sha": "a071a2eae56dd63b0ed21090f47470222e0cb70f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-25 18:59 UTC",
-  "files_total": 2069,
-  "code_files": 1775,
-  "code_lines": 255262
+  "generated_at": "2026-12-25 19:38 UTC",
+  "files_total": 2073,
+  "code_files": 1779,
+  "code_lines": 255460
  },
  "version": "1.3.2",
- "facts_hash": "dd2546238cee0587",
+ "facts_hash": "56a3937c40e375ce",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 759,
+   ".ts": 763,
    ".sql": 523,
    ".tsx": 450,
    ".mjs": 30,
@@ -49269,7 +49269,7 @@
   {
    "module": "src/components",
    "files": 465,
-   "lines": 76083,
+   "lines": 76086,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -49528,7 +49528,7 @@
   {
    "module": "src/hooks",
    "files": 169,
-   "lines": 20446,
+   "lines": 20447,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -49837,8 +49837,8 @@
   },
   {
    "module": "src/lib",
-   "files": 159,
-   "lines": 15373,
+   "files": 161,
+   "lines": 15514,
    "tables": [
     "campaigns",
     "companies",
@@ -50126,8 +50126,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 307,
-   "lines": 54245,
+   "files": 309,
+   "lines": 54298,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -50235,6 +50235,7 @@
     "crm-empresa.ts: EmpresaParaCrm, dominioDaEmpresa, textoOuVazio, inteiroOuVazio, semIndefinidos",
     "crm-funil.ts: CrmStatus, ContactParaCrm, ResultadoCrm, dominioDoEmail, digitosTelefone, chaveLinkedin",
     "cron-auth.ts: timingSafeEqual, requestToken, isCronAuthorized",
+    "csv.ts: DANGEROUS_PREFIXES, sanitizeCell",
     "departmentMap.ts: DEPT_MAP, SUGGESTED_DEPARTMENTS_PT, DepartmentResolution, resolveDepartments, findPtLabelForEn",
     "descadastro.ts: UNSUBSCRIBE_PATH, UNSUBSCRIBE_MAX_AGE_SECONDS, UNSUBSCRIBE_TARGET, unsubscribeUrl, verifyUnsubscribe, comRodapeDeDescadastro",
     "dns-guard.ts: isBlockedLookupDomain, isNullMx, usableMx, isRevokedDkim",
@@ -50254,8 +50255,7 @@
     "leitura-com-teto.ts: TETO_HTML_BYTES, TETO_RESPOSTA_BYTES, LeituraComTeto, lerTextoComTeto",
     "linkedin-url.ts: publicIdFromLinkedInUrl",
     "lista-destinatarios.ts: ContatoElegivel, EmpresaElegivel, NovoDestinatario, ResultadoMontagem, emailValido, montarDestinatarios",
-    "llm-config.ts: LLM_ENDPOINT_PADRAO, LLM_MODELO_PADRAO, LerEnv, ConfigLlm, resolverConfigLlm, urlDeSonda",
-    "log-estruturado.ts: LogLevel, traceIdDaRequisicao, logEstruturado, logInfo, logWarn, logErro"
+    "llm-config.ts: LLM_ENDPOINT_PADRAO, LLM_MODELO_PADRAO, LerEnv, ConfigLlm, resolverConfigLlm, urlDeSonda"
    ],
    "docs": [
     "acesso-cron-ou-admin.ts: Gate de rotas operacionais que o agendador E uma pessoa precisam abrir. Problema que este módulo resolve (A-086): rotas como `instagram-worker-health` e `email-poll-replies` só aceitavam `isCronAuthorized`. Os painéis do produto chamam as mesmas rotas com o JWT de quem clicou, então o botão existia …",
@@ -50302,6 +50302,7 @@
     "supabase/functions/_shared/crm-funil.test.ts",
     "supabase/functions/_shared/crm-funil.ts",
     "supabase/functions/_shared/cron-auth.ts",
+    "supabase/functions/_shared/csv.ts",
     "supabase/functions/_shared/departmentMap.ts",
     "supabase/functions/_shared/descadastro.ts",
     "supabase/functions/_shared/dns-guard.ts",
@@ -50359,8 +50360,7 @@
     "supabase/functions/_shared/webhook-backoff.ts",
     "supabase/functions/_shared/workflow-phases.ts",
     "supabase/functions/_shared/workflow-steps.ts",
-    "supabase/functions/_shared/__tests__/acesso-cron-ou-admin.test.ts",
-    "supabase/functions/_shared/__tests__/api-rate-limit.test.ts"
+    "supabase/functions/_shared/__tests__/acesso-cron-ou-admin.test.ts"
    ]
   },
   {
@@ -59593,6 +59593,10 @@
    {
     "file": "supabase/functions/_shared/cron-auth.ts",
     "text": "o gate apenas libera a execução, e todas as operações internas usam o client"
+   },
+   {
+    "file": "supabase/functions/_shared/csv.ts",
+    "text": "* E050 / A-089: mesma regra de `src/lib/exportCSV.ts` (sanitizeCell) para uso"
    },
    {
     "file": "supabase/functions/_shared/departmentMap.ts",
@@ -84222,6 +84226,14 @@
     "name": "mantem as protecoes que nao podem cair"
    },
    {
+    "file": "src/lib/__tests__/csv.guarda.test.ts",
+    "name": "guardas de CSV — E050"
+   },
+   {
+    "file": "src/lib/__tests__/csv.guarda.test.ts",
+    "name": "todo arquivo que produz text/csv passa pelo helper de sanitizeCell"
+   },
+   {
     "file": "src/lib/__tests__/csv.test.ts",
     "name": "buildCsv"
    },
@@ -84244,6 +84256,30 @@
    {
     "file": "src/lib/__tests__/csv.test.ts",
     "name": "treats null/undefined as empty cells"
+   },
+   {
+    "file": "src/lib/__tests__/csvGeradores.test.ts",
+    "name": "buildReportCsv — fórmula neutralizada"
+   },
+   {
+    "file": "src/lib/__tests__/csvGeradores.test.ts",
+    "name": "neutraliza a fonte vinda de fora e mantém números negativos"
+   },
+   {
+    "file": "src/lib/__tests__/csvGeradores.test.ts",
+    "name": "buildCsv — fórmula neutralizada"
+   },
+   {
+    "file": "src/lib/__tests__/csvGeradores.test.ts",
+    "name": "neutraliza texto externo sem corromper número"
+   },
+   {
+    "file": "src/lib/__tests__/csvGeradores.test.ts",
+    "name": "montarRelatorioDoJob — fórmula neutralizada"
+   },
+   {
+    "file": "src/lib/__tests__/csvGeradores.test.ts",
+    "name": "neutraliza nome de empresa e de etapa"
    },
    {
     "file": "src/lib/__tests__/dashboard-layout.test.ts",
@@ -86980,6 +87016,22 @@
    {
     "file": "supabase/functions/_shared/__tests__/cron-auth.test.ts",
     "name": "nao autoriza header vazio contra secret vazio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/csv.test.ts",
+    "name": "_shared/csv — E050 / A-089"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/csv.test.ts",
+    "name": "neutraliza célula que começa com =, +, @, tab ou CR"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/csv.test.ts",
+    "name": "mantém número negativo legítimo intacto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/csv.test.ts",
+    "name": "texto comum e vazio passam iguais"
    },
    {
     "file": "supabase/functions/_shared/__tests__/descadastro.test.ts",
@@ -130401,7 +130453,7 @@
   },
   "src/components/lux/campaigns/CampaignMessagesDrawer.tsx": {
    "path": "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
-   "lines": 249,
+   "lines": 252,
    "exports": [
     "function CampaignMessagesDrawer"
    ]
@@ -135961,7 +136013,7 @@
   },
   "src/hooks/useAuditLogExport.ts": {
    "path": "src/hooks/useAuditLogExport.ts",
-   "lines": 158,
+   "lines": 159,
    "exports": [
     "interface AuditLogRow",
     "interface AuditFilters",
@@ -144329,7 +144381,7 @@
   },
   "src/lib/sourceQualityReport.ts": {
    "path": "src/lib/sourceQualityReport.ts",
-   "lines": 148,
+   "lines": 151,
    "exports": [
     "type ContactSource",
     "interface SourceQualityRow",
@@ -144800,6 +144852,15 @@
     "mantem as protecoes que nao podem cair"
    ]
   },
+  "src/lib/__tests__/csv.guarda.test.ts": {
+   "path": "src/lib/__tests__/csv.guarda.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "tests": [
+    "guardas de CSV — E050",
+    "todo arquivo que produz text/csv passa pelo helper de sanitizeCell"
+   ]
+  },
   "src/lib/__tests__/csv.test.ts": {
    "path": "src/lib/__tests__/csv.test.ts",
    "lines": 44,
@@ -144811,6 +144872,19 @@
     "neutralizes formula injection (CSV injection)",
     "does not corrupt legitimate negative numbers",
     "treats null/undefined as empty cells"
+   ]
+  },
+  "src/lib/__tests__/csvGeradores.test.ts": {
+   "path": "src/lib/__tests__/csvGeradores.test.ts",
+   "lines": 66,
+   "is_test": true,
+   "tests": [
+    "buildReportCsv — fórmula neutralizada",
+    "neutraliza a fonte vinda de fora e mantém números negativos",
+    "buildCsv — fórmula neutralizada",
+    "neutraliza texto externo sem corromper número",
+    "montarRelatorioDoJob — fórmula neutralizada",
+    "neutraliza nome de empresa e de etapa"
    ]
   },
   "src/lib/__tests__/dashboard-layout.test.ts": {
@@ -147917,6 +147991,18 @@
    "doc": "Gate de autenticação para edge functions invocadas por cron (pg_cron/net.http_post). Motivo: o valor runtime de `SUPABASE_SERVICE_ROLE_KEY` NÃO corresponde a nenhuma chave listável do projeto (a service_role foi rotacionada e o secret ficou obsoleto). Comparar contra ele quebrava todos os crons que …",
    "uses_service_role": true
   },
+  "supabase/functions/_shared/csv.ts": {
+   "path": "supabase/functions/_shared/csv.ts",
+   "lines": 24,
+   "exports": [
+    "const DANGEROUS_PREFIXES",
+    "function sanitizeCell"
+   ],
+   "rule_comments": [
+    "* E050 / A-089: mesma regra de `src/lib/exportCSV.ts` (sanitizeCell) para uso"
+   ],
+   "doc": "E050 / A-089: mesma regra de `src/lib/exportCSV.ts` (sanitizeCell) para uso nas funcoes de borda, que nao importam de `src/`. Sem isso, uma celula que comeca com `=`, `+`, `-`, `@`, tab ou CR vira formula ao abrir a planilha exportada — e o dado vem de fora (nome de empresa, e-mail, campo cru de ras …"
+  },
   "supabase/functions/_shared/departmentMap.ts": {
    "path": "supabase/functions/_shared/departmentMap.ts",
    "lines": 189,
@@ -150163,6 +150249,17 @@
     "nao autoriza header vazio contra secret vazio"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/_shared/__tests__/csv.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/csv.test.ts",
+   "lines": 25,
+   "is_test": true,
+   "tests": [
+    "_shared/csv — E050 / A-089",
+    "neutraliza célula que começa com =, +, @, tab ou CR",
+    "mantém número negativo legítimo intacto",
+    "texto comum e vazio passam iguais"
+   ]
   },
   "supabase/functions/_shared/__tests__/descadastro.test.ts": {
    "path": "supabase/functions/_shared/__tests__/descadastro.test.ts",
@@ -153905,7 +154002,7 @@
   },
   "supabase/functions/export-scrape-job/index.ts": {
    "path": "supabase/functions/export-scrape-job/index.ts",
-   "lines": 237,
+   "lines": 239,
    "tables": [
     {
      "table": "job_exports",
@@ -154109,7 +154206,7 @@
   },
   "supabase/functions/gmaps-proxy/index.ts": {
    "path": "supabase/functions/gmaps-proxy/index.ts",
-   "lines": 1486,
+   "lines": 1488,
    "tables": [
     {
      "table": "scrape_jobs",
@@ -163798,10 +163895,27 @@
   }
  },
  "git": {
-  "sha": "4712982bdf3f3567415b6fb119e647c222590afa",
+  "sha": "a071a2eae56dd63b0ed21090f47470222e0cb70f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "a071a2e",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): planilha exportada nao executa formula vinda de fora (#765)",
+    "files": [
+     "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
+     "src/hooks/useAuditLogExport.ts",
+     "src/lib/__tests__/csv.guarda.test.ts",
+     "src/lib/__tests__/csvGeradores.test.ts",
+     "src/lib/sourceQualityReport.ts",
+     "supabase/functions/_shared/__tests__/csv.test.ts",
+     "supabase/functions/_shared/csv.ts",
+     "supabase/functions/export-scrape-job/index.ts",
+     "supabase/functions/gmaps-proxy/index.ts"
+    ]
+   },
    {
     "sha": "4712982",
     "date": "2026-12-25",
@@ -164253,27 +164367,6 @@
      "supabase/functions/auth-rate-limit/__tests__/preflight.test.ts",
      "supabase/functions/auth-rate-limit/index.ts"
     ]
-   },
-   {
-    "sha": "4d5c492",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): prepara verificacao antirrobo no login (A-021) (#734)",
-    "files": [
-     "docs/auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md",
-     "index.html",
-     "src/__tests__/cabecalhos-de-seguranca.test.ts",
-     "src/components/lux/auth/VerificacaoAntirrobo.tsx",
-     "src/components/lux/auth/__tests__/VerificacaoAntirrobo.test.tsx",
-     "src/hooks/__tests__/useLoginForm.captcha.test.ts",
-     "src/hooks/useLoginForm.ts",
-     "src/lib/turnstile.ts",
-     "src/pages/Login.tsx",
-     "src/vite-env.d.ts",
-     "supabase/functions/rls-tests/_fixtures.ts",
-     "supabase/functions/rls-tests/index.ts",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -164284,6 +164377,10 @@
    [
     "package.json",
     4
+   ],
+   [
+    "supabase/functions/gmaps-proxy/index.ts",
+    3
    ],
    [
     "src/components/lux/PageTransition.tsx",
@@ -164303,10 +164400,6 @@
    ],
    [
     "e2e/navigation.spec.ts",
-    2
-   ],
-   [
-    "src/hooks/useLoginForm.ts",
     2
    ],
    [
@@ -164354,7 +164447,7 @@
     2
    ],
    [
-    "index.html",
+    "supabase/functions/oracle-search-decisors/index.ts",
     2
    ]
   ]

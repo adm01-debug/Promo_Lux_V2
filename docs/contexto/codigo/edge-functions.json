@@ -64,6 +64,7 @@
   "supabase/functions/_shared/__tests__/crm-empresa.test.ts",
   "supabase/functions/_shared/__tests__/crm-sync.test.ts",
   "supabase/functions/_shared/__tests__/cron-auth.test.ts",
+  "supabase/functions/_shared/__tests__/csv.test.ts",
   "supabase/functions/_shared/__tests__/descadastro.test.ts",
   "supabase/functions/_shared/__tests__/discover.test.ts",
   "supabase/functions/_shared/__tests__/dns-guard.test.ts",
@@ -150,6 +151,7 @@
   "supabase/functions/_shared/crm-funil.test.ts",
   "supabase/functions/_shared/crm-funil.ts",
   "supabase/functions/_shared/cron-auth.ts",
+  "supabase/functions/_shared/csv.ts",
   "supabase/functions/_shared/departmentMap.ts",
   "supabase/functions/_shared/descadastro.ts",
   "supabase/functions/_shared/dns-guard.ts",
@@ -1156,7 +1158,7 @@
    "nome": "export-scrape-job",
    "entrada": "supabase/functions/export-scrape-job/index.ts",
    "arquivos": 1,
-   "linhas": 237,
+   "linhas": 239,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1178,6 +1180,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
+    "csv.ts",
     "erro-resposta.ts"
    ],
    "chamada_pelo_front": [
@@ -1230,7 +1233,7 @@
    "nome": "gmaps-proxy",
    "entrada": "supabase/functions/gmaps-proxy/index.ts",
    "arquivos": 1,
-   "linhas": 1486,
+   "linhas": 1488,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -1268,6 +1271,7 @@
     "circuit-breaker.ts",
     "cors.ts",
     "cron-auth.ts",
+    "csv.ts",
     "fetch-timeout.ts",
     "gmaps-mapper.ts",
     "notification-preferences.ts",

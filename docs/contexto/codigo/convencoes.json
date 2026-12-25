@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (363)",
+   "co-localizado (__tests__) (366)",
    "co-localizado (*.test) (34)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(seguranca): planilha exportada nao executa formula vinda de fora (#765)",
    "test(e2e): login das provas com a verificacao antirrobo ligada (E028 / A-021) (#760)",
    "fix(ui): telas de lista mostram falha em vez de vazio (E046 / A-096) (#758)",
    "feat(paleta): ctrl+k abre o contato e a automacao escolhidos (#764)",
-   "fix(instagram): painel le a fila no formato que a funcao devolve (E048 / I05-A3) (#763)",
-   "fix(permissoes): travar na matriz as linhas que o banco nao aplica (E012 / A-008) (#759)"
+   "fix(instagram): painel le a fila no formato que a funcao devolve (E048 / I05-A3) (#763)"
   ]
  },
  "pr_template": null,

@@ -1131,7 +1131,8 @@
    "src/components/ui/sheet.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useCampaignMessages.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/exportCSV.ts"
   ],
   "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx": [
    "src/components/lux/DataError.tsx",
@@ -2678,7 +2679,8 @@
   "src/hooks/useAuditLogExport.ts": [
    "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/exportCSV.ts"
   ],
   "src/hooks/useAuditLogStreams.ts": [
    "src/contexts/active-org-context.ts",
@@ -3305,6 +3307,9 @@
   "src/lib/schemas/company.ts": [
    "src/lib/cnpj.ts"
   ],
+  "src/lib/sourceQualityReport.ts": [
+   "src/lib/exportCSV.ts"
+  ],
   "src/lib/tracingBrowser.ts": [
    "src/lib/utils.ts"
   ],
@@ -3733,6 +3738,7 @@
   ],
   "supabase/functions/export-scrape-job/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/csv.ts",
    "supabase/functions/_shared/erro-resposta.ts"
   ],
   "supabase/functions/extension-ingest/index.ts": [
@@ -3749,6 +3755,7 @@
    "supabase/functions/_shared/circuit-breaker.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/csv.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/gmaps-mapper.ts",
    "supabase/functions/_shared/notification-preferences.ts",

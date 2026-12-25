@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4712982bdf3f3567415b6fb119e647c222590afa",
+  "commit": "a071a2eae56dd63b0ed21090f47470222e0cb70f",
   "branch": "main",
-  "data_commit": "2026-12-25T18:54:00Z",
+  "data_commit": "2026-12-25T19:14:22Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a071a2e",
+    "data": "2026-12-25",
+    "assunto": "fix(seguranca): planilha exportada nao executa formula vinda de fora (#765)"
+   },
    {
     "sha": "4712982",
     "data": "2026-12-25",
@@ -126,22 +131,17 @@
     "sha": "2057706",
     "data": "2026-12-24",
     "assunto": "fix(mapa): csp dos icones do leaflet, replay publico no db-guards e rls de 3 tabelas (#742)"
-   },
-   {
-    "sha": "92e0d72",
-    "data": "2026-12-24",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#741)"
    }
   ],
-  "arquivos_mudados_7d": 557,
+  "arquivos_mudados_7d": 564,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 905
+    "mudancas": 906
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 239
+    "mudancas": 241
    },
    {
     "pasta": "src/integrations/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 59
+    "mudancas": 61
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -192,8 +192,8 @@
     "mudancas": 17
    },
    {
-    "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 16
+    "pasta": "supabase/functions/gmaps-proxy",
+    "mudancas": 17
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -282,15 +282,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
     "mudancas": 11
    },
    {
     "arquivo": "src/pages/Index.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 10
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2044,
-  "arquivos_codigo": 1248,
-  "linhas_codigo": 203928,
+  "arquivos_total": 2048,
+  "arquivos_codigo": 1252,
+  "linhas_codigo": 204126,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 502,
   "cron_jobs": 63,
-  "testes": 431,
+  "testes": 434,
   "workflows": 13,
   "scripts": 84,
   "docs_md": 155
@@ -584,7 +584,7 @@
   },
   "src/components": {
    "arquivos": 465,
-   "linhas": 76083
+   "linhas": 76086
   },
   "src/contexts": {
    "arquivos": 10,
@@ -592,15 +592,15 @@
   },
   "src/hooks": {
    "arquivos": 169,
-   "linhas": 20446
+   "linhas": 20447
   },
   "src/integrations": {
    "arquivos": 22,
    "linhas": 12306
   },
   "src/lib": {
-   "arquivos": 159,
-   "linhas": 15373
+   "arquivos": 161,
+   "linhas": 15514
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -619,8 +619,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 307,
-   "linhas": 54245
+   "arquivos": 309,
+   "linhas": 54298
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -658,7 +658,7 @@
   },
   {
    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-   "linhas": 1486
+   "linhas": 1488
   },
   {
    "arquivo": "scripts/graphify-local.mjs",

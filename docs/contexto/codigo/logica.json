@@ -1013,7 +1013,7 @@
     "components/lux",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -1560,9 +1560,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components/lux",
+    "hooks",
     "lib"
    ],
    "coberto_por_testes": 1,
@@ -1788,7 +1789,7 @@
     "components/lux",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -2793,7 +2794,7 @@
     "totalsForSource"
    ],
    "export_default": null,
-   "linhas": 148,
+   "linhas": 151,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2806,7 +2807,7 @@
    "usado_por_modulos": [
     "components/lux"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

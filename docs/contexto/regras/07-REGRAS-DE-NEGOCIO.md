@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4712982bdf` · branch `main` · 2026-12-25 18:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a071a2eae5` · branch `main` · 2026-12-25 19:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3257,7 +3257,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3398 testes em 411 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3410 testes em 414 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3484,6 +3484,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/campaign-start.test.ts` | 6 | data de inicio da campanha · converte AAAA-MM-DD para meio-dia UTC, sem escorregar de dia em fuso negativo · devolve null para campo vazio ou incompleto, para o banco receber null · recusa data impossivel em vez de deixar o Date normalizar … |
 | `src/lib/__tests__/cohort.test.ts` | 6 | cohort · extrai o mes em UTC · conta diferenca em meses atravessando o ano · monta coortes contando empresas distintas e ignorando eventos fora da janela … |
 | `src/lib/__tests__/csv.test.ts` | 6 | buildCsv · prepends a UTF-8 BOM for Excel/PT-BR compatibility · quotes cells containing comma, quote, newline or semicolon · neutralizes formula injection (CSV injection) … |
+| `src/lib/__tests__/csvGeradores.test.ts` | 6 | buildReportCsv — fórmula neutralizada · neutraliza a fonte vinda de fora e mantém números negativos · buildCsv — fórmula neutralizada · neutraliza texto externo sem corromper número … |
 | `src/lib/__tests__/demoViews.test.ts` | 6 | shouldShowDemoNotice · avisa nas views sem dados de exemplo quando a demonstração está ativa · não avisa nas views que têm dados de exemplo · abre Configuracoes na demonstração: a aba da conta le só a própria sessão … |
 | `src/lib/__tests__/jobReportCsv.test.ts` | 6 | montarRelatorioDoJob (A-087/A-089) · neutraliza formula em nome de empresa raspado · nao corrompe numero negativo legitimo · escapa aspas e virgula sem quebrar a coluna … |
 | `src/lib/__tests__/pipeline-funnel.test.ts` | 6 | funil por etapa do pipeline · ordena pelas posicoes das etapas e conta os negocios · agrupa etapas duplicadas na mesma posicao · negocio sem etapa conhecida vira linha  … |
@@ -3560,8 +3561,7 @@ _nenhum item encontrado_
 | `src/components/automation/__tests__/workflow-templates.test.ts` | 4 | modelos de workflow · todo modelo tem passos e nome proprio · todo passo de modelo tem fase que o motor executa · clonar troca os ids e nao compartilha o config |
 | `src/components/lux/SafeHTML.test.tsx` | 4 | SafeHTML XSS Protection · should escape script tags · should escape event handlers · should convert newlines to <br /> |
 | `src/components/lux/__tests__/CompaniesViewDelete.test.tsx` | 4 | CompaniesView — falha ao excluir empresa (etapas 204/205) · mostra um resumo e registra o detalhe quando a exclusão individual falha por permissão · não promete motivo técnico: falha genérica vira resumo neutro · invalida os indicadores do painel depois da exclusão em lote |
-| `src/components/lux/__tests__/CompaniesViewEnrich.test.tsx` | 4 | CompaniesView — enriquecer em massa chama o provedor (A-113) · consulta o CNPJ no provedor e grava só o que voltou, com version · nao marca como enriquecida a empresa sem CNPJ cadastrado · nao marca como enriquecida quando o provedor nao devolve dado |
-| … +111 linhas — lista completa em `context.json` | | |
+| … +114 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3909,6 +3909,7 @@ _nenhum item encontrado_
 | `corsPara(req)`, que devolve a origem exata. O objeto fica apenas como valor | `supabase/functions/_shared/cors.ts` |
 | * Cria o card (negocio) na primeira etapa aberta. */ | `supabase/functions/_shared/crm-funil.ts` |
 | o gate apenas libera a execução, e todas as operações internas usam o client | `supabase/functions/_shared/cron-auth.ts` |
+| * E050 / A-089: mesma regra de `src/lib/exportCSV.ts` (sanitizeCell) para uso | `supabase/functions/_shared/csv.ts` |
 | caminho relativo. NÃO adicionar deps externas aqui — deve permanecer puro. | `supabase/functions/_shared/departmentMap.ts` |
 | Business Development | `supabase/functions/_shared/departmentMap.ts` |
 | assinando o destinatario em lugar da URL, com `t` e prazo. Assim a rota nao | `supabase/functions/_shared/descadastro.ts` |
@@ -3954,5 +3955,4 @@ _nenhum item encontrado_
 | * Regra de falha, igual a da etapa 038: FECHADO. Sem decisao da RPC a chamada | `supabase/functions/_shared/org-function-rate-limit.ts` |
 | // A regra espelha a policy de UPDATE de `email_accounts` — polling mexe no | `supabase/functions/_shared/permissao-conta-email.ts` |
 | usa isto para alimentar `places_api_usage`. Erro aqui nao pode parar a | `supabase/functions/_shared/places-fallback.ts` |
-| // Regra: registrar nunca derruba o lote. Pular e dizer por que ja e o | `supabase/functions/_shared/registro-de-pulo-do-relatorio.ts` |
-| … +226 linhas — lista completa em `context.json` | |
+| … +227 linhas — lista completa em `context.json` | |

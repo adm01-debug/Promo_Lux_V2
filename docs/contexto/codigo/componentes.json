@@ -741,7 +741,7 @@
     "CampaignMessagesDrawer"
    ],
    "export_default": null,
-   "linhas": 249,
+   "linhas": 252,
    "dominio": "components/lux",
    "hooks_locais": [
     "useCampaignMessages"

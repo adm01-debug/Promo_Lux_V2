@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 431,
+ "total": 434,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 407
+  "unit": 410
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 363
+   "arquivos": 366
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2306,6 +2306,13 @@
    "casos": 2
   },
   {
+   "arquivo": "src/lib/__tests__/csv.guarda.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "src/lib/__tests__/csv.test.ts",
    "tipo": "unit",
    "linhas": 44,
@@ -2313,6 +2320,17 @@
     "src/lib/csv.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/lib/__tests__/csvGeradores.test.ts",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/lib/csv.ts",
+    "src/lib/jobReportCsv.ts",
+    "src/lib/sourceQualityReport.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/lib/__tests__/dashboard-layout.test.ts",
@@ -3087,6 +3105,15 @@
     "supabase/functions/_shared/cron-auth.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/csv.test.ts",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [
+    "supabase/functions/_shared/csv.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/descadastro.test.ts",
@@ -4201,7 +4228,7 @@
   "src/lib/companyFacets.ts": 1,
   "src/lib/companyTimeline.ts": 1,
   "src/lib/contentRecommendation.ts": 1,
-  "src/lib/csv.ts": 1,
+  "src/lib/csv.ts": 2,
   "src/lib/dashboard-layout.ts": 1,
   "src/lib/deal-stage-erros.ts": 1,
   "src/lib/deal-stages.ts": 1,
@@ -4225,7 +4252,7 @@
   "src/lib/helpContent.ts": 1,
   "src/lib/helpLinks.ts": 1,
   "src/lib/ical.ts": 1,
-  "src/lib/jobReportCsv.ts": 1,
+  "src/lib/jobReportCsv.ts": 2,
   "src/lib/lusha/departmentMap.data.ts": 1,
   "src/lib/mensagensDeErro.ts": 1,
   "src/lib/mfa-policy.ts": 1,
@@ -4250,7 +4277,7 @@
   "src/lib/schemas/scrapeJob.ts": 1,
   "src/lib/signal-groups.ts": 1,
   "src/lib/social-signals.ts": 1,
-  "src/lib/sourceQualityReport.ts": 1,
+  "src/lib/sourceQualityReport.ts": 2,
   "src/lib/task-recurrence.ts": 1,
   "src/lib/taxaPorEtapa.ts": 1,
   "src/lib/tracingBrowser.ts": 1,
@@ -4282,6 +4309,7 @@
   "supabase/functions/_shared/crm-empresa.ts": 2,
   "supabase/functions/_shared/crm-funil.ts": 1,
   "supabase/functions/_shared/cron-auth.ts": 1,
+  "supabase/functions/_shared/csv.ts": 1,
   "supabase/functions/_shared/descadastro.ts": 1,
   "supabase/functions/_shared/dns-guard.ts": 1,
   "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts": 1,
