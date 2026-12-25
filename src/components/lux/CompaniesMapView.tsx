@@ -332,9 +332,11 @@ const BotaoCentroDoPopup = ({
 }) => {
   const containerRef = useRef<HTMLElement | null>(null);
   const escolherRef = useRef(onEscolher);
-  escolherRef.current = onEscolher;
   const empresasRef = useRef(empresas);
-  empresasRef.current = empresas;
+  useEffect(() => {
+    escolherRef.current = onEscolher;
+    empresasRef.current = empresas;
+  }, [onEscolher, empresas]);
 
   useEffect(() => {
     const container = document.querySelector(".leaflet-container");

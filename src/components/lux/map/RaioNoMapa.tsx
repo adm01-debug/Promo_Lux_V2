@@ -20,8 +20,12 @@ export const RaioNoMapa = ({
   onEscolher: (lat: number, lng: number) => void;
 }) => {
   const map = useMap();
+  // O clique chega pelo Leaflet, fora do ciclo do React: o handler vive num
+  // ref atualizado em efeito, senao o registro pegaria a versao inicial.
   const onEscolherRef = useRef(onEscolher);
-  onEscolherRef.current = onEscolher;
+  useEffect(() => {
+    onEscolherRef.current = onEscolher;
+  }, [onEscolher]);
 
   useMapEvents({
     click: (e) => onEscolherRef.current(e.latlng.lat, e.latlng.lng),
