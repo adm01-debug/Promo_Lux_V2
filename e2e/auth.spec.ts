@@ -59,10 +59,16 @@ test.describe("Auth — Login Page", () => {
     }
   });
 
-  test("Google login button is enabled and visible", async ({ page }) => {
+  test("Google login button respects VITE_GOOGLE_LOGIN_ENABLED", async ({ page }) => {
+    // E030: sem a variável o provedor está desligado no Supabase e o botão não
+    // pode aparecer. Com a variável em "true", ele precisa estar clicável.
     const btn = page.getByRole("button", { name: /Entrar com Google/ });
-    await expect(btn).toBeVisible();
-    await expect(btn).toBeEnabled();
+    if (process.env.VITE_GOOGLE_LOGIN_ENABLED === "true") {
+      await expect(btn).toBeVisible();
+      await expect(btn).toBeEnabled();
+    } else {
+      await expect(btn).toHaveCount(0);
+    }
   });
 
   test("redirects unauthenticated users from protected routes to /login", async ({ page }) => {
