@@ -117,16 +117,18 @@ export const LushaIntelligenceView = () => {
   });
 
   const { data: dmHistory = [] } = useQuery({
-    queryKey: ["lusha-dm-history"],
+    queryKey: ["lusha-dm-history", activeOrgId],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("lusha_dm_search_history")
         .select("*")
+        .eq("organization_id", activeOrgId)
         .order("created_at", { ascending: false })
         .limit(200);
       if (error) throw error;
       return ((data ?? []) as DMHistoryRow[]).map(rowToEntry);
     },
+    enabled: !!activeOrgId,
     staleTime: 30_000,
   });
 
@@ -190,6 +192,7 @@ export const LushaIntelligenceView = () => {
           .from("lusha_dm_search_history")
           .insert({
             user_id: uid,
+            organization_id: activeOrgId,
             domain: entry.domain,
             linkedin_url: entry.linkedin,
             status: "queued",
