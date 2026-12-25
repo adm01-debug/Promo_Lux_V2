@@ -145,17 +145,17 @@ interface StatCardProps {
 }
 
 const CARD_STYLES: Record<string, string> = {
-  "Workflows Ativos": "border-violet-500/20",
+  "Workflows Ativos": "border-primary/20",
   "Total de Empresas": "border-primary/40 shadow-[0_0_24px_-6px_hsl(var(--primary)/0.2)]",
-  "Receita em Pipeline": "border-emerald-500/20",
-  "Taxa de Conversão": "border-sky-500/20",
+  "Receita em Pipeline": "border-success/20",
+  "Taxa de Conversão": "border-info/20",
 };
 
 const ICON_BG: Record<string, string> = {
-  "Workflows Ativos": "bg-violet-500/10 text-violet-400",
+  "Workflows Ativos": "bg-primary/10 text-text-primary",
   "Total de Empresas": "bg-primary/10 text-primary",
-  "Receita em Pipeline": "bg-emerald-500/10 text-emerald-400",
-  "Taxa de Conversão": "bg-sky-500/10 text-sky-400",
+  "Receita em Pipeline": "bg-success/10 text-text-success",
+  "Taxa de Conversão": "bg-info/10 text-text-info",
 };
 
 const SPARK_COLORS: Record<string, string> = {
@@ -247,7 +247,7 @@ const StatCard = ({ title, value, rawNumber, subtitle, icon, trend, trendUp = tr
         <motion.div
           className={cn(
             "h-full rounded-full",
-            title === "Receita em Pipeline" ? "bg-emerald-500" : title === "Taxa de Conversão" ? "bg-sky-500" : "bg-primary"
+            title === "Receita em Pipeline" ? "bg-success" : title === "Taxa de Conversão" ? "bg-info" : "bg-primary"
           )}
           initial={{ width: 0 }}
           animate={{ width: `${progress}%` }}

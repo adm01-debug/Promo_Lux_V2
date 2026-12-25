@@ -117,10 +117,10 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
             </button>
           )}
           <div className={`h-10 w-10 rounded-full border-2 flex items-center justify-center font-mono text-xs font-bold ${
-            score >= 85 ? "border-emerald-500/50 text-emerald-400" :
+            score >= 85 ? "border-success/50 text-text-success" :
             score >= 70 ? "border-primary/50 text-primary" :
-            score >= 50 ? "border-amber-500/50 text-amber-400" :
-            "border-red-500/50 text-red-400"
+            score >= 50 ? "border-warning/50 text-text-warning" :
+            "border-destructive/50 text-text-destructive"
           }`}>
             {score}
           </div>
@@ -144,7 +144,7 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
         )}
         {s.linkedin_url && (
           <a href={s.linkedin_url} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}
-            className="flex items-center gap-1 text-[10px] text-blue-400 hover:text-blue-300 transition-colors ml-auto">
+            className="flex items-center gap-1 text-[10px] text-text-info hover:text-text-info transition-colors ml-auto">
             <Linkedin className="h-3 w-3" /> LinkedIn
             <ExternalLink className="h-2.5 w-2.5" />
           </a>

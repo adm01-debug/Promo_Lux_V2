@@ -153,7 +153,7 @@ export function DealTasksPanel({ dealId }: Props) {
                     </span>
                   )}
                   {adiadoAte && (
-                    <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400">
+                    <span className="flex items-center gap-1 text-warning-text dark:text-text-warning">
                       <AlarmClock className="h-2.5 w-2.5" />
                       adiado até {format(new Date(adiadoAte), "dd MMM HH:mm", { locale: ptBR })}
                     </span>

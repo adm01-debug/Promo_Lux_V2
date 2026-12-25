@@ -35,7 +35,7 @@ const iconMap: Record<string, React.ReactNode> = {
   scrape: <Zap className="h-4 w-4 text-success" />,
   enrichment: <Building2 className="h-4 w-4 text-accent-foreground" />,
   system: <CheckCircle2 className="h-4 w-4 text-muted-foreground" />,
-  task_due: <AlarmClock className="h-4 w-4 text-amber-500" />,
+  task_due: <AlarmClock className="h-4 w-4 text-warning-text" />,
 };
 
 const typeLabels: Record<string, string> = {

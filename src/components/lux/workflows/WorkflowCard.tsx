@@ -46,17 +46,17 @@ const stepIcons: Record<string, React.ReactNode> = {
 };
 
 const stepColors: Record<string, string> = {
-  source:    "bg-blue-500/20 text-blue-400 border-blue-500/30",
-  scrape:    "bg-blue-500/20 text-blue-400 border-blue-500/30",
-  enrich:    "bg-purple-500/20 text-purple-400 border-purple-500/30",
-  filter:    "bg-amber-500/20 text-amber-400 border-amber-500/30",
-  action:    "bg-green-500/20 text-green-400 border-green-500/30",
-  email:     "bg-green-500/20 text-green-400 border-green-500/30",
-  wait:      "bg-slate-500/20 text-slate-400 border-slate-500/30",
-  condition: "bg-orange-500/20 text-orange-400 border-orange-500/30",
-  notify:    "bg-pink-500/20 text-pink-400 border-pink-500/30",
-  webhook:   "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
-  tag:       "bg-lime-500/20 text-lime-400 border-lime-500/30",
+  source:    "bg-info/20 text-text-info border-info/30",
+  scrape:    "bg-info/20 text-text-info border-info/30",
+  enrich:    "bg-primary/20 text-text-primary border-primary/30",
+  filter:    "bg-warning/20 text-text-warning border-warning/30",
+  action:    "bg-success/20 text-text-success border-success/30",
+  email:     "bg-success/20 text-text-success border-success/30",
+  wait:      "bg-muted-foreground/20 text-text-muted-foreground border-muted-foreground/30",
+  condition: "bg-warning/20 text-text-warning border-warning/30",
+  notify:    "bg-primary/20 text-text-primary border-primary/30",
+  webhook:   "bg-info/20 text-text-info border-info/30",
+  tag:       "bg-success/20 text-text-success border-success/30",
 };
 
 interface WorkflowCardProps {

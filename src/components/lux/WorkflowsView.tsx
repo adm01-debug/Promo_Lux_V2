@@ -27,10 +27,10 @@ import { useCan } from "@/hooks/usePermissions";
 import type { GatilhoDeWorkflow } from "@/lib/workflows/eventos";
 
 const stepColors: Record<string, string> = {
-  source: "bg-blue-500/20 text-blue-400 border-blue-500/30",
-  enrich: "bg-purple-500/20 text-purple-400 border-purple-500/30",
-  filter: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-  action: "bg-green-500/20 text-green-400 border-green-500/30",
+  source: "bg-info/20 text-text-info border-info/30",
+  enrich: "bg-primary/20 text-text-primary border-primary/30",
+  filter: "bg-warning/20 text-text-warning border-warning/30",
+  action: "bg-success/20 text-text-success border-success/30",
 };
 
 const stepIcons: Record<string, React.ReactNode> = {

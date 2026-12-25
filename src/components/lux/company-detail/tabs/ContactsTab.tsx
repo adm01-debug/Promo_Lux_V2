@@ -33,7 +33,7 @@ export const ContactsTab = ({ contacts, isLoading }: ContactsTabProps) => {
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
               <p className="text-sm font-medium text-foreground">{contact.full_name}</p>
-              {contact.linkedin_url && <Linkedin className="h-3 w-3 text-blue-400" />}
+              {contact.linkedin_url && <Linkedin className="h-3 w-3 text-text-info" />}
               {(contact.confidence_score ?? 0) >= 70 && <Shield className="h-3 w-3 text-success" />}
             </div>
             {contact.role && <p className="text-[10px] text-muted-foreground">{contact.role}</p>}

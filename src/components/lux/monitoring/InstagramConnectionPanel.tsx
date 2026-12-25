@@ -61,7 +61,7 @@ function StatusBadge({ p }: { p: ProviderStatus }) {
   }
   if (p.mock_mode && !p.configured) {
     return (
-      <Badge variant="outline" className="gap-1 border-yellow-500/40 text-yellow-500">
+      <Badge variant="outline" className="gap-1 border-warning/40 text-warning-text">
         <Info className="h-3 w-3" /> Mock mode
       </Badge>
     );

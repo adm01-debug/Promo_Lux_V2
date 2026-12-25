@@ -30,14 +30,14 @@ import { sanitizeUrl } from "@/lib/sanitize";
 type SignalType = "website_visit" | "hiring" | "funding" | "tech_adoption" | "content_engagement" | "news" | "layoffs" | "exec_change";
 
 const signalConfig: Record<SignalType, { label: string; icon: React.ReactNode; color: string }> = {
-  website_visit: { label: "Visita ao Site", icon: <Eye className="h-3.5 w-3.5" />, color: "bg-blue-500/20 text-blue-400 border-blue-500/30" },
-  hiring: { label: "Contratando", icon: <Briefcase className="h-3.5 w-3.5" />, color: "bg-green-500/20 text-green-400 border-green-500/30" },
-  funding: { label: "Rodada de Investimento", icon: <TrendingUp className="h-3.5 w-3.5" />, color: "bg-amber-500/20 text-amber-400 border-amber-500/30" },
-  tech_adoption: { label: "Adoção de Tech", icon: <Globe className="h-3.5 w-3.5" />, color: "bg-purple-500/20 text-purple-400 border-purple-500/30" },
-  content_engagement: { label: "Engajamento", icon: <Eye className="h-3.5 w-3.5" />, color: "bg-pink-500/20 text-pink-400 border-pink-500/30" },
-  news: { label: "Notícia Relevante", icon: <Newspaper className="h-3.5 w-3.5" />, color: "bg-sky-500/20 text-sky-400 border-sky-500/30" },
+  website_visit: { label: "Visita ao Site", icon: <Eye className="h-3.5 w-3.5" />, color: "bg-info/20 text-text-info border-info/30" },
+  hiring: { label: "Contratando", icon: <Briefcase className="h-3.5 w-3.5" />, color: "bg-success/20 text-text-success border-success/30" },
+  funding: { label: "Rodada de Investimento", icon: <TrendingUp className="h-3.5 w-3.5" />, color: "bg-warning/20 text-text-warning border-warning/30" },
+  tech_adoption: { label: "Adoção de Tech", icon: <Globe className="h-3.5 w-3.5" />, color: "bg-primary/20 text-text-primary border-primary/30" },
+  content_engagement: { label: "Engajamento", icon: <Eye className="h-3.5 w-3.5" />, color: "bg-primary/20 text-text-primary border-primary/30" },
+  news: { label: "Notícia Relevante", icon: <Newspaper className="h-3.5 w-3.5" />, color: "bg-info/20 text-text-info border-info/30" },
   layoffs: { label: "Demissões", icon: <UserMinus className="h-3.5 w-3.5" />, color: "bg-destructive/20 text-destructive border-destructive/30" },
-  exec_change: { label: "Troca de Executivo", icon: <UserCog className="h-3.5 w-3.5" />, color: "bg-indigo-500/20 text-indigo-400 border-indigo-500/30" },
+  exec_change: { label: "Troca de Executivo", icon: <UserCog className="h-3.5 w-3.5" />, color: "bg-info/20 text-text-info border-info/30" },
 };
 
 /** Sinais por página no feed (A-095). */

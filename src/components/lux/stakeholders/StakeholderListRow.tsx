@@ -62,7 +62,7 @@ export const StakeholderListRow = ({ stakeholder: s, index, copiedEmail, onCopyE
       </td>
       <td className="p-3 text-center">
         <span className={`font-mono font-bold text-sm ${
-          score >= 85 ? "text-emerald-400" : score >= 70 ? "text-primary" : score >= 50 ? "text-amber-400" : "text-red-400"
+          score >= 85 ? "text-text-success" : score >= 70 ? "text-primary" : score >= 50 ? "text-text-warning" : "text-text-destructive"
         }`}>
           {score}
         </span>
@@ -80,8 +80,8 @@ export const StakeholderListRow = ({ stakeholder: s, index, copiedEmail, onCopyE
           )}
           {s.linkedin_url && (
             <a href={s.linkedin_url} target="_blank" rel="noopener"
-              className="h-6 w-6 rounded bg-secondary/50 flex items-center justify-center hover:bg-blue-500/20 transition-colors">
-              <Linkedin className="h-3 w-3 text-blue-400" />
+              className="h-6 w-6 rounded bg-secondary/50 flex items-center justify-center hover:bg-info/20 transition-colors">
+              <Linkedin className="h-3 w-3 text-text-info" />
             </a>
           )}
           {!s.email && !s.linkedin_url && !onEdit && (

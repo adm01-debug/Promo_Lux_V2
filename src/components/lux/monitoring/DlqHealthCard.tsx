@@ -279,7 +279,7 @@ export function DlqHealthCard() {
             icon={<RotateCcw className="h-3.5 w-3.5" />}
             label="Reprocessados (24h)"
             value={isLoading ? "…" : String(data?.replayed_last_24h ?? 0)}
-            tone="text-emerald-500"
+            tone="text-success-text"
           />
         </div>
 
@@ -298,7 +298,7 @@ export function DlqHealthCard() {
                       periodDelta.diff > 0
                         ? "text-destructive"
                         : periodDelta.diff < 0
-                        ? "text-emerald-500"
+                        ? "text-success-text"
                         : "text-muted-foreground"
                     )}
                     title={`Média atual ${periodDelta.curAvg.toFixed(1)} vs. período anterior ${periodDelta.prevAvg.toFixed(1)}`}

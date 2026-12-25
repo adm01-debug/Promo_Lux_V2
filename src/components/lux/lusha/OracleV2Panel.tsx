@@ -423,7 +423,7 @@ function VaultHealthBanner({
       <div
         role="status"
         aria-live="polite"
-        className="flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-900 dark:text-emerald-100"
+        className="flex items-center gap-2 rounded-lg border border-success/40 bg-success/10 px-3 py-2 text-xs text-success-text dark:text-text-success"
       >
         <CheckCircle2 className="h-4 w-4" />
         Vault de cookies OK: Lusha, LeadContact e LinkedIn prontos.
@@ -437,7 +437,7 @@ function VaultHealthBanner({
       <div
         role="status"
         aria-live="polite"
-        className="flex items-start gap-3 rounded-lg border border-amber-500/50 bg-amber-500/10 px-4 py-3 text-sm text-amber-900 dark:text-amber-100"
+        className="flex items-start gap-3 rounded-lg border border-warning/50 bg-warning/10 px-4 py-3 text-sm text-warning-text dark:text-text-warning"
       >
         <ShieldAlert className="h-5 w-5 shrink-0 mt-0.5" />
         <div className="flex-1 space-y-1">
@@ -639,7 +639,7 @@ function PushResultLine({ result }: { result: PushCrmResultItem }) {
   const map: Record<PushCrmResultItem["status"], { label: string; className: string }> = {
     sent_to_crm: {
       label: "Enviado ao funil e negocio aberto",
-      className: "text-emerald-600 dark:text-emerald-400",
+      className: "text-success-text dark:text-text-success",
     },
     crm_duplicate: {
       label: `Ja existia no funil${result.matched_by ? ` - casou por ${result.matched_by}` : ""}`,
@@ -673,9 +673,9 @@ function PushProgressBar({
   const pct = total > 0 ? Math.round((processed / total) * 100) : 0;
 
   const chips: Array<{ label: string; value: number; className: string }> = [
-    { label: "Enviados", value: sent, className: "text-emerald-600 dark:text-emerald-400" },
+    { label: "Enviados", value: sent, className: "text-success-text dark:text-text-success" },
     { label: "Duplicados", value: duplicates, className: "text-muted-foreground" },
-    { label: "Sem dado", value: skipped, className: "text-amber-600 dark:text-amber-400" },
+    { label: "Sem dado", value: skipped, className: "text-warning-text dark:text-text-warning" },
     { label: "Erros", value: errors, className: "text-destructive" },
     { label: "Restantes", value: pending, className: "text-primary" },
   ];
@@ -721,9 +721,9 @@ function PushResultSummary({
 }) {
   const { sent, duplicates, errors, sem_dado } = result.summary;
   const items: Array<{ label: string; value: number; className: string }> = [
-    { label: "No funil", value: sent, className: "text-emerald-600 dark:text-emerald-400" },
+    { label: "No funil", value: sent, className: "text-success-text dark:text-text-success" },
     { label: "Já existiam", value: duplicates, className: "text-muted-foreground" },
-    { label: "Sem email/telefone", value: sem_dado, className: "text-amber-600 dark:text-amber-400" },
+    { label: "Sem email/telefone", value: sem_dado, className: "text-warning-text dark:text-text-warning" },
     { label: "Erros", value: errors, className: "text-destructive" },
   ];
   return (
@@ -889,7 +889,7 @@ function CopyIdButton({ value }: { value: string }) {
           onClick={handleCopy}
           aria-label="Copiar correlation_id"
         >
-          {copied ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+          {copied ? <Check className="h-3 w-3 text-success-text" /> : <Copy className="h-3 w-3" />}
         </Button>
       </TooltipTrigger>
       <TooltipContent side="top" className="text-xs">

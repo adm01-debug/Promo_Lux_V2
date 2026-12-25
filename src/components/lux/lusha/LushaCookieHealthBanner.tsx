@@ -56,7 +56,7 @@ export function LushaCookieHealthBanner() {
   const variant =
     data.status === "expiring_soon"
       ? {
-          wrap: "border-amber-500/40 bg-amber-500/10 text-amber-900 dark:text-amber-100",
+          wrap: "border-warning/40 bg-warning/10 text-warning-text dark:text-text-warning",
           Icon: Clock,
           label: "Cookie Lusha expirando",
         }

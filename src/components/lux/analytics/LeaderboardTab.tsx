@@ -34,9 +34,9 @@ const formatValue = (
 };
 
 const medal = (idx: number) => {
-  if (idx === 0) return { Icon: Trophy, className: "text-amber-500" };
-  if (idx === 1) return { Icon: Medal, className: "text-slate-400" };
-  if (idx === 2) return { Icon: Award, className: "text-amber-700" };
+  if (idx === 0) return { Icon: Trophy, className: "text-warning-text" };
+  if (idx === 1) return { Icon: Medal, className: "text-text-muted-foreground" };
+  if (idx === 2) return { Icon: Award, className: "text-warning-text" };
   return null;
 };
 
@@ -128,9 +128,9 @@ export const LeaderboardTab = () => {
       ) : (
         <>
           {top && Number(top[metric]) > 0 && (
-            <Card className="border-amber-500/30 bg-amber-500/5">
+            <Card className="border-warning/30 bg-warning/5">
               <CardContent className="py-4 flex items-center gap-3">
-                <Trophy className="h-6 w-6 text-amber-500 shrink-0" />
+                <Trophy className="h-6 w-6 text-warning-text shrink-0" />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold truncate">
                     {top.full_name ?? "Membro"} lidera em {METRIC_LABEL[metric].toLowerCase()}
@@ -149,7 +149,7 @@ export const LeaderboardTab = () => {
             {ranked.map((row, idx) => {
               const m = medal(idx);
               return (
-                <Card key={row.user_id} className={cn(idx === 0 && "border-amber-500/30")}>
+                <Card key={row.user_id} className={cn(idx === 0 && "border-warning/30")}>
                   <CardContent className="py-3 flex items-center gap-3">
                     <div className="w-7 shrink-0 text-center">
                       {m ? (
