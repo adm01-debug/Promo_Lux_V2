@@ -48,7 +48,24 @@ vi.mock("@/integrations/supabase/withOrg", () => ({
                 ipc_score: 7,
               },
             ]
-          : [],
+          : t === "stakeholders"
+            ? [
+                {
+                  id: "stk-4",
+                  full_name: "Zoraide Lima",
+                  role: "Compras",
+                  email: "zoraide@acme.com",
+                },
+              ]
+            : t === "workflows"
+              ? [
+                  {
+                    id: "wf-2",
+                    name: "Funil Varejo",
+                    description: "Raspa e enriquece",
+                  },
+                ]
+              : [],
       ),
   },
 }));
@@ -147,5 +164,55 @@ describe("CommandPalette — busca no servidor (A-090)", () => {
 
     expect(onNavigate).toHaveBeenCalledWith("workflows");
     expect(acaoDeAtalhoPendente()).toEqual({ view: "workflows", acao: "novo" });
+  });
+
+  it("escolher um stakeholder pede a abertura dele, não só a troca de tela", async () => {
+    const onNavigate = renderPaleta();
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("lux:abrir-paleta", { detail: { texto: "zoraide" } }),
+      );
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(300);
+    });
+
+    const item = await screen.findByText("Zoraide Lima");
+    await act(async () => {
+      fireEvent.click(item);
+    });
+
+    expect(onNavigate).toHaveBeenCalledWith("stakeholders");
+    expect(acaoDeAtalhoPendente()).toEqual({
+      view: "stakeholders",
+      acao: "abrir",
+      dados: { id: "stk-4" },
+    });
+  });
+
+  it("escolher um workflow pede a abertura do cartão, não só a troca de tela", async () => {
+    const onNavigate = renderPaleta();
+
+    await act(async () => {
+      window.dispatchEvent(
+        new CustomEvent("lux:abrir-paleta", { detail: { texto: "varejo" } }),
+      );
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(300);
+    });
+
+    const item = await screen.findByText("Funil Varejo");
+    await act(async () => {
+      fireEvent.click(item);
+    });
+
+    expect(onNavigate).toHaveBeenCalledWith("workflows");
+    expect(acaoDeAtalhoPendente()).toEqual({
+      view: "workflows",
+      acao: "abrir",
+      dados: { id: "wf-2" },
+    });
   });
 });

@@ -8,7 +8,6 @@ import { RecentView } from "@/hooks/useRecentViews";
 import { db } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { useQuery } from "@tanstack/react-query";
-import { toast } from "@/hooks/use-toast";
 import { VIEW_LABELS, sections, helpItems } from "./command-palette/commandPaletteData";
 import { filtroOuPorTexto } from "./companies/companyListFilters";
 import { pedirAcaoDeAtalho } from "@/lib/acaoDeAtalho";
@@ -192,7 +191,7 @@ export const CommandPalette = ({ onNavigate, recentViews = [] }: CommandPaletteP
           <>
             <CommandGroup heading="Stakeholders encontrados">
               {stakeholders.map((s) => (
-                <CommandItem key={s.id} value={`stakeholder ${s.full_name} ${s.role ?? ""} ${s.email ?? ""}`} onSelect={() => { onNavigate("stakeholders"); mudarAbertura(false); toast({ title: "Stakeholder", description: s.full_name }); }} className="cursor-pointer">
+                <CommandItem key={s.id} value={`stakeholder ${s.full_name} ${s.role ?? ""} ${s.email ?? ""}`} onSelect={() => { pedirAcaoDeAtalho({ view: "stakeholders", acao: "abrir", dados: { id: s.id } }); onNavigate("stakeholders"); mudarAbertura(false); }} className="cursor-pointer">
                   <Users className="mr-2 h-4 w-4 text-muted-foreground" />
                   <div className="flex flex-col"><span className="text-sm">{s.full_name}</span><span className="text-[10px] text-muted-foreground">{[s.role, s.email].filter(Boolean).join(" • ")}</span></div>
                 </CommandItem>
@@ -206,7 +205,7 @@ export const CommandPalette = ({ onNavigate, recentViews = [] }: CommandPaletteP
           <>
             <CommandGroup heading="Workflows encontrados">
               {workflows.map((w) => (
-                <CommandItem key={w.id} value={`workflow ${w.name} ${w.description ?? ""}`} onSelect={() => { onNavigate("workflows"); mudarAbertura(false); toast({ title: "Workflow", description: w.name }); }} className="cursor-pointer">
+                <CommandItem key={w.id} value={`workflow ${w.name} ${w.description ?? ""}`} onSelect={() => { pedirAcaoDeAtalho({ view: "workflows", acao: "abrir", dados: { id: w.id } }); onNavigate("workflows"); mudarAbertura(false); }} className="cursor-pointer">
                   <Workflow className="mr-2 h-4 w-4 text-muted-foreground" />
                   <div className="flex flex-col"><span className="text-sm">{w.name}</span><span className="text-[10px] text-muted-foreground">{[w.status, w.description?.slice(0, 40)].filter(Boolean).join(" • ")}</span></div>
                 </CommandItem>

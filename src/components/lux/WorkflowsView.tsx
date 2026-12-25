@@ -74,6 +74,19 @@ export const WorkflowsView = () => {
   // A-090: "Criar Workflow" na paleta de comandos (Ctrl+K) abre este
   // formulário; antes só trocava de tela.
   useAcaoDeAtalho("workflows", "novo", () => { if (canCreate) setCreateOpen(true); });
+
+  // E049: escolher um workflow na paleta de comandos (Ctrl+K) só trocava de
+  // tela. Agora expande o cartão e rola até ele.
+  useAcaoDeAtalho("workflows", "abrir", (dados) => {
+    const id = typeof dados?.id === "string" ? dados.id : null;
+    if (!id) return;
+    setExpandedId(id);
+    requestAnimationFrame(() => {
+      document
+        .querySelector(`[data-workflow-id="${id}"]`)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
   const [runDetailsOpen, setRunDetailsOpen] = useState(false);
   const [selectedRunId, setSelectedRunId] = useState<string | null>(null);
   const [createMode, setCreateMode] = useState<"simple" | "advanced">("simple");
