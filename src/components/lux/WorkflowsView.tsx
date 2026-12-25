@@ -24,6 +24,7 @@ import { DEMO_WORKFLOWS } from "@/lib/demoData";
 import { toast } from "@/hooks/use-toast";
 import { WorkflowCard } from "./workflows/WorkflowCard";
 import { useCan } from "@/hooks/usePermissions";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import type { GatilhoDeWorkflow } from "@/lib/workflows/eventos";
 
 const stepColors: Record<string, string> = {
@@ -62,6 +63,7 @@ const phaseOptions: { phase: WorkflowPhase; label: string; hint: string }[] = [
 ];
 
 export const WorkflowsView = () => {
+  const confirmarAcao = useConfirmarAcao();
   const { isDemoMode } = useDemo();
   const { activeOrgId } = useActiveOrganization();
   const canCreate = useCan("workflows", "create");
@@ -364,7 +366,14 @@ export const WorkflowsView = () => {
               onToggleStatus={(id, status) => toggleMutation.mutate({ id, status })}
               onUpdateSchedule={(id, minutos) => scheduleMutation.mutate({ id, minutos })}
               onUpdateTriggers={(id, gatilhos) => triggersMutation.mutate({ id, gatilhos })}
-              onDelete={(id) => deleteMutation.mutate(id)}
+              onDelete={(id) => void confirmarAcao(
+                {
+                  titulo: "Excluir esta automação?",
+                  descricao: `"${workflows.find((w) => w.id === id)?.name ?? "Automação"}" deixa de rodar e o histórico dela some, sem volta.`,
+                  rotulo: "Excluir automação",
+                },
+                () => deleteMutation.mutate(id),
+              )}
               onViewRun={(runId) => { setSelectedRunId(runId); setRunDetailsOpen(true); }}
               canEdit={canEdit}
               canDelete={canDelete}

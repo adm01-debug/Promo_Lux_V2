@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { MessageSquareHeart, Plus, Trash2, Link2, ThumbsUp, ThumbsDown, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DataError } from "@/components/lux/DataError";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import {
   KIND_LABEL,
   useCreateSurvey,
@@ -66,6 +67,7 @@ const Breakdown = ({ survey }: { survey: SurveyStats }) => {
 };
 
 export const SatisfactionTab = () => {
+  const confirmarAcao = useConfirmarAcao();
   const { data: surveys, isLoading, isError, error, refetch } = useSurveys();
   const createSurvey = useCreateSurvey();
   const toggleSurvey = useToggleSurvey();
@@ -220,7 +222,14 @@ export const SatisfactionTab = () => {
                     size="sm"
                     variant="ghost"
                     className="h-7 gap-1 text-xs text-destructive"
-                    onClick={() => deleteSurvey.mutate(s.survey_id)}
+                    onClick={() => void confirmarAcao(
+                      {
+                        titulo: "Excluir esta pesquisa?",
+                        descricao: `"${s.name ?? "Pesquisa"}" deixa de ser enviada e as respostas dela somem, sem volta.`,
+                        rotulo: "Excluir pesquisa",
+                      },
+                      () => deleteSurvey.mutate(s.survey_id),
+                    )}
                   >
                     <Trash2 className="h-3 w-3" /> Remover
                   </Button>
