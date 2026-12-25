@@ -15,7 +15,7 @@ import { useDemo } from "@/contexts/demo-context";
 import { useLostReasons } from "@/hooks/useLostReasons";
 import { useConfirm } from "@/hooks/confirm-context";
 import { checkStageTransition } from "@/lib/deal-stages";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { DealTasksPanel } from "./DealTasksPanel";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";

@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/lux/EmptyState";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 
 /**
  * BI embutido (gap F8) — aba em API & Webhooks.

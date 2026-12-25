@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { RefreshCw, ShieldCheck, UserPlus, X } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {

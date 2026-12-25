@@ -11,7 +11,7 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { EmptyState } from "@/components/lux/EmptyState";
 import {
   useOrgProxies, useUpdateProxy, useDeleteProxy, type OrgProxy,
