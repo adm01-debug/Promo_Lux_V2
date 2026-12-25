@@ -111,10 +111,15 @@ export const sections = [
       { id: "organizations" as View, label: "Workspaces", icon: Users2 },
       { id: "integrations" as View, label: "API & Webhooks", icon: Webhook },
       { id: "org-violations" as View, label: "Violações de Organização", icon: ShieldAlert },
-      { id: "rls-discovery" as View, label: "RLS Discovery", icon: ShieldCheck },
       { id: "monitoring" as View, label: "Status do Sistema", icon: Activity },
       { id: "recycle-bin" as View, label: "Lixeira", icon: Trash2 },
       { id: "settings" as View, label: "Configurações", icon: Settings },
+    ],
+  },
+  {
+    label: "Laboratório",
+    items: [
+      { id: "rls-discovery" as View, label: "RLS Discovery", icon: ShieldCheck },
     ],
   },
 ];
