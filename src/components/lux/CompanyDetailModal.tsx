@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getScoreTextClass, getScoreBgClass, lifecycleBadgeClass, lifecycleLabel } from "@/components/lux/company-filters-utils";
-import { LuxImage } from "@/components/lux/LuxImage";
+import { getInitials } from "@/components/lux/stakeholders/stakeholder-utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
