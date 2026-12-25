@@ -38,6 +38,7 @@ dsar_sla_alerts
 duplicate_email_template
 enrichment_funnel_counts
 evaluate_partition_policies
+excluir_workspace
 export_audit_logs
 export_subject_data
 fulfill_dsar_request
