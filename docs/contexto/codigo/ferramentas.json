@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1203)",
+   "TypeScript (1205)",
    "SQL (523)",
-   "Markdown (154)",
+   "Markdown (155)",
    "JSON (42)",
    "JavaScript (33)",
    "Shell (28)",
@@ -771,7 +771,7 @@
   },
   {
    "pasta": "docs/plano-execucao-2026-12-25",
-   "arquivos_md": 24
+   "arquivos_md": 25
   },
   {
    "pasta": "docs/auditoria-planejado",

@@ -2327,7 +2327,7 @@
     "LushaIntelligenceView"
    ],
    "export_default": "LushaIntelligenceView",
-   "linhas": 2311,
+   "linhas": 2313,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",

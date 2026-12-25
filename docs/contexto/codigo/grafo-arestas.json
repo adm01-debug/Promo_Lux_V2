@@ -580,6 +580,7 @@
    "src/components/lux/lusha/SessionsPanel.tsx",
    "src/components/lux/lusha/StatusBadge.tsx",
    "src/components/lux/lusha/constants.ts",
+   "src/components/lux/lusha/historyQuery.ts",
    "src/components/lux/lusha/historyUtils.ts",
    "src/components/lux/lusha/types.ts",
    "src/components/ui/alert-dialog.tsx",

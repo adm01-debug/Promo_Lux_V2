@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "83f0cdc051d09e3241c66eb4b42f544134f39abf",
+  "commit": "e1687723730b73c2b07a6ee12f03c84324a97569",
   "branch": "main",
-  "data_commit": "2026-12-25T10:22:28-03:00",
+  "data_commit": "2026-12-25T14:16:00Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e168772",
+    "data": "2026-12-25",
+    "assunto": "fix(oraculo): historico de busca de decisores passa a seguir a empresa ativa (#757)"
+   },
    {
     "sha": "83f0cdc",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "9b3fabb",
     "data": "2026-12-23",
     "assunto": "fix(seguranca): usa o IP real do visitante nas funcoes (#733)"
-   },
-   {
-    "sha": "721ceb0",
-    "data": "2026-12-23",
-    "assunto": "feat(seguranca): registra tentativas de login com resultado real (#732)"
    }
   ],
-  "arquivos_mudados_7d": 539,
+  "arquivos_mudados_7d": 542,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 889
+    "mudancas": 892
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -254,6 +254,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 13
    },
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "src/components/lux/CompaniesView.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 12
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2037,
-  "arquivos_codigo": 1242,
-  "linhas_codigo": 203134,
+  "arquivos_total": 2040,
+  "arquivos_codigo": 1244,
+  "linhas_codigo": 203225,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,10 +328,10 @@
   "tabelas": 153,
   "migrations": 502,
   "cron_jobs": 63,
-  "testes": 427,
+  "testes": 428,
   "workflows": 13,
   "scripts": 84,
-  "docs_md": 154
+  "docs_md": 155
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -583,8 +583,8 @@
    "linhas": 314
   },
   "src/components": {
-   "arquivos": 460,
-   "linhas": 75384
+   "arquivos": 462,
+   "linhas": 75475
   },
   "src/contexts": {
    "arquivos": 10,
@@ -642,7 +642,7 @@
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-   "linhas": 2311
+   "linhas": 2313
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

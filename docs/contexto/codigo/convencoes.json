@@ -22,7 +22,7 @@
    "src/contexts (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (359)",
+   "co-localizado (__tests__) (360)",
    "co-localizado (*.test) (34)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(oraculo): historico de busca de decisores passa a seguir a empresa ativa (#757)",
    "chore(db): pausa rotinas de expurgo (#755)",
    "docs(plano): adiciona o plano de execução em 200 etapas (#754)",
    "chore: atualiza o grafo do Graphify [auto] (#753)",
-   "feat(ux): animacao em cascata do PageTransition volta a funcionar (#752)",
-   "feat(workspaces): excluir workspace passa a funcionar de verdade (#751)"
+   "feat(ux): animacao em cascata do PageTransition volta a funcionar (#752)"
   ]
  },
  "pr_template": null,

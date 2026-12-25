@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 427,
+ "total": 428,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 403
+  "unit": 404
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 359
+   "arquivos": 360
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1134,6 +1134,15 @@
     "src/components/ui/tooltip.tsx"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/components/lux/lusha/__tests__/historyQuery.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/components/lux/lusha/historyQuery.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/lux/lusha/__tests__/historyUtils.fuzz.test.ts",
@@ -4007,6 +4016,7 @@
   "src/components/lux/lusha/SessionsPanel.tsx": 1,
   "src/components/lux/lusha/StatusBadge.tsx": 1,
   "src/components/lux/lusha/constants.ts": 1,
+  "src/components/lux/lusha/historyQuery.ts": 1,
   "src/components/lux/lusha/historyUtils.ts": 2,
   "src/components/lux/lusha/rotuloDaOperacao.ts": 1,
   "src/components/lux/lusha/types.ts": 5,

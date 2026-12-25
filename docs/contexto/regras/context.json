@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "83f0cdc051d09e3241c66eb4b42f544134f39abf",
+  "sha": "e1687723730b73c2b07a6ee12f03c84324a97569",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-25 13:30 UTC",
-  "files_total": 2062,
-  "code_files": 1769,
-  "code_lines": 254468
+  "generated_at": "2026-12-25 14:18 UTC",
+  "files_total": 2065,
+  "code_files": 1771,
+  "code_lines": 254559
  },
  "version": "1.3.2",
- "facts_hash": "0fd48b41f1e90bd7",
+ "facts_hash": "af4a6c3ff603fe5e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 756,
+   ".ts": 758,
    ".sql": 523,
    ".tsx": 447,
    ".mjs": 30,
@@ -47949,7 +47949,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 460,
+  "components_count": 462,
   "hooks": [
    {
     "name": "useContacts",
@@ -49268,8 +49268,8 @@
   },
   {
    "module": "src/components",
-   "files": 460,
-   "lines": 75384,
+   "files": 462,
+   "lines": 75475,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -49364,8 +49364,8 @@
     "ai-stream.ts: Separado do componente: exportar funcao em arquivo .tsx quebra o fast refresh.",
     "ScheduledReportsTab.destinatarios.test.tsx: Etapa 143: o teto de destinatarios anunciado no formulario tem de valer. A edge function corta em `MAX_RECIPIENTS = 20`; o formulario aceitava 21+ e o excedente era descartado no envio, sem nenhum aviso.",
     "strength.ts: Extraido do CompanyDetailModal (N15 do ADR 021): a forca do sinal chega do banco em pt-BR ou en-US; o rotulo e a cor nunca dependem do texto cru.",
-    "historyUtils.ts: Utilitários puros para o histórico do Oráculo. Extraídos do componente para viabilizar testes unitários determinísticos.",
-    "rotuloDaOperacao.ts: Rotulos em portugues das operacoes gravadas pelas edge functions. A tabela guarda a chave tecnica (`reveal`, `decision_makers`, ...), que nao diz nada a quem le o painel."
+    "historyQuery.ts: Consulta do hist?rico do Or?culo, isolada do componente para permitir teste. A-183: o hist?rico ? do trabalho da equipe, n?o do navegador ? por isso a leitura ? filtrada pela empresa ativa. Antes a consulta trazia as linhas de todas as empresas em que o usu?rio ? membro.",
+    "historyUtils.ts: Utilitários puros para o histórico do Oráculo. Extraídos do componente para viabilizar testes unitários determinísticos."
    ],
    "deps": [
     "@dnd-kit/core",
@@ -51413,10 +51413,13 @@
     ]
    },
    "lusha_dm_search_history": {
-    "select": [
+    "ref": [
      "src/components/lux/LushaIntelligenceView.tsx"
     ],
     "insert": [
+     "src/components/lux/LushaIntelligenceView.tsx"
+    ],
+    "select": [
      "src/components/lux/LushaIntelligenceView.tsx"
     ],
     "update": [
@@ -80420,6 +80423,22 @@
     "name": "RevealedEntry: emails/phones sempre arrays; error opcional"
    },
    {
+    "file": "src/components/lux/lusha/__tests__/historyQuery.test.ts",
+    "name": "consultarHistoricoLusha (A-183)"
+   },
+   {
+    "file": "src/components/lux/lusha/__tests__/historyQuery.test.ts",
+    "name": "filtra o hist?rico pela empresa ativa"
+   },
+   {
+    "file": "src/components/lux/lusha/__tests__/historyQuery.test.ts",
+    "name": "mant?m a ordem mais recente primeiro e o teto de 200 linhas"
+   },
+   {
+    "file": "src/components/lux/lusha/__tests__/historyQuery.test.ts",
+    "name": "devolve o erro do banco para a tela poder mostrar a falha"
+   },
+   {
     "file": "src/components/lux/lusha/__tests__/historyUtils.fuzz.test.ts",
     "name": "R35 fuzz — historyUtils robusto contra payloads adversos"
    },
@@ -104215,10 +104234,6 @@
     "limit": "1"
    },
    {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "limit": "200"
-   },
-   {
     "file": "src/components/lux/NotificationsPanel.tsx",
     "limit": "50"
    },
@@ -104269,6 +104284,10 @@
    {
     "file": "src/components/lux/lusha/SessionsPanel.tsx",
     "limit": "0"
+   },
+   {
+    "file": "src/components/lux/lusha/historyQuery.ts",
+    "limit": "200"
    },
    {
     "file": "src/components/lux/monitoring/AutomationStatusPanel.tsx",
@@ -127405,14 +127424,14 @@
   },
   "src/components/lux/LushaIntelligenceView.tsx": {
    "path": "src/components/lux/LushaIntelligenceView.tsx",
-   "lines": 2311,
+   "lines": 2313,
    "exports": [
     "const LushaIntelligenceView"
    ],
    "tables": [
     {
      "table": "lusha_dm_search_history",
-     "op": "select"
+     "op": "ref"
     },
     {
      "table": "lusha_dm_search_history",
@@ -127717,8 +127736,7 @@
     "notifyOnFailure"
    ],
    "pagination": [
-    "1",
-    "200"
+    "1"
    ]
   },
   "src/components/lux/LuxImage.tsx": {
@@ -132016,6 +132034,19 @@
     "const DEPT_GROUPS"
    ]
   },
+  "src/components/lux/lusha/historyQuery.ts": {
+   "path": "src/components/lux/lusha/historyQuery.ts",
+   "lines": 39,
+   "exports": [
+    "interface HistoryRowLike",
+    "interface HistoryQueryBuilder",
+    "function consultarHistoricoLusha"
+   ],
+   "doc": "Consulta do hist?rico do Or?culo, isolada do componente para permitir teste. A-183: o hist?rico ? do trabalho da equipe, n?o do navegador ? por isso a leitura ? filtrada pela empresa ativa. Antes a consulta trazia as linhas de todas as empresas em que o usu?rio ? membro.",
+   "pagination": [
+    "200"
+   ]
+  },
   "src/components/lux/lusha/historyUtils.ts": {
    "path": "src/components/lux/lusha/historyUtils.ts",
    "lines": 109,
@@ -132111,6 +132142,17 @@
     "interface RevealedEntry"
    ],
    "doc": "Tipos compartilhados do módulo Lusha Intelligence. Extraídos de LushaIntelligenceView.tsx na Rodada #30 (refactor safety)."
+  },
+  "src/components/lux/lusha/__tests__/historyQuery.test.ts": {
+   "path": "src/components/lux/lusha/__tests__/historyQuery.test.ts",
+   "lines": 50,
+   "is_test": true,
+   "tests": [
+    "consultarHistoricoLusha (A-183)",
+    "filtra o hist?rico pela empresa ativa",
+    "mant?m a ordem mais recente primeiro e o teto de 200 linhas",
+    "devolve o erro do banco para a tela poder mostrar a falha"
+   ]
   },
   "src/components/lux/lusha/__tests__/historyUtils.fuzz.test.ts": {
    "path": "src/components/lux/lusha/__tests__/historyUtils.fuzz.test.ts",
@@ -163563,10 +163605,23 @@
   }
  },
  "git": {
-  "sha": "83f0cdc051d09e3241c66eb4b42f544134f39abf",
+  "sha": "e1687723730b73c2b07a6ee12f03c84324a97569",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e168772",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(oraculo): historico de busca de decisores passa a seguir a empresa ativa (#757)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/ONDA-0-EXECUCAO.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "src/components/lux/LushaIntelligenceView.tsx",
+     "src/components/lux/lusha/__tests__/historyQuery.test.ts",
+     "src/components/lux/lusha/historyQuery.ts"
+    ]
+   },
    {
     "sha": "83f0cdc",
     "date": "2026-12-25",
@@ -164031,15 +164086,6 @@
      "scripts/schema-drift-baseline.txt",
      "supabase/migrations/20261222200000_anon_privilegios_do_owner_a016_fix.sql"
     ]
-   },
-   {
-    "sha": "d0b2ccb",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(ci): restaura o replay com --clean --if-exists para a imagem de replay voltar a ser publicada (#723)",
-    "files": [
-     ".github/workflows/db-migrations.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -164076,8 +164122,8 @@
     3
    ],
    [
-    ".github/workflows/db-migrations.yml",
-    3
+    "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    2
    ],
    [
     "scripts/sql/authenticated-required.txt",
@@ -164108,6 +164154,10 @@
     2
    ],
    [
+    ".github/workflows/db-migrations.yml",
+    2
+   ],
+   [
     "docs/GAPS-ENTERPRISE.md",
     2
    ],
@@ -164117,10 +164167,6 @@
    ],
    [
     "vercel.json",
-    2
-   ],
-   [
-    "supabase/functions/oracle-search-decisors/index.ts",
     2
    ]
   ]

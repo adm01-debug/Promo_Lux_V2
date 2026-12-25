@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `83f0cdc051` · branch `main` · 2026-12-25 13:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e168772373` · branch `main` · 2026-12-25 14:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2802,7 +2802,6 @@ _nenhum item encontrado_
 | 200 | `src/components/lux/CompanyPicker.tsx` |
 | 10 | `src/components/lux/ICPConfigView.tsx` |
 | 1 | `src/components/lux/LushaIntelligenceView.tsx` |
-| 200 | `src/components/lux/LushaIntelligenceView.tsx` |
 | 50 | `src/components/lux/NotificationsPanel.tsx` |
 | 500 | `src/components/lux/OrgViolationsView.tsx` |
 | 10 | `src/components/lux/ScrapeResultsView.tsx` |
@@ -2816,6 +2815,7 @@ _nenhum item encontrado_
 | 50 | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | 5 | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | 0 | `src/components/lux/lusha/SessionsPanel.tsx` |
+| 200 | `src/components/lux/lusha/historyQuery.ts` |
 | 1000 | `src/components/lux/monitoring/AutomationStatusPanel.tsx` |
 | 25 | `src/components/lux/monitoring/AutomationStatusPanel.tsx` |
 | 20 | `src/components/lux/monitoring/ChaosEngineeringPanel.tsx` |
@@ -3257,7 +3257,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3372 testes em 407 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3376 testes em 408 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3561,7 +3561,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/CompaniesViewEnrich.test.tsx` | 4 | CompaniesView — enriquecer em massa chama o provedor (A-113) · consulta o CNPJ no provedor e grava só o que voltou, com version · nao marca como enriquecida a empresa sem CNPJ cadastrado · nao marca como enriquecida quando o provedor nao devolve dado |
 | `src/components/lux/__tests__/CompanyPicker.test.tsx` | 4 | CompanyPicker (gap F9) · grava o company_id da empresa escolhida, não só o nome · mostra a empresa vinculada no gatilho · com permitirTexto oferece nome livre (company_id nulo) para empresa fora do CRM |
 | `src/components/lux/__tests__/DealsView.currency.test.tsx` | 4 | DealsView — total por moeda (etapa 120) · mostra um total rotulado por moeda, nunca a soma das duas · mostra o total ponderado tambem por moeda · mantem um total unico quando todos os negocios estao na mesma moeda |
-| … +107 linhas — lista completa em `context.json` | | |
+| … +108 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
