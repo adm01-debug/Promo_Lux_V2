@@ -46,7 +46,9 @@ function readColors() {
     border: hslToString(s.getPropertyValue("--border")),
     card: hslToString(s.getPropertyValue("--card")),
     // E049: as 6 cores de categoria vem do tema, nunca do componente.
-    categorias: [1, 2, 3, 4, 5, 6].map((n) => hslToString(s.getPropertyValue(`--categoria-${n}`))),
+    categorias: [1, 2, 3, 4, 5, 6].map((n) =>
+      hslToString(s.getPropertyValue(`--categoria-${n}`)),
+    ),
   };
 }
 
