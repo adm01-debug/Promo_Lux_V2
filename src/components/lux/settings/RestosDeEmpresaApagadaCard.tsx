@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 /**
  * A-030 — "Restos de empresa apagada" em números.
@@ -43,6 +44,7 @@ function mensagemDeErro(error: Error): string {
 }
 
 export function RestosDeEmpresaApagadaCard() {
+  const confirmarAcao = useConfirmarAcao();
   const queryClient = useQueryClient();
   const { data, isLoading, error } = useQuery({
     queryKey: ["restos-de-empresa-apagada"],
@@ -129,7 +131,14 @@ export function RestosDeEmpresaApagadaCard() {
               variant="destructive"
               className="gap-2"
               disabled={semRestos || limpar.isPending}
-              onClick={() => limpar.mutate()}
+              onClick={() => void confirmarAcao(
+                {
+                  titulo: "Limpar os restos agora?",
+                  descricao: `Os ${data?.restos_totais ?? 0} registros órfãos apontando para empresas apagadas somem, sem volta.`,
+                  rotulo: "Limpar restos",
+                },
+                () => limpar.mutate(),
+              )}
             >
               {limpar.isPending ? (
                 <Loader2 className="h-3 w-3 animate-spin" />

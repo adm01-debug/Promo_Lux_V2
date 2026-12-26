@@ -3,6 +3,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "
 import { useQuery } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { baixarRelatorioDoJob } from "@/lib/jobReportCsv";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { supabase } from "@/integrations/supabase/client";
@@ -55,6 +56,8 @@ type JobStage = {
 };
 
 export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetailsSheetProps) => {
+  // A-094: excluir a execução pede confirmação antes de ir ao banco.
+  const confirmarAcao = useConfirmarAcao();
   const { toast } = useToast();
   const { activeOrgId } = useActiveOrganization();
   const [searchTerm, setSearchTerm] = useState("");
@@ -288,7 +291,14 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
                 <Button variant="outline" size="icon" className="h-9 w-9 rounded-full" onClick={exportCSV} disabled={!results?.length} title="Exportar CSV" aria-label="Exportar CSV">
                   <Download className="h-4 w-4" />
                 </Button>
-                <Button aria-label="Excluir" variant="ghost" size="icon" className="h-9 w-9 rounded-full text-destructive hover:bg-destructive/10" onClick={() => handleAction('delete')}>
+                <Button aria-label="Excluir" variant="ghost" size="icon" className="h-9 w-9 rounded-full text-destructive hover:bg-destructive/10" onClick={() => void confirmarAcao(
+                  {
+                    titulo: "Excluir esta execução?",
+                    descricao: "A execução e os resultados dela somem, sem volta.",
+                    rotulo: "Excluir execução",
+                  },
+                  () => handleAction('delete'),
+                )}>
                   <Trash2 className="h-4 w-4" />
                 </Button>
               </div>
