@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3452a7f8f19a076e8a5c85c3b52b38ec3f7c7c4f",
+  "commit": "1ddfa8b83c3bb199da2f2f9bbc9bf50d9cf5c546",
   "branch": "main",
-  "data_commit": "2026-12-26T14:43:33Z",
+  "data_commit": "2026-12-26T19:00:18Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "1ddfa8b",
+    "data": "2026-12-26",
+    "assunto": "chore(e028, e030): registra verificacao antirrobo e o botao do Google (#832)"
+   },
+   {
+    "sha": "36c2452",
+    "data": "2026-12-26",
+    "assunto": "chore(plano): E045-E049 concluidas (#815)"
+   },
    {
     "sha": "3452a7f",
     "data": "2026-12-26",
@@ -121,23 +131,13 @@
     "sha": "74ecf3e",
     "data": "2026-12-24",
     "assunto": "feat(workspaces): excluir workspace passa a funcionar de verdade (#751)"
-   },
-   {
-    "sha": "a89eb00",
-    "data": "2026-12-24",
-    "assunto": "fix(ci): autentica no ghcr para o guarda do banco conseguir baixar a imagem de replay (#744)"
-   },
-   {
-    "sha": "df2d52a",
-    "data": "2026-12-24",
-    "assunto": "fix(rls): criar workspace devolvia 403 porque o returning esbarrava no SELECT (#747)"
    }
   ],
-  "arquivos_mudados_7d": 654,
+  "arquivos_mudados_7d": 655,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 982
+    "mudancas": 981
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -164,12 +164,12 @@
     "mudancas": 36
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
+    "pasta": "supabase/functions/workflow-engine",
     "mudancas": 29
    },
    {
-    "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 29
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 28
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
