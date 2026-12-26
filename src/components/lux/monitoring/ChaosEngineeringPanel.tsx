@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { DataError } from "@/components/lux/DataError";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 interface FeatureFlag {
   id: string;
@@ -19,6 +20,7 @@ interface FeatureFlag {
 export function ChaosEngineeringPanel() {
   const qc = useQueryClient();
   const { toast } = useToast();
+  const confirmar = useConfirmarAcao();
 
   const {
     data: flag,
@@ -147,7 +149,21 @@ export function ChaosEngineeringPanel() {
             <Switch
               id="chaos-switch"
               checked={!!flag?.is_enabled}
-              onCheckedChange={(v) => toggle.mutate(v)}
+              onCheckedChange={async (v) => {
+                // E093: ligar o Chaos derruba componentes de propósito em
+                // produção; exige confirmação explícita a cada vez.
+                if (v) {
+                  const ok = await confirmar({
+                    titulo: "Ligar o Chaos em produção?",
+                    descricao:
+                      "As raspagens passam a falhar de propósito para exercitar a recuperação. " +
+                      "Vale para a plataforma inteira até você desligar.",
+                    rotulo: "Ligar Chaos",
+                  });
+                  if (!ok) return;
+                }
+                toggle.mutate(v);
+              }}
               disabled={toggle.isPending}
             />
           </div>

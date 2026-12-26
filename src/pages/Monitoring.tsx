@@ -63,7 +63,8 @@ import { Cookie, Shield, ShieldAlert as ShieldAlertIcon, Timer, LineChart as Lin
 
 import { useRealtimeScrapeJobs } from "@/hooks/useRealtimeScrapeJobs";
 import { useAuth } from "@/contexts/auth-context";
-import { useCan } from "@/hooks/usePermissions";
+import { useCan, usePermissions } from "@/hooks/usePermissions";
+import { ehAdminDaPlataforma as decidirAdminDaPlataforma } from "@/lib/abaLaboratorio";
 import { 
   DropdownMenu, 
   DropdownMenuContent, 
@@ -102,6 +103,22 @@ const AutomationMonitoring = () => {
   const [activeTab, setActiveTab] = useState("automation-status");
   const podeVerAuditoria = useCan("audit_logs", "view");
   const podeVerIntegracoes = useCan("integrations", "view");
+  // A-103 / E093: as ferramentas de engenharia (Chaos, Monte Carlo, Auto-Tuner,
+  // Histórico QA, Simulador de Falhas, Relatório de Resiliência) ficam na aba
+  // Laboratório, que só o admin da plataforma -- o dono do escopo pessoal, sem
+  // organização -- enxerga. O admin de uma organização usa o console para
+  // operar o dia a dia, não para derrubar componentes de propósito.
+  // A-103 / E093: as ferramentas de engenharia (Chaos, Monte Carlo, Auto-Tuner,
+  // Histórico QA, Simulador de Falhas, Relatório de Resiliência) ficam na aba
+  // Laboratório, que só o admin da plataforma -- o dono do escopo pessoal, sem
+  // organização -- enxerga. O admin de uma organização usa o console para
+  // operar o dia a dia, não para derrubar componentes de propósito.
+  const { role, papelConhecido } = usePermissions();
+  const ehAdminDaPlataforma = decidirAdminDaPlataforma({
+    papelConhecido,
+    papel: role,
+    organizacaoAtiva: activeOrgId,
+  });
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [periodFilter, setPeriodFilter] = useState<string>("7"); // days
@@ -573,10 +590,6 @@ const AutomationMonitoring = () => {
             <Layers className="h-4 w-4" />
             Particionamento
           </TabsTrigger>
-          <TabsTrigger value="resilience" className="gap-2">
-            <ShieldAlert className="h-4 w-4" />
-            Simulador de Falhas
-          </TabsTrigger>
           <TabsTrigger value="circuit-breakers" className="gap-2">
             <ShieldCheck className="h-4 w-4" />
             Disjuntores
@@ -585,6 +598,40 @@ const AutomationMonitoring = () => {
             <Gauge className="h-4 w-4" />
             Latência
           </TabsTrigger>
+          {ehAdminDaPlataforma && (
+            <>
+              {/* E093 / A-103: grupo Laboratório. Quem testa falha de propósito
+                  é o admin da plataforma, não o admin do dia a dia. */}
+              <span className="flex w-full items-center gap-2 px-2 pt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <FlaskConical className="h-3.5 w-3.5" />
+                Laboratório
+              </span>
+              <TabsTrigger value="resilience" className="gap-2">
+                <ShieldAlert className="h-4 w-4" />
+                Simulador de Falhas
+              </TabsTrigger>
+              <TabsTrigger value="resilience-report" className="gap-2">
+                <LineChartIcon className="h-4 w-4" />
+                Resiliência
+              </TabsTrigger>
+              <TabsTrigger value="retry-tuner" className="gap-2">
+                <Sparkles className="h-4 w-4" />
+                Auto-Tuner
+              </TabsTrigger>
+              <TabsTrigger value="chaos" className="gap-2">
+                <Zap className="h-4 w-4" />
+                Chaos
+              </TabsTrigger>
+              <TabsTrigger value="monte-carlo" className="gap-2">
+                <LineChartIcon className="h-4 w-4" />
+                Monte Carlo
+              </TabsTrigger>
+              <TabsTrigger value="qa-history" className="gap-2">
+                <FlaskConical className="h-4 w-4" />
+                Histórico QA
+              </TabsTrigger>
+            </>
+          )}
           <TabsTrigger value="automation-logs" className="gap-2">
             <FileText className="h-4 w-4" />
             Auditoria de Execução
@@ -615,24 +662,7 @@ const AutomationMonitoring = () => {
             <Gauge className="h-4 w-4" />
             Rate Limits
           </TabsTrigger>
-          <TabsTrigger value="resilience-report" className="gap-2">
-            <LineChartIcon className="h-4 w-4" />
-            Resiliência
-          </TabsTrigger>
-          <TabsTrigger value="retry-tuner" className="gap-2">
-            <Sparkles className="h-4 w-4" />
-            Auto-Tuner
-          </TabsTrigger>
-          <TabsTrigger value="chaos" className="gap-2">
-            <Zap className="h-4 w-4" />
-            Chaos
-          </TabsTrigger>
-          <TabsTrigger value="monte-carlo" className="gap-2">
-            <LineChartIcon className="h-4 w-4" />
-            Monte Carlo
-          </TabsTrigger>
-          <TabsTrigger value="web-scrape" className="gap-2">
-            <Globe className="h-4 w-4" />
+          <TabsTrigger value="web-scrape" className="gap-2">            <Globe className="h-4 w-4" />
             Web Scrape
           </TabsTrigger>
           <TabsTrigger value="instagram" className="gap-2">
@@ -642,10 +672,6 @@ const AutomationMonitoring = () => {
           <TabsTrigger value="dlq-replay" className="gap-2">
             <RotateCcw className="h-4 w-4" />
             DLQ Replay
-          </TabsTrigger>
-          <TabsTrigger value="qa-history" className="gap-2">
-            <FlaskConical className="h-4 w-4" />
-            Histórico QA
           </TabsTrigger>
           <TabsTrigger value="reaper" className="gap-2">
             <RotateCcw className="h-4 w-4" />
