@@ -25,6 +25,7 @@ import { toast } from "@/hooks/use-toast";
 import { WorkflowCard } from "./workflows/WorkflowCard";
 import { useCan } from "@/hooks/usePermissions";
 import type { GatilhoDeWorkflow } from "@/lib/workflows/eventos";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 const stepColors: Record<string, string> = {
   source: "bg-info/20 text-info-text border-info/30",
@@ -164,6 +165,7 @@ export const WorkflowsView = () => {
   });
 
   /** Gatilhos por evento (item E3). O engine grava no config e o card relê. */
+  const confirmar = useConfirmarAcao();
   const triggersMutation = useMutation({
     mutationFn: async ({ id, gatilhos }: { id: string; gatilhos: GatilhoDeWorkflow[] }) => {
       try {
@@ -364,7 +366,15 @@ export const WorkflowsView = () => {
               onToggleStatus={(id, status) => toggleMutation.mutate({ id, status })}
               onUpdateSchedule={(id, minutos) => scheduleMutation.mutate({ id, minutos })}
               onUpdateTriggers={(id, gatilhos) => triggersMutation.mutate({ id, gatilhos })}
-              onDelete={(id) => deleteMutation.mutate(id)}
+              onDelete={(id) =>
+                  confirmar(
+                    {
+                      titulo: "Excluir esta automação?",
+                      descricao: "As execuções futuras param e a configuração é perdida.",
+                    },
+                    () => deleteMutation.mutate(id),
+                  )
+                }
               onViewRun={(runId) => { setSelectedRunId(runId); setRunDetailsOpen(true); }}
               canEdit={canEdit}
               canDelete={canDelete}

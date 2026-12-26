@@ -21,6 +21,7 @@ import {
   type SurveyKind,
   type SurveyStats,
 } from "@/hooks/useSatisfaction";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 const IndexBadge = ({ survey }: { survey: SurveyStats }) => {
   if (survey.responses === 0) {
@@ -70,6 +71,7 @@ export const SatisfactionTab = () => {
   const createSurvey = useCreateSurvey();
   const toggleSurvey = useToggleSurvey();
   const deleteSurvey = useDeleteSurvey();
+  const confirmar = useConfirmarAcao();
   const createInvite = useCreateSurveyInvite();
 
   const [open, setOpen] = useState(false);
@@ -220,7 +222,15 @@ export const SatisfactionTab = () => {
                     size="sm"
                     variant="ghost"
                     className="h-7 gap-1 text-xs text-destructive"
-                    onClick={() => deleteSurvey.mutate(s.survey_id)}
+                    onClick={() =>
+                      confirmar(
+                        {
+                          titulo: "Excluir esta pesquisa?",
+                          descricao: "As respostas já coletadas desta pesquisa deixam de aparecer no painel.",
+                        },
+                        () => deleteSurvey.mutate(s.survey_id),
+                      )
+                    }
                   >
                     <Trash2 className="h-3 w-3" /> Remover
                   </Button>

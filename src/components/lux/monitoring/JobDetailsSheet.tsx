@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/dialog";
 import type { Tables } from "@/integrations/supabase/types";
 import type { LucideIcon } from "lucide-react";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 interface JobDetailsSheetProps {
   jobId: string | null;
@@ -135,6 +136,7 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
     enabled: !!jobId && open && !!activeOrgId,
   });
 
+  const confirmar = useConfirmarAcao();
   const exportCSV = () => {
     if (!results || results.length === 0 || !jobId) return;
     baixarRelatorioDoJob(
@@ -157,6 +159,16 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
 
   const handleAction = async (action: 'cancel' | 'retry' | 'delete') => {
     if (!jobId) return;
+    if (action === 'delete') {
+      const segue = await confirmar(
+        {
+          titulo: "Excluir esta execução?",
+          descricao: "O job e os resultados desta raspagem são apagados e não podem ser recuperados.",
+        },
+        () => undefined,
+      );
+      if (!segue) return;
+    }
     try {
       const mensagem = `Sem permissão para ${action === 'delete' ? 'excluir' : 'alterar'} esta execução.`;
       if (action === 'cancel') {
