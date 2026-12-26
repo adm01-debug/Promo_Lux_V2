@@ -62,13 +62,20 @@ async function sincronizar(
   const todas = (data.notification_prefs ?? {}) as Record<string, unknown>;
   const naConta = todas.lusha_dm as Partial<LushaNotifPrefs> | undefined;
   const antiga = naConta ? null : lerDoNavegador();
+  // O código antigo gravava o navegador a cada abertura da tela: valor igual ao
+  // padrão não é escolha do usuário e não pode ocupar a conta antes da de outro PC.
+  const migrar =
+    !!antiga &&
+    Object.entries(DEFAULT_LUSHA_NOTIF_PREFS).some(
+      ([k, v]) => (antiga[k as keyof LushaNotifPrefs] ?? v) !== v,
+    );
   const prefs = {
     ...DEFAULT_LUSHA_NOTIF_PREFS,
     ...(naConta ?? antiga),
     ...mudanca,
   };
 
-  if (antiga || Object.keys(mudanca).length > 0) {
+  if (migrar || Object.keys(mudanca).length > 0) {
     const { data: linhas, error: erroGravacao } = await supabase
       .from("profiles")
       .update({ notification_prefs: { ...todas, lusha_dm: prefs } as never })
@@ -79,8 +86,8 @@ async function sincronizar(
       linhas,
       "Suas preferências não foram salvas — verifique suas permissões.",
     );
-    if (antiga) localStorage.removeItem(CHAVE_ANTIGA);
   }
+  if (antiga) localStorage.removeItem(CHAVE_ANTIGA);
   return prefs;
 }
 
