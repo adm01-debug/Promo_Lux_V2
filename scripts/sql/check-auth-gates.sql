@@ -1334,6 +1334,42 @@ END;
 $$;
 
 -- =============================================================================
+-- 27) A-020: a restricao por IP compara enderecos, nao texto
+-- -----------------------------------------------------------------------------
+-- IPv6 era comparado pelo comeco do texto: uma regra de um unico endereco
+-- liberava outros, e um bloco deixava de fora enderecos que sao dele.
+-- =============================================================================
+DO $$
+DECLARE
+  _errados text;
+BEGIN
+  SELECT string_agg(format('%s em %s', c.ip, c.cidr), '; ') INTO _errados
+    FROM (VALUES
+      ('2001:db8::1234',   '2001:db8::1/128',      false),
+      ('2001:db80::1',     '2001:db8::/32',        false),
+      ('2001:db8:ffff::1', '2001:db8::/32',        true),
+      ('2001:DB8::1',      '2001:0db8:0000::0001', true),
+      ('2001:db8::1',      '2001:db8::/200',       false),
+      ('2001:db8::1',      '1::2::3/64',           false),
+      ('192.168.1.10',     '192.168.1.5/24',       true),
+      ('192.168.2.1',      '192.168.1.0/24',       false),
+      ('10.0.0.1',         '10.0.0.1',             true),
+      ('10.0.0.2',         '10.0.0.1',             false),
+      ('10.0.0.1',         '10.0.0.0/33',          false),
+      ('10.0.0.0/8',       '10.0.0.0/8',           false),
+      ('nao-e-ip',         '10.0.0.0/8',           false)
+    ) AS c(ip, cidr, esperado)
+   WHERE public.ip_in_cidr(c.ip, c.cidr) IS DISTINCT FROM c.esperado;
+
+  IF _errados IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 27: ip_in_cidr respondeu errado para: %', _errados;
+  END IF;
+
+  RAISE NOTICE 'OK: restricao por IP compara IPv4 e IPv6 como endereco';
+END;
+$$;
+
+-- =============================================================================
 -- 28) A-015: papel na organizacao — hierarquia completa e vinculo morto
 -- -----------------------------------------------------------------------------
 -- `has_org_role` divergiu entre producao e replay: uma versao esquecia o
