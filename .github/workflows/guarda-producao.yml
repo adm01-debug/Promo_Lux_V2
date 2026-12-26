@@ -1,0 +1,68 @@
+name: Guarda diario de producao
+
+# Etapa E116 (achado I07-82): o agendamento do ci.yml não olha a produção — o job
+# "Database Guards" é pulado no evento `schedule`. Aqui os mesmos guardas rodam
+# uma vez por dia contra a produção (só leitura). Sem gatilho de pull request: o
+# segredo do banco nunca chega a código de PR.
+#
+# Falha avisada por issue em vigia-rotinas.yml.
+
+on:
+  schedule:
+    # 09:37 UTC = 06:37 America/Sao_Paulo (todos os dias)
+    - cron: '37 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guarda-producao
+  cancel-in-progress: false
+
+jobs:
+  db-guards:
+    # Nome diferente do check obrigatório do ci.yml, de propósito.
+    name: Database Guards (producao, diario)
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04 # a imagem já traz o psql 16
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Rodar os guardas do CI contra a producao (so leitura)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_DB_URL:-}" ]; then
+            echo "::error title=Guarda sem alvo::SUPABASE_DB_URL ausente. Os guardas NAO rodaram contra a producao."
+            exit 1
+          fi
+          # A lista vem do job `db-guards` do ci.yml: guarda novo lá entra aqui
+          # sozinho. Menos de 7 = o formato do ci.yml mudou e a leitura falhou.
+          guardas=$(awk '/^  db-guards:/{d=1;next} d && /^  [A-Za-z0-9_-]+:/{d=0} d' .github/workflows/ci.yml \
+            | sed -n 's|^ *run: bash \(scripts/check-[a-z0-9-]*\.sh\) *$|\1|p')
+          total=$(printf '%s\n' "$guardas" | grep -c . || true)
+          if [ "$total" -lt 7 ]; then
+            echo "::error title=Guarda incompleto::achei $total guardas no job db-guards do ci.yml (esperado: 7 ou mais)."
+            exit 1
+          fi
+          echo "### Guardas do banco: producao" >> "$GITHUB_STEP_SUMMARY"
+          falhas=""
+          for guarda in $guardas; do
+            echo "::group::$guarda"
+            if bash "$guarda"; then
+              echo "- \`$guarda\`: ok" >> "$GITHUB_STEP_SUMMARY"
+            else
+              falhas="$falhas $guarda"
+              echo "- \`$guarda\`: FALHOU" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            echo "::endgroup::"
+          done
+          if [ -n "$falhas" ]; then
+            echo "::error title=Producao reprovou nos guardas::$falhas"
+            exit 1
+          fi
