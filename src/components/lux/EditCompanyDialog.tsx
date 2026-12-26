@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
+import { supabase } from "@/integrations/supabase/client";
+import { semDigitosCnpj } from "@/components/lux/company-filters-utils";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { validateCompany } from "@/lib/schemas/company";
@@ -320,7 +322,29 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
         return;
       }
 
-      toast({ title: "Empresa atualizada!", description: `"${name}" foi atualizada com sucesso.` });
+      // E101 (G02-D8): a rotina de enriquecimento so reprocessa empresa com 14
+      // digitos. Se o CNPJ anterior nao servia e o novo serve, a empresa volta
+      // para `cnpj_enrich_queue` por este mesmo caminho — o worker do cron
+      // (`cnpj-enrich-worker`, a cada 2min) faz o trabalho.
+      if (semDigitosCnpj(company.cnpj) && !semDigitosCnpj(result.data.cnpj)) {
+        const { error: erroFila } = await supabase
+          .from("cnpj_enrich_queue")
+          .insert({ cnpj: (result.data.cnpj ?? "").replace(/\D/g, "") });
+        toast(
+          erroFila
+            ? {
+                title: "Empresa atualizada",
+                description: "O CNPJ foi salvo, mas não entrou na fila de enriquecimento. Tente novamente pela ficha da empresa.",
+                variant: "destructive",
+              }
+            : {
+                title: "Empresa atualizada!",
+                description: `"${name}" entrou na fila de enriquecimento — os campos vazios serão preenchidos em alguns minutos.`,
+              },
+        );
+      } else {
+        toast({ title: "Empresa atualizada!", description: `"${name}" foi atualizada com sucesso.` });
+      }
       queryClient.invalidateQueries({ queryKey: ["companies-list"] });
       queryClient.invalidateQueries({ queryKey: ["companies-map"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });

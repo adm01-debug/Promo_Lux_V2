@@ -3,10 +3,10 @@ import { useResetOnChange } from "@/hooks/useSyncedState";
 import {
   Building2, MapPin, Tag, Globe, Mail, Phone, Radar, ExternalLink,
   Briefcase, DollarSign, Users, Loader2,
-  Clock, Zap, User, History, Camera, ShieldCheck
+  Clock, Zap, User, History, Camera, ShieldCheck, AlertTriangle
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
-import { getScoreTextClass, getScoreBgClass, lifecycleBadgeClass, lifecycleLabel } from "@/components/lux/company-filters-utils";
+import { getScoreTextClass, getScoreBgClass, lifecycleBadgeClass, lifecycleLabel, semDigitosCnpj } from "@/components/lux/company-filters-utils";
 import { getInitials } from "@/components/lux/stakeholders/stakeholder-utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -269,6 +269,25 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
               </div>
             </div>
           </DialogHeader>
+
+          {/* E101 (G02-D8): a rotina de enriquecimento so reprocessa empresa com
+              CNPJ de 14 digitos, entao sem CNPJ ela nunca volta para a fila. */}
+          {semDigitosCnpj(company.cnpj) && (
+            <div
+              role="status"
+              data-testid="aviso-sem-cnpj"
+              className="mt-4 flex items-start gap-2 rounded-lg border border-warning/30 bg-warning/10 p-3"
+            >
+              <AlertTriangle className="h-4 w-4 text-warning flex-shrink-0 mt-0.5" />
+              <div className="text-xs space-y-1">
+                <p className="font-medium text-foreground">Empresa sem CNPJ</p>
+                <p className="text-muted-foreground">
+                  Sem os 14 dígitos a empresa fica fora da rotina de enriquecimento. Preencha o CNPJ
+                  em <strong>Editar empresa</strong>: ao salvar, ela volta sozinha para a fila de enriquecimento.
+                </p>
+              </div>
+            </div>
+          )}
 
           {/* Quick info row */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
