@@ -439,7 +439,7 @@ describe("entregarWebhook real do motor (R08-21)", () => {
   const CADASTRADA = "https://93.184.216.34/gancho";
 
   /** Cliente simulado: a tabela `webhooks` só casa se todos os filtros baterem. */
-  function motor() {
+  function motor(registro: Record<string, unknown> = {}) {
     const enfileiradas: Record<string, unknown>[] = [];
     const cadastro: Record<string, unknown> = {
       id: "wh1",
@@ -447,6 +447,7 @@ describe("entregarWebhook real do motor (R08-21)", () => {
       url: CADASTRADA,
       deleted_at: null,
       active: true,
+      ...registro,
     };
     const supabase = {
       from: (tabela: string) => {
@@ -506,12 +507,30 @@ describe("entregarWebhook real do motor (R08-21)", () => {
     await entregar(CADASTRADA);
     expect(enfileiradas).toEqual([
       expect.objectContaining({
+        organization_id: "org1",
+        user_id: "u1",
         webhook_id: "wh1",
         event: "workflow.step",
         status: "pending",
+        attempts: 0,
+        next_retry_at: expect.any(String),
         payload: { workflow_id: "w1", run_id: "r1", body: { ok: 1 } },
       }),
     ]);
+    // O cron do dispatcher só pega em lote `next_retry_at <= agora`.
+    expect(
+      Date.parse(enfileiradas[0].next_retry_at as string),
+    ).toBeLessThanOrEqual(Date.now());
+  });
+
+  it.each([
+    ["de outra organização", { organization_id: "org2" }],
+    ["na lixeira", { deleted_at: "2026-01-01T00:00:00Z" }],
+    ["inativo", { active: false }],
+  ])("webhook %s é recusado", async (_caso, registro) => {
+    const { entregar, enfileiradas } = motor(registro);
+    await expect(entregar(CADASTRADA)).rejects.toThrow("URL não cadastrada");
+    expect(enfileiradas).toEqual([]);
   });
 
   it("URL não cadastrada é recusada", async () => {
