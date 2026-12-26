@@ -34,7 +34,7 @@ import { useConfirm } from "@/hooks/confirm-context";
 import { useCnpjEnrich } from "@/hooks/useCnpjEnrich";
 import { camposDoEnriquecimento } from "@/lib/cnpjEnrichPatch";
 import { contagensDeLinhas, lerContagens, type ContagensDeEmpresas } from "@/lib/companyFacets";
-import { registrarAviso } from "@/lib/registrarAviso";
+import { registrarFalha } from "@/lib/registrarAviso";
 
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -395,7 +395,7 @@ export const CompaniesView = () => {
       queryClient.invalidateQueries({ queryKey: ["companies-facets"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
     } catch (err) {
-      registrarAviso("CompaniesView", "Falha ao excluir empresa", deleteTarget.id); registrarAviso("CompaniesView", "motivo:", err);
+      registrarFalha("Falha ao excluir empresa", deleteTarget.id, err);
       // Erros do PostgREST são objetos simples (`{ message }`), não `Error`.
       const motivo = typeof (err as { message?: unknown })?.message === "string"
         ? (err as { message: string }).message

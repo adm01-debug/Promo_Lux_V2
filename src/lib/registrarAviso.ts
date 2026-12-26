@@ -27,12 +27,15 @@ export function registrarAviso(escopo: string, erro: unknown, contexto?: unknown
  * Em desenvolvimento continua em `console.error` (e erro de configuracao,
  * nao aviso) para manter o contrato travado em `validarEnv.test.ts`.
  */
-export function registrarFalha(escopo: string, mensagem: string): void {
+export function registrarFalha(escopo: string, mensagem: string): void;
+export function registrarFalha(escopo: string, mensagem: unknown, contexto: unknown): void;
+export function registrarFalha(escopo: string, mensagem: unknown, contexto?: unknown): void {
   if (import.meta.env.DEV) {
-    console.error(`[${escopo}] ${mensagem}`);
+    if (contexto === undefined) console.error(escopo, mensagem);
+    else console.error(escopo, mensagem, contexto);
     return;
   }
-  reportarErro("query", { message: `[${escopo}] ${descrever(mensagem)}` });
+  reportarErro("query", { message: `[${escopo}] ${descrever(mensagem)} ${descrever(contexto)}` });
 }
 
 function descrever(erro: unknown): string {
