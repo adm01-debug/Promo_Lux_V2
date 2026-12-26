@@ -101,4 +101,3 @@ export function evaluateCronFreshness(
     stale: ageSecs !== null && limitSecs !== null && ageSecs > limitSecs,
   };
 }
-

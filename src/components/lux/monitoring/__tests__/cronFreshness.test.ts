@@ -51,5 +51,4 @@ describe("evaluateCronFreshness", () => {
     ).toBe(false);
     expect(evaluateCronFreshness({ jobname: "y", schedule: "*/5 * * * *", last_run: null }, AGORA).stale).toBe(false);
   });
-
 });
