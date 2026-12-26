@@ -72,8 +72,19 @@ export const CompanyTableRow = ({ company, index, isSelected, searchQuery, onSel
     <td className="p-3" onClick={(e) => e.stopPropagation()}>
       <Checkbox checked={isSelected} onCheckedChange={onSelect} className="h-4 w-4" />
     </td>
-    <td className="p-3" onClick={(e) => { e.stopPropagation(); onToggleStar(company.id, !company.starred); }}>
-      <Star className={`h-4 w-4 cursor-pointer transition-all duration-200 hover:scale-125 ${company.starred ? "text-primary fill-primary" : "text-muted-foreground hover:text-primary/50"}`} />
+    <td className="p-3" onClick={(e) => e.stopPropagation()}>
+      <button
+        type="button"
+        // `h-7 w-7` igual aos outros icones de acao da linha: o alvo de clique
+        // era a celula inteira, e um <button> sem tamanho encolheria para 16px.
+        className="inline-flex h-7 w-7 items-center justify-center rounded-md hover:bg-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        aria-pressed={company.starred}
+        aria-label={company.starred ? `Desfavoritar ${company.name}` : `Favoritar ${company.name}`}
+        title={company.starred ? "Desfavoritar" : "Favoritar"}
+        onClick={() => onToggleStar(company.id, !company.starred)}
+      >
+        <Star className={`h-4 w-4 cursor-pointer transition-all duration-200 hover:scale-125 ${company.starred ? "text-primary fill-primary" : "text-muted-foreground hover:text-primary/50"}`} aria-hidden="true" />
+      </button>
     </td>
     <td className="p-3">
       <div className="flex items-center gap-2">
