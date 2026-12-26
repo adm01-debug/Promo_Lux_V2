@@ -1333,4 +1333,326 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 27) A-020: a restricao por IP compara enderecos, nao texto
+-- -----------------------------------------------------------------------------
+-- IPv6 era comparado pelo comeco do texto: uma regra de um unico endereco
+-- liberava outros, e um bloco deixava de fora enderecos que sao dele.
+-- =============================================================================
+DO $$
+DECLARE
+  _errados text;
+BEGIN
+  SELECT string_agg(format('%s em %s', c.ip, c.cidr), '; ') INTO _errados
+    FROM (VALUES
+      ('2001:db8::1234',   '2001:db8::1/128',      false),
+      ('2001:db80::1',     '2001:db8::/32',        false),
+      ('2001:db8:ffff::1', '2001:db8::/32',        true),
+      ('2001:DB8::1',      '2001:0db8:0000::0001', true),
+      ('2001:db8::1',      '2001:db8::/200',       false),
+      ('2001:db8::1',      '1::2::3/64',           false),
+      ('192.168.1.10',     '192.168.1.5/24',       true),
+      ('192.168.2.1',      '192.168.1.0/24',       false),
+      ('10.0.0.1',         '10.0.0.1',             true),
+      ('10.0.0.2',         '10.0.0.1',             false),
+      ('10.0.0.1',         '10.0.0.0/33',          false),
+      ('10.0.0.0/8',       '10.0.0.0/8',           false),
+      ('nao-e-ip',         '10.0.0.0/8',           false)
+    ) AS c(ip, cidr, esperado)
+   WHERE public.ip_in_cidr(c.ip, c.cidr) IS DISTINCT FROM c.esperado;
+
+  IF _errados IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 27: ip_in_cidr respondeu errado para: %', _errados;
+  END IF;
+
+  RAISE NOTICE 'OK: restricao por IP compara IPv4 e IPv6 como endereco';
+END;
+$$;
+
+-- =============================================================================
+-- 28) A-015: papel na organizacao — hierarquia completa e vinculo morto
+-- -----------------------------------------------------------------------------
+-- `has_org_role` divergiu entre producao e replay: uma versao esquecia o
+-- `manager`, a outra deixava passar quem tinha sido removido ou desligado.
+-- =============================================================================
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _papeis text[] := ARRAY['viewer', 'sdr', 'manager', 'admin'];
+  _ids uuid[] := ARRAY[gen_random_uuid(), gen_random_uuid(), gen_random_uuid(), gen_random_uuid()];
+  _i integer;
+  _j integer;
+  _estado integer;
+BEGIN
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  SELECT u, 'a015-papel-' || u || '@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'
+    FROM unnest(_ids || _dono) u;
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard papel', 'guard-papel-' || substr(_org::text, 1, 8), _dono);
+  FOR _i IN 1..4 LOOP
+    INSERT INTO public.organization_members (organization_id, user_id, role)
+    VALUES (_org, _ids[_i], _papeis[_i]::public.app_role);
+  END LOOP;
+
+  -- Vinculo ativo: cada papel alcanca o proprio degrau e os de baixo.
+  FOR _i IN 1..4 LOOP
+    FOR _j IN 1..4 LOOP
+      IF public.has_org_role(_org, _ids[_i], _papeis[_j]::public.app_role) IS DISTINCT FROM (_i >= _j) THEN
+        RAISE EXCEPTION 'FALHOU 28: % exigindo % deveria dar %', _papeis[_i], _papeis[_j], (_i >= _j);
+      END IF;
+    END LOOP;
+  END LOOP;
+
+  -- Removido (lixeira) e desligado pelo AD: nenhum degrau, nem viewer.
+  FOR _estado IN 1..2 LOOP
+    UPDATE public.organization_members
+       SET deleted_at = CASE _estado WHEN 1 THEN now() END,
+           scim_active = (_estado = 1)
+     WHERE organization_id = _org;
+    FOR _i IN 1..4 LOOP
+      FOR _j IN 1..4 LOOP
+        IF public.has_org_role(_org, _ids[_i], _papeis[_j]::public.app_role) THEN
+          RAISE EXCEPTION 'FALHOU 28b: vinculo % de % ainda passa como %',
+            CASE _estado WHEN 1 THEN 'removido' ELSE 'desligado pelo AD' END, _papeis[_i], _papeis[_j];
+        END IF;
+      END LOOP;
+    END LOOP;
+    -- O dono nao pode ficar trancado fora da propria organizacao.
+    IF NOT public.has_org_role(_org, _dono, 'admin'::public.app_role) THEN
+      RAISE EXCEPTION 'FALHOU 28c: o dono perdeu o papel de admin';
+    END IF;
+  END LOOP;
+
+  RAISE NOTICE 'OK: hierarquia de papeis completa e vinculo morto sem papel';
+END;
+$$;
+
+-- =============================================================================
+-- 30) A-001: variavel de papel vazia na conexao nao pode recusar o service_role
+-- =============================================================================
+DO $guarda$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _canal uuid;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'canal-' || _dono || '@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard canal', 'guard-canal-' || substr(_org::text, 1, 8), _dono);
+  INSERT INTO public.message_channels (organization_id, channel, name, account_ref, secret_ciphertext)
+  VALUES (_org, 'sms', 'guard', 'guard', 'x')
+  RETURNING id INTO _canal;
+
+  PERFORM set_config('request.jwt.claim.role', '', true);
+  PERFORM set_config('request.jwt.claims', '{"role":"service_role"}', true);
+  BEGIN
+    PERFORM public.message_channel_secret(_canal);
+  EXCEPTION
+    WHEN insufficient_privilege THEN
+      RAISE EXCEPTION 'FALHOU 30: variavel de papel vazia fez o service_role ser recusado';
+    -- Passado o portao, a decifragem pode falhar aqui (sem segredo no cofre):
+    -- o que se prova e' so' o portao.
+    WHEN OTHERS THEN NULL;
+  END;
+  PERFORM set_config('request.jwt.claims', '', true);
+  RAISE NOTICE 'OK: credencial de canal ignora variavel de papel vazia';
+END;
+$guarda$;
+
+-- =============================================================================
+-- 29) A-001: a consulta MCP nao alcanca cofre nem auth
+-- -----------------------------------------------------------------------------
+-- A barreira e' o papel dono da funcao, nao a lista de palavras: parte dos casos
+-- abaixo passava pela lista (aspas, comentario, escape unicode, consulta dentro
+-- de texto). Roda como `service_role`, que e' como a edge `mcp-query` chama.
+-- Tambem cobre o que a chamada nao pode ler nem deixar para tras: segredo da
+-- requisicao em GUC, GUC alterado e advisory lock na conexao do pool.
+-- Tem de ser o ULTIMO bloco (com o 29l): `run_readonly_query` deixa a transacao
+-- somente leitura.
+-- =============================================================================
+DO $guarda$
+DECLARE
+  _consulta text;
+  _passaram text[] := ARRAY[]::text[];
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _r jsonb;
+  _antes text;
+BEGIN
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'a001-' || _dono || '@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard A-001', 'guard-a001-' || substr(_org::text, 1, 8), _dono);
+
+  IF NOT EXISTS (
+    SELECT 1
+      FROM pg_proc p
+      JOIN pg_roles r ON r.oid = p.proowner
+     WHERE p.oid = 'public.run_readonly_query(text,integer)'::regprocedure
+       AND p.prosecdef
+       AND r.rolname = 'mcp_leitor'
+       AND NOT r.rolsuper
+       AND NOT r.rolcanlogin
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 29c: run_readonly_query deixou de rodar como o papel de leitura mcp_leitor';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_auth_members WHERE member = 'mcp_leitor'::regrole) THEN
+    RAISE EXCEPTION 'FALHOU 29d: mcp_leitor virou membro de outro papel e herda o alcance dele';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM pg_class c
+     WHERE c.relnamespace = 'public'::regnamespace
+       AND c.relkind IN ('r', 'p', 'v', 'm', 'f')
+       AND has_table_privilege('mcp_leitor', c.oid, 'INSERT, UPDATE, DELETE, TRUNCATE')
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 29e: mcp_leitor ganhou escrita em public';
+  END IF;
+
+  -- Funcao SECURITY DEFINER de outro dono, executavel por ele, seria a saida.
+  IF EXISTS (
+    SELECT 1 FROM pg_proc p
+     WHERE p.pronamespace = 'public'::regnamespace
+       AND p.prosecdef
+       AND p.proowner <> 'mcp_leitor'::regrole
+       AND has_function_privilege('mcp_leitor', p.oid, 'EXECUTE')
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 29f: mcp_leitor executa funcao SECURITY DEFINER de outro dono';
+  END IF;
+
+  -- Tabela nova em `public` nasce legivel pelo diagnostico.
+  CREATE TABLE public.guarda_a001_nova (id integer);
+  IF NOT has_table_privilege('mcp_leitor', 'public.guarda_a001_nova', 'SELECT') THEN
+    RAISE EXCEPTION 'FALHOU 29g: tabela nova nao fica legivel para a consulta MCP';
+  END IF;
+  DROP TABLE public.guarda_a001_nova;
+
+  SET LOCAL ROLE service_role;
+
+  FOREACH _consulta IN ARRAY ARRAY[
+    $q$select * from auth.users$q$,
+    $q$select * from "auth"."users"$q$,
+    $q$select * from "auth".refresh_tokens$q$,
+    $q$select * from auth/**/.users$q$,
+    $q$select * from U&"\0061uth".users$q$,
+    $q$select * from "vault".secrets$q$,
+    $q$select * from "vault"."decrypted_secrets"$q$,
+    $q$select query_to_xml('select * from auth.users', false, false, '')$q$,
+    $q$select query_to_xml('select * from vault.decrypted_secrets', false, false, '')$q$,
+    $q$select query_to_xml('select * from pg_authid', false, false, '')$q$,
+    $q$select set_config('role', 'service_role', true)$q$
+  ] LOOP
+    BEGIN
+      PERFORM public.run_readonly_query(_consulta);
+      _passaram := _passaram || _consulta;
+    EXCEPTION WHEN insufficient_privilege THEN NULL;  -- 42501: recusa esperada
+    END;
+  END LOOP;
+
+  IF array_length(_passaram, 1) IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 29: a consulta MCP aceitou: %', array_to_string(_passaram, ' | ');
+  END IF;
+
+  -- Varias instrucoes: a aspa simples dentro de "..." ou $$...$$ esconde o `;`
+  -- do portao de texto. Um cursor WITH HOLD criado aqui seria executado no
+  -- COMMIT como service_role, fora do papel de leitura.
+  FOREACH _consulta IN ARRAY ARRAY[
+    $q$select 1 as "'") as a) as t; declare guarda_a001_preso_1 cursor with hold for select to_jsonb(query_to_xml('select public.audit_stream_passphrase()', false, false, '')::text); select 1 from (select * from (select 1 as "'"$q$,
+    $q$select $$'$$) as a) as t; declare guarda_a001_preso_2 cursor with hold for select 1; select 1 from (select * from (select $$'$$$q$
+  ] LOOP
+    BEGIN
+      PERFORM public.run_readonly_query(_consulta);
+      _passaram := _passaram || _consulta;
+    EXCEPTION WHEN invalid_cursor_definition THEN NULL;  -- 42P11: mais de uma instrucao
+    END;
+  END LOOP;
+
+  IF array_length(_passaram, 1) IS NOT NULL
+     OR EXISTS (SELECT 1 FROM pg_cursors WHERE name LIKE 'guarda_a001_preso%') THEN
+    RAISE EXCEPTION 'FALHOU 29h: a consulta MCP executou mais de uma instrucao: %', array_to_string(_passaram, ' | ');
+  END IF;
+
+  -- A requisicao chega com a chave service_role em `request.headers`, e o
+  -- PostgREST pode deixar o segredo JWT em `app.settings.jwt_secret`.
+  PERFORM set_config('request.headers', '{"apikey":"guarda-segredo-cabecalho"}', true);
+  PERFORM set_config('request.cookies', '{"s":"guarda-segredo-cookie"}', true);
+  PERFORM set_config('request.jwt.claims', '{"m":"guarda-segredo-claims"}', true);
+  PERFORM set_config('app.settings.jwt_secret', 'guarda-segredo-jwt', true);
+  _r := public.run_readonly_query($q$select concat_ws(' ',
+          current_setting('request.headers', true), current_setting('request.cookies', true),
+          current_setting('request.jwt.claims', true), current_setting('app.settings.jwt_secret', true)) as visto$q$);
+  PERFORM set_config('request.jwt.claims', '', true);
+  IF _r -> 0 ->> 'visto' IS NULL OR _r -> 0 ->> 'visto' LIKE '%guarda-segredo%' THEN
+    RAISE EXCEPTION 'FALHOU 29i: a consulta MCP le segredo da requisicao: %', _r;
+  END IF;
+
+  -- O que a consulta grava em GUC nao pode sobrar: na producao a conexao volta
+  -- ao pool e vale para a requisicao seguinte, de outro usuario.
+  _antes := concat_ws('|', current_setting('row_security'), current_setting('work_mem'),
+                      nullif(current_setting('response.headers', true), ''));
+  PERFORM public.run_readonly_query($q$select set_config('row_security', 'off', false),
+          set_config('work_mem', '65MB', false), set_config('response.headers', '[{"X-Guarda":"1"}]', true)$q$);
+  IF concat_ws('|', current_setting('row_security'), current_setting('work_mem'),
+               nullif(current_setting('response.headers', true), '')) IS DISTINCT FROM _antes THEN
+    RAISE EXCEPTION 'FALHOU 29j: a consulta MCP deixou GUC alterado: %',
+      concat_ws('|', current_setting('row_security'), current_setting('work_mem'),
+                current_setting('response.headers', true));
+  END IF;
+
+  -- Advisory lock de sessao sobrevive ate a rollback: com a consulta certa e com
+  -- a que falha depois de pegar o lock.
+  PERFORM public.run_readonly_query('select pg_advisory_lock(29001)');
+  IF EXISTS (SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND objid = 29001 AND pid = pg_backend_pid()) THEN
+    RAISE EXCEPTION 'FALHOU 29k: a consulta MCP deixou advisory lock preso na conexao';
+  END IF;
+  BEGIN
+    PERFORM public.run_readonly_query('select pg_advisory_lock(29002)::text::int');
+    RAISE EXCEPTION 'FALHOU 29k: o caso de erro nao falhou';
+  EXCEPTION WHEN invalid_text_representation THEN NULL;  -- 22P02: esperado
+  END;
+  IF EXISTS (SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND objid = 29002 AND pid = pg_backend_pid()) THEN
+    RAISE EXCEPTION 'FALHOU 29k: a consulta MCP que falha deixou advisory lock preso na conexao';
+  END IF;
+
+  -- O diagnostico continua enxergando `public` (todas as organizacoes) e catalogo.
+  _r := public.run_readonly_query(format('select name from public.organizations where id = %L', _org));
+  IF _r -> 0 ->> 'name' IS DISTINCT FROM 'Guard A-001' THEN
+    RAISE EXCEPTION 'FALHOU 29b: a consulta MCP parou de enxergar as linhas de public (RLS)';
+  END IF;
+  PERFORM public.run_readonly_query($q$select table_name from information_schema.tables where table_schema = 'public'$q$);
+  PERFORM public.run_readonly_query('select proname, prosrc from pg_catalog.pg_proc limit 5');
+
+  RESET ROLE;
+
+  RAISE NOTICE 'OK: consulta MCP so le public e catalogo';
+END;
+$guarda$;
+
+-- 29l: o lock tambem e' solto quando o tempo limite cancela a consulta. Comando
+-- a parte porque `statement_timeout` so' arma no inicio de cada comando.
+SET LOCAL statement_timeout = '1s';
+DO $guarda$
+BEGIN
+  SET LOCAL ROLE service_role;
+  BEGIN
+    PERFORM public.run_readonly_query('select pg_advisory_lock(29003), pg_sleep(5)');
+    RAISE EXCEPTION 'FALHOU 29l: o tempo limite nao cancelou a consulta';
+  EXCEPTION WHEN query_canceled THEN NULL;  -- 57014: esperado
+  END;
+  IF EXISTS (SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND objid = 29003 AND pid = pg_backend_pid()) THEN
+    RAISE EXCEPTION 'FALHOU 29l: a consulta MCP cancelada deixou advisory lock preso na conexao';
+  END IF;
+  RESET ROLE;
+  RAISE NOTICE 'OK: consulta MCP nao deixa estado na conexao';
+END;
+$guarda$;
+
 ROLLBACK;
