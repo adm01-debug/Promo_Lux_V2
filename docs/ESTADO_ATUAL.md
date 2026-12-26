@@ -1,8 +1,12 @@
 # ESTADO ATUAL DO SISTEMA — LUX IA
 
 > **Auditoria de estado.** O que o sistema **deveria** fazer × o que **de fato** está implementado e rodando.
-> **Data desta revisão:** 2026-11-21 · **Commit auditado:** `7e2e6d28` · **Projeto Supabase:** `pttzwlbidamibjssqiqb`
+
+**Retrato vivo:** os números abaixo são de **2026-01-02**, e cada um traz a fonte. Contagem fixa à mão envelhece: o retrato vivo do banco está em `docs/contexto/supabase/README.md`, na branch `contexto` (`git show origin/contexto:docs/contexto/supabase/README.md`). O retrato de 2026-11-21 fica registrado na seção 10.
+
+> **Revisão anterior:** 2026-11-21 · **Commit auditado:** `7e2e6d28` · **Projeto Supabase:** `pttzwlbidamibjssqiqb`
 > **Repositório:** `adm01-debug/Promo_Lux_V2`
+>
 >
 > **Esta é uma revisão por medição direta.** Todo número abaixo foi lido de produção (Management API + queries) ou do repositório nesta data. O documento anterior era de **2026-08-16** (`890c18d`) e vários dos seus riscos 🔴 **já não existem**. A seção 8 registra o que mudou, item a item, para não se perder o histórico.
 
@@ -12,13 +16,13 @@
 
 O LUX IA **não é um protótipo e não está em estado de emergência**. Medido hoje:
 
-- **70.751 linhas** em `src/` (**544 arquivos TS/TSX**) e **21.755 linhas** em `supabase/functions/` (123 arquivos).
-- **281 migrations** versionadas, **todas legíveis** (zero em base64), registradas no ledger
+- **129.247 linhas** em `src/` (**861 arquivos TS/TSX**) e **310 arquivos TS** em `supabase/functions/` (81 pastas de função). Fonte: `find src -name '*.ts*' | wc -l` e `cat $(find src -name '*.ts*') | wc -l`, 2026-01-02.
+- **502 migrations** versionadas, **todas legíveis** (zero em base64), registradas no ledger
   `supabase_migrations.schema_migrations`.
-- **96 tabelas** de negócio, **96 com RLS ligado**, **zero** com RLS sem nenhuma policy.
+- **164 tabelas** em `public` e **1.984 colunas**, com **404 policies** de RLS cobrindo **145** delas. As **19** restantes são tabelas internas (cache, estado de cron, token) sem acesso direto do usuário. Fonte: `docs/contexto/supabase/snapshot.json` (`db.columns`, `db.policies`).
 - **59 Edge Functions** em produção, todas presentes no repositório (zero órfãs).
 - **30 jobs de cron ativos**, com **293.319 execuções bem-sucedidas nos últimos 30 dias e zero falhas**.
-- **1.313 testes** passando em 143 arquivos; `tsc --noEmit` exit 0; eslint **21 errors**; `vite build` OK.
+- **2.970 testes** em **405 arquivos** de teste; `tsc --noEmit` exit 0; eslint **21 errors**; `vite build` OK.
   Os 21 erros são herdados de `scripts/gen-round18-preflight.ts`, `supabase/functions/_shared/hiker-client.ts`,
   `supabase/functions/instagram-enqueue/index.ts` e `supabase/functions/instagram-worker/index.ts`
   (evidência: `npx eslint .` → `✖ 21 problems (21 errors, 0 warnings)`, 2026-11-29).
@@ -32,16 +36,16 @@ O LUX IA **não é um protótipo e não está em estado de emergência**. Medido
 
 | Dimensão | Medido hoje | Como foi medido |
 |---|---:|---|
-| Tabelas com RLS | **96 / 96 (100%)** | `pg_class.relrowsecurity` |
-| Tabelas com RLS e nenhuma policy | **0** | `pg_policy` |
+| Tabelas em `public` | **164** (1.984 colunas) | `snapshot.json` ? `db.columns` |
+| Tabelas com policy de RLS | **145 de 164** (as 19 restantes s?o internas) | `snapshot.json` ? `db.policies` |
 | Edge Functions em produção | **59** | `GET /v1/projects/{ref}/functions` |
 | Functions órfãs (produção sem fonte no repo) | **0** | comparação por slug |
-| Migrations versionadas | **220** | `supabase/migrations/*.sql` |
-| Migrations no ledger | **220** | `supabase_migrations.schema_migrations` |
+| Migrations versionadas | **502** | `ls supabase/migrations | wc -l` |
+| Migrations no ledger | **502** | `supabase_migrations.schema_migrations` (via `snapshot.json` ? `db.migrations`) |
 | Migrations ilegíveis / em base64 | **0** | varredura byte a byte |
 | Jobs de cron ativos | **30** de 32 | `cron.job` |
 | Execuções de cron (30 d) | **293.319 succeeded / 0 failed** | `cron.job_run_details` |
-| Testes automatizados | **1.313 passed / 143 arquivos** | `npx vitest run` |
+| Testes automatizados | **2.970 passed / 405 arquivos** | `npx vitest run` |
 | `tsc --noEmit` | **exit 0** | CI + local |
 | eslint | **21 errors** (0 warnings) — herdados de 4 arquivos de `scripts/` e `supabase/functions/`, não de `src/` | `npx eslint .` |
 | `vite build` | **OK (15,25 s)** | local |

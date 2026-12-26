@@ -1,16 +1,63 @@
 # Dicionário de Dados — negócio → tabela
 
-**Medido em produção em 2026-12-12 01:00 UTC** (Management API, projeto
-`pttzwlbidamibjssqiqb`): **135 tabelas** em `public`, **1.643 colunas**,
-**135/135 com RLS habilitado**, 129 com pelo menos uma policy e 7 tabelas
-`service_role`-only (sem policy, nega tudo para `anon`/`authenticated`:
-`cron_http_archive`, `cron_job_esperado`, `health_checks`, `oauth_state_nonces`,
-`qa_ingest_tokens`, `cnpj_enrich_cache`, `cnpj_enrich_rate_state`). Além das
-tabelas existem **11 views** de leitura (5 de negócio +
-6 de saúde/segurança: `oracle_v2_health`, `sales_goal_progress`,
-`v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`,
-`v_sec_definer_anon_grants`). Políticas: **345** policies em `public`; cron:
-**51 jobs ativos**.
+**Medido em produção em 2026-01-02** (projeto `pttzwlbidamibjssqiqb`, via
+`docs/contexto/supabase/snapshot.json`): **164 tabelas** em `public` e **1.984 colunas**,
+**404 policies** de RLS cobrindo **145** tabelas. As **19** tabelas sem policy são
+internas ou `service_role`-only, que negam tudo para `anon`/`authenticated`:
+`cnpj_enrich_cache`, `cnpj_enrich_rate_state`, `consentimento_atual`,
+`cron_http_archive`, `cron_job_esperado`, `deal_lost_reason_stats`,
+`email_template_stats`, `oauth_state_nonces`, `oracle_v2_health` (view),
+`org_leaderboard`, `organizations_deleted_audit`, `qa_ingest_tokens` e outras do
+mesmo tipo. O retrato vivo, com colunas, índices, triggers e grants por tabela,
+fica em `docs/contexto/supabase/` na branch `contexto`; este documento é o resumo
+de negócio e envelhece mais devagar.
+
+### Tabelas acrescentadas depois da revisão de 2026-12-12
+
+Estas **17 tabelas** existem em `public` e não estavam neste dicionário:
+
+| Tabela | Guarda | Em uma frase |
+|---|---|---|
+| `audit_log_streams` | destino de envio contínuo do log de auditoria (SIEM) | quem recebe, com qual filtro |
+| `audit_log_stream_deliveries` | tentativas de envio por stream | o que foi entregue e quando |
+| `bi_embed_tokens` | token de painel embutido | acesso temporário a um relatório |
+| `consent_records` | consentimento do titular (LGPD) | o que foi aceito, quando e por qual versão |
+| `consentimento_atual` | (view) último consentimento por titular | leitura rápida do estado atual |
+| `deal_task_calendar_links` | vínculo tarefa do negócio ↔ evento de calendário | mantém os dois lados em sincronia |
+| `enrichment_provider_pricing` | preço por fornecedor de enriquecimento | quanto custa cada chamada |
+| `enrichment_provider_runs` | cada chamada a fornecedor pago | consumo, resultado e custo |
+| `lead_score_models` | modelo de pontuação de lead | versão e pesos usados |
+| `message_channels` | canal de mensagem configurado | WhatsApp, e-mail, SMS e credencial |
+| `message_logs` | cada mensagem enviada | para quem, por qual canal e resultado |
+| `organizations_deleted_audit` | registro de organização apagada | o que foi removido, sem guardar o dado |
+| `plans` | plano comercial | limite de uso e preço |
+| `public_api_event_stream` | eventos expostos na API pública | fila de entrega para integrador |
+| `push_subscriptions` | inscrição de notificação no navegador | aparelho que recebe aviso |
+| `team_members` | quem está em cada equipe | vínculo usuário ↔ equipe |
+| `teams` | equipe dentro da organização | agrupamento de usuários |
+
+Colunas, índices e policies de cada uma: `docs/contexto/supabase/tables/public/<tabela>.md`,
+na branch `contexto`.
+
+## Extensões instaladas
+
+Medido em 2026-01-02 (`snapshot.json` → `db.extensions`). São **8**:
+
+| Extensão | Versão | Esquema | Para que serve aqui |
+|---|---|---|---|
+| `pg_cron` | 1.6.4 | `pg_catalog` | agenda das rotinas periódicas (`cron.job`) |
+| `pg_net` | 0.20.4 | `extensions` | chamada HTTP assíncrona feita pelo cron |
+| `pg_stat_statements` | 1.11 | `extensions` | estatística de queries (performance) |
+| `pg_trgm` | 1.6 | `extensions` | busca por semelhança de texto (nome de empresa) |
+| `pgcrypto` | 1.3 | `extensions` | `gen_random_uuid()` e hash |
+| `plpgsql` | 1.0 | `pg_catalog` | corpo das funções e triggers |
+| `supabase_vault` | 0.3.1 | `vault` | segredo lido por função de banco |
+| `uuid-ossp` | 1.1 | `extensions` | `uuid_generate_v4()` em tabela antiga |
+
+**Particionamento:** suspenso até o limite de `partition_policies` ser atingido. Nenhuma
+tabela está particionada hoje; quando alguma chegar perto do limite operacional, o
+caminho é particionar a mais volumosa (`client_error_reports` ou `audit_logs`) e
+só então revisar esta nota.
 
 Este documento responde **"onde está o dado de negócio X?"**. Colunas, tipos, PK
 e FK de cada tabela vivem em [schema-tabelas-principais.md](./schema-tabelas-principais.md);
