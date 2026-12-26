@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, createContext, useContext } from "react";
 import {
   DndContext,
   KeyboardSensor,
@@ -426,6 +426,59 @@ function defaultConfig(type: StepType): Record<string, unknown> {
   }
 }
 
+/**
+ * E102: um passo do editor que pode ser arrastado na vertical. O alça é o
+ * único ponto que inicia o arraste — o resto do cartão continua respondendo
+ * ao toque para expandir e editar.
+ */
+const AlcancaPasso = createContext<{
+  refAlca: (no: HTMLElement | null) => void;
+  listeners: Record<string, unknown> | undefined;
+}>({ refAlca: () => {}, listeners: undefined });
+
+function PassoOrdenavel({
+  id,
+  readOnly,
+  children,
+}: {
+  id: string;
+  readOnly: boolean;
+  children: React.ReactNode;
+}) {
+  const { attributes, setNodeRef, setActivatorNodeRef, transform, transition, isDragging, listeners } =
+    useSortable({ id, disabled: readOnly });
+  return (
+    <div
+      ref={setNodeRef}
+      style={{ transform: CSS.Transform.toString(transform), transition }}
+      className={cn("rounded-md border bg-opacity-10 p-2.5", isDragging && "z-10 shadow-lg opacity-90")}
+      data-passo-id={id}
+      {...attributes}
+    >
+      <AlcancaPasso.Provider value={{ refAlca: setActivatorNodeRef, listeners }}>
+        {children}
+      </AlcancaPasso.Provider>
+    </div>
+  );
+}
+
+function PassoAlca({ indice, readOnly }: { indice: number; readOnly: boolean }) {
+  const { refAlca, listeners } = useContext(AlcancaPasso);
+  if (readOnly) return null;
+  return (
+    <span
+      ref={refAlca}
+      {...listeners}
+      role="button"
+      tabIndex={0}
+      aria-label={`Mover o passo ${indice}`}
+      className="shrink-0 cursor-grab text-muted-foreground active:cursor-grabbing"
+    >
+      <GripVertical className="h-4 w-4" />
+    </span>
+  );
+}
+
 export function WorkflowEditor({
   initialSteps = [],
   onSave,
@@ -530,6 +583,8 @@ export function WorkflowEditor({
         </div>
       )}
 
+      <DndContext sensors={sensores} collisionDetection={closestCenter} onDragEnd={aoSoltar}>
+      <SortableContext items={steps.map((s) => s.id)} strategy={verticalListSortingStrategy}>
       <div className="space-y-2">
         {steps.map((step, idx) => {
           const meta = STEP_META[step.type];
@@ -537,7 +592,7 @@ export function WorkflowEditor({
           return (
             <PassoOrdenavel key={step.id} id={step.id} readOnly={readOnly}>
               <div className="flex items-center gap-2">
-                <PassoAlca id={step.id} indice={idx + 1} readOnly={readOnly} />
+                <PassoAlca indice={idx + 1} readOnly={readOnly} />
                 <span
                   className={cn(
                     "rounded px-1.5 py-0.5 text-[10px] font-medium border flex items-center gap-1 shrink-0",
@@ -615,10 +670,12 @@ export function WorkflowEditor({
                   )}
                 </div>
               )}
-            </div>
+            </PassoOrdenavel>
           );
         })}
       </div>
+      </SortableContext>
+      </DndContext>
 
       {!readOnly && (
         <div className="space-y-2">
