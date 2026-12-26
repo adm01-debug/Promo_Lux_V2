@@ -54,8 +54,12 @@ for (const caminho of arquivos(RAIZ)) {
 if (achados.length === 0) {
   console.log("OK: nenhum console.warn/error direto em src (E197).");
 } else {
-  console.log(`Aviso (E197): ${achados.length} console.warn/error direto em src.`);
-  console.log("Use registrarAviso(escopo, mensagem, contexto) de @/lib/registrarAviso.\n");
+  console.log(
+    `Aviso (E197): ${achados.length} console.warn/error direto em src.`,
+  );
+  console.log(
+    "Use registrarAviso(escopo, mensagem, contexto) de @/lib/registrarAviso.\n",
+  );
   for (const a of achados) console.log(a);
 }
 process.exit(0);

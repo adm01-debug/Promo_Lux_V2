@@ -12,7 +12,11 @@
  */
 import { reportarErro } from "@/lib/reportarErro";
 
-export function registrarAviso(escopo: string, erro: unknown, contexto?: unknown): void {
+export function registrarAviso(
+  escopo: string,
+  erro: unknown,
+  contexto?: unknown,
+): void {
   if (import.meta.env.DEV) {
     if (contexto === undefined) console.warn(`[${escopo}]`, erro);
     else console.warn(`[${escopo}]`, erro, contexto);
@@ -28,14 +32,24 @@ export function registrarAviso(escopo: string, erro: unknown, contexto?: unknown
  * nao aviso) para manter o contrato travado em `validarEnv.test.ts`.
  */
 export function registrarFalha(escopo: string, mensagem: string): void;
-export function registrarFalha(escopo: string, mensagem: unknown, contexto: unknown): void;
-export function registrarFalha(escopo: string, mensagem: unknown, contexto?: unknown): void {
+export function registrarFalha(
+  escopo: string,
+  mensagem: unknown,
+  contexto: unknown,
+): void;
+export function registrarFalha(
+  escopo: string,
+  mensagem: unknown,
+  contexto?: unknown,
+): void {
   if (import.meta.env.DEV) {
     if (contexto === undefined) console.error(escopo, mensagem);
     else console.error(escopo, mensagem, contexto);
     return;
   }
-  reportarErro("query", { message: `[${escopo}] ${descrever(mensagem)} ${descrever(contexto)}` });
+  reportarErro("query", {
+    message: `[${escopo}] ${descrever(mensagem)} ${descrever(contexto)}`,
+  });
 }
 
 function descrever(erro: unknown): string {
