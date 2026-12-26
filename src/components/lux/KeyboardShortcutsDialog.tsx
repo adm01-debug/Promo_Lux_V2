@@ -38,6 +38,7 @@ const groups: ShortcutGroup[] = [
       { keys: ["Alt", ","], description: "Abrir Configurações" },
       { keys: ["⌘", "⇧", "F"], description: "Modo Foco" },
       { keys: ["Esc"], description: "Voltar para a tela anterior" },
+      { keys: ["Alt", "→"], description: "Avançar para a próxima tela" },
     ],
   },
   {

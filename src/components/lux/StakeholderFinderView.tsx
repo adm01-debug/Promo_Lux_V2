@@ -192,6 +192,8 @@ export const StakeholderFinderView = () => {
   const [selectedDepts, setSelectedDepts] = useState<Set<string>>(new Set());
   const [selectedSeniority, setSelectedSeniority] = useState<Set<string>>(new Set());
   const [emEdicao, setEmEdicao] = useState<StakeholderEditavel | null>(null);
+  // Nome da empresa do contato em edição, só para o cabeçalho do diálogo.
+  const [empresaDoContato, setEmpresaDoContato] = useState<string | null>(null);
   const [edicaoAberta, setEdicaoAberta] = useState(false);
   // `null` em `emEdicao` com o diálogo aberto = criação.
   const [criacaoAberta, setCriacaoAberta] = useState(false);
@@ -236,19 +238,22 @@ export const StakeholderFinderView = () => {
   const abrirEdicao = async (s: Stakeholder) => {
     if (isDemoMode) {
       setEmEdicao({ ...s, phone: null, notes: null });
+      setEmpresaDoContato(null);
       setEdicaoAberta(true);
       return;
     }
     const { data, error } = await db
       .from("stakeholders")
-      .select("id, full_name, role, department, email, phone, linkedin_url, tags, notes")
+      .select("id, full_name, role, department, email, phone, linkedin_url, tags, notes, companies(name)")
       .eq("id", s.id)
       .maybeSingle();
     if (error) {
       toast({ title: "Erro ao abrir stakeholder", description: error.message, variant: "destructive" });
       return;
     }
-    setEmEdicao((data as StakeholderEditavel | null) ?? { ...s, phone: null, notes: null });
+    const linha = data as (StakeholderEditavel & { companies?: { name: string | null } | null }) | null;
+    setEmpresaDoContato(linha?.companies?.name ?? null);
+    setEmEdicao(linha ? { ...linha, companies: undefined } : { ...s, phone: null, notes: null });
     setEdicaoAberta(true);
   };
 
@@ -590,6 +595,7 @@ export const StakeholderFinderView = () => {
 
       <StakeholderEditDialog
         stakeholder={emEdicao}
+        companyNome={empresaDoContato}
         open={edicaoAberta}
         onOpenChange={(aberto) => { setEdicaoAberta(aberto); if (!aberto) setEmEdicao(null); }}
         onSalvo={() => { refreshScores.mutate(); }}
