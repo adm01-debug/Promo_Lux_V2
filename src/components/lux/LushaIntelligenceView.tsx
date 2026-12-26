@@ -3,7 +3,7 @@ import { useResetOnChange } from "@/hooks/useSyncedState";
 import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Switch } from "@/components/ui/switch";
-import { AlertTriangle, Bell, Building2, CheckCircle2, Clock, Coins, Copy, Download, ExternalLink, Globe, History, Keyboard, Link2, Loader2, RotateCw, Search, Settings2, Sparkles, Trash2, Users2, X, XCircle } from "lucide-react";
+import { AlertTriangle, Bell, Building2, CheckCircle2, Clock, Coins, Copy, Download, ExternalLink, Globe, History, Keyboard, Link2, Loader2, RotateCw, Search, Settings2, Sparkles, Trash2, Users2, X, XCircle, type LucideIcon } from "lucide-react";
 import { downloadCSV } from "@/lib/exportCSV";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import type { TablesUpdate } from "@/integrations/supabase/types";
@@ -14,6 +14,13 @@ import { OracleV2Panel } from "@/components/lux/lusha/OracleV2Panel";
 import { OracleV2ErrorBoundary } from "@/components/lux/lusha/OracleV2ErrorBoundary";
 import { LushaCreditUsagePanel } from "@/components/lux/lusha/LushaCreditUsagePanel";
 import { OrgCreditBudgetCard } from "@/components/lux/lusha/OrgCreditBudgetCard";
+import { ResultadosDaBuscaTab } from "@/components/lux/lusha/ResultadosDaBuscaTab";
+import { PreferenciasDeNotificacoesDialog } from "@/components/lux/lusha/PreferenciasDeNotificacoesDialog";
+import {
+  gravarNotifPrefs,
+  lerNotifPrefs,
+  type NotifPrefs,
+} from "@/components/lux/lusha/notifPrefs";
 import { usePermissions } from "@/hooks/usePermissions";
 import { useFeatureFlag } from "@/hooks/useFeatureFlags";
 import { Progress } from "@/components/ui/progress";
@@ -55,6 +62,23 @@ import type {
   DMCompanyResult,
   DMResponse,
 } from "@/components/lux/lusha/types";
+
+type AbaDoResultado = {
+  valor: "oracle" | "results" | "history" | "credits";
+  icone: LucideIcon;
+  rotulo: string;
+  exigeOracle?: boolean;
+  exigeAdmin?: boolean;
+  contador?: "contacts";
+};
+
+/** Mapa das abas de resultado — ordem e regras de exibição em dados. */
+const ABAS: AbaDoResultado[] = [
+  { valor: "oracle", icone: Sparkles, rotulo: "Oracle v2", exigeOracle: true },
+  { valor: "results", icone: Users2, rotulo: "Resultados (Lusha pago)", contador: "contacts" },
+  { valor: "history", icone: History, rotulo: "Histórico" },
+  { valor: "credits", icone: Coins, rotulo: "Consumo", exigeAdmin: true },
+];
 
 export const LushaIntelligenceView = () => {
   const queryClient = useQueryClient();
@@ -276,39 +300,8 @@ export const LushaIntelligenceView = () => {
   // ── Estado do dialog de confirmação de exclusão ──
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
-  // ── Preferências de notificações (persistidas em localStorage) ──
-  type NotifPrefs = {
-    nativeEnabled: boolean;      // notificação nativa do navegador
-    inAppEnabled: boolean;       // grava no centro de notificações do app
-    hiddenTabOnly: boolean;      // só notifica se a aba estiver oculta
-    notifyOnFailure: boolean;    // notificar em falhas
-    notifyOnCancel: boolean;     // notificar em cancelamentos
-    thresholdMs: number;         // duração mínima para considerar "longa"
-    repeatUntilFocus: boolean;   // renotifica a cada N segundos até o usuário focar
-    repeatIntervalMs: number;    // intervalo do repeat
-  };
-  const NOTIF_PREFS_KEY = "lusha-dm:notif-prefs:v1";
-  const DEFAULT_NOTIF_PREFS: NotifPrefs = {
-    nativeEnabled: true,
-    inAppEnabled: true,
-    hiddenTabOnly: false,
-    notifyOnFailure: true,
-    notifyOnCancel: false,
-    thresholdMs: 15_000,
-    repeatUntilFocus: false,
-    repeatIntervalMs: 30_000,
-  };
-  const [notifPrefs, setNotifPrefs] = useState<NotifPrefs>(() => {
-    try {
-      const raw = typeof localStorage !== "undefined" ? localStorage.getItem(NOTIF_PREFS_KEY) : null;
-      if (!raw) return DEFAULT_NOTIF_PREFS;
-      const parsed = JSON.parse(raw) as Partial<NotifPrefs>;
-      return { ...DEFAULT_NOTIF_PREFS, ...parsed };
-    } catch { return DEFAULT_NOTIF_PREFS; }
-  });
-  useEffect(() => {
-    try { localStorage.setItem(NOTIF_PREFS_KEY, JSON.stringify(notifPrefs)); } catch { /* ignore */ }
-  }, [notifPrefs]);
+  const [notifPrefs, setNotifPrefs] = useState<NotifPrefs>(lerNotifPrefs);
+  useEffect(() => { gravarNotifPrefs(notifPrefs); }, [notifPrefs]);
   const [prefsOpen, setPrefsOpen] = useState(false);
   const repeatTimersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(new Map());
   const clearRepeatTimer = useCallback((key: string) => {
@@ -2027,25 +2020,18 @@ export const LushaIntelligenceView = () => {
       {/* Resultados / Histórico */}
       <Tabs value={resultsTab} onValueChange={(v) => setResultsTab(v as "oracle" | "results" | "history" | "credits")} className="space-y-4">
         <TabsList>
-          {oracleV2Enabled && (
-            <TabsTrigger value="oracle" className="gap-2">
-              <Sparkles className="h-4 w-4" /> Oracle v2 <Badge variant="secondary" className="ml-1">grátis</Badge>
-            </TabsTrigger>
-          )}
-          <TabsTrigger value="results" className="gap-2">
-            <Users2 className="h-4 w-4" /> Resultados (Lusha pago)
-            {contacts.length > 0 && (
-              <Badge variant="secondary" className="ml-1">{contacts.length}</Badge>
-            )}
-          </TabsTrigger>
-          <TabsTrigger value="history" className="gap-2">
-            <History className="h-4 w-4" /> Histórico
-          </TabsTrigger>
-          {isAdmin && (
-            <TabsTrigger value="credits" className="gap-2">
-              <Coins className="h-4 w-4" /> Consumo
-            </TabsTrigger>
-          )}
+          {ABAS.map(({ valor, icone: Icone, rotulo, exigeOracle, exigeAdmin, contador }) => {
+            if (exigeOracle && !oracleV2Enabled) return null;
+            if (exigeAdmin && !isAdmin) return null;
+            const total = contador === "contacts" ? contacts.length : 0;
+            return (
+              <TabsTrigger key={valor} value={valor} className="gap-2">
+                <Icone className="h-4 w-4" /> {rotulo}
+                {rotulo === "Oracle v2" && <Badge variant="secondary" className="ml-1">grátis</Badge>}
+                {total > 0 && <Badge variant="secondary" className="ml-1">{total}</Badge>}
+              </TabsTrigger>
+            );
+          })}
         </TabsList>
 
         {oracleV2Enabled && (
@@ -2057,80 +2043,12 @@ export const LushaIntelligenceView = () => {
         )}
 
         <TabsContent value="results">
-          <Card className="border-border/60 bg-card/60 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="text-base">
-                {lastResult
-                  ? `Decisores de ${lastResult.company_resolved}`
-                  : activeSessionId
-                    ? "Decisores da última sessão"
-                    : "Nenhuma busca ainda"}
-              </CardTitle>
-              {lastResult?.departments_skipped && lastResult.departments_skipped.length > 0 && (
-                <CardDescription className="text-warning-text">
-                  Departamentos não mapeados: {lastResult.departments_skipped.join(", ")}
-                </CardDescription>
-              )}
-            </CardHeader>
-            <CardContent>
-              {loadingContacts ? (
-                <div className="flex items-center justify-center py-12 text-muted-foreground">
-                  <Loader2 className="h-5 w-5 animate-spin mr-2" />
-                  Carregando contatos...
-                </div>
-              ) : contacts.length === 0 ? (
-                <div className="text-center py-12 text-muted-foreground text-sm">
-                  Execute uma busca para ver decisores aqui.
-                </div>
-              ) : (
-                <div className="rounded-lg border border-border/50 overflow-hidden">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Nome</TableHead>
-                        <TableHead>Cargo</TableHead>
-                        <TableHead>Departamento</TableHead>
-                        <TableHead>LinkedIn</TableHead>
-                        <TableHead className="text-right">Status</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {contacts.map((c) => (
-                        <TableRow key={c.id}>
-                          <TableCell className="font-medium">{c.full_name}</TableCell>
-                          <TableCell className="text-muted-foreground">{c.job_title ?? "—"}</TableCell>
-                          <TableCell>
-                            {c.department_pt ? (
-                              <Badge variant="outline" className="border-border/50">
-                                {c.department_pt}
-                              </Badge>
-                            ) : "—"}
-                          </TableCell>
-                          <TableCell>
-                            {c.linkedin_url ? (
-                              <a
-                                href={c.linkedin_url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-primary hover:underline text-sm"
-                              >
-                                Perfil <ExternalLink className="h-3 w-3" />
-                              </a>
-                            ) : (
-                              <span className="text-muted-foreground text-sm">—</span>
-                            )}
-                          </TableCell>
-                          <TableCell className="text-right">
-                            <StatusBadge status={c.enrichment_status} />
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+          <ResultadosDaBuscaTab
+            lastResult={lastResult}
+            activeSessionId={activeSessionId}
+            loadingContacts={loadingContacts}
+            contacts={contacts}
+          />
         </TabsContent>
 
         <TabsContent value="history">
@@ -2170,139 +2088,14 @@ export const LushaIntelligenceView = () => {
         </AlertDialogContent>
       </AlertDialog>
 
-      {/* Preferências de notificações */}
-      <Dialog open={prefsOpen} onOpenChange={setPrefsOpen}>
-        <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Bell className="h-4 w-4 text-primary" /> Preferências de notificações
-            </DialogTitle>
-            <DialogDescription>
-              Controle como você é avisado quando uma busca termina.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-4 py-2">
-            {/* Canais */}
-            <div className="space-y-3">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Canais</p>
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <Label className="text-sm">Notificação nativa do navegador</Label>
-                  <p className="text-xs text-muted-foreground">
-                    Alerta do sistema operacional {browserNotifPermission !== "granted" && "(permissão necessária)"}
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  {notifPrefs.nativeEnabled && browserNotifPermission !== "granted" && (
-                    <Button type="button" size="sm" variant="outline" className="h-7 text-xs" onClick={requestBrowserNotifPermission}>
-                      Permitir
-                    </Button>
-                  )}
-                  <Switch
-                    checked={notifPrefs.nativeEnabled}
-                    onCheckedChange={(v) => setNotifPrefs((p) => ({ ...p, nativeEnabled: v }))}
-                  />
-                </div>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <Label className="text-sm">Centro de notificações do app</Label>
-                  <p className="text-xs text-muted-foreground">Persistido no seu histórico entre dispositivos.</p>
-                </div>
-                <Switch
-                  checked={notifPrefs.inAppEnabled}
-                  onCheckedChange={(v) => setNotifPrefs((p) => ({ ...p, inAppEnabled: v }))}
-                />
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <Label className="text-sm">Apenas quando a aba estiver oculta</Label>
-                  <p className="text-xs text-muted-foreground">Silencia notificações se você estiver com a página em foco.</p>
-                </div>
-                <Switch
-                  checked={notifPrefs.hiddenTabOnly}
-                  onCheckedChange={(v) => setNotifPrefs((p) => ({ ...p, hiddenTabOnly: v }))}
-                />
-              </div>
-            </div>
-
-            {/* Eventos */}
-            <div className="space-y-3 border-t border-border/50 pt-4">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Eventos</p>
-              <div className="flex items-center justify-between gap-3">
-                <Label className="text-sm">Notificar em falhas</Label>
-                <Switch
-                  checked={notifPrefs.notifyOnFailure}
-                  onCheckedChange={(v) => setNotifPrefs((p) => ({ ...p, notifyOnFailure: v }))}
-                />
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <Label className="text-sm">Notificar em cancelamentos</Label>
-                <Switch
-                  checked={notifPrefs.notifyOnCancel}
-                  onCheckedChange={(v) => setNotifPrefs((p) => ({ ...p, notifyOnCancel: v }))}
-                />
-              </div>
-              <div className="space-y-1">
-                <Label className="text-sm">Considerar "longa" a partir de (segundos)</Label>
-                <Input
-                  type="number"
-                  min={1}
-                  max={600}
-                  value={Math.round(notifPrefs.thresholdMs / 1000)}
-                  onChange={(e) => {
-                    const s = Math.max(1, Math.min(600, Number(e.target.value) || 15));
-                    setNotifPrefs((p) => ({ ...p, thresholdMs: s * 1000 }));
-                  }}
-                  className="h-8"
-                />
-              </div>
-            </div>
-
-            {/* Repetição */}
-            <div className="space-y-3 border-t border-border/50 pt-4">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Repetição</p>
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <Label className="text-sm">Repetir até você focar a aba</Label>
-                  <p className="text-xs text-muted-foreground">Reenvia a notificação nativa em intervalos regulares.</p>
-                </div>
-                <Switch
-                  checked={notifPrefs.repeatUntilFocus}
-                  onCheckedChange={(v) => setNotifPrefs((p) => ({ ...p, repeatUntilFocus: v }))}
-                />
-              </div>
-              {notifPrefs.repeatUntilFocus && (
-                <div className="space-y-1">
-                  <Label className="text-sm">Intervalo (segundos)</Label>
-                  <Input
-                    type="number"
-                    min={5}
-                    max={600}
-                    value={Math.round(notifPrefs.repeatIntervalMs / 1000)}
-                    onChange={(e) => {
-                      const s = Math.max(5, Math.min(600, Number(e.target.value) || 30));
-                      setNotifPrefs((p) => ({ ...p, repeatIntervalMs: s * 1000 }));
-                    }}
-                    className="h-8"
-                  />
-                </div>
-              )}
-            </div>
-          </div>
-          <div className="flex items-center justify-between gap-3 pt-2 border-t border-border/50">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => setNotifPrefs(DEFAULT_NOTIF_PREFS)}
-            >
-              Restaurar padrões
-            </Button>
-            <Button type="button" size="sm" onClick={() => setPrefsOpen(false)}>Concluído</Button>
-          </div>
-        </DialogContent>
-      </Dialog>
+      <PreferenciasDeNotificacoesDialog
+        open={prefsOpen}
+        onOpenChange={setPrefsOpen}
+        prefs={notifPrefs}
+        onPrefsChange={setNotifPrefs}
+        permissao={browserNotifPermission}
+        onPedirPermissao={requestBrowserNotifPermission}
+      />
 
       <DetailsModal state={detailsModal} onClose={() => setDetailsModal(null)} />
     </div>
