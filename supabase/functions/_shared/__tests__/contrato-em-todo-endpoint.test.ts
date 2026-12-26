@@ -32,14 +32,10 @@ const FUNCOES = join(__dirname, "..", "..");
  * Regra: esta lista só encolhe. Ao validar um endpoint, apague a linha dele.
  */
 const PENDENTES = new Set<string>([
-  // `workflow-engine`: não existe UM corpo. A forma é escolhida pelo parâmetro
-  // de query `action` e está repartida em 9 schemas (`index.ts:163-224`), lidos
-  // em 9 pontos (`:347, :397, :499, :668, :743, :791, :814, :850, :893`), com
-  // `delete` aceitando `workflow_id` do corpo OU de `?id=` (`:893-895`). Ele
-  // valida (zod próprio), mas não no formato único — e corpo malformado hoje
-  // estoura no catch global e vira 500 `internal_error` (`:1075-1083`), que é o
-  // defeito a corrigir junto. Converter exige 9 schemas e 9 pontos de fiação.
-  "workflow-engine",
+  // Vazio: os 52 endpoints que leem corpo passam pela camada. A única exceção
+  // é `scim`, que está em EXCECOES_DE_FORMATO (envelope obrigatório da RFC
+  // 7644) e tem teste próprio. Endpoint novo que leia corpo entra aqui só com
+  // justificativa escrita — ou, melhor, já nasce usando `validarCorpo`.
 ]);
 
 function nomesDasFuncoes(): string[] {

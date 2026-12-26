@@ -14,10 +14,9 @@ Medido em 2026-12-25 na `main` (`989006644`): das 80 edge functions, **52 leem
 corpo de requisição** e **16 tinham schema zod**. As 16 respondiam em formatos
 diferentes de erro:
 
-> **Estado hoje:** 50 das 52 passam pela camada e têm schema em
-> `supabase/functions/<fn>/schema.ts`. Sobram duas, por motivo declarado:
-> `scim` (envelope obrigatório da RFC 7644) e `workflow-engine` (nove corpos
-> escolhidos por `?action=`). Ver "A catraca".
+> **Estado hoje:** os 52 passam pela camada e têm schema em
+> `supabase/functions/<fn>/schema.ts`. A única exceção é o `scim`, que responde
+> no envelope obrigatório da RFC 7644. Ver "A catraca".
 
 | Endpoint                                      | Hoje                                                                       |
 | --------------------------------------------- | -------------------------------------------------------------------------- |
@@ -227,8 +226,9 @@ camada **ou** esteja na lista `PENDENTES`. A lista só encolhe:
 - quem usa a camada não pode voltar ao formato antigo (`invalid_body`,
   `error.flatten()`).
 
-Mesmo modelo de `scripts/ci/lint-ratchet.mjs`. Hoje há **1** pendente
-(`workflow-engine`) e **1** exceção permanente (`scim`).
+Mesmo modelo de `scripts/ci/lint-ratchet.mjs`. Hoje a lista de pendentes está
+**vazia** e há **1** exceção permanente (`scim`). Endpoint novo que leia corpo
+já nasce usando `validarCorpo`; entrar na lista exige justificativa escrita.
 
 ### A exceção do SCIM
 
@@ -253,5 +253,7 @@ de tipo errado e um valor vazio. A bateria roda a mesma verificação em todos:
 5. a resposta tem sempre as mesmas 4 chaves, status 422 e a correlação repetida
    no cabeçalho.
 
-Ao validar um endpoint novo, acrescente a linha dele. São **46** linhas e
-**231** casos hoje.
+Ao validar um endpoint novo, acrescente a linha dele. São **54** linhas e
+**271** casos hoje. O `workflow-engine` ocupa 8 linhas porque é o único com
+mais de um corpo: a forma vem de `?action=`, e cada ação tem o seu schema em
+`workflow-engine/schema.ts`.
