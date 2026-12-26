@@ -43,11 +43,11 @@ E041,Alinhar os tipos de passo da tela de automações aos do motor,2,A-066,fron
 E042,Fazer o passo de webhook das automações achar o destino cadastrado,2,R08-21,edge,R2,P,E040,E044 E045 E046 E047,,não,pendente,,,,
 E043,"Parar de enviar coordenada 0,0 nas buscas de automação",2,A-074,edge,R2,P,E040,E044 E045 E046 E047,,não,pendente,,,,
 E044,Tirar da contagem do assistente de IA as automações na lixeira,2,A-050,edge,R2,P,E006,E034 E040 E042 E043,,não,pendente,,,,
-E045,Trocar tendências e selos inventados nos cartões do painel,2,A-088,front,R1,P,E001,E042 E043 E046 E047,,não,pendente,,,,
-E046,"Mostrar erro, e não nada cadastrado, nos 12 blocos que escondem a falha",2,A-096,front,R1,M,E001,E042 E043 E045 E047,,não,pendente,,,,
-E047,Traduzir avisos em inglês e corrigir acentos quebrados,2,A-109,front,R1,P,E001,E042 E043 E045 E046,,não,pendente,,,,
-E048,Corrigir a leitura da fila no painel do Instagram,2,I05-A3,front,R1,P,E001,E049 E050 E051 E052,,não,pendente,,,,
-E049,Abrir o contato e a automação achados pelo Ctrl+K,2,A-090,front,R1,P,E001,E048 E050 E051 E052,,não,pendente,,,,
+E045,Trocar tendências e selos inventados nos cartões do painel,2,A-088,front,R1,P,E001,E042 E043 E046 E047,,não,concluido,claude,#814,pendente,2026-12-26
+E046,"Mostrar erro, e não nada cadastrado, nos 12 blocos que escondem a falha",2,A-096,front,R1,M,E001,E042 E043 E045 E047,concluido,claude,já na main,nao_aplicavel,2026-12-26,,
+E047,Traduzir avisos em inglês e corrigir acentos quebrados,2,A-109,front,R1,P,E001,E042 E043 E045 E046,,não,concluido,claude,#814,pendente,2026-12-26
+E048,Corrigir a leitura da fila no painel do Instagram,2,I05-A3,front,R1,P,E001,E049 E050 E051 E052,,não,concluido,claude,já na main,nao_aplicavel,2026-12-26
+E049,Abrir o contato e a automação achados pelo Ctrl+K,2,A-090,front,R1,P,E001,E048 E050 E051 E052,,não,concluido,claude,já na main,nao_aplicavel,2026-12-26
 E050,Proteger as exportações de planilha contra fórmula embutida,2,A-089,edge,R2,P,E001,E048 E049 E051 E052,,não,pendente,,,,
 E051,"Guardar a preferência de aviso do Oráculo na conta, não no navegador",2,A-058,front,R1,P,E001,E048 E049 E050 E052,,não,pendente,,,,
 E052,Desmarcar empresas enriquecidas sem dado e registrar as consultas de CNPJ,2,A-113,dado,R3,P,E004,E048 E049 E050 E051,D18,sim,pendente,,,,
