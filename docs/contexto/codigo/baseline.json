@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5e5648419e9400844d547f59fe87bf6861a0034f",
+  "commit": "3452a7f8f19a076e8a5c85c3b52b38ec3f7c7c4f",
   "branch": "main",
-  "data_commit": "2026-12-26T12:56:48Z",
+  "data_commit": "2026-12-26T14:43:33Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3452a7f",
+    "data": "2026-12-26",
+    "assunto": "docs(plano): marcar E099 e E112 como concluidas (#808)"
+   },
    {
     "sha": "5e56484",
     "data": "2026-12-26",
@@ -126,11 +131,6 @@
     "sha": "df2d52a",
     "data": "2026-12-24",
     "assunto": "fix(rls): criar workspace devolvia 403 porque o returning esbarrava no SELECT (#747)"
-   },
-   {
-    "sha": "c1e0b38",
-    "data": "2026-12-24",
-    "assunto": "chore(monitoramento): tira a gmaps-places-search do painel de latência (#748)"
    }
   ],
   "arquivos_mudados_7d": 654,

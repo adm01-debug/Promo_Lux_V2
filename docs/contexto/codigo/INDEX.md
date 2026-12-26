@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5e5648419e9400844d547f59fe87bf6861a0034f` (2026-12-26T12:56:48Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3452a7f8f19a076e8a5c85c3b52b38ec3f7c7c4f` (2026-12-26T14:43:33Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -302,7 +302,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12791 nós · 27787 arestas · 1139 comunidades · grafo do commit `5e564841`
+- 12791 nós · 27787 arestas · 1139 comunidades · grafo do commit `3452a7f8`
 - comunidades maiores: button.tsx (265), lucide-react (260), cn (165), ref_https (159), ref_node_fs (139), react (124), @tanstack/react-query (123), useActiveOrganization (120), vitest (117), snapshot.py (101), Itens IMPLEMENTADO (prova de cobertura) (100), DlqAlertSettingsCard.tsx (91)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-26 `3452a7f` docs(plano): marcar E099 e E112 como concluidas (#808)
 - 2026-12-26 `5e56484` docs(plano): marca E092, E095, E096, E103, E104, E105 e E108 como concluidas (#803)
 - 2026-12-26 `9ac968c` chore: atualiza o grafo do Graphify [auto] (#801)
 - 2026-12-26 `3a7d12b` test(edge): leva 10 testes Deno para a verificação obrigatória (E164) (#781)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `ee51449` fix(ui): telas de lista mostram falha em vez de vazio (E046 / A-096) (#758)
 - 2026-12-25 `fcd60db` feat(paleta): ctrl+k abre o contato e a automacao escolhidos (#764)
 - 2026-12-25 `88b5de9` fix(instagram): painel le a fila no formato que a funcao devolve (E048 / I05-A3) (#763)
-- 2026-12-25 `1a69e65` fix(permissoes): travar na matriz as linhas que o banco nao aplica (E012 / A-008) (#759)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
