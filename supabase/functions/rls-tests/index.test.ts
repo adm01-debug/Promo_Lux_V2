@@ -7,7 +7,8 @@
  *      profundidade: mesmo se alguém desabilitar `verify_jwt` por engano,
  *      o guard ainda rejeita.
  *   2. Papel de admin obrigatório (403 com JWT válido mas sem role).
- *   3. Sucesso (200/422 com relatório estruturado) quando admin chama.
+ *   3. Admin de plataforma recebe o relatório (200/422) e nenhuma checagem de
+ *      isolamento pode estar reprovada.
  *
  * Carrega credenciais via `dotenv/load.ts` lendo `.env` da raiz.
  */
@@ -162,7 +163,7 @@ Deno.test("rls-tests: retorna 403 quando JWT é válido mas user não é admin",
     assertDeniedWithoutReport(res, body, [403, 500], "no-admin-role");
     if (res.status === 403 && body._isJson) {
       assertEquals(body.error, "Forbidden");
-      assertEquals(body.reason, "admin_role_required");
+      assertEquals(body.reason, "platform_admin_required");
     }
   } finally {
     await fx.cleanup();
@@ -195,12 +196,23 @@ Deno.test("rls-tests: retorna relatório estruturado quando admin chama", async 
     assert(typeof body.allPassed === "boolean", `missing allPassed flag: ${bodySnippet(body)}`);
     assert(typeof body.total === "number", `missing total count: ${bodySnippet(body)}`);
     assert(Array.isArray(body.results), `missing results array: ${bodySnippet(body)}`);
-    const results = body.results as Array<{ name: string; passed: boolean }>;
+    const results = body.results as Array<{ name: string; passed: boolean; detail: string }>;
     assert(results.length > 0, "results should not be empty");
     for (const r of results) {
       assert(typeof r.name === "string");
       assert(typeof r.passed === "boolean");
     }
+    // É esta asserção que prova o isolamento: antes o 422 passava por sucesso.
+    // Cobertura do registry (rls_coverage_complete_<env>) só avisa: mede tabela
+    // sem teste, não vazamento, e hoje há dezenas pendentes.
+    const falhas = results.filter((r) => !r.passed);
+    const cobertura = falhas.filter((r) => r.name.startsWith("rls_coverage_complete_"));
+    for (const r of cobertura) console.warn(`${r.name}: ${r.detail}`);
+    assertEquals(
+      falhas.filter((r) => !cobertura.includes(r)).map((r) => `${r.name}: ${r.detail}`),
+      [],
+      "checagens de isolamento reprovadas",
+    );
   } finally {
     await fx.cleanup();
   }
