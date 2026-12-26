@@ -144,3 +144,10 @@ do arquivo na branch default — o gatilho só passa a valer depois do merge.
   transação que termina em `ROLLBACK`. Por isso recusa `SUPABASE_DB_URL` remota e roda no job
   "Replay em banco efêmero" do `db-migrations.yml` (Postgres descartável), não no "Database Guards"
   (que usa a conexão de leitura de produção).
+- `bash scripts/check-view-security-definer.sh` (E124 / A-123) — visão de `public` sem `security_invoker`
+  só passa se estiver em `scripts/sql/view-security-definer-allowlist.txt`. Roda no "Database Guards" e no
+  replay do `db-migrations.yml`.
+- **PR que toca `supabase/migrations/**`** (E124 / A-130): o "Database Guards" também sobe um banco
+  descartável com as migrations da PR e roda os guardas nele ("Travas nas migrations da PR"). Enquanto o
+  dono não decidir a D07, essas travas e a de visão **só avisam** (`TRAVAS_SO_AVISAM: 'true'` no `ci.yml` e
+  no `db-migrations.yml`): o check fica verde, leia o aviso na PR. PR de fork não roda o job.

@@ -279,8 +279,16 @@ jobs:
     # workflow_dispatch so existe em branch do proprio repositorio (fork nao tem dispatch)
     # e exige permissao de escrita - mesma garantia de um PR interno. PR de fork segue fora.
     if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
+    env:
+      # E124: D07 ("as travas novas podem barrar a main?") sem resposta do dono,
+      # entao elas so avisam. Trocar para 'false' faz passarem a reprovar o job.
+      TRAVAS_SO_AVISAM: 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # O primeiro pai do merge de teste e a base da PR (passo "A PR mexe
+          # em migration?").
+          fetch-depth: 2
 
       - name: Install psql client
         # O mirror padr?o dos runners (azure.archive.ubuntu.com) falha por
@@ -434,6 +442,68 @@ jobs:
           SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: bash scripts/check-queue-kind-coverage.sh
+
+      # A-123: visao sem security_invoker roda como o dono e ignora a RLS.
+      - name: Verify views without security_invoker (A-123)
+        env:
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        continue-on-error: ${{ env.TRAVAS_SO_AVISAM == 'true' }}
+        run: bash scripts/check-view-security-definer.sh
+
+      # A-130: os passos acima leem producao, que so recebe a migration depois do
+      # merge - permissao publica nova passava pela propria PR. Quando a PR mexe
+      # em migration, os mesmos guardas rodam num banco descartavel com TODAS as
+      # migrations do checkout (mesmo replay do job `shadow`). Sem segredo: o
+      # SQL da PR so alcanca o container local.
+      - name: A PR mexe em migration?
+        id: migrations
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        continue-on-error: ${{ env.TRAVAS_SO_AVISAM == 'true' }}
+        run: |
+          set -euo pipefail
+          mudou="$(git diff --name-only HEAD^1 HEAD -- supabase/migrations/)"
+          if [ -n "$mudou" ]; then
+            echo "mudou=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        if: ${{ !cancelled() && steps.migrations.outputs.mudou == 'true' }}
+        continue-on-error: ${{ env.TRAVAS_SO_AVISAM == 'true' }}
+        with:
+          version: v3.1.0
+
+      - name: Travas nas migrations da PR (banco descartavel)
+        if: ${{ !cancelled() && steps.migrations.outputs.mudou == 'true' }}
+        continue-on-error: ${{ env.TRAVAS_SO_AVISAM == 'true' }}
+        env:
+          SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: |
+          set -euo pipefail
+          nivel=error
+          if [ "$TRAVAS_SO_AVISAM" = "true" ]; then nivel=warning; fi
+          # O passo "Alvo" pode ter deixado a imagem de replay na porta 54322.
+          docker rm -f db-replay >/dev/null 2>&1 || true
+          if ! { supabase db start && supabase migration up --local; }; then
+            echo "::$nivel title=Travas da PR nao rodaram::as migrations nao aplicaram num banco limpo."
+            exit 1
+          fi
+          falhas=""
+          for guarda in check-function-grants check-anon-grants-view check-anon-grants \
+            check-auth-grants check-audit-triggers check-security-definer \
+            check-queue-kind-coverage check-view-security-definer; do
+            echo "::group::$guarda"
+            # `push` de proposito: aqui o banco ja tem as migrations da PR, entao
+            # nao vale a tolerancia a "RPC ainda nao existe" do modo pull_request.
+            GITHUB_EVENT_NAME=push bash "scripts/$guarda.sh" || falhas="$falhas $guarda"
+            echo "::endgroup::"
+          done
+          if [ -n "$falhas" ]; then
+            echo "::$nivel title=Migrations desta PR reprovam nas travas do banco::$falhas"
+            echo "### Travas nas migrations da PR: reprovaram$falhas" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "### Travas nas migrations da PR: todas passaram" >> "$GITHUB_STEP_SUMMARY"
 
   avisar-falha:
     name: Avisar falha (etapa 286)
