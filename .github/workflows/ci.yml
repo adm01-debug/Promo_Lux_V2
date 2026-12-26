@@ -303,6 +303,12 @@ jobs:
         # CSV exportado -- por isso a falha tem que ser aqui.
         run: bash scripts/check-encoding.sh
 
+      - name: "Aviso: console cru no navegador (etapa E197)"
+        # ADR-006: detalhe tecnico no console so em desenvolvimento. Em
+        # producao passa por registrarAviso (src/lib/registrarAviso.ts), que
+        # leva o aviso ao coletor da edge error-report. Sai sempre 0.
+        run: node scripts/ci/check-console-navegador.mjs
+
       - name: Check for hardcoded secrets patterns
         # Etapa 005. Amplia o padrao inline antigo (so AKIA e sk_live, so em
         # src/ e supabase/functions/) para 7 regras e escopo src supabase e2e

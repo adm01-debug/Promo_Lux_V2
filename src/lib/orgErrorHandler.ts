@@ -15,6 +15,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import { OrgMismatchError, MissingOrgContextError } from "@/integrations/supabase/withOrg";
 import { supabase } from "@/integrations/supabase/client";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
+import { registrarAviso } from "@/lib/registrarAviso";
 
 let qcRef: QueryClient | null = null;
 
@@ -577,7 +578,7 @@ export function handleOrgError(err: unknown): boolean {
 
   // Log estruturado (útil em produção/sentry).
   if (typeof console !== "undefined") {
-    console.warn("[orgErrorHandler]", err.name, {
+    registrarAviso("orgErrorHandler", err.name, {
       table: (err as OrgMismatchError).table,
       op: (err as OrgMismatchError).op,
     });
