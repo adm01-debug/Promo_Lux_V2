@@ -43,11 +43,11 @@ E041,Alinhar os tipos de passo da tela de automações aos do motor,2,A-066,fron
 E042,Fazer o passo de webhook das automações achar o destino cadastrado,2,R08-21,edge,R2,P,E040,E044 E045 E046 E047,,não,pendente,,,,
 E043,"Parar de enviar coordenada 0,0 nas buscas de automação",2,A-074,edge,R2,P,E040,E044 E045 E046 E047,,não,pendente,,,,
 E044,Tirar da contagem do assistente de IA as automações na lixeira,2,A-050,edge,R2,P,E006,E034 E040 E042 E043,,não,pendente,,,,
-E045,Trocar tendências e selos inventados nos cartões do painel,2,A-088,front,R1,P,E001,E042 E043 E046 E047,,não,concluido,claude,#814,pendente,2026-12-26
-E046,"Mostrar erro, e não nada cadastrado, nos 12 blocos que escondem a falha",2,A-096,front,R1,M,E001,E042 E043 E045 E047,concluido,claude,já na main,nao_aplicavel,2026-12-26,,
-E047,Traduzir avisos em inglês e corrigir acentos quebrados,2,A-109,front,R1,P,E001,E042 E043 E045 E046,,não,concluido,claude,#814,pendente,2026-12-26
-E048,Corrigir a leitura da fila no painel do Instagram,2,I05-A3,front,R1,P,E001,E049 E050 E051 E052,,não,concluido,claude,já na main,nao_aplicavel,2026-12-26
-E049,Abrir o contato e a automação achados pelo Ctrl+K,2,A-090,front,R1,P,E001,E048 E050 E051 E052,,não,concluido,claude,já na main,nao_aplicavel,2026-12-26
+E045,Trocar tendências e selos inventados nos cartões do painel,2,A-088,front,R1,P,E001,E042 E043 E046 E047,,não,concluida,claude,#814,pendente,2026-12-26
+E046,"Mostrar erro, e não nada cadastrado, nos 12 blocos que escondem a falha",2,A-096,front,R1,M,E001,E042 E043 E045 E047,concluido,claude,concluida,nao_aplicavel,2026-12-26,,
+E047,Traduzir avisos em inglês e corrigir acentos quebrados,2,A-109,front,R1,P,E001,E042 E043 E045 E046,,não,concluida,claude,#814,pendente,2026-12-26
+E048,Corrigir a leitura da fila no painel do Instagram,2,I05-A3,front,R1,P,E001,E049 E050 E051 E052,,não,concluida,claude,,ja na main antes do plano,2026-12-26
+E049,Abrir o contato e a automação achados pelo Ctrl+K,2,A-090,front,R1,P,E001,E048 E050 E051 E052,,não,concluida,claude,,ja na main antes do plano,2026-12-26
 E050,Proteger as exportações de planilha contra fórmula embutida,2,A-089,edge,R2,P,E001,E048 E049 E051 E052,,não,pendente,,,,
 E051,"Guardar a preferência de aviso do Oráculo na conta, não no navegador",2,A-058,front,R1,P,E001,E048 E049 E050 E052,,não,pendente,,,,
 E052,Desmarcar empresas enriquecidas sem dado e registrar as consultas de CNPJ,2,A-113,dado,R3,P,E004,E048 E049 E050 E051,D18,sim,pendente,,,,
@@ -97,7 +97,7 @@ E095,Retirar a permissão do navegador para um mapa que não é mais usado,4,A-0
 E096,Remover o login antigo da Lovable e 7 sobras de tela sem uso,4,A-110 O23-lovable-index O23-ActionFeedback O23-TableSkeleton O23-VIEW_ICONS O23-getScoreTierLabel O23-isLostStage O23-TIER_LABEL O23-DeliveryStatus,front,R0,P,E001,E099 E100 E101 E102,,não,concluida,,#775,,2026-12-26
 E097,Remover 9 funções e tipos sem uso dos dados e papéis,4,O23-staleCronNames O23-useRecentCompanies O23-useMembershipAuditLog O23-dlqCategoryRetryable O23-sanitizeInput O23-sanitizeEmail O23-FeatureFlag O23-WebScrapePaginaDescoberta O23-atalhos-de-papel,front,R0,P,E096,E099 E100 E101 E102,,não,pendente,,,,
 E098,Avisar no CI quando surgir exportação sem uso,4,A-110,ci,R3,P,E097,E099 E100 E101 E102,,sim,pendente,,,,
-E099,"Ligar 3 recursos prontos: dia do aquecimento, empresa no contato e atalho Avançar",4,O23-WarmupState O23-companyNome O23-atalho-avancar,front,R1,P,E001,E096 E097 E098 E100,,concluido,claude,#804,pendente,2026-12-26,
+E099,"Ligar 3 recursos prontos: dia do aquecimento, empresa no contato e atalho Avançar",4,O23-WarmupState O23-companyNome O23-atalho-avancar,front,R1,P,E001,E096 E097 E098 E100,,nao,concluida,claude,804,2026-12-26,
 E100,Mostrar a linha do tempo no cartão do contato,4,G02-B3,front,R1,M,E001,E096 E097 E098 E099,,não,pendente,,,,
 E101,Filtrar empresas sem CNPJ e reenriquecer quando ele for preenchido,4,G02-D8,front,R1,P,E001,E096 E097 E098 E102,,não,pendente,,,,
 E102,Permitir arrastar os passos da automação,4,G02-E1,front,R1,P,E041,E096 E097 E098 E101,,não,pendente,,,,
@@ -110,7 +110,7 @@ E108,Publicar as novidades de dezembro para os usuários,4,F01-AF8,config,R1,P,E
 E109,Separar da tela da Lusha o histórico de buscas,4,A-111,front,R1,M,E087,E108 E113,,não,pendente,,,,
 E110,"Separar da tela da Lusha a fila automática, a revelação e a busca",4,A-111,front,R1,M,E109,E108 E113,,não,pendente,,,,
 E111,"Dividir a tela do Oráculo em busca, lista e envio ao funil",4,A-111,front,R1,M,E001,E113,,não,pendente,,,,
-E112,Dividir a tela de Monitoramento por aba,4,A-111,front,R1,M,E039 E093,E113,,não,concluido,claude,#805 #806 #807,pendente,2026-12-26
+E112,Dividir a tela de Monitoramento por aba,4,A-111,front,R1,M,E039 E093,E113,,não,concluida,claude,#805 #806 #807,pendente,2026-12-26
 E113,Escrever as regras de negócio do dono,4,A-115,docs,R0,P,E002,E109 E110 E111 E112,D17,não,pendente,,,,
 E114,"Verificar a onda 4 em produção: teclado, confirmação, importação de planilha, funil e linha do tempo",4,onda 4,verificação,R0,P,E090–E113,,,não,pendente,,,,
 E115,Consertar a rotina diária que testa o isolamento entre clientes,5,A-121,ci,R3,P,E001,E118 E120 E121 E131,,sim,pendente,,,,
