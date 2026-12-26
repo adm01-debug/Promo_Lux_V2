@@ -1431,4 +1431,112 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 29) A-001: a consulta MCP nao alcanca cofre nem auth
+-- -----------------------------------------------------------------------------
+-- A barreira e' o papel dono da funcao, nao a lista de palavras: parte dos casos
+-- abaixo passava pela lista (aspas, comentario, escape unicode, consulta dentro
+-- de texto). Roda como `service_role`, que e' como a edge `mcp-query` chama.
+-- Tem de ser o ULTIMO bloco: `run_readonly_query` deixa a transacao somente
+-- leitura.
+-- =============================================================================
+DO $guarda$
+DECLARE
+  _consulta text;
+  _passaram text[] := ARRAY[]::text[];
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _r jsonb;
+BEGIN
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'a001-' || _dono || '@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard A-001', 'guard-a001-' || substr(_org::text, 1, 8), _dono);
+
+  IF NOT EXISTS (
+    SELECT 1
+      FROM pg_proc p
+      JOIN pg_roles r ON r.oid = p.proowner
+     WHERE p.oid = 'public.run_readonly_query(text,integer)'::regprocedure
+       AND p.prosecdef
+       AND r.rolname = 'mcp_leitor'
+       AND NOT r.rolsuper
+       AND NOT r.rolcanlogin
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 29c: run_readonly_query deixou de rodar como o papel de leitura mcp_leitor';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_auth_members WHERE member = 'mcp_leitor'::regrole) THEN
+    RAISE EXCEPTION 'FALHOU 29d: mcp_leitor virou membro de outro papel e herda o alcance dele';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM pg_class c
+     WHERE c.relnamespace = 'public'::regnamespace
+       AND c.relkind IN ('r', 'p', 'v', 'm', 'f')
+       AND has_table_privilege('mcp_leitor', c.oid, 'INSERT, UPDATE, DELETE, TRUNCATE')
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 29e: mcp_leitor ganhou escrita em public';
+  END IF;
+
+  -- Funcao SECURITY DEFINER de outro dono, executavel por ele, seria a saida.
+  IF EXISTS (
+    SELECT 1 FROM pg_proc p
+     WHERE p.pronamespace = 'public'::regnamespace
+       AND p.prosecdef
+       AND p.proowner <> 'mcp_leitor'::regrole
+       AND has_function_privilege('mcp_leitor', p.oid, 'EXECUTE')
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 29f: mcp_leitor executa funcao SECURITY DEFINER de outro dono';
+  END IF;
+
+  -- Tabela nova em `public` nasce legivel pelo diagnostico.
+  CREATE TABLE public.guarda_a001_nova (id integer);
+  IF NOT has_table_privilege('mcp_leitor', 'public.guarda_a001_nova', 'SELECT') THEN
+    RAISE EXCEPTION 'FALHOU 29g: tabela nova nao fica legivel para a consulta MCP';
+  END IF;
+  DROP TABLE public.guarda_a001_nova;
+
+  SET LOCAL ROLE service_role;
+
+  FOREACH _consulta IN ARRAY ARRAY[
+    $q$select * from auth.users$q$,
+    $q$select * from "auth"."users"$q$,
+    $q$select * from "auth".refresh_tokens$q$,
+    $q$select * from auth/**/.users$q$,
+    $q$select * from U&"\0061uth".users$q$,
+    $q$select * from "vault".secrets$q$,
+    $q$select * from "vault"."decrypted_secrets"$q$,
+    $q$select query_to_xml('select * from auth.users', false, false, '')$q$,
+    $q$select query_to_xml('select * from vault.decrypted_secrets', false, false, '')$q$,
+    $q$select query_to_xml('select * from pg_authid', false, false, '')$q$,
+    $q$select set_config('role', 'service_role', true)$q$
+  ] LOOP
+    BEGIN
+      PERFORM public.run_readonly_query(_consulta);
+      _passaram := _passaram || _consulta;
+    EXCEPTION WHEN insufficient_privilege THEN NULL;  -- 42501: recusa esperada
+    END;
+  END LOOP;
+
+  IF array_length(_passaram, 1) IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 29: a consulta MCP aceitou: %', array_to_string(_passaram, ' | ');
+  END IF;
+
+  -- O diagnostico continua enxergando `public` (todas as organizacoes) e catalogo.
+  _r := public.run_readonly_query(format('select name from public.organizations where id = %L', _org));
+  IF _r -> 0 ->> 'name' IS DISTINCT FROM 'Guard A-001' THEN
+    RAISE EXCEPTION 'FALHOU 29b: a consulta MCP parou de enxergar as linhas de public (RLS)';
+  END IF;
+  PERFORM public.run_readonly_query($q$select table_name from information_schema.tables where table_schema = 'public'$q$);
+  PERFORM public.run_readonly_query('select proname, prosrc from pg_catalog.pg_proc limit 5');
+
+  RESET ROLE;
+
+  RAISE NOTICE 'OK: consulta MCP so le public e catalogo';
+END;
+$guarda$;
+
 ROLLBACK;
