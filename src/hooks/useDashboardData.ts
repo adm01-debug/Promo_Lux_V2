@@ -5,7 +5,7 @@ import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useDemo } from "@/contexts/demo-context";
 import { useActiveOrganization } from "@/hooks/useOrganizations";
-import { DEMO_STATS, DEMO_COMPANIES, DEMO_ACTIVITY } from "@/lib/demoData";
+import { DEMO_STATS, DEMO_ACTIVITY } from "@/lib/demoData";
 import type { CurrencyTotal } from "@/lib/money";
 
 export interface DashboardStats {
@@ -137,40 +137,6 @@ export function useDashboardStats() {
       : () => fetchDashboardStats(activeOrgId || ""),
     enabled: isDemoMode || !!activeOrgId,
     refetchInterval: isDemoMode ? false : 60_000,
-    staleTime: isDemoMode ? Infinity : 30_000,
-  });
-}
-
-export interface RecentCompany {
-  id: string;
-  name: string;
-  sector: string | null;
-  location: string | null;
-  ipc_score: number | null;
-  source: string;
-  website: string | null;
-  enriched: boolean | null;
-  cnpj: string | null;
-}
-
-export function useRecentCompanies(limit = 6) {
-  const { isDemoMode } = useDemo();
-  const { activeOrgId } = useActiveOrganization();
-
-  return useQuery({
-    queryKey: ["recent-companies", limit, isDemoMode, activeOrgId],
-    queryFn: isDemoMode
-      ? () => DEMO_COMPANIES.slice(0, limit)
-      : async () => {
-          const { data, error } = await db
-            .from("companies")
-            .select("id, name, sector, location, ipc_score, source, website, enriched, cnpj")
-            .order("created_at", { ascending: false })
-            .limit(limit);
-          if (error) throw error;
-          return (data ?? []) as RecentCompany[];
-        },
-    enabled: isDemoMode || !!activeOrgId,
     staleTime: isDemoMode ? Infinity : 30_000,
   });
 }
