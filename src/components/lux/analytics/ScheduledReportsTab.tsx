@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { DataError } from "@/components/lux/DataError";
 import { useScheduledReports, type ReportMetric, type ReportFrequency } from "@/hooks/useScheduledReports";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 const METRIC_LABEL: Record<ReportMetric, string> = {
   conversion: "Conversão & ROI",
@@ -79,6 +80,7 @@ const EMPTY_FORM: FormState = {
 
 export const ScheduledReportsTab = () => {
   const { data, isLoading, error, refetch, runs, create, update, toggleActive, remove, sendNow } = useScheduledReports();
+  const confirmar = useConfirmarAcao();
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   // `active` do registro em edicao: salvar nao pode reativar um relatorio
@@ -217,7 +219,15 @@ export const ScheduledReportsTab = () => {
                 <Button variant="ghost" size="sm" onClick={() => openEdit(r)}>Editar</Button>
                 <Button
                   variant="ghost" size="icon"
-                  onClick={() => remove.mutate(r.id)}
+                  onClick={() =>
+                    confirmar(
+                      {
+                        titulo: "Excluir este relatório agendado?",
+                        descricao: `"${r.name}" para de ser enviado e não volta.`,
+                      },
+                      () => remove.mutate(r.id),
+                    )
+                  }
                   aria-label="Excluir relatório"
                   className="text-muted-foreground hover:text-destructive"
                 >

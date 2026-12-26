@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
@@ -50,6 +51,7 @@ export function EmailTemplatesTab() {
   const { data: stats } = useEmailTemplateStats();
   const save = useSaveEmailTemplate();
   const remove = useDeleteEmailTemplate();
+  const confirmar = useConfirmarAcao();
   const duplicate = useDuplicateEmailTemplate();
 
   const [open, setOpen] = useState(false);
@@ -192,7 +194,15 @@ export function EmailTemplatesTab() {
                   </Button>
                   <Button
                     size="sm" variant="ghost"
-                    onClick={() => remove.mutate(t.id)}
+                    onClick={() =>
+                      confirmar(
+                        {
+                          titulo: "Excluir este modelo de e-mail?",
+                          descricao: `"${t.name}" será removido e não poderá ser recuperado.`,
+                        },
+                        () => remove.mutate(t.id),
+                      )
+                    }
                     disabled={remove.isPending}
                     className="h-7 gap-1 px-2 text-[11px] text-destructive hover:text-destructive"
                   >
