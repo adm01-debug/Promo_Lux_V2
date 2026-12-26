@@ -109,8 +109,20 @@ jobs:
     # nao existe, entao o job cobra sem depender de segredo.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2 # o escopo compara a PR com a main
+
+      # Não é check obrigatório. PR que só foi atualizada com a main (merge ou rebase) não repete
+      # o E2E que já passou com exatamente a mesma mudança. Na main e no agendado roda sempre.
+      - name: Ver se a PR muda a interface
+        id: escopo
+        uses: ./.github/actions/escopo
+        with:
+          dispensa: '^docs/|^supabase/migrations/|\.md$'
+          prova: e2e
 
       - name: Setup Node
+        if: steps.escopo.outputs.rodar == 'true'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           # 22, nao 20, SO neste job. e2e/rls-guarantees.spec.ts chama
@@ -129,13 +141,16 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
+        if: steps.escopo.outputs.rodar == 'true'
         # Etapa 280: mesma troca do quality-gate — instalação fiel à trava.
         run: npm ci --legacy-peer-deps
 
       - name: Install Playwright browser
+        if: steps.escopo.outputs.rodar == 'true'
         run: npx playwright install --with-deps chromium
 
       - name: Run E2E suite
+        if: steps.escopo.outputs.rodar == 'true'
         # So as specs autossuficientes: elas navegam o app com dados de
         # demonstracao. As demais exigem Supabase real (servico, org,
         # credencial de usuario) e um backend vivo; rodar sem isso produz
@@ -162,6 +177,7 @@ jobs:
           VITE_SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
 
       - name: "Suíte de garantias de acesso (RLS) — etapa 285"
+        if: steps.escopo.outputs.rodar == 'true'
         # Etapa 285 do docs/qa/04-PLANO.md (achado G2-1). e2e/rls-guarantees.spec.ts
         # não usa browser: fala direto com a Data API usando a chave PUBLICÁVEL
         # (pública por projeto, sem privilégio) e prova que `anon` não lê nenhuma
@@ -193,7 +209,7 @@ jobs:
           E2E_USER_B_PASSWORD: ${{ secrets.E2E_USER_B_PASSWORD }}
 
       - name: Upload Playwright report on failure
-        if: failure()
+        if: failure() && steps.escopo.outputs.rodar == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: playwright-report
@@ -201,12 +217,24 @@ jobs:
           retention-days: 7
 
       - name: "Guard: pacote MCP igual ao gerador (etapa 279)"
+        if: steps.escopo.outputs.rodar == 'true'
         # Etapa 279 do docs/qa/04-PLANO.md (achado G8-1). O arquivo
         # supabase/functions/mcp/index.ts e gerado pelo build e versionado:
         # subir uma dependencia sem regerar deixa o deploy importando versao
         # antiga do mcp-js/zod sem nenhum portao avisar. Roda DEPOIS do build
         # de proposito -- e o build que regera o arquivo.
         run: node scripts/ci/check-mcp-bundle.mjs
+
+      - name: Registrar que passou com esta mudança
+        if: success() && steps.escopo.outputs.rodar == 'true' && steps.escopo.outputs.chave != ''
+        run: date -u > .escopo-prova
+
+      - name: Guardar o registro
+        if: success() && steps.escopo.outputs.rodar == 'true' && steps.escopo.outputs.chave != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .escopo-prova
+          key: ${{ steps.escopo.outputs.chave }}
 
   security-scan:
     name: Security Scan (console.log + hardcoded secrets)
