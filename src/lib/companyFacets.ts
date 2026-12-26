@@ -1,6 +1,7 @@
 import {
   getCity,
   getScoreRange,
+  semDigitosCnpj,
   type FacetItem,
   type ScoreRange,
 } from "@/components/lux/company-filters-utils";
@@ -20,6 +21,8 @@ export interface ContagemDeValor {
 export interface ContagensDeEmpresas {
   total: number;
   enriquecidas: number;
+  /** E101: quantas estao sem CNPJ utilizavel (nulo ou menos de 14 digitos). */
+  semCnpj: number;
   setores: ContagemDeValor[];
   cidades: ContagemDeValor[];
   fontes: ContagemDeValor[];
@@ -35,6 +38,7 @@ export interface LinhaDeEmpresa {
   enriched: boolean;
   ipcScore: number;
   lifecycleStage?: string | null;
+  cnpj?: string | null;
 }
 
 const lista = (bruto: unknown): ContagemDeValor[] =>
@@ -61,6 +65,9 @@ export const lerContagens = (bruto: unknown): ContagensDeEmpresas => {
   return {
     total: Number(obj.total ?? 0),
     enriquecidas: Number(obj.enriquecidas ?? 0),
+    // RPC antiga (antes da E101) nao devolve `sem_cnpj`: cai em 0 e a tela
+    // mostra a contagem calculada nas linhas carregadas.
+    semCnpj: Number(obj.sem_cnpj ?? 0),
     setores: lista(obj.setores),
     cidades: lista(obj.cidades),
     fontes: lista(obj.fontes),
@@ -93,6 +100,7 @@ export const contagensDeLinhas = (
 ): ContagensDeEmpresas => ({
   total: linhas.length,
   enriquecidas: linhas.filter((l) => l.enriched).length,
+  semCnpj: linhas.filter((l) => semDigitosCnpj(l.cnpj)).length,
   setores: contar(linhas, (l) => l.sector || "—"),
   cidades: contar(linhas, (l) => getCity(l.location || "") || "—"),
   fontes: contar(linhas, (l) => l.source || "manual"),

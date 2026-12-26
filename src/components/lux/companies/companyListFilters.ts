@@ -100,6 +100,15 @@ export function aplicaFiltrosServidor<Q>(
     q = q.eq("starred", true);
   }
 
+  // E101 (G02-D8): "Sem CNPJ" — a mesma regra da tela e da rotina de
+  // enriquecimento: nulo, vazio ou menos de 14 digitos. O PostgREST nao conta
+  // digitos, entao um CNPJ curto gravado por importacao antiga entra aqui pelo
+  // `not.like` das 14 posicoes; CNPJ formatado com mascara so aparece quando o
+  // banco o guardou so com digitos (regra de `validateCompany`).
+  if (filtros.onlyWithoutCnpj) {
+    q = q.or("cnpj.is.null,cnpj.eq.,cnpj.not.like.____________");
+  }
+
 
   // Situação: as duas marcadas (ou nenhuma) equivalem a não filtrar.
   if (filtros.selectedStatus.size === 1) {
