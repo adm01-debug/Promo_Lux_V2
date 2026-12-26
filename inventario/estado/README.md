@@ -6,7 +6,7 @@ arquivo em vez de corrigir à mão.
 
 | Arquivo | Como gerar | O que tem |
 |---|---|---|
-| `edges.json` | `npm run inventario:edges` (`node scripts/inventario/gerar-repo.mjs`, exige `ripgrep`) | as 58 edge functions de `supabase/functions/`: linhas, segredos lidos (`Deno.env.get`) e quem invoca cada uma (`src/`, migrations, outras edges, `e2e/`, CI) |
+| `edges.json` | `npm run inventario:edges` (`node scripts/inventario/gerar-repo.mjs`, exige `ripgrep`) | as 79 edge functions de `supabase/functions/`: linhas, segredos lidos (`Deno.env.get`) e quem invoca cada uma (`src/`, migrations, outras edges, `e2e/`, CI) |
 | `tabelas-uso.json` (não versionado) | `node scripts/inventario/gerar-repo.mjs < lista-de-tabelas.txt` | quantos `.from('tabela')` cada tabela tem em `src/` e `supabase/functions/` |
 | `crons.json` | `npm run inventario:crons` (`node scripts/inventario/gerar-crons.mjs`) | os agendamentos `pg_cron` **declarados nas migrations**: nome, expressão, alvo (edge function ou função SQL) e a migration que manda |
 
@@ -24,7 +24,7 @@ arquivo em vez de corrigir à mão.
   edge function que saiu do repositório continua funcionando (o deploy roda sem `--prune`), então cruze
   com `supabase/functions/retired.txt` antes de concluir qualquer coisa.
 - **Contar `cron.schedule` com grep de uma linha subconta.** `grep -rhoE "cron\.schedule\('[^']+'"`
-  devolve 18 porque não casa as chamadas quebradas em várias linhas; o estado real do versionado tem 46.
+  devolve 18 porque não casa as chamadas quebradas em várias linhas; o estado real do versionado tem 61.
   Foi assim que `send-scheduled-reports-hourly`
   (`supabase/migrations/20261121230000_scheduled_reports_bulk_imports_role_permissions.sql:355`) foi
   classificado como "não versionado" estando versionado.
