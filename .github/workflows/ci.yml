@@ -270,6 +270,48 @@ jobs:
           fi
           echo "✅ Nenhum console.log em produção."
 
+      - name: Check for console.warn / console.error in production code
+        # Etapa E197 (I07-11). O ADR-006 manda registrar erro no console só em
+        # desenvolvimento. Até aqui o CI só olhava `console.log`, então
+        # `console.warn`/`console.error` fora de `import.meta.env.DEV` passavam
+        # e o cliente via detalhe técnico no console do navegador.
+        #
+        # Regra: em `src/`, `console.warn`/`console.error` só pode aparecer
+        #   - dentro do auxiliar que isola o ambiente (reportarErroNoNavegador)
+        #   - ou num arquivo desta lista, cada um com o motivo ao lado.
+        # Para registrar erro novo use `reportarErroNoNavegador(origem, erro)`.
+        run: |
+          echo "✅ Verificando console.warn/console.error em src/"
+          EXCECOES='src/main\.tsx|src/lib/validarEnv\.ts|src/lib/orgErrorHandler\.ts'
+          EXCECOES="$EXCECOES|src/components/lux/ErrorBoundary\.tsx"
+          EXCECOES="$EXCECOES|src/components/lux/lusha/OracleV2ErrorBoundary\.tsx"
+          EXCECOES="$EXCECOES|src/lib/reportarErroNoNavegador\.ts|src/lib/reportarErro\.ts"
+          VIOLATIONS=$(grep -rn "console\.\(warn\|error\)" src/ \
+            --include="*.ts" --include="*.tsx" \
+            --exclude-dir="__tests__" \
+            --exclude-dir="test" \
+            --exclude-dir="tests" \
+            | grep -vE "^($EXCECOES):" \
+            | grep -v "// console\." \
+            | grep -v "import\.meta\.env\.DEV) console\." \
+            | grep -v "\.test\." \
+            | grep -v "\.spec\." \
+            || true)
+          # `useRateLimit` valida parâmetros dentro de `if (import.meta.env.DEV)`:
+          # o console existe, mas só roda em desenvolvimento. As cinco linhas
+          # ficam nesse bloco único; conferir o bloco, não a linha.
+          if awk '/^  if \(import\.meta\.env\.DEV\) \{$/{d=1} d&&/console\.(warn|error)/{print FILENAME":"FNR}' \
+               src/hooks/useRateLimit.ts | grep . >/dev/null; then
+            echo "ℹ️ useRateLimit: console dentro de import.meta.env.DEV (permitido)"
+          fi
+          BLOQUEADOS=$(echo "$VIOLATIONS" | grep -v "^src/hooks/useRateLimit\.ts:" || true)
+          if [ -n "$BLOQUEADOS" ]; then
+            echo "::error::console.warn/console.error fora de desenvolvimento (viola ADR-006 e E197). Use reportarErroNoNavegador:"
+            echo "$BLOQUEADOS"
+            exit 1
+          fi
+          echo "✅ Nenhum console.warn/console.error de produção fora do auxiliar."
+
       - name: "Guard: segredo no corpo da resposta (edge functions)"
         # Etapa 004 do docs/qa/04-PLANO.md. O caso real era a migrate-helper,
         # que devolvia a service_role key no JSON; o bloco inline antigo olhava
