@@ -82,6 +82,8 @@ describe("cabeçalhos de segurança do site (A-012)", () => {
       .filter((f) => /\.tsx?$/.test(f) && !/(^|\/)(__tests__|test)\/|\.(test|spec)\./.test(f))
       .filter((f) => {
         const texto = readFileSync(`${raiz}/src/${f}`, "utf8");
+        // Só analisa quem cita o domínio: analisar todo o src estoura o tempo na CI.
+        if (!texto.includes("nominatim.openstreetmap.org")) return false;
         const fonte = ts.createSourceFile(f, texto, ts.ScriptTarget.Latest);
         return impressora.printFile(fonte).includes("nominatim.openstreetmap.org");
       });
