@@ -17,13 +17,13 @@ instrumentarFetchComTraceparent({ origem: import.meta.env.VITE_SUPABASE_URL ?? "
 // `error-report` (etapa 291) — sem isso um usuário com tela branca não deixava
 // rastro nenhum e o problema só aparecia se ele reclamasse.
 window.addEventListener("unhandledrejection", (event) => {
-  console.error("[UnhandledRejection]", event.reason);
+  if (import.meta.env.DEV) console.error("[UnhandledRejection]", event.reason);
   reportarErro("unhandledrejection", event.reason);
   event.preventDefault();
 });
 
 window.addEventListener("error", (event) => {
-  console.error("[GlobalError]", event.error ?? event.message);
+  if (import.meta.env.DEV) console.error("[GlobalError]", event.error ?? event.message);
   reportarErro("error", event.error ?? event.message);
 });
 
