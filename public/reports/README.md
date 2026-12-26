@@ -23,16 +23,23 @@ Levantado em **2026-01-02** (E194 / A-169).
 | `round29-preflight.json` | `scripts/gen-round29-preflight.ts` | simulação |
 | `round36-instagram-preflight.json` | `scripts/gen-round36-preflight.ts` | simulação (Instagram) |
 | `web-scrape-baseline.json`, `web-scrape-current.json`, `web-scrape-round17.json` | `scripts/gen-web-scrape-reports.ts` | simulação de web-scrape |
-| `baseline.json`, `current.json` | `scripts/gen-legacy-baseline.ts`, `scripts/gen-current-report.ts` | **nunca gerados** — ver abaixo |
+| `baseline.json`, `current.json` | `scripts/gen-legacy-baseline.ts`, `scripts/gen-current-report.ts` | simulação (requer `bun`) — gerados em 2026-01-02 |
 
-## O que está quebrado (pendente, não corrigido em E194)
+## `baseline.json` e `current.json` (gerados em 2026-01-02)
 
-Os dois painéis `src/components/lux/monitoring/MonteCarloReportPanel.tsx:37` e
-`src/components/lux/monitoring/ResilienceReport.tsx:117` instruem a gerar
-`public/reports/baseline.json` e `public/reports/current.json`. Esses dois geradores usam **`Bun.write`** e o
-repositório não tem Bun (`which bun` → nada, sem `bun.lockb`), então o estado vazio dos painéis é o estado
-normal de hoje. Para sair desse estado: trocar `Bun.write` por `node:fs` nos dois scripts e rodar com
-`npx tsx`. Não foi feito em E194 porque é mudança de código, fora do escopo de documentação.
+Os painéis `MonteCarloReportPanel.tsx` e `ResilienceReport.tsx` mostravam o estado vazio porque esses dois
+arquivos nunca tinham sido gerados. Gerados agora:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"   # o bun instalado na máquina não está no PATH padrão
+bun scripts/gen-legacy-baseline.ts     # -> public/reports/baseline.json
+bun scripts/gen-current-report.ts      # -> public/reports/current.json
+```
+
+Resultado: sucesso médio **73,3%** na política legada (30/3600/5) contra **75,1%** na otimizada (5/300/6),
+**300 cenários** (o script pede 500, mas `generateScenarios` devolve 300 fixos). São simulações — valem para comparar política, não como taxa de entrega real.
+
+Regerar depois de mudar `src/lib/resilience/simulator.ts` ou `scenarios.ts`.
 
 ## Não publicar como resultado
 

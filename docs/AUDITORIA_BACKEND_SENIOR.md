@@ -1,7 +1,7 @@
 # Auditoria Back-End Sênior — LUX IA
 
 > ⚠️ **DOCUMENTO SUPERADO — não usar como situação atual.** Retrato de 2025 que não vale mais.
-> O estado real está em [`docs/12-auditoria-exaustiva-*.md`](12-auditoria-exaustiva-2026-01-02.md) e em
+> O estado real está em [`auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md`](auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md) e em
 > [`docs/LGPD.md`](LGPD.md). Mantido só como histórico (regra de zero perda de trabalho).
 
 
