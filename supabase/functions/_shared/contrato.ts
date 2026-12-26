@@ -245,8 +245,11 @@ export function codigoDaFalha(
       return "formato_invalido";
     case "unrecognized_keys":
       return "campo_desconhecido";
-    case "invalid_union":
     case "invalid_union_discriminator":
+      // União discriminada sem o discriminador é campo obrigatório ausente, não
+      // "tipo inválido": o cliente não mandou o campo que escolhe o formato.
+      return ausente(issue, bruto) ? "campo_obrigatorio" : "tipo_invalido";
+    case "invalid_union":
     case "invalid_intersection_types":
       return "tipo_invalido";
     default:

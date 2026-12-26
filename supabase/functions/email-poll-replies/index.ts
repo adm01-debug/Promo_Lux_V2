@@ -5,6 +5,8 @@ import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoPollReplies } from "./schema.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 import { autorizarCronOuUsuario } from "../_shared/acesso-cron-ou-admin.ts";
 import { podeSincronizarConta } from "../_shared/permissao-conta-email.ts";
@@ -85,11 +87,19 @@ Deno.serve(async (req) => {
   let forceRetry = false;
   try {
     if (req.method === "POST") {
-      const body = await req.json().catch(() => ({}));
-      accountFilter = body?.account_id ?? null;
-      const s = body?.scope_type;
+      // `POST` sem corpo e chamada valida: e assim que o agendador pede o
+      // polling de todas as contas ativas.
+      const validado = await validarCorpo(req, CorpoPollReplies, {
+        escopo: "email-poll-replies",
+        headers: corsPara(req),
+        corpoVazioComoObjeto: true,
+      });
+      if (!validado.ok) return validado.resposta;
+      const body = validado.dados;
+      accountFilter = body.account_id ?? null;
+      const s = body.scope_type;
       if (s === "user" || s === "organization") scopeFilter = s;
-      forceRetry = body?.force_retry === true;
+      forceRetry = body.force_retry === true;
     }
   } catch { /* ignore */ }
 
