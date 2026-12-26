@@ -29,11 +29,6 @@ export function stripTags(str: string): string {
   return str.replace(/<[^>]*>/g, "").replace(/<[^>]*$/g, "");
 }
 
-/** Sanitize user input: trim, strip tags, limit length */
-export function sanitizeInput(input: string, maxLength = 1000): string {
-  return stripTags(input).trim().slice(0, maxLength);
-}
-
 /** Sanitize a URL — only allow http(s) and mailto protocols */
 export function sanitizeUrl(url: string): string {
   const trimmed = url.trim();
@@ -42,9 +37,3 @@ export function sanitizeUrl(url: string): string {
   return "";
 }
 
-/** Validate and sanitize email */
-export function sanitizeEmail(email: string): string {
-  const trimmed = email.trim().toLowerCase();
-  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRe.test(trimmed) ? trimmed : "";
-}
