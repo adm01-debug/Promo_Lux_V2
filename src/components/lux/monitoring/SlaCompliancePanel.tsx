@@ -92,7 +92,7 @@ export function SlaCompliancePanel() {
             ))}
           </div>
           <SlaAlertSettingsCard />
-          <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching} className="h-8 gap-2">
+          <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching} className="h-8 gap-2" aria-label="Atualizar indicadores de SLA" title="Atualizar indicadores de SLA">
             <RefreshCw className={cn("h-3.5 w-3.5", isFetching && "animate-spin")} />
           </Button>
         </div>
