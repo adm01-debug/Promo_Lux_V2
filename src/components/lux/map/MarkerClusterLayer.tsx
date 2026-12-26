@@ -4,6 +4,8 @@ import L from "leaflet";
 import "leaflet.markercluster";
 import { CompanyWithCoords, getMarkerIcon } from "./MapMarkerIcons";
 import { popupDaEmpresa } from "./popupEmpresa";
+import { Circle } from "react-leaflet";
+import type { Ponto } from "@/lib/geo";
 
 export interface CentroDoRaio {
   lat: number;
@@ -102,7 +104,7 @@ export const MarkerClusterLayer = ({
     map.addLayer(cluster);
     clusterRef.current = cluster;
 
-    if (companies.length > 0) {
+    if (companies.length > 0 && !centro) {
       const bounds = L.latLngBounds(companies.map((c) => [c.lat, c.lng]));
       map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
     }
@@ -110,7 +112,7 @@ export const MarkerClusterLayer = ({
     return () => {
       if (clusterRef.current) map.removeLayer(clusterRef.current);
     };
-  }, [companies, map]);
+  }, [companies, map, centro, onUsarEmpresaComoCentro]);
 
   // Alcance do raio: circulo geodesico (o raio e medido em km, nao em pixels).
   useEffect(() => {
