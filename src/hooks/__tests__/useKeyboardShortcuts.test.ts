@@ -70,3 +70,31 @@ describe("useKeyboardShortcuts — layout do teclado", () => {
     input.remove();
   });
 });
+
+describe("O23-atalho-avancar — Alt+→ avançar no histórico", () => {
+  it("chama goForward quando há para onde avançar", () => {
+    const onForward = vi.fn();
+    renderHook(() => useKeyboardShortcuts({ onNavigate: vi.fn(), onToggleSidebar: vi.fn(), onForward, canGoForward: true }));
+    const ev = dispara({ key: "ArrowRight", code: "ArrowRight", altKey: true });
+    expect(onForward).toHaveBeenCalledTimes(1);
+    expect(ev.defaultPrevented).toBe(true);
+  });
+
+  it("não faz nada quando não há histórico à frente", () => {
+    const onForward = vi.fn();
+    renderHook(() => useKeyboardShortcuts({ onNavigate: vi.fn(), onToggleSidebar: vi.fn(), onForward, canGoForward: false }));
+    dispara({ key: "ArrowRight", code: "ArrowRight", altKey: true });
+    expect(onForward).not.toHaveBeenCalled();
+  });
+
+  it("não intercepta Alt+→ enquanto o usuário digita", () => {
+    const onForward = vi.fn();
+    renderHook(() => useKeyboardShortcuts({ onNavigate: vi.fn(), onToggleSidebar: vi.fn(), onForward, canGoForward: true }));
+    const input = document.createElement("input");
+    document.body.appendChild(input);
+    input.focus();
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", code: "ArrowRight", altKey: true, bubbles: true, cancelable: true }));
+    expect(onForward).not.toHaveBeenCalled();
+    input.remove();
+  });
+});

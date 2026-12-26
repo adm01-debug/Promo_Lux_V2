@@ -33,6 +33,11 @@ export interface WarmupState {
   last_reset_date: string;
 }
 
+/** Linha de progresso do aquecimento de uma campanha, com o nome dela. */
+export interface WarmupProgresso extends WarmupState {
+  campaign_name: string | null;
+}
+
 export interface WarmupInput {
   start_per_day: number;
   daily_increment: number;
@@ -119,4 +124,35 @@ export function useWarmupProfile() {
   });
 
   return { ...profileQuery, save, remove };
+}
+
+/**
+ * Progresso do aquecimento por campanha: em que dia do ramp-up cada campanha
+ * está e quantos e-mails já saíram hoje. Usado no painel de configurações.
+ */
+export function useWarmupProgresso() {
+  const { user } = useAuth();
+  return useQuery({
+    queryKey: ["warmup-progresso", user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const { data, error } = await db
+        .from("campaign_warmup_state")
+        .select("campaign_id, current_day, emails_sent_today, last_reset_date, campaigns(name)")
+        .order("current_day", { ascending: false })
+        .limit(20);
+      if (error) throw error;
+      return (data ?? []).map((l) => {
+        const linha = l as unknown as WarmupProgresso & { campaigns?: { name: string | null } | null };
+        return {
+          campaign_id: linha.campaign_id,
+          current_day: linha.current_day,
+          emails_sent_today: linha.emails_sent_today,
+          last_reset_date: linha.last_reset_date,
+          campaign_name: linha.campaigns?.name ?? null,
+        } satisfies WarmupProgresso;
+      });
+    },
+    staleTime: 60_000,
+  });
 }

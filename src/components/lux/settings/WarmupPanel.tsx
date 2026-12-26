@@ -10,6 +10,7 @@ import {
   WEEKDAY_LABELS,
   dailyLimitFor,
   useWarmupProfile,
+  useWarmupProgresso,
   type WarmupInput,
 } from "@/hooks/useWarmupProfile";
 
@@ -27,6 +28,7 @@ const EMPTY: WarmupInput = {
 /** Painel de aquecimento de domínio: teto diário de envio por organização. */
 export function WarmupPanel() {
   const { data: profile, isLoading, save, remove } = useWarmupProfile();
+  const { data: progresso } = useWarmupProgresso();
   const confirmarAcao = useConfirmarAcao();
   const [form, setForm] = useSyncedState<WarmupInput>(
     profile
@@ -217,6 +219,29 @@ export function WarmupPanel() {
               fica estável.
             </span>
           </div>
+
+          {progresso && progresso.length > 0 && (
+            <div className="space-y-2 rounded-lg border p-3">
+              <p className="text-sm font-medium text-foreground">Progresso por campanha</p>
+              <ul className="space-y-1">
+                {progresso.map((p) => {
+                  const hoje = dailyLimitFor(formAtual, p.current_day);
+                  return (
+                    <li
+                      key={p.campaign_id}
+                      className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground"
+                    >
+                      <span className="text-foreground">{p.campaign_name ?? "Campanha sem nome"}</span>
+                      <span>
+                        dia <strong className="text-foreground">{p.current_day}</strong> de {formAtual.ramp_days} ·{" "}
+                        <strong className="text-foreground">{p.emails_sent_today}</strong> de {hoje} e-mails hoje
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
 
           <Button disabled={save.isPending} onClick={() => save.mutate(formAtual)}>
             {save.isPending ? (
