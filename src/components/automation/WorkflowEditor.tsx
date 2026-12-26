@@ -1,8 +1,26 @@
 import { useState, useCallback } from "react";
 import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  arrayMove,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import {
   Trash2,
   ChevronUp,
   ChevronDown,
+  GripVertical,
   Mail,
   Clock,
   GitBranch,
@@ -456,9 +474,25 @@ export function WorkflowEditor({
       if (idx < 0) return prev;
       const next = idx + dir;
       if (next < 0 || next >= prev.length) return prev;
-      const arr = [...prev];
-      [arr[idx], arr[next]] = [arr[next], arr[idx]];
-      return arr;
+      return arrayMove(prev, idx, next);
+    });
+  }, []);
+
+  // E102: arrastar para reordenar, com o teclado do dnd-kit e os botões
+  // subir/descer mantidos para quem preferir tecla.
+  const sensores = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
+
+  const aoSoltar = useCallback((evento: DragEndEvent) => {
+    const { active, over } = evento;
+    if (!over || active.id === over.id) return;
+    setSteps((prev) => {
+      const de = prev.findIndex((s) => s.id === active.id);
+      const para = prev.findIndex((s) => s.id === over.id);
+      if (de < 0 || para < 0) return prev;
+      return arrayMove(prev, de, para);
     });
   }, []);
 
@@ -501,15 +535,9 @@ export function WorkflowEditor({
           const meta = STEP_META[step.type];
           const isExpanded = expandedId === step.id;
           return (
-            <div
-              key={step.id}
-              className={cn(
-                "rounded-md border p-2.5",
-                meta.color,
-                "bg-opacity-10",
-              )}
-            >
+            <PassoOrdenavel key={step.id} id={step.id} readOnly={readOnly}>
               <div className="flex items-center gap-2">
+                <PassoAlca id={step.id} indice={idx + 1} readOnly={readOnly} />
                 <span
                   className={cn(
                     "rounded px-1.5 py-0.5 text-[10px] font-medium border flex items-center gap-1 shrink-0",
