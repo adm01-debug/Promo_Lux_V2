@@ -1525,6 +1525,25 @@ BEGIN
     RAISE EXCEPTION 'FALHOU 29: a consulta MCP aceitou: %', array_to_string(_passaram, ' | ');
   END IF;
 
+  -- Varias instrucoes: a aspa simples dentro de "..." ou $$...$$ esconde o `;`
+  -- do portao de texto. Um cursor WITH HOLD criado aqui seria executado no
+  -- COMMIT como service_role, fora do papel de leitura.
+  FOREACH _consulta IN ARRAY ARRAY[
+    $q$select 1 as "'") as a) as t; declare guarda_a001_preso_1 cursor with hold for select to_jsonb(query_to_xml('select public.audit_stream_passphrase()', false, false, '')::text); select 1 from (select * from (select 1 as "'"$q$,
+    $q$select $$'$$) as a) as t; declare guarda_a001_preso_2 cursor with hold for select 1; select 1 from (select * from (select $$'$$$q$
+  ] LOOP
+    BEGIN
+      PERFORM public.run_readonly_query(_consulta);
+      _passaram := _passaram || _consulta;
+    EXCEPTION WHEN invalid_cursor_definition THEN NULL;  -- 42P11: mais de uma instrucao
+    END;
+  END LOOP;
+
+  IF array_length(_passaram, 1) IS NOT NULL
+     OR EXISTS (SELECT 1 FROM pg_cursors WHERE name LIKE 'guarda_a001_preso%') THEN
+    RAISE EXCEPTION 'FALHOU 29h: a consulta MCP executou mais de uma instrucao: %', array_to_string(_passaram, ' | ');
+  END IF;
+
   -- O diagnostico continua enxergando `public` (todas as organizacoes) e catalogo.
   _r := public.run_readonly_query(format('select name from public.organizations where id = %L', _org));
   IF _r -> 0 ->> 'name' IS DISTINCT FROM 'Guard A-001' THEN

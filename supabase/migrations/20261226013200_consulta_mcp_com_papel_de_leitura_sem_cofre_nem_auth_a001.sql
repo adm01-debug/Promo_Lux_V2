@@ -14,13 +14,30 @@
 -- Agora o dono da funcao e' `mcp_leitor`, sem login e sem ser membro de nenhum
 -- outro papel: SELECT em `public` e o que o PostgreSQL da' a qualquer um
 -- (`pg_catalog`, `information_schema`). Dentro de funcao SECURITY DEFINER o
--- PostgreSQL recusa trocar de papel, entao a consulta nao tem como voltar.
+-- PostgreSQL recusa trocar de papel.
 -- `BYPASSRLS` porque o diagnostico da plataforma enxerga todas as organizacoes,
 -- como antes. A lista de palavras continua na funcao como segunda camada.
 --
--- Muda para quem consulta: funcoes de `public` (execute so' de service_role),
--- `cron.job_run_details` e o texto das consultas de outras sessoes deixam de
--- estar ao alcance. Nada passa a estar.
+-- Trocar o dono nao basta: `EXECUTE ... INTO` aceita varias instrucoes, e um
+-- `DECLARE ... CURSOR WITH HOLD` so' e' executado no COMMIT, fora da funcao,
+-- como `service_role`. Medido: com so' a troca de dono, uma chamada criava o
+-- cursor e a seguinte lia a chave do cofre. A consulta passa a ser aberta como
+-- cursor da propria funcao, e o PostgreSQL recusa texto com mais de uma
+-- instrucao (42P11) antes de executar qualquer uma. O resto do corpo e' o de
+-- 20261217230000.
+--
+-- Muda para quem consulta: deixam de estar ao alcance as funcoes de `public`
+-- (execute so' de service_role) e as views `security_invoker` que as chamam; os
+-- esquemas `extensions` (inclui `pg_stat_statements` e `pg_trgm`), `storage`,
+-- `cron` e `supabase_migrations`; e o texto das consultas de outras sessoes.
+-- Nada passa a estar. Nenhum codigo do repositorio depende disso.
+--
+-- FICA ABERTO, e nao e' resolvido aqui: o pg_net (v0.20.4, a versao de
+-- producao) faz `grant all on all tables in schema net to PUBLIC`. Se o banco
+-- vivo mantem isso, a consulta ainda le `net.http_request_queue`, onde as
+-- rotinas agendadas deixam a chave `service_role` no cabecalho ate o envio.
+-- Privilegio de PUBLIC nao se retira de um papel so'. Nao verificado em
+-- producao.
 --
 -- A rota (`mcp-query`, admin de plataforma com service_role) nao muda: mesma
 -- assinatura e mesmos privilegios de execucao.
@@ -33,6 +50,76 @@ BEGIN
   END IF;
 END;
 $$;
+
+CREATE OR REPLACE FUNCTION public.run_readonly_query(query text, max_rows integer DEFAULT 1000)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
+AS $function$
+DECLARE
+  v_sql        text := btrim(coalesce(query, ''));
+  v_sem_string text;
+  c            refcursor;
+  resultado    jsonb;
+BEGIN
+  v_sql := btrim(rtrim(v_sql, ';'));
+
+  IF v_sql = '' THEN
+    RAISE EXCEPTION 'run_readonly_query: consulta vazia' USING ERRCODE = '22023';
+  END IF;
+
+  -- Literal de string vira vazio: palavra dentro de string e dado, nao comando.
+  v_sem_string := regexp_replace(v_sql, '''(?:[^'']|'''')*''', '''''', 'g');
+
+  -- Portao positivo.
+  IF v_sem_string !~* '^(select|with)\s' THEN
+    RAISE EXCEPTION 'run_readonly_query: apenas SELECT e WITH sao aceitos'
+      USING ERRCODE = '42501';
+  END IF;
+
+  -- Portao negativo (qualquer posicao, inclusive dentro de CTE).
+  IF v_sem_string ~* '\m(insert|update|delete|merge|drop|truncate|alter|create|grant|revoke|copy|call|vacuum|reindex|refresh|comment|prepare|execute|lock|listen|notify|import|security|do)\M' THEN
+    RAISE EXCEPTION 'run_readonly_query: comando de escrita ou DDL nao permitido'
+      USING ERRCODE = '42501';
+  END IF;
+
+  -- A-001: cofre, autenticacao e catalogo de credenciais ficam fora do alcance,
+  -- mesmo para admin de plataforma. SECURITY DEFINER enxerga tudo; o portao
+  -- abaixo e o que impede esta rota de virar extrator de segredo.
+  IF v_sem_string ~* '\m(vault|auth|pgsodium|supabase_vault)\s*\.'
+     OR v_sem_string ~* '\m(decrypted_secrets|pg_authid|pg_shadow|pg_user_mapping|user_mapping_options)\M' THEN
+    RAISE EXCEPTION 'run_readonly_query: leitura de cofre, autenticacao ou credencial nao permitida'
+      USING ERRCODE = '42501';
+  END IF;
+
+  -- Instrucao unica.
+  IF v_sem_string ~ ';' THEN
+    RAISE EXCEPTION 'run_readonly_query: apenas uma instrucao por chamada'
+      USING ERRCODE = '42501';
+  END IF;
+
+  -- Defesa principal: em transacao somente leitura o Postgres recusa escrita
+  -- mesmo que algo passe pelos portoes acima.
+  PERFORM set_config('default_transaction_read_only', 'on', true);
+  PERFORM set_config('transaction_read_only', 'on', true);
+  PERFORM set_config('statement_timeout', '10000', true);
+
+  -- Cursor, e nao `EXECUTE ... INTO`: cursor so' abre com uma instrucao. Os
+  -- portoes de texto acima se confundem com aspas simples dentro de "..." ou
+  -- $$...$$; quem garante a instrucao unica e' o PostgreSQL, aqui.
+  OPEN c FOR EXECUTE format(
+    'SELECT coalesce(jsonb_agg(to_jsonb(t)), ''[]''::jsonb)
+       FROM (SELECT * FROM (%s) AS consulta LIMIT %s) AS t',
+    v_sql,
+    greatest(1, least(coalesce(max_rows, 1000), 10000))
+  );
+  FETCH c INTO resultado;
+  CLOSE c;
+
+  RETURN coalesce(resultado, '[]'::jsonb);
+END;
+$function$;
 
 -- Sem ser membro, quem aplica a migration nao consegue entregar a funcao ao
 -- papel nem redefini-la depois.

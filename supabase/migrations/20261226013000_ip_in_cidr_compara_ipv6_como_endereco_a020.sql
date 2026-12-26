@@ -14,6 +14,14 @@
 -- bloco) devolve false, como ja acontecia no IPv4. O endereco testado nao pode
 -- trazer `/`: quem chega e' um endereco, nunca um bloco.
 --
+-- A CHECK `ip_allowlist_cidr_format` aceita regra IPv6 malformada
+-- ('2001:db8:1:2:/64', '2804:14c:5bb1:8000/64', '2001:db8::/032'). Pela
+-- comparacao de texto algumas casavam; como `inet` nao casam nunca, e uma regra
+-- assim, sozinha e com a restricao ligada, tranca o proprio admin do lado de
+-- fora. `ip_allowlist_cidr_inet` passa a recusa-las na gravacao. NOT VALID: nao
+-- revalida linha antiga (o retrato de producao tem 0), entao a migration nao
+-- falha por dado existente.
+--
 -- Mesma assinatura: CREATE OR REPLACE preserva os privilegios. Nao liga a
 -- restricao em nenhuma organizacao.
 -- =============================================================================
@@ -34,3 +42,7 @@ EXCEPTION WHEN data_exception THEN
   RETURN false;
 END;
 $function$;
+
+ALTER TABLE public.ip_allowlist DROP CONSTRAINT IF EXISTS ip_allowlist_cidr_inet;
+ALTER TABLE public.ip_allowlist
+  ADD CONSTRAINT ip_allowlist_cidr_inet CHECK (cidr::inet IS NOT NULL) NOT VALID;
