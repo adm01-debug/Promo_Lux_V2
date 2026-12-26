@@ -1333,4 +1333,66 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 28) A-015: papel na organizacao — hierarquia completa e vinculo morto
+-- -----------------------------------------------------------------------------
+-- `has_org_role` divergiu entre producao e replay: uma versao esquecia o
+-- `manager`, a outra deixava passar quem tinha sido removido ou desligado.
+-- =============================================================================
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _papeis text[] := ARRAY['viewer', 'sdr', 'manager', 'admin'];
+  _ids uuid[] := ARRAY[gen_random_uuid(), gen_random_uuid(), gen_random_uuid(), gen_random_uuid()];
+  _i integer;
+  _j integer;
+  _estado integer;
+BEGIN
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  SELECT u, 'a015-papel-' || u || '@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'
+    FROM unnest(_ids || _dono) u;
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard papel', 'guard-papel-' || substr(_org::text, 1, 8), _dono);
+  FOR _i IN 1..4 LOOP
+    INSERT INTO public.organization_members (organization_id, user_id, role)
+    VALUES (_org, _ids[_i], _papeis[_i]::public.app_role);
+  END LOOP;
+
+  -- Vinculo ativo: cada papel alcanca o proprio degrau e os de baixo.
+  FOR _i IN 1..4 LOOP
+    FOR _j IN 1..4 LOOP
+      IF public.has_org_role(_org, _ids[_i], _papeis[_j]::public.app_role) IS DISTINCT FROM (_i >= _j) THEN
+        RAISE EXCEPTION 'FALHOU 28: % exigindo % deveria dar %', _papeis[_i], _papeis[_j], (_i >= _j);
+      END IF;
+    END LOOP;
+  END LOOP;
+
+  -- Removido (lixeira) e desligado pelo AD: nenhum degrau, nem viewer.
+  FOR _estado IN 1..2 LOOP
+    UPDATE public.organization_members
+       SET deleted_at = CASE _estado WHEN 1 THEN now() END,
+           scim_active = (_estado = 1)
+     WHERE organization_id = _org;
+    FOR _i IN 1..4 LOOP
+      FOR _j IN 1..4 LOOP
+        IF public.has_org_role(_org, _ids[_i], _papeis[_j]::public.app_role) THEN
+          RAISE EXCEPTION 'FALHOU 28b: vinculo % de % ainda passa como %',
+            CASE _estado WHEN 1 THEN 'removido' ELSE 'desligado pelo AD' END, _papeis[_i], _papeis[_j];
+        END IF;
+      END LOOP;
+    END LOOP;
+    -- O dono nao pode ficar trancado fora da propria organizacao.
+    IF NOT public.has_org_role(_org, _dono, 'admin'::public.app_role) THEN
+      RAISE EXCEPTION 'FALHOU 28c: o dono perdeu o papel de admin';
+    END IF;
+  END LOOP;
+
+  RAISE NOTICE 'OK: hierarquia de papeis completa e vinculo morto sem papel';
+END;
+$$;
+
 ROLLBACK;
