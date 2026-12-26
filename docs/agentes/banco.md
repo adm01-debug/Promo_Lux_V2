@@ -144,7 +144,8 @@ seções 2 e 3 juntas: relação grande, com `SO CRESCE` e sem função de limpe
    `.txt` correspondente **na mesma migration**.
 9. Runbooks: `docs/runbooks/migrations.md`, `docs/runbooks/migration-template.md`,
    `docs/runbooks/disaster-recovery.md`. ERD e tabelas principais: `docs/erd.md`,
-   `docs/schema-tabelas-principais.md`.
+   `docs/schema-tabelas-principais.md` (indice; o schema completo esta em
+   `docs/contexto/supabase/`, na branch `contexto`).
 
 Sessões paralelas commitam no mesmo repo e miram o mesmo banco: re-sync antes de editar e confira o maior
 timestamp em `supabase/migrations/` **e** as PRs abertas tocando a pasta antes de criar arquivo.
