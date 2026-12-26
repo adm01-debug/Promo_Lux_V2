@@ -7,7 +7,7 @@ import { DataError } from "@/components/lux/DataError";
 import { AnimatedCounter } from "./AnimatedCounter";
 import { CustomTooltip } from "./AnalyticsChartTooltip";
 import { useAtribuicao } from "./useAtribuicao";
-import type { ModeloAtribuicao } from "@/lib/attribution";
+import { ROTULO_DO_CANAL, type ModeloAtribuicao } from "@/lib/attribution";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 16 },
@@ -96,6 +96,39 @@ export const AttributionTab = () => {
               </p>
             </motion.div>
           </div>
+
+          {data.canais && data.canais.length > 0 && (
+            <motion.div custom={4} variants={cardVariants} initial="hidden" animate="visible" className="glass rounded-lg p-5">
+              <h3 className="text-sm font-semibold text-foreground mb-1">Receita por canal</h3>
+              <p className="text-xs text-muted-foreground mb-4">
+                Ligação, reunião, LinkedIn e e-mail passam a contar como toque, além da campanha.
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs">
+                  <thead>
+                    <tr className="text-muted-foreground border-b border-border/50">
+                      <th className="text-left font-medium py-2">Canal</th>
+                      <th className="text-right font-medium py-2">Negócios</th>
+                      <th className="text-right font-medium py-2">Toques</th>
+                      <th className="text-right font-medium py-2">Receita</th>
+                      <th className="text-right font-medium py-2">Participação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.canais.map((c) => (
+                      <tr key={c.canal} className="border-b border-border/20">
+                        <td className="py-2 text-foreground">{ROTULO_DO_CANAL[c.canal]}</td>
+                        <td className="py-2 text-right font-mono text-foreground">{c.negocios}</td>
+                        <td className="py-2 text-right font-mono text-muted-foreground">{c.toques}</td>
+                        <td className="py-2 text-right font-mono text-foreground">{moeda(c.receita)}</td>
+                        <td className="py-2 text-right font-mono text-foreground">{c.participacao.toFixed(1)}%</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </motion.div>
+          )}
 
           {data.campanhas.length === 0 ? (
             <div className="glass rounded-lg p-10 text-center">
