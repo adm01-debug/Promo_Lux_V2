@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f78f98c74c` · branch `main` · 2026-12-26 20:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `32a0f3b12f` · branch `main` · 2026-12-26 21:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2401,6 +2401,7 @@ _nenhum item encontrado_
 | `TWENTY_FOUR_HOURS_MS` | `24` | `src/hooks/useInstagramResults.ts` |
 | `INSTAGRAM_RESULTS_LIMIT` | `500` | `src/hooks/useInstagramResults.ts` |
 | `RECHECK_MS` | `60` | `src/hooks/useIpBlockedNotice.ts` |
+| `CHAVE_ANTIGA` | `"lusha-dm:notif-prefs:v1"` | `src/hooks/useLushaNotifPrefs.ts` |
 | `MAX_UNREAD` | `99` | `src/hooks/useNotificationCount.ts` |
 | `CHAVE_NOVIDADES_ADMIN` | `"admin-novidades"` | `src/hooks/useNovidadesAdmin.ts` |
 | `LIMITE_DE_NOVIDADES` | `50` | `src/hooks/useNovidadesAdmin.ts` |
@@ -3215,7 +3216,7 @@ _nenhum item encontrado_
 | Falha ao adicionar | `src/hooks/useIpAllowlist.ts` |
 | Falha ao alterar | `src/hooks/useIpAllowlist.ts` |
 | Falha ao remover | `src/hooks/useIpAllowlist.ts` |
-| … +207 linhas — lista completa em `context.json` | |
+| … +208 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3259,7 +3260,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3452 testes em 421 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3476 testes em 425 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3355,6 +3356,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx` | 10 | CompanyDetailModal — acoes do rodape · le os dados do Google Meu Negocio escopados pela organizacao ativa · nao exibe mais o botao Iniciar Sequencia (sem motor de sequencias) · Enviar Email abre o cliente de e-mail do contato principal … |
 | `src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx` | 10 | telas de lista mostram falha em vez de vazio (A-096 / etapa 46) · lixeira: falha do banco aparece no lugar do spinner · lixeira: o aviso oferece tentar de novo · chaves de API: erro n?o deixa a tela como se n?o houvesse chave … |
 | `src/components/lux/lusha/StatusBadge.test.tsx` | 10 | StatusBadge — contrato visual (R34) · renderiza status  · cobre exatamente as 9 chaves conhecidas do map · agrupa todos os estados error* sob label  … |
+| `src/hooks/__tests__/useLushaNotifPrefs.test.ts` | 10 | useLushaNotifPrefs (E051) · grava na conta sem apagar as outras chaves e rele em outra montagem · migra o valor antigo do navegador uma unica vez · o que esta na conta vence o que sobrou no navegador … |
 | `src/hooks/__tests__/usePersistedFilters.test.ts` | 10 | usePersistedFilters · returns default state on first render · persists state updates to localStorage · restores state from localStorage … |
 | `src/lib/__tests__/apiRateLimit.test.ts` | 10 | calcularConsumoDaChave · soma apenas as linhas da hora corrente · converte a contagem em percentual do limite, arredondado · limita o percentual a 100 quando a cota estoura … |
 | `src/lib/__tests__/csv-import.test.ts` | 10 | csv-import · lê arquivo do Excel com  · detecta %s · ignora separador entre aspas ao detectar … |
@@ -3370,6 +3372,7 @@ _nenhum item encontrado_
 | `src/components/lux/lusha/types.test.ts` | 9 | types.ts (R34) — contratos · DeptGroup: label + items · LushaContact aceita nullables e recusa campos ausentes · LushaSession: arrays nullable e status nullable … |
 | `src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx` | 9 | PainelComEstado · mostra a falha com nova tentativa e esconde o conteudo · mostra o esqueleto enquanto carrega · mostra o vazio no lugar do conteudo … |
 | `src/components/lux/monitoring/__tests__/cronFreshness.test.ts` | 9 | expectedIntervalSecs · lê a cadência das formas usadas no projeto · devolve null para expressão fora do subconjunto suportado · evaluateCronFreshness … |
+| `src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx` | 9 | matriz de permissoes travadas (A-008 / etapa 12) · %s aparece travada com explicacao · %s nao tem botao clicavel mesmo com a matriz editavel · uma entidade de negocio continua editavel … |
 | `src/components/lux/settings/__tests__/AccountDeletionPanel.test.tsx` | 9 | AccountDeletionPanel · só libera o botão depois da frase exata de confirmação · confirmar no diálogo envia a frase em maiúsculas e o motivo · avisa, antes de confirmar, que nada é apagado agora e que depois é irreversível … |
 | `src/hooks/__tests__/useDsar.test.ts` | 9 | useDsar · lista os pedidos e os alertas de prazo da organização ativa · registra o pedido do titular e avisa que o prazo de 30 dias começou · falha ao registrar mostra o erro do banco em vez de silenciar … |
 | `src/hooks/__tests__/useKeyboardShortcuts.test.ts` | 9 | useKeyboardShortcuts — layout do teclado · Alt+1 navega no Windows/Linux, onde e.key é o próprio dígito · Alt+1 navega no macOS, onde Option+1 chega como e.key  · Alt+9 abre o Mapa de Empresas, como promete o doc de funcionalidades … |
@@ -3549,6 +3552,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/motivoDeEntregaDeWebhook.test.ts` | 5 | explicarMotivoDaEntrega · explica redirecionamento para a rede interna (A-007) · explica tambem a recusa do endereco cadastrado · devolve a mensagem intacta quando o motivo nao e conhecido … |
 | `src/lib/__tests__/safe-next-path.test.ts` | 5 | safeNextPath · aceita caminho relativo same-origin · recusa destino absoluto com //, evitando open redirect · recusa URL absoluta (http) e javascript: … |
 | `src/lib/__tests__/ta[REDACTED].test.ts` | 5 | proximoVencimento · nao repete quando recurrence e none · avanca um dia, uma semana e um mes · mensal em dia 31 nao transborda para o mes seguinte … |
+| `src/lib/__tests__/tecladoDeBotao.test.ts` | 5 | tecladoComoBotao (E090) · abre com Enter · abre com Espaço e não deixa a página rolar · ignora as demais teclas … |
 | `src/lib/__tests__/write-guard.test.ts` | 5 | exigirLinhaGravada · nao reclama quando o banco devolveu a linha alterada · falha quando a escrita afetou zero linhas (RLS barrou em silencio) · falha tambem quando a resposta veio sem representacao … |
 | `src/lib/resilience/__tests__/compareReport.test.ts` | 5 | buildComparison · classifies improvement, regression and stability · marks new and removed scenarios · computes aggregate deltas and top lists … |
 | `supabase/functions/_shared/__tests__/hiker-espera-invocacao.test.ts` | 5 | HikerClient — teto de espera por invocação · não dorme os 300s do Retry-After: devolve erro retryable para a fila reagendar · ainda tenta de novo quando o recuo cabe no teto, e soma as esperas · para de tentar quando a soma das esperas ultrapassaria o teto informado … |
@@ -3560,10 +3564,7 @@ _nenhum item encontrado_
 | `supabase/functions/gmaps-proxy/__tests__/contingencia-grava.test.ts` | 5 | gmaps-proxy: contingencia com Places grava antes de concluir · usa o gravador compartilhado da etapa 051 · grava antes de dar o job como concluido · nao conclui a tarefa quando nada foi gravado … |
 | `supabase/functions/gmaps-proxy/__tests__/nao-importa-jobs-alheios.test.ts` | 5 | gmaps-proxy: listagem do fornecedor nao importa jobs alheios · nao insere job novo a partir da listagem compartilhada · casa o job local pela organizacao, nao pelo usuario que pediu · atualiza o estado do job local pelo id … |
 | `supabase/functions/prune-job-exports/__tests__/selecao-de-orfaos.test.ts` | 5 | arquivo com linha no banco nunca e candidato · orfao mais velho que a retencao e candidato · orfao dentro da retencao espera a proxima janela · pasta (uuid sem extensao) nunca e apagada, nem se estiver orfa … |
-| `supabase/functions/webhook-dispatcher/__tests__/assinatura-com-horario.test.ts` | 5 | entrega de webhook vai assinada com horário (A-077) · os três cabeçalhos de assinatura viajam juntos · a V2 assina timestamp e corpo, não só o corpo · o formato é o que o guia manda o cliente verificar … |
-| `e2e/instagram-dlq-replay.spec.ts` | 4 | Instagram motor — enqueue → resultados → DLQ replay · ciclo completo: sucesso + DLQ + replay bem-sucedido · Monitoring → aba Instagram (UI) · renderiza painel de conexão e expõe ação de testar credenciais |
-| `e2e/invite-accept.spec.ts` | 4 | Convite — /invite/:token · redireciona visitante não autenticado para /login preservando o token · página de login continua funcional após vir de um convite · não aceita o convite automaticamente (requer ação do usuário) |
-| … +121 linhas — lista completa em `context.json` | | |
+| … +125 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3602,6 +3603,8 @@ _nenhum item encontrado_
 | `notify` | `src/components/lux/workflows/WorkflowCard.tsx` |
 | `invoke(` | `src/hooks/useAuditLogStreams.ts` |
 | `invoke(` | `src/hooks/useDlqReplay.ts` |
+| `notifyOnCancel` | `src/hooks/useLushaNotifPrefs.ts` |
+| `notifyOnFailure` | `src/hooks/useLushaNotifPrefs.ts` |
 | `invoke(` | `src/hooks/useMessageChannels.ts` |
 | `invoke(` | `src/hooks/usePushSubscription.ts` |
 | `invoke(` | `src/hooks/useRateLimit.ts` |
@@ -3764,6 +3767,7 @@ _nenhum item encontrado_
 | apenas copia. Por isso a tela é somente leitura — nada aqui escreve no | `src/hooks/useEspelhoEntidades.ts` |
 | Only if not in a modal or menu (those handle Esc themselves) | `src/hooks/useKeyboardShortcuts.ts` |
 | * Marcador de que o negócio foi perdido — usado no formulário de fechamento. */ | `src/hooks/useLostReasons.ts` |
+| padrão não é escolha do usuário e não pode ocupar a conta antes da de outro PC. | `src/hooks/useLushaNotifPrefs.ts` |
 | - SQL action must be `delete` | `src/hooks/useMembershipAuditLog.ts` |
 | - `old_data` must exist with an explicit `user_id` (cascades that null | `src/hooks/useMembershipAuditLog.ts` |
 | - `actor_id` must be present and equal to `old_data.user_id` (not merely | `src/hooks/useMembershipAuditLog.ts` |
@@ -3849,6 +3853,8 @@ _nenhum item encontrado_
 | * Sanitize user input: trim, strip tags, limit length */ | `src/lib/sanitize.ts` |
 | Aqui ficam apenas transformações determinísticas — nada de I/O — para que | `src/lib/sourceQualityReport.ts` |
 | * Proximo vencimento de uma tarefa recorrente a partir da data de referencia. | `src/lib/ta[REDACTED].ts` |
+| Enter ou Espaço. O Espaço não pode rolar a página. | `src/lib/tecladoDeBotao.ts` |
+| O cartão do negócio vive dentro de um arrastável: o teclado não deve | `src/lib/tecladoDeBotao.ts` |
 | * Compara apenas origem, ignorando caixa e barra final. */ | `src/lib/tracingBrowser.ts` |
 | * A-021: a trava de tentativas (`auth-rate-limit`) é chamada pela tela, então um | `src/lib/turnstile.ts` |
 | * Validacao das variaveis de ambiente exigidas na inicializacao do site. | `src/lib/validarEnv.ts` |
@@ -3954,7 +3960,4 @@ _nenhum item encontrado_
 | * Cliente mínimo: só a RPC é usada, e só com service_role. */ | `supabase/functions/_shared/org-credit-budget.ts` |
 | * Créditos que a chamada deve consumir. Default 1. */ | `supabase/functions/_shared/org-credit-budget.ts` |
 | * `_shared/api-rate-limit.ts` resolve o caso da API publica, onde a contagem | `supabase/functions/_shared/org-function-rate-limit.ts` |
-| * Regra de falha, igual a da etapa 038: FECHADO. Sem decisao da RPC a chamada | `supabase/functions/_shared/org-function-rate-limit.ts` |
-| // A regra espelha a policy de UPDATE de `email_accounts` — polling mexe no | `supabase/functions/_shared/permissao-conta-email.ts` |
-| usa isto para alimentar `places_api_usage`. Erro aqui nao pode parar a | `supabase/functions/_shared/places-fallback.ts` |
-| … +226 linhas — lista completa em `context.json` | |
+| … +229 linhas — lista completa em `context.json` | |

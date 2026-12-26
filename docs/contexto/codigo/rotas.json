@@ -118,6 +118,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMap",
     "useMembershipAuditLog",
@@ -296,6 +297,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
@@ -623,7 +625,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 415
+   "arquivos_puxados": 417
   },
   {
    "protegida": true,
@@ -970,6 +972,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMap",
     "useMembershipAuditLog",
@@ -1135,6 +1138,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
@@ -1443,7 +1447,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 373
+   "arquivos_puxados": 375
   },
   {
    "protegida": false,
@@ -2529,6 +2533,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMap",
     "useMembershipAuditLog",
@@ -2693,6 +2698,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
@@ -3000,7 +3006,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 371
+   "arquivos_puxados": 373
   },
   {
    "id": "companies",
@@ -3096,6 +3102,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMap",
     "useMembershipAuditLog",
@@ -3260,6 +3267,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
@@ -3567,7 +3575,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 371
+   "arquivos_puxados": 373
   },
   {
    "id": "dashboard",
@@ -3663,6 +3671,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMap",
     "useMembershipAuditLog",
@@ -3827,6 +3836,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
@@ -4134,7 +4144,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 371
+   "arquivos_puxados": 373
   },
   {
    "id": "deals",
@@ -4295,12 +4305,13 @@
    ],
    "papeis": [
     "admin",
+    "button",
     "img",
     "manager",
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 68
+   "arquivos_puxados": 69
   },
   {
    "id": "espelho",
@@ -4476,6 +4487,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMap",
     "useMembershipAuditLog",
@@ -4640,6 +4652,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
@@ -4947,7 +4960,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 371
+   "arquivos_puxados": 373
   },
   {
    "id": "icp",
@@ -5280,6 +5293,7 @@
     "useFeatureFlag",
     "useFeatureFlags",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
@@ -5295,6 +5309,7 @@
     "useQuery",
     "useQueryClient",
     "useReassignRecords",
+    "useRef",
     "useRemoveMember",
     "useResetOnChange",
     "useRevokeInvite",
@@ -5317,6 +5332,7 @@
     "useFeatureFlag",
     "useFeatureFlags",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMyOrganizations",
     "useNow",
     "useOracleEnrichContact",
@@ -5388,7 +5404,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 56
+   "arquivos_puxados": 57
   },
   {
    "id": "map",
@@ -6183,6 +6199,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMap",
     "useMembershipAuditLog",
@@ -6347,6 +6364,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
@@ -6654,7 +6672,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 371
+   "arquivos_puxados": 373
   },
   {
    "id": "suppressions",
@@ -6816,6 +6834,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMap",
     "useMembershipAuditLog",
@@ -6980,6 +6999,7 @@
     "useLostReasonStats",
     "useLostReasons",
     "useLushaCreditUsage",
+    "useLushaNotifPrefs",
     "useMFA",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
@@ -7287,7 +7307,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 371
+   "arquivos_puxados": 373
   }
  ],
  "menu": [

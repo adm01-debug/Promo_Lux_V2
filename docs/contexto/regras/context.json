@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f78f98c74ce2845d6d96f2c8f50faab4668edb93",
+  "sha": "32a0f3b12f3074bb71d046515bfb03cdb3c3d1aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-26 20:28 UTC",
-  "files_total": 2077,
-  "code_files": 1782,
-  "code_lines": 256183
+  "generated_at": "2026-12-26 21:08 UTC",
+  "files_total": 2083,
+  "code_files": 1788,
+  "code_lines": 256955
  },
  "version": "1.3.2",
- "facts_hash": "57b39800f150cbdf",
+ "facts_hash": "49603f96a43d7a77",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,9 +276,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 765,
+   ".ts": 770,
    ".sql": 523,
-   ".tsx": 451,
+   ".tsx": 452,
    ".mjs": 30,
    ".py": 7,
    ".js": 5,
@@ -47949,7 +47949,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 466,
+  "components_count": 468,
   "hooks": [
    {
     "name": "useContacts",
@@ -48374,6 +48374,10 @@
    {
     "name": "useLushaCreditUsage",
     "file": "src/hooks/useLushaCreditUsage.ts"
+   },
+   {
+    "name": "useLushaNotifPrefs",
+    "file": "src/hooks/useLushaNotifPrefs.ts"
    },
    {
     "name": "useMFA",
@@ -49269,8 +49273,8 @@
   },
   {
    "module": "src/components",
-   "files": 466,
-   "lines": 76302,
+   "files": 468,
+   "lines": 76608,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -49528,8 +49532,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 169,
-   "lines": 20452,
+   "files": 171,
+   "lines": 20851,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -49754,6 +49758,7 @@
     "src/hooks/useLoginForm.ts",
     "src/hooks/useLostReasons.ts",
     "src/hooks/useLushaCreditUsage.ts",
+    "src/hooks/useLushaNotifPrefs.ts",
     "src/hooks/useMFA.ts",
     "src/hooks/useMembershipAuditLog.ts",
     "src/hooks/useMessageChannels.ts",
@@ -49768,8 +49773,7 @@
     "src/hooks/useOrgMfaPolicy.ts",
     "src/hooks/useOrgProxies.ts",
     "src/hooks/useOrgRateLimit.ts",
-    "src/hooks/useOrganizations.ts",
-    "src/hooks/usePapeisGlobais.ts"
+    "src/hooks/useOrganizations.ts"
    ]
   },
   {
@@ -49834,8 +49838,8 @@
   },
   {
    "module": "src/lib",
-   "files": 163,
-   "lines": 15758,
+   "files": 165,
+   "lines": 15825,
    "tables": [
     "campaigns",
     "companies",
@@ -49987,6 +49991,7 @@
     "src/lib/task-recurrence.ts",
     "src/lib/taxaPorEtapa.test.ts",
     "src/lib/taxaPorEtapa.ts",
+    "src/lib/tecladoDeBotao.ts",
     "src/lib/tracingBrowser.ts",
     "src/lib/turnstile.ts",
     "src/lib/utils.ts",
@@ -49997,8 +50002,7 @@
     "src/lib/write-guard.ts",
     "src/lib/xlsx.test.ts",
     "src/lib/xlsx.ts",
-    "src/lib/__tests__/acaoDeAtalho.test.tsx",
-    "src/lib/__tests__/apiRateLimit.test.ts"
+    "src/lib/__tests__/acaoDeAtalho.test.tsx"
    ]
   },
   {
@@ -51738,6 +51742,7 @@
      "src/hooks/useAuditTrail.ts",
      "src/hooks/useEmailAccountAuditLog.ts",
      "src/hooks/useLushaCreditUsage.ts",
+     "src/hooks/useLushaNotifPrefs.ts",
      "src/hooks/useMembershipAuditLog.ts",
      "src/hooks/useOnboardingState.ts",
      "src/hooks/useOrganizations.ts",
@@ -51751,6 +51756,7 @@
     ],
     "update": [
      "src/components/lux/SettingsView.tsx",
+     "src/hooks/useLushaNotifPrefs.ts",
      "src/hooks/useOnboardingState.ts",
      "src/hooks/useSkin.ts",
      "supabase/functions/profile-avatar/index.ts"
@@ -57660,6 +57666,10 @@
     "msg": "Erro ao remover motivo"
    },
    {
+    "file": "src/hooks/useLushaNotifPrefs.ts",
+    "msg": "Preferência não salva"
+   },
+   {
     "file": "src/hooks/useNextBestActions.ts",
     "msg": "Falha ao dispensar: ${e.message}"
    },
@@ -59000,6 +59010,10 @@
     "text": "* Marcador de que o negócio foi perdido — usado no formulário de fechamento. */"
    },
    {
+    "file": "src/hooks/useLushaNotifPrefs.ts",
+    "text": "padrão não é escolha do usuário e não pode ocupar a conta antes da de outro PC."
+   },
+   {
     "file": "src/hooks/useMembershipAuditLog.ts",
     "text": "- SQL action must be `delete`"
    },
@@ -59338,6 +59352,14 @@
    {
     "file": "src/lib/task-recurrence.ts",
     "text": "* Proximo vencimento de uma tarefa recorrente a partir da data de referencia."
+   },
+   {
+    "file": "src/lib/tecladoDeBotao.ts",
+    "text": "Enter ou Espaço. O Espaço não pode rolar a página."
+   },
+   {
+    "file": "src/lib/tecladoDeBotao.ts",
+    "text": "O cartão do negócio vive dentro de um arrastável: o teclado não deve"
    },
    {
     "file": "src/lib/tracingBrowser.ts",
@@ -68260,6 +68282,11 @@
     "value": "60"
    },
    {
+    "file": "src/hooks/useLushaNotifPrefs.ts",
+    "name": "CHAVE_ANTIGA",
+    "value": "\"lusha-dm:notif-prefs:v1\""
+   },
+   {
     "file": "src/hooks/useNotificationCount.ts",
     "name": "MAX_UNREAD",
     "value": "99"
@@ -69493,6 +69520,66 @@
     "file": "src/components/lux/ActivityFeed.tsx",
     "field": "type",
     "value": "enrichment",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/ActivityFeed.tsx",
+    "field": "type",
+    "value": "deal",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/ActivityFeed.tsx",
+    "field": "type",
+    "value": "enrichment",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/ActivityFeed.tsx",
+    "field": "type",
+    "value": "deal",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/ActivityFeed.tsx",
+    "field": "type",
+    "value": "enrichment",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/ActivityFeed.tsx",
+    "field": "type",
+    "value": "deal",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/ActivityFeed.tsx",
+    "field": "type",
+    "value": "enrichment",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/ActivityFeed.tsx",
+    "field": "type",
+    "value": "deal",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/ActivityFeed.tsx",
+    "field": "type",
+    "value": "deal",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/ActivityFeed.tsx",
+    "field": "type",
+    "value": "enrichment",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/ActivityFeed.tsx",
+    "field": "type",
+    "value": "deal",
     "kind": "compara"
    },
    {
@@ -79468,6 +79555,14 @@
     "name": "mostra "
    },
    {
+    "file": "src/components/lux/__tests__/SettingsView.avisos.test.tsx",
+    "name": "SettingsView — salvar avisos (E051)"
+   },
+   {
+    "file": "src/components/lux/__tests__/SettingsView.avisos.test.tsx",
+    "name": "troca só as chaves da tela e mantém o lusha_dm que está na conta"
+   },
+   {
     "file": "src/components/lux/__tests__/SidebarFooter.test.tsx",
     "name": "Sidebar — P1 Dynamic Footer"
    },
@@ -79802,6 +79897,14 @@
    {
     "file": "src/components/lux/__tests__/WorkflowsView.test.tsx",
     "name": "shows workflow cards when data loads"
+   },
+   {
+    "file": "src/components/lux/__tests__/a11y.botoes.test.ts",
+    "name": "E090 — botão só-ícone tem nome acessível"
+   },
+   {
+    "file": "src/components/lux/__tests__/a11y.botoes.test.ts",
+    "name": "nenhum botão de ícone fica sem aria-label ou title"
    },
    {
     "file": "src/components/lux/__tests__/company-filters-utils.test.ts",
@@ -81180,6 +81283,26 @@
     "name": "uma entidade de negocio continua editavel"
    },
    {
+    "file": "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
+    "name": "restaurar padrao pede confirmacao"
+   },
+   {
+    "file": "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
+    "name": "o clique no botao nao dispara a acao, so abre o aviso"
+   },
+   {
+    "file": "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
+    "name": "confirmar dispara a acao"
+   },
+   {
+    "file": "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
+    "name": "o aviso diz que o reset vale para todos os papeis"
+   },
+   {
+    "file": "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
+    "name": "cancelar nao dispara nada"
+   },
+   {
     "file": "src/components/lux/settings/__tests__/AccountDeletionPanel.test.tsx",
     "name": "AccountDeletionPanel"
    },
@@ -82082,6 +82205,46 @@
    {
     "file": "src/hooks/__tests__/useLushaCreditUsage.test.ts",
     "name": "não consulta nada sem organização ativa"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaNotifPrefs.test.ts",
+    "name": "useLushaNotifPrefs (E051)"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaNotifPrefs.test.ts",
+    "name": "grava na conta sem apagar as outras chaves e rele em outra montagem"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaNotifPrefs.test.ts",
+    "name": "migra o valor antigo do navegador uma unica vez"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaNotifPrefs.test.ts",
+    "name": "o que esta na conta vence o que sobrou no navegador"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaNotifPrefs.test.ts",
+    "name": "se a gravacao falha, avisa e nao descarta o valor antigo"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaNotifPrefs.test.ts",
+    "name": "navegador so com os padroes nao ocupa a conta"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaNotifPrefs.test.ts",
+    "name": "duas mudancas seguidas ficam as duas, mesmo com a primeira lenta"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaNotifPrefs.test.ts",
+    "name": "mudanca feita antes de a leitura chegar continua na tela"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaNotifPrefs.test.ts",
+    "name": "grava so o que mudou, sem reverter o que outro computador alterou"
+   },
+   {
+    "file": "src/hooks/__tests__/useLushaNotifPrefs.test.ts",
+    "name": "gravacao que nao atinge nenhuma linha conta como falha"
    },
    {
     "file": "src/hooks/__tests__/useNovidadesAdmin.test.tsx",
@@ -85442,6 +85605,26 @@
    {
     "file": "src/lib/__tests__/task-recurrence.test.ts",
     "name": "nao muta a data de referencia"
+   },
+   {
+    "file": "src/lib/__tests__/tecladoDeBotao.test.ts",
+    "name": "tecladoComoBotao (E090)"
+   },
+   {
+    "file": "src/lib/__tests__/tecladoDeBotao.test.ts",
+    "name": "abre com Enter"
+   },
+   {
+    "file": "src/lib/__tests__/tecladoDeBotao.test.ts",
+    "name": "abre com Espaço e não deixa a página rolar"
+   },
+   {
+    "file": "src/lib/__tests__/tecladoDeBotao.test.ts",
+    "name": "ignora as demais teclas"
+   },
+   {
+    "file": "src/lib/__tests__/tecladoDeBotao.test.ts",
+    "name": "não deixa o evento vazar para o elemento pai (arraste)"
    },
    {
     "file": "src/lib/__tests__/temaContraste.test.ts",
@@ -91581,6 +91764,14 @@
    {
     "file": "src/hooks/useDlqReplay.ts",
     "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useLushaNotifPrefs.ts",
+    "call": "notifyOnCancel"
+   },
+   {
+    "file": "src/hooks/useLushaNotifPrefs.ts",
+    "call": "notifyOnFailure"
    },
    {
     "file": "src/hooks/useMessageChannels.ts",
@@ -126753,7 +126944,7 @@
   },
   "src/components/lux/ActivityFeed.tsx": {
    "path": "src/components/lux/ActivityFeed.tsx",
-   "lines": 167,
+   "lines": 176,
    "exports": [
     "const ActivityFeed"
    ],
@@ -126781,6 +126972,56 @@
     {
      "field": "type",
      "value": "enrichment",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "deal",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "enrichment",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "deal",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "enrichment",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "deal",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "enrichment",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "deal",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "deal",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "enrichment",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "deal",
      "kind": "compara"
     },
     {
@@ -126867,7 +127108,7 @@
   },
   "src/components/lux/AutomationsList.tsx": {
    "path": "src/components/lux/AutomationsList.tsx",
-   "lines": 238,
+   "lines": 243,
    "exports": [
     "const AutomationsList"
    ],
@@ -127250,7 +127491,7 @@
   },
   "src/components/lux/CompanyFilters.tsx": {
    "path": "src/components/lux/CompanyFilters.tsx",
-   "lines": 314,
+   "lines": 316,
    "exports": [
     "interface CompanyFiltersState",
     "const CompanyFilters"
@@ -127634,7 +127875,7 @@
   },
   "src/components/lux/ICPConfigView.tsx": {
    "path": "src/components/lux/ICPConfigView.tsx",
-   "lines": 531,
+   "lines": 533,
    "exports": [
     "const ICPConfigView"
    ],
@@ -127753,7 +127994,7 @@
   },
   "src/components/lux/LushaIntelligenceView.tsx": {
    "path": "src/components/lux/LushaIntelligenceView.tsx",
-   "lines": 2313,
+   "lines": 2283,
    "exports": [
     "const LushaIntelligenceView"
    ],
@@ -128101,7 +128342,7 @@
   },
   "src/components/lux/NotificationsPanel.tsx": {
    "path": "src/components/lux/NotificationsPanel.tsx",
-   "lines": 347,
+   "lines": 349,
    "exports": [
     "const NotificationsPanel"
    ],
@@ -128475,7 +128716,7 @@
   },
   "src/components/lux/SettingsView.tsx": {
    "path": "src/components/lux/SettingsView.tsx",
-   "lines": 511,
+   "lines": 524,
    "exports": [
     "const SettingsView"
    ],
@@ -128487,6 +128728,10 @@
     {
      "table": "profiles",
      "op": "select,update"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
     },
     {
      "table": "profiles",
@@ -129676,6 +129921,15 @@
     "mostra "
    ]
   },
+  "src/components/lux/__tests__/SettingsView.avisos.test.tsx": {
+   "path": "src/components/lux/__tests__/SettingsView.avisos.test.tsx",
+   "lines": 82,
+   "is_test": true,
+   "tests": [
+    "SettingsView — salvar avisos (E051)",
+    "troca só as chaves da tela e mantém o lusha_dm que está na conta"
+   ]
+  },
   "src/components/lux/__tests__/SidebarFooter.test.tsx": {
    "path": "src/components/lux/__tests__/SidebarFooter.test.tsx",
    "lines": 191,
@@ -129830,6 +130084,15 @@
     "renders heading",
     "renders create button",
     "shows workflow cards when data loads"
+   ]
+  },
+  "src/components/lux/__tests__/a11y.botoes.test.ts": {
+   "path": "src/components/lux/__tests__/a11y.botoes.test.ts",
+   "lines": 124,
+   "is_test": true,
+   "tests": [
+    "E090 — botão só-ícone tem nome acessível",
+    "nenhum botão de ícone fica sem aria-label ou title"
    ]
   },
   "src/components/lux/__tests__/company-filters-utils.test.ts": {
@@ -130886,7 +131149,7 @@
   },
   "src/components/lux/companies/CompanyTableRow.tsx": {
    "path": "src/components/lux/companies/CompanyTableRow.tsx",
-   "lines": 188,
+   "lines": 193,
    "exports": [
     "const HighlightText",
     "const CompanyTableRow"
@@ -131305,7 +131568,7 @@
   },
   "src/components/lux/deals/DealCard.tsx": {
    "path": "src/components/lux/deals/DealCard.tsx",
-   "lines": 115,
+   "lines": 120,
    "exports": [
     "function DealCard"
    ],
@@ -134624,7 +134887,7 @@
   },
   "src/components/lux/permissions/PermissionsMatrix.tsx": {
    "path": "src/components/lux/permissions/PermissionsMatrix.tsx",
-   "lines": 226,
+   "lines": 259,
    "exports": [
     "const PermissionsMatrix"
    ],
@@ -134636,16 +134899,22 @@
   },
   "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx": {
    "path": "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
-   "lines": 59,
+   "lines": 108,
    "is_test": true,
    "rule_comments": [
-    "* A-008 (etapa 12) ? a matriz nao pode prometer permissao que o banco nao"
+    "* A-008 (etapa 12) ? a matriz nao pode prometer permissao que o banco nao",
+    "parte da frase que nao pode se perder numa reescrita de texto."
    ],
    "tests": [
     "matriz de permissoes travadas (A-008 / etapa 12)",
     "%s aparece travada com explicacao",
     "%s nao tem botao clicavel mesmo com a matriz editavel",
-    "uma entidade de negocio continua editavel"
+    "uma entidade de negocio continua editavel",
+    "restaurar padrao pede confirmacao",
+    "o clique no botao nao dispara a acao, so abre o aviso",
+    "confirmar dispara a acao",
+    "o aviso diz que o reset vale para todos os papeis",
+    "cancelar nao dispara nada"
    ]
   },
   "src/components/lux/security/OrgViolationAlertsPanel.tsx": {
@@ -135369,7 +135638,7 @@
   },
   "src/components/lux/stakeholders/StakeholderCard.tsx": {
    "path": "src/components/lux/stakeholders/StakeholderCard.tsx",
-   "lines": 169,
+   "lines": 174,
    "exports": [
     "const StakeholderCard"
    ],
@@ -138704,6 +138973,50 @@
     "useLushaCreditUsage"
    ]
   },
+  "src/hooks/useLushaNotifPrefs.ts": {
+   "path": "src/hooks/useLushaNotifPrefs.ts",
+   "lines": 168,
+   "exports": [
+    "type LushaNotifPrefs",
+    "const DEFAULT_LUSHA_NOTIF_PREFS",
+    "function useLushaNotifPrefs"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "id",
+     "notification_prefs"
+    ]
+   },
+   "errors": [
+    "Preferência não salva"
+   ],
+   "params": [
+    {
+     "name": "CHAVE_ANTIGA",
+     "value": "\"lusha-dm:notif-prefs:v1\""
+    }
+   ],
+   "rule_comments": [
+    "padrão não é escolha do usuário e não pode ocupar a conta antes da de outro PC."
+   ],
+   "hooks": [
+    "useLushaNotifPrefs"
+   ],
+   "side_effects": [
+    "notifyOnCancel",
+    "notifyOnFailure"
+   ]
+  },
   "src/hooks/useMFA.ts": {
    "path": "src/hooks/useMFA.ts",
    "lines": 142,
@@ -141403,6 +141716,32 @@
     "lê o mês corrente da organização ativa e resume o consumo",
     "mostra o erro em vez de fingir consumo zero",
     "não consulta nada sem organização ativa"
+   ]
+  },
+  "src/hooks/__tests__/useLushaNotifPrefs.test.ts": {
+   "path": "src/hooks/__tests__/useLushaNotifPrefs.test.ts",
+   "lines": 231,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CHAVE_ANTIGA",
+     "value": "\"lusha-dm:notif-prefs:v1\""
+    }
+   ],
+   "tests": [
+    "useLushaNotifPrefs (E051)",
+    "grava na conta sem apagar as outras chaves e rele em outra montagem",
+    "migra o valor antigo do navegador uma unica vez",
+    "o que esta na conta vence o que sobrou no navegador",
+    "se a gravacao falha, avisa e nao descarta o valor antigo",
+    "navegador so com os padroes nao ocupa a conta",
+    "duas mudancas seguidas ficam as duas, mesmo com a primeira lenta",
+    "mudanca feita antes de a leitura chegar continua na tela",
+    "grava so o que mudou, sem reverter o que outro computador alterou",
+    "gravacao que nao atinge nenhuma linha conta como falha"
+   ],
+   "side_effects": [
+    "notifyOnCancel"
    ]
   },
   "src/hooks/__tests__/useNovidadesAdmin.test.tsx": {
@@ -144634,6 +144973,17 @@
    ],
    "doc": "Conversão etapa a etapa do funil (gap F21). O funil já mostrava o acumulado de cada etapa; o que faltava era a taxa entre uma etapa e a seguinte (enviado→aberto, aberto→respondido…), que é o número que aponta onde o funil vaza."
   },
+  "src/lib/tecladoDeBotao.ts": {
+   "path": "src/lib/tecladoDeBotao.ts",
+   "lines": 25,
+   "exports": [
+    "function tecladoComoBotao"
+   ],
+   "rule_comments": [
+    "Enter ou Espaço. O Espaço não pode rolar a página.",
+    "O cartão do negócio vive dentro de um arrastável: o teclado não deve"
+   ]
+  },
   "src/lib/tracingBrowser.ts": {
    "path": "src/lib/tracingBrowser.ts",
    "lines": 110,
@@ -145630,6 +145980,18 @@
     "avanca um dia, uma semana e um mes",
     "mensal em dia 31 nao transborda para o mes seguinte",
     "nao muta a data de referencia"
+   ]
+  },
+  "src/lib/__tests__/tecladoDeBotao.test.ts": {
+   "path": "src/lib/__tests__/tecladoDeBotao.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "tests": [
+    "tecladoComoBotao (E090)",
+    "abre com Enter",
+    "abre com Espaço e não deixa a página rolar",
+    "ignora as demais teclas",
+    "não deixa o evento vazar para o elemento pai (arraste)"
    ]
   },
   "src/lib/__tests__/temaContraste.test.ts": {
@@ -164129,10 +164491,38 @@
   }
  },
  "git": {
-  "sha": "f78f98c74ce2845d6d96f2c8f50faab4668edb93",
+  "sha": "32a0f3b12f3074bb71d046515bfb03cdb3c3d1aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "32a0f3b",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "chore: lote de 3 entregas (#792, #767, #782) (#837)",
+    "files": [
+     "src/components/lux/ActivityFeed.tsx",
+     "src/components/lux/AutomationsList.tsx",
+     "src/components/lux/CompanyFilters.tsx",
+     "src/components/lux/ICPConfigView.tsx",
+     "src/components/lux/LushaIntelligenceView.tsx",
+     "src/components/lux/NotificationsPanel.tsx",
+     "src/components/lux/SettingsView.tsx",
+     "src/components/lux/__tests__/SettingsView.avisos.test.tsx",
+     "src/components/lux/__tests__/a11y.botoes.test.ts",
+     "src/components/lux/companies/CompanyTableRow.tsx",
+     "src/components/lux/deals/DealCard.tsx",
+     "src/components/lux/layout/Header.tsx",
+     "src/components/lux/monitoring/SlaCompliancePanel.tsx",
+     "src/components/lux/permissions/PermissionsMatrix.tsx",
+     "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
+     "src/components/lux/stakeholders/StakeholderCard.tsx",
+     "src/hooks/__tests__/useLushaNotifPrefs.test.ts",
+     "src/hooks/useLushaNotifPrefs.ts",
+     "src/lib/__tests__/tecladoDeBotao.test.ts",
+     "src/lib/tecladoDeBotao.ts"
+    ]
+   },
    {
     "sha": "f78f98c",
     "date": "2026-12-26",
@@ -164612,23 +165002,52 @@
     "files": [
      "src/components/lux/monitoring/ScrapeLatencyPanel.tsx"
     ]
-   },
-   {
-    "sha": "cc41b81",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "chore(ui): remove o MotionSection, que voltou sem uso (#749)",
-    "files": [
-     "src/components/lux/PageTransition.tsx",
-     "src/components/lux/__tests__/PageTransition.cascata.test.tsx",
-     "src/components/lux/motion-variants.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     6
+   ],
+   [
+    "src/components/lux/LushaIntelligenceView.tsx",
+    3
+   ],
+   [
+    "src/components/lux/permissions/PermissionsMatrix.tsx",
+    3
+   ],
+   [
+    "src/components/lux/stakeholders/StakeholderCard.tsx",
+    3
+   ],
+   [
+    "src/components/lux/ActivityFeed.tsx",
+    2
+   ],
+   [
+    "src/components/lux/CompanyFilters.tsx",
+    2
+   ],
+   [
+    "src/components/lux/ICPConfigView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/NotificationsPanel.tsx",
+    2
+   ],
+   [
+    "src/components/lux/companies/CompanyTableRow.tsx",
+    2
+   ],
+   [
+    "src/components/lux/layout/Header.tsx",
+    2
+   ],
+   [
+    "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -164651,10 +165070,6 @@
     2
    ],
    [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    2
-   ],
-   [
     "src/components/lux/StakeholderFinderView.tsx",
     2
    ],
@@ -164668,42 +165083,6 @@
    ],
    [
     "src/components/lux/__tests__/StakeholderCard.test.tsx",
-    2
-   ],
-   [
-    "src/components/lux/__tests__/StatsGrid.test.tsx",
-    2
-   ],
-   [
-    "src/components/lux/analytics/LeaderboardTab.tsx",
-    2
-   ],
-   [
-    "src/components/lux/analytics/SatisfactionTab.tsx",
-    2
-   ],
-   [
-    "src/components/lux/auth/LoginCard.tsx",
-    2
-   ],
-   [
-    "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
-    2
-   ],
-   [
-    "src/components/lux/monitoring/ScrapeLatencyPanel.tsx",
-    2
-   ],
-   [
-    "src/components/lux/permissions/PermissionsMatrix.tsx",
-    2
-   ],
-   [
-    "src/components/lux/stakeholders/StakeholderCard.tsx",
-    2
-   ],
-   [
-    "src/components/lux/stakeholders/stakeholder-utils.ts",
     2
    ]
   ]

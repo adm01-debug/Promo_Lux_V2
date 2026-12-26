@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 130,
+ "total": 131,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -175,7 +175,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 47,
+   "usado_por": 48,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/CampaignsView.tsx",
@@ -352,7 +352,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 70,
+   "usado_por": 71,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -2000,6 +2000,32 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/lux/lusha/LushaCreditUsagePanel.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useLushaNotifPrefs.ts",
+   "hooks_exportados": [
+    "useLushaNotifPrefs"
+   ],
+   "linhas": 168,
+   "dominio": "hooks",
+   "tabelas": [
+    "profiles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useEffect",
+    "useRef",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/LushaIntelligenceView.tsx"
    ],
    "coberto_por_testes": 1
   },

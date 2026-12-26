@@ -69,7 +69,7 @@
     "ActivityFeed"
    ],
    "export_default": null,
-   "linhas": 167,
+   "linhas": 176,
    "dominio": "components/lux",
    "hooks_locais": [
     "useRecentActivity"
@@ -672,7 +672,7 @@
     "AutomationsList"
    ],
    "export_default": null,
-   "linhas": 238,
+   "linhas": 243,
    "dominio": "components/lux",
    "hooks_locais": [
     "useCan",
@@ -897,7 +897,7 @@
     "HighlightText"
    ],
    "export_default": null,
-   "linhas": 188,
+   "linhas": 193,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -1192,7 +1192,7 @@
     "CompanyFiltersState"
    ],
    "export_default": null,
-   "linhas": 314,
+   "linhas": 316,
    "dominio": "components/lux",
    "hooks_locais": [
     "useIsMobile"
@@ -1389,7 +1389,7 @@
     "DealCard"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 120,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -1752,7 +1752,7 @@
     "ICPConfigView"
    ],
    "export_default": null,
-   "linhas": 531,
+   "linhas": 533,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -2327,11 +2327,12 @@
     "LushaIntelligenceView"
    ],
    "export_default": "LushaIntelligenceView",
-   "linhas": 2313,
+   "linhas": 2283,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
     "useFeatureFlag",
+    "useLushaNotifPrefs",
     "usePermissions"
    ],
    "tabelas": [
@@ -3332,7 +3333,7 @@
     "NotificationsPanel"
    ],
    "export_default": null,
-   "linhas": 347,
+   "linhas": 349,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -3688,7 +3689,7 @@
     "PermissionsMatrix"
    ],
    "export_default": null,
-   "linhas": 226,
+   "linhas": 259,
    "dominio": "components/lux",
    "hooks_locais": [
     "useRolePermissions"
@@ -4226,7 +4227,7 @@
     "SettingsView"
    ],
    "export_default": null,
-   "linhas": 511,
+   "linhas": 524,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -4326,7 +4327,7 @@
     "StakeholderCard"
    ],
    "export_default": null,
-   "linhas": 169,
+   "linhas": 174,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4579,7 +4580,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "orfao": false
   },
   {

@@ -129,6 +129,7 @@
    "src/components/lux/GradientAvatar.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useDashboardData.ts",
+   "src/lib/tecladoDeBotao.ts",
    "src/lib/utils.ts"
   ],
   "src/components/lux/AddCompanyDialog.tsx": [
@@ -186,6 +187,7 @@
    "src/integrations/supabase/withOrg.ts",
    "src/lib/api/workflows.ts",
    "src/lib/demoData.ts",
+   "src/lib/tecladoDeBotao.ts",
    "src/lib/utils.ts"
   ],
   "src/components/lux/CampaignsView.tsx": [
@@ -599,6 +601,7 @@
    "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/useFeatureFlags.ts",
+   "src/hooks/useLushaNotifPrefs.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
@@ -1189,7 +1192,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
-   "src/components/ui/dropdown-menu.tsx"
+   "src/components/ui/dropdown-menu.tsx",
+   "src/lib/tecladoDeBotao.ts"
   ],
   "src/components/lux/companies/ImportCompaniesDialog.tsx": [
    "src/components/ui/button.tsx",
@@ -1292,6 +1296,7 @@
   ],
   "src/components/lux/deals/DealCard.tsx": [
    "src/hooks/useDeals.ts",
+   "src/lib/tecladoDeBotao.ts",
    "src/lib/utils.ts"
   ],
   "src/components/lux/deals/DealColumn.tsx": [
@@ -2269,6 +2274,7 @@
    "src/lib/permissions.ts"
   ],
   "src/components/lux/permissions/PermissionsMatrix.tsx": [
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/hooks/useRolePermissions.ts",
@@ -2483,6 +2489,7 @@
    "src/components/lux/icons/LinkedinIcon.tsx",
    "src/components/lux/stakeholders/stakeholder-utils.ts",
    "src/components/ui/badge.tsx",
+   "src/lib/tecladoDeBotao.ts",
    "src/lib/utils.ts"
   ],
   "src/components/lux/stakeholders/StakeholderEditDialog.tsx": [
@@ -2954,6 +2961,12 @@
    "src/contexts/active-org-context.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts"
+  ],
+  "src/hooks/useLushaNotifPrefs.ts": [
+   "src/contexts/auth-context.ts",
+   "src/hooks/use-toast.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/hooks/useMFA.ts": [
    "src/integrations/supabase/client.ts"

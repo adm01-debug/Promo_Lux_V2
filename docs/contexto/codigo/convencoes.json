@@ -12,17 +12,17 @@
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (122)",
+   "src/hooks (123)",
    "src/components (4)",
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (94)",
+   "src/lib (95)",
    "src/contexts (3)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (379)",
+   "co-localizado (__tests__) (383)",
    "co-localizado (*.test) (28)",
    "e2e/ (20)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (90%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (73%)",
+  "servicos": "camelCase (74%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: lote de 3 entregas (#792, #767, #782) (#837)",
    "ci: não repete o E2E de PR que só recebeu a main e pula o que não se aplica (#835)",
    "chore(e028, e030): registra verificacao antirrobo e o botao do Google (#832)",
    "chore(plano): E045-E049 concluidas (#815)",
-   "docs(plano): marcar E099 e E112 como concluidas (#808)",
-   "docs(plano): marca E092, E095, E096, E103, E104, E105 e E108 como concluidas (#803)"
+   "docs(plano): marcar E099 e E112 como concluidas (#808)"
   ]
  },
  "pr_template": null,

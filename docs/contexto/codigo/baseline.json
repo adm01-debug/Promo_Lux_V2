@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f78f98c74ce2845d6d96f2c8f50faab4668edb93",
+  "commit": "32a0f3b12f3074bb71d046515bfb03cdb3c3d1aa",
   "branch": "main",
-  "data_commit": "2026-12-26T19:55:57Z",
+  "data_commit": "2026-12-26T20:58:32Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "32a0f3b",
+    "data": "2026-12-26",
+    "assunto": "chore: lote de 3 entregas (#792, #767, #782) (#837)"
+   },
    {
     "sha": "f78f98c",
     "data": "2026-12-26",
@@ -126,18 +131,13 @@
     "sha": "08d9a41",
     "data": "2026-12-25",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#753)"
-   },
-   {
-    "sha": "5ff9fdc",
-    "data": "2026-12-24",
-    "assunto": "feat(ux): animacao em cascata do PageTransition volta a funcionar (#752)"
    }
   ],
-  "arquivos_mudados_7d": 659,
+  "arquivos_mudados_7d": 667,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 981
+    "mudancas": 996
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -250,11 +250,15 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 14
+   },
+   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 13
    },
    {
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "src/components/lux/CompaniesView.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 12
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2052,
-  "arquivos_codigo": 1255,
-  "linhas_codigo": 204849,
+  "arquivos_total": 2058,
+  "arquivos_codigo": 1261,
+  "linhas_codigo": 205621,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 32,
   "modulos": 23,
   "componentes": 320,
-  "hooks": 130,
+  "hooks": 131,
   "edge_functions": 79,
   "tabelas": 153,
   "migrations": 502,
   "cron_jobs": 63,
-  "testes": 441,
+  "testes": 445,
   "workflows": 13,
   "scripts": 84,
   "docs_md": 155
@@ -583,24 +583,24 @@
    "linhas": 332
   },
   "src/components": {
-   "arquivos": 466,
-   "linhas": 76302
+   "arquivos": 468,
+   "linhas": 76608
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 715
   },
   "src/hooks": {
-   "arquivos": 169,
-   "linhas": 20452
+   "arquivos": 171,
+   "linhas": 20851
   },
   "src/integrations": {
    "arquivos": 21,
    "linhas": 12267
   },
   "src/lib": {
-   "arquivos": 163,
-   "linhas": 15758
+   "arquivos": 165,
+   "linhas": 15825
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -642,7 +642,7 @@
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-   "linhas": 2313
+   "linhas": 2283
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
