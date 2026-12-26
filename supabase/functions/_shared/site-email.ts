@@ -8,6 +8,8 @@
 // Custo controlado: nunca mais que `maxPaginas` requests por empresa, prazo
 // curto por request, e falha vira `null` (o run segue, so sem e-mail).
 
+import { lerTextoComTeto, TETO_HTML_BYTES } from "./leitura-com-teto.ts";
+
 export const UA_SITE = "Mozilla/5.0 (compatible; lux-site-email/1.0)";
 
 /** Prefixos que nao servem para prospeccao — caixa que nunca responde. */
@@ -144,7 +146,9 @@ async function baixarHtml(url: string, timeoutMs: number): Promise<string | null
     if (!res.ok) return null;
     const tipo = res.headers.get("content-type") ?? "";
     if (tipo && !/text\/html|text\/plain|application\/xhtml/i.test(tipo)) return null;
-    const texto = await res.text();
+    const { texto, falhou } = await lerTextoComTeto(res, TETO_HTML_BYTES);
+    // Pagina pela metade pode cortar o e-mail (".com.br" vira ".com").
+    if (falhou) return null;
     // Site gigante nao ajuda: o e-mail esta no topo/rodape.
     return texto.slice(0, 200_000);
   } catch {
