@@ -1333,4 +1333,26 @@ BEGIN
 END;
 $$;
 
+-- ---------------------------------------------------------------------
+-- 32. A-141: rotina agendada so chega a edge function por chamar_edge
+-- ---------------------------------------------------------------------
+DO $$
+BEGIN
+  IF has_function_privilege('anon', 'public.chamar_edge(text,jsonb,jsonb,integer,text)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.chamar_edge(text,jsonb,jsonb,integer,text)', 'EXECUTE')
+     OR has_function_privilege('service_role', 'public.chamar_edge(text,jsonb,jsonb,integer,text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FALHOU 32a: papel da API executa chamar_edge, que manda a chave de servico';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM vault.decrypted_secrets WHERE name = 'SUPABASE_URL')
+     AND public.chamar_edge('health', '{}') IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 32b: chamar_edge chamou sem o endereco no Vault';
+  END IF;
+  IF EXISTS (SELECT 1 FROM cron.job WHERE command ~* '\.supabase\.co/functions/v1/') THEN
+    RAISE EXCEPTION 'FALHOU 32c: rotina com endereco de projeto escrito no comando';
+  END IF;
+
+  RAISE NOTICE 'OK: rotinas sem endereco fixo e chamar_edge fora do alcance da API';
+END;
+$$;
+
 ROLLBACK;
