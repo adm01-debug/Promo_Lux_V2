@@ -198,11 +198,6 @@ export const StakeholderFinderView = () => {
   // `null` em `emEdicao` com o diálogo aberto = criação.
   const [criacaoAberta, setCriacaoAberta] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const contatoExpandido = useMemo(
-    () => (expandedId ? (stakeholders.find((s) => s.id === expandedId) ?? null) : null),
-    [expandedId, stakeholders],
-  );
-  const { data: historicoDoContato, isLoading: carregandoHistorico } = useContactTimeline(contatoExpandido, !!expandedId);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
@@ -285,6 +280,13 @@ export const StakeholderFinderView = () => {
   });
 
   const filtered = useMemo(() => pagina?.linhas ?? [], [pagina]);
+
+  // Histórico do decisor (G02-B3): só consulta quando um cartão está aberto.
+  const contatoExpandido = useMemo(
+    () => (expandedId ? (filtered.find((s) => s.id === expandedId) ?? null) : null),
+    [expandedId, filtered],
+  );
+  const { data: historicoDoContato, isLoading: carregandoHistorico } = useContactTimeline(contatoExpandido, !!expandedId);
   const totalFiltrado = pagina?.total ?? 0;
   const totalPaginas = Math.max(1, Math.ceil(totalFiltrado / ITENS_POR_PAGINA));
   const paginaSegura = Math.min(currentPage, totalPaginas);
