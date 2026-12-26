@@ -36,4 +36,3 @@ export function sanitizeUrl(url: string): string {
   if (/^[a-z0-9][\w.-]*\.[a-z]{2,}/i.test(trimmed)) return `https://${trimmed}`;
   return "";
 }
-
