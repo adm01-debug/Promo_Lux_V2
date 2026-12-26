@@ -4,8 +4,24 @@ import L from "leaflet";
 import "leaflet.markercluster";
 import { CompanyWithCoords, getMarkerIcon } from "./MapMarkerIcons";
 import { popupDaEmpresa } from "./popupEmpresa";
+import { Circle } from "react-leaflet";
+import type { Ponto } from "@/lib/geo";
 
-export const MarkerClusterLayer = ({ companies }: { companies: CompanyWithCoords[] }) => {
+interface MarkerClusterLayerProps {
+  companies: CompanyWithCoords[];
+  /** Centro escolhido para o raio; `null` usa a primeira empresa desenhada. */
+  centro: Ponto | null;
+  /** Raio em km. `0` não desenha o círculo. */
+  raioKm: number;
+  /** Clique no mapa: devolve a coordenada para virar centro do raio. */
+  onEscolherCentro: (ponto: Ponto) => void;
+  /** Balão: usar as coordenadas desta empresa como centro. */
+  onUsarEmpresaComoCentro: (empresa: CompanyWithCoords) => void;
+}
+
+export const MarkerClusterLayer = ({
+  companies, centro, raioKm, onEscolherCentro, onUsarEmpresaComoCentro,
+}: MarkerClusterLayerProps) => {
   const map = useMap();
   const clusterRef = useRef<L.MarkerClusterGroup | null>(null);
 
@@ -49,13 +65,19 @@ export const MarkerClusterLayer = ({ companies }: { companies: CompanyWithCoords
         icon: getMarkerIcon(company.ipc_score ?? 0),
       });
       marker.bindPopup(popupDaEmpresa(company));
+      // O popup é HTML; o botão é ligado aqui porque o Leaflet não dá handler nativo.
+      marker.on("popupopen", (evento) => {
+        const alvo = (evento as L.PopupEvent).popup.getElement()
+          ?.querySelector<HTMLElement>("[data-usar-como-centro]");
+        if (alvo) alvo.onclick = () => onUsarEmpresaComoCentro(company);
+      });
       cluster.addLayer(marker);
     });
 
     map.addLayer(cluster);
     clusterRef.current = cluster;
 
-    if (companies.length > 0) {
+    if (companies.length > 0 && !centro) {
       const bounds = L.latLngBounds(companies.map((c) => [c.lat, c.lng]));
       map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
     }
@@ -63,7 +85,25 @@ export const MarkerClusterLayer = ({ companies }: { companies: CompanyWithCoords
     return () => {
       if (clusterRef.current) map.removeLayer(clusterRef.current);
     };
-  }, [companies, map]);
+  }, [companies, map, centro, onUsarEmpresaComoCentro]);
 
-  return null;
+  // Clique no mapa escolhe o centro. Registrado em efeito separado para o
+  // recorte/cluster não recriar o handler a cada mudança de lista.
+  useEffect(() => {
+    const aoClicar = (e: L.LeafletMouseEvent) => onEscolherCentro({ lat: e.latlng.lat, lng: e.latlng.lng });
+    map.on("click", aoClicar);
+    return () => {
+      map.off("click", aoClicar);
+    };
+  }, [map, onEscolherCentro]);
+
+  if (!centro || raioKm <= 0) return null;
+
+  return (
+    <Circle
+      center={[centro.lat, centro.lng]}
+      radius={raioKm * 1000}
+      pathOptions={{ color: "hsl(var(--primary))", weight: 2, fillOpacity: 0.06 }}
+    />
+  );
 };
