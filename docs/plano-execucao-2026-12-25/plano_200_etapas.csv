@@ -94,6 +94,7 @@ E092,Trocar as cores fixas pelos tons do tema e barrar cor nova,4,A-098,front,R1
 E093,Agrupar as ferramentas de engenharia numa aba Laboratório,4,A-103,front,R1,P,E010,E091 E092 E094 E095,D28,não,pendente,,,,
 E094,Permitir escolher o ponto central do raio no mapa,4,A-107,front,R1,M,E001,E090 E091 E092 E093,,não,concluida,,#882,,2026-12-26
 E095,Retirar a permissão do navegador para um mapa que não é mais usado,4,A-073,front,R1,P,E001,E090 E091 E092 E093,,não,concluida,,#773,,2026-12-26
+E096,Remover o login antigo da Lovable e 7 sobras de tela sem uso,4,A-110 O23-lovable-index O23-ActionFeedback O23-TableSkeleton O23-VIEW_ICONS O23-getScoreTierLabel O23-isLostStage O23-TIER_LABEL O23-DeliveryStatus,front,R0,P,E001,E099 E100 E101 E102,,não,concluida,,#775,,2026-12-26
 E096,Remover o login antigo da Lovable e 7 sobras de tela sem uso,4,A-110 O23-lovable-index O23-ActionFeedback O23-TableSkeleton O23-VIEW_ICONS O23-getScoreTierLabel O23-isLostStage O23-TIER_LABEL O23-DeliveryStatus,front,R0,P,E001,E099 E100 E101 E102,,não,concluida,claude,#885,,2026-01-04
 E097,Remover 9 funções e tipos sem uso dos dados e papéis,4,O23-staleCronNames O23-useRecentCompanies O23-useMembershipAuditLog O23-dlqCategoryRetryable O23-sanitizeInput O23-sanitizeEmail O23-FeatureFlag O23-WebScrapePaginaDescoberta O23-atalhos-de-papel,front,R0,P,E096,E099 E100 E101 E102,,não,concluida,claude,#885,,2026-01-04
 E098,Avisar no CI quando surgir exportação sem uso,4,A-110,ci,R3,P,E097,E099 E100 E101 E102,,sim,pendente,,,,
