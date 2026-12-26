@@ -267,6 +267,12 @@ jobs:
         # scripts .github; isencao com motivo em scripts/secrets-allowlist.txt.
         run: bash scripts/check-hardcoded-secrets.sh
 
+      - name: "Guard: ação de terceiro sem código fixo (E128)"
+        # Achado A-150. Tag ou branch de acao pode ser movida pelo dono dela e o
+        # codigo rodado no CI muda sem commit aqui. Todo `uses:` que nao seja
+        # local precisa de SHA de 40 caracteres. Sem segredo: vale tambem em fork.
+        run: bash scripts/check-actions-pinned.sh
+
   db-guards:
     name: Database Guards (Grants/RLS + Audit Triggers)
     runs-on: ubuntu-latest
