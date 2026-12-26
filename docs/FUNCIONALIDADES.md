@@ -2,7 +2,7 @@
 
 > Documento técnico consolidando todas as funcionalidades do sistema LUX IA, baseado em análise minuciosa do codebase (idêntico ao repositório GitHub via sincronização bidirecional).
 
-> **Documento histórico.** O retrato abaixo é de 2026-04-22 e não foi atualizado desde então: nomes de tela, contagens e fluxos podem ter mudado. Para o estado atual use `docs/ESTADO_ATUAL.md` (2026-01-02) e, para o banco, `docs/contexto/supabase/README.md` na branch `contexto`. Serve como registro do que existia naquela data, não como especificação vigente.
+> **Documento histórico.** O retrato abaixo é de 2026-04-22 e não é atualizado desde então: nomes de tela, contagens e fluxos podem ter mudado. Para o estado atual use `docs/ESTADO_ATUAL.md`; para o banco, `docs/contexto/supabase/README.md` na branch `contexto`. Serve como registro daquela data, não como especificação vigente.
 
 **Versão:** 1.0  
 **Data:** 2026-04-22  

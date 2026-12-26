@@ -3,6 +3,8 @@
 ## Status
 Aceito — 2026-07-21
 
+
+> **Corrigido em 2026-01-02 (E194 / A-177).** A afirmação de que as extensões ficam em `public` está errada: elas ficam no esquema `extensions`. O baseline de segurança continua válido no resto; os números atuais estão em `docs/ESTADO_ATUAL.md`. A decisão original fica como foi escrita.
 ## Contexto
 O Supabase linter reporta 20 warnings de segurança no banco. Auditoria em três passos (Melhoria #1 e #2) reduziu de 28 → 20. Os 20 remanescentes são intencionais e documentados aqui.
 

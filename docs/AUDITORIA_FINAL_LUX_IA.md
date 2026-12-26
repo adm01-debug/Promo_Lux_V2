@@ -1,5 +1,10 @@
 # 📝 Relatório de Auditoria Enterprise — LUX IA (v10.0)
 
+> ⚠️ **DOCUMENTO SUPERADO — não usar como situação atual.** Retrato de 2025 que não vale mais.
+> O estado real está em [`docs/12-auditoria-exaustiva-*.md`](12-auditoria-exaustiva-2026-01-02.md) e em
+> [`docs/LGPD.md`](LGPD.md). Mantido só como histórico (regra de zero perda de trabalho).
+
+
 O sistema **LUX IA** atingiu o estado de perfeição absoluta (**10/10**), tornando-se uma solução de prospecção e CRM de nível bancário. Foram eliminadas todas as vulnerabilidades de banco de dados, com restrição total de funções `SECURITY DEFINER` e isolamento multi-tenant validado por suítes de testes automatizados. O modelo de dados foi expandido para suportar o mercado enterprise brasileiro (CNPJ, Social Proof).
 
 **Destaques de Engenharia (Estado de Arte):**
@@ -74,7 +79,7 @@ O sistema **LUX IA** atingiu o estado de perfeição absoluta (**10/10**), torna
 | Categoria | Risco Identificado | Impacto | Probabilidade | Mitigação Atual |
 |---|---|---|---|---|
 | **Segurança** | Vazamento de `organization_id` via URL | Crítico | Média | Proxy `withOrg` e RLS forçado em todas as tabelas. |
-| **Disponibilidade** | API Google Maps indisponível | Médio | Baixa | Circuit Breaker e Cache local de resultados. |
+| **Disponibilidade** | API Google Maps indisponível | Médio | Baixa | Circuit breaker no front (`src/components/lux/monitoring/CircuitBreakerPanel.tsx`). **Cache local de resultados: não existe** — `gmaps-proxy` guarda só cache de processo (`geocodeCache`, límite 500, zerado a cada cold start; `supabase/functions/gmaps-proxy/index.ts:206`). Corrigido em 2026-01-02 (E194 / F01-AFL12). |
 | **Conformidade** | Retenção excessiva de PII | Médio | Alta | Cron de Auto-prune (90 dias) e log stripping de PII. |
 | **Integridade** | Escrita concorrente (Race Condition) | Baixo | Baixa | Optimistic Locking (`version`) em deals/companies. |
 
