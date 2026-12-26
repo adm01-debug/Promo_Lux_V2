@@ -47,6 +47,17 @@ O projeto segue uma estrutura baseada em domínios e camadas:
 
 "Rumo à perfeição sempre. 10/10"
 
+## Revisão de código: quem revisa e em quanto tempo
+
+- **Quem revisa:** para mudança comum (front, edge function, workflow, config), o próprio autor mergeia
+  com CI verde e sem conflito — o repositório tem um mantenedor só. Para o que a regra de fluxo reserva ao
+  dono (migration/DDL em produção, CI, segredos, Dockerfile, infra, deleção de dado, arquitetura ou custo),
+  a revisão é do dono do produto.
+- **Prazo:** PR aberta para revisão do dono recebe resposta em até **3 dias úteis**; PR de mudança comum
+  não fica aberta mais de **1 dia útil** sem merge ou comentário justificando a espera.
+- **Revisão interna de segurança:** a cada trimestre, sobre as funções privilegiadas e as políticas de
+  RLS. O resultado fica registrado em `docs/seguranca/` (relatório interno, não publicado).
+
 ## Registro de mudança (CHANGELOG)
 
 **Regra única:** toda PR que altera comportamento em `src/`, `supabase/functions/`, `supabase/migrations/`
@@ -55,6 +66,7 @@ ou `scripts/` acrescenta uma linha em `## [Unreleased]` do `CHANGELOG.md`, na se
 
 - Formato da linha: `- **<O que mudou>**: <efeito para quem usa>. PR #<número>.`
 - `node scripts/ci/check-changelog.mjs` verifica a PR (base `origin/main`); reprova quando o PR mexe em
-  código e não acrescenta item em `## [Unreleased]`. **Ainda não está ligado ao workflow** — ligar em `.github/workflows/ci.yml` é mudança de CI (Regra 8), pendente de autorização.
+  código e não acrescenta item em `## [Unreleased]`. Está ligado ao `.github/workflows/ci.yml`
+  (job Security Scan) desde a PR #834.
 - A linha nasce junto com a PR, não depois em lote: foi o que parou o CHANGELOG entre 2026-07 e 2026-12 —
   o período está resumido nele, sem detalhe por PR.
