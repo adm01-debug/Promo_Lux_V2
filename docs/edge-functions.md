@@ -4,26 +4,24 @@
 
 As edge functions rodam no Deno runtime via Lovable Cloud.
 
-> **Cobertura real dos padrões comuns.** Os números abaixo foram medidos nos 77
-> `supabase/functions/*/index.ts` em 2026-12-14 (recontagem sobre a de 2026-12-12,
-> achado BS8 da auditoria; entram as funções criadas depois). A versão anterior
-> deste documento afirmava cobertura total nos cinco itens; a cobertura é parcial
-> e cada item diz onde ela para.
+> **Cobertura real dos padrões comuns.** Números medidos em 2026-01-02 (E196) sobre
+> as **79** pastas de `supabase/functions/` (sem `_shared`); a medição anterior, de
+> 2026-12-14, contava 77. A cobertura continua parcial e cada item diz onde para.
 
-- **Autenticação**: 51 funções validam o JWT do usuário com `auth.getUser()`; 34 são
-  cron/worker e exigem segredo de cron (`isCronAuthorized`); `public-api` usa
-  `X-API-Key`. **`auth.getClaims()` não é usado em nenhuma função** — a afirmação
-  anterior era falsa.
-- **CORS**: helper central `_shared/cors.ts`. `corsPara(req)` devolve a origem exata
-  quando ela está em `ORIGENS_PERMITIDAS` (produção + `localhost`) e cai para a origem
-  canônica quando não está — usado em 55 funções. Outras 14 ainda usam o `corsHeaders`
-  fixo com `*`; 8 (`mcp`, `mcp-query`, os quatro `oracle-*`, `purge-soft-deleted` e
-  `prune-job-exports`) não montam CORS.
-- **Validação**: 21 das 77 declaram schema Zod no próprio `index.ts`
-  (`safeParse`/`z.object`); as demais validam campo a campo. **Não há schema Zod para
-  todo input.**
-- **Logging**: 17 funções emitem log estruturado; `request_id` aparece em 8.
+- **Autenticação**: 35 funções validam o JWT do usuário com `auth.getUser()`; 34 são
+  cron/worker e exigem segredo (`isCronAuthorized`); `public-api` usa `X-API-Key`; 10
+  usam credencial própria (token de embed, SCIM, link assinado) ou autenticação própria.
+- **CORS**: `corsPara(req)` com a origem exata em 60 funções; 12 ainda usam o
+  `corsHeaders` fixo com `*`; 3 não montam CORS (webhooks, cron e integrações
+  server-to-server).
+- **Validação**: 18 das 79 declaram schema Zod no próprio `index.ts` (`safeParse`/`z.object`);
+  as demais validam campo a campo. **Não há schema Zod para todo input.**
+- **Logging**: o padrão único é `console.error`/`console.log` com prefixo `[nome]`; não há
+  logger estruturado comum a todas as funções.
 - **Erros**: respostas tipadas com status codes corretos (400, 401, 500) na maioria.
+
+A relação completa, função por função com autenticação e tabelas tocadas, está na
+seção **Tabela das demais funções** no fim deste arquivo.
 
 ---
 
@@ -345,3 +343,93 @@ Códigos de erro: `400` (`json_invalido`, `action_invalida`, `arquivo_ausente`,
 tipo e tamanho antes de chamar (feedback imediato), grava `profiles.avatar_url`
 pela função e sincroniza `user_metadata.avatar_url` para o Header refletir a
 troca sem novo deploy.
+
+---
+
+## Tabela das demais funções
+
+As funções abaixo existiam no código mas não tinham entrada neste manual
+(achado A-176 da auditoria: 6 de 79 documentadas). O levantamento foi
+gerado a partir do próprio `index.ts` de cada pasta em 2026-01-02, na E196.
+
+**Autenticação** é o que o código verifica: `segredo de cron` significa que a função
+só aceita chamada com o segredo (`isCronAuthorized`), `JWT do usuário` valida
+o token com `auth.getUser()`, `chave de API` lê `X-API-Key`.
+
+| Função | Linhas | Autenticação | Tabelas tocadas |
+| --- | --- | --- | --- |
+| `admin-list-companies` | 147 | JWT do usuario | `companies`, `organization_members`, `organizations` |
+| `audit-stream-runner` | 253 | segredo de cron | `audit_log_streams` |
+| `auth-rate-limit` | 140 | protegida pelo gateway; funcao publica por desenho | - |
+| `bi-embed` | 130 | token de embed (sem JWT, por desenho) | - |
+| `calendar-sync` | 493 | JWT do usuario | `deal_task_calendar_links`, `deal_tasks`, `email_accounts` |
+| `campaign-dispatch` | 1211 | segredo de cron | `campaign_messages`, `campaign_recipients`, `campaigns`, `companies`, `consentimento_atual`, `email_accounts` |
+| `campaign-enqueue-recipients` | 174 | JWT do usuario | `campaign_recipients`, `campaigns`, `companies`, `email_suppressions`, `stakeholders` |
+| `circuit-breaker-alerts` | 116 | segredo de cron | - |
+| `cnpj-enrich` | 244 | JWT do usuario | `cnpj_enrich_cache`, `cnpj_enrich_queue` |
+| `cnpj-enrich-worker` | 223 | segredo de cron | `cnpj_enrich_cache`, `cnpj_enrich_queue` |
+| `cnpj-settings-status` | 75 | JWT do usuario | `cnpj_enrich_cache`, `cnpj_enrich_queue`, `cnpj_enrich_rate_state` |
+| `conversation-intel` | 212 | JWT do usuario | `companies`, `deal_activities`, `deals`, `organization_members` |
+| `deliverability-check` | 296 | JWT do usuario | - |
+| `dlq-alerts` | 167 | segredo de cron | `dlq_alert_history`, `dlq_alert_settings`, `dlq_health_snapshots`, `notifications`, `organization_members` |
+| `email-oauth-callback` | 173 | JWT do usuario | `email_accounts`, `oauth_state_nonces` |
+| `email-oauth-connect` | 188 | JWT do usuario | `oauth_state_nonces` |
+| `email-oauth-disconnect` | 128 | JWT do usuario | `audit_logs`, `email_accounts` |
+| `email-poll-replies` | 438 | segredo de cron | `email_accounts`, `email_sync_log`, `organization_members` |
+| `email-unsubscribe` | 179 | token opaco no link (por desenho) | `campaign_recipients`, `email_suppressions` |
+| `email-verify` | 593 | JWT do usuario | `lusha_contacts` |
+| `email-writer-bulk` | 373 | JWT do usuario | `campaign_recipients`, `campaigns`, `companies`, `email_templates`, `organization_members` |
+| `error-report` | 129 | JWT do usuario | `client_error_reports`, `organization_members` |
+| `export-scrape-job` | 239 | JWT do usuario | `job_exports`, `scrape_jobs`, `scrape_results` |
+| `extension-ingest` | 319 | chave de API | - |
+| `health` | 164 | segredo de cron | `health_checks`, `organizations` |
+| `hubspot-sync` | 689 | segredo de cron | `companies`, `deals`, `org_integrations`, `organization_members`, `stakeholders` |
+| `instagram-connection-status` | 157 | segredo de cron | - |
+| `instagram-dlq-replay` | 112 | JWT do usuario | `organization_members` |
+| `instagram-enqueue` | 189 | JWT do usuario | `instagram_scrape_queue`, `organization_members` |
+| `instagram-worker` | 205 | segredo de cron | `instagram_scrape_dead_letter`, `instagram_scrape_queue`, `instagram_scrape_results` |
+| `instagram-worker-health` | 128 | segredo de cron | `instagram_scrape_dead_letter`, `instagram_scrape_queue`, `organization_members` |
+| `lead-score-ai` | 189 | JWT do usuario | `companies`, `deals`, `intent_signals`, `lead_scores`, `organization_members`, `stakeholders` |
+| `lusha-cookie-health` | 195 | JWT do usuario | - |
+| `lusha-decision-makers` | 873 | JWT do usuario | `lusha_contacts`, `organization_members` |
+| `lusha-reveal` | 390 | JWT do usuario | - |
+| `lusha-search` | 658 | JWT do usuario | `audit_logs`, `lusha_contacts`, `lusha_search_sessions`, `notifications`, `organization_members` |
+| `message-send` | 382 | segredo de cron | `message_logs`, `profiles` |
+| `news-signals-collect` | 289 | segredo de cron | `companies`, `intent_signals`, `organization_members` |
+| `oracle-cookies-preflight` | 228 | JWT do usuario | `automation_execution_logs` |
+| `oracle-enrich-contact` | 463 | JWT do usuario | `enrichment_provider_pricing`, `enrichment_provider_runs`, `lusha_contacts` |
+| `oracle-pull-crm` | 187 | JWT do usuario | `deal_stages`, `lusha_contacts` |
+| `oracle-push-crm` | 255 | JWT do usuario | `lusha_contacts`, `stakeholders` |
+| `oracle-search-decisors` | 818 | JWT do usuario | `companies`, `lusha_contacts`, `lusha_search_sessions` |
+| `org-violation-alerts` | 272 | segredo de cron | `notifications`, `org_violation_alerts`, `organization_members`, `webhook_deliveries`, `webhooks` |
+| `pg-net-watchdog` | 96 | segredo de cron | `notifications`, `pg_net_health_snapshots`, `user_roles` |
+| `pipedrive-sync` | 240 | segredo de cron | `companies`, `org_integrations`, `organization_members` |
+| `push-send` | 180 | segredo de cron | `organization_members`, `push_subscriptions` |
+| `qa-ingest-run` | 248 | JWT do usuario | `qa_ingest_tokens`, `qa_test_runs`, `user_roles` |
+| `reaper-alerts` | 206 | segredo de cron | `notifications`, `qa_reaper_runs`, `reaper_alert_history`, `reaper_alert_settings`, `user_roles` |
+| `retry-policy-tuner` | 159 | segredo de cron | `automation_execution_logs`, `retry_policy_advisories`, `web_scrape_queue` |
+| `salesforce-sync` | 253 | segredo de cron | `companies`, `org_integrations`, `organization_members` |
+| `scim` | 455 | Bearer token do SCIM (`scim_token`) | `organization_members` |
+| `scrape-queue-worker` | 552 | segredo de cron | `feature_flags`, `scrape_jobs` |
+| `send-scheduled-reports` | 441 | segredo de cron | `campaign_events`, `companies`, `deals`, `scheduled_report_runs`, `scheduled_reports` |
+| `sla-alerts` | 146 | segredo de cron | `notifications`, `sla_alert_history`, `sla_alert_settings`, `user_roles` |
+| `sla-auto-tune` | 158 | segredo de cron | `notifications`, `organization_members`, `sla_autotune_runs`, `user_roles` |
+| `sync-espelho` | 496 | segredo de cron | `mirror_carriers`, `mirror_origins`, `mirror_suppliers`, `user_roles` |
+| `system-recovery-status` | 63 | JWT do usuario | - |
+| `technographics-detect` | 244 | JWT do usuario | `companies`, `intent_signals`, `organization_members` |
+| `track-click` | 101 | token opaco no link (por desenho) | `campaign_events` |
+| `track-open` | 74 | token opaco no link (por desenho) | - |
+| `vault-cookie-health` | 240 | segredo de cron | `organization_members` |
+| `web-dlq-replay` | 111 | JWT do usuario | `organization_members` |
+| `web-scrape-discover` | 271 | segredo de cron | `organization_members`, `web_scrape_queue` |
+| `web-scrape-enqueue` | 169 | JWT do usuario | `organization_members`, `web_scrape_queue` |
+| `web-scrape-extract` | 138 | JWT do usuario | `feature_flags`, `web_scrape_queue`, `web_scrape_results` |
+| `web-scrape-status` | 61 | exige `Authorization` (401 sem ele) | `web_scrape_queue`, `web_scrape_results` |
+| `web-scrape-worker` | 439 | segredo de cron | `automation_execution_logs`, `feature_flags`, `robots_cache`, `web_scrape_results` |
+| `webhook-dispatcher` | 334 | segredo de cron | `webhook_deliveries`, `webhooks` |
+| `mcp` | 242 | token proprio | `companies`, `lusha_contacts`, `scrape_jobs` |
+| `mcp-query` | 385 | segredo de cron | `audit_logs` |
+| `prune-job-exports` | 296 | segredo de cron | `job_exports` |
+| `purge-soft-deleted` | 60 | segredo de cron | - |
+
+Total de pastas em `supabase/functions` (sem `_shared`): **79**.

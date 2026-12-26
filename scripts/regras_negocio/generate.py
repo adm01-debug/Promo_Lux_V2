@@ -191,7 +191,7 @@ def strip_sql_comments(txt: str) -> str:
 
 
 def is_test_file(r: str) -> bool:
-    return bool(re.search(r"(\.test\.|\.spec\.|__tests__/|/tests?/|/e2e/|/cypress/)", r))
+    return bool(re.search(r"(\.test\.|\.spec\.|\.unit\.|__tests__/|/tests?/|/e2e/|/cypress/|/fixtures?/|/cenarios?\.)", r))
 
 
 # --------------------------------------------------------------------------- #
@@ -491,7 +491,14 @@ def analyze_code_file(p: Path, root: Path) -> dict | None:
             info["exports"].append(f"default {d.group(1)}")
         info["hooks"] = HOOK_USE_RE.findall(txt)
     info["imports"] = sorted(set(IMPORT_RE.findall(txt) + REQUIRE_RE.findall(txt)))[:80]
-    for t, chain in SUPA_FROM_RE.findall(txt):
+    # Comentario que cita .from('tabela') como exemplo nao e uso: roda o regex
+    # sobre o texto sem comentario para nao criar tabela fantasma.
+    sem_comentario = re.sub(r"//[^\n]*|/\*.*?\*/", "", txt, flags=re.S)
+    # O proprio gerador e as ferramentas de scripts/ citam .from('x') em regex e
+    # comentario: nao sao codigo do app e nao provam que a tabela existe.
+    if r.startswith("scripts/"):
+        sem_comentario = ""
+    for t, chain in SUPA_FROM_RE.findall(sem_comentario):
         info["tables"].append({"table": t, "op": op_from_chain(chain)})
         cols = set(c for op, c in FILTER_COL_RE.findall(chain) if "." not in c and op != "order")  # a.b = filtro em tabela embutida
         for sel in SELECT_COLS_RE.findall(chain):
@@ -1222,9 +1229,12 @@ def build_dataflow(code: dict[str, dict], feats: dict, schema: dict) -> dict:
     env_usage, rpc_usage, invoke_usage, storage_usage, ext_usage, realtime = (defaultdict(set) for _ in range(6))
     dyn = []
     for r, info in code.items():
-        for t in info["tables"]:
-            for op in t["op"].split(","):
-                table_usage[t["table"]][op].add(r)
+        # Arquivo de teste usa nome inventado (fixtures, cenarios) de proposito:
+        # contar isso como uso faria a tabela fantasma denunciar o proprio teste.
+        if not info["is_test"]:
+            for t in info["tables"]:
+                for op in t["op"].split(","):
+                    table_usage[t["table"]][op].add(r)
         for t, cols in info["table_cols"].items():
             table_cols[t].update(cols)
         if info["dyn_from"]:
