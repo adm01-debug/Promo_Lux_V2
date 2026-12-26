@@ -14,7 +14,6 @@
 // ============================================================================
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { z } from "https://esm.sh/zod@3.23.8";
 import { resolveDepartments } from "../_shared/lusha-departments.ts";
 import { publicIdFromLinkedInUrl } from "../_shared/linkedin-url.ts";
 import {
@@ -26,6 +25,8 @@ import { CookieVaultUnavailable, CookieNotReady, getCookie } from "../_shared/co
 import { OracleLogger } from "../_shared/oracle-logger.ts";
 import { checkCircuitBreaker, reportFailure, reportSuccess } from "../_shared/circuit-breaker.ts";
 import { isUserOrgMember } from "../_shared/org-membership.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { EntradaBuscaDecisores } from "./schema.ts";
 import {
   budgetRefusalMessage,
   budgetRefusalStatus,
@@ -70,19 +71,6 @@ function corsFor(req: Request) {
   };
 }
 
-const InputSchema = z.object({
-  company_name: z.string().min(2).max(200),
-  departments: z.array(z.string().min(1).max(80)).min(1).max(20),
-  organization_id: z.string().uuid(),
-  company_id: z.string().uuid().optional(),
-  session_id: z.string().uuid().optional(),
-  max_per_department: z.number().int().min(1).max(50).default(25),
-  // Aceitos e IGNORADOS: o funil proprio nao usa id de card do Bitrix. Ficam no
-  // contrato so para nao quebrar chamador antigo; nada e gravado a partir deles.
-  bitrix_company_id: z.string().min(1).max(32).optional(),
-  bitrix_user_id: z.string().min(1).max(32).optional(),
-});
-
 async function hashIdempotency(parts: string[]): Promise<string> {
   const data = new TextEncoder().encode(parts.join("|"));
   const buf = await crypto.subtle.digest("SHA-256", data);
@@ -122,14 +110,12 @@ serve(async (req) => {
   const userId = userData.user.id;
 
   // Input
-  let input: z.infer<typeof InputSchema>;
-  try {
-    input = InputSchema.parse(await req.json());
-  } catch (err) {
-    return new Response(JSON.stringify({ error: "bad_input", detail: (err as Error).message }), {
-      status: 400, headers: { ...cors, "Content-Type": "application/json" },
-    });
-  }
+  const validado = await validarCorpo(req, EntradaBuscaDecisores, {
+    escopo: "oracle-search-decisors",
+    headers: cors,
+  });
+  if (!validado.ok) return validado.resposta;
+  const input = validado.dados;
 
   const admin = createClient(
     Deno.env.get("SUPABASE_URL")!,

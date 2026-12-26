@@ -3,14 +3,21 @@
 Como um endpoint valida o corpo que recebe e como ele responde quando o corpo
 não presta. Vale para toda edge function em `supabase/functions/`.
 
-Módulos: `supabase/functions/_shared/contrato.ts` (validação e 422) e
-`supabase/functions/_shared/contrato-versao.ts` (v1/v2).
+Módulos: `supabase/functions/_shared/contrato.ts` (validação e 422),
+`supabase/functions/_shared/contrato-versao.ts` (v1/v2) e
+`supabase/functions/_shared/contrato-compat.ts` (responder nas duas versões ao
+mesmo tempo, enquanto a v1 é descontinuada).
 
 ## O problema
 
 Medido em 2026-12-25 na `main` (`989006644`): das 80 edge functions, **52 leem
 corpo de requisição** e **16 tinham schema zod**. As 16 respondiam em formatos
 diferentes de erro:
+
+> **Estado hoje:** 50 das 52 passam pela camada e têm schema em
+> `supabase/functions/<fn>/schema.ts`. Sobram duas, por motivo declarado:
+> `scim` (envelope obrigatório da RFC 7644) e `workflow-engine` (nove corpos
+> escolhidos por `?action=`). Ver "A catraca".
 
 | Endpoint                                      | Hoje                                                                       |
 | --------------------------------------------- | -------------------------------------------------------------------------- |
@@ -24,6 +31,10 @@ diferentes de erro:
 
 Quem integra tinha de tratar sete formatos, e a maioria deles não diz **qual
 campo** reprovou.
+
+Os outros 36 endpoints que leem corpo não validavam nada: campo com tipo errado
+virava `null`/`undefined` em silêncio e o erro aparecia depois, como 500 com a
+mensagem crua do Postgres ou do runtime.
 
 ## O formato único (422)
 
@@ -156,6 +167,41 @@ todo webhook segue em v1.
 O envelope v1 tem **exatamente** três chaves, trancado por teste de igualdade:
 acrescentar chave ali quebra cliente com schema estrito.
 
+### Dois contratos no mesmo endpoint
+
+`contrato-compat.ts` é o que permite trocar o formato sem quebrar quem já
+integra: a **v1 responde byte a byte o corpo de antes**, a v2 responde o formato
+único, e as duas saem com `x-correlation-id` e com os cabeçalhos de versão.
+
+```ts
+const versao = resolverVersao(req, POLITICA_CONTRATO, { escopo, headers });
+if (!versao.ok) return versao.resposta;
+
+const r = await validarCorpoCompat(req, MeuSchema, {
+  versao: versao.versao,
+  politica: POLITICA_CONTRATO,
+  escopo: "extension-ingest",
+  headers: corsPara(req),
+  // o literal copiado do index.ts, não uma versão "melhorada" dele
+  legado: (fields) => ({
+    status: 400,
+    body: {
+      error: "Payload invalido",
+      issues: fields.map((c) => `${c.field}: ${c.message}`),
+    },
+  }),
+  legadoJsonInvalido: () => ({ status: 400, body: { error: "JSON invalido" } }),
+});
+if (!r.ok) return r.resposta;
+```
+
+Quem está nesse regime hoje, porque tem integrador fora do repositório:
+`extension-ingest` (extensão de navegador instalada), `public-api` (clientes da
+API), `qa-ingest-run` (workflow do CI).
+
+Na v2, JSON ilegível continua sendo **400 `json_invalido`** — 422 é só para JSON
+bem formado que não passa no schema.
+
 ### Descontinuar
 
 Declarativo. Enquanto `v1` estiver em `suportadas`, ela responde — e toda
@@ -181,5 +227,31 @@ camada **ou** esteja na lista `PENDENTES`. A lista só encolhe:
 - quem usa a camada não pode voltar ao formato antigo (`invalid_body`,
   `error.flatten()`).
 
-Mesmo modelo de `scripts/ci/lint-ratchet.mjs`. Hoje há **52** pendentes; ao
-validar um endpoint, apague a linha dele.
+Mesmo modelo de `scripts/ci/lint-ratchet.mjs`. Hoje há **1** pendente
+(`workflow-engine`) e **1** exceção permanente (`scim`).
+
+### A exceção do SCIM
+
+O `scim` **não pode** responder no formato único: a RFC 7644 §3.12 obriga
+`{"schemas":["urn:ietf:params:scim:api:messages:2.0:Error"],"detail":…,
+"scimType":…,"status":…}`, e é esse corpo que Okta e Azure AD leem para decidir
+se reenviam o provisionamento. Ele valida (`_shared/scim-core.ts`, testado); o
+que muda é só o envelope. A catraca tranca isso nos dois sentidos: ele fica fora
+da lista de pendentes **e** um teste exige que o envelope da RFC continue lá.
+
+## A bateria por endpoint
+
+`__tests__/contrato-dos-endpoints.test.ts` é uma tabela: cada endpoint é uma
+linha com o payload que o chamador real manda, os campos obrigatórios, um valor
+de tipo errado e um valor vazio. A bateria roda a mesma verificação em todos:
+
+1. o payload válido passa (schema apertado demais quebra produção);
+2. campo obrigatório ausente → `campo_obrigatorio`;
+3. tipo errado → `tipo_invalido` / `valor_nao_aceito` / `formato_invalido`;
+4. valor vazio é recusado e **não** vira `campo_obrigatorio` (o cliente mandou o
+   campo — confundir os dois manda o integrador procurar no lugar errado);
+5. a resposta tem sempre as mesmas 4 chaves, status 422 e a correlação repetida
+   no cabeçalho.
+
+Ao validar um endpoint novo, acrescente a linha dele. São **46** linhas e
+**231** casos hoje.

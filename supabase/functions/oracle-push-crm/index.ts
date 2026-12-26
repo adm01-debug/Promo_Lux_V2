@@ -27,21 +27,8 @@ import {
   garantirEmpresa,
   registrarAtividade,
 } from "../_shared/crm-funil.ts";
-
-const LIMITE_LOTE = 50;
-
-interface Corpo {
-  contact_ids?: unknown;
-  crm_company_id?: unknown;
-  crm_owner_id?: unknown;
-  organization_id?: unknown;
-}
-
-function textoOpcional(v: unknown): string | null {
-  if (typeof v !== "string") return null;
-  const t = v.trim();
-  return t === "" ? null : t;
-}
+import { validarCorpo } from "../_shared/contrato.ts";
+import { EntradaPushCrm } from "./schema.ts";
 
 function json(req: Request, corpo: unknown, status = 200): Response {
   return new Response(JSON.stringify(corpo), {
@@ -68,20 +55,13 @@ Deno.serve(async (req) => {
   if (authErr || !auth?.user) return json(req, { error: "unauthorized" }, 401);
   const userId = auth.user.id;
 
-  let corpo: Corpo;
-  try {
-    corpo = (await req.json()) as Corpo;
-  } catch {
-    return json(req, { error: "invalid_json" }, 400);
-  }
-
-  const ids = Array.isArray(corpo.contact_ids)
-    ? (corpo.contact_ids as unknown[]).filter((x): x is string => typeof x === "string")
-    : [];
-  if (ids.length === 0) return json(req, { error: "contact_ids_vazio" }, 400);
-  if (ids.length > LIMITE_LOTE) {
-    return json(req, { error: `contact_ids acima do limite de ${LIMITE_LOTE}` }, 400);
-  }
+  const validado = await validarCorpo(req, EntradaPushCrm, {
+    escopo: "oracle-push-crm",
+    headers: corsPara(req),
+  });
+  if (!validado.ok) return validado.resposta;
+  const corpo = validado.dados;
+  const ids = corpo.contact_ids;
 
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
   const orgIds = await getUserOrgIds(admin, userId);
@@ -114,7 +94,7 @@ Deno.serve(async (req) => {
     organizationId: contatos[0].organization_id,
   });
 
-  const empresaInformada = textoOpcional(corpo.crm_company_id);
+  const empresaInformada = corpo.crm_company_id;
   const resultados: ResultadoCrm[] = [];
   let sent = 0, duplicates = 0, errors = 0, semDado = 0;
 

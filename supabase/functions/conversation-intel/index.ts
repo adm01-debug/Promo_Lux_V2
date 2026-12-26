@@ -34,6 +34,8 @@ import {
   tituloDaAnalise,
   validarAudio,
 } from "../_shared/conversation-intel-core.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoConversationIntel } from "./schema.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -61,17 +63,11 @@ Deno.serve(async (req) => {
 
   const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-  let body: {
-    deal_id?: string;
-    text?: string;
-    text_type?: string;
-    audio_base64?: string;
-    audio_mime?: string;
-  };
-  try { body = await req.json(); } catch { return json(400, { error: "JSON invalido" }); }
-
-  const { deal_id, text, text_type = "note", audio_base64, audio_mime } = body;
-  if (!deal_id) return json(400, { error: "deal_id obrigatorio" });
+  const validado = await validarCorpo(req, CorpoConversationIntel, {
+    escopo: "conversation-intel",
+  });
+  if (!validado.ok) return validado.resposta;
+  const { deal_id, text, text_type, audio_base64, audio_mime } = validado.dados;
 
   const temAudio = typeof audio_base64 === "string" && audio_base64.trim().length > 0;
   let audio: { format: string; bytes: number } | null = null;
@@ -79,9 +75,6 @@ Deno.serve(async (req) => {
     const v = validarAudio(audio_mime, audio_base64);
     if (!v.ok) return json(400, { error: v.erro });
     audio = { format: v.format, bytes: v.bytes };
-  }
-  if (!temAudio && (!text || text.trim().length < 10)) {
-    return json(400, { error: "text muito curto (min 10 chars) ou envie audio_base64" });
   }
 
   // O negocio e da organizacao, nao de um dono unico: qualquer membro pode

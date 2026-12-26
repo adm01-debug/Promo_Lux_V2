@@ -78,6 +78,15 @@ export default defineConfig({
                 "./supabase/functions/_shared/__tests__/_shims/deno-asserts.ts",
               ),
             },
+            // As edge functions importam zod por URL (Deno não tem
+            // node_modules). O vitest não baixa URL, então o mesmo major
+            // instalado aqui (`zod/v3`, subpath de compatibilidade do zod 4)
+            // entra no lugar — é o que permite testar o schema de cada
+            // endpoint sem duplicá-lo.
+            {
+              find: /^https:\/\/esm\.sh\/zod@3(\.[\d.]+)?$/,
+              replacement: "zod/v3",
+            },
           ],
         },
         test: {

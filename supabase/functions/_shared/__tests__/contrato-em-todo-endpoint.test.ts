@@ -32,61 +32,13 @@ const FUNCOES = join(__dirname, "..", "..");
  * Regra: esta lista só encolhe. Ao validar um endpoint, apague a linha dele.
  */
 const PENDENTES = new Set<string>([
-  // Abertos a terceiros (extensão, IdP, API pública, QA externo). São os
-  // próximos a sair da lista, e saem com versionamento de contrato: trocar hoje
-  // o corpo de erro deles quebraria integração de fora do repositório.
-  "email-oauth-callback",
-  "error-report",
-  "extension-ingest",
-  "message-send",
-  "public-api",
-  "qa-ingest-run",
-  "scim",
-  "webhook-dispatcher",
-  // Demais endpoints, por ordem alfabética.
-  "ai-agent",
-  "audit-stream-runner",
-  "auth-rate-limit",
-  "bi-embed",
-  "calendar-sync",
-  "campaign-dispatch",
-  "campaign-enqueue-recipients",
-  "cnpj-enrich",
-  "conversation-intel",
-  "deliverability-check",
-  "email-oauth-connect",
-  "email-oauth-disconnect",
-  "email-poll-replies",
-  "email-verify",
-  "email-writer-bulk",
-  "export-scrape-job",
-  "gmaps-proxy",
-  "hubspot-sync",
-  "instagram-dlq-replay",
-  "instagram-enqueue",
-  "lead-score-ai",
-  "lusha-decision-makers",
-  "lusha-reveal",
-  "lusha-search",
-  "mcp-query",
-  "news-signals-collect",
-  "oracle-enrich-contact",
-  "oracle-pull-crm",
-  "oracle-push-crm",
-  "oracle-search-decisors",
-  "pipedrive-sync",
-  "profile-avatar",
-  "prune-job-exports",
-  "push-send",
-  "salesforce-sync",
-  "send-scheduled-reports",
-  "sla-auto-tune",
-  "sync-espelho",
-  "technographics-detect",
-  "web-dlq-replay",
-  "web-scrape-discover",
-  "web-scrape-enqueue",
-  "web-scrape-extract",
+  // `workflow-engine`: não existe UM corpo. A forma é escolhida pelo parâmetro
+  // de query `action` e está repartida em 9 schemas (`index.ts:163-224`), lidos
+  // em 9 pontos (`:347, :397, :499, :668, :743, :791, :814, :850, :893`), com
+  // `delete` aceitando `workflow_id` do corpo OU de `?id=` (`:893-895`). Ele
+  // valida (zod próprio), mas não no formato único — e corpo malformado hoje
+  // estoura no catch global e vira 500 `internal_error` (`:1075-1083`), que é o
+  // defeito a corrigir junto. Converter exige 9 schemas e 9 pontos de fiação.
   "workflow-engine",
 ]);
 
@@ -100,19 +52,48 @@ function nomesDasFuncoes(): string[] {
     .sort();
 }
 
+/**
+ * Exceção permanente, não pendência: o `scim` NÃO pode responder no formato
+ * único. A RFC 7644 §3.12 obriga o corpo de erro
+ * `{"schemas":["urn:ietf:params:scim:api:messages:2.0:Error"],"detail":…,
+ * "scimType":…,"status":…}`, e é o que Okta e Azure AD leem para decidir se
+ * reenviam o provisionamento. Trocar por `{"error","code","fields"}` faria o
+ * IdP tratar a resposta como falha desconhecida. A validação dele existe e é
+ * testada (`_shared/scim-core.ts`); o que muda é só o envelope.
+ */
+const EXCECOES_DE_FORMATO = new Set<string>(["scim"]);
+
 function fonte(nome: string): string {
   return readFileSync(join(FUNCOES, nome, "index.ts"), "utf8");
 }
 
-/** Lê corpo da requisição — as duas únicas formas usadas no repositório. */
+/**
+ * Lê corpo da requisição. `req.json()`/`req.text()` são as duas formas cruas do
+ * repositório; quem já foi convertido entrega a Request para a camada e não
+ * chama nenhuma das duas — por isso `validarCorpo(req` conta como ler corpo.
+ * Sem esta terceira forma, converter um endpoint o tiraria da varredura e a
+ * catraca deixaria de cobrar o que ela mesma já conquistou.
+ */
 function leCorpo(src: string): boolean {
-  return /\breq\.json\(\)/.test(src) || /\breq\.text\(\)/.test(src);
+  return (
+    /\breq\.json\(\)/.test(src) ||
+    /\breq\.text\(\)/.test(src) ||
+    /\bvalidarCorpo(Compat)?\s*\(\s*\n?\s*req\b/.test(src)
+  );
 }
 
 /** Passa pela camada de contrato (importa e chama). */
 function usaCamada(src: string): boolean {
-  const importa = /from\s+["']\.\.\/_shared\/contrato\.ts["']/.test(src);
-  const chama = /\b(validarCorpo|validarValor)\s*\(/.test(src);
+  const importa = /from\s+["']\.\.\/_shared\/contrato(-compat)?\.ts["']/.test(
+    src,
+  );
+  // `respostaDeValidacaoCompat` cobre quem precisa do `safeParse` separado do
+  // envio da resposta (a API pública valida por tabela, depois de escolher o
+  // schema pelo recurso da rota).
+  const chama =
+    /\b(validarCorpo|validarCorpoCompat|validarValor|respostaDeValidacaoCompat)\s*\(/.test(
+      src,
+    );
   return importa && chama;
 }
 
@@ -128,7 +109,9 @@ describe("catraca de validação de contrato", () => {
 
   it("todo endpoint que lê corpo valida pela camada ou está na lista de pendentes", () => {
     const semValidacao = LEEM_CORPO.filter((n) => !usaCamada(fonte(n)));
-    const forasDaLista = semValidacao.filter((n) => !PENDENTES.has(n));
+    const forasDaLista = semValidacao.filter(
+      (n) => !PENDENTES.has(n) && !EXCECOES_DE_FORMATO.has(n),
+    );
     expect(
       forasDaLista,
       `Endpoint lendo corpo sem validação de contrato. Use validarCorpo() de ` +
@@ -145,6 +128,14 @@ describe("catraca de validação de contrato", () => {
       jaResolvidos,
       `Já validam pela camada — apague estas linhas de PENDENTES: ${jaResolvidos.join(", ")}`,
     ).toEqual([]);
+  });
+
+  it("a exceção do SCIM continua respondendo no envelope da RFC 7644", () => {
+    // Se alguém "padronizar" o SCIM, o provisionamento do IdP para de entender
+    // a recusa. O lock é o envelope, não o endpoint estar fora da camada.
+    const src = fonte("scim");
+    expect(src).toContain("urn:ietf:params:scim:api:messages:2.0:Error");
+    expect(src).toContain("scimType");
   });
 
   it("a lista de pendentes não cita função inexistente nem função sem corpo", () => {

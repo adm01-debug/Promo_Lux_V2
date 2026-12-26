@@ -26,7 +26,14 @@ const RULES: Array<{ re: RegExp; category: DlqReasonCategory }> = [
   { re: /401|403|unauthor|forbidden|invalid.?token|expired.?token/i, category: "auth" },
   { re: /404|not.?found/i, category: "not_found" },
   { re: /5\d{2}|internal server|bad gateway|service unavailable|gateway timeout/i, category: "server" },
-  { re: /400|invalid.?body|invalid.?params|validation/i, category: "validation" },
+  // 422 + `validacao_falhou` e o formato unico das edge functions
+  // (`supabase/functions/_shared/contrato.ts`); sem isto a falha de validacao
+  // caia em "desconhecido", que e marcado como reprocessavel, e o item voltava
+  // para a fila para falhar de novo com o mesmo corpo.
+  {
+    re: /400|422|invalid.?body|invalid.?params|validation|validacao/i,
+    category: "validation",
+  },
 ];
 
 const CATEGORY_META: Record<DlqReasonCategory, { label: string; retryable: boolean }> = {

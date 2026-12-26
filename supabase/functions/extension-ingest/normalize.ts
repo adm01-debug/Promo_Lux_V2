@@ -3,8 +3,8 @@
 // A extensao roda em paginas que mudam de HTML com frequencia; toda a regra de
 // aceitacao/limpeza fica aqui, em codigo testavel, e nao no content script.
 //
-// Validacao feita a mao de proposito: este payload tem 11 campos e nao vale
-// puxar uma biblioteca de schema para uma edge que precisa subir rapido.
+// A validacao do corpo mora em `schema.ts` (zod), para a extensao receber o
+// mesmo formato de erro 422 dos demais endpoints; aqui fica so a normalizacao.
 
 import { normalizeDomain } from "../_shared/company-domain.ts";
 import { publicIdFromLinkedInUrl } from "../_shared/linkedin-url.ts";
@@ -38,95 +38,6 @@ export interface PerfilNormalizado {
   empresaDominio: string | null;
   empresaSetor: string | null;
   empresaPorte: string | null;
-}
-
-const LIMITES: Record<string, number> = {
-  linkedin_url: 2048,
-  full_name: 200,
-  headline: 400,
-  location: 400,
-  about: 4000,
-  avatar_url: 2048,
-  company_name: 300,
-  company_linkedin_url: 2048,
-  company_website: 2048,
-  company_industry: 200,
-  company_size: 100,
-  captured_at: 64,
-};
-
-function texto(
-  bruto: Record<string, unknown>,
-  campo: string,
-): string | undefined {
-  const valor = bruto[campo];
-  if (valor === null || valor === undefined) return undefined;
-  if (typeof valor !== "string") return undefined;
-  const limpo = valor.trim();
-  return limpo ? limpo.slice(0, LIMITES[campo]) : undefined;
-}
-
-function ehUrlHttp(
-  valor: string | undefined,
-  erro: string[],
-  campo: string,
-): string | undefined {
-  if (!valor) return undefined;
-  if (!/^https?:\/\//i.test(valor)) {
-    erro.push(`${campo}: precisa comecar com http:// ou https://`);
-    return undefined;
-  }
-  return valor;
-}
-
-/**
- * Valida o corpo recebido da extensao. Devolve a lista de problemas em vez de
- * lancar, para a edge responder 400 com o campo exato.
- */
-export function validarPerfil(bruto: unknown): {
-  perfil?: PerfilLinkedIn;
-  erros: string[];
-} {
-  if (!bruto || typeof bruto !== "object" || Array.isArray(bruto)) {
-    return { erros: ["corpo: objeto JSON esperado"] };
-  }
-  const obj = bruto as Record<string, unknown>;
-  const erros: string[] = [];
-
-  const linkedinUrl = ehUrlHttp(
-    texto(obj, "linkedin_url"),
-    erros,
-    "linkedin_url",
-  );
-  if (!linkedinUrl) erros.push("linkedin_url: obrigatorio");
-  const nome = texto(obj, "full_name");
-  if (!nome || nome.length < 2)
-    erros.push("full_name: obrigatorio (minimo 2 caracteres)");
-
-  const perfil: PerfilLinkedIn = {
-    linkedin_url: linkedinUrl ?? "",
-    full_name: nome ?? "",
-    headline: texto(obj, "headline"),
-    location: texto(obj, "location"),
-    about: texto(obj, "about"),
-    avatar_url: ehUrlHttp(texto(obj, "avatar_url"), erros, "avatar_url"),
-    company_name: texto(obj, "company_name"),
-    company_linkedin_url: ehUrlHttp(
-      texto(obj, "company_linkedin_url"),
-      erros,
-      "company_linkedin_url",
-    ),
-    company_website: ehUrlHttp(
-      texto(obj, "company_website"),
-      erros,
-      "company_website",
-    ),
-    company_industry: texto(obj, "company_industry"),
-    company_size: texto(obj, "company_size"),
-    captured_at: texto(obj, "captured_at"),
-  };
-
-  return erros.length ? { erros } : { perfil, erros };
 }
 
 /**

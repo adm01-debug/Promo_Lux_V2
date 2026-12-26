@@ -18,13 +18,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsPara } from "../_shared/cors.ts";
 import { getUserOrgIds } from "../_shared/org-membership.ts";
 import { lerCardLocal, lerStakeholderLocal } from "../_shared/crm-funil.ts";
-
-const LIMITE = 50;
-
-interface Corpo {
-  contact_ids?: unknown;
-  limite?: unknown;
-}
+import { validarCorpo } from "../_shared/contrato.ts";
+import { EntradaPullCrm, LIMITE } from "./schema.ts";
 
 function json(req: Request, corpo: unknown, status = 200): Response {
   return new Response(JSON.stringify(corpo), {
@@ -58,18 +53,13 @@ Deno.serve(async (req) => {
   if (authErr || !auth?.user) return json(req, { error: "unauthorized" }, 401);
   const userId = auth.user.id;
 
-  let corpo: Corpo;
-  try {
-    corpo = (await req.json()) as Corpo;
-  } catch {
-    return json(req, { error: "invalid_json" }, 400);
-  }
-
-  const pedidos = Array.isArray(corpo.contact_ids)
-    ? (corpo.contact_ids as unknown[]).filter((x): x is string => typeof x === "string")
-    : [];
-  const limitePedido = typeof corpo.limite === "number" ? corpo.limite : LIMITE;
-  const limite = Math.min(Math.max(1, limitePedido), LIMITE);
+  const validado = await validarCorpo(req, EntradaPullCrm, {
+    escopo: "oracle-pull-crm",
+    headers: corsPara(req),
+  });
+  if (!validado.ok) return validado.resposta;
+  const pedidos = validado.dados.contact_ids;
+  const limite = validado.dados.limite;
 
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
   const orgIds = await getUserOrgIds(admin, userId);

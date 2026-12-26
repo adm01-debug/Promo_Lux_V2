@@ -1,6 +1,8 @@
 // Inicia OAuth flow Gmail/Outlook — retorna URL de autorização
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsPara } from "../_shared/cors.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoOAuthConnect } from "./schema.ts";
 
 const GMAIL_SCOPES = [
   "https://www.googleapis.com/auth/gmail.send",
@@ -38,13 +40,12 @@ Deno.serve(async (req) => {
     if (cErr || !userRes?.user) return json(req, { error: "Unauthorized" }, 401);
     const userId = userRes.user.id;
 
-    const { provider, redirect_uri, scope_type, organization_id, dry_run } = await req.json();
-    if (provider !== "gmail" && provider !== "outlook") {
-      return json(req, { error: "Invalid provider" }, 400);
-    }
-    if (!redirect_uri || typeof redirect_uri !== "string") {
-      return json(req, { error: "redirect_uri required" }, 400);
-    }
+    const validado = await validarCorpo(req, CorpoOAuthConnect, {
+      escopo: "email-oauth-connect",
+      headers: corsPara(req),
+    });
+    if (!validado.ok) return validado.resposta;
+    const { provider, redirect_uri, scope_type, organization_id, dry_run } = validado.dados;
     // Validação básica de redirect_uri
     let redirectParsed: URL | null = null;
     try { redirectParsed = new URL(redirect_uri); } catch { return json(req, { error: "redirect_uri inválido (URL malformada)" }, 400); }
