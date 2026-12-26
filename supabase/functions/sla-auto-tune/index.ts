@@ -4,8 +4,10 @@
 // e a recomendação (p95 × 1,3) ultrapassa a tolerância. Filas com `auto_tune=false`
 // são ignoradas. Toda alteração é registrada em `queue_sla_history` pelo trigger.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { validarCorpo } from "../_shared/contrato.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { CorpoAutoTune } from "./schema.ts";
 
 interface TuneRow {
   queue_kind: string;
@@ -22,12 +24,6 @@ function json(status: number, body: unknown) {
   });
 }
 
-function clampInt(value: unknown, min: number, max: number, fallback: number): number {
-  const n = Number(value);
-  if (!Number.isFinite(n)) return fallback;
-  return Math.min(max, Math.max(min, Math.trunc(n)));
-}
-
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
 
@@ -38,15 +34,15 @@ Deno.serve(async (req) => {
   const correlationId = crypto.randomUUID();
 
   try {
-    let body: Record<string, unknown> = {};
-    try {
-      body = (await req.json()) as Record<string, unknown>;
-    } catch {
-      body = {};
-    }
+    const r = await validarCorpo(req, CorpoAutoTune, {
+      escopo: "sla-auto-tune",
+      corpoVazioComoObjeto: true,
+    });
+    if (!r.ok) return r.resposta;
+    const body = r.dados;
 
-    const hours = clampInt(body.hours, 1, 720, 168);
-    const minDriftPct = clampInt(body.min_drift_pct, 1, 100, 20);
+    const hours = body.hours;
+    const minDriftPct = body.min_drift_pct;
 
     const supa = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey);
 
@@ -74,7 +70,7 @@ Deno.serve(async (req) => {
     }
 
     // Filas bloqueadas por amostra insuficiente há N execuções consecutivas.
-    const blockedThreshold = clampInt(body.blocked_threshold, 1, 30, 3);
+    const blockedThreshold = body.blocked_threshold;
     const { data: streaks } = await supa.rpc("sla_autotune_blocked_streaks");
     const blocked = ((streaks ?? []) as Array<{ queue_kind: string; blocked_runs: number; blocked_days: number }>)
       .filter((s) => Number(s.blocked_runs) >= blockedThreshold);
