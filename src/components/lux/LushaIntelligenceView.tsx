@@ -45,6 +45,7 @@ import { SessionsPanel } from "@/components/lux/lusha/SessionsPanel";
 import { ResultadosDaBuscaTab } from "@/components/lux/lusha/ResultadosDaBuscaTab";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { DetailsModal, type DetailsModalState } from "@/components/lux/lusha/DetailsModal";
+import { reportarErroNoNavegador } from "@/lib/reportarErroNoNavegador";
 import type {
   LushaContact,
   LushaSession,
@@ -162,7 +163,7 @@ export const LushaIntelligenceView = () => {
         )
         .subscribe((status) => {
           if (status !== "SUBSCRIBED" && status !== "CLOSED") {
-            console.warn("[oraculo] realtime channel status:", status);
+            if (import.meta.env.DEV) console.warn("[oraculo] realtime channel status:", status);
           }
         });
       canalAtual = channel;
@@ -400,13 +401,13 @@ export const LushaIntelligenceView = () => {
           });
           if (insertErr) {
             // Loga em dev para diagnosticar RLS / schema drift silenciosos
-            console.warn("[oraculo] falha ao gravar notificação:", insertErr.message);
+            reportarErroNoNavegador("oraculo: falha ao gravar notificacao", insertErr);
           } else {
             queryClient.invalidateQueries({ queryKey: ["notifications"] });
             queryClient.invalidateQueries({ queryKey: ["notifications-count"] });
           }
         } catch (e) {
-          console.warn("[oraculo] exceção ao gravar notificação:", (e as Error).message);
+          reportarErroNoNavegador("oraculo: excecao ao gravar notificacao", e);
         }
       }
     },
@@ -1017,7 +1018,7 @@ export const LushaIntelligenceView = () => {
       .select("id");
     if (error || !data?.length) {
       const motivo = error?.message ?? "o banco não confirmou a gravação (sem permissão para este contato)";
-      console.warn("[lusha-reveal] falha ao persistir contato", motivo);
+      reportarErroNoNavegador("lusha-reveal: falha ao persistir contato", motivo);
       toast({
         title: "Dados revelados, mas não salvos",
         description: `O contato foi revelado na tela, mas falhou ao gravar no banco: ${motivo}`,

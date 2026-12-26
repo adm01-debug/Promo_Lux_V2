@@ -7,6 +7,8 @@
  * então o desenho sobrevive à serialização sem o CSS da página.
  */
 
+import { reportarErroNoNavegador } from "@/lib/reportarErroNoNavegador";
+
 export interface GraficoCapturado {
   titulo: string;
   png: string;
@@ -85,7 +87,7 @@ export async function capturarGraficos(raiz: ParentNode): Promise<GraficoCaptura
       const png = await desenhaPng(svgParaXml(svg as unknown as SvgLike), width, height);
       capturados.push({ titulo: tituloDoGrafico(svg as unknown as SvgLike, indice), png });
     } catch (erro) {
-      console.warn("capturarGraficos: grafico ignorado", erro);
+      reportarErroNoNavegador("capturarGraficos: grafico ignorado", erro);
     }
   }
 
