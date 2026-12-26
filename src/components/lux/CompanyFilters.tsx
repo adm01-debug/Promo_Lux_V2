@@ -93,6 +93,12 @@ export interface CompanyFiltersState {
    * desta mudanca continue valendo.
    */
   onlyFavorites?: boolean;
+  /**
+   * E101 (onda 4): 85 das 90 empresas de produção não tinham CNPJ em
+   * 2026-12-29 e não havia como achá-las na lista. Opcional para que filtro
+   * salvo antes desta mudança continue valendo.
+   */
+  onlyWithoutCnpj?: boolean;
   selectedSectors: Set<string>;
   selectedLocations: Set<string>;
   selectedSources: Set<string>;
@@ -117,6 +123,13 @@ interface CompanyFiltersProps {
    * (modo demonstração e testes) as contagens saem das linhas de `companies`.
    */
   contagens?: ContagensDeEmpresas;
+  /**
+   * E101: quantas empresas da base estão sem CNPJ. Quando `companies` está
+   * preenchida a contagem sai dela; `totalSemCnpj` serve para quando a tela
+   * tem só a contagem do banco.
+   */
+  totalSemCnpj?: number;
+  onToggleWithoutCnpj?: () => void;
   /** Item 29: ver so um estagio do ciclo de vida. */
   onToggleStage?: (val: string) => void;
   /** Item 52: ver so os favoritos. */
@@ -134,6 +147,8 @@ export const CompanyFilters = ({
   onClearAll,
   companies = [],
   contagens,
+  totalSemCnpj,
+  onToggleWithoutCnpj,
   onToggleStage,
   onToggleFavorites,
 }: CompanyFiltersProps) => {
