@@ -197,5 +197,5 @@ E195,Refazer a matriz de maturidade e registrar o que ficou para depois,9,G02-A5
 E196,Regerar os inventários e completar o manual das funções,9,A-174 A-175 A-084 A-176 A-184 B06-O1,docs,R3,M,E190,E192 E197 E198,,sim,pendente,,,,
 E197,Remover do navegador as mensagens técnicas em produção,9,I07-11,front,R1,M,E156,E196 E198,,não,aguardando_aprovacao,claude,836,,
 E198,Planejar o teste de invasão e o prazo de revisão de código,9,G02-H14 B06-SC21,docs,R3,P,E190,E191 E196 E197,D48,sim,pendente,,,,
-E199,Conferir de novo só os itens tocados,9,todos,verificação,R0,M,E191–E198,,,não,pendente,,,,
+E199,Conferir de novo só os itens tocados,9,todos,verificação,R0,M,E191–E198,,,não,aguardando_aprovacao,copilot,834,,2026-01-02
 E200,Reconciliar o inventário e entregar o relatório final de cobertura,9,todos,docs,R0,P,E199,,,não,pendente,,,,
