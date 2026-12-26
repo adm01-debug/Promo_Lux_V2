@@ -5,7 +5,11 @@ Gerada em 2026-12-26 por 8 agentes de leitura sobre 425 arquivos de `src/` (comp
 **Nada aqui foi corrigido**: a regra é uma tarefa por vez, então a correção depende de você escolher.
 
 - **95 achados** no total.
-- **6 de severidade alta confirmados** pelo revisor (lista abaixo). Dos 20 marcados como altos na varredura, 14 foram rebaixados ou derrubados na verificação.
+- **6 de severidade alta confirmados** pelo revisor da varredura (lista abaixo). Dos 20 marcados como altos, 14 foram rebaixados ou derrubados já na verificação.
+- **Depois**, ao corrigir, 2 dos 6 caíram também: a conferência linha a linha mostrou que eram falso positivo. Ficaram **4 defeitos reais**, corrigidos na PR #797:
+  - `workflows/WorkflowCard.tsx:332` — **não é defeito.** O componente não tem `useQuery` nem importa `@tanstack/react-query`: é apresentacional, alimentado pela prop `workflow`. A linha 332 é o botão "Remover", não um ramo de lista vazia; a query está no pai (`WorkflowsView.tsx:101`), que já trata erro.
+  - `analytics/SatisfactionTab.tsx:223` — **já estava corrigido.** `:69` lê `isError`/`refetch` e `:87-89` retorna `DataError` antes do ramo de vazio, desde o commit `ee514497` (PR #758, 2026-12-25). A linha 223 é o `onClick` de um botão.
+- Lição que vale para ler o resto desta lista: a linha citada por uma varredura por padrão de texto nem sempre é a linha do defeito. Antes de corrigir qualquer item abaixo, confirme no código.
 
 ---
 
