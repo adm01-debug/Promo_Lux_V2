@@ -152,17 +152,23 @@ export function ChaosEngineeringPanel() {
               onCheckedChange={async (v) => {
                 // E093: ligar o Chaos derruba componentes de propósito em
                 // produção; exige confirmação explícita a cada vez.
-                if (v) {
-                  const ok = await confirmar({
-                    titulo: "Ligar o Chaos em produção?",
-                    descricao:
-                      "As raspagens passam a falhar de propósito para exercitar a recuperação. " +
-                      "Vale para a plataforma inteira até você desligar.",
-                    rotulo: "Ligar Chaos",
-                  });
-                  if (!ok) return;
-                }
-                toggle.mutate(v);
+                const ok = await confirmar(
+                  v
+                    ? {
+                        titulo: "Ligar o Chaos em produção?",
+                        descricao:
+                          "As raspagens passam a falhar de propósito para exercitar a recuperação. " +
+                          "Vale para a plataforma inteira até você desligar.",
+                        rotulo: "Ligar Chaos",
+                      }
+                    : {
+                        titulo: "Desligar o Chaos?",
+                        descricao: "As raspagens voltam ao normal imediatamente.",
+                        rotulo: "Desligar Chaos",
+                      },
+                  () => toggle.mutate(v),
+                );
+                if (!ok) return;
               }}
               disabled={toggle.isPending}
             />
