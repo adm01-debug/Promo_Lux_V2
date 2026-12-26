@@ -138,7 +138,7 @@ npm run dev   # Inicia dev server em localhost:8080
 ### Testes
 
 ```bash
-npm run test         # Vitest (103 testes unitários)
+npm run test         # Vitest (2.970 testes em 405 arquivos)
 npx playwright test  # E2E (navegação)
 ```
 
@@ -244,7 +244,7 @@ Todas as tabelas possuem RLS habilitado com isolamento por `user_id`:
 
 ## Testes
 
-- **103 testes unitários** (Vitest + Testing Library)
+- **2.970 testes** em **405 arquivos** (Vitest + Testing Library)
 - **E2E** (Playwright) — navegação e rotas protegidas
 - **RLS** (edge function) — isolamento cross-user automatizado
 
