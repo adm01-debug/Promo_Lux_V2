@@ -1333,4 +1333,24 @@ BEGIN
 END;
 $$;
 
+-- 37) E037 / A-033: job de cron com hora fixa tem intervalo cadastrado. Sem a
+-- linha, verificar_crons_parados() nao avalia o job e a parada passa em branco.
+DO $$
+DECLARE
+  _faltam text;
+BEGIN
+  SELECT string_agg(j.jobname || ' (' || j.schedule || ')', ', ' ORDER BY j.jobname)
+    INTO _faltam
+    FROM cron.job j
+    LEFT JOIN public.cron_job_esperado e USING (jobname)
+   WHERE split_part(j.schedule, ' ', 2) <> '*'
+     AND j.schedule NOT LIKE '%second%'
+     AND e.jobname IS NULL;
+  IF _faltam IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 37: job de hora fixa sem linha em cron_job_esperado: %', _faltam;
+  END IF;
+  RAISE NOTICE 'OK: todo job de hora fixa tem intervalo cadastrado';
+END;
+$$;
+
 ROLLBACK;
