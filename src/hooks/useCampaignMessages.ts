@@ -1,8 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
 
-export type DeliveryStatus = "sending" | "sent" | "failed";
-
 /**
  * Uma linha de `campaign_messages`: o registro que o campaign-dispatch grava
  * ANTES de enviar (reserva `sending`) e confirma depois (`sent`) ou marca

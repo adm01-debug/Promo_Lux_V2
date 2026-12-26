@@ -147,9 +147,6 @@ export const getScoreTier = (score: number): ScoreTier => {
   }
 };
 
-export const getScoreTierLabel = (score: number): string =>
-  SCORE_TIER_LABEL[getScoreTier(score)];
-
 export type ScoreStyleVariant = "padrao" | "anel" | "simples";
 
 export const getScoreTextClass = (
