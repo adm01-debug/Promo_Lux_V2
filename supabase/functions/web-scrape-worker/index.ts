@@ -31,12 +31,14 @@ import {
   isAllowed,
   cacheDeRobotsAindaVale,
   linhaDeCacheDeRobots,
+  corpoDeRobots,
   type RobotsPolicy,
 } from "../_shared/web-scrape/robots.ts";
 import { extractContent } from "../_shared/web-scrape/html-to-markdown.ts";
 import { isEmptyShell, isTransientHttp, hostnameOf } from "../_shared/web-scrape/heuristics.ts";
 import { shouldInjectChaos } from "../_shared/web-scrape/chaos.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { lerTextoComTeto } from "../_shared/leitura-com-teto.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -99,9 +101,9 @@ async function getRobotsPolicy(supabase: SupabaseClient, host: string, origin: s
   let body = "";
   let httpStatus: number | null = null;
   try {
-    const res = await fetchWithTimeout(`${origin}/robots.txt`, 5_000, 200_000);
+    const res = await fetchWithTimeout(`${origin}/robots.txt`, 5_000);
     httpStatus = res.status;
-    if (res.ok) body = await res.text();
+    if (res.ok) body = corpoDeRobots(await lerTextoComTeto(res, 200_000));
   } catch (e) {
     log("warn", "robots_fetch_failed", { host, error: (e as Error).message });
   }
@@ -119,7 +121,7 @@ async function getRobotsPolicy(supabase: SupabaseClient, host: string, origin: s
 
 // ---------- fetch helper ----------
 
-async function fetchWithTimeout(url: string, timeoutMs: number, maxBytes: number): Promise<Response & { _bytes?: number; _finalUrl?: string }> {
+async function fetchWithTimeout(url: string, timeoutMs: number): Promise<Response & { _bytes?: number; _finalUrl?: string }> {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
@@ -148,7 +150,6 @@ async function fetchWithTimeout(url: string, timeoutMs: number, maxBytes: number
     }
     if (!res) throw new Error("no_response");
     (res as Response & { _finalUrl?: string })._finalUrl = currentUrl;
-    // max_bytes guard: consumimos em stream até o teto.
     return res as Response & { _bytes?: number; _finalUrl?: string };
   } finally {
     clearTimeout(t);
@@ -293,7 +294,7 @@ async function processTask(supabase: SupabaseClient, task: QueueTask, chaosEnabl
     }
 
     // 4) Fetch
-    const res = await fetchWithTimeout(task.url, DEFAULT_TIMEOUT_MS, task.max_bytes);
+    const res = await fetchWithTimeout(task.url, DEFAULT_TIMEOUT_MS);
     const status = res.status;
     const finalUrl = (res as Response & { _finalUrl?: string })._finalUrl ?? task.url;
     const contentType = res.headers.get("content-type") ?? "";

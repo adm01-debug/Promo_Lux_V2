@@ -29,29 +29,35 @@ export interface LeituraComTeto {
   truncado: boolean;
   /** Quantos bytes foram de fato lidos. */
   bytes: number;
+  /** `true` quando a leitura falhou no meio e `texto` é só um pedaço. */
+  falhou: boolean;
 }
 
 /**
  * Lê o corpo da resposta até `tetoBytes` e cancela o resto.
  *
  * Não lança quando o corpo falha no meio: devolve o que deu para ler. Quem
- * chama decide o que fazer com `truncado`.
+ * chama decide o que fazer com `truncado` e `falhou`.
  */
 export async function lerTextoComTeto(
   resp: Response,
   tetoBytes: number = TETO_HTML_BYTES,
 ): Promise<LeituraComTeto> {
-  if (tetoBytes <= 0) return { texto: "", truncado: true, bytes: 0 };
+  if (tetoBytes <= 0) return { texto: "", truncado: true, bytes: 0, falhou: false };
 
   const corpo = resp.body;
   // Resposta sem fluxo (204, corpo já consumido, mock simples): cai no caminho
   // antigo, mas ainda com corte no teto.
   if (!corpo) {
-    const texto = await resp.text().catch(() => "");
+    let falhou = false;
+    const texto = await resp.text().catch(() => {
+      falhou = true;
+      return "";
+    });
     const bytes = new TextEncoder().encode(texto).length;
     return bytes > tetoBytes
-      ? { texto: texto.slice(0, tetoBytes), truncado: true, bytes: tetoBytes }
-      : { texto, truncado: false, bytes };
+      ? { texto: texto.slice(0, tetoBytes), truncado: true, bytes: tetoBytes, falhou }
+      : { texto, truncado: false, bytes, falhou };
   }
 
   const leitor = corpo.getReader();
@@ -59,6 +65,7 @@ export async function lerTextoComTeto(
   let texto = "";
   let bytes = 0;
   let truncado = false;
+  let falhou = false;
 
   try {
     for (;;) {
@@ -77,10 +84,11 @@ export async function lerTextoComTeto(
     }
     if (!truncado) texto += decodificador.decode();
   } catch {
-    // Fluxo cortado no meio: fica o que já veio.
+    // Fluxo cortado no meio: fica o que já veio, marcado como falha.
+    falhou = true;
   } finally {
     await leitor.cancel().catch(() => {});
   }
 
-  return { texto, truncado, bytes };
+  return { texto, truncado, bytes, falhou };
 }
