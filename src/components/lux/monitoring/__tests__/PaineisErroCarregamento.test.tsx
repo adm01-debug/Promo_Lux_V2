@@ -24,6 +24,7 @@ const estado = vi.hoisted(() => {
   return { erroFalso, builder, fromCalls: 0 };
 });
 
+vi.mock("@/hooks/confirm-context", () => ({ useConfirm: () => vi.fn().mockResolvedValue(true) }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     from: () => {
