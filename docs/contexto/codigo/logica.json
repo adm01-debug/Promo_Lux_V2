@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 105,
+ "total": 104,
  "por_camada": {
   "contexts": 3,
-  "integrations": 4,
+  "integrations": 3,
   "lib": 93,
   "python": 5
  },
@@ -378,29 +378,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/integrations/lovable/index.ts",
-   "camada": "integrations",
-   "exports": [
-    "lovable"
-   ],
-   "export_default": null,
-   "linhas": 39,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [],
-   "externos": [
-    "@lovable.dev/cloud-auth-js"
-   ],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": false
-  },
-  {
    "arquivo": "src/integrations/supabase/client.ts",
    "camada": "integrations",
    "exports": [
@@ -421,12 +398,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 157,
+   "usado_por": 156,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
     "hooks",
-    "integrations/lovable",
     "integrations/supabase",
     "lib",
     "lib/api",

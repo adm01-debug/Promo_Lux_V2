@@ -736,7 +736,7 @@
    "hooks_exportados": [
     "useCampaignMessages"
    ],
-   "linhas": 49,
+   "linhas": 47,
    "dominio": "hooks",
    "tabelas": [
     "campaign_messages"

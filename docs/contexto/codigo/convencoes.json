@@ -18,8 +18,8 @@
   ],
   "servicos_logica": [
    "src/lib (93)",
-   "src/integrations (4)",
-   "src/contexts (3)"
+   "src/contexts (3)",
+   "src/integrations (3)"
   ],
   "testes": [
    "co-localizado (__tests__) (366)",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(front): remove login antigo da Lovable e sobras de tela sem uso (E096) (#775)",
    "feat(design): cores do tema e barreira contra cor fixa (E092 / A-098) (#770)",
    "fix(painel): cartoes param de afirmar tendencia que nao foi medida (E045) (#761)",
    "fix(empresa): ficha mostra as iniciais no lugar do logo bloqueado (E054 / I05-I15) (#766)",
-   "fix(seguranca): planilha exportada nao executa formula vinda de fora (#765)",
-   "test(e2e): login das provas com a verificacao antirrobo ligada (E028 / A-021) (#760)"
+   "fix(seguranca): planilha exportada nao executa formula vinda de fora (#765)"
   ]
  },
  "pr_template": null,

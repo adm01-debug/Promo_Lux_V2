@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 819,
- "arestas": 2953,
+ "nos": 818,
+ "arestas": 2951,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 158
+   "importado_por": 157
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -247,7 +247,6 @@
   "playwright-fixture.ts",
   "public/sw.js",
   "src/components/lux/lusha/DecisionMakersGrid.test-d.ts",
-  "src/integrations/lovable/index.ts",
   "src/lib/mcp/index.ts",
   "supabase/functions/calendar-sync/decisao_test.ts",
   "supabase/functions/pipedrive-sync/pull-e-vinculo_test.ts",
@@ -276,11 +275,6 @@
    "importado_por": 5
   },
   {
-   "modulo": "integrations/supabase",
-   "depende_de": 0,
-   "importado_por": 7
-  },
-  {
    "modulo": "pages",
    "depende_de": 7,
    "importado_por": 0
@@ -289,6 +283,11 @@
    "modulo": "contexts",
    "depende_de": 3,
    "importado_por": 3
+  },
+  {
+   "modulo": "integrations/supabase",
+   "depende_de": 0,
+   "importado_por": 6
   },
   {
    "modulo": "components/automation",
@@ -326,11 +325,6 @@
    "importado_por": 2
   },
   {
-   "modulo": "integrations/lovable",
-   "depende_de": 1,
-   "importado_por": 0
-  },
-  {
    "modulo": "lib/lusha",
    "depende_de": 0,
    "importado_por": 1
@@ -352,6 +346,11 @@
   },
   {
    "modulo": "lib/__tests__",
+   "depende_de": 0,
+   "importado_por": 0
+  },
+  {
+   "modulo": "lib/mcp",
    "depende_de": 0,
    "importado_por": 0
   }

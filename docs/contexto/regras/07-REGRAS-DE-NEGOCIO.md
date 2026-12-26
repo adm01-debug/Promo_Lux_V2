@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `989006644b` · branch `main` · 2026-12-25 23:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bafde26ab2` · branch `main` · 2026-12-26 01:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1247,7 +1247,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `source` | escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/api/workflows.ts`<br>`src/lib/demoData.ts` |
 | `type` | `spring` | escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/components/lux/AnalyticsView.tsx`<br>`src/components/lux/AppBreadcrumbs.tsx`<br>`src/components/lux/CompanyTable.tsx`<br>`src/components/lux/ConnectionStatus.tsx`<br>… +10 |
 | `type` | `string` | compara, escreve | `supabase/functions/_shared/hiker-client.ts`<br>`supabase/functions/_shared/leadcontact-client.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/email-writer-bulk/index.ts`<br>`supabase/functions/public-api/openapi.ts` |
-| `type` | `success` | compara, escreve | `src/components/lux/StepProgress.tsx`<br>`src/lib/demoData.ts` |
+| `type` | `success` | escreve | `src/lib/demoData.ts` |
 | `type` | `system` | escreve | `src/lib/demoData.ts`<br>`supabase/functions/_shared/crm-funil.ts`<br>`supabase/functions/dlq-alerts/index.ts`<br>`supabase/functions/pg-net-watchdog/index.ts`<br>`supabase/functions/reaper-alerts/index.ts`<br>… +2 |
 | `type` | `tag` | compara | `src/components/automation/WorkflowEditor.tsx`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `tags` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
@@ -1457,7 +1457,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AUTOMATION_TABLES | "scrape_jobs", "workflow_runs", "workflows", "automation_steps", | `src/hooks/useAuditTrail.ts` |
 | AutomationStage | scraping \| enrichment \| localization | `src/hooks/useAutomationsMonitor.ts` |
 | StageStatus | done \| pending | `src/hooks/useAutomationsMonitor.ts` |
-| DeliveryStatus | sending \| sent \| failed | `src/hooks/useCampaignMessages.ts` |
 | CircuitBreakerState | closed \| open \| half-open | `src/hooks/useCircuitBreakers.ts` |
 | CnpjEnrichStatus | idle \| loading \| queued \| success \| not_found \| invalid \| error | `src/hooks/useCnpjEnrich.ts` |
 | StatusConsentimento | concedido \| revogado | `src/hooks/useConsentimento.ts` |

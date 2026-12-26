@@ -842,8 +842,7 @@
    "src/hooks/unsaved-changes-context.ts"
   ],
   "src/components/lux/ViewSkeleton.tsx": [
-   "src/components/lux/skeletons/DashboardSkeleton.tsx",
-   "src/components/lux/skeletons/SkeletonPrimitives.tsx"
+   "src/components/lux/skeletons/DashboardSkeleton.tsx"
   ],
   "src/components/lux/VoltarAoApp.tsx": [
    "src/components/ui/button.tsx",
@@ -3200,9 +3199,6 @@
   ],
   "src/hooks/useWorkspaceActivity.ts": [
    "src/integrations/supabase/withOrg.ts"
-  ],
-  "src/integrations/lovable/index.ts": [
-   "src/integrations/supabase/client.ts"
   ],
   "src/integrations/supabase/client.ts": [
    "src/integrations/supabase/types.ts"

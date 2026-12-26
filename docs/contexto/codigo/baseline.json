@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "989006644b3d220f674d68afab4524bddd3e1f45",
+  "commit": "bafde26ab2d7de163fb08c2b9acb8b7f645098b2",
   "branch": "main",
-  "data_commit": "2026-12-25T23:15:44Z",
+  "data_commit": "2026-12-26T00:40:32Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "bafde26",
+    "data": "2026-12-26",
+    "assunto": "chore(front): remove login antigo da Lovable e sobras de tela sem uso (E096) (#775)"
+   },
    {
     "sha": "9890066",
     "data": "2026-12-25",
@@ -126,18 +131,13 @@
     "sha": "05c9b9b",
     "data": "2026-12-24",
     "assunto": "docs(bitrix): registra o encerramento da substituicao com as medicoes (#743)"
-   },
-   {
-    "sha": "0a958a9",
-    "data": "2026-12-24",
-    "assunto": "chore(deps)(deps): Bump framer-motion from 14.14.0 to 15.0.3 (#657)"
    }
   ],
-  "arquivos_mudados_7d": 634,
+  "arquivos_mudados_7d": 640,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 982
+    "mudancas": 986
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -181,11 +181,11 @@
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "pasta": "package.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "package.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -314,14 +314,14 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2048,
-  "arquivos_codigo": 1252,
-  "linhas_codigo": 204237,
+  "arquivos_total": 2047,
+  "arquivos_codigo": 1251,
+  "linhas_codigo": 204162,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 32,
-  "modulos": 24,
+  "modulos": 23,
   "componentes": 320,
   "hooks": 130,
   "edge_functions": 79,
@@ -584,7 +584,7 @@
   },
   "src/components": {
    "arquivos": 465,
-   "linhas": 76127
+   "linhas": 76093
   },
   "src/contexts": {
    "arquivos": 10,
@@ -592,11 +592,11 @@
   },
   "src/hooks": {
    "arquivos": 169,
-   "linhas": 20454
+   "linhas": 20452
   },
   "src/integrations": {
-   "arquivos": 22,
-   "linhas": 12306
+   "arquivos": 21,
+   "linhas": 12267
   },
   "src/lib": {
    "arquivos": 161,
