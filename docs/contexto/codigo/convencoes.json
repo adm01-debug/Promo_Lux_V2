@@ -17,12 +17,12 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (93)",
+   "src/lib (94)",
    "src/contexts (3)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (366)",
+   "co-localizado (__tests__) (368)",
    "co-localizado (*.test) (34)",
    "e2e/ (20)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (90%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (74%)",
+  "servicos": "camelCase (73%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(empresas): importar CSV do Excel brasileiro e conferir colunas (E105) (#774)",
    "fix(seguranca): retira do site a permissão para um mapa que não é mais usado (E095) (#773)",
    "chore(front): remove login antigo da Lovable e sobras de tela sem uso (E096) (#775)",
    "feat(design): cores do tema e barreira contra cor fixa (E092 / A-098) (#770)",
-   "fix(painel): cartoes param de afirmar tendencia que nao foi medida (E045) (#761)",
-   "fix(empresa): ficha mostra as iniciais no lugar do logo bloqueado (E054 / I05-I15) (#766)"
+   "fix(painel): cartoes param de afirmar tendencia que nao foi medida (E045) (#761)"
   ]
  },
  "pr_template": null,

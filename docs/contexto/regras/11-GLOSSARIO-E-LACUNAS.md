@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `93c2ff301b` · branch `main` · 2026-12-26 01:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `55c003b0e8` · branch `main` · 2026-12-26 03:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -245,6 +245,7 @@
 | `SituacaoDeInicio` (TS) | sem-data \| agendada \| iniciada |  | `src/lib/campaign-start.ts` |
 | `CampaignStatus` (TS) | active \| paused \| draft \| completed |  | `src/lib/campaigns.ts` |
 | `DealStageKind` (TS) | open \| won \| lost |  | `src/lib/contentRecommendation.ts` |
+| `CsvDelimiter` (TS) | , \| ; \| \t |  | `src/lib/csv-import.ts` |
 | `DashboardLargura` (TS) | full \| half |  | `src/lib/dashboard-layout.ts` |
 | `StageType` (TS) | open \| won \| lost |  | `src/lib/deal-stages.ts` |
 | `EmailErrorKind` (TS) | auth \| sync |  | `src/lib/emailErrorMessages.ts` |

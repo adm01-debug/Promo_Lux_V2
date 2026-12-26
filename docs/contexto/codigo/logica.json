@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 104,
+ "total": 105,
  "por_camada": {
   "contexts": 3,
   "integrations": 3,
-  "lib": 93,
+  "lib": 94,
   "python": 5
  },
  "arquivos": [
@@ -962,6 +962,36 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/csv-import.ts",
+   "camada": "lib",
+   "exports": [
+    "COMPANY_IMPORT_FIELDS",
+    "CompanyImportField",
+    "CsvDelimiter",
+    "decodeCsv",
+    "detectDelimiter",
+    "normalizeHeader",
+    "parseCsv",
+    "suggestMapping"
+   ],
+   "export_default": null,
+   "linhas": 159,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/lux"
    ],
    "coberto_por_testes": 1,
    "orfao": false

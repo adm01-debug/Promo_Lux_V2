@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "93c2ff301b85d7f3b86b0d26039abc20da90c165",
+  "sha": "55c003b0e814b3d531dcfb4b9d9f87464d9cdb6e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-26 01:43 UTC",
-  "files_total": 2072,
-  "code_files": 1778,
-  "code_lines": 255514
+  "generated_at": "2026-12-26 03:12 UTC",
+  "files_total": 2075,
+  "code_files": 1781,
+  "code_lines": 255966
  },
  "version": "1.3.2",
- "facts_hash": "560b5c0bb0ba68d2",
+ "facts_hash": "9284c401cce63523",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,9 +276,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 762,
+   ".ts": 764,
    ".sql": 523,
-   ".tsx": 450,
+   ".tsx": 451,
    ".mjs": 30,
    ".py": 7,
    ".js": 5,
@@ -47949,7 +47949,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 465,
+  "components_count": 466,
   "hooks": [
    {
     "name": "useContacts",
@@ -49269,8 +49269,8 @@
   },
   {
    "module": "src/components",
-   "files": 465,
-   "lines": 76093,
+   "files": 466,
+   "lines": 76302,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -49834,8 +49834,8 @@
   },
   {
    "module": "src/lib",
-   "files": 161,
-   "lines": 15515,
+   "files": 163,
+   "lines": 15758,
    "tables": [
     "campaigns",
     "companies",
@@ -49858,6 +49858,7 @@
     "companyFacets.ts: ContagemDeValor, ContagensDeEmpresas, LinhaDeEmpresa, lerContagens, contagensDeLinhas, comoFacetas",
     "companyTimeline.ts: CompanyTimelineEntry, FonteTimeline, EVENTO_CAMPANHA, montarTimeline",
     "contentRecommendation.ts: DealStageKind, ContentCandidate, ContentTarget, ContentRecommendation, CATEGORIAS_POR_ETAPA, faixaDaEtapa",
+    "csv-import.ts: COMPANY_IMPORT_FIELDS, CompanyImportField, normalizeHeader, suggestMapping, decodeCsv, CsvDelimiter",
     "csv.ts: CsvValue, buildCsv, downloadCsv",
     "dashboard-layout.ts: DashboardLargura, LARGURA_PADRAO, normalizarLargura, visiveis, ocultosDaOrdem, reordenarVisiveis",
     "deal-stage-erros.ts: mensagemDeErroDeEtapa",
@@ -49883,8 +49884,7 @@
     "graficosParaPDF.ts: GraficoCapturado, tituloDoGrafico, svgParaXml, capturarGraficos",
     "helpContent.ts: HelpCategoryId, HelpCategory, HelpArticle, HELP_CATEGORIES, HELP_ARTICLES, normalizarTermo",
     "helpLinks.ts: HELP_DESTINATIONS",
-    "ical.ts: EventoIcal, escaparTextoIcal, dataIcal, dobrarLinhaIcal, montarIcs, nomeArquivoIcs",
-    "jobReportCsv.ts: JobDoRelatorio, EtapaDoRelatorio, EmpresaDoRelatorio, ResultadoDoRelatorio, montarRelatorioDoJob, baixarRelatorioDoJob"
+    "ical.ts: EventoIcal, escaparTextoIcal, dataIcal, dobrarLinhaIcal, montarIcs, nomeArquivoIcs"
    ],
    "docs": [
     "apiRateLimit.ts: Consumo da API pública por chave (tabela `api_rate_limits`). A janela é de uma hora e quem incrementa o contador é `public.check_api_key_rate_limit`, chamada só pela edge `public-api` a cada requisição autenticada. A tabela tem política de SELECT para o dono da chave (`users_view_own_api_rate_limits …",
@@ -49932,6 +49932,7 @@
     "src/lib/companyFacets.ts",
     "src/lib/companyTimeline.ts",
     "src/lib/contentRecommendation.ts",
+    "src/lib/csv-import.ts",
     "src/lib/csv.ts",
     "src/lib/dashboard-layout.ts",
     "src/lib/deal-stage-erros.ts",
@@ -49997,8 +49998,7 @@
     "src/lib/xlsx.test.ts",
     "src/lib/xlsx.ts",
     "src/lib/__tests__/acaoDeAtalho.test.tsx",
-    "src/lib/__tests__/apiRateLimit.test.ts",
-    "src/lib/__tests__/attribution.test.ts"
+    "src/lib/__tests__/apiRateLimit.test.ts"
    ]
   },
   {
@@ -56080,6 +56080,11 @@
     "values": "open | won | lost"
    },
    {
+    "file": "src/lib/csv-import.ts",
+    "name": "CsvDelimiter",
+    "values": ", | ; | \\t"
+   },
+   {
     "file": "src/lib/dashboard-layout.ts",
     "name": "DashboardLargura",
     "values": "full | half"
@@ -57021,10 +57026,6 @@
    {
     "file": "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
     "msg": "Não foi possível reescrever"
-   },
-   {
-    "file": "src/components/lux/companies/ImportCompaniesDialog.tsx",
-    "msg": "CSV precisa de uma coluna de nome (ex: "
    },
    {
     "file": "src/components/lux/companies/ImportCompaniesDialog.tsx",
@@ -68046,6 +68047,11 @@
     "file": "src/components/lux/auth/FloatingParticles.tsx",
     "name": "MOUSE_RADIUS",
     "value": "120"
+   },
+   {
+    "file": "src/components/lux/companies/ImportCompaniesDialog.tsx",
+    "name": "PAGE_SIZE",
+    "value": "1000"
    },
    {
     "file": "src/components/lux/integrations/EmailSyncHistorySheet.tsx",
@@ -80008,6 +80014,26 @@
     "name": "mostra um cartão por passo com as taxas e quem seguiu adiante"
    },
    {
+    "file": "src/components/lux/companies/__tests__/ImportCompaniesDialog.test.tsx",
+    "name": "ImportCompaniesDialog — conferir colunas"
+   },
+   {
+    "file": "src/components/lux/companies/__tests__/ImportCompaniesDialog.test.tsx",
+    "name": "mostra o campo sugerido e marca coluna desconhecida como "
+   },
+   {
+    "file": "src/components/lux/companies/__tests__/ImportCompaniesDialog.test.tsx",
+    "name": "só importa depois que o usuário aponta a coluna do nome, respeitando o que ignorou"
+   },
+   {
+    "file": "src/components/lux/companies/__tests__/ImportCompaniesDialog.test.tsx",
+    "name": "um campo escolhido em outra coluna sai da anterior"
+   },
+   {
+    "file": "src/components/lux/companies/__tests__/ImportCompaniesDialog.test.tsx",
+    "name": "ignora duplicada que só aparece depois da primeira página do banco"
+   },
+   {
     "file": "src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts",
     "name": "contarPorEstagio"
    },
@@ -84234,6 +84260,46 @@
    {
     "file": "src/lib/__tests__/cspImagensDoMapa.test.ts",
     "name": "mantem as protecoes que nao podem cair"
+   },
+   {
+    "file": "src/lib/__tests__/csv-import.test.ts",
+    "name": "csv-import"
+   },
+   {
+    "file": "src/lib/__tests__/csv-import.test.ts",
+    "name": "lê arquivo do Excel com "
+   },
+   {
+    "file": "src/lib/__tests__/csv-import.test.ts",
+    "name": "detecta %s"
+   },
+   {
+    "file": "src/lib/__tests__/csv-import.test.ts",
+    "name": "ignora separador entre aspas ao detectar"
+   },
+   {
+    "file": "src/lib/__tests__/csv-import.test.ts",
+    "name": "mantém aspas escapadas e quebra de linha dentro do campo"
+   },
+   {
+    "file": "src/lib/__tests__/csv-import.test.ts",
+    "name": "tira acento, caixa, espaço e hífen do cabeçalho"
+   },
+   {
+    "file": "src/lib/__tests__/csv-import.test.ts",
+    "name": "não sugere o mesmo campo duas vezes nem adivinha coluna desconhecida"
+   },
+   {
+    "file": "src/lib/__tests__/csv-import.test.ts",
+    "name": "entre colunas do mesmo campo, fica com a última que tem dado"
+   },
+   {
+    "file": "src/lib/__tests__/csv-import.test.ts",
+    "name": "um byte ruim não transforma um arquivo UTF-8 em Windows-1252"
+   },
+   {
+    "file": "src/lib/__tests__/csv-import.test.ts",
+    "name": "decodifica Windows-1252, UTF-8 e UTF-16"
    },
    {
     "file": "src/lib/__tests__/csv.guarda.test.ts",
@@ -130754,17 +130820,17 @@
   },
   "src/components/lux/companies/ImportCompaniesDialog.tsx": {
    "path": "src/components/lux/companies/ImportCompaniesDialog.tsx",
-   "lines": 280,
+   "lines": 334,
    "exports": [
     "const ImportCompaniesDialog"
    ],
    "tables": [
     {
-     "table": "bulk_imports",
+     "table": "companies",
      "op": "select"
     },
     {
-     "table": "companies",
+     "table": "bulk_imports",
      "op": "select"
     },
     {
@@ -130777,6 +130843,10 @@
     }
    ],
    "table_cols": {
+    "companies": [
+     "cnpj",
+     "name"
+    ],
     "bulk_imports": [
      "created_at",
      "entity",
@@ -130786,17 +130856,18 @@
      "invalid_count",
      "skipped_count",
      "total_rows"
-    ],
-    "companies": [
-     "cnpj",
-     "name"
     ]
    },
    "errors": [
-    "CSV precisa de uma coluna de nome (ex: ",
     "CSV vazio ou sem linhas de dados.",
     "Erro na importação",
     "Nenhuma organização ativa."
+   ],
+   "params": [
+    {
+     "name": "PAGE_SIZE",
+     "value": "1000"
+    }
    ],
    "pagination": [
     "5"
@@ -130838,6 +130909,21 @@
    "lines": 18,
    "exports": [
     "const contarPorEstagio"
+   ]
+  },
+  "src/components/lux/companies/__tests__/ImportCompaniesDialog.test.tsx": {
+   "path": "src/components/lux/companies/__tests__/ImportCompaniesDialog.test.tsx",
+   "lines": 155,
+   "is_test": true,
+   "rule_comments": [
+    "Como o servidor real: devolve no máximo o teto, mesmo que peçam mais."
+   ],
+   "tests": [
+    "ImportCompaniesDialog — conferir colunas",
+    "mostra o campo sugerido e marca coluna desconhecida como ",
+    "só importa depois que o usuário aponta a coluna do nome, respeitando o que ignorou",
+    "um campo escolhido em outra coluna sai da anterior",
+    "ignora duplicada que só aparece depois da primeira página do banco"
    ]
   },
   "src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts": {
@@ -142871,6 +142957,27 @@
    ],
    "doc": "Recomendação de conteúdo por negócio (I8 da matriz enterprise). O gap pedia \"content recommendation\" do tipo propensão de compra. Sem provedor externo, o que dá para entregar de verdade é indicar, entre os templates e materiais que a organização JÁ tem, qual serve para aquele negócio agora — e por q …"
   },
+  "src/lib/csv-import.ts": {
+   "path": "src/lib/csv-import.ts",
+   "lines": 159,
+   "exports": [
+    "const COMPANY_IMPORT_FIELDS",
+    "type CompanyImportField",
+    "function normalizeHeader",
+    "function suggestMapping",
+    "function decodeCsv",
+    "type CsvDelimiter",
+    "function detectDelimiter",
+    "function parseCsv"
+   ],
+   "enums": [
+    {
+     "name": "CsvDelimiter",
+     "values": ", | ; | \\t"
+    }
+   ],
+   "doc": "Leitura de CSV para importação: aceita o que o Excel em português salva (ponto e vírgula, Windows-1252), além de vírgula e tabulação."
+  },
   "src/lib/csv.ts": {
    "path": "src/lib/csv.ts",
    "lines": 37,
@@ -144846,6 +144953,23 @@
     "CSP de producao cobre as imagens do mapa",
     "todo dominio de icone do Leaflet esta liberado em img-src",
     "mantem as protecoes que nao podem cair"
+   ]
+  },
+  "src/lib/__tests__/csv-import.test.ts": {
+   "path": "src/lib/__tests__/csv-import.test.ts",
+   "lines": 84,
+   "is_test": true,
+   "tests": [
+    "csv-import",
+    "lê arquivo do Excel com ",
+    "detecta %s",
+    "ignora separador entre aspas ao detectar",
+    "mantém aspas escapadas e quebra de linha dentro do campo",
+    "tira acento, caixa, espaço e hífen do cabeçalho",
+    "não sugere o mesmo campo duas vezes nem adivinha coluna desconhecida",
+    "entre colunas do mesmo campo, fica com a última que tem dado",
+    "um byte ruim não transforma um arquivo UTF-8 em Windows-1252",
+    "decodifica Windows-1252, UTF-8 e UTF-16"
    ]
   },
   "src/lib/__tests__/csv.guarda.test.ts": {
@@ -163891,10 +164015,22 @@
   }
  },
  "git": {
-  "sha": "93c2ff301b85d7f3b86b0d26039abc20da90c165",
+  "sha": "55c003b0e814b3d531dcfb4b9d9f87464d9cdb6e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "55c003b",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(empresas): importar CSV do Excel brasileiro e conferir colunas (E105) (#774)",
+    "files": [
+     "src/components/lux/companies/ImportCompaniesDialog.tsx",
+     "src/components/lux/companies/__tests__/ImportCompaniesDialog.test.tsx",
+     "src/lib/__tests__/csv-import.test.ts",
+     "src/lib/csv-import.ts"
+    ]
+   },
    {
     "sha": "93c2ff3",
     "date": "2026-12-25",
@@ -164361,23 +164497,6 @@
     "files": [
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "2057706",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(mapa): csp dos icones do leaflet, replay publico no db-guards e rls de 3 tabelas (#742)",
-    "files": [
-     ".github/workflows/db-migrations.yml",
-     "docs/GAPS-ENTERPRISE.md",
-     "docs/audits/PLANO_REMOCAO_BITRIX24.md",
-     "docs/resgate-bd-docker/9e7a70f208e9.sql",
-     "docs/resgate-bd-docker/README.md",
-     "index.html",
-     "src/lib/__tests__/cspImagensDoMapa.test.ts",
-     "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -164390,11 +164509,7 @@
     5
    ],
    [
-    "index.html",
-    2
-   ],
-   [
-    "vercel.json",
+    "src/components/lux/companies/ImportCompaniesDialog.tsx",
     2
    ],
    [
@@ -164459,6 +164574,10 @@
    ],
    [
     "src/components/lux/stakeholders/stakeholder-utils.ts",
+    2
+   ],
+   [
+    "src/components/lux/workflows/WorkflowCard.tsx",
     2
    ]
   ]

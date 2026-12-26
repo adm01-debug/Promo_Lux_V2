@@ -623,7 +623,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 414
+   "arquivos_puxados": 415
   },
   {
    "protegida": true,
@@ -1443,7 +1443,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 372
+   "arquivos_puxados": 373
   },
   {
    "protegida": false,
@@ -3000,7 +3000,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 370
+   "arquivos_puxados": 371
   },
   {
    "id": "companies",
@@ -3567,7 +3567,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 370
+   "arquivos_puxados": 371
   },
   {
    "id": "dashboard",
@@ -4134,7 +4134,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 370
+   "arquivos_puxados": 371
   },
   {
    "id": "deals",
@@ -4947,7 +4947,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 370
+   "arquivos_puxados": 371
   },
   {
    "id": "icp",
@@ -6654,7 +6654,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 370
+   "arquivos_puxados": 371
   },
   {
    "id": "suppressions",
@@ -7287,7 +7287,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 370
+   "arquivos_puxados": 371
   }
  ],
  "menu": [

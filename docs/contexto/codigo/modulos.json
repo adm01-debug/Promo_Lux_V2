@@ -153,8 +153,8 @@
   {
    "modulo": "components/lux",
    "arquivos": 301,
-   "testes": 124,
-   "linhas": 60625,
+   "testes": 125,
+   "linhas": 60679,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -2098,9 +2098,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 68,
+   "arquivos": 69,
    "testes": 9,
-   "linhas": 7318,
+   "linhas": 7477,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2548,7 +2548,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 50,
+   "testes": 51,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

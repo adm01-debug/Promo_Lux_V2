@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `93c2ff301b` · branch `main` · 2026-12-26 01:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `55c003b0e8` · branch `main` · 2026-12-26 03:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1507,6 +1507,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SituacaoDeInicio | sem-data \| agendada \| iniciada | `src/lib/campaign-start.ts` |
 | CampaignStatus | active \| paused \| draft \| completed | `src/lib/campaigns.ts` |
 | DealStageKind | open \| won \| lost | `src/lib/contentRecommendation.ts` |
+| CsvDelimiter | , \| ; \| \t | `src/lib/csv-import.ts` |
 | DashboardLargura | full \| half | `src/lib/dashboard-layout.ts` |
 | StageType | open \| won \| lost | `src/lib/deal-stages.ts` |
 | EmailErrorKind | auth \| sync | `src/lib/emailErrorMessages.ts` |
@@ -2357,6 +2358,7 @@ _nenhum item encontrado_
 | `MESES` | `6` | `src/components/lux/analytics/useCohort.ts` |
 | `COUNT` | `35` | `src/components/lux/auth/FloatingParticles.tsx` |
 | `MOUSE_RADIUS` | `120` | `src/components/lux/auth/FloatingParticles.tsx` |
+| `PAGE_SIZE` | `1000` | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | `PAGE_SIZE` | `20` | `src/components/lux/integrations/EmailSyncHistorySheet.tsx` |
 | `MAX_UNREAD` | `99` | `src/components/lux/layout/MobileBottomNav.tsx` |
 | `MAX_BADGE` | `9` | `src/components/lux/layout/Sidebar.tsx` |
@@ -3072,7 +3074,6 @@ _nenhum item encontrado_
 | Erro ao remover | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
 | Erro ao salvar o texto | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
 | Não foi possível reescrever | `src/components/lux/campaigns/CampaignRecipientsDrawer.tsx` |
-| CSV precisa de uma coluna de nome (ex:  | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | CSV vazio ou sem linhas de dados. | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | Erro na importação | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | Nenhuma organização ativa. | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
@@ -3213,7 +3214,8 @@ _nenhum item encontrado_
 | Erro ao salvar | `src/hooks/useICPConfig.ts` |
 | Falha ao adicionar | `src/hooks/useIpAllowlist.ts` |
 | Falha ao alterar | `src/hooks/useIpAllowlist.ts` |
-| … +208 linhas — lista completa em `context.json` | |
+| Falha ao remover | `src/hooks/useIpAllowlist.ts` |
+| … +207 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3257,7 +3259,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3415 testes em 414 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3430 testes em 416 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3355,6 +3357,7 @@ _nenhum item encontrado_
 | `src/components/lux/lusha/StatusBadge.test.tsx` | 10 | StatusBadge — contrato visual (R34) · renderiza status  · cobre exatamente as 9 chaves conhecidas do map · agrupa todos os estados error* sob label  … |
 | `src/hooks/__tests__/usePersistedFilters.test.ts` | 10 | usePersistedFilters · returns default state on first render · persists state updates to localStorage · restores state from localStorage … |
 | `src/lib/__tests__/apiRateLimit.test.ts` | 10 | calcularConsumoDaChave · soma apenas as linhas da hora corrente · converte a contagem em percentual do limite, arredondado · limita o percentual a 100 quando a cota estoura … |
+| `src/lib/__tests__/csv-import.test.ts` | 10 | csv-import · lê arquivo do Excel com  · detecta %s · ignora separador entre aspas ao detectar … |
 | `supabase/functions/_shared/__tests__/email-da-organizacao.test.ts` | 10 | contaDeEnvioDaOrganizacao (A-078) · busca a conta ativa da organizacao, nunca a do usuario · devolve null quando a organizacao nao conectou conta · montagem do MIME … |
 | `supabase/functions/_shared/__tests__/llm-config.test.ts` | 10 | resolverConfigLlm · sem ambiente usa o gateway e o modelo da Lovable · permite modelo local (Ollama) por ambiente · AI_API_KEY tem precedencia sobre LOVABLE_API_KEY … |
 | `supabase/functions/_shared/__tests__/tracking-links.test.ts` | 10 | tracking-links · abre pixel com parâmetros assinados que o track-open aceita · gera link de click assinado para a URL destino · aplica pixel e reescreve links no corpo, preservando o texto original … |
@@ -3520,6 +3523,7 @@ _nenhum item encontrado_
 | `src/components/lux/admin/__tests__/MfaDaPlataformaCard.test.tsx` | 5 | MfaDaPlataformaCard — politica global de segundo fator ganha tela · mostra o estado que veio do banco · ligar pede confirmacao e so entao grava · recusa do banco aparece com a mensagem recebida … |
 | `src/components/lux/admin/__tests__/NovidadesAdminCard.test.tsx` | 5 | NovidadesAdminCard (A-112) · publica uma novidade nova pela RPC · editar reescreve pelo mesmo slug e preserva a data de publicacao · apagar pede confirmacao antes de chamar o banco … |
 | `src/components/lux/admin/__tests__/PapeisGlobaisCard.test.tsx` | 5 | PapeisGlobaisCard (A-112) · mostra os papeis vindos do banco · so concede com UUID valido e chama a RPC com o papel escolhido · pede confirmacao antes de revogar e mostra a recusa do banco … |
+| `src/components/lux/companies/__tests__/ImportCompaniesDialog.test.tsx` | 5 | ImportCompaniesDialog — conferir colunas · mostra o campo sugerido e marca coluna desconhecida como  · só importa depois que o usuário aponta a coluna do nome, respeitando o que ignorou · um campo escolhido em outra coluna sai da anterior … |
 | `src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts` | 5 | contarPorEstagio · conta estagio nulo como lead · devolve os seis estagios na ordem do funil, com zero quando vazio · soma o total de linhas recebidas … |
 | `src/components/lux/deals/__tests__/AcoesDoDiaPanel.test.tsx` | 5 | AcoesDoDiaPanel · mostra a contagem de sugestoes fechado · usa singular para uma sugestao · abre o painel ao clicar … |
 | `src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts` | 5 | resumirMotivo · mantem motivo curto intacto · corta motivo longo e sinaliza com reticencias · nao vaza quebras de linha nem espacos repetidos … |
@@ -3559,9 +3563,7 @@ _nenhum item encontrado_
 | `e2e/invite-accept.spec.ts` | 4 | Convite — /invite/:token · redireciona visitante não autenticado para /login preservando o token · página de login continua funcional após vir de um convite · não aceita o convite automaticamente (requer ação do usuário) |
 | `src/components/automation/__tests__/WorkflowEditor.template.test.tsx` | 4 | WorkflowEditor - template no passo de e-mail · copia assunto e corpo do template e guarda a referencia · usa a primeira etapa da sequencia quando o template nao tem assunto/corpo · mostra a biblioteca de templates dentro da configuracao do passo de e-mail |
 | `src/components/automation/__tests__/workflow-templates.test.ts` | 4 | modelos de workflow · todo modelo tem passos e nome proprio · todo passo de modelo tem fase que o motor executa · clonar troca os ids e nao compartilha o config |
-| `src/components/lux/SafeHTML.test.tsx` | 4 | SafeHTML XSS Protection · should escape script tags · should escape event handlers · should convert newlines to <br /> |
-| `src/components/lux/__tests__/CompaniesViewDelete.test.tsx` | 4 | CompaniesView — falha ao excluir empresa (etapas 204/205) · mostra um resumo e registra o detalhe quando a exclusão individual falha por permissão · não promete motivo técnico: falha genérica vira resumo neutro · invalida os indicadores do painel depois da exclusão em lote |
-| … +114 linhas — lista completa em `context.json` | | |
+| … +116 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

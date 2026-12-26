@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `93c2ff301b85d7f3b86b0d26039abc20da90c165` (2026-12-26T01:16:16Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `55c003b0e814b3d531dcfb4b9d9f87464d9cdb6e` (2026-12-26T02:50:18Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1212), SQL (523), Markdown (155), JSON (42), JavaScript (33), Shell (28), YAML (15), Python (7)
+- linguagens: TypeScript (1215), SQL (523), Markdown (155), JSON (42), JavaScript (33), Shell (28), YAML (15), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2047 |
-| arquivos_codigo | 1251 |
-| linhas_codigo | 204180 |
+| arquivos_total | 2050 |
+| arquivos_codigo | 1254 |
+| linhas_codigo | 204632 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 153 |
 | migrations | 502 |
 | cron_jobs | 63 |
-| testes | 434 |
+| testes | 436 |
 | workflows | 13 |
 | scripts | 84 |
 | docs_md | 155 |
@@ -57,13 +57,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/components (24), src/pages (15)
 - componentes: src/components (299), src/pages (15), src/contexts (3)
 - hooks: src/hooks (122), src/components (4), src/contexts (3)
-- servicos_logica: src/lib (93), src/contexts (3), src/integrations (3)
-- testes: co-localizado (__tests__) (366), co-localizado (*.test) (34), e2e/ (20)
+- servicos_logica: src/lib (94), src/contexts (3), src/integrations (3)
+- testes: co-localizado (__tests__) (368), co-localizado (*.test) (34), e2e/ (20)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (15), scripts/ci (5), scripts/inventario (4)
 - docs: docs (28), (raiz) (6)
-- nomenclatura: {"componentes":"PascalCase (90%)","hooks":"use + PascalCase","servicos":"camelCase (74%)","edge_functions":"kebab-case (96%)","tabelas":"snake_case (92%)"}
+- nomenclatura: {"componentes":"PascalCase (90%)","hooks":"use + PascalCase","servicos":"camelCase (73%)","edge_functions":"kebab-case (96%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -73,7 +73,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 32 | 1 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 14 | 0 | 4 |
 | hooks | 0 | 0 | 122 | 215 | 39 | 109 |
-| lib | 0 | 0 | 68 | 146 | 39 | 88 |
+| lib | 0 | 0 | 69 | 146 | 39 | 88 |
 | lib/mcp | 0 | 0 | 7 | 0 | 0 | 3 |
 | lib/resilience | 0 | 0 | 5 | 0 | 0 | 0 |
 | pages | 5 | 15 | 15 | 220 | 47 | 120 |
@@ -302,8 +302,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12770 nós · 27738 arestas · 1113 comunidades · grafo do commit `93c2ff30`
-- comunidades maiores: vitest (285), lucide-react (241), CampaignsView.tsx (170), ref_https (162), react (160), workflow-engine/index.ts (159), ref_node_fs (158), CompanyDetailModal.tsx (137), cn (136), DealsView.tsx (132), useActiveOrganization (127), fetchComPrazo (116)
+- 12786 nós · 27776 arestas · 1122 comunidades · grafo do commit `55c003b0`
+- comunidades maiores: lucide-react (273), button.tsx (254), utils.ts (195), react (153), ref_https (150), ref_node_fs (144), gmaps-proxy/index.ts (127), LushaIntelligenceView.tsx (120), workflow-engine/index.ts (117), cn (113), snapshot.py (101), vitest (99)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-26 `55c003b` feat(empresas): importar CSV do Excel brasileiro e conferir colunas (E105) (#774)
 - 2026-12-26 `93c2ff3` fix(seguranca): retira do site a permissão para um mapa que não é mais usado (E095) (#773)
 - 2026-12-26 `bafde26` chore(front): remove login antigo da Lovable e sobras de tela sem uso (E096) (#775)
 - 2026-12-25 `9890066` feat(design): cores do tema e barreira contra cor fixa (E092 / A-098) (#770)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `3c05458` fix(login): esconder o botao Entrar com Google onde o provedor esta desligado (#756)
 - 2026-12-25 `e168772` fix(oraculo): historico de busca de decisores passa a seguir a empresa ativa (#757)
 - 2026-12-25 `83f0cdc` chore(db): pausa rotinas de expurgo (#755)
-- 2026-12-25 `2c026eb` docs(plano): adiciona o plano de execução em 200 etapas (#754)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

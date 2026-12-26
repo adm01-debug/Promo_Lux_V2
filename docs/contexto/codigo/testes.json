@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 434,
+ "total": 436,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 410
+  "unit": 412
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 366
+   "arquivos": 368
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1037,6 +1037,15 @@
     "src/components/lux/campaigns/CampaignTrackingDrawer.tsx"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/components/lux/companies/__tests__/ImportCompaniesDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 155,
+   "testa": [
+    "src/components/lux/companies/ImportCompaniesDialog.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts",
@@ -2304,6 +2313,15 @@
    "linhas": 65,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "src/lib/__tests__/csv-import.test.ts",
+   "tipo": "unit",
+   "linhas": 84,
+   "testa": [
+    "src/lib/csv-import.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/lib/__tests__/csv.guarda.test.ts",
@@ -4059,6 +4077,7 @@
   "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx": 1,
   "src/components/lux/campaigns/CampaignTrackingDrawer.tsx": 1,
   "src/components/lux/companies/CompanyTableRow.tsx": 1,
+  "src/components/lux/companies/ImportCompaniesDialog.tsx": 1,
   "src/components/lux/companies/LifecycleFunnel.tsx": 1,
   "src/components/lux/companies/companyListFilters.ts": 3,
   "src/components/lux/companies/lifecycle-funnel-utils.ts": 1,
@@ -4228,6 +4247,7 @@
   "src/lib/companyFacets.ts": 1,
   "src/lib/companyTimeline.ts": 1,
   "src/lib/contentRecommendation.ts": 1,
+  "src/lib/csv-import.ts": 1,
   "src/lib/csv.ts": 2,
   "src/lib/dashboard-layout.ts": 1,
   "src/lib/deal-stage-erros.ts": 1,
