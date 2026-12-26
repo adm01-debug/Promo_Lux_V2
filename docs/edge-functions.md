@@ -4,26 +4,24 @@
 
 As edge functions rodam no Deno runtime via Lovable Cloud.
 
-> **Cobertura real dos padrões comuns.** Os números abaixo foram medidos nos 77
-> `supabase/functions/*/index.ts` em 2026-12-14 (recontagem sobre a de 2026-12-12,
-> achado BS8 da auditoria; entram as funções criadas depois). A versão anterior
-> deste documento afirmava cobertura total nos cinco itens; a cobertura é parcial
-> e cada item diz onde ela para.
+> **Cobertura real dos padrões comuns.** Números medidos em 2026-01-02 (E196) sobre
+> as **79** pastas de `supabase/functions/` (sem `_shared`); a medição anterior, de
+> 2026-12-14, contava 77. A cobertura continua parcial e cada item diz onde para.
 
-- **Autenticação**: 51 funções validam o JWT do usuário com `auth.getUser()`; 34 são
-  cron/worker e exigem segredo de cron (`isCronAuthorized`); `public-api` usa
-  `X-API-Key`. **`auth.getClaims()` não é usado em nenhuma função** — a afirmação
-  anterior era falsa.
-- **CORS**: helper central `_shared/cors.ts`. `corsPara(req)` devolve a origem exata
-  quando ela está em `ORIGENS_PERMITIDAS` (produção + `localhost`) e cai para a origem
-  canônica quando não está — usado em 55 funções. Outras 14 ainda usam o `corsHeaders`
-  fixo com `*`; 8 (`mcp`, `mcp-query`, os quatro `oracle-*`, `purge-soft-deleted` e
-  `prune-job-exports`) não montam CORS.
-- **Validação**: 21 das 77 declaram schema Zod no próprio `index.ts`
-  (`safeParse`/`z.object`); as demais validam campo a campo. **Não há schema Zod para
-  todo input.**
-- **Logging**: 17 funções emitem log estruturado; `request_id` aparece em 8.
+- **Autenticação**: 35 funções validam o JWT do usuário com `auth.getUser()`; 34 são
+  cron/worker e exigem segredo (`isCronAuthorized`); `public-api` usa `X-API-Key`; 10
+  usam credencial própria (token de embed, SCIM, link assinado) ou autenticação própria.
+- **CORS**: `corsPara(req)` com a origem exata em 60 funções; 12 ainda usam o
+  `corsHeaders` fixo com `*`; 3 não montam CORS (webhooks, cron e integrações
+  server-to-server).
+- **Validação**: 18 das 79 declaram schema Zod no próprio `index.ts` (`safeParse`/`z.object`);
+  as demais validam campo a campo. **Não há schema Zod para todo input.**
+- **Logging**: o padrão único é `console.error`/`console.log` com prefixo `[nome]`; não há
+  logger estruturado comum a todas as funções.
 - **Erros**: respostas tipadas com status codes corretos (400, 401, 500) na maioria.
+
+A relação completa, função por função com autenticação e tabelas tocadas, está na
+seção **Tabela das demais funções** no fim deste arquivo.
 
 ---
 
@@ -429,5 +427,9 @@ o token com `auth.getUser()`, `chave de API` lê `X-API-Key`.
 | `web-scrape-status` | 61 | exige `Authorization` (401 sem ele) | `web_scrape_queue`, `web_scrape_results` |
 | `web-scrape-worker` | 439 | segredo de cron | `automation_execution_logs`, `feature_flags`, `robots_cache`, `web_scrape_results` |
 | `webhook-dispatcher` | 334 | segredo de cron | `webhook_deliveries`, `webhooks` |
+| `mcp` | 242 | token proprio | `companies`, `lusha_contacts`, `scrape_jobs` |
+| `mcp-query` | 385 | segredo de cron | `audit_logs` |
+| `prune-job-exports` | 296 | segredo de cron | `job_exports` |
+| `purge-soft-deleted` | 60 | segredo de cron | - |
 
 Total de pastas em `supabase/functions` (sem `_shared`): **79**.
