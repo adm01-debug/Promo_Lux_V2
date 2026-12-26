@@ -1333,4 +1333,35 @@ BEGIN
 END;
 $$;
 
+-- ---------------------------------------------------------------------
+-- 44) E144 / A-040: toda chave estrangeira de `public` tem indice. Sem ele,
+--     apagar ou trocar a chave na tabela pai varre a tabela filha inteira.
+--     Mesma regra do lint fk_without_index do retrato do banco: as primeiras
+--     colunas de algum indice (valido) sao as colunas da chave, na ordem.
+-- ---------------------------------------------------------------------
+DO $$
+DECLARE
+  _faltando text;
+BEGIN
+  SELECT string_agg(format('%s (%s)', con.conrelid::regclass, con.conname), ', ' ORDER BY con.conname)
+    INTO _faltando
+    FROM pg_constraint con
+    JOIN pg_namespace n ON n.oid = con.connamespace
+   WHERE con.contype = 'f'
+     AND n.nspname = 'public'
+     AND NOT EXISTS (
+       SELECT 1 FROM pg_index ix
+        WHERE ix.indrelid = con.conrelid
+          AND ix.indisvalid
+          AND (ix.indkey::int2[])[0:array_length(con.conkey, 1) - 1] = con.conkey::int2[]
+     );
+
+  IF _faltando IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 44: chave estrangeira sem indice: %. Crie o indice na mesma migration.', _faltando;
+  END IF;
+
+  RAISE NOTICE 'OK: toda chave estrangeira de public tem indice';
+END;
+$$;
+
 ROLLBACK;
