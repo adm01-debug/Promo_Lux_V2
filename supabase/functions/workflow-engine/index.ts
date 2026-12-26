@@ -1,7 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { z } from "https://esm.sh/zod@3.23.8";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
@@ -33,6 +32,19 @@ import {
   type LeitorDeWorkflows,
 } from "./eventos.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { validarCorpo, validarValor } from "../_shared/contrato.ts";
+import {
+  ActionSchema,
+  CorpoExclusao,
+  CorpoRetryStep,
+  CreateWorkflowSchema,
+  EmitirEventoSchema,
+  RecalculateSchema,
+  RunWorkflowSchema,
+  ToggleStatusSchema,
+  UpdateScheduleSchema,
+  UpdateTriggersSchema,
+} from "./schema.ts";
 
 const GMAPS_API_BASE = "https://gmaps.atomicabr.com.br/api/v1";
 
@@ -158,77 +170,15 @@ function notFound(corsHeaders: Record<string, string>, message = "Workflow not f
   });
 }
 
-// ── Schemas ──
-
-const CreateWorkflowSchema = z.object({
-  name: z.string().min(1).max(255),
-  description: z.string().max(1000).optional().default(""),
-  steps: z.array(z.record(z.unknown())).min(1).max(20),
-  config: z.record(z.unknown()).default({}),
-  /** Org alvo; se omitida usa a primeira organização do usuário. */
-  organization_id: z.string().uuid("Invalid organization_id").optional(),
-});
-
-const RunWorkflowSchema = z.object({
-  workflow_id: z.string().uuid("Invalid workflow_id"),
-  /**
-   * Etapa 098: recalcula a pontuacao de empresas ja pontuadas.
-   * Padrao `false`: o motor continua pontuando so `ipc_score = 0`, para nao
-   * reprocessar 500 empresas em cada execucao agendada.
-   */
-  recalculate: z.boolean().optional().default(false),
-});
-
-const ToggleStatusSchema = z.object({
-  workflow_id: z.string().uuid("Invalid workflow_id"),
-  new_status: z.enum(["active", "paused", "draft"]),
-});
-
-/**
- * Agenda do workflow: `config.schedule_minutes` e o que o agendador
- * (`run-scheduled`) le para decidir a janela entre execucoes. `null` remove a
- * chave e o workflow volta a rodar so pelo botao. Teto de 7 dias.
- */
-const UpdateScheduleSchema = z.object({
-  workflow_id: z.string().uuid("Invalid workflow_id"),
-  /** `0` = so pelo botao; `null` = volta ao padrao do motor (360 min). */
-  schedule_minutes: z
-    .number()
-    .int()
-    .min(0)
-    .max(10080)
-    .refine((m) => m === 0 || m >= 15, { message: "Use 0 (manual) ou pelo menos 15 minutos" })
-    .nullable(),
-});
-
-const GatilhoEventoSchema = z.object({
-  event: z.enum(EVENTOS_DE_WORKFLOW as unknown as [EventoDeWorkflow, ...EventoDeWorkflow[]]),
-  filtro: z.record(z.string(), z.string()).optional(),
-});
-
-const UpdateTriggersSchema = z.object({
-  workflow_id: z.string().uuid("Invalid workflow_id"),
-  triggers: z.array(GatilhoEventoSchema).max(MAX_GATILHOS),
-});
-
-const EmitirEventoSchema = z.object({
-  event: z.enum(EVENTOS_DE_WORKFLOW as unknown as [EventoDeWorkflow, ...EventoDeWorkflow[]]),
-  organization_id: z.string().uuid("Invalid organization_id").nullish(),
-  contexto: z
-    .record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()]))
-    .optional(),
-});
-
-const RecalculateSchema = z.object({
-  organization_id: z.string().uuid("Invalid organization_id"),
-});
-
-const ActionSchema = z.enum(["list", "create", "run", "run-scheduled", "resume", "retry-step", "toggle-status", "update-schedule", "update-triggers", "emitir-evento", "delete", "recalculate-scores"]);
-
 serve(async (req) => {
   const requestId = crypto.randomUUID();
   const log = createLogger(requestId);
   const corsHeaders = getCorsHeaders(req);
+  const opcoesContrato = {
+    escopo: "workflow-engine",
+    headers: corsHeaders,
+    correlacao: requestId,
+  };
 
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -344,11 +294,9 @@ serve(async (req) => {
 
     // CREATE workflow
     if (action === "create" && req.method === "POST") {
-      const parsed = CreateWorkflowSchema.safeParse(await req.json());
-      if (!parsed.success) {
-        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
-      }
-      const body = parsed.data;
+      const parsed = await validarCorpo(req, CreateWorkflowSchema, opcoesContrato);
+      if (!parsed.ok) return parsed.resposta;
+      const body = parsed.dados;
 
       // organization_id é NOT NULL e o service_role não tem auth.uid(), logo o
       // DEFAULT da coluna retorna NULL. A org vem da requisição (quando enviada)
@@ -394,8 +342,9 @@ serve(async (req) => {
 
     // RETRY step
     if (action === "retry-step" && req.method === "POST") {
-      const { step_id } = await req.json();
-      if (!step_id) return badRequest(corsHeaders, { step_id: "Required" });
+      const corpoRetry = await validarCorpo(req, CorpoRetryStep, opcoesContrato);
+      if (!corpoRetry.ok) return corpoRetry.resposta;
+      const { step_id } = corpoRetry.dados;
 
       const { data: step, error: stepError } = await supabase
         .from("automation_steps")
@@ -496,11 +445,12 @@ serve(async (req) => {
 
     // RECALCULATE SCORES (etapa 098)
     if (action === "recalculate-scores" && req.method === "POST") {
-      const parsed = RecalculateSchema.safeParse(await req.json().catch(() => ({})));
-      if (!parsed.success) {
-        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
-      }
-      const orgId = parsed.data.organization_id;
+      const parsed = await validarCorpo(req, RecalculateSchema, {
+        ...opcoesContrato,
+        corpoVazioComoObjeto: true,
+      });
+      if (!parsed.ok) return parsed.resposta;
+      const orgId = parsed.dados.organization_id;
 
       const role = await callerRoleIn(supabase, userId, orgId);
       if (!hasMinRole(role, "sdr")) {
@@ -665,14 +615,12 @@ serve(async (req) => {
     // Quem chama: trigger de banco (deals/intent_signals/companies via
     // net.http_post) ou o front logo apos a acao que gera o evento.
     if (action === "emitir-evento" && req.method === "POST") {
-      const parsed = EmitirEventoSchema.safeParse(await req.json());
-      if (!parsed.success) {
-        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
-      }
-      const { event } = parsed.data;
-      const contexto = (parsed.data.contexto ?? {}) as Record<string, unknown>;
+      const parsed = await validarCorpo(req, EmitirEventoSchema, opcoesContrato);
+      if (!parsed.ok) return parsed.resposta;
+      const { event } = parsed.dados;
+      const contexto = (parsed.dados.contexto ?? {}) as Record<string, unknown>;
 
-      let organizationId = parsed.data.organization_id ?? null;
+      let organizationId = parsed.dados.organization_id ?? null;
       if (userId) {
         const orgs = await listCallerOrgs(supabase, userId);
         if (!organizationId) organizationId = orgs[0]?.organization_id ?? null;
@@ -740,11 +688,9 @@ serve(async (req) => {
 
     // UPDATE TRIGGERS (gatilhos por evento — item E3)
     if (action === "update-triggers" && req.method === "POST") {
-      const parsed = UpdateTriggersSchema.safeParse(await req.json());
-      if (!parsed.success) {
-        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
-      }
-      const { workflow_id, triggers } = parsed.data;
+      const parsed = await validarCorpo(req, UpdateTriggersSchema, opcoesContrato);
+      if (!parsed.ok) return parsed.resposta;
+      const { workflow_id, triggers } = parsed.dados;
 
       const { data: wf, error: wfLookupError } = await supabase
         .from("workflows")
@@ -788,11 +734,9 @@ serve(async (req) => {
 
     // RUN workflow
     if (action === "run" && req.method === "POST") {
-      const parsed = RunWorkflowSchema.safeParse(await req.json());
-      if (!parsed.success) {
-        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
-      }
-      const { workflow_id, recalculate } = parsed.data;
+      const parsed = await validarCorpo(req, RunWorkflowSchema, opcoesContrato);
+      if (!parsed.ok) return parsed.resposta;
+      const { workflow_id, recalculate } = parsed.dados;
       const resultado = await executarWorkflow({
         ...helpersDoMotor(),
         supabase, corsHeaders, requestId, log, userId, jwtDoUsuario,
@@ -811,11 +755,9 @@ serve(async (req) => {
 
     // PAUSE / RESUME workflow
     if (action === "toggle-status" && req.method === "POST") {
-      const parsed = ToggleStatusSchema.safeParse(await req.json());
-      if (!parsed.success) {
-        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
-      }
-      const { workflow_id, new_status } = parsed.data;
+      const parsed = await validarCorpo(req, ToggleStatusSchema, opcoesContrato);
+      if (!parsed.ok) return parsed.resposta;
+      const { workflow_id, new_status } = parsed.dados;
 
       const { data: wf, error: wfLookupError } = await supabase
         .from("workflows")
@@ -847,11 +789,9 @@ serve(async (req) => {
 
     // UPDATE SCHEDULE (agenda do cron `run-scheduled`)
     if (action === "update-schedule" && req.method === "POST") {
-      const parsed = UpdateScheduleSchema.safeParse(await req.json());
-      if (!parsed.success) {
-        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
-      }
-      const { workflow_id, schedule_minutes } = parsed.data;
+      const parsed = await validarCorpo(req, UpdateScheduleSchema, opcoesContrato);
+      if (!parsed.ok) return parsed.resposta;
+      const { workflow_id, schedule_minutes } = parsed.dados;
 
       const { data: wf, error: wfLookupError } = await supabase
         .from("workflows")
@@ -890,11 +830,16 @@ serve(async (req) => {
     // DELETE workflow
     if (action === "delete" && (req.method === "POST" || req.method === "DELETE")) {
       // A UI chama com DELETE + ?id=; a API antiga mandava POST + { workflow_id }.
+      // O id pode vir do corpo OU de `?id=`; corpo ilegível continua virando
+      // `{}` aqui de propósito, porque `DELETE /?id=...` não manda corpo.
       const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
-      const workflow_id = body.workflow_id ?? url.searchParams.get("id");
-      if (!workflow_id || !z.string().uuid().safeParse(workflow_id).success) {
-        return badRequest(corsHeaders, { workflow_id: "Valid UUID required" });
-      }
+      const exclusao = validarValor(
+        { workflow_id: body.workflow_id ?? url.searchParams.get("id") },
+        CorpoExclusao,
+        opcoesContrato,
+      );
+      if (!exclusao.ok) return exclusao.resposta;
+      const { workflow_id } = exclusao.dados;
 
       const { data: wf, error: wfLookupError } = await supabase
         .from("workflows")

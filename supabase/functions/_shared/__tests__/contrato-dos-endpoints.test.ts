@@ -42,6 +42,17 @@ import { CorpoCriarJob } from "../../gmaps-proxy/schema.ts";
 import { CorpoDecisores } from "../../lusha-decision-makers/schema.ts";
 import { CorpoDisparoAgendado } from "../../send-scheduled-reports/schema.ts";
 import { CorpoDisparoWebhook } from "../../webhook-dispatcher/schema.ts";
+import { EVENTOS_DE_WORKFLOW } from "../../workflow-engine/eventos.ts";
+import {
+  CorpoExclusao,
+  CorpoRetryStep,
+  CreateWorkflowSchema,
+  EmitirEventoSchema,
+  RunWorkflowSchema,
+  ToggleStatusSchema,
+  UpdateScheduleSchema,
+  UpdateTriggersSchema,
+} from "../../workflow-engine/schema.ts";
 import { CorpoDlqReplay } from "../../web-dlq-replay/schema.ts";
 import { CorpoEnfileirarDestinatarios } from "../../campaign-enqueue-recipients/schema.ts";
 import { CorpoEnfileirarInstagram } from "../../instagram-enqueue/schema.ts";
@@ -88,6 +99,9 @@ interface CasoDeEndpoint {
   /** Campo -> valor vazio (string em branco, lista vazia). */
   vazios?: Record<string, unknown>;
 }
+
+/** Primeiro evento da lista real; o enum muda com o tempo. */
+const EVENTO_DE_TESTE = EVENTOS_DE_WORKFLOW[0];
 
 export const CASOS: CasoDeEndpoint[] = [
   {
@@ -922,6 +936,86 @@ export const CASOS: CasoDeEndpoint[] = [
     vazios: {
       delivery_id: "",
     },
+  },
+  // `workflow-engine` é o único endpoint com mais de um corpo: a forma vem de
+  // `?action=`, então cada ação entra como uma linha.
+  {
+    endpoint: "workflow-engine?action=create",
+    schema: CreateWorkflowSchema,
+    valido: {
+      name: "Prospecção semanal",
+      steps: [{ type: "gmaps_search", query: "brindes" }],
+    },
+    obrigatorios: ["name", "steps"],
+    tipos: { name: 42, steps: "gmaps_search", config: "vazio", description: 7 },
+    vazios: { name: "", steps: [] },
+  },
+  {
+    endpoint: "workflow-engine?action=run",
+    schema: RunWorkflowSchema,
+    valido: { workflow_id: "6b1f2c3d-4e5a-4f60-8a71-2c3d4e5f6a7b" },
+    obrigatorios: ["workflow_id"],
+    tipos: { workflow_id: 42, recalculate: "true" },
+    vazios: { workflow_id: "" },
+  },
+  {
+    endpoint: "workflow-engine?action=toggle-status",
+    schema: ToggleStatusSchema,
+    valido: {
+      workflow_id: "6b1f2c3d-4e5a-4f60-8a71-2c3d4e5f6a7b",
+      new_status: "paused",
+    },
+    obrigatorios: ["workflow_id", "new_status"],
+    tipos: { new_status: "arquivado", workflow_id: true },
+    vazios: { new_status: "" },
+  },
+  {
+    endpoint: "workflow-engine?action=update-schedule",
+    schema: UpdateScheduleSchema,
+    valido: {
+      workflow_id: "6b1f2c3d-4e5a-4f60-8a71-2c3d4e5f6a7b",
+      schedule_minutes: 360,
+    },
+    obrigatorios: ["workflow_id", "schedule_minutes"],
+    tipos: { schedule_minutes: "360", workflow_id: 42 },
+  },
+  {
+    endpoint: "workflow-engine?action=update-triggers",
+    schema: UpdateTriggersSchema,
+    valido: {
+      workflow_id: "6b1f2c3d-4e5a-4f60-8a71-2c3d4e5f6a7b",
+      triggers: [],
+    },
+    obrigatorios: ["workflow_id", "triggers"],
+    tipos: { triggers: "empresa_criada", workflow_id: 42 },
+  },
+  {
+    endpoint: "workflow-engine?action=emitir-evento",
+    schema: EmitirEventoSchema,
+    valido: { event: EVENTO_DE_TESTE },
+    obrigatorios: ["event"],
+    tipos: {
+      event: "evento_que_nao_existe",
+      organization_id: 42,
+      contexto: "x",
+    },
+    vazios: { event: "" },
+  },
+  {
+    endpoint: "workflow-engine?action=retry-step",
+    schema: CorpoRetryStep,
+    valido: { step_id: "step-3" },
+    obrigatorios: ["step_id"],
+    tipos: { step_id: 3 },
+    vazios: { step_id: "   " },
+  },
+  {
+    endpoint: "workflow-engine?action=delete",
+    schema: CorpoExclusao,
+    valido: { workflow_id: "6b1f2c3d-4e5a-4f60-8a71-2c3d4e5f6a7b" },
+    obrigatorios: ["workflow_id"],
+    tipos: { workflow_id: 42 },
+    vazios: { workflow_id: "" },
   },
 ];
 
