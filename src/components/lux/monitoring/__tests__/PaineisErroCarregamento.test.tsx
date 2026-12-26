@@ -36,6 +36,11 @@ vi.mock("@/integrations/supabase/client", () => ({
 
 vi.mock("../SlaAlertSettingsCard", () => ({ SlaAlertSettingsCard: () => null }));
 
+// E093: o painel de caos pergunta antes de ligar; aqui só se testa o erro de leitura.
+vi.mock("@/hooks/useConfirmarAcao", () => ({
+  useConfirmarAcao: () => () => Promise.resolve(true),
+}));
+
 // Etapa 158: o simulador de caos passou a ficar atras de PermissionGate. Este
 // arquivo testa o tratamento de erro de leitura, nao o portao (isso e
 // PortoesAdmin.test.tsx), entao monta como administrador.
