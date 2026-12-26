@@ -75,6 +75,15 @@ export const lifecycleBadgeClass = (
 export const getCity = (location: string) => location.split(",")[0].trim();
 
 /**
+ * E101 (G02-D8): `true` quando a empresa nao tem CNPJ utilizavel — nulo, vazio
+ * ou com menos de 14 digitos. E essa a condicao que a rotina de enriquecimento
+ * usa para reenfileirar (`cnpj_enrich_queue`), entao a tela e o banco precisam
+ * concordar sobre quem "esta sem CNPJ".
+ */
+export const semDigitosCnpj = (cnpj: string | null | undefined): boolean =>
+  (cnpj ?? "").replace(/\D/g, "").length !== 14;
+
+/**
  * Fonte unica de classificacao por nota. As faixas acima sao os limites; aqui
  * moram o rotulo e as classes de cor, para que lista, detalhe e filtros nao
  * divirjam. As variantes de cor existem porque cada tela desenha o mesmo nivel
