@@ -98,7 +98,7 @@ import { useWebScrapeTasks } from "@/hooks/useWebScrape";
 import { useOraclePreflight } from "@/hooks/useOracleV2";
 import { useApiLatency, useApiLatencyTrend } from "@/hooks/useApiLatency";
 import { useAuditTables, useAuditTrail } from "@/hooks/useAuditTrail";
-import { useRecentActivity, useRecentCompanies } from "@/hooks/useDashboardData";
+import { useRecentActivity } from "@/hooks/useDashboardData";
 import { useAutomationsMonitor } from "@/hooks/useAutomationsMonitor";
 import { useScrapeQueueJobs } from "@/hooks/useScrapeQueueJobs";
 import { useCnpjEnrichFailures } from "@/hooks/useCnpjEnrichFailures";
@@ -129,7 +129,6 @@ const CASOS: Array<{ nome: string; rodar: () => unknown }> = [
     nome: "trilha de auditoria",
     rodar: () => useAuditTrail({ table: "all", action: "all", search: "", page: 1, pageSize: 20 }),
   },
-  { nome: "empresas recentes do painel", rodar: () => useRecentCompanies() },
   { nome: "atividade recente do painel", rodar: () => useRecentActivity() },
   { nome: "monitoramento de automacoes", rodar: () => useAutomationsMonitor() },
   { nome: "progresso dos jobs da fila de raspagem", rodar: () => useScrapeQueueJobs(["job-1"]) },

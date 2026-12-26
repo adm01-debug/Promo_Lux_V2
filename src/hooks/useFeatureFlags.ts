@@ -3,14 +3,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import type { Json } from "@/integrations/supabase/types";
 
-export interface FeatureFlag {
-  id: string;
-  name: string;
-  description: string | null;
-  enabled: boolean;
-  rules: Json;
-}
-
 export const useFeatureFlags = () => {
   const { activeOrgId } = useActiveOrganization();
   return useQuery({
