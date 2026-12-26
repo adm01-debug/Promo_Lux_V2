@@ -13,17 +13,30 @@ function git(args) {
 }
 
 function arquivos() {
+  const ref = process.env.GITHUB_BASE_REF ? `origin/${process.env.GITHUB_BASE_REF}` : BASE;
   try {
-    const base = git(["merge-base", "HEAD", BASE]).trim();
-    return git(["diff", "--name-only", base, "HEAD"]).split("\n").filter(Boolean);
-  } catch {
-    if (process.env.GITHUB_BASE_REF) {
-      return git(["diff", "--name-only", `origin/${process.env.GITHUB_BASE_REF}...HEAD`])
+    const base = git(["merge-base", "HEAD", ref]).trim();
+    return git(["diff", "--name-only", base, "HEAD"])
+      .split("\n")
+      .filter(Boolean);
+  } catch (erro) {
+    // Checkout raso (actions/checkout com depth=1) nao tem merge base. Compara
+    // o topo das duas refs em vez de desistir: sair com verde em silencio
+    // deixaria a regra do CHANGELOG sem efeito justamente no CI.
+    try {
+      return git(["diff", "--name-only", ref, "HEAD"])
         .split("\n")
         .filter(Boolean);
+    } catch (erroDeDiff) {
+      console.error(
+        "FALHOU: nao foi possivel comparar com 'origin/" +
+          (process.env.GITHUB_BASE_REF || "main") +
+          "' (" +
+          String(erroDeDiff.message || erroDeDiff).split("\n")[0] +
+          "). Faca checkout com 'fetch-depth: 0' ou exporte CHANGELOG_BASE.",
+      );
+      process.exit(1);
     }
-    console.error("aviso: base do diff nao encontrada; nada a checar.");
-    return [];
   }
 }
 
