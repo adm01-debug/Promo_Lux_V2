@@ -87,11 +87,6 @@ export function useEnqueueWebScrape() {
   });
 }
 
-export interface WebScrapePaginaDescoberta {
-  url: string;
-  grupo: string;
-}
-
 export interface WebScrapeDescoberta {
   ok: boolean;
   trace_id: string;

@@ -102,7 +102,3 @@ export function evaluateCronFreshness(
   };
 }
 
-/** Nomes dos jobs parados, na ordem recebida. */
-export function staleCronNames(crons: CronScheduleEntry[], now: number = Date.now()): string[] {
-  return crons.filter((c) => evaluateCronFreshness(c, now).stale).map((c) => c.jobname);
-}
