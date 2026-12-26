@@ -479,6 +479,18 @@ function PassoAlca({ indice, readOnly }: { indice: number; readOnly: boolean }) 
   );
 }
 
+/**
+ * E102: nova ordem depois de soltar o passo `origem` sobre `destino`. Id
+ * desconhecido ou igual devolve a mesma lista, para não mexer no que não mudou.
+ */
+export function reordenaPassos<T extends { id: string }>(passos: T[], origem: string, destino: string): T[] {
+  if (origem === destino) return passos;
+  const de = passos.findIndex((p) => p.id === origem);
+  const para = passos.findIndex((p) => p.id === destino);
+  if (de < 0 || para < 0) return passos;
+  return arrayMove(passos, de, para);
+}
+
 export function WorkflowEditor({
   initialSteps = [],
   onSave,
@@ -540,13 +552,8 @@ export function WorkflowEditor({
 
   const aoSoltar = useCallback((evento: DragEndEvent) => {
     const { active, over } = evento;
-    if (!over || active.id === over.id) return;
-    setSteps((prev) => {
-      const de = prev.findIndex((s) => s.id === active.id);
-      const para = prev.findIndex((s) => s.id === over.id);
-      if (de < 0 || para < 0) return prev;
-      return arrayMove(prev, de, para);
-    });
+    if (!over) return;
+    setSteps((prev) => reordenaPassos(prev, String(active.id), String(over.id)));
   }, []);
 
 
