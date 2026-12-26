@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "ci: não repete o E2E de PR que só recebeu a main e pula o que não se aplica (#835)",
    "chore(e028, e030): registra verificacao antirrobo e o botao do Google (#832)",
    "chore(plano): E045-E049 concluidas (#815)",
    "docs(plano): marcar E099 e E112 como concluidas (#808)",
-   "docs(plano): marca E092, E095, E096, E103, E104, E105 e E108 como concluidas (#803)",
-   "chore: atualiza o grafo do Graphify [auto] (#801)"
+   "docs(plano): marca E092, E095, E096, E103, E104, E105 e E108 como concluidas (#803)"
   ]
  },
  "pr_template": null,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1ddfa8b83c3bb199da2f2f9bbc9bf50d9cf5c546",
+  "commit": "f78f98c74ce2845d6d96f2c8f50faab4668edb93",
   "branch": "main",
-  "data_commit": "2026-12-26T19:00:18Z",
+  "data_commit": "2026-12-26T19:55:57Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f78f98c",
+    "data": "2026-12-26",
+    "assunto": "ci: não repete o E2E de PR que só recebeu a main e pula o que não se aplica (#835)"
+   },
    {
     "sha": "1ddfa8b",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "5ff9fdc",
     "data": "2026-12-24",
     "assunto": "feat(ux): animacao em cascata do PageTransition volta a funcionar (#752)"
-   },
-   {
-    "sha": "74ecf3e",
-    "data": "2026-12-24",
-    "assunto": "feat(workspaces): excluir workspace passa a funcionar de verdade (#751)"
    }
   ],
-  "arquivos_mudados_7d": 655,
+  "arquivos_mudados_7d": 659,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -242,12 +242,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 14
    },
    {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2051,
+  "arquivos_total": 2052,
   "arquivos_codigo": 1255,
   "linhas_codigo": 204849,
   "rotas": 17,
