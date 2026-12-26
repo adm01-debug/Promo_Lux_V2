@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   avaliarCondicao,
   duracaoEmMs,
@@ -10,6 +10,10 @@ import {
   resolverTemplate,
   type ExecutorDePassos,
 } from "../workflow-steps.ts";
+import {
+  montarExecutorDeAcoes,
+  type DepsDoExecutorDeAcoes,
+} from "../../workflow-engine/execucao.ts";
 
 function executorEspiao(): ExecutorDePassos & {
   emails: unknown[];
@@ -428,5 +432,120 @@ describe("E4 — ramos (if / else) nos passos", () => {
     expect(passoDoRamo("se_verdadeiro", true)).toBe(false);
     expect(passoDoRamo("se_falso", true)).toBe(true);
     expect(passoDoRamo("se_falso", false)).toBe(false);
+  });
+});
+
+describe("entregarWebhook real do motor (R08-21)", () => {
+  const CADASTRADA = "https://93.184.216.34/gancho";
+
+  /** Cliente simulado: a tabela `webhooks` só casa se todos os filtros baterem. */
+  function motor(registro: Record<string, unknown> = {}) {
+    const enfileiradas: Record<string, unknown>[] = [];
+    const cadastro: Record<string, unknown> = {
+      id: "wh1",
+      organization_id: "org1",
+      url: CADASTRADA,
+      deleted_at: null,
+      active: true,
+      ...registro,
+    };
+    const supabase = {
+      from: (tabela: string) => {
+        if (tabela === "webhook_deliveries")
+          return {
+            insert: async (linha: Record<string, unknown>) => {
+              enfileiradas.push(linha);
+              return { error: null };
+            },
+          };
+        const filtros: [string, unknown][] = [];
+        const filtrar = (coluna: string, valor: unknown) => {
+          filtros.push([coluna, valor]);
+          return consulta;
+        };
+        const consulta = {
+          select: () => consulta,
+          eq: filtrar,
+          is: filtrar,
+          limit: () => consulta,
+          maybeSingle: async () => ({
+            data: filtros.every(([c, v]) => cadastro[c] === v) ? cadastro : null,
+          }),
+        };
+        return consulta;
+      },
+    };
+    const exec = montarExecutorDeAcoes({
+      supabase,
+      workflowOrgId: "org1",
+      userId: "u1",
+      workflow: { organization_id: "org1" },
+      workflow_id: "w1",
+      runId: "r1",
+      jwtDoUsuario: "Bearer teste",
+      supabaseUrl: "https://projeto.test",
+      contaEmail: null,
+      log: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
+    } as unknown as DepsDoExecutorDeAcoes);
+    const entregar = (url: string) =>
+      exec.entregarWebhook(
+        { tipo: "webhook", url, metodo: "POST", corpo: { ok: 1 } },
+        null,
+      );
+    return { entregar, enfileiradas };
+  }
+
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("{}")));
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("URL cadastrada enfileira a entrega", async () => {
+    const { entregar, enfileiradas } = motor();
+    await entregar(CADASTRADA);
+    expect(enfileiradas).toEqual([
+      expect.objectContaining({
+        organization_id: "org1",
+        user_id: "u1",
+        webhook_id: "wh1",
+        event: "workflow.step",
+        status: "pending",
+        attempts: 0,
+        next_retry_at: expect.any(String),
+        payload: { workflow_id: "w1", run_id: "r1", body: { ok: 1 } },
+      }),
+    ]);
+    // O cron do dispatcher só pega em lote `next_retry_at <= agora`.
+    expect(
+      Date.parse(enfileiradas[0].next_retry_at as string),
+    ).toBeLessThanOrEqual(Date.now());
+  });
+
+  it.each([
+    ["de outra organização", { organization_id: "org2" }],
+    ["na lixeira", { deleted_at: "2026-01-01T00:00:00Z" }],
+    ["inativo", { active: false }],
+  ])("webhook %s é recusado", async (_caso, registro) => {
+    const { entregar, enfileiradas } = motor(registro);
+    await expect(entregar(CADASTRADA)).rejects.toThrow("URL não cadastrada");
+    expect(enfileiradas).toEqual([]);
+  });
+
+  it("URL não cadastrada é recusada", async () => {
+    const { entregar, enfileiradas } = motor();
+    await expect(entregar("https://93.184.216.34/outro")).rejects.toThrow(
+      "URL não cadastrada",
+    );
+    expect(enfileiradas).toEqual([]);
+  });
+
+  it("URL insegura é recusada com o motivo", async () => {
+    const { entregar, enfileiradas } = motor();
+    await expect(entregar("https://127.0.0.1/gancho")).rejects.toThrow(
+      "URL de destino bloqueada (ip_privado_ou_reservado)",
+    );
+    expect(enfileiradas).toEqual([]);
   });
 });
