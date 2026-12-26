@@ -92,6 +92,8 @@ const Index = () => {
     onNavigate: handleNav,
     onToggleSidebar: toggleCollapse,
     onBack: goBack,
+    onForward: goForward,
+    canGoForward,
   });
 
   // Track view transitions for progress bar + scroll to top + dynamic title
