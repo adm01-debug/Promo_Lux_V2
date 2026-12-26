@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Settings2, Loader2 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 
 type Settings = {
   id: string;

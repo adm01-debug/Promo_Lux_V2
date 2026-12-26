@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import {
   LIMITE_REQUISICOES_POR_HORA,
@@ -148,11 +148,11 @@ export function useApiKeyRateUsage(keyIds: string[], limitePorHora?: number) {
 
 
 /**
- * Plano e teto efetivo da API p?blica da organiza??o (gap G4).
+ * Plano e teto efetivo da API pública da organização (gap G4).
  *
  * Quem decide o teto ? o banco (`api_org_quota`: override > plano > 600); a tela
- * s? exibe. `minha_quota_api` resolve a organiza??o pelo usu?rio logado e devolve
- * `null` quando n?o h? v?nculo -- a? o painel cai no padr?o de 600/h.
+ * só exibe. `minha_quota_api` resolve a organização pelo usuário logado e devolve
+ * `null` quando não há vínculo -- aí o painel cai no padrão de 600/h.
  */
 export interface QuotaDaApi {
   plan_slug: string | null;

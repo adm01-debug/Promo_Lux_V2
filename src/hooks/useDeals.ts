@@ -5,7 +5,7 @@ import { workflowApi } from "@/lib/api/workflows";
 import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { proximoVencimento, type TaskRecurrence } from "@/lib/task-recurrence";
 import { mensagemDeErroDeEtapa } from "@/lib/deal-stage-erros";
 import { exigirLinhaGravada } from "@/lib/write-guard";
