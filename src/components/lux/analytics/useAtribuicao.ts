@@ -17,11 +17,12 @@ import {
 /**
  * Atribuicao de receita por campanha a partir do que ja existe no banco:
  * `campaign_recipients` (toques por empresa/campanha), `deal_activities`
- * (ligacao, reuniao, LinkedIn, e-mail) e `message_logs` (WhatsApp/SMS), alem
+ * (ligacao, reuniao, LinkedIn e e-mail), alem
  * dos negocios fechados como ganhos (`deal_stages.type = 'won'`).
  *
- * `message_logs` nao guarda `company_id`; o elo e o `deal_id` gravado em
- * `metadata` das atividades. Sem esse elo a mensagem nao entra como toque.
+ * `message_logs` ainda nao tem `deal_id`/`company_id`, entao mensagem de
+ * WhatsApp/SMS nao entra como toque; o canal `mensagem` ja existe na lib e
+ * passa a contar assim que a coluna for criada.
  */
 export function useAtribuicao(modelo: ModeloAtribuicao) {
   const { isDemoMode } = useDemo();
@@ -64,7 +65,7 @@ export function useAtribuicao(modelo: ModeloAtribuicao) {
       if (etapasRes.error) throw etapasRes.error;
       const ganhas = (etapasRes.data ?? []).map((e) => e.id);
 
-      const [dealsRes, recipientesRes, campanhasRes, atividadesRes, mensagensRes] = await Promise.all([
+      const [dealsRes, recipientesRes, campanhasRes, atividadesRes] = await Promise.all([
         ganhas.length
           ? supabase
               .from("deals")
@@ -87,18 +88,12 @@ export function useAtribuicao(modelo: ModeloAtribuicao) {
           .eq("organization_id", activeOrgId)
           .in("type", ["call", "meeting", "linkedin", "email"])
           .limit(20000),
-        supabase
-          .from("message_logs")
-          .select("id, channel, status, sent_at, created_at, deal_id")
-          .eq("organization_id", activeOrgId)
-          .not("deal_id", "is", null)
-          .limit(20000),
+
       ]);
       if (dealsRes.error) throw dealsRes.error;
       if (recipientesRes.error) throw recipientesRes.error;
       if (campanhasRes.error) throw campanhasRes.error;
       if (atividadesRes.error) throw atividadesRes.error;
-      if (mensagensRes.error) throw mensagensRes.error;
 
       const nomeDaCampanha = new Map<string, string>();
       for (const c of campanhasRes.data ?? []) nomeDaCampanha.set(c.id, c.name);
@@ -136,15 +131,6 @@ export function useAtribuicao(modelo: ModeloAtribuicao) {
         const companyId = empresaDoDeal.get(a.deal_id);
         if (!companyId) continue;
         toquesDeCanal.push({ companyId, origemId: a.id, nome: a.title ?? "", em: a.created_at, canal });
-      }
-      // `message_logs` não tem company_id: o elo com a empresa vem do negócio
-      // (`deal_id` → `deals.company_id`). Mensagem sem negócio não é atribuída.
-      for (const m of mensagensRes.data ?? []) {
-        const canal = canalDaMensagem(m.channel);
-        const em = m.sent_at ?? m.created_at;
-        const companyId = m.deal_id ? empresaDoDeal.get(m.deal_id) : undefined;
-        if (!canal || !em || !companyId) continue;
-        toquesDeCanal.push({ companyId, origemId: m.id, nome: "", em, canal });
       }
 
       return { ...resultado, canais: calcularAtribuicaoPorCanal(toquesDeCanal, negocios, modelo).canais };
