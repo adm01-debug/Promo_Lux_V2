@@ -58,11 +58,14 @@ interface Company {
   organization_id?: string | null;
   visibility?: string | null;
   /** Item 29: estagio derivado pelo banco; nulo so para empresa antiga. */
-  lifecycleStage?: LifecycleStage;}
+  lifecycleStage?: LifecycleStage;
+  /** E101: CNPJ cru (14 digitos) ou nulo quando a empresa ainda nao tem. */
+  cnpj?: string | null;
+}
 
 /** Colunas que a tabela realmente exibe (etapa 248) — sem `raw_data`. */
 const COLUNAS_LISTA =
-  "id, name, sector, location, ipc_score, source, website, employees, revenue, email, phone, enriched, starred, version, organization_id, visibility, lifecycle_stage" as const;
+  "id, name, sector, location, ipc_score, source, website, employees, revenue, email, phone, enriched, starred, version, organization_id, visibility, lifecycle_stage, cnpj" as const;
 
 const ITENS_POR_PAGINA = 20;
 
@@ -88,6 +91,7 @@ interface EmpresaDb {
   organization_id: string;
   visibility: string | null;
   lifecycle_stage: string | null;
+  cnpj: string | null;
 }
 
 const mapeiaEmpresa = (c: EmpresaDb): Company => ({
@@ -98,7 +102,16 @@ const mapeiaEmpresa = (c: EmpresaDb): Company => ({
   version: c.version, organization_id: c.organization_id ?? null,
   visibility: c.visibility ?? null,
   lifecycleStage: (c.lifecycle_stage ?? "lead") as LifecycleStage,
+  cnpj: c.cnpj ?? null,
 });
+
+/**
+ * E101: "sem CNPJ" aceita nulo, vazio e o que não tiver 14 dígitos — a
+ * migration `20261202060000` já anulou o que sobrava fora do padrão, mas o
+ * dado de demonstração vem mascarado (`12.345.678/0001-90`).
+ */
+export const semCnpj = (cnpj: string | null | undefined): boolean =>
+  (cnpj ?? "").replace(/\D/g, "").length !== 14;
 
 /** Linha lida para o enriquecimento em massa por CNPJ (A-113). */
 interface EmpresaParaEnriquecer {
@@ -139,7 +152,8 @@ function filtraEmMemoria(
     const etapas = filtros.selectedStages;
     const matchStage = !etapas || etapas.size === 0 || etapas.has(c.lifecycleStage ?? "lead");
     const matchFavorito = !filtros.onlyFavorites || c.starred;
-    return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore && matchStage && matchFavorito;
+    const matchSemCnpj = !filtros.onlyWithoutCnpj || semCnpj(c.cnpj);
+    return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore && matchStage && matchFavorito && matchSemCnpj;
   });
   resultado.sort((a, b) => {
     let cmp = 0;

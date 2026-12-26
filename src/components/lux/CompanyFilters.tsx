@@ -1,6 +1,6 @@
 import { useState, useMemo, forwardRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch } from "lucide-react";
+import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch, Building2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
 import { getScoreRange, getCity, LIFECYCLE_STAGES, type ScoreRange, type FacetItem } from "./company-filters-utils";
@@ -160,7 +160,8 @@ export const CompanyFilters = ({
     filters.selectedSources.size +
     filters.selectedStatus.size +
     filters.selectedScores.size +
-    (filters.selectedStages?.size ?? 0);
+    (filters.selectedStages?.size ?? 0) +
+    (filters.onlyWithoutCnpj ? 1 : 0);
 
   const sectorFacets: FacetItem[] = useMemo(() => {
     if (contagens) return comoFacetas(contagens.setores);
@@ -258,6 +259,25 @@ export const CompanyFilters = ({
         <FacetGroup title="Score IPC" items={scoreFacets} selected={filters.selectedScores as Set<string>} onToggle={onToggleScore} />
         <FacetGroup title="Localização" icon={<MapPin className="h-3 w-3" />} items={locationFacets} selected={filters.selectedLocations} onToggle={onToggleLocation} />
         <FacetGroup title="Status" items={statusFacets} selected={filters.selectedStatus} onToggle={onToggleStatus} />
+        {onToggleWithoutCnpj && (
+          <button
+            type="button"
+            onClick={onToggleWithoutCnpj}
+            aria-pressed={filters.onlyWithoutCnpj === true}
+            data-testid="filtro-sem-cnpj"
+            className={`w-full flex items-center justify-between py-2 text-xs transition-colors ${
+              filters.onlyWithoutCnpj ? "text-primary" : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <span className="flex items-center gap-1.5">
+              <Building2 className="h-3 w-3" />
+              Sem CNPJ
+            </span>
+            {totalSemCnpj !== undefined && (
+              <span className="text-[10px] tabular-nums opacity-70">{totalSemCnpj}</span>
+            )}
+          </button>
+        )}
         {onToggleFavorites && (
           <button
             type="button"
