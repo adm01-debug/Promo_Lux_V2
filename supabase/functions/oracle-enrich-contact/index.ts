@@ -14,7 +14,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { z } from "https://esm.sh/zod@3.23.8";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoEnriquecerContato } from "./schema.ts";
 import { getCookie, CookieVaultUnavailable, CookieNotReady } from "../_shared/cookies.ts";
 import { findEmailAll, findPhone, LeadContactError, type FoundEmail, type FoundPhone } from "../_shared/leadcontact-client.ts";
 import { formatPhoneBitrix } from "../_shared/phone-br.ts";
@@ -52,10 +53,6 @@ function corsFor(req: Request) {
     "Vary": "Origin",
   };
 }
-
-const InputSchema = z.object({
-  contact_ids: z.array(z.string().uuid()).min(1).max(50),
-});
 
 interface ContactRow {
   id: string;
@@ -337,14 +334,12 @@ serve(async (req) => {
   const userId = userData.user.id;
 
   // Input
-  let input: z.infer<typeof InputSchema>;
-  try {
-    input = InputSchema.parse(await req.json());
-  } catch (err) {
-    return new Response(JSON.stringify({ error: "bad_input", detail: (err as Error).message }), {
-      status: 400, headers: { ...cors, "Content-Type": "application/json" },
-    });
-  }
+  const validado = await validarCorpo(req, CorpoEnriquecerContato, {
+    escopo: "oracle-enrich-contact",
+    headers: cors,
+  });
+  if (!validado.ok) return validado.resposta;
+  const input = validado.dados;
 
   const admin = createClient(
     Deno.env.get("SUPABASE_URL")!,

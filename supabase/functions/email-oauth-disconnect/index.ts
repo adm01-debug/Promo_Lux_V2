@@ -3,6 +3,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoOAuthDisconnect } from "./schema.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
@@ -20,10 +22,12 @@ Deno.serve(async (req) => {
     if (cErr || !userRes?.user) return json(req, { error: "Unauthorized" }, 401);
     const userId = userRes.user.id;
 
-    const { account_id, revoke = true } = await req.json();
-    if (!account_id || typeof account_id !== "string") {
-      return json(req, { error: "account_id required" }, 400);
-    }
+    const validado = await validarCorpo(req, CorpoOAuthDisconnect, {
+      escopo: "email-oauth-disconnect",
+      headers: corsPara(req),
+    });
+    if (!validado.ok) return validado.resposta;
+    const { account_id, revoke } = validado.dados;
 
     // Service role para garantir leitura mesmo se RLS de UPDATE for restritiva
     const admin = createClient(

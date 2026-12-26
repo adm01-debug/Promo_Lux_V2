@@ -17,7 +17,8 @@
  */
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsPara } from "../_shared/cors.ts";
-import { z } from "npm:zod@3.23.8";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoEnfileirarInstagram } from "./schema.ts";
 import {
   clampLimit,
   computeConfigHash,
@@ -29,29 +30,6 @@ import { logErro } from "../_shared/log-estruturado.ts";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 const SUPABASE_SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-
-// Validacao por esquema (etapa 168): a validacao manual anterior deixava
-// qualquer campo do corpo passar para dentro de `params`, e o espalhamento
-// `{ limit, ...params }` em seguida sobrescrevia o `limit` ja validado. O zod
-// descarta chave desconhecida, entao `params` so carrega o que esta declarado
-// aqui. Faixas iguais as que o codigo antigo aplicava por clamp, para nao
-// recusar chamada legitima do front (`InstagramEnqueuePanel.tsx:62`, que envia
-// apenas target_type, target_value, params.limit e organization_id).
-const ParamsSchema = z
-  .object({
-    limit: z.number().int().min(1).max(1000).optional(),
-    max_attempts: z.number().int().min(1).max(10).optional(),
-    sla_seconds: z.number().int().min(10).max(3600).optional(),
-    correlation_id: z.string().min(1).max(200).optional(),
-  })
-  .default({});
-
-const BodySchema = z.object({
-  target_type: z.enum(["profile", "posts", "hashtag", "comments"]),
-  target_value: z.string().trim().min(1).max(500),
-  organization_id: z.string().uuid().optional(),
-  params: ParamsSchema,
-});
 
 function json(status: number, body: unknown, req?: Request) {
   return new Response(JSON.stringify(body), {
@@ -74,12 +52,12 @@ Deno.serve(async (req) => {
   if (claimsErr || !claims?.user) return json(401, { error: "unauthorized" }, req);
   const userId = claims.user.id;
 
-  let body: z.infer<typeof BodySchema>;
-  try {
-    body = BodySchema.parse(await req.json());
-  } catch (e) {
-    return json(400, { error: "invalid_body", details: (e as Error).message }, req);
-  }
+  const validado = await validarCorpo(req, CorpoEnfileirarInstagram, {
+    escopo: "instagram-enqueue",
+    headers: corsPara(req),
+  });
+  if (!validado.ok) return validado.resposta;
+  const body = validado.dados;
 
   const target_type = body.target_type;
   const target_value = body.target_value;
