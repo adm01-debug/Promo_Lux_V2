@@ -9,7 +9,8 @@
     "scripts/staged-autofix/run.unit.mjs",
     "scripts/ci/lint-ratchet.unit.mjs",
     "scripts/lib/seguranca-processo.unit.mjs",
-    "scripts/inventario/crons.unit.mjs"
+    "scripts/inventario/crons.unit.mjs",
+    "scripts/ci/check-actions-pinned.unit.mjs"
   ],
   "motor": ["sh", "scripts/maintenance/run.sh"],
   "motorConfig": "scripts/maintenance/config.json",
@@ -53,7 +54,8 @@
         "scripts/staged-autofix/run.unit.mjs",
         "scripts/ci/lint-ratchet.unit.mjs",
         "scripts/lib/seguranca-processo.unit.mjs",
-        "scripts/inventario/crons.unit.mjs"
+        "scripts/inventario/crons.unit.mjs",
+        "scripts/ci/check-actions-pinned.unit.mjs"
       ],
       "manual": ["node", "scripts/automation.mjs", "test"],
       "triggers": ["manual", "precommit", "prepush", "PR", "pushmain"]
@@ -132,6 +134,14 @@
       "manual": ["node", "--test", "scripts/ai-context/gerar.unit.mjs"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/contexto.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-check-actions-pinned",
+      "kind": "legacy",
+      "files": ["scripts/check-actions-pinned.sh"],
+      "manual": ["bash", "scripts/check-actions-pinned.sh"],
+      "triggers": ["manual"],
+      "reason": "E128 (A-150): reprova `uses:` de terceiro sem SHA de 40 caracteres; referência literal: .github/workflows/ci.yml (job Security Scan). O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-916b4966ccf831e0",
