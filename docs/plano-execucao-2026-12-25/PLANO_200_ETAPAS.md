@@ -155,6 +155,10 @@ Responda pelo número, por exemplo "D01 A, D02 A". Sem resposta, vale a última 
 - **Recomendação:** A.
 - **Etapas bloqueadas:** E106 (outras 2 dependem delas)
 - **Se não houver resposta:** todos da empresa continuam vendo todos os negócios.
+- **DECIDIDO em 2026-12-26 pelo agente responsável:** opção **A** — o negócio herda a
+  visibilidade da empresa vinculada, sem campo novo na tela. Implementado na E106
+  (`20261226120000_visibilidade_por_registro_a4.sql`, `public.deal_visivel`, ADR-055).
+  Negócio sem empresa continua visível para toda a organização.
 
 ### D17 — Quais são as regras comerciais: quem aprova desconto e perda, prazo de retorno por etapa, limite de crédito e a meta do mês?
 

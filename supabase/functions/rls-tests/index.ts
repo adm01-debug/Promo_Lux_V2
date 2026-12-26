@@ -436,6 +436,61 @@ Deno.serve(async (req) => {
       });
     }
 
+    // 10h. E106 (G02-A4): o negocio herda a visibilidade da empresa vinculada.
+    // Uma empresa privada do userA com um negocio nela. O userB e membro da orgA
+    // (convite abaixo) - sem time comum ele e "colega sem time".
+    try {
+      const { data: privada } = await admin
+        .from("companies")
+        .insert({ name: "E106-Privada", organization_id: orgA.id, user_id: userA.id, visibility: "private" })
+        .select("id")
+        .single();
+      const { data: stage } = await admin
+        .from("deal_stages")
+        .insert({ name: "E106-Etapa", organization_id: orgA.id, user_id: userA.id, position: 0 })
+        .select("id")
+        .single();
+      const { data: negocio } = await admin
+        .from("deals")
+        .insert({
+          title: "E106-Negocio-Privado",
+          organization_id: orgA.id,
+          user_id: userA.id,
+          stage_id: stage!.id,
+          company_id: privada!.id,
+        })
+        .select("id")
+        .single();
+
+      // userB passa a ser membro da orgA, mas fora do time do userA.
+      await admin.from("org_members").insert({ organization_id: orgA.id, user_id: userB.id, role: "sdr" });
+
+      const { data: donoVe } = await clientA.from("deals").select("id").eq("id", negocio!.id);
+      results.push({
+        name: "e106_dono_le_negocio_de_empresa_privada",
+        passed: (donoVe?.length ?? 0) === 1,
+        detail: `rows: ${donoVe?.length}`,
+      });
+
+      const { data: colegaVe } = await clientB.from("deals").select("id").eq("id", negocio!.id);
+      results.push({
+        name: "e106_colega_sem_time_nao_le_negocio_de_empresa_privada",
+        passed: (colegaVe?.length ?? 0) === 0,
+        detail: `rows: ${colegaVe?.length}`,
+      });
+
+      await admin.from("org_members").delete().eq("organization_id", orgA.id).eq("user_id", userB.id);
+      await admin.from("deals").delete().eq("id", negocio!.id);
+      await admin.from("deal_stages").delete().eq("id", stage!.id);
+      await admin.from("companies").delete().eq("id", privada!.id);
+    } catch (e) {
+      results.push({
+        name: "e106_dono_le_negocio_de_empresa_privada",
+        passed: false,
+        detail: `exception: ${(e as Error).message}`,
+      });
+    }
+
     // Cleanup orgs
     await admin.from("companies").delete().eq("id", orgACompany!.id);
     await admin.from("companies").delete().eq("id", orgBCompany!.id);
