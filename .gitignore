@@ -16,6 +16,8 @@ node_modules
 deno.lock
 dist
 dist-ssr
+# saida de npm run test:coverage (33 MB): regeneravel, nunca versionada
+coverage
 *.local
 
 # Playwright
