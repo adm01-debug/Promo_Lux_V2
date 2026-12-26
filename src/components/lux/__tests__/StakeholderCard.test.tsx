@@ -4,6 +4,19 @@ import { mockFramerMotion } from "@/test/mockFramerMotion";
 
 vi.mock("framer-motion", () => mockFramerMotion());
 
+const historico = vi.hoisted(() => ({ chamadas: [] as Array<{ id: string; email: string | null }> }));
+
+vi.mock("@/hooks/useContactTimeline", () => ({
+  useContactTimeline: (id: string, email: string | null) => {
+    historico.chamadas.push({ id, email });
+    return {
+      data: [{ id: "evento-contato-1", action: "Link clicado", type: "engagement", date: "02 de jan. de 2026", detail: "Prospecção Q1" }],
+      isLoading: false,
+      isError: false,
+    };
+  },
+}));
+
 import { StakeholderCard } from "../stakeholders/StakeholderCard";
 import { getInitials, getSeniority, getScoreGradient } from "../stakeholders/stakeholder-utils";
 
@@ -53,6 +66,18 @@ describe("StakeholderCard", () => {
     onToggleExpand: vi.fn(),
     onCopyEmail: vi.fn(),
   };
+
+  // E100/G02-B3: o cartão expandido mostra a conversa inteira com a pessoa.
+  it("mostra o histórico do contato ao expandir o cartão", () => {
+    historico.chamadas.length = 0;
+    const { rerender } = render(<StakeholderCard {...defaultProps} />);
+    expect(screen.queryByTestId("historico-contato")).not.toBeInTheDocument();
+
+    rerender(<StakeholderCard {...defaultProps} isExpanded />);
+    expect(screen.getByTestId("historico-contato")).toBeInTheDocument();
+    expect(screen.getByText("Link clicado")).toBeInTheDocument();
+    expect(historico.chamadas.at(-1)).toEqual({ id: "s1", email: "carlos@test.com" });
+  });
 
   it("renders name, role, and score", () => {
     render(<StakeholderCard {...defaultProps} />);
