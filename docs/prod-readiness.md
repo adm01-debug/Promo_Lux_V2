@@ -1,5 +1,25 @@
 # Prod-Readiness — LUX IA (`adm01-debug/Promo_Lux_V2`)
 
+> **Documento histórico: retrato de 2026-11-14, superado.** Não decida nada por ele; o estado atual está em
+> `docs/ESTADO_ATUAL.md`. O único trecho posterior é a tabela de visões logo abaixo.
+
+## Visões com privilégio de dono — veredito do A-028 (2026-12-26)
+
+O verificador do banco acusava 5 visões como risco ALTO. Não era falso positivo: as 5 rodavam como dono.
+Vale para o banco depois de aplicada a migration `20261226012600_visoes_de_diagnostico_com_invoker_e023.sql`.
+
+| Visão                       | Veredito              | Motivo                                                                                                            |
+| --------------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `v_extensions_audit`        | corrigida (`invoker`) | Lê só catálogo do Postgres; `ci_guards_ro` e `service_role` recebem as mesmas linhas.                             |
+| `v_sec_definer_anon_grants` | corrigida (`invoker`) | Idem; o guard `scripts/check-anon-grants-view.sh` continua lendo.                                                 |
+| `org_leaderboard`           | exceção aceita        | Precisa de `profiles` para o nome do colega; filtra por `is_org_member` de quem consulta.                         |
+| `sales_goal_progress`       | exceção aceita        | Idem.                                                                                                             |
+| `sales_goals_detailed`      | exceção aceita        | Precisa de `profiles` para o nome do responsável; as linhas saem de `sales_goal_progress`, que filtra por membro. |
+
+No `lints.md`, só as três exceções da lista fechada `DEFINER_VIEW_EXCEPTIONS`
+(`scripts/supabase_snapshot/snapshot.py`) saem como INFO, e apenas enquanto citam `is_org_member`. O
+verificador não prova que o filtro está certo: quem mudar uma dessas visões revisa o filtro à mão.
+
 > **Objetivo**: provar, com evidência, que o `main` atual está pronto para produção — ou listar exatamente o que impede.
 > **Commit auditado**: `3e8633a` (HEAD = origin/main após merges #34/#35/#37, 2026-11-14).
 > **Data da auditoria**: 2026-11-14 (atualização de paridade pós-merges).
@@ -94,7 +114,7 @@ Sondagem em produção (project `pttzwlbidamibjssqiqb`):
 - **217 migrations** em `supabase/migrations/` (inclusive as A1/A3A4/C13/C14/D18/H37 corrigidas nas PRs #24/#27 e a 217ª `20261113185209` de revoke das funções-órfãs da PR #37, **merged em 13/11; apply em produção pendente** — ver 3.3).
 - **99 tabelas** criadas via `CREATE TABLE`.
 - **RLS**: 107 × `enable row level security` ≥ 99 tabelas; **401 policies** `CREATE POLICY`. ✅ Cobertura sem tabela sem RLS (job `Database Guards` do ci.yml verde também valida isso no CI).
-- **Acesso ao banco de produção**: psql direto/pooler 🔴 BLOQUEADO (pooler 6543 → `FATAL: tenant not found`; direta 5432 → refused/timeout). ✅ Auditoria live concluída **via Supabase Management API** (`POST /projects/{ref}/database/query`): **216/216 migrations aplicadas = repo**, última `20260726202849`. 🔴 **DRIFT: a migration `20261113185209` (revoke, PR #37) está no main mas NÃO aplicada** — o apply do `db-migrations.yml` falhou por `supabase db push` sem `--yes` em runner sem TTY (ver 3.3). Advisors: 222 lints (220 WARN + 2 ERROR) — os 2 ERROR são **falso positivo** (views `v_sec_definer_anon_grants`/`v_extensions_audit` são INVOKER reais; reloptions NULL + def sem `SECURITY DEFINER`; o lint casa por regex no texto).
+- **Acesso ao banco de produção**: psql direto/pooler 🔴 BLOQUEADO (pooler 6543 → `FATAL: tenant not found`; direta 5432 → refused/timeout). ✅ Auditoria live concluída **via Supabase Management API** (`POST /projects/{ref}/database/query`): **216/216 migrations aplicadas = repo**, última `20260726202849`. 🔴 **DRIFT: a migration `20261113185209` (revoke, PR #37) está no main mas NÃO aplicada** — o apply do `db-migrations.yml` falhou por `supabase db push` sem `--yes` em runner sem TTY (ver 3.3). Advisors: 222 lints (220 WARN + 2 ERROR) — os 2 ERROR são **falso positivo** (views `v_sec_definer_anon_grants`/`v_extensions_audit` são INVOKER reais; reloptions NULL + def sem `SECURITY DEFINER`; o lint casa por regex no texto). **(Superado: a explicação de falso positivo está errada — ver a tabela de visões no topo.)**
 - 🔴 **SEGURANÇA**: 3 funções SECURITY DEFINER **órfãs** existem em produção mas **não em NENHUMA migration** (grep = 0) e **sem chamador** em `src/`/`supabase/functions/`: `exec_sql(text)` (RCE via REST, executável por anon), `_qa_run_test(text,text,boolean)`, `mcp_exec(text,integer)`. **`exec_sql` confirmado explorável**: `POST /rest/v1/rpc/exec_sql` com chave anon retornou `{"x":1}`. Mitigação aplicada em produção (e versionada na PR **#37**) — ver abaixo.
 
 ### 3.4 Integrações
