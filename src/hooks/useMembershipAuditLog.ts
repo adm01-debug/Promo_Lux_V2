@@ -63,12 +63,6 @@ function classify(
   return isVoluntary ? "left" : "removed";
 }
 
-/**
- * Paginated version. Fetches one extra row beyond `pageSize` to detect `hasMore`
- * e pede a contagem exata (`count: "exact"`) no mesmo request, para a tela
- * mostrar "exibindo X de Y". Uses `keepPreviousData` so navigating pages
- * doesn't blank the panel.
- */
 export function useMembershipAuditLogPaged(
   orgId: string | null,
   page: number,

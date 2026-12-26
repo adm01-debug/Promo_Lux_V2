@@ -78,7 +78,27 @@ describe("usePermissions - papel desconhecido nao e administrador", () => {
     expect(result.current.can("companies", "delete")).toBe(false);
   });
 
+  it("expõe a hierarquia de papeis: manager administra como gestor, sdr e viewer nao", () => {
+    estado.activeOrgId = "org-1";
+    for (const [papel, esperado] of [
+      ["admin", { isManager: true }],
+      ["manager", { isManager: true }],
+      ["sdr", { isManager: false }],
+      ["viewer", { isManager: false }],
+    ] as const) {
+      estado.members = [{ user_id: "u1", role: papel }];
+      const { result } = renderHook(() => usePermissions());
+      expect(result.current.isManager).toBe(esperado.isManager);
+    }
+  });
 
+  it("nao se declara gestor enquanto o papel nao e conhecido", () => {
+    estado.activeOrgId = "org-1";
+    estado.members = undefined;
+    const { result } = renderHook(() => usePermissions());
+    expect(result.current.papelConhecido).toBe(false);
+    expect(result.current.isManager).toBe(false);
+  });
 
   it("com organizacao ativa e vinculos ainda carregando, nao se declara admin", () => {
     estado.activeOrgId = "org-1";
