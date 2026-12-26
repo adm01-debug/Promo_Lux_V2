@@ -1,7 +1,8 @@
 # Lusha Intelligence — Integração LUX
 
 > **Criado:** 14/07/2026 | **Atualizado por:** Claude (via MCP)  
-> **Status:** ✅ Implementado (aguardando renovação de cookie Lusha)
+> **Status:** ✅ Implementado. `lusha_contacts` com 12 linhas reais — ver a tabela de evidência em
+> `docs/agentes/servicos-externos.md` e `docs/estado/04-integracoes.md`, que são a fonte atual.
 
 ---
 
@@ -53,15 +54,15 @@ O módulo **Lusha Intelligence** permite que o time comercial da Promo Brindes b
 
 | Variável | Descrição | Status |
 |---------|-----------|--------|
-| `SUPABASE_URL` | URL do Supabase LUX (auto-configurado pelo Lovable) | ✅ |
+| `SUPABASE_URL` | URL do Supabase LUX (injetado pelo runtime do Supabase) | ✅ |
 | `SUPABASE_SERVICE_ROLE_KEY` | Service role key (auto-configurado) | ✅ |
 | `SUPABASE_ANON_KEY` | Anon key (auto-configurado) | ✅ |
 | `SUPABASE_EXTERNAL_URL` | URL do Supabase self-hosted | ✅ fallback hardcoded |
-| `SUPABASE_EXTERNAL_ANON_KEY` | Anon key do self-hosted | ⚠️ **CONFIGURAR via Lovable Settings → Secrets** |
+| `SUPABASE_EXTERNAL_ANON_KEY` | Anon key do self-hosted | ⚠️ **configurar como secret do projeto Supabase** (`supabase secrets set SUPABASE_EXTERNAL_ANON_KEY=...`) |
 
-**SUPABASE_EXTERNAL_ANON_KEY** (obter no dashboard do Supabase self-hosted, armazenar via `Settings → Secrets` no Lovable):
+**SUPABASE_EXTERNAL_ANON_KEY** (obter no dashboard do Supabase self-hosted e registrar como secret do projeto Supabase):
 ```
-<REDACTED — armazenado em Lovable Settings → Secrets como SUPABASE_EXTERNAL_ANON_KEY>
+<REDACTED — armazenado como secret `SUPABASE_EXTERNAL_ANON_KEY` do projeto Supabase>
 ```
 
 ### Cookie Vault (Supabase Self-hosted)
@@ -115,7 +116,7 @@ WHERE servico = 'lusha';
 | `id` | UUID | PK |
 | `session_id` | UUID | FK → lusha_search_sessions |
 | `full_name` | TEXT | Nome completo |
-| `first_name` | TEXT | Primeiro nome (GENERATED) |
+| `first_name` | TEXT | Primeiro nome (coluna gerada a partir de `full_name`) |
 | `job_title` | TEXT | Cargo |
 | `department_pt` | TEXT | Departamento em PT |
 | `department_en` | TEXT | Departamento em EN (Lusha enum) |

@@ -15,7 +15,14 @@ padrão `follow` deixa um host público redirecionar para `169.254.169.254` (A-0
 
 | Integração | Código | Estado medido |
 |---|---|---|
-| **Supabase / Lovable Cloud** | `src/integrations/supabase/`, 152 usos de `Deno.env.get` de Supabase nas edges | ✅ vivo (95 tabelas, 255 policies, 30 crons) |
+> **Retrato de 2026-01-02.** As contagens de código abaixo (`N arquivos`, número de funções) foram
+> medidas nesta data e envelhecem; para o estado do banco use `docs/contexto/supabase/` (branch `contexto`).
+> Bitrix24 **não** é mais integração viva: o funil próprio substituiu o CRM e a edge `oracle-push-bitrix` foi
+> removida. O que sobrou com o nome são campos legados (`bitrix_card_id`, `bitrix_user_id`) que as edges
+> **aceitam e ignoram** para não quebrar chamador antigo — não há chamada ao Bitrix. `gmaps-places-search`
+> também não existe mais — a busca do Google passa só por `gmaps-proxy`.
+
+| **Supabase** | `src/integrations/supabase/`, credenciais via `Deno.env.get` nas edges | ✅ vivo — números atuais de tabelas/policies/crons em `docs/contexto/supabase/` |
 | **Webhooks de saída** | `webhook-dispatcher/index.ts`, `lux/integrations/WebhooksPanel.tsx` | ✅ vivo — `webhook_deliveries` com 63 entregas |
 | **Google Maps via Omkar (raspagem)** | `gmaps-proxy/index.ts`, `_shared/gmaps-mapper.ts`, `_shared/omkar-gmaps-config.ts`, `GMAPS_PROVIDER` | 🟨 cron 28 com 24.919 sucessos, mas **`scrape_results` = 0**: o resultado bruto não é persistido |
 | **Lusha** | 53 arquivos: `lusha-search`, `lusha-reveal`, `lusha-decision-makers`, `_shared/lusha-client.ts`, `_shared/lusha-departments.ts`, `docs/LUSHA-INTEGRATION.md` | 🟨 **a única externa com dado real** (`lusha_contacts` = 12), mas `lusha_credit_usage_log` e `lusha_dm_search_history` = 0 — crédito e histórico não gravam |
@@ -23,9 +30,7 @@ padrão `follow` deixa um host público redirecionar para `169.254.169.254` (A-0
 | **Lovable AI Gateway (Gemini)** | `ai-agent/index.ts`, `LOVABLE_API_KEY` (6 pontos), `AIAgentView` | 🟨 `agent_chat_messages` = 0 — nenhuma conversa persistida |
 | **Gmail / Microsoft OAuth** | `email-oauth-connect`/`-callback`/`-disconnect`, `sendGmail()` e `sendOutlook()` em `campaign-dispatch` | 🟨 `email_accounts` = 0 — o envio nunca teve remetente |
 | **API pública REST (LUX como provedor)** | `public-api/index.ts`, `docs/openapi.ts`, `ApiDocsCard.tsx` | 🟨 `api_keys` = 0 e `api_request_logs` = 0 |
-| **Google Places API (New)** | `gmaps-places-search/index.ts`, `usePlacesApiUsage.ts` | 🟦 flag `use_places_api_new` = **false** em `feature_flags` (`requires_connector: google_maps`) |
 | **Apollo.io** | `_shared/apollo-client.ts`, `apollo-cache.ts`, `apollo-departments.ts` | 🟦 consumido só por `oracle-search-decisors`; caches vazios |
-| **Bitrix24 (Oracle → CRM)** | `oracle-push-bitrix/index.ts`, `_shared/bitrix-client.ts`, `BITRIX_WEBHOOK_BASE`, guard SSRF | 🟦 sem evidência de um único lead entregue |
 | **Apify** | `_shared/apify-gateway.ts` + fixtures, `docs/apify-mock-mode.md` | 🟦 consumidores (`instagram-connection-status`, `instagram-worker-health`) **sem chamador** |
 | **HikerAPI (Instagram)** | `instagram-worker`, `-enqueue`, `-worker-health`, `-dlq-replay`, `_shared/hiker-client.ts` | 🟦 **nenhum cron, nenhum chamador**; `instagram_scrape_*` com 0 linhas |
 
