@@ -1334,3 +1334,12 @@ END;
 $$;
 
 ROLLBACK;
+
+-- =============================================================================
+-- 161) E161 (A-125, Q04-J5): metas, ranking e regras do funil
+-- -----------------------------------------------------------------------------
+-- Cada arquivo abre a propria transacao e termina em ROLLBACK. Entram por aqui
+-- porque este guard ja roda no job `shadow` de db-migrations.yml.
+-- =============================================================================
+\ir check-metas-ranking.sql
+\ir check-funil.sql
