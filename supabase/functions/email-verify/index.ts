@@ -1,6 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { z } from "https://esm.sh/zod@3.23.8";
 import { isBlockedLookupDomain, usableMx } from "../_shared/dns-guard.ts";
 import { corsPara } from "../_shared/cors.ts";
 import {
@@ -16,6 +15,8 @@ import {
 } from "../_shared/smtp-check.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 import { gerarCandidatos } from "../_shared/email-permutator.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { EmailVerifySchema } from "./schema.ts";
 
 // ── Domínios descartáveis mais usados (lista curada) ──────────────────────────
 const DISPOSABLE_DOMAINS = new Set([
@@ -135,29 +136,6 @@ const ROLE_ACCOUNTS = new Set([
   "bounces",
   "spam",
 ]);
-
-// ── Zod schema ------------------------------------------------------
-const EmailVerifySchema = z
-  .object({
-    email: z.string().email("Endereço de email inválido").optional(),
-    check_mx: z.boolean().optional().default(true),
-    // Sondagem SMTP e opt-in: depende de a porta 25/587 estar liberada na saida
-    // da funcao e custa ~1-3s por endereco.
-    check_smtp: z.boolean().optional().default(false),
-    organization_id: z.string().uuid().optional(),
-    // Quando informado, o resultado e gravado no contato. Sem isso a verificacao
-    // so aparece na tela e o bounce continua acontecendo no proximo disparo.
-    contact_id: z.string().uuid().optional(),
-    // PoC C: com `permutar: true` e sem `email`, gera candidatos a partir de
-    // nome + dominio do contato e sonda um por um ate achar o entregavel.
-    permutar: z.boolean().optional().default(false),
-  })
-  .refine(
-    (b) => b.email !== undefined || (b.permutar && b.contact_id !== undefined),
-    {
-      message: "Informe email, ou permutar=true com contact_id",
-    },
-  );
 
 function jsonResponse(req: Request, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -541,43 +519,35 @@ serve(async (req) => {
   } = await anonClient.auth.getUser();
   if (err || !user) return jsonResponse(req, { error: "Unauthorized" }, 401);
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return jsonResponse(req, { error: "Body JSON inválido" }, 400);
-  }
-
-  const p = EmailVerifySchema.safeParse(body);
-  if (!p.success)
-    return jsonResponse(
-      req,
-      { error: "Input inválido", details: p.error.flatten().fieldErrors },
-      400,
-    );
+  const r = await validarCorpo(req, EmailVerifySchema, {
+    escopo: "email-verify",
+    headers: corsPara(req),
+  });
+  if (!r.ok) return r.resposta;
+  const body = r.dados;
 
   try {
-    if (p.data.permutar && !p.data.email) {
-      const achado = await permutarParaContato(anonClient, p.data.contact_id!, {
-        checkMx: p.data.check_mx,
-        checkSmtp: p.data.check_smtp,
+    if (body.permutar && !body.email) {
+      const achado = await permutarParaContato(anonClient, body.contact_id!, {
+        checkMx: body.check_mx,
+        checkSmtp: body.check_smtp,
       });
       return jsonResponse(req, achado, 200);
     }
 
     const resultado = await verifyEmail(
-      p.data.email!,
-      p.data.check_mx,
-      p.data.check_smtp,
+      body.email!,
+      body.check_mx,
+      body.check_smtp,
     );
 
     // Persistencia do PoC A (docs/pesquisa-oss-linkedin-enrichment.md par. 9):
     // o veredito precisa sobreviver a sessao, senao a proxima campanha manda
     // de novo para o endereco que o servidor ja recusou.
-    if (p.data.contact_id) {
+    if (body.contact_id) {
       const gravacao = await gravarNoContato(
         anonClient,
-        p.data.contact_id,
+        body.contact_id,
         resultado,
       );
       return jsonResponse(req, { ...resultado, gravacao }, 200);

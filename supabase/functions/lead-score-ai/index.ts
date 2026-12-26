@@ -15,6 +15,8 @@ import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { montarContextoDeLead } from "../_shared/lead-score-context.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoLeadScore } from "./schema.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -67,11 +69,12 @@ Deno.serve(async (req) => {
 
   const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-  let body: { stakeholder_id?: string };
-  try { body = await req.json(); } catch { return json(400, { error: "JSON invalido" }); }
-
-  const { stakeholder_id } = body;
-  if (!stakeholder_id) return json(400, { error: "stakeholder_id obrigatorio" });
+  const validado = await validarCorpo(req, CorpoLeadScore, {
+    escopo: "lead-score-ai",
+    headers: corsPara(req),
+  });
+  if (!validado.ok) return validado.resposta;
+  const { stakeholder_id } = validado.dados;
 
   // O contato pertence a organizacao: busca pelo id e confere o vinculo do
   // usuario com a organizacao DO CONTATO (quem esta em duas organizacoes nao

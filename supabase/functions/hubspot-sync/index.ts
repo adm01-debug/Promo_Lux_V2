@@ -13,7 +13,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { corsPara } from "../_shared/cors.ts";
-import { buildContactProps, normalizarAcao } from "./mapeamento.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { buildContactProps } from "./mapeamento.ts";
+import { CorpoHubspotSync } from "./schema.ts";
 
 const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -434,11 +436,14 @@ Deno.serve(async (req: Request) => {
     const { data: { user }, error } = await supabase.auth.getUser(token);
     if (error || !user) return json(req, { error: "unauthorized" }, 401);
 
-    const body = (await req.json().catch(() => ({}))) as { org_id?: string; company_id?: string; action?: string };
-    orgId = body.org_id;
-    companyId = body.company_id;
-    acao = normalizarAcao(body.action);
-    if (!orgId) return json(req, { error: "org_id obrigatorio" }, 400);
+    const validado = await validarCorpo(req, CorpoHubspotSync, {
+      escopo: "hubspot-sync",
+      headers: corsPara(req),
+    });
+    if (!validado.ok) return validado.resposta;
+    orgId = validado.dados.org_id;
+    companyId = validado.dados.company_id;
+    acao = validado.dados.action;
 
     const { data: member } = await supabase
       .from("organization_members")
@@ -450,10 +455,14 @@ Deno.serve(async (req: Request) => {
       return json(req, { error: "apenas administradores podem sincronizar" }, 403);
     }
   } else {
-    const body = (await req.json().catch(() => ({}))) as { org_id?: string; action?: string };
-    orgId = body.org_id;
-    if (!orgId) return json(req, { error: "org_id obrigatorio em modo cron" }, 400);
-    acao = normalizarAcao(body.action);
+    // Modo cron nao le `company_id`: a sincronia e da organizacao inteira.
+    const validado = await validarCorpo(req, CorpoHubspotSync, {
+      escopo: "hubspot-sync",
+      headers: corsPara(req),
+    });
+    if (!validado.ok) return validado.resposta;
+    orgId = validado.dados.org_id;
+    acao = validado.dados.action;
   }
 
   const { data: orgData } = await supabase

@@ -28,6 +28,11 @@ describe("classifyDlqReason", () => {
 
   it("classifica validação", () => {
     expect(classifyDlqReason("HTTP 400 invalid_body").category).toBe("validation");
+    // Formato unico das edge functions (422 validacao_falhou): nao pode cair em
+    // "desconhecido", que o painel trata como reprocessavel.
+    const unico = classifyDlqReason("HTTP 422 validacao_falhou");
+    expect(unico.category).toBe("validation");
+    expect(unico.retryable).toBe(false);
   });
 
   it("fallback unknown", () => {

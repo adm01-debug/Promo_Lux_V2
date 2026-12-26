@@ -29,11 +29,13 @@ import {
 } from "../_shared/email-da-organizacao.ts";
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
 import {
   registrarPuloDoRelatorio,
   type RegistroDePuloClient,
 } from "../_shared/registro-de-pulo-do-relatorio.ts";
 import { isDue, periodStart } from "./agenda.ts";
+import { CorpoDisparoAgendado } from "./schema.ts";
 
 interface ScheduledReport {
   id: string;
@@ -372,8 +374,13 @@ Deno.serve(async (req) => {
 
   let reportId: string | null = null;
   if (req.method === "POST") {
-    const body = await req.json().catch(() => ({}));
-    if (typeof body?.report_id === "string") reportId = body.report_id;
+    const r = await validarCorpo(req, CorpoDisparoAgendado, {
+      escopo: "send-scheduled-reports",
+      headers: corsPara(req),
+      corpoVazioComoObjeto: true,
+    });
+    if (!r.ok) return r.resposta;
+    if (r.dados.report_id) reportId = r.dados.report_id;
   }
 
   const admin = createClient(

@@ -2,13 +2,14 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsPara } from "../_shared/cors.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoRateLimit } from "./schema.ts";
 
 const MAX_ATTEMPTS = 5;
 const WINDOW_MINUTES = 15;
 // Etapa 036: quantos e-mails distintos um mesmo IP pode sondar dentro da janela
 // antes de o próprio IP ser tratado como bloqueado.
 const MAX_DISTINCT_PER_IP = 10;
-const MAX_IDENTIFIER_LEN = 254; // limite de email por RFC 5321
 
 serve(async (req) => {
   // Lista unica do SDK: com uma lista propria, o navegador passou a barrar a
@@ -19,16 +20,13 @@ serve(async (req) => {
   }
 
   try {
-    const body = await req.json().catch(() => ({}));
-    const rawIdentifier = typeof body?.identifier === "string" ? body.identifier : "";
-    const identifier = rawIdentifier.trim().toLowerCase().slice(0, MAX_IDENTIFIER_LEN);
-
-    if (!identifier) {
-      return new Response(JSON.stringify({ error: "Identifier is required" }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+    const validado = await validarCorpo(req, CorpoRateLimit, {
+      escopo: "auth-rate-limit",
+      headers: corsHeaders,
+    });
+    if (!validado.ok) return validado.resposta;
+    const body = validado.dados;
+    const identifier = body.identifier;
 
     // A chave é (identifier, IP do chamador) — não o identifier sozinho.
     // Chaveado só por identifier (ex.: o email digitado no login), qualquer
