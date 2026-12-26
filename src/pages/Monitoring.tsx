@@ -64,6 +64,7 @@ import { Cookie, Shield, ShieldAlert as ShieldAlertIcon, Timer, LineChart as Lin
 import { useRealtimeScrapeJobs } from "@/hooks/useRealtimeScrapeJobs";
 import { useAuth } from "@/contexts/auth-context";
 import { useCan, usePermissions } from "@/hooks/usePermissions";
+import { ehAdminDaPlataforma as decidirAdminDaPlataforma } from "@/lib/abaLaboratorio";
 import { 
   DropdownMenu, 
   DropdownMenuContent, 
