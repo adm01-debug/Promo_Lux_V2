@@ -290,6 +290,8 @@ export function montarExecutorDeAcoes(
         payload: { workflow_id, run_id: runId, body: acao.corpo },
         status: "pending",
         attempts: 0,
+        // Sem isto a linha fica NULL e o lote do cron nunca a seleciona.
+        next_retry_at: new Date().toISOString(),
       });
       if (error) throw error;
       // Quem entrega e conta tentativas e o webhook-dispatcher (cron), com
