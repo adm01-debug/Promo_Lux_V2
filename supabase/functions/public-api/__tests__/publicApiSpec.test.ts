@@ -6,9 +6,9 @@ import {
   assertEquals,
   assert,
 } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { PUBLIC_API_SPEC } from "./openapi.ts";
-import { ALLOWED_TABLES } from "./index-constants.ts";
-import { RELATORIOS } from "./reports.ts";
+import { PUBLIC_API_SPEC } from "../openapi.ts";
+import { ALLOWED_TABLES } from "../index-constants.ts";
+import { RELATORIOS } from "../reports.ts";
 
 const paths = Object.keys(PUBLIC_API_SPEC.paths);
 

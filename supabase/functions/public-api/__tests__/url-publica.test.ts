@@ -2,7 +2,7 @@ import {
   assert,
   assertEquals,
 } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { ehUrlPublica } from "./url-publica.ts";
+import { ehUrlPublica } from "../url-publica.ts";
 
 Deno.test("aceita destino publico https", () => {
   assert(ehUrlPublica("https://hooks.zapier.com/hooks/catch/123/abc"));

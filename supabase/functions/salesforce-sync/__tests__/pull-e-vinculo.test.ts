@@ -1,5 +1,5 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { contasAlteradas } from "./salesforce.ts";
+import { contasAlteradas } from "../salesforce.ts";
 
 // G6 / R3.6: o Salesforce era mao unica. O pull depende de duas coisas que o
 // teste fixa: o SOQL filtrar por LastModifiedDate e a paginacao do `done` /
