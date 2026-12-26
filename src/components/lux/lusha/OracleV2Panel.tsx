@@ -21,6 +21,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { DataError } from "@/components/lux/DataError";
 import { SUGGESTED_DEPARTMENTS_PT } from "@/lib/lusha/departmentMap";
 import { EmailVerifyBadge } from "./EmailVerifyBadge";
 import { cn } from "@/lib/utils";
@@ -341,6 +342,8 @@ export function OracleV2Panel() {
         <ResultsList
           contacts={contacts}
           isLoading={contactsQuery.isLoading}
+          error={contactsQuery.error}
+          onRetry={() => contactsQuery.refetch()}
           onEnrichOne={handleEnrichOne}
           enrichingContactIds={enrich.isPending ? new Set(enrich.variables?.contact_ids ?? []) : new Set()}
           onPushOne={handlePushOne}
@@ -483,6 +486,8 @@ function VaultHealthBanner({
 function ResultsList({
   contacts,
   isLoading,
+  error,
+  onRetry,
   onEnrichOne,
   enrichingContactIds,
   onPushOne,
@@ -492,6 +497,8 @@ function ResultsList({
 }: {
   contacts: OracleContact[];
   isLoading: boolean;
+  error: Error | null;
+  onRetry: () => void;
   onEnrichOne: (id: string) => void;
   enrichingContactIds: Set<string>;
   onPushOne: (id: string) => void;
@@ -506,6 +513,22 @@ function ResultsList({
           {Array.from({ length: 3 }).map((_, i) => (
             <Skeleton key={i} className="h-14 w-full rounded-md" />
           ))}
+        </CardContent>
+      </Card>
+    );
+  }
+  // Sem este ramo, falha de leitura cai no vazio abaixo e o operador conclui que
+  // a busca nao achou decisor em vez de ver que a consulta falhou. So vale com a
+  // lista vazia: a query repete a cada 5s (linha 93) e uma falha de um poll nao
+  // pode apagar da tela os decisores ja carregados.
+  if (error && contacts.length === 0) {
+    return (
+      <Card>
+        <CardContent className="py-6">
+          <DataError
+            message={`Falha ao carregar os decisores desta busca: ${error.message}`}
+            onRetry={onRetry}
+          />
         </CardContent>
       </Card>
     );

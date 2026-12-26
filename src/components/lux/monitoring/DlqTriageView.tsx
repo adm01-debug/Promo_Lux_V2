@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { EmptyState } from "@/components/lux/EmptyState";
+import { DataError } from "@/components/lux/DataError";
 import { useDlqItems, useReplayDlqBatch } from "@/hooks/useDlqItems";
 import {
   DLQ_CATEGORIES,
@@ -27,7 +28,7 @@ const CATEGORY_COLOR: Record<DlqReasonCategory, string> = {
 };
 
 export const DlqTriageView = () => {
-  const { data: items = [], isLoading, refetch, isFetching } = useDlqItems(300);
+  const { data: items = [], isLoading, error, refetch, isFetching } = useDlqItems(300);
   const replay = useReplayDlqBatch();
   const [filter, setFilter] = useState<DlqReasonCategory | "all">("all");
 
@@ -104,6 +105,11 @@ export const DlqTriageView = () => {
           <div className="flex items-center justify-center py-12 text-muted-foreground text-sm gap-2">
             <Loader2 className="h-4 w-4 animate-spin" /> Carregando...
           </div>
+        ) : error ? (
+          <DataError
+            message={`Falha ao carregar a triagem da DLQ: ${(error as Error).message}`}
+            onRetry={() => refetch()}
+          />
         ) : filtered.length === 0 ? (
           <EmptyState
             icon={ShieldAlert}
