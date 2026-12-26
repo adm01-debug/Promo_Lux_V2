@@ -26,6 +26,21 @@
 -- instrucao (42P11) antes de executar qualquer uma. O resto do corpo e' o de
 -- 20261217230000.
 --
+-- Trocar o dono tambem nao esconde o que a requisicao deixa em GUC, legivel por
+-- qualquer papel. Medido com PostgREST 13.0.4: a consulta devolvia a chave
+-- `service_role` inteira, lida de `request.headers`, e o segredo JWT quando o
+-- PostgREST tem `app.settings.jwt_secret`. Os GUCs da requisicao sao esvaziados
+-- antes de a consulta abrir (`request.jwt.claims` nao e' credencial, vai junto
+-- por nao servir a consulta nenhuma).
+--
+-- E um SELECT grava estado na conexao do pool: `set_config(..., false)` de
+-- `row_security` derrubava as requisicoes seguintes de outros usuarios. A
+-- consulta roda num subbloco que sempre termina em excecao, o que desfaz todo
+-- GUC que ela mudou; o resultado fica na variavel. Advisory lock de sessao nao
+-- e' desfeito por isso, nem quando a consulta falha: por isso o
+-- `pg_advisory_unlock_all` nos dois caminhos (solta todos os da conexao; o
+-- PostgREST nao usa nenhum).
+--
 -- Muda para quem consulta: deixam de estar ao alcance as funcoes de `public`
 -- (execute so' de service_role) e as views `security_invoker` que as chamam; os
 -- esquemas `extensions` (inclui `pg_stat_statements` e `pg_trgm`), `storage`,
@@ -105,17 +120,37 @@ BEGIN
   PERFORM set_config('transaction_read_only', 'on', true);
   PERFORM set_config('statement_timeout', '10000', true);
 
-  -- Cursor, e nao `EXECUTE ... INTO`: cursor so' abre com uma instrucao. Os
-  -- portoes de texto acima se confundem com aspas simples dentro de "..." ou
-  -- $$...$$; quem garante a instrucao unica e' o PostgreSQL, aqui.
-  OPEN c FOR EXECUTE format(
-    'SELECT coalesce(jsonb_agg(to_jsonb(t)), ''[]''::jsonb)
-       FROM (SELECT * FROM (%s) AS consulta LIMIT %s) AS t',
-    v_sql,
-    greatest(1, least(coalesce(max_rows, 1000), 10000))
-  );
-  FETCH c INTO resultado;
-  CLOSE c;
+  -- Subbloco que sempre termina em excecao: desfaz o que a consulta gravou em
+  -- GUC. `resultado` e' variavel e sobrevive.
+  BEGIN
+    -- Cabecalhos (chave service_role), cookies e segredo JWT ficam fora do
+    -- alcance da consulta.
+    PERFORM set_config('request.headers', '', true);
+    PERFORM set_config('request.cookies', '', true);
+    PERFORM set_config('request.jwt.claims', '', true);
+    PERFORM set_config('app.settings.jwt_secret', '', true);
+
+    -- Cursor, e nao `EXECUTE ... INTO`: cursor so' abre com uma instrucao. Os
+    -- portoes de texto acima se confundem com aspas simples dentro de "..." ou
+    -- $$...$$; quem garante a instrucao unica e' o PostgreSQL, aqui.
+    OPEN c FOR EXECUTE format(
+      'SELECT coalesce(jsonb_agg(to_jsonb(t)), ''[]''::jsonb)
+         FROM (SELECT * FROM (%s) AS consulta LIMIT %s) AS t',
+      v_sql,
+      greatest(1, least(coalesce(max_rows, 1000), 10000))
+    );
+    FETCH c INTO resultado;
+    CLOSE c;
+
+    RAISE EXCEPTION USING ERRCODE = 'MCP00';
+  EXCEPTION
+    WHEN SQLSTATE 'MCP00' THEN
+      PERFORM pg_advisory_unlock_all();
+    -- `OTHERS` nao pega cancelamento por tempo limite, dai o nome explicito.
+    WHEN query_canceled OR OTHERS THEN
+      PERFORM pg_advisory_unlock_all();
+      RAISE;
+  END;
 
   RETURN coalesce(resultado, '[]'::jsonb);
 END;

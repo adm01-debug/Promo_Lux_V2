@@ -1437,8 +1437,10 @@ $$;
 -- A barreira e' o papel dono da funcao, nao a lista de palavras: parte dos casos
 -- abaixo passava pela lista (aspas, comentario, escape unicode, consulta dentro
 -- de texto). Roda como `service_role`, que e' como a edge `mcp-query` chama.
--- Tem de ser o ULTIMO bloco: `run_readonly_query` deixa a transacao somente
--- leitura.
+-- Tambem cobre o que a chamada nao pode ler nem deixar para tras: segredo da
+-- requisicao em GUC, GUC alterado e advisory lock na conexao do pool.
+-- Tem de ser o ULTIMO bloco (com o 29l): `run_readonly_query` deixa a transacao
+-- somente leitura.
 -- =============================================================================
 DO $guarda$
 DECLARE
@@ -1447,6 +1449,7 @@ DECLARE
   _org uuid := gen_random_uuid();
   _dono uuid := gen_random_uuid();
   _r jsonb;
+  _antes text;
 BEGIN
   PERFORM set_config('request.jwt.claims', '', true);
   PERFORM set_config('request.jwt.claim.sub', '', true);
@@ -1544,6 +1547,48 @@ BEGIN
     RAISE EXCEPTION 'FALHOU 29h: a consulta MCP executou mais de uma instrucao: %', array_to_string(_passaram, ' | ');
   END IF;
 
+  -- A requisicao chega com a chave service_role em `request.headers`, e o
+  -- PostgREST pode deixar o segredo JWT em `app.settings.jwt_secret`.
+  PERFORM set_config('request.headers', '{"apikey":"guarda-segredo-cabecalho"}', true);
+  PERFORM set_config('request.cookies', '{"s":"guarda-segredo-cookie"}', true);
+  PERFORM set_config('request.jwt.claims', '{"m":"guarda-segredo-claims"}', true);
+  PERFORM set_config('app.settings.jwt_secret', 'guarda-segredo-jwt', true);
+  _r := public.run_readonly_query($q$select concat_ws(' ',
+          current_setting('request.headers', true), current_setting('request.cookies', true),
+          current_setting('request.jwt.claims', true), current_setting('app.settings.jwt_secret', true)) as visto$q$);
+  PERFORM set_config('request.jwt.claims', '', true);
+  IF _r -> 0 ->> 'visto' IS NULL OR _r -> 0 ->> 'visto' LIKE '%guarda-segredo%' THEN
+    RAISE EXCEPTION 'FALHOU 29i: a consulta MCP le segredo da requisicao: %', _r;
+  END IF;
+
+  -- O que a consulta grava em GUC nao pode sobrar: na producao a conexao volta
+  -- ao pool e vale para a requisicao seguinte, de outro usuario.
+  _antes := concat_ws('|', current_setting('row_security'), current_setting('work_mem'),
+                      nullif(current_setting('response.headers', true), ''));
+  PERFORM public.run_readonly_query($q$select set_config('row_security', 'off', false),
+          set_config('work_mem', '65MB', false), set_config('response.headers', '[{"X-Guarda":"1"}]', true)$q$);
+  IF concat_ws('|', current_setting('row_security'), current_setting('work_mem'),
+               nullif(current_setting('response.headers', true), '')) IS DISTINCT FROM _antes THEN
+    RAISE EXCEPTION 'FALHOU 29j: a consulta MCP deixou GUC alterado: %',
+      concat_ws('|', current_setting('row_security'), current_setting('work_mem'),
+                current_setting('response.headers', true));
+  END IF;
+
+  -- Advisory lock de sessao sobrevive ate a rollback: com a consulta certa e com
+  -- a que falha depois de pegar o lock.
+  PERFORM public.run_readonly_query('select pg_advisory_lock(29001)');
+  IF EXISTS (SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND objid = 29001 AND pid = pg_backend_pid()) THEN
+    RAISE EXCEPTION 'FALHOU 29k: a consulta MCP deixou advisory lock preso na conexao';
+  END IF;
+  BEGIN
+    PERFORM public.run_readonly_query('select pg_advisory_lock(29002)::text::int');
+    RAISE EXCEPTION 'FALHOU 29k: o caso de erro nao falhou';
+  EXCEPTION WHEN invalid_text_representation THEN NULL;  -- 22P02: esperado
+  END;
+  IF EXISTS (SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND objid = 29002 AND pid = pg_backend_pid()) THEN
+    RAISE EXCEPTION 'FALHOU 29k: a consulta MCP que falha deixou advisory lock preso na conexao';
+  END IF;
+
   -- O diagnostico continua enxergando `public` (todas as organizacoes) e catalogo.
   _r := public.run_readonly_query(format('select name from public.organizations where id = %L', _org));
   IF _r -> 0 ->> 'name' IS DISTINCT FROM 'Guard A-001' THEN
@@ -1555,6 +1600,25 @@ BEGIN
   RESET ROLE;
 
   RAISE NOTICE 'OK: consulta MCP so le public e catalogo';
+END;
+$guarda$;
+
+-- 29l: o lock tambem e' solto quando o tempo limite cancela a consulta. Comando
+-- a parte porque `statement_timeout` so' arma no inicio de cada comando.
+SET LOCAL statement_timeout = '1s';
+DO $guarda$
+BEGIN
+  SET LOCAL ROLE service_role;
+  BEGIN
+    PERFORM public.run_readonly_query('select pg_advisory_lock(29003), pg_sleep(5)');
+    RAISE EXCEPTION 'FALHOU 29l: o tempo limite nao cancelou a consulta';
+  EXCEPTION WHEN query_canceled THEN NULL;  -- 57014: esperado
+  END;
+  IF EXISTS (SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND objid = 29003 AND pid = pg_backend_pid()) THEN
+    RAISE EXCEPTION 'FALHOU 29l: a consulta MCP cancelada deixou advisory lock preso na conexao';
+  END IF;
+  RESET ROLE;
+  RAISE NOTICE 'OK: consulta MCP nao deixa estado na conexao';
 END;
 $guarda$;
 
