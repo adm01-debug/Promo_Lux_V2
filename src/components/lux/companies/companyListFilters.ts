@@ -99,6 +99,12 @@ export function aplicaFiltrosServidor<Q>(
   if (filtros.onlyFavorites) {
     q = q.eq("starred", true);
   }
+  // E101: empresa sem CNPJ — nulo ou vazio. A migration 20261202060000 já
+  // anulou o que não tinha 14 dígitos, então no banco real só existem esses
+  // dois casos.
+  if (filtros.onlyWithoutCnpj) {
+    q = q.or("cnpj.is.null,cnpj.eq.\\\"\\\"");
+  }
 
 
   // Situação: as duas marcadas (ou nenhuma) equivalem a não filtrar.
