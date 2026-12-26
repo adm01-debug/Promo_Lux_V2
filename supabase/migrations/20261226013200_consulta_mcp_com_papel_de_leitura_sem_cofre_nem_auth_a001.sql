@@ -171,3 +171,53 @@ REVOKE CREATE ON SCHEMA public FROM mcp_leitor;
 
 COMMENT ON FUNCTION public.run_readonly_query(text, integer) IS
   'Consulta somente leitura para diagnostico, chamada so pela edge mcp-query com service_role. Roda como mcp_leitor, que so le public e catalogos: sem vault nem auth (A-001).';
+
+-- A consulta acima desfaz o que mudou, mas uma variavel customizada criada
+-- dentro dela fica como '' (nao volta a NULL). `message_channel_secret` lia o
+-- papel com `coalesce` sem `nullif` e passava a recusar o envio agendado
+-- (service_role) naquela conexao do pool.
+create or replace function public.message_channel_secret(_channel_id uuid)
+returns table (
+  id uuid,
+  organization_id uuid,
+  channel text,
+  name text,
+  account_ref text,
+  from_number text,
+  is_active boolean,
+  secret_plain text
+)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_org uuid;
+  v_role text;
+begin
+  v_role := coalesce(
+    nullif(current_setting('request.jwt.claim.role', true), ''),
+    (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role')
+  );
+
+  select mc.organization_id into v_org
+    from public.message_channels mc
+   where mc.id = _channel_id and mc.deleted_at is null;
+  if v_org is null then
+    return;
+  end if;
+
+  if coalesce(v_role, '') <> 'service_role'
+     and not public.has_org_role(v_org, auth.uid(), 'manager'::public.app_role) then
+    raise exception 'sem permissao para usar a credencial deste canal' using errcode = '42501';
+  end if;
+
+  return query
+    select mc.id, mc.organization_id, mc.channel, mc.name, mc.account_ref,
+           mc.from_number, mc.is_active,
+           pgp_sym_decrypt(decode(mc.secret_ciphertext, 'base64'), public.message_channel_passphrase())
+      from public.message_channels mc
+     where mc.id = _channel_id and mc.deleted_at is null;
+end;
+$$;

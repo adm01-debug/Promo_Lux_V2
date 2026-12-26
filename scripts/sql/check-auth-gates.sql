@@ -1432,6 +1432,39 @@ END;
 $$;
 
 -- =============================================================================
+-- 30) A-001: variavel de papel vazia na conexao nao pode recusar o service_role
+-- =============================================================================
+DO $guarda$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _canal uuid;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'canal-' || _dono || '@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard canal', 'guard-canal-' || substr(_org::text, 1, 8), _dono);
+  INSERT INTO public.message_channels (organization_id, channel, name, account_ref, secret_ciphertext)
+  VALUES (_org, 'sms', 'guard', 'guard', 'x')
+  RETURNING id INTO _canal;
+
+  PERFORM set_config('request.jwt.claim.role', '', true);
+  PERFORM set_config('request.jwt.claims', '{"role":"service_role"}', true);
+  BEGIN
+    PERFORM public.message_channel_secret(_canal);
+  EXCEPTION
+    WHEN insufficient_privilege THEN
+      RAISE EXCEPTION 'FALHOU 30: variavel de papel vazia fez o service_role ser recusado';
+    -- Passado o portao, a decifragem pode falhar aqui (sem segredo no cofre):
+    -- o que se prova e' so' o portao.
+    WHEN OTHERS THEN NULL;
+  END;
+  PERFORM set_config('request.jwt.claims', '', true);
+  RAISE NOTICE 'OK: credencial de canal ignora variavel de papel vazia';
+END;
+$guarda$;
+
+-- =============================================================================
 -- 29) A-001: a consulta MCP nao alcanca cofre nem auth
 -- -----------------------------------------------------------------------------
 -- A barreira e' o papel dono da funcao, nao a lista de palavras: parte dos casos
