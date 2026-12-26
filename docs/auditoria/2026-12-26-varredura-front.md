@@ -269,3 +269,45 @@ Checado e limpo em: 4 - FALHA SILENCIOSA em src/hooks/useOrganizations.ts (9 mut
 | 🟡 média | `src/hooks/useOAuthSandboxSnapshots.ts:80` | falha silenciosa   | Quem nao e administrador clica em excluir um snapshot de OAuth e nada acontece: o item continua na lista, sem dizer que a exclusao foi barrada. A pessoa tenta de novo achando que foi lentidao.                                                                                                                                                      |
 | 🟡 média | `src/hooks/usePiiRules.ts:131`             | falha silenciosa   | O usuario digita um texto de exemplo, clica em "Pre-visualizar" para conferir como o mascaramento de dados pessoais vai se comportar e nenhum resultado aparece nem mensagem alguma. Fica sem saber se a regra nao mascara nada ou se a chamada falhou.                                                                                               |
 | 🟡 média | `src/hooks/useMFA.ts:86`                   | erro mal atribuido | Quando a sessao expira ou a credencial do servico esta errada no meio da verificacao em duas etapas, o usuario le "Codigo invalido. Verifique se o horario do dispositivo esta sincronizado" e fica mexendo no relogio do celular e redigitando codigos — quando o que precisava era entrar de novo. Trava o acesso de quem depende do segundo fator. |
+
+---
+
+## Segunda rodada: os 142 arquivos que faltavam (2026-12-26, 03h)
+
+A primeira rodada cobriu 441 dos 583 arquivos `.ts/.tsx` de `src/` (fora testes). Ficaram de fora
+`src/components/ui/` (os 32 primitivos shadcn), `src/lib/` (94 arquivos com subpastas),
+`src/components/automation/`, `src/components/auth/`, `src/integrations/supabase/`, `src/test/` e os
+arquivos soltos na raiz de `src/`. **Com esta rodada, 583 de 583 varridos.** Mesmo esquema: um agente por
+fatia, revisor adversarial em cima de todo achado alto.
+
+Nenhum achado **alto** sobreviveu à revisão nesta rodada — os três candidatos viraram dois **médios** e um
+refutado. Nada aqui foi corrigido: está fora do escopo do que o dono pediu.
+
+### Confirmados
+
+| Severidade | Onde                                                                           | O que acontece                                                                                                                                                                                                                                                                                                                                                                                         |
+| ---------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| média      | `src/components/automation/WorkflowEditor.tsx:418,620-632`                     | Os passos vivem no estado interno do editor e só chegam ao formulário no clique de "Salvar Workflow" (`onSave(steps)`, linha 622 — o arquivo não tem `useEffect`). Tudo que o usuário adicionar ou digitar **depois** desse clique não é enviado: a automação nasce com uma versão antiga da sequência, diferente do que está na tela, sem aviso. Pai: `src/components/lux/WorkflowsView.tsx:242,314`. |
+| média      | `src/lib/exportAnalyticsPDF.ts:21-31` e `src/lib/exportAnalyticsXLSX.ts:76-87` | As quatro consultas são desestruturadas só por `data`; `grep -n error` nos dois arquivos sai vazio. Falha de RLS, timeout ou rede vira `data: null`, e o `?? 0`/`?? []` entrega um relatório de zeros. O dono exporta o PDF/XLSX do mês e lê "nenhum dado" quando na verdade a leitura falhou.                                                                                                         |
+| média      | `src/lib/social-signals.ts:112` vs `:165-166`                                  | `"recomendo"` é substring de `"nao recomendo"`: a mesma frase conta +1 positivo e +1 negativo e o score zera. O sinal social de quem foi criticado fica igual ao de quem foi elogiado.                                                                                                                                                                                                                 |
+| média      | `src/components/ui/command.tsx:29-33`                                          | `CommandDialog` monta o `DialogContent` do Radix sem `DialogTitle` (o shadcn atual embute um em `sr-only`) e o único consumidor, `CommandPalette.tsx:154`, também não passa nenhum. Quem usa leitor de tela abre o Ctrl+K e ouve só "diálogo".                                                                                                                                                         |
+| média      | `src/components/auth/MFAVerify.tsx:34-38`                                      | O `disabled` do botão não considera `!activeFactor`, e `factors` fica `[]` quando `listFactors()` falha (`src/hooks/useMFA.ts:45-47`). No segundo passo do login, se essa consulta falhar, o usuário digita os 6 dígitos, clica em "Verificar" e **nada acontece** — sem erro, sem spinner.                                                                                                            |
+| média      | `src/test/mockFramerMotion.ts:83-93`                                           | O mock reconstrói os elementos com uma lista fixa de props: no ramo de tabela (`tr/td/th`) o `onClick` some. Teste que clica num `motion.tr` passa sem provar nada.                                                                                                                                                                                                                                    |
+| baixa      | `src/lib/companyTimeline.ts:81,98`                                             | O separador `·` virou o literal `" ? "`: a linha do tempo da empresa mostra "Campanha ? Etapa ? link" e "? R$ 5.000". Confirmado com `cat -A`.                                                                                                                                                                                                                                                         |
+| baixa      | `src/lib/social-signals.ts:197`                                                | Léxico casado por substring sem fronteira de palavra, com termos curtos como "erro", "caro", "top", "amo" — "escarola" conta como "caro".                                                                                                                                                                                                                                                              |
+| baixa      | `src/components/automation/workflow-templates.ts:5-10`                         | O comentário diz que os passos `email`, `wait`, `condition`, `notify`, `webhook` e `tag` "não são executados hoje", mas `supabase/functions/_shared/workflow-steps.ts:30-38` os declara e `execucao.ts:1242` os executa. Nenhum modelo pronto oferece sequência de e-mail por causa de uma nota velha.                                                                                                 |
+
+### Refutado na revisão
+
+- **`src/App.tsx:93-96` (mutations sem `MutationCache.onError`)** — o fato é verdadeiro (não existe
+  `MutationCache` em `src/`, e `Origem` em `src/lib/reportarErro.ts:19` não tem "mutation"), mas o efeito
+  alegado ("ninguém fica sabendo, nem o usuário na tela") é falso: os três caminhos usados como prova têm
+  `onError` local com toast. Fica como melhoria de telemetria, não como defeito.
+
+### Limpo
+
+- Os 32 primitivos de `src/components/ui/` repassam `{...props}` ao Radix sem filtrar `aria-*`, `role`,
+  `disabled` ou `data-*`; nenhum alvo clicável virou `<div>` sem `role`/`tabIndex`/`onKeyDown`.
+- Zero `console.*`, zero `TODO/FIXME/WIP` e zero handler vazio em `ui/`, `automation/`, `auth/` e
+  `src/components/lux/*.ts`.
+- `src/integrations/supabase/`: chave publicável correta, persistência de sessão ligada.
