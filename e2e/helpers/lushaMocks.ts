@@ -30,6 +30,86 @@ async function delay(ms: number) {
   if (ms > 0) await new Promise((r) => setTimeout(r, ms));
 }
 
+// ─── Sessão logada de mentira ────────────────────────────────────────────
+export const E2E_ORG_ID = "00000000-0000-4000-8000-000000000001";
+
+/**
+ * A tela do Oráculo não existe no modo demonstração (DEMO_UNSUPPORTED_VIEWS),
+ * então o clique real precisa de uma sessão. Semeia uma sessão falsa e responde
+ * por TODO o projeto Supabase: nada sai para a rede, mesmo que a URL do CI seja
+ * a de produção. Chame antes dos outros mocks — a rota registrada por último
+ * tem prioridade.
+ */
+export async function mockSessaoLogada(page: Page, supabaseUrl: string) {
+  const exp = Math.floor(Date.now() / 1000) + 24 * 3600;
+  const user = {
+    id: "00000000-0000-4000-8000-0000000000aa",
+    aud: "authenticated",
+    role: "authenticated",
+    email: "e2e@exemplo.test",
+    app_metadata: {},
+    user_metadata: {},
+    factors: [],
+    created_at: new Date().toISOString(),
+  };
+  const b64 = (v: unknown) =>
+    Buffer.from(JSON.stringify(v)).toString("base64url");
+  const session = {
+    access_token: `${b64({ alg: "HS256", typ: "JWT" })}.${b64({ sub: user.id, role: "authenticated", aal: "aal1", exp })}.ZTJl`,
+    refresh_token: "e2e-refresh",
+    token_type: "bearer",
+    expires_in: 24 * 3600,
+    expires_at: exp,
+    user,
+  };
+  const ref = new URL(supabaseUrl).hostname.split(".")[0];
+  await page.addInitScript(
+    ([key, value]) => {
+      localStorage.setItem(key, value);
+      // Sem isto o tour de boas-vindas cobre a tela e engole o clique.
+      localStorage.setItem("lux-onboarding-done", "true");
+    },
+    [`sb-${ref}-auth-token`, JSON.stringify(session)] as const,
+  );
+
+  await page.routeWebSocket(/\/realtime\/v1\//, () => {});
+  await page.route(`${supabaseUrl}/**`, async (route: Route) => {
+    const req = route.request();
+    const { pathname } = new URL(req.url());
+    const um = req.headers()["accept"]?.includes("vnd.pgrst.object");
+    const responder = (body: unknown, status = 200) =>
+      route.fulfill(jsonResponse(status, body));
+
+    if (pathname === "/auth/v1/user") return responder(user);
+    if (pathname.startsWith("/functions/")) {
+      return responder({ error: "sem_mock" }, 404);
+    }
+    if (pathname === "/rest/v1/organization_members") {
+      return responder([
+        {
+          id: "m-1",
+          user_id: user.id,
+          organization_id: E2E_ORG_ID,
+          role: "admin",
+          organizations: { id: E2E_ORG_ID, name: "Org E2E", slug: "org-e2e" },
+          created_at: user.created_at,
+        },
+      ]);
+    }
+    if (
+      pathname.startsWith("/rest/v1/rpc/") ||
+      !pathname.startsWith("/rest/")
+    ) {
+      return responder({});
+    }
+    // Gravações devolvem a linha afetada: a tela confere o que foi salvo.
+    if (req.method() !== "GET") {
+      return responder(um ? { id: "e2e" } : [{ id: "e2e" }]);
+    }
+    return responder(um ? { id: "e2e" } : []);
+  });
+}
+
 // ─── lusha-cookie-health ─────────────────────────────────────────────────
 export function mockLushaCookieHealth(page: Page, healthy = true): MockHandle {
   let hits = 0;
@@ -37,9 +117,10 @@ export function mockLushaCookieHealth(page: Page, healthy = true): MockHandle {
     hits++;
     await route.fulfill(
       jsonResponse(200, {
-        healthy,
-        last_checked_at: new Date().toISOString(),
-        expires_at: new Date(Date.now() + 24 * 3600_000).toISOString(),
+        status: healthy ? "healthy" : "expired",
+        message: healthy ? "" : "Cookie expirado (mock).",
+        days_since_update: 0,
+        expires_in_days: healthy ? 30 : 0,
       }),
     );
   });
