@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9ac968cba93b26d26349fed15c6718d1956bd184",
+  "commit": "5e5648419e9400844d547f59fe87bf6861a0034f",
   "branch": "main",
-  "data_commit": "2026-12-26T06:29:54Z",
+  "data_commit": "2026-12-26T12:56:48Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "5e56484",
+    "data": "2026-12-26",
+    "assunto": "docs(plano): marca E092, E095, E096, E103, E104, E105 e E108 como concluidas (#803)"
+   },
    {
     "sha": "9ac968c",
     "data": "2026-12-26",
@@ -126,11 +131,6 @@
     "sha": "c1e0b38",
     "data": "2026-12-24",
     "assunto": "chore(monitoramento): tira a gmaps-places-search do painel de latência (#748)"
-   },
-   {
-    "sha": "cc41b81",
-    "data": "2026-12-24",
-    "assunto": "chore(ui): remove o MotionSection, que voltou sem uso (#749)"
    }
   ],
   "arquivos_mudados_7d": 654,
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
