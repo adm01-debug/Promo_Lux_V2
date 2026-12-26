@@ -1,5 +1,9 @@
 # Fluxo de Migrações — Supabase CLI / CI
 
+> **Merge na `main` = migration em produção.** O job `apply` de `.github/workflows/db-migrations.yml` roda
+> com o Environment `Production`; aprovado o Environment, o `supabase db push` aplica no projeto vivo.
+> Em PR **nada** é aplicado: o job `plan` só faz dry-run e a asserção estrita fica no `apply`.
+
 Este documento é a **única** forma suportada de alterar o schema do banco do
 LUX IA. Não existe endpoint HTTP, edge function ou ferramenta MCP que aplique
 SQL — e não deve existir: qualquer coisa capaz de rodar DDL remotamente precisa
@@ -21,11 +25,11 @@ sistema.
 
 O ambiente **nunca** é escolhido por um input livre. Ele é derivado do gatilho:
 
-| Gatilho                    | Ambiente     | O que acontece                    |
-| -------------------------- | ------------ | --------------------------------- |
-| `pull_request`             | `staging`    | Lint + replay + **dry-run apenas** |
-| `push` em `main`/`master`  | `production` | Dry-run + **apply** (com aprovação) |
-| `workflow_dispatch`        | escolhido    | Dry-run + apply no ambiente pedido |
+| Gatilho                   | Ambiente     | O que acontece                      |
+| ------------------------- | ------------ | ----------------------------------- |
+| `pull_request`            | `staging`    | Lint + replay + **dry-run apenas**  |
+| `push` em `main`/`master` | `production` | Dry-run + **apply** (com aprovação) |
+| `workflow_dispatch`       | escolhido    | Dry-run + apply no ambiente pedido  |
 
 Workflow: [`.github/workflows/db-migrations.yml`](../.github/workflows/db-migrations.yml)
 
@@ -39,19 +43,19 @@ Em **Settings → Environments**, crie dois ambientes: `staging` e `production`.
 
 Para **cada** ambiente, configure:
 
-**Secrets** (Settings → Environments → *ambiente* → Environment secrets):
+**Secrets** (Settings → Environments → _ambiente_ → Environment secrets):
 
-| Secret                  | Onde obter                                                        |
-| ----------------------- | ----------------------------------------------------------------- |
-| `SUPABASE_ACCESS_TOKEN` | Conta Supabase → Access Tokens → *Generate new token*             |
-| `SUPABASE_DB_PASSWORD`  | Senha do banco do projeto **daquele** ambiente                    |
+| Secret                  | Onde obter                                            |
+| ----------------------- | ----------------------------------------------------- |
+| `SUPABASE_ACCESS_TOKEN` | Conta Supabase → Access Tokens → _Generate new token_ |
+| `SUPABASE_DB_PASSWORD`  | Senha do banco do projeto **daquele** ambiente        |
 
 **Variables** (Environment variables — não são secretas):
 
-| Variable                | Valor                                                             |
-| ----------------------- | ----------------------------------------------------------------- |
-| `SUPABASE_PROJECT_REF`  | Ref do projeto Supabase daquele ambiente                          |
-| `EXPECTED_PROJECT_REF`  | (recomendado) o mesmo valor — trava dura contra secret trocado    |
+| Variable               | Valor                                                          |
+| ---------------------- | -------------------------------------------------------------- |
+| `SUPABASE_PROJECT_REF` | Ref do projeto Supabase daquele ambiente                       |
+| `EXPECTED_PROJECT_REF` | (recomendado) o mesmo valor — trava dura contra secret trocado |
 
 > `EXPECTED_PROJECT_REF` é redundante de propósito. Se alguém copiar os secrets
 > de produção para o ambiente `staging`, o `check-migration-target.sh` aborta
@@ -74,6 +78,18 @@ Rotacione-o se algum job de CI vazar log com credencial.
 ---
 
 ## 3. Rotina do desenvolvedor
+
+### 3.0 As duas listas obrigatórias
+
+Todo PR que cria função ou tabela mexe também em **dois arquivos de lista**, senão o CI reprova:
+
+| Lista                                           | Quando atualizar                                     | O que acontece se esquecer                                                                                          |
+| ----------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `scripts/sql/security-definer-allowlist.txt`    | toda função `SECURITY DEFINER` executável por `anon` | `check-security-definer.sh` falha; e a lista não pode citar função que já não existe (allowlist zumbi também falha) |
+| `scripts/sql/service-role-missing-baseline.txt` | toda tabela nova que fica `service_role`-only        | `check-function-grants.sh` acusa como regressão de grant                                                            |
+
+O exemplo abaixo já inclui a guarda por papel `has_org_role` — não use só `is_org_member` quando a
+operação exigir administração.
 
 ### 3.1 Criar uma migration
 
@@ -115,9 +131,10 @@ Nenhum banco real é alterado num PR.
 
 ### 3.4 Merge
 
-Ao mergear em `main`, o job `apply` fica **pendente de aprovação** no ambiente
-`production`. Um reviewer aprova, o `db push` roda, e o histórico final é
-impresso com `supabase migration list --linked`.
+Ao mergear em `main`, o job `apply` roda com o Environment **`Production`** e fica
+**pendente de aprovação**. Um reviewer aprova, o `db push` aplica no projeto vivo, e o
+histórico final é impresso com `supabase migration list --linked`. Antes disso, o job
+`plan` (exclusivo de PR) imprime exatamente o que seria aplicado — e não escreve nada.
 
 ---
 
@@ -134,7 +151,7 @@ Ver [`scripts/check-migrations.sh`](../scripts/check-migrations.sh).
    - `GRANT ... ON public.<tabela> TO ...`
    - `ALTER TABLE public.<tabela> ENABLE ROW LEVEL SECURITY`
 
-   Sem o GRANT, o PostgREST devolve *permission denied* mesmo com RLS correta.
+   Sem o GRANT, o PostgREST devolve _permission denied_ mesmo com RLS correta.
    Sem o RLS, a tabela nasce exposta.
 
 Template mínimo para uma tabela nova, na ordem correta:
@@ -205,4 +222,5 @@ afetados.
   repositório.** As credenciais de migração vivem só nos GitHub Environments e
   só o runner de CI as vê.
 - **Não permite aplicar em produção sem revisão humana**, por construção
-  (Required reviewers no Environment).
+  (Required reviewers no Environment `Production`). Se o Environment estiver sem reviewer, o `apply`
+  roda direto no merge — conferir em **Settings → Environments → Production** é parte do setup.
