@@ -263,7 +263,7 @@ export function useOraclePushCrm() {
         return;
       }
       if (/contatos_invalidos/i.test(msg)) {
-        toast.error("Recarregue a p?gina: algum contato j? foi enviado ou n?o est? enriquecido.");
+        toast.error("Recarregue a página: algum contato j? foi enviado ou n?o est? enriquecido.");
         return;
       }
       toast.error(`Envio ao funil falhou: ${msg}`);
@@ -303,9 +303,9 @@ export function useCrmPull() {
       if (missing > 0) partes.push(`${missing} removido(s) do funil`);
       if (errors > 0) partes.push(`${errors} com erro`);
       const resumo = partes.join(", ") || "nada a conferir";
-      if (errors > 0 && updated === 0) toast.error(`Confer?ncia do funil falhou: ${resumo}.`);
-      else toast.success(`Confer?ncia do funil: ${resumo}.`);
+      if (errors > 0 && updated === 0) toast.error(`Conferência do funil falhou: ${resumo}.`);
+      else toast.success(`Conferência do funil: ${resumo}.`);
     },
-    onError: (err: Error) => toast.error(`Confer?ncia do funil falhou: ${err.message}`),
+    onError: (err: Error) => toast.error(`Conferência do funil falhou: ${err.message}`),
   });
 }
