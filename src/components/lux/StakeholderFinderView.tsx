@@ -15,8 +15,10 @@ import { Input } from "@/components/ui/input";
 import { toast } from "@/hooks/use-toast";
 import { AnimatePresence } from "framer-motion";
 import { StakeholderCard } from "./stakeholders/StakeholderCard";
+import { ContactHistorico } from "./stakeholders/ContactHistorico";
 import { StakeholderListRow } from "./stakeholders/StakeholderListRow";
 import { useLeadScores } from "@/hooks/useLeadScores";
+import { useContactTimeline } from "@/hooks/useContactTimeline";
 import { useAcaoDeAtalho } from "@/lib/acaoDeAtalho";
 import { StakeholderEditDialog, type StakeholderEditavel } from "./stakeholders/StakeholderEditDialog";
 
@@ -196,6 +198,11 @@ export const StakeholderFinderView = () => {
   // `null` em `emEdicao` com o diálogo aberto = criação.
   const [criacaoAberta, setCriacaoAberta] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const contatoExpandido = useMemo(
+    () => (expandedId ? (stakeholders.find((s) => s.id === expandedId) ?? null) : null),
+    [expandedId, stakeholders],
+  );
+  const { data: historicoDoContato, isLoading: carregandoHistorico } = useContactTimeline(contatoExpandido, !!expandedId);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
@@ -531,6 +538,9 @@ export const StakeholderFinderView = () => {
                     onCopyEmail={copyEmail}
                     leadScore={leadScoreById.get(s.id)}
                     onEdit={abrirEdicao}
+                    historico={
+                      <ContactHistorico historico={historicoDoContato} isLoading={carregandoHistorico} />
+                    }
                   />
                 ))}
               </AnimatePresence>
