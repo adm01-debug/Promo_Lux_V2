@@ -1,0 +1,27 @@
+name: Levantamento 055-057
+
+on:
+  push:
+    paths:
+      - '.levantamento/**'
+
+permissions:
+  contents: read
+
+jobs:
+  levantar:
+    name: Leitura 055/057
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Instalar psql
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client >/dev/null
+      - name: Rodar levantamento (somente leitura)
+        env:
+          PGURL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$PGURL" ]; then echo "::error::SUPABASE_DB_URL ausente"; exit 1; fi
+          psql "$PGURL" -v ON_ERROR_STOP=1 -f .levantamento/055-057.sql 2>&1 | tee /tmp/saida.txt
