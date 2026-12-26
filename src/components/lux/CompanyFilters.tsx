@@ -1,6 +1,6 @@
 import { useState, useMemo, forwardRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch } from "lucide-react";
+import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch, Building2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
 import { getScoreRange, getCity, LIFECYCLE_STAGES, type ScoreRange, type FacetItem } from "./company-filters-utils";
@@ -93,6 +93,12 @@ export interface CompanyFiltersState {
    * desta mudanca continue valendo.
    */
   onlyFavorites?: boolean;
+  /**
+   * E101 (onda 4): 85 das 90 empresas de produção não tinham CNPJ em
+   * 2026-12-29 e não havia como achá-las na lista. Opcional para que filtro
+   * salvo antes desta mudança continue valendo.
+   */
+  onlyWithoutCnpj?: boolean;
   selectedSectors: Set<string>;
   selectedLocations: Set<string>;
   selectedSources: Set<string>;
@@ -117,6 +123,13 @@ interface CompanyFiltersProps {
    * (modo demonstração e testes) as contagens saem das linhas de `companies`.
    */
   contagens?: ContagensDeEmpresas;
+  /**
+   * E101: quantas empresas da base estão sem CNPJ. Quando `companies` está
+   * preenchida a contagem sai dela; `totalSemCnpj` serve para quando a tela
+   * tem só a contagem do banco.
+   */
+  totalSemCnpj?: number;
+  onToggleWithoutCnpj?: () => void;
   /** Item 29: ver so um estagio do ciclo de vida. */
   onToggleStage?: (val: string) => void;
   /** Item 52: ver so os favoritos. */
@@ -134,6 +147,8 @@ export const CompanyFilters = ({
   onClearAll,
   companies = [],
   contagens,
+  totalSemCnpj,
+  onToggleWithoutCnpj,
   onToggleStage,
   onToggleFavorites,
 }: CompanyFiltersProps) => {
@@ -145,7 +160,8 @@ export const CompanyFilters = ({
     filters.selectedSources.size +
     filters.selectedStatus.size +
     filters.selectedScores.size +
-    (filters.selectedStages?.size ?? 0);
+    (filters.selectedStages?.size ?? 0) +
+    (filters.onlyWithoutCnpj ? 1 : 0);
 
   const sectorFacets: FacetItem[] = useMemo(() => {
     if (contagens) return comoFacetas(contagens.setores);
@@ -243,6 +259,25 @@ export const CompanyFilters = ({
         <FacetGroup title="Score IPC" items={scoreFacets} selected={filters.selectedScores as Set<string>} onToggle={onToggleScore} />
         <FacetGroup title="Localização" icon={<MapPin className="h-3 w-3" />} items={locationFacets} selected={filters.selectedLocations} onToggle={onToggleLocation} />
         <FacetGroup title="Status" items={statusFacets} selected={filters.selectedStatus} onToggle={onToggleStatus} />
+        {onToggleWithoutCnpj && (
+          <button
+            type="button"
+            onClick={onToggleWithoutCnpj}
+            aria-pressed={filters.onlyWithoutCnpj === true}
+            data-testid="filtro-sem-cnpj"
+            className={`w-full flex items-center justify-between py-2 text-xs transition-colors ${
+              filters.onlyWithoutCnpj ? "text-primary" : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <span className="flex items-center gap-1.5">
+              <Building2 className="h-3 w-3" />
+              Sem CNPJ
+            </span>
+            {totalSemCnpj !== undefined && (
+              <span className="text-[10px] tabular-nums opacity-70">{totalSemCnpj}</span>
+            )}
+          </button>
+        )}
         {onToggleFavorites && (
           <button
             type="button"
