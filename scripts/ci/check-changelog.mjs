@@ -12,10 +12,13 @@ function git(args) {
   return execFileSync("git", args, { encoding: "utf8" });
 }
 
+let REF_COMPARADA = null;
+
 function arquivos() {
   const ref = process.env.GITHUB_BASE_REF ? `origin/${process.env.GITHUB_BASE_REF}` : BASE;
   try {
     const base = git(["merge-base", "HEAD", ref]).trim();
+    REF_COMPARADA = base;
     return git(["diff", "--name-only", base, "HEAD"])
       .split("\n")
       .filter(Boolean);
@@ -24,6 +27,7 @@ function arquivos() {
     // o topo das duas refs em vez de desistir: sair com verde em silencio
     // deixaria a regra do CHANGELOG sem efeito justamente no CI.
     try {
+      REF_COMPARADA = ref;
       return git(["diff", "--name-only", ref, "HEAD"])
         .split("\n")
         .filter(Boolean);
@@ -63,15 +67,41 @@ if (!existsSync("CHANGELOG.md")) {
 }
 
 const texto = readFileSync("CHANGELOG.md", "utf8");
-const i = texto.indexOf("## [Unreleased]");
+// Tem que ser cabecalho no inicio da linha: "## [Unreleased]" aparece antes
+// em texto corrido e indexOf simples pegava essa mencao.
+const achado = /^## \[Unreleased\]/m.exec(texto);
+const i = achado ? achado.index : -1;
 if (i < 0) {
   console.error("FALHOU: CHANGELOG.md nao tem secao '## [Unreleased]'.");
   process.exit(1);
 }
-// A secao Unreleased termina no proximo "## ["
-const proximo = texto.indexOf("\n## [", i + 1);
-const secao = texto.slice(i, proximo < 0 ? texto.length : proximo);
-if (!/^\s*-\s+\S/m.test(secao)) {
+// A secao Unreleased termina no proximo "## [" no inicio da linha.
+const fim = /^## \[/m.exec(texto.slice(i + 4));
+const secao = texto.slice(i, fim ? i + 4 + fim.index : texto.length);
+// Ter item nao basta: a secao ja nasce cheia. O PR precisa acrescentar algo.
+// Sem base acessivel (clone raso) fica so a presenca de item proprio.
+const base = REF_COMPARADA || BASE;
+let anterior = "";
+try {
+  const noBase = git(["show", `${base}:CHANGELOG.md`]);
+  const j = /^## \[Unreleased\]/m.exec(noBase);
+  if (j) {
+    const f = /^## \[/m.exec(noBase.slice(j.index + 4));
+    anterior = noBase.slice(j.index, f ? j.index + 4 + f.index : noBase.length);
+  }
+} catch {
+  anterior = "";
+}
+const itens = (t) => new Set((t.match(/^- .+$/gm) || []).map((l) => l.trim()));
+// Os Sets sao calculados uma vez: recriar dentro do filter nao quebra nada,
+// mas deixava a comparacao dependente de efeito colateral.
+const doBase = itens(anterior);
+const novos = [...itens(secao)].filter((l) => !doBase.has(l));
+// Sem base legivel (checkout raso) a comparacao acima fica com base vazia:
+// nesse caso exigir item na secao e o maximo que da para provar, e e melhor
+// que passar sem checar nada.
+const registrou = anterior ? novos.length > 0 : itens(secao).size > 0;
+if (!registrou) {
   console.error("FALHOU: a secao '## [Unreleased]' nao ganhou nenhum item neste PR.");
   process.exit(1);
 }
