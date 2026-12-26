@@ -25,6 +25,13 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased] - 2026-07-22
 
+### Adicionado
+
+- **Guard do CHANGELOG ligado ao CI**: PR que mexe em `src/`, `supabase/functions/`, `supabase/migrations/` ou `scripts/` sem linha nova em `[Unreleased]` passa a falhar no check `security-scan`. O script `scripts/ci/check-changelog.mjs` existia desde a E193 e o `CONTRIBUTING.md` mandava rodá-lo, mas nenhum workflow o executava; o `doctor --static` do job "Automação local" já acusava esse script órfão. Registrado em `scripts/automation.config.json`, endurecido para não passar em silêncio quando o checkout é raso, e executado só em `pull_request`. PR #834.
+- **Aquecimento de domínio com ritmo por campanha**: o painel de Configurações agora mostra, para cada campanha, o dia da rampa, quantos e-mails saíram hoje e o teto do dia, com barra de progresso (vermelha a partir de 100%). Lê `campaign_warmup_state` por organização; a escrita continua só pelo `consume_warmup_slot`. PR #834.
+- **Nome da empresa no diálogo de edição de decisor**: o diálogo já recebia o nome, mas a busca de decisores nunca preenchia — quem editava via só o registro solto, sem saber de que empresa era. Agora a consulta traz `companies(name)` e o nome aparece no cabeçalho. PR #834.
+- **Atalho Alt+→ para avançar**: o histórico do app já sabia voltar; agora dá para avançar para a tela de onde se voltou, com a tecla documentada no diálogo de atalhos. PR #834.
+
 ### Testado
 
 - **Rodada #35 — Fuzz de historyUtils + contrato tipado do DecisionMakersGrid**: preflight Monte Carlo (300 cenários, seed=3535) — **p95=0,13ms**. Nova suite `src/components/lux/lusha/__tests__/historyUtils.fuzz.test.ts` (7 casos, 500 payloads gerados por PRNG determinístico) valida robustez das 5 primitivas puras contra entradas adversas: domínios malformados (protocolo duplicado, path Unicode, whitespace, 500 chars), datas inválidas (`0000-00-00`, `2026-13-40T99:99:99Z`, string vazia), durações negativas/NaN/Infinity, mensagens com payload de _formula injection_ (`=CMD|' /C calc'!A0`) e status aleatórios. Invariantes travadas: (1) `filterHistory` nunca lança e retorna subconjunto, (2) `formatDurationMs` nunca vaza NaN, (3) `normalizeDomain` converge em ≤3 iterações, (4) `findRecentDuplicate` ignora `queued/processing`, (5) `sanitizeCsvCell` neutraliza gatilhos `=+-@\t\r`, (6) `buildHistoryCsvRows` preserva 9 colunas estáveis sem células com prefixo de fórmula. Novo `src/components/lux/lusha/DecisionMakersGrid.test-d.ts` (7 type-tests via `expectTypeOf`) blinda contrato de props: `results`, `revealedData`, `revealingIds`, `onReveal`, `onClearReveal`, `onOpenDetails` (payload discriminado `certifications | courses | awards`) e `seniorityBadgeClass`. Zero mudança em código de produção. ADR-029.
