@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
-  Calendar, CheckCircle2, Clock, ExternalLink, Filter, MoreVertical,
-  Search, Terminal, XCircle,
+  Building2, Calendar, CheckCircle2, Clock, Download, ExternalLink, Filter,
+  MoreVertical, RefreshCw, Search, Terminal, XCircle,
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -18,6 +18,7 @@ import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useToast } from "@/hooks/use-toast";
 import { useConfirm } from "@/hooks/confirm-context";
+import { useCan } from "@/hooks/usePermissions";
 import { useRealtimeScrapeJobs } from "@/hooks/useRealtimeScrapeJobs";
 import { PainelComEstado } from "@/components/lux/monitoring/PainelComEstado";
 import { JobDetailsSheet } from "@/components/lux/monitoring/JobDetailsSheet";
