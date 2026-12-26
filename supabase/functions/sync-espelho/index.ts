@@ -32,6 +32,8 @@ import {
 import { isCronAuthorized, requestToken } from "../_shared/cron-auth.ts";
 import { PRAZO_PADRAO_MS } from "../_shared/fetch-timeout.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoSyncEspelho } from "./schema.ts";
 
 const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -443,13 +445,13 @@ Deno.serve(async (req) => {
     return json(req, { error: "sem permissao para sincronizar" }, 401);
   }
 
-  let pedido: { origem?: string };
-  try {
-    pedido = await req.json();
-  } catch {
-    pedido = {};
-  }
-  const alvo = pedido.origem ?? "todas";
+  const r = await validarCorpo(req, CorpoSyncEspelho, {
+    escopo: "sync-espelho",
+    headers: corsPara(req),
+    corpoVazioComoObjeto: true,
+  });
+  if (!r.ok) return r.resposta;
+  const alvo = r.dados.origem;
 
   const db = createClient(
     Deno.env.get("SUPABASE_URL")!,

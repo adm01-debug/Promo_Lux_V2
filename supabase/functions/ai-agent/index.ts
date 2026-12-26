@@ -1,6 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { z } from "https://esm.sh/zod@3.23.8";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";
 import {
@@ -8,6 +7,8 @@ import {
   rateLimitResponseBody,
 } from "../_shared/org-function-rate-limit.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { MessageSchema } from "./schema.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -55,12 +56,6 @@ function createLogger(requestId: string) {
 // ainda poe um teto no gasto do Gateway de IA, que e o que falta. Comecar
 // folgado e apertar com o consumo real, como a etapa manda.
 const LIMITE_POR_HORA = 120;
-
-const MessageSchema = z.object({
-  message: z.string().min(1, "Message is required").max(2000, "Message too long"),
-  /** Organização ativa da tela; sem ela o contexto cai para a org padrão do usuário. */
-  organization_id: z.string().uuid().optional(),
-});
 
 /**
  * Repassa o SSE do gateway de IA e, ao final, acrescenta um evento `done`
@@ -157,15 +152,12 @@ serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     // Validate input with Zod
-    const parsed = MessageSchema.safeParse(await req.json());
-    if (!parsed.success) {
-      log.warn("validation_failed", { errors: parsed.error.flatten().fieldErrors });
-      return new Response(JSON.stringify({ error: "Invalid input", details: parsed.error.flatten().fieldErrors }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-    const { message, organization_id } = parsed.data;
+    const validado = await validarCorpo(req, MessageSchema, {
+      escopo: "ai-agent",
+      headers: corsHeaders,
+    });
+    if (!validado.ok) return validado.resposta;
+    const { message, organization_id } = validado.dados;
 
     // O contexto do agente é da ORGANIZAÇÃO, não do usuário: antes as consultas
     // filtravam por `user_id` e o agente não via empresas/ICP criados por

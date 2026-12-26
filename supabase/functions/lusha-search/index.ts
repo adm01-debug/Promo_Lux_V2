@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { z } from "https://esm.sh/zod@3.23.8";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoBusca } from "./schema.ts";
 import { resolveDepartments, findPtLabelForEn } from "../_shared/departmentMap.ts";
 import { noteRateLimitSuccess, withinFailOpenTolerance } from "../_shared/api-rate-limit.ts";
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
@@ -48,19 +49,6 @@ function createLogger(requestId: string) {
 
 // DEPT_MAP e resolveDepartments movidos para ../_shared/departmentMap.ts
 // (P2-15: single source of truth entre Edge Function e front-end)
-
-// ── Schema de entrada ──
-const SearchSchema = z.object({
-  company_name:   z.string().min(1).max(255),
-  departments:    z.array(z.string().min(1).max(100)).min(1).max(10),
-  company_id:     z.string().uuid().optional(),
-  organization_id: z.string().uuid().optional(),
-  bitrix_card_id: z.string().optional(),
-  bitrix_user_id: z.string().optional(),
-  session_size:   z.number().int().min(1).max(25).default(20),
-});
-
-type SearchInput = z.infer<typeof SearchSchema>;
 
 async function fetchLushaCookie(log: ReturnType<typeof createLogger>): Promise<{ cookie: string; token: string; cnpj: string } | null> {
   const selfHostedUrl = Deno.env.get("SUPABASE_EXTERNAL_URL") ?? "https://supabase.atomicabr.com.br";
@@ -265,23 +253,12 @@ serve(async (req) => {
 
   const supabase = createClient(supabaseUrl, supabaseKey);
 
-  let input: SearchInput;
-  try {
-    const body = await req.json();
-    const parsed = SearchSchema.safeParse(body);
-    if (!parsed.success) {
-      return new Response(
-        JSON.stringify({ error: "Invalid input", details: parsed.error.flatten().fieldErrors }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
-    input = parsed.data;
-  } catch {
-    return new Response(JSON.stringify({ error: "Invalid JSON body" }), {
-      status: 400,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
-  }
+  const validado = await validarCorpo(req, CorpoBusca, {
+    escopo: "lusha-search",
+    headers: corsHeaders,
+  });
+  if (!validado.ok) return validado.resposta;
+  const input = validado.dados;
 
   log.info("search_start", {
     company: input.company_name,

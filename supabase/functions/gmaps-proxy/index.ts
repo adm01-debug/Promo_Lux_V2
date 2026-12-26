@@ -46,7 +46,15 @@ function recordFailure() {
 }
 
 import { z } from "https://esm.sh/zod@3.23.8";
-import { CreateScrapeJobSchema } from "../_shared/schemas.ts";
+import { validarCorpo, validarValor } from "../_shared/contrato.ts";
+import {
+  CorpoCriarJob,
+  CorpoGeocode,
+  CorpoSyncResults,
+  ParametrosAcao,
+  ParametrosExport,
+  ParametrosId,
+} from "./schema.ts";
 import {
   checkCircuitBreaker,
   reportFailure,
@@ -159,30 +167,6 @@ const CreateJobSchema = z.object({
   max_time: z.number().optional(),
   proxies: z.array(z.string()).optional(),
 });
-
-const SyncResultsSchema = z.object({
-  job_id: z.string().uuid("Invalid job_id"),
-});
-
-const GeocodeSchema = z
-  .object({
-    locations: z.array(z.string().min(1).max(300)).max(50).optional(),
-    company_ids: z.array(z.string().uuid()).max(50).optional(),
-  })
-  .refine(
-    (v) => (v.locations?.length ?? 0) + (v.company_ids?.length ?? 0) > 0,
-    { message: "Informe locations ou company_ids" },
-  );
-
-const ActionSchema = z.enum([
-  "list",
-  "create",
-  "delete",
-  "cancel",
-  "sync-results",
-  "export",
-  "geocode",
-]);
 
 /**
  * Geocodificacao via Nominatim feita no servidor.
@@ -590,14 +574,17 @@ serve(async (req) => {
 
   const actionRaw = url.searchParams.get("action");
 
+  // Opcoes da camada de contrato, usadas em toda validacao desta funcao.
+  const opcoesContrato = { escopo: "gmaps-proxy", headers: corsHeaders };
+
   // Validate action param
-  const actionParsed = ActionSchema.safeParse(actionRaw);
-  if (!actionParsed.success) {
-    return badRequest(corsHeaders, {
-      action: "Must be one of: list, create, delete, sync-results, export, geocode",
-    });
-  }
-  const action = actionParsed.data;
+  const actionParsed = validarValor(
+    { action: actionRaw ?? undefined },
+    ParametrosAcao,
+    opcoesContrato,
+  );
+  if (!actionParsed.ok) return actionParsed.resposta;
+  const action = actionParsed.dados.action;
 
   log.info("request_start", { method: req.method, action, user_id: userId });
 
@@ -765,10 +752,8 @@ serve(async (req) => {
         }
       }
 
-      const parsed = CreateScrapeJobSchema.safeParse(await req.json());
-      if (!parsed.success) {
-        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
-      }
+      const parsed = await validarCorpo(req, CorpoCriarJob, opcoesContrato);
+      if (!parsed.ok) return parsed.resposta;
       if (!userOrgId) {
         return new Response(
           JSON.stringify({ error: "User is not a member of any organization" }),
@@ -778,14 +763,14 @@ serve(async (req) => {
           },
         );
       }
-      const body = { name: parsed.data.name, ...parsed.data.config };
+      const body = { name: parsed.dados.name, ...parsed.dados.config };
 
       // G4: injeta proxies ativos da organização quando o usuário não passou explícitos.
       // Etapa 033 (G12-3): o client acima é service_role e ignora RLS, então sem o
       // filtro abaixo a raspagem de uma organização usava (e entregava ao scraper
       // externo) as credenciais de proxy de outra. `org_proxies` é admin-only.
       let orgProxies: string[] = [];
-      if (userOrgId && !parsed.data.config.proxies?.length) {
+      if (userOrgId && !parsed.dados.config.proxies?.length) {
         const { data: proxyRows } = await supabase
           .from("org_proxies")
           .select("url")
@@ -800,18 +785,18 @@ serve(async (req) => {
       // Melhoria #8: trace_id correlacionado (gmaps-proxy → scrape_jobs → worker)
       const traceId = crypto.randomUUID();
       const configPayload = {
-        keywords: parsed.data.config.keywords,
-        lang: parsed.data.config.lang,
-        zoom: parsed.data.config.zoom,
-        lat: parsed.data.config.lat,
-        lon: parsed.data.config.lon,
-        fast_mode: parsed.data.config.fast_mode,
-        radius: parsed.data.config.radius,
-        depth: parsed.data.config.depth,
-        email: parsed.data.config.email,
-        max_time: parsed.data.config.max_time,
+        keywords: parsed.dados.config.keywords,
+        lang: parsed.dados.config.lang,
+        zoom: parsed.dados.config.zoom,
+        lat: parsed.dados.config.lat,
+        lon: parsed.dados.config.lon,
+        fast_mode: parsed.dados.config.fast_mode,
+        radius: parsed.dados.config.radius,
+        depth: parsed.dados.config.depth,
+        email: parsed.dados.config.email,
+        max_time: parsed.dados.config.max_time,
         proxies: body.proxies ?? [],
-        extra_reviews: parsed.data.config.extra_reviews,
+        extra_reviews: parsed.dados.config.extra_reviews,
       };
 
       const { data: dbJob, error: dbError } = await supabase
@@ -819,11 +804,11 @@ serve(async (req) => {
         .insert({
           user_id: userId,
           organization_id: userOrgId,
-          name: parsed.data.name,
+          name: parsed.dados.name,
           status: "pending",
           source: "gmaps",
-          auto_sync: parsed.data.auto_sync,
-          extra_reviews: parsed.data.config.extra_reviews,
+          auto_sync: parsed.dados.auto_sync,
+          extra_reviews: parsed.dados.config.extra_reviews,
           config: configPayload,
           trace_id: traceId,
         })
@@ -891,7 +876,7 @@ serve(async (req) => {
       const placesDireto =
         placesPrimeiro === true &&
         !!Deno.env.get("GOOGLE_MAPS_API_KEY") &&
-        !!parsed.data.config.keywords?.length;
+        !!parsed.dados.config.keywords?.length;
       if (placesDireto) {
         const limite = await checkFunctionRateLimit(supabase, {
           functionName: "gmaps-places-search",
@@ -976,13 +961,13 @@ serve(async (req) => {
       // `results_count` e nenhuma empresa gravada, e o `sync-results` pagava a
       // mesma consulta de novo.
       if (!externalId) {
-        const keywords = parsed.data.config.keywords ?? [];
+        const keywords = parsed.dados.config.keywords ?? [];
         if (Deno.env.get("GOOGLE_MAPS_API_KEY") && keywords.length) {
           externalId = `places:${dbJob.id}`;
           const fallbackResults = await fetchPlacesResults(
             keywords,
             20,
-            parsed.data.config.lang ?? "pt-BR",
+            parsed.dados.config.lang ?? "pt-BR",
             "br",
             criadorDeRegistroDeUso(supabase, userOrgId),
           );
@@ -1068,10 +1053,13 @@ serve(async (req) => {
 
     // CANCELAR JOB (interrompe sem apagar)
     if (action === "cancel" && req.method === "DELETE") {
-      const jobId = url.searchParams.get("id");
-      if (!jobId || !z.string().uuid().safeParse(jobId).success) {
-        return badRequest(corsHeaders, { id: "Valid UUID required" });
-      }
+      const idParsed = validarValor(
+        { id: url.searchParams.get("id") ?? undefined },
+        ParametrosId,
+        opcoesContrato,
+      );
+      if (!idParsed.ok) return idParsed.resposta;
+      const jobId = idParsed.dados.id;
 
       // Escopo por ORGANIZACAO: qualquer membro cancela a busca da equipe (antes
       // so quem criou o job conseguia, porque o filtro era por `user_id`).
@@ -1133,10 +1121,13 @@ serve(async (req) => {
     }
 
     if (action === "delete" && req.method === "DELETE") {
-      const jobId = url.searchParams.get("id");
-      if (!jobId || !z.string().uuid().safeParse(jobId).success) {
-        return badRequest(corsHeaders, { id: "Valid UUID required" });
-      }
+      const idParsed = validarValor(
+        { id: url.searchParams.get("id") ?? undefined },
+        ParametrosId,
+        opcoesContrato,
+      );
+      if (!idParsed.ok) return idParsed.resposta;
+      const jobId = idParsed.dados.id;
 
       const { data: job } = await supabase
         .from("scrape_jobs")
@@ -1179,11 +1170,9 @@ serve(async (req) => {
 
     // SYNC RESULTS
     if (action === "sync-results" && req.method === "POST") {
-      const parsed = SyncResultsSchema.safeParse(await req.json());
-      if (!parsed.success) {
-        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
-      }
-      const { job_id } = parsed.data;
+      const parsed = await validarCorpo(req, CorpoSyncResults, opcoesContrato);
+      if (!parsed.ok) return parsed.resposta;
+      const { job_id } = parsed.dados;
 
       const { data: job } = await supabase
         .from("scrape_jobs")
@@ -1263,14 +1252,18 @@ serve(async (req) => {
 
     // EXPORT — CSV/JSON das empresas de um job (G5)
     if (action === "export" && req.method === "GET") {
-      const jobId = url.searchParams.get("id");
-      const format = (url.searchParams.get("format") || "csv").toLowerCase();
-      if (!jobId || !z.string().uuid().safeParse(jobId).success) {
-        return badRequest(corsHeaders, { id: "Valid UUID required" });
-      }
-      if (format !== "csv" && format !== "json") {
-        return badRequest(corsHeaders, { format: "Must be csv or json" });
-      }
+      const exportParsed = validarValor(
+        {
+          id: url.searchParams.get("id") ?? undefined,
+          // Ausente ou vazio continua virando csv, como o `|| "csv"` de antes.
+          format: url.searchParams.get("format") || undefined,
+        },
+        ParametrosExport,
+        opcoesContrato,
+      );
+      if (!exportParsed.ok) return exportParsed.resposta;
+      const jobId = exportParsed.dados.id;
+      const format = exportParsed.dados.format;
 
       // Confirma que o job pertence ao usuário (RLS backup).
       const { data: job } = await supabase
@@ -1369,10 +1362,13 @@ serve(async (req) => {
         });
       }
 
-      const parsed = GeocodeSchema.safeParse(await req.json().catch(() => ({})));
-      if (!parsed.success) {
-        return badRequest(corsHeaders, parsed.error.flatten().fieldErrors);
-      }
+      // Corpo ausente continua valendo como `{}` (era o `.catch(() => ({}))`),
+      // e entao o `.refine` do schema e quem recusa.
+      const parsed = await validarCorpo(req, CorpoGeocode, {
+        ...opcoesContrato,
+        corpoVazioComoObjeto: true,
+      });
+      if (!parsed.ok) return parsed.resposta;
 
       interface Alvo {
         company_id?: string;
@@ -1388,15 +1384,15 @@ serve(async (req) => {
         alvos.push(alvo);
       };
 
-      for (const loc of parsed.data.locations ?? []) {
+      for (const loc of parsed.dados.locations ?? []) {
         adicionar({ location: loc });
       }
 
-      if (parsed.data.company_ids?.length) {
+      if (parsed.dados.company_ids?.length) {
         let consulta = supabase
           .from("companies")
           .select("id, location, version")
-          .in("id", parsed.data.company_ids);
+          .in("id", parsed.dados.company_ids);
         // Sem esse filtro um usuario poderia geocodificar (e gravar) empresa
         // de outra organizacao so sabendo o id.
         if (userOrgId) consulta = consulta.eq("organization_id", userOrgId);

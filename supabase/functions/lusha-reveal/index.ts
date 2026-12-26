@@ -5,7 +5,8 @@ import {
   logLushaCreditUsage,
 } from "../_shared/lusha-credit-log.ts";
 import { fetchComPrazo, PRAZOS_MS, TempoLimiteExcedidoError } from "../_shared/fetch-timeout.ts";
-import { z } from "https://esm.sh/zod@3.23.8";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoRevelacao } from "./schema.ts";
 import {
   type LushaRevealResponse,
   mapearContatosRevelados,
@@ -20,37 +21,6 @@ import { CABECALHOS_SDK } from "../_shared/cors.ts";
 
 const LUSHA_API_KEY = Deno.env.get("LUSHA_API_KEY") ?? "";
 const LUSHA_REVEAL_URL = "https://api.lusha.com/v2/person";
-
-/**
- * Corpo da revelacao, validado por esquema (item 17 do mapa, achado F36/E3).
- *
- * A validacao manual recusava os campos ausentes, mas com tres furos:
- * `metadata` chegava cru ate `lusha_credit_usage` (qualquer tipo, qualquer
- * tamanho), `revealEmails`/`revealPhones` aceitavam a string "false" como
- * verdadeira, e corpo que nao fosse JSON derrubava a function com 500 em vez
- * de 400. Revelacao consome credito pago: o corpo tem que ser estrito antes
- * da primeira chamada a Lusha.
- *
- * `bitrix_card_id` e o unico campo conhecido de `metadata` (ver contrato no
- * topo do arquivo). Chave desconhecida e descartada em vez de recusada, para
- * nao quebrar chamador que mande algo a mais.
- */
-const MetadataSchema = z
-  .object({
-    bitrix_card_id: z.string().max(100).nullish(),
-  })
-  .passthrough();
-
-const CorpoSchema = z.object({
-  requestId: z.string({ required_error: "Campo 'requestId' obrigatório (retornado por lusha-decision-makers)" })
-    .min(1, "Campo 'requestId' obrigatório (retornado por lusha-decision-makers)"),
-  contactIds: z.array(z.string().min(1))
-    .min(1, "Campo 'contactIds' obrigatório (array de IDs de decisores)")
-    .max(100, "contactIds excede o limite (máx. 100 por chamada)"),
-  revealEmails: z.boolean().default(true),
-  revealPhones: z.boolean().default(true),
-  metadata: MetadataSchema.optional(),
-});
 
 // ── CORS restrito às origens conhecidas ──────────────────────────────────
 const ALLOWED_ORIGINS = [
@@ -187,18 +157,11 @@ serve(async (req) => {
     }
   }
 
-  const corpoParsed = CorpoSchema.safeParse(await req.json().catch(() => null));
-  if (!corpoParsed.success) {
-    // Mensagem do proprio esquema: o front ja exibe este texto.
-    const primeira = corpoParsed.error.issues[0];
-    return new Response(
-      JSON.stringify({
-        error: primeira?.message ?? "Corpo da requisicao invalido",
-        campo: primeira?.path?.[0] ?? null,
-      }),
-      { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
-  }
+  const validado = await validarCorpo(req, CorpoRevelacao, {
+    escopo: "lusha-reveal",
+    headers: corsHeaders,
+  });
+  if (!validado.ok) return validado.resposta;
 
   const {
     requestId,
@@ -206,7 +169,7 @@ serve(async (req) => {
     revealEmails,
     revealPhones,
     metadata,
-  } = corpoParsed.data;
+  } = validado.dados;
 
   const revealFields: string[] = [];
   if (revealEmails) revealFields.push("emails");
