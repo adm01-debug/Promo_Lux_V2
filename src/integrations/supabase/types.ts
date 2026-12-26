@@ -93,6 +93,7 @@ export type Database = {
           deleted_at: string | null
           expires_at: string | null
           id: string
+          interna: boolean
           key_hash: string
           last_used_at: string | null
           name: string
@@ -107,6 +108,7 @@ export type Database = {
           deleted_at?: string | null
           expires_at?: string | null
           id?: string
+          interna?: boolean
           key_hash: string
           last_used_at?: string | null
           name: string
@@ -121,6 +123,7 @@ export type Database = {
           deleted_at?: string | null
           expires_at?: string | null
           id?: string
+          interna?: boolean
           key_hash?: string
           last_used_at?: string | null
           name?: string
@@ -344,6 +347,7 @@ export type Database = {
           duration_ms: number
           error_message: string | null
           id: string
+          interna: boolean
           ip_address: string | null
           method: string
           organization_id: string | null
@@ -361,6 +365,7 @@ export type Database = {
           duration_ms: number
           error_message?: string | null
           id?: string
+          interna?: boolean
           ip_address?: string | null
           method: string
           organization_id?: string | null
@@ -378,6 +383,7 @@ export type Database = {
           duration_ms?: number
           error_message?: string | null
           id?: string
+          interna?: boolean
           ip_address?: string | null
           method?: string
           organization_id?: string | null
@@ -8578,7 +8584,7 @@ export type Database = {
         }[]
       }
       api_latency_stats: {
-        Args: { _hours?: number; _limit?: number }
+        Args: { _hours?: number; _incluir_internos?: boolean; _limit?: number }
         Returns: {
           avg_ms: number
           error_rate: number
@@ -8592,7 +8598,11 @@ export type Database = {
         }[]
       }
       api_latency_trend: {
-        Args: { _bucket_minutes?: number; _hours?: number }
+        Args: {
+          _bucket_minutes?: number
+          _hours?: number
+          _incluir_internos?: boolean
+        }
         Returns: {
           bucket: string
           error_rate: number

@@ -45,16 +45,17 @@ export function latencySeverity(stat: ApiLatencyStat): LatencySeverity {
 /**
  * Latência das APIs por rota (p50/p95/p99, volume e taxa de erro) numa
  * janela de horas. Backed pela RPC `api_latency_stats` (SECURITY DEFINER,
- * isolada por organização).
+ * isolada por organização). Sem `incluirInternos`, só tráfego de clientes.
  */
-export function useApiLatency(hours = 24, limit = 20) {
+export function useApiLatency(hours = 24, limit = 20, incluirInternos = false) {
   const { activeOrgId } = useActiveOrganization();
   return useQuery({
-    queryKey: ["api-latency-stats", hours, limit, activeOrgId],
+    queryKey: ["api-latency-stats", hours, limit, activeOrgId, incluirInternos],
     queryFn: async (): Promise<ApiLatencyStat[]> => {
       const { data, error } = await supabase.rpc("api_latency_stats", {
         _hours: hours,
         _limit: limit,
+        ...(incluirInternos && { _incluir_internos: true }),
       });
       if (error) throw error;
       return (data ?? []) as ApiLatencyStat[];
@@ -78,14 +79,25 @@ export interface ApiLatencyTrendPoint {
  * agregada por toda a organização. Backed pela RPC `api_latency_trend`
  * (SECURITY DEFINER, isolada por organização).
  */
-export function useApiLatencyTrend(hours = 24, bucketMinutes = 60) {
+export function useApiLatencyTrend(
+  hours = 24,
+  bucketMinutes = 60,
+  incluirInternos = false,
+) {
   const { activeOrgId } = useActiveOrganization();
   return useQuery({
-    queryKey: ["api-latency-trend", hours, bucketMinutes, activeOrgId],
+    queryKey: [
+      "api-latency-trend",
+      hours,
+      bucketMinutes,
+      activeOrgId,
+      incluirInternos,
+    ],
     queryFn: async (): Promise<ApiLatencyTrendPoint[]> => {
       const { data, error } = await supabase.rpc("api_latency_trend", {
         _hours: hours,
         _bucket_minutes: bucketMinutes,
+        ...(incluirInternos && { _incluir_internos: true }),
       });
       if (error) throw error;
       return (data ?? []) as ApiLatencyTrendPoint[];

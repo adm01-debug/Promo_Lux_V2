@@ -1333,4 +1333,93 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 49) E149 / A-057: trafego de teste fora do consumo mostrado e da cota
+-- =============================================================================
+DO $$
+DECLARE
+  _dono uuid := '0e149000-0000-4000-8000-000000000001';
+  _org uuid;
+  _teste uuid;
+  _cliente uuid;
+  _n bigint;
+BEGIN
+  INSERT INTO auth.users (id, email) VALUES (_dono, 'dono-e149@exemplo.com');
+  INSERT INTO public.organizations (name, slug, owner_id)
+    VALUES ('Org E149', 'org-e149', _dono) RETURNING id INTO _org;
+  -- o gatilho da organizacao ja cadastra o dono como membro
+  INSERT INTO public.api_keys (user_id, organization_id, name, prefix, key_hash, interna)
+    VALUES (_dono, _org, 'smoke', 'lx_t', 'hash-teste-e149', true) RETURNING id INTO _teste;
+  INSERT INTO public.api_keys (user_id, organization_id, name, prefix, key_hash)
+    VALUES (_dono, _org, 'cliente', 'lx_c', 'hash-cliente-e149') RETURNING id INTO _cliente;
+
+  -- cota: so a chave de cliente soma na organizacao
+  PERFORM public.authenticate_api_key('hash-teste-e149', 600);
+  PERFORM public.authenticate_api_key('hash-teste-e149', 600);
+  PERFORM public.authenticate_api_key('hash-cliente-e149', 600);
+  SELECT coalesce(sum(count), 0) INTO _n FROM public.api_org_rate_limits WHERE organization_id = _org;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 49a: cota da organizacao contou % (esperado 1)', _n;
+  END IF;
+  -- a chave interna continua com teto proprio
+  IF (SELECT allowed FROM public.authenticate_api_key('hash-teste-e149', 2)) THEN
+    RAISE EXCEPTION 'FALHOU 49b: chave interna ficou sem teto';
+  END IF;
+
+  -- log recebe a marca da chave, mesmo sem a edge function informar
+  INSERT INTO public.api_request_logs (api_key_id, organization_id, method, path, status_code, duration_ms)
+  VALUES (_teste, _org, 'GET', '/public-api/me', 200, 10),
+         (_teste, _org, 'GET', '/public-api/me', 200, 10),
+         (_cliente, _org, 'GET', '/public-api/me', 200, 10);
+
+  -- aal2: uma secao anterior pode deixar o segundo fator obrigatorio para admin
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _dono, 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  PERFORM set_config('request.jwt.claim.sub', _dono::text, true);
+
+  SELECT coalesce(sum(requests), 0) INTO _n FROM public.api_latency_stats(1, 20);
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 49c: stats padrao contou % (esperado so o cliente)', _n;
+  END IF;
+  SELECT coalesce(sum(requests), 0) INTO _n FROM public.api_latency_stats(1, 20, true);
+  IF _n <> 3 THEN
+    RAISE EXCEPTION 'FALHOU 49d: stats com internos contou % (esperado 3)', _n;
+  END IF;
+  SELECT coalesce(sum(requests), 0) INTO _n FROM public.api_latency_trend(1, 60);
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 49e: trend padrao contou % (esperado so o cliente)', _n;
+  END IF;
+  SELECT coalesce(sum(requests), 0) INTO _n FROM public.api_latency_trend(1, 60, true);
+  IF _n <> 3 THEN
+    RAISE EXCEPTION 'FALHOU 49f: trend com internos contou % (esperado 3)', _n;
+  END IF;
+
+  -- o cliente nao marca a propria chave nem troca o segredo da interna
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  BEGIN
+    UPDATE public.api_keys SET interna = true WHERE id = _cliente;
+    RAISE EXCEPTION 'FALHOU 49g: usuario comum marcou chave como interna';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  BEGIN
+    INSERT INTO public.api_keys (user_id, organization_id, name, prefix, key_hash, interna)
+      VALUES (_dono, _org, 'x', 'lx_x', 'hash-x-e149', true);
+    RAISE EXCEPTION 'FALHOU 49h: usuario comum criou chave interna';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  BEGIN
+    UPDATE public.api_keys SET key_hash = 'outro-e149' WHERE id = _teste;
+    IF FOUND THEN
+      RAISE EXCEPTION 'FALHOU 49i: usuario comum trocou o segredo da chave interna';
+    END IF;
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  EXECUTE 'RESET ROLE';
+
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+
+  RAISE NOTICE 'OK: trafego de teste fora do consumo mostrado e da cota';
+END;
+$$;
+
 ROLLBACK;
