@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bafde26ab2d7de163fb08c2b9acb8b7f645098b2",
+  "commit": "93c2ff301b85d7f3b86b0d26039abc20da90c165",
   "branch": "main",
-  "data_commit": "2026-12-26T00:40:32Z",
+  "data_commit": "2026-12-26T01:16:16Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "93c2ff3",
+    "data": "2026-12-26",
+    "assunto": "fix(seguranca): retira do site a permissão para um mapa que não é mais usado (E095) (#773)"
+   },
    {
     "sha": "bafde26",
     "data": "2026-12-26",
@@ -126,11 +131,6 @@
     "sha": "ead6116",
     "data": "2026-12-24",
     "assunto": "chore(deps)(deps): Bump the producao-minor-patch group across 1 directory with 35 updates (#698)"
-   },
-   {
-    "sha": "05c9b9b",
-    "data": "2026-12-24",
-    "assunto": "docs(bitrix): registra o encerramento da substituicao com as medicoes (#743)"
    }
   ],
   "arquivos_mudados_7d": 640,
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2047,
   "arquivos_codigo": 1251,
-  "linhas_codigo": 204162,
+  "linhas_codigo": 204180,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -580,7 +580,7 @@
   },
   "src/__tests__": {
    "arquivos": 3,
-   "linhas": 314
+   "linhas": 332
   },
   "src/components": {
    "arquivos": 465,

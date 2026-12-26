@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(seguranca): retira do site a permissão para um mapa que não é mais usado (E095) (#773)",
    "chore(front): remove login antigo da Lovable e sobras de tela sem uso (E096) (#775)",
    "feat(design): cores do tema e barreira contra cor fixa (E092 / A-098) (#770)",
    "fix(painel): cartoes param de afirmar tendencia que nao foi medida (E045) (#761)",
-   "fix(empresa): ficha mostra as iniciais no lugar do logo bloqueado (E054 / I05-I15) (#766)",
-   "fix(seguranca): planilha exportada nao executa formula vinda de fora (#765)"
+   "fix(empresa): ficha mostra as iniciais no lugar do logo bloqueado (E054 / I05-I15) (#766)"
   ]
  },
  "pr_template": null,

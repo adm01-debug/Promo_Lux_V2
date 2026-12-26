@@ -295,9 +295,9 @@
   {
    "arquivo": "src/__tests__/cabecalhos-de-seguranca.test.ts",
    "tipo": "unit",
-   "linhas": 75,
+   "linhas": 93,
    "testa": [],
-   "casos": 6
+   "casos": 9
   },
   {
    "arquivo": "src/components/automation/__tests__/workflow-templates.test.ts",

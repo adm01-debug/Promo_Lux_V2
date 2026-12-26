@@ -4,11 +4,11 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "bafde26ab2d7de163fb08c2b9acb8b7f645098b2",
+ "commit_do_grafo": "93c2ff301b85d7f3b86b0d26039abc20da90c165",
  "grafo_atual": true,
  "nos": 12770,
- "arestas": 27737,
- "comunidades_total": 1112,
+ "arestas": 27738,
+ "comunidades_total": 1113,
  "relacoes": {
   "calls": 3461,
   "cites": 30,
@@ -16,7 +16,7 @@
   "defines": 20,
   "dynamic_import": 103,
   "imports": 6043,
-  "imports_from": 5557,
+  "imports_from": 5558,
   "indexes": 459,
   "indirect_call": 229,
   "inherits": 11,
@@ -28,7 +28,7 @@
   "triggers": 166
  },
  "origem": {
-  "EXTRACTED": 26346,
+  "EXTRACTED": 26347,
   "INFERRED": 1391
  },
  "comunidades": [
@@ -102,23 +102,6 @@
   },
   {
    "id": 4,
-   "nome": "ref_node_fs",
-   "nos": 161,
-   "callables": 41,
-   "arquivos": 42,
-   "exemplos_arquivos": [
-    "package.json",
-    "scripts/gen-round24-preflight.ts",
-    "scripts/gen-round25-preflight.ts",
-    "src/__tests__/botoes-com-manipulador.test.ts",
-    "src/__tests__/cabecalhos-de-seguranca.test.ts",
-    "src/components/lux/__tests__/BotoesIconeComRotulo.test.ts",
-    "src/hooks/__tests__/useDealsInvalidation.test.ts",
-    "src/integrations/supabase/__tests__/realtimeChannels.test.ts"
-   ]
-  },
-  {
-   "id": 5,
    "nome": "react",
    "nos": 160,
    "callables": 74,
@@ -135,7 +118,7 @@
    ]
   },
   {
-   "id": 6,
+   "id": 5,
    "nome": "workflow-engine/index.ts",
    "nos": 159,
    "callables": 96,
@@ -149,6 +132,23 @@
     "docs/qa/05-PROGRESSO.md",
     "src/components/automation/WorkflowEditor.tsx",
     "src/components/automation/__tests__/workflow-templates.test.ts"
+   ]
+  },
+  {
+   "id": 6,
+   "nome": "ref_node_fs",
+   "nos": 158,
+   "callables": 40,
+   "arquivos": 40,
+   "exemplos_arquivos": [
+    "scripts/gen-round25-preflight.ts",
+    "scripts/gen-round26-preflight.ts",
+    "src/__tests__/botoes-com-manipulador.test.ts",
+    "src/hooks/__tests__/useDealsInvalidation.test.ts",
+    "src/integrations/supabase/__tests__/realtimeChannels.test.ts",
+    "src/integrations/supabase/__tests__/realtimeRls.test.ts",
+    "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts",
+    "src/lib/__tests__/cspImagensDoMapa.test.ts"
    ]
   },
   {
@@ -750,23 +750,6 @@
   },
   {
    "id": 47,
-   "nome": "ref_node_url",
-   "nos": 47,
-   "callables": 18,
-   "arquivos": 10,
-   "exemplos_arquivos": [
-    "docs/runbooks/INCIDENTE.md",
-    "scripts/ci/gerar-org-scoped-fixture.mjs",
-    "scripts/patch-mcp-plugin.mjs",
-    "src/components/lux/__tests__/CommandPalette.busca.test.tsx",
-    "src/integrations/supabase/__tests__/auditoriaCobertura.test.ts",
-    "src/integrations/supabase/__tests__/consentimentoNoEnvio.test.ts",
-    "src/integrations/supabase/__tests__/orgScopedCallSites.test.ts",
-    "src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts"
-   ]
-  },
-  {
-   "id": 48,
    "nome": "snapshot.py",
    "nos": 45,
    "callables": 34,
@@ -776,7 +759,7 @@
    ]
   },
   {
-   "id": 49,
+   "id": 48,
    "nome": "CompaniesMapView.tsx",
    "nos": 45,
    "callables": 27,
@@ -793,7 +776,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 49,
    "nome": "20261214210000_mensageria_multicanal_g9.sql",
    "nos": 45,
    "callables": 0,
@@ -806,7 +789,7 @@
    ]
   },
   {
-   "id": 51,
+   "id": 50,
    "nome": "salesforce.ts",
    "nos": 45,
    "callables": 32,
@@ -823,7 +806,7 @@
    ]
   },
   {
-   "id": 52,
+   "id": 51,
    "nome": "email-verify/index.ts",
    "nos": 44,
    "callables": 25,
@@ -840,7 +823,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 52,
    "nome": "useNextBestActions.ts",
    "nos": 42,
    "callables": 17,
@@ -857,7 +840,7 @@
    ]
   },
   {
-   "id": 54,
+   "id": 53,
    "nome": "ONDA 2 — Fluxos principais quebrados (047–092)",
    "nos": 42,
    "callables": 0,
@@ -867,7 +850,7 @@
    ]
   },
   {
-   "id": 55,
+   "id": 54,
    "nome": "View",
    "nos": 42,
    "callables": 23,
@@ -884,7 +867,7 @@
    ]
   },
   {
-   "id": 56,
+   "id": 55,
    "nome": "campaign-dispatch/index.ts",
    "nos": 41,
    "callables": 36,
@@ -898,7 +881,7 @@
    ]
   },
   {
-   "id": 57,
+   "id": 56,
    "nome": "ONDA 1 — Segurança e risco de perda de dado (001–046)",
    "nos": 41,
    "callables": 0,
@@ -908,7 +891,7 @@
    ]
   },
   {
-   "id": 58,
+   "id": 57,
    "nome": "cenarios.mjs",
    "nos": 41,
    "callables": 10,
@@ -925,7 +908,7 @@
    ]
   },
   {
-   "id": 59,
+   "id": 58,
    "nome": "Onda 1: Quebras de design",
    "nos": 40,
    "callables": 0,
@@ -935,7 +918,7 @@
    ]
   },
   {
-   "id": 60,
+   "id": 59,
    "nome": "web-scrape-worker/index.ts",
    "nos": 40,
    "callables": 31,
@@ -952,7 +935,7 @@
    ]
   },
   {
-   "id": 61,
+   "id": 60,
    "nome": "scoring.ts",
    "nos": 39,
    "callables": 22,
@@ -969,7 +952,7 @@
    ]
   },
   {
-   "id": 62,
+   "id": 61,
    "nome": "oracle-enrich-contact/index.ts",
    "nos": 39,
    "callables": 30,
@@ -984,7 +967,7 @@
    ]
   },
   {
-   "id": 63,
+   "id": 62,
    "nome": "apify-gateway.ts",
    "nos": 37,
    "callables": 22,
@@ -994,6 +977,23 @@
     "docs/estado/04-integracoes.md",
     "supabase/functions/_shared/apify-gateway.test.ts",
     "supabase/functions/_shared/apify-gateway.ts"
+   ]
+  },
+  {
+   "id": 63,
+   "nome": "ref_node_url",
+   "nos": 37,
+   "callables": 13,
+   "arquivos": 9,
+   "exemplos_arquivos": [
+    "docs/runbooks/INCIDENTE.md",
+    "scripts/ci/gerar-org-scoped-fixture.mjs",
+    "scripts/patch-mcp-plugin.mjs",
+    "src/components/lux/__tests__/CommandPalette.busca.test.tsx",
+    "src/integrations/supabase/__tests__/auditoriaCobertura.test.ts",
+    "src/integrations/supabase/__tests__/consentimentoNoEnvio.test.ts",
+    "src/integrations/supabase/__tests__/orgScopedCallSites.test.ts",
+    "src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts"
    ]
   },
   {
@@ -2297,9 +2297,9 @@
   "scripts/gen-round19-validation.ts": "gen-round19-validation.ts",
   "scripts/gen-round20-validation.ts": "gen-round20-validation.ts",
   "scripts/gen-round21-preflight.ts": "gen-round21-preflight.ts",
-  "scripts/gen-round24-preflight.ts": "ref_node_fs",
+  "scripts/gen-round24-preflight.ts": "gen-round24-preflight.ts",
   "scripts/gen-round25-preflight.ts": "ref_node_fs",
-  "scripts/gen-round26-preflight.ts": "gen-round26-preflight.ts",
+  "scripts/gen-round26-preflight.ts": "ref_node_fs",
   "scripts/gen-round27-qa-preflight.ts": "gen-round27-qa-preflight.ts",
   "scripts/gen-round28-preflight.ts": "gen-round28-preflight.ts",
   "scripts/gen-round29-preflight.ts": "gen-round29-preflight.ts",
@@ -2361,7 +2361,7 @@
   "src/App.tsx": "App.tsx",
   "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx": "EditCompanyDialog.tsx",
   "src/__tests__/botoes-com-manipulador.test.ts": "ref_node_fs",
-  "src/__tests__/cabecalhos-de-seguranca.test.ts": "ref_node_fs",
+  "src/__tests__/cabecalhos-de-seguranca.test.ts": "cabecalhos-de-seguranca.test.ts",
   "src/components/a/A": "cenarios.mjs",
   "src/components/achievements/Achievements": "ref_node_child_process",
   "src/components/auth/MFAVerify.tsx": "lucide-react",
@@ -2447,7 +2447,7 @@
   "src/components/lux/__tests__/AIAgentView.stream.test.ts": "lerRespostaEmStream",
   "src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx": "AppBreadcrumbs.tsx",
   "src/components/lux/__tests__/AutomationsList.test.tsx": "vitest",
-  "src/components/lux/__tests__/BotoesIconeComRotulo.test.ts": "ref_node_fs",
+  "src/components/lux/__tests__/BotoesIconeComRotulo.test.ts": "cabecalhos-de-seguranca.test.ts",
   "src/components/lux/__tests__/CampaignsView.test.tsx": "vitest",
   "src/components/lux/__tests__/CommandPalette.busca.test.tsx": "ObservadorFalso",
   "src/components/lux/__tests__/CompaniesMapView.conflito.test.tsx": "CompaniesMapView.tsx",
@@ -3076,7 +3076,7 @@
   "src/lib/__tests__/sanitize.test.ts": "sanitize.ts",
   "src/lib/__tests__/signal-groups.test.ts": "signal-groups.ts",
   "src/lib/__tests__/task-recurrence.test.ts": "useDemo",
-  "src/lib/__tests__/temaContraste.test.ts": "ref_node_url",
+  "src/lib/__tests__/temaContraste.test.ts": "temaContraste.test.ts",
   "src/lib/__tests__/tracingBrowser.test.ts": "main.tsx",
   "src/lib/__tests__/utils.test.ts": "cn",
   "src/lib/__tests__/validarEnv.test.ts": "main.tsx",
@@ -3262,7 +3262,7 @@
   "supabase/functions/_shared/__tests__/hiker-espera-invocacao.test.ts": "HikerClient",
   "supabase/functions/_shared/__tests__/hiker-normalize-extra.test.ts": "NormalizedInstagramItem",
   "supabase/functions/_shared/__tests__/hiker-normalize.test.ts": "NormalizedInstagramItem",
-  "supabase/functions/_shared/__tests__/importacoes-de-edge.test.ts": "importacoes-de-edge.test.ts",
+  "supabase/functions/_shared/__tests__/importacoes-de-edge.test.ts": "ref_node_fs",
   "supabase/functions/_shared/__tests__/instagram-config-hash.test.ts": "instagram-enqueue/index.ts",
   "supabase/functions/_shared/__tests__/lead-identity.test.ts": "lead-identity.ts",
   "supabase/functions/_shared/__tests__/lead-score-context.test.ts": "fetchComPrazo",

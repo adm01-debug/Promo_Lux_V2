@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bafde26ab2d7de163fb08c2b9acb8b7f645098b2` (2026-12-26T00:40:32Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `93c2ff301b85d7f3b86b0d26039abc20da90c165` (2026-12-26T01:16:16Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2047 |
 | arquivos_codigo | 1251 |
-| linhas_codigo | 204162 |
+| linhas_codigo | 204180 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -302,14 +302,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12770 nós · 27737 arestas · 1112 comunidades · grafo do commit `bafde26a`
-- comunidades maiores: vitest (285), lucide-react (241), CampaignsView.tsx (170), ref_https (162), ref_node_fs (161), react (160), workflow-engine/index.ts (159), CompanyDetailModal.tsx (137), cn (136), DealsView.tsx (132), useActiveOrganization (127), fetchComPrazo (116)
+- 12770 nós · 27738 arestas · 1113 comunidades · grafo do commit `93c2ff30`
+- comunidades maiores: vitest (285), lucide-react (241), CampaignsView.tsx (170), ref_https (162), react (160), workflow-engine/index.ts (159), ref_node_fs (158), CompanyDetailModal.tsx (137), cn (136), DealsView.tsx (132), useActiveOrganization (127), fetchComPrazo (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditoria-planejado/02-gaps-enterprise.md (41)
-- docs/qa/05-PROGRESSO.md (31)
+- docs/qa/05-PROGRESSO.md (30)
 - src/integrations/supabase/types.ts (26)
 - package-lock.json (21)
 - package.json (21)
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-26 `93c2ff3` fix(seguranca): retira do site a permissão para um mapa que não é mais usado (E095) (#773)
 - 2026-12-26 `bafde26` chore(front): remove login antigo da Lovable e sobras de tela sem uso (E096) (#775)
 - 2026-12-25 `9890066` feat(design): cores do tema e barreira contra cor fixa (E092 / A-098) (#770)
 - 2026-12-25 `ab3cf8c` fix(painel): cartoes param de afirmar tendencia que nao foi medida (E045) (#761)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `e168772` fix(oraculo): historico de busca de decisores passa a seguir a empresa ativa (#757)
 - 2026-12-25 `83f0cdc` chore(db): pausa rotinas de expurgo (#755)
 - 2026-12-25 `2c026eb` docs(plano): adiciona o plano de execução em 200 etapas (#754)
-- 2026-12-25 `08d9a41` chore: atualiza o grafo do Graphify [auto] (#753)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

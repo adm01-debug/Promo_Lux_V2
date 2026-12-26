@@ -1101,10 +1101,6 @@
     "arquivos": 2
    },
    {
-    "host": "nominatim.openstreetmap.org",
-    "arquivos": 2
-   },
-   {
     "host": "open.cnpja.com",
     "arquivos": 2
    },
@@ -1422,6 +1418,10 @@
    },
    {
     "host": "neobank.com.br",
+    "arquivos": 1
+   },
+   {
+    "host": "nominatim.openstreetmap.org",
     "arquivos": 1
    },
    {
