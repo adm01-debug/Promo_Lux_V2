@@ -175,6 +175,7 @@ const assinaturaFiltros = (filtros: CompanyFiltersState, busca: string) => ({
   notas: Array.from(filtros.selectedScores).sort(),
   etapas: Array.from(filtros.selectedStages ?? []).sort(),
   somenteFavoritos: filtros.onlyFavorites === true,
+  semCnpj: filtros.onlyWithoutCnpj === true,
 });
 
 export const CompaniesView = () => {
@@ -187,6 +188,7 @@ export const CompaniesView = () => {
     search: "", selectedSectors: new Set(), selectedLocations: new Set(),
     selectedSources: new Set(),     selectedStatus: new Set(), selectedScores: new Set(), selectedStages: new Set(),
     onlyFavorites: false,
+    onlyWithoutCnpj: false,
   });
   const [selectedCompany, setSelectedCompany] = useState<Company | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -291,7 +293,16 @@ export const CompaniesView = () => {
   // Depois de filtrar, a pagina atual pode nao existir mais.
   if (currentPage > totalPages) setCurrentPage(totalPages);
 
-  const totalActiveFilters = filters.selectedSectors.size + filters.selectedLocations.size + filters.selectedSources.size + filters.selectedStatus.size + filters.selectedScores.size + (filters.selectedStages?.size ?? 0) + (filters.onlyFavorites ? 1 : 0);
+  const totalActiveFilters = filters.selectedSectors.size + filters.selectedLocations.size + filters.selectedSources.size + filters.selectedStatus.size + filters.selectedScores.size + (filters.selectedStages?.size ?? 0) + (filters.onlyFavorites ? 1 : 0) + (filters.onlyWithoutCnpj ? 1 : 0);
+
+  // E101: no modo demonstração a contagem sai das linhas carregadas; no modo
+  // real, `pagina.total` é o total da organização (90 em 2026-12-29) e a tela
+  // não carrega a base inteira para contar CNPJ nulo.
+  const totalSemCnpj = useMemo(() => {
+    if (facetas && typeof (facetas as { semCnpj?: number }).semCnpj === "number") return (facetas as { semCnpj?: number }).semCnpj;
+    if (isDemoMode) return DEMO_COMPANIES_FULL.filter((c) => semCnpj((c as unknown as Company).cnpj)).length;
+    return undefined;
+  }, [facetas, isDemoMode]);
 
   const handleExport = useCallback(async () => {
     setIsExporting(true);
@@ -562,6 +573,7 @@ export const CompaniesView = () => {
   filters.selectedSources.forEach((v) => activeFilterChips.push({ label: `Fonte: ${v}`, onRemove: () => setFilters((f) => ({ ...f, selectedSources: toggleSet(f.selectedSources, v) })) }));
   filters.selectedStatus.forEach((v) => activeFilterChips.push({ label: v === "enriched" ? "Enriquecido" : "Pendente", onRemove: () => setFilters((f) => ({ ...f, selectedStatus: toggleSet(f.selectedStatus, v) })) }));
   if (filters.onlyFavorites) activeFilterChips.push({ label: "Somente favoritos", onRemove: () => setFilters((f) => ({ ...f, onlyFavorites: false })) });
+  if (filters.onlyWithoutCnpj) activeFilterChips.push({ label: "Sem CNPJ", onRemove: () => setFilters((f) => ({ ...f, onlyWithoutCnpj: false })) });
   filters.selectedScores.forEach((v) => activeFilterChips.push({ label: `Score ${v}`, onRemove: () => setFilters((f) => ({ ...f, selectedScores: toggleSet(f.selectedScores, v) })) }));
   filters.selectedStages?.forEach((v) => activeFilterChips.push({ label: `Estágio: ${lifecycleLabel(v)}`, onRemove: () => setFilters((f) => ({ ...f, selectedStages: toggleSet(f.selectedStages ?? new Set<string>(), v) })) }));
 
@@ -623,6 +635,8 @@ export const CompaniesView = () => {
           onToggleScore={(v) => setFilters((f) => ({ ...f, selectedScores: toggleSet(f.selectedScores, v as ScoreRange) }))}
           onToggleStage={(v) => setFilters((f) => ({ ...f, selectedStages: toggleSet(f.selectedStages ?? new Set<string>(), v) }))}
           onToggleFavorites={() => setFilters((f) => ({ ...f, onlyFavorites: !f.onlyFavorites }))}
+          onToggleWithoutCnpj={() => setFilters((f) => ({ ...f, onlyWithoutCnpj: !f.onlyWithoutCnpj }))}
+          totalSemCnpj={totalSemCnpj}
           onClearAll={resetFilters}
           contagens={facetas}
         />
