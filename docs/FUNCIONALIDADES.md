@@ -111,7 +111,8 @@ Cada módulo é uma "view" carregada via lazy loading e registrada em `src/lib/v
 ### 2.5 Sinais de Intenção (`IntentSignalsView`)
 **Rota:** `intent` · **Atalho:** `Alt+5`
 
-- Tracking de sinais por empresa. Tipos aceitos pelo banco (`intent_signals_type_check`): `website_visit`, `hiring`, `funding`, `tech_adoption`, `content_engagement`.
+- Tracking de sinais por empresa. Tipos aceitos pelo banco (`intent_signals_type_check`): `website_visit`, `hiring`, `funding`, `tech_adoption`, `content_engagement`, `news`, `layoffs`, `exec_change`.
+- **Clique em campanha vira sinal** (`content_engagement`): o primeiro clique de um destinatário num link do e-mail registra um sinal com a campanha, o destinatário e a URL, para o vendedor saber por quem ligar primeiro. Cliques seguintes do mesmo destinatário somam em `campaign_recipients.click_count`, sem duplicar o sinal. Destinatário sem empresa vinculada não gera sinal; abertura de e-mail também não (decisão D29).
 - Força do sinal (low/medium/high) com badges coloridos
 - Detalhes contextuais (página visitada, asset baixado)
 - Agrupamento por empresa
