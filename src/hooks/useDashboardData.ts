@@ -5,7 +5,7 @@ import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useDemo } from "@/contexts/demo-context";
 import { useActiveOrganization } from "@/hooks/useOrganizations";
-import { DEMO_STATS, DEMO_COMPANIES, DEMO_ACTIVITY } from "@/lib/demoData";
+import { DEMO_STATS, DEMO_ACTIVITY } from "@/lib/demoData";
 import type { CurrencyTotal } from "@/lib/money";
 
 export interface DashboardStats {
