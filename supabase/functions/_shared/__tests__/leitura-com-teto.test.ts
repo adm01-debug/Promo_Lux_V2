@@ -72,7 +72,19 @@ describe("lerTextoComTeto (A-029)", () => {
 
   it("devolve vazio sem estourar quando o teto é zero", async () => {
     const r = await lerTextoComTeto(respostaComFluxo([new Uint8Array([1, 2, 3])]), 0);
-    expect(r).toEqual({ texto: "", truncado: true, bytes: 0 });
+    expect(r).toEqual({ texto: "", truncado: true, bytes: 0, falhou: false });
+  });
+
+  it("marca `falhou` quando o fluxo cai no meio", async () => {
+    let puxadas = 0;
+    const fluxo = new ReadableStream<Uint8Array>({
+      pull(controlador) {
+        if (puxadas++ === 0) controlador.enqueue(new TextEncoder().encode("abc"));
+        else controlador.error(new Error("conexao caiu"));
+      },
+    });
+    const r = await lerTextoComTeto(new Response(fluxo), 1000);
+    expect(r).toEqual({ texto: "abc", truncado: false, bytes: 3, falhou: true });
   });
 
   it("os tetos são os que as edges usam", () => {

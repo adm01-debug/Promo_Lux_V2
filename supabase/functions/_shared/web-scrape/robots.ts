@@ -46,6 +46,21 @@ export function parseRobotsTxt(txt: string, ua = "lux-web-scraper"): RobotsPolic
   return { rules: matched?.rules ?? [], crawlDelaySecs: matched?.crawlDelay };
 }
 
+/**
+ * Texto aproveitavel de um robots.txt lido com teto. Leitura que falhou no meio
+ * lança: "Disallow: /privado" cortado em "Disallow: /" bloquearia o site todo.
+ * No corte por tamanho, sai so a ultima linha incompleta.
+ */
+export function corpoDeRobots(leitura: {
+  texto: string;
+  truncado: boolean;
+  falhou: boolean;
+}): string {
+  if (leitura.falhou) throw new Error("robots_body_read_failed");
+  if (!leitura.truncado) return leitura.texto;
+  return leitura.texto.slice(0, leitura.texto.lastIndexOf("\n") + 1);
+}
+
 /** Retorna true se o path pode ser buscado segundo a policy. */
 export function isAllowed(policy: RobotsPolicy, path: string): boolean {
   if (!policy.rules.length) return true;

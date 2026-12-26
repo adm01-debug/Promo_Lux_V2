@@ -92,6 +92,56 @@ describe("emailDoSite", () => {
   });
 });
 
+describe("emailDoSite com corpo problematico (A-029)", () => {
+  const codificar = (texto: string) => new TextEncoder().encode(texto);
+
+  function comCorpo(fluxo: ReadableStream<Uint8Array>): void {
+    globalThis.fetch = (() =>
+      Promise.resolve(
+        new Response(fluxo, { headers: { "content-type": "text/html" } }),
+      )) as typeof fetch;
+  }
+
+  it("devolve null quando a conexao cai no meio, sem usar o e-mail cortado", async () => {
+    let puxadas = 0;
+    comCorpo(
+      new ReadableStream<Uint8Array>({
+        // O erro vem na segunda puxada: em `start`, descartaria o primeiro pedaco.
+        pull(c) {
+          if (puxadas++ === 0) c.enqueue(codificar("<html>fale: contato@acme.com"));
+          else c.error(new Error("conexao caiu"));
+        },
+      }),
+    );
+    expect(await emailDoSite("acme.com.br")).toBeNull();
+  });
+
+  it("cancela a leitura de uma pagina gigante perto de 2 MB", async () => {
+    const bloco = new Uint8Array(64_000).fill(32); // espacos
+    let enviados = 0;
+    let cancelado = false;
+    comCorpo(
+      new ReadableStream<Uint8Array>({
+        start(c) {
+          c.enqueue(codificar("contato@acme.com.br "));
+        },
+        pull(c) {
+          // Fim em 8 MB: sem teto o teste falha em vez de travar.
+          if (enviados >= 8_000_000) return c.close();
+          enviados += bloco.byteLength;
+          c.enqueue(bloco.slice());
+        },
+        cancel() {
+          cancelado = true;
+        },
+      }),
+    );
+    expect(await emailDoSite("acme.com.br")).toBe("contato@acme.com.br");
+    expect(cancelado).toBe(true);
+    expect(enviados).toBeLessThanOrEqual(2_200_000);
+  });
+});
+
 describe("preencherEmailsPorSite", () => {
   it("grava so quem tem e-mail e respeita o limite", async () => {
     const gravados: Array<[string, string]> = [];

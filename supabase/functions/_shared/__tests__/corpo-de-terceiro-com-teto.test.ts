@@ -22,7 +22,23 @@ const ARQUIVOS = [
 
 const raiz = path.resolve(__dirname, "../../");
 
+// Achar só "lerTextoComTeto(" não prova o teto: outra chamada no arquivo ou um
+// teto infinito passariam. Nestes, a leitura tem de ser exatamente esta.
+const LEITURAS_EXATAS = {
+  "web-scrape-worker/index.ts":
+    "corpoDeRobots(await lerTextoComTeto(res, 200_000))",
+  "_shared/site-email.ts": "await lerTextoComTeto(res, TETO_HTML_BYTES)",
+};
+
 describe("corpo de terceiro é lido com teto (A-029)", () => {
+  for (const [arquivo, leitura] of Object.entries(LEITURAS_EXATAS)) {
+    it(`${arquivo} lê com o teto esperado`, () => {
+      expect(fs.readFileSync(path.join(raiz, arquivo), "utf8")).toContain(
+        leitura,
+      );
+    });
+  }
+
   for (const arquivo of ARQUIVOS) {
     it(`${arquivo} lê o corpo com lerTextoComTeto`, () => {
       const codigo = fs.readFileSync(path.join(raiz, arquivo), "utf8");

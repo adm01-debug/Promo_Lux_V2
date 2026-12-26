@@ -4,6 +4,7 @@ import {
   isAllowed,
   cacheDeRobotsAindaVale,
   linhaDeCacheDeRobots,
+  corpoDeRobots,
 } from "../web-scrape/robots.ts";
 import { extractContent } from "../web-scrape/html-to-markdown.ts";
 import { isEmptyShell, isTransientHttp, hostnameOf } from "../web-scrape/heuristics.ts";
@@ -26,6 +27,27 @@ describe("robots.txt parser", () => {
     const txt = `User-agent: *\nDisallow: /\n\nUser-agent: lux-web-scraper\nAllow: /`;
     const p = parseRobotsTxt(txt, "lux-web-scraper");
     expect(isAllowed(p, "/qualquer")).toBe(true);
+  });
+});
+
+// A-029: o robots.txt e lido com teto; um pedaco de linha nao pode virar regra.
+describe("corpoDeRobots", () => {
+  const cortado = "User-agent: *\nDisallow: /admin\nDisallow: /";
+
+  it("devolve o texto inteiro quando nada foi cortado", () => {
+    expect(corpoDeRobots({ texto: cortado, truncado: false, falhou: false })).toBe(cortado);
+  });
+
+  it("descarta a ultima linha incompleta no corte por tamanho", () => {
+    const corpo = corpoDeRobots({ texto: cortado, truncado: true, falhou: false });
+    expect(corpo).toBe("User-agent: *\nDisallow: /admin\n");
+    expect(isAllowed(parseRobotsTxt(corpo), "/home")).toBe(true);
+  });
+
+  it("lança quando a leitura falhou no meio", () => {
+    expect(() => corpoDeRobots({ texto: cortado, truncado: false, falhou: true })).toThrow(
+      "robots_body_read_failed",
+    );
   });
 });
 
