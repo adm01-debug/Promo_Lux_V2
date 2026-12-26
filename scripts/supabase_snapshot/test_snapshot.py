@@ -821,9 +821,10 @@ class SnapshotDBStatsTests(SnapshotFixture):
 
 
 class SnapshotViewLintTests(SnapshotFixture):
-    def lint(self, comment, definition, base=()):
-        view = {"schema": "public", "name": "v", "comment": comment,
-                "definition": definition, "base_definitions": list(base)}
+    FILTERED = "SELECT 1 WHERE is_org_member(organization_id, auth.uid())"
+
+    def lint(self, name, definition, base=()):
+        view = {"schema": "public", "name": name, "definition": definition, "base_definitions": list(base)}
 
         def fake_q(_conn, sql, *_args):
             return [view] if "c.relkind = 'v'" in sql else []
@@ -833,13 +834,23 @@ class SnapshotViewLintTests(SnapshotFixture):
                 lints = self.snapshot.get_lints(OfflineConnection())
         return [x["severity"] for x in lints if x["code"] == "view_security_definer"]
 
-    def test_declared_exception_needs_comment_and_org_filter(self):
-        filtered = "SELECT 1 WHERE is_org_member(organization_id, auth.uid())"
-        self.assertEqual(self.lint("Executa como dono; filtra.", filtered), ["INFO"])
-        self.assertEqual(self.lint("Executa como dono; lê a visão filtrada.", "SELECT 1 FROM p", [filtered]), ["INFO"])
-        self.assertEqual(self.lint("Ranking mensal.", filtered), ["ALTA"])
-        self.assertEqual(self.lint("Executa como dono.", "SELECT 1"), ["ALTA"])
-        self.assertEqual(self.lint(None, "SELECT 1"), ["ALTA"])
+    def test_listed_view_with_org_filter_is_info(self):
+        self.assertEqual(self.lint("org_leaderboard", self.FILTERED), ["INFO"])
+        self.assertEqual(self.lint("sales_goal_progress", self.FILTERED), ["INFO"])
+        self.assertEqual(self.lint("sales_goals_detailed", "SELECT 1 FROM p", [self.FILTERED]), ["INFO"])
+
+    def test_listed_view_without_org_filter_is_alta(self):
+        self.assertEqual(self.lint("org_leaderboard", "SELECT 1"), ["ALTA"])
+
+    def test_unlisted_view_is_alta_whatever_the_sql_says(self):
+        for name, definition, base in (
+            ("vaz_or_true", self.FILTERED + " OR true", ()),
+            ("vaz_negado", "SELECT is_org_member(organization_id, auth.uid()) FROM p", ()),
+            ("vaz_union", "SELECT goal_id FROM sales_goal_progress UNION ALL SELECT id FROM sales_goals",
+             (self.FILTERED,)),
+        ):
+            with self.subTest(name):
+                self.assertEqual(self.lint(name, definition, base), ["ALTA"])
 
 
 class SnapshotConfigurationTests(unittest.TestCase):

@@ -11,7 +11,8 @@
 -- org_leaderboard, sales_goal_progress e sales_goals_detailed CONTINUAM rodando
 -- como dono: precisam de profiles para o nome dos colegas e ja filtram por
 -- is_org_member. So o comentario da terceira muda, para a excecao ficar
--- declarada no banco (o coletor do contexto le o comentario).
+-- declarada no banco. O verificador (scripts/supabase_snapshot/snapshot.py) tem
+-- a lista fechada das tres; nao decide pelo comentario.
 --
 -- Volta atras:
 --   ALTER VIEW public.v_extensions_audit RESET (security_invoker);

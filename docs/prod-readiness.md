@@ -16,8 +16,9 @@ Vale para o banco depois de aplicada a migration `20261226012600_visoes_de_diagn
 | `sales_goal_progress`       | exceção aceita        | Idem.                                                                                                             |
 | `sales_goals_detailed`      | exceção aceita        | Precisa de `profiles` para o nome do responsável; as linhas saem de `sales_goal_progress`, que filtra por membro. |
 
-A exceção só é rebaixada no `lints.md` quando o comentário da visão diz "Executa como dono" e o filtro por
-`is_org_member` existe (`scripts/supabase_snapshot/snapshot.py`).
+No `lints.md`, só as três exceções da lista fechada `DEFINER_VIEW_EXCEPTIONS`
+(`scripts/supabase_snapshot/snapshot.py`) saem como INFO, e apenas enquanto citam `is_org_member`. O
+verificador não prova que o filtro está certo: quem mudar uma dessas visões revisa o filtro à mão.
 
 > **Objetivo**: provar, com evidência, que o `main` atual está pronto para produção — ou listar exatamente o que impede.
 > **Commit auditado**: `3e8633a` (HEAD = origin/main após merges #34/#35/#37, 2026-11-14).
