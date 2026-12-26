@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: atualiza o grafo do Graphify [auto] (#801)",
    "test(edge): leva 10 testes Deno para a verificação obrigatória (E164) (#781)",
    "feat(empresas): importar CSV do Excel brasileiro e conferir colunas (E105) (#774)",
    "fix(seguranca): retira do site a permissão para um mapa que não é mais usado (E095) (#773)",
-   "chore(front): remove login antigo da Lovable e sobras de tela sem uso (E096) (#775)",
-   "feat(design): cores do tema e barreira contra cor fixa (E092 / A-098) (#770)"
+   "chore(front): remove login antigo da Lovable e sobras de tela sem uso (E096) (#775)"
   ]
  },
  "pr_template": null,
