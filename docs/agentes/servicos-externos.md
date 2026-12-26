@@ -46,9 +46,8 @@ produção nem desligue para "testar de verdade" sem o dono: cada chamada real �
 
 ## Testes Deno × Vitest
 
-Os testes em `supabase/functions/**/__tests__/` são **Vitest** (projeto `edge` em `vitest.config.ts`), não
-Deno. Quatro arquivos são Deno-nativos e estão excluídos de propósito no `vitest.config.ts`:
-`gmaps-mapper.test.ts`, `hiker-normalize.test.ts`, `hiker-normalize-extra.test.ts`,
-`instagram-config-hash.test.ts` — esses rodam só por `deno test`. Escreveu teste de edge function? Decida o
-runner antes e registre no arquivo certo, senão ele fica sem runner (foi o que quebrou o
-`edge-tests-daily.yml`, ver `github-ci.md`).
+Todo teste de edge function vai em `supabase/functions/**/__tests__/*.test.ts` e roda no Vitest (projeto
+`edge` em `vitest.config.ts`), na verificação obrigatória. Os escritos com `Deno.test` rodam pela ponte em
+`_shared/__tests__/_shims/` e também no `deno test` do `edge-tests-daily.yml`, que pula os arquivos que citam
+o Vitest. Asserção nova do std precisa existir na ponte. A guarda `testes-de-edge-em-toda-pr.test.ts` reprova
+`Deno.test` fora desse caminho; só `rls-tests/` fica de fora (depende de Supabase local).

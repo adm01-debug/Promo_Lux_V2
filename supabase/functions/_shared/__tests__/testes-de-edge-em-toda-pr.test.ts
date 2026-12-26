@@ -16,6 +16,8 @@ import path from "node:path";
 const raiz = path.resolve(__dirname, "../../../..");
 const config = fs.readFileSync(path.join(raiz, "vitest.config.ts"), "utf8");
 
+const usaDenoTest = /Deno\.test(\.(only|ignore))?\s*\(/;
+
 function arquivosComDenoTest(pasta: string): string[] {
   return fs
     .readdirSync(path.join(raiz, pasta), { withFileTypes: true })
@@ -27,9 +29,7 @@ function arquivosComDenoTest(pasta: string): string[] {
           : arquivosComDenoTest(caminho);
       }
       if (!/\.[cm]?[jt]sx?$/.test(item.name)) return [];
-      return /Deno\.test\s*\(/.test(
-        fs.readFileSync(path.join(raiz, caminho), "utf8"),
-      )
+      return usaDenoTest.test(fs.readFileSync(path.join(raiz, caminho), "utf8"))
         ? [caminho]
         : [];
     });
@@ -42,6 +42,13 @@ describe("testes das edge functions rodam em toda PR (A-133)", () => {
     );
     expect(config).toContain('exclude: ["**/_shims/**"]');
   });
+
+  it.each(["Deno.test(", "Deno.test.only(", "Deno.test.ignore("])(
+    "a varredura enxerga %s",
+    (forma) => {
+      expect(usaDenoTest.test(forma)).toBe(true);
+    },
+  );
 
   it("todo arquivo com Deno.test casa com o include do vitest", () => {
     const achados = arquivosComDenoTest("supabase");
