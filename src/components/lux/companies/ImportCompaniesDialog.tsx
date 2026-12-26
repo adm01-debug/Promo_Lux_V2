@@ -10,6 +10,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { supabase } from "@/integrations/supabase/client";
 import { companySchema } from "@/lib/schemas/company";
+import { reportarErroNoNavegador } from "@/lib/reportarErroNoNavegador";
 import {
   COMPANY_IMPORT_FIELDS, decodeCsv, parseCsv, suggestMapping, type CompanyImportField,
 } from "@/lib/csv-import";
@@ -181,9 +182,9 @@ export const ImportCompaniesDialog = () => {
           invalid_count: res.invalid,
           errors: res.errors,
         } as never);
-        if (logErr) console.warn("bulk_imports log falhou:", logErr.message);
+        if (logErr) reportarErroNoNavegador("bulk_imports: log falhou", logErr);
       } catch (logEx) {
-        console.warn("bulk_imports log falhou:", logEx);
+        reportarErroNoNavegador("bulk_imports: log falhou", logEx);
       }
 
       setPending(null);
