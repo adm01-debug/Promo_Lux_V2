@@ -26,7 +26,7 @@ interface Props { dealId?: string | null; }
 const DIAS_SONECA = [1, 3, 7];
 
 export function DealTasksPanel({ dealId }: Props) {
-  const { data: tasks = [], createTask, toggleTask, deleteTask, snoozeTask } = useDealTasks(dealId);
+  const { data: tasks = [], createTask, toggleTask, deleteTask, restoreTask, snoozeTask } = useDealTasks(dealId);
   const { activeOrgId } = useActiveOrganization();
   const { data: members = [] } = useOrgMembers(activeOrgId);
   const { user } = useAuth();
@@ -261,7 +261,13 @@ export function DealTasksPanel({ dealId }: Props) {
                     confirmLabel: "Excluir",
                     variant: "destructive",
                   });
-                  if (ok) deleteTask.mutate(t.id);
+                  if (!ok) return;
+                  deleteTask.mutate(t.id, {
+                    onSuccess: () =>
+                      toast.success("Tarefa removida", {
+                        action: { label: "Desfazer", onClick: () => restoreTask.mutate(t) },
+                      }),
+                  });
                 }}
                 className="h-6 w-6"
               >

@@ -19,6 +19,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { PlacesApiNewToggle } from "@/components/lux/PlacesApiNewToggle";
 import { PlacesApiUsageCard } from "@/components/lux/PlacesApiUsageCard";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 const statusConfig: Record<string, { label: string; color: string; icon: React.ReactNode }> = {
   completed: { label: "Concluído", color: "bg-success/20 text-success border-success/30", icon: <CheckCircle2 className="h-3 w-3" /> },
@@ -77,6 +78,7 @@ export const GmapsScraperView = () => {
   }, [queryClient, user?.id]);
 
   const jobs = data?.jobs || [];
+  const confirmar = useConfirmarAcao();
   const apiOnline = data?.api_online ?? false;
 
   const createMutation = useMutation({
@@ -468,7 +470,7 @@ export const GmapsScraperView = () => {
                                   size="sm"
                                   variant="ghost"
                                   className="gap-1.5 text-xs text-destructive hover:text-destructive"
-                                  onClick={(e) => { e.stopPropagation(); deleteMutation.mutate(job.id); }}
+                                  onClick={(e) => { e.stopPropagation(); confirmar({ titulo: "Excluir esta busca do Google Maps?", descricao: "O job e os resultados raspados dele são apagados." }, () => deleteMutation.mutate(job.id)); }}
                                 >
                                   <Trash2 className="h-3.5 w-3.5" /> Deletar
                                 </Button>

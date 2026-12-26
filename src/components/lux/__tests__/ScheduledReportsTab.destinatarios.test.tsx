@@ -4,6 +4,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 
+vi.mock("@/hooks/confirm-context", () => ({ useConfirm: () => vi.fn().mockResolvedValue(true) }));
 vi.mock("@/hooks/useScheduledReports", () => ({
   useScheduledReports: () => ({
     data: [],
