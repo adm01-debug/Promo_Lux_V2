@@ -108,6 +108,12 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
       // A análise vira uma atividade no histórico: recarrega a lista.
       qc.invalidateQueries({ queryKey: ["deal_activities", deal?.id] });
     },
+    // Sem isto a falha ficava só no console: o usuário clicava e nada acontecia.
+    onError: (e: Error) => {
+      toast.error("Não foi possível analisar a conversa", {
+        description: e.message || "Tente novamente em instantes.",
+      });
+    },
   });
 
   if (!deal) return null;

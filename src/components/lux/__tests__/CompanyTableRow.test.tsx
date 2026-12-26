@@ -131,13 +131,51 @@ describe("CompanyTableRow", () => {
     expect(screen.getByText("Fintech")).toBeInTheDocument();
   });
 
-  it("calls onToggleStar when star is clicked", () => {
+  it("favoritar e um <button> nativo focavel, com nome e estado", () => {
+    // O defeito era o gatilho morar no onClick de um <td>: sem foco, sem nome e
+    // sem teclado. A correcao e ser um <button> nativo de verdade — e o
+    // navegador que converte Enter/Espaco em clique nele (o jsdom nao faz essa
+    // conversao, entao o teste afirma o que da para afirmar aqui: que o
+    // elemento e o botao certo, focavel, e que o clique chama o callback).
     const onToggleStar = vi.fn();
     renderInTable({ ...defaultProps, onToggleStar });
-    // Star is in a td - find the star icon's parent cell
-    const starCells = screen.getAllByRole("cell");
-    fireEvent.click(starCells[1]); // Star is the 2nd cell
+
+    const favoritar = screen.getByRole("button", { name: "Favoritar FinEdge Pagamentos" });
+    expect(favoritar.tagName).toBe("BUTTON");
+    expect(favoritar).toHaveAttribute("type", "button");
+    favoritar.focus();
+    expect(document.activeElement).toBe(favoritar);
+
+    fireEvent.click(favoritar);
     expect(onToggleStar).toHaveBeenCalledWith("c1", true);
+  });
+
+  it("o alvo de clique do favorito nao encolheu para o tamanho do icone", () => {
+    // A celula inteira era clicavel; trocar por um <button> sem tamanho tirava
+    // ~24px de area de quem usa mouse ou toque (minimo de toque: 24x24).
+    renderInTable();
+    const favoritar = screen.getByRole("button", { name: "Favoritar FinEdge Pagamentos" });
+    expect(favoritar.className).toMatch(/\bh-7\b/);
+    expect(favoritar.className).toMatch(/\bw-7\b/);
+  });
+
+  it("o botao anuncia que a empresa nao esta favoritada", () => {
+    renderInTable();
+    expect(screen.getByRole("button", { name: "Favoritar FinEdge Pagamentos" })).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("o botao anuncia que a empresa esta favoritada", () => {
+    renderInTable({ ...defaultProps, company: { ...company, starred: true } });
+    expect(screen.getByRole("button", { name: "Desfavoritar FinEdge Pagamentos" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("desfavorita a empresa ja favoritada", () => {
+    const onToggleStar = vi.fn();
+    renderInTable({ ...defaultProps, onToggleStar, company: { ...company, starred: true } });
+
+    fireEvent.click(screen.getByRole("button", { name: "Desfavoritar FinEdge Pagamentos" }));
+
+    expect(onToggleStar).toHaveBeenCalledWith("c1", false);
   });
 
   it("abre o detalhe da empresa pelo icone da versao de computador", () => {

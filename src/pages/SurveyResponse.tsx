@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Loader2, CheckCircle2, MessageSquareHeart } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { fetchSurveyByToken, submitSurveyResponse, type PublicSurvey } from "@/hooks/useSatisfaction";
+import { reportarErro } from "@/lib/reportarErro";
 
 /**
  * Pagina publica de resposta. O token identifica o convite, entao nao exige
@@ -17,6 +18,8 @@ const SurveyResponse = () => {
   const [survey, setSurvey] = useState<PublicSurvey | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  const [falhaAoCarregar, setFalhaAoCarregar] = useState(false);
+  const [tentativa, setTentativa] = useState(0);
   const [score, setScore] = useState<number | null>(null);
   const [comment, setComment] = useState("");
   const [saving, setSaving] = useState(false);
@@ -26,27 +29,51 @@ const SurveyResponse = () => {
   useEffect(() => {
     if (!token) return;
     (async () => {
-      const s = await fetchSurveyByToken(token);
-      if (!s) {
+      setLoading(true);
+      setFalhaAoCarregar(false);
+      const r = await fetchSurveyByToken(token);
+      if (r.status === "falha_tecnica") {
+        // O detalhe tecnico fica so no console: a tela e de cliente externo e
+        // nao pode mostrar nome de tabela nem de coluna.
+        // Tela de cliente externo: o detalhe tecnico nao aparece para ele, mas
+        // precisa chegar a quem pode consertar (tabela `client_error_reports`).
+        console.error("[SurveyResponse] falha ao carregar a pesquisa:", r.detalhe);
+        reportarErro("query", new Error(`SurveyResponse: ${r.detalhe}`));
+        setFalhaAoCarregar(true);
+      } else if (r.status === "nao_encontrado") {
         setNotFound(true);
-      } else if (s.answered) {
+      } else if (r.survey.answered) {
         setDone(true);
       } else {
-        setSurvey(s);
+        setSurvey(r.survey);
       }
       setLoading(false);
     })();
-  }, [token]);
+  }, [token, tentativa]);
 
   const submit = async () => {
     if (!token || score === null) return;
     setSaving(true);
     setError(null);
     try {
-      await submitSurveyResponse(token, score, comment);
-      setDone(true);
+      const r = await submitSurveyResponse(token, score, comment);
+      if (r.status === "ok") {
+        setDone(true);
+      } else if (r.status === "link_invalido") {
+        // Permanente: insistir so gasta tentativa do token. Vira a tela de link
+        // invalido, que ja explica como pedir outro.
+        setNotFound(true);
+      } else if (r.status === "nota_invalida") {
+        setError("Escolha uma nota da escala antes de enviar.");
+      } else {
+        console.error("[SurveyResponse] falha ao enviar a resposta:", r.detalhe);
+        reportarErro("query", new Error(`SurveyResponse envio: ${r.detalhe}`));
+        setError("Não foi possível enviar sua resposta agora. Tente de novo em instantes.");
+      }
     } catch (e) {
-      setError((e as Error).message);
+      console.error("[SurveyResponse] falha inesperada ao enviar a resposta:", e);
+      reportarErro("query", e);
+      setError("Não foi possível enviar sua resposta agora. Tente de novo em instantes.");
     } finally {
       setSaving(false);
     }
@@ -56,6 +83,37 @@ const SurveyResponse = () => {
     return (
       <div className="min-h-screen grid place-items-center bg-background">
         <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
+  if (falhaAoCarregar) {
+    return (
+      <div className="min-h-screen grid place-items-center bg-background p-4">
+        <Card className="max-w-md w-full">
+          <CardHeader>
+            <CardTitle className="text-base">Não foi possível abrir a pesquisa</CardTitle>
+            <CardDescription>
+              A conexão falhou antes de a pesquisa carregar. Tente de novo; se continuar
+              assim, avise quem enviou o link.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button
+              className="w-full"
+              // Cada leitura que chega ao banco gasta 1 das 30 tentativas do
+              // token: o botao sai do ar no mesmo clique, para nao enfileirar
+              // varias leituras e esgotar o link durante uma instabilidade.
+              disabled={loading}
+              onClick={() => {
+                setLoading(true);
+                setTentativa((n) => n + 1);
+              }}
+            >
+              {loading ? "Tentando..." : "Tentar de novo"}
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     );
   }
