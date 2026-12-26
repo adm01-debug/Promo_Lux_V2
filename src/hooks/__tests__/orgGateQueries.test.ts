@@ -62,7 +62,7 @@ vi.mock("@/hooks/use-toast", () => ({
   useToast: () => ({ toast: vi.fn() }),
 }));
 
-import { useRecentActivity, useRecentCompanies } from "@/hooks/useDashboardData";
+import { useRecentActivity } from "@/hooks/useDashboardData";
 import { useNotificationCount } from "@/hooks/useNotificationCount";
 import { useVirtualCompanies } from "@/hooks/useVirtualCompanies";
 import { useICPConfig } from "@/hooks/useICPConfig";
@@ -79,7 +79,6 @@ function optionsOf(call: () => unknown): QueryOptions[] {
 }
 
 const CASOS: Array<{ nome: string; rodar: () => unknown; temDemo: boolean }> = [
-  { nome: "empresas recentes do painel", rodar: () => useRecentCompanies(), temDemo: true },
   { nome: "atividade recente do painel", rodar: () => useRecentActivity(), temDemo: true },
   { nome: "contador de notificacoes", rodar: () => useNotificationCount(), temDemo: true },
   { nome: "lista virtualizada de empresas", rodar: () => useVirtualCompanies(), temDemo: false },
