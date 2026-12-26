@@ -103,7 +103,7 @@ export function aplicaFiltrosServidor<Q>(
   // anulou o que não tinha 14 dígitos, então no banco real só existem esses
   // dois casos.
   if (filtros.onlyWithoutCnpj) {
-    q = q.or("cnpj.is.null,cnpj.eq.\\\"\\\"");
+    q = q.or(`cnpj.is.null,cnpj.eq.${valorOr("")}`);
   }
 
 

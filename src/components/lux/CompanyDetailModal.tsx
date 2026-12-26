@@ -68,9 +68,11 @@ interface CompanyDetailModalProps {
   onOpenChange: (open: boolean) => void;
   /** Posição da empresa na lista demo, para escolher o conjunto de exemplo. */
   demoIndex?: number;
+  /** E101: abre o cadastro desta empresa para preencher o CNPJ. */
+  onEditarEmpresa?: () => void;
 }
 
-export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 }: CompanyDetailModalProps) => {
+export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0, onEditarEmpresa }: CompanyDetailModalProps) => {
   const { isDemoMode } = useDemo();
   const { data, isLoading } = useCompanyDetails(company?.id, open && !!company, { ativo: isDemoMode, indice: demoIndex });
   const { data: ciclo, isLoading: cicloCarregando } = useCompanyLifecycle(company?.id, open && !!company);
@@ -260,6 +262,29 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
                     <Badge variant="outline" className="text-[10px] bg-muted text-muted-foreground">Pendente</Badge>
                   )}
                 </div>
+                {!company.cnpj && (
+                  <div
+                    data-testid="aviso-sem-cnpj"
+                    role="status"
+                    className="mt-2 flex items-center gap-2 rounded-md border border-warning/30 bg-warning/10 px-2.5 py-1.5 text-[11px] text-warning"
+                  >
+                    <AlertTriangle className="h-3.5 w-3.5 flex-shrink-0" />
+                    <span className="flex-1">
+                      Sem CNPJ: sem ele não há enriquecimento oficial, nem checagem de situação na Receita.
+                    </span>
+                    {onEditarEmpresa && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="h-6 px-2 text-[11px]"
+                        onClick={onEditarEmpresa}
+                      >
+                        Preencher CNPJ
+                      </Button>
+                    )}
+                  </div>
+                )}
               </div>
               <div className="text-center flex-shrink-0">
                 <div className={`h-14 w-14 rounded-xl border flex items-center justify-center font-mono font-bold text-xl ${getScoreColor(company.ipcScore)} ${getScoreBg(company.ipcScore)}`}>
