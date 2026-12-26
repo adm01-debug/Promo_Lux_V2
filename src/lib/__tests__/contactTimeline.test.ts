@@ -21,11 +21,26 @@ describe("montarTimelineDoContato", () => {
       ...vazio,
       criadoEm: "2025-01-10T10:00:00Z",
       eventos: [
-        { id: "e2", event_type: "reply", occurred_at: "2025-03-02T10:00:00Z", url: null },
-        { id: "e1", event_type: "sent", occurred_at: "2025-02-01T10:00:00Z", url: null },
+        {
+          id: "e2",
+          event_type: "reply",
+          occurred_at: "2025-03-02T10:00:00Z",
+          url: null,
+        },
+        {
+          id: "e1",
+          event_type: "sent",
+          occurred_at: "2025-02-01T10:00:00Z",
+          url: null,
+        },
       ],
       consentimentos: [
-        { id: "c1", finalidade: "marketing_email", status: "concedido", created_at: "2025-01-20T10:00:00Z" },
+        {
+          id: "c1",
+          finalidade: "marketing_email",
+          status: "concedido",
+          created_at: "2025-01-20T10:00:00Z",
+        },
       ],
     });
 
@@ -59,7 +74,14 @@ describe("montarTimelineDoContato", () => {
   it("mantém evento desconhecido de campanha com o nome cru", () => {
     const [evento] = montarTimelineDoContato({
       ...vazio,
-      eventos: [{ id: "x", event_type: "spam_report", occurred_at: "2025-02-01T10:00:00Z", url: null }],
+      eventos: [
+        {
+          id: "x",
+          event_type: "spam_report",
+          occurred_at: "2025-02-01T10:00:00Z",
+          url: null,
+        },
+      ],
     });
 
     expect(evento.action).toBe("Evento de campanha: spam_report");
@@ -70,7 +92,13 @@ describe("montarTimelineDoContato", () => {
   it("mostra atividade do negócio com o rótulo do toque e o nome do negócio", () => {
     const timeline = montarTimelineDoContato({
       ...vazio,
-      negocios: [{ id: "d1", title: "Kit personalizado", created_at: "2025-02-01T10:00:00Z" }],
+      negocios: [
+        {
+          id: "d1",
+          title: "Kit personalizado",
+          created_at: "2025-02-01T10:00:00Z",
+        },
+      ],
       atividades: [
         {
           id: "a1",
@@ -85,8 +113,12 @@ describe("montarTimelineDoContato", () => {
 
     const toque = timeline.find((e) => e.id === "activity-a1");
     expect(toque?.action).toBe("Toque no LinkedIn");
-    expect(toque?.detail).toBe("Kit personalizado · Respondeu no LinkedIn pedindo o catálogo");
-    expect(timeline.find((e) => e.id === "deal-d1")?.action).toBe("Negócio aberto");
+    expect(toque?.detail).toBe(
+      "Kit personalizado · Respondeu no LinkedIn pedindo o catálogo",
+    );
+    expect(timeline.find((e) => e.id === "deal-d1")?.action).toBe(
+      "Negócio aberto",
+    );
   });
 
   it("registra o fechamento do negócio separado da abertura", () => {
@@ -110,12 +142,25 @@ describe("montarTimelineDoContato", () => {
     const timeline = montarTimelineDoContato({
       ...vazio,
       consentimentos: [
-        { id: "c2", finalidade: "marketing_email", status: "revogado", created_at: "2025-03-01T10:00:00Z" },
-        { id: "c1", finalidade: "enriquecimento", status: "concedido", created_at: "2025-02-01T10:00:00Z" },
+        {
+          id: "c2",
+          finalidade: "marketing_email",
+          status: "revogado",
+          created_at: "2025-03-01T10:00:00Z",
+        },
+        {
+          id: "c1",
+          finalidade: "enriquecimento",
+          status: "concedido",
+          created_at: "2025-02-01T10:00:00Z",
+        },
       ],
     });
 
-    expect(timeline[0]).toMatchObject({ action: "Consentimento revogado", type: "compliance" });
+    expect(timeline[0]).toMatchObject({
+      action: "Consentimento revogado",
+      type: "compliance",
+    });
     expect(timeline[0].detail).toBe(CONSENTIMENTO_LABEL.marketing_email);
     expect(timeline[1].action).toBe("Consentimento concedido");
     expect(timeline[1].detail).toBe("Enriquecimento de dados");
@@ -126,11 +171,19 @@ describe("montarTimelineDoContato", () => {
       ...vazio,
       criadoEm: "2025-01-10T10:00:00Z",
       consentimentos: [
-        { id: "c1", finalidade: "analytics", status: "concedido", created_at: "data-quebrada" },
+        {
+          id: "c1",
+          finalidade: "analytics",
+          status: "concedido",
+          created_at: "data-quebrada",
+        },
       ],
     });
 
-    expect(timeline[timeline.length - 1]).toMatchObject({ id: "consent-c1", date: "—" });
+    expect(timeline[timeline.length - 1]).toMatchObject({
+      id: "consent-c1",
+      date: "—",
+    });
   });
 
   it("respeita o limite de itens", () => {
@@ -154,8 +207,18 @@ describe("ultimoContato", () => {
     const timeline = montarTimelineDoContato({
       ...vazio,
       eventos: [
-        { id: "e1", event_type: "open", occurred_at: "2025-02-01T10:00:00Z", url: null },
-        { id: "e2", event_type: "sent", occurred_at: "2025-03-01T10:00:00Z", url: null },
+        {
+          id: "e1",
+          event_type: "open",
+          occurred_at: "2025-02-01T10:00:00Z",
+          url: null,
+        },
+        {
+          id: "e2",
+          event_type: "sent",
+          occurred_at: "2025-03-01T10:00:00Z",
+          url: null,
+        },
       ],
     });
 
@@ -163,7 +226,10 @@ describe("ultimoContato", () => {
   });
 
   it("devolve null quando só houve cadastro", () => {
-    const timeline = montarTimelineDoContato({ ...vazio, criadoEm: "2025-01-10T10:00:00Z" });
+    const timeline = montarTimelineDoContato({
+      ...vazio,
+      criadoEm: "2025-01-10T10:00:00Z",
+    });
     expect(ultimoContato(timeline)).toBeNull();
   });
 });

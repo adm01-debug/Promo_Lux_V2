@@ -38,7 +38,12 @@ export interface FonteTimelineContato {
     campanha?: string | null;
   }[];
   /** Negócios em que o contato é o decisor (`deals.stakeholder_id`). */
-  negocios: { id: string; title: string | null; created_at: string; closed_at?: string | null }[];
+  negocios: {
+    id: string;
+    title: string | null;
+    created_at: string;
+    closed_at?: string | null;
+  }[];
   /** Atividades registradas nesses negócios. */
   atividades: {
     id: string;
@@ -49,15 +54,27 @@ export interface FonteTimelineContato {
     deal_id: string;
   }[];
   /** Eventos de consentimento (LGPD) do titular. */
-  consentimentos: { id: string; finalidade: string; status: string; created_at: string }[];
+  consentimentos: {
+    id: string;
+    finalidade: string;
+    status: string;
+    created_at: string;
+  }[];
   /** Primeiro registro do contato na base (`stakeholders.created_at`). */
   criadoEm: string | null;
 }
 
 const fmtData = (iso: string) =>
-  new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
+  new Date(iso).toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
 
-export const cortaTexto = (texto: string | null | undefined, limite = 90): string => {
+export const cortaTexto = (
+  texto: string | null | undefined,
+  limite = 90,
+): string => {
   if (!texto) return "";
   const limpo = texto.replace(/\s+/g, " ").trim();
   return limpo.length > limite ? `${limpo.slice(0, limite - 1)}…` : limpo;
@@ -73,13 +90,24 @@ export const montarTimelineDoContato = (
   limite = 60,
 ): CompanyTimelineEntry[] => {
   const itens: { entry: CompanyTimelineEntry; ts: number }[] = [];
-  const push = (iso: string | null | undefined, entry: Omit<CompanyTimelineEntry, "date">) => {
+  const push = (
+    iso: string | null | undefined,
+    entry: Omit<CompanyTimelineEntry, "date">,
+  ) => {
     const ts = iso ? Date.parse(iso) : NaN;
-    itens.push({ entry: { ...entry, date: iso && !isNaN(ts) ? fmtData(iso) : "—" }, ts: isNaN(ts) ? -Infinity : ts });
+    itens.push({
+      entry: { ...entry, date: iso && !isNaN(ts) ? fmtData(iso) : "—" },
+      ts: isNaN(ts) ? -Infinity : ts,
+    });
   };
 
   if (f.criadoEm) {
-    push(f.criadoEm, { id: "contato-criado", action: "Contato cadastrado", type: "discovery", detail: "" });
+    push(f.criadoEm, {
+      id: "contato-criado",
+      action: "Contato cadastrado",
+      type: "discovery",
+      detail: "",
+    });
   }
 
   for (const e of f.eventos) {
@@ -92,7 +120,9 @@ export const montarTimelineDoContato = (
     });
   }
 
-  const tituloDoNegocio = new Map(f.negocios.map((n) => [n.id, n.title ?? "Negócio"] as const));
+  const tituloDoNegocio = new Map(
+    f.negocios.map((n) => [n.id, n.title ?? "Negócio"] as const),
+  );
 
   for (const n of f.negocios) {
     push(n.created_at, {
@@ -116,8 +146,15 @@ export const montarTimelineDoContato = (
     push(a.created_at, {
       id: `activity-${a.id}`,
       action: toque ?? a.title ?? "Atividade registrada",
-      type: a.type === "stage_change" || a.type === "system" ? "workflow" : "acquisition",
-      detail: [a.title && toque ? a.title : null, tituloDoNegocio.get(a.deal_id), cortaTexto(a.content)]
+      type:
+        a.type === "stage_change" || a.type === "system"
+          ? "workflow"
+          : "acquisition",
+      detail: [
+        a.title && toque ? a.title : null,
+        tituloDoNegocio.get(a.deal_id),
+        cortaTexto(a.content),
+      ]
         .filter(Boolean)
         .join(" · "),
     });
@@ -126,7 +163,10 @@ export const montarTimelineDoContato = (
   for (const c of f.consentimentos) {
     push(c.created_at, {
       id: `consent-${c.id}`,
-      action: c.status === "revogado" ? "Consentimento revogado" : "Consentimento concedido",
+      action:
+        c.status === "revogado"
+          ? "Consentimento revogado"
+          : "Consentimento concedido",
       type: "compliance",
       detail: CONSENTIMENTO_LABEL[c.finalidade] ?? c.finalidade,
     });
@@ -137,5 +177,8 @@ export const montarTimelineDoContato = (
 };
 
 /** Último toque comercial do contato, para o resumo do cartão. */
-export const ultimoContato = (timeline: CompanyTimelineEntry[]): CompanyTimelineEntry | null =>
-  timeline.find((e) => e.type === "outreach" || e.type === "engagement") ?? null;
+export const ultimoContato = (
+  timeline: CompanyTimelineEntry[],
+): CompanyTimelineEntry | null =>
+  timeline.find((e) => e.type === "outreach" || e.type === "engagement") ??
+  null;
