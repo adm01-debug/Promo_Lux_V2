@@ -51,7 +51,6 @@ describe("stripTags", () => {
   });
 });
 
-
 describe("sanitizeUrl", () => {
   it("allows https urls", () => {
     expect(sanitizeUrl("https://example.com")).toBe("https://example.com");
@@ -81,4 +80,3 @@ describe("sanitizeUrl", () => {
     expect(sanitizeUrl("  https://example.com  ")).toBe("https://example.com");
   });
 });
-
