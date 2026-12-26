@@ -100,6 +100,8 @@ import { SlaCompliancePanel } from "../SlaCompliancePanel";
 import { MonitoringView } from "../MonitoringView";
 import { ChaosEngineeringPanel } from "../ChaosEngineeringPanel";
 import { JobDetailsSheet } from "../JobDetailsSheet";
+import { DlqTriageView } from "../DlqTriageView";
+import { ScrapeQueuePanel } from "../ScrapeQueuePanel";
 import { EnrichmentFunnel } from "@/components/lux/EnrichmentFunnel";
 
 class ResizeObserverStub {
@@ -155,6 +157,20 @@ describe("painéis de monitoramento: erro não se confunde com vazio", () => {
     expect(screen.queryByText("Sem execuções concluídas na janela selecionada.")).not.toBeInTheDocument();
   });
 
+  it("triagem da DLQ mostra erro e não 'Nenhum item na DLQ'", async () => {
+    render(<DlqTriageView />, { wrapper });
+    expect(await screen.findByText("Erro ao carregar")).toBeInTheDocument();
+    expect(screen.getByText(/Falha ao carregar a triagem da DLQ/)).toBeInTheDocument();
+    expect(screen.queryByText("Nenhum item na DLQ")).not.toBeInTheDocument();
+  });
+
+  it("triagem da DLQ: nova tentativa dispara outra leitura", async () => {
+    render(<DlqTriageView />, { wrapper });
+    const antes = estado.fromCalls;
+    fireEvent.click(await screen.findByRole("button", { name: /Tentar novamente/i }));
+    await vi.waitFor(() => expect(estado.fromCalls).toBeGreaterThan(antes));
+  });
+
   it("painel de auditoria mostra erro e não 'Nenhum log crítico registrado'", async () => {
     render(<MonitoringView />, { wrapper });
     expect(await screen.findByText("Falha ao carregar a trilha de auditoria.")).toBeInTheDocument();
@@ -179,5 +195,21 @@ describe("painéis do lote 222–225: erro não se confunde com vazio", () => {
   it("funil de enriquecimento mostra erro e não zeros", async () => {
     render(<EnrichmentFunnel />, { wrapper });
     expect(await screen.findByText(/Não foi possível carregar o funil de enriquecimento/)).toBeInTheDocument();
+  });
+
+  it("fila de scraping mostra erro e não 'Nenhuma tarefa na fila'", async () => {
+    render(<ScrapeQueuePanel />, { wrapper });
+    expect(await screen.findByText("Falha ao carregar a fila de scraping.")).toBeInTheDocument();
+    expect(await screen.findByText("Falha ao carregar a dead-letter queue.")).toBeInTheDocument();
+    expect(screen.queryByText("Nenhuma tarefa na fila.")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Nenhuma falha definitiva/)).not.toBeInTheDocument();
+  });
+
+  it("fila de scraping: nova tentativa dispara outra leitura", async () => {
+    render(<ScrapeQueuePanel />, { wrapper });
+    const botoes = await screen.findAllByRole("button", { name: /Tentar novamente/i });
+    const antes = estado.fromCalls;
+    fireEvent.click(botoes[0]);
+    await vi.waitFor(() => expect(estado.fromCalls).toBeGreaterThan(antes));
   });
 });
