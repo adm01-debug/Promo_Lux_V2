@@ -3,8 +3,21 @@ import {
   canonizarLinkedinUrl,
   inferirSenioridade,
   normalizarPerfil,
-  validarPerfil,
 } from "../normalize.ts";
+import { PerfilLinkedInSchema } from "../schema.ts";
+
+type Perfil = ReturnType<typeof PerfilLinkedInSchema.parse>;
+
+/** Mesma forma do antigo `validarPerfil`, agora sobre o schema. */
+function validarPerfil(bruto: unknown): { perfil?: Perfil; erros: string[] } {
+  const r = PerfilLinkedInSchema.safeParse(bruto);
+  if (r.success) return { perfil: r.data, erros: [] };
+  return {
+    erros: r.error.issues.map(
+      (i) => `${i.path.join(".") || "corpo"}: ${i.message}`,
+    ),
+  };
+}
 
 const base = {
   linkedin_url: "https://www.linkedin.com/in/ana-silva/?originalSubdomain=br",

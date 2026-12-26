@@ -9,7 +9,6 @@
 // -> { gerados: n, falhas: [{recipient_id, motivo}], itens: [{recipient_id, email, subject, body}] }
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { z } from "https://esm.sh/zod@3.23.8";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";
 import { corsPara } from "../_shared/cors.ts";
@@ -27,6 +26,8 @@ import {
   TONS_VALIDOS,
   type DestinatarioDoLote,
 } from "../_shared/email-writer.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { BodySchema } from "./schema.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -38,19 +39,6 @@ const LLM = resolverConfigLlm();
 const LIMITE_POR_HORA = 40;
 // Chamadas simultaneas ao gateway: rapido sem estourar o limite do provedor.
 const CONCORRENCIA = 3;
-
-const BodySchema = z.object({
-  campaign_id: z.string().uuid().optional(),
-  company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(),
-  // Reescrita individual: o drawer de destinatarios pede UM destinatario por
-  // vez e o texto precisa ser refeito mesmo que ele ja tenha personalizacao.
-  recipient_ids: z.array(z.string().uuid()).min(1).max(LIMITE_POR_LOTE).optional(),
-  template_id: z.string().uuid().optional(),
-  tone: z.enum(TONS_VALIDOS).optional(),
-  instructions: z.string().max(500).optional(),
-  limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(),
-  dry_run: z.boolean().optional(),
-});
 
 function json(status: number, body: unknown) {
   return new Response(JSON.stringify(body), {
@@ -177,17 +165,12 @@ Deno.serve(async (req) => {
   if (!member) return json(403, { error: "Sem org ativa" });
   const organizationId = (member as { organization_id: string }).organization_id;
 
-  let entrada: unknown;
-  try {
-    entrada = await req.json();
-  } catch {
-    return json(400, { error: "JSON invalido" });
-  }
-  const parsed = BodySchema.safeParse(entrada ?? {});
-  if (!parsed.success) {
-    return json(400, { error: "Entrada invalida", details: parsed.error.flatten().fieldErrors });
-  }
-  const pedido = parsed.data;
+  const validado = await validarCorpo(req, BodySchema, {
+    escopo: "email-writer-bulk",
+    headers: corsPara(req),
+  });
+  if (!validado.ok) return validado.resposta;
+  const pedido = validado.dados;
   if (!pedido.campaign_id && !pedido.company_ids?.length && !pedido.recipient_ids?.length) {
     return json(400, { error: "Informe campaign_id, company_ids ou recipient_ids" });
   }

@@ -32,6 +32,17 @@ import { normalizeCnpj, validateCompanyPayload } from "../_shared/company-valida
 import { getClientIp } from "../_shared/request-ip.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 import { corpoDeErro, novaCorrelacao, registrarErroInterno } from "../_shared/erro-resposta.ts";
+import { camposDoSchema, type ErroDeCampo } from "../_shared/contrato.ts";
+import { respostaDeValidacaoCompat } from "../_shared/contrato-compat.ts";
+import {
+  resolverVersao,
+  type PoliticaDeVersao,
+  type VersaoContrato,
+} from "../_shared/contrato-versao.ts";
+import {
+  CorpoAssinaturaDeEvento,
+  SCHEMA_POR_TABELA,
+} from "./schema.ts";
 import { ALLOWED_TABLES, type AllowedTable } from "./index-constants.ts";
 import { PUBLIC_API_SPEC } from "./openapi.ts";
 import { RELATORIOS, gerarRelatorio, type Relatorio } from "./reports.ts";
@@ -111,11 +122,56 @@ function validatePayload(table: AllowedTable, body: Record<string, unknown>): st
   return table === "companies" ? validateCompanyPayload(body) : [];
 }
 
-function validationError(erros: string[]) {
-  return new Response(
-    JSON.stringify({ error: "Payload invalido", details: erros }),
-    { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-  );
+/**
+ * v1 = o corpo que o integrador le hoje (`Payload invalido` com `details`,
+ * status 400). v2 = o formato unico (422 com `fields`). Quem nao pede versao
+ * fica na v1, que sai com `Deprecation`/`Sunset`.
+ */
+const POLITICA_CONTRATO: PoliticaDeVersao = {
+  suportadas: ["v1", "v2"],
+  padrao: "v1",
+  descontinuadas: {
+    v1: {
+      desde: "2026-12-25",
+      sunset: "Wed, 01 Jul 2026 00:00:00 GMT",
+      substituta: "v2",
+      documentacao:
+        "https://github.com/adm01-debug/Promo_Lux_V2/blob/main/docs/contrato-de-entrada.md",
+    },
+  },
+};
+
+/**
+ * Regra de negocio (CNPJ real, e-mail, URL) vem de `validateCompanyPayload` em
+ * texto corrido. Na v2 vira campo: a primeira palavra da mensagem e o nome da
+ * coluna quando bate com a allowlist; se nao bater, o erro e do corpo.
+ */
+function campoDaRegra(table: AllowedTable, erro: string): ErroDeCampo {
+  const primeira = erro.split(/[\s:]/)[0] ?? "";
+  const conhecido = WRITABLE_COLUMNS[table].includes(primeira);
+  return {
+    field: conhecido ? primeira : "(corpo)",
+    code: "valor_invalido",
+    message: erro,
+  };
+}
+
+function validationError(
+  erros: string[],
+  versao: VersaoContrato,
+  fields: ErroDeCampo[],
+) {
+  return respostaDeValidacaoCompat({
+    versao,
+    politica: POLITICA_CONTRATO,
+    fields,
+    headers: corsHeaders,
+    escopo: "public-api",
+    legado: () => ({
+      status: 400,
+      body: { error: "Payload invalido", details: erros },
+    }),
+  });
 }
 
 // Client do supabase-js derivado da fabrica abaixo: sem o tipo Database gerado
@@ -247,6 +303,13 @@ Deno.serve(async (req) => {
     });
     }
   }
+
+  const versaoContrato = resolverVersao(req, POLITICA_CONTRATO, {
+    escopo: "public-api",
+    headers: corsHeaders,
+  });
+  if (!versaoContrato.ok) return versaoContrato.resposta;
+  const versao = versaoContrato.versao;
 
   const startedAt = Date.now();
   const url = new URL(req.url);
@@ -560,16 +623,30 @@ Deno.serve(async (req) => {
         return await respond({ id: alvo, deleted: true });
       }
 
-      const corpo = await req.json().catch(() => null) as { url?: unknown; table?: unknown; action?: unknown } | null;
-      const destino = typeof corpo?.url === "string" ? corpo.url.trim() : "";
-      if (!/^https?:\/\/[^\s]+$/i.test(destino) || destino.length > 2048) {
-        return await respond({ error: "Informe `url` http(s) pública de até 2048 caracteres" }, 400);
+      const corpo = await req.json().catch(() => null);
+      const forma = CorpoAssinaturaDeEvento.safeParse(corpo);
+      if (!forma.success) {
+        const fields = camposDoSchema(forma.error, corpo);
+        return respostaDeValidacaoCompat({
+          versao,
+          politica: POLITICA_CONTRATO,
+          fields,
+          headers: corsHeaders,
+          escopo: "public-api",
+          legado: () => ({
+            status: 400,
+            body: {
+              error: "Informe `url` http(s) pública de até 2048 caracteres",
+            },
+          }),
+        });
       }
+      const destino = forma.data.url;
       const { data: r, error } = await supabase.rpc("public_api_evento_assinatura", {
         _key_hash: keyHash,
         _url: destino,
-        _table_name: typeof corpo?.table === "string" ? corpo.table : null,
-        _action: typeof corpo?.action === "string" ? corpo.action : null,
+        _table_name: forma.data.table ?? null,
+        _action: forma.data.action ?? null,
     });
       if (error) {
         const corr = novaCorrelacao();
@@ -915,10 +992,24 @@ Deno.serve(async (req) => {
     if (req.method === "POST" && !id) {
       const body = await req.json().catch(() => null);
       if (!body || typeof body !== "object") return await respondGravacao({ error: "Invalid JSON body" }, 400);
+      const formaPost = SCHEMA_POR_TABELA[table].safeParse(body);
+      if (!formaPost.success) {
+        await liberarReserva();
+        const fields = camposDoSchema(formaPost.error, body);
+        return validationError(
+          fields.map((c) => `${c.field}: ${c.message}`),
+          versao,
+          fields,
+        );
+      }
       const errosPost = validatePayload(table, body as Record<string, unknown>);
       if (errosPost.length > 0) {
         await liberarReserva();
-        return validationError(errosPost);
+        return validationError(
+          errosPost,
+          versao,
+          errosPost.map((e) => campoDaRegra(table, e)),
+        );
       }
       // `organization_id` e NOT NULL nas tres tabelas e o DEFAULT
       // (`default_org_for_current_user()`) devolve NULL para a service_role,
@@ -946,10 +1037,24 @@ Deno.serve(async (req) => {
     if (req.method === "PATCH" && id) {
       const body = await req.json().catch(() => null);
       if (!body || typeof body !== "object") return await respondGravacao({ error: "Invalid JSON body" }, 400);
+      const formaPatch = SCHEMA_POR_TABELA[table].safeParse(body);
+      if (!formaPatch.success) {
+        await liberarReserva();
+        const fields = camposDoSchema(formaPatch.error, body);
+        return validationError(
+          fields.map((c) => `${c.field}: ${c.message}`),
+          versao,
+          fields,
+        );
+      }
       const errosPatch = validatePayload(table, body as Record<string, unknown>);
       if (errosPatch.length > 0) {
         await liberarReserva();
-        return validationError(errosPatch);
+        return validationError(
+          errosPatch,
+          versao,
+          errosPatch.map((e) => campoDaRegra(table, e)),
+        );
       }
       const patch = pickWritable(table, body as Record<string, unknown>);
       let updateQ = supabase.from(table).update(patch).eq(escopoColuna, escopoValor).eq("id", id);
