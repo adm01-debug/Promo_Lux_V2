@@ -26,8 +26,6 @@ vi.mock("@/hooks/usePermissions", () => ({
     role: permissoes.isAdmin ? "admin" : "viewer",
     isOwner: false,
     isAdmin: permissoes.isAdmin,
-    isSDR: false,
-    isViewer: !permissoes.isAdmin,
     can: () => permissoes.isAdmin,
   }),
   useCan: () => permissoes.isAdmin,

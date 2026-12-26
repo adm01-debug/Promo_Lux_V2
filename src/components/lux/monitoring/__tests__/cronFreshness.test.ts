@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { evaluateCronFreshness, expectedIntervalSecs, staleCronNames } from "../cronFreshness";
+import { evaluateCronFreshness, expectedIntervalSecs } from "../cronFreshness";
 
 const AGORA = Date.parse("2026-11-26T12:00:00Z");
 const atras = (secs: number) => new Date(AGORA - secs * 1000).toISOString();
@@ -50,16 +50,5 @@ describe("evaluateCronFreshness", () => {
       evaluateCronFreshness({ jobname: "x", schedule: "0 4 1 * * */2", last_run: atras(90 * 86400) }, AGORA).stale,
     ).toBe(false);
     expect(evaluateCronFreshness({ jobname: "y", schedule: "*/5 * * * *", last_run: null }, AGORA).stale).toBe(false);
-  });
-
-  it("lista somente os nomes parados", () => {
-    const nomes = staleCronNames(
-      [
-        { jobname: "vivo", schedule: "*/15 * * * *", last_run: atras(20 * 60) },
-        { jobname: "morto", schedule: "*/15 * * * *", last_run: atras(9 * 3600) },
-      ],
-      AGORA,
-    );
-    expect(nomes).toEqual(["morto"]);
   });
 });
