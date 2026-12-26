@@ -4,7 +4,7 @@
 >
 > Este retrato é anterior à sessão de consolidação de 2026-12-02, que incorporou
 > 38 pull requests e fechou 91 etapas. **O que aqui aparece como "ABERTA" já foi
-> mergeado.** Estado real hoje: `docs/qa/05-PROGRESSO.md` (300 de 300 etapas com
+> mergeado.** Estado real hoje: `docs/qa/05-PROGRESSO.md` (300 de 300 etapas com ([errata](../qa/05-PROGRESSO.md))
 > evidência) e `main` = `d5af6d417`. Verificado em 2026-12-04: 355 migrations no
 > repositório = 355 aplicadas em produção; 0 PRs abertas.
 >
