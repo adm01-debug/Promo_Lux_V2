@@ -238,13 +238,37 @@ export function useSetMemberActive(orgId: string | null) {
   });
 }
 
-export interface ResultadoReatribuicao {
+export interface ContagemDeRegistros {
   empresas: number;
   negocios: number;
   tarefas: number;
   atividades: number;
+  campanhas: number;
+}
+
+export interface ResultadoReatribuicao extends ContagemDeRegistros {
   de: string;
   para: string;
+}
+
+export const totalDeRegistros = (d: ContagemDeRegistros) =>
+  d.empresas + d.negocios + d.tarefas + d.atividades + d.campanhas;
+
+// E031: conta no banco porque o RLS esconde do admin o que e private/team de outra pessoa.
+export function useMemberRecordCounts(orgId: string | null, userId: string | null | undefined) {
+  return useQuery({
+    queryKey: ["registros-do-membro", orgId, userId],
+    enabled: !!orgId && !!userId,
+    staleTime: 0,
+    queryFn: async (): Promise<ContagemDeRegistros> => {
+      const { data, error } = await supabase.rpc("contar_registros_do_membro" as never, {
+        p_org: orgId!,
+        p_de: userId!,
+      } as never);
+      if (error) throw error;
+      return data as unknown as ContagemDeRegistros;
+    },
+  });
 }
 
 // A7: move os registros de um membro para outro e limpa os caches das telas afetadas.
@@ -267,6 +291,8 @@ export function useReassignRecords(orgId: string | null) {
       qc.invalidateQueries({ queryKey: ["deals"] });
       qc.invalidateQueries({ queryKey: ["deal-tasks"] });
       qc.invalidateQueries({ queryKey: ["deal-activities"] });
+      qc.invalidateQueries({ queryKey: ["campaigns"] });
+      qc.invalidateQueries({ queryKey: ["registros-do-membro", orgId] });
     },
   });
 }

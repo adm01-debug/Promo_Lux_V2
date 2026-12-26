@@ -1333,4 +1333,125 @@ BEGIN
 END;
 $$;
 
+-- ---------------------------------------------------------------------------
+-- 40) E031 / A7: a carteira inteira muda de maos (inclusive campanhas, registro
+--     privado e de quem ja saiu) e o dono da organizacao so' muda pela rotina
+-- ---------------------------------------------------------------------------
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _admin uuid := gen_random_uuid();
+  _sai uuid := gen_random_uuid();
+  _fica uuid := gen_random_uuid();
+  _empresa uuid;
+  _campanha uuid;
+  _r jsonb;
+  _ator uuid;
+BEGIN
+  INSERT INTO auth.users (id, email) VALUES
+    (_dono, 'e031-dono@exemplo.com'), (_admin, 'e031-admin@exemplo.com'),
+    (_sai, 'e031-sai@exemplo.com'), (_fica, 'e031-fica@exemplo.com');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'E031', 'e031-' || _org, _dono);
+  INSERT INTO public.organization_members (organization_id, user_id, role) VALUES
+    (_org, _dono, 'admin'), (_org, _admin, 'admin'),
+    (_org, _sai, 'sdr'), (_org, _fica, 'sdr')
+  ON CONFLICT (organization_id, user_id) DO UPDATE SET role = EXCLUDED.role;
+
+  INSERT INTO public.companies (name, organization_id, user_id, visibility)
+  VALUES ('E031 privada', _org, _sai, 'private') RETURNING id INTO _empresa;
+  INSERT INTO public.campaigns (name, organization_id, user_id, visibility)
+  VALUES ('E031 campanha', _org, _sai, 'private') RETURNING id INTO _campanha;
+
+  -- quem nao e admin nao conta nem transfere
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _fica, 'role', 'authenticated')::text, true);
+  PERFORM set_config('request.jwt.claim.sub', _fica::text, true);
+  SET LOCAL ROLE authenticated;
+  BEGIN
+    PERFORM public.contar_registros_do_membro(_org, _sai);
+    RAISE EXCEPTION 'FALHOU 40a: sdr contou os registros de um colega';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  BEGIN
+    PERFORM public.reatribuir_registros(_org, _sai, _fica);
+    RAISE EXCEPTION 'FALHOU 40b: sdr transferiu a carteira de um colega';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  RESET ROLE;
+
+  -- a pessoa saiu antes de alguem transferir
+  DELETE FROM public.organization_members WHERE organization_id = _org AND user_id = _sai;
+
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _admin, 'role', 'authenticated')::text, true);
+  PERFORM set_config('request.jwt.claim.sub', _admin::text, true);
+  SET LOCAL ROLE authenticated;
+
+  _r := public.contar_registros_do_membro(_org, _sai);
+  IF (_r ->> 'empresas')::int <> 1 OR (_r ->> 'campanhas')::int <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 40c: contagem nao enxergou os registros privados: %', _r;
+  END IF;
+
+  _r := public.reatribuir_registros(_org, _sai, _fica);
+  IF (_r ->> 'empresas')::int <> 1 OR (_r ->> 'campanhas')::int <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 40d: transferencia de ex-membro devolveu %', _r;
+  END IF;
+
+  BEGIN
+    PERFORM public.reatribuir_registros(_org, gen_random_uuid(), _fica);
+    RAISE EXCEPTION 'FALHOU 40e: aceitou origem sem vinculo e sem registro';
+  EXCEPTION WHEN invalid_parameter_value THEN NULL;
+  END;
+
+  -- fora da rotina o user_id continua travado, mesmo na mesma transacao
+  BEGIN
+    UPDATE public.companies SET user_id = _admin WHERE id = _empresa;
+    IF FOUND THEN RAISE EXCEPTION 'FALHOU 40f: trocou o user_id da empresa fora da rotina'; END IF;
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM <> 'Changing user_id is not allowed' THEN RAISE; END IF;
+  END;
+  RESET ROLE;
+  BEGIN
+    UPDATE public.campaigns SET user_id = _admin WHERE id = _campanha;
+    RAISE EXCEPTION 'FALHOU 40g: trocou o user_id da campanha fora da rotina';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM <> 'Changing user_id is not allowed' THEN RAISE; END IF;
+  END;
+
+  IF (SELECT user_id FROM public.companies WHERE id = _empresa) <> _fica
+     OR (SELECT user_id FROM public.campaigns WHERE id = _campanha) <> _fica THEN
+    RAISE EXCEPTION 'FALHOU 40h: empresa ou campanha nao ficou com o destino';
+  END IF;
+
+  -- dono: nem outro admin nem o proprio dono gravam direto
+  FOREACH _ator IN ARRAY ARRAY[_admin, _dono] LOOP
+    -- aal2: secoes anteriores deixam a exigencia de MFA ligada na transacao
+    PERFORM set_config('request.jwt.claims', json_build_object('sub', _ator, 'role', 'authenticated', 'aal', 'aal2')::text, true);
+    PERFORM set_config('request.jwt.claim.sub', _ator::text, true);
+    SET LOCAL ROLE authenticated;
+    BEGIN
+      UPDATE public.organizations SET owner_id = _admin WHERE id = _org AND owner_id <> _admin;
+      IF FOUND THEN RAISE EXCEPTION 'FALHOU 40i: dono trocado fora da rotina'; END IF;
+      IF _ator = _admin THEN RAISE EXCEPTION 'FALHOU 40i: a escrita do admin nem chegou a linha'; END IF;
+    EXCEPTION WHEN insufficient_privilege THEN NULL;
+    END;
+    RESET ROLE;
+  END LOOP;
+
+  -- o resto da organizacao continua editavel, e a rotina continua trocando o dono
+  SET LOCAL ROLE authenticated;
+  UPDATE public.organizations SET name = 'E031 renomeada' WHERE id = _org;
+  IF NOT FOUND THEN RAISE EXCEPTION 'FALHOU 40j: admin deixou de renomear a organizacao'; END IF;
+  PERFORM public.transferir_propriedade(_org, _admin);
+  RESET ROLE;
+  IF (SELECT owner_id FROM public.organizations WHERE id = _org) <> _admin THEN
+    RAISE EXCEPTION 'FALHOU 40k: transferir_propriedade nao trocou o dono';
+  END IF;
+
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  RAISE NOTICE 'OK: carteira transferida por inteiro e dono so pela rotina';
+END;
+$$;
+
 ROLLBACK;

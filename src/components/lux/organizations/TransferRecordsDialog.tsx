@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { ArrowRightLeft, Loader2 } from "lucide-react";
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
@@ -10,8 +9,9 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
-import { useReassignRecords, type Member } from "@/hooks/useOrganizations";
+import {
+  totalDeRegistros, useMemberRecordCounts, useReassignRecords, type ContagemDeRegistros, type Member,
+} from "@/hooks/useOrganizations";
 
 interface TransferRecordsDialogProps {
   open: boolean;
@@ -20,6 +20,16 @@ interface TransferRecordsDialogProps {
   origem: { user_id: string; nome: string } | null;
   membros: Member[];
 }
+
+export const ListaDeRegistros = ({ dados }: { dados?: ContagemDeRegistros }) => (
+  <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5">
+    <li>Empresas: <span className="font-semibold text-foreground">{dados?.empresas ?? 0}</span></li>
+    <li>Negocios: <span className="font-semibold text-foreground">{dados?.negocios ?? 0}</span></li>
+    <li>Tarefas: <span className="font-semibold text-foreground">{dados?.tarefas ?? 0}</span></li>
+    <li>Atividades: <span className="font-semibold text-foreground">{dados?.atividades ?? 0}</span></li>
+    <li>Campanhas: <span className="font-semibold text-foreground">{dados?.campanhas ?? 0}</span></li>
+  </ul>
+);
 
 // A7: quando alguem sai do time, os registros ficam com o user_id antigo e
 // desaparecem dos paineis do workspace. Esta tela move tudo para outro membro.
@@ -33,36 +43,12 @@ export const TransferRecordsDialog = ({
   const [destino, setDestino] = useState<string>("");
   const reatribuir = useReassignRecords(orgId);
 
-  const contagens = useQuery({
-    queryKey: ["registros-do-membro", orgId, origem?.user_id],
-    enabled: open && !!orgId && !!origem?.user_id,
-    queryFn: async () => {
-      const filtro = (tabela: "companies" | "deals" | "deal_tasks" | "deal_activities") =>
-        supabase
-          .from(tabela)
-          .select("id", { count: "exact", head: true })
-          .eq("organization_id", orgId!)
-          .eq("user_id", origem!.user_id);
-      const [empresas, negocios, tarefas, atividades] = await Promise.all([
-        filtro("companies"),
-        filtro("deals"),
-        filtro("deal_tasks"),
-        filtro("deal_activities"),
-      ]);
-      const erro = empresas.error ?? negocios.error ?? tarefas.error ?? atividades.error;
-      if (erro) throw erro;
-      return {
-        empresas: empresas.count ?? 0,
-        negocios: negocios.count ?? 0,
-        tarefas: tarefas.count ?? 0,
-        atividades: atividades.count ?? 0,
-      };
-    },
-  });
+  const contagens = useMemberRecordCounts(orgId, open ? origem?.user_id : null);
 
-  const destinos = membros.filter((m) => m.user_id !== origem?.user_id);
+  // Suspenso nao acessa a organizacao: nao pode virar responsavel.
+  const destinos = membros.filter((m) => m.user_id !== origem?.user_id && m.scim_active !== false);
   const dados = contagens.data;
-  const total = dados ? dados.empresas + dados.negocios + dados.tarefas + dados.atividades : 0;
+  const total = dados ? totalDeRegistros(dados) : 0;
 
   const handleTransferir = async () => {
     if (!origem || !destino) return;
@@ -70,7 +56,7 @@ export const TransferRecordsDialog = ({
       const resultado = await reatribuir.mutateAsync({ de: origem.user_id, para: destino });
       toast({
         title: "Registros transferidos",
-        description: `${resultado.empresas} empresas, ${resultado.negocios} negocios, ${resultado.tarefas} tarefas e ${resultado.atividades} atividades agora sao do novo responsavel.`,
+        description: `${resultado.empresas} empresas, ${resultado.negocios} negocios, ${resultado.tarefas} tarefas, ${resultado.atividades} atividades e ${resultado.campanhas} campanhas agora sao do novo responsavel.`,
       });
       setDestino("");
       onOpenChange(false);
@@ -88,7 +74,7 @@ export const TransferRecordsDialog = ({
             Transferir registros
           </DialogTitle>
           <DialogDescription>
-            Move empresas, negocios, tarefas e atividades de {origem?.nome ?? "um membro"} para outro membro
+            Move empresas, negocios, tarefas, atividades e campanhas de {origem?.nome ?? "um membro"} para outro membro
             do workspace. Util quando alguem sai do time e o historico nao pode ficar sem dono.
           </DialogDescription>
         </DialogHeader>
@@ -101,12 +87,7 @@ export const TransferRecordsDialog = ({
             ) : contagens.error ? (
               <p className="text-destructive">Nao foi possivel contar os registros.</p>
             ) : (
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5">
-                <li>Empresas: <span className="font-semibold text-foreground">{dados?.empresas ?? 0}</span></li>
-                <li>Negocios: <span className="font-semibold text-foreground">{dados?.negocios ?? 0}</span></li>
-                <li>Tarefas: <span className="font-semibold text-foreground">{dados?.tarefas ?? 0}</span></li>
-                <li>Atividades: <span className="font-semibold text-foreground">{dados?.atividades ?? 0}</span></li>
-              </ul>
+              <ListaDeRegistros dados={dados} />
             )}
           </div>
 
