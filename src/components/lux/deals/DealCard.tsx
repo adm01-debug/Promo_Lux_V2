@@ -56,6 +56,16 @@ export function DealCard({ deal, onClick, prediction }: Props) {
       {...attributes}
       {...listeners}
       onClick={onClick}
+      role="button"
+      tabIndex={0}
+      aria-label={`Abrir negócio ${deal.title}`}
+      onKeyDown={(evento) => {
+        // Enter abre o negócio sem arrastar: o dnd-kit usa teclado no handles.
+        if (evento.key === "Enter" && evento.target === evento.currentTarget) {
+          evento.preventDefault();
+          onClick();
+        }
+      }}
       whileHover={{ y: -2 }}
       className={cn(
         "glass rounded-lg p-3 cursor-grab active:cursor-grabbing border border-border/40",

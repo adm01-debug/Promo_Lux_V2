@@ -8,6 +8,7 @@ import { SafeHTML } from "@/components/lux/SafeHTML";
 import { EmailVerifyBadge } from "@/components/lux/lusha/EmailVerifyBadge";
 import { getScoreTextClass, getScoreBgClass, lifecycleLabel, lifecycleBadgeClass, type LifecycleStage } from "@/components/lux/company-filters-utils";
 import { SeloVisibilidade } from "@/components/lux/SeloVisibilidade";
+import { aoTeclarAbrir } from "@/lib/teclado";
 
 interface Company {
   id: string;
@@ -66,8 +67,12 @@ export const CompanyTableRow = ({ company, index, isSelected, searchQuery, onSel
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
     transition={{ delay: index * 0.02 }}
-    className={`hover:bg-secondary/20 transition-colors group cursor-pointer ${isSelected ? "bg-primary/5" : ""}`}
+    className={`hover:bg-secondary/20 transition-colors group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${isSelected ? "bg-primary/5" : ""}`}
     onClick={() => onOpen(company)}
+    role="button"
+    tabIndex={0}
+    aria-label={`Abrir ${company.name}`}
+    onKeyDown={aoTeclarAbrir(() => onOpen(company))}
   >
     <td className="p-3" onClick={(e) => e.stopPropagation()}>
       <Checkbox checked={isSelected} onCheckedChange={onSelect} className="h-4 w-4" />
