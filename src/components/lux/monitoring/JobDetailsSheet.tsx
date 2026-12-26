@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/dialog";
 import type { Tables } from "@/integrations/supabase/types";
 import type { LucideIcon } from "lucide-react";
+import { reportarErroNoNavegador } from "@/lib/reportarErroNoNavegador";
 
 interface JobDetailsSheetProps {
   jobId: string | null;
@@ -208,7 +209,7 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
       if (error) throw error;
       toast({ title: "Sucesso", description: "Etapa reiniciada com sucesso." });
     } catch (error) {
-      console.error("Retry step error:", error);
+      reportarErroNoNavegador("retry de etapa do job", error);
       toast({ title: "Erro", description: "Falha ao reiniciar etapa.", variant: "destructive" });
     }
   };
