@@ -7,12 +7,17 @@ interface UseKeyboardShortcutsOptions {
   onNavigate: (view: View) => void;
   onToggleSidebar: () => void;
   onBack?: () => void;
+  /** O23-atalho-avancar: Alt+→ avança no histórico, como o botão Avançar promete. */
+  onForward?: () => void;
+  canGoForward?: boolean;
 }
 
 export function useKeyboardShortcuts({
   onNavigate,
   onToggleSidebar,
   onBack,
+  onForward,
+  canGoForward = false,
 }: UseKeyboardShortcutsOptions) {
   const handler = useCallback(
     (e: KeyboardEvent) => {
@@ -47,6 +52,13 @@ export function useKeyboardShortcuts({
         }
       }
 
+      // Alt + → → avançar no histórico (o botão Avançar anuncia este atalho)
+      if (e.altKey && e.code === "ArrowRight" && canGoForward && onForward) {
+        e.preventDefault();
+        onForward();
+        return;
+      }
+
       // Alt + D → dashboard
       if (e.altKey && letra === "d") {
         e.preventDefault();
@@ -70,7 +82,7 @@ export function useKeyboardShortcuts({
         }
       }
     },
-    [onNavigate, onToggleSidebar, onBack]
+    [onNavigate, onToggleSidebar, onBack, onForward, canGoForward]
   );
 
   useEffect(() => {
