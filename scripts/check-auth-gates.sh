@@ -12,6 +12,10 @@
 # dele é o Postgres descartável do replay (`supabase db start`), não a conexão
 # de leitura de produção usada pelo job "Database Guards".
 #
+# Pelo mesmo motivo (escrevem e desfazem), rodam aqui também as provas de LGPD
+# (`scripts/sql/check-dsar-erasure.sql`, A-124) e da página pública /status
+# (`supabase/tests/status_page_incidente_publico.sql`).
+#
 # Uso:
 #   supabase db start
 #   SUPABASE_DB_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres \
@@ -36,3 +40,11 @@ fi
 echo "▶ Verificando limite de tentativas de login e segundo fator de admin…"
 psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$SCRIPT_DIR/sql/check-auth-gates.sql"
 echo "✅ Portões de autenticação conforme o esperado."
+
+echo "▶ Verificando exportação e exclusão de dados do titular (LGPD)…"
+psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$SCRIPT_DIR/sql/check-dsar-erasure.sql"
+echo "✅ Exportação e exclusão LGPD conforme o esperado."
+
+echo "▶ Verificando que incidente interno não vaza na página pública /status…"
+psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$SCRIPT_DIR/../supabase/tests/status_page_incidente_publico.sql"
+echo "✅ Página pública /status conforme o esperado."
