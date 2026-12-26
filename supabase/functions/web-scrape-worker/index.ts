@@ -31,6 +31,7 @@ import {
   isAllowed,
   cacheDeRobotsAindaVale,
   linhaDeCacheDeRobots,
+  corpoDeRobots,
   type RobotsPolicy,
 } from "../_shared/web-scrape/robots.ts";
 import { extractContent } from "../_shared/web-scrape/html-to-markdown.ts";
@@ -102,7 +103,7 @@ async function getRobotsPolicy(supabase: SupabaseClient, host: string, origin: s
   try {
     const res = await fetchWithTimeout(`${origin}/robots.txt`, 5_000);
     httpStatus = res.status;
-    if (res.ok) body = (await lerTextoComTeto(res, 200_000)).texto;
+    if (res.ok) body = corpoDeRobots(await lerTextoComTeto(res, 200_000));
   } catch (e) {
     log("warn", "robots_fetch_failed", { host, error: (e as Error).message });
   }
