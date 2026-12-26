@@ -94,8 +94,8 @@ export async function createNonAdminUserFixture(
   const admin = createClient(ctx.supabaseUrl, ctx.serviceKey, CLIENT_OPTS);
   const suffix = makeIdSuffix("rls-noadmin");
   const email = `${suffix}@test.local`;
-  // Senha descartável por fixture (A-002): era fixa em contas reais do auth.
-  const password = `Aa1!${crypto.randomUUID()}${crypto.randomUUID()}`;
+  // Senha descartável por fixture (A-002); o Auth recusa mais de 72 caracteres.
+  const password = `Aa1!${crypto.randomUUID()}`;
 
   const { data: created, error: createErr } = await admin.auth.admin.createUser({
     email,
@@ -149,8 +149,8 @@ export async function createAdminUserFixture(
   const admin = createClient(ctx.supabaseUrl, ctx.serviceKey, CLIENT_OPTS);
   const suffix = makeIdSuffix("rls-admin");
   const email = `${suffix}@test.local`;
-  // Senha descartável por fixture (A-002): era fixa em contas reais do auth.
-  const password = `Aa1!${crypto.randomUUID()}${crypto.randomUUID()}`;
+  // Senha descartável por fixture (A-002); o Auth recusa mais de 72 caracteres.
+  const password = `Aa1!${crypto.randomUUID()}`;
   const slug = `org-${suffix}`;
 
   const { data: created, error: createErr } = await admin.auth.admin.createUser({
@@ -204,6 +204,17 @@ export async function createAdminUserFixture(
     throw new Error(
       `createAdminUserFixture: linha admin não persistiu (${checkErr?.message ?? "row not found"})`,
     );
+  }
+
+  // A rota exige admin de PLATAFORMA (A-002): admin da organização não basta.
+  // O deleteUser da limpeza leva esta linha junto (FK com CASCADE).
+  const { error: roleErr } = await admin
+    .from("user_roles")
+    .upsert({ user_id: userId, role: "admin" }, { onConflict: "user_id,role" });
+  if (roleErr) {
+    await safeRun(admin.from("organizations").delete().eq("id", organizationId));
+    await safeRun(admin.auth.admin.deleteUser(userId));
+    throw new Error(`createAdminUserFixture: grant platform admin failed: ${roleErr.message}`);
   }
 
   const userClient = createClient(ctx.supabaseUrl, ctx.anonKey, CLIENT_OPTS);
