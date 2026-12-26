@@ -1333,4 +1333,77 @@ BEGIN
 END;
 $$;
 
+-- ---------------------------------------------------------------------------
+-- 32. A-068: webhook dispara para mudanca de qualquer membro da organizacao
+-- ---------------------------------------------------------------------------
+DO $$
+DECLARE
+  _org   uuid := gen_random_uuid();
+  _outra uuid := gen_random_uuid();
+  _ana   uuid := gen_random_uuid();  -- cadastrou o webhook
+  _bia   uuid := gen_random_uuid();  -- colega
+  _caio  uuid := gen_random_uuid();  -- outra organizacao
+  _wh    uuid := gen_random_uuid();
+  _wh_caio uuid := gen_random_uuid();
+  _emp   uuid := gen_random_uuid();
+  _txt   text;
+BEGIN
+  INSERT INTO auth.users (id, email)
+  VALUES (_ana, 'ana-a068@exemplo.com'), (_bia, 'bia-a068@exemplo.com'), (_caio, 'caio-a068@exemplo.com');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'A068', 'a068-' || _org, _ana), (_outra, 'A068 b', 'a068-' || _outra, _caio);
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _ana, 'admin'), (_org, _bia, 'sdr'), (_outra, _caio, 'admin') ON CONFLICT DO NOTHING;
+
+  INSERT INTO public.webhooks (id, organization_id, user_id, name, url, events, active, deleted_at)
+  VALUES
+    (_wh, _org, _ana, 'a068', 'https://exemplo.com/a',
+     ARRAY['companies.insert', 'companies.update', 'companies.delete'], true, NULL),
+    (_wh_caio, _outra, _caio, 'a068 b', 'https://exemplo.com/b', ARRAY['companies.insert'], true, NULL),
+    (gen_random_uuid(), _org, _ana, 'a068 desligado', 'https://exemplo.com/c', ARRAY['companies.insert'], false, NULL),
+    (gen_random_uuid(), _org, _ana, 'a068 lixeira', 'https://exemplo.com/d', ARRAY['companies.insert'], true, now()),
+    (gen_random_uuid(), _org, _ana, 'a068 outro evento', 'https://exemplo.com/e', ARRAY['deals.insert'], true, NULL);
+
+  INSERT INTO public.companies (id, organization_id, user_id, name) VALUES (_emp, _org, _bia, 'Empresa da colega');
+  UPDATE public.companies SET name = 'Empresa da colega 2' WHERE id = _emp;
+  DELETE FROM public.companies WHERE id = _emp;
+
+  SELECT string_agg(d.event, ' ' ORDER BY d.event) INTO _txt
+    FROM public.webhook_deliveries d
+   WHERE d.webhook_id = _wh AND d.user_id = _ana AND d.organization_id = _org
+     AND d.payload -> 'data' ->> 'user_id' = _bia::text;
+  IF _txt IS DISTINCT FROM 'companies.delete companies.insert companies.update' THEN
+    RAISE EXCEPTION 'FALHOU 32a: mudanca da colega nao chegou ao webhook da organizacao em nome do dono: %', _txt;
+  END IF;
+  IF EXISTS (SELECT 1 FROM public.webhook_deliveries d
+              WHERE d.organization_id = _org AND d.webhook_id <> _wh) THEN
+    RAISE EXCEPTION 'FALHOU 32b: webhook desligado, na lixeira ou sem o evento recebeu entrega';
+  END IF;
+  IF EXISTS (SELECT 1 FROM public.webhook_deliveries d WHERE d.organization_id = _outra) THEN
+    RAISE EXCEPTION 'FALHOU 32c: outra organizacao recebeu evento alheio';
+  END IF;
+  SELECT string_agg(DISTINCT k, ' ' ORDER BY k) INTO _txt
+    FROM public.webhook_deliveries d, jsonb_object_keys(d.payload) k WHERE d.webhook_id = _wh;
+  IF _txt IS DISTINCT FROM 'data event timestamp' THEN
+    RAISE EXCEPTION 'FALHOU 32d: formato do payload mudou: %', _txt;
+  END IF;
+
+  INSERT INTO public.companies (organization_id, user_id, name) VALUES (_outra, _caio, 'Empresa de fora');
+  IF EXISTS (SELECT 1 FROM public.webhook_deliveries d
+              WHERE d.webhook_id = _wh AND d.payload -> 'data' ->> 'organization_id' = _outra::text)
+     OR (SELECT count(*) FROM public.webhook_deliveries d WHERE d.webhook_id = _wh_caio) <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 32e: evento de uma organizacao nao ficou so nela';
+  END IF;
+
+  PERFORM set_config('lux.exclusao_de_workspace', 'on', true);
+  INSERT INTO public.companies (organization_id, user_id, name) VALUES (_org, _bia, 'Durante a exclusao');
+  PERFORM set_config('lux.exclusao_de_workspace', '', true);
+  IF (SELECT count(*) FROM public.webhook_deliveries d WHERE d.organization_id = _org) <> 3 THEN
+    RAISE EXCEPTION 'FALHOU 32f: exclusao de workspace voltou a disparar webhook';
+  END IF;
+
+  RAISE NOTICE 'OK: webhook recebe mudanca de qualquer membro e so da propria organizacao';
+END;
+$$;
+
 ROLLBACK;
