@@ -1402,6 +1402,30 @@ BEGIN
     RAISE EXCEPTION 'FALHOU 32f: exclusao de workspace voltou a disparar webhook';
   END IF;
 
+  -- 32g: o corpo sai na versao de contrato do cadastro (PR #793). Onde a coluna
+  -- e webhook_envelope ainda nao existem, entram dubles (o ROLLBACK desfaz).
+  ALTER TABLE public.webhooks ADD COLUMN IF NOT EXISTS contract_version text NOT NULL DEFAULT 'v1';
+  IF to_regprocedure('public.webhook_envelope(text,uuid,text,jsonb,uuid,timestamptz)') IS NULL THEN
+    CREATE FUNCTION public.webhook_envelope(text, uuid, text, jsonb, uuid, timestamptz)
+    RETURNS jsonb LANGUAGE sql AS $f$
+      SELECT CASE WHEN $1 = 'v2' THEN jsonb_build_object('contract_version', $1, 'id', $2, 'data', $4)
+                  ELSE jsonb_build_object('event', $3, 'data', $4, 'timestamp', $6) END
+    $f$;
+  END IF;
+  _wh := gen_random_uuid();
+  INSERT INTO public.webhooks (id, organization_id, user_id, name, url, events, contract_version)
+  VALUES (_wh, _org, _ana, 'a068 v2', 'https://exemplo.com/f', ARRAY['companies.insert'], 'v2');
+  INSERT INTO public.companies (organization_id, user_id, name) VALUES (_org, _bia, 'Empresa em v2');
+  IF NOT EXISTS (SELECT 1 FROM public.webhook_deliveries d
+                  WHERE d.webhook_id = _wh AND d.payload ->> 'contract_version' = 'v2'
+                    AND d.payload ->> 'id' = d.id::text) THEN
+    RAISE EXCEPTION 'FALHOU 32g: webhook v2 nao recebeu o corpo v2';
+  END IF;
+  IF EXISTS (SELECT 1 FROM public.webhook_deliveries d
+              WHERE d.organization_id = _org AND d.webhook_id <> _wh AND d.payload ? 'contract_version') THEN
+    RAISE EXCEPTION 'FALHOU 32h: webhook v1 recebeu corpo v2';
+  END IF;
+
   RAISE NOTICE 'OK: webhook recebe mudanca de qualquer membro e so da propria organizacao';
 END;
 $$;
