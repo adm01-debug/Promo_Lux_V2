@@ -46,8 +46,13 @@ vi.mock("@/hooks/use-toast", () => ({
   ToastProvider: ({ children }: { children: ReactNode }) => children,
 }));
 
+// E093: o painel pergunta antes de ligar/desligar; o teste responde "sim"
+// e executa a ação, como o ConfirmProvider faz.
 vi.mock("@/hooks/useConfirmarAcao", () => ({
-  useConfirmarAcao: () => () => Promise.resolve(true),
+  useConfirmarAcao: () => async (_pedido: unknown, acao: () => unknown) => {
+    await acao();
+    return true;
+  },
 }));
 
 vi.mock("@/hooks/usePermissions", () => ({
