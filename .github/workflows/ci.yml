@@ -255,6 +255,20 @@ jobs:
         # 50; eram 4 quando o guard foi escrito).
         run: node scripts/ci/check-org-wrapper.mjs --strict
 
+      - name: "Guard: PR que muda comportamento acrescenta linha no CHANGELOG"
+        # Regra do CONTRIBUTING.md. So roda em pull_request: compara com
+        # origin/main e reprova quando o PR toca src/, supabase/functions/,
+        # supabase/migrations/ ou scripts/ sem item novo em [Unreleased].
+        # Era o unico guard documentado que nenhum workflow executava.
+        if: github.event_name == 'pull_request'
+        env:
+          # O script le GITHUB_BASE_REF (ou CHANGELOG_BASE); sem ele a base
+          # "nao e encontrada" e o guard passa em silencio.
+          GITHUB_BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          node scripts/ci/check-changelog.mjs
+
       - name: "Guard: texto com encoding corrompido (etapa 253)"
         # Etapa 253 do docs/qa/04-PLANO.md (achado G3-1). Arquivo gravado em
         # outro charset nao quebra o build, so aparece errado na tela e no
