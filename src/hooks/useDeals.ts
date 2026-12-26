@@ -352,6 +352,39 @@ export interface DealTask {
   snoozed_until: string | null;
 }
 
+/**
+ * G02-Q1 / E091 — Desfazer da exclusão de tarefa.
+ *
+ * `deal_tasks` não tem lixeira, então desfazer é reinserir a linha lida antes
+ * do delete. Só os campos que a tela edita vão no insert: `id`, `created_at` e
+ * `organization_id` são do banco. Um campo novo que apareça na tabela fica de
+ * fora de propósito — copiar `select("*")` às cegas quebraria o insert quando a
+ * coluna não for gravável.
+ */
+export const CAMPOS_RESTAURAVEIS_DA_TAREFA = [
+  "deal_id",
+  "title",
+  "description",
+  "due_at",
+  "remind_at",
+  "priority",
+  "assigned_to",
+  "recurrence",
+  "completed",
+  "completed_at",
+  "snoozed_until",
+] as const satisfies readonly (keyof DealTask)[];
+
+export function tarefaParaReinserir(original: DealTask): Record<string, unknown> {
+  const linha: Record<string, unknown> = {};
+  for (const campo of CAMPOS_RESTAURAVEIS_DA_TAREFA) {
+    linha[campo] = original[campo] ?? null;
+  }
+  // `title` é NOT NULL no banco, então nunca vira `null`.
+  linha.title = original.title;
+  return linha;
+}
+
 export function useDealTasks(dealId?: string | null) {
   const { user } = useAuth();
   const { activeOrgId } = useActiveOrganization();
@@ -428,12 +461,45 @@ export function useDealTasks(dealId?: string | null) {
 
   const deleteTask = useMutation({
     mutationFn: async (id: string) => {
+      // G02-Q1 / E091: guardar a linha antes de apagar para poder recriar no
+      // "Desfazer". A tabela não tem coluna de lixeira, então o desfazer é um
+      // insert com os mesmos campos.
+      const { data: original, error: lerErro } = await db
+        .from("deal_tasks")
+        .select("*")
+        .eq("id", id)
+        .maybeSingle();
+      if (lerErro) throw lerErro;
       const { error } = await db.from("deal_tasks").delete().eq("id", id);
       if (error) throw error;
+      return (original ?? null) as DealTask | null;
     },
-    onSuccess: () => {
+    onSuccess: (original) => {
       qc.invalidateQueries({ queryKey: ["deal_tasks"] });
-      toast.success("Tarefa removida");
+      if (!original) {
+        toast.success("Tarefa removida");
+        return;
+      }
+      toast.success("Tarefa removida", {
+        description: original.title,
+        duration: 8000,
+        action: {
+          label: "Desfazer",
+          onClick: () => {
+            void db
+              .from("deal_tasks")
+              .insert(tarefaParaReinserir(original))
+              .then(({ error }) => {
+                if (error) {
+                  toast.error("Não foi possível desfazer", { description: traduzirErroTecnico(error) });
+                  return;
+                }
+                qc.invalidateQueries({ queryKey: ["deal_tasks"] });
+                toast.success("Tarefa restaurada");
+              });
+          },
+        },
+      });
     },
     onError: (e: Error) => toast.error("Não foi possível remover a tarefa", { description: traduzirErroTecnico(e) }),
   });

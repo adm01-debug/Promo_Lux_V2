@@ -3,6 +3,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "
 import { useQuery } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { baixarRelatorioDoJob } from "@/lib/jobReportCsv";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { supabase } from "@/integrations/supabase/client";
@@ -20,8 +21,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Input } from "@/components/ui/input";
 import { DataError } from "@/components/lux/DataError";
 import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
-  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useRealtimeJobDetails } from "@/hooks/useRealtimeJobDetails";
 import { 
@@ -59,9 +58,10 @@ type JobStage = {
 };
 
 export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetailsSheetProps) => {
+  // A-094: excluir a execução pede confirmação antes de ir ao banco.
+  const confirmarAcao = useConfirmarAcao();
   const { toast } = useToast();
   const { activeOrgId } = useActiveOrganization();
-  const [confirmandoExclusao, setConfirmandoExclusao] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [selectedStep, setSelectedStep] = useState<JobStage | null>(null);
@@ -293,41 +293,17 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
                 <Button variant="outline" size="icon" className="h-9 w-9 rounded-full" onClick={exportCSV} disabled={!results?.length} title="Exportar CSV" aria-label="Exportar CSV">
                   <Download className="h-4 w-4" />
                 </Button>
-                <Button
-                  aria-label="Excluir execução"
-                  variant="ghost"
-                  size="icon"
-                  className="h-9 w-9 rounded-full text-destructive hover:bg-destructive/10"
-                  title="Excluir execução"
-                  // A-094: o delete é hard delete e o ícone fica colado nos de imprimir
-                  // e exportar — um clique errado apagava a coleta sem pergunta.
-                  // AlertDialog local, e não useConfirmarAcao: aquele hook exige o
-                  // ConfirmProvider na árvore e derrubaria qualquer render fora dela.
-                  onClick={() => setConfirmandoExclusao(true)}
-                >
+                <Button aria-label="Excluir" variant="ghost" size="icon" className="h-9 w-9 rounded-full text-destructive hover:bg-destructive/10" onClick={() => void confirmarAcao(
+                  {
+                    titulo: "Excluir esta execução?",
+                    descricao: "A execução e os resultados dela somem, sem volta.",
+                    rotulo: "Excluir execução",
+                  },
+                  () => handleAction('delete'),
+                )}>
                   <Trash2 className="h-4 w-4" />
                 </Button>
 
-                <AlertDialog open={confirmandoExclusao} onOpenChange={setConfirmandoExclusao}>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>Excluir esta execução?</AlertDialogTitle>
-                      <AlertDialogDescription>
-                        A execução &quot;{job?.name || (job?.id ?? "").slice(0, 8) || "selecionada"}&quot; e o
-                        histórico dela são apagados em definitivo. Não há como recuperar.
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                      <AlertDialogAction
-                        onClick={() => handleAction('delete')}
-                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                      >
-                        Excluir em definitivo
-                      </AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
               </div>
             </div>
           </SheetHeader>
