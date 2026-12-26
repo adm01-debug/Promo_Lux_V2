@@ -1333,4 +1333,54 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 31) E010 / A-014: rotina de plataforma nao aceita admin de organizacao
+-- -----------------------------------------------------------------------------
+-- `assert_service_or_admin()` aceita 'admin' de qualquer empresa; ficou so no
+-- reprocessamento e na LGPD, onde o escopo ja e por organizacao. Checagem de
+-- codigo pelo mesmo motivo do bloco 18 (o guard roda como `postgres`).
+-- =============================================================================
+DO $$
+DECLARE
+  _nome text;
+  _total integer;
+  _sem_trava text;
+  _frouxas text;
+BEGIN
+  FOREACH _nome IN ARRAY ARRAY[
+    'cron_http_resumo', 'evaluate_partition_policies', 'pg_catalog_rls_tables',
+    'pg_columns_for_insert', 'pg_net_health'
+  ] LOOP
+    SELECT count(*), string_agg(p.oid::regprocedure::text, ', ')
+             FILTER (WHERE p.prosrc !~* 'PERFORM\s+public\.assert_service_or_platform_admin\(\)')
+      INTO _total, _sem_trava
+      FROM pg_proc p
+     WHERE p.pronamespace = 'public'::regnamespace
+       AND p.proname = _nome;
+
+    IF _total = 0 THEN
+      RAISE EXCEPTION 'FALHOU 31: funcao % sumiu -- a trava da E010 foi junto', _nome;
+    END IF;
+
+    IF _sem_trava IS NOT NULL THEN
+      RAISE EXCEPTION 'FALHOU 31b: % sem a trava de admin da plataforma', _sem_trava;
+    END IF;
+  END LOOP;
+
+  SELECT string_agg(p.proname, ', ' ORDER BY p.proname) INTO _frouxas
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.prosrc ~* 'PERFORM\s+(public\.)?assert_service_or_admin\s*\('
+     AND p.proname NOT IN (
+       'replay_dead_letter_batch', 'replay_instagram_dead_letter_batch',
+       'replay_web_dead_letter_batch', 'erase_subject_data',
+       'process_due_account_deletions');
+  IF _frouxas IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 31c: trava que aceita admin de organizacao fora de reprocessamento/LGPD: %', _frouxas;
+  END IF;
+
+  RAISE NOTICE 'OK: rotinas de plataforma exigem admin da plataforma';
+END;
+$$;
+
 ROLLBACK;
