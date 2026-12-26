@@ -22,6 +22,19 @@ export function registrarAviso(escopo: string, erro: unknown, contexto?: unknown
   reportarErro("query", { message: `[${escopo}] ${descrever(erro)}` });
 }
 
+/**
+ * Variante para falha de configuracao, que o usuario ve como alerta de tela.
+ * Em desenvolvimento continua em `console.error` (e erro de configuracao,
+ * nao aviso) para manter o contrato travado em `validarEnv.test.ts`.
+ */
+export function registrarFalha(escopo: string, mensagem: string): void {
+  if (import.meta.env.DEV) {
+    console.error(`[${escopo}] ${mensagem}`);
+    return;
+  }
+  reportarErro("query", { message: `[${escopo}] ${descrever(mensagem)}` });
+}
+
 function descrever(erro: unknown): string {
   if (erro instanceof Error) return erro.message || erro.name;
   if (typeof erro === "string") return erro;

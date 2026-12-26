@@ -11,7 +11,7 @@
  * de exemplo em .env.test.
  */
 
-import { registrarAviso } from "@/lib/registrarAviso";
+import { registrarAviso, registrarFalha } from "@/lib/registrarAviso";
 export interface EnvLike {
   readonly VITE_SUPABASE_URL?: string;
   readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string;
@@ -68,7 +68,7 @@ export function validarEnvNaInicializacao(env: EnvLike): VariavelObrigatoria[] {
   if (ausentes.length === 0) return ausentes;
 
   const mensagem = mensagemConfiguracaoAusente(ausentes);
-  registrarAviso("Configuracao", mensagem);
+  registrarFalha("Configuracao", mensagem);
 
   const raiz =
     typeof document !== "undefined" ? document.getElementById("root") : null;

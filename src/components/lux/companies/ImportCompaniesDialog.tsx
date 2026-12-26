@@ -11,6 +11,7 @@ import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { supabase } from "@/integrations/supabase/client";
 import { companySchema } from "@/lib/schemas/company";
 import {
+import { registrarAviso } from "@/lib/registrarAviso";
   COMPANY_IMPORT_FIELDS, decodeCsv, parseCsv, suggestMapping, type CompanyImportField,
 } from "@/lib/csv-import";
 
@@ -181,9 +182,9 @@ export const ImportCompaniesDialog = () => {
           invalid_count: res.invalid,
           errors: res.errors,
         } as never);
-        if (logErr) console.warn("bulk_imports log falhou:", logErr.message);
+        if (logErr) registrarAviso("ImportCompaniesDialog", "bulk_imports log falhou", logErr.message);
       } catch (logEx) {
-        console.warn("bulk_imports log falhou:", logEx);
+        registrarAviso("ImportCompaniesDialog", "bulk_imports log falhou", logEx);
       }
 
       setPending(null);

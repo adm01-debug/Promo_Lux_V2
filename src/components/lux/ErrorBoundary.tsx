@@ -4,6 +4,7 @@ import { AlertCircle, RefreshCcw, Home, LifeBuoy } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { reportarErro } from "@/lib/reportarErro";
 import { HELP_DESTINATIONS } from "@/lib/helpLinks";
+import { registrarAviso } from "@/lib/registrarAviso";
 
 interface Props {
   children: ReactNode;
@@ -29,7 +30,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error("Uncaught error:", error, errorInfo);
+    registrarAviso("ErrorBoundary", "erro nao tratado", error);
     // Etapa 291: erro de renderização não passa pelo listener global de `error`;
     // sem este envio, a tela de erro só existia para o usuário que a viu.
     reportarErro("react", error);

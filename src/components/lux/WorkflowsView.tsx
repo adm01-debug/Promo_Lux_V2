@@ -1,5 +1,6 @@
 import { db } from "@/integrations/supabase/withOrg";
-import { exigirLinhaGravada } from "@/lib/write-guard";\nimport { registrarAviso } from "@/lib/registrarAviso";
+import { exigirLinhaGravada } from "@/lib/write-guard";
+import { registrarAviso } from "@/lib/registrarAviso";
 import { useState } from "react";
 import { useAcaoDeAtalho } from "@/lib/acaoDeAtalho";
 import { ViewSkeleton } from "@/components/lux/ViewSkeleton";
