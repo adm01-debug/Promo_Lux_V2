@@ -1,37 +1,8 @@
 import {
-  LayoutDashboard, Target, Workflow, Building2, BarChart3, Radar,
-  Mail, Bot, MapPin, Globe, Users, Search, Settings, Database, Users2, Kanban, Webhook, ShieldAlert, ShieldCheck, Activity, Trash2, ShieldOff,
-  HelpCircle, Keyboard, LifeBuoy, FileText, Radio, Truck,
+  Activity, BarChart3, Bot, Building2, Database, FileText, Globe, HelpCircle, Kanban, Keyboard, LayoutDashboard, LifeBuoy, Mail, MapPin, Radar, Radio, Search, Settings, ShieldAlert, ShieldCheck, ShieldOff, Target, Trash2, Truck, Users, Users2, Webhook, Workflow,
 } from "lucide-react";
 import type { View } from "@/hooks/useNavigationHistory";
 import { HELP_DESTINATIONS } from "@/lib/helpLinks";
-
-export const VIEW_ICONS: Record<View, React.ElementType> = {
-  dashboard: LayoutDashboard,
-  analytics: BarChart3,
-  icp: Target,
-  companies: Building2,
-  intent: Radar,
-  stakeholders: Users,
-  workflows: Workflow,
-  gmaps: MapPin,
-  "scrape-results": Database,
-  map: Globe,
-  campaigns: Mail,
-  "ai-agent": Bot,
-  organizations: Users2,
-  settings: Settings,
-  deals: Kanban,
-  integrations: Webhook,
-  "org-violations": ShieldAlert,
-  "rls-discovery": ShieldCheck,
-  monitoring: Activity,
-  automations: Radio,
-  "recycle-bin": Trash2,
-  suppressions: ShieldOff,
-  lusha: Search,
-  espelho: Truck,
-};
 
 export const VIEW_LABELS: Record<View, string> = {
   dashboard: "Dashboard",

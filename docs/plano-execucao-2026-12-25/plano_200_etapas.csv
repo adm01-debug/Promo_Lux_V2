@@ -96,7 +96,7 @@ E094,Permitir escolher o ponto central do raio no mapa,4,A-107,front,R1,M,E001,E
 E095,Retirar a permissão do navegador para um mapa que não é mais usado,4,A-073,front,R1,P,E001,E090 E091 E092 E093,,não,concluida,,#773,,2026-12-26
 E096,Remover o login antigo da Lovable e 7 sobras de tela sem uso,4,A-110 O23-lovable-index O23-ActionFeedback O23-TableSkeleton O23-VIEW_ICONS O23-getScoreTierLabel O23-isLostStage O23-TIER_LABEL O23-DeliveryStatus,front,R0,P,E001,E099 E100 E101 E102,,não,concluida,,#775,,2026-12-26
 E097,Remover 9 funções e tipos sem uso dos dados e papéis,4,O23-staleCronNames O23-useRecentCompanies O23-useMembershipAuditLog O23-dlqCategoryRetryable O23-sanitizeInput O23-sanitizeEmail O23-FeatureFlag O23-WebScrapePaginaDescoberta O23-atalhos-de-papel,front,R0,P,E096,E099 E100 E101 E102,,não,pendente,,,,
-E098,Avisar no CI quando surgir exportação sem uso,4,A-110,ci,R3,P,E097,E099 E100 E101 E102,,sim,pendente,,,,
+E098,Avisar no CI quando surgir exportação sem uso,4,A-110,ci,R3,P,E097,E099 E100 E101 E102,,sim,concluida,claude,,pendente,
 E099,"Ligar 3 recursos prontos: dia do aquecimento, empresa no contato e atalho Avançar",4,O23-WarmupState O23-companyNome O23-atalho-avancar,front,R1,P,E001,E096 E097 E098 E100,,concluido,claude,#804,pendente,2026-12-26,
 E100,Mostrar a linha do tempo no cartão do contato,4,G02-B3,front,R1,M,E001,E096 E097 E098 E099,,não,pendente,,,,
 E101,Filtrar empresas sem CNPJ e reenriquecer quando ele for preenchido,4,G02-D8,front,R1,P,E001,E096 E097 E098 E102,,não,pendente,,,,
