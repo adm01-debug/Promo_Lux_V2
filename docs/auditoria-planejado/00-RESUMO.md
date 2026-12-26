@@ -74,7 +74,7 @@ Cada item aponta o bloco onde está a evidência completa (`arquivo:linha`). Sta
 38. **P** — Backoff real dos webhooks é 30s/2m/8m/30m (`webhook-dispatcher/index.ts:28-31`), contra os 1m/5m/15m/1h/6h prometidos em `docs/webhooks.md`; há retry também em erro 4xx. [04, 05]
 39. **P** — CRM: HubSpot só mão única, só empresas, só botão manual (o doc fala em cron); Bitrix só push. [02]
 40. **A** — Salesforce, Pipedrive e RD Station. [02]
-41. **A** — `lusha_credit_usage_log` e `lusha_dm_search_history` não têm nenhum escritor; a UI lê e assina realtime nelas; não há teto de gasto Lusha (PR #276 aberta). [04, 05, 06, 07]
+41. **A** — `lusha_credit_usage_log` e `lusha_dm_search_history` não têm nenhum escritor; a UI lê e assina realtime nelas; não há teto de gasto Lusha (PR #276 aberta). [04, 05, 06, 07] **Errata (E053, 2026-12-26):** as duas têm escritor — `lusha_credit_usage_log` em `supabase/functions/_shared/lusha-credit-log.ts` e `lusha_dm_search_history` na tela do Oráculo (`LushaIntelligenceView.tsx`, `startHistory`); ver A-183.
 42. **A** — Nenhuma das ~25 chamadas a serviços externos tem timeout (etapas 181–190). [04]
 43. **P** — Mock Apify é código morto (o worker usa HikerAPI, `instagram-worker/index.ts:19`, e grava `raw: null`); `instagram-enqueue` não tem chamador no front. [05]
 44. **P** — Índice único total `(organization_id, linkedin_public_id)`: no repo só existe a versão parcial (`20260715164721_*.sql:21-23`); um replay das migrations devolve o erro 42P10 no `onConflict` do Oracle e da `lusha-search`. [05]
