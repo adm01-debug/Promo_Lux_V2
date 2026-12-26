@@ -5,16 +5,26 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const RAIZ = "src";
-const IGNORAR = [/\.test\.tsx?$/, /\.spec\.tsx?$/, /\/__tests__\//, /\.d\.ts$/, /^src\/integrations\/supabase\/types\.ts$/];
+const IGNORAR = [
+  /\.test\.tsx?$/,
+  /\.spec\.tsx?$/,
+  /\/__tests__\//,
+  /\.d\.ts$/,
+  /^src\/integrations\/supabase\/types\.ts$/,
+];
 
 function arquivos(dir, saida = []) {
   for (const nome of readdirSync(dir)) {
     const caminho = join(dir, nome);
-    if (statSync(caminho).isDirectory()) { arquivos(caminho, saida); continue; }
+    if (statSync(caminho).isDirectory()) {
+      arquivos(caminho, saida);
+      continue;
+    }
     if (!/\.tsx?$/.test(nome)) continue;
     if (IGNORAR.some((r) => r.test(caminho))) continue;
     // Testes também importam de src/test; o que só eles usam não é órfão de produção.
-    if (/(^|\/)__tests__\//.test(caminho) || caminho.startsWith("src/test/")) continue;
+    if (/(^|\/)__tests__\//.test(caminho) || caminho.startsWith("src/test/"))
+      continue;
 
     saida.push(caminho);
   }
@@ -22,7 +32,9 @@ function arquivos(dir, saida = []) {
 }
 
 const arquivosFonte = arquivos(RAIZ);
-const conteudo = new Map(arquivosFonte.map((f) => [f, readFileSync(f, "utf8")]));
+const conteudo = new Map(
+  arquivosFonte.map((f) => [f, readFileSync(f, "utf8")]),
+);
 
 // Conta ocorrências de cada identificador fora do próprio arquivo que o declara.
 function usadoEmOutroArquivo(nome, origem) {
@@ -34,7 +46,8 @@ function usadoEmOutroArquivo(nome, origem) {
   return false;
 }
 
-const DECL = /^export\s+(?:declare\s+)?(?:async\s+)?(?:const|let|function|class|interface|type|enum)\s+([A-Za-z0-9_$]+)/gm;
+const DECL =
+  /^export\s+(?:declare\s+)?(?:async\s+)?(?:const|let|function|class|interface|type|enum)\s+([A-Za-z0-9_$]+)/gm;
 const orfaos = [];
 
 for (const f of arquivosFonte) {
@@ -55,7 +68,9 @@ if (orfaos.length === 0) {
 } else {
   for (const o of orfaos) console.log(`aviso: ${o}`);
   console.log("");
-  console.log("Isto é aviso, não bloqueio (E098). Remova o export, ou documente o uso se ele é consumido por outro pacote.");
+  console.log(
+    "Isto é aviso, não bloqueio (E098). Remova o export, ou documente o uso se ele é consumido por outro pacote.",
+  );
 }
 console.log("::endgroup::");
 if (process.env.GITHUB_STEP_SUMMARY) {
