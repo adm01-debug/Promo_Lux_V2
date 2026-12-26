@@ -34,6 +34,7 @@ export function popupDaEmpresa(company: CompanyWithCoords): string {
             <span style="font-weight:600">IPC Score</span>
             <span style="font-family:monospace;font-weight:700;color:${isQualifiedScore(company.ipc_score) ? "#22c55e" : "#d4a520"}">${formatScore(company.ipc_score)}</span>
           </div>
+          <button type="button" data-usar-como-centro style="width:100%;margin-top:6px;padding:4px;border-radius:6px;border:1px solid #555;background:transparent;color:inherit;font-size:11px;cursor:pointer">Usar como centro do raio</button>
         </div>
       `;
 }
