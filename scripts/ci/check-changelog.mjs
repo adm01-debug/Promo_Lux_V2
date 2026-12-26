@@ -83,7 +83,9 @@ const secao = texto.slice(i, fim ? i + 4 + fim.index : texto.length);
 const base = REF_COMPARADA || BASE;
 let anterior = "";
 try {
-  const noBase = git(["show", `${base}:CHANGELOG.md`]);
+  // A base pode estar gravada com CRLF: normaliza antes de fatiar, senao
+  // /^## \[/m nao acha o cabecalho e a comparacao vira contra vazio.
+  const noBase = git(["show", `${base}:CHANGELOG.md`]).replace(/\r\n/g, "\n");
   const j = /^## \[Unreleased\]/m.exec(noBase);
   if (j) {
     const f = /^## \[/m.exec(noBase.slice(j.index + 4));
@@ -100,7 +102,10 @@ const novos = [...itens(secao)].filter((l) => !doBase.has(l));
 // Sem base legivel (checkout raso) a comparacao acima fica com base vazia:
 // nesse caso exigir item na secao e o maximo que da para provar, e e melhor
 // que passar sem checar nada.
-const registrou = anterior ? novos.length > 0 : itens(secao).size > 0;
+// Se a base puder ser lida, o PR tem de acrescentar item que ela nao tinha.
+// Sem base (checkout raso) exige item na secao: passar calado deixaria a regra
+// sem efeito justamente no CI.
+const registrou = doBase.size > 0 ? novos.length > 0 : itens(secao).size > 0;
 if (!registrou) {
   console.error("FALHOU: a secao '## [Unreleased]' nao ganhou nenhum item neste PR.");
   process.exit(1);

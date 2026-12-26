@@ -29,7 +29,7 @@ padrão `follow` deixa um host público redirecionar para `169.254.169.254` (A-0
 | **CNPJá (Receita Federal)** | `cnpj-enrich`, `cnpj-enrich-worker`, `cnpj-settings-status`, tela `/settings/cnpj` | 🟨 cron 17 com 12.460 sucessos e **as 3 tabelas de fila/cache/rate com 0 linhas** — worker queima recurso sem enriquecer |
 | **Lovable AI Gateway (Gemini)** | `ai-agent/index.ts`, `LOVABLE_API_KEY` (6 pontos), `AIAgentView` | 🟨 `agent_chat_messages` = 0 — nenhuma conversa persistida |
 | **Gmail / Microsoft OAuth** | `email-oauth-connect`/`-callback`/`-disconnect`, `sendGmail()` e `sendOutlook()` em `campaign-dispatch` | 🟨 `email_accounts` = 0 — o envio nunca teve remetente |
-| **API pública REST (LUX como provedor)** | `public-api/index.ts`, `docs/openapi.ts`, `ApiDocsCard.tsx` | 🟨 `api_keys` = 0 e `api_request_logs` = 0 |
+| **API pública REST (LUX como provedor)** | `public-api/index.ts`, `public-api/openapi.ts`, `ApiDocsCard.tsx` | 🟨 `api_keys` = 0 e `api_request_logs` = 0 |
 | **Apollo.io** | `_shared/apollo-client.ts`, `apollo-cache.ts`, `apollo-departments.ts` | 🟦 consumido só por `oracle-search-decisors`; caches vazios |
 | **Apify** | `_shared/apify-gateway.ts` + fixtures, `docs/apify-mock-mode.md` | 🟦 consumidores (`instagram-connection-status`, `instagram-worker-health`) **sem chamador** |
 | **HikerAPI (Instagram)** | `instagram-worker`, `-enqueue`, `-worker-health`, `-dlq-replay`, `_shared/hiker-client.ts` | 🟦 **nenhum cron, nenhum chamador**; `instagram_scrape_*` com 0 linhas |
