@@ -794,11 +794,26 @@ def get_lints(conn):
         out.append({"severity": "ALTA", "code": "secdef_mutable_search_path", "object": f"{r['schema']}.{r['name']}({r['args']})",
                     "detail": "SECURITY DEFINER sem `SET search_path`: vulnerável a sequestro de search_path."})
     for r in q(conn, """
-        SELECT n.nspname AS schema, c.relname AS name FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+        SELECT n.nspname AS schema, c.relname AS name, obj_description(c.oid, 'pg_class') AS comment,
+               pg_get_viewdef(c.oid) AS definition,
+               ARRAY(SELECT pg_get_viewdef(b.oid) FROM pg_rewrite rw
+                     JOIN pg_depend d ON d.classid = 'pg_rewrite'::regclass AND d.objid = rw.oid
+                                     AND d.refclassid = 'pg_class'::regclass
+                     JOIN pg_class b ON b.oid = d.refobjid AND b.relkind = 'v' AND b.oid <> c.oid
+                     WHERE rw.ev_class = c.oid) AS base_definitions
+        FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
         WHERE c.relkind = 'v' AND n.nspname = 'public'
           AND coalesce(array_to_string(c.reloptions, ','), '') NOT ILIKE '%security_invoker=true%'"""):
-        out.append({"severity": "ALTA", "code": "view_security_definer", "object": f"{r['schema']}.{r['name']}",
-                    "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base."})
+        # Exceção declarada: o comentário assume que roda como dono E a visão (ou a visão de onde
+        # ela lê) filtra por is_org_member. Faltando um dos dois, continua ALTA.
+        definitions = [r["definition"] or "", *(r["base_definitions"] or [])]
+        declared = ("executa como dono" in (r["comment"] or "").lower()
+                    and any(re.search(r"\bis_org_member\s*\(", d) for d in definitions))
+        out.append({"severity": "INFO" if declared else "ALTA", "code": "view_security_definer",
+                    "object": f"{r['schema']}.{r['name']}",
+                    "detail": ("Exceção declarada no comentário da view: executa como owner e filtra por is_org_member."
+                               if declared else
+                               "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.")})
     for r in q(conn, f"""
         SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args
         FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace

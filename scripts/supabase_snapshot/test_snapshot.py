@@ -820,6 +820,28 @@ class SnapshotDBStatsTests(SnapshotFixture):
         self.assertEqual(errors, {"db_stats"})
 
 
+class SnapshotViewLintTests(SnapshotFixture):
+    def lint(self, comment, definition, base=()):
+        view = {"schema": "public", "name": "v", "comment": comment,
+                "definition": definition, "base_definitions": list(base)}
+
+        def fake_q(_conn, sql, *_args):
+            return [view] if "c.relkind = 'v'" in sql else []
+
+        with mock.patch.object(self.snapshot, "q", side_effect=fake_q):
+            with contextlib.redirect_stdout(io.StringIO()):
+                lints = self.snapshot.get_lints(OfflineConnection())
+        return [x["severity"] for x in lints if x["code"] == "view_security_definer"]
+
+    def test_declared_exception_needs_comment_and_org_filter(self):
+        filtered = "SELECT 1 WHERE is_org_member(organization_id, auth.uid())"
+        self.assertEqual(self.lint("Executa como dono; filtra.", filtered), ["INFO"])
+        self.assertEqual(self.lint("Executa como dono; lê a visão filtrada.", "SELECT 1 FROM p", [filtered]), ["INFO"])
+        self.assertEqual(self.lint("Ranking mensal.", filtered), ["ALTA"])
+        self.assertEqual(self.lint("Executa como dono.", "SELECT 1"), ["ALTA"])
+        self.assertEqual(self.lint(None, "SELECT 1"), ["ALTA"])
+
+
 class SnapshotConfigurationTests(unittest.TestCase):
     def test_invalid_integer_environment_is_reported_without_traceback(self):
         script = pathlib.Path(__file__).with_name("snapshot.py")
