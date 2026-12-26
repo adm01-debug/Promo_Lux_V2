@@ -10,6 +10,7 @@ import {
   WEEKDAY_LABELS,
   dailyLimitFor,
   useWarmupProfile,
+  useWarmupState,
   type WarmupInput,
 } from "@/hooks/useWarmupProfile";
 
@@ -27,6 +28,7 @@ const EMPTY: WarmupInput = {
 /** Painel de aquecimento de domínio: teto diário de envio por organização. */
 export function WarmupPanel() {
   const { data: profile, isLoading, save, remove } = useWarmupProfile();
+  const { data: estados } = useWarmupState();
   const confirmarAcao = useConfirmarAcao();
   const [form, setForm] = useSyncedState<WarmupInput>(
     profile
@@ -106,6 +108,42 @@ export function WarmupPanel() {
         </div>
       ) : (
         <div className="space-y-5">
+          {estados && estados.length > 0 && (
+            <div className="space-y-2 rounded-md border border-border/60 p-3">
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                Ritmo de envio por campanha
+              </p>
+              <ul className="space-y-2">
+                {estados.map((e) => {
+                  const teto = dailyLimitFor(formAtual, e.current_day);
+                  const pct = teto > 0 ? Math.min(100, Math.round((e.emails_sent_today / teto) * 100)) : 0;
+                  return (
+                    <li key={e.campaign_id} className="space-y-1">
+                      <div className="flex items-center justify-between gap-2 text-sm">
+                        <span className="truncate text-foreground">{e.campaign_name}</span>
+                        <span className="shrink-0 text-muted-foreground">
+                          Dia {e.current_day} · {e.emails_sent_today} de {teto} hoje
+                        </span>
+                      </div>
+                      <div
+                        className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+                        role="progressbar"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={pct}
+                        aria-label={`Envios de hoje em ${e.campaign_name}`}
+                      >
+                        <div
+                          className={pct >= 100 ? "h-full bg-destructive" : "h-full bg-primary"}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-1.5">
               <Label htmlFor="warmup-start">Envios no dia 1</Label>

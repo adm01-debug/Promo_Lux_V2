@@ -120,3 +120,40 @@ export function useWarmupProfile() {
 
   return { ...profileQuery, save, remove };
 }
+
+export interface WarmupCampaignState extends WarmupState {
+  campaign_name: string;
+}
+
+/**
+ * Estado do ramp-up por campanha (O23-WarmupState): dia corrente e envios de
+ * hoje. Somente leitura - quem grava o contador e `consume_warmup_slot` pela
+ * RPC, nunca a tela.
+ */
+export function useWarmupState() {
+  const { user } = useAuth();
+
+  return useQuery({
+    queryKey: ["warmup-state", user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const { data: estados, error } = await db
+        .from("campaign_warmup_state")
+        .select("campaign_id, current_day, emails_sent_today, last_reset_date")
+        .order("last_reset_date", { ascending: false });
+      if (error) throw error;
+      if (!estados || estados.length === 0) return [] as WarmupCampaignState[];
+
+      const ids = estados.map((e) => (e as WarmupState).campaign_id);
+      const { data: campanhas } = await db.from("campaigns").select("id, name").in("id", ids);
+      const nomePorId = new Map(
+        ((campanhas ?? []) as { id: string; name: string | null }[]).map((c) => [c.id, c.name ?? ""]),
+      );
+
+      return estados.map((e) => {
+        const s = e as WarmupState;
+        return { ...s, campaign_name: nomePorId.get(s.campaign_id) ?? "Campanha" };
+      });
+    },
+  });
+}

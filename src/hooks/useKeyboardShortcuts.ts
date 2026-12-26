@@ -7,12 +7,16 @@ interface UseKeyboardShortcutsOptions {
   onNavigate: (view: View) => void;
   onToggleSidebar: () => void;
   onBack?: () => void;
+  onForward?: () => void;
+  canGoForward?: boolean;
 }
 
 export function useKeyboardShortcuts({
   onNavigate,
   onToggleSidebar,
   onBack,
+  onForward,
+  canGoForward = false,
 }: UseKeyboardShortcutsOptions) {
   const handler = useCallback(
     (e: KeyboardEvent) => {
@@ -48,6 +52,15 @@ export function useKeyboardShortcuts({
       }
 
       // Alt + D → dashboard
+      // Alt + ArrowRight — avancar (o botao Avancar anuncia este atalho)
+      if (e.altKey && e.code === "ArrowRight") {
+        if (canGoForward && onForward) {
+          e.preventDefault();
+          onForward();
+        }
+        return;
+      }
+
       if (e.altKey && letra === "d") {
         e.preventDefault();
         onNavigate("dashboard");
