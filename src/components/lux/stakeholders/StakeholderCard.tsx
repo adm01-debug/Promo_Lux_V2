@@ -1,9 +1,10 @@
-import { Mail, ExternalLink, Star, Check, Pencil, ChevronDown } from "lucide-react";
+import { Mail, ExternalLink, Star, Check, Pencil, ChevronDown, History } from "lucide-react";
 import { LinkedinIcon as Linkedin } from "@/components/lux/icons/LinkedinIcon";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { getSeniority, getScoreGradient, getInitials } from "./stakeholder-utils";
+import { ContactTimelinePanel } from "./ContactTimelinePanel";
 import { Flame, Snowflake, ThermometerSun } from "lucide-react";
 
 interface Stakeholder {
@@ -153,6 +154,19 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
           <span className="text-[10px] text-muted-foreground italic">Sem dados de contato</span>
         )}
       </div>
+
+      {isExpanded && (
+        <section
+          className="mt-2 pt-2 border-t border-border/20"
+          aria-label={`Histórico de ${s.full_name}`}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <p className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
+            <History className="h-3 w-3" aria-hidden /> Histórico
+          </p>
+          <ContactTimelinePanel stakeholderId={s.id} email={s.email} />
+        </section>
+      )}
 
       {s.tags && s.tags.length > 0 && (
         <div className="flex flex-wrap gap-1 mt-2">
