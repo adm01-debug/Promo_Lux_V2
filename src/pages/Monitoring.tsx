@@ -114,6 +114,7 @@ const AutomationMonitoring = () => {
   // organização -- enxerga. O admin de uma organização usa o console para
   // operar o dia a dia, não para derrubar componentes de propósito.
   const { role, papelConhecido } = usePermissions();
+  const { activeOrgId } = useActiveOrganization();
   const ehAdminDaPlataforma = decidirAdminDaPlataforma({
     papelConhecido,
     papel: role,
@@ -128,7 +129,6 @@ const AutomationMonitoring = () => {
   const confirmar = useConfirm();
   const { toast } = useToast();
   const { user } = useAuth();
-  const { activeOrgId } = useActiveOrganization();
   const { isDemoMode } = useDemo();
 
   // Enable realtime updates for scrape jobs

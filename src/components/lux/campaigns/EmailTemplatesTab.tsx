@@ -6,7 +6,6 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
@@ -47,7 +46,6 @@ const EMPTY: EmailTemplateInput = {
 };
 
 export function EmailTemplatesTab() {
-  const confirmarAcao = useConfirmarAcao();
   const { data: templates, isLoading, error, refetch } = useEmailTemplates();
   const { data: stats } = useEmailTemplateStats();
   const save = useSaveEmailTemplate();
@@ -194,14 +192,7 @@ export function EmailTemplatesTab() {
                   </Button>
                   <Button
                     size="sm" variant="ghost"
-                    onClick={() => void confirmarAcao(
-                      {
-                        titulo: "Excluir este modelo de e-mail?",
-                        descricao: `"${t.name ?? "Modelo"}" some da lista, sem volta. Campanhas que já usaram continuam com o texto enviado.`,
-                        rotulo: "Excluir modelo",
-                      },
-                      () => remove.mutate(t.id),
-                    )}
+                    onClick={() => remove.mutate(t.id)}
                     disabled={remove.isPending}
                     className="h-7 gap-1 px-2 text-[11px] text-destructive hover:text-destructive"
                   >

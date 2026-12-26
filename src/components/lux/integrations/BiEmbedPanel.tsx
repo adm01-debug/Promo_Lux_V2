@@ -259,20 +259,9 @@ export function BiEmbedPanel() {
                       variant="outline"
                       size="sm"
                       className="gap-1.5"
-                      onClick={() => {
-                        if (token.active) {
-                          void confirmarAcao(
-                            {
-                              titulo: "Revogar este token de BI?",
-                              descricao: `O token "${token.token_prefix}…" para de abrir os painéis. Dá para reativar depois.`,
-                              rotulo: "Revogar token",
-                            },
-                            () => setAtivo.mutate({ id: token.id, active: false }),
-                          );
-                          return;
-                        }
-                        setAtivo.mutate({ id: token.id, active: true });
-                      }}
+                      onClick={() =>
+                        setAtivo.mutate({ id: token.id, active: !token.active })
+                      }
                       disabled={setAtivo.isPending}
                     >
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden />

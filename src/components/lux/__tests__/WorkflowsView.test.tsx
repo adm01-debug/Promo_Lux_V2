@@ -2,7 +2,6 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { ConfirmarRecusando } from "@/test/confirmarAceitando";
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
@@ -77,9 +76,7 @@ function renderWithProviders(ui: React.ReactElement) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={qc}>
-      <TooltipProvider>
-        <ConfirmarRecusando>{ui}</ConfirmarRecusando>
-      </TooltipProvider>
+      <TooltipProvider>{ui}</TooltipProvider>
     </QueryClientProvider>
   );
 }

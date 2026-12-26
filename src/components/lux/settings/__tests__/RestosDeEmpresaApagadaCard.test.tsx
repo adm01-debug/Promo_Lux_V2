@@ -1,7 +1,6 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ConfirmarAceitando } from "@/test/confirmarAceitando";
 
 const rpc = vi.hoisted(() => vi.fn());
 const toastErro = vi.hoisted(() => vi.fn());
@@ -16,9 +15,7 @@ function montar() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <ConfirmarAceitando>
-        <RestosDeEmpresaApagadaCard />
-      </ConfirmarAceitando>
+      <RestosDeEmpresaApagadaCard />
     </QueryClientProvider>,
   );
 }

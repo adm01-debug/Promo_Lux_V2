@@ -2,7 +2,6 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import { ConfirmarRecusando } from "@/test/confirmarAceitando";
 
 /**
  * Prova que os paineis de monitoramento distinguem "falha ao carregar" de "sem dados".
@@ -114,9 +113,7 @@ vi.stubGlobal("ResizeObserver", ResizeObserverStub);
 
 let qc: QueryClient;
 const wrapper = ({ children }: { children: ReactNode }) => (
-  <QueryClientProvider client={qc}>
-    <ConfirmarRecusando>{children}</ConfirmarRecusando>
-  </QueryClientProvider>
+  <QueryClientProvider client={qc}>{children}</QueryClientProvider>
 );
 
 beforeEach(() => {

@@ -1,5 +1,4 @@
 import { useResetOnChange } from "@/hooks/useSyncedState";
-import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { Loader2, ShieldCheck, TriangleAlert, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,7 +26,6 @@ const numberFormat = new Intl.NumberFormat("pt-BR");
  * que liga a recusa das chamadas pagas que o ultrapassariam.
  */
 export function OrgCreditBudgetCard() {
-  const confirmarAcao = useConfirmarAcao();
   const { isAdmin } = usePermissions();
   const { budget, isLoading, isError, refetch, saveBudget } = useOrgCreditBudget();
   // O campo comeca do teto gravado e so passa a existir quando ele muda.
@@ -123,14 +121,7 @@ export function OrgCreditBudgetCard() {
                   variant="outline"
                   size="sm"
                   disabled={saveBudget.isPending}
-                  onClick={() => void confirmarAcao(
-                    {
-                      titulo: "Remover o teto de créditos?",
-                      descricao: "Sem teto, a coleta volta a consumir créditos sem limite diário.",
-                      rotulo: "Remover teto",
-                    },
-                    () => saveBudget.mutate(null),
-                  )}
+                  onClick={() => saveBudget.mutate(null)}
                 >
                   Remover teto
                 </Button>

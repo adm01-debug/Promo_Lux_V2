@@ -46,6 +46,10 @@ vi.mock("@/hooks/use-toast", () => ({
   ToastProvider: ({ children }: { children: ReactNode }) => children,
 }));
 
+vi.mock("@/hooks/useConfirmarAcao", () => ({
+  useConfirmarAcao: () => () => Promise.resolve(true),
+}));
+
 vi.mock("@/hooks/usePermissions", () => ({
   useCan: () => true,
   usePermissions: () => ({
