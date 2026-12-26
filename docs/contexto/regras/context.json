@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "55c003b0e814b3d531dcfb4b9d9f87464d9cdb6e",
+  "sha": "3a7d12b8dd45168f559f8fbd3b30446bb72ac9af",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-26 03:12 UTC",
-  "files_total": 2075,
-  "code_files": 1781,
-  "code_lines": 255966
+  "generated_at": "2026-12-26 04:33 UTC",
+  "files_total": 2076,
+  "code_files": 1782,
+  "code_lines": 256183
  },
  "version": "1.3.2",
- "facts_hash": "9284c401cce63523",
+ "facts_hash": "64881fea7cd2f0f6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,7 +276,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 764,
+   ".ts": 765,
    ".sql": 523,
    ".tsx": 451,
    ".mjs": 30,
@@ -50123,8 +50123,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 309,
-   "lines": 54298,
+   "files": 310,
+   "lines": 54515,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -50257,10 +50257,10 @@
    "docs": [
     "acesso-cron-ou-admin.ts: Gate de rotas operacionais que o agendador E uma pessoa precisam abrir. Problema que este módulo resolve (A-086): rotas como `instagram-worker-health` e `email-poll-replies` só aceitavam `isCronAuthorized`. Os painéis do produto chamam as mesmas rotas com o JWT de quem clicou, então o botão existia …",
     "api-rate-limit.ts: Logic-a pura de decisao de rate-limit da public-api, extraida para teste unitario (convencao do projeto: edge functions testam so o que vive em _shared). A RPC check_api_key_rate_limit devolve uma linha com allowed/current_count/reset_at.",
-    "apify-gateway.test.ts: Testes de injeção de falhas do apify-gateway mock. Cobre: rate_limit_429, timeout, actor_run_failed, empty_dataset.",
     "apify-gateway.ts: Apify Gateway wrapper with dev-mode mocking. Set `APIFY_MOCK_MODE=true` in Edge Function secrets to bypass the real connector-gateway and return deterministic fixtures. This lets the Instagram worker + queue + DLQ + UI be validated end-to-end without an active Apify connection. Real mode: routes thr …",
     "apollo-cache.ts: ============================================================================ _shared/apollo-cache.ts Cache agressivo + controle de rate limit para as chamadas ao Apollo. Motivação (dupla): 1. CRÉDITO — o Apollo cobra por consulta; o mesmo domínio + mesmo filtro de departamento é buscado repetidament …",
-    "apollo-client.ts: ============================================================================ _shared/apollo-client.ts Cliente do Apollo.io via gateway do Lovable. Usado APENAS como fallback de identificação quando a Lusha devolve zero decisores para um departamento. Chamamos `mixed_people/search`, que NÃO consome c …"
+    "apollo-client.ts: ============================================================================ _shared/apollo-client.ts Cliente do Apollo.io via gateway do Lovable. Usado APENAS como fallback de identificação quando a Lusha devolve zero decisores para um departamento. Chamamos `mixed_people/search`, que NÃO consome c …",
+    "apollo-departments.ts: ============================================================================ _shared/apollo-departments.ts Ponte entre os 16 enums de departamento da Lusha e os filtros do Apollo.io. O Apollo aceita `person_departments[]` (taxonomia própria, snake_case) e `person_titles[]` (texto livre, casamento po …"
    ],
    "deps": [
     "https:",
@@ -50281,7 +50281,6 @@
     "supabase/functions/_shared/acesso-cron-ou-admin.ts",
     "supabase/functions/_shared/api-rate-limit.ts",
     "supabase/functions/_shared/apify-fixtures.ts",
-    "supabase/functions/_shared/apify-gateway.test.ts",
     "supabase/functions/_shared/apify-gateway.ts",
     "supabase/functions/_shared/apollo-cache.ts",
     "supabase/functions/_shared/apollo-client.ts",
@@ -50296,7 +50295,6 @@
     "supabase/functions/_shared/cookies.ts",
     "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/crm-empresa.ts",
-    "supabase/functions/_shared/crm-funil.test.ts",
     "supabase/functions/_shared/crm-funil.ts",
     "supabase/functions/_shared/cron-auth.ts",
     "supabase/functions/_shared/csv.ts",
@@ -50357,7 +50355,9 @@
     "supabase/functions/_shared/webhook-backoff.ts",
     "supabase/functions/_shared/workflow-phases.ts",
     "supabase/functions/_shared/workflow-steps.ts",
-    "supabase/functions/_shared/__tests__/acesso-cron-ou-admin.test.ts"
+    "supabase/functions/_shared/__tests__/acesso-cron-ou-admin.test.ts",
+    "supabase/functions/_shared/__tests__/api-rate-limit.test.ts",
+    "supabase/functions/_shared/__tests__/apify-gateway.test.ts"
    ]
   },
   {
@@ -60446,10 +60446,6 @@
    {
     "file": "supabase/functions/salesforce-sync/index.ts",
     "text": "diferentes por palpite, e isso moveria negocio de etapa sem o vendedor pedir."
-   },
-   {
-    "file": "supabase/functions/salesforce-sync/pull-e-vinculo_test.ts",
-    "text": "`nextRecordsUrl` ser seguida (o SOQL devolve no maximo 2000 registros por"
    },
    {
     "file": "supabase/functions/salesforce-sync/salesforce.ts",
@@ -73442,12 +73438,6 @@
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/calendar-sync/decisao_test.ts",
-    "field": "status",
-    "value": "cancelled",
-    "kind": "escreve"
-   },
-   {
     "file": "supabase/functions/campaign-dispatch/index.ts",
     "field": "delivery_status",
     "value": "sending",
@@ -86222,66 +86212,6 @@
     "name": "should block cross-tenant injection attempts in values"
    },
    {
-    "file": "supabase/functions/_shared/apify-gateway.test.ts",
-    "name": "fault: rate_limit_429 em startActorRun"
-   },
-   {
-    "file": "supabase/functions/_shared/apify-gateway.test.ts",
-    "name": "fault: timeout em startActorRun respeita timeoutMs"
-   },
-   {
-    "file": "supabase/functions/_shared/apify-gateway.test.ts",
-    "name": "fault: actor_run_failed marca run como FAILED e propaga no poll"
-   },
-   {
-    "file": "supabase/functions/_shared/apify-gateway.test.ts",
-    "name": "fault: empty_dataset devolve [] em getDatasetItems"
-   },
-   {
-    "file": "supabase/functions/_shared/apify-gateway.test.ts",
-    "name": "sem fault: fixtures normais são servidos"
-   },
-   {
-    "file": "supabase/functions/_shared/apify-gateway.test.ts",
-    "name": "env APIFY_MOCK_FAULTS aplica catch-all por actor"
-   },
-   {
-    "file": "supabase/functions/_shared/apify-gateway.test.ts",
-    "name": "env APIFY_MOCK_FAULTS wildcard "
-   },
-   {
-    "file": "supabase/functions/_shared/crm-funil.test.ts",
-    "name": "dominioDoEmail: dominio da empresa"
-   },
-   {
-    "file": "supabase/functions/_shared/crm-funil.test.ts",
-    "name": "dominioDoEmail: provedor gratuito nao identifica empresa"
-   },
-   {
-    "file": "supabase/functions/_shared/crm-funil.test.ts",
-    "name": "dominioDoEmail: entrada invalida"
-   },
-   {
-    "file": "supabase/functions/_shared/crm-funil.test.ts",
-    "name": "digitosTelefone: sobrevive a formatacao"
-   },
-   {
-    "file": "supabase/functions/_shared/crm-funil.test.ts",
-    "name": "digitosTelefone: curto demais nao vale como chave"
-   },
-   {
-    "file": "supabase/functions/_shared/crm-funil.test.ts",
-    "name": "chaveLinkedin: normaliza protocolo, query e maiusculas"
-   },
-   {
-    "file": "supabase/functions/_shared/crm-funil.test.ts",
-    "name": "chaveLinkedin: url fora do linkedin nao gera chave"
-   },
-   {
-    "file": "supabase/functions/_shared/crm-funil.test.ts",
-    "name": "nomeDoDominio: legivel a partir do dominio"
-   },
-   {
     "file": "supabase/functions/_shared/__tests__/acesso-cron-ou-admin.test.ts",
     "name": "autorizarCronOuUsuario (A-086)"
    },
@@ -86364,6 +86294,34 @@
    {
     "file": "supabase/functions/_shared/__tests__/api-rate-limit.test.ts",
     "name": "reset volta ao estado sem tolerancia"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/apify-gateway.test.ts",
+    "name": "fault: rate_limit_429 em startActorRun"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/apify-gateway.test.ts",
+    "name": "fault: timeout em startActorRun respeita timeoutMs"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/apify-gateway.test.ts",
+    "name": "fault: actor_run_failed marca run como FAILED e propaga no poll"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/apify-gateway.test.ts",
+    "name": "fault: empty_dataset devolve [] em getDatasetItems"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/apify-gateway.test.ts",
+    "name": "sem fault: fixtures normais são servidos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/apify-gateway.test.ts",
+    "name": "env APIFY_MOCK_FAULTS aplica catch-all por actor"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/apify-gateway.test.ts",
+    "name": "env APIFY_MOCK_FAULTS wildcard "
    },
    {
     "file": "supabase/functions/_shared/__tests__/apollo-cache.test.ts",
@@ -86988,6 +86946,38 @@
    {
     "file": "supabase/functions/_shared/__tests__/crm-empresa.test.ts",
     "name": "semIndefinidos remove so as chaves indefinidas"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/crm-funil.test.ts",
+    "name": "dominioDoEmail: dominio da empresa"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/crm-funil.test.ts",
+    "name": "dominioDoEmail: provedor gratuito nao identifica empresa"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/crm-funil.test.ts",
+    "name": "dominioDoEmail: entrada invalida"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/crm-funil.test.ts",
+    "name": "digitosTelefone: sobrevive a formatacao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/crm-funil.test.ts",
+    "name": "digitosTelefone: curto demais nao vale como chave"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/crm-funil.test.ts",
+    "name": "chaveLinkedin: normaliza protocolo, query e maiusculas"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/crm-funil.test.ts",
+    "name": "chaveLinkedin: url fora do linkedin nao gera chave"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/crm-funil.test.ts",
+    "name": "nomeDoDominio: legivel a partir do dominio"
    },
    {
     "file": "supabase/functions/_shared/__tests__/crm-sync.test.ts",
@@ -88942,6 +88932,18 @@
     "name": "criadorDeRegistroDeUso conta uma requisicao por keyword"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/ponte-deno.test.ts",
+    "name": "ponte das asserções de erro do Deno"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ponte-deno.test.ts",
+    "name": "assertRejects confere rejeição, classe e trecho"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/ponte-deno.test.ts",
+    "name": "assertThrows confere lançamento, classe e trecho"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts",
     "name": "portão de admin de plataforma (A-001, A-002)"
    },
@@ -89088,6 +89090,30 @@
    {
     "file": "supabase/functions/_shared/__tests__/request-ip.test.ts",
     "name": "sem Cloudflare, mantem a regra anterior"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/retry-classification.test.ts",
+    "name": "rede ou timeout sem status continua sendo tentado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/retry-classification.test.ts",
+    "name": "erro do servidor do destino (5xx) continua sendo tentado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/retry-classification.test.ts",
+    "name": "4xx de requisicao errada nao e tentado de novo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/retry-classification.test.ts",
+    "name": "408, 425 e 429 sao transitorios"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/retry-classification.test.ts",
+    "name": "429 e reconhecido como limite do destino"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/retry-classification.test.ts",
+    "name": "2xx nao e falha transitoria"
    },
    {
     "file": "supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts",
@@ -89659,15 +89685,19 @@
    },
    {
     "file": "supabase/functions/_shared/__tests__/testes-de-edge-em-toda-pr.test.ts",
-    "name": "nenhum deles está na lista de exclusão do vitest"
+    "name": "o include e o exclude do projeto edge são os que a varredura espelha"
    },
    {
     "file": "supabase/functions/_shared/__tests__/testes-de-edge-em-toda-pr.test.ts",
-    "name": "os 11 arquivos continuam existindo e são de verdade"
+    "name": "a varredura enxerga %s"
    },
    {
     "file": "supabase/functions/_shared/__tests__/testes-de-edge-em-toda-pr.test.ts",
-    "name": ");\n      }\n    }\n    expect(sumidos).toEqual([]);\n  });\n\n  it("
+    "name": "todo arquivo com Deno.test casa com o include do vitest"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/testes-de-edge-em-toda-pr.test.ts",
+    "name": "a ponte do Deno está no lugar"
    },
    {
     "file": "supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts",
@@ -90342,30 +90372,6 @@
     "name": "handles a malformed numeric rating string gracefully"
    },
    {
-    "file": "supabase/functions/_shared/tests/retry-classification.test.ts",
-    "name": "rede ou timeout sem status continua sendo tentado"
-   },
-   {
-    "file": "supabase/functions/_shared/tests/retry-classification.test.ts",
-    "name": "erro do servidor do destino (5xx) continua sendo tentado"
-   },
-   {
-    "file": "supabase/functions/_shared/tests/retry-classification.test.ts",
-    "name": "4xx de requisicao errada nao e tentado de novo"
-   },
-   {
-    "file": "supabase/functions/_shared/tests/retry-classification.test.ts",
-    "name": "408, 425 e 429 sao transitorios"
-   },
-   {
-    "file": "supabase/functions/_shared/tests/retry-classification.test.ts",
-    "name": "429 e reconhecido como limite do destino"
-   },
-   {
-    "file": "supabase/functions/_shared/tests/retry-classification.test.ts",
-    "name": "2xx nao e falha transitoria"
-   },
-   {
     "file": "supabase/functions/auth-rate-limit/__tests__/preflight.test.ts",
     "name": "auth-rate-limit: a tela alcança a trava"
    },
@@ -90376,6 +90382,42 @@
    {
     "file": "supabase/functions/auth-rate-limit/__tests__/preflight.test.ts",
     "name": "o pré-voo libera tudo o que a tela envia"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/__tests__/decisao.test.ts",
+    "name": "sem mudanca dos dois lados nao empurra nem aceita"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/__tests__/decisao.test.ts",
+    "name": "tarefa alterada vai para o provedor"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/__tests__/decisao.test.ts",
+    "name": "evento alterado volta para a tarefa"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/__tests__/decisao.test.ts",
+    "name": "os dois mudaram: vence o lado alterado por ultimo"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/__tests__/decisao.test.ts",
+    "name": "evento apagado na agenda nao e recriado"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/__tests__/decisao.test.ts",
+    "name": "le o evento do Google, inclusive concluido e cancelado"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/__tests__/decisao.test.ts",
+    "name": "le o evento do Outlook tratando horario sem fuso como UTC"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/__tests__/decisao.test.ts",
+    "name": "evento sem data de inicio e descartado em vez de virar 1970"
+   },
+   {
+    "file": "supabase/functions/calendar-sync/__tests__/decisao.test.ts",
+    "name": "o que vem do provedor vira alteracao da tarefa"
    },
    {
     "file": "supabase/functions/email-oauth-callback/__tests__/nonce.test.ts",
@@ -90882,6 +90924,18 @@
     "name": "deduplica títulos repetidos"
    },
    {
+    "file": "supabase/functions/pipedrive-sync/__tests__/pull-e-vinculo.test.ts",
+    "name": "pull pede organizations/collection com since e sem expor o token no corpo"
+   },
+   {
+    "file": "supabase/functions/pipedrive-sync/__tests__/pull-e-vinculo.test.ts",
+    "name": "pull segue o cursor ate a ultima pagina"
+   },
+   {
+    "file": "supabase/functions/pipedrive-sync/__tests__/pull-e-vinculo.test.ts",
+    "name": "pull sem organizacao nova devolve lista vazia, nao erro"
+   },
+   {
     "file": "supabase/functions/prune-job-exports/__tests__/selecao-de-orfaos.test.ts",
     "name": "arquivo com linha no banco nunca e candidato"
    },
@@ -90900,66 +90954,6 @@
    {
     "file": "supabase/functions/prune-job-exports/__tests__/selecao-de-orfaos.test.ts",
     "name": "respeita o lote e mantem a ordem da varredura"
-   },
-   {
-    "file": "supabase/functions/public-api/publicApiSpec.test.ts",
-    "name": "spec lista um caminho de busca e um por id para cada recurso de escrita"
-   },
-   {
-    "file": "supabase/functions/public-api/publicApiSpec.test.ts",
-    "name": "stakeholders e somente leitura na spec"
-   },
-   {
-    "file": "supabase/functions/public-api/publicApiSpec.test.ts",
-    "name": "rotas de identidade e polling existem"
-   },
-   {
-    "file": "supabase/functions/public-api/publicApiSpec.test.ts",
-    "name": "relatorios agregados estao na spec com os nomes reais"
-   },
-   {
-    "file": "supabase/functions/public-api/publicApiSpec.test.ts",
-    "name": "toda operacao declara resposta de credencial recusada e de quota"
-   },
-   {
-    "file": "supabase/functions/public-api/publicApiSpec.test.ts",
-    "name": "gravacao exige o cabecalho de idempotencia"
-   },
-   {
-    "file": "supabase/functions/public-api/publicApiSpec.test.ts",
-    "name": "a spec cobre o trigger, o REST Hook e o test trigger"
-   },
-   {
-    "file": "supabase/functions/public-api/publicApiSpec.test.ts",
-    "name": "a spec inteira e serializavel (o endpoint devolve JSON puro)"
-   },
-   {
-    "file": "supabase/functions/public-api/reports.test.ts",
-    "name": "relatorios declara os nomes esperados"
-   },
-   {
-    "file": "supabase/functions/public-api/reports.test.ts",
-    "name": "summary soma empresas, raspagens, workflows e campanhas"
-   },
-   {
-    "file": "supabase/functions/public-api/reports.test.ts",
-    "name": "funnel calcula taxas por etapa sobre os envios"
-   },
-   {
-    "file": "supabase/functions/public-api/reports.test.ts",
-    "name": "sectors agrupa por setor e ordena por volume"
-   },
-   {
-    "file": "supabase/functions/public-api/reports.test.ts",
-    "name": "paginacao soma alem das primeiras 1000 linhas"
-   },
-   {
-    "file": "supabase/functions/public-api/reports.test.ts",
-    "name": "workflows agrupa por status com leads e taxa"
-   },
-   {
-    "file": "supabase/functions/public-api/reports.test.ts",
-    "name": "erro de leitura nao vira relatorio zerado"
    },
    {
     "file": "supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts",
@@ -91038,6 +91032,78 @@
     "name": "sem o cabecalho a gravacao nao toca idempotency_keys"
    },
    {
+    "file": "supabase/functions/public-api/__tests__/publicApiSpec.test.ts",
+    "name": "spec lista um caminho de busca e um por id para cada recurso de escrita"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/publicApiSpec.test.ts",
+    "name": "stakeholders e somente leitura na spec"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/publicApiSpec.test.ts",
+    "name": "rotas de identidade e polling existem"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/publicApiSpec.test.ts",
+    "name": "relatorios agregados estao na spec com os nomes reais"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/publicApiSpec.test.ts",
+    "name": "toda operacao declara resposta de credencial recusada e de quota"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/publicApiSpec.test.ts",
+    "name": "gravacao exige o cabecalho de idempotencia"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/publicApiSpec.test.ts",
+    "name": "a spec cobre o trigger, o REST Hook e o test trigger"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/publicApiSpec.test.ts",
+    "name": "a spec inteira e serializavel (o endpoint devolve JSON puro)"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/reports.test.ts",
+    "name": "relatorios declara os nomes esperados"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/reports.test.ts",
+    "name": "summary soma empresas, raspagens, workflows e campanhas"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/reports.test.ts",
+    "name": "funnel calcula taxas por etapa sobre os envios"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/reports.test.ts",
+    "name": "sectors agrupa por setor e ordena por volume"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/reports.test.ts",
+    "name": "paginacao soma alem das primeiras 1000 linhas"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/reports.test.ts",
+    "name": "workflows agrupa por status com leads e taxa"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/reports.test.ts",
+    "name": "erro de leitura nao vira relatorio zerado"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/url-publica.test.ts",
+    "name": "aceita destino publico https"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/url-publica.test.ts",
+    "name": "recusa endereco da rede interna"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/url-publica.test.ts",
+    "name": "recusa esquema nao-http e url vazia ou longa demais"
+   },
+   {
     "file": "supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts",
     "name": "qa-ingest-run: idempotencia da ingestao"
    },
@@ -91076,6 +91142,18 @@
    {
     "file": "supabase/functions/rls-tests/index.test.ts",
     "name": "rls-tests: retorna relatório estruturado quando admin chama"
+   },
+   {
+    "file": "supabase/functions/salesforce-sync/__tests__/pull-e-vinculo.test.ts",
+    "name": "pull monta SOQL com LastModifiedDate maior que a ultima sincronizacao"
+   },
+   {
+    "file": "supabase/functions/salesforce-sync/__tests__/pull-e-vinculo.test.ts",
+    "name": "pull segue nextRecordsUrl ate o ultimo lote"
+   },
+   {
+    "file": "supabase/functions/salesforce-sync/__tests__/pull-e-vinculo.test.ts",
+    "name": "pull sem conta alterada devolve lista vazia"
    },
    {
     "file": "supabase/functions/send-scheduled-reports/__tests__/agenda.test.ts",
@@ -91210,34 +91288,6 @@
     "name": "exclusão na origem vira marca, não DELETE"
    },
    {
-    "file": "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts",
-    "name": "reconhece o destino pelo host da URL"
-   },
-   {
-    "file": "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts",
-    "name": "Slack recebe text obrigatorio e nao o JSON cru"
-   },
-   {
-    "file": "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts",
-    "name": "Teams manda MessageCard com facts"
-   },
-   {
-    "file": "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts",
-    "name": "Discord manda content"
-   },
-   {
-    "file": "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts",
-    "name": "destino desconhecido continua recebendo o JSON cru"
-   },
-   {
-    "file": "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts",
-    "name": "objetos aninhados nao entram nos campos, e o total e limitado"
-   },
-   {
-    "file": "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts",
-    "name": "evento sem data ainda produz corpo aceito pelo Slack"
-   },
-   {
     "file": "supabase/functions/webhook-dispatcher/__tests__/assinatura-com-horario.test.ts",
     "name": "entrega de webhook vai assinada com horário (A-077)"
    },
@@ -91256,6 +91306,34 @@
    {
     "file": "supabase/functions/webhook-dispatcher/__tests__/assinatura-com-horario.test.ts",
     "name": "o guia e a tela documentam a V2"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts",
+    "name": "reconhece o destino pelo host da URL"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts",
+    "name": "Slack recebe text obrigatorio e nao o JSON cru"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts",
+    "name": "Teams manda MessageCard com facts"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts",
+    "name": "Discord manda content"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts",
+    "name": "destino desconhecido continua recebendo o JSON cru"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts",
+    "name": "objetos aninhados nao entram nos campos, e o total e limitado"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts",
+    "name": "evento sem data ainda produz corpo aceito pelo Slack"
    },
    {
     "file": "supabase/functions/workflow-engine/__tests__/agenda.test.ts",
@@ -106189,7 +106267,6 @@
       "escreve:src/components/lux/LushaIntelligenceView.tsx",
       "escreve:src/components/lux/monitoring/JobDetailsSheet.tsx",
       "escreve:src/pages/Monitoring.tsx",
-      "escreve:supabase/functions/calendar-sync/decisao_test.ts",
       "escreve:supabase/functions/gmaps-proxy/index.ts"
      ],
      "SUBSCRIBED": [
@@ -147305,31 +147382,6 @@
     "Creator sem publicEmail/phone — normalizador deve extrair da bio"
    ]
   },
-  "supabase/functions/_shared/apify-gateway.test.ts": {
-   "path": "supabase/functions/_shared/apify-gateway.test.ts",
-   "lines": 105,
-   "is_test": true,
-   "errors": [
-    "esperava fixtures não vazios",
-    "timeout retornou cedo demais: ${dt}ms"
-   ],
-   "params": [
-    {
-     "name": "ACTOR",
-     "value": "\"apify/instagram-profile-scraper\""
-    }
-   ],
-   "doc": "Testes de injeção de falhas do apify-gateway mock. Cobre: rate_limit_429, timeout, actor_run_failed, empty_dataset.",
-   "tests": [
-    "fault: rate_limit_429 em startActorRun",
-    "fault: timeout em startActorRun respeita timeoutMs",
-    "fault: actor_run_failed marca run como FAILED e propaga no poll",
-    "fault: empty_dataset devolve [] em getDatasetItems",
-    "sem fault: fixtures normais são servidos",
-    "env APIFY_MOCK_FAULTS aplica catch-all por actor",
-    "env APIFY_MOCK_FAULTS wildcard "
-   ]
-  },
   "supabase/functions/_shared/apify-gateway.ts": {
    "path": "supabase/functions/_shared/apify-gateway.ts",
    "lines": 429,
@@ -147950,22 +148002,6 @@
     "function semIndefinidos"
    ],
    "doc": "Mapeamento comum entre a empresa do sistema e os CRMs externos (HubSpot, Salesforce, Pipedrive). Fica aqui, e nao dentro de cada edge, para que os tres mandem o mesmo conteudo e a diferenca fique so no transporte."
-  },
-  "supabase/functions/_shared/crm-funil.test.ts": {
-   "path": "supabase/functions/_shared/crm-funil.test.ts",
-   "lines": 62,
-   "is_test": true,
-   "doc": "============================================================================ _shared/crm-funil.test.ts Funcoes puras do substituto proprio do Bitrix (dominio, telefone, LinkedIn). As chaves de dedup sao as mesmas do push externo: se mudarem aqui sem mudar la, o contato passa a ser duplicado a cada d …",
-   "tests": [
-    "dominioDoEmail: dominio da empresa",
-    "dominioDoEmail: provedor gratuito nao identifica empresa",
-    "dominioDoEmail: entrada invalida",
-    "digitosTelefone: sobrevive a formatacao",
-    "digitosTelefone: curto demais nao vale como chave",
-    "chaveLinkedin: normaliza protocolo, query e maiusculas",
-    "chaveLinkedin: url fora do linkedin nao gera chave",
-    "nomeDoDominio: legivel a partir do dominio"
-   ]
   },
   "supabase/functions/_shared/crm-funil.ts": {
    "path": "supabase/functions/_shared/crm-funil.ts",
@@ -150042,6 +150078,31 @@
     "reset volta ao estado sem tolerancia"
    ]
   },
+  "supabase/functions/_shared/__tests__/apify-gateway.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/apify-gateway.test.ts",
+   "lines": 134,
+   "is_test": true,
+   "errors": [
+    "esperava fixtures não vazios",
+    "timeout retornou cedo demais: ${dt}ms"
+   ],
+   "params": [
+    {
+     "name": "ACTOR",
+     "value": "\"apify/instagram-profile-scraper\""
+    }
+   ],
+   "doc": "Testes de injeção de falhas do apify-gateway mock. Cobre: rate_limit_429, timeout, actor_run_failed, empty_dataset.",
+   "tests": [
+    "fault: rate_limit_429 em startActorRun",
+    "fault: timeout em startActorRun respeita timeoutMs",
+    "fault: actor_run_failed marca run como FAILED e propaga no poll",
+    "fault: empty_dataset devolve [] em getDatasetItems",
+    "sem fault: fixtures normais são servidos",
+    "env APIFY_MOCK_FAULTS aplica catch-all por actor",
+    "env APIFY_MOCK_FAULTS wildcard "
+   ]
+  },
   "supabase/functions/_shared/__tests__/apollo-cache.test.ts": {
    "path": "supabase/functions/_shared/__tests__/apollo-cache.test.ts",
    "lines": 103,
@@ -150314,6 +150375,22 @@
     "texto vazio vira undefined para nao sobrescrever campo no CRM",
     "inteiro arredonda e descarta lixo",
     "semIndefinidos remove so as chaves indefinidas"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/crm-funil.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/crm-funil.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "doc": "============================================================================ _shared/__tests__/crm-funil.test.ts Funcoes puras do substituto proprio do Bitrix (dominio, telefone, LinkedIn). As chaves de dedup sao as mesmas do push externo: se mudarem aqui sem mudar la, o contato passa a ser duplicad …",
+   "tests": [
+    "dominioDoEmail: dominio da empresa",
+    "dominioDoEmail: provedor gratuito nao identifica empresa",
+    "dominioDoEmail: entrada invalida",
+    "digitosTelefone: sobrevive a formatacao",
+    "digitosTelefone: curto demais nao vale como chave",
+    "chaveLinkedin: normaliza protocolo, query e maiusculas",
+    "chaveLinkedin: url fora do linkedin nao gera chave",
+    "nomeDoDominio: legivel a partir do dominio"
    ]
   },
   "supabase/functions/_shared/__tests__/crm-sync.test.ts": {
@@ -151209,6 +151286,19 @@
     "criadorDeRegistroDeUso conta uma requisicao por keyword"
    ]
   },
+  "supabase/functions/_shared/__tests__/ponte-deno.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/ponte-deno.test.ts",
+   "lines": 32,
+   "is_test": true,
+   "errors": [
+    "[429] limite"
+   ],
+   "tests": [
+    "ponte das asserções de erro do Deno",
+    "assertRejects confere rejeição, classe e trecho",
+    "assertThrows confere lançamento, classe e trecho"
+   ]
+  },
   "supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts": {
    "path": "supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts",
    "lines": 70,
@@ -151301,6 +151391,19 @@
     "usa o IP da Cloudflare, nao o do proxy interno nem o forjado",
     "o mesmo visitante por proxies diferentes conta como um IP so",
     "sem Cloudflare, mantem a regra anterior"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/retry-classification.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/retry-classification.test.ts",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "rede ou timeout sem status continua sendo tentado",
+    "erro do servidor do destino (5xx) continua sendo tentado",
+    "4xx de requisicao errada nao e tentado de novo",
+    "408, 425 e 429 sao transitorios",
+    "429 e reconhecido como limite do destino",
+    "2xx nao e falha transitoria"
    ]
   },
   "supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts": {
@@ -151545,13 +151648,14 @@
   },
   "supabase/functions/_shared/__tests__/testes-de-edge-em-toda-pr.test.ts": {
    "path": "supabase/functions/_shared/__tests__/testes-de-edge-em-toda-pr.test.ts",
-   "lines": 64,
+   "lines": 75,
    "is_test": true,
    "tests": [
     "testes das edge functions rodam em toda PR (A-133)",
-    "nenhum deles está na lista de exclusão do vitest",
-    "os 11 arquivos continuam existindo e são de verdade",
-    ");\n      }\n    }\n    expect(sumidos).toEqual([]);\n  });\n\n  it("
+    "o include e o exclude do projeto edge são os que a varredura espelha",
+    "a varredura enxerga %s",
+    "todo arquivo com Deno.test casa com o include do vitest",
+    "a ponte do Deno está no lugar"
    ]
   },
   "supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts": {
@@ -151777,7 +151881,7 @@
   },
   "supabase/functions/_shared/__tests__/_shims/deno-asserts.ts": {
    "path": "supabase/functions/_shared/__tests__/_shims/deno-asserts.ts",
-   "lines": 53,
+   "lines": 93,
    "is_test": true,
    "exports": [
     "function assert",
@@ -151961,19 +152065,6 @@
     "clamps the final score to 100",
     "never returns a negative score",
     "handles a malformed numeric rating string gracefully"
-   ]
-  },
-  "supabase/functions/_shared/tests/retry-classification.test.ts": {
-   "path": "supabase/functions/_shared/tests/retry-classification.test.ts",
-   "lines": 31,
-   "is_test": true,
-   "tests": [
-    "rede ou timeout sem status continua sendo tentado",
-    "erro do servidor do destino (5xx) continua sendo tentado",
-    "4xx de requisicao errada nao e tentado de novo",
-    "408, 425 e 429 sao transitorios",
-    "429 e reconhecido como limite do destino",
-    "2xx nao e falha transitoria"
    ]
   },
   "supabase/functions/_shared/web-scrape/chaos.ts": {
@@ -152452,17 +152543,6 @@
     "const DURACAO_PADRAO_MS = 30 * 60 * 1000;"
    ]
   },
-  "supabase/functions/calendar-sync/decisao_test.ts": {
-   "path": "supabase/functions/calendar-sync/decisao_test.ts",
-   "lines": 165,
-   "status_values": [
-    {
-     "field": "status",
-     "value": "cancelled",
-     "kind": "escreve"
-    }
-   ]
-  },
   "supabase/functions/calendar-sync/index.ts": {
    "path": "supabase/functions/calendar-sync/index.ts",
    "lines": 493,
@@ -152586,6 +152666,22 @@
     }
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/calendar-sync/__tests__/decisao.test.ts": {
+   "path": "supabase/functions/calendar-sync/__tests__/decisao.test.ts",
+   "lines": 165,
+   "is_test": true,
+   "tests": [
+    "sem mudanca dos dois lados nao empurra nem aceita",
+    "tarefa alterada vai para o provedor",
+    "evento alterado volta para a tarefa",
+    "os dois mudaram: vence o lado alterado por ultimo",
+    "evento apagado na agenda nao e recriado",
+    "le o evento do Google, inclusive concluido e cancelado",
+    "le o evento do Outlook tratando horario sem fuso como UTC",
+    "evento sem data de inicio e descartado em vez de virar 1970",
+    "o que vem do provedor vira alteracao da tarefa"
+   ]
   },
   "supabase/functions/campaign-dispatch/index.ts": {
    "path": "supabase/functions/campaign-dispatch/index.ts",
@@ -157440,9 +157536,15 @@
    ],
    "doc": "Transporte do Pipedrive: busca de organizacao e upsert. O Pipedrive aceita `api_token` na query string em vez de cabeçalho. Isso é intencional: o token vai por query porque é o modo que a API aceita para chamada de servidor; o valor nunca é gravado em log nem devolvido ao navegador por esta função."
   },
-  "supabase/functions/pipedrive-sync/pull-e-vinculo_test.ts": {
-   "path": "supabase/functions/pipedrive-sync/pull-e-vinculo_test.ts",
-   "lines": 87
+  "supabase/functions/pipedrive-sync/__tests__/pull-e-vinculo.test.ts": {
+   "path": "supabase/functions/pipedrive-sync/__tests__/pull-e-vinculo.test.ts",
+   "lines": 87,
+   "is_test": true,
+   "tests": [
+    "pull pede organizations/collection com since e sem expor o token no corpo",
+    "pull segue o cursor ate a ultima pagina",
+    "pull sem organizacao nova devolve lista vazia, nao erro"
+   ]
   },
   "supabase/functions/profile-avatar/index.ts": {
    "path": "supabase/functions/profile-avatar/index.ts",
@@ -157899,41 +158001,6 @@
    ],
    "doc": "OpenAPI 3.1 da API publica, servido por `GET /public-api/openapi.json`. Ate 2026-12-07 a unica spec do repositorio era `docs/openapi.ts`, escrita a mao e descrevendo `/gmaps-proxy` e `/ai-agent` -- nenhuma das duas e a API publica. `public-api` nao expunha spec nenhuma, entao o integrador (Zapier, n …"
   },
-  "supabase/functions/public-api/publicApiSpec.test.ts": {
-   "path": "supabase/functions/public-api/publicApiSpec.test.ts",
-   "lines": 125,
-   "is_test": true,
-   "doc": "A especificacao OpenAPI tem de descrever exatamente o que o roteador de `public-api` aceita. Sem esta guarda, uma rota nova passa a existir no codigo e continua invisivel para quem integra pelo `openapi.json`.",
-   "tests": [
-    "spec lista um caminho de busca e um por id para cada recurso de escrita",
-    "stakeholders e somente leitura na spec",
-    "rotas de identidade e polling existem",
-    "relatorios agregados estao na spec com os nomes reais",
-    "toda operacao declara resposta de credencial recusada e de quota",
-    "gravacao exige o cabecalho de idempotencia",
-    "a spec cobre o trigger, o REST Hook e o test trigger",
-    "a spec inteira e serializavel (o endpoint devolve JSON puro)"
-   ]
-  },
-  "supabase/functions/public-api/reports.test.ts": {
-   "path": "supabase/functions/public-api/reports.test.ts",
-   "lines": 168,
-   "is_test": true,
-   "rule_comments": [
-    "e somar apenas a primeira pagina do PostgREST (1000 linhas) daria total",
-    "paginacao ser exercitada e nao apenas descrita."
-   ],
-   "doc": "Relatorios agregados: os numeros precisam sair iguais aos do export do app, e somar apenas a primeira pagina do PostgREST (1000 linhas) daria total errado em base grande. Aqui o client e um stub com `range` de verdade, para a paginacao ser exercitada e nao apenas descrita.",
-   "tests": [
-    "relatorios declara os nomes esperados",
-    "summary soma empresas, raspagens, workflows e campanhas",
-    "funnel calcula taxas por etapa sobre os envios",
-    "sectors agrupa por setor e ordena por volume",
-    "paginacao soma alem das primeiras 1000 linhas",
-    "workflows agrupa por status com leads e taxa",
-    "erro de leitura nao vira relatorio zerado"
-   ]
-  },
   "supabase/functions/public-api/reports.ts": {
    "path": "supabase/functions/public-api/reports.ts",
    "lines": 274,
@@ -157999,10 +158066,6 @@
    "doc": "Gap G5: mesma regra de `public.public_api_url_publica()` (migration 20261223050000), em TypeScript puro, para o teste offline poder afirmar o que a RPC faz sem subir Postgres. Se a regra mudar, mude nos dois. Por que a checagem existe: a edge roda com service_role e a assinatura de webhook e' feita …",
    "uses_service_role": true
   },
-  "supabase/functions/public-api/url-publica_test.ts": {
-   "path": "supabase/functions/public-api/url-publica_test.ts",
-   "lines": 38
-  },
   "supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts": {
    "path": "supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts",
    "lines": 74,
@@ -158039,6 +158102,51 @@
     "as tres rotas de gravacao fecham pela reserva",
     "excecao inesperada libera a reserva (chave nao trava para sempre)",
     "sem o cabecalho a gravacao nao toca idempotency_keys"
+   ]
+  },
+  "supabase/functions/public-api/__tests__/publicApiSpec.test.ts": {
+   "path": "supabase/functions/public-api/__tests__/publicApiSpec.test.ts",
+   "lines": 125,
+   "is_test": true,
+   "doc": "A especificacao OpenAPI tem de descrever exatamente o que o roteador de `public-api` aceita. Sem esta guarda, uma rota nova passa a existir no codigo e continua invisivel para quem integra pelo `openapi.json`.",
+   "tests": [
+    "spec lista um caminho de busca e um por id para cada recurso de escrita",
+    "stakeholders e somente leitura na spec",
+    "rotas de identidade e polling existem",
+    "relatorios agregados estao na spec com os nomes reais",
+    "toda operacao declara resposta de credencial recusada e de quota",
+    "gravacao exige o cabecalho de idempotencia",
+    "a spec cobre o trigger, o REST Hook e o test trigger",
+    "a spec inteira e serializavel (o endpoint devolve JSON puro)"
+   ]
+  },
+  "supabase/functions/public-api/__tests__/reports.test.ts": {
+   "path": "supabase/functions/public-api/__tests__/reports.test.ts",
+   "lines": 273,
+   "is_test": true,
+   "rule_comments": [
+    "e somar apenas a primeira pagina do PostgREST (1000 linhas) daria total",
+    "paginacao ser exercitada e nao apenas descrita."
+   ],
+   "doc": "Relatorios agregados: os numeros precisam sair iguais aos do export do app, e somar apenas a primeira pagina do PostgREST (1000 linhas) daria total errado em base grande. Aqui o client e um stub com `range` de verdade, para a paginacao ser exercitada e nao apenas descrita.",
+   "tests": [
+    "relatorios declara os nomes esperados",
+    "summary soma empresas, raspagens, workflows e campanhas",
+    "funnel calcula taxas por etapa sobre os envios",
+    "sectors agrupa por setor e ordena por volume",
+    "paginacao soma alem das primeiras 1000 linhas",
+    "workflows agrupa por status com leads e taxa",
+    "erro de leitura nao vira relatorio zerado"
+   ]
+  },
+  "supabase/functions/public-api/__tests__/url-publica.test.ts": {
+   "path": "supabase/functions/public-api/__tests__/url-publica.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "aceita destino publico https",
+    "recusa endereco da rede interna",
+    "recusa esquema nao-http e url vazia ou longa demais"
    ]
   },
   "supabase/functions/purge-soft-deleted/index.ts": {
@@ -158716,13 +158824,6 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/salesforce-sync/pull-e-vinculo_test.ts": {
-   "path": "supabase/functions/salesforce-sync/pull-e-vinculo_test.ts",
-   "lines": 100,
-   "rule_comments": [
-    "`nextRecordsUrl` ser seguida (o SOQL devolve no maximo 2000 registros por"
-   ]
-  },
   "supabase/functions/salesforce-sync/salesforce.ts": {
    "path": "supabase/functions/salesforce-sync/salesforce.ts",
    "lines": 254,
@@ -158751,6 +158852,19 @@
     "* O Salesforce aceita token colado à mão para teste, mas ele expira em horas."
    ],
    "doc": "Transporte do Salesforce: token OAuth por refresh e upsert de conta. Separado do `index.ts` para poder ser testado sem banco nem rede."
+  },
+  "supabase/functions/salesforce-sync/__tests__/pull-e-vinculo.test.ts": {
+   "path": "supabase/functions/salesforce-sync/__tests__/pull-e-vinculo.test.ts",
+   "lines": 100,
+   "is_test": true,
+   "rule_comments": [
+    "`nextRecordsUrl` ser seguida (o SOQL devolve no maximo 2000 registros por"
+   ],
+   "tests": [
+    "pull monta SOQL com LastModifiedDate maior que a ultima sincronizacao",
+    "pull segue nextRecordsUrl ate o ultimo lote",
+    "pull sem conta alterada devolve lista vazia"
+   ]
   },
   "supabase/functions/scim/index.ts": {
    "path": "supabase/functions/scim/index.ts",
@@ -160206,23 +160320,6 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts": {
-   "path": "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts",
-   "lines": 99,
-   "is_test": true,
-   "tests": [
-    "reconhece o destino pelo host da URL",
-    "Slack recebe text obrigatorio e nao o JSON cru",
-    "Teams manda MessageCard com facts",
-    "Discord manda content",
-    "destino desconhecido continua recebendo o JSON cru",
-    "objetos aninhados nao entram nos campos, e o total e limitado",
-    "evento sem data ainda produz corpo aceito pelo Slack"
-   ],
-   "side_effects": [
-    "slack.com"
-   ]
-  },
   "supabase/functions/webhook-dispatcher/payload-do-destino.ts": {
    "path": "supabase/functions/webhook-dispatcher/payload-do-destino.ts",
    "lines": 155,
@@ -160284,6 +160381,23 @@
     "a V2 assina timestamp e corpo, não só o corpo",
     "o formato é o que o guia manda o cliente verificar",
     "o guia e a tela documentam a V2"
+   ]
+  },
+  "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts": {
+   "path": "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts",
+   "lines": 99,
+   "is_test": true,
+   "tests": [
+    "reconhece o destino pelo host da URL",
+    "Slack recebe text obrigatorio e nao o JSON cru",
+    "Teams manda MessageCard com facts",
+    "Discord manda content",
+    "destino desconhecido continua recebendo o JSON cru",
+    "objetos aninhados nao entram nos campos, e o total e limitado",
+    "evento sem data ainda produz corpo aceito pelo Slack"
+   ],
+   "side_effects": [
+    "slack.com"
    ]
   },
   "supabase/functions/workflow-engine/agenda.ts": {
@@ -164015,10 +164129,33 @@
   }
  },
  "git": {
-  "sha": "55c003b0e814b3d531dcfb4b9d9f87464d9cdb6e",
+  "sha": "3a7d12b8dd45168f559f8fbd3b30446bb72ac9af",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "3a7d12b",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "test(edge): leva 10 testes Deno para a verificação obrigatória (E164) (#781)",
+    "files": [
+     "docs/ORACLE_V2.md",
+     "docs/agentes/servicos-externos.md",
+     "supabase/functions/_shared/__tests__/_shims/deno-asserts.ts",
+     "supabase/functions/_shared/__tests__/apify-gateway.test.ts",
+     "supabase/functions/_shared/__tests__/crm-funil.test.ts",
+     "supabase/functions/_shared/__tests__/ponte-deno.test.ts",
+     "supabase/functions/_shared/__tests__/retry-classification.test.ts",
+     "supabase/functions/_shared/__tests__/testes-de-edge-em-toda-pr.test.ts",
+     "supabase/functions/calendar-sync/__tests__/decisao.test.ts",
+     "supabase/functions/pipedrive-sync/__tests__/pull-e-vinculo.test.ts",
+     "supabase/functions/public-api/__tests__/publicApiSpec.test.ts",
+     "supabase/functions/public-api/__tests__/reports.test.ts",
+     "supabase/functions/public-api/__tests__/url-publica.test.ts",
+     "supabase/functions/salesforce-sync/__tests__/pull-e-vinculo.test.ts",
+     "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts"
+    ]
+   },
    {
     "sha": "55c003b",
     "date": "2026-12-25",
@@ -164488,21 +164625,12 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "564d458",
-    "date": "2026-12-24",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps)(deps): Bump hono from 4.13.18 to 4.13.28 (#726)",
-    "files": [
-     "package-lock.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    6
+    5
    ],
    [
     "package.json",

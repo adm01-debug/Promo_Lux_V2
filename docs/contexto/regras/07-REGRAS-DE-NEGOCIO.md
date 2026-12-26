@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `55c003b0e8` · branch `main` · 2026-12-26 03:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a7d12b8dd` · branch `main` · 2026-12-26 04:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1273,7 +1273,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `already_completed` | compara | `src/hooks/useDsar.ts` |
 | `status` | `blocked` | compara, escreve | `src/components/lux/settings/AuditLogStreamPanel.tsx`<br>`supabase/functions/audit-stream-runner/index.ts`<br>`supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `bounced` | compara | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
-| `status` | `cancelled` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/monitoring/JobDetailsSheet.tsx`<br>`src/components/lux/settings/AccountDeletionPanel.tsx`<br>`src/pages/Monitoring.tsx`<br>`supabase/functions/calendar-sync/calendario.ts`<br>… +2 |
+| `status` | `cancelled` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/monitoring/JobDetailsSheet.tsx`<br>`src/components/lux/settings/AccountDeletionPanel.tsx`<br>`src/pages/Monitoring.tsx`<br>`supabase/functions/calendar-sync/calendario.ts`<br>… +1 |
 | `status` | `circuit_open` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `completed` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/ScrapeResultsView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>… +21 |
 | `status` | `concedido` | compara | `src/components/lux/company-detail/tabs/ConsentTab.tsx` |
@@ -3259,7 +3259,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3430 testes em 416 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3452 testes em 421 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3388,6 +3388,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/qa-run-key.test.ts` | 9 | qa-run-key (etapa 166) · usa a chave pronta quando o CI manda run_key · monta a chave a partir do run_id do metadata · aceita run_id numerico … |
 | `supabase/functions/_shared/__tests__/send-window.test.ts` | 9 | janela de envio (C6) · libera sempre quando a campanha nao tem janela configurada · bloqueia fora do horario comercial e reagenda para a abertura do proximo dia util · reagenda para a manha seguinte quando o expediente do dia ja fechou … |
 | `supabase/functions/_shared/__tests__/webhook-backoff.test.ts` | 9 | webhookRetryDelayMs · segue exatamente 1min / 5min / 15min / 1h / 6h · nunca devolve undefined fora da faixa · e monotonicamente crescente … |
+| `supabase/functions/calendar-sync/__tests__/decisao.test.ts` | 9 | sem mudanca dos dois lados nao empurra nem aceita · tarefa alterada vai para o provedor · evento alterado volta para a tarefa · os dois mudaram: vence o lado alterado por ultimo … |
 | `supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts` | 9 | public-api: erro de banco nao vaza para o cliente · nenhuma resposta devolve error.message no corpo · usa o helper que troca o detalhe por texto seguro · o corpo do cliente vem do formato unico de erro … |
 | `src/__tests__/cabecalhos-de-seguranca.test.ts` | 8 | cabeçalhos de segurança do site (A-012) · serve a política de conteúdo como cabeçalho HTTP · barra o site dentro de outro site · não libera script embutido nem os domínios da Lovable (morta) … |
 | `src/components/lux/__tests__/CompanyTable.test.tsx` | 8 | CompanyTable — Virtualized list · renders Score IPC header · renders company names · applies correct score color classes … |
@@ -3412,13 +3413,13 @@ _nenhum item encontrado_
 | `src/lib/__tests__/reportarErro.test.ts` | 8 | reportarErro (etapa 291) · origem de consulta do React Query e aceita e chega no corpo · extrai mensagem e stack de um Error · aceita string, objeto com message e valor primitivo … |
 | `src/lib/resilience/autotune.test.ts` | 8 | autotune - score · recompensa sucesso e penaliza DLQ/SLA · autotune - enumeração · descarta políticas com cap menor que base … |
 | `src/pages/__tests__/PrivacyPolicy.test.tsx` | 8 | página pública de privacidade · publica nome e contato do encarregado (art. 41, §1) · tem todas as seções que o titular precisa ler · nomeia todos os operadores que recebem dado, não só a infraestrutura … |
-| `supabase/functions/_shared/crm-funil.test.ts` | 8 | dominioDoEmail: dominio da empresa · dominioDoEmail: provedor gratuito nao identifica empresa · dominioDoEmail: entrada invalida · digitosTelefone: sobrevive a formatacao … |
 | `supabase/functions/_shared/__tests__/acesso-cron-ou-admin.test.ts` | 8 | autorizarCronOuUsuario (A-086) · libera o agendador sem resolver JWT nenhum · libera a pessoa autenticada · recusa com 401 quem nao tem sessao … |
+| `supabase/functions/_shared/__tests__/crm-funil.test.ts` | 8 | dominioDoEmail: dominio da empresa · dominioDoEmail: provedor gratuito nao identifica empresa · dominioDoEmail: entrada invalida · digitosTelefone: sobrevive a formatacao … |
 | `supabase/functions/_shared/__tests__/fetch-timeout.test.ts` | 8 | fetchComPrazo · desiste no prazo com erro nomeado em vez de esperar para sempre · devolve a resposta e repassa método, cabeçalhos e corpo quando o destino responde · não engole erro de rede como tempo-limite … |
 | `supabase/functions/_shared/__tests__/instagram-config-hash.test.ts` | 8 | normalizeTarget: trim, lowercase, remove @ e # · clampLimit: default, floor, ceil e truncamento · computeConfigHash: mesma tupla ⇒ mesmo hash (estabilidade) · computeConfigHash: invariante a variações de forma do target … |
 | `supabase/functions/_shared/__tests__/scrape-results-save.test.ts` | 8 | saveScrapeResults: grava empresas e resultados com org e job do chamador · saveScrapeResults: linha recusada nao vira resultado nem some do log · saveScrapeResults: sem job grava a empresa e nao tenta scrape_results · saveScrapeResults: lote vazio devolve zero sem tocar no banco … |
 | `supabase/functions/_shared/__tests__/workflow-phases.test.ts` | 8 | declaredPhases · devolve vazio para steps ausente, nulo ou nao-array · ignora entradas sem phase ou com phase nao-string · coleta as fases declaradas … |
-| `supabase/functions/public-api/publicApiSpec.test.ts` | 8 | spec lista um caminho de busca e um por id para cada recurso de escrita · stakeholders e somente leitura na spec · rotas de identidade e polling existem · relatorios agregados estao na spec com os nomes reais … |
+| `supabase/functions/public-api/__tests__/publicApiSpec.test.ts` | 8 | spec lista um caminho de busca e um por id para cada recurso de escrita · stakeholders e somente leitura na spec · rotas de identidade e polling existem · relatorios agregados estao na spec com os nomes reais … |
 | `supabase/functions/send-scheduled-reports/__tests__/escopo-e-disparo-manual.test.ts` | 8 | send-scheduled-reports: numeros isolados por organizacao · toda consulta de metrica filtra por organization_id · agendamento sem organizacao nao envia · a conta remetente continua presa a organizacao do agendamento … |
 | `supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts` | 8 | sync do espelho · recusa rodar sem a credencial da origem · so avanca last_synced_at quando o sync termina inteiro · nao apaga linha do espelho … |
 | `e2e/protected-navigation.spec.ts` | 7 | Navegação protegida — redirecionamento · rota protegida ${route} redireciona para /login sem sessão · rota inexistente renderiza página 404 · Navegação protegida — modo demo … |
@@ -3450,7 +3451,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/signal-groups.test.ts` | 7 | agruparPorEmpresa · reune a mesma empresa e conta por forca · junta nomes iguais com caixa e espacos diferentes · ordena por sinais fortes e depois por volume … |
 | `src/lib/__tests__/utils.test.ts` | 7 | cn (class merge utility) · merges class names · handles conditional classes · deduplicates conflicting tailwind classes … |
 | `src/tests/load-stress.test.ts` | 7 | load-stress: motor de resiliência · processa 500 cenários em menos de 5s (throughput >= 100 cenários/s) · mantém sucesso >= 70% no agregado com política default · cenários client_4xx com failureRate 0.95 vão majoritariamente para DLQ (comportamento correto) … |
-| `supabase/functions/_shared/apify-gateway.test.ts` | 7 | fault: rate_limit_429 em startActorRun · fault: timeout em startActorRun respeita timeoutMs · fault: actor_run_failed marca run como FAILED e propaga no poll · fault: empty_dataset devolve [] em getDatasetItems … |
+| `supabase/functions/_shared/__tests__/apify-gateway.test.ts` | 7 | fault: rate_limit_429 em startActorRun · fault: timeout em startActorRun respeita timeoutMs · fault: actor_run_failed marca run como FAILED e propaga no poll · fault: empty_dataset devolve [] em getDatasetItems … |
 | `supabase/functions/_shared/__tests__/chaos.stress.test.ts` | 7 | Chaos determinístico — stress · A1: Determinismo em 1.000 amostras · A2: Distribuição rate=0.01 em 20.000 tasks dentro de [0.005, 0.020] · A3: Bordas rate=0 e rate=1 em 500 tasks … |
 | `supabase/functions/_shared/__tests__/companies-upsert.test.ts` | 7 | upsertCompanies: usa place_id quando o banco aceita · upsertCompanies: cai para name_source quando place_id da 42P10 · upsertCompanies: sem constraint, insere quando a empresa ainda nao existe · upsertCompanies: sem constraint, atualiza quando a empresa ja existe … |
 | `supabase/functions/_shared/__tests__/download-de-export-so-do-dono.test.ts` | 7 | A-006: download de export so do proprio arquivo · a edge monta o caminho canonico a partir do usuario da sessao · a edge recusa quando o file_url guardado nao e o canonico · o download usa o caminho canonico, nao o file_url cru … |
@@ -3459,8 +3460,8 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts` | 7 | reviews da raspagem do Google Maps · normaliza o formato aninhado do provedor · aceita a grafia user_reviews, autor em texto e epoch em segundos · descarta avaliacao sem nota e sem texto … |
 | `supabase/functions/hubspot-sync/__tests__/sync-automatico.test.ts` | 7 | sync automatico · agenda o job de 6 em 6 horas · dispara so para organizacao com integracao habilitada · resolve a chave no vault em vez de versionar segredo … |
 | `supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts` | 7 | corpo do lusha-reveal · valida por esquema em vez de ler campo a campo · corpo que nao e JSON vira 400 e nao 500 · recusa antes de chamar a Lusha (nao gasta credito com corpo invalido) … |
-| `supabase/functions/public-api/reports.test.ts` | 7 | relatorios declara os nomes esperados · summary soma empresas, raspagens, workflows e campanhas · funnel calcula taxas por etapa sobre os envios · sectors agrupa por setor e ordena por volume … |
-| `supabase/functions/webhook-dispatcher/payload-do-destino.test.ts` | 7 | reconhece o destino pelo host da URL · Slack recebe text obrigatorio e nao o JSON cru · Teams manda MessageCard com facts · Discord manda content … |
+| `supabase/functions/public-api/__tests__/reports.test.ts` | 7 | relatorios declara os nomes esperados · summary soma empresas, raspagens, workflows e campanhas · funnel calcula taxas por etapa sobre os envios · sectors agrupa por setor e ordena por volume … |
+| `supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts` | 7 | reconhece o destino pelo host da URL · Slack recebe text obrigatorio e nao o JSON cru · Teams manda MessageCard com facts · Discord manda content … |
 | `supabase/functions/workflow-engine/__tests__/aviso-de-automacao-por-email.test.ts` | 7 | aviso de automação chega pelo canal escolhido (A-078) · ${nome}: lê todos os canais ligados, não só um · ${nome}: trata o canal e-mail com transporte de verdade · ${nome}: trata o canal push chamando o transporte que existe … |
 | `supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts` | 7 | historico de nota ipc · o recalculo manual grava com origem recalculo · o motor grava com origem workflow · os dois guardam a nota anterior e a nova, nao so a nova … |
 | `e2e/mobile-screens.spec.ts` | 6 | Celular — telas principais · painel inicial mostra o bloco de visao geral no celular · lista de empresas cabe na largura do celular sem rolagem horizontal · lista de empresas troca os botoes por menu de acoes no celular … |
@@ -3502,9 +3503,9 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/pagina-de-link-invalido.test.ts` | 6 | pagina de link invalido (A-079) · usa o status HTTP certo para cada motivo · fala português com quem clicou, e diz o que fazer · não carrega script nem recurso externo … |
 | `supabase/functions/_shared/__tests__/preferencia-dos-avisos-do-banco.test.ts` | 6 | preferencia dos avisos gerados pelo banco · padrao liga enriquecimento e lembrete de tarefa · desligar na tela bloqueia o aviso · preferencia ausente herda o padrao (avisa) … |
 | `supabase/functions/_shared/__tests__/registro-de-pulo-do-relatorio.test.ts` | 6 | registrarPuloDoRelatorio (A-062) · grava a execucao pulada com o motivo, para a aba mostrar por que nada saiu · nao repete a linha quando o periodo ja esta registrado (cron roda a cada 15 min) · nao derruba o lote quando a gravacao falha — so avisa … |
+| `supabase/functions/_shared/__tests__/retry-classification.test.ts` | 6 | rede ou timeout sem status continua sendo tentado · erro do servidor do destino (5xx) continua sendo tentado · 4xx de requisicao errada nao e tentado de novo · 408, 425 e 429 sao transitorios … |
 | `supabase/functions/_shared/__tests__/template-campanha.test.ts` | 6 | personalizarModelo · troca todas as variaveis oferecidas pela tela de modelos · mantem {{nome}} como primeiro nome e aceita espacos e maiusculas · variavel sem dado vira vazio, nunca o texto cru … |
 | `supabase/functions/_shared/__tests__/webhook-sem-pular-para-rede-interna.test.ts` | 6 | A-007: webhook nao sai para a rede interna nem depois de redirecionar · usa o envelope que revalida cada salto · nao chama fetch cru para a URL do webhook · continua checando a URL cadastrada antes de gastar tentativa … |
-| `supabase/functions/_shared/tests/retry-classification.test.ts` | 6 | rede ou timeout sem status continua sendo tentado · erro do servidor do destino (5xx) continua sendo tentado · 4xx de requisicao errada nao e tentado de novo · 408, 425 e 429 sao transitorios … |
 | `supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts` | 6 | qa-ingest-run: idempotencia da ingestao · grava com a chave natural da execucao · usa upsert com conflito em run_key em vez de insert cego · deduplica chaves repetidas no mesmo corpo … |
 | `supabase/functions/workflow-engine/__tests__/eventos.test.ts` | 6 | normalizarGatilhos devolve vazio sem triggers no config · normalizarGatilhos descarta evento desconhecido e filtro malformado vira {} · normalizarGatilhos deduplica e respeita o teto · gatilhoCasa: filtro vazio casa, filtro com chave exige valor igual … |
 | `e2e/monitoring-navigation.spec.ts` | 5 | Monitoramento — demonstração · explica a ausência de dados em vez de mostrar tela vazia · Monitoramento — navegação · carrega a página com o título e as abas de monitoramento … |
@@ -3554,6 +3555,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/hiker-normalize.test.ts` | 5 | normalize(profile) — business + creator sem undefined · normalize(posts) — image, reel, carousel, sponsored sem undefined · normalize(hashtag) — inclui tag e cobre reel/carousel · normalize(comments) — root + reply sem undefined … |
 | `supabase/functions/_shared/__tests__/permissao-conta-email.test.ts` | 5 | podeSincronizarConta (A-086) · dono sincroniza a propria caixa · outra pessoa nao sincroniza caixa pessoal alheia · caixa da organizacao exige administrador daquela organizacao … |
 | `supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts` | 5 | portão de admin de plataforma (A-001, A-002) · %s decide pelo papel de plataforma · %s não usa papel de organização como portão · rls-tests não usa senha fixa nas contas reais que cria … |
+| `supabase/functions/_shared/__tests__/testes-de-edge-em-toda-pr.test.ts` | 5 | testes das edge functions rodam em toda PR (A-133) · o include e o exclude do projeto edge são os que a varredura espelha · a varredura enxerga %s · todo arquivo com Deno.test casa com o include do vitest … |
 | `supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts` | 5 | teto de crédito aplicado nas edges pagas (A-063) · %s consulta o teto antes da chamada paga · %s recusa quando o teto não libera · a busca do Oráculo registra o volume no mesmo ledger que o teto lê … |
 | `supabase/functions/gmaps-proxy/__tests__/contingencia-grava.test.ts` | 5 | gmaps-proxy: contingencia com Places grava antes de concluir · usa o gravador compartilhado da etapa 051 · grava antes de dar o job como concluido · nao conclui a tarefa quando nada foi gravado … |
 | `supabase/functions/gmaps-proxy/__tests__/nao-importa-jobs-alheios.test.ts` | 5 | gmaps-proxy: listagem do fornecedor nao importa jobs alheios · nao insere job novo a partir da listagem compartilhada · casa o job local pela organizacao, nao pelo usuario que pediu · atualiza o estado do job local pelo id … |
@@ -3561,9 +3563,7 @@ _nenhum item encontrado_
 | `supabase/functions/webhook-dispatcher/__tests__/assinatura-com-horario.test.ts` | 5 | entrega de webhook vai assinada com horário (A-077) · os três cabeçalhos de assinatura viajam juntos · a V2 assina timestamp e corpo, não só o corpo · o formato é o que o guia manda o cliente verificar … |
 | `e2e/instagram-dlq-replay.spec.ts` | 4 | Instagram motor — enqueue → resultados → DLQ replay · ciclo completo: sucesso + DLQ + replay bem-sucedido · Monitoring → aba Instagram (UI) · renderiza painel de conexão e expõe ação de testar credenciais |
 | `e2e/invite-accept.spec.ts` | 4 | Convite — /invite/:token · redireciona visitante não autenticado para /login preservando o token · página de login continua funcional após vir de um convite · não aceita o convite automaticamente (requer ação do usuário) |
-| `src/components/automation/__tests__/WorkflowEditor.template.test.tsx` | 4 | WorkflowEditor - template no passo de e-mail · copia assunto e corpo do template e guarda a referencia · usa a primeira etapa da sequencia quando o template nao tem assunto/corpo · mostra a biblioteca de templates dentro da configuracao do passo de e-mail |
-| `src/components/automation/__tests__/workflow-templates.test.ts` | 4 | modelos de workflow · todo modelo tem passos e nome proprio · todo passo de modelo tem fase que o motor executa · clonar troca os ids e nao compartilha o config |
-| … +116 linhas — lista completa em `context.json` | | |
+| … +121 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3957,4 +3957,4 @@ _nenhum item encontrado_
 | * Regra de falha, igual a da etapa 038: FECHADO. Sem decisao da RPC a chamada | `supabase/functions/_shared/org-function-rate-limit.ts` |
 | // A regra espelha a policy de UPDATE de `email_accounts` — polling mexe no | `supabase/functions/_shared/permissao-conta-email.ts` |
 | usa isto para alimentar `places_api_usage`. Erro aqui nao pode parar a | `supabase/functions/_shared/places-fallback.ts` |
-| … +227 linhas — lista completa em `context.json` | |
+| … +226 linhas — lista completa em `context.json` | |

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 819,
- "arestas": 2952,
+ "nos": 815,
+ "arestas": 2948,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -248,10 +248,7 @@
   "public/sw.js",
   "src/components/lux/lusha/DecisionMakersGrid.test-d.ts",
   "src/lib/mcp/index.ts",
-  "supabase/functions/calendar-sync/decisao_test.ts",
-  "supabase/functions/pipedrive-sync/pull-e-vinculo_test.ts",
-  "supabase/functions/public-api/url-publica_test.ts",
-  "supabase/functions/salesforce-sync/pull-e-vinculo_test.ts"
+  "supabase/functions/public-api/url-publica.ts"
  ],
  "modulos_mais_acoplados": [
   {

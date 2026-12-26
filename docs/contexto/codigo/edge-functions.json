@@ -47,6 +47,7 @@
   "supabase/functions/_shared/__tests__/_shims/deno-global.ts",
   "supabase/functions/_shared/__tests__/acesso-cron-ou-admin.test.ts",
   "supabase/functions/_shared/__tests__/api-rate-limit.test.ts",
+  "supabase/functions/_shared/__tests__/apify-gateway.test.ts",
   "supabase/functions/_shared/__tests__/apollo-cache.test.ts",
   "supabase/functions/_shared/__tests__/apollo-fallback.test.ts",
   "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
@@ -62,6 +63,7 @@
   "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
   "supabase/functions/_shared/__tests__/cors.test.ts",
   "supabase/functions/_shared/__tests__/crm-empresa.test.ts",
+  "supabase/functions/_shared/__tests__/crm-funil.test.ts",
   "supabase/functions/_shared/__tests__/crm-sync.test.ts",
   "supabase/functions/_shared/__tests__/cron-auth.test.ts",
   "supabase/functions/_shared/__tests__/csv.test.ts",
@@ -102,6 +104,7 @@
   "supabase/functions/_shared/__tests__/phone-br.test.ts",
   "supabase/functions/_shared/__tests__/places-fallback.test.ts",
   "supabase/functions/_shared/__tests__/places-usage.test.ts",
+  "supabase/functions/_shared/__tests__/ponte-deno.test.ts",
   "supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts",
   "supabase/functions/_shared/__tests__/preferencia-dos-avisos-do-banco.test.ts",
   "supabase/functions/_shared/__tests__/qa-run-key.test.ts",
@@ -109,6 +112,7 @@
   "supabase/functions/_shared/__tests__/relatorio-agendado-nao-pula-calado.test.ts",
   "supabase/functions/_shared/__tests__/relatorio-semanal-respeita-preferencia.test.ts",
   "supabase/functions/_shared/__tests__/request-ip.test.ts",
+  "supabase/functions/_shared/__tests__/retry-classification.test.ts",
   "supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts",
   "supabase/functions/_shared/__tests__/reviews-na-gravacao.test.ts",
   "supabase/functions/_shared/__tests__/role-rank.test.ts",
@@ -133,7 +137,6 @@
   "supabase/functions/_shared/acesso-cron-ou-admin.ts",
   "supabase/functions/_shared/api-rate-limit.ts",
   "supabase/functions/_shared/apify-fixtures.ts",
-  "supabase/functions/_shared/apify-gateway.test.ts",
   "supabase/functions/_shared/apify-gateway.ts",
   "supabase/functions/_shared/apollo-cache.ts",
   "supabase/functions/_shared/apollo-client.ts",
@@ -148,7 +151,6 @@
   "supabase/functions/_shared/cookies.ts",
   "supabase/functions/_shared/cors.ts",
   "supabase/functions/_shared/crm-empresa.ts",
-  "supabase/functions/_shared/crm-funil.test.ts",
   "supabase/functions/_shared/crm-funil.ts",
   "supabase/functions/_shared/cron-auth.ts",
   "supabase/functions/_shared/csv.ts",
@@ -209,7 +211,6 @@
   "supabase/functions/_shared/smtp-check.ts",
   "supabase/functions/_shared/ssrf-guard.ts",
   "supabase/functions/_shared/template-campanha.ts",
-  "supabase/functions/_shared/tests/retry-classification.test.ts",
   "supabase/functions/_shared/tracing.ts",
   "supabase/functions/_shared/tracking-links.ts",
   "supabase/functions/_shared/tracking-signature.ts",
@@ -415,8 +416,8 @@
   {
    "nome": "calendar-sync",
    "entrada": "supabase/functions/calendar-sync/index.ts",
-   "arquivos": 3,
-   "linhas": 885,
+   "arquivos": 2,
+   "linhas": 720,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -452,7 +453,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "campaign-dispatch",
@@ -2204,8 +2205,8 @@
   {
    "nome": "pipedrive-sync",
    "entrada": "supabase/functions/pipedrive-sync/index.ts",
-   "arquivos": 3,
-   "linhas": 515,
+   "arquivos": 2,
+   "linhas": 428,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2235,7 +2236,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "profile-avatar",
@@ -2302,8 +2303,8 @@
   {
    "nome": "public-api",
    "entrada": "supabase/functions/public-api/index.ts",
-   "arquivos": 6,
-   "linhas": 1761,
+   "arquivos": 5,
+   "linhas": 1723,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -2334,13 +2335,7 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "hooks.zapier.com",
-    "printer.local",
-    "servidor.internal",
-    "webhook.site",
-    "x.com"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "api-rate-limit.ts",
     "company-validation.ts",
@@ -2356,7 +2351,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 4
+   "testes": 5
   },
   {
    "nome": "purge-soft-deleted",
@@ -2575,8 +2570,8 @@
   {
    "nome": "salesforce-sync",
    "entrada": "supabase/functions/salesforce-sync/index.ts",
-   "arquivos": 3,
-   "linhas": 607,
+   "arquivos": 2,
+   "linhas": 507,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2593,9 +2588,7 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "x.my.salesforce.com"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
     "crm-empresa.ts",
@@ -2606,7 +2599,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "scim",

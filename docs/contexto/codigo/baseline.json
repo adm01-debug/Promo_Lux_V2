@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "55c003b0e814b3d531dcfb4b9d9f87464d9cdb6e",
+  "commit": "3a7d12b8dd45168f559f8fbd3b30446bb72ac9af",
   "branch": "main",
-  "data_commit": "2026-12-26T02:50:18Z",
+  "data_commit": "2026-12-26T04:31:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3a7d12b",
+    "data": "2026-12-26",
+    "assunto": "test(edge): leva 10 testes Deno para a verificação obrigatória (E164) (#781)"
+   },
    {
     "sha": "55c003b",
     "data": "2026-12-26",
@@ -126,14 +131,9 @@
     "sha": "a96b809",
     "data": "2026-12-24",
     "assunto": "chore(functions): aposenta a edge gmaps-places-search, sem chamador (#746)"
-   },
-   {
-    "sha": "432ba8d",
-    "data": "2026-12-24",
-    "assunto": "chore(deps)(deps-dev): Bump the desenvolvimento group across 1 directory with 11 updates (#697)"
    }
   ],
-  "arquivos_mudados_7d": 643,
+  "arquivos_mudados_7d": 654,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 241
+    "mudancas": 247
    },
    {
     "pasta": "src/integrations/supabase",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/public-api",
-    "mudancas": 23
+    "mudancas": 26
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2050,
-  "arquivos_codigo": 1254,
-  "linhas_codigo": 204632,
+  "arquivos_total": 2051,
+  "arquivos_codigo": 1255,
+  "linhas_codigo": 204849,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 502,
   "cron_jobs": 63,
-  "testes": 436,
+  "testes": 441,
   "workflows": 13,
   "scripts": 84,
   "docs_md": 155
@@ -619,8 +619,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 309,
-   "linhas": 54298
+   "arquivos": 310,
+   "linhas": 54515
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -5,20 +5,20 @@
   "vitest",
   "playwright"
  ],
- "total": 436,
+ "total": 441,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 412
+  "unit": 417
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 368
+   "arquivos": 379
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 34
+   "arquivos": 28
   },
   {
    "padrao": "e2e/",
@@ -2941,7 +2941,7 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/_shims/deno-asserts.ts",
    "tipo": "unit",
-   "linhas": 53,
+   "linhas": 93,
    "testa": [],
    "casos": 0
   },
@@ -2969,6 +2969,15 @@
     "supabase/functions/_shared/api-rate-limit.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/apify-gateway.test.ts",
+   "tipo": "unit",
+   "linhas": 134,
+   "testa": [
+    "supabase/functions/_shared/apify-gateway.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/apollo-cache.test.ts",
@@ -3103,6 +3112,15 @@
     "supabase/functions/_shared/crm-empresa.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/crm-funil.test.ts",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "supabase/functions/_shared/crm-funil.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/crm-sync.test.ts",
@@ -3466,6 +3484,13 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/ponte-deno.test.ts",
+   "tipo": "unit",
+   "linhas": 32,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts",
    "tipo": "unit",
    "linhas": 70,
@@ -3523,6 +3548,15 @@
     "supabase/functions/_shared/request-ip.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/retry-classification.test.ts",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "supabase/functions/_shared/retry-classification.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts",
@@ -3626,9 +3660,9 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/testes-de-edge-em-toda-pr.test.ts",
    "tipo": "unit",
-   "linhas": 64,
+   "linhas": 75,
    "testa": [],
-   "casos": 4
+   "casos": 11
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts",
@@ -3708,24 +3742,6 @@
    "casos": 30
   },
   {
-   "arquivo": "supabase/functions/_shared/apify-gateway.test.ts",
-   "tipo": "unit",
-   "linhas": 105,
-   "testa": [
-    "supabase/functions/_shared/apify-gateway.ts"
-   ],
-   "casos": 7
-  },
-  {
-   "arquivo": "supabase/functions/_shared/crm-funil.test.ts",
-   "tipo": "unit",
-   "linhas": 62,
-   "testa": [
-    "supabase/functions/_shared/crm-funil.ts"
-   ],
-   "casos": 8
-  },
-  {
    "arquivo": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",
    "tipo": "unit",
    "linhas": 151,
@@ -3754,15 +3770,6 @@
    "casos": 15
   },
   {
-   "arquivo": "supabase/functions/_shared/tests/retry-classification.test.ts",
-   "tipo": "unit",
-   "linhas": 31,
-   "testa": [
-    "supabase/functions/_shared/retry-classification.ts"
-   ],
-   "casos": 6
-  },
-  {
    "arquivo": "supabase/functions/auth-rate-limit/__tests__/preflight.test.ts",
    "tipo": "unit",
    "linhas": 26,
@@ -3770,6 +3777,15 @@
     "supabase/functions/_shared/cors.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/calendar-sync/__tests__/decisao.test.ts",
+   "tipo": "unit",
+   "linhas": 165,
+   "testa": [
+    "supabase/functions/calendar-sync/calendario.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/email-oauth-callback/__tests__/nonce.test.ts",
@@ -3878,6 +3894,15 @@
    "casos": 17
   },
   {
+   "arquivo": "supabase/functions/pipedrive-sync/__tests__/pull-e-vinculo.test.ts",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "supabase/functions/pipedrive-sync/pipedrive.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/prune-job-exports/__tests__/selecao-de-orfaos.test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -3901,7 +3926,7 @@
    "casos": 9
   },
   {
-   "arquivo": "supabase/functions/public-api/publicApiSpec.test.ts",
+   "arquivo": "supabase/functions/public-api/__tests__/publicApiSpec.test.ts",
    "tipo": "unit",
    "linhas": 125,
    "testa": [
@@ -3912,13 +3937,22 @@
    "casos": 8
   },
   {
-   "arquivo": "supabase/functions/public-api/reports.test.ts",
+   "arquivo": "supabase/functions/public-api/__tests__/reports.test.ts",
    "tipo": "unit",
-   "linhas": 168,
+   "linhas": 273,
    "testa": [
     "supabase/functions/public-api/reports.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/public-api/__tests__/url-publica.test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [
+    "supabase/functions/public-api/url-publica.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts",
@@ -3935,6 +3969,15 @@
     "supabase/functions/rls-tests/_fixtures.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/salesforce-sync/__tests__/pull-e-vinculo.test.ts",
+   "tipo": "unit",
+   "linhas": 100,
+   "testa": [
+    "supabase/functions/salesforce-sync/salesforce.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/send-scheduled-reports/__tests__/agenda.test.ts",
@@ -3967,7 +4010,7 @@
    "casos": 4
   },
   {
-   "arquivo": "supabase/functions/webhook-dispatcher/payload-do-destino.test.ts",
+   "arquivo": "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts",
    "tipo": "unit",
    "linhas": 99,
    "testa": [
@@ -4389,16 +4432,18 @@
   "supabase/functions/_shared/webhook-backoff.ts": 1,
   "supabase/functions/_shared/workflow-phases.ts": 2,
   "supabase/functions/_shared/workflow-steps.ts": 1,
+  "supabase/functions/calendar-sync/calendario.ts": 1,
   "supabase/functions/extension-ingest/normalize.ts": 1,
   "supabase/functions/hubspot-sync/mapeamento.ts": 1,
   "supabase/functions/lusha-reveal/resposta-da-lusha.ts": 1,
-  "supabase/functions/pipedrive-sync/pipedrive.ts": 1,
+  "supabase/functions/pipedrive-sync/pipedrive.ts": 2,
   "supabase/functions/prune-job-exports/regras.ts": 1,
   "supabase/functions/public-api/index-constants.ts": 1,
   "supabase/functions/public-api/openapi.ts": 1,
   "supabase/functions/public-api/reports.ts": 2,
+  "supabase/functions/public-api/url-publica.ts": 1,
   "supabase/functions/rls-tests/_fixtures.ts": 1,
-  "supabase/functions/salesforce-sync/salesforce.ts": 1,
+  "supabase/functions/salesforce-sync/salesforce.ts": 2,
   "supabase/functions/send-scheduled-reports/agenda.ts": 1,
   "supabase/functions/webhook-dispatcher/payload-do-destino.ts": 1,
   "supabase/functions/workflow-engine/agenda.ts": 1,
@@ -4484,7 +4529,6 @@
    "admin-list-companies",
    "ai-agent",
    "audit-stream-runner",
-   "calendar-sync",
    "campaign-dispatch",
    "campaign-enqueue-recipients",
    "circuit-breaker-alerts",
@@ -4520,13 +4564,11 @@
    "oracle-search-decisors",
    "org-violation-alerts",
    "pg-net-watchdog",
-   "pipedrive-sync",
    "profile-avatar",
    "purge-soft-deleted",
    "push-send",
    "reaper-alerts",
    "retry-policy-tuner",
-   "salesforce-sync",
    "scim",
    "scrape-queue-worker",
    "sla-alerts",
