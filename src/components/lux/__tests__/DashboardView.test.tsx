@@ -23,7 +23,6 @@ vi.mock("@/hooks/useDashboardData", () => ({
     },
     isLoading: false,
   }),
-  useRecentCompanies: () => ({ data: [], isLoading: false }),
 }));
 
 const perfState = vi.hoisted(() => ({
