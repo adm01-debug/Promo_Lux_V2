@@ -14,6 +14,7 @@ import { DEMO_WORKFLOWS } from "@/lib/demoData";
 import { workflowApi } from "@/lib/api/workflows";
 import { useCan } from "@/hooks/usePermissions";
 import { toast } from "@/hooks/use-toast";
+import { aoTeclarAbrir } from "@/lib/teclado";
 
 const statusConfig: Record<string, { label: string; color: string; icon: React.ReactNode; glow: string }> = {
   running: { label: "Executando", color: "bg-success/20 text-success border-success/30", icon: <Play className="h-3 w-3" />, glow: "shadow-[0_0_12px_hsl(var(--success)/0.2)]" },
@@ -155,6 +156,10 @@ export const AutomationsList = ({ onNavigate }: AutomationsListProps) => {
                   isRunning && config.glow
                 )}
                 onClick={openWorkflows}
+                role="button"
+                tabIndex={0}
+                aria-label={`Abrir automações a partir de ${wf.name}`}
+                onKeyDown={aoTeclarAbrir(openWorkflows)}
               >
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-3">

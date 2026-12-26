@@ -426,14 +426,13 @@ export function useDealTasks(dealId?: string | null) {
       toast.error("Não foi possível atualizar a tarefa", { description: traduzirErroTecnico(e) }),
   });
 
+  // G02-Q1 / E091: apagar some sem volta. Devolve o que apagou para o aviso
+  // oferecer "Desfazer" e recriar a tarefa exatamente como estava.
   const deleteTask = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await db.from("deal_tasks").delete().eq("id", id);
       if (error) throw error;
-    },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["deal_tasks"] });
-      toast.success("Tarefa removida");
+      return id;
     },
     onError: (e: Error) => toast.error("Não foi possível remover a tarefa", { description: traduzirErroTecnico(e) }),
   });
@@ -450,5 +449,25 @@ export function useDealTasks(dealId?: string | null) {
     onError: (e: Error) => toast.error("Não foi possível adiar o lembrete", { description: traduzirErroTecnico(e) }),
   });
 
-  return { ...query, createTask, toggleTask, deleteTask, snoozeTask };
+  /** Recria uma tarefa apagada (botão "Desfazer" do aviso de remoção). */
+  const restoreTask = useMutation({
+    mutationFn: async (tarefa: DealTask) => {
+      const { error } = await db.from("deal_tasks").insert({
+        deal_id: tarefa.deal_id,
+        title: tarefa.title,
+        description: tarefa.description,
+        due_at: tarefa.due_at,
+        remind_at: tarefa.remind_at,
+        priority: tarefa.priority,
+        assigned_to: tarefa.assigned_to,
+        recurrence: tarefa.recurrence,
+        completed: tarefa.completed,
+        completed_at: tarefa.completed_at,
+      });
+      if (error) throw error;
+    },
+    onError: (e: Error) => toast.error("Não foi possível restaurar a tarefa", { description: traduzirErroTecnico(e) }),
+  });
+
+  return { ...query, createTask, toggleTask, deleteTask, restoreTask, snoozeTask };
 }
