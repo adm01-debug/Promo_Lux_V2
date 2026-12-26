@@ -10,12 +10,17 @@
 export interface EmpresaDaCoorte {
   id: string;
   created_at: string;
+  /** E104: origem da empresa (`companies.source`). */
+  source?: string | null;
 }
 
 export interface EventoDaCoorte {
   company_id: string | null;
   created_at: string;
 }
+
+/** E104 (G02-F4): evento que conta a conversão da coorte. */
+export type EventoConversao = "aberto" | "ganho";
 
 export interface LinhaDeCoorte {
   /** "YYYY-MM" do mes de entrada. */
@@ -51,10 +56,14 @@ export const montarCoortes = (
   empresas: EmpresaDaCoorte[],
   eventos: EventoDaCoorte[],
   meses = 6,
+  origem?: string | null,
 ): LinhaDeCoorte[] => {
   const porId = new Map<string, string>();
   for (const e of empresas) {
     if (!e?.id || !e.created_at) continue;
+    // E104: quando o dono filtra por origem, só as empresas daquela origem
+    // entram no denominador — senão o percentual mistura coortes diferentes.
+    if (origem !== undefined && origem !== null && (e.source ?? null) !== origem) continue;
     porId.set(e.id, e.created_at);
   }
 
@@ -88,6 +97,10 @@ export const montarCoortes = (
       conversoes: conjuntos.map((c) => c.size),
     }));
 };
+
+/** E104: rótulo curto do evento da coorte. */
+export const rotuloDoEvento = (evento: EventoConversao): string =>
+  evento === "ganho" ? "negócio ganho" : "negócio aberto";
 
 /** Percentual (0-100) arredondado de uma celula; null quando a coorte esta vazia. */
 export const percentualDaCelula = (linha: LinhaDeCoorte, indice: number): number | null => {

@@ -9,6 +9,31 @@
  */
 export type ModeloAtribuicao = "primeiro" | "ultimo" | "linear";
 
+/**
+ * E104 (G02-F5): canal de um toque. Até aqui só a campanha de e-mail contava
+ * como toque; reunião, ligação, LinkedIn e mensagem ficavam de fora e a receita
+ * deles caía em "sem atribuição".
+ */
+export type CanalDeToque = "campanha" | "ligacao" | "reuniao" | "linkedin" | "mensagem";
+
+export const ROTULO_DO_CANAL: Record<CanalDeToque, string> = {
+  campanha: "Campanha",
+  ligacao: "Ligação",
+  reuniao: "Reunião",
+  linkedin: "LinkedIn",
+  mensagem: "Mensagem",
+};
+
+export type Toque = {
+  companyId: string;
+  /** Id da origem do toque (campanha, atividade ou mensagem). */
+  origemId: string;
+  /** Nome da origem; quando ausente cai no rótulo do canal. */
+  nome: string;
+  em: string;
+  canal: CanalDeToque;
+};
+
 export type ToqueDeCampanha = {
   companyId: string;
   campaignId: string;
@@ -33,6 +58,14 @@ export type CampanhaAtribuida = {
   participacao: number;
 };
 
+export type CanalAtribuido = {
+  canal: CanalDeToque;
+  negocios: number;
+  toques: number;
+  receita: number;
+  participacao: number;
+};
+
 export type Atribuicao = {
   modelo: ModeloAtribuicao;
   campanhas: CampanhaAtribuida[];
@@ -40,6 +73,8 @@ export type Atribuicao = {
   receitaAtribuida: number;
   receitaSemAtribuicao: number;
   negociosSemAtribuicao: number;
+  /** E104: quadro por canal, além do quadro por campanha. */
+  canais?: CanalAtribuido[];
 };
 
 function emMilissegundos(iso: string): number | null {
