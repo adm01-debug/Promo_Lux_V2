@@ -735,6 +735,11 @@ export const CompaniesView = () => {
         company={selectedCompany}
         open={modalOpen}
         onOpenChange={setModalOpen}
+        onEditarEmpresa={() => {
+          setEditCompany(selectedCompany);
+          setEditOpen(true);
+          setModalOpen(false);
+        }}
         demoIndex={selectedCompany ? Math.max(0, DEMO_COMPANIES_FULL.findIndex((c) => c.id === selectedCompany.id)) : 0}
       />
       <EditCompanyDialog company={editCompany} open={editOpen} onOpenChange={setEditOpen} />

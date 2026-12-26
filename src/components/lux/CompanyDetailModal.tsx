@@ -3,7 +3,7 @@ import { useResetOnChange } from "@/hooks/useSyncedState";
 import {
   Building2, MapPin, Tag, Globe, Mail, Phone, Radar, ExternalLink,
   Briefcase, DollarSign, Users, Loader2,
-  Clock, Zap, User, History, Camera, ShieldCheck
+  Clock, Zap, User, History, Camera, ShieldCheck, AlertTriangle
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getScoreTextClass, getScoreBgClass, lifecycleBadgeClass, lifecycleLabel } from "@/components/lux/company-filters-utils";
