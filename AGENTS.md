@@ -82,7 +82,7 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
 - **Há branch protection e há CI**: o ruleset `main - pull request e checks obrigatorios` (`id` 27261319,
   `enforcement: active`) exige PR, histórico linear, não-fast-forward, proibição de deletar a branch e **3
   checks obrigatórios** — `quality-gate`, `Security Scan (console.log + hardcoded secrets)` e
-  `Database Guards (Grants/RLS + Audit Triggers)`. `ci.yml` é YAML legível (376 linhas, zero base64;
+  `Database Guards (Grants/RLS + Audit Triggers)`. `ci.yml` é YAML legível (contagem de linhas no arquivo, zero base64;
   medido em 2026-12-07).
   Evidência: `gh api repos/:owner/:repo/rulesets/27261319`. Ainda assim, valide antes do push com os gates
   locais do que você tocou — a CI confirma, não descobre. Mergeie sem aprovação (squash, apague a branch)
@@ -116,7 +116,7 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   valida (lint + replay em banco efêmero; o job `apply` do `db-migrations.yml` é `workflow_dispatch` manual e
   sai `skipped`); **quem aplica é o Supabase Branching**, que promove a migration no merge — medida em
   2026-12-02, `banco.md` §4). Destrutivo, segredos e rotação: só com o dono.
-- **Ledger reconciliado** (2026-11-22): 241 migrations no repo, 0 em base64, ledger e banco alinhados e
+- **Ledger reconciliado** (2026-11-22; contagem de migrations hoje: `ls supabase/migrations/*.sql | wc -l`), 0 em base64, ledger e banco alinhados e
   `20260718140000` (registrada sem efeito) corrigida pela PR #108. Migration nova ainda é DDL: regra 8.
 
 ## Serviços
@@ -128,7 +128,7 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   tem `/status`, `/survey/:token`, `/monitoring` nem `/admin`. Não é produção: não validar nada lá.
   `VITE_*` vai para o bundle e é público — nunca segredo com esse prefixo.
 - **Integrações externas** — ler `docs/agentes/servicos-externos.md` ao mexer em raspagem, enriquecimento ou
-  push de lead: GMaps Scraper (`gmaps.atomicabr.com.br`), Lusha, Apify/Hiker (Instagram), Bitrix (Oracle),
+  push de lead: GMaps Scraper (`gmaps.atomicabr.com.br`), Lusha, Apify/Hiker (Instagram),
   Lovable AI Gateway. Chave de provedor só em secret da edge function, nunca no front.
 - **GitHub/CI** — ler `docs/agentes/github-ci.md` antes de tocar em `.github/workflows/`, settings ou
   Environments. São **12** workflows (medido em 2026-12-07) e `ci.yml` executa e conclui com sucesso.
@@ -139,9 +139,9 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   (`withOrg`), filas/DLQ, soft delete ou fixtures de E2E.
 
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
-- Vite **8.3.8** + React 19 + TS 5 (`src/`), Tailwind 3 + shadcn/ui, TanStack Query, React Router 6; Supabase
+- Vite (versão medida no `package.json` e em `node_modules`, não fixada aqui) + React 19 + TS 5 (`src/`), Tailwind + shadcn/ui, TanStack Query, React Router 6; Supabase
   (`supabase/functions/` Deno, `supabase/migrations/`), Playwright (`e2e/`), Vitest (projetos `app` e `edge`).
-  Evidência da versão: `node -p "require('./node_modules/vite/package.json').version"`.
+  Comando para conferir: `node -p "require('./node_modules/vite/package.json').version"`.
 - **Um gerenciador só**: há apenas `package-lock.json` (`bun.lock`/`bun.lockb` foram removidos; medido em
   2026-12-07). O CI usa
   `npm install --legacy-peer-deps` (a árvore tem peer ranges de React 17/18 e date-fns 2/3) e o `pre-commit`
