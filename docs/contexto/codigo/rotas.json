@@ -625,7 +625,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 417
+   "arquivos_puxados": 418
   },
   {
    "protegida": true,
@@ -780,7 +780,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -1447,7 +1447,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 375
+   "arquivos_puxados": 376
   },
   {
    "protegida": false,
@@ -1561,6 +1561,7 @@
     "useCircuitBreakerSnapshots",
     "useCircuitBreakers",
     "useConfirm",
+    "useConfirmarAcao",
     "useContext",
     "useCreateInvite",
     "useCreateOrganization",
@@ -1671,6 +1672,7 @@
     "useCircuitBreakerSnapshots",
     "useCircuitBreakers",
     "useConfirm",
+    "useConfirmarAcao",
     "useCreateInvite",
     "useCreateOrganization",
     "useCreateProxy",
@@ -1863,7 +1865,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 149
+   "arquivos_puxados": 152
   },
   {
    "protegida": false,
@@ -2011,7 +2013,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -2362,7 +2364,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "id": "automations",
@@ -3008,7 +3010,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 373
+   "arquivos_puxados": 374
   },
   {
    "id": "companies",
@@ -3577,7 +3579,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 373
+   "arquivos_puxados": 374
   },
   {
    "id": "dashboard",
@@ -4146,7 +4148,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 373
+   "arquivos_puxados": 374
   },
   {
    "id": "deals",
@@ -4313,7 +4315,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 69
+   "arquivos_puxados": 70
   },
   {
    "id": "espelho",
@@ -4393,7 +4395,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 19
   },
   {
    "id": "gmaps",
@@ -4962,7 +4964,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 373
+   "arquivos_puxados": 374
   },
   {
    "id": "icp",
@@ -5044,7 +5046,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "id": "integrations",
@@ -5179,7 +5181,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 67
+   "arquivos_puxados": 68
   },
   {
    "id": "intent",
@@ -5406,7 +5408,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 59
   },
   {
    "id": "map",
@@ -5618,7 +5620,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "id": "organizations",
@@ -5704,7 +5706,7 @@
     "admin",
     "button"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 45
   },
   {
    "id": "recycle-bin",
@@ -5808,7 +5810,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "id": "scrape-results",
@@ -5901,7 +5903,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 27
   },
   {
    "id": "settings",
@@ -6105,7 +6107,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 94
   },
   {
    "id": "stakeholders",
@@ -6674,7 +6676,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 373
+   "arquivos_puxados": 374
   },
   {
    "id": "suppressions",
@@ -6740,7 +6742,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 19
   },
   {
    "id": "workflows",
@@ -7309,7 +7311,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 373
+   "arquivos_puxados": 374
   }
  ],
  "menu": [

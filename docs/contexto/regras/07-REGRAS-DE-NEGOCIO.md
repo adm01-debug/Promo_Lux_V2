@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f8943effda` · branch `main` · 2026-12-27 13:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e84b52fdbf` · branch `main` · 2026-12-27 13:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -550,6 +550,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `webhooks` | `created_at` | default now() |
 | `webhooks` | `updated_at` | default now() |
 | `webhooks` | `organization_id` | default public.default_org_for_current_user() |
+| `webhooks` | `contract_version` | default 'v1' |
 | `webhook_deliveries` | `id` | PK; default gen_random_uuid() |
 | `webhook_deliveries` | `user_id` | obrigatório |
 | `webhook_deliveries` | `webhook_id` | obrigatório; FK → webhooks.id ON DELETE CASCADE |
@@ -616,8 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `campaign_replies` | `provider_message_id` | obrigatório |
 | `campaign_replies` | `received_at` | obrigatório |
 | `campaign_replies` | `created_at` | default now() |
-| `api_request_logs` | `id` | PK; default gen_random_uuid() |
-| … +1154 linhas — lista completa em `context.json` | | |
+| … +1155 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1269,7 +1269,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `TIMED_OUT` | compara | `src/contexts/ActiveOrgContext.tsx` |
 | `status` | `accepting` | compara | `src/pages/AcceptInvite.tsx` |
 | `status` | `active` | compara, escreve, filtra | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/layout/Sidebar.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>… +6 |
-| `status` | `all` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`supabase/functions/export-scrape-job/index.ts` |
+| `status` | `all` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>`src/components/lux/lusha/historyUtils.ts` |
 | `status` | `already_completed` | compara | `src/hooks/useDsar.ts` |
 | `status` | `blocked` | compara, escreve | `src/components/lux/settings/AuditLogStreamPanel.tsx`<br>`supabase/functions/audit-stream-runner/index.ts`<br>`supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `bounced` | compara | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
@@ -1312,7 +1312,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `ok` | compara, escreve | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/monitoring/ScrapeQueuePanel.tsx`<br>`src/components/lux/monitoring/SlaCompliancePanel.tsx`<br>`src/hooks/useSatisfaction.ts`<br>`src/pages/AcceptInvite.tsx`<br>… +3 |
 | `status` | `paused` | compara, escreve | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/workflows/RunHistoryDrawer.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts`<br>`supabase/functions/workflow-engine/execucao.ts` |
 | `status` | `pending` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/campaigns/CampaignRecipientsDrawer.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/monitoring/JobDetailsSheet.tsx`<br>`src/components/lux/settings/AccountDeletionPanel.tsx`<br>… +14 |
-| `status` | `processed` | compara | `supabase/functions/export-scrape-job/index.ts` |
+| `status` | `procesado` | escreve | `supabase/functions/export-scrape-job/schema.ts` |
 | `status` | `processing` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts` |
 | `status` | `queued` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts`<br>`src/hooks/useScrapeQueue.ts`<br>… +8 |
 | `status` | `refresh_failed` | compara, escreve | `src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`supabase/functions/email-poll-replies/index.ts` |
@@ -1335,7 +1335,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `unchanged` | escreve | `supabase/functions/oracle-pull-crm/index.ts` |
 | `status` | `unhealthy` | escreve | `supabase/functions/_shared/places-fallback.ts`<br>`supabase/functions/health/index.ts` |
 | `status` | `unknown` | compara, escreve | `src/components/lux/lusha/LushaCookieHealthBanner.tsx`<br>`supabase/functions/lusha-cookie-health/index.ts` |
-| `status` | `unprocessed` | compara | `supabase/functions/export-scrape-job/index.ts` |
 | `status` | `updated` | escreve | `src/hooks/useOracleV2.ts`<br>`supabase/functions/oracle-pull-crm/index.ts` |
 | `status` | `verified` | compara, escreve | `src/components/auth/MFAVerify.tsx`<br>`src/components/lux/settings/MFASetup.tsx`<br>`src/hooks/useMFA.ts`<br>`src/lib/mfa-policy.ts`<br>`supabase/functions/_shared/leadcontact-client.ts` |
 | `status` | `warn` | compara | `src/components/lux/monitoring/SlaCompliancePanel.tsx` |
@@ -1385,7 +1384,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `state` | `open` | compara, filtra | `src/components/lux/monitoring/CircuitBreakerPanel.tsx`<br>`src/components/lux/monitoring/circuitBreakerHistory.ts`<br>`supabase/functions/_shared/circuit-breaker.ts` |
 | `state` | `operational` | compara | `src/components/lux/monitoring/MonitoringView.tsx` |
 | `state` | `outage` | compara | `src/components/lux/monitoring/MonitoringView.tsx` |
-| `state` | `string` | compara | `supabase/functions/email-oauth-callback/index.ts` |
 | `estado` | `indisponivel` | compara | `src/hooks/usePushSubscription.ts` |
 | `estado` | `ligado` | compara | `src/components/lux/settings/PushNotificationsPanel.tsx`<br>`src/hooks/usePushSubscription.ts` |
 | `estado` | `negado` | compara | `src/components/lux/settings/PushNotificationsPanel.tsx`<br>`src/hooks/usePushSubscription.ts` |
@@ -1506,6 +1504,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | WEBHOOK_EVENTS | "companies.insert", "companies.update", "companies.delete", "deals.insert", "deals.update", "deals.delete", "stakeholders.insert", "stakeholders.update", "stakeholders.delete", "security.org_violation_threshold", "scrape_jobs.completed", "scrape_jobs.failed", "workflows.completed", "workflows.failed … | `src/hooks/useWebhooks.ts` |
 | TipoDeEventoDoRun | run_claimed \| step_started \| step_completed \| step_failed \| run_completed \| run_failed \| run_paused \| run_resumed | `src/hooks/useWorkflowRunEvents.ts` |
 | AcaoDoWorkspace | convite_criado \| convite_revogado \| convite_aceito \| convite_expirado \| convite_atualizado \| workspace_criado \| workspace_renomeado \| workspace_atualizado | `src/hooks/useWorkspaceActivity.ts` |
+| ABAS_DO_LABORATORIO | 'resilience', 'resilience-report', 'retry-tuner', 'chaos', 'monte-carlo', 'qa-history', | `src/lib/abaLaboratorio.ts` |
 | ModeloAtribuicao | primeiro \| ultimo \| linear | `src/lib/attribution.ts` |
 | RELATORIOS_BI | "summary", "funnel", "sectors", "sources", "campaigns", "scrapes", "workflows", | `src/lib/bi-embed.ts` |
 | SituacaoDeInicio | sem-data \| agendada \| iniciada | `src/lib/campaign-start.ts` |
@@ -1542,6 +1541,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ApolloRateReason | ok \| cooldown \| minute_limit \| daily_limit \| unavailable | `supabase/functions/_shared/apollo-cache.ts` |
 | FormatoStream | ndjson \| json \| cef | `supabase/functions/_shared/audit-stream-format.ts` |
 | UpsertStrategy | place_id \| name_source \| manual | `supabase/functions/_shared/companies-upsert.ts` |
+| VersaoContrato | v1 \| v2 | `supabase/functions/_shared/contrato-versao.ts` |
 | ServicoCookie | lusha \| leadcontact \| linkedin | `supabase/functions/_shared/cookies.ts` |
 | CrmStatus | sent_to_crm \| crm_duplicate \| error_crm | `supabase/functions/_shared/crm-funil.ts` |
 | TONS_VALIDOS | "consultivo", "direto", "amigavel", "formal" | `supabase/functions/_shared/email-writer.ts` |
@@ -1568,9 +1568,20 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | CriterioId | sector \| location \| employees \| revenue \| online_presence | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | NivelPresencaOnline | strong \| medium \| any | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | Provedor | gmail \| outlook | `supabase/functions/calendar-sync/calendario.ts` |
+| ACOES | "push", "pull", "both" | `supabase/functions/calendar-sync/schema.ts` |
+| PROVIDERS | "gmail", "outlook" | `supabase/functions/email-oauth-callback/schema.ts` |
+| PROVEDORES | "gmail", "outlook" | `supabase/functions/email-oauth-connect/schema.ts` |
+| ESCOPOS | "user", "organization" | `supabase/functions/email-oauth-connect/schema.ts` |
+| ESCOPOS | "user", "organization" | `supabase/functions/email-poll-replies/schema.ts` |
+| ORIGENS | "error", "unhandledrejection", "react", "query", | `supabase/functions/error-report/schema.ts` |
+| ACOES | "push", "pull", "both" | `supabase/functions/pipedrive-sync/schema.ts` |
 | ALLOWED_TABLES | "companies", "deals", "stakeholders" | `supabase/functions/public-api/index-constants.ts` |
 | RELATORIOS | "summary", "funnel", "sectors", "sources", "campaigns", "scrapes", "workflows", | `supabase/functions/public-api/reports.ts` |
+| TIPOS_DE_SUITE | "unit", "edge", "e2e", "integration", "lint", "typecheck", | `supabase/functions/qa-ingest-run/schema.ts` |
+| ACOES | "push", "pull", "both" | `supabase/functions/salesforce-sync/schema.ts` |
 | Frequencia | daily \| weekly \| monthly | `supabase/functions/send-scheduled-reports/agenda.ts` |
+| ORIGENS | "singu", "dp", "todas" | `supabase/functions/sync-espelho/schema.ts` |
+| FORMATOS | "markdown", "html", "links" | `supabase/functions/web-scrape-enqueue/schema.ts` |
 | FormatoDoDestino | slack \| teams \| discord \| google_chat \| generico | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
 | EVENTOS_DE_WORKFLOW | "lead_criado", "negocio_mudou_estagio", "sinal_de_intencao", | `supabase/functions/workflow-engine/eventos.ts` |
 
@@ -1629,134 +1640,329 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { name: z.string().min(1), criteria: ScoringCriteriaSchema, is_active: z.boolean().default(false), }
   ```
-- **MessageSchema** (`supabase/functions/ai-agent/index.ts`, z.object):
+- **MessageSchema** (`supabase/functions/ai-agent/schema.ts`, z.object):
   ```ts
-  { message: z.string().min(1, "Message is required").max(2000, "Message too long"), /** Organização ativa da tela; sem ela o contexto cai para a org padrão do usuário. */ organization_id: z.string().uuid().optional(), }
+  { message: z .string() .min(1, "Message is required") .max(2000, "Message too long"), /** Organização ativa da tela; sem ela o contexto cai para a org padrão do usuário. */ organization_id: z.string().uuid().optional(), }
   ```
-- **BodySchema** (`supabase/functions/cnpj-enrich/index.ts`, z.object):
+- **CorpoRunner** (`supabase/functions/audit-stream-runner/schema.ts`, z.object):
   ```ts
-  { cnpj: z.string().min(11).max(20) }
+  { /** Stream a entregar. Ausente no cron = varre os ativos (`index.ts:199-204`). */ stream_id: z.string().min(1).optional(), /** `true` monta a janela e não faz o POST externo (`index.ts:95-97`). */ dry_run: z.boolean().default(false), }
   ```
-- **DeliverabilitySchema** (`supabase/functions/deliverability-check/index.ts`, z.object):
+- **CorpoRateLimit** (`supabase/functions/auth-rate-limit/schema.ts`, z.object):
+  ```ts
+  { /** E-mail digitado. Vira a chave `${identifier}|${ip}` do contador. */ identifier: z .string() .trim() .min(1) .transform((v) => v.toLowerCase().slice(0, MAX_IDENTIFIER_LEN)), /** Só o valor exato `"login"` registra a tentativa (`index.ts:76`). */ purpose: z.string().optional(), }
+  ```
+- **CorpoBiEmbed** (`supabase/functions/bi-embed/schema.ts`, z.object):
+  ```ts
+  { relatorio: z.enum(RELATORIOS).default("summary"), }
+  ```
+- **idOpcional** (`supabase/functions/calendar-sync/schema.ts`, z.string, encadeia optional):
+  ```ts
+  
+  ```
+- **CorpoCalendarSync** (`supabase/functions/calendar-sync/schema.ts`, z.object):
+  ```ts
+  { // `null` e ausente continuam virando "both", como em `lerAcao`. action: z .enum(ACOES) .nullish() .transform((v) => v ?? "both"), task_id: idOpcional, organization_id: idOpcional, // Mesmo clamp de antes: valor fora da faixa é ajustado, não recusado. limit: z .number() .nullish() .transform((v) => Math.min(Math.max(v ?? LIMITE_PADRAO, LIMITE_MIN), LIMITE_MAX), ), }
+  ```
+- **CorpoConviteOrg** (`supabase/functions/campaign-dispatch/schema.ts`, z.object):
+  ```ts
+  { invite_token: z.string().trim().min(1), email: z.string().trim().toLowerCase().regex(EMAIL), invite_url: z.string().trim().regex(URL_HTTPS), }
+  ```
+- **CorpoEnfileirarDestinatarios** (`supabase/functions/campaign-enqueue-recipients/schema.ts`, z.object):
+  ```ts
+  { // `.min(1)` antes do formato nao muda o que passa (quem casa o regex tem 36 // caracteres): serve para texto vazio reprovar como `valor_vazio` em vez de // `formato_invalido`. campaign_id: z.string().min(1).regex(UUID), }
+  ```
+- **CorpoCnpjEnrich** (`supabase/functions/cnpj-enrich/schema.ts`, z.object):
+  ```ts
+  { cnpj: z.string().min(MIN_CNPJ).max(MAX_CNPJ), }
+  ```
+- **CorpoConversationIntel** (`supabase/functions/conversation-intel/schema.ts`, z.object, encadeia superRefine):
+  ```ts
+  { deal_id: z.string().trim().min(1), text: z.string().optional(), text_type: z.string().default("note"), audio_base64: z.string().optional(), audio_mime: z.string().optional(), }
+  ```
+  - Regras cruzadas (refine): “text muito curto (min ${MIN_TEXT} chars) ou envie audio_base64”
+- **DeliverabilitySchema** (`supabase/functions/deliverability-check/schema.ts`, z.object):
   ```ts
   { domain: z .string() .min(3) .max(255) .regex(/^[a-zA-Z0-9][a-zA-Z0-9.-]+[a-zA-Z0-9]$/, "Domínio inválido"), dkim_selector: z .string() .regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/, "Seletor DKIM inválido") .optional() .default("default"), }
   ```
-- **EmailVerifySchema** (`supabase/functions/email-verify/index.ts`, z.object, encadeia refine):
+- **CorpoCallbackOAuth** (`supabase/functions/email-oauth-callback/schema.ts`, z.object):
+  ```ts
+  { /** Authorization code repassado ao provedor no token exchange. */ code: z.string().min(1), /** URL enviada no form do token exchange, como o provedor exige. */ redirect_uri: z.string().min(1), provider: z.enum(PROVIDERS), /** `userId.scopeType.orgId.nonce`; só `[0]` e `[3]` são lidos. */ state: z.string().min(1), }
+  ```
+- **CorpoOAuthConnect** (`supabase/functions/email-oauth-connect/schema.ts`, z.object):
+  ```ts
+  { provider: z.enum(PROVEDORES), redirect_uri: z.string().min(1), scope_type: z.enum(ESCOPOS).optional().default("user"), organization_id: z.string().min(1).nullish(), dry_run: z.boolean().optional(), }
+  ```
+- **CorpoOAuthDisconnect** (`supabase/functions/email-oauth-disconnect/schema.ts`, z.object):
+  ```ts
+  { account_id: z.string().min(1), revoke: z.boolean().optional().default(true), }
+  ```
+- **CorpoPollReplies** (`supabase/functions/email-poll-replies/schema.ts`, z.object):
+  ```ts
+  { account_id: z.string().min(1).nullish(), scope_type: z.enum(ESCOPOS).nullish(), force_retry: z.boolean().optional(), }
+  ```
+- **EmailVerifySchema** (`supabase/functions/email-verify/schema.ts`, z.object, encadeia refine):
   ```ts
   { email: z.string().email("Endereço de email inválido").optional(), check_mx: z.boolean().optional().default(true), // Sondagem SMTP e opt-in: depende de a porta 25/587 estar liberada na saida // da funcao e custa ~1-3s por endereco. check_smtp: z.boolean().optional().default(false), organization_id: z.string().uuid().optional(), // Quando informado, o resultado e gravado no contato. Sem isso a verificacao // so aparece na tela e o bounce continua acontecendo no proximo disparo. contact_id: z.string().uuid().optional(), // PoC C: com `permutar: true` e sem `email`, gera candidatos a partir de // nome + dominio do contato e sonda um por um ate achar o entregavel. permutar: z.boolean().optional().default(false), }
   ```
   - Regras cruzadas (refine): “Informe email, ou permutar=true com contact_id”
-- **BodySchema** (`supabase/functions/email-writer-bulk/index.ts`, z.object):
+- **BodySchema** (`supabase/functions/email-writer-bulk/schema.ts`, z.object):
   ```ts
-  { campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), // Reescrita individual: o drawer de destinatarios pede UM destinatario por // vez e o texto precisa ser refeito mesmo que ele ja tenha personalizacao. recipient_ids: z.array(z.string().uuid()).min(1).max(LIMITE_POR_LOTE).optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }
+  { campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), // Reescrita individual: o drawer de destinatarios pede UM destinatario por // vez e o texto precisa ser refeito mesmo que ele ja tenha personalizacao. recipient_ids: z .array(z.string().uuid()) .min(1) .max(LIMITE_POR_LOTE) .optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }
   ```
+- **CorpoErroDeCliente** (`supabase/functions/error-report/schema.ts`, z.object):
+  ```ts
+  { message: z .string() .trim() .min(1) .transform((v) => v.slice(0, MAX_MESSAGE)), stack: textoOpcional(MAX_STACK), origem: z.enum(ORIGENS).default("error"), url: textoOpcional(MAX_URL), user_agent: textoOpcional(MAX_UA), }
+  ```
+- **uuidOpcional** (`supabase/functions/export-scrape-job/schema.ts`, z.string, encadeia optional, pipe, transform):
+  ```ts
+  
+  ```
+- **CorpoExportarJob** (`supabase/functions/export-scrape-job/schema.ts`, z.object, encadeia refine):
+  ```ts
+  { export_id: uuidOpcional, job_id: uuidOpcional, status: z.enum(["all", "processed", "unprocessed"]).default("all"), }
+  ```
+  - Regras cruzadas (refine): “Informe job_id (modo criar) ou export_id (modo rebaixar).”
+- **PerfilLinkedInSchema** (`supabase/functions/extension-ingest/schema.ts`, z.object):
+  ```ts
+  { linkedin_url: obrigatorio("linkedin_url").refine((v) => PROTOCOLO.test(v), { message: "Precisa começar com http:// ou https://.", }), full_name: obrigatorio("full_name", 2), headline: livre("headline"), location: livre("location"), about: livre("about"), avatar_url: urlOpcional("avatar_url"), company_name: livre("company_name"), company_linkedin_url: urlOpcional("company_linkedin_url"), company_website: urlOpcional("company_website"), company_industry: livre("company_industry"), company_size: livre("company_size"), captured_at: livre("captured_at"), }
+  ```
+  - Regras cruzadas (refine): “Precisa começar com http:// ou https://.”
 - **CreateJobSchema** (`supabase/functions/gmaps-proxy/index.ts`, z.object):
   ```ts
   { name: z.string().min(1).max(255), keywords: z.array(z.string().min(1).max(200)).min(1).max(20), lang: z.string().min(2).max(5).optional(), zoom: z.number().optional(), lat: z.string().optional(), lon: z.string().optional(), fast_mode: z.boolean().optional(), radius: z.number().optional(), depth: z.number().optional(), email: z.boolean().optional(), max_time: z.number().optional(), proxies: z.array(z.string()).optional(), }
   ```
-- **SyncResultsSchema** (`supabase/functions/gmaps-proxy/index.ts`, z.object):
+- **ParametrosAcao** (`supabase/functions/gmaps-proxy/schema.ts`, z.object):
+  ```ts
+  { action: z.enum([ "list", "create", "delete", "cancel", "sync-results", "export", "geocode", ]), }
+  ```
+- **ParametrosId** (`supabase/functions/gmaps-proxy/schema.ts`, z.object):
+  ```ts
+  { id: z.string().uuid(), }
+  ```
+- **ParametrosExport** (`supabase/functions/gmaps-proxy/schema.ts`, z.object):
+  ```ts
+  { id: z.string().uuid(), format: z .string() .transform((v) => v.toLowerCase()) .pipe(z.enum(["csv", "json"])) .default("csv"), }
+  ```
+- **CorpoSyncResults** (`supabase/functions/gmaps-proxy/schema.ts`, z.object):
   ```ts
   { job_id: z.string().uuid("Invalid job_id"), }
   ```
-- **GeocodeSchema** (`supabase/functions/gmaps-proxy/index.ts`, z.object, encadeia refine):
+- **CorpoGeocode** (`supabase/functions/gmaps-proxy/schema.ts`, z.object, encadeia refine):
   ```ts
   { locations: z.array(z.string().min(1).max(300)).max(50).optional(), company_ids: z.array(z.string().uuid()).max(50).optional(), }
   ```
   - Regras cruzadas (refine): “Informe locations ou company_ids”
-- **ActionSchema** (`supabase/functions/gmaps-proxy/index.ts`, z.enum):
+- **acao** (`supabase/functions/hubspot-sync/schema.ts`, z.string, encadeia default, pipe, transform):
   ```ts
-  [ "list", "create", "delete", "cancel", "sync-results", "export", "geocode", ]
+  
   ```
-- **BodySchema** (`supabase/functions/instagram-dlq-replay/index.ts`, z.object):
+- **CorpoHubspotSync** (`supabase/functions/hubspot-sync/schema.ts`, z.object):
+  ```ts
+  { org_id: z.string().trim().min(1), company_id: z.string().trim().min(1).optional(), action: acao, }
+  ```
+- **CorpoReplayDlq** (`supabase/functions/instagram-dlq-replay/schema.ts`, z.object):
   ```ts
   { organization_id: z.string().uuid(), dlq_ids: z.array(z.string().uuid()).max(500).optional(), limit: z.number().int().min(1).max(500).optional(), reason: z.string().min(1).max(200).optional(), }
   ```
-- **ParamsSchema** (`supabase/functions/instagram-enqueue/index.ts`, z.object, encadeia default):
+- **ParametrosEnfileirar** (`supabase/functions/instagram-enqueue/schema.ts`, z.object, encadeia default):
   ```ts
   { limit: z.number().int().min(1).max(1000).optional(), max_attempts: z.number().int().min(1).max(10).optional(), sla_seconds: z.number().int().min(10).max(3600).optional(), correlation_id: z.string().min(1).max(200).optional(), }
   ```
-- **BodySchema** (`supabase/functions/instagram-enqueue/index.ts`, z.object):
+- **CorpoEnfileirarInstagram** (`supabase/functions/instagram-enqueue/schema.ts`, z.object):
   ```ts
-  { target_type: z.enum(["profile", "posts", "hashtag", "comments"]), target_value: z.string().trim().min(1).max(500), organization_id: z.string().uuid().optional(), params: ParamsSchema, }
+  { target_type: z.enum(["profile", "posts", "hashtag", "comments"]), target_value: z.string().trim().min(1).max(500), organization_id: z.string().uuid().optional(), params: ParametrosEnfileirar, }
   ```
-- **MetadataSchema** (`supabase/functions/lusha-reveal/index.ts`, z.object):
+- **CorpoLeadScore** (`supabase/functions/lead-score-ai/schema.ts`, z.object):
   ```ts
-  { bitrix_card_id: z.string().max(100).nullish(), }
+  { stakeholder_id: z.string().trim().min(1), }
   ```
-- **CorpoSchema** (`supabase/functions/lusha-reveal/index.ts`, z.object):
+- **CorpoDecisores** (`supabase/functions/lusha-decision-makers/schema.ts`, z.object):
   ```ts
-  { requestId: z.string({ required_error: "Campo 'requestId' obrigatório (retornado por lusha-decision-makers)" }) .min(1, "Campo 'requestId' obrigatório (retornado por lusha-decision-makers)"), contactIds: z.array(z.string().min(1)) .min(1, "Campo 'contactIds' obrigatório (array de IDs de decisores)") .max(100, "contactIds excede o limite (máx. 100 por chamada)"), revealEmails: z.boolean().default(true), revealPhones: z.boolean().default(true), metadata: MetadataSchema.optional(), }
+  { domains: z.array(z.string().trim().min(1)).min(1), organization_id: z.string().trim().min(1).nullish(), bitrix_card_id: z.string().nullish(), cache_ttl_hours: z.number().optional(), force_refresh: z.boolean().optional(), company_linkedin_url: z.string().nullish(), }
   ```
-- **SearchSchema** (`supabase/functions/lusha-search/index.ts`, z.object):
+- **MetadataSchema** (`supabase/functions/lusha-reveal/schema.ts`, z.object):
+  ```ts
+  { bitrix_card_id: z.string().max(MAX_BITRIX_CARD_ID).nullish(), }
+  ```
+- **CorpoRevelacao** (`supabase/functions/lusha-reveal/schema.ts`, z.object):
+  ```ts
+  { requestId: z.string().min(1), contactIds: z.array(z.string().min(1)).min(1).max(MAX_CONTATOS), revealEmails: z.boolean().default(true), revealPhones: z.boolean().default(true), metadata: MetadataSchema.optional(), }
+  ```
+- **CorpoBusca** (`supabase/functions/lusha-search/schema.ts`, z.object):
   ```ts
   { company_name: z.string().min(1).max(255), departments: z.array(z.string().min(1).max(100)).min(1).max(10), company_id: z.string().uuid().optional(), organization_id: z.string().uuid().optional(), bitrix_card_id: z.string().optional(), bitrix_user_id: z.string().optional(), session_size: z.number().int().min(1).max(25).default(20), }
   ```
-- **CorpoSchema** (`supabase/functions/message-send/index.ts`, z.object):
+- **CorpoConsultaMcp** (`supabase/functions/mcp-query/schema.ts`, z.object):
   ```ts
-  { channel_id: z.string().uuid().optional(), to: z.string().min(8, "Informe o telefone com DDD").optional(), body: z.string().min(1, "Mensagem vazia").max(LIMITE_TEXTO_WHATSAPP, "Mensagem longa demais").optional(), dedupe_key: z.string().max(200).optional(), campaign_id: z.string().uuid().optional(), recipient_id: z.string().uuid().optional(), }
+  { sql: z.string().optional(), sql_b64: z.string().optional(), limit: z.number().optional(), admin: z .object({ path: z.string().min(1), method: z.string().min(1).optional(), body: z.unknown().optional(), }) .optional(), }
   ```
-- **InputSchema** (`supabase/functions/oracle-enrich-contact/index.ts`, z.object):
+- **CorpoSchema** (`supabase/functions/message-send/schema.ts`, z.object):
+  ```ts
+  { channel_id: z.string().uuid(), to: z.string().min(8, "Informe o telefone com DDD").optional(), body: z .string() .min(1, "Mensagem vazia") .max(LIMITE_TEXTO_WHATSAPP, "Mensagem longa demais"), dedupe_key: z.string().max(200).optional(), campaign_id: z.string().uuid().optional(), recipient_id: z.string().uuid().optional(), }
+  ```
+- **CorpoColetaDeNoticias** (`supabase/functions/news-signals-collect/schema.ts`, z.object):
+  ```ts
+  { company_id: z.string().trim().min(1).optional(), organization_id: z.string().trim().min(1).optional(), limite: z.number().optional(), }
+  ```
+- **CorpoEnriquecerContato** (`supabase/functions/oracle-enrich-contact/schema.ts`, z.object):
   ```ts
   { contact_ids: z.array(z.string().uuid()).min(1).max(50), }
   ```
-- **InputSchema** (`supabase/functions/oracle-search-decisors/index.ts`, z.object):
+- **EntradaPullCrm** (`supabase/functions/oracle-pull-crm/schema.ts`, z.object):
+  ```ts
+  { /** Lista vazia (ou ausente) = varredura dos contatos já pareados. */ contact_ids: z.array(z.string().min(1)).default([]), limite: z .number() .default(LIMITE) .transform((v) => Math.min(Math.max(1, v), LIMITE)), }
+  ```
+- **EntradaPushCrm** (`supabase/functions/oracle-push-crm/schema.ts`, z.object):
+  ```ts
+  { contact_ids: z.array(z.string().min(1)).min(1).max(LIMITE_LOTE), /** Ausente, nulo ou em branco viram `null`; o resto vai sem `trim` sobrando. */ crm_company_id: z .string() .nullish() .transform((v) => (typeof v === "string" && v.trim() ? v.trim() : null)), }
+  ```
+- **EntradaBuscaDecisores** (`supabase/functions/oracle-search-decisors/schema.ts`, z.object):
   ```ts
   { company_name: z.string().min(2).max(200), departments: z.array(z.string().min(1).max(80)).min(1).max(20), organization_id: z.string().uuid(), company_id: z.string().uuid().optional(), session_id: z.string().uuid().optional(), max_per_department: z.number().int().min(1).max(50).default(25), // Aceitos e IGNORADOS: o funil proprio nao usa id de card do Bitrix. Ficam no // contrato so para nao quebrar chamador antigo; nada e gravado a partir deles. bitrix_company_id: z.string().min(1).max(32).optional(), bitrix_user_id: z.string().min(1).max(32).optional(), }
   ```
-- **BodySchema** (`supabase/functions/web-dlq-replay/index.ts`, z.object):
+- **EntradaPipedriveSync** (`supabase/functions/pipedrive-sync/schema.ts`, z.object):
   ```ts
-  { organization_id: z.string().uuid(), dlq_ids: z.array(z.string().uuid()).max(500).optional(), limit: z.number().int().min(1).max(500).optional(), reason: z.string().min(1).max(200).optional(), }
+  { org_id: z.string().min(1), company_id: z.string().min(1).optional(), action: z.enum(ACOES).default("push"), }
   ```
-- **BodySchema** (`supabase/functions/web-scrape-discover/index.ts`, z.object):
+- **EntradaAvatar** (`supabase/functions/profile-avatar/schema.ts`, z.discriminatedUnion):
   ```ts
-  { url: z .string() .url() .refine((u) => u.startsWith("http://") || u.startsWith("https://"), { message: "URL deve ser http(s)", }), max_paginas: z.number().int().min(1).max(8).default(4), organization_id: z.string().uuid().optional(), // Simula sem enfileirar: devolve o que seria raspado. dry_run: z.boolean().default(false), }
+  "action", [ z.object({ action: z.literal("remove") }), z.object({ action: z.literal("upload"), contentType: z.enum(CONTENT_TYPES), base64: z.string().min(1), }), ]
+  ```
+- **EntradaPrune** (`supabase/functions/prune-job-exports/schema.ts`, z.object):
+  ```ts
+  { retencao_dias: z .number() .default(RETENCAO_DIAS_PADRAO) .transform((v) => Math.min(Math.max(Math.trunc(v), RETENCAO_DIAS_MIN), RETENCAO_DIAS_MAX), ), dry_run: z.boolean().default(false), }
+  ```
+- **texto** (`supabase/functions/public-api/schema.ts`, z.string):
+  ```ts
+  
+  ```
+- **numero** (`supabase/functions/public-api/schema.ts`, z.number):
+  ```ts
+  
+  ```
+- **uuid** (`supabase/functions/public-api/schema.ts`, z.string):
+  ```ts
+  
+  ```
+- **lista** (`supabase/functions/public-api/schema.ts`, z.array):
+  ```ts
+  z.string()
+  ```
+- **CorpoCompanies** (`supabase/functions/public-api/schema.ts`, z.object):
+  ```ts
+  { name: z.string().nullish(), sector: texto, location: texto, website: texto, phone: texto, email: texto, /** Texto livre na coluna ("11-50"), não número. */ employees: texto, revenue: numero, cnpj: texto, linkedin_url: texto, instagram_url: texto, description: texto, logo_url: texto, starred: z.boolean().nullish(), lat: numero, lng: numero, }
+  ```
+- **CorpoDeals** (`supabase/functions/public-api/schema.ts`, z.object):
+  ```ts
+  { title: z.string().nullish(), description: texto, value: numero, currency: texto, company_id: uuid, stakeholder_id: uuid, expected_close_date: texto, closed_at: texto, priority: texto, tags: lista, position: numero, stage_id: uuid, }
+  ```
+- **CorpoStakeholders** (`supabase/functions/public-api/schema.ts`, z.object):
+  ```ts
+  { company_id: uuid, full_name: z.string().nullish(), role: texto, department: texto, seniority: texto, email: texto, phone: texto, linkedin_url: texto, avatar_url: texto, tags: lista, notes: texto, last_contacted_at: texto, }
+  ```
+- **CorpoAssinaturaDeEvento** (`supabase/functions/public-api/schema.ts`, z.object):
+  ```ts
+  { url: z .string() .trim() .min(1) .max(2048) .regex( /^https?:\/\/[^\s]+$/i, "Informe uma URL http:// ou https:// pública.", ), table: texto, action: texto, }
+  ```
+- **CorpoEnvioPush** (`supabase/functions/push-send/schema.ts`, z.object):
+  ```ts
+  { title: z.string().trim().min(1), body: z.string().trim().min(1), organization_id: z.string().trim().min(1).optional(), user_ids: z.array(z.string().trim().min(1)).optional(), url: z.string().min(1).default("/"), tag: z.string().min(1).default("lux-ia"), }
+  ```
+- **contagem** (`supabase/functions/qa-ingest-run/schema.ts`, z.number):
+  ```ts
+  
+  ```
+- **ExecucaoDeSuite** (`supabase/functions/qa-ingest-run/schema.ts`, z.object):
+  ```ts
+  { kind: z.enum(TIPOS_DE_SUITE), tests_total: contagem, tests_passed: contagem, tests_failed: contagem, duration_ms: contagem, tests_skipped: z.number().finite().nonnegative().optional(), coverage_pct: z.number().finite().min(0).max(100).nullish(), round: z.number().finite().nullish(), suite: z.string().nullish(), commit_sha: z.string().nullish(), branch: z.string().nullish(), metadata: z.record(z.unknown()).optional(), run_key: z.string().nullish(), }
+  ```
+- **CorpoSalesforceSync** (`supabase/functions/salesforce-sync/schema.ts`, z.object):
+  ```ts
+  { org_id: z.string().trim().min(1), company_id: z.string().trim().min(1).optional(), action: z.enum(ACOES).default("push"), }
+  ```
+- **CorpoDisparoAgendado** (`supabase/functions/send-scheduled-reports/schema.ts`, z.object):
+  ```ts
+  { report_id: z.string().trim().min(1).optional(), }
+  ```
+- **CorpoAutoTune** (`supabase/functions/sla-auto-tune/schema.ts`, z.object):
+  ```ts
+  { hours: inteiroPreso(1, 720).default(168), min_drift_pct: inteiroPreso(1, 100).default(20), blocked_threshold: inteiroPreso(1, 30).default(3), }
+  ```
+- **CorpoSyncEspelho** (`supabase/functions/sync-espelho/schema.ts`, z.object):
+  ```ts
+  { origem: z.enum(ORIGENS).default("todas"), }
+  ```
+- **CorpoTechnographics** (`supabase/functions/technographics-detect/schema.ts`, z.object):
+  ```ts
+  { company_id: z.string().trim().min(1), website_url: z.string().trim().min(1).optional(), organization_id: z.string().trim().min(1).optional(), }
+  ```
+- **CorpoDlqReplay** (`supabase/functions/web-dlq-replay/schema.ts`, z.object):
+  ```ts
+  { organization_id: z.string().uuid(), dlq_ids: z.array(z.string().uuid()).max(MAX_DLQ_IDS).optional(), limit: z.number().int().min(1).max(MAX_LIMIT).optional(), reason: z.string().min(1).max(MAX_REASON).optional(), }
+  ```
+- **CorpoScrapeDiscover** (`supabase/functions/web-scrape-discover/schema.ts`, z.object):
+  ```ts
+  { url: z .string() .url() .refine((u) => u.startsWith("http://") || u.startsWith("https://"), { message: "URL deve ser http(s)", }), max_paginas: z .number() .int() .min(1) .max(MAX_PAGINAS) .default(PADRAO_MAX_PAGINAS), organization_id: z.string().uuid().optional(), // Simula sem enfileirar: devolve o que seria raspado. dry_run: z.boolean().default(false), }
   ```
   - Regras cruzadas (refine): “URL deve ser http(s)”
-- **BodySchema** (`supabase/functions/web-scrape-enqueue/index.ts`, z.object):
+- **CorpoScrapeEnqueue** (`supabase/functions/web-scrape-enqueue/schema.ts`, z.object):
   ```ts
-  { url: z.string().url().refine((u) => u.startsWith("http://") || u.startsWith("https://"), { message: "URL deve ser http(s)", }), formats: z.array(z.enum(["markdown", "html", "links"])).min(1).max(3).default(["markdown"]), extract_schema: z.record(z.unknown()).optional(), wait_for_ms: z.number().int().min(0).max(15000).default(0), max_bytes: z.number().int().min(1024).max(10 * 1024 * 1024).default(2 * 1024 * 1024), priority: z.number().int().min(0).max(10).default(0), // SLA opcional (segundos). Se omitido é derivado abaixo por heurística. sla_seconds: z.number().int().min(10).max(3600).optional(), // Organizacao ativa na tela. Opcional para nao quebrar clientes antigos: sem // ela o comportamento anterior e mantido (org default do usuario). organization_id: z.string().uuid().optional(), }
+  { url: z .string() .url() .refine((u) => u.startsWith("http://") || u.startsWith("https://"), { message: "URL deve ser http(s)", }), formats: z.array(z.enum(FORMATOS)).min(1).max(3).default(["markdown"]), extract_schema: z.record(z.unknown()).optional(), wait_for_ms: z.number().int().min(0).max(MAX_WAIT_FOR_MS).default(0), max_bytes: z .number() .int() .min(MIN_MAX_BYTES) .max(MAX_MAX_BYTES) .default(PADRAO_MAX_BYTES), priority: z.number().int().min(0).max(MAX_PRIORITY).default(0), // SLA opcional (segundos). Se omitido é derivado por heurística no index. sla_seconds: z .number() .int() .min(MIN_SLA_SECONDS) .max(MAX_SLA_SECONDS) .optional(), // Organizacao ativa na tela. Opcional para nao quebrar clientes antigos: sem // ela o comportamento anterior e mantido (org default do usuario). org …
   ```
   - Regras cruzadas (refine): “URL deve ser http(s)”
-- **BodySchema** (`supabase/functions/web-scrape-extract/index.ts`, z.object):
+- **CorpoScrapeExtract** (`supabase/functions/web-scrape-extract/schema.ts`, z.object):
   ```ts
-  { task_id: z.string().uuid(), schema: z.record(z.unknown()), instruction: z.string().min(1).max(1000).default("Extraia os campos do schema a partir do markdown."), }
+  { task_id: z.string().uuid(), schema: z.record(z.unknown()), instruction: z .string() .min(1) .max(MAX_INSTRUCTION) .default(INSTRUCTION_PADRAO), }
   ```
-- **CreateWorkflowSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
+- **CorpoDisparoWebhook** (`supabase/functions/webhook-dispatcher/schema.ts`, z.object):
+  ```ts
+  { /** Entrega única (replay manual). Ausente = lote de até 25 pendentes. */ delivery_id: z.string().min(1).optional(), }
+  ```
+- **CreateWorkflowSchema** (`supabase/functions/workflow-engine/schema.ts`, z.object):
   ```ts
   { name: z.string().min(1).max(255), description: z.string().max(1000).optional().default(""), steps: z.array(z.record(z.unknown())).min(1).max(20), config: z.record(z.unknown()).default({}), /** Org alvo; se omitida usa a primeira organização do usuário. */ organization_id: z.string().uuid("Invalid organization_id").optional(), }
   ```
-- **RunWorkflowSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
+- **RunWorkflowSchema** (`supabase/functions/workflow-engine/schema.ts`, z.object):
   ```ts
   { workflow_id: z.string().uuid("Invalid workflow_id"), /** * Etapa 098: recalcula a pontuacao de empresas ja pontuadas. * Padrao `false`: o motor continua pontuando so `ipc_score = 0`, para nao * reprocessar 500 empresas em cada execucao agendada. */ recalculate: z.boolean().optional().default(false), }
   ```
-- **ToggleStatusSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
+- **ToggleStatusSchema** (`supabase/functions/workflow-engine/schema.ts`, z.object):
   ```ts
   { workflow_id: z.string().uuid("Invalid workflow_id"), new_status: z.enum(["active", "paused", "draft"]), }
   ```
-- **UpdateScheduleSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
+- **UpdateScheduleSchema** (`supabase/functions/workflow-engine/schema.ts`, z.object):
   ```ts
-  { workflow_id: z.string().uuid("Invalid workflow_id"), /** `0` = so pelo botao; `null` = volta ao padrao do motor (360 min). */ schedule_minutes: z .number() .int() .min(0) .max(10080) .refine((m) => m === 0 || m >= 15, { message: "Use 0 (manual) ou pelo menos 15 minutos" }) .nullable(), }
+  { workflow_id: z.string().uuid("Invalid workflow_id"), /** `0` = so pelo botao; `null` = volta ao padrao do motor (360 min). */ schedule_minutes: z .number() .int() .min(0) .max(10080) .refine((m) => m === 0 || m >= 15, { message: "Use 0 (manual) ou pelo menos 15 minutos", }) .nullable(), }
   ```
   - Regras cruzadas (refine): “Use 0 (manual) ou pelo menos 15 minutos”
-- **GatilhoEventoSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
+- **GatilhoEventoSchema** (`supabase/functions/workflow-engine/schema.ts`, z.object):
   ```ts
-  { event: z.enum(EVENTOS_DE_WORKFLOW as unknown as [EventoDeWorkflow, ...EventoDeWorkflow[]]), filtro: z.record(z.string(), z.string()).optional(), }
+  { event: z.enum(EVENTOS), filtro: z.record(z.string(), z.string()).optional(), }
   ```
-- **UpdateTriggersSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
+- **UpdateTriggersSchema** (`supabase/functions/workflow-engine/schema.ts`, z.object):
   ```ts
   { workflow_id: z.string().uuid("Invalid workflow_id"), triggers: z.array(GatilhoEventoSchema).max(MAX_GATILHOS), }
   ```
-- **EmitirEventoSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
+- **EmitirEventoSchema** (`supabase/functions/workflow-engine/schema.ts`, z.object):
   ```ts
-  { event: z.enum(EVENTOS_DE_WORKFLOW as unknown as [EventoDeWorkflow, ...EventoDeWorkflow[]]), organization_id: z.string().uuid("Invalid organization_id").nullish(), contexto: z .record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])) .optional(), }
+  { event: z.enum(EVENTOS), organization_id: z.string().uuid("Invalid organization_id").nullish(), contexto: z .record( z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()]), ) .optional(), }
   ```
-- **RecalculateSchema** (`supabase/functions/workflow-engine/index.ts`, z.object):
+- **RecalculateSchema** (`supabase/functions/workflow-engine/schema.ts`, z.object):
   ```ts
   { organization_id: z.string().uuid("Invalid organization_id"), }
   ```
-- **ActionSchema** (`supabase/functions/workflow-engine/index.ts`, z.enum):
+- **CorpoRetryStep** (`supabase/functions/workflow-engine/schema.ts`, z.object):
   ```ts
-  ["list", "create", "run", "run-scheduled", "resume", "retry-step", "toggle-status", "update-schedule", "update-triggers", "emitir-evento", "delete", "recalculate-scores"]
+  { step_id: z.string().trim().min(1), }
+  ```
+- **CorpoExclusao** (`supabase/functions/workflow-engine/schema.ts`, z.object):
+  ```ts
+  { workflow_id: z.string().uuid("Valid UUID required"), }
+  ```
+- **ActionSchema** (`supabase/functions/workflow-engine/schema.ts`, z.enum):
+  ```ts
+  [ "list", "create", "run", "run-scheduled", "resume", "retry-step", "toggle-status", "update-schedule", "update-triggers", "emitir-evento", "delete", "recalculate-scores", ]
   ```
 
 ### F.2 react-hook-form (register/rules)
@@ -2129,6 +2335,10 @@ _nenhum item encontrado_
   ```
   const erros: string[] = []; const texto = (campo: string): string | null => { const v = body[campo]; if (v === undefined || v === null) return null; return typeof v === "string" ? v : null; }; const cnpj = texto("cnpj"); if (cnpj !== null && cnpj.trim() !== "" && !isValidCnpj(cnpj)) { erros.push("cnpj invalido: envie os 14 digitos de um CNPJ real"); } const email = texto("email"); if (email !== null && email.trim() !== "" && !EMAIL_RE.test(email.trim())) { erros.push("email invalido"); } for (co …
   ```
+- **valorNoCaminho(raiz: unknown, path?: ReadonlyArray<string | number>,)** — `supabase/functions/_shared/contrato.ts`
+  ```
+  existe: boolean; valor: unknown
+  ```
 - **validarAudio(mime: string | undefined, base64: string | undefined)** — `supabase/functions/_shared/conversation-intel-core.ts`
   ```
   if (!base64 || base64.trim().length === 0) return { ok: false, erro: "audio_base64 vazio" }; const tipo = (mime ?? "").split(";")[0].trim().toLowerCase(); const format = FORMATOS_DE_AUDIO[tipo]; if (!format) { return { ok: false, erro: `audio_mime nao suportado: ${tipo || "(vazio)"}. Use um destes: ${Object.keys(FORMATOS_DE_AUDIO).join(", ")}`, }; } const limpo = base64.replace(/\s+/g, ""); if (!/^[A-Za-z0-9+/=]+$/.test(limpo)) return { ok: false, erro: "audio_base64 invalido (nao e base64)" }; …
@@ -2229,10 +2439,6 @@ _nenhum item encontrado_
   ```
   const sum = base.split("").reduce((acc, d, i) => acc + Number(d) * weights[i], 0); const rest = sum % 11; return rest < 2 ? 0 : 11 - rest;
   ```
-- **validarPerfil(bruto: unknown)** — `supabase/functions/extension-ingest/normalize.ts`
-  ```
-  perfil?: PerfilLinkedIn; erros: string[];
-  ```
 - **totalRevelado(revelados: RevealedContact[])** — `supabase/functions/lusha-reveal/resposta-da-lusha.ts`
   ```
   return revelados.filter((r) => !r.error).length;
@@ -2249,9 +2455,9 @@ _nenhum item encontrado_
   ```
   return table === "companies" ? validateCompanyPayload(body) : [];
   ```
-- **validationError(erros: string[])** — `supabase/functions/public-api/index.ts`
+- **validationError(erros: string[], versao: VersaoContrato, fields: ErroDeCampo[],)** — `supabase/functions/public-api/index.ts`
   ```
-  return new Response( JSON.stringify({ error: "Payload invalido", details: erros }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }, );
+  return respostaDeValidacaoCompat({ versao, politica: POLITICA_CONTRATO, fields, headers: corsHeaders, escopo: "public-api", legado: () => ({ status: 400, body: { error: "Payload invalido", details: erros }, }), });
   ```
 - **taxa(parte: number, todo: number)** — `supabase/functions/public-api/reports.ts`
   ```
@@ -2260,10 +2466,6 @@ _nenhum item encontrado_
 - **gerarRelatorio(client: SupabaseClient, nome: Relatorio, orgColuna: "organization_id" | "user_id", orgValor: string,)** — `supabase/functions/public-api/reports.ts`
   ```
   const empresas = nome === "sectors" || nome === "sources" || nome === "summary" ? await lerTudo(client, "companies", COLUNAS.companies, orgColuna, orgValor) : { linhas: [] as Linha[], erro: null }; const campanhas = nome === "funnel" || nome === "campaigns" || nome === "summary" ? await lerTudo(client, "campaigns", COLUNAS.campaigns, orgColuna, orgValor) : { linhas: [] as Linha[], erro: null }; const raspagens = nome === "scrapes" || nome === "summary" ? await lerTudo(client, "scrape_jobs", COLU …
-  ```
-- **validate(p: unknown)** — `supabase/functions/qa-ingest-run/index.ts`
-  ```
-  if (!p || typeof p !== "object") return false; const r = p as Record<string, unknown>; const kinds = ["unit", "edge", "e2e", "integration", "lint", "typecheck"]; if (typeof r.kind !== "string" || !kinds.includes(r.kind)) return false; const nums = ["tests_total", "tests_passed", "tests_failed", "duration_ms"]; for (const k of nums) { if (typeof r[k] !== "number" || !Number.isFinite(r[k] as number) || (r[k] as number) < 0) return false; } if (r.tests_skipped !== undefined && typeof r.tests_skippe …
   ```
 - **filtroValido(valor: unknown)** — `supabase/functions/workflow-engine/eventos.ts`
   ```
@@ -2469,6 +2671,15 @@ _nenhum item encontrado_
 | `APOLLO_COOLDOWN_RATE_LIMIT_SECONDS` | `15` | `supabase/functions/_shared/apollo-cache.ts` |
 | `DEFAULT_TIMEOUT_MS` | `15` | `supabase/functions/_shared/apollo-client.ts` |
 | `CLOSED_CACHE_TTL_MS` | `3000` | `supabase/functions/_shared/circuit-breaker.ts` |
+| `CABECALHO_VERSAO` | `"x-contract-version"` | `supabase/functions/_shared/contrato-versao.ts` |
+| `PARAM_VERSAO` | `"contract_version"` | `supabase/functions/_shared/contrato-versao.ts` |
+| `CABECALHO_DEPRECIACAO` | `"deprecation"` | `supabase/functions/_shared/contrato-versao.ts` |
+| `CABECALHO_SUNSET` | `"sunset"` | `supabase/functions/_shared/contrato-versao.ts` |
+| `CODIGO_VALIDACAO` | `"validacao_falhou"` | `supabase/functions/_shared/contrato.ts` |
+| `CODIGO_JSON_INVALIDO` | `"json_invalido"` | `supabase/functions/_shared/contrato.ts` |
+| `STATUS_VALIDACAO` | `422` | `supabase/functions/_shared/contrato.ts` |
+| `MENSAGEM_VALIDACAO` | `"Dados inválidos."` | `supabase/functions/_shared/contrato.ts` |
+| `MAX_CAMPOS` | `50` | `supabase/functions/_shared/contrato.ts` |
 | `MAX_AUDIO_BYTES` | `15` | `supabase/functions/_shared/conversation-intel-core.ts` |
 | `MAX_TRANSCRICAO_SEGMENTOS` | `400` | `supabase/functions/_shared/conversation-intel-core.ts` |
 | `UNSUBSCRIBE_MAX_AGE_SECONDS` | `180` | `supabase/functions/_shared/descadastro.ts` |
@@ -2508,25 +2719,31 @@ _nenhum item encontrado_
 | `MAX_ATTEMPTS` | `5` | `supabase/functions/auth-rate-limit/index.ts` |
 | `WINDOW_MINUTES` | `15` | `supabase/functions/auth-rate-limit/index.ts` |
 | `MAX_DISTINCT_PER_IP` | `10` | `supabase/functions/auth-rate-limit/index.ts` |
-| `MAX_IDENTIFIER_LEN` | `254` | `supabase/functions/auth-rate-limit/index.ts` |
+| `MAX_IDENTIFIER_LEN` | `254` | `supabase/functions/auth-rate-limit/schema.ts` |
 | `DURACAO_PADRAO_MS` | `30` | `supabase/functions/calendar-sync/calendario.ts` |
 | `GOOGLE` | `"https://www.googleapis.com/calendar/v3"` | `supabase/functions/calendar-sync/index.ts` |
 | `GRAPH` | `"https://graph.microsoft.com/v1.0"` | `supabase/functions/calendar-sync/index.ts` |
+| `LIMITE_PADRAO` | `50` | `supabase/functions/calendar-sync/schema.ts` |
+| `LIMITE_MIN` | `1` | `supabase/functions/calendar-sync/schema.ts` |
+| `LIMITE_MAX` | `200` | `supabase/functions/calendar-sync/schema.ts` |
 | `BATCH_PER_CAMPAIGN` | `25` | `supabase/functions/campaign-dispatch/index.ts` |
 | `PAGINA` | `1000` | `supabase/functions/campaign-enqueue-recipients/index.ts` |
 | `TTL_SUCCESS_MS` | `30` | `supabase/functions/cnpj-enrich/index.ts` |
 | `TTL_NOT_FOUND_MS` | `24` | `supabase/functions/cnpj-enrich/index.ts` |
+| `MIN_CNPJ` | `11` | `supabase/functions/cnpj-enrich/schema.ts` |
+| `MAX_CNPJ` | `20` | `supabase/functions/cnpj-enrich/schema.ts` |
 | `TTL_SUCCESS_MS` | `30` | `supabase/functions/cnpj-enrich-worker/index.ts` |
 | `TTL_NOT_FOUND_MS` | `24` | `supabase/functions/cnpj-enrich-worker/index.ts` |
+| `MIN_TEXT` | `10` | `supabase/functions/conversation-intel/schema.ts` |
 | `PRAZO_SMTP_MS` | `5` | `supabase/functions/email-verify/index.ts` |
 | `LIMITE_POR_HORA` | `40` | `supabase/functions/email-writer-bulk/index.ts` |
 | `CONCORRENCIA` | `3` | `supabase/functions/email-writer-bulk/index.ts` |
 | `MAX_BODY` | `8` | `supabase/functions/error-report/index.ts` |
-| `MAX_MESSAGE` | `1000` | `supabase/functions/error-report/index.ts` |
-| `MAX_STACK` | `4000` | `supabase/functions/error-report/index.ts` |
-| `MAX_UA` | `300` | `supabase/functions/error-report/index.ts` |
 | `WINDOW_MINUTES` | `15` | `supabase/functions/error-report/index.ts` |
 | `MAX_PER_IP` | `30` | `supabase/functions/error-report/index.ts` |
+| `MAX_MESSAGE` | `1000` | `supabase/functions/error-report/schema.ts` |
+| `MAX_STACK` | `4000` | `supabase/functions/error-report/schema.ts` |
+| `MAX_UA` | `300` | `supabase/functions/error-report/schema.ts` |
 | `MAX_ROWS` | `20000` | `supabase/functions/export-scrape-job/index.ts` |
 | `PAGE` | `1000` | `supabase/functions/export-scrape-job/index.ts` |
 | `BUCKET` | `"job-exports"` | `supabase/functions/export-scrape-job/index.ts` |
@@ -2549,18 +2766,19 @@ _nenhum item encontrado_
 | `LUSHA_DM_OPERATION` | `"decision_makers"` | `supabase/functions/lusha-decision-makers/index.ts` |
 | `LUSHA_DM_API_VERSION` | `"v3"` | `supabase/functions/lusha-decision-makers/index.ts` |
 | `REVEAL_RATE_LIMIT_PER_HOUR` | `50` | `supabase/functions/lusha-reveal/index.ts` |
+| `MAX_CONTATOS` | `100` | `supabase/functions/lusha-reveal/schema.ts` |
 | `ESCOPO` | `"mcp-query"` | `supabase/functions/mcp-query/index.ts` |
 | `ENVIO_RATE_LIMIT_PER_HOUR` | `30` | `supabase/functions/message-send/index.ts` |
 | `CRON_LOTE` | `20` | `supabase/functions/message-send/index.ts` |
-| `LIMITE_TEXTO_WHATSAPP` | `4096` | `supabase/functions/message-send/index.ts` |
 | `LIMITE_TEXTO_SMS` | `1600` | `supabase/functions/message-send/index.ts` |
+| `LIMITE_TEXTO_WHATSAPP` | `4096` | `supabase/functions/message-send/schema.ts` |
 | `LOTE_PADRAO` | `3` | `supabase/functions/news-signals-collect/index.ts` |
 | `LOTE_MAX` | `10` | `supabase/functions/news-signals-collect/index.ts` |
 | `TIMEOUT_FETCH_MS` | `9` | `supabase/functions/news-signals-collect/index.ts` |
 | `JANELA_DIAS` | `30` | `supabase/functions/news-signals-collect/index.ts` |
 | `TETO_SINAIS_POR_EMPRESA` | `25` | `supabase/functions/news-signals-collect/index.ts` |
-| `LIMITE` | `50` | `supabase/functions/oracle-pull-crm/index.ts` |
-| `LIMITE_LOTE` | `50` | `supabase/functions/oracle-push-crm/index.ts` |
+| `LIMITE` | `50` | `supabase/functions/oracle-pull-crm/schema.ts` |
+| `LIMITE_LOTE` | `50` | `supabase/functions/oracle-push-crm/schema.ts` |
 | `ALERT_EVENT` | `"security.org_violation_threshold"` | `supabase/functions/org-violation-alerts/index.ts` |
 | `ERROR_RATE_THRESHOLD` | `5.0` | `supabase/functions/pg-net-watchdog/index.ts` |
 | `BACKLOG_THRESHOLD` | `100` | `supabase/functions/pg-net-watchdog/index.ts` |
@@ -2568,13 +2786,15 @@ _nenhum item encontrado_
 | `BUCKET` | `"avatars"` | `supabase/functions/profile-avatar/index.ts` |
 | `MAX_BYTES` | `2` | `supabase/functions/profile-avatar/index.ts` |
 | `BUCKET` | `"job-exports"` | `supabase/functions/prune-job-exports/index.ts` |
-| `RETENCAO_DIAS_PADRAO` | `90` | `supabase/functions/prune-job-exports/index.ts` |
 | `LOTE` | `500` | `supabase/functions/prune-job-exports/index.ts` |
 | `FATIA` | `100` | `supabase/functions/prune-job-exports/index.ts` |
 | `PAGINA_LIST` | `1000` | `supabase/functions/prune-job-exports/index.ts` |
 | `PAGINA_DB` | `1000` | `supabase/functions/prune-job-exports/index.ts` |
 | `MAX_PROFUNDIDADE` | `5` | `supabase/functions/prune-job-exports/index.ts` |
 | `MAX_ENTRADAS` | `50` | `supabase/functions/prune-job-exports/index.ts` |
+| `RETENCAO_DIAS_PADRAO` | `90` | `supabase/functions/prune-job-exports/schema.ts` |
+| `RETENCAO_DIAS_MIN` | `7` | `supabase/functions/prune-job-exports/schema.ts` |
+| `RETENCAO_DIAS_MAX` | `3650` | `supabase/functions/prune-job-exports/schema.ts` |
 | `PASSO` | `1000` | `supabase/functions/public-api/reports.ts` |
 | `LIMITE_LINHAS` | `200` | `supabase/functions/public-api/reports.ts` |
 | `ESCOPO` | `"purge-soft-deleted"` | `supabase/functions/purge-soft-deleted/index.ts` |
@@ -2590,9 +2810,23 @@ _nenhum item encontrado_
 | `MAX_PAGES` | `400` | `supabase/functions/sync-espelho/index.ts` |
 | `MAX_TENTATIVAS` | `3` | `supabase/functions/sync-espelho/index.ts` |
 | `CLICK_THROTTLE_MS` | `60` | `supabase/functions/track-click/index.ts` |
+| `MAX_DLQ_IDS` | `500` | `supabase/functions/web-dlq-replay/schema.ts` |
+| `MAX_LIMIT` | `500` | `supabase/functions/web-dlq-replay/schema.ts` |
+| `MAX_REASON` | `200` | `supabase/functions/web-dlq-replay/schema.ts` |
 | `LIMITE_POR_HORA` | `60` | `supabase/functions/web-scrape-discover/index.ts` |
+| `MAX_PAGINAS` | `8` | `supabase/functions/web-scrape-discover/schema.ts` |
+| `PADRAO_MAX_PAGINAS` | `4` | `supabase/functions/web-scrape-discover/schema.ts` |
 | `LIMITE_POR_HORA` | `300` | `supabase/functions/web-scrape-enqueue/index.ts` |
+| `MAX_WAIT_FOR_MS` | `15000` | `supabase/functions/web-scrape-enqueue/schema.ts` |
+| `MIN_MAX_BYTES` | `1024` | `supabase/functions/web-scrape-enqueue/schema.ts` |
+| `MAX_MAX_BYTES` | `10` | `supabase/functions/web-scrape-enqueue/schema.ts` |
+| `PADRAO_MAX_BYTES` | `2` | `supabase/functions/web-scrape-enqueue/schema.ts` |
+| `MAX_PRIORITY` | `10` | `supabase/functions/web-scrape-enqueue/schema.ts` |
+| `MIN_SLA_SECONDS` | `10` | `supabase/functions/web-scrape-enqueue/schema.ts` |
+| `MAX_SLA_SECONDS` | `3600` | `supabase/functions/web-scrape-enqueue/schema.ts` |
 | `LIMITE_POR_HORA` | `120` | `supabase/functions/web-scrape-extract/index.ts` |
+| `MAX_INSTRUCTION` | `1000` | `supabase/functions/web-scrape-extract/schema.ts` |
+| `INSTRUCTION_PADRAO` | `"Extraia os campos do schema a partir do markdown."` | `supabase/functions/web-scrape-extract/schema.ts` |
 | `BATCH_SIZE` | `8` | `supabase/functions/web-scrape-worker/index.ts` |
 | `PARALLEL_CHUNK` | `3` | `supabase/functions/web-scrape-worker/index.ts` |
 | `DEFAULT_TIMEOUT_MS` | `20` | `supabase/functions/web-scrape-worker/index.ts` |
@@ -3232,7 +3466,7 @@ _nenhum item encontrado_
 | Erro ao salvar | `src/hooks/useICPConfig.ts` |
 | Falha ao adicionar | `src/hooks/useIpAllowlist.ts` |
 | Falha ao alterar | `src/hooks/useIpAllowlist.ts` |
-| … +209 linhas — lista completa em `context.json` | |
+| … +212 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3276,19 +3510,21 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3498 testes em 428 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3650 testes em 438 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `supabase/functions/_shared/__tests__/lusha-client.test.ts` | 80 | normalizeLushaCookie · JWT cru ganha o nome  · cookie string já nomeado passa intacto · string completa do DevTools passa intacta … |
 | `src/hooks/__tests__/useRateLimit.logic.test.ts` | 78 | BUG REGRESSION — else if (locked) vs else if (!locked) · BUG: UI permanece LOCKED após expiração (demonstração do bug original) · FIX: UI desbloqueada automaticamente após expiração · FIX: isLocked() e UI em sincronia após unlock … |
+| `supabase/functions/_shared/__tests__/workflow-steps.test.ts` | 44 | passosDeAcao · ignora entradas invalidas e nao-array · traz os passos na ordem declarada · resolverTemplate … |
+| `supabase/functions/_shared/__tests__/contrato.test.ts` | 42 | caminhoDoCampo · valorNoCaminho · acha chave presente mesmo com valor falso · distingue ausente de presente-com-undefined … |
 | `e2e/navigation.spec.ts` | 40 | Login Page · renders login form with all elements · switches between login and signup tabs · shows demo mode button … |
 | `src/lib/dlq/__tests__/aggregations.test.ts` | 39 | filterByPeriod · retorna tudo quando period é null · filtra por janela de 24h · filtra por janela de 7 dias … |
-| `supabase/functions/_shared/__tests__/workflow-steps.test.ts` | 39 | passosDeAcao · ignora entradas invalidas e nao-array · traz os passos na ordem declarada · resolverTemplate … |
 | `src/lib/__tests__/sanitize.test.ts` | 33 | escapeHtml · escapes & < > \ · leaves safe strings unchanged · handles empty string … |
 | `supabase/functions/_shared/__tests__/conversation-intel-core.test.ts` | 33 | validacao de audio · aceita wav e calcula os bytes reais · reconhece mp3 com parametro de codec no mime · recusa formato desconhecido listando os aceitos … |
 | `supabase/functions/_shared/__tests__/scim-core.test.ts` | 32 | normalizeScimPath strips gateway prefix · normalizeScimPath strips bare /scim mount · normalizeScimPath keeps /v2 paths and normalizes leading slash · parseUserNameFilter extracts quoted value … |
 | `supabase/functions/_shared/__tests__/ssrf-guard.test.ts` | 32 | isPrivateOrReservedIPv4 · bloqueia ${nome} (${ip}) · permite ${nome} (${ip}) · isPrivateOrReservedIPv6 … |
+| `supabase/functions/_shared/__tests__/contrato-versao.test.ts` | 26 | versaoPedida · lê do cabeçalho, com maiúsculas e espaço · lê do parâmetro contract_version e do atalho v · cabeçalho vence o parâmetro … |
 | `supabase/functions/_shared/__tests__/email-writer.test.ts` | 25 | lerTextoPersonalizado · aceita JSON puro · remove cerca de markdown · devolve null quando nao e JSON … |
 | `supabase/functions/_shared/__tests__/lead-identity.test.ts` | 24 | normalizePersonName · remove acento, caixa e espaço extra · remove título de tratamento e sufixo geracional · remove pronomes/siglas entre parênteses e e-mail colado … |
 | `src/components/lux/__tests__/CompanyTableRow.test.tsx` | 23 | HighlightText · highlights matching text · returns plain text when no match · returns plain text for short queries … |
@@ -3296,6 +3532,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/bi-embed.test.ts` | 22 | lerParametrosBI · le o token e cai no relatorio padrao sem  · aceita relatorio conhecido · ignora relatorio desconhecido em vez de quebrar … |
 | `src/hooks/__tests__/useInstagramResults.test.ts` | 21 | flattenInstagramResult · achata o contato que vive dentro do JSONB normalized · aceita normalized serializado como texto JSON · não inventa dado quando normalized vem nulo ou inválido … |
 | `supabase/functions/_shared/__tests__/phone-br.test.ts` | 21 | normalizePhoneBR · normaliza celular BR 11 dígitos · normaliza fixo BR 10 dígitos · aceita já com +55 … |
+| `supabase/functions/_shared/__tests__/web-scrape.test.ts` | 21 | robots.txt parser · permite quando não há regras · aplica Disallow para User-agent: * · prefere grupo específico do UA sobre wildcard … |
 | `src/components/lux/__tests__/StatsGrid.test.tsx` | 20 | StatsGrid — P1 Visual Differentiation · renders all 5 KPI cards · shows loading skeletons when data is loading · displays unique color themes per card via CARD_STYLES … |
 | `src/lib/__tests__/mfa-policy.test.ts` | 20 | parseAdminMfaPolicy · lê a resposta da RPC · trata resposta ausente ou inválida como política desligada · não aceita valor que não seja booleano true … |
 | `supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts` | 20 | normalizarCriterios · traduz a lista da tela para sectors/locations · mantem o objeto legado como veio · devolve undefined quando nao ha configuracao … |
@@ -3308,8 +3545,8 @@ _nenhum item encontrado_
 | `supabase/functions/hubspot-sync/__tests__/contatos-e-pull.test.ts` | 18 | mapeamento de contato · quebra o nome completo em firstname/lastname · normaliza o e-mail e mantem os campos que o HubSpot usa · nao envia propriedade vazia (o HubSpot apagaria o dado la) … |
 | `src/components/lux/__tests__/CompanyFilters.test.tsx` | 17 | CompanyFilters — P0 Mobile Collapsible · renders filter title with icon · renders all facet groups on desktop · computes sector facets correctly … |
 | `supabase/functions/_shared/__tests__/apollo-fallback.test.ts` | 17 | normalizeDomain · normaliza URLs completas · extrai domínio de e-mail corporativo · rejeita valores inválidos e provedores gratuitos … |
+| `supabase/functions/_shared/__tests__/contrato-compat.test.ts` | 17 | respostaDeValidacaoCompat · v1 responde o status e o corpo antigos, byte a byte · v1 anuncia a descontinuação e carrega a correlação · v2 responde o formato único, sem cabeçalho de descontinuação … |
 | `supabase/functions/_shared/__tests__/lusha-credit-log.test.ts` | 17 | toCreditCount · trata ausência de valor como zero · aceita número em texto como a API devolve · descarta negativo, NaN e texto não numérico … |
-| `supabase/functions/_shared/__tests__/web-scrape.test.ts` | 17 | robots.txt parser · permite quando não há regras · aplica Disallow para User-agent: * · prefere grupo específico do UA sobre wildcard … |
 | `supabase/functions/send-scheduled-reports/__tests__/agenda.test.ts` | 17 | periodStart · semanal comeca na segunda-feira · mensal comeca no dia 1 e diario no dia corrente · relatorio diario … |
 | `src/components/lux/__tests__/SidebarFooter.test.tsx` | 16 | Sidebar — P1 Dynamic Footer · renders all nav items when expanded · renders system status section when expanded · hides system status when collapsed … |
 | `src/integrations/supabase/__tests__/withOrg.batch.test.ts` | 16 | db (withOrg) — batch operations atomic rejection · INSERT em lote · falha o lote inteiro quando a última linha é de outra org · falha o lote inteiro quando a primeira linha é de outra org … |
@@ -3322,6 +3559,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/domain/ipc/__tests__/scoring.test.ts` | 16 | calculateIPCScore · returns baseline 50 with no criteria and no enrichment signals · matches sector case-insensitively (substring) · matches sector as a substring, not just exact … |
 | `e2e/lusha-flows.spec.ts` | 15 | Lusha Intelligence — fluxos ampliados (R33) · A · Busca · 1) sucesso rápido devolve SearchResponse mínimo · 2) resposta lenta (2s) resolve sem erro … |
 | `src/components/lux/lusha/SessionsPanel.test.tsx` | 15 | SessionsPanel (R36 server-side) · estado vazio original quando o backend retorna zero sem filtros · renderiza uma linha por sessão retornada pelo servidor · mostra badge  … |
+| `src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx` | 15 | painéis de monitoramento: erro não se confunde com vazio · tendência de SLA mostra erro e não a mensagem de vazio · tendência de SLA: nova tentativa dispara outra leitura · resiliência multi-fila mostra erro e não  … |
 | `src/hooks/__tests__/useReaperAlertSettings.test.ts` | 15 | validarAjustesReaper · aceita os valores padrão e valores no limite das faixas · recusa execuções consecutivas fora de 1–20 · recusa tarefas mortas negativas e aceita zero … |
 | `src/lib/xlsx.test.ts` | 15 | gerador de xlsx · calcula CRC-32 do vetor de teste conhecido · produz um ZIP valido com assinaturas de inicio e fim · registra todas as abas no workbook … |
 | `src/lib/__tests__/audio-ligacao.test.ts` | 15 | validacao do arquivo de audio · aceita mime conhecido · deduz o mime pela extensao quando o sistema nao informa · recusa formato desconhecido … |
@@ -3329,6 +3567,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/company-validation.test.ts` | 15 | normalizeCnpj · remove pontuacao · tolera valor nulo vindo de payload JSON · isValidCnpj … |
 | `supabase/functions/_shared/__tests__/cron-auth.test.ts` | 15 | timingSafeEqual · compara conteudo, nao referencia · rejeita tamanhos diferentes · requestToken … |
 | `supabase/functions/_shared/__tests__/org-credit-budget.test.ts` | 15 | parseOrgCreditBudgetDecision · lê a linha devolvida pela RPC (array de uma linha) · aceita o objeto solto · recusa (fail-closed) quando a resposta não é uma decisão … |
+| `supabase/functions/_shared/__tests__/site-email.test.ts` | 15 | extrairEmails · descarta arquivo, dominio de lixo e caixa que nao responde · escolherEmail · prefere o dominio do site e depois o prefixo comercial … |
 | `supabase/functions/_shared/__tests__/tracking-signature.test.ts` | 15 | tracking-signature · round-trips a click URL · round-trips an open pixel (null url) · rejects a tampered url … |
 | `src/components/lux/layout/__tests__/Sidebar.test.tsx` | 14 | Sidebar · renders all nav items when expanded · hides labels when collapsed · calls onNavigate when a nav item is clicked … |
 | `src/lib/social-signals.test.ts` | 14 | extrairHandleInstagram · aceita as formas que aparecem no banco · recusa link que nao aponta para perfil · classificarSentimento … |
@@ -3351,11 +3590,9 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts` | 12 | aplicaFiltrosServidor · sem filtro nenhum, nao adiciona nada a consulta · busca cobre nome, setor, localizacao e e-mail · escapa virgula e aspas no termo buscado … |
 | `src/hooks/__tests__/useAuditTrail.test.ts` | 12 | fetchAuditTrail · lê pelo leitor mascarado com a organização ativa · pagina via _limit/_offset a partir de page/pageSize (1-indexada) · envia o período como timestamps ISO inclusivos … |
 | `src/lib/__tests__/exportCSV.test.ts` | 12 | sanitizeCell · prefixes formula injection with a quote · does not corrupt legitimate negative numbers · still blocks a non-numeric string that merely starts with - … |
-| `supabase/functions/_shared/__tests__/site-email.test.ts` | 12 | extrairEmails · descarta arquivo, dominio de lixo e caixa que nao responde · escolherEmail · prefere o dominio do site e depois o prefixo comercial … |
 | `supabase/functions/workflow-engine/__tests__/agenda.test.ts` | 12 | janela do workflow · sem schedule_minutes no config usa 6 horas · schedule_minutes 0 e manual · respeita o valor configurado e descarta valores invalidos … |
 | `e2e/auth.spec.ts` | 11 | Auth — Login Page · renders login card with brand and core elements · renders both Entrar and Criar Conta tabs · toggles password visibility … |
 | `e2e/rls-guarantees.spec.ts` | 11 | RLS — leitura anônima bloqueada em tabelas multi-tenant · anon não lê linhas de  · RLS — leitura anônima bloqueada em tabelas isentas sensíveis · anon não lê linhas de  … |
-| `src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx` | 11 | painéis de monitoramento: erro não se confunde com vazio · tendência de SLA mostra erro e não a mensagem de vazio · tendência de SLA: nova tentativa dispara outra leitura · resiliência multi-fila mostra erro e não  … |
 | `src/hooks/__tests__/useOrgCreditBudget.test.ts` | 11 | parseOrgCreditBudget · lê a linha da RPC (array de uma linha) · organização sem teto: consumo continua visível, teto não · resposta vazia ou inválida vira  … |
 | `src/hooks/__tests__/useRealtimeCompanies.test.ts` | 11 | useRealtimeCompanies · uses private channel name scoped to org id · applies organization_id filter in subscription config · does not subscribe when user is null … |
 | `src/lib/__tests__/contentRecommendation.test.ts` | 11 | faixaDaEtapa · usa o estado terminal da etapa antes da probabilidade · fatia o funil aberto pela probabilidade · trata probabilidade ausente como abertura … |
@@ -3363,6 +3600,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/geo.test.ts` | 11 | distanciaKm · é zero para o mesmo ponto · acerta São Paulo ↔ Rio de Janeiro (~357 km) · acerta São Paulo ↔ Brasília (~870 km) … |
 | `src/lib/__tests__/mensagensDeErro.test.ts` | 11 | tradução de erro técnico · traduz as recusas mais comuns do banco · traduz falta de permissão sem citar tabela nem política · traduz sessão expirada e credencial errada … |
 | `src/lib/__tests__/money.test.ts` | 11 | money — totais por moeda (etapa 120) · agrupa os valores por moeda em vez de somar tudo num número só · trata moeda ausente ou em branco como BRL e valor inválido como zero · formata cada total com o símbolo da própria moeda … |
+| `supabase/functions/_shared/__tests__/contrato-em-todo-endpoint.test.ts` | 11 | catraca de validação de contrato · o repositório ainda tem endpoints lendo corpo (sanidade da varredura) · todo endpoint que lê corpo valida pela camada ou está na lista de pendentes · a lista de pendentes não cita endpoint já resolvido … |
 | `supabase/functions/_shared/__tests__/cors.test.ts` | 11 | corsPara: origem por requisicao · devolve a origem exata quando ela e legitima · cai para a origem canonica quando a origem e estranha · nunca devolve curinga … |
 | `supabase/functions/_shared/__tests__/crm-sync.test.ts` | 11 | salesforce: corpoDaConta manda o site como veio e os números arredondados · salesforce: campo opcional vazio não vira null no corpo · salesforce: acha por site OU nome e manda o Bearer · salesforce: apóstrofo no nome não quebra o SOQL (injeção) … |
 | `supabase/functions/_shared/__tests__/discover.test.ts` | 11 | descobrirPaginas · acha as paginas por grupo · nao sai do dominio da empresa · trata www como o mesmo site … |
@@ -3395,6 +3633,7 @@ _nenhum item encontrado_
 | `src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts` | 9 | db (withOrg) — bulk DELETE scope guards · injeta organization_id ANTES de filtros adicionais (.in) · soft delete: em companies, DELETE vira UPDATE deleted_at mantendo escopo de org · soft delete cobre TODAS as tabelas da lixeira — nenhuma delas emite DELETE real … |
 | `src/integrations/supabase/__tests__/withOrg.switching.test.ts` | 9 | withOrg — E2E switching de organização ativa · fluxo completo: opera em Org A, troca para Org B, e o filtro de leitura acompanha · bloqueia leitura cross-org: estando em Org A, cliente NÃO consegue forçar SELECT em Org B · bloqueia escrita cross-org após switch: tentar inserir com org antiga é interceptado … |
 | `src/lib/helpContent.test.ts` | 9 | central de ajuda · todo artigo tem titulo, resumo, categoria valida e pelo menos um passo · nao publica o dominio morto lux-ai.com.br · termo vazio devolve todos os artigos … |
+| `src/lib/__tests__/abaLaboratorio.test.ts` | 9 | Laborat?rio de engenharia (E093 / A-103) · admin da plataforma enxerga as 6 abas do laborat?rio · admin de organiza??o n?o ? admin da plataforma · papel ainda desconhecido n?o libera o laborat?rio … |
 | `src/lib/__tests__/attribution.test.ts` | 9 | calcularAtribuicao · primeiro toque credita a campanha mais antiga antes do fechamento · ultimo toque credita a campanha mais recente antes do fechamento · toque posterior ao fechamento nao conta … |
 | `src/lib/__tests__/deal-stages.test.ts` | 9 | checkStageTransition · permite andar entre etapas abertas, inclusive voltando · permite fechar a partir de etapa aberta · recusa reabrir negocio ganho e explica o motivo … |
 | `src/lib/__tests__/enrichFailureMessages.test.ts` | 9 | describeEnrichFailure · usa o status not_found antes de olhar o erro cru · aponta o CNPJ fora do padrão como causa acionável pelo usuário · separa limite do provedor de credencial recusada … |
@@ -3409,6 +3648,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/send-window.test.ts` | 9 | janela de envio (C6) · libera sempre quando a campanha nao tem janela configurada · bloqueia fora do horario comercial e reagenda para a abertura do proximo dia util · reagenda para a manha seguinte quando o expediente do dia ja fechou … |
 | `supabase/functions/_shared/__tests__/webhook-backoff.test.ts` | 9 | webhookRetryDelayMs · segue exatamente 1min / 5min / 15min / 1h / 6h · nunca devolve undefined fora da faixa · e monotonicamente crescente … |
 | `supabase/functions/calendar-sync/__tests__/decisao.test.ts` | 9 | sem mudanca dos dois lados nao empurra nem aceita · tarefa alterada vai para o provedor · evento alterado volta para a tarefa · os dois mudaram: vence o lado alterado por ultimo … |
+| `supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts` | 9 | corpo do lusha-reveal · valida por esquema, pela camada de contrato · corpo que nao e JSON vira resposta de erro, e nao 500 · recusa antes de chamar a Lusha (nao gasta credito com corpo invalido) … |
 | `supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts` | 9 | public-api: erro de banco nao vaza para o cliente · nenhuma resposta devolve error.message no corpo · usa o helper que troca o detalhe por texto seguro · o corpo do cliente vem do formato unico de erro … |
 | `src/__tests__/cabecalhos-de-seguranca.test.ts` | 8 | cabeçalhos de segurança do site (A-012) · serve a política de conteúdo como cabeçalho HTTP · barra o site dentro de outro site · não libera script embutido nem os domínios da Lovable (morta) … |
 | `src/components/lux/__tests__/CompanyTable.test.tsx` | 8 | CompanyTable — Virtualized list · renders Score IPC header · renders company names · applies correct score color classes … |
@@ -3437,6 +3677,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/crm-funil.test.ts` | 8 | dominioDoEmail: dominio da empresa · dominioDoEmail: provedor gratuito nao identifica empresa · dominioDoEmail: entrada invalida · digitosTelefone: sobrevive a formatacao … |
 | `supabase/functions/_shared/__tests__/fetch-timeout.test.ts` | 8 | fetchComPrazo · desiste no prazo com erro nomeado em vez de esperar para sempre · devolve a resposta e repassa método, cabeçalhos e corpo quando o destino responde · não engole erro de rede como tempo-limite … |
 | `supabase/functions/_shared/__tests__/instagram-config-hash.test.ts` | 8 | normalizeTarget: trim, lowercase, remove @ e # · clampLimit: default, floor, ceil e truncamento · computeConfigHash: mesma tupla ⇒ mesmo hash (estabilidade) · computeConfigHash: invariante a variações de forma do target … |
+| `supabase/functions/_shared/__tests__/leitura-com-teto.test.ts` | 8 | lerTextoComTeto (A-029) · lê o corpo inteiro quando cabe no teto · corta no teto e avisa que truncou · para de ler um fluxo sem fim em vez de encher a memória … |
 | `supabase/functions/_shared/__tests__/scrape-results-save.test.ts` | 8 | saveScrapeResults: grava empresas e resultados com org e job do chamador · saveScrapeResults: linha recusada nao vira resultado nem some do log · saveScrapeResults: sem job grava a empresa e nao tenta scrape_results · saveScrapeResults: lote vazio devolve zero sem tocar no banco … |
 | `supabase/functions/_shared/__tests__/workflow-phases.test.ts` | 8 | declaredPhases · devolve vazio para steps ausente, nulo ou nao-array · ignora entradas sem phase ou com phase nao-string · coleta as fases declaradas … |
 | `supabase/functions/public-api/__tests__/publicApiSpec.test.ts` | 8 | spec lista um caminho de busca e um por id para cada recurso de escrita · stakeholders e somente leitura na spec · rotas de identidade e polling existem · relatorios agregados estao na spec com os nomes reais … |
@@ -3474,12 +3715,12 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/apify-gateway.test.ts` | 7 | fault: rate_limit_429 em startActorRun · fault: timeout em startActorRun respeita timeoutMs · fault: actor_run_failed marca run como FAILED e propaga no poll · fault: empty_dataset devolve [] em getDatasetItems … |
 | `supabase/functions/_shared/__tests__/chaos.stress.test.ts` | 7 | Chaos determinístico — stress · A1: Determinismo em 1.000 amostras · A2: Distribuição rate=0.01 em 20.000 tasks dentro de [0.005, 0.020] · A3: Bordas rate=0 e rate=1 em 500 tasks … |
 | `supabase/functions/_shared/__tests__/companies-upsert.test.ts` | 7 | upsertCompanies: usa place_id quando o banco aceita · upsertCompanies: cai para name_source quando place_id da 42P10 · upsertCompanies: sem constraint, insere quando a empresa ainda nao existe · upsertCompanies: sem constraint, atualiza quando a empresa ja existe … |
+| `supabase/functions/_shared/__tests__/contrato-dos-endpoints.test.ts` | 7 | contrato de entrada dos endpoints · a tabela cobre endpoints distintos · aceita o payload que o chamador real manda · recusa campo obrigatório ausente com campo_obrigatorio … |
 | `supabase/functions/_shared/__tests__/download-de-export-so-do-dono.test.ts` | 7 | A-006: download de export so do proprio arquivo · a edge monta o caminho canonico a partir do usuario da sessao · a edge recusa quando o file_url guardado nao e o canonico · o download usa o caminho canonico, nao o file_url cru … |
-| `supabase/functions/_shared/__tests__/leitura-com-teto.test.ts` | 7 | lerTextoComTeto (A-029) · lê o corpo inteiro quando cabe no teto · corta no teto e avisa que truncou · para de ler um fluxo sem fim em vez de encher a memória … |
+| `supabase/functions/_shared/__tests__/envelope-no-banco.test.ts` | 7 | envelope do webhook: TypeScript e banco dizem a mesma coisa · a migration existe e declara a função do envelope · as chaves da %s batem · a v1 continua com exatamente três chaves nos dois lados … |
 | `supabase/functions/_shared/__tests__/lista-destinatarios.test.ts` | 7 | emailValido · recusa vazio, sem @ e sem dominio · montarDestinatarios · inclui contato ativo com email valido e empresa ativa … |
 | `supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts` | 7 | reviews da raspagem do Google Maps · normaliza o formato aninhado do provedor · aceita a grafia user_reviews, autor em texto e epoch em segundos · descarta avaliacao sem nota e sem texto … |
 | `supabase/functions/hubspot-sync/__tests__/sync-automatico.test.ts` | 7 | sync automatico · agenda o job de 6 em 6 horas · dispara so para organizacao com integracao habilitada · resolve a chave no vault em vez de versionar segredo … |
-| `supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts` | 7 | corpo do lusha-reveal · valida por esquema em vez de ler campo a campo · corpo que nao e JSON vira 400 e nao 500 · recusa antes de chamar a Lusha (nao gasta credito com corpo invalido) … |
 | `supabase/functions/public-api/__tests__/reports.test.ts` | 7 | relatorios declara os nomes esperados · summary soma empresas, raspagens, workflows e campanhas · funnel calcula taxas por etapa sobre os envios · sectors agrupa por setor e ordena por volume … |
 | `supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts` | 7 | reconhece o destino pelo host da URL · Slack recebe text obrigatorio e nao o JSON cru · Teams manda MessageCard com facts · Discord manda content … |
 | `supabase/functions/workflow-engine/__tests__/aviso-de-automacao-por-email.test.ts` | 7 | aviso de automação chega pelo canal escolhido (A-078) · ${nome}: lê todos os canais ligados, não só um · ${nome}: trata o canal e-mail com transporte de verdade · ${nome}: trata o canal push chamando o transporte que existe … |
@@ -3505,6 +3746,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useWorkspaceActivity.test.ts` | 6 | classificaAtividade (A-105) · convite criado vira  · revogação é lida pela virada de revoked · aceite é lido pelo accepted_at que apareceu … |
 | `src/lib/graficosParaPDF.test.ts` | 6 | snapshot dos gráficos no PDF (F4) · usa o <h3> do card como título do gráfico · cai no título posicional quando o card não tem <h3> · serializa com xmlns e tamanho explícito … |
 | `src/lib/taxaPorEtapa.test.ts` | 6 | conversao entre etapas do funil (F21) · calcula a taxa de cada transicao, nao o acumulado · arredonda para uma casa decimal · devolve null quando a etapa anterior esta zerada … |
+| `src/lib/__tests__/aviso.test.ts` | 6 | aviso — E047 · traduz o erro tecnico em ingles do banco · traduz erro de sessao expirada · nao inventa frase para erro desconhecido: devolve o texto original … |
 | `src/lib/__tests__/campaign-start.test.ts` | 6 | data de inicio da campanha · converte AAAA-MM-DD para meio-dia UTC, sem escorregar de dia em fuso negativo · devolve null para campo vazio ou incompleto, para o banco receber null · recusa data impossivel em vez de deixar o Date normalizar … |
 | `src/lib/__tests__/cohort.test.ts` | 6 | cohort · extrai o mes em UTC · conta diferenca em meses atravessando o ano · monta coortes contando empresas distintas e ignorando eventos fora da janela … |
 | `src/lib/__tests__/csv.test.ts` | 6 | buildCsv · prepends a UTF-8 BOM for Excel/PT-BR compatibility · quotes cells containing comma, quote, newline or semicolon · neutralizes formula injection (CSV injection) … |
@@ -3572,15 +3814,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/safe-next-path.test.ts` | 5 | safeNextPath · aceita caminho relativo same-origin · recusa destino absoluto com //, evitando open redirect · recusa URL absoluta (http) e javascript: … |
 | `src/lib/__tests__/ta[REDACTED].test.ts` | 5 | proximoVencimento · nao repete quando recurrence e none · avanca um dia, uma semana e um mes · mensal em dia 31 nao transborda para o mes seguinte … |
 | `src/lib/__tests__/tecladoDeBotao.test.ts` | 5 | tecladoComoBotao (E090) · abre com Enter · abre com Espaço e não deixa a página rolar · ignora as demais teclas … |
-| `src/lib/__tests__/write-guard.test.ts` | 5 | exigirLinhaGravada · nao reclama quando o banco devolveu a linha alterada · falha quando a escrita afetou zero linhas (RLS barrou em silencio) · falha tambem quando a resposta veio sem representacao … |
-| `src/lib/resilience/__tests__/compareReport.test.ts` | 5 | buildComparison · classifies improvement, regression and stability · marks new and removed scenarios · computes aggregate deltas and top lists … |
-| `supabase/functions/_shared/__tests__/hiker-espera-invocacao.test.ts` | 5 | HikerClient — teto de espera por invocação · não dorme os 300s do Retry-After: devolve erro retryable para a fila reagendar · ainda tenta de novo quando o recuo cabe no teto, e soma as esperas · para de tentar quando a soma das esperas ultrapassaria o teto informado … |
-| `supabase/functions/_shared/__tests__/hiker-normalize.test.ts` | 5 | normalize(profile) — business + creator sem undefined · normalize(posts) — image, reel, carousel, sponsored sem undefined · normalize(hashtag) — inclui tag e cobre reel/carousel · normalize(comments) — root + reply sem undefined … |
-| `supabase/functions/_shared/__tests__/permissao-conta-email.test.ts` | 5 | podeSincronizarConta (A-086) · dono sincroniza a propria caixa · outra pessoa nao sincroniza caixa pessoal alheia · caixa da organizacao exige administrador daquela organizacao … |
-| `supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts` | 5 | portão de admin de plataforma (A-001, A-002) · %s decide pelo papel de plataforma · %s não usa papel de organização como portão · rls-tests não usa senha fixa nas contas reais que cria … |
-| `supabase/functions/_shared/__tests__/testes-de-edge-em-toda-pr.test.ts` | 5 | testes das edge functions rodam em toda PR (A-133) · o include e o exclude do projeto edge são os que a varredura espelha · a varredura enxerga %s · todo arquivo com Deno.test casa com o include do vitest … |
-| `supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts` | 5 | teto de crédito aplicado nas edges pagas (A-063) · %s consulta o teto antes da chamada paga · %s recusa quando o teto não libera · a busca do Oráculo registra o volume no mesmo ledger que o teto lê … |
-| … +128 linhas — lista completa em `context.json` | | |
+| … +138 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3771,6 +4005,8 @@ _nenhum item encontrado_
 | * Preenchido apenas quando o disparo veio da taxa de erro 5xx. */ | `src/hooks/useApiLatencyAlertSettings.ts` |
 | `new_data` e `metadata` — mesmo motor usado no arquivo exportado. Sem regra | `src/hooks/useAuditTrail.ts` |
 | * Configuração global (singleton) dos alertas de disjuntor. Somente admins | `src/hooks/useCircuitBreakerAlerts.ts` |
+| validacao de contrato (`_shared/contrato.ts`), devolvido quando o | `src/hooks/useCnpjEnrich.ts` |
+| campo `cnpj` nem chega no tamanho minimo. Para a tela e o mesmo caso. | `src/hooks/useCnpjEnrich.ts` |
 | leitura devolve apenas o que o próprio usuário pediu — não há vazamento | `src/hooks/useCnpjEnrichFailures.ts` |
 | Nome da campanha de cada evento: sem isso a timeline dizia apenas "Campanha de | `src/hooks/useCompanyDetails.ts` |
 | configuração de IPC, regra de IP, aparelho ou sessão disparavam a mutação | `src/hooks/useConfirmarAcao.ts` |
@@ -3830,6 +4066,7 @@ _nenhum item encontrado_
 | * Ficam fora do componente porque são regras (limite de tamanho, conversão | `src/lib/audio-ligacao.ts` |
 | * Mesmo limite do backend: o gateway só aceita inline até ~15 MB. */ | `src/lib/audio-ligacao.ts` |
 | 1024)).toFixed(1)} MB — o limite é ${MAX_AUDIO_BYTES_UI / (1024 * 1024)} MB`, | `src/lib/audio-ligacao.ts` |
+| nos dois lugares e, na falta dele, usamos um no-op — um aviso nunca deve | `src/lib/aviso.ts` |
 | poder montar o snippet sem precisar de codigo. Toda a regra fica aqui e na | `src/lib/bi-embed.ts` |
 | * Regra: concluida e terminal. Para redisparar, duplique a campanha -- assim o | `src/lib/campaigns.ts` |
 | * Utilitários de CNPJ — normalização e validação dos dígitos verificadores. | `src/lib/cnpj.ts` |
@@ -3888,6 +4125,7 @@ _nenhum item encontrado_
 | * zScore mínimo para um ponto ser considerado pico. Default 1.5. */ | `src/lib/dlq/aggregations.ts` |
 | * Registro de log mínimo necessário para correlação temporal. */ | `src/lib/dlq/aggregations.ts` |
 | nem estado global. Logs são ordenados por proximidade ao pico e apenas picos | `src/lib/dlq/aggregations.ts` |
+| (`supabase/functions/_shared/contrato.ts`); sem isto a falha de validacao | `src/lib/dlq/classify.ts` |
 | caminho relativo. NÃO adicionar deps externas aqui — deve permanecer puro. | `src/lib/lusha/departmentMap.data.ts` |
 | Business Development | `src/lib/lusha/departmentMap.data.ts` |
 | enriquecimento e presença digital. RLS garante que apenas empresas da | `src/lib/mcp/tools/get-company.ts` |
@@ -3928,6 +4166,19 @@ _nenhum item encontrado_
 | Invalidar cache imediatamente: qualquer falha deve forçar próxima | `supabase/functions/_shared/circuit-breaker.ts` |
 | * Etapas 118 e 119 (G20-1): validacao de empresa no lado do servidor. | `supabase/functions/_shared/company-validation.ts` |
 | function roda em Deno e nao importa de `src/`. Se a regra mudar, mude nos dois. | `supabase/functions/_shared/company-validation.ts` |
+| * contrato-compat.ts — erro de validação em dois contratos ao mesmo tempo. | `supabase/functions/_shared/contrato-compat.ts` |
+| * Resposta de validação na versão pedida. | `supabase/functions/_shared/contrato-compat.ts` |
+| * Resposta da `v1` quando o JSON é ilegível, se diferente da de validação. | `supabase/functions/_shared/contrato-compat.ts` |
+| Contrato de entrada das edge functions: validação de corpo e o formato único | `supabase/functions/_shared/contrato.ts` |
+| erro em `{ error, code, correlation_id }`, mas a falha de VALIDAÇÃO ficou de | `supabase/functions/_shared/contrato.ts` |
+| // Aqui a falha de validação tem um formato só, com a lista de campos: | `supabase/functions/_shared/contrato.ts` |
+| * Código estável do erro de validação. Não muda. */ | `supabase/functions/_shared/contrato.ts` |
+| * Status das falhas de validação de schema. */ | `supabase/functions/_shared/contrato.ts` |
+| * Fora do mínimo/máximo (tamanho de texto, tamanho de lista, faixa numérica). */ | `supabase/functions/_shared/contrato.ts` |
+| * Reprovou numa regra própria do schema (refine/custom). */ | `supabase/functions/_shared/contrato.ts` |
+| * Erro de validação na forma mínima: só a lista de issues. */ | `supabase/functions/_shared/contrato.ts` |
+| Mínimo 1 em texto ou lista é "não pode ser vazio" — a falha mais comum | `supabase/functions/_shared/contrato.ts` |
+| * Mesma validação, para quem já tem o valor (query string, corpo já lido). */ | `supabase/functions/_shared/contrato.ts` |
 | * Limite do inline de áudio do gateway (base64 infla ~33% sobre os bytes). */ | `supabase/functions/_shared/conversation-intel-core.ts` |
 | 1024)).toFixed(1)} MB (limite ${MAX_AUDIO_BYTES / (1024 * 1024)} MB)`, | `supabase/functions/_shared/conversation-intel-core.ts` |
 | Aceita tanto o header completo quanto apenas o valor bruto. | `supabase/functions/_shared/cookies.ts` |
@@ -3959,21 +4210,4 @@ _nenhum item encontrado_
 | * Parser CSV mínimo RFC 4180 — trata aspas e vírgulas dentro de campos. | `supabase/functions/_shared/gmaps-mapper.ts` |
 | prazo em vez de a função dormir esperando. | `supabase/functions/_shared/hiker-client.ts` |
 | - Mesma tupla (organization_id, target_type, target_value normalizado, limit) | `supabase/functions/_shared/instagram-config-hash.ts` |
-| - `limit` é coagido a inteiro (default 200, clamp 1..1000) e faz parte do payload. | `supabase/functions/_shared/instagram-config-hash.ts` |
-| * vazio = registro sem identidade utilizável (deve ser descartado) */ | `supabase/functions/_shared/lead-identity.ts` |
-| * A API do LeadContact devolve HTTP 200 mesmo em erro de negócio. | `supabase/functions/_shared/leadcontact-client.ts` |
-| falta de memória e queima egress até o limite da plataforma — e o `slice(0, | `supabase/functions/_shared/leitura-com-teto.ts` |
-| sempre respondia "Sem destinatarios pendentes". Aqui fica a regra de quem | `supabase/functions/_shared/lista-destinatarios.ts` |
-| * Aceita apenas endereco com formato plausivel (mesma regra da tela de supressoes). */ | `supabase/functions/_shared/lista-destinatarios.ts` |
-| Erro de negócio com HTTP 200 — a armadilha-mãe deste projeto | `supabase/functions/_shared/lusha-client.ts` |
-| // Regra de ouro: a gravação acontece DEPOIS da resposta da API e nunca derruba | `supabase/functions/_shared/lusha-credit-log.ts` |
-| * Cliente mínimo necessário: só o insert é usado (feito com service_role). */export interface LushaCreditLogClient { | `supabase/functions/_shared/lusha-credit-log.ts` |
-| "Business Development" (27 na Lactalis) e perdia "Sales" (1421). | `supabase/functions/_shared/lusha-departments.ts` |
-| ── Sales / Business Development | `supabase/functions/_shared/lusha-departments.ts` |
-| "vendas"  -> ["Sales", "Business Development"] | `supabase/functions/_shared/lusha-departments.ts` |
-| * O omkar aceita apenas o código base ISO-639-1 ("pt-BR" → "pt"). */ | `supabase/functions/_shared/omkar-gmaps-config.ts` |
-| 20261202080000). Aqui fica só a leitura da resposta e a regra de recusa, | `supabase/functions/_shared/org-credit-budget.ts` |
-| // Regra de ouro, e o motivo desta função existir: **teto que falha abrindo não | `supabase/functions/_shared/org-credit-budget.ts` |
-| a chamada paga é RECUSADA. É o oposto do que `_shared/api-rate-limit.ts` | `supabase/functions/_shared/org-credit-budget.ts` |
-| * Cliente mínimo: só a RPC é usada, e só com service_role. */ | `supabase/functions/_shared/org-credit-budget.ts` |
-| … +231 linhas — lista completa em `context.json` | |
+| … +323 linhas — lista completa em `context.json` | |

@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 106,
+ "total": 108,
  "por_camada": {
   "contexts": 3,
   "integrations": 3,
-  "lib": 95,
+  "lib": 97,
   "python": 5
  },
  "arquivos": [
@@ -492,6 +492,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/abaLaboratorio.ts",
+   "camada": "lib",
+   "exports": [
+    "ABAS_DO_LABORATORIO",
+    "AbaDoLaboratorio",
+    "ehAbaDoLaboratorio",
+    "ehAdminDaPlataforma"
+   ],
+   "export_default": null,
+   "linhas": 39,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [
+    "admin"
+   ],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/acaoDeAtalho.ts",
    "camada": "lib",
    "exports": [
@@ -705,6 +733,34 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components/lux"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/aviso.ts",
+   "camada": "lib",
+   "exports": [
+    "toast"
+   ],
+   "export_default": null,
+   "linhas": 86,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "sonner"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 57,
+   "usado_por_modulos": [
+    "components/lux",
+    "hooks",
+    "lib",
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -1342,7 +1398,7 @@
     "dlqCategoryRetryable"
    ],
    "export_default": null,
-   "linhas": 70,
+   "linhas": 77,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2065,13 +2121,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "usado_por_modulos": [
     "components/lux",
     "hooks",
     "lib"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -2215,8 +2271,7 @@
    "edges": [],
    "env": [],
    "externos": [
-    "@tanstack/react-query",
-    "sonner"
+    "@tanstack/react-query"
    ],
    "zod_schemas": 0,
    "flags": [],

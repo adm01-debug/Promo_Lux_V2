@@ -153,8 +153,8 @@
   {
    "modulo": "components/lux",
    "arquivos": 301,
-   "testes": 129,
-   "linhas": 60720,
+   "testes": 131,
+   "linhas": 60829,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -896,7 +896,6 @@
     "react-leaflet",
     "react-router-dom",
     "recharts",
-    "sonner",
     "vitest",
     "zod"
    ]
@@ -1079,7 +1078,7 @@
    "modulo": "hooks",
    "arquivos": 123,
    "testes": 0,
-   "linhas": 14730,
+   "linhas": 14733,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2019,8 +2018,7 @@
     "@supabase/supabase-js",
     "@tanstack/react-query",
     "next-themes",
-    "react-router-dom",
-    "sonner"
+    "react-router-dom"
    ]
   },
   {
@@ -2101,9 +2099,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 70,
+   "arquivos": 72,
    "testes": 9,
-   "linhas": 7502,
+   "linhas": 7627,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2552,7 +2550,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 52,
+   "testes": 54,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -2635,7 +2633,7 @@
    "modulo": "lib/dlq",
    "arquivos": 2,
    "testes": 2,
-   "linhas": 384,
+   "linhas": 391,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2844,7 +2842,7 @@
    "modulo": "pages",
    "arquivos": 15,
    "testes": 1,
-   "linhas": 3253,
+   "linhas": 3279,
    "itens_menu": [
     "Central de Ajuda",
     "Empresas (Admin)",
@@ -3453,8 +3451,7 @@
     "date-fns",
     "framer-motion",
     "lucide-react",
-    "react-router-dom",
-    "sonner"
+    "react-router-dom"
    ]
   },
   {

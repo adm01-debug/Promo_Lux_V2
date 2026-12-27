@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1225)",
-   "SQL (523)",
-   "Markdown (155)",
+   "TypeScript (1291)",
+   "SQL (524)",
+   "Markdown (157)",
    "JSON (42)",
    "JavaScript (33)",
    "Shell (28)",
@@ -720,6 +720,11 @@
    "linhas": 71
   },
   {
+   "arquivo": "docs/contrato-de-entrada.md",
+   "titulo": "Contrato de entrada das edge functions",
+   "linhas": 260
+  },
+  {
    "arquivo": "docs/edge-functions.md",
    "titulo": "Edge Functions — Documentação",
    "linhas": 348
@@ -805,6 +810,10 @@
   {
    "pasta": "docs/pendencias",
    "arquivos_md": 3
+  },
+  {
+   "pasta": "docs/auditoria",
+   "arquivos_md": 1
   },
   {
    "pasta": "docs/audits",
@@ -975,7 +984,7 @@
   "hosts_externos": [
    {
     "host": "promo-lux-v2.vercel.app",
-    "arquivos": 22
+    "arquivos": 23
    },
    {
     "host": "linkedin.com",
@@ -1022,6 +1031,10 @@
     "arquivos": 5
    },
    {
+    "host": "projeto.supabase.co",
+    "arquivos": 5
+   },
+   {
     "host": "supabase.atomicabr.com.br",
     "arquivos": 5
    },
@@ -1034,11 +1047,11 @@
     "arquivos": 4
    },
    {
-    "host": "gmail.googleapis.com",
+    "host": "exemplo.test",
     "arquivos": 4
    },
    {
-    "host": "projeto.supabase.co",
+    "host": "gmail.googleapis.com",
     "arquivos": 4
    },
    {
@@ -1058,6 +1071,10 @@
     "arquivos": 3
    },
    {
+    "host": "x.test",
+    "arquivos": 3
+   },
+   {
     "host": "a.com",
     "arquivos": 2
    },
@@ -1067,6 +1084,10 @@
    },
    {
     "host": "ai.gateway.lovable.dev",
+    "arquivos": 2
+   },
+   {
+    "host": "app.test",
     "arquivos": 2
    },
    {
@@ -1083,6 +1104,10 @@
    },
    {
     "host": "evil.example",
+    "arquivos": 2
+   },
+   {
+    "host": "exemplo.com.br",
     "arquivos": 2
    },
    {
@@ -1126,11 +1151,11 @@
     "arquivos": 2
    },
    {
-    "host": "x.test",
-    "arquivos": 2
+    "host": "a.com.br",
+    "arquivos": 1
    },
    {
-    "host": "a.com.br",
+    "host": "a.test",
     "arquivos": 1
    },
    {
@@ -1183,6 +1208,10 @@
    },
    {
     "host": "app.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "app.exemplo.test",
     "arquivos": 1
    },
    {
@@ -1306,15 +1335,7 @@
     "arquivos": 1
    },
    {
-    "host": "exemplo.com.br",
-    "arquivos": 1
-   },
-   {
     "host": "exemplo.supabase.co",
-    "arquivos": 1
-   },
-   {
-    "host": "exemplo.test",
     "arquivos": 1
    },
    {
@@ -1475,6 +1496,10 @@
    },
    {
     "host": "projeto.supabase.co.evil.com",
+    "arquivos": 1
+   },
+   {
+    "host": "projeto.test",
     "arquivos": 1
    },
    {
@@ -1656,7 +1681,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 29
+    "ocorrencias": 31
    },
    {
     "papel": "alert",
@@ -1740,6 +1765,10 @@
    },
    {
     "papel": "agent",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "alertdialog",
     "ocorrencias": 1
    },
    {

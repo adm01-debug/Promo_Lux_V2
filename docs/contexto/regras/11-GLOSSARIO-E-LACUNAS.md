@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f8943effda` · branch `main` · 2026-12-27 13:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e84b52fdbf` · branch `main` · 2026-12-27 13:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -167,7 +167,7 @@
 | `web_scrape_queue` | Fila de leitura de paginas da web: URL, formatos pedidos, esquema de extracao e limites por tarefa. | 23 colunas | migration |
 | `web_scrape_results` | Conteudo extraido de uma pagina (titulo, descricao, markdown, links e JSON extraido) com o status HTTP da coleta. | 20 colunas | migration |
 | `webhook_deliveries` | Cada tentativa de entrega de webhook: payload, status HTTP, erro, tentativas e proxima tentativa. | 14 colunas | migration |
-| `webhooks` | Webhook cadastrado pelo cliente: URL, segredo de assinatura, eventos assinados e totais de envio. | 14 colunas | migration |
+| `webhooks` | Webhook cadastrado pelo cliente: URL, segredo de assinatura, eventos assinados e totais de envio. | 15 colunas | migration |
 | `workflow_run_events` | Linha do tempo de uma execucao (inicio, pausa, retomada, fim), com chave de deduplicacao para nao repetir evento. | 8 colunas | migration |
 | `workflow_runs` | Cada execucao de uma automacao: estado, passo atual, resultados, erro e os campos de pausa (`waiting_until`, `paused_*`) usados pela espera entre passos. | 22 colunas | migration |
 | `workflows` | Automacao montada no editor: a sequencia de passos, a configuracao e o resumo dos resultados (leads processados e qualificados). | 15 colunas | migration |
@@ -240,6 +240,7 @@
 | `WEBHOOK_EVENTS` (TS) | "companies.insert", "companies.update", "companies.delete", "deals.insert", "deals.update", "deals.delete", "stakeholders.insert", "stakeholders.update", "stakeholders.delete", "security.org_violation_threshold", "scrape_jobs.completed", "scrape_jobs.failed", "workflows.completed", "workflows.failed … |  | `src/hooks/useWebhooks.ts` |
 | `TipoDeEventoDoRun` (TS) | run_claimed \| step_started \| step_completed \| step_failed \| run_completed \| run_failed \| run_paused \| run_resumed |  | `src/hooks/useWorkflowRunEvents.ts` |
 | `AcaoDoWorkspace` (TS) | convite_criado \| convite_revogado \| convite_aceito \| convite_expirado \| convite_atualizado \| workspace_criado \| workspace_renomeado \| workspace_atualizado |  | `src/hooks/useWorkspaceActivity.ts` |
+| `ABAS_DO_LABORATORIO` (TS) | 'resilience', 'resilience-report', 'retry-tuner', 'chaos', 'monte-carlo', 'qa-history', |  | `src/lib/abaLaboratorio.ts` |
 | `ModeloAtribuicao` (TS) | primeiro \| ultimo \| linear |  | `src/lib/attribution.ts` |
 | `RELATORIOS_BI` (TS) | "summary", "funnel", "sectors", "sources", "campaigns", "scrapes", "workflows", |  | `src/lib/bi-embed.ts` |
 | `SituacaoDeInicio` (TS) | sem-data \| agendada \| iniciada |  | `src/lib/campaign-start.ts` |
@@ -276,6 +277,7 @@
 | `ApolloRateReason` (TS) | ok \| cooldown \| minute_limit \| daily_limit \| unavailable |  | `supabase/functions/_shared/apollo-cache.ts` |
 | `FormatoStream` (TS) | ndjson \| json \| cef |  | `supabase/functions/_shared/audit-stream-format.ts` |
 | `UpsertStrategy` (TS) | place_id \| name_source \| manual |  | `supabase/functions/_shared/companies-upsert.ts` |
+| `VersaoContrato` (TS) | v1 \| v2 |  | `supabase/functions/_shared/contrato-versao.ts` |
 | `ServicoCookie` (TS) | lusha \| leadcontact \| linkedin |  | `supabase/functions/_shared/cookies.ts` |
 | `CrmStatus` (TS) | sent_to_crm \| crm_duplicate \| error_crm |  | `supabase/functions/_shared/crm-funil.ts` |
 | `TONS_VALIDOS` (TS) | "consultivo", "direto", "amigavel", "formal" |  | `supabase/functions/_shared/email-writer.ts` |
@@ -302,11 +304,10 @@
 | `CriterioId` (TS) | sector \| location \| employees \| revenue \| online_presence |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | `NivelPresencaOnline` (TS) | strong \| medium \| any |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | `Provedor` (TS) | gmail \| outlook |  | `supabase/functions/calendar-sync/calendario.ts` |
-| `ALLOWED_TABLES` (TS) | "companies", "deals", "stakeholders" |  | `supabase/functions/public-api/index-constants.ts` |
-| `RELATORIOS` (TS) | "summary", "funnel", "sectors", "sources", "campaigns", "scrapes", "workflows", |  | `supabase/functions/public-api/reports.ts` |
-| `Frequencia` (TS) | daily \| weekly \| monthly |  | `supabase/functions/send-scheduled-reports/agenda.ts` |
-| `FormatoDoDestino` (TS) | slack \| teams \| discord \| google_chat \| generico |  | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
-| `EVENTOS_DE_WORKFLOW` (TS) | "lead_criado", "negocio_mudou_estagio", "sinal_de_intencao", |  | `supabase/functions/workflow-engine/eventos.ts` |
+| `ACOES` (TS) | "push", "pull", "both" |  | `supabase/functions/calendar-sync/schema.ts` |
+| `PROVIDERS` (TS) | "gmail", "outlook" |  | `supabase/functions/email-oauth-callback/schema.ts` |
+| `PROVEDORES` (TS) | "gmail", "outlook" |  | `supabase/functions/email-oauth-connect/schema.ts` |
+| … +13 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -334,8 +335,7 @@ _nenhum item encontrado_
 | status | valor `nota_invalida` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SurveyResponse.tsx`<br>`escreve:src/hooks/useSatisfaction.ts` |
 | status | valor `accepting` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/AcceptInvite.tsx` |
 | status | valor `masked` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/lusha-client.ts`<br>`escreve:supabase/functions/_shared/lusha-client.ts` |
-| status | valor `processed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/export-scrape-job/index.ts` |
-| status | valor `unprocessed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/export-scrape-job/index.ts` |
+| status | valor `procesado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/schema.ts` |
 | status | valor `not_linked` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-pull-crm/index.ts` |
 | status | valor `missing` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-pull-crm/index.ts` |
 | status | valor `unchanged` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-pull-crm/index.ts` |
@@ -346,7 +346,6 @@ _nenhum item encontrado_
 | status | valor `startActorRun` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/apify-gateway.ts` |
 | status | valor `getDatasetItems` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/apify-gateway.ts` |
 | status | valor `needs_review` para `delivery_status` usado no código não existe em nenhum enum do banco/TS | `filtra:src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
-| status | valor `string` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/email-oauth-callback/index.ts` |
 | status | valor `ligado` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/settings/PushNotificationsPanel.tsx`<br>`compara:src/hooks/usePushSubscription.ts` |
 | status | valor `negado` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/settings/PushNotificationsPanel.tsx`<br>`compara:src/hooks/usePushSubscription.ts` |
 | status | valor `indisponivel` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/usePushSubscription.ts` |

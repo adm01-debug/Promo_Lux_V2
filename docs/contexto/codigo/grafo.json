@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 817,
- "arestas": 2961,
+ "nos": 873,
+ "arestas": 3140,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -49,16 +49,24 @@
    "importado_por": 64
   },
   {
+   "arquivo": "src/lib/aviso.ts",
+   "importado_por": 58
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contrato.ts",
+   "importado_por": 56
+  },
+  {
    "arquivo": "src/components/ui/select.tsx",
    "importado_por": 52
   },
   {
-   "arquivo": "src/contexts/auth-context.ts",
-   "importado_por": 49
+   "arquivo": "src/components/lux/DataError.tsx",
+   "importado_por": 50
   },
   {
-   "arquivo": "src/components/lux/DataError.tsx",
-   "importado_por": 47
+   "arquivo": "src/contexts/auth-context.ts",
+   "importado_por": 49
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -121,11 +129,15 @@
    "importado_por": 22
   },
   {
+   "arquivo": "src/lib/mensagensDeErro.ts",
+   "importado_por": 21
+  },
+  {
    "arquivo": "supabase/functions/_shared/log-estruturado.ts",
    "importado_por": 20
   },
   {
-   "arquivo": "src/lib/mensagensDeErro.ts",
+   "arquivo": "supabase/functions/_shared/erro-resposta.ts",
    "importado_por": 19
   },
   {
@@ -141,12 +153,8 @@
    "importado_por": 17
   },
   {
-   "arquivo": "supabase/functions/_shared/erro-resposta.ts",
-   "importado_por": 17
-  },
-  {
    "arquivo": "src/hooks/useConfirm.tsx",
-   "importado_por": 16
+   "importado_por": 17
   },
   {
    "arquivo": "src/lib/resilience/simulator.ts",
@@ -154,14 +162,6 @@
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "src/hooks/confirm-context.ts",
    "importado_por": 15
   }
  ],

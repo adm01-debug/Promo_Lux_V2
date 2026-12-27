@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 502,
+ "migrations": 503,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -424,6 +424,7 @@
   "verify_api_key",
   "verify_scim_token",
   "web_dlq_health_metrics",
+  "webhook_envelope",
   "worker_report_batch",
   "worker_should_run",
   "workflow_run_aguardando"
@@ -24850,6 +24851,13 @@
      "default": "true",
      "ref": null
     },
+    "contract_version": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'v1'",
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -25024,7 +25032,9 @@
     "user_id": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "contract_version"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,

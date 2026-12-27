@@ -1348,7 +1348,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 46,
+   "usado_por": 49,
    "orfao": false
   },
   {
@@ -2248,7 +2248,7 @@
     "OracleV2Panel"
    ],
    "export_default": null,
-   "linhas": 901,
+   "linhas": 924,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -2498,9 +2498,10 @@
     "ChaosEngineeringPanel"
    ],
    "export_default": null,
-   "linhas": 187,
+   "linhas": 209,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useConfirmarAcao",
     "useToast"
    ],
    "tabelas": [
@@ -2647,7 +2648,7 @@
     "DlqTriageView"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 167,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDlqItems",
@@ -2752,7 +2753,7 @@
     "JobDetailsSheet"
    ],
    "export_default": null,
-   "linhas": 667,
+   "linhas": 704,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -3047,7 +3048,7 @@
     "ScrapeQueuePanel"
    ],
    "export_default": null,
-   "linhas": 263,
+   "linhas": 277,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDeadLetterQueue",
@@ -4580,7 +4581,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "orfao": false
   },
   {
@@ -5304,7 +5305,7 @@
     "AutomationMonitoring"
    ],
    "export_default": "AutomationMonitoring",
-   "linhas": 941,
+   "linhas": 967,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveOrganization",
@@ -5312,6 +5313,7 @@
     "useCan",
     "useConfirm",
     "useDemo",
+    "usePermissions",
     "useRealtimeScrapeJobs",
     "useToast"
    ],

@@ -891,7 +891,7 @@
    "hooks_exportados": [
     "useCnpjEnrich"
    ],
-   "linhas": 187,
+   "linhas": 190,
    "dominio": "hooks",
    "tabelas": [
     "cnpj_enrich_queue"
@@ -1090,7 +1090,7 @@
    "usado_por_arquivos": [
     "src/App.tsx"
    ],
-   "coberto_por_testes": 15
+   "coberto_por_testes": 16
   },
   {
    "arquivo": "src/hooks/useConfirmarAcao.ts",
@@ -1107,7 +1107,7 @@
     "useConfirm"
    ],
    "canais_realtime": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "usado_por_arquivos": [
     "src/components/lux/CampaignsView.tsx",
     "src/components/lux/ICPConfigView.tsx",
@@ -1117,6 +1117,7 @@
     "src/components/lux/integrations/ApiKeysPanel.tsx",
     "src/components/lux/integrations/BiEmbedPanel.tsx",
     "src/components/lux/integrations/WebhooksPanel.tsx",
+    "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
     "src/components/lux/settings/ActiveSessionsPanel.tsx",
     "src/components/lux/settings/IpAllowlistPanel.tsx",
     "src/components/lux/settings/PushNotificationsPanel.tsx",

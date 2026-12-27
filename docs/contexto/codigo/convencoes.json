@@ -17,12 +17,12 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (95)",
+   "src/lib (97)",
    "src/contexts (3)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (386)",
+   "co-localizado (__tests__) (396)",
    "co-localizado (*.test) (28)",
    "e2e/ (20)"
   ],
@@ -34,7 +34,7 @@
    "scripts/inventario (4)"
   ],
   "docs": [
-   "docs (28)",
+   "docs (29)",
    "(raiz) (6)"
   ]
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(integracao): junta as ondas 5, Lusha e 6 sobre a main sem apagar o que entrou depois (#856)",
    "fix(front): acessibilidade e estados de erro de 4 telas da auditoria (#791)",
    "test(a11y): guard de acessibilidade dos blocos clicaveis que faltava na main (#839)",
    "chore(front): remover sobras de tela sem uso (E096) (#819)",
-   "chore: atualiza o grafo do Graphify [auto] (#838)",
-   "chore: lote de 3 entregas (#792, #767, #782) (#837)"
+   "chore: atualiza o grafo do Graphify [auto] (#838)"
   ]
  },
  "pr_template": null,
