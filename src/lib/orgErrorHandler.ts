@@ -10,7 +10,7 @@
  * Também é instalado globalmente em App.tsx para capturar promises não
  * tratadas que escapem das mutations.
  */
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import type { QueryClient } from "@tanstack/react-query";
 import { OrgMismatchError, MissingOrgContextError } from "@/integrations/supabase/withOrg";
 import { supabase } from "@/integrations/supabase/client";

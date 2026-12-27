@@ -21,7 +21,7 @@ import { groupByCurrency, formatCurrencyTotals } from "@/lib/money";
 import { checkStageTransition } from "@/lib/deal-stages";
 import { LostReasonPromptDialog } from "./deals/LostReasonPromptDialog";
 import { AcoesDoDiaPanel } from "./deals/AcoesDoDiaPanel";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { useDemo } from "@/contexts/demo-context";
 import { DataError } from "@/components/lux/DataError";
 
