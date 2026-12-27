@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { getSeniority, getScoreGradient, getInitials } from "./stakeholder-utils";
 import { Flame, Snowflake, ThermometerSun } from "lucide-react";
 import { tecladoComoBotao } from "@/lib/tecladoDeBotao";
+import { ContactHistory } from "./ContactHistory";
 
 interface Stakeholder {
   id: string;
@@ -36,7 +37,7 @@ interface StakeholderCardProps {
   leadScore?: LeadScore;
   /** Abre a edição de contato/tags/anotações. Sem ele o botão não aparece. */
   onEdit?: (stakeholder: Stakeholder) => void;
-  /** Histórico do contato (G02-B3), mostrado abaixo do cartão aberto. */
+  /** Historico pronto montado pela tela (opcional; sem ele o cartao monta o proprio). */
   historico?: React.ReactNode;
 }
 
@@ -171,7 +172,13 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
         </div>
       )}
 
-      {isExpanded && historico}
+      {/* E100: o historico so entra na arvore quando o cartao esta aberto - a
+          lista de contatos pode ter centenas de cartoes e cada gaveta monta
+          proprio hook. */}
+      {isExpanded &&
+        (historico ?? (
+          <ContactHistory stakeholderId={s.id} email={s.email} aberto={isExpanded} />
+        ))}
     </motion.div>
   );
 };
