@@ -43,7 +43,7 @@ import { camposDoEnriquecimento } from "@/lib/cnpjEnrichPatch";
 interface Company {
   id: string;
   name: string;
-  cnpj?: string;
+  cnpj?: string | null;
   sector: string;
   location: string;
   ipcScore: number;

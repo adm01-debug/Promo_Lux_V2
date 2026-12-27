@@ -2,10 +2,11 @@
 // `docs/auditoria-planejado/02-gaps-enterprise.md`).
 //
 // Antes o cartão do contato mostrava só o cadastro: quem era a pessoa, cargo,
-// e-mail e score. O histórico — campanhas que recebeu, negócios em que está
-// envolvido, atividades desses negócios e o consentimento de LGPD — já estava
-// gravado no banco e não aparecia em lugar nenhum. O vendedor ligava sem saber
-// que a pessoa abriu três e-mails e recusou contato.
+// e-mail e score. O histórico — campanhas que recebeu, negócios em que é o
+// contato principal, atividades desses negócios, toques de LinkedIn e o
+// consentimento de LGPD — já estava gravado no banco e não aparecia em lugar
+// nenhum. O vendedor ligava sem saber que a pessoa abriu três e-mails e recusou
+// contato.
 //
 // Reaproveita o formato da timeline da empresa (`CompanyTimelineEntry`) para as
 // duas telas mostrarem o mesmo componente visual, e as mesmas regras de corte e
@@ -19,11 +20,27 @@ export type { CompanyTimelineEntry };
 export const FINALIDADE_CONSENTIMENTO: Record<string, string> = {
   marketing: "Comunicação de marketing",
   email_marketing: "Comunicação de marketing",
+  marketing_email: "Comunicação de marketing",
+  marketing_whatsapp: "WhatsApp marketing",
+  marketing_sms: "SMS marketing",
+  enriquecimento: "Enriquecimento de dados",
+  analytics: "Analytics",
+  compartilhamento: "Compartilhamento com terceiros",
+  compartilhamento_terceiros: "Compartilhamento com terceiros",
   comunicacao: "Comunicação",
   prospeccao: "Prospecção comercial",
   contato: "Contato comercial",
   dados_pessoais: "Uso de dados pessoais",
-  compartilhamento: "Compartilhamento com terceiros",
+};
+
+/** Tipo de atividade do negócio, do jeito que está gravado em `deal_activities`. */
+export const TOQUE_LABEL: Record<string, string> = {
+  call: "Ligação registrada",
+  email: "E-mail enviado manualmente",
+  meeting: "Reunião realizada",
+  linkedin: "Toque no LinkedIn",
+  note: "Anotação no negócio",
+  stage_change: "Mudança de etapa",
 };
 
 /** Status de consentimento e o que ele significa na prática. */
@@ -64,17 +81,23 @@ export interface FonteTimelineContato {
   /** Atividades desses negócios (`deal_activities`). */
   atividades: { id: string; title: string | null; content: string | null; type: string | null; created_at: string }[];
   /** Registros de `consent_records` do contato. */
-  consentimentos: { id: string; finalidade: string | null; status: string | null; created_at: string; origem?: string | null }[];
+  consentimentos: {
+    id: string;
+    finalidade: string | null;
+    status: string | null;
+    created_at: string;
+    origem?: string | null;
+  }[];
   /** Dados do próprio cadastro, para fechar a timeline. */
   criadoEm: string | null;
   ultimoContatoEm?: string | null;
-  toquesLinkedin?: { id: string; em: string; detalhe?: string | null }[];
 }
 
 const fmtData = (iso: string) =>
   new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
 
-const corta = (texto: string | null | undefined, limite = 90): string => {
+/** Corta texto longo para caber numa linha de detalhe. */
+export const cortaTexto = (texto: string | null | undefined, limite = 90): string => {
   if (!texto) return "";
   const limpo = texto.replace(/\s+/g, " ").trim();
   return limpo.length > limite ? `${limpo.slice(0, limite - 1)}…` : limpo;
@@ -85,19 +108,19 @@ const corta = (texto: string | null | undefined, limite = 90): string => {
  * antiga, cortada em `limite` eventos.
  *
  * Um destinatário de campanha rende mais de uma linha de propósito: enviado,
- * aberto e respondido são fatos diferentes e o vendedor precisa ver a ordem em
- * que aconteceram. Quando `campaign_events` traz o mesmo fato que
- * `campaign_recipients` (ambos têm a data de abertura), fica só o evento, e o
+ * respondido, devolvido e descadastro são fatos diferentes e o vendedor precisa
+ * ver a ordem em que aconteceram. Quando `campaign_events` traz o mesmo fato que
+ * `campaign_recipients` (os dois têm a data de abertura), fica só o evento, e o
  * destinatário serve de reserva para campanhas antigas gravadas sem evento.
  */
 export const montarTimelineContato = (f: FonteTimelineContato, limite = 60): CompanyTimelineEntry[] => {
   const itens: { entry: CompanyTimelineEntry; ts: number }[] = [];
   const push = (iso: string | null | undefined, entry: Omit<CompanyTimelineEntry, "date">) => {
-    // Sem data nao ha evento: 3 dos 5 marcos de destinatario e os campos
-    // opcionais vem nulos em quase todo contato e entravam como linha "—".
+    // Sem data não há evento: os campos opcionais de destinatário vêm nulos em
+    // quase todo contato e entravam como linha "—".
     if (!iso) return;
     const ts = Date.parse(iso);
-    itens.push({ entry: { ...entry, date: iso && !isNaN(ts) ? fmtData(iso) : "—" }, ts: isNaN(ts) ? -Infinity : ts });
+    itens.push({ entry: { ...entry, date: !isNaN(ts) ? fmtData(iso) : "—" }, ts: isNaN(ts) ? -Infinity : ts });
   };
 
   // Eventos de campanha: a fonte mais detalhada, então vem primeiro.
@@ -108,19 +131,14 @@ export const montarTimelineContato = (f: FonteTimelineContato, limite = 60): Com
       id: `event-${e.id}`,
       action: meta?.acao ?? `Evento de campanha: ${e.event_type}`,
       type: meta?.tipo ?? "outreach",
-      detail: [e.campanha, e.url ? corta(e.url) : null].filter(Boolean).join(" · ") || "Campanha de e-mail",
+      detail: [e.campanha, e.url ? cortaTexto(e.url) : null].filter(Boolean).join(" · ") || "Campanha de e-mail",
     });
   }
 
   for (const c of f.campanhas) {
     const nome = c.campanha ?? "Campanha de e-mail";
     if (!eventosPorTipo.has("sent")) {
-      push(c.sent_at, {
-        id: `recipient-sent-${c.id}`,
-        action: "E-mail enviado",
-        type: "outreach",
-        detail: nome,
-      });
+      push(c.sent_at, { id: `recipient-sent-${c.id}`, action: "E-mail enviado", type: "outreach", detail: nome });
     }
     if (!eventosPorTipo.has("reply")) {
       push(c.replied_at, { id: `recipient-reply-${c.id}`, action: "Resposta recebida", type: "engagement", detail: nome });
@@ -160,28 +178,22 @@ export const montarTimelineContato = (f: FonteTimelineContato, limite = 60): Com
     });
   }
 
+  // Tipo conhecido vira o rótulo comercial ("Toque no LinkedIn"); tipo novo ou
+  // nulo cai no título que a pessoa escreveu, e nunca numa linha "Atividade".
   for (const a of f.atividades) {
+    const toque = a.type ? TOQUE_LABEL[a.type] : undefined;
     push(a.created_at, {
       id: `activity-${a.id}`,
-      action: a.title ?? "Atividade no negócio",
-      type: "qualification",
-      detail: corta(a.content) || a.type || "",
-    });
-  }
-
-  for (const t of f.toquesLinkedin ?? []) {
-    push(t.em, {
-      id: `linkedin-${t.id}`,
-      action: "Toque de LinkedIn",
-      type: "outreach",
-      detail: corta(t.detalhe) || "Contato iniciado pelo LinkedIn",
+      action: toque ?? a.title ?? "Atividade no negócio",
+      type: a.type === "stage_change" ? "workflow" : "qualification",
+      detail: cortaTexto([toque ? a.title : null, a.content].filter(Boolean).join(" · ")) || a.type || "",
     });
   }
 
   for (const c of f.consentimentos) {
-    const status = (c.status ?? "").toLowerCase();
-    const meta = STATUS_CONSENTIMENTO[status];
-    const finalidade = FINALIDADE_CONSENTIMENTO[(c.finalidade ?? "").toLowerCase()] ?? c.finalidade ?? "Uso de dados pessoais";
+    const meta = STATUS_CONSENTIMENTO[(c.status ?? "").toLowerCase()];
+    const finalidade =
+      FINALIDADE_CONSENTIMENTO[(c.finalidade ?? "").toLowerCase()] ?? c.finalidade ?? "Uso de dados pessoais";
     push(c.created_at, {
       id: `consent-${c.id}`,
       action: meta?.acao ?? `Consentimento: ${c.status ?? "sem status"}`,
@@ -192,14 +204,16 @@ export const montarTimelineContato = (f: FonteTimelineContato, limite = 60): Com
     });
   }
 
-  // `ultimoContatoEm` quase nunca e preenchido; sem esta guarda entrava uma
-  // linha "Ultimo contato" sem data em todo contato, junto do "adicionado".
-  if (f.ultimoContatoEm) push(f.ultimoContatoEm, {
-    id: "last-contact",
-    action: "Último contato registrado",
-    type: "engagement",
-    detail: "Data marcada no cadastro do contato",
-  });
+  // `last_contacted_at` quase nunca é preenchido; sem esta guarda entrava uma
+  // linha "Último contato" sem data em todo contato.
+  if (f.ultimoContatoEm) {
+    push(f.ultimoContatoEm, {
+      id: "last-contact",
+      action: "Último contato registrado",
+      type: "engagement",
+      detail: "Data marcada no cadastro do contato",
+    });
+  }
 
   if (f.criadoEm) {
     push(f.criadoEm, {
@@ -214,6 +228,21 @@ export const montarTimelineContato = (f: FonteTimelineContato, limite = 60): Com
     .sort((a, b) => b.ts - a.ts)
     .slice(0, limite)
     .map((i) => i.entry);
+};
+
+/** Consentimento vigente por finalidade: o último evento de cada uma vence. */
+export const consentimentoVigente = (
+  registros: FonteTimelineContato["consentimentos"],
+): { finalidade: string; status: string; em: string | null }[] => {
+  const vistos = new Set<string>();
+  const vigentes: { finalidade: string; status: string; em: string }[] = [];
+  for (const c of registros) {
+    const finalidade = c.finalidade ?? "dados_pessoais";
+    if (vistos.has(finalidade)) continue;
+    vistos.add(finalidade);
+    vigentes.push({ finalidade, status: c.status ?? "sem status", em: c.created_at });
+  }
+  return vigentes;
 };
 
 /**
@@ -232,11 +261,11 @@ export const resumoDoContato = (f: FonteTimelineContato): {
   const respostas =
     f.campanhas.filter((c) => !!c.replied_at).length + f.eventos.filter((e) => e.event_type === "reply").length;
 
-  const descadastrou = f.campanhas.some((c) => !!c.unsubscribed_at) || f.eventos.some((e) => e.event_type === "unsubscribe");
-  const revogado = f.consentimentos.some((c) => {
-    const s = (c.status ?? "").toLowerCase();
-    return s === "revoked" || s === "revogado" || s === "denied" || s === "negado";
-  });
+  const descadastrou =
+    f.campanhas.some((c) => !!c.unsubscribed_at) || f.eventos.some((e) => e.event_type === "unsubscribe");
+  const revogado = consentimentoVigente(f.consentimentos).some(
+    (c) => STATUS_CONSENTIMENTO[c.status.toLowerCase()]?.tipo === "consent-gap",
+  );
 
   const motivoBloqueio = descadastrou
     ? "Pediu descadastro"

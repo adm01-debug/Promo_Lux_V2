@@ -1,41 +1,43 @@
-import { History, Loader2, AlertTriangle, Mail } from "lucide-react";
+import { History, Loader2, AlertTriangle, Mail, ShieldCheck, ShieldX } from "lucide-react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useContactTimeline } from "@/hooks/useContactTimeline";
 import { timelineColors, timelineIcons } from "@/components/lux/company-detail/timeline";
+import { FINALIDADE_CONSENTIMENTO } from "@/lib/contactTimeline";
 import { Badge } from "@/components/ui/badge";
 
 interface ContactHistoryProps {
   stakeholderId: string;
+  /** Para achar o consentimento registrado só pelo e-mail do titular. */
+  email?: string | null;
   /** Só busca quando a gaveta abre — a lista de contatos pode ter centenas. */
   aberto: boolean;
 }
 
 /**
- * Gaveta "Histórico" do cartão do contato (E100 / G02-B3).
+ * Gaveta "Histórico" do cartão do contato(E100 / G02-B3).
  *
  * Responde, antes da ligação: por quais campanhas essa pessoa passou, abriu e
  * respondeu, em quais negócios ela é o contato principal, o que foi registrado
  * nessas conversas e se o consentimento de LGPD permite continuar falando com
  * ela. Fica fechada até o clique e não busca nada nesse estado.
  */
-// O cartao do contato e usado tambem fora de tela com provider (lista simples,
-// testes); sem este cliente proprio o cartao quebrava ao expandir.
+// O cartão do contato é usado também fora de tela com provider (lista simples,
+// testes); sem este cliente próprio o cartão quebrava ao expandir.
 const clienteDoContato = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: false } },
 });
 
-
-export const ContactHistory = ({ stakeholderId, aberto }: ContactHistoryProps) => {
+export const ContactHistory = ({ stakeholderId, email, aberto }: ContactHistoryProps) => {
   if (!aberto) return null;
   return (
     <QueryClientProvider client={clienteDoContato}>
-      <GavetaDeHistorico stakeholderId={stakeholderId} aberto={aberto} />
+      <GavetaDeHistorico stakeholderId={stakeholderId} email={email} aberto={aberto} />
     </QueryClientProvider>
   );
 };
 
-const GavetaDeHistorico = ({ stakeholderId, aberto }: ContactHistoryProps) => {
-  const { data, isLoading, isError } = useContactTimeline(stakeholderId, aberto);
+const GavetaDeHistorico = ({ stakeholderId, email, aberto }: ContactHistoryProps) => {
+  const { data, isLoading, isError } = useContactTimeline({ id: stakeholderId, email }, aberto);
 
   if (isLoading) {
     return (
@@ -55,6 +57,7 @@ const GavetaDeHistorico = ({ stakeholderId, aberto }: ContactHistoryProps) => {
 
   const timeline = data?.timeline ?? [];
   const resumo = data?.resumo;
+  const consentimentos = data?.consentimentos ?? [];
 
   return (
     <div
@@ -79,6 +82,32 @@ const GavetaDeHistorico = ({ stakeholderId, aberto }: ContactHistoryProps) => {
           </Badge>
         )}
       </div>
+
+      {consentimentos.length > 0 && (
+        <div className="flex flex-wrap gap-1 mb-2" aria-label="Consentimento do titular">
+          {consentimentos.map((c) => {
+            const revogado = c.status.toLowerCase() !== "granted" && c.status.toLowerCase() !== "concedido";
+            return (
+              <span
+                key={c.finalidade}
+                className={`text-[9px] px-1.5 py-0.5 rounded-full border inline-flex items-center gap-1 ${
+                  revogado
+                    ? "bg-destructive/10 text-destructive-text border-destructive/30"
+                    : "bg-success/10 text-success-text border-success/30"
+                }`}
+                title={c.em ? `Atualizado em ${new Date(c.em).toLocaleDateString("pt-BR")}` : undefined}
+              >
+                {revogado ? (
+                  <ShieldX className="h-2.5 w-2.5" aria-hidden />
+                ) : (
+                  <ShieldCheck className="h-2.5 w-2.5" aria-hidden />
+                )}
+                {FINALIDADE_CONSENTIMENTO[c.finalidade.toLowerCase()] ?? c.finalidade}
+              </span>
+            );
+          })}
+        </div>
+      )}
 
       {timeline.length === 0 ? (
         <p className="text-[10px] text-muted-foreground italic py-1">
