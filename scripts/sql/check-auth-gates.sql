@@ -2314,34 +2314,49 @@ DECLARE
     'audit_stream_delete', 'audit_stream_save', 'create_dsar_request', 'dismiss_retry_advisory',
     'evaluate_partition_policies', 'excluir_workspace', 'export_audit_logs', 'export_subject_data',
     'fulfill_dsar_request', 'generate_scim_token', 'limpar_restos_de_empresa_apagada',
-    'lixeira_excluir_definitivo', 'lixeira_restaurar', 'reatribuir_registros',
+    'lixeira_excluir_definitivo', 'lixeira_restaurar', 'message_channel_save',
+    'reatribuir_registros',
     'replay_web_dead_letter_batch', 'reset_circuit_breaker', 'rollback_retry_advisory',
     'set_org_cnpj_auto_enrich', 'set_org_credit_budget', 'set_org_mfa_required', 'set_pii_rule',
     'set_places_api_new_flag', 'set_require_admin_mfa_flag', 'transferir_propriedade',
     'treinar_lead_score_modelo'];
   _nome text;
   _args text;
-  _tabela text;
-  _cmd "char";
+  _faltando text;
   _sql text;
   _n integer;
 BEGIN
-  -- a) toda politica que permite escrever nestas tabelas cobra o segundo fator
-  FOREACH _tabela IN ARRAY ARRAY['webhooks','org_integrations','role_permissions','bi_embed_tokens'] LOOP
-    FOREACH _cmd IN ARRAY ARRAY['a','w','d']::"char"[] LOOP
-      SELECT count(*) INTO _n
-        FROM pg_policy p
-       WHERE p.polrelid = ('public.' || _tabela)::regclass
-         AND p.polcmd IN (_cmd, '*')
-         AND p.polpermissive
-         AND p.polroles <> ARRAY[(SELECT oid FROM pg_roles WHERE rolname = 'service_role')]
-         AND coalesce(pg_get_expr(p.polqual, p.polrelid), '')
-             || coalesce(pg_get_expr(p.polwithcheck, p.polrelid), '') NOT LIKE '%aal2%';
-      IF _n > 0 THEN
-        RAISE EXCEPTION 'FALHOU E011a: % tem politica de escrita (%) sem segundo fator', _tabela, _cmd;
-      END IF;
-    END LOOP;
-  END LOOP;
+  -- a) tabela em que so administrador/gestor grava cobra o segundo fator em toda
+  --    escrita: na propria politica ou numa politica restritiva do mesmo comando.
+  WITH escrita AS (
+    SELECT p.polrelid, c.cmd,
+           coalesce(pg_get_expr(p.polqual, p.polrelid), '') || ' '
+             || coalesce(pg_get_expr(p.polwithcheck, p.polrelid), '') AS regra
+      FROM pg_policy p
+      JOIN pg_class t ON t.oid = p.polrelid AND t.relnamespace = 'public'::regnamespace
+      CROSS JOIN LATERAL unnest(
+        CASE p.polcmd WHEN '*' THEN ARRAY['a','w','d'] ELSE ARRAY[p.polcmd::text] END) AS c(cmd)
+     WHERE p.polpermissive AND p.polcmd <> 'r'
+       AND p.polroles <> ARRAY[(SELECT oid FROM pg_roles WHERE rolname = 'service_role')]
+  ), restrita AS (
+    SELECT polrelid FROM escrita GROUP BY polrelid
+    HAVING bool_and(regra ~ '''(admin|manager)''::app_role'
+                    AND regra !~ '''(sdr|viewer)''::app_role')
+  )
+  SELECT string_agg(DISTINCT e.polrelid::regclass::text || ' [' || e.cmd || ']', ', ')
+    INTO _faltando
+    FROM escrita e
+    JOIN restrita USING (polrelid)
+   WHERE e.regra NOT LIKE '%aal2%'
+     AND NOT EXISTS (
+       SELECT 1 FROM pg_policy r
+        WHERE r.polrelid = e.polrelid AND NOT r.polpermissive
+          AND r.polcmd::text IN (e.cmd, '*')
+          AND coalesce(pg_get_expr(r.polqual, r.polrelid), '')
+              || coalesce(pg_get_expr(r.polwithcheck, r.polrelid), '') LIKE '%aal2%');
+  IF _faltando IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU E011a: escrita de administrador sem segundo fator em %', _faltando;
+  END IF;
 
   IF has_function_privilege('authenticated', 'public.exigir_aal2_admin()', 'EXECUTE')
      OR has_function_privilege('anon', 'public.exigir_aal2_admin()', 'EXECUTE') THEN
@@ -2361,6 +2376,7 @@ BEGIN
   INSERT INTO public.organization_members (organization_id, user_id, role)
   VALUES (_org, _sdr, 'sdr') ON CONFLICT DO NOTHING;
   INSERT INTO public.org_integrations (organization_id, provider) VALUES (_org, 'hubspot');
+  INSERT INTO public.pii_redaction_rules (organization_id, category) VALUES (_org, 'email');
 
   _aal1 := json_build_object('sub', _admin, 'aal', 'aal1', 'role', 'authenticated')::text;
   _aal2 := json_build_object('sub', _admin, 'aal', 'aal2', 'role', 'authenticated')::text;
@@ -2374,7 +2390,10 @@ BEGIN
     format('INSERT INTO public.webhooks (organization_id, name, url) VALUES (%L, ''e011'', ''https://exemplo.com/e011'')', _org),
     format('INSERT INTO public.org_integrations (organization_id, provider) VALUES (%L, ''pipedrive'')', _org),
     format('INSERT INTO public.role_permissions (organization_id, role, resource) VALUES (%L, ''sdr'', ''deals'')', _org),
-    format('INSERT INTO public.bi_embed_tokens (organization_id, name, token_prefix, token_hash, created_by) VALUES (%L, ''e011'', ''e011'', ''e011-hash'', %L)', _org, _admin)
+    format('INSERT INTO public.bi_embed_tokens (organization_id, name, token_prefix, token_hash, created_by) VALUES (%L, ''e011'', ''e011'', ''e011-hash'', %L)', _org, _admin),
+    format('INSERT INTO public.pii_redaction_rules (organization_id, category) VALUES (%L, ''cpf'')', _org),
+    format('INSERT INTO public.teams (organization_id, name) VALUES (%L, ''e011-admin'')', _org),
+    format('INSERT INTO public.email_accounts (scope_type, organization_id, provider, email) VALUES (''organization'', %L, ''gmail'', ''e011@guard.local'')', _org)
   ] LOOP
     BEGIN
       EXECUTE _sql;
@@ -2391,6 +2410,15 @@ BEGIN
   SELECT count(*) INTO _n FROM public.org_integrations WHERE organization_id = _org;
   IF _n <> 1 THEN
     RAISE EXCEPTION 'FALHOU E011e: a leitura de integracoes passou a exigir segundo fator';
+  END IF;
+  UPDATE public.pii_redaction_rules SET enabled = false WHERE organization_id = _org;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU E011d: admin sem segundo fator alterou regra de dados pessoais';
+  END IF;
+  SELECT count(*) INTO _n FROM public.pii_redaction_rules WHERE organization_id = _org;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU E011e: a leitura das regras passou a exigir segundo fator';
   END IF;
 
   -- c) nem chama as funcoes de administracao (a trava vem antes dos argumentos)
@@ -2422,6 +2450,12 @@ BEGIN
   PERFORM set_config('request.jwt.claims',
     json_build_object('sub', _sdr, 'aal', 'aal1', 'role', 'authenticated')::text, true);
   PERFORM public.audit_stream_delete(gen_random_uuid());
+  -- gestor (nao administrador) segue criando equipe so com senha
+  RESET ROLE;
+  UPDATE public.organization_members SET role = 'manager'
+   WHERE organization_id = _org AND user_id = _sdr;
+  SET LOCAL ROLE authenticated;
+  INSERT INTO public.teams (organization_id, name) VALUES (_org, 'e011-gestor');
 
   -- f) interruptor desligado: admin volta a entrar so' com senha
   RESET ROLE;

@@ -26,13 +26,13 @@ Mantido em `public`. Todas as chamadas em cron jobs (webhook-dispatcher, vault-c
 - **Positivo:** superfície de ataque anônima em SECURITY DEFINER = zero; funções internas (triggers/cron/workers) inacessíveis via API.
 - **Positivo:** critérios explícitos para revisão de novas SDs.
 - **Negativo:** linter continua reportando 20 warnings — devem ser interpretados como baseline, não como falhas.
-- **Guarda:** `scripts/check-security-definer.sh` executa no CI e falha o build se surgir SD aberta fora das listas.
+- **Guarda:** `scripts/check-security-definer.sh` executa no CI e acusa SD aberta fora das listas (quando reprova e quando só avisa: ver abaixo).
 
 ## Listas canônicas
 - `anon`: `scripts/sql/security-definer-allowlist.txt` (hoje vazia).
 - `authenticated`: `scripts/sql/security-definer-authenticated-baseline.txt` (nome e motivo), repetidos como piso e teto em `scripts/sql/authenticated-required.txt`.
 
-`scripts/check-security-definer.sh` compara as duas com o banco nos dois sentidos, e `scripts/check-function-grants.sh` reprova `SECURITY DEFINER` aberta fora de `authenticated-required.txt`. Função nova: `REVOKE ALL ... FROM PUBLIC, anon, authenticated` na migration, ou entrada nas listas com o motivo. Em PR, o banco lido pelo primeiro passo é o de produção, então a diferença de `authenticated` só avisa; o replay do mesmo job e a `main` reprovam.
+`scripts/check-security-definer.sh` compara as duas com o banco nos dois sentidos, e `scripts/check-function-grants.sh` reprova `SECURITY DEFINER` aberta fora de `authenticated-required.txt`. Função nova: `REVOKE ALL ... FROM PUBLIC, anon, authenticated` na migration, ou entrada nas listas com o motivo. A diferença em `anon` sempre reprova. A de `authenticated` só avisa enquanto a decisão D07 estiver pendente (`TRAVAS_SO_AVISAM: 'true'` no job `db-guards`): a trava acusa, mas não barra a PR nem a `main`. Com a variável em `'false'`, reprova na `main` e no replay; em PR segue aviso no passo que lê produção.
 
 ## Referências
 - Migrations: `20260721153915_*.sql` (revoke anon), `20260721154002_*.sql` (revoke authenticated).

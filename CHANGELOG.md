@@ -39,6 +39,7 @@ sem tocar no CHANGELOG.
 - **Guia de contribuição**: a tabela de testes voltou a ficar legível, e o guarda de encoding deixou de tolerar caractere de controle nesse arquivo.
 - **Falha de leitura não parece mais lista vazia**: auditoria de contas de e-mail e avaliações da empresa mostram erro com nova tentativa e não afirmam que não há nada enquanto carregam.
 - **Segundo fator**: com a exigência ligada, administrador sem o código do autenticador também não grava webhooks, integrações, matriz de papéis e tokens de BI, nem roda as rotinas de administração.
+- **Segundo fator**: com a exigência ligada, administrador sem o código do autenticador também não grava as configurações restritas a administrador (entre elas webhooks, integrações, matriz de papéis, tokens de BI, canais de mensagem, proxies, contas de e-mail, regras de dados pessoais, etapas do funil e equipes) nem roda as rotinas de administração do banco. Gestor e demais perfis não mudam.
 - **Permissões**: perfil de leitura não grava mais passos de automação nem a fila de coleta do Instagram por acesso direto ao banco.
 - **Trava de funções**: função privilegiada nova aberta a usuário logado sem estar na lista revisada passa a ser acusada no CI.
 - **Funções sem uso fechadas**: 9 funções privilegiadas que nada no sistema chama deixaram de responder a usuário logado.
