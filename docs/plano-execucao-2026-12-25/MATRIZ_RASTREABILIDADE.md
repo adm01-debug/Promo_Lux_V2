@@ -79,7 +79,7 @@
 | I05-A1 | Guia do modo simulado descreve um motor que não existe mais | E079 | – |
 | I05-F1 | Resposta da IA na extração de sites não é validada | E076 | – |
 | I05-F10 | Site feito só em JavaScript sempre falha na raspagem | E077 | D22 |
-| I05-F2 | Descoberta de páginas do site existe, mas nenhuma tela usa | E078 | D22 |
+| I05-F2 | Descoberta de páginas do site existe, mas nenhuma tela usa | E078 | D22 — resolvido (botão na ficha) |
 | I05-G7 | Exportar dados em CSV não deixa registro | E177 | – |
 | I05-I15 | Logotipo da empresa nunca carrega | E054 | – |
 | I05-L7 | Busca comum usa um cliente próprio da Lusha | E087 | – |
