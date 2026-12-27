@@ -1333,4 +1333,51 @@ BEGIN
 END;
 $$;
 
+-- 35) E035 (A-034, A-036): a publicacao do Realtime e' exatamente o que a tela assina
+--
+-- Tabela assinada fora da publicacao nao da erro: a tela so' para de se atualizar.
+-- Tabela a mais publicada entrega linha que ninguem pediu. A lista abaixo e'
+-- conferida contra o codigo do front por `realtimePublicacao.test.ts`.
+DO $$
+DECLARE
+  _esperadas text[] := ARRAY[
+    'automation_execution_logs','automation_steps','companies','deals',
+    'lusha_dm_search_history','notifications','scrape_dead_letter','scrape_jobs',
+    'scrape_queue','scrape_results','workflows'];
+  _full text[] := ARRAY[
+    'automation_execution_logs','companies','scrape_dead_letter','scrape_jobs','scrape_queue'];
+  _txt text;
+BEGIN
+  SELECT string_agg(format('%s.%s', schemaname, tablename), ',' ORDER BY schemaname, tablename COLLATE "C")
+    INTO _txt FROM pg_publication_tables WHERE pubname = 'supabase_realtime';
+  IF _txt IS DISTINCT FROM 'public.' || array_to_string(_esperadas, ',public.') THEN
+    RAISE EXCEPTION 'FALHOU 35a: publicacao supabase_realtime diferente do esperado: %', _txt;
+  END IF;
+
+  SELECT string_agg(c.relname, ',' ORDER BY c.relname COLLATE "C") INTO _txt
+    FROM pg_class c
+   WHERE c.relnamespace = 'public'::regnamespace
+     AND c.relname = ANY (_esperadas) AND c.relreplident = 'f';
+  IF _txt IS DISTINCT FROM array_to_string(_full, ',') THEN
+    RAISE EXCEPTION 'FALHOU 35b: REPLICA IDENTITY FULL diferente do esperado: %', _txt;
+  END IF;
+
+  -- o Realtime so' filtra por usuario quando a tabela tem RLS e regra de leitura
+  SELECT string_agg(t, ',') INTO _txt
+    FROM unnest(_esperadas) t
+   WHERE NOT (SELECT relrowsecurity FROM pg_class WHERE oid = ('public.' || t)::regclass)
+      OR NOT EXISTS (SELECT 1 FROM pg_policies p
+                      WHERE p.schemaname = 'public' AND p.tablename = t AND p.cmd IN ('SELECT','ALL')
+                        AND p.roles && ARRAY['authenticated','public']::name[])
+      OR EXISTS (SELECT 1 FROM pg_policies p
+                  WHERE p.schemaname = 'public' AND p.tablename = t AND p.cmd IN ('SELECT','ALL')
+                    AND p.roles && ARRAY['authenticated','public']::name[] AND p.qual = 'true');
+  IF _txt IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 35c: tabela publicada sem RLS de leitura restrita: %', _txt;
+  END IF;
+
+  RAISE NOTICE 'OK: Realtime publica so o que a tela assina, com RLS de leitura';
+END;
+$$;
+
 ROLLBACK;
