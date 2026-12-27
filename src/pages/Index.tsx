@@ -31,7 +31,11 @@ import { DemoNotice } from "@/components/lux/DemoNotice";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Minimize2, Eye, LogIn, Loader2 } from "lucide-react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 const slideVariants = {
   initial: (dir: string) => ({
@@ -59,9 +63,20 @@ const slideVariants = {
 };
 
 const Index = () => {
-  const { activeView, navigate, goBack, goForward, canGoBack, canGoForward, breadcrumbs, currentLabel, direction } = useNavigationHistory();
+  const {
+    activeView,
+    navigate,
+    goBack,
+    goForward,
+    canGoBack,
+    canGoForward,
+    breadcrumbs,
+    currentLabel,
+    direction,
+  } = useNavigationHistory();
   const { recentViews, trackView } = useRecentViews();
-  const { collapsed, mobileOpen, toggleCollapse, openMobile, closeMobile } = useSidebarState();
+  const { collapsed, mobileOpen, toggleCollapse, openMobile, closeMobile } =
+    useSidebarState();
   const { focusMode, toggleFocusMode } = useFocusMode();
   const { user, signOut } = useAuth();
   const { isDemoMode, exitDemo } = useDemo();
@@ -82,7 +97,7 @@ const Index = () => {
         closeMobile();
       });
     },
-    [confirmNavigation, trackView, navigate, closeMobile]
+    [confirmNavigation, trackView, navigate, closeMobile],
   );
 
   // Swipe between bottom-nav tabs on mobile
@@ -92,6 +107,8 @@ const Index = () => {
     onNavigate: handleNav,
     onToggleSidebar: toggleCollapse,
     onBack: goBack,
+    onForward: goForward,
+    canGoForward,
   });
 
   // Track view transitions for progress bar + scroll to top + dynamic title
@@ -107,7 +124,9 @@ const Index = () => {
   // Dynamic document title
   useEffect(() => {
     document.title = `${currentLabel} — LUX IA`;
-    return () => { document.title = "LUX IA — Sales Intelligence Platform"; };
+    return () => {
+      document.title = "LUX IA — Sales Intelligence Platform";
+    };
   }, [currentLabel]);
 
   const mainMargin = collapsed ? "lg:ml-16" : "lg:ml-64";
@@ -159,15 +178,24 @@ const Index = () => {
       )}
 
       {/* Main area */}
-      <div className={cn("flex-1 min-w-0 transition-all duration-300", !focusMode && mainMargin)}>
+      <div
+        className={cn(
+          "flex-1 min-w-0 transition-all duration-300",
+          !focusMode && mainMargin,
+        )}
+      >
         {!focusMode && (
           <Header
             breadcrumbs={breadcrumbs}
             canGoBack={canGoBack}
             canGoForward={canGoForward}
             currentLabel={currentLabel}
-            userEmail={isDemoMode ? "demo@luxia.app" : (user?.email ?? undefined)}
-            userAvatarUrl={isDemoMode ? undefined : user?.user_metadata?.avatar_url}
+            userEmail={
+              isDemoMode ? "demo@luxia.app" : (user?.email ?? undefined)
+            }
+            userAvatarUrl={
+              isDemoMode ? undefined : user?.user_metadata?.avatar_url
+            }
             onGoBack={goBack}
             onGoForward={goForward}
             onNavigate={handleNav}
@@ -181,7 +209,11 @@ const Index = () => {
         {focusMode && (
           <div className="sticky top-0 z-30 flex items-center justify-between px-4 py-2 border-b border-border bg-card/80 backdrop-blur-sm">
             <span className="text-xs text-muted-foreground font-medium">
-              Modo Foco — <kbd className="px-1.5 py-0.5 rounded bg-muted text-[10px] font-mono border border-border/50">⌘⇧F</kbd> para sair
+              Modo Foco —{" "}
+              <kbd className="px-1.5 py-0.5 rounded bg-muted text-[10px] font-mono border border-border/50">
+                ⌘⇧F
+              </kbd>{" "}
+              para sair
             </span>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -198,9 +230,19 @@ const Index = () => {
           </div>
         )}
 
-        <main id="main-content" className="p-4 lg:p-6 pb-24 lg:pb-6" role="main" aria-label={currentLabel}>
+        <main
+          id="main-content"
+          className="p-4 lg:p-6 pb-24 lg:pb-6"
+          role="main"
+          aria-label={currentLabel}
+        >
           {/* Região dedicada: anuncia só o nome da tela ao trocar, não o conteúdo inteiro. */}
-          <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+          <div
+            className="sr-only"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             {currentLabel}
           </div>
           {isResolvingOrg && (
@@ -210,12 +252,18 @@ const Index = () => {
               aria-live="polite"
             >
               <div className="h-8 w-8 rounded-lg bg-primary/20 flex items-center justify-center">
-                <Loader2 className="h-4 w-4 text-primary animate-spin" aria-hidden="true" />
+                <Loader2
+                  className="h-4 w-4 text-primary animate-spin"
+                  aria-hidden="true"
+                />
               </div>
               <div>
-                <p className="text-sm font-semibold text-foreground">Carregando sua organização</p>
+                <p className="text-sm font-semibold text-foreground">
+                  Carregando sua organização
+                </p>
                 <p className="text-xs text-muted-foreground">
-                  As telas mostram os dados assim que a organização ativa for definida. Você pode continuar navegando.
+                  As telas mostram os dados assim que a organização ativa for
+                  definida. Você pode continuar navegando.
                 </p>
               </div>
             </div>
@@ -231,59 +279,73 @@ const Index = () => {
                   <Eye className="h-4 w-4 text-primary" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-foreground">Modo Demonstração</p>
-                  <p className="text-xs text-muted-foreground">Dados fictícios para exploração. Crie uma conta para dados reais.</p>
+                  <p className="text-sm font-semibold text-foreground">
+                    Modo Demonstração
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Dados fictícios para exploração. Crie uma conta para dados
+                    reais.
+                  </p>
                 </div>
               </div>
-              <Button size="sm" className="gap-1.5 text-xs h-8 shrink-0" onClick={handleExitDemo}>
+              <Button
+                size="sm"
+                className="gap-1.5 text-xs h-8 shrink-0"
+                onClick={handleExitDemo}
+              >
                 <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
                 Criar conta
               </Button>
             </motion.div>
           )}
 
-          <Suspense fallback={
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.2 }}
-            >
-              <ViewSkeleton view={activeView} />
-            </motion.div>
-          }>
+          <Suspense
+            fallback={
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+              >
+                <ViewSkeleton view={activeView} />
+              </motion.div>
+            }
+          >
             {/* Boundary por tela (F32): erro em uma view derrubava o app inteiro
                 pelo boundary do App.tsx; aqui só a view quebrada cai e o menu
                 continua utilizável. A `key` garante que trocar de tela limpa o
                 erro e a próxima tenta renderizar normalmente. */}
-            <ErrorBoundary key={activeView} fallback={<FalhaDaTela onVoltar={() => navigate("dashboard")} />}>
-            <AnimatePresence mode="wait" custom={direction}>
-              <motion.div
-                key={activeView}
-                custom={direction}
-                variants={slideVariants}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                transition={{
-                  duration: 0.36,
-                  ease: [0.22, 1, 0.36, 1],
-                  opacity: { duration: 0.22 },
-                  filter: { duration: 0.28 },
-                  scale: { type: "spring", stiffness: 300, damping: 30 },
-                }}
-              >
-                {showDemoNotice ? (
-                  <DemoNotice
-                    area={currentLabel}
-                    onBack={() => handleNav("dashboard")}
-                    onSignUp={handleExitDemo}
-                  />
-                ) : (
-                  <ActiveComponent />
-                )}
-              </motion.div>
-            </AnimatePresence>
+            <ErrorBoundary
+              key={activeView}
+              fallback={<FalhaDaTela onVoltar={() => navigate("dashboard")} />}
+            >
+              <AnimatePresence mode="wait" custom={direction}>
+                <motion.div
+                  key={activeView}
+                  custom={direction}
+                  variants={slideVariants}
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                  transition={{
+                    duration: 0.36,
+                    ease: [0.22, 1, 0.36, 1],
+                    opacity: { duration: 0.22 },
+                    filter: { duration: 0.28 },
+                    scale: { type: "spring", stiffness: 300, damping: 30 },
+                  }}
+                >
+                  {showDemoNotice ? (
+                    <DemoNotice
+                      area={currentLabel}
+                      onBack={() => handleNav("dashboard")}
+                      onSignUp={handleExitDemo}
+                    />
+                  ) : (
+                    <ActiveComponent />
+                  )}
+                </motion.div>
+              </AnimatePresence>
             </ErrorBoundary>
           </Suspense>
         </main>

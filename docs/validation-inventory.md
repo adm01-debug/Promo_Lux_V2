@@ -36,7 +36,6 @@ buraco de segurança; é uma inconsistência de *forma* (24 edges validam à mã
 | `admin-list-companies` | false | 145 | — | não lê corpo |
 | `ai-agent` | true | 282 | 155 | Zod |
 | `auth-rate-limit` | true | 136 | 40 | guard manual |
-| `bitrix-pull` | false | 253 | 72 | Zod |
 | `campaign-dispatch` | false | 1060 | 173 | guard manual |
 | `campaign-enqueue-recipients` | false | 173 | 51 | guard manual |
 | `circuit-breaker-alerts` | false | 115 | — | não lê corpo |
@@ -73,7 +72,6 @@ buraco de segurança; é uma inconsistência de *forma* (24 edges validam à mã
 | `mcp-query` | true | 365 | 225 | guard manual |
 | `oracle-cookies-preflight` | true | 226 | — | não lê corpo |
 | `oracle-enrich-contact` | true | 349 | 229 | Zod |
-| `oracle-push-bitrix` | true | 401 | 113 | Zod |
 | `oracle-search-decisors` | true | 734 | 118 | Zod |
 | `org-violation-alerts` | true | 272 | — | não lê corpo |
 | `pg-net-watchdog` | false | 95 | — | não lê corpo |

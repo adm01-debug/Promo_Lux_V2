@@ -14,7 +14,7 @@ import {
   consumoEmAtencao,
   type ConsumoDaChave,
 } from "@/lib/apiRateLimit";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { DataError } from "@/components/lux/DataError";
 

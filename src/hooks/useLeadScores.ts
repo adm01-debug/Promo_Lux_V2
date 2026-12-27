@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
 import { getActiveOrgId } from "@/integrations/supabase/withOrg";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 export interface LeadScore {
@@ -12,14 +12,6 @@ export interface LeadScore {
   signals: Record<string, number>;
   computed_at: string;
 }
-
-export type LeadTier = LeadScore["tier"];
-
-export const TIER_LABEL: Record<LeadTier, string> = {
-  hot: "Quente",
-  warm: "Morno",
-  cold: "Frio",
-};
 
 /**
  * Scores dos stakeholders da organização ativa.

@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AlertCircle, CheckCircle2, KeyRound, RefreshCw, Zap, SearchX } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { useCnpjEnrichFailures } from "@/hooks/useCnpjEnrichFailures";
 import { describeEnrichFailure } from "@/lib/enrichFailureMessages";
 import { DemoNotice } from "@/components/lux/DemoNotice";

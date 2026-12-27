@@ -5,15 +5,9 @@
 import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { z } from 'npm:zod@3.23.8';
 import { logErro } from "../_shared/log-estruturado.ts";
-
-const BodySchema = z.object({
-  organization_id: z.string().uuid(),
-  dlq_ids: z.array(z.string().uuid()).max(500).optional(),
-  limit: z.number().int().min(1).max(500).optional(),
-  reason: z.string().min(1).max(200).optional(),
-});
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoDlqReplay } from "./schema.ts";
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -44,12 +38,12 @@ Deno.serve(async (req) => {
   }
   const userId = userRes.user.id;
 
-  let parsed;
-  try {
-    parsed = BodySchema.parse(await req.json());
-  } catch (e) {
-    return json({ error: 'invalid_body', details: (e as Error).message }, 400);
-  }
+  const validado = await validarCorpo(req, CorpoDlqReplay, {
+    escopo: 'web-dlq-replay',
+    headers: corsPara(req),
+  });
+  if (!validado.ok) return validado.resposta;
+  const parsed = validado.dados;
 
   const admin = createClient(supabaseUrl, serviceKey);
   const { data: member, error: memberErr } = await admin

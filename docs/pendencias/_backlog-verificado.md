@@ -4,7 +4,7 @@
 >
 > Levantamento de novembro. Antes de implementar qualquer item abaixo, confira se
 > ele ainda existe: a maior parte foi executada em novembro/dezembro. Estado real
-> em 2026-12-04: `docs/qa/05-PROGRESSO.md` — **300 de 300 etapas com evidência**;
+> em 2026-12-04: `docs/qa/05-PROGRESSO.md` — **300 de 300 etapas com evidência** ([errata: não é selo de concluído](../qa/05-PROGRESSO.md));
 > 355 migrations no repositório = 355 em produção; 0 PRs abertas.
 >
 > Exemplo concreto: o "Gap REAL: soft delete fora das 8 tabelas" já foi

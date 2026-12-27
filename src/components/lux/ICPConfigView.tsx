@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useResetOnChange, useSyncedState } from "@/hooks/useSyncedState";
 import { Target, Plus, Trash2, Save, Sliders, Building2, MapPin, Users, DollarSign, Globe, Loader2, CheckCircle2, ChevronDown, Settings2, Sparkles, X, RefreshCw } from "lucide-react";
 import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
@@ -224,6 +224,8 @@ export const ICPConfigView = () => {
                            () => deleteConfig(cfg.id),
                          );
                        }}
+                       aria-label="Excluir esta configuração de IPC"
+                       title="Excluir configuração"
                      >
                        <Trash2 className="h-3 w-3" />
                      </button>
