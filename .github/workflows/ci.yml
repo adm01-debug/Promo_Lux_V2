@@ -165,6 +165,7 @@ jobs:
           e2e/accessibility.spec.ts
           e2e/monitoring-navigation.spec.ts
           e2e/lusha-smoke.spec.ts
+          e2e/lusha-flows.spec.ts
           e2e/protected-navigation.spec.ts
           e2e/auth.spec.ts
           e2e/mobile-screens.spec.ts
