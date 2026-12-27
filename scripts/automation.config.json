@@ -638,6 +638,22 @@
       "manual": ["bash", "scripts/check-fila-sem-duplicata.sh"],
       "triggers": ["manual"],
       "reason": "Guarda de concorrencia da fila de raspagem (A-128): chamada por .github/workflows/db-migrations.yml e package.json (test:fila-corrida), com o SQL em scripts/sql/check-fila-sem-duplicata.sql. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-metas-ranking",
+      "kind": "legacy",
+      "files": ["scripts/check-metas-ranking.sh"],
+      "manual": ["bash", "scripts/check-metas-ranking.sh"],
+      "triggers": ["manual"],
+      "reason": "Guarda de comportamento de metas e ranking (A-125) para banco local; na CI o SQL scripts/sql/check-metas-ranking.sql roda pelo \\ir no fim de scripts/sql/check-auth-gates.sql. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-funil",
+      "kind": "legacy",
+      "files": ["scripts/check-funil.sh"],
+      "manual": ["bash", "scripts/check-funil.sh"],
+      "triggers": ["manual"],
+      "reason": "Guarda de comportamento das regras do funil (Q04-J5) para banco local; na CI o SQL scripts/sql/check-funil.sql roda pelo \\ir no fim de scripts/sql/check-auth-gates.sql. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
