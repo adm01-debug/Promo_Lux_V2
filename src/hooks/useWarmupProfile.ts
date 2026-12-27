@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 
 /**

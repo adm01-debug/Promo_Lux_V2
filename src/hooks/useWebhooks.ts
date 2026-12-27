@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
@@ -58,15 +58,15 @@ export type WebhookHealth = "ativo" | "com-falhas" | "desativado-por-erro";
 
 export interface WebhookHealthInfo {
   health: WebhookHealth;
-  /** Motivo da ?ltima falha, j? leg?vel. Null quando nunca falhou. */
+  /** Motivo da última falha, já legível. Null quando nunca falhou. */
   motivo: string | null;
 }
 
 /**
  * L? a ?ltima entrega de cada webhook e resume o estado para a interface.
  *
- * A etapa 173 fez os erros definitivos (4xx do destino) ca?rem direto na fila
- * morta; sem isso aqui, o cliente n?o teria como saber que o webhook parou de
+ * A etapa 173 fez os erros definitivos (4xx do destino) caírem direto na fila
+ * morta; sem isso aqui, o cliente não teria como saber que o webhook parou de
  * entregar e por qu?.
  */
 export function useWebhookHealth(webhooks: Webhook[]) {
