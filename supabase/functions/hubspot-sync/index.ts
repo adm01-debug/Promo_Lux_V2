@@ -304,6 +304,8 @@ async function ligaContatoAEmpresa(apiKey: string, contactId: string, companyId:
 interface PullResult {
   companies_atualizadas: number;
   deals_atualizados: number;
+  /** Contas/negocios que o CRM tem e o LUX nao: antes sumiam em silencio (E086). */
+  unmatched: number;
   failed: number;
   errors: string[];
 }
@@ -356,13 +358,13 @@ async function puxarDoHubSpot(
   orgId: string,
   desde: string,
 ): Promise<PullResult> {
-  const out: PullResult = { companies_atualizadas: 0, deals_atualizados: 0, failed: 0, errors: [] };
+  const out: PullResult = { companies_atualizadas: 0, deals_atualizados: 0, unmatched: 0, failed: 0, errors: [] };
 
   try {
     const empresas = await searchNoHubSpot(apiKey, "companies", ["name", "domain", "phone", "city", "industry"], desde);
     for (const empresa of empresas) {
       const props = (empresa.properties ?? {}) as Record<string, unknown>;
-      const { error } = await supabase
+      const { data: tocadas, error } = await supabase
         .from("companies")
         .update({
           name: (props.name as string | undefined) ?? undefined,
@@ -372,10 +374,15 @@ async function puxarDoHubSpot(
         })
         .eq("organization_id", orgId)
         .eq("hubspot_id", String(empresa.id))
-        .is("deleted_at", null);
+        .is("deleted_at", null)
+        .select("id");
       if (error) {
         out.failed++;
         out.errors.push(`empresa ${empresa.id}: ${error.message}`);
+      } else if (!tocadas || tocadas.length === 0) {
+        // Update que acerta zero linhas nao atualizou nada: a conta existe no
+        // CRM e nao no LUX. Antes isso entrava como "atualizada" (E086).
+        out.unmatched++;
       } else {
         out.companies_atualizadas++;
       }
@@ -390,7 +397,7 @@ async function puxarDoHubSpot(
     for (const negocio of negocios) {
       const props = (negocio.properties ?? {}) as Record<string, unknown>;
       const valor = props.amount != null && props.amount !== "" ? Number(props.amount) : undefined;
-      const { error } = await supabase
+      const { data: tocados, error } = await supabase
         .from("deals")
         .update({
           title: (props.dealname as string | undefined) ?? undefined,
@@ -399,10 +406,13 @@ async function puxarDoHubSpot(
         })
         .eq("organization_id", orgId)
         .eq("hubspot_id", String(negocio.id))
-        .is("deleted_at", null);
+        .is("deleted_at", null)
+        .select("id");
       if (error) {
         out.failed++;
         out.errors.push(`negocio ${negocio.id}: ${error.message}`);
+      } else if (!tocados || tocados.length === 0) {
+        out.unmatched++;
       } else {
         out.deals_atualizados++;
       }
