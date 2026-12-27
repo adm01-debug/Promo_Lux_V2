@@ -19,6 +19,9 @@ function arquivos(dir: string): string[] {
     if (nome === "node_modules") continue;
     const caminho = join(dir, nome);
     if (caminho.endsWith("versao-supabase-js-fixa.test.ts")) continue;
+    // mcp/index.ts e GERADO pelo build a partir de src/lib/mcp/; quem o protege
+    // e o guard `scripts/ci/check-mcp-bundle.mjs` (etapa 279), nao este.
+    if (caminho.endsWith("functions/mcp/index.ts")) continue;
     if (statSync(caminho).isDirectory()) saida.push(...arquivos(caminho));
     else if (nome.endsWith(".ts")) saida.push(caminho);
   }
