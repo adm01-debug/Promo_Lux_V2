@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `feb1a76cc8` · branch `main` · 2026-12-27 14:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8010146f5b` · branch `main` · 2026-12-27 16:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -151,10 +151,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `lusha_contacts` | lc_update | UPDATE | public | permissive | `organization_id = public.default_org_for_current_user()` |  |
 | `lusha_contacts` | lc_delete | DELETE | public | permissive | `organization_id = public.default_org_for_current_user()` |  |
 | `lusha_contacts` | lc_service_role | ALL | service_role | permissive | `true` | `true` |
-| `lusha_search_sessions` | lss_select | SELECT | public | permissive | `organization_id = public.default_org_for_current_user()` |  |
 | `lusha_search_sessions` | lss_insert | INSERT | public | permissive |  | `user_id = auth.uid() AND organization_id = public.default_org_for_current_user()` |
-| `lusha_search_sessions` | lss_update | UPDATE | public | permissive | `organization_id = public.default_org_for_current_user()` |  |
-| `lusha_search_sessions` | lss_delete | DELETE | public | permissive | `organization_id = public.default_org_for_current_user()` |  |
 | `lusha_search_sessions` | lss_service_role | ALL | service_role | permissive | `true` | `true` |
 | `lusha_credit_usage_log` | org_members_view_credit_usage | SELECT | authenticated | permissive | `organization_id IS NOT NULL AND public.is_org_member(organization_id, auth.uid())` |  |
 | `lusha_credit_usage_log` | service_role_full_credit_usage | ALL | service_role | permissive | `true` | `true` |
@@ -311,6 +308,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `deals` | Members view deals | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
 | `workflows` | Members view workflows | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
 | `api_keys` | Admins view api_keys | SELECT | authenticated | permissive | `has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND deleted_at IS NULL` |  |
+| `webhooks` | Admins view webhooks | SELECT | authenticated | permissive | `has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND deleted_at IS NULL` |  |
+| `email_accounts` | View own or shared email accounts | SELECT | authenticated | permissive | `(((scope_type = 'user'::text) AND (user_id = auth.uid())) OR ((scope_type = 'organization'::text) AND is_org_member(organization_id, auth.uid()))) AND deleted_at IS NULL` |  |
+| `email_suppressions` | Membros veem supressões da sua organização | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
 | … +130 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
@@ -538,6 +538,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `api_keys` | `active` | default true |
 | `api_keys` | `created_at` | default now() |
 | `api_keys` | `organization_id` | default public.default_org_for_current_user() |
+| `api_keys` | `interna` | default false |
 | `webhooks` | `id` | PK; default gen_random_uuid() |
 | `webhooks` | `user_id` | default auth.uid() |
 | `webhooks` | `name` | obrigatório |
@@ -616,8 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `campaign_replies` | `provider` | obrigatório |
 | `campaign_replies` | `provider_message_id` | obrigatório |
 | `campaign_replies` | `received_at` | obrigatório |
-| `campaign_replies` | `created_at` | default now() |
-| … +1155 linhas — lista completa em `context.json` | | |
+| … +1159 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -792,13 +792,15 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_dtc_links_updated | BEFORE UPDATE | `deal_task_calendar_links` | `update_updated_at_column` |  |
 | trg_public_api_event_stream_espelhar | AFTER INSERT | `audit_logs` | `public_api_event_stream_espelhar` |  |
 | trg_plans_updated_at | BEFORE UPDATE | `plans` | `update_updated_at_column` |  |
+| guard_api_key_interna | BEFORE INSERT OR UPDATE | `api_keys` | `guard_api_key_interna` |  |
+| marcar_log_de_chave_interna | BEFORE INSERT | `api_request_logs` | `marcar_log_de_chave_interna` |  |
+| trg_organizations_dono_so_pela_rotina | BEFORE UPDATE | `organizations` | `guard_dono_da_organizacao` | `old.owner_id is distinct from new.owner_id` |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
 | Função | Mensagem | Origem |
 |---|---|---|
 | `validate_ipc_score` | ipc_score must be between 0 and 100, got % | `supabase/migrations/20260403184048_3c59e2f7-1cf4-45f9-8c02-cd5b6bddadee.sql` |
-| `prevent_user_id_change` | Changing user_id is not allowed | `supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql` |
 | `enqueue_scrape_task` | Não autenticado | `supabase/migrations/20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql` |
 | `enqueue_scrape_task` | Acesso negado à organização | `supabase/migrations/20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql` |
 | `complete_scrape_task` | Somente o worker do sistema pode concluir tarefas | `supabase/migrations/20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql` |
@@ -967,11 +969,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `create_dsar_request` | apenas admin da organizacao pode registrar pedido de titular | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
 | `sistema_saude_atual` | Acesso negado | `supabase/migrations/20261207140000_leitura_de_saude_do_sistema.sql` |
 | `sistema_saude_atual` | Acesso negado | `supabase/migrations/20261207140000_leitura_de_saude_do_sistema.sql` |
-| `reatribuir_registros` | sem sessao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
-| `reatribuir_registros` | somente admin da organizacao pode reatribuir registros | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
-| `reatribuir_registros` | origem e destino sao o mesmo usuario | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
-| `reatribuir_registros` | o destino precisa ser membro da organizacao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
-| `reatribuir_registros` | a origem nao e membro da organizacao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
 | `transferir_propriedade` | sem sessao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
 | `transferir_propriedade` | organizacao nao encontrada | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
 | `transferir_propriedade` | somente o dono atual pode transferir a propriedade | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
@@ -1004,7 +1001,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `message_channel_save` | token do provedor e obrigatorio na criacao | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
 | `message_channel_save` | canal inexistente | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
 | `message_channel_save` | apenas manager/admin altera canal | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
-| `message_channel_secret` | sem permissao para usar a credencial deste canal | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
 | `audit_stream_passphrase` | nenhum secret de cifra disponivel no vault (AUDIT_STREAM_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY) | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
 | `audit_stream_save` | nome do stream e obrigatorio | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
 | `audit_stream_save` | endpoint precisa ser uma URL http(s) | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
@@ -1055,11 +1051,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `erase_subject_data` | email do titular invalido | `supabase/migrations/20261217190000_eliminacao_de_conta_executa_no_vencimento_a157.sql` |
 | `enforce_soft_delete_admin_only` | Sem permissao para excluir registros de % nesta organizacao | `supabase/migrations/20261217210000_matriz_de_permissoes_valendo_no_banco_a008.sql` |
 | `enforce_soft_delete_admin_only` | Somente administrador da organizacao pode restaurar registros de % | `supabase/migrations/20261217210000_matriz_de_permissoes_valendo_no_banco_a008.sql` |
-| `run_readonly_query` | run_readonly_query: consulta vazia | `supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql` |
-| `run_readonly_query` | run_readonly_query: apenas SELECT e WITH sao aceitos | `supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql` |
-| `run_readonly_query` | run_readonly_query: comando de escrita ou DDL nao permitido | `supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql` |
-| `run_readonly_query` | run_readonly_query: leitura de cofre, autenticacao ou credencial nao permitida | `supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql` |
-| `run_readonly_query` | run_readonly_query: apenas uma instrucao por chamada | `supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql` |
 | `accept_org_invite` | Não autenticado | `supabase/migrations/20261217230300_convite_vale_so_para_o_email_convidado_a005.sql` |
 | `accept_org_invite` | Convite inválido | `supabase/migrations/20261217230300_convite_vale_so_para_o_email_convidado_a005.sql` |
 | `accept_org_invite` | Convite revogado | `supabase/migrations/20261217230300_convite_vale_so_para_o_email_convidado_a005.sql` |
@@ -1082,6 +1073,23 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `excluir_workspace` | workspace nao encontrado | `supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql` |
 | `excluir_workspace` | somente o dono do workspace pode excluir | `supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql` |
 | `excluir_workspace` | para excluir, digite o nome exato do workspace | `supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql` |
+| `run_readonly_query` | run_readonly_query: consulta vazia | `supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql` |
+| `run_readonly_query` | run_readonly_query: apenas SELECT e WITH sao aceitos | `supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql` |
+| `run_readonly_query` | run_readonly_query: comando de escrita ou DDL nao permitido | `supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql` |
+| `run_readonly_query` | run_readonly_query: leitura de cofre, autenticacao ou credencial nao permitida | `supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql` |
+| `run_readonly_query` | run_readonly_query: apenas uma instrucao por chamada | `supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql` |
+| `message_channel_secret` | sem permissao para usar a credencial deste canal | `supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql` |
+| `guard_api_key_interna` | chave interna so pode ser marcada pelo servidor | `supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql` |
+| `guard_api_key_interna` | chave interna so pode ser alterada pelo servidor | `supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql` |
+| `prevent_user_id_change` | Changing user_id is not allowed | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
+| `reatribuir_registros` | sem sessao | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
+| `reatribuir_registros` | somente admin da organizacao pode reatribuir registros | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
+| `reatribuir_registros` | origem e destino sao o mesmo usuario | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
+| `reatribuir_registros` | o destino precisa ser membro da organizacao | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
+| `reatribuir_registros` | a origem nao e membro nem tem registros na organizacao | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
+| `contar_registros_do_membro` | sem sessao | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
+| `contar_registros_do_membro` | somente admin da organizacao pode contar registros de um membro | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
+| `guard_dono_da_organizacao` | o dono da organizacao so muda pela rotina transferir_propriedade | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1119,6 +1127,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `lusha_dm_search_history` | `status` | `cancelled`, `done`, `failed`, `processing`, `queued` |  |
 | `lusha_contacts` | `enrichment_status` | `bitrix_duplicate`, `crm_duplicate`, `duplicate`, `empty`, `enriched`, `enriching`, `error`, `error_auth`, `error_bitrix`, `error_other`, `error_rate_limit`, `not_found`, `pending`, `pending_enrichment`, `pushing_bitrix`, `pushing_crm`, `same_session_dedup`, `sent_to_bitrix`, `sent_to_crm` | `pending` |
 | `lusha_contacts` | `email_validation_status` | `inexistente`, `invalido`, `valido` |  |
+| `lusha_contacts` | `card_stage` | **livre (sem enum/CHECK)** |  |
 | `lusha_search_sessions` | `status` | `cancelled`, `completed`, `error`, `running` | `running` |
 | `circuit_breaker_snapshots` | `state` | `closed`, `half-open`, `open` |  |
 | `circuit_breaker_alert_history` | `state` | `closed`, `half-open`, `open` |  |
@@ -2163,6 +2172,10 @@ _nenhum item encontrado_
   ```
   void queryClient.invalidateQueries({ queryKey: [CHAVE_NOVIDADES_ADMIN] }); // O sino de novidades lê a mesma tabela com outra chave. void queryClient.invalidateQueries({ queryKey: ["changelog_entries"] });
   ```
+- **totalDeRegistros(d: ContagemDeRegistros)** — `src/hooks/useOrganizations.ts`
+  ```
+  
+  ```
 - **invalidar()** — `src/hooks/usePapeisGlobais.ts`
   ```
   void queryClient.invalidateQueries({ queryKey: [CHAVE_PAPEIS_GLOBAIS] });
@@ -3045,6 +3058,8 @@ _nenhum item encontrado_
 | `WHERE s.created_at > now() - interval '7 days'` | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
 | `WHERE u.last_sign_in_at > now() - interval '1 day'` | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
 | `(v_window + interval '1 hour');` | `supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql` |
+| `and n.created_at > now() - interval '12 hours'` | `supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql` |
+| `(v_window + interval '1 hour');` | `supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql` |
 
 ### H.3 Limites de paginação
 
@@ -3394,6 +3409,7 @@ _nenhum item encontrado_
 | Erro ao renomear | `src/components/lux/organizations/TeamsSection.tsx` |
 | Não foi possível criar | `src/components/lux/organizations/TeamsSection.tsx` |
 | Erro ao transferir | `src/components/lux/organizations/TransferRecordsDialog.tsx` |
+|  className= | `src/components/lux/permissions/SoAdminDaPlataforma.tsx` |
 | Falha ao avaliar | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | Falha ao salvar | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
 | Sem organização ativa | `src/components/lux/security/OrgViolationAlertsPanel.tsx` |
@@ -3465,8 +3481,7 @@ _nenhum item encontrado_
 | Falha ao alterar | `src/hooks/useIpAllowlist.ts` |
 | Falha ao remover | `src/hooks/useIpAllowlist.ts` |
 | Organização não selecionada | `src/hooks/useIpAllowlist.ts` |
-| Seu IP não está liberado | `src/hooks/useIpBlockedNotice.ts` |
-| … +209 linhas — lista completa em `context.json` | |
+| … +211 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3509,8 +3524,9 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230500_visitante_sem_leitura_em_public_a016.sql` |
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
+| `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (3835 testes em 448 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3868 testes em 457 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3562,7 +3578,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/erro-resposta.test.ts` | 16 | respostaDeErro — formato único (etapa 179) · devolve sempre error + code + correlation_id · preserva os cabeçalhos de CORS que a função passou · repete a correlação no cabeçalho, para rastrear sem ler o corpo … |
 | `supabase/functions/_shared/__tests__/smtp-check.test.ts` | 16 | smtp-check: parser de resposta · le o codigo dos tres primeiros digitos · resposta ilegivel vira 0, nao NaN nem crash · distingue continuacao de resposta final … |
 | `supabase/functions/_shared/domain/ipc/__tests__/scoring.test.ts` | 16 | calculateIPCScore · returns baseline 50 with no criteria and no enrichment signals · matches sector case-insensitively (substring) · matches sector as a substring, not just exact … |
-| `e2e/lusha-flows.spec.ts` | 15 | Lusha Intelligence — fluxos ampliados (R33) · A · Busca · 1) sucesso rápido devolve SearchResponse mínimo · 2) resposta lenta (2s) resolve sem erro … |
+| `e2e/lusha-flows.spec.ts` | 15 | Lusha Intelligence — fluxos ampliados (R33) · A · Busca · 1) clicar em Buscar mostra o resultado da empresa · 2) resposta lenta (2s) resolve sem erro … |
 | `src/components/lux/lusha/SessionsPanel.test.tsx` | 15 | SessionsPanel (R36 server-side) · estado vazio original quando o backend retorna zero sem filtros · renderiza uma linha por sessão retornada pelo servidor · mostra badge  … |
 | `src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx` | 15 | painéis de monitoramento: erro não se confunde com vazio · tendência de SLA mostra erro e não a mensagem de vazio · tendência de SLA: nova tentativa dispara outra leitura · resiliência multi-fila mostra erro e não  … |
 | `src/hooks/__tests__/useReaperAlertSettings.test.ts` | 15 | validarAjustesReaper · aceita os valores padrão e valores no limite das faixas · recusa execuções consecutivas fora de 1–20 · recusa tarefas mortas negativas e aceita zero … |
@@ -3700,6 +3716,7 @@ _nenhum item encontrado_
 | `src/components/lux/lusha/DetailsModal.test.tsx` | 7 | DetailsModal · fechado nao renderiza conteudo · certificacoes: titulo, contagem e contexto do decisor · cursos e premios usam o titulo certo … |
 | `src/components/lux/lusha/constants.test.ts` | 7 | DEPT_GROUPS (R34) — estrutura e invariantes · expõe exatamente 5 grupos · labels PT-BR canônicos em ordem estável · grupo  … |
 | `src/components/lux/monitoring/__tests__/DlqAlertSettingsCard.test.tsx` | 7 | DlqAlertSettingsCard · renderiza título e campos de configuração · chama a mutação de salvar com valores saneados ao clicar em Salvar · desabilita edição para não-administradores … |
+| `src/components/lux/monitoring/__tests__/MonitoringView.test.tsx` | 7 | MonitoringView com fontes reais · a saúde da API inclui o teste automático, que detecta a API fora do ar · sem nenhuma fonte: selo fica em  · fila morta em nível crítico derruba o selo … |
 | `src/components/lux/monitoring/__tests__/slaRiskAnalysis.test.ts` | 7 | detectSlaRisk · sinaliza fila cujo p95 excede o SLA configurado · não sinaliza quando o p95 está dentro do SLA · respeita a tolerância percentual … |
 | `src/components/lux/onboarding/__tests__/BoasVindasMembro.test.tsx` | 7 | BoasVindasMembro (onboarding pós-aceite) · não abre quando não há marca de convite aceito · abre após o convite aceito e apresenta a organização e o papel · mostra o convite de time somente para admin … |
 | `src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx` | 7 | AuditLogExportPanel — aviso de mascaramento · avisa que o arquivo sai mascarado quando ha regra ligada · nao avisa nada quando nenhuma regra esta ligada · AuditLogExportPanel — previa do volume … |
@@ -3742,7 +3759,6 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/RunEventsTimeline.test.tsx` | 6 | RunEventsTimeline (A-108) · mostra vazio quando o run nao tem evento gravado · distingue falha de consulta de lista vazia · nao consulta o banco enquanto a linha do tempo esta fechada … |
 | `src/components/lux/campaigns/__tests__/CampaignRecipientsDrawer.test.tsx` | 6 | CampaignRecipientsDrawer · mostra estado vazio quando a campanha nao tem destinatarios · mostra o badge de verificacao em cada destinatario com e-mail · nao oferece verificacao quando o destinatario nao tem e-mail … |
 | `src/components/lux/monitoring/__tests__/InstagramEnqueuePanel.test.tsx` | 6 | InstagramEnqueuePanel — E048 · mostra cada status da fila pelo nome · nao trata window_hours e total como se fossem status · diz o tamanho da fila e a janela em horas … |
-| `src/components/lux/monitoring/__tests__/MonitoringView.test.tsx` | 6 | MonitoringView com fontes reais · sem nenhuma fonte: selo fica em  · fila morta em nível crítico derruba o selo · saturação de conexões do banco derruba o selo mesmo com demais fontes saudáveis … |
 | `src/components/lux/monitoring/__tests__/slaHistoryChartData.test.ts` | 6 | buildSlaChartData · retorna vazio para entrada vazia · ordena cronologicamente mesmo com entrada fora de ordem · aplica carry-forward: fila não alterada mantém o último valor … |
 | `src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx` | 6 | ChecklistPrimeirosPassos · mostra o progresso e os passos pendentes · leva para a tela do passo ao clicar · some quando todos os passos estão concluídos … |
 | `src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx` | 6 | MemberRow — suspensao de vinculo · mostra o selo Suspenso quando scim_active = false · nao mostra o selo Suspenso com vinculo ativo · pede suspensao (ativo=false) ao clicar com vinculo ativo … |
@@ -3770,6 +3786,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/lead-score-context.test.ts` | 6 | contexto do lead score por IA · manda nome e empresa preenchidos · nunca manda undefined nos campos do contato · deriva os indicadores de contato do que existe … |
 | `supabase/functions/_shared/__tests__/notification-preferences.test.ts` | 6 | tipo sem preferencia nunca e silenciado (alerta operacional) · preferencia desligada bloqueia o tipo correspondente · avisos do banco tem preferencia propria (A-058) · preferencia ausente herda o padrao … |
 | `supabase/functions/_shared/__tests__/pagina-de-link-invalido.test.ts` | 6 | pagina de link invalido (A-079) · usa o status HTTP certo para cada motivo · fala português com quem clicou, e diz o que fazer · não carrega script nem recurso externo … |
+| `supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts` | 6 | portão de admin de plataforma (A-001, A-002) · %s decide pelo papel de plataforma · %s não usa papel de organização como portão · rls-tests não usa senha fixa nas contas reais que cria … |
 | `supabase/functions/_shared/__tests__/preferencia-dos-avisos-do-banco.test.ts` | 6 | preferencia dos avisos gerados pelo banco · padrao liga enriquecimento e lembrete de tarefa · desligar na tela bloqueia o aviso · preferencia ausente herda o padrao (avisa) … |
 | `supabase/functions/_shared/__tests__/registro-de-pulo-do-relatorio.test.ts` | 6 | registrarPuloDoRelatorio (A-062) · grava a execucao pulada com o motivo, para a aba mostrar por que nada saiu · nao repete a linha quando o periodo ja esta registrado (cron roda a cada 15 min) · nao derruba o lote quando a gravacao falha — so avisa … |
 | `supabase/functions/_shared/__tests__/retry-classification.test.ts` | 6 | rede ou timeout sem status continua sendo tentado · erro do servidor do destino (5xx) continua sendo tentado · 4xx de requisicao errada nao e tentado de novo · 408, 425 e 429 sao transitorios … |
@@ -3778,6 +3795,7 @@ _nenhum item encontrado_
 | `supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts` | 6 | qa-ingest-run: idempotencia da ingestao · grava com a chave natural da execucao · usa upsert com conflito em run_key em vez de insert cego · deduplica chaves repetidas no mesmo corpo … |
 | `supabase/functions/workflow-engine/__tests__/eventos.test.ts` | 6 | normalizarGatilhos devolve vazio sem triggers no config · normalizarGatilhos descarta evento desconhecido e filtro malformado vira {} · normalizarGatilhos deduplica e respeita o teto · gatilhoCasa: filtro vazio casa, filtro com chave exige valor igual … |
 | `e2e/monitoring-navigation.spec.ts` | 5 | Monitoramento — demonstração · explica a ausência de dados em vez de mostrar tela vazia · Monitoramento — navegação · carrega a página com o título e as abas de monitoramento … |
+| `scripts/ci/check-actions-pinned.unit.mjs` | 5 | guard reprova referência que o dono da ação pode mover · guard aceita SHA de 40, digest de imagem e caminho local · guard não fica verde quando não há nada para conferir · os workflows do repositório passam no guard … |
 | `scripts/staged-autofix/run.unit.mjs` | 5 | corrige e formata arquivo staged com espacos no caminho · preserva alteracao nao staged do mesmo arquivo e nao adiciona WIP · rejeita erro staged mesmo se a copia nao staged ja foi corrigida · mantem divida antiga permitida pelo ratchet … |
 | `src/__tests__/aviso-alteracoes-nao-salvas.test.tsx` | 5 | aviso de alteracoes nao salvas · fica dentro do UnsavedChangesProvider em src/App.tsx · abre o aviso quando ha alteracao pendente e so entao executa a navegacao · nao abre o aviso quando nao ha alteracao pendente … |
 | `src/components/lux/__tests__/AIAgentView.stream.test.ts` | 5 | lerRespostaEmStream · usa o evento done como texto final · monta o texto pelos deltas quando nao ha done · aceita resposta JSON do formato antigo … |
@@ -3812,9 +3830,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDlqReplay.test.ts` | 5 | useDlqReplay · invoca instagram-dlq-replay com o payload correto e retorna o result · invoca web-dlq-replay quando motor é  · extrai a mensagem de FunctionsHttpError via context.text() … |
 | `src/hooks/__tests__/useLoginForm.captcha.test.ts` | 5 | useLoginForm — verificação antirrobô (A-021) · sem chave configurada, o login segue como antes · com chave e sem comprovante, não envia nem gasta tentativa · %s envia o comprovante e pede outro … |
 | `src/hooks/__tests__/usePapeisGlobais.test.tsx` | 5 | usePapeisGlobais (A-112) · lista os papeis pela RPC de administrador · grava a concessao com user_id e papel · propaga a recusa do banco ao revogar (ultimo administrador) … |
-| `src/hooks/__tests__/useRateLimit.registroLogin.test.ts` | 5 | checkServerRateLimit · envia purpose quando é login · não envia purpose nos demais usos · respeita o bloqueio que já valia (429), em vez de deixar passar … |
-| `src/hooks/__tests__/useRolePermissions.test.tsx` | 5 | useRolePermissions · aplica a mudanca antes da resposta do banco · desfaz a mudanca otimista e avisa quando a gravacao falha · desfaz a mudanca e avisa quando a RLS barra sem devolver erro … |
-| … +148 linhas — lista completa em `context.json` | | |
+| … +157 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3905,6 +3921,7 @@ _nenhum item encontrado_
 | `notify_on_workflow_complete` | `supabase/migrations/20261217110000_avisos_do_banco_respeitam_a_preferencia.sql` |
 | `notify` | `supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql` |
 | `notify_on_enrichment` | `supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql` |
+| `notify` | `supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql` |
 
 ## N. Regras citadas em comentários do código
 
@@ -3985,6 +4002,7 @@ _nenhum item encontrado_
 | inatingível, não uma meta ambiciosa. Isolamos a regra aqui para permitir | `src/components/lux/monitoring/slaRiskAnalysis.ts` |
 | * Decide se o guia deve aparecer agora. Puro (só leitura de storage) para | `src/components/lux/onboarding/BoasVindasMembro.tsx` |
 | * Suspender/reativar vinculo. Ausente = sem permissao de escrita. */ | `src/components/lux/organizations/MemberRow.tsx` |
+| Suspenso nao acessa a organizacao: nao pode virar responsavel. | `src/components/lux/organizations/TransferRecordsDialog.tsx` |
 | * Render this when the user lacks the permission instead of nothing. */ | `src/components/lux/permissions/PermissionGate.tsx` |
 | * Habilita a edição (somente admin da organização). */ | `src/components/lux/permissions/PermissionsMatrix.tsx` |
 | aplica `has_permission` as tabelas de negocio. Integracoes, membros e | `src/components/lux/permissions/PermissionsMatrix.tsx` |
@@ -4209,5 +4227,4 @@ _nenhum item encontrado_
 | `estourouPrazo` é a prova de que o aborto veio do nosso prazo, e não de | `supabase/functions/_shared/fetch-timeout.ts` |
 | `json.result as T` são **conversão de tipo**, não validação — o TypeScript | `supabase/functions/_shared/forma-resposta.ts` |
 | * Parser CSV mínimo RFC 4180 — trata aspas e vírgulas dentro de campos. | `supabase/functions/_shared/gmaps-mapper.ts` |
-| prazo em vez de a função dormir esperando. | `supabase/functions/_shared/hiker-client.ts` |
-| … +324 linhas — lista completa em `context.json` | |
+| … +328 linhas — lista completa em `context.json` | |

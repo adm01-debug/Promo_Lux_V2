@@ -7,7 +7,7 @@
    "src/pages (15)"
   ],
   "componentes": [
-   "src/components (299)",
+   "src/components (300)",
    "src/pages (15)",
    "src/contexts (3)"
   ],
@@ -17,20 +17,20 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (97)",
+   "src/lib (98)",
    "src/contexts (3)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (397)",
-   "co-localizado (*.test) (28)",
-   "e2e/ (20)"
+   "co-localizado (__tests__) (405)",
+   "co-localizado (*.test) (29)",
+   "e2e/ (19)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/sql (15)",
-   "scripts/ci (6)",
+   "scripts/sql (18)",
+   "scripts/ci (7)",
    "scripts/inventario (4)"
   ],
   "docs": [
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (320)"
+  ".tsx (321)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(integracao): leva à main as entregas do plano de execução (#860)",
    "docs(e191-e193): retrato real do estado, instrucoes dos agentes e guias de migration/automacao/CHANGELOG (#834)",
    "chore(integracao): junta as ondas 5, Lusha e 6 sobre a main sem apagar o que entrou depois (#856)",
    "fix(front): acessibilidade e estados de erro de 4 telas da auditoria (#791)",
-   "test(a11y): guard de acessibilidade dos blocos clicaveis que faltava na main (#839)",
-   "chore(front): remover sobras de tela sem uso (E096) (#819)"
+   "test(a11y): guard de acessibilidade dos blocos clicaveis que faltava na main (#839)"
   ]
  },
  "pr_template": null,

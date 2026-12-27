@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "feb1a76cc8001cc8d2193baa4b29564d0e04aa02",
+  "sha": "8010146f5bfe0f3ba24ed8510582997cd3913faf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-27 14:41 UTC",
-  "files_total": 2162,
-  "code_files": 1859,
-  "code_lines": 264899
+  "generated_at": "2026-12-27 16:15 UTC",
+  "files_total": 2204,
+  "code_files": 1893,
+  "code_lines": 269675
  },
  "version": "1.3.2",
- "facts_hash": "bdbd5301ae9742c6",
+ "facts_hash": "fa6dcb8b2e677087",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -258,6 +258,14 @@
     ]
    },
    {
+    "file": ".github/workflows/guarda-producao.yml",
+    "name": "Guarda diario de producao",
+    "triggers": [
+     "schedule",
+     "workflow_dispatch"
+    ]
+   },
+   {
     "file": ".github/workflows/inventario-estado-semanal.yml",
     "name": "Inventário do estado real (semanal)",
     "triggers": [
@@ -272,14 +280,28 @@
      "schedule",
      "workflow_dispatch"
     ]
+   },
+   {
+    "file": ".github/workflows/tipos-do-banco.yml",
+    "name": "Tipos do banco",
+    "triggers": [
+     "pull_request",
+     "push",
+     "workflow_dispatch"
+    ]
+   },
+   {
+    "file": ".github/workflows/vigia-rotinas.yml",
+    "name": "Vigia de rotinas",
+    "triggers": []
    }
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 834,
-   ".sql": 524,
-   ".tsx": 457,
-   ".mjs": 31,
+   ".ts": 839,
+   ".sql": 546,
+   ".tsx": 462,
+   ".mjs": 33,
    ".py": 7,
    ".js": 5,
    ".cjs": 1
@@ -694,6 +716,13 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
+      "name": "pipedrive_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "place_id",
       "type": "string | null",
       "fk": "",
@@ -738,6 +767,13 @@
      {
       "name": "review_count",
       "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "salesforce_id",
+      "type": "string | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -2051,6 +2087,13 @@
       "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
      },
      {
+      "name": "api_rate_limit_override",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "last_known_ip",
       "type": "string | null",
       "fk": "",
@@ -2838,6 +2881,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261121083400_soft_delete_tabelas_negocio.sql"
+     },
+     {
+      "name": "interna",
+      "type": "boolean NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
      }
     ],
     "constraints": [],
@@ -3928,6 +3978,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260513165326_4ad435d8-1535-46a2-84a3-f3113621bbe1.sql"
+     },
+     {
+      "name": "interna",
+      "type": "boolean NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
      }
     ],
     "constraints": [],
@@ -4059,7 +4116,7 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20260423133137_5b637dfd-6a96-4239-a9a4-3a3711f01978.sql",
-    "comment": "Histórico de tentativas de polling/sincronização por conta de e-mail",
+    "comment": "Histórico das tentativas de sincronização de cada conta de e-mail: resultado, mensagens varridas e gravadas, nova tentativa, necessidade de reconectar, erro e duração.",
     "origin": "migration"
    },
    "oauth_sandbox_snapshots": {
@@ -4314,7 +4371,7 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20260423143453_ee5b0d4b-305d-4575-81d2-b038ba742828.sql",
-    "comment": "Histórico de alertas de taxa de OrgMismatchError. Evento webhook: security.org_violation_threshold",
+    "comment": "Alertas de organização que passou do limite de violações de isolamento (OrgMismatchError) numa janela de tempo: quantidade, tabelas mais atingidas e resultado do envio pelo webhook security.org_violation_threshold.",
     "origin": "migration"
    },
    "idempotency_keys": {
@@ -6572,6 +6629,20 @@
       "src": "supabase/migrations/20261221210000_crm_proprio_no_lugar_do_bitrix.sql"
      },
      {
+      "name": "card_stage",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "crm_card_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "email_validated_at",
       "type": "string | null",
       "fk": "",
@@ -7072,7 +7143,7 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20260715190111_34d421ca-d6a1-4754-ad88-4566225925c9.sql",
-    "comment": "Telemetria append-only. Índices secundários removidos em 2026-07-21 por 0 uso (idx_scan=0). Recriar quando dashboard de histórico for implementado.",
+    "comment": "Histórico do estado dos disjuntores por serviço externo: fechado, aberto ou meio aberto, quantidade de falhas e limite. Gravado por rotina do servidor e lido no monitoramento pelo administrador da plataforma.",
     "origin": "migration"
    },
    "circuit_breaker_alert_settings": {
@@ -8911,6 +8982,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261223010000_reaper_destrava_envio_ao_funil_proprio.sql"
+     },
+     {
+      "name": "bitrix_requeued",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "cnpj_requeued",
@@ -11174,7 +11252,8 @@
     ],
     "constraints": [
      "CONSTRAINT ip_allowlist_cidr_format CHECK ( cidr ~ '^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])(/(3[0-2]|[12]?[0-9]))?$' OR (position(':' in cidr) > 0 AND cidr ~ '^[0-9a-fA-F:]+(/[0-9]{1,3})?$') )",
-     "CONSTRAINT ip_allowlist_org_cidr_key UNIQUE (organization_id, cidr)"
+     "CONSTRAINT ip_allowlist_org_cidr_key UNIQUE (organization_id, cidr)",
+     "constraint ip_allowlist_cidr_inet CHECK (cidr::inet IS NOT NULL) NOT VALID"
     ],
     "src": "supabase/migrations/20261122220000_ip_allowlist.sql",
     "comment": "Faixas de IP (CIDR) liberadas para a organizacao quando o bloqueio por IP esta ligado.",
@@ -17089,16 +17168,6 @@
     "src": "supabase/migrations/20260715135053_8bd5f8d2-3d61-4cc7-9fb0-b59a874192f5.sql"
    },
    {
-    "name": "lss_select",
-    "table": "lusha_search_sessions",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "organization_id = public.default_org_for_current_user()",
-    "check": "",
-    "src": "supabase/migrations/20260715164000_search_sessions_redeclara.sql"
-   },
-   {
     "name": "lss_insert",
     "table": "lusha_search_sessions",
     "cmd": "INSERT",
@@ -17106,26 +17175,6 @@
     "mode": "permissive",
     "using": "",
     "check": "user_id = auth.uid() AND organization_id = public.default_org_for_current_user()",
-    "src": "supabase/migrations/20260715164000_search_sessions_redeclara.sql"
-   },
-   {
-    "name": "lss_update",
-    "table": "lusha_search_sessions",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "organization_id = public.default_org_for_current_user()",
-    "check": "",
-    "src": "supabase/migrations/20260715164000_search_sessions_redeclara.sql"
-   },
-   {
-    "name": "lss_delete",
-    "table": "lusha_search_sessions",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "organization_id = public.default_org_for_current_user()",
-    "check": "",
     "src": "supabase/migrations/20260715164000_search_sessions_redeclara.sql"
    },
    {
@@ -19987,6 +20036,36 @@
     "using": "public.is_org_member(id, auth.uid()) OR owner_id = auth.uid()",
     "check": "",
     "src": "supabase/migrations/20261224170000_criar_workspace_devolve_linha_do_owner.sql"
+   },
+   {
+    "name": "lss_select",
+    "table": "lusha_search_sessions",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql"
+   },
+   {
+    "name": "lss_update",
+    "table": "lusha_search_sessions",
+    "cmd": "UPDATE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "user_id = auth.uid() OR public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql"
+   },
+   {
+    "name": "lss_delete",
+    "table": "lusha_search_sessions",
+    "cmd": "DELETE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql"
    }
   ],
   "triggers": [
@@ -21510,6 +21589,33 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "name": "guard_api_key_interna",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "api_keys",
+    "function": "guard_api_key_interna",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "name": "marcar_log_de_chave_interna",
+    "when": "BEFORE INSERT",
+    "table": "api_request_logs",
+    "function": "marcar_log_de_chave_interna",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "name": "trg_organizations_dono_so_pela_rotina",
+    "when": "BEFORE UPDATE",
+    "table": "organizations",
+    "function": "guard_dono_da_organizacao",
+    "condition": "old.owner_id is distinct from new.owner_id",
+    "each": "row",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
    }
   ],
   "functions": {
@@ -21580,27 +21686,25 @@
    },
    "prevent_user_id_change": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.user_id IS DISTINCT FROM OLD.user_id THEN RAISE EXCEPTION 'Changing user_id is not allowed'; END IF; RETURN NEW; END;",
+    "body": "begin if new.user_id is distinct from old.user_id and not ( tg_table_name in ('companies', 'campaigns') and coalesce( current_setting('lux.reatribuicao_org', true) = to_jsonb(old)->>'organization_id', false ) ) then raise exception 'Changing user_id is not allowed'; end if; return new; end;",
     "raises": [
      "Changing user_id is not allowed"
     ],
-    "tables": [
-     "OLD"
-    ]
+    "tables": []
    },
    "has_org_role": {
     "args": "_org_id uuid, _user_id uuid, _min_role app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
+    "src": "supabase/migrations/20261227134003_has_org_role_concilia_vinculo_morto_e_gerente_a015.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS ( SELECT 1 FROM public.organization_members m JOIN public.organizations o ON o.id = m.organization_id WHERE m.organization_id = _org_id AND m.user_id = _user_id AND ( (m.deleted_at IS NULL AND m.scim_active) OR o.owner_id = _user_id ) AND ( _min_role = 'viewer'::app_role OR (_min_role = 'sdr'::app_role AND m.role IN ('sdr', 'admin')) OR (_min_role = 'admin'::app_role AND m.role = 'admin') ) );",
+    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS ( SELECT 1 FROM public.organization_members m JOIN public.organizations o ON o.id = m.organization_id WHERE m.organization_id = _org_id AND m.user_id = _user_id AND ( (m.deleted_at IS NULL AND m.scim_active) OR o.owner_id = _user_id ) AND ( _min_role = 'viewer'::app_role OR (_min_role = 'sdr'::app_role AND m.role IN ('sdr', 'manager', 'admin')) OR (_min_role = 'manager'::app_role AND m.role IN ('manager', 'admin')) OR (_min_role = 'admin'::app_role AND m.role = 'admin') ) );",
     "raises": [],
     "tables": [
      "organization_members",
@@ -21738,10 +21842,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261226021500_webhooks_contract_version.sql",
+    "src": "supabase/migrations/20261227134010_webhook_dispara_para_qualquer_membro_e074.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_event text; v_data jsonb; v_user_id uuid; v_org_id uuid; v_quando timestamptz := now(); v_entrega uuid; wh record; BEGIN v_event := TG_TABLE_NAME || '.' || lower(TG_OP); IF TG_OP = 'DELETE' THEN v_user_id := OLD.user_id; v_org_id := OLD.organization_id; v_data := to_jsonb(OLD); ELSE v_user_id := NEW.user_id; v_org_id := NEW.organization_id; v_data := to_jsonb(NEW); END IF; FOR wh IN SELECT id, contract_version FROM public.webhooks WHERE user_id = v_user_id AND organization_id = v_org_id AND active = true AND deleted_at IS NULL AND v_event = ANY(events) LOOP v_entrega := gen_random_uuid(); INSERT INTO public.webhook_deliveries (id, user_id, organization_id, webhook_id, event, payloa …",
+    "body": "DECLARE v_event text; v_data jsonb; v_payload jsonb; v_org_id uuid; v_quando timestamptz := now(); v_entrega uuid; wh record; BEGIN IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END; END IF; v_event := TG_TABLE_NAME || '.' || lower(TG_OP); IF TG_OP = 'DELETE' THEN v_org_id := OLD.organization_id; v_data := to_jsonb(OLD); ELSE v_org_id := NEW.organization_id; v_data := to_jsonb(NEW); END IF; FOR wh IN SELECT w.id, w.user_id, to_jsonb(w) ->> 'contract_version' AS contract_version FROM public.webhooks w WHERE w.organization_id = v_org_id AND w.active = true AND w.deleted_at IS NULL AND v_event = ANY(w.events) LOOP v_entrega …",
     "raises": [],
     "tables": [
      "webhook_deliveries",
@@ -21800,10 +21904,10 @@
     "args": "",
     "returns": "TABLE(table_name text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206120000_guard_centralizado_aplicado.sql",
+    "src": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN PERFORM public.assert_service_or_admin(); RETURN QUERY SELECT c.relname::text FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname='public' AND c.relkind='r' AND c.relrowsecurity=true ORDER BY c.relname; END;",
+    "body": "BEGIN PERFORM public.assert_service_or_platform_admin(); RETURN QUERY SELECT c.relname::text FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname='public' AND c.relkind='r' AND c.relrowsecurity=true ORDER BY c.relname; END;",
     "raises": [],
     "tables": [
      "pg_class",
@@ -21849,10 +21953,10 @@
     "args": "_table_name text",
     "returns": "TABLE(column_name text, data_type text, udt_name text, is_nullable boolean, has_default boolean, column_default text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
+    "src": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN PERFORM public.assert_service_or_admin(); RETURN QUERY SELECT c.column_name::text, c.data_type::text, c.udt_name::text, (c.is_nullable='YES') AS is_nullable, (c.column_default IS NOT NULL) AS has_default, c.column_default::text FROM information_schema.columns c WHERE c.table_schema='public' AND c.table_name=_table_name ORDER BY c.ordinal_position; END;",
+    "body": "BEGIN PERFORM public.assert_service_or_platform_admin(); RETURN QUERY SELECT c.column_name::text, c.data_type::text, c.udt_name::text, (c.is_nullable='YES') AS is_nullable, (c.column_default IS NOT NULL) AS has_default, c.column_default::text FROM information_schema.columns c WHERE c.table_schema='public' AND c.table_name=_table_name ORDER BY c.ordinal_position; END;",
     "raises": [],
     "tables": [
      "information_schema"
@@ -22143,10 +22247,10 @@
     "args": "",
     "returns": "TABLE(table_name text, live_rows bigint, total_bytes bigint, breached boolean, advisory_created boolean)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217230900_aviso_de_plataforma_com_organizacao_a032.sql",
+    "src": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_pol public.partition_policies; v_rows bigint; v_bytes bigint; v_breach boolean; v_recent timestamptz; v_created boolean; v_reco text; v_admin uuid; BEGIN PERFORM public.assert_service_or_admin(); FOR v_pol IN SELECT * FROM public.partition_policies WHERE enabled = true LOOP IF to_regclass('public.' || v_pol.table_name) IS NULL THEN CONTINUE; END IF; SELECT COALESCE(s.n_live_tup, 0) INTO v_rows FROM pg_stat_user_tables s WHERE s.schemaname = 'public' AND s.relname = v_pol.table_name; v_rows := COALESCE(v_rows, 0); v_bytes := pg_total_relation_size(('public.' || v_pol.table_name)::regclass); v_breach := (v_rows >= v_pol.threshold_rows) OR (v_bytes >= v_pol.threshold_bytes); v_created …",
+    "body": "DECLARE v_pol public.partition_policies; v_rows bigint; v_bytes bigint; v_breach boolean; v_recent timestamptz; v_created boolean; v_reco text; v_admin uuid; BEGIN PERFORM public.assert_service_or_platform_admin(); FOR v_pol IN SELECT * FROM public.partition_policies WHERE enabled = true LOOP IF to_regclass('public.' || v_pol.table_name) IS NULL THEN CONTINUE; END IF; SELECT COALESCE(s.n_live_tup, 0) INTO v_rows FROM pg_stat_user_tables s WHERE s.schemaname = 'public' AND s.relname = v_pol.table_name; v_rows := COALESCE(v_rows, 0); v_bytes := pg_total_relation_size(('public.' || v_pol.table_name)::regclass); v_breach := (v_rows >= v_pol.threshold_rows) OR (v_bytes >= v_pol.threshold_bytes); …",
     "raises": [],
     "tables": [
      "notifications",
@@ -22342,34 +22446,6 @@
      "cooldown_hours deve estar entre 1 e 168"
     ],
     "tables": []
-   },
-   "api_latency_stats": {
-    "args": "_hours integer DEFAULT 24, _limit integer DEFAULT 20",
-    "returns": "TABLE(\n  path text,\n  requests bigint,\n  errors bigint,\n  error_rate numeric,\n  p50_ms numeric,\n  p95_ms numeric,\n  p99_ms numeric,\n  max_ms integer,\n  avg_ms numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261124150000_api_error_rate_apenas_5xx.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT l.path, count(*)::bigint AS requests, count(*) FILTER (WHERE l.status_code >= 500)::bigint AS errors, ROUND(100.0 * count(*) FILTER (WHERE l.status_code >= 500) / NULLIF(count(*), 0), 2) AS error_rate, ROUND(percentile_cont(0.50) WITHIN GROUP (ORDER BY l.duration_ms)::numeric, 1) AS p50_ms, ROUND(percentile_cont(0.95) WITHIN GROUP (ORDER BY l.duration_ms)::numeric, 1) AS p95_ms, ROUND(percentile_cont(0.99) WITHIN GROUP (ORDER BY l.duration_ms)::numeric, 1) AS p99_ms, max(l.duration_ms) AS max_ms, ROUND(avg(l.duration_ms)::numeric, 1) AS avg_ms FROM public.api_request_logs l WHERE auth.uid() IS NOT NULL AND l.organization_id IS NOT NULL AND public.is_org_member(l.organization_id, auth. …",
-    "raises": [],
-    "tables": [
-     "api_request_logs"
-    ]
-   },
-   "api_latency_trend": {
-    "args": "_hours integer DEFAULT 24, _bucket_minutes integer DEFAULT 60",
-    "returns": "TABLE(\n  bucket timestamp with time zone,\n  requests bigint,\n  errors bigint,\n  error_rate numeric,\n  p50_ms numeric,\n  p95_ms numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261124150000_api_error_rate_apenas_5xx.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "WITH win AS ( SELECT GREATEST(_hours, 1) AS h, GREATEST(LEAST(_bucket_minutes, 1440), 5) AS bm ), logs AS ( SELECT to_timestamp( floor(extract(epoch FROM l.created_at) / (w.bm * 60)) * (w.bm * 60) ) AS bucket, l.duration_ms, l.status_code FROM public.api_request_logs l, win w WHERE l.created_at >= now() - make_interval(hours => w.h) AND l.organization_id IS NOT NULL AND public.is_org_member(l.organization_id, auth.uid()) ) SELECT logs.bucket, count(*)::bigint AS requests, count(*) FILTER (WHERE logs.status_code >= 500)::bigint AS errors, ROUND(100.0 * count(*) FILTER (WHERE logs.status_code >= 500) / NULLIF(count(*), 0), 2) AS error_rate, ROUND(percentile_cont(0.5) WITHIN GROUP (ORDER BY log …",
-    "raises": [],
-    "tables": [
-     "api_request_logs",
-     "l",
-     "logs"
-    ]
    },
    "validate_api_latency_alert_settings": {
     "args": "",
@@ -22910,10 +22986,10 @@
     "args": "_window_hours integer DEFAULT 24",
     "returns": "TABLE(total_requests bigint, error_count bigint, error_rate_pct numeric, p95_latency_ms numeric, backlog_pending bigint)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206120000_guard_centralizado_aplicado.sql",
+    "src": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_total BIGINT := 0; v_errors BIGINT := 0; v_p95 NUMERIC := NULL; v_backlog BIGINT := 0; BEGIN PERFORM public.assert_service_or_admin(); BEGIN EXECUTE format($q$SELECT count(*), count(*) FILTER (WHERE status_code IS NULL OR status_code >= 500), NULL FROM net._http_response WHERE created >= now() - ($1 || ' hours')::interval$q$) INTO v_total, v_errors, v_p95 USING _window_hours; EXCEPTION WHEN OTHERS THEN v_total := 0; v_errors := 0; v_p95 := NULL; END; BEGIN EXECUTE 'SELECT count(*) FROM net.http_request_queue' INTO v_backlog; EXCEPTION WHEN OTHERS THEN v_backlog := 0; END; RETURN QUERY SELECT v_total, v_errors, CASE WHEN v_total > 0 THEN ROUND(100.0 * v_errors / v_total, 2) ELSE 0:: …",
+    "body": "DECLARE v_total BIGINT := 0; v_errors BIGINT := 0; v_p95 NUMERIC := NULL; v_backlog BIGINT := 0; BEGIN PERFORM public.assert_service_or_platform_admin(); BEGIN EXECUTE format($q$SELECT count(*), count(*) FILTER (WHERE status_code IS NULL OR status_code >= 500), NULL FROM net._http_response WHERE created >= now() - ($1 || ' hours')::interval$q$) INTO v_total, v_errors, v_p95 USING _window_hours; EXCEPTION WHEN OTHERS THEN v_total := 0; v_errors := 0; v_p95 := NULL; END; BEGIN EXECUTE 'SELECT count(*) FROM net.http_request_queue' INTO v_backlog; EXCEPTION WHEN OTHERS THEN v_backlog := 0; END; RETURN QUERY SELECT v_total, v_errors, CASE WHEN v_total > 0 THEN ROUND(100.0 * v_errors / v_total, 2) …",
     "raises": [],
     "tables": [
      "net",
@@ -23651,10 +23727,10 @@
     "args": "_ip text, _cidr text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261122220000_ip_allowlist.sql",
+    "src": "supabase/migrations/20261227134002_ip_in_cidr_compara_ipv6_como_endereco_a020.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE _prefixlen int; _net text; _ip_num bigint; _cidr_num bigint; _mask bigint; _octets text[]; _i int; BEGIN IF _ip IS NULL OR _cidr IS NULL THEN RETURN false; END IF; IF position(':' in _ip) > 0 OR position(':' in _cidr) > 0 THEN IF position('/' in _cidr) = 0 THEN RETURN lower(_ip) = lower(_cidr); END IF; RETURN starts_with(lower(_ip), split_part(lower(_cidr), '/', 1)); END IF; _net := split_part(_cidr, '/', 1); _prefixlen := CASE WHEN position('/' in _cidr) > 0 THEN split_part(_cidr, '/', 2)::int ELSE 32 END; IF _prefixlen < 0 OR _prefixlen > 32 THEN RETURN false; END IF; BEGIN _octets := string_to_array(_ip, '.'); IF array_length(_octets, 1) <> 4 THEN RETURN false; END IF; _ip_num := …",
+    "body": "BEGIN IF _ip IS NULL OR _cidr IS NULL OR position('/' in _ip) > 0 THEN RETURN false; END IF; RETURN _ip::inet <<= _cidr::inet; EXCEPTION WHEN data_exception THEN RETURN false; END;",
     "raises": [],
     "tables": []
    },
@@ -24447,18 +24523,18 @@
     "args": "_key_hash TEXT, _limit INTEGER DEFAULT NULL",
     "returns": "TABLE(\n  key_id UUID,\n  user_id UUID,\n  scopes TEXT[],\n  prefix TEXT,\n  organization_id UUID,\n  allowed BOOLEAN,\n  current_count INTEGER,\n  reset_at TIMESTAMPTZ\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_key RECORD; v_window TIMESTAMPTZ := date_trunc('hour', now()); v_org_count INTEGER; v_limit INTEGER; BEGIN SELECT k.id, k.user_id, k.scopes, k.prefix, k.organization_id INTO v_key FROM public.api_keys k WHERE k.key_hash = _key_hash AND k.active = true AND (k.expires_at IS NULL OR k.expires_at > now()) LIMIT 1; IF NOT FOUND THEN RETURN; END IF; UPDATE public.api_keys SET last_used_at = now() WHERE id = v_key.id; INSERT INTO public.api_rate_limits (api_key_id, window_start, count) VALUES (v_key.id, v_window, 1) ON CONFLICT (api_key_id, window_start) DO UPDATE SET count = public.api_rate_limits.count + 1, updated_at = now(); INSERT INTO public.api_org_rate_limits (organization_id, win …",
+    "body": "DECLARE v_key RECORD; v_window TIMESTAMPTZ := date_trunc('hour', now()); v_count INTEGER; v_limit INTEGER; BEGIN SELECT k.id, k.user_id, k.scopes, k.prefix, k.organization_id, k.interna INTO v_key FROM public.api_keys k WHERE k.key_hash = _key_hash AND k.active = true AND (k.expires_at IS NULL OR k.expires_at > now()) LIMIT 1; IF NOT FOUND THEN RETURN; END IF; UPDATE public.api_keys SET last_used_at = now() WHERE id = v_key.id; INSERT INTO public.api_rate_limits (api_key_id, window_start, count) VALUES (v_key.id, v_window, 1) ON CONFLICT (api_key_id, window_start) DO UPDATE SET count = public.api_rate_limits.count + 1, updated_at = now() RETURNING count INTO v_count; IF NOT v_key.interna THE …",
     "raises": [],
     "tables": [
      "SET",
      "api_keys",
      "api_org_rate_limits",
      "api_rate_limits",
-     "v_key",
-     "v_org_count"
+     "v_count",
+     "v_key"
     ]
    },
    "public_api_me": {
@@ -24809,10 +24885,10 @@
     "args": "query text, max_rows integer DEFAULT 1000",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_sql text := btrim(coalesce(query, '')); v_sem_string text; resultado jsonb; BEGIN v_sql := btrim(rtrim(v_sql, ';')); IF v_sql = '' THEN RAISE EXCEPTION 'run_readonly_query: consulta vazia' USING ERRCODE = '22023'; END IF; v_sem_string := regexp_replace(v_sql, '''(?:[^'']|'''')*''', '''''', 'g'); IF v_sem_string !~* '^(select|with)\\s' THEN RAISE EXCEPTION 'run_readonly_query: apenas SELECT e WITH sao aceitos' USING ERRCODE = '42501'; END IF; IF v_sem_string ~* '\\m(insert|update|delete|merge|drop|truncate|alter|create|grant|revoke|copy|call|vacuum|reindex|refresh|comment|prepare|execute|lock|listen|notify|import|security|do)\\M' THEN RAISE EXCEPTION 'run_readonly_query: comando de esc …",
+    "body": "DECLARE v_sql text := btrim(coalesce(query, '')); v_sem_string text; c refcursor; resultado jsonb; BEGIN v_sql := btrim(rtrim(v_sql, ';')); IF v_sql = '' THEN RAISE EXCEPTION 'run_readonly_query: consulta vazia' USING ERRCODE = '22023'; END IF; v_sem_string := regexp_replace(v_sql, '''(?:[^'']|'''')*''', '''''', 'g'); IF v_sem_string !~* '^(select|with)\\s' THEN RAISE EXCEPTION 'run_readonly_query: apenas SELECT e WITH sao aceitos' USING ERRCODE = '42501'; END IF; IF v_sem_string ~* '\\m(insert|update|delete|merge|drop|truncate|alter|create|grant|revoke|copy|call|vacuum|reindex|refresh|comment|prepare|execute|lock|listen|notify|import|security|do)\\M' THEN RAISE EXCEPTION 'run_readonly_query: c …",
     "raises": [
      "run_readonly_query: consulta vazia",
      "run_readonly_query: apenas SELECT e WITH sao aceitos",
@@ -24828,10 +24904,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
+    "src": "supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_job record; v_ultima timestamptz; v_ultimas jsonb; v_limite integer; v_org uuid; v_admin uuid; v_avisos integer := 0; begin if not exists (select 1 from pg_extension where extname = 'pg_cron') then return 0; end if; select coalesce(jsonb_object_agg(d.jobid::text, d.ultima), jsonb_build_object()) into v_ultimas from ( select jobid, max(start_time) as ultima from cron.job_run_details group by jobid ) d; for v_job in select j.jobid, j.jobname, j.schedule, e.intervalo_minutos, e.tolerancia_minutos from cron.job j left join public.cron_job_esperado e on e.jobname = j.jobname and e.ativo where j.jobname is distinct from 'crons-parados-horario' loop v_limite := greatest( coalesce(v_job.in …",
+    "body": "declare v_job record; v_ultima timestamptz; v_ultimas jsonb; v_limite integer; v_org uuid; v_admin uuid; v_avisos integer := 0; begin if not exists (select 1 from pg_extension where extname = 'pg_cron') then return 0; end if; select coalesce(jsonb_object_agg(d.jobid::text, d.ultima), jsonb_build_object()) into v_ultimas from ( select jobid, max(start_time) as ultima from cron.job_run_details group by jobid ) d; for v_job in select j.jobid, j.jobname, j.schedule, e.intervalo_minutos, e.tolerancia_minutos from cron.job j left join public.cron_job_esperado e on e.jobname = j.jobname and e.ativo where j.active and j.jobname is distinct from 'crons-parados-horario' loop if v_job.intervalo_minutos …",
     "raises": [],
     "tables": [
      "api_latency_alert_settings",
@@ -25667,18 +25743,19 @@
     "args": "p_org uuid, p_de uuid, p_para uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_empresas integer := 0; v_negocios integer := 0; v_tarefas integer := 0; v_atividades integer := 0; begin if auth.uid() is null then raise exception 'sem sessao' using errcode = '42501'; end if; if not public.has_org_role(p_org, auth.uid(), 'admin') then raise exception 'somente admin da organizacao pode reatribuir registros' using errcode = '42501'; end if; if p_de = p_para then raise exception 'origem e destino sao o mesmo usuario' using errcode = '22023'; end if; if not exists ( select 1 from public.organization_members m where m.organization_id = p_org and m.user_id = p_para ) then raise exception 'o destino precisa ser membro da organizacao' using errcode = '22023'; end if; if …",
+    "body": "declare v_empresas integer := 0; v_negocios integer := 0; v_tarefas integer := 0; v_atividades integer := 0; v_campanhas integer := 0; begin if auth.uid() is null then raise exception 'sem sessao' using errcode = '42501'; end if; if not public.has_org_role(p_org, auth.uid(), 'admin') then raise exception 'somente admin da organizacao pode reatribuir registros' using errcode = '42501'; end if; if p_de = p_para then raise exception 'origem e destino sao o mesmo usuario' using errcode = '22023'; end if; if not exists ( select 1 from public.organization_members m where m.organization_id = p_org and m.user_id = p_para ) then raise exception 'o destino precisa ser membro da organizacao' using errc …",
     "raises": [
      "sem sessao",
      "somente admin da organizacao pode reatribuir registros",
      "origem e destino sao o mesmo usuario",
      "o destino precisa ser membro da organizacao",
-     "a origem nao e membro da organizacao"
+     "a origem nao e membro nem tem registros na organizacao"
     ],
     "tables": [
+     "campaigns",
      "companies",
      "deal_activities",
      "deal_tasks",
@@ -26012,10 +26089,10 @@
     "args": "_channel_id uuid",
     "returns": "table (\n  id uuid,\n  organization_id uuid,\n  channel text,\n  name text,\n  account_ref text,\n  from_number text,\n  is_active boolean,\n  secret_plain text\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_org uuid; v_role text; begin v_role := coalesce( current_setting('request.jwt.claim.role', true), (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role') ); select mc.organization_id into v_org from public.message_channels mc where mc.id = _channel_id and mc.deleted_at is null; if v_org is null then return; end if; if coalesce(v_role, '') <> 'service_role' and not public.has_org_role(v_org, auth.uid(), 'manager'::public.app_role) then raise exception 'sem permissao para usar a credencial deste canal' using errcode = '42501'; end if; return query select mc.id, mc.organization_id, mc.channel, mc.name, mc.account_ref, mc.from_number, mc.is_active, pgp_sym_decrypt(d …",
+    "body": "declare v_org uuid; v_role text; begin v_role := coalesce( nullif(current_setting('request.jwt.claim.role', true), ''), (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role') ); select mc.organization_id into v_org from public.message_channels mc where mc.id = _channel_id and mc.deleted_at is null; if v_org is null then return; end if; if coalesce(v_role, '') <> 'service_role' and not public.has_org_role(v_org, auth.uid(), 'manager'::public.app_role) then raise exception 'sem permissao para usar a credencial deste canal' using errcode = '42501'; end if; return query select mc.id, mc.organization_id, mc.channel, mc.name, mc.account_ref, mc.from_number, mc.is_active, pgp_s …",
     "raises": [
      "sem permissao para usar a credencial deste canal"
     ],
@@ -26382,12 +26459,12 @@
    },
    "cron_http_resumo": {
     "args": "p_horas integer DEFAULT 24",
-    "returns": "TABLE (\n  jobname        text,\n  chamadas       bigint,\n  falhas         bigint,\n  timeouts       bigint,\n  ultimo_status  integer,\n  ultimo_erro    text,\n  ultima_chamada timestamptz,\n  ultima_falha   timestamptz\n)",
+    "returns": "TABLE(jobname text, chamadas bigint, falhas bigint, timeouts bigint, ultimo_status integer, ultimo_erro text, ultima_chamada timestamp with time zone, ultima_falha timestamp with time zone)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217090000_resumo_http_do_cron_na_tela.sql",
+    "src": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_horas integer := least(greatest(coalesce(p_horas, 24), 1), 168); v_desde timestamptz; BEGIN PERFORM public.assert_service_or_admin(); v_desde := now() - make_interval(hours => v_horas); RETURN QUERY WITH janela AS ( SELECT a.jobname, a.status_code, a.timed_out, a.error_msg, a.response_created, (a.status_code IS NULL OR a.status_code >= 400 OR a.timed_out) AS falhou FROM public.cron_http_archive a WHERE a.response_created >= v_desde ) SELECT COALESCE(j.jobname, '(sem rotina)')::text, COUNT(*)::bigint, COUNT(*) FILTER (WHERE j.falhou)::bigint, COUNT(*) FILTER (WHERE j.timed_out)::bigint, (ARRAY_AGG(j.status_code ORDER BY j.response_created DESC))[1], (ARRAY_AGG(j.error_msg ORDER BY j …",
+    "body": "DECLARE v_horas integer := least(greatest(coalesce(p_horas, 24), 1), 168); v_desde timestamptz; BEGIN PERFORM public.assert_service_or_platform_admin(); v_desde := now() - make_interval(hours => v_horas); RETURN QUERY WITH janela AS ( SELECT a.jobname, a.status_code, a.timed_out, a.error_msg, a.response_created, (a.status_code IS NULL OR a.status_code >= 400 OR a.timed_out) AS falhou FROM public.cron_http_archive a WHERE a.response_created >= v_desde ) SELECT COALESCE(j.jobname, '(sem rotina)')::text, COUNT(*)::bigint, COUNT(*) FILTER (WHERE j.falhou)::bigint, COUNT(*) FILTER (WHERE j.timed_out)::bigint, (ARRAY_AGG(j.status_code ORDER BY j.response_created DESC))[1], (ARRAY_AGG(j.error_msg O …",
     "raises": [],
     "tables": [
      "cron_http_archive",
@@ -26844,6 +26921,110 @@
     "search_path": true,
     "body": "SELECT CASE WHEN coalesce(lower(btrim(_contract_version)), 'v1') = 'v2' THEN jsonb_build_object( 'contract_version', 'v2', 'id', _delivery_id, 'type', _event, 'occurred_at', _occurred_at, 'organization_id', _organization_id, 'data', _data ) ELSE jsonb_build_object( 'event', _event, 'data', _data, 'timestamp', _occurred_at ) END;",
     "raises": [],
+    "tables": []
+   },
+   "guard_api_key_interna": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF current_user IN ('anon', 'authenticated') THEN IF TG_OP = 'INSERT' THEN IF NEW.interna THEN RAISE EXCEPTION 'chave interna so pode ser marcada pelo servidor' USING ERRCODE = '42501'; END IF; ELSIF NEW.interna IS DISTINCT FROM OLD.interna OR (OLD.interna AND NEW.key_hash IS DISTINCT FROM OLD.key_hash) THEN RAISE EXCEPTION 'chave interna so pode ser alterada pelo servidor' USING ERRCODE = '42501'; END IF; END IF; RETURN NEW; END;",
+    "raises": [
+     "chave interna so pode ser marcada pelo servidor",
+     "chave interna so pode ser alterada pelo servidor"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "marcar_log_de_chave_interna": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.interna := COALESCE( (SELECT k.interna FROM public.api_keys k WHERE k.id = NEW.api_key_id), false); RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "api_keys"
+    ]
+   },
+   "api_latency_stats": {
+    "args": "_hours integer DEFAULT 24, _limit integer DEFAULT 20, _incluir_internos boolean DEFAULT false",
+    "returns": "TABLE(\n  path text,\n  requests bigint,\n  errors bigint,\n  error_rate numeric,\n  p50_ms numeric,\n  p95_ms numeric,\n  p99_ms numeric,\n  max_ms integer,\n  avg_ms numeric\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT l.path, count(*)::bigint AS requests, count(*) FILTER (WHERE l.status_code >= 500)::bigint AS errors, ROUND(100.0 * count(*) FILTER (WHERE l.status_code >= 500) / NULLIF(count(*), 0), 2) AS error_rate, ROUND(percentile_cont(0.50) WITHIN GROUP (ORDER BY l.duration_ms)::numeric, 1) AS p50_ms, ROUND(percentile_cont(0.95) WITHIN GROUP (ORDER BY l.duration_ms)::numeric, 1) AS p95_ms, ROUND(percentile_cont(0.99) WITHIN GROUP (ORDER BY l.duration_ms)::numeric, 1) AS p99_ms, max(l.duration_ms) AS max_ms, ROUND(avg(l.duration_ms)::numeric, 1) AS avg_ms FROM public.api_request_logs l WHERE auth.uid() IS NOT NULL AND l.organization_id IS NOT NULL AND public.is_org_member(l.organization_id, auth. …",
+    "raises": [],
+    "tables": [
+     "api_request_logs"
+    ]
+   },
+   "api_latency_trend": {
+    "args": "_hours integer DEFAULT 24, _bucket_minutes integer DEFAULT 60, _incluir_internos boolean DEFAULT false",
+    "returns": "TABLE(\n  bucket timestamp with time zone,\n  requests bigint,\n  errors bigint,\n  error_rate numeric,\n  p50_ms numeric,\n  p95_ms numeric\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH win AS ( SELECT GREATEST(_hours, 1) AS h, GREATEST(LEAST(_bucket_minutes, 1440), 5) AS bm ), logs AS ( SELECT to_timestamp( floor(extract(epoch FROM l.created_at) / (w.bm * 60)) * (w.bm * 60) ) AS bucket, l.duration_ms, l.status_code FROM public.api_request_logs l, win w WHERE l.created_at >= now() - make_interval(hours => w.h) AND l.organization_id IS NOT NULL AND public.is_org_member(l.organization_id, auth.uid()) AND (_incluir_internos OR NOT l.interna) ) SELECT logs.bucket, count(*)::bigint AS requests, count(*) FILTER (WHERE logs.status_code >= 500)::bigint AS errors, ROUND(100.0 * count(*) FILTER (WHERE logs.status_code >= 500) / NULLIF(count(*), 0), 2) AS error_rate, ROUND(percen …",
+    "raises": [],
+    "tables": [
+     "api_request_logs",
+     "l",
+     "logs"
+    ]
+   },
+   "chamar_edge": {
+    "args": "nome text, corpo jsonb default '{}'::jsonb, cabecalhos jsonb default null, timeout_milliseconds integer default 5000, metodo text default 'POST'",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227134012_chamar_edge_endereco_no_vault_a141.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "declare v_base text; v_url text; v_cabecalhos jsonb := cabecalhos; begin select rtrim(decrypted_secret, '/') into v_base from vault.decrypted_secrets where name = 'SUPABASE_URL'; if coalesce(v_base, '') = '' then return null; end if; v_url := v_base || '/functions/v1/' || nome; if v_cabecalhos is null then v_cabecalhos := jsonb_build_object( 'Content-Type', 'application/json', 'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY') ); end if; if metodo = 'GET' then return net.http_get(url := v_url, headers := v_cabeca …",
+    "raises": [],
+    "tables": [
+     "v_base",
+     "vault"
+    ]
+   },
+   "contar_registros_do_membro": {
+    "args": "p_org uuid, p_de uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if auth.uid() is null then raise exception 'sem sessao' using errcode = '42501'; end if; if not public.has_org_role(p_org, auth.uid(), 'admin') then raise exception 'somente admin da organizacao pode contar registros de um membro' using errcode = '42501'; end if; return jsonb_build_object( 'empresas', (select count(*) from public.companies where organization_id = p_org and user_id = p_de), 'negocios', (select count(*) from public.deals where organization_id = p_org and user_id = p_de), 'tarefas', (select count(*) from public.deal_tasks where organization_id = p_org and user_id = p_de), 'atividades', (select count(*) from public.deal_activities where organization_id = p_org and user_id …",
+    "raises": [
+     "sem sessao",
+     "somente admin da organizacao pode contar registros de um membro"
+    ],
+    "tables": [
+     "campaigns",
+     "companies",
+     "deal_activities",
+     "deal_tasks",
+     "deals"
+    ]
+   },
+   "guard_dono_da_organizacao": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "begin if current_user in ('anon', 'authenticated') then raise exception 'o dono da organizacao so muda pela rotina transferir_propriedade' using errcode = '42501'; end if; return new; end;",
+    "raises": [
+     "o dono da organizacao so muda pela rotina transferir_propriedade"
+    ],
     "tables": []
    },
    "atuar_como": {
@@ -30947,6 +31128,110 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "name": "idx_campaign_meetings_campaign_id",
+    "table": "campaign_meetings",
+    "columns": "campaign_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql"
+   },
+   {
+    "name": "idx_campaign_meetings_deal_id",
+    "table": "campaign_meetings",
+    "columns": "deal_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql"
+   },
+   {
+    "name": "idx_consent_records_created_by",
+    "table": "consent_records",
+    "columns": "created_by",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql"
+   },
+   {
+    "name": "idx_consent_records_stakeholder_id",
+    "table": "consent_records",
+    "columns": "stakeholder_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql"
+   },
+   {
+    "name": "idx_deal_tasks_assigned_to",
+    "table": "deal_tasks",
+    "columns": "assigned_to",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql"
+   },
+   {
+    "name": "idx_feature_flags_organization_id",
+    "table": "feature_flags",
+    "columns": "organization_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql"
+   },
+   {
+    "name": "idx_message_channels_created_by",
+    "table": "message_channels",
+    "columns": "created_by",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql"
+   },
+   {
+    "name": "idx_message_logs_channel_id",
+    "table": "message_logs",
+    "columns": "channel_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql"
+   },
+   {
+    "name": "idx_message_logs_user_id",
+    "table": "message_logs",
+    "columns": "user_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql"
+   },
+   {
+    "name": "idx_oauth_state_nonces_organization_id",
+    "table": "oauth_state_nonces",
+    "columns": "organization_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql"
+   },
+   {
+    "name": "idx_organizations_plan_id",
+    "table": "organizations",
+    "columns": "plan_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql"
+   },
+   {
+    "name": "idx_qa_ingest_tokens_created_by",
+    "table": "qa_ingest_tokens",
+    "columns": "created_by",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql"
+   },
+   {
+    "name": "idx_qa_ingest_tokens_created_by",
+    "table": "qa_ingest_tokens",
+    "columns": "created_by",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql"
    }
   ],
   "cron_jobs": [
@@ -31553,6 +31838,24 @@
    "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
    "supabase/migrations/20261225120000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20261226021500_webhooks_contract_version.sql",
+   "supabase/migrations/20261227134000_revoga_funcoes_so_de_servidor_e016.sql",
+   "supabase/migrations/20261227134001_visoes_de_diagnostico_com_invoker_e023.sql",
+   "supabase/migrations/20261227134002_ip_in_cidr_compara_ipv6_como_endereco_a020.sql",
+   "supabase/migrations/20261227134003_has_org_role_concilia_vinculo_morto_e_gerente_a015.sql",
+   "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql",
+   "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
+   "supabase/migrations/20261227134006_historico_decisores_empresa_das_linhas_antigas_e053.sql",
+   "supabase/migrations/20261227134007_valida_moeda_dos_negocios_a038.sql",
+   "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql",
+   "supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql",
+   "supabase/migrations/20261227134010_webhook_dispara_para_qualquer_membro_e074.sql",
+   "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+   "supabase/migrations/20261227134012_chamar_edge_endereco_no_vault_a141.sql",
+   "supabase/migrations/20261227134013_rotinas_http_usam_chamar_edge_a141.sql",
+   "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
+   "supabase/migrations/20261227134015_descreve_3_tabelas_e_2_visoes_e148.sql",
+   "supabase/migrations/20261227134016_realtime_publica_tabelas_da_tela_e035.sql",
+   "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -43402,6 +43705,150 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261226021500_webhooks_contract_version.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "mcp_leitor",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_crons_parados",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verificar_crons_parados",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "guard_api_key_interna",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "marcar_log_de_chave_interna",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "api_latency_stats",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "api_latency_stats",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "api_latency_trend",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "api_latency_trend",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "chamar_edge",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227134012_chamar_edge_endereco_no_vault_a141.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "contar_registros_do_membro",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "contar_registros_do_membro",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "contar_registros_do_membro",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guard_dono_da_organizacao",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guard_dono_da_organizacao",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guard_dono_da_organizacao",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
    }
   ],
   "raises": [
@@ -43409,11 +43856,6 @@
     "function": "validate_ipc_score",
     "msg": "ipc_score must be between 0 and 100, got %",
     "src": "supabase/migrations/20260403184048_3c59e2f7-1cf4-45f9-8c02-cd5b6bddadee.sql"
-   },
-   {
-    "function": "prevent_user_id_change",
-    "msg": "Changing user_id is not allowed",
-    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
    },
    {
     "function": "enqueue_scrape_task",
@@ -44256,31 +44698,6 @@
     "src": "supabase/migrations/20261207140000_leitura_de_saude_do_sistema.sql"
    },
    {
-    "function": "reatribuir_registros",
-    "msg": "sem sessao",
-    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
-   },
-   {
-    "function": "reatribuir_registros",
-    "msg": "somente admin da organizacao pode reatribuir registros",
-    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
-   },
-   {
-    "function": "reatribuir_registros",
-    "msg": "origem e destino sao o mesmo usuario",
-    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
-   },
-   {
-    "function": "reatribuir_registros",
-    "msg": "o destino precisa ser membro da organizacao",
-    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
-   },
-   {
-    "function": "reatribuir_registros",
-    "msg": "a origem nao e membro da organizacao",
-    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
-   },
-   {
     "function": "transferir_propriedade",
     "msg": "sem sessao",
     "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
@@ -44438,11 +44855,6 @@
    {
     "function": "message_channel_save",
     "msg": "apenas manager/admin altera canal",
-    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
-   },
-   {
-    "function": "message_channel_secret",
-    "msg": "sem permissao para usar a credencial deste canal",
     "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
    },
    {
@@ -44696,31 +45108,6 @@
     "src": "supabase/migrations/20261217210000_matriz_de_permissoes_valendo_no_banco_a008.sql"
    },
    {
-    "function": "run_readonly_query",
-    "msg": "run_readonly_query: consulta vazia",
-    "src": "supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql"
-   },
-   {
-    "function": "run_readonly_query",
-    "msg": "run_readonly_query: apenas SELECT e WITH sao aceitos",
-    "src": "supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql"
-   },
-   {
-    "function": "run_readonly_query",
-    "msg": "run_readonly_query: comando de escrita ou DDL nao permitido",
-    "src": "supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql"
-   },
-   {
-    "function": "run_readonly_query",
-    "msg": "run_readonly_query: leitura de cofre, autenticacao ou credencial nao permitida",
-    "src": "supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql"
-   },
-   {
-    "function": "run_readonly_query",
-    "msg": "run_readonly_query: apenas uma instrucao por chamada",
-    "src": "supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql"
-   },
-   {
     "function": "accept_org_invite",
     "msg": "Não autenticado",
     "src": "supabase/migrations/20261217230300_convite_vale_so_para_o_email_convidado_a005.sql"
@@ -44829,6 +45216,91 @@
     "function": "excluir_workspace",
     "msg": "para excluir, digite o nome exato do workspace",
     "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: consulta vazia",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: apenas SELECT e WITH sao aceitos",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: comando de escrita ou DDL nao permitido",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: leitura de cofre, autenticacao ou credencial nao permitida",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: apenas uma instrucao por chamada",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql"
+   },
+   {
+    "function": "message_channel_secret",
+    "msg": "sem permissao para usar a credencial deste canal",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql"
+   },
+   {
+    "function": "guard_api_key_interna",
+    "msg": "chave interna so pode ser marcada pelo servidor",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "function": "guard_api_key_interna",
+    "msg": "chave interna so pode ser alterada pelo servidor",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "function": "prevent_user_id_change",
+    "msg": "Changing user_id is not allowed",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "somente admin da organizacao pode reatribuir registros",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "origem e destino sao o mesmo usuario",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "o destino precisa ser membro da organizacao",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "a origem nao e membro nem tem registros na organizacao",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "contar_registros_do_membro",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "contar_registros_do_membro",
+    "msg": "somente admin da organizacao pode contar registros de um membro",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "guard_dono_da_organizacao",
+    "msg": "o dono da organizacao so muda pela rotina transferir_propriedade",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
    }
   ],
   "seed": [],
@@ -44839,13 +45311,13 @@
    "column:email_accounts.reconnect_base_delay_seconds": "Atraso base (s) para o backoff exponencial: delay = base * 2^(attempt-1)",
    "column:email_accounts.reconnect_required": "Marcador: usuário precisa reconectar manualmente (todas as tentativas falharam ou erro fatal)",
    "column:email_accounts.reconnect_last_error": "Último erro de refresh observado",
-   "table:email_sync_log": "Histórico de tentativas de polling/sincronização por conta de e-mail",
+   "table:email_sync_log": "Histórico das tentativas de sincronização de cada conta de e-mail: resultado, mensagens varridas e gravadas, nova tentativa, necessidade de reconectar, erro e duração.",
    "column:email_sync_log.status": "success | error | skipped | refresh_failed",
    "column:email_sync_log.attempt": "Número da tentativa de reconexão no momento do registro (0 quando saudável)",
    "column:email_sync_log.skipped_reason": "Motivo quando status=skipped (ex: backoff, reconnect_required)",
-   "table:org_violation_alerts": "Histórico de alertas de taxa de OrgMismatchError. Evento webhook: security.org_violation_threshold",
+   "table:org_violation_alerts": "Alertas de organização que passou do limite de violações de isolamento (OrgMismatchError) numa janela de tempo: quantidade, tabelas mais atingidas e resultado do envio pelo webhook security.org_violation_threshold.",
    "column:organization_members.deleted_at": "Soft delete: preenchido ao remover membro. NULL = ativo.",
-   "table:circuit_breaker_snapshots": "Telemetria append-only. Índices secundários removidos em 2026-07-21 por 0 uso (idx_scan=0). Recriar quando dashboard de histórico for implementado.",
+   "table:circuit_breaker_snapshots": "Histórico do estado dos disjuntores por serviço externo: fechado, aberto ou meio aberto, quantidade de falhas e limite. Gravado por rotina do servidor e lido no monitoramento pelo administrador da plataforma.",
    "table:deal_lost_reasons": "Catálogo de motivos de perda por organização (GAPS-ENTERPRISE:83).",
    "table:sales_goals": "Metas e cotas por membro (GAPS-ENTERPRISE:147).",
    "table:satisfaction_surveys": "Pesquisas de NPS/CSAT por organizacao (GAPS-ENTERPRISE).",
@@ -45066,7 +45538,9 @@
    "column:organizations.plan_id": "Plano vigente da organizacao (G4). NULL = teto padrao de 600 req/h.",
    "column:organizations.api_rate_limit_override": "Teto negociado a mao, em req/h. Quando preenchido vence o plano.",
    "table:organizations_deleted_audit": "R1.7: recorte da auditoria de um workspace excluido por excluir_workspace(). audit_logs e append-only e e expurgada para a FK nao travar o DELETE; este arquivo e a trilha que sobra. Leitura apenas por service_role (governanca).",
-   "column:webhooks.contract_version": "Forma do corpo enviado ao integrado: v1 (legado) ou v2. Lida por versaoDoWebhook em _shared/contrato-versao.ts; ver docs/contrato-de-entrada.md."
+   "column:webhooks.contract_version": "Forma do corpo enviado ao integrado: v1 (legado) ou v2. Lida por versaoDoWebhook em _shared/contrato-versao.ts; ver docs/contrato-de-entrada.md.",
+   "column:api_keys.interna": "Chave de teste do proprio sistema: fora do consumo mostrado e da cota da organizacao.",
+   "column:api_request_logs.interna": "Chamada feita por chave interna (copiado de api_keys.interna na gravacao)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -45084,6 +45558,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "contar_registros_do_membro",
      "excluir_workspace",
      "reatribuir_registros",
      "transferir_propriedade"
@@ -45132,6 +45607,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "contar_registros_do_membro",
      "excluir_workspace",
      "lixeira_excluir_definitivo",
      "lixeira_listar",
@@ -45180,6 +45656,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "contar_registros_do_membro",
      "default_role_permissions",
      "excluir_workspace",
      "get_dashboard_stats",
@@ -45254,6 +45731,7 @@
      "api_latency_trend",
      "apply_retry_advisory",
      "apply_sla_recommendation",
+     "contar_registros_do_membro",
      "cron_http_resumo",
      "default_role_permissions",
      "dismiss_retry_advisory",
@@ -45263,6 +45741,7 @@
      "excluir_workspace",
      "get_public_status",
      "get_public_uptime",
+     "has_role",
      "list_pii_rules",
      "lixeira_excluir_definitivo",
      "lixeira_listar",
@@ -45285,7 +45764,7 @@
      "source_quality_report",
      "transferir_propriedade"
     ],
-    "deps_count": 152
+    "deps_count": 153
    },
    {
     "path": "",
@@ -45375,6 +45854,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "contar_registros_do_membro",
      "excluir_workspace",
      "get_survey_by_token",
      "lixeira_excluir_definitivo",
@@ -46964,6 +47444,7 @@
      "organization_members",
      "organizations",
      "profiles",
+     "user_roles",
      "workflows"
     ],
     "env": [
@@ -47997,6 +48478,11 @@
    },
    {
     "kind": "GitHub Actions cron",
+    "detail": "37 9 * * *",
+    "file": ".github/workflows/guarda-producao.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
     "detail": "23 10 * * 1",
     "file": ".github/workflows/inventario-estado-semanal.yml"
    },
@@ -48006,7 +48492,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 473,
+  "components_count": 478,
   "hooks": [
    {
     "name": "useContacts",
@@ -48581,6 +49067,10 @@
     "file": "src/hooks/useOrganizations.ts"
    },
    {
+    "name": "useMemberRecordCounts",
+    "file": "src/hooks/useOrganizations.ts"
+   },
+   {
     "name": "useReassignRecords",
     "file": "src/hooks/useOrganizations.ts"
    },
@@ -49003,8 +49493,8 @@
   },
   {
    "module": "docs",
-   "files": 6,
-   "lines": 441,
+   "files": 7,
+   "lines": 604,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49016,6 +49506,7 @@
    "file_list": [
     "docs/auditoria-orfaos/2026-12-17/scripts/jsx-scan.mjs",
     "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs",
+    "docs/plano-execucao-2026-12-25/rollback/E149_volta.sql",
     "docs/resgate-bd-docker/9e7a70f208e9.sql",
     "docs/resgate-bd-docker/b2f33feb8967.sql",
     "docs/resgate-bd-docker/b60d2e10edf9.sql",
@@ -49024,8 +49515,8 @@
   },
   {
    "module": "e2e",
-   "files": 20,
-   "lines": 2512,
+   "files": 19,
+   "lines": 2513,
    "tables": [
     "companies",
     "dlq_health_snapshots",
@@ -49037,18 +49528,19 @@
    ],
    "exports": [
     "auth.ts: enterDemoMode, loginOrDemo, navigateToView",
-    "lushaMocks.ts: mockLushaCookieHealth, mockLushaSearchOk, mockLushaSearchError, mockLushaSearchTimeout, mockLushaDMOk, mockLushaReveal",
+    "lushaMocks.ts: E2E_ORG_ID, mockSessaoLogada, mockLushaCookieHealth, mockLushaSearchOk, mockLushaSearchError, mockLushaSearchTimeout",
     "selectors.ts: Selectors, Routes",
     "supabase.ts: SUPABASE_URL, SUPABASE_ANON_KEY, anonClient, TestUserCreds, getTenantCreds, authedClient"
    ],
    "docs": [
-    "dlq-web-smoke.spec.ts: Rodada #24 — Smoke test do ciclo DLQ web Injeta URL sabidamente inválida na web_scrape_queue, aguarda cair na DLQ, confirma snapshot e valida replay_web_dead_letter_batch. Requer SUPABASE_SERVICE_ROLE_KEY no ambiente do runner (não é rodado em PR público — ver playwright.config.ts para gate opcional …",
+    "dlq-web-smoke.spec.ts: Rodada #24 — Smoke test do ciclo DLQ web Injeta URL sabidamente inválida na web_scrape_queue, aciona o web-scrape-worker até ela cair na DLQ, confirma snapshot e valida replay_web_dead_letter_batch. Roda contra o Supabase local do job `rls-tests` (edge-tests-daily.yml), com a organização criada por …",
     "selectors.ts: Centralized stable selectors for E2E tests. Prefer accessible queries (getByRole/getByLabel) — fall back to these for elements that lack semantic markers."
    ],
    "deps": [
     "@playwright/test",
     "@supabase/supabase-js",
-    "axe-playwright"
+    "axe-playwright",
+    "vite"
    ],
    "imports_modules": [
     "(raiz)",
@@ -49067,7 +49559,6 @@
     "e2e/mobile-screens.spec.ts",
     "e2e/monitoring-navigation.spec.ts",
     "e2e/navigation.spec.ts",
-    "e2e/oracle-decisor-flow.spec.ts",
     "e2e/oracle-v2.spec.ts",
     "e2e/protected-navigation.spec.ts",
     "e2e/rls-guarantees.spec.ts",
@@ -49111,8 +49602,8 @@
   },
   {
    "module": "scripts",
-   "files": 71,
-   "lines": 20632,
+   "files": 76,
+   "lines": 22172,
    "tables": [],
    "exports": [
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
@@ -49209,6 +49700,7 @@
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
+    "scripts/ci/check-actions-pinned.unit.mjs",
     "scripts/ci/check-changelog.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-mcp-bundle.mjs",
@@ -49216,6 +49708,7 @@
     "scripts/ci/gerar-org-scoped-fixture.mjs",
     "scripts/ci/lint-ratchet.mjs",
     "scripts/ci/lint-ratchet.unit.mjs",
+    "scripts/ci/seed-e2e-local.mjs",
     "scripts/inventario/crons.mjs",
     "scripts/inventario/crons.unit.mjs",
     "scripts/inventario/gerar-crons.mjs",
@@ -49240,8 +49733,11 @@
     "scripts/sql/check-auth-view-select.sql",
     "scripts/sql/check-chave-hubspot.sql",
     "scripts/sql/check-dsar-erasure.sql",
+    "scripts/sql/check-funil.sql",
+    "scripts/sql/check-metas-ranking.sql",
     "scripts/sql/check-queue-kind-coverage.sql",
     "scripts/sql/check-reaper-dlq.sql",
+    "scripts/sql/check-view-security-definer.sql",
     "scripts/sql/levantamento-055-jobs-importados.sql",
     "scripts/sql/levantamento-057-entregas-webhook.sql",
     "scripts/sql/medir-limpeza-cron.sql",
@@ -49314,8 +49810,8 @@
   },
   {
    "module": "src/components",
-   "files": 473,
-   "lines": 77711,
+   "files": 478,
+   "lines": 78330,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -49408,10 +49904,10 @@
    "docs": [
     "FieldError.tsx: Mensagem de erro de campo de formulario. Existe como componente de modulo (e nao dentro do componente pai) porque um componente criado no corpo do pai e uma entidade nova a cada render: o React desmonta e remonta a subarvore, perdendo foco e estado do input.",
     "ai-stream.ts: Separado do componente: exportar funcao em arquivo .tsx quebra o fast refresh.",
+    "OrganizationsView.remover-membro.test.tsx: E031: remover um membro avisa o que ficaria sem responsavel e oferece transferir antes; a contagem vem do banco (o RLS esconde o que e privado).",
     "ScheduledReportsTab.destinatarios.test.tsx: Etapa 143: o teto de destinatarios anunciado no formulario tem de valer. A edge function corta em `MAX_RECIPIENTS = 20`; o formulario aceitava 21+ e o excedente era descartado no envio, sem nenhum aviso.",
     "analytics-constants.ts: E049: cores de serie dos graficos. Antes eram 6 hsl() fixos, iguais no tema claro e no escuro; agora acompanham a pele escolhida.",
-    "strength.ts: Extraido do CompanyDetailModal (N15 do ADR 021): a forca do sinal chega do banco em pt-BR ou en-US; o rotulo e a cor nunca dependem do texto cru.",
-    "historyQuery.ts: Consulta do histórico do Oráculo, isolada do componente para permitir teste. A-183: o histórico ? do trabalho da equipe, não do navegador ? por isso a leitura ? filtrada pela empresa ativa. Antes a consulta trazia as linhas de todas as empresas em que o usuário é membro."
+    "strength.ts: Extraido do CompanyDetailModal (N15 do ADR 021): a forca do sinal chega do banco em pt-BR ou en-US; o rotulo e a cor nunca dependem do texto cru."
    ],
    "deps": [
     "@dnd-kit/core",
@@ -49574,7 +50070,7 @@
   {
    "module": "src/hooks",
    "files": 171,
-   "lines": 21041,
+   "lines": 21051,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -49819,8 +50315,8 @@
   },
   {
    "module": "src/integrations",
-   "files": 21,
-   "lines": 12267,
+   "files": 24,
+   "lines": 12799,
    "tables": [
     "changelog_entries",
     "companies",
@@ -49847,8 +50343,10 @@
     "@supabase/supabase-js",
     "node:child_process",
     "node:fs",
+    "node:os",
     "node:path",
     "node:url",
+    "typescript",
     "vitest"
    ],
    "imports_modules": [],
@@ -49859,13 +50357,16 @@
     "src/integrations/supabase/withOrg.ts",
     "src/integrations/supabase/__tests__/auditoriaCobertura.test.ts",
     "src/integrations/supabase/__tests__/consentimentoNoEnvio.test.ts",
+    "src/integrations/supabase/__tests__/driftRealtime.test.ts",
     "src/integrations/supabase/__tests__/orgFixtureSync.test.ts",
     "src/integrations/supabase/__tests__/orgScopedCallSites.test.ts",
     "src/integrations/supabase/__tests__/realtimeChannels.test.ts",
+    "src/integrations/supabase/__tests__/realtimePublicacao.test.ts",
     "src/integrations/supabase/__tests__/realtimeRls.test.ts",
     "src/integrations/supabase/__tests__/statusPublicoIncidentes.test.ts",
     "src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts",
     "src/integrations/supabase/__tests__/trashLabelColumns.test.ts",
+    "src/integrations/supabase/__tests__/typesCobreBanco.test.ts",
     "src/integrations/supabase/__tests__/typesCobreRpcs.test.ts",
     "src/integrations/supabase/__tests__/withOrg.batch.test.ts",
     "src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts",
@@ -49878,8 +50379,8 @@
   },
   {
    "module": "src/lib",
-   "files": 169,
-   "lines": 16075,
+   "files": 171,
+   "lines": 16221,
    "tables": [
     "campaigns",
     "companies",
@@ -50020,6 +50521,7 @@
     "src/lib/pipeline-funnel.ts",
     "src/lib/push-notifications.test.ts",
     "src/lib/push-notifications.ts",
+    "src/lib/ranking.ts",
     "src/lib/redirectUriChecklist.ts",
     "src/lib/reportarErro.ts",
     "src/lib/rlsRegistry.ts",
@@ -50041,8 +50543,7 @@
     "src/lib/viewRegistry.ts",
     "src/lib/visibility.ts",
     "src/lib/workflowRunEvents.ts",
-    "src/lib/write-guard.ts",
-    "src/lib/xlsx.test.ts"
+    "src/lib/write-guard.ts"
    ]
   },
   {
@@ -50118,8 +50619,8 @@
   },
   {
    "module": "src/test",
-   "files": 4,
-   "lines": 191,
+   "files": 5,
+   "lines": 234,
    "tables": [],
    "exports": [
     "mockFramerMotion.ts: mockFramerMotion",
@@ -50130,11 +50631,14 @@
    ],
    "deps": [
     "@testing-library/jest-dom",
+    "node:fs",
+    "node:path",
     "react",
     "vitest"
    ],
    "imports_modules": [],
    "file_list": [
+    "src/test/e2e-specs-com-executor.test.ts",
     "src/test/example.test.ts",
     "src/test/mockFramerMotion.ts",
     "src/test/mockSupabaseClient.ts",
@@ -50168,7 +50672,7 @@
   {
    "module": "supabase/functions",
    "files": 370,
-   "lines": 60298,
+   "lines": 60345,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -50318,6 +50822,7 @@
     "npm:@supabase",
     "npm:web-push@3.6.7",
     "npm:zod@^4.6.7",
+    "typescript",
     "vitest",
     "zod"
    ],
@@ -50407,8 +50912,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 503,
-   "lines": 47185,
+   "files": 521,
+   "lines": 48860,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51648,8 +52153,7 @@
      "supabase/functions/rls-tests/index.ts"
     ],
     "delete": [
-     "supabase/functions/rls-tests/_fixtures.ts",
-     "supabase/functions/rls-tests/index.ts"
+     "supabase/functions/rls-tests/_fixtures.ts"
     ]
    },
    "partition_advisories": {
@@ -52033,6 +52537,9 @@
      "supabase/functions/sla-alerts/index.ts",
      "supabase/functions/sla-auto-tune/index.ts",
      "supabase/functions/sync-espelho/index.ts"
+    ],
+    "upsert": [
+     "supabase/functions/rls-tests/_fixtures.ts"
     ]
    },
    "vault_cookie_alert_history": {
@@ -53375,6 +53882,7 @@
     "scripts/ci/check-changelog.mjs"
    ],
    "CI": [
+    "e2e/oracle-v2.spec.ts",
     "playwright.config.ts"
    ],
    "CLAUDE_MD_BASE": [
@@ -53426,15 +53934,6 @@
    "E2E_BASE_URL": [
     "playwright.config.ts"
    ],
-   "E2E_COMPANY_NAME": [
-    "e2e/oracle-decisor-flow.spec.ts"
-   ],
-   "E2E_DEPARTMENT": [
-    "e2e/oracle-decisor-flow.spec.ts"
-   ],
-   "E2E_ORACLE_TIMEOUT": [
-    "e2e/oracle-decisor-flow.spec.ts"
-   ],
    "E2E_SUPABASE_SERVICE_ROLE_KEY": [
     "e2e/helpers/supabase.ts"
    ],
@@ -53444,14 +53943,14 @@
     "e2e/helpers/auth.ts",
     "e2e/instagram-dlq-replay.spec.ts",
     "e2e/monitoring-navigation.spec.ts",
-    "e2e/oracle-decisor-flow.spec.ts"
+    "e2e/oracle-v2.spec.ts"
    ],
    "E2E_TEST_PASSWORD": [
     "e2e/dlq-web-smoke.spec.ts",
     "e2e/helpers/auth.ts",
     "e2e/instagram-dlq-replay.spec.ts",
     "e2e/monitoring-navigation.spec.ts",
-    "e2e/oracle-decisor-flow.spec.ts"
+    "e2e/oracle-v2.spec.ts"
    ],
    "E2E_USER_A_EMAIL": [
     "e2e/helpers/supabase.ts"
@@ -53574,7 +54073,8 @@
    "PATH": [
     "scripts/graphify-local.unit.mjs",
     "scripts/lib/seguranca-processo.mjs",
-    "scripts/lib/seguranca-processo.unit.mjs"
+    "scripts/lib/seguranca-processo.unit.mjs",
+    "src/integrations/supabase/__tests__/driftRealtime.test.ts"
    ],
    "PATHEXT": [
     "scripts/lib/seguranca-processo.mjs",
@@ -53900,6 +54400,9 @@
     "supabase/functions/webhook-dispatcher/index.ts",
     "supabase/functions/workflow-engine/index.ts"
    ],
+   "TIPOS_DB_URL": [
+    "src/integrations/supabase/__tests__/typesCobreBanco.test.ts"
+   ],
    "TRACKING_SIGNING_SECRET": [
     "supabase/functions/campaign-dispatch/index.ts",
     "supabase/functions/email-unsubscribe/index.ts",
@@ -53959,6 +54462,7 @@
     "e2e/dlq-web-smoke.spec.ts",
     "e2e/instagram-dlq-replay.spec.ts",
     "e2e/instagram-worker-smoke.spec.ts",
+    "e2e/oracle-v2.spec.ts",
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
     "src/components/lux/AIAgentView.tsx",
@@ -54151,6 +54655,9 @@
    "consume_warmup_slot": [
     "supabase/functions/campaign-dispatch/index.ts"
    ],
+   "contar_registros_do_membro": [
+    "src/hooks/useOrganizations.ts"
+   ],
    "count_audit_logs": [
     "src/hooks/useAuditLogExport.ts"
    ],
@@ -54234,7 +54741,8 @@
     "supabase/functions/vault-cookie-health/index.ts"
    ],
    "excluir_workspace": [
-    "src/hooks/useOrganizations.ts"
+    "src/hooks/useOrganizations.ts",
+    "supabase/functions/rls-tests/index.ts"
    ],
    "export_audit_logs": [
     "src/hooks/useAuditLogExport.ts"
@@ -54309,6 +54817,7 @@
     "supabase/functions/webhook-dispatcher/index.ts"
    ],
    "has_role": [
+    "src/components/lux/permissions/SoAdminDaPlataforma.tsx",
     "supabase/functions/mcp-query/index.ts",
     "supabase/functions/rls-tests/index.ts",
     "supabase/functions/system-recovery-status/index.ts"
@@ -54775,10 +55284,6 @@
     "count": 2
    },
    {
-    "file": "src/components/lux/organizations/TransferRecordsDialog.tsx",
-    "count": 1
-   },
-   {
     "file": "src/hooks/useChecklistPrimeirosPassos.ts",
     "count": 1
    },
@@ -55041,22 +55546,6 @@
    "v_sec_definer_anon_grants"
   ],
   "columns_unknown": [
-   {
-    "table": "companies",
-    "column": "pipedrive_id"
-   },
-   {
-    "table": "companies",
-    "column": "salesforce_id"
-   },
-   {
-    "table": "lusha_contacts",
-    "column": "card_stage"
-   },
-   {
-    "table": "lusha_contacts",
-    "column": "crm_card_id"
-   },
    {
     "table": "profiles",
     "column": "phone"
@@ -57722,6 +58211,10 @@
     "msg": "Erro ao transferir"
    },
    {
+    "file": "src/components/lux/permissions/SoAdminDaPlataforma.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/lux/security/OrgViolationAlertsPanel.tsx",
     "msg": "Falha ao avaliar"
    },
@@ -58719,6 +59212,10 @@
    },
    {
     "file": "supabase/functions/rls-tests/_fixtures.ts",
+    "msg": "createAdminUserFixture: grant platform admin failed: ${roleErr.message}"
+   },
+   {
+    "file": "supabase/functions/rls-tests/_fixtures.ts",
     "msg": "createAdminUserFixture: insert org failed: ${orgErr?.message}"
    },
    {
@@ -58993,6 +59490,10 @@
    },
    {
     "file": "supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
     "value": "admin"
    }
   ],
@@ -59296,6 +59797,10 @@
    {
     "file": "src/components/lux/organizations/MemberRow.tsx",
     "text": "* Suspender/reativar vinculo. Ausente = sem permissao de escrita. */"
+   },
+   {
+    "file": "src/components/lux/organizations/TransferRecordsDialog.tsx",
+    "text": "Suspenso nao acessa a organizacao: nao pode virar responsavel."
    },
    {
     "file": "src/components/lux/permissions/PermissionGate.tsx",
@@ -61492,6 +61997,18 @@
    {
     "file": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
     "text": "conteudo de negocio vai para a lixeira (`deleted_at`) antes de sair, como"
+   },
+   {
+    "file": "supabase/migrations/20261227134002_ip_in_cidr_compara_ipv6_como_endereco_a020.sql",
+    "text": "liberava endereco de fora: '2001:db8::1234' passava na regra"
+   },
+   {
+    "file": "supabase/migrations/20261227134002_ip_in_cidr_compara_ipv6_como_endereco_a020.sql",
+    "text": "a mesma regra escrita por extenso ('2001:0db8:0000::0001') nao casava."
+   },
+   {
+    "file": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql",
+    "text": "FROM (%s) AS consulta LIMIT %s) AS t',"
    }
   ],
   "db_constraints": [
@@ -62601,6 +63118,11 @@
     "rule": "default public.default_org_for_current_user()"
    },
    {
+    "table": "api_keys",
+    "column": "interna",
+    "rule": "default false"
+   },
+   {
     "table": "webhooks",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -63024,6 +63546,11 @@
     "table": "api_request_logs",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "api_request_logs",
+    "column": "interna",
+    "rule": "default false"
    },
    {
     "table": "email_sync_log",
@@ -65467,6 +65994,11 @@
    },
    {
     "table": "qa_reaper_runs",
+    "column": "bitrix_requeued",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "qa_reaper_runs",
     "column": "cnpj_requeued",
     "rule": "obrigatório"
    },
@@ -66734,6 +67266,11 @@
     "table": "ip_allowlist",
     "column": "(tabela)",
     "rule": "CONSTRAINT ip_allowlist_org_cidr_key UNIQUE (organization_id, cidr)"
+   },
+   {
+    "table": "ip_allowlist",
+    "column": "(tabela)",
+    "rule": "constraint ip_allowlist_cidr_inet CHECK (cidr::inet IS NOT NULL) NOT VALID"
    },
    {
     "table": "data_subject_requests",
@@ -76469,6 +77006,12 @@
     "file": "supabase/functions/rls-tests/_fixtures.ts",
     "field": "role",
     "value": "admin",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/rls-tests/_fixtures.ts",
+    "field": "role",
+    "value": "admin",
     "kind": "filtra"
    },
    {
@@ -77252,6 +77795,12 @@
     "name": "invalidar",
     "params": "",
     "body": "void queryClient.invalidateQueries({ queryKey: [CHAVE_NOVIDADES_ADMIN] }); // O sino de novidades lê a mesma tabela com outra chave. void queryClient.invalidateQueries({ queryKey: [\"changelog_entries\"] });"
+   },
+   {
+    "file": "src/hooks/useOrganizations.ts",
+    "name": "totalDeRegistros",
+    "params": "d: ContagemDeRegistros",
+    "body": ""
    },
    {
     "file": "src/hooks/usePapeisGlobais.ts",
@@ -78492,6 +79041,14 @@
    {
     "file": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
     "line": "(v_window + interval '1 hour');"
+   },
+   {
+    "file": "supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql",
+    "line": "and n.created_at > now() - interval '12 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+    "line": "(v_window + interval '1 hour');"
    }
   ],
   "percents": [
@@ -78959,7 +79516,7 @@
    },
    {
     "file": "e2e/lusha-flows.spec.ts",
-    "name": "1) sucesso rápido devolve SearchResponse mínimo"
+    "name": "1) clicar em Buscar mostra o resultado da empresa"
    },
    {
     "file": "e2e/lusha-flows.spec.ts",
@@ -78967,7 +79524,7 @@
    },
    {
     "file": "e2e/lusha-flows.spec.ts",
-    "name": "3) erro 429 propaga status rate-limit"
+    "name": "3) erro 429 no clique avisa e devolve o botão"
    },
    {
     "file": "e2e/lusha-flows.spec.ts",
@@ -78983,7 +79540,7 @@
    },
    {
     "file": "e2e/lusha-flows.spec.ts",
-    "name": "6) reveal com sucesso lento (1.5s) devolve email + telefone"
+    "name": "6) clicar em Revelar mostra email + telefone e cobra uma vez"
    },
    {
     "file": "e2e/lusha-flows.spec.ts",
@@ -79222,20 +79779,16 @@
     "name": "dashboard renders responsively on mobile"
    },
    {
-    "file": "e2e/oracle-decisor-flow.spec.ts",
-    "name": "Oracle v2 — fluxo end-to-end real (busca → decisores → enriquecimento)"
-   },
-   {
-    "file": "e2e/oracle-decisor-flow.spec.ts",
-    "name": "busca decisores em empresa real e enriquece pelo menos um contato"
-   },
-   {
     "file": "e2e/oracle-v2.spec.ts",
     "name": "Oracle v2 — smoke"
    },
    {
     "file": "e2e/oracle-v2.spec.ts",
-    "name": "painel resiliente: Error Boundary não derruba a aba quando preflight falha"
+    "name": "painel continua de pé quando o preflight falha"
+   },
+   {
+    "file": "e2e/oracle-v2.spec.ts",
+    "name": "busca sem decisores mostra o estado vazio"
    },
    {
     "file": "e2e/protected-navigation.spec.ts",
@@ -79604,6 +80157,26 @@
    {
     "file": "scripts/ai-context/gerar.unit.mjs",
     "name": "diretórios de fixtures permanecem no inventário de testes sem criar alertas de aplicação"
+   },
+   {
+    "file": "scripts/ci/check-actions-pinned.unit.mjs",
+    "name": "guard reprova referência que o dono da ação pode mover"
+   },
+   {
+    "file": "scripts/ci/check-actions-pinned.unit.mjs",
+    "name": "guard aceita SHA de 40, digest de imagem e caminho local"
+   },
+   {
+    "file": "scripts/ci/check-actions-pinned.unit.mjs",
+    "name": "guard não fica verde quando não há nada para conferir"
+   },
+   {
+    "file": "scripts/ci/check-actions-pinned.unit.mjs",
+    "name": "os workflows do repositório passam no guard"
+   },
+   {
+    "file": "scripts/ci/check-actions-pinned.unit.mjs",
+    "name": "doctor não acusa o guard nem este teste como script sem registro"
    },
    {
     "file": "scripts/ci/lint-ratchet.unit.mjs",
@@ -81158,6 +81731,14 @@
     "name": "sem negocios perdidos, nao afirma valor nenhum"
    },
    {
+    "file": "src/components/lux/__tests__/LushaIntelligenceView.historico.test.tsx",
+    "name": "LushaIntelligenceView: histórico de busca (A-183)"
+   },
+   {
+    "file": "src/components/lux/__tests__/LushaIntelligenceView.historico.test.tsx",
+    "name": "grava a empresa ativa junto da busca"
+   },
+   {
     "file": "src/components/lux/__tests__/LuxImage.test.tsx",
     "name": "LuxImage"
    },
@@ -81252,6 +81833,22 @@
    {
     "file": "src/components/lux/__tests__/MutationsErroAviso.test.tsx",
     "name": "A-091: as 30 abas do monitoramento quebram em varias linhas"
+   },
+   {
+    "file": "src/components/lux/__tests__/OrganizationsView.remover-membro.test.tsx",
+    "name": "OrganizationsView — remover membro com carteira"
+   },
+   {
+    "file": "src/components/lux/__tests__/OrganizationsView.remover-membro.test.tsx",
+    "name": "avisa, transfere para quem a pessoa escolher e volta para a remocao"
+   },
+   {
+    "file": "src/components/lux/__tests__/OrganizationsView.remover-membro.test.tsx",
+    "name": "nao mostra aviso nem atalho para quem nao tem registro"
+   },
+   {
+    "file": "src/components/lux/__tests__/OrganizationsView.remover-membro.test.tsx",
+    "name": "avisa quando nao consegue contar, sem impedir a remocao"
    },
    {
     "file": "src/components/lux/__tests__/PageTransition.cascata.test.tsx",
@@ -82606,6 +83203,22 @@
     "name": "mantem link https valido"
    },
    {
+    "file": "src/components/lux/monitoring/__tests__/ApiLatencyPanel.test.tsx",
+    "name": "ApiLatencyPanel: clientes separados do teste automático"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/ApiLatencyPanel.test.tsx",
+    "name": "hora sem uso real mostra 0 requisições de clientes e o teste à parte"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/ApiLatencyPanel.test.tsx",
+    "name": "com cliente, o total não inclui o teste"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/ApiLatencyPanel.test.tsx",
+    "name": "a consulta de clientes não manda o parâmetro (vale antes da migration)"
+   },
+   {
     "file": "src/components/lux/monitoring/__tests__/ChaosEngineeringPanel.test.tsx",
     "name": "ChaosEngineeringPanel — switch sem linha de flag no banco"
    },
@@ -82768,6 +83381,10 @@
    {
     "file": "src/components/lux/monitoring/__tests__/MonitoringView.test.tsx",
     "name": "MonitoringView com fontes reais"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/MonitoringView.test.tsx",
+    "name": "a saúde da API inclui o teste automático, que detecta a API fora do ar"
    },
    {
     "file": "src/components/lux/monitoring/__tests__/MonitoringView.test.tsx",
@@ -83160,6 +83777,18 @@
    {
     "file": "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
     "name": "cancelar nao dispara nada"
+   },
+   {
+    "file": "src/components/lux/permissions/__tests__/SoAdminDaPlataforma.test.tsx",
+    "name": "admin só da organização vê a recusa e nada é consultado"
+   },
+   {
+    "file": "src/components/lux/permissions/__tests__/SoAdminDaPlataforma.test.tsx",
+    "name": "admin da plataforma vê a tela"
+   },
+   {
+    "file": "src/components/lux/permissions/__tests__/SoAdminDaPlataforma.test.tsx",
+    "name": "falha ao conferir a permissão aparece como erro, sem consultar"
    },
    {
     "file": "src/components/lux/settings/__tests__/AccountDeletionPanel.test.tsx",
@@ -85122,6 +85751,14 @@
     "name": "FINALIDADES da UI = CHECK de finalidade da migration"
    },
    {
+    "file": "src/integrations/supabase/__tests__/driftRealtime.test.ts",
+    "name": "passa sem linha obsoleta de publicacao ou replica identity quando o alvo esta igual"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/driftRealtime.test.ts",
+    "name": "reprova quando o alvo perde: %s"
+   },
+   {
     "file": "src/integrations/supabase/__tests__/orgFixtureSync.test.ts",
     "name": "fixture de tabelas multi-tenant é derivada das migrations"
    },
@@ -85156,6 +85793,22 @@
    {
     "file": "src/integrations/supabase/__tests__/realtimeChannels.test.ts",
     "name": "a lista de canais com nome fixo continua curta e explicita"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/realtimePublicacao.test.ts",
+    "name": "E035: publicacao do Realtime"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/realtimePublicacao.test.ts",
+    "name": "le a tabela de todas as assinaturas"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/realtimePublicacao.test.ts",
+    "name": "o front assina exatamente as tabelas publicadas"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/realtimePublicacao.test.ts",
+    "name": "o guard de banco confere a mesma lista"
    },
    {
     "file": "src/integrations/supabase/__tests__/realtimeRls.test.ts",
@@ -85228,6 +85881,10 @@
    {
     "file": "src/integrations/supabase/__tests__/trashLabelColumns.test.ts",
     "name": "deals usa title, nao name"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/typesCobreBanco.test.ts",
+    "name": "tabelas, views e colunas batem"
    },
    {
     "file": "src/integrations/supabase/__tests__/typesCobreRpcs.test.ts",
@@ -87294,6 +87951,22 @@
     "name": "valores nulos contam como zero e nao quebram a soma"
    },
    {
+    "file": "src/lib/__tests__/ranking.test.ts",
+    "name": "agregarPorMembro (A-125)"
+   },
+   {
+    "file": "src/lib/__tests__/ranking.test.ts",
+    "name": "1 mês: só o mês corrente, com a receita separada por moeda"
+   },
+   {
+    "file": "src/lib/__tests__/ranking.test.ts",
+    "name": "3 meses: soma cada métrica e cada moeda, sem o mês anterior à janela"
+   },
+   {
+    "file": "src/lib/__tests__/ranking.test.ts",
+    "name": "empate: os dois continuam no ranking com o mesmo valor, na ordem de chegada"
+   },
+   {
     "file": "src/lib/__tests__/reportarErro.test.ts",
     "name": "reportarErro (etapa 291)"
    },
@@ -88308,6 +88981,18 @@
    {
     "file": "src/pages/__tests__/avisoDeCanalDeAlerta.test.ts",
     "name": "os dois canais que o servidor entrega continuam na tela"
+   },
+   {
+    "file": "src/test/e2e-specs-com-executor.test.ts",
+    "name": "specs de e2e/ têm executor (E165)"
+   },
+   {
+    "file": "src/test/e2e-specs-com-executor.test.ts",
+    "name": "toda spec aparece num workflow ou nas exceções"
+   },
+   {
+    "file": "src/test/e2e-specs-com-executor.test.ts",
+    "name": "toda exceção aponta para uma spec que existe"
    },
    {
     "file": "src/test/example.test.ts",
@@ -91575,6 +92260,10 @@
    },
    {
     "file": "supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts",
+    "name": "mcp-query recusa segunda instrução escondida em aspas ou $$"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts",
     "name": "a consulta de leitura recusa cofre, auth e catálogo de credenciais"
    },
    {
@@ -94459,6 +95148,10 @@
    {
     "file": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
     "call": "notify_on_enrichment"
+   },
+   {
+    "file": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql",
+    "call": "notify"
    }
   ],
   "db_policies": [
@@ -95863,16 +96556,6 @@
     "src": "supabase/migrations/20260715135053_8bd5f8d2-3d61-4cc7-9fb0-b59a874192f5.sql"
    },
    {
-    "name": "lss_select",
-    "table": "lusha_search_sessions",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "organization_id = public.default_org_for_current_user()",
-    "check": "",
-    "src": "supabase/migrations/20260715164000_search_sessions_redeclara.sql"
-   },
-   {
     "name": "lss_insert",
     "table": "lusha_search_sessions",
     "cmd": "INSERT",
@@ -95880,26 +96563,6 @@
     "mode": "permissive",
     "using": "",
     "check": "user_id = auth.uid() AND organization_id = public.default_org_for_current_user()",
-    "src": "supabase/migrations/20260715164000_search_sessions_redeclara.sql"
-   },
-   {
-    "name": "lss_update",
-    "table": "lusha_search_sessions",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "organization_id = public.default_org_for_current_user()",
-    "check": "",
-    "src": "supabase/migrations/20260715164000_search_sessions_redeclara.sql"
-   },
-   {
-    "name": "lss_delete",
-    "table": "lusha_search_sessions",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "organization_id = public.default_org_for_current_user()",
-    "check": "",
     "src": "supabase/migrations/20260715164000_search_sessions_redeclara.sql"
    },
    {
@@ -98761,6 +99424,36 @@
     "using": "public.is_org_member(id, auth.uid()) OR owner_id = auth.uid()",
     "check": "",
     "src": "supabase/migrations/20261224170000_criar_workspace_devolve_linha_do_owner.sql"
+   },
+   {
+    "name": "lss_select",
+    "table": "lusha_search_sessions",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql"
+   },
+   {
+    "name": "lss_update",
+    "table": "lusha_search_sessions",
+    "cmd": "UPDATE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "user_id = auth.uid() OR public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql"
+   },
+   {
+    "name": "lss_delete",
+    "table": "lusha_search_sessions",
+    "cmd": "DELETE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql"
    }
   ],
   "db_triggers": [
@@ -100284,6 +100977,33 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql"
+   },
+   {
+    "name": "guard_api_key_interna",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "api_keys",
+    "function": "guard_api_key_interna",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "name": "marcar_log_de_chave_interna",
+    "when": "BEFORE INSERT",
+    "table": "api_request_logs",
+    "function": "marcar_log_de_chave_interna",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "name": "trg_organizations_dono_so_pela_rotina",
+    "when": "BEFORE UPDATE",
+    "table": "organizations",
+    "function": "guard_dono_da_organizacao",
+    "condition": "old.owner_id is distinct from new.owner_id",
+    "each": "row",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
    }
   ],
   "db_functions": {
@@ -100354,27 +101074,25 @@
    },
    "prevent_user_id_change": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.user_id IS DISTINCT FROM OLD.user_id THEN RAISE EXCEPTION 'Changing user_id is not allowed'; END IF; RETURN NEW; END;",
+    "body": "begin if new.user_id is distinct from old.user_id and not ( tg_table_name in ('companies', 'campaigns') and coalesce( current_setting('lux.reatribuicao_org', true) = to_jsonb(old)->>'organization_id', false ) ) then raise exception 'Changing user_id is not allowed'; end if; return new; end;",
     "raises": [
      "Changing user_id is not allowed"
     ],
-    "tables": [
-     "OLD"
-    ]
+    "tables": []
    },
    "has_org_role": {
     "args": "_org_id uuid, _user_id uuid, _min_role app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
+    "src": "supabase/migrations/20261227134003_has_org_role_concilia_vinculo_morto_e_gerente_a015.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS ( SELECT 1 FROM public.organization_members m JOIN public.organizations o ON o.id = m.organization_id WHERE m.organization_id = _org_id AND m.user_id = _user_id AND ( (m.deleted_at IS NULL AND m.scim_active) OR o.owner_id = _user_id ) AND ( _min_role = 'viewer'::app_role OR (_min_role = 'sdr'::app_role AND m.role IN ('sdr', 'admin')) OR (_min_role = 'admin'::app_role AND m.role = 'admin') ) );",
+    "body": "SELECT public.ip_blocked_org(_user_id) IS NULL AND EXISTS ( SELECT 1 FROM public.organization_members m JOIN public.organizations o ON o.id = m.organization_id WHERE m.organization_id = _org_id AND m.user_id = _user_id AND ( (m.deleted_at IS NULL AND m.scim_active) OR o.owner_id = _user_id ) AND ( _min_role = 'viewer'::app_role OR (_min_role = 'sdr'::app_role AND m.role IN ('sdr', 'manager', 'admin')) OR (_min_role = 'manager'::app_role AND m.role IN ('manager', 'admin')) OR (_min_role = 'admin'::app_role AND m.role = 'admin') ) );",
     "raises": [],
     "tables": [
      "organization_members",
@@ -100512,10 +101230,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261226021500_webhooks_contract_version.sql",
+    "src": "supabase/migrations/20261227134010_webhook_dispara_para_qualquer_membro_e074.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_event text; v_data jsonb; v_user_id uuid; v_org_id uuid; v_quando timestamptz := now(); v_entrega uuid; wh record; BEGIN v_event := TG_TABLE_NAME || '.' || lower(TG_OP); IF TG_OP = 'DELETE' THEN v_user_id := OLD.user_id; v_org_id := OLD.organization_id; v_data := to_jsonb(OLD); ELSE v_user_id := NEW.user_id; v_org_id := NEW.organization_id; v_data := to_jsonb(NEW); END IF; FOR wh IN SELECT id, contract_version FROM public.webhooks WHERE user_id = v_user_id AND organization_id = v_org_id AND active = true AND deleted_at IS NULL AND v_event = ANY(events) LOOP v_entrega := gen_random_uuid(); INSERT INTO public.webhook_deliveries (id, user_id, organization_id, webhook_id, event, payloa …",
+    "body": "DECLARE v_event text; v_data jsonb; v_payload jsonb; v_org_id uuid; v_quando timestamptz := now(); v_entrega uuid; wh record; BEGIN IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END; END IF; v_event := TG_TABLE_NAME || '.' || lower(TG_OP); IF TG_OP = 'DELETE' THEN v_org_id := OLD.organization_id; v_data := to_jsonb(OLD); ELSE v_org_id := NEW.organization_id; v_data := to_jsonb(NEW); END IF; FOR wh IN SELECT w.id, w.user_id, to_jsonb(w) ->> 'contract_version' AS contract_version FROM public.webhooks w WHERE w.organization_id = v_org_id AND w.active = true AND w.deleted_at IS NULL AND v_event = ANY(w.events) LOOP v_entrega …",
     "raises": [],
     "tables": [
      "webhook_deliveries",
@@ -100574,10 +101292,10 @@
     "args": "",
     "returns": "TABLE(table_name text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206120000_guard_centralizado_aplicado.sql",
+    "src": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN PERFORM public.assert_service_or_admin(); RETURN QUERY SELECT c.relname::text FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname='public' AND c.relkind='r' AND c.relrowsecurity=true ORDER BY c.relname; END;",
+    "body": "BEGIN PERFORM public.assert_service_or_platform_admin(); RETURN QUERY SELECT c.relname::text FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname='public' AND c.relkind='r' AND c.relrowsecurity=true ORDER BY c.relname; END;",
     "raises": [],
     "tables": [
      "pg_class",
@@ -100623,10 +101341,10 @@
     "args": "_table_name text",
     "returns": "TABLE(column_name text, data_type text, udt_name text, is_nullable boolean, has_default boolean, column_default text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207280000_rpcs_da_ui_de_volta_ao_alcance.sql",
+    "src": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN PERFORM public.assert_service_or_admin(); RETURN QUERY SELECT c.column_name::text, c.data_type::text, c.udt_name::text, (c.is_nullable='YES') AS is_nullable, (c.column_default IS NOT NULL) AS has_default, c.column_default::text FROM information_schema.columns c WHERE c.table_schema='public' AND c.table_name=_table_name ORDER BY c.ordinal_position; END;",
+    "body": "BEGIN PERFORM public.assert_service_or_platform_admin(); RETURN QUERY SELECT c.column_name::text, c.data_type::text, c.udt_name::text, (c.is_nullable='YES') AS is_nullable, (c.column_default IS NOT NULL) AS has_default, c.column_default::text FROM information_schema.columns c WHERE c.table_schema='public' AND c.table_name=_table_name ORDER BY c.ordinal_position; END;",
     "raises": [],
     "tables": [
      "information_schema"
@@ -100917,10 +101635,10 @@
     "args": "",
     "returns": "TABLE(table_name text, live_rows bigint, total_bytes bigint, breached boolean, advisory_created boolean)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217230900_aviso_de_plataforma_com_organizacao_a032.sql",
+    "src": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_pol public.partition_policies; v_rows bigint; v_bytes bigint; v_breach boolean; v_recent timestamptz; v_created boolean; v_reco text; v_admin uuid; BEGIN PERFORM public.assert_service_or_admin(); FOR v_pol IN SELECT * FROM public.partition_policies WHERE enabled = true LOOP IF to_regclass('public.' || v_pol.table_name) IS NULL THEN CONTINUE; END IF; SELECT COALESCE(s.n_live_tup, 0) INTO v_rows FROM pg_stat_user_tables s WHERE s.schemaname = 'public' AND s.relname = v_pol.table_name; v_rows := COALESCE(v_rows, 0); v_bytes := pg_total_relation_size(('public.' || v_pol.table_name)::regclass); v_breach := (v_rows >= v_pol.threshold_rows) OR (v_bytes >= v_pol.threshold_bytes); v_created …",
+    "body": "DECLARE v_pol public.partition_policies; v_rows bigint; v_bytes bigint; v_breach boolean; v_recent timestamptz; v_created boolean; v_reco text; v_admin uuid; BEGIN PERFORM public.assert_service_or_platform_admin(); FOR v_pol IN SELECT * FROM public.partition_policies WHERE enabled = true LOOP IF to_regclass('public.' || v_pol.table_name) IS NULL THEN CONTINUE; END IF; SELECT COALESCE(s.n_live_tup, 0) INTO v_rows FROM pg_stat_user_tables s WHERE s.schemaname = 'public' AND s.relname = v_pol.table_name; v_rows := COALESCE(v_rows, 0); v_bytes := pg_total_relation_size(('public.' || v_pol.table_name)::regclass); v_breach := (v_rows >= v_pol.threshold_rows) OR (v_bytes >= v_pol.threshold_bytes); …",
     "raises": [],
     "tables": [
      "notifications",
@@ -101116,34 +101834,6 @@
      "cooldown_hours deve estar entre 1 e 168"
     ],
     "tables": []
-   },
-   "api_latency_stats": {
-    "args": "_hours integer DEFAULT 24, _limit integer DEFAULT 20",
-    "returns": "TABLE(\n  path text,\n  requests bigint,\n  errors bigint,\n  error_rate numeric,\n  p50_ms numeric,\n  p95_ms numeric,\n  p99_ms numeric,\n  max_ms integer,\n  avg_ms numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261124150000_api_error_rate_apenas_5xx.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT l.path, count(*)::bigint AS requests, count(*) FILTER (WHERE l.status_code >= 500)::bigint AS errors, ROUND(100.0 * count(*) FILTER (WHERE l.status_code >= 500) / NULLIF(count(*), 0), 2) AS error_rate, ROUND(percentile_cont(0.50) WITHIN GROUP (ORDER BY l.duration_ms)::numeric, 1) AS p50_ms, ROUND(percentile_cont(0.95) WITHIN GROUP (ORDER BY l.duration_ms)::numeric, 1) AS p95_ms, ROUND(percentile_cont(0.99) WITHIN GROUP (ORDER BY l.duration_ms)::numeric, 1) AS p99_ms, max(l.duration_ms) AS max_ms, ROUND(avg(l.duration_ms)::numeric, 1) AS avg_ms FROM public.api_request_logs l WHERE auth.uid() IS NOT NULL AND l.organization_id IS NOT NULL AND public.is_org_member(l.organization_id, auth. …",
-    "raises": [],
-    "tables": [
-     "api_request_logs"
-    ]
-   },
-   "api_latency_trend": {
-    "args": "_hours integer DEFAULT 24, _bucket_minutes integer DEFAULT 60",
-    "returns": "TABLE(\n  bucket timestamp with time zone,\n  requests bigint,\n  errors bigint,\n  error_rate numeric,\n  p50_ms numeric,\n  p95_ms numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261124150000_api_error_rate_apenas_5xx.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "WITH win AS ( SELECT GREATEST(_hours, 1) AS h, GREATEST(LEAST(_bucket_minutes, 1440), 5) AS bm ), logs AS ( SELECT to_timestamp( floor(extract(epoch FROM l.created_at) / (w.bm * 60)) * (w.bm * 60) ) AS bucket, l.duration_ms, l.status_code FROM public.api_request_logs l, win w WHERE l.created_at >= now() - make_interval(hours => w.h) AND l.organization_id IS NOT NULL AND public.is_org_member(l.organization_id, auth.uid()) ) SELECT logs.bucket, count(*)::bigint AS requests, count(*) FILTER (WHERE logs.status_code >= 500)::bigint AS errors, ROUND(100.0 * count(*) FILTER (WHERE logs.status_code >= 500) / NULLIF(count(*), 0), 2) AS error_rate, ROUND(percentile_cont(0.5) WITHIN GROUP (ORDER BY log …",
-    "raises": [],
-    "tables": [
-     "api_request_logs",
-     "l",
-     "logs"
-    ]
    },
    "validate_api_latency_alert_settings": {
     "args": "",
@@ -101684,10 +102374,10 @@
     "args": "_window_hours integer DEFAULT 24",
     "returns": "TABLE(total_requests bigint, error_count bigint, error_rate_pct numeric, p95_latency_ms numeric, backlog_pending bigint)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206120000_guard_centralizado_aplicado.sql",
+    "src": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_total BIGINT := 0; v_errors BIGINT := 0; v_p95 NUMERIC := NULL; v_backlog BIGINT := 0; BEGIN PERFORM public.assert_service_or_admin(); BEGIN EXECUTE format($q$SELECT count(*), count(*) FILTER (WHERE status_code IS NULL OR status_code >= 500), NULL FROM net._http_response WHERE created >= now() - ($1 || ' hours')::interval$q$) INTO v_total, v_errors, v_p95 USING _window_hours; EXCEPTION WHEN OTHERS THEN v_total := 0; v_errors := 0; v_p95 := NULL; END; BEGIN EXECUTE 'SELECT count(*) FROM net.http_request_queue' INTO v_backlog; EXCEPTION WHEN OTHERS THEN v_backlog := 0; END; RETURN QUERY SELECT v_total, v_errors, CASE WHEN v_total > 0 THEN ROUND(100.0 * v_errors / v_total, 2) ELSE 0:: …",
+    "body": "DECLARE v_total BIGINT := 0; v_errors BIGINT := 0; v_p95 NUMERIC := NULL; v_backlog BIGINT := 0; BEGIN PERFORM public.assert_service_or_platform_admin(); BEGIN EXECUTE format($q$SELECT count(*), count(*) FILTER (WHERE status_code IS NULL OR status_code >= 500), NULL FROM net._http_response WHERE created >= now() - ($1 || ' hours')::interval$q$) INTO v_total, v_errors, v_p95 USING _window_hours; EXCEPTION WHEN OTHERS THEN v_total := 0; v_errors := 0; v_p95 := NULL; END; BEGIN EXECUTE 'SELECT count(*) FROM net.http_request_queue' INTO v_backlog; EXCEPTION WHEN OTHERS THEN v_backlog := 0; END; RETURN QUERY SELECT v_total, v_errors, CASE WHEN v_total > 0 THEN ROUND(100.0 * v_errors / v_total, 2) …",
     "raises": [],
     "tables": [
      "net",
@@ -102425,10 +103115,10 @@
     "args": "_ip text, _cidr text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261122220000_ip_allowlist.sql",
+    "src": "supabase/migrations/20261227134002_ip_in_cidr_compara_ipv6_como_endereco_a020.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE _prefixlen int; _net text; _ip_num bigint; _cidr_num bigint; _mask bigint; _octets text[]; _i int; BEGIN IF _ip IS NULL OR _cidr IS NULL THEN RETURN false; END IF; IF position(':' in _ip) > 0 OR position(':' in _cidr) > 0 THEN IF position('/' in _cidr) = 0 THEN RETURN lower(_ip) = lower(_cidr); END IF; RETURN starts_with(lower(_ip), split_part(lower(_cidr), '/', 1)); END IF; _net := split_part(_cidr, '/', 1); _prefixlen := CASE WHEN position('/' in _cidr) > 0 THEN split_part(_cidr, '/', 2)::int ELSE 32 END; IF _prefixlen < 0 OR _prefixlen > 32 THEN RETURN false; END IF; BEGIN _octets := string_to_array(_ip, '.'); IF array_length(_octets, 1) <> 4 THEN RETURN false; END IF; _ip_num := …",
+    "body": "BEGIN IF _ip IS NULL OR _cidr IS NULL OR position('/' in _ip) > 0 THEN RETURN false; END IF; RETURN _ip::inet <<= _cidr::inet; EXCEPTION WHEN data_exception THEN RETURN false; END;",
     "raises": [],
     "tables": []
    },
@@ -103221,18 +103911,18 @@
     "args": "_key_hash TEXT, _limit INTEGER DEFAULT NULL",
     "returns": "TABLE(\n  key_id UUID,\n  user_id UUID,\n  scopes TEXT[],\n  prefix TEXT,\n  organization_id UUID,\n  allowed BOOLEAN,\n  current_count INTEGER,\n  reset_at TIMESTAMPTZ\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_key RECORD; v_window TIMESTAMPTZ := date_trunc('hour', now()); v_org_count INTEGER; v_limit INTEGER; BEGIN SELECT k.id, k.user_id, k.scopes, k.prefix, k.organization_id INTO v_key FROM public.api_keys k WHERE k.key_hash = _key_hash AND k.active = true AND (k.expires_at IS NULL OR k.expires_at > now()) LIMIT 1; IF NOT FOUND THEN RETURN; END IF; UPDATE public.api_keys SET last_used_at = now() WHERE id = v_key.id; INSERT INTO public.api_rate_limits (api_key_id, window_start, count) VALUES (v_key.id, v_window, 1) ON CONFLICT (api_key_id, window_start) DO UPDATE SET count = public.api_rate_limits.count + 1, updated_at = now(); INSERT INTO public.api_org_rate_limits (organization_id, win …",
+    "body": "DECLARE v_key RECORD; v_window TIMESTAMPTZ := date_trunc('hour', now()); v_count INTEGER; v_limit INTEGER; BEGIN SELECT k.id, k.user_id, k.scopes, k.prefix, k.organization_id, k.interna INTO v_key FROM public.api_keys k WHERE k.key_hash = _key_hash AND k.active = true AND (k.expires_at IS NULL OR k.expires_at > now()) LIMIT 1; IF NOT FOUND THEN RETURN; END IF; UPDATE public.api_keys SET last_used_at = now() WHERE id = v_key.id; INSERT INTO public.api_rate_limits (api_key_id, window_start, count) VALUES (v_key.id, v_window, 1) ON CONFLICT (api_key_id, window_start) DO UPDATE SET count = public.api_rate_limits.count + 1, updated_at = now() RETURNING count INTO v_count; IF NOT v_key.interna THE …",
     "raises": [],
     "tables": [
      "SET",
      "api_keys",
      "api_org_rate_limits",
      "api_rate_limits",
-     "v_key",
-     "v_org_count"
+     "v_count",
+     "v_key"
     ]
    },
    "public_api_me": {
@@ -103583,10 +104273,10 @@
     "args": "query text, max_rows integer DEFAULT 1000",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_sql text := btrim(coalesce(query, '')); v_sem_string text; resultado jsonb; BEGIN v_sql := btrim(rtrim(v_sql, ';')); IF v_sql = '' THEN RAISE EXCEPTION 'run_readonly_query: consulta vazia' USING ERRCODE = '22023'; END IF; v_sem_string := regexp_replace(v_sql, '''(?:[^'']|'''')*''', '''''', 'g'); IF v_sem_string !~* '^(select|with)\\s' THEN RAISE EXCEPTION 'run_readonly_query: apenas SELECT e WITH sao aceitos' USING ERRCODE = '42501'; END IF; IF v_sem_string ~* '\\m(insert|update|delete|merge|drop|truncate|alter|create|grant|revoke|copy|call|vacuum|reindex|refresh|comment|prepare|execute|lock|listen|notify|import|security|do)\\M' THEN RAISE EXCEPTION 'run_readonly_query: comando de esc …",
+    "body": "DECLARE v_sql text := btrim(coalesce(query, '')); v_sem_string text; c refcursor; resultado jsonb; BEGIN v_sql := btrim(rtrim(v_sql, ';')); IF v_sql = '' THEN RAISE EXCEPTION 'run_readonly_query: consulta vazia' USING ERRCODE = '22023'; END IF; v_sem_string := regexp_replace(v_sql, '''(?:[^'']|'''')*''', '''''', 'g'); IF v_sem_string !~* '^(select|with)\\s' THEN RAISE EXCEPTION 'run_readonly_query: apenas SELECT e WITH sao aceitos' USING ERRCODE = '42501'; END IF; IF v_sem_string ~* '\\m(insert|update|delete|merge|drop|truncate|alter|create|grant|revoke|copy|call|vacuum|reindex|refresh|comment|prepare|execute|lock|listen|notify|import|security|do)\\M' THEN RAISE EXCEPTION 'run_readonly_query: c …",
     "raises": [
      "run_readonly_query: consulta vazia",
      "run_readonly_query: apenas SELECT e WITH sao aceitos",
@@ -103602,10 +104292,10 @@
     "args": "",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261211230000_crons_parados_em_uma_passada.sql",
+    "src": "supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_job record; v_ultima timestamptz; v_ultimas jsonb; v_limite integer; v_org uuid; v_admin uuid; v_avisos integer := 0; begin if not exists (select 1 from pg_extension where extname = 'pg_cron') then return 0; end if; select coalesce(jsonb_object_agg(d.jobid::text, d.ultima), jsonb_build_object()) into v_ultimas from ( select jobid, max(start_time) as ultima from cron.job_run_details group by jobid ) d; for v_job in select j.jobid, j.jobname, j.schedule, e.intervalo_minutos, e.tolerancia_minutos from cron.job j left join public.cron_job_esperado e on e.jobname = j.jobname and e.ativo where j.jobname is distinct from 'crons-parados-horario' loop v_limite := greatest( coalesce(v_job.in …",
+    "body": "declare v_job record; v_ultima timestamptz; v_ultimas jsonb; v_limite integer; v_org uuid; v_admin uuid; v_avisos integer := 0; begin if not exists (select 1 from pg_extension where extname = 'pg_cron') then return 0; end if; select coalesce(jsonb_object_agg(d.jobid::text, d.ultima), jsonb_build_object()) into v_ultimas from ( select jobid, max(start_time) as ultima from cron.job_run_details group by jobid ) d; for v_job in select j.jobid, j.jobname, j.schedule, e.intervalo_minutos, e.tolerancia_minutos from cron.job j left join public.cron_job_esperado e on e.jobname = j.jobname and e.ativo where j.active and j.jobname is distinct from 'crons-parados-horario' loop if v_job.intervalo_minutos …",
     "raises": [],
     "tables": [
      "api_latency_alert_settings",
@@ -104441,18 +105131,19 @@
     "args": "p_org uuid, p_de uuid, p_para uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_empresas integer := 0; v_negocios integer := 0; v_tarefas integer := 0; v_atividades integer := 0; begin if auth.uid() is null then raise exception 'sem sessao' using errcode = '42501'; end if; if not public.has_org_role(p_org, auth.uid(), 'admin') then raise exception 'somente admin da organizacao pode reatribuir registros' using errcode = '42501'; end if; if p_de = p_para then raise exception 'origem e destino sao o mesmo usuario' using errcode = '22023'; end if; if not exists ( select 1 from public.organization_members m where m.organization_id = p_org and m.user_id = p_para ) then raise exception 'o destino precisa ser membro da organizacao' using errcode = '22023'; end if; if …",
+    "body": "declare v_empresas integer := 0; v_negocios integer := 0; v_tarefas integer := 0; v_atividades integer := 0; v_campanhas integer := 0; begin if auth.uid() is null then raise exception 'sem sessao' using errcode = '42501'; end if; if not public.has_org_role(p_org, auth.uid(), 'admin') then raise exception 'somente admin da organizacao pode reatribuir registros' using errcode = '42501'; end if; if p_de = p_para then raise exception 'origem e destino sao o mesmo usuario' using errcode = '22023'; end if; if not exists ( select 1 from public.organization_members m where m.organization_id = p_org and m.user_id = p_para ) then raise exception 'o destino precisa ser membro da organizacao' using errc …",
     "raises": [
      "sem sessao",
      "somente admin da organizacao pode reatribuir registros",
      "origem e destino sao o mesmo usuario",
      "o destino precisa ser membro da organizacao",
-     "a origem nao e membro da organizacao"
+     "a origem nao e membro nem tem registros na organizacao"
     ],
     "tables": [
+     "campaigns",
      "companies",
      "deal_activities",
      "deal_tasks",
@@ -104786,10 +105477,10 @@
     "args": "_channel_id uuid",
     "returns": "table (\n  id uuid,\n  organization_id uuid,\n  channel text,\n  name text,\n  account_ref text,\n  from_number text,\n  is_active boolean,\n  secret_plain text\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_org uuid; v_role text; begin v_role := coalesce( current_setting('request.jwt.claim.role', true), (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role') ); select mc.organization_id into v_org from public.message_channels mc where mc.id = _channel_id and mc.deleted_at is null; if v_org is null then return; end if; if coalesce(v_role, '') <> 'service_role' and not public.has_org_role(v_org, auth.uid(), 'manager'::public.app_role) then raise exception 'sem permissao para usar a credencial deste canal' using errcode = '42501'; end if; return query select mc.id, mc.organization_id, mc.channel, mc.name, mc.account_ref, mc.from_number, mc.is_active, pgp_sym_decrypt(d …",
+    "body": "declare v_org uuid; v_role text; begin v_role := coalesce( nullif(current_setting('request.jwt.claim.role', true), ''), (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role') ); select mc.organization_id into v_org from public.message_channels mc where mc.id = _channel_id and mc.deleted_at is null; if v_org is null then return; end if; if coalesce(v_role, '') <> 'service_role' and not public.has_org_role(v_org, auth.uid(), 'manager'::public.app_role) then raise exception 'sem permissao para usar a credencial deste canal' using errcode = '42501'; end if; return query select mc.id, mc.organization_id, mc.channel, mc.name, mc.account_ref, mc.from_number, mc.is_active, pgp_s …",
     "raises": [
      "sem permissao para usar a credencial deste canal"
     ],
@@ -105156,12 +105847,12 @@
    },
    "cron_http_resumo": {
     "args": "p_horas integer DEFAULT 24",
-    "returns": "TABLE (\n  jobname        text,\n  chamadas       bigint,\n  falhas         bigint,\n  timeouts       bigint,\n  ultimo_status  integer,\n  ultimo_erro    text,\n  ultima_chamada timestamptz,\n  ultima_falha   timestamptz\n)",
+    "returns": "TABLE(jobname text, chamadas bigint, falhas bigint, timeouts bigint, ultimo_status integer, ultimo_erro text, ultima_chamada timestamp with time zone, ultima_falha timestamp with time zone)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261217090000_resumo_http_do_cron_na_tela.sql",
+    "src": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_horas integer := least(greatest(coalesce(p_horas, 24), 1), 168); v_desde timestamptz; BEGIN PERFORM public.assert_service_or_admin(); v_desde := now() - make_interval(hours => v_horas); RETURN QUERY WITH janela AS ( SELECT a.jobname, a.status_code, a.timed_out, a.error_msg, a.response_created, (a.status_code IS NULL OR a.status_code >= 400 OR a.timed_out) AS falhou FROM public.cron_http_archive a WHERE a.response_created >= v_desde ) SELECT COALESCE(j.jobname, '(sem rotina)')::text, COUNT(*)::bigint, COUNT(*) FILTER (WHERE j.falhou)::bigint, COUNT(*) FILTER (WHERE j.timed_out)::bigint, (ARRAY_AGG(j.status_code ORDER BY j.response_created DESC))[1], (ARRAY_AGG(j.error_msg ORDER BY j …",
+    "body": "DECLARE v_horas integer := least(greatest(coalesce(p_horas, 24), 1), 168); v_desde timestamptz; BEGIN PERFORM public.assert_service_or_platform_admin(); v_desde := now() - make_interval(hours => v_horas); RETURN QUERY WITH janela AS ( SELECT a.jobname, a.status_code, a.timed_out, a.error_msg, a.response_created, (a.status_code IS NULL OR a.status_code >= 400 OR a.timed_out) AS falhou FROM public.cron_http_archive a WHERE a.response_created >= v_desde ) SELECT COALESCE(j.jobname, '(sem rotina)')::text, COUNT(*)::bigint, COUNT(*) FILTER (WHERE j.falhou)::bigint, COUNT(*) FILTER (WHERE j.timed_out)::bigint, (ARRAY_AGG(j.status_code ORDER BY j.response_created DESC))[1], (ARRAY_AGG(j.error_msg O …",
     "raises": [],
     "tables": [
      "cron_http_archive",
@@ -105620,6 +106311,110 @@
     "raises": [],
     "tables": []
    },
+   "guard_api_key_interna": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF current_user IN ('anon', 'authenticated') THEN IF TG_OP = 'INSERT' THEN IF NEW.interna THEN RAISE EXCEPTION 'chave interna so pode ser marcada pelo servidor' USING ERRCODE = '42501'; END IF; ELSIF NEW.interna IS DISTINCT FROM OLD.interna OR (OLD.interna AND NEW.key_hash IS DISTINCT FROM OLD.key_hash) THEN RAISE EXCEPTION 'chave interna so pode ser alterada pelo servidor' USING ERRCODE = '42501'; END IF; END IF; RETURN NEW; END;",
+    "raises": [
+     "chave interna so pode ser marcada pelo servidor",
+     "chave interna so pode ser alterada pelo servidor"
+    ],
+    "tables": [
+     "OLD"
+    ]
+   },
+   "marcar_log_de_chave_interna": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.interna := COALESCE( (SELECT k.interna FROM public.api_keys k WHERE k.id = NEW.api_key_id), false); RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "api_keys"
+    ]
+   },
+   "api_latency_stats": {
+    "args": "_hours integer DEFAULT 24, _limit integer DEFAULT 20, _incluir_internos boolean DEFAULT false",
+    "returns": "TABLE(\n  path text,\n  requests bigint,\n  errors bigint,\n  error_rate numeric,\n  p50_ms numeric,\n  p95_ms numeric,\n  p99_ms numeric,\n  max_ms integer,\n  avg_ms numeric\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT l.path, count(*)::bigint AS requests, count(*) FILTER (WHERE l.status_code >= 500)::bigint AS errors, ROUND(100.0 * count(*) FILTER (WHERE l.status_code >= 500) / NULLIF(count(*), 0), 2) AS error_rate, ROUND(percentile_cont(0.50) WITHIN GROUP (ORDER BY l.duration_ms)::numeric, 1) AS p50_ms, ROUND(percentile_cont(0.95) WITHIN GROUP (ORDER BY l.duration_ms)::numeric, 1) AS p95_ms, ROUND(percentile_cont(0.99) WITHIN GROUP (ORDER BY l.duration_ms)::numeric, 1) AS p99_ms, max(l.duration_ms) AS max_ms, ROUND(avg(l.duration_ms)::numeric, 1) AS avg_ms FROM public.api_request_logs l WHERE auth.uid() IS NOT NULL AND l.organization_id IS NOT NULL AND public.is_org_member(l.organization_id, auth. …",
+    "raises": [],
+    "tables": [
+     "api_request_logs"
+    ]
+   },
+   "api_latency_trend": {
+    "args": "_hours integer DEFAULT 24, _bucket_minutes integer DEFAULT 60, _incluir_internos boolean DEFAULT false",
+    "returns": "TABLE(\n  bucket timestamp with time zone,\n  requests bigint,\n  errors bigint,\n  error_rate numeric,\n  p50_ms numeric,\n  p95_ms numeric\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH win AS ( SELECT GREATEST(_hours, 1) AS h, GREATEST(LEAST(_bucket_minutes, 1440), 5) AS bm ), logs AS ( SELECT to_timestamp( floor(extract(epoch FROM l.created_at) / (w.bm * 60)) * (w.bm * 60) ) AS bucket, l.duration_ms, l.status_code FROM public.api_request_logs l, win w WHERE l.created_at >= now() - make_interval(hours => w.h) AND l.organization_id IS NOT NULL AND public.is_org_member(l.organization_id, auth.uid()) AND (_incluir_internos OR NOT l.interna) ) SELECT logs.bucket, count(*)::bigint AS requests, count(*) FILTER (WHERE logs.status_code >= 500)::bigint AS errors, ROUND(100.0 * count(*) FILTER (WHERE logs.status_code >= 500) / NULLIF(count(*), 0), 2) AS error_rate, ROUND(percen …",
+    "raises": [],
+    "tables": [
+     "api_request_logs",
+     "l",
+     "logs"
+    ]
+   },
+   "chamar_edge": {
+    "args": "nome text, corpo jsonb default '{}'::jsonb, cabecalhos jsonb default null, timeout_milliseconds integer default 5000, metodo text default 'POST'",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227134012_chamar_edge_endereco_no_vault_a141.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "declare v_base text; v_url text; v_cabecalhos jsonb := cabecalhos; begin select rtrim(decrypted_secret, '/') into v_base from vault.decrypted_secrets where name = 'SUPABASE_URL'; if coalesce(v_base, '') = '' then return null; end if; v_url := v_base || '/functions/v1/' || nome; if v_cabecalhos is null then v_cabecalhos := jsonb_build_object( 'Content-Type', 'application/json', 'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY') ); end if; if metodo = 'GET' then return net.http_get(url := v_url, headers := v_cabeca …",
+    "raises": [],
+    "tables": [
+     "v_base",
+     "vault"
+    ]
+   },
+   "contar_registros_do_membro": {
+    "args": "p_org uuid, p_de uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if auth.uid() is null then raise exception 'sem sessao' using errcode = '42501'; end if; if not public.has_org_role(p_org, auth.uid(), 'admin') then raise exception 'somente admin da organizacao pode contar registros de um membro' using errcode = '42501'; end if; return jsonb_build_object( 'empresas', (select count(*) from public.companies where organization_id = p_org and user_id = p_de), 'negocios', (select count(*) from public.deals where organization_id = p_org and user_id = p_de), 'tarefas', (select count(*) from public.deal_tasks where organization_id = p_org and user_id = p_de), 'atividades', (select count(*) from public.deal_activities where organization_id = p_org and user_id …",
+    "raises": [
+     "sem sessao",
+     "somente admin da organizacao pode contar registros de um membro"
+    ],
+    "tables": [
+     "campaigns",
+     "companies",
+     "deal_activities",
+     "deal_tasks",
+     "deals"
+    ]
+   },
+   "guard_dono_da_organizacao": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "begin if current_user in ('anon', 'authenticated') then raise exception 'o dono da organizacao so muda pela rotina transferir_propriedade' using errcode = '42501'; end if; return new; end;",
+    "raises": [
+     "o dono da organizacao so muda pela rotina transferir_propriedade"
+    ],
+    "tables": []
+   },
    "atuar_como": {
     "args": "_uid text",
     "returns": "void",
@@ -105750,11 +106545,6 @@
     "function": "validate_ipc_score",
     "msg": "ipc_score must be between 0 and 100, got %",
     "src": "supabase/migrations/20260403184048_3c59e2f7-1cf4-45f9-8c02-cd5b6bddadee.sql"
-   },
-   {
-    "function": "prevent_user_id_change",
-    "msg": "Changing user_id is not allowed",
-    "src": "supabase/migrations/20260404163754_10399fc9-2e6c-48d9-b69a-80a3cab69139.sql"
    },
    {
     "function": "enqueue_scrape_task",
@@ -106597,31 +107387,6 @@
     "src": "supabase/migrations/20261207140000_leitura_de_saude_do_sistema.sql"
    },
    {
-    "function": "reatribuir_registros",
-    "msg": "sem sessao",
-    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
-   },
-   {
-    "function": "reatribuir_registros",
-    "msg": "somente admin da organizacao pode reatribuir registros",
-    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
-   },
-   {
-    "function": "reatribuir_registros",
-    "msg": "origem e destino sao o mesmo usuario",
-    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
-   },
-   {
-    "function": "reatribuir_registros",
-    "msg": "o destino precisa ser membro da organizacao",
-    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
-   },
-   {
-    "function": "reatribuir_registros",
-    "msg": "a origem nao e membro da organizacao",
-    "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
-   },
-   {
     "function": "transferir_propriedade",
     "msg": "sem sessao",
     "src": "supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql"
@@ -106779,11 +107544,6 @@
    {
     "function": "message_channel_save",
     "msg": "apenas manager/admin altera canal",
-    "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
-   },
-   {
-    "function": "message_channel_secret",
-    "msg": "sem permissao para usar a credencial deste canal",
     "src": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql"
    },
    {
@@ -107037,31 +107797,6 @@
     "src": "supabase/migrations/20261217210000_matriz_de_permissoes_valendo_no_banco_a008.sql"
    },
    {
-    "function": "run_readonly_query",
-    "msg": "run_readonly_query: consulta vazia",
-    "src": "supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql"
-   },
-   {
-    "function": "run_readonly_query",
-    "msg": "run_readonly_query: apenas SELECT e WITH sao aceitos",
-    "src": "supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql"
-   },
-   {
-    "function": "run_readonly_query",
-    "msg": "run_readonly_query: comando de escrita ou DDL nao permitido",
-    "src": "supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql"
-   },
-   {
-    "function": "run_readonly_query",
-    "msg": "run_readonly_query: leitura de cofre, autenticacao ou credencial nao permitida",
-    "src": "supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql"
-   },
-   {
-    "function": "run_readonly_query",
-    "msg": "run_readonly_query: apenas uma instrucao por chamada",
-    "src": "supabase/migrations/20261217230000_consulta_somente_leitura_sem_cofre_nem_auth_a001.sql"
-   },
-   {
     "function": "accept_org_invite",
     "msg": "Não autenticado",
     "src": "supabase/migrations/20261217230300_convite_vale_so_para_o_email_convidado_a005.sql"
@@ -107170,6 +107905,91 @@
     "function": "excluir_workspace",
     "msg": "para excluir, digite o nome exato do workspace",
     "src": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: consulta vazia",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: apenas SELECT e WITH sao aceitos",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: comando de escrita ou DDL nao permitido",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: leitura de cofre, autenticacao ou credencial nao permitida",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql"
+   },
+   {
+    "function": "run_readonly_query",
+    "msg": "run_readonly_query: apenas uma instrucao por chamada",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql"
+   },
+   {
+    "function": "message_channel_secret",
+    "msg": "sem permissao para usar a credencial deste canal",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql"
+   },
+   {
+    "function": "guard_api_key_interna",
+    "msg": "chave interna so pode ser marcada pelo servidor",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "function": "guard_api_key_interna",
+    "msg": "chave interna so pode ser alterada pelo servidor",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "function": "prevent_user_id_change",
+    "msg": "Changing user_id is not allowed",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "somente admin da organizacao pode reatribuir registros",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "origem e destino sao o mesmo usuario",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "o destino precisa ser membro da organizacao",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "reatribuir_registros",
+    "msg": "a origem nao e membro nem tem registros na organizacao",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "contar_registros_do_membro",
+    "msg": "sem sessao",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "contar_registros_do_membro",
+    "msg": "somente admin da organizacao pode contar registros de um membro",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "function": "guard_dono_da_organizacao",
+    "msg": "o dono da organizacao so muda pela rotina transferir_propriedade",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
    }
   ],
   "db_generated": [],
@@ -108036,6 +108856,14 @@
      ],
      "default": "",
      "type": "text"
+    },
+    {
+     "table": "lusha_contacts",
+     "column": "card_stage",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "string | null"
     },
     {
      "table": "lusha_search_sessions",
@@ -110859,20 +111687,20 @@
    "lusha_search_sessions": {
     "rls": "enabled",
     "SELECT": [
-     "public: organization_id = public.default_org_for_current_user()",
-     "service_role: true"
+     "service_role: true",
+     "public: user_id = auth.uid() OR public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)"
     ],
     "INSERT": [
      "public: user_id = auth.uid() AND organization_id = public.default_org_for_current_user()",
      "service_role: true"
     ],
     "UPDATE": [
-     "public: organization_id = public.default_org_for_current_user()",
-     "service_role: true"
+     "service_role: true",
+     "public: user_id = auth.uid() OR public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)"
     ],
     "DELETE": [
-     "public: organization_id = public.default_org_for_current_user()",
-     "service_role: true"
+     "service_role: true",
+     "public: user_id = auth.uid() OR public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)"
     ]
    },
    "message_channels": {
@@ -112015,6 +112843,7 @@
    }
   ],
   "service_role_files": [
+   "docs/plano-execucao-2026-12-25/rollback/E149_volta.sql",
    "docs/resgate-bd-docker/9e7a70f208e9.sql",
    "e2e/dlq-web-smoke.spec.ts",
    "e2e/helpers/supabase.ts",
@@ -112022,6 +112851,7 @@
    "e2e/instagram-worker-smoke.spec.ts",
    "scripts/ai-context/cenarios.mjs",
    "scripts/ai-context/gerar.unit.mjs",
+   "scripts/ci/seed-e2e-local.mjs",
    "scripts/gen-round24-preflight.ts",
    "scripts/regras_negocio/generate.py",
    "scripts/sql/check-auth-gates.sql",
@@ -112395,7 +113225,16 @@
    "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
    "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql",
    "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
-   "supabase/migrations/20261226021500_webhooks_contract_version.sql"
+   "supabase/migrations/20261226021500_webhooks_contract_version.sql",
+   "supabase/migrations/20261227134000_revoga_funcoes_so_de_servidor_e016.sql",
+   "supabase/migrations/20261227134001_visoes_de_diagnostico_com_invoker_e023.sql",
+   "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql",
+   "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
+   "supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql",
+   "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+   "supabase/migrations/20261227134012_chamar_edge_endereco_no_vault_a141.sql",
+   "supabase/migrations/20261227134013_rotinas_http_usam_chamar_edge_a141.sql",
+   "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -112478,6 +113317,7 @@
    "conciliar_tentativas_login",
    "consentimento_permite",
    "consume_warmup_slot",
+   "contar_registros_do_membro",
    "count_audit_logs",
    "count_recent_org_violations",
    "create_default_deal_stages",
@@ -124418,6 +125258,150 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261226021500_webhooks_contract_version.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "mcp_leitor",
+    "src": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_crons_parados",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verificar_crons_parados",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "guard_api_key_interna",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "marcar_log_de_chave_interna",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "api_latency_stats",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "api_latency_stats",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "api_latency_trend",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "api_latency_trend",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "authenticate_api_key",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "chamar_edge",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227134012_chamar_edge_endereco_no_vault_a141.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "contar_registros_do_membro",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "contar_registros_do_membro",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "contar_registros_do_membro",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guard_dono_da_organizacao",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guard_dono_da_organizacao",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guard_dono_da_organizacao",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
    }
   ],
   "guards": [
@@ -126000,26 +126984,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `pipedrive_id` usada no código não existe no schema de `companies`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `salesforce_id` usada no código não existe no schema de `companies`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `card_stage` usada no código não existe no schema de `lusha_contacts`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `crm_card_id` usada no código não existe no schema de `lusha_contacts`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `phone` usada no código não existe no schema de `profiles`",
     "where": []
    },
@@ -126452,13 +127416,6 @@
     "kind": "dinâmico",
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
-     "src/components/lux/organizations/TransferRecordsDialog.tsx"
-    ]
-   },
-   {
-    "kind": "dinâmico",
-    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
-    "where": [
      "src/hooks/useChecklistPrimeirosPassos.ts"
     ]
    },
@@ -126568,6 +127525,7 @@
    "`automation_execution_logs.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`automation_execution_logs.step_index` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`automation_execution_logs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`lusha_contacts.card_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`vault_cookie_snapshots.health_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`web_scrape_results.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`robots_cache.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -126672,6 +127630,14 @@
     "REPO_ROOT"
    ]
   },
+  "docs/plano-execucao-2026-12-25/rollback/E149_volta.sql": {
+   "path": "docs/plano-execucao-2026-12-25/rollback/E149_volta.sql",
+   "lines": 163,
+   "temporal": [
+    "(v_window + interval '1 hour');"
+   ],
+   "uses_service_role": true
+  },
   "docs/resgate-bd-docker/9e7a70f208e9.sql": {
    "path": "docs/resgate-bd-docker/9e7a70f208e9.sql",
    "lines": 19,
@@ -126756,7 +127722,7 @@
   },
   "e2e/dlq-web-smoke.spec.ts": {
    "path": "e2e/dlq-web-smoke.spec.ts",
-   "lines": 102,
+   "lines": 118,
    "is_test": true,
    "tables": [
     {
@@ -126804,7 +127770,7 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "doc": "Rodada #24 — Smoke test do ciclo DLQ web Injeta URL sabidamente inválida na web_scrape_queue, aguarda cair na DLQ, confirma snapshot e valida replay_web_dead_letter_batch. Requer SUPABASE_SERVICE_ROLE_KEY no ambiente do runner (não é rodado em PR público — ver playwright.config.ts para gate opcional …",
+   "doc": "Rodada #24 — Smoke test do ciclo DLQ web Injeta URL sabidamente inválida na web_scrape_queue, aciona o web-scrape-worker até ela cair na DLQ, confirma snapshot e valida replay_web_dead_letter_batch. Roda contra o Supabase local do job `rls-tests` (edge-tests-daily.yml), com a organização criada por …",
    "temporal": [
     "await new Promise((r) => setTimeout(r, 3000));"
    ],
@@ -126819,7 +127785,7 @@
   },
   "e2e/instagram-dlq-replay.spec.ts": {
    "path": "e2e/instagram-dlq-replay.spec.ts",
-   "lines": 242,
+   "lines": 248,
    "is_test": true,
    "tables": [
     {
@@ -126897,8 +127863,11 @@
    ],
    "rule_comments": [
     "- Insere uma tarefa \"boa\" (profile) que deve completar com sucesso.",
-    "o fault injetado (agora deve suceder).",
-    "Reenfileira sem a injeção de falha — deve completar com sucesso."
+    "- Insere uma tarefa \"envenenada\" (params.limit que não converte em",
+    "limit corrigido (agora deve suceder).",
+    "apify-gateway, que o worker não usa). `Number(limit)` no worker lança",
+    "Reenfileira com o limit corrigido — deve completar com sucesso.",
+    "troca o limit envenenado; mantém demais parâmetros"
    ],
    "temporal": [
     "await expect(instagramTab).toBeVisible({ timeout: 10_000 });",
@@ -126995,7 +127964,7 @@
   },
   "e2e/lusha-flows.spec.ts": {
    "path": "e2e/lusha-flows.spec.ts",
-   "lines": 209,
+   "lines": 236,
    "is_test": true,
    "rule_comments": [
     "&limit=10`);"
@@ -127003,13 +127972,13 @@
    "tests": [
     "Lusha Intelligence — fluxos ampliados (R33)",
     "A · Busca",
-    "1) sucesso rápido devolve SearchResponse mínimo",
+    "1) clicar em Buscar mostra o resultado da empresa",
     "2) resposta lenta (2s) resolve sem erro",
-    "3) erro 429 propaga status rate-limit",
+    "3) erro 429 no clique avisa e devolve o botão",
     "4) erro 500 propaga como falha",
     "5) timeout aborta a requisição",
     "B · Reveal",
-    "6) reveal com sucesso lento (1.5s) devolve email + telefone",
+    "6) clicar em Revelar mostra email + telefone e cobra uma vez",
     "7) reveal 403 devolve erro sem quebrar a suite",
     "8) reveal 503 → 200 permite retry manual",
     "C · Sessions & Oracle DM",
@@ -127126,45 +128095,20 @@
     "dashboard renders responsively on mobile"
    ]
   },
-  "e2e/oracle-decisor-flow.spec.ts": {
-   "path": "e2e/oracle-decisor-flow.spec.ts",
-   "lines": 209,
-   "is_test": true,
-   "env": [
-    "E2E_COMPANY_NAME",
-    "E2E_DEPARTMENT",
-    "E2E_ORACLE_TIMEOUT",
-    "E2E_TEST_EMAIL",
-    "E2E_TEST_PASSWORD"
-   ],
-   "errors": [
-    "[${fnName}] HTTP ${res.status()} — ${body.slice(0, 400)}"
-   ],
-   "rule_comments": [
-    "* Sem essas variáveis o teste roda em modo demonstração e apenas valida",
-    "Banner verde de saúde deve estar visível",
-    "Espera até 60s: primeiro contato deve estar no DB."
-   ],
-   "temporal": [
-    ").toBeVisible({ timeout: 5_000 });",
-    "timeout: 60_000,"
-   ],
-   "tests": [
-    "Oracle v2 — fluxo end-to-end real (busca → decisores → enriquecimento)",
-    "busca decisores em empresa real e enriquece pelo menos um contato"
-   ]
-  },
   "e2e/oracle-v2.spec.ts": {
    "path": "e2e/oracle-v2.spec.ts",
-   "lines": 49,
+   "lines": 127,
    "is_test": true,
-   "rule_comments": [
-    "* Os cenários \"rate-limit real\" e \"cookie expirado real\" exigem credenciais",
-    "Nenhum erro não capturado deve chegar ao topo (Error Boundary segura)."
+   "env": [
+    "CI",
+    "E2E_TEST_EMAIL",
+    "E2E_TEST_PASSWORD",
+    "VITE_SUPABASE_URL"
    ],
    "tests": [
     "Oracle v2 — smoke",
-    "painel resiliente: Error Boundary não derruba a aba quando preflight falha"
+    "painel continua de pé quando o preflight falha",
+    "busca sem decisores mostra o estado vazio"
    ]
   },
   "e2e/protected-navigation.spec.ts": {
@@ -127256,8 +128200,10 @@
   },
   "e2e/helpers/lushaMocks.ts": {
    "path": "e2e/helpers/lushaMocks.ts",
-   "lines": 275,
+   "lines": 358,
    "exports": [
+    "const E2E_ORG_ID",
+    "function mockSessaoLogada",
     "function mockLushaCookieHealth",
     "function mockLushaSearchOk",
     "function mockLushaSearchError",
@@ -127269,6 +128215,9 @@
    ],
    "errors": [
     "[lushaMocks] mock "
+   ],
+   "temporal": [
+    "expires_in: 24 * 3600,"
    ]
   },
   "e2e/helpers/selectors.ts": {
@@ -128193,6 +129142,19 @@
    ],
    "uses_service_role": true
   },
+  "scripts/ci/check-actions-pinned.unit.mjs": {
+   "path": "scripts/ci/check-actions-pinned.unit.mjs",
+   "lines": 77,
+   "is_test": true,
+   "doc": "Guard da E128 (scripts/check-actions-pinned.sh): o que ele reprova e o registro dele no dispatcher. Rode: node --test scripts/ci/check-actions-pinned.unit.mjs",
+   "tests": [
+    "guard reprova referência que o dono da ação pode mover",
+    "guard aceita SHA de 40, digest de imagem e caminho local",
+    "guard não fica verde quando não há nada para conferir",
+    "os workflows do repositório passam no guard",
+    "doctor não acusa o guard nem este teste como script sem registro"
+   ]
+  },
   "scripts/ci/check-changelog.mjs": {
    "path": "scripts/ci/check-changelog.mjs",
    "lines": 113,
@@ -128383,6 +129345,12 @@
     "avisa quando o baseline registra divida ja paga",
     "nao avisa quando o baseline bate com a varredura"
    ]
+  },
+  "scripts/ci/seed-e2e-local.mjs": {
+   "path": "scripts/ci/seed-e2e-local.mjs",
+   "lines": 76,
+   "doc": "Semente das suítes E2E de fila e Instagram (etapa E165) num Supabase LOCAL: um usuário, uma organização em que ele é administrador e o motor de scrape web ligado. Imprime o id da organização (SMOKE_TEST_ORG_ID) na saída padrão. Usa a chave de servidor e escreve: por isso recusa qualquer URL que não …",
+   "uses_service_role": true
   },
   "scripts/inventario/crons.mjs": {
    "path": "scripts/inventario/crons.mjs",
@@ -128816,11 +129784,12 @@
   },
   "scripts/sql/check-auth-gates.sql": {
    "path": "scripts/sql/check-auth-gates.sql",
-   "lines": 1337,
+   "lines": 2229,
    "temporal": [
     "SET last_attempt = now() - interval '20 minutes'",
     "SET last_attempt = now() - interval '20 minutes',",
     "UPDATE public.login_attempts SET created_at = now() - interval '4 minutes'",
+    "UPDATE public.organization_members SET created_at = now() - interval '1 year'",
     "locked_until = now() - interval '5 minutes'"
    ],
    "uses_service_role": true
@@ -128840,7 +129809,21 @@
   },
   "scripts/sql/check-dsar-erasure.sql": {
    "path": "scripts/sql/check-dsar-erasure.sql",
-   "lines": 121
+   "lines": 239,
+   "temporal": [
+    "UPDATE public.account_deletion_requests SET due_at = now() - interval '1 day'"
+   ]
+  },
+  "scripts/sql/check-funil.sql": {
+   "path": "scripts/sql/check-funil.sql",
+   "lines": 159,
+   "temporal": [
+    "(v_org, v_user, 'ontem 23:59', 'completed', v_meia_noite - interval '1 second');"
+   ]
+  },
+  "scripts/sql/check-metas-ranking.sql": {
+   "path": "scripts/sql/check-metas-ranking.sql",
+   "lines": 138
   },
   "scripts/sql/check-queue-kind-coverage.sql": {
    "path": "scripts/sql/check-queue-kind-coverage.sql",
@@ -128855,6 +129838,10 @@
   "scripts/sql/check-reaper-dlq.sql": {
    "path": "scripts/sql/check-reaper-dlq.sql",
    "lines": 156
+  },
+  "scripts/sql/check-view-security-definer.sql": {
+   "path": "scripts/sql/check-view-security-definer.sql",
+   "lines": 23
   },
   "scripts/sql/levantamento-055-jobs-importados.sql": {
    "path": "scripts/sql/levantamento-055-jobs-importados.sql",
@@ -128908,7 +129895,7 @@
   },
   "scripts/supabase_snapshot/snapshot.py": {
    "path": "scripts/supabase_snapshot/snapshot.py",
-   "lines": 1829,
+   "lines": 1853,
    "exports": [
     "def env_int",
     "def log",
@@ -129031,7 +130018,7 @@
   },
   "scripts/supabase_snapshot/test_snapshot.py": {
    "path": "scripts/supabase_snapshot/test_snapshot.py",
-   "lines": 878,
+   "lines": 911,
    "exports": [
     "class OfflineConnection",
     "def function",
@@ -129046,6 +130033,7 @@
     "class SnapshotHeartbeatTests",
     "def source_freshness_case",
     "class SnapshotDBStatsTests",
+    "class SnapshotViewLintTests",
     "class SnapshotConfigurationTests",
     "def db_stats_case"
    ],
@@ -131087,7 +132075,7 @@
   },
   "src/components/lux/OrganizationsView.tsx": {
    "path": "src/components/lux/OrganizationsView.tsx",
-   "lines": 755,
+   "lines": 786,
    "exports": [
     "const OrganizationsView"
    ],
@@ -132446,6 +133434,15 @@
     "sem negocios perdidos, nao afirma valor nenhum"
    ]
   },
+  "src/components/lux/__tests__/LushaIntelligenceView.historico.test.tsx": {
+   "path": "src/components/lux/__tests__/LushaIntelligenceView.historico.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "LushaIntelligenceView: histórico de busca (A-183)",
+    "grava a empresa ativa junto da busca"
+   ]
+  },
   "src/components/lux/__tests__/LuxImage.test.tsx": {
    "path": "src/components/lux/__tests__/LuxImage.test.tsx",
    "lines": 65,
@@ -132508,6 +133505,18 @@
     "avisa quando ligar o chaos falha",
     "avisa quando salvar as preferencias de alerta falha",
     "A-091: as 30 abas do monitoramento quebram em varias linhas"
+   ]
+  },
+  "src/components/lux/__tests__/OrganizationsView.remover-membro.test.tsx": {
+   "path": "src/components/lux/__tests__/OrganizationsView.remover-membro.test.tsx",
+   "lines": 195,
+   "is_test": true,
+   "doc": "E031: remover um membro avisa o que ficaria sem responsavel e oferece transferir antes; a contagem vem do banco (o RLS esconde o que e privado).",
+   "tests": [
+    "OrganizationsView — remover membro com carteira",
+    "avisa, transfere para quem a pessoa escolher e volta para a remocao",
+    "nao mostra aviso nem atalho para quem nao tem registro",
+    "avisa quando nao consegue contar, sem impedir a remocao"
    ]
   },
   "src/components/lux/__tests__/PageTransition.cascata.test.tsx": {
@@ -135617,7 +136626,7 @@
   },
   "src/components/lux/monitoring/ApiLatencyPanel.tsx": {
    "path": "src/components/lux/monitoring/ApiLatencyPanel.tsx",
-   "lines": 213,
+   "lines": 232,
    "exports": [
     "function ApiLatencyPanel"
    ]
@@ -136219,7 +137228,7 @@
   },
   "src/components/lux/monitoring/MonitoringView.tsx": {
    "path": "src/components/lux/monitoring/MonitoringView.tsx",
-   "lines": 375,
+   "lines": 376,
    "exports": [
     "const MonitoringView"
    ],
@@ -136355,7 +137364,7 @@
   },
   "src/components/lux/monitoring/PartitionAdvisoryPanel.tsx": {
    "path": "src/components/lux/monitoring/PartitionAdvisoryPanel.tsx",
-   "lines": 207,
+   "lines": 216,
    "exports": [
     "function PartitionAdvisoryPanel"
    ]
@@ -136471,7 +137480,7 @@
   },
   "src/components/lux/monitoring/RotinasHttpPanel.tsx": {
    "path": "src/components/lux/monitoring/RotinasHttpPanel.tsx",
-   "lines": 262,
+   "lines": 271,
    "exports": [
     "function RotinasHttpPanel"
    ],
@@ -137045,6 +138054,24 @@
    ],
    "doc": "Flag que libera a edge web-scrape-extract (cada chamada paga uma extração no Gateway de IA)."
   },
+  "src/components/lux/monitoring/__tests__/ApiLatencyPanel.test.tsx": {
+   "path": "src/components/lux/monitoring/__tests__/ApiLatencyPanel.test.tsx",
+   "lines": 106,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "totalDeClientes",
+     "params": "",
+     "body": ""
+    }
+   ],
+   "tests": [
+    "ApiLatencyPanel: clientes separados do teste automático",
+    "hora sem uso real mostra 0 requisições de clientes e o teste à parte",
+    "com cliente, o total não inclui o teste",
+    "a consulta de clientes não manda o parâmetro (vale antes da migration)"
+   ]
+  },
   "src/components/lux/monitoring/__tests__/ChaosEngineeringPanel.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/ChaosEngineeringPanel.test.tsx",
    "lines": 122,
@@ -137142,10 +138169,11 @@
   },
   "src/components/lux/monitoring/__tests__/MonitoringView.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/MonitoringView.test.tsx",
-   "lines": 157,
+   "lines": 171,
    "is_test": true,
    "tests": [
     "MonitoringView com fontes reais",
+    "a saúde da API inclui o teste automático, que detecta a API fora do ar",
     "sem nenhuma fonte: selo fica em ",
     "fila morta em nível crítico derruba o selo",
     "saturação de conexões do banco derruba o selo mesmo com demais fontes saudáveis",
@@ -137212,7 +138240,7 @@
   },
   "src/components/lux/monitoring/__tests__/RotinasHttpPanel.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/RotinasHttpPanel.test.tsx",
-   "lines": 162,
+   "lines": 169,
    "is_test": true,
    "tests": [
     "RotinasHttpPanel — rotinas HTTP do cron ganham tela",
@@ -137533,13 +138561,16 @@
   },
   "src/components/lux/organizations/TransferRecordsDialog.tsx": {
    "path": "src/components/lux/organizations/TransferRecordsDialog.tsx",
-   "lines": 144,
+   "lines": 125,
    "exports": [
+    "const ListaDeRegistros",
     "const TransferRecordsDialog"
    ],
-   "dyn_from": 1,
    "errors": [
     "Erro ao transferir"
+   ],
+   "rule_comments": [
+    "Suspenso nao acessa a organizacao: nao pode virar responsavel."
    ]
   },
   "src/components/lux/organizations/WorkspaceSelector.tsx": {
@@ -137591,6 +138622,19 @@
     "prometia uma permissao que o sistema nao entregava ? por isso ficam travadas"
    ]
   },
+  "src/components/lux/permissions/SoAdminDaPlataforma.tsx": {
+   "path": "src/components/lux/permissions/SoAdminDaPlataforma.tsx",
+   "lines": 59,
+   "exports": [
+    "function SoAdminDaPlataforma"
+   ],
+   "rpc": [
+    "has_role"
+   ],
+   "errors": [
+    " className="
+   ]
+  },
   "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx": {
    "path": "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
    "lines": 108,
@@ -137609,6 +138653,25 @@
     "confirmar dispara a acao",
     "o aviso diz que o reset vale para todos os papeis",
     "cancelar nao dispara nada"
+   ]
+  },
+  "src/components/lux/permissions/__tests__/SoAdminDaPlataforma.test.tsx": {
+   "path": "src/components/lux/permissions/__tests__/SoAdminDaPlataforma.test.tsx",
+   "lines": 98,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "params": [
+    {
+     "name": "RECUSA",
+     "value": "\"Só para o administrador da plataforma\""
+    }
+   ],
+   "tests": [
+    "admin só da organização vê a recusa e nada é consultado",
+    "admin da plataforma vê a tela",
+    "falha ao conferir a permissão aparece como erro, sem consultar"
    ]
   },
   "src/components/lux/security/OrgViolationAlertsPanel.tsx": {
@@ -138029,7 +139092,7 @@
   },
   "src/components/lux/settings/RLSDiscoveryView.tsx": {
    "path": "src/components/lux/settings/RLSDiscoveryView.tsx",
-   "lines": 512,
+   "lines": 519,
    "exports": [
     "const RLSDiscoveryView"
    ],
@@ -138047,7 +139110,7 @@
   },
   "src/components/lux/settings/RLSRegistryCoverage.tsx": {
    "path": "src/components/lux/settings/RLSRegistryCoverage.tsx",
-   "lines": 171,
+   "lines": 178,
    "exports": [
     "const RLSRegistryCoverage"
    ],
@@ -139076,7 +140139,7 @@
   },
   "src/hooks/useApiLatency.ts": {
    "path": "src/hooks/useApiLatency.ts",
-   "lines": 96,
+   "lines": 108,
    "exports": [
     "interface ApiLatencyStat",
     "type LatencySeverity",
@@ -141502,7 +142565,7 @@
   },
   "src/hooks/useLeaderboard.ts": {
    "path": "src/hooks/useLeaderboard.ts",
-   "lines": 81,
+   "lines": 53,
    "exports": [
     "type LeaderboardMetric",
     "interface LeaderboardRow",
@@ -142289,7 +143352,7 @@
   },
   "src/hooks/useOrganizations.ts": {
    "path": "src/hooks/useOrganizations.ts",
-   "lines": 342,
+   "lines": 368,
    "exports": [
     "type AppRole",
     "interface OrgMembership",
@@ -142303,7 +143366,10 @@
     "function useRevokeInvite",
     "function useUpdateMemberRole",
     "function useSetMemberActive",
+    "interface ContagemDeRegistros",
     "interface ResultadoReatribuicao",
+    "const totalDeRegistros",
+    "function useMemberRecordCounts",
     "function useReassignRecords",
     "function useTransferOwnership",
     "interface ResultadoExclusaoWorkspace",
@@ -142390,6 +143456,7 @@
     ]
    },
    "rpc": [
+    "contar_registros_do_membro",
     "excluir_workspace",
     "reatribuir_registros",
     "transferir_propriedade"
@@ -142414,10 +143481,18 @@
     "useRevokeInvite",
     "useUpdateMemberRole",
     "useSetMemberActive",
+    "useMemberRecordCounts",
     "useReassignRecords",
     "useTransferOwnership",
     "useDeleteOrganization",
     "useRemoveMember"
+   ],
+   "calc_fns": [
+    {
+     "name": "totalDeRegistros",
+     "params": "d: ContagemDeRegistros",
+     "body": ""
+    }
    ]
   },
   "src/hooks/usePapeisGlobais.ts": {
@@ -145039,7 +146114,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 9900,
+   "lines": 10138,
    "exports": [
     "type Json",
     "type Database",
@@ -145160,6 +146235,18 @@
     "FINALIDADES da UI = CHECK de finalidade da migration"
    ]
   },
+  "src/integrations/supabase/__tests__/driftRealtime.test.ts": {
+   "path": "src/integrations/supabase/__tests__/driftRealtime.test.ts",
+   "lines": 89,
+   "is_test": true,
+   "env": [
+    "PATH"
+   ],
+   "tests": [
+    "passa sem linha obsoleta de publicacao ou replica identity quando o alvo esta igual",
+    "reprova quando o alvo perde: %s"
+   ]
+  },
   "src/integrations/supabase/__tests__/orgFixtureSync.test.ts": {
    "path": "src/integrations/supabase/__tests__/orgFixtureSync.test.ts",
    "lines": 51,
@@ -145188,6 +146275,17 @@
     "encontra os canais do front",
     "todo canal carrega o escopo no nome",
     "a lista de canais com nome fixo continua curta e explicita"
+   ]
+  },
+  "src/integrations/supabase/__tests__/realtimePublicacao.test.ts": {
+   "path": "src/integrations/supabase/__tests__/realtimePublicacao.test.ts",
+   "lines": 71,
+   "is_test": true,
+   "tests": [
+    "E035: publicacao do Realtime",
+    "le a tabela de todas as assinaturas",
+    "o front assina exatamente as tabelas publicadas",
+    "o guard de banco confere a mesma lista"
    ]
   },
   "src/integrations/supabase/__tests__/realtimeRls.test.ts": {
@@ -145251,6 +146349,17 @@
     "cobre as doze tabelas com soft delete",
     "a coluna de rotulo de %s (%s) existe no schema",
     "deals usa title, nao name"
+   ]
+  },
+  "src/integrations/supabase/__tests__/typesCobreBanco.test.ts": {
+   "path": "src/integrations/supabase/__tests__/typesCobreBanco.test.ts",
+   "lines": 134,
+   "is_test": true,
+   "env": [
+    "TIPOS_DB_URL"
+   ],
+   "tests": [
+    "tabelas, views e colunas batem"
    ]
   },
   "src/integrations/supabase/__tests__/typesCobreRpcs.test.ts": {
@@ -147524,6 +148633,13 @@
    ],
    "doc": "Web Push do PWA — lado do navegador. `public/sw.js` ja trata `push`/`notificationclick`; aqui ficam os helpers de permissao/assinatura. A gravacao em `push_subscriptions` e feita pelo hook `usePushSubscription` (RLS: cada usuario so ve/grava as proprias linhas). A chave VAPID publica vem do build (` …"
   },
+  "src/lib/ranking.ts": {
+   "path": "src/lib/ranking.ts",
+   "lines": 39,
+   "exports": [
+    "function agregarPorMembro"
+   ]
+  },
   "src/lib/redirectUriChecklist.ts": {
    "path": "src/lib/redirectUriChecklist.ts",
    "lines": 342,
@@ -148703,6 +149819,17 @@
     "negocio sem etapa conhecida vira linha ",
     "pct usa o total de negocios, nao so os classificados",
     "valores nulos contam como zero e nao quebram a soma"
+   ]
+  },
+  "src/lib/__tests__/ranking.test.ts": {
+   "path": "src/lib/__tests__/ranking.test.ts",
+   "lines": 107,
+   "is_test": true,
+   "tests": [
+    "agregarPorMembro (A-125)",
+    "1 mês: só o mês corrente, com a receita separada por moeda",
+    "3 meses: soma cada métrica e cada moeda, sem o mês anterior à janela",
+    "empate: os dois continuam no ranking com o mesmo valor, na ordem de chegada"
    ]
   },
   "src/lib/__tests__/reportarErro.test.ts": {
@@ -150367,6 +151494,16 @@
     "consulta se a empresa tem conta de envio",
     "mostra o recado nos dois eventos, e só quando falta conta",
     "os dois canais que o servidor entrega continuam na tela"
+   ]
+  },
+  "src/test/e2e-specs-com-executor.test.ts": {
+   "path": "src/test/e2e-specs-com-executor.test.ts",
+   "lines": 43,
+   "is_test": true,
+   "tests": [
+    "specs de e2e/ têm executor (E165)",
+    "toda spec aparece num workflow ou nas exceções",
+    "toda exceção aponta para uma spec que existe"
    ]
   },
   "src/test/example.test.ts": {
@@ -154895,7 +156032,7 @@
   },
   "supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts": {
    "path": "supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts",
-   "lines": 70,
+   "lines": 85,
    "is_test": true,
    "rule_comments": [
     "*     organization_members.select(\"id\").eq(\"user_id\", callerId).eq(\"role\",\"admin\").limit(1)",
@@ -154906,6 +156043,7 @@
     "%s decide pelo papel de plataforma",
     "%s não usa papel de organização como portão",
     "rls-tests não usa senha fixa nas contas reais que cria",
+    "mcp-query recusa segunda instrução escondida em aspas ou $$",
     "a consulta de leitura recusa cofre, auth e catálogo de credenciais"
    ],
    "pagination": [
@@ -160323,7 +161461,7 @@
   },
   "supabase/functions/mcp-query/index.ts": {
    "path": "supabase/functions/mcp-query/index.ts",
-   "lines": 386,
+   "lines": 388,
    "tables": [
     {
      "table": "audit_logs",
@@ -163008,7 +164146,7 @@
   },
   "supabase/functions/rls-tests/_fixtures.ts": {
    "path": "supabase/functions/rls-tests/_fixtures.ts",
-   "lines": 241,
+   "lines": 252,
    "exports": [
     "interface FixtureContext",
     "interface UserFixture",
@@ -163051,6 +164189,14 @@
      "op": "delete"
     },
     {
+     "table": "user_roles",
+     "op": "upsert"
+    },
+    {
+     "table": "organizations",
+     "op": "delete"
+    },
+    {
      "table": "organization_members",
      "op": "delete"
     },
@@ -163079,6 +164225,7 @@
    },
    "errors": [
     "createAdminUserFixture: createUser failed: ${createErr?.message}",
+    "createAdminUserFixture: grant platform admin failed: ${roleErr.message}",
     "createAdminUserFixture: insert org failed: ${orgErr?.message}",
     "createAdminUserFixture: linha admin não persistiu (${checkErr?.message ?? ",
     "createAdminUserFixture: signIn failed: ${signErr?.message}",
@@ -163087,6 +164234,11 @@
     "createNonAdminUserFixture: signIn failed: ${signErr?.message}"
    ],
    "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "escreve"
+    },
     {
      "field": "role",
      "value": "admin",
@@ -163105,7 +164257,7 @@
   },
   "supabase/functions/rls-tests/index.test.ts": {
    "path": "supabase/functions/rls-tests/index.test.ts",
-   "lines": 208,
+   "lines": 220,
    "is_test": true,
    "env": [
     "SUPABASE_ANON_KEY",
@@ -163129,11 +164281,19 @@
   },
   "supabase/functions/rls-tests/index.ts": {
    "path": "supabase/functions/rls-tests/index.ts",
-   "lines": 500,
+   "lines": 507,
    "tables": [
     {
      "table": "audit_logs",
      "op": "insert"
+    },
+    {
+     "table": "organizations",
+     "op": "insert,select"
+    },
+    {
+     "table": "organizations",
+     "op": "insert,select"
     },
     {
      "table": "companies",
@@ -163176,14 +164336,6 @@
      "op": "select"
     },
     {
-     "table": "organizations",
-     "op": "insert,select"
-    },
-    {
-     "table": "organizations",
-     "op": "insert,select"
-    },
-    {
      "table": "companies",
      "op": "insert,select"
     },
@@ -163228,14 +164380,6 @@
      "op": "delete"
     },
     {
-     "table": "organizations",
-     "op": "delete"
-    },
-    {
-     "table": "organizations",
-     "op": "delete"
-    },
-    {
      "table": "companies",
      "op": "delete"
     },
@@ -163249,6 +164393,9 @@
     }
    ],
    "table_cols": {
+    "organizations": [
+     "id"
+    ],
     "companies": [
      "id",
      "name"
@@ -163258,13 +164405,11 @@
     ],
     "profiles": [
      "id"
-    ],
-    "organizations": [
-     "id"
     ]
    },
    "dyn_from": 5,
    "rpc": [
+    "excluir_workspace",
     "has_role",
     "pg_catalog_rls_tables"
    ],
@@ -168970,6 +170115,106 @@
    "lines": 209,
    "uses_service_role": true
   },
+  "supabase/migrations/20261227134000_revoga_funcoes_so_de_servidor_e016.sql": {
+   "path": "supabase/migrations/20261227134000_revoga_funcoes_so_de_servidor_e016.sql",
+   "lines": 85,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227134001_visoes_de_diagnostico_com_invoker_e023.sql": {
+   "path": "supabase/migrations/20261227134001_visoes_de_diagnostico_com_invoker_e023.sql",
+   "lines": 27,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227134002_ip_in_cidr_compara_ipv6_como_endereco_a020.sql": {
+   "path": "supabase/migrations/20261227134002_ip_in_cidr_compara_ipv6_como_endereco_a020.sql",
+   "lines": 49,
+   "rule_comments": [
+    "liberava endereco de fora: '2001:db8::1234' passava na regra",
+    "a mesma regra escrita por extenso ('2001:0db8:0000::0001') nao casava."
+   ]
+  },
+  "supabase/migrations/20261227134003_has_org_role_concilia_vinculo_morto_e_gerente_a015.sql": {
+   "path": "supabase/migrations/20261227134003_has_org_role_concilia_vinculo_morto_e_gerente_a015.sql",
+   "lines": 52
+  },
+  "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql": {
+   "path": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql",
+   "lines": 230,
+   "rule_comments": [
+    "FROM (%s) AS consulta LIMIT %s) AS t',"
+   ],
+   "side_effects": [
+    "notify"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql": {
+   "path": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
+   "lines": 135,
+   "role_checks": [
+    "admin"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227134006_historico_decisores_empresa_das_linhas_antigas_e053.sql": {
+   "path": "supabase/migrations/20261227134006_historico_decisores_empresa_das_linhas_antigas_e053.sql",
+   "lines": 48
+  },
+  "supabase/migrations/20261227134007_valida_moeda_dos_negocios_a038.sql": {
+   "path": "supabase/migrations/20261227134007_valida_moeda_dos_negocios_a038.sql",
+   "lines": 50
+  },
+  "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql": {
+   "path": "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql",
+   "lines": 44
+  },
+  "supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql": {
+   "path": "supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql",
+   "lines": 169,
+   "temporal": [
+    "and n.created_at > now() - interval '12 hours'"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227134010_webhook_dispara_para_qualquer_membro_e074.sql": {
+   "path": "supabase/migrations/20261227134010_webhook_dispara_para_qualquer_membro_e074.sql",
+   "lines": 62
+  },
+  "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql": {
+   "path": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+   "lines": 273,
+   "temporal": [
+    "(v_window + interval '1 hour');"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227134012_chamar_edge_endereco_no_vault_a141.sql": {
+   "path": "supabase/migrations/20261227134012_chamar_edge_endereco_no_vault_a141.sql",
+   "lines": 106,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227134013_rotinas_http_usam_chamar_edge_a141.sql": {
+   "path": "supabase/migrations/20261227134013_rotinas_http_usam_chamar_edge_a141.sql",
+   "lines": 59,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql": {
+   "path": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
+   "lines": 184,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227134015_descreve_3_tabelas_e_2_visoes_e148.sql": {
+   "path": "supabase/migrations/20261227134015_descreve_3_tabelas_e_2_visoes_e148.sql",
+   "lines": 30
+  },
+  "supabase/migrations/20261227134016_realtime_publica_tabelas_da_tela_e035.sql": {
+   "path": "supabase/migrations/20261227134016_realtime_publica_tabelas_da_tela_e035.sql",
+   "lines": 38
+  },
+  "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql": {
+   "path": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql",
+   "lines": 34
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -168980,10 +170225,117 @@
   }
  },
  "git": {
-  "sha": "feb1a76cc8001cc8d2193baa4b29564d0e04aa02",
+  "sha": "8010146f5bfe0f3ba24ed8510582997cd3913faf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "8010146",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(integracao): leva à main as entregas do plano de execução (#860)",
+    "files": [
+     ".github/workflows/avisar-falha.yml",
+     ".github/workflows/ci.yml",
+     ".github/workflows/db-migrations.yml",
+     ".github/workflows/edge-tests-daily.yml",
+     ".github/workflows/functions-retirement.yml",
+     ".github/workflows/guarda-producao.yml",
+     ".github/workflows/tipos-do-banco.yml",
+     ".github/workflows/vigia-rotinas.yml",
+     "CHANGELOG.md",
+     "SECURITY.md",
+     "docs/adr/004-private-realtime-channels.md",
+     "docs/agentes/github-ci.md",
+     "docs/agentes/volta-atras.md",
+     "docs/auditoria-planejado/00-RESUMO.md",
+     "docs/auditoria-planejado/02-gaps-enterprise.md",
+     "docs/auth.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-1-acesso-e-publicacao-1.md",
+     "docs/plano-execucao-2026-12-25/etapas/onda-3-gasto-e-integracoes-1.md",
+     "docs/plano-execucao-2026-12-25/rollback/E149_volta.sql",
+     "docs/prod-readiness.md",
+     "docs/runbooks/drift-reconciliacao-2026-11-13.md",
+     "docs/webhooks.md",
+     "e2e/dlq-web-smoke.spec.ts",
+     "e2e/helpers/lushaMocks.ts",
+     "e2e/instagram-dlq-replay.spec.ts",
+     "e2e/lusha-flows.spec.ts",
+     "e2e/oracle-decisor-flow.spec.ts",
+     "e2e/oracle-v2.spec.ts",
+     "inventario/estado/crons.json",
+     "scripts/automation.config.json",
+     "scripts/check-actions-pinned.sh",
+     "scripts/check-auth-gates.sh",
+     "scripts/check-encoding.sh",
+     "scripts/check-function-grants.sh",
+     "scripts/check-funil.sh",
+     "scripts/check-metas-ranking.sh",
+     "scripts/check-migrations.sh",
+     "scripts/check-schema-replay-drift.sh",
+     "scripts/check-view-security-definer.sh",
+     "scripts/ci/check-actions-pinned.unit.mjs",
+     "scripts/ci/seed-e2e-local.mjs",
+     "scripts/schema-drift-baseline.txt",
+     "scripts/sql/check-auth-gates.sql",
+     "scripts/sql/check-dsar-erasure.sql",
+     "scripts/sql/check-funil.sql",
+     "scripts/sql/check-metas-ranking.sql",
+     "scripts/sql/check-view-security-definer.sql",
+     "scripts/sql/service-role-missing-baseline.txt",
+     "scripts/sql/view-security-definer-allowlist.txt",
+     "scripts/supabase_snapshot/snapshot.py",
+     "scripts/supabase_snapshot/test_snapshot.py",
+     "src/components/lux/OrganizationsView.tsx",
+     "src/components/lux/__tests__/LushaIntelligenceView.historico.test.tsx",
+     "src/components/lux/__tests__/OrganizationsView.remover-membro.test.tsx",
+     "src/components/lux/monitoring/ApiLatencyPanel.tsx",
+     "src/components/lux/monitoring/MonitoringView.tsx",
+     "src/components/lux/monitoring/PartitionAdvisoryPanel.tsx",
+     "src/components/lux/monitoring/RotinasHttpPanel.tsx",
+     "src/components/lux/monitoring/__tests__/ApiLatencyPanel.test.tsx",
+     "src/components/lux/monitoring/__tests__/MonitoringView.test.tsx",
+     "src/components/lux/monitoring/__tests__/RotinasHttpPanel.test.tsx",
+     "src/components/lux/organizations/TransferRecordsDialog.tsx",
+     "src/components/lux/permissions/SoAdminDaPlataforma.tsx",
+     "src/components/lux/permissions/__tests__/SoAdminDaPlataforma.test.tsx",
+     "src/components/lux/settings/RLSDiscoveryView.tsx",
+     "src/components/lux/settings/RLSRegistryCoverage.tsx",
+     "src/hooks/useApiLatency.ts",
+     "src/hooks/useLeaderboard.ts",
+     "src/hooks/useOrganizations.ts",
+     "src/integrations/supabase/__tests__/driftRealtime.test.ts",
+     "src/integrations/supabase/__tests__/realtimePublicacao.test.ts",
+     "src/integrations/supabase/__tests__/typesCobreBanco.test.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/__tests__/ranking.test.ts",
+     "src/lib/ranking.ts",
+     "src/test/e2e-specs-com-executor.test.ts",
+     "supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts",
+     "supabase/functions/mcp-query/index.ts",
+     "supabase/functions/rls-tests/_fixtures.ts",
+     "supabase/functions/rls-tests/index.test.ts",
+     "supabase/functions/rls-tests/index.ts",
+     "supabase/migrations/20261227134000_revoga_funcoes_so_de_servidor_e016.sql",
+     "supabase/migrations/20261227134001_visoes_de_diagnostico_com_invoker_e023.sql",
+     "supabase/migrations/20261227134002_ip_in_cidr_compara_ipv6_como_endereco_a020.sql",
+     "supabase/migrations/20261227134003_has_org_role_concilia_vinculo_morto_e_gerente_a015.sql",
+     "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql",
+     "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
+     "supabase/migrations/20261227134006_historico_decisores_empresa_das_linhas_antigas_e053.sql",
+     "supabase/migrations/20261227134007_valida_moeda_dos_negocios_a038.sql",
+     "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql",
+     "supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql",
+     "supabase/migrations/20261227134010_webhook_dispara_para_qualquer_membro_e074.sql",
+     "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+     "supabase/migrations/20261227134012_chamar_edge_endereco_no_vault_a141.sql",
+     "supabase/migrations/20261227134013_rotinas_http_usam_chamar_edge_a141.sql",
+     "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
+     "supabase/migrations/20261227134015_descreve_3_tabelas_e_2_visoes_e148.sql",
+     "supabase/migrations/20261227134016_realtime_publica_tabelas_da_tela_e035.sql",
+     "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql"
+    ]
+   },
    {
     "sha": "feb1a76",
     "date": "2026-12-27",
@@ -169734,45 +171086,16 @@
     "files": [
      "supabase/migrations/20261225120000_pausa_rotinas_de_expurgo.sql"
     ]
-   },
-   {
-    "sha": "2c026eb",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs(plano): adiciona o plano de execução em 200 etapas (#754)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
-     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-0-preparacao.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-1-acesso-e-publicacao-1.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-1-acesso-e-publicacao-2.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-1-acesso-e-publicacao-3.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-2-tela-diz-a-verdade-1.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-2-tela-diz-a-verdade-2.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-3-gasto-e-integracoes-1.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-3-gasto-e-integracoes-2.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-3-gasto-e-integracoes-3.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-4-uso-diario-1.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-4-uso-diario-2.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-5-publicacao-e-rotinas-1.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-5-publicacao-e-rotinas-2.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-5-publicacao-e-rotinas-3.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-6-banco-e-funcoes-1.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-6-banco-e-funcoes-2.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-7-provas-automaticas-1.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-7-provas-automaticas-2.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-8-lgpd-singu-limpeza-1.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-8-lgpd-singu-limpeza-2.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-9-fechamento-1.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-9-fechamento-2.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    7
+    6
+   ],
+   [
+    ".github/workflows/ci.yml",
+    3
    ],
    [
     "src/components/lux/StakeholderFinderView.tsx",
@@ -169803,51 +171126,47 @@
     3
    ],
    [
-    ".github/workflows/ci.yml",
+    "CHANGELOG.md",
+    2
+   ],
+   [
+    "docs/auditoria-planejado/00-RESUMO.md",
+    2
+   ],
+   [
+    "e2e/dlq-web-smoke.spec.ts",
+    2
+   ],
+   [
+    "inventario/estado/crons.json",
+    2
+   ],
+   [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
+    "src/components/lux/monitoring/ApiLatencyPanel.tsx",
+    2
+   ],
+   [
+    "src/components/lux/monitoring/MonitoringView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/monitoring/PartitionAdvisoryPanel.tsx",
+    2
+   ],
+   [
+    "src/components/lux/monitoring/RotinasHttpPanel.tsx",
+    2
+   ],
+   [
+    "supabase/functions/mcp-query/index.ts",
     2
    ],
    [
     "docs/agentes/servicos-externos.md",
-    2
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
-    2
-   ],
-   [
-    "src/hooks/useWarmupProfile.ts",
-    2
-   ],
-   [
-    "src/components/lux/IntentSignalsView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/command-palette/commandPaletteData.ts",
-    2
-   ],
-   [
-    "src/components/lux/integrations/ApiKeysPanel.tsx",
-    2
-   ],
-   [
-    "src/components/lux/integrations/LinkedInExtensionPanel.tsx",
-    2
-   ],
-   [
-    "src/components/lux/lusha/OracleV2Panel.tsx",
-    2
-   ],
-   [
-    "src/components/lux/lusha/__tests__/historyQuery.test.ts",
-    2
-   ],
-   [
-    "src/components/lux/lusha/historyQuery.ts",
-    2
-   ],
-   [
-    "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
     2
    ]
   ]

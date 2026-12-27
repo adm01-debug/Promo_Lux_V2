@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 85,
+ "total": 93,
  "scripts": [
   {
    "arquivo": "scripts/_db-guard.sh",
@@ -32,6 +32,17 @@
    ],
    "workflows": [
     "automation-local.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-actions-pinned.sh",
+   "descricao": "E128 (achado A-150): acao de terceiro so entra no CI travada por codigo fixo. Tag (`@v7`) e branch (`@main`) podem ser movidas pelo dono da acao: o codigo",
+   "linhas": 46,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
    ],
    "orfao": false
   },
@@ -73,7 +84,7 @@
   {
    "arquivo": "scripts/check-auth-gates.sh",
    "descricao": "============================================================================= Guarda de comportamento — portões de autenticação (A-131)",
-   "linhas": 39,
+   "linhas": 51,
    "env": [],
    "npm_scripts": [
     "test:auth-gates"
@@ -109,7 +120,7 @@
   {
    "arquivo": "scripts/check-encoding.sh",
    "descricao": "Etapa 253 do docs/qa/04-PLANO.md (achado G3-1). Os comentarios do contexto de autenticacao tinham vindo de uma gravacao em",
-   "linhas": 68,
+   "linhas": 96,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -133,7 +144,7 @@
   {
    "arquivo": "scripts/check-function-grants.sh",
    "descricao": "============================================================================= CI Guard -- Grants de EXECUTE em funcoes do schema public",
-   "linhas": 148,
+   "linhas": 159,
    "env": [],
    "npm_scripts": [
     "test:grants"
@@ -166,6 +177,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/check-funil.sh",
+   "descricao": "============================================================================= Guarda de comportamento — regras do funil e numeros do painel (Q04-J5)",
+   "linhas": 30,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/check-hardcoded-secrets.sh",
    "descricao": "Etapa 005 do docs/qa/04-PLANO.md (achado G13-2). Varredura de segredos hardcoded do CI. Substitui o bloco inline do job",
    "linhas": 76,
@@ -174,6 +194,15 @@
    "workflows": [
     "ci.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-metas-ranking.sh",
+   "descricao": "============================================================================= Guarda de comportamento — calculo de metas e do ranking (A-125)",
+   "linhas": 30,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -201,7 +230,7 @@
   {
    "arquivo": "scripts/check-migrations.sh",
    "descricao": "--------------------------------------------------------------------------- check-migrations.sh",
-   "linhas": 214,
+   "linhas": 228,
    "env": [],
    "npm_scripts": [
     "db:lint"
@@ -263,7 +292,7 @@
   {
    "arquivo": "scripts/check-schema-replay-drift.sh",
    "descricao": "--------------------------------------------------------------------------- check-schema-replay-drift.sh",
-   "linhas": 186,
+   "linhas": 250,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -279,6 +308,18 @@
    "npm_scripts": [],
    "workflows": [
     "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-view-security-definer.sh",
+   "descricao": "============================================================================= CI Guard -- visao de public que roda como o dono (E124 / A-123)",
+   "linhas": 70,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml",
+    "db-migrations.yml"
    ],
    "orfao": false
   },
@@ -354,6 +395,17 @@
    ],
    "workflows": [
     "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/seed-e2e-local.mjs",
+   "descricao": "Semente das suítes E2E de fila e Instagram (etapa E165) num Supabase LOCAL: um usuário, uma organização em que ele é administrador e o motor de scrape web",
+   "linhas": 76,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "edge-tests-daily.yml"
    ],
    "orfao": false
   },
@@ -782,7 +834,7 @@
   {
    "arquivo": "scripts/sql/check-auth-gates.sql",
    "descricao": null,
-   "linhas": 1337,
+   "linhas": 2229,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -818,7 +870,25 @@
   {
    "arquivo": "scripts/sql/check-dsar-erasure.sql",
    "descricao": null,
-   "linhas": 121,
+   "linhas": 239,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/check-funil.sql",
+   "descricao": null,
+   "linhas": 159,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/check-metas-ranking.sql",
+   "descricao": null,
+   "linhas": 138,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -837,6 +907,15 @@
    "arquivo": "scripts/sql/check-reaper-dlq.sql",
    "descricao": null,
    "linhas": 156,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/check-view-security-definer.sql",
+   "descricao": null,
+   "linhas": 23,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -901,7 +980,7 @@
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
    "descricao": "Somente leitura no banco (sessão read-only, statement_timeout, lock_timeout). Nunca grava linhas de tabelas, valores de segredos, chaves, senhas ou DSN.",
-   "linhas": 1829,
+   "linhas": 1853,
    "env": [],
    "npm_scripts": [
     "contexto:supabase"

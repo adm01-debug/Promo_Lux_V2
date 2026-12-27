@@ -175,7 +175,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 48,
+   "usado_por": 49,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/CampaignsView.tsx",
@@ -193,6 +193,7 @@
     "src/components/lux/lusha/OracleV2Panel.tsx",
     "src/components/lux/onboarding/BoasVindasMembro.tsx",
     "src/components/lux/organizations/TeamsSection.tsx",
+    "src/components/lux/permissions/SoAdminDaPlataforma.tsx",
     "src/components/lux/settings/AvatarUploader.tsx",
     "src/contexts/ActiveOrgContext.tsx",
     "src/contexts/AuthContext.tsx",
@@ -205,8 +206,7 @@
     "src/hooks/useDashboardData.ts",
     "src/hooks/useDashboardLayout.ts",
     "src/hooks/useDealPredictions.ts",
-    "src/hooks/useDeals.ts",
-    "src/hooks/useEmailSuppressions.ts"
+    "src/hooks/useDeals.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -483,7 +483,7 @@
     "useApiLatency",
     "useApiLatencyTrend"
    ],
-   "linhas": 96,
+   "linhas": 108,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -1849,7 +1849,7 @@
    "hooks_exportados": [
     "useLeaderboard"
    ],
-   "linhas": 81,
+   "linhas": 53,
    "dominio": "hooks",
    "tabelas": [
     "org_leaderboard"
@@ -1861,11 +1861,12 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/lux/analytics/LeaderboardTab.tsx"
+    "src/components/lux/analytics/LeaderboardTab.tsx",
+    "src/lib/ranking.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useLeadScoreModel.ts",
@@ -2327,6 +2328,7 @@
     "useCreateInvite",
     "useCreateOrganization",
     "useDeleteOrganization",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -2337,7 +2339,7 @@
     "useTransferOwnership",
     "useUpdateMemberRole"
    ],
-   "linhas": 342,
+   "linhas": 368,
    "dominio": "hooks",
    "tabelas": [
     "organization_invites",
@@ -2346,6 +2348,7 @@
     "profiles"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "excluir_workspace",
     "reatribuir_registros",
     "transferir_propriedade"
@@ -2389,7 +2392,7 @@
     "src/hooks/useRolePermissions.ts",
     "src/hooks/useVirtualCompanies.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useOrgCreditBudget.ts",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `feb1a76cc8` · branch `main` · 2026-12-27 14:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8010146f5b` · branch `main` · 2026-12-27 16:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -9,13 +9,13 @@
 |---|---|---|---|
 | `account_deletion_requests` | Etapa 152: pedido de eliminacao de conta aberto pelo proprio titular. Nao apaga dado nenhum; abre o prazo de 30 dias e espelha pedidos DSAR de erasure. | 12 colunas | migration |
 | `agent_chat_messages` | Conversa do assistente de IA dentro do produto: pergunta e resposta, por usuario e organizacao. | 6 colunas | migration |
-| `api_keys` | Chave da API publica: prefixo visivel, hash do segredo, escopos, validade e ultimo uso. | 12 colunas | migration |
+| `api_keys` | Chave da API publica: prefixo visivel, hash do segredo, escopos, validade e ultimo uso. | 13 colunas | migration |
 | `api_latency_alert_history` | Alertas de lentidao da API ja disparados, com os numeros do momento e quem foi avisado. | 11 colunas | migration |
 | `api_latency_alert_settings` | Limite de p95 e de taxa de erro a partir do qual a API dispara alerta, com carencia entre avisos. | 7 colunas | migration |
 | `api_latency_snapshots` | Foto periodica do desempenho da API por rota (requisicoes, erros, p50/p95/p99). | 10 colunas | migration |
 | `api_org_rate_limits` | Contagem de chamadas por organizacao dentro da janela de tempo, somando todas as chaves. | 6 colunas | migration |
 | `api_rate_limits` | Contagem de chamadas por chave de API dentro da janela de tempo, para aplicar o teto. | 6 colunas | migration |
-| `api_request_logs` | Registro de cada chamada a API publica (rota, status, duracao, IP e mensagem de erro interna) para auditoria e cobranca. | 15 colunas | migration |
+| `api_request_logs` | Registro de cada chamada a API publica (rota, status, duracao, IP e mensagem de erro interna) para auditoria e cobranca. | 16 colunas | migration |
 | `apollo_rate_state` | Controle de ritmo das chamadas ao Apollo por minuto e por dia, incluindo bloqueio temporario apos erro. | 10 colunas | migration |
 | `apollo_search_cache` | Cache de busca por dominio no Apollo, com validade e contagem de acertos. | 8 colunas | migration |
 | `audit_log_stream_deliveries` | Uma linha por entrega do stream (periodo enviado, quantidade, status HTTP e erro). | 11 colunas | migration |
@@ -37,13 +37,13 @@
 | `changelog_entries` | Novidades do produto publicadas para os usuarios (titulo, texto, categoria e versao). | 8 colunas | migration |
 | `circuit_breaker_alert_history` | Alertas de disjuntor ja disparados, com servico, estado e motivo. | 7 colunas | migration |
 | `circuit_breaker_alert_settings` | A partir de quantas falhas o disjuntor avisa, e a carencia entre avisos. | 7 colunas | migration |
-| `circuit_breaker_snapshots` | Telemetria append-only. Índices secundários removidos em 2026-07-21 por 0 uso (idx_scan=0). Recriar quando dashboard de histórico for implementado. | 8 colunas | migration |
+| `circuit_breaker_snapshots` | Histórico do estado dos disjuntores por serviço externo: fechado, aberto ou meio aberto, quantidade de falhas e limite. Gravado por rotina do servidor e lido no monitoramento pelo administrador da plataforma. | 8 colunas | migration |
 | `circuit_breakers` | Estado do disjuntor de cada servico externo: aberto, fechado ou em teste, com contagem de falhas e quando reabre. | 8 colunas | migration |
 | `client_error_reports` | Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role. | 12 colunas | migration |
 | `cnpj_enrich_cache` | Cache da consulta por CNPJ por provedor, com validade e contagem de acertos, para nao pagar duas vezes pelo mesmo dado. | 7 colunas | migration |
 | `cnpj_enrich_queue` | Fila de enriquecimento por CNPJ: estado, tentativas, proxima tentativa e o retorno do provedor. | 12 colunas | migration |
 | `cnpj_enrich_rate_state` | Controle de ritmo das chamadas de CNPJ por provedor (janela e quantidade no periodo). | 5 colunas | migration |
-| `companies` | Empresa prospectada: cadastro, contato, dados de enriquecimento, nota IPC e ciclo de vida. E o registro central da prospeccao. | 61 colunas | migration |
+| `companies` | Empresa prospectada: cadastro, contato, dados de enriquecimento, nota IPC e ciclo de vida. E o registro central da prospeccao. | 63 colunas | migration |
 | `company_lifecycle_history` | Uma linha por mudanca de estagio de ciclo de vida da empresa. Serve de funil e de trilha de auditoria. | 7 colunas | migration |
 | `company_reviews` | Avaliacoes publicas da empresa (nota, texto e resposta do dono) trazidas do Google Maps. | 12 colunas | migration |
 | `company_score_history` | Etapa 098: uma linha por mudanca de ipc_score, para auditar e desfazer recalculo. | 8 colunas | migration |
@@ -67,7 +67,7 @@
 | `dlq_health_snapshots` | Foto periodica de cada fila de erros: total, pendentes, reprocessados e idade do item mais antigo. | 8 colunas | migration |
 | `email_accounts` | Caixa de e-mail conectada (Gmail/Outlook) usada para enviar e ler respostas: credenciais OAuth, estado da sincronizacao e erros. | 25 colunas | migration |
 | `email_suppressions` | Lista de e-mails que nao podem ser abordados (descadastro, retorno invalido, pedido do titular), com motivo e origem. | 10 colunas | migration |
-| `email_sync_log` | Histórico de tentativas de polling/sincronização por conta de e-mail | 17 colunas | migration |
+| `email_sync_log` | Histórico das tentativas de sincronização de cada conta de e-mail: resultado, mensagens varridas e gravadas, nova tentativa, necessidade de reconectar, erro e duração. | 17 colunas | migration |
 | `email_template_stats` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | types.ts |
 | `email_templates` | Modelo de e-mail reutilizavel (assunto, corpo, variaveis, sequencia) com contagem de uso e versao. | 17 colunas | migration |
 | `enrichment_provider_pricing` | D7: preco por chamada de cada provider/capacidade, por organizacao. Base do cost_estimated em enrichment_provider_runs. | 7 colunas | migration |
@@ -86,7 +86,7 @@
 | `lead_score_models` | Modelo de lead score treinado por organizacao (I2). Pesos aprendidos da diferenca de media entre empresas com deal ganho e perdido. | 13 colunas | migration |
 | `lead_scores` | Nota de lead calculada por stakeholder, com a faixa (tier), os sinais que pesaram e a versao do modelo. | 11 colunas | migration |
 | `login_attempts` | Tentativas de login: quando, e-mail, IP, navegador, meio e resultado (sucesso, falha, bloqueado). O resultado vem das sessoes reais do Auth, nao da tela. | 11 colunas | migration |
-| `lusha_contacts` | Contato devolvido pelo Oraculo (Lusha): nome, cargo, area, e-mail, telefone e o payload bruto do provedor. | 60 colunas | migration |
+| `lusha_contacts` | Contato devolvido pelo Oraculo (Lusha): nome, cargo, area, e-mail, telefone e o payload bruto do provedor. | 62 colunas | migration |
 | `lusha_credit_usage_log` | Consumo de creditos do Oraculo por chamada: operacao, creditos cobrados e registros devolvidos. | 16 colunas | migration |
 | `lusha_dm_search_history` | Historico de busca de decisores por dominio ou LinkedIn, com quantos foram encontrados e quanto demorou. | 12 colunas | migration |
 | `lusha_search_sessions` | Cada busca de contatos no Oraculo: o que foi pedido, quantos vieram, quantos foram enriquecidos e o estado da sessao. | 29 colunas | migration |
@@ -111,10 +111,10 @@
 | `org_retry_policies` | Politica de retentativa em vigor na organizacao e de qual sugestao ela veio. | 5 colunas | migration |
 | `org_scrape_rate_limits` | Teto de raspagem da organizacao: quantas tarefas ao mesmo tempo e quantas por hora. | 6 colunas | migration |
 | `org_violation_alert_settings` | A partir de quantas tentativas de acesso fora da organizacao o alerta de violacao dispara. | 7 colunas | migration |
-| `org_violation_alerts` | Histórico de alertas de taxa de OrgMismatchError. Evento webhook: security.org_violation_threshold | 11 colunas | migration |
+| `org_violation_alerts` | Alertas de organização que passou do limite de violações de isolamento (OrgMismatchError) numa janela de tempo: quantidade, tabelas mais atingidas e resultado do envio pelo webhook security.org_violation_threshold. | 11 colunas | migration |
 | `organization_invites` | Convites para entrar na organizacao: token de uso unico, papel oferecido, validade e se foi aceito ou revogado. | 11 colunas | migration |
 | `organization_members` | Vinculo de uma pessoa com uma organizacao e o papel dela (admin, manager, sdr, viewer). E a tabela que todas as politicas de acesso consultam. | 9 colunas | migration |
-| `organizations` | Workspace (empresa cliente) que separa todos os dados do produto; guarda dono, apelido na URL, exigencia de MFA, bloqueio por IP e enriquecimento automatico por CNPJ. | 12 colunas | migration |
+| `organizations` | Workspace (empresa cliente) que separa todos os dados do produto; guarda dono, apelido na URL, exigencia de MFA, bloqueio por IP e enriquecimento automatico por CNPJ. | 13 colunas | migration |
 | `organizations_deleted_audit` | R1.7: recorte da auditoria de um workspace excluido por excluir_workspace(). audit_logs e append-only e e expurgada para a FK nao travar o DELETE; este arquivo e a trilha que sobra. Leitura apenas por service_role (governanca). | 9 colunas | migration |
 | `partition_advisories` | Aviso gerado quando uma tabela passou do limite da regra de particionamento, com a recomendacao e o aceite. | 13 colunas | migration |
 | `partition_policies` | Regra que diz a partir de quantas linhas ou bytes uma tabela deveria ser particionada. | 10 colunas | migration |
@@ -126,7 +126,7 @@
 | `public_api_event_stream` | G5: events de audit_logs com ordem total (seq) para o trigger de polling do Zapier. | 10 colunas | migration |
 | `push_subscriptions` | Assinaturas Web Push (PWA) por navegador e usuario. Escrita so pelo proprio dono da assinatura; envio pela edge push-send com service_role. | 9 colunas | migration |
 | `qa_ingest_tokens` | Tokens de ingestao do pipeline de QA (somente hash SHA-256). Sem policies de RLS: acesso exclusivo da edge function qa-ingest-run via service_role. | 7 colunas | migration |
-| `qa_reaper_runs` | Cada rodada do limpador: quantas tarefas voltaram para a fila e quantas foram dadas como mortas, por tipo de fila. | 14 colunas | migration |
+| `qa_reaper_runs` | Cada rodada do limpador: quantas tarefas voltaram para a fila e quantas foram dadas como mortas, por tipo de fila. | 15 colunas | migration |
 | `qa_test_runs` | Resultado de uma rodada de testes registrada pelo CI: quantidade, falhas, cobertura e o commit. | 15 colunas | migration |
 | `queue_sla_defaults` | Prazo padrao de cada tipo de fila e se ele pode ser ajustado automaticamente. | 7 colunas | migration |
 | `queue_sla_history` | Historico de mudanca do prazo de cada fila, com quem mudou e de onde veio a mudanca. | 7 colunas | migration |
@@ -380,10 +380,6 @@ _nenhum item encontrado_
 | status | valor `job_exports` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/index.ts` |
 | status | valor `storage` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/index.ts`<br>`escreve:supabase/functions/prune-job-exports/index.ts` |
 | status | valor `save` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/workflow-engine/execucao.ts` |
-| coluna | coluna `pipedrive_id` usada no código não existe no schema de `companies` |  |
-| coluna | coluna `salesforce_id` usada no código não existe no schema de `companies` |  |
-| coluna | coluna `card_stage` usada no código não existe no schema de `lusha_contacts` |  |
-| coluna | coluna `crm_card_id` usada no código não existe no schema de `lusha_contacts` |  |
 | coluna | coluna `phone` usada no código não existe no schema de `profiles` |  |
 | rls | `audit_log_streams`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useAuditLogStreams.ts` |
 | rls | `cnpj_enrich_cache`: RLS ligado sem nenhuma política → só service_role acessa |  |
@@ -458,7 +454,6 @@ _nenhum item encontrado_
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `e2e/rls-guarantees.spec.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/lux/monitoring/AutomationStatusPanel.tsx` |
-| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/lux/organizations/TransferRecordsDialog.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useChecklistPrimeirosPassos.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/__tests__/contagemTotalListas.test.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/integrations/supabase/withOrg.ts` |
@@ -489,6 +484,7 @@ _nenhum item encontrado_
 - `automation_execution_logs.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `automation_execution_logs.step_index` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `automation_execution_logs.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `lusha_contacts.card_stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `vault_cookie_snapshots.health_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `web_scrape_results.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `robots_cache.http_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.

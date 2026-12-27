@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 503,
+ "migrations": 521,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
  "avisos": [
-  "54 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -149,6 +149,7 @@
   "capture_sla_snapshot",
   "capture_web_dlq_health_snapshots",
   "chamada_de_servico",
+  "chamar_edge",
   "check_api_key_rate_limit",
   "check_auth_rate_limit",
   "check_auth_rate_limit_distinct_ips",
@@ -180,6 +181,7 @@
   "conciliar_tentativas_login",
   "consentimento_permite",
   "consume_warmup_slot",
+  "contar_registros_do_membro",
   "count_audit_logs",
   "count_recent_org_violations",
   "create_default_deal_stages",
@@ -242,6 +244,8 @@
   "get_sector_summary",
   "get_survey_by_token",
   "get_warmup_slot",
+  "guard_api_key_interna",
+  "guard_dono_da_organizacao",
   "guard_soft_delete_apenas_admin",
   "handle_new_organization",
   "handle_new_user",
@@ -281,6 +285,7 @@
   "log_automation_event",
   "log_deal_stage_change",
   "log_queue_sla_change",
+  "marcar_log_de_chave_interna",
   "mark_email_template_used",
   "mascarar_contato_lusha",
   "message_channel_passphrase",
@@ -452,6 +457,13 @@
    "funcao": "prevent_user_id_change"
   },
   {
+   "nome": "guard_api_key_interna",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "api_keys",
+   "funcao": "guard_api_key_interna"
+  },
+  {
    "nome": "trg_audit_api_keys",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -478,6 +490,13 @@
    "evento": "update",
    "tabela": "api_rate_limits",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "marcar_log_de_chave_interna",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "api_request_logs",
+   "funcao": "marcar_log_de_chave_interna"
   },
   {
    "nome": "audit_logs_append_only",
@@ -1234,6 +1253,13 @@
    "evento": "insert or update or delete",
    "tabela": "organizations",
    "funcao": "log_audit_event_safe"
+  },
+  {
+   "nome": "trg_organizations_dono_so_pela_rotina",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "organizations",
+   "funcao": "guard_dono_da_organizacao"
   },
   {
    "nome": "trg_seed_role_permissions",
@@ -2288,6 +2314,13 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "interna": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
     "key_hash": {
      "tipo": "text",
      "nn": true,
@@ -2409,6 +2442,7 @@
     "deleted_at": "string | null",
     "expires_at": "string | null",
     "id": "string",
+    "interna": "boolean",
     "key_hash": "string",
     "last_used_at": "string | null",
     "name": "string",
@@ -2426,6 +2460,7 @@
     "public-api"
    ],
    "triggers": [
+    "guard_api_key_interna",
     "trg_audit_api_keys"
    ],
    "sem_rls": false,
@@ -2918,13 +2953,7 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [
-    {
-     "nome": "idx_api_rate_limits_window",
-     "colunas": "api_key_id, window_start DESC",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [
     "api_key_id->api_keys"
    ],
@@ -2991,6 +3020,13 @@
      "nn": true,
      "pk": true,
      "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "interna": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
      "ref": null
     },
     "ip_address": {
@@ -3115,6 +3151,7 @@
     "duration_ms": "number",
     "error_message": "string | null",
     "id": "string",
+    "interna": "boolean",
     "ip_address": "string | null",
     "method": "string",
     "organization_id": "string | null",
@@ -3133,7 +3170,9 @@
    "usada_em_edges": [
     "public-api"
    ],
-   "triggers": [],
+   "triggers": [
+    "marcar_log_de_chave_interna"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -3904,11 +3943,6 @@
     }
    ],
    "indices": [
-    {
-     "nome": "idx_auth_rate_limits_identifier",
-     "colunas": "identifier",
-     "unico": false
-    },
     {
      "nome": "uq_auth_rate_limits_identifier",
      "colunas": "identifier",
@@ -5041,6 +5075,16 @@
     }
    ],
    "indices": [
+    {
+     "nome": "idx_campaign_meetings_campaign_id",
+     "colunas": "campaign_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_campaign_meetings_deal_id",
+     "colunas": "deal_id",
+     "unico": false
+    },
     {
      "nome": "idx_campaign_meetings_org",
      "colunas": "organization_id, created_at DESC",
@@ -7941,6 +7985,7 @@
     "google_maps_url": "string | null",
     "headcount": "number | null",
     "headcount_growth_pct": "number | null",
+    "hubspot_id": "string | null",
     "id": "string",
     "images": "string[] | null",
     "instagram_url": "string | null",
@@ -7964,6 +8009,7 @@
     "owner_claimed": "boolean | null",
     "parent_company": "string | null",
     "phone": "string | null",
+    "pipedrive_id": "string | null",
     "place_id": "string | null",
     "plus_code": "string | null",
     "popular_times": "Json | null",
@@ -7973,6 +8019,7 @@
     "reservations_url": "string | null",
     "revenue": "number | null",
     "review_count": "number | null",
+    "salesforce_id": "string | null",
     "sector": "string | null",
     "source": "string",
     "starred": "boolean | null",
@@ -7986,11 +8033,7 @@
     "website": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "hubspot_id",
-     "salesforce_id",
-     "pipedrive_id"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 23,
@@ -8515,8 +8558,18 @@
    ],
    "indices": [
     {
+     "nome": "idx_consent_records_created_by",
+     "colunas": "created_by",
+     "unico": false
+    },
+    {
      "nome": "idx_consent_records_empresa",
      "colunas": "company_id, created_at desc",
+     "unico": false
+    },
+    {
+     "nome": "idx_consent_records_stakeholder_id",
+     "colunas": "stakeholder_id",
      "unico": false
     },
     {
@@ -9887,6 +9940,23 @@
     "task_id->deal_tasks"
    ],
    "criada_em": "20261223040000_calendario_bidirecional_por_tarefa.sql",
+   "colunas_types": {
+    "created_at": "string",
+    "email_account_id": "string",
+    "evento_id": "string",
+    "id": "string",
+    "last_error": "string | null",
+    "last_synced_at": "string | null",
+    "organization_id": "string",
+    "task_id": "string",
+    "updated_at": "string",
+    "versao_enviada": "string | null",
+    "versao_recebida": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [
     "calendar-sync"
@@ -10047,6 +10117,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "idx_deal_tasks_assigned_to",
+     "colunas": "assigned_to",
+     "unico": false
+    },
     {
      "nome": "idx_deal_tasks_deal",
      "colunas": "deal_id",
@@ -11967,6 +12042,11 @@
      "nome": "feature_flags_flag_key_uk",
      "colunas": "flag_key",
      "unico": true
+    },
+    {
+     "nome": "idx_feature_flags_organization_id",
+     "colunas": "organization_id",
+     "unico": false
     }
    ],
    "fks": [
@@ -13859,6 +13939,23 @@
     "user_id->auth"
    ],
    "criada_em": "20261223190000_registro_de_tentativas_de_login.sql",
+   "colunas_types": {
+    "created_at": "string",
+    "email": "string",
+    "id": "string",
+    "ip": "string | null",
+    "metodo": "string",
+    "repeticoes": "number",
+    "resultado": "string",
+    "session_id": "string | null",
+    "ultima_em": "string",
+    "user_agent": "string | null",
+    "user_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -14513,6 +14610,7 @@
     "bitrix_contact_id": "string | null",
     "bitrix_stage_id": "string | null",
     "bitrix_synced_at": "string | null",
+    "card_stage": "string | null",
     "company_email_domain": "string | null",
     "company_id": "string | null",
     "company_linkedin_followers": "number | null",
@@ -14522,6 +14620,8 @@
     "confidence_score": "number | null",
     "contact_source": "string",
     "created_at": "string",
+    "crm_card_id": "string | null",
+    "crm_contact_id": "string | null",
     "data_freshness_ttl": "number",
     "dedup_hash": "string | null",
     "department_en": "string | null",
@@ -14570,11 +14670,7 @@
     "x_url": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "crm_contact_id",
-     "crm_card_id",
-     "card_stage"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 3,
@@ -15389,6 +15485,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_message_channels_created_by",
+     "colunas": "created_by",
+     "unico": false
+    },
+    {
      "nome": "idx_message_channels_org",
      "colunas": "organization_id, channel",
      "unico": false
@@ -15556,6 +15657,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_message_logs_channel_id",
+     "colunas": "channel_id",
+     "unico": false
+    },
+    {
      "nome": "idx_message_logs_org_created",
      "colunas": "organization_id, created_at desc",
      "unico": false
@@ -15563,6 +15669,11 @@
     {
      "nome": "idx_message_logs_status",
      "colunas": "organization_id, status",
+     "unico": false
+    },
+    {
+     "nome": "idx_message_logs_user_id",
+     "colunas": "user_id",
      "unico": false
     },
     {
@@ -17148,6 +17259,11 @@
    "policies": [],
    "indices": [
     {
+     "nome": "idx_oauth_state_nonces_organization_id",
+     "colunas": "organization_id",
+     "unico": false
+    },
+    {
      "nome": "idx_oauth_state_nonces_user_expires",
      "colunas": "user_id, expires_at",
      "unico": false
@@ -18542,12 +18658,19 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "idx_organizations_plan_id",
+     "colunas": "plan_id",
+     "unico": false
+    }
+   ],
    "fks": [
     "plan_id->plans"
    ],
    "criada_em": "20260422201601_940b28cc-0f04-4a93-9866-11fd3d1edba5.sql",
    "colunas_types": {
+    "api_rate_limit_override": "number | null",
     "cnpj_auto_enrich_enabled": "boolean",
     "created_at": "string",
     "id": "string",
@@ -18556,15 +18679,13 @@
     "mfa_required": "boolean",
     "name": "string",
     "owner_id": "string",
+    "plan_id": "string | null",
     "scim_token_hash": "string | null",
     "slug": "string",
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "plan_id",
-     "api_rate_limit_override"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 3,
@@ -18577,6 +18698,7 @@
    "triggers": [
     "on_organization_created",
     "trg_audit_organizations",
+    "trg_organizations_dono_so_pela_rotina",
     "trg_seed_role_permissions",
     "update_organizations_updated_at"
    ],
@@ -19236,13 +19358,7 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [
-    {
-     "nome": "places_api_usage_org_month_idx",
-     "colunas": "organization_id, month DESC",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [
     "organization_id->organizations"
    ],
@@ -19348,6 +19464,20 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261223210000_quota_api_publica_por_plano_g4.sql",
+   "colunas_types": {
+    "api_rate_limit_per_hour": "number",
+    "ativo": "boolean",
+    "created_at": "string",
+    "id": "string",
+    "name": "string",
+    "ordem": "number",
+    "slug": "string",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
@@ -19566,6 +19696,22 @@
    ],
    "fks": [],
    "criada_em": "20261223050000_public_api_plataforma_de_automacao.sql",
+   "colunas_types": {
+    "action": "string | null",
+    "actor_id": "string | null",
+    "audit_id": "string",
+    "created_at": "string",
+    "metadata": "Json | null",
+    "new_data": "Json | null",
+    "organization_id": "string | null",
+    "record_id": "string | null",
+    "seq": "number",
+    "table_name": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -19761,6 +19907,11 @@
    "policies": [],
    "indices": [
     {
+     "nome": "idx_qa_ingest_tokens_created_by",
+     "colunas": "created_by",
+     "unico": false
+    },
+    {
      "nome": "qa_ingest_tokens_active_idx",
      "colunas": "created_at DESC",
      "unico": false
@@ -19935,6 +20086,7 @@
    "fks": [],
    "criada_em": "20260723134028_4f3b5c29-1e04-4d63-95d1-2bb0f069e917.sql",
    "colunas_types": {
+    "bitrix_requeued": "number",
     "cnpj_requeued": "number",
     "crm_requeued": "number",
     "duration_ms": "number | null",
@@ -19951,9 +20103,7 @@
     "webhook_requeued": "number"
    },
    "drift": {
-    "so_na_migration": [
-     "bitrix_requeued"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -21304,11 +21454,6 @@
     {
      "nome": "idx_satisfaction_responses_survey",
      "colunas": "survey_id, responded_at DESC",
-     "unico": false
-    },
-    {
-     "nome": "idx_satisfaction_responses_token",
-     "colunas": "token",
      "unico": false
     }
    ],
@@ -23688,6 +23833,7 @@
     "pg-net-watchdog",
     "qa-ingest-run",
     "reaper-alerts",
+    "rls-tests",
     "sla-alerts",
     "sla-auto-tune",
     "sync-espelho"
@@ -25017,6 +25163,7 @@
    "criada_em": "20260422203255_3b2aeb56-1914-4579-8d43-456aecec6dc6.sql",
    "colunas_types": {
     "active": "boolean",
+    "contract_version": "string",
     "created_at": "string",
     "deleted_at": "string | null",
     "events": "string[]",
@@ -25032,9 +25179,7 @@
     "user_id": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "contract_version"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -25943,6 +26088,11 @@
    "usada_em": 1
   },
   {
+   "nome": "contar_registros_do_membro",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "count_audit_logs",
    "definida": true,
    "usada_em": 1
@@ -26055,7 +26205,7 @@
   {
    "nome": "excluir_workspace",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "export_audit_logs",
@@ -26150,7 +26300,7 @@
   {
    "nome": "has_role",
    "definida": true,
-   "usada_em": 3
+   "usada_em": 4
   },
   {
    "nome": "ipc_qualified_threshold",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 320,
+ "total": 321,
  "orfaos": 0,
  "nomes_duplicados": {
   "Toaster": [
@@ -1607,7 +1607,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "orfao": false
   },
   {
@@ -2431,7 +2431,7 @@
     "ApiLatencyPanel"
    ],
    "export_default": null,
-   "linhas": 213,
+   "linhas": 232,
    "dominio": "components/lux",
    "hooks_locais": [
     "useApiLatency",
@@ -2790,7 +2790,7 @@
     "MonitoringView"
    ],
    "export_default": null,
-   "linhas": 375,
+   "linhas": 376,
    "dominio": "components/lux",
    "hooks_locais": [
     "useApiLatency",
@@ -2878,7 +2878,7 @@
     "PartitionAdvisoryPanel"
    ],
    "export_default": null,
-   "linhas": 207,
+   "linhas": 216,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcknowledgeAdvisory",
@@ -3014,7 +3014,7 @@
     "RotinasHttpPanel"
    ],
    "export_default": null,
-   "linhas": 262,
+   "linhas": 271,
    "dominio": "components/lux",
    "hooks_locais": [
     "useRotinasHttp",
@@ -3542,12 +3542,14 @@
   {
    "arquivo": "src/components/lux/organizations/TransferRecordsDialog.tsx",
    "exports": [
+    "ListaDeRegistros",
     "TransferRecordsDialog"
    ],
    "export_default": null,
-   "linhas": 144,
+   "linhas": 125,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useMemberRecordCounts",
     "useReassignRecords"
    ],
    "tabelas": [],
@@ -3592,7 +3594,7 @@
     "OrganizationsView"
    ],
    "export_default": null,
-   "linhas": 755,
+   "linhas": 786,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -3600,6 +3602,7 @@
     "useCreateInvite",
     "useCreateOrganization",
     "useDeleteOrganization",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -3698,6 +3701,22 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/permissions/SoAdminDaPlataforma.tsx",
+   "exports": [
+    "SoAdminDaPlataforma"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -4145,7 +4164,7 @@
     "RLSDiscoveryView"
    ],
    "export_default": "RLSDiscoveryView",
-   "linhas": 512,
+   "linhas": 519,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4159,7 +4178,7 @@
     "RLSRegistryCoverage"
    ],
    "export_default": null,
-   "linhas": 171,
+   "linhas": 178,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],

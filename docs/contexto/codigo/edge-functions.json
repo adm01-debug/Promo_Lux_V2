@@ -1835,7 +1835,7 @@
    "nome": "mcp-query",
    "entrada": "supabase/functions/mcp-query/index.ts",
    "arquivos": 2,
-   "linhas": 431,
+   "linhas": 433,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2579,7 +2579,7 @@
    "nome": "rls-tests",
    "entrada": "supabase/functions/rls-tests/index.ts",
    "arquivos": 2,
-   "linhas": 741,
+   "linhas": 759,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2590,9 +2590,11 @@
     "organization_members",
     "organizations",
     "profiles",
+    "user_roles",
     "workflows"
    ],
    "rpcs": [
+    "excluir_workspace",
     "has_role",
     "pg_catalog_rls_tables"
    ],

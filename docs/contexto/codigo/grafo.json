@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 873,
- "arestas": 3140,
+ "nos": 876,
+ "arestas": 3149,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/contexts/auth-context.ts",
-   "importado_por": 49
+   "importado_por": 50
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -89,6 +89,10 @@
    "importado_por": 36
   },
   {
+   "arquivo": "src/components/lux/EmptyState.tsx",
+   "importado_por": 30
+  },
+  {
    "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 30
   },
@@ -97,12 +101,8 @@
    "importado_por": 30
   },
   {
-   "arquivo": "src/components/lux/EmptyState.tsx",
-   "importado_por": 29
-  },
-  {
    "arquivo": "src/hooks/useOrganizations.ts",
-   "importado_por": 29
+   "importado_por": 30
   },
   {
    "arquivo": "src/hooks/useSyncedState.ts",
@@ -166,7 +166,7 @@
   }
  ],
  "ciclos": {
-  "total": 8,
+  "total": 9,
   "maiores": [
    {
     "tamanho": 10,
@@ -226,6 +226,13 @@
     "arquivos": [
      "src/hooks/useDashboardData.ts",
      "src/lib/demoData.ts"
+    ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "src/hooks/useLeaderboard.ts",
+     "src/lib/ranking.ts"
     ]
    },
    {

@@ -4,9 +4,6 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 
 | severidade | código | objeto | detalhe |
 |---|---|---|---|
-| ALTA | view_security_definer | public.org_leaderboard | View em public sem security_invoker: executa como owner e ignora RLS das tabelas base. |
-| ALTA | view_security_definer | public.sales_goal_progress | View em public sem security_invoker: executa como owner e ignora RLS das tabelas base. |
-| ALTA | view_security_definer | public.sales_goals_detailed | View em public sem security_invoker: executa como owner e ignora RLS das tabelas base. |
 | MÉDIA | rls_no_policies | public.cnpj_enrich_cache | RLS ligado sem policies: inacessível via API (só service_role). |
 | MÉDIA | rls_no_policies | public.cnpj_enrich_rate_state | RLS ligado sem policies: inacessível via API (só service_role). |
 | MÉDIA | rls_no_policies | public.cron_http_archive | RLS ligado sem policies: inacessível via API (só service_role). |
@@ -361,3 +358,6 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | INFO | rpc_anon_executable | public.get_public_uptime(_days integer) | SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública). |
 | INFO | rpc_anon_executable | public.get_survey_by_token(_token text) | SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública). |
 | INFO | rpc_anon_executable | public.submit_survey_response(_token text, _score integer, _comment text) | SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública). |
+| INFO | view_security_definer | public.org_leaderboard | Exceção aceita, executa como owner: precisa de profiles para o nome do colega; filtra por is_org_member. |
+| INFO | view_security_definer | public.sales_goal_progress | Exceção aceita, executa como owner: precisa de profiles para o nome do colega; filtra por is_org_member. |
+| INFO | view_security_definer | public.sales_goals_detailed | Exceção aceita, executa como owner: precisa de profiles para o nome do responsável; as linhas saem de sales_goal_progress, que filtra por is_org_member. |

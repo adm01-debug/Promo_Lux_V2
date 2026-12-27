@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "feb1a76cc8001cc8d2193baa4b29564d0e04aa02",
+  "commit": "8010146f5bfe0f3ba24ed8510582997cd3913faf",
   "branch": "main",
-  "data_commit": "2026-12-27T14:38:07Z",
+  "data_commit": "2026-12-27T15:25:37Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "8010146",
+    "data": "2026-12-27",
+    "assunto": "chore(integracao): leva à main as entregas do plano de execução (#860)"
+   },
    {
     "sha": "feb1a76",
     "data": "2026-12-27",
@@ -126,26 +131,21 @@
     "sha": "fcd60db",
     "data": "2026-12-25",
     "assunto": "feat(paleta): ctrl+k abre o contato e a automacao escolhidos (#764)"
-   },
-   {
-    "sha": "88b5de9",
-    "data": "2026-12-25",
-    "assunto": "fix(instagram): painel le a fila no formato que a funcao devolve (E048 / I05-A3) (#763)"
    }
   ],
-  "arquivos_mudados_7d": 844,
+  "arquivos_mudados_7d": 912,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1050
+    "mudancas": 1065
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 264
+    "mudancas": 265
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 78
+    "mudancas": 82
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 65
+    "mudancas": 66
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "pasta": "src/components/ui",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
-    "mudancas": 22
+    "mudancas": 24
    },
    {
     "pasta": "package-lock.json",
@@ -192,18 +192,18 @@
     "mudancas": 19
    },
    {
-    "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "pasta": ".github/workflows/ci.yml",
     "mudancas": 16
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -216,6 +216,10 @@
    {
     "arquivo": "package.json",
     "mudancas": 21
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 16
    },
    {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -232,10 +236,6 @@
    {
     "arquivo": "supabase/config.toml",
     "mudancas": 16
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 15
    },
    {
     "arquivo": "src/App.tsx",
@@ -286,15 +286,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lux/EditCompanyDialog.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/lux/IntentSignalsView.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/lux/OrganizationsView.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": ".github/workflows/db-migrations.yml",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 10
    }
   ],
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2137,
-  "arquivos_codigo": 1331,
-  "linhas_codigo": 213356,
+  "arquivos_total": 2179,
+  "arquivos_codigo": 1343,
+  "linhas_codigo": 214964,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 32,
   "modulos": 23,
-  "componentes": 320,
+  "componentes": 321,
   "hooks": 131,
   "edge_functions": 79,
   "tabelas": 153,
-  "migrations": 503,
+  "migrations": 521,
   "cron_jobs": 63,
-  "testes": 459,
-  "workflows": 13,
-  "scripts": 85,
+  "testes": 468,
+  "workflows": 16,
+  "scripts": 93,
   "docs_md": 163
  },
  "por_pasta": {
@@ -356,15 +356,15 @@
   },
   "e2e/dlq-web-smoke.spec.ts": {
    "arquivos": 1,
-   "linhas": 102
+   "linhas": 118
   },
   "e2e/helpers": {
    "arquivos": 4,
-   "linhas": 499
+   "linhas": 582
   },
   "e2e/instagram-dlq-replay.spec.ts": {
    "arquivos": 1,
-   "linhas": 242
+   "linhas": 248
   },
   "e2e/instagram-worker-smoke.spec.ts": {
    "arquivos": 1,
@@ -376,7 +376,7 @@
   },
   "e2e/lusha-flows.spec.ts": {
    "arquivos": 1,
-   "linhas": 209
+   "linhas": 236
   },
   "e2e/lusha-smoke.spec.ts": {
    "arquivos": 1,
@@ -394,13 +394,9 @@
    "arquivos": 1,
    "linhas": 362
   },
-  "e2e/oracle-decisor-flow.spec.ts": {
-   "arquivos": 1,
-   "linhas": 209
-  },
   "e2e/oracle-v2.spec.ts": {
    "arquivos": 1,
-   "linhas": 49
+   "linhas": 127
   },
   "e2e/protected-navigation.spec.ts": {
    "arquivos": 1,
@@ -447,8 +443,8 @@
    "linhas": 698
   },
   "scripts/ci": {
-   "arquivos": 7,
-   "linhas": 1934
+   "arquivos": 9,
+   "linhas": 2087
   },
   "scripts/closed-at-levantamento.py": {
    "arquivos": 1,
@@ -568,7 +564,7 @@
   },
   "scripts/supabase_snapshot": {
    "arquivos": 2,
-   "linhas": 2707
+   "linhas": 2764
   },
   "src/App.tsx": {
    "arquivos": 1,
@@ -579,8 +575,8 @@
    "linhas": 332
   },
   "src/components": {
-   "arquivos": 473,
-   "linhas": 77711
+   "arquivos": 478,
+   "linhas": 78330
   },
   "src/contexts": {
    "arquivos": 10,
@@ -588,15 +584,15 @@
   },
   "src/hooks": {
    "arquivos": 171,
-   "linhas": 21041
+   "linhas": 21051
   },
   "src/integrations": {
-   "arquivos": 21,
-   "linhas": 12267
+   "arquivos": 24,
+   "linhas": 12799
   },
   "src/lib": {
-   "arquivos": 169,
-   "linhas": 16075
+   "arquivos": 171,
+   "linhas": 16221
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -607,8 +603,8 @@
    "linhas": 3763
   },
   "src/test": {
-   "arquivos": 4,
-   "linhas": 191
+   "arquivos": 5,
+   "linhas": 234
   },
   "src/tests": {
    "arquivos": 3,
@@ -616,7 +612,7 @@
   },
   "supabase/functions": {
    "arquivos": 370,
-   "linhas": 60298
+   "linhas": 60345
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -634,7 +630,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 9900
+   "linhas": 10138
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
@@ -645,12 +641,12 @@
    "linhas": 2162
   },
   {
-   "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 1847
+   "arquivo": "scripts/supabase_snapshot/snapshot.py",
+   "linhas": 1853
   },
   {
-   "arquivo": "scripts/supabase_snapshot/snapshot.py",
-   "linhas": 1829
+   "arquivo": "supabase/functions/workflow-engine/execucao.ts",
+   "linhas": 1847
   },
   {
    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
@@ -706,7 +702,7 @@
   },
   {
    "arquivo": "src/components/lux/OrganizationsView.tsx",
-   "linhas": 755
+   "linhas": 786
   },
   {
    "arquivo": "src/components/lux/CompaniesView.tsx",
@@ -735,13 +731,19 @@
  ],
  "qualidade": {
   "any": 10,
-  "console_log": 107,
+  "console_log": 103,
   "ts_ignore": 0,
   "eslint_disable": 0,
-  "todos": 8,
-  "arquivos_acima_500_linhas": 42
+  "todos": 9,
+  "arquivos_acima_500_linhas": 43
  },
  "todos": [
+  {
+   "arquivo": "e2e/helpers/lushaMocks.ts",
+   "linha": 39,
+   "tipo": "TODO",
+   "texto": "o projeto Supabase: nada sai para a rede, mesmo que a URL do CI seja"
+  },
   {
    "arquivo": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
    "linha": 8,
@@ -750,19 +752,19 @@
   },
   {
    "arquivo": "src/components/lux/settings/RLSDiscoveryView.tsx",
-   "linha": 43,
+   "linha": 44,
    "tipo": "TODO",
    "texto": "id de tabela referenciada */`;"
   },
   {
    "arquivo": "src/components/lux/settings/RLSDiscoveryView.tsx",
-   "linha": 100,
+   "linha": 101,
    "tipo": "TODO",
    "texto": "campos NOT NULL de ${t} */ organization_id: org, user_id: uid }) },`,"
   },
   {
    "arquivo": "src/components/lux/settings/RLSDiscoveryView.tsx",
-   "linha": 447,
+   "linha": 437,
    "tipo": "TODO",
    "texto": "</code> por valores reais quando necessário."
   },
@@ -810,13 +812,8 @@
   "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [
    "audit_logs",
-   "companies",
    "idempotency_keys",
-   "lusha_contacts",
-   "mirror_origins",
-   "organizations",
-   "qa_reaper_runs",
-   "webhooks"
+   "mirror_origins"
   ],
   "rpcs_sem_definicao": [
    "create_dsar_request",
@@ -829,9 +826,11 @@
   "scripts_orfaos": [],
   "env_usadas_nao_declaradas": [
    "DEV",
+   "PATH",
    "PROD",
    "SUPABASE_PUBLISHABLE_KEY",
    "SUPABASE_URL",
+   "TIPOS_DB_URL",
    "VITE_APP_URL",
    "VITE_GOOGLE_LOGIN_ENABLED",
    "VITE_SUPABASE_PROJECT_ID",
@@ -840,7 +839,7 @@
    "VITE_TURNSTILE_SITE_KEY",
    "VITE_VAPID_PUBLIC_KEY"
   ],
-  "ciclos_de_import": 8,
+  "ciclos_de_import": 9,
   "possiveis_segredos_no_codigo": [
    "supabase/functions/_shared/__tests__/lusha-client.test.ts:33",
    "supabase/functions/_shared/__tests__/lusha-client.test.ts:36"

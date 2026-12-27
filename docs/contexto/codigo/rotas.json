@@ -121,6 +121,7 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMap",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
@@ -300,6 +301,7 @@
     "useLushaCreditUsage",
     "useLushaNotifPrefs",
     "useMFA",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
@@ -483,6 +485,7 @@
     "company_ipc_distribution",
     "company_sector_distribution",
     "company_source_distribution",
+    "contar_registros_do_membro",
     "count_audit_logs",
     "create_default_deal_stages",
     "create_dsar_request",
@@ -506,6 +509,7 @@
     "get_public_status",
     "get_public_uptime",
     "get_survey_by_token",
+    "has_role",
     "lead_score_modelo_ativo",
     "limpar_restos_de_empresa_apagada",
     "list_dsar_requests",
@@ -628,7 +632,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 418
+   "arquivos_puxados": 420
   },
   {
    "protegida": true,
@@ -978,6 +982,7 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMap",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
@@ -1144,6 +1149,7 @@
     "useLushaCreditUsage",
     "useLushaNotifPrefs",
     "useMFA",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
@@ -1319,6 +1325,7 @@
     "company_ipc_distribution",
     "company_sector_distribution",
     "company_source_distribution",
+    "contar_registros_do_membro",
     "count_audit_logs",
     "create_default_deal_stages",
     "create_dsar_request",
@@ -1342,6 +1349,7 @@
     "get_public_status",
     "get_public_uptime",
     "get_survey_by_token",
+    "has_role",
     "lead_score_modelo_ativo",
     "limpar_restos_de_empresa_apagada",
     "list_dsar_requests",
@@ -1453,7 +1461,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 376
+   "arquivos_puxados": 378
   },
   {
    "protegida": false,
@@ -1596,6 +1604,7 @@
     "useInstagramQueue",
     "useInstagramResults",
     "useLatestSnapshots",
+    "useMemberRecordCounts",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
@@ -1704,6 +1713,7 @@
     "useIncidents",
     "useInstagramQueue",
     "useInstagramResults",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useNow",
     "useOrgInvites",
@@ -1817,6 +1827,7 @@
     "api_latency_trend",
     "apply_retry_advisory",
     "apply_sla_recommendation",
+    "contar_registros_do_membro",
     "cron_http_resumo",
     "default_role_permissions",
     "dismiss_retry_advisory",
@@ -1826,6 +1837,7 @@
     "excluir_workspace",
     "get_public_status",
     "get_public_uptime",
+    "has_role",
     "list_pii_rules",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
@@ -1871,7 +1883,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 152
+   "arquivos_puxados": 153
   },
   {
    "protegida": false,
@@ -1960,6 +1972,7 @@
     "useDeleteOrganization",
     "useDemo",
     "useEffect",
+    "useMemberRecordCounts",
     "useMutation",
     "useMyOrganizations",
     "useOrgInvites",
@@ -1983,6 +1996,7 @@
     "useCreateOrganization",
     "useDeleteOrganization",
     "useDemo",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -2002,6 +2016,7 @@
     "profiles"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "excluir_workspace",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
@@ -2093,6 +2108,7 @@
     "useDeleteOrganization",
     "useDeleteSurvey",
     "useEffect",
+    "useMemberRecordCounts",
     "useMutation",
     "useMyOrganizations",
     "useOrgInvites",
@@ -2119,6 +2135,7 @@
     "useCreateSurveyInvite",
     "useDeleteOrganization",
     "useDeleteSurvey",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -2142,6 +2159,7 @@
     "satisfaction_surveys"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "excluir_workspace",
     "get_survey_by_token",
     "lixeira_excluir_definitivo",
@@ -2176,6 +2194,7 @@
     "useCreateOrganization",
     "useDeleteOrganization",
     "useEffect",
+    "useMemberRecordCounts",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
@@ -2198,6 +2217,7 @@
     "useCreateInvite",
     "useCreateOrganization",
     "useDeleteOrganization",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -2217,6 +2237,7 @@
     "profiles"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "excluir_workspace",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
@@ -2260,6 +2281,7 @@
     "useEffect",
     "useInView",
     "useLeaderboard",
+    "useMemberRecordCounts",
     "useMemo",
     "useMotionValue",
     "useMutation",
@@ -2302,6 +2324,7 @@
     "useDeleteSurvey",
     "useDemo",
     "useLeaderboard",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -2349,6 +2372,7 @@
     "company_ipc_distribution",
     "company_sector_distribution",
     "company_source_distribution",
+    "contar_registros_do_membro",
     "default_role_permissions",
     "excluir_workspace",
     "get_survey_by_token",
@@ -2370,7 +2394,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 62
   },
   {
    "id": "automations",
@@ -2389,6 +2413,7 @@
     "useDeleteOrganization",
     "useEffect",
     "useEvents",
+    "useMemberRecordCounts",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
@@ -2413,6 +2438,7 @@
     "useCreateInvite",
     "useCreateOrganization",
     "useDeleteOrganization",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -2434,6 +2460,7 @@
     "scrape_queue"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "excluir_workspace",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
@@ -2546,6 +2573,7 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMap",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
@@ -2711,6 +2739,7 @@
     "useLushaCreditUsage",
     "useLushaNotifPrefs",
     "useMFA",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
@@ -2885,6 +2914,7 @@
     "company_ipc_distribution",
     "company_sector_distribution",
     "company_source_distribution",
+    "contar_registros_do_membro",
     "count_audit_logs",
     "create_default_deal_stages",
     "create_dsar_request",
@@ -2908,6 +2938,7 @@
     "get_public_status",
     "get_public_uptime",
     "get_survey_by_token",
+    "has_role",
     "lead_score_modelo_ativo",
     "limpar_restos_de_empresa_apagada",
     "list_dsar_requests",
@@ -3019,7 +3050,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 374
+   "arquivos_puxados": 376
   },
   {
    "id": "companies",
@@ -3118,6 +3149,7 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMap",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
@@ -3283,6 +3315,7 @@
     "useLushaCreditUsage",
     "useLushaNotifPrefs",
     "useMFA",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
@@ -3457,6 +3490,7 @@
     "company_ipc_distribution",
     "company_sector_distribution",
     "company_source_distribution",
+    "contar_registros_do_membro",
     "count_audit_logs",
     "create_default_deal_stages",
     "create_dsar_request",
@@ -3480,6 +3514,7 @@
     "get_public_status",
     "get_public_uptime",
     "get_survey_by_token",
+    "has_role",
     "lead_score_modelo_ativo",
     "limpar_restos_de_empresa_apagada",
     "list_dsar_requests",
@@ -3591,7 +3626,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 374
+   "arquivos_puxados": 376
   },
   {
    "id": "dashboard",
@@ -3690,6 +3725,7 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMap",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
@@ -3855,6 +3891,7 @@
     "useLushaCreditUsage",
     "useLushaNotifPrefs",
     "useMFA",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
@@ -4029,6 +4066,7 @@
     "company_ipc_distribution",
     "company_sector_distribution",
     "company_source_distribution",
+    "contar_registros_do_membro",
     "count_audit_logs",
     "create_default_deal_stages",
     "create_dsar_request",
@@ -4052,6 +4090,7 @@
     "get_public_status",
     "get_public_uptime",
     "get_survey_by_token",
+    "has_role",
     "lead_score_modelo_ativo",
     "limpar_restos_de_empresa_apagada",
     "list_dsar_requests",
@@ -4163,7 +4202,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 374
+   "arquivos_puxados": 376
   },
   {
    "id": "deals",
@@ -4199,6 +4238,7 @@
     "useLostReasonSeed",
     "useLostReasonStats",
     "useLostReasons",
+    "useMemberRecordCounts",
     "useMemo",
     "useMessageChannels",
     "useMutation",
@@ -4254,6 +4294,7 @@
     "useLostReasonSeed",
     "useLostReasonStats",
     "useLostReasons",
+    "useMemberRecordCounts",
     "useMessageChannels",
     "useMyOrganizations",
     "useNextBestActions",
@@ -4295,6 +4336,7 @@
     "role_permissions"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "create_default_deal_stages",
     "default_role_permissions",
     "dismiss_next_best_action",
@@ -4346,6 +4388,7 @@
     "useCreateOrganization",
     "useDeleteOrganization",
     "useEspelhoEntidades",
+    "useMemberRecordCounts",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
@@ -4371,6 +4414,7 @@
     "useCreateOrganization",
     "useDeleteOrganization",
     "useEspelhoEntidades",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -4396,6 +4440,7 @@
     "role_permissions"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "default_role_permissions",
     "excluir_workspace",
     "reatribuir_registros",
@@ -4509,6 +4554,7 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMap",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
@@ -4674,6 +4720,7 @@
     "useLushaCreditUsage",
     "useLushaNotifPrefs",
     "useMFA",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
@@ -4848,6 +4895,7 @@
     "company_ipc_distribution",
     "company_sector_distribution",
     "company_source_distribution",
+    "contar_registros_do_membro",
     "count_audit_logs",
     "create_default_deal_stages",
     "create_dsar_request",
@@ -4871,6 +4919,7 @@
     "get_public_status",
     "get_public_uptime",
     "get_survey_by_token",
+    "has_role",
     "lead_score_modelo_ativo",
     "limpar_restos_de_empresa_apagada",
     "list_dsar_requests",
@@ -4982,7 +5031,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 374
+   "arquivos_puxados": 376
   },
   {
    "id": "icp",
@@ -5001,6 +5050,7 @@
     "useDeleteOrganization",
     "useEffect",
     "useICPConfig",
+    "useMemberRecordCounts",
     "useMutation",
     "useMyOrganizations",
     "useNow",
@@ -5028,6 +5078,7 @@
     "useCreateOrganization",
     "useDeleteOrganization",
     "useICPConfig",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useNow",
     "useOrgInvites",
@@ -5051,6 +5102,7 @@
     "profiles"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "excluir_workspace",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
@@ -5091,6 +5143,7 @@
     "useEmailAccountAuditLog",
     "useEmailSyncLog",
     "useEnvProfiles",
+    "useMemberRecordCounts",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
@@ -5134,6 +5187,7 @@
     "useEmailAccountAuditLog",
     "useEmailSyncLog",
     "useEnvProfiles",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useNow",
     "useOAuthSandboxSnapshots",
@@ -5172,6 +5226,7 @@
     "webhooks"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "default_role_permissions",
     "excluir_workspace",
     "lixeira_excluir_definitivo",
@@ -5219,6 +5274,7 @@
     "useDeleteOrganization",
     "useDemo",
     "useEffect",
+    "useMemberRecordCounts",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
@@ -5247,6 +5303,7 @@
     "useDashboardStats",
     "useDeleteOrganization",
     "useDemo",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -5270,6 +5327,7 @@
     "profiles"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "excluir_workspace",
     "get_dashboard_stats",
     "lixeira_excluir_definitivo",
@@ -5316,6 +5374,7 @@
     "useFeatureFlags",
     "useLushaCreditUsage",
     "useLushaNotifPrefs",
+    "useMemberRecordCounts",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
@@ -5355,6 +5414,7 @@
     "useFeatureFlags",
     "useLushaCreditUsage",
     "useLushaNotifPrefs",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useNow",
     "useOracleEnrichContact",
@@ -5389,6 +5449,7 @@
     "role_permissions"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "default_role_permissions",
     "excluir_workspace",
     "lixeira_excluir_definitivo",
@@ -5482,6 +5543,7 @@
     "useDlqHealth",
     "useDlqTrend",
     "useIncidents",
+    "useMemberRecordCounts",
     "useMutation",
     "useMyOrganizations",
     "useOrgInvites",
@@ -5513,6 +5575,7 @@
     "useDlqHealth",
     "useDlqTrend",
     "useIncidents",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -5539,6 +5602,7 @@
    "rpcs": [
     "api_latency_stats",
     "api_latency_trend",
+    "contar_registros_do_membro",
     "dlq_health_metrics",
     "dlq_health_trend",
     "excluir_workspace",
@@ -5571,6 +5635,7 @@
     "useCreateOrganization",
     "useDeleteOrganization",
     "useEffect",
+    "useMemberRecordCounts",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
@@ -5596,6 +5661,7 @@
     "useCreateInvite",
     "useCreateOrganization",
     "useDeleteOrganization",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useNow",
     "useOrgInvites",
@@ -5620,6 +5686,7 @@
     "role_permissions"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "default_role_permissions",
     "excluir_workspace",
     "reatribuir_registros",
@@ -5653,6 +5720,7 @@
     "useCreateOrganization",
     "useDeleteOrganization",
     "useEffect",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
@@ -5680,6 +5748,7 @@
     "useCreateInvite",
     "useCreateOrganization",
     "useDeleteOrganization",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMyOrganizations",
@@ -5707,6 +5776,7 @@
     "teams"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "default_role_permissions",
     "excluir_workspace",
     "lixeira_excluir_definitivo",
@@ -5766,6 +5836,7 @@
     "useCreateOrganization",
     "useDeleteOrganization",
     "useEffect",
+    "useMemberRecordCounts",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
@@ -5791,6 +5862,7 @@
     "useCreateInvite",
     "useCreateOrganization",
     "useDeleteOrganization",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -5812,8 +5884,10 @@
     "role_permissions"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "default_role_permissions",
     "excluir_workspace",
+    "has_role",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
     "reatribuir_registros",
@@ -5824,11 +5898,13 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "manager",
     "sdr",
+    "status",
     "viewer"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "id": "scrape-results",
@@ -5847,6 +5923,7 @@
     "useCreateOrganization",
     "useDeleteOrganization",
     "useEffect",
+    "useMemberRecordCounts",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
@@ -5874,6 +5951,7 @@
     "useCreateInvite",
     "useCreateOrganization",
     "useDeleteOrganization",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -5899,6 +5977,7 @@
     "scrape_results"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "default_role_permissions",
     "excluir_workspace",
     "lixeira_excluir_definitivo",
@@ -5955,6 +6034,7 @@
     "useIpAllowlist",
     "useLeadScoreModel",
     "useMFA",
+    "useMemberRecordCounts",
     "useMemo",
     "useMessageChannels",
     "useMutation",
@@ -6012,6 +6092,7 @@
     "useIpAllowlist",
     "useLeadScoreModel",
     "useMFA",
+    "useMemberRecordCounts",
     "useMessageChannels",
     "useMyOrganizations",
     "useNextBestActions",
@@ -6066,6 +6147,7 @@
     "audit_stream_delete",
     "audit_stream_save",
     "cancel_account_deletion",
+    "contar_registros_do_membro",
     "count_audit_logs",
     "create_default_deal_stages",
     "create_dsar_request",
@@ -6079,6 +6161,7 @@
     "fulfill_dsar_request",
     "generate_scim_token",
     "get_my_ip_status",
+    "has_role",
     "lead_score_modelo_ativo",
     "limpar_restos_de_empresa_apagada",
     "list_dsar_requests",
@@ -6128,9 +6211,10 @@
     "manager",
     "progressbar",
     "sdr",
+    "status",
     "viewer"
    ],
-   "arquivos_puxados": 94
+   "arquivos_puxados": 96
   },
   {
    "id": "stakeholders",
@@ -6229,6 +6313,7 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMap",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
@@ -6394,6 +6479,7 @@
     "useLushaCreditUsage",
     "useLushaNotifPrefs",
     "useMFA",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
@@ -6568,6 +6654,7 @@
     "company_ipc_distribution",
     "company_sector_distribution",
     "company_source_distribution",
+    "contar_registros_do_membro",
     "count_audit_logs",
     "create_default_deal_stages",
     "create_dsar_request",
@@ -6591,6 +6678,7 @@
     "get_public_status",
     "get_public_uptime",
     "get_survey_by_token",
+    "has_role",
     "lead_score_modelo_ativo",
     "limpar_restos_de_empresa_apagada",
     "list_dsar_requests",
@@ -6702,7 +6790,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 374
+   "arquivos_puxados": 376
   },
   {
    "id": "suppressions",
@@ -6717,6 +6805,7 @@
     "useCreateOrganization",
     "useDeleteOrganization",
     "useEmailSuppressions",
+    "useMemberRecordCounts",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
@@ -6739,6 +6828,7 @@
     "useCreateOrganization",
     "useDeleteOrganization",
     "useEmailSuppressions",
+    "useMemberRecordCounts",
     "useMyOrganizations",
     "useOrgInvites",
     "useOrgMembers",
@@ -6757,6 +6847,7 @@
     "profiles"
    ],
    "rpcs": [
+    "contar_registros_do_membro",
     "excluir_workspace",
     "lixeira_excluir_definitivo",
     "lixeira_listar",
@@ -6867,6 +6958,7 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMap",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
@@ -7032,6 +7124,7 @@
     "useLushaCreditUsage",
     "useLushaNotifPrefs",
     "useMFA",
+    "useMemberRecordCounts",
     "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
@@ -7206,6 +7299,7 @@
     "company_ipc_distribution",
     "company_sector_distribution",
     "company_source_distribution",
+    "contar_registros_do_membro",
     "count_audit_logs",
     "create_default_deal_stages",
     "create_dsar_request",
@@ -7229,6 +7323,7 @@
     "get_public_status",
     "get_public_uptime",
     "get_survey_by_token",
+    "has_role",
     "lead_score_modelo_ativo",
     "limpar_restos_de_empresa_apagada",
     "list_dsar_requests",
@@ -7340,7 +7435,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 374
+   "arquivos_puxados": 376
   }
  ],
  "menu": [

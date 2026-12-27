@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1291)",
-   "SQL (524)",
+   "TypeScript (1301)",
+   "SQL (546)",
    "Markdown (163)",
    "JSON (42)",
-   "JavaScript (34)",
-   "Shell (28)",
-   "YAML (16)",
+   "JavaScript (36)",
+   "Shell (32)",
+   "YAML (19)",
    "Python (7)"
   ],
   "linguagem_principal": "TypeScript",
@@ -229,6 +229,7 @@
    ],
    "permissoes": [],
    "scripts_usados": [
+    "scripts/check-actions-pinned.sh",
     "scripts/check-anon-grants-view.sh",
     "scripts/check-anon-grants.sh",
     "scripts/check-audit-triggers.sh",
@@ -239,6 +240,7 @@
     "scripts/check-no-secret-echo.sh",
     "scripts/check-queue-kind-coverage.sh",
     "scripts/check-security-definer.sh",
+    "scripts/check-view-security-definer.sh",
     "scripts/ci/check-changelog.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-mcp-bundle.mjs",
@@ -266,7 +268,8 @@
     "actions/cache/save",
     "actions/checkout",
     "actions/setup-node",
-    "actions/upload-artifact"
+    "actions/upload-artifact",
+    "supabase/setup-cli"
    ]
   },
   {
@@ -348,7 +351,8 @@
     "scripts/check-migrations.sh",
     "scripts/check-reaper-dlq.sh",
     "scripts/check-run-freshness.sh",
-    "scripts/check-schema-replay-drift.sh"
+    "scripts/check-schema-replay-drift.sh",
+    "scripts/check-view-security-definer.sh"
    ],
    "npm_scripts": [],
    "secrets": [
@@ -459,7 +463,9 @@
     "rls-tests"
    ],
    "permissoes": [],
-   "scripts_usados": [],
+   "scripts_usados": [
+    "scripts/ci/seed-e2e-local.mjs"
+   ],
    "npm_scripts": [
     "test"
    ],
@@ -467,6 +473,7 @@
    "actions": [
     "actions/cache",
     "actions/checkout",
+    "actions/setup-node",
     "denoland/setup-deno",
     "supabase/setup-cli"
    ]
@@ -526,6 +533,32 @@
    ]
   },
   {
+   "arquivo": ".github/workflows/guarda-producao.yml",
+   "nome": "Guarda diario de producao",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "37 9 * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "db-guards"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_DB_URL"
+   ],
+   "actions": [
+    "actions/checkout"
+   ]
+  },
+  {
    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
    "nome": "Inventário do estado real (semanal)",
    "gatilhos": [
@@ -579,6 +612,55 @@
    "actions": [
     "actions/checkout"
    ]
+  },
+  {
+   "arquivo": ".github/workflows/tipos-do-banco.yml",
+   "nome": "Tipos do banco",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "comparar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node",
+    "supabase/setup-cli"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/vigia-rotinas.yml",
+   "nome": "Vigia de rotinas",
+   "gatilhos": [
+    "workflow_run"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "decidir",
+    "avisar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": []
   }
  ],
  "hooks_git": [
@@ -604,7 +686,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 87
+   "linhas": 94
   },
   {
    "arquivo": "CLAUDE.md",
@@ -624,7 +706,7 @@
   {
    "arquivo": "SECURITY.md",
    "titulo": "Politica de Seguranca",
-   "linhas": 72
+   "linhas": 82
   },
   {
    "arquivo": "docs/AUDITORIA-FUNCIONALIDADES.md",
@@ -749,7 +831,7 @@
   {
    "arquivo": "docs/prod-readiness.md",
    "titulo": "Prod-Readiness — LUX IA (`adm01-debug/Promo_Lux_V2`)",
-   "linhas": 137
+   "linhas": 157
   },
   {
    "arquivo": "docs/schema-tabelas-principais.md",
@@ -843,9 +925,11 @@
   "declaradas_no_env_example": [],
   "usadas_no_front": [
    "DEV",
+   "PATH",
    "PROD",
    "SUPABASE_PUBLISHABLE_KEY",
    "SUPABASE_URL",
+   "TIPOS_DB_URL",
    "VITE_APP_URL",
    "VITE_GOOGLE_LOGIN_ENABLED",
    "VITE_SUPABASE_PROJECT_ID",
@@ -927,9 +1011,11 @@
   ],
   "usadas_mas_nao_declaradas": [
    "DEV",
+   "PATH",
    "PROD",
    "SUPABASE_PUBLISHABLE_KEY",
    "SUPABASE_URL",
+   "TIPOS_DB_URL",
    "VITE_APP_URL",
    "VITE_GOOGLE_LOGIN_ENABLED",
    "VITE_SUPABASE_PROJECT_ID",
@@ -1687,15 +1773,15 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 31
+    "ocorrencias": 33
    },
    {
     "papel": "alert",
-    "ocorrencias": 16
+    "ocorrencias": 17
    },
    {
     "papel": "status",
-    "ocorrencias": 13
+    "ocorrencias": 14
    },
    {
     "papel": "button",
@@ -1782,15 +1868,15 @@
     "ocorrencias": 1
    },
    {
+    "papel": "authenticated",
+    "ocorrencias": 1
+   },
+   {
     "papel": "combobox",
     "ocorrencias": 1
    },
    {
     "papel": "link",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "listitem",
     "ocorrencias": 1
    },
    {

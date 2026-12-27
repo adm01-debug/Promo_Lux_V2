@@ -37480,11 +37480,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 2
+            },
+            {
               "file": "src/hooks/useApiLatency.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37515,11 +37519,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 2
+            },
+            {
               "file": "src/hooks/useApiLatency.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -37552,9 +37560,13 @@
             {
               "file": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.authenticate_api_key",
@@ -37843,6 +37855,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260721083823_A1-assert-service-or-admin-guard.sql",
               "hits": 2
             },
@@ -37889,9 +37905,13 @@
             {
               "file": "supabase/migrations/20261217230900_aviso_de_plataforma_com_organizacao_a032.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 14,
           "cron": [],
           "db": [
             "public.erase_subject_data",
@@ -37947,9 +37967,13 @@
             {
               "file": "supabase/migrations/20261217231200_restos_de_empresa_apagada_a030.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.capture_api_latency_snapshots",
@@ -38302,11 +38326,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261214230000_audit_log_siem_stream.sql",
               "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.audit_stream_save",
@@ -38477,6 +38505,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 4
+            },
+            {
               "file": "supabase/functions/extension-ingest/index.ts",
               "hits": 1
             },
@@ -38513,7 +38545,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.public_api_evento_assinatura",
@@ -38807,11 +38839,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-dsar-erasure.sql",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useAccountDeletion.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -39174,8 +39210,21 @@
       {
         "args": "nome text, corpo jsonb, cabecalhos jsonb, timeout_milliseconds integer, metodo text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261227134012_chamar_edge_endereco_no_vault_a141.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227134013_rotinas_http_usam_chamar_edge_a141.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 3,
           "cron": [
             "28:sync-gmaps-jobs",
             "125:public-api-smoke-15min",
@@ -40177,6 +40226,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-funil.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql",
               "hits": 1
             },
@@ -40185,7 +40238,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.refresh_deal_prediction"
@@ -40416,8 +40469,17 @@
       {
         "args": "p_org uuid, p_de uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 2
+            },
+            {
+              "file": "src/hooks/useOrganizations.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -40576,7 +40638,7 @@
           "code": [
             {
               "file": "scripts/sql/check-dsar-erasure.sql",
-              "hits": 1
+              "hits": 2
             },
             {
               "file": "src/hooks/useDsar.ts",
@@ -40783,7 +40845,7 @@
           "code": [
             {
               "file": "scripts/sql/check-auth-gates.sql",
-              "hits": 2
+              "hits": 3
             },
             {
               "file": "src/lib/mcp/tools/get-dashboard-stats.ts",
@@ -40902,7 +40964,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 30,
+          "code_total_files": 31,
           "cron": [],
           "db": [
             "public.audit_stream_save",
@@ -41349,6 +41411,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-dsar-erasure.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261122250000_dsar_lgpd.sql",
               "hits": 1
             },
@@ -41369,7 +41435,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.erase_subject_data",
@@ -42031,11 +42097,15 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/rls-tests/index.ts",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -42105,6 +42175,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-dsar-erasure.sql",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useDsar.ts",
               "hits": 1
             },
@@ -42117,7 +42191,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.fulfill_dsar_request"
@@ -42678,7 +42752,7 @@
           "code": [
             {
               "file": "scripts/sql/check-dsar-erasure.sql",
-              "hits": 1
+              "hits": 2
             },
             {
               "file": "src/hooks/useDsar.ts",
@@ -42788,6 +42862,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-funil.sql",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useDashboardData.ts",
               "hits": 1
             },
@@ -42800,7 +42878,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -43165,8 +43243,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -43197,8 +43280,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -43414,7 +43502,7 @@
           "code": [
             {
               "file": "scripts/sql/check-auth-gates.sql",
-              "hits": 1
+              "hits": 4
             },
             {
               "file": "supabase/functions/campaign-dispatch/index.ts",
@@ -43533,7 +43621,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 87,
+          "code_total_files": 90,
           "cron": [],
           "db": [
             "public.apply_retry_advisory",
@@ -43659,6 +43747,10 @@
               "hits": 1
             },
             {
+              "file": "src/components/lux/permissions/SoAdminDaPlataforma.tsx",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/mcp-query/index.ts",
               "hits": 1
             },
@@ -43769,13 +43861,9 @@
             {
               "file": "supabase/migrations/20260726160203_640f5eb2-d3a6-4330-b600-07d3704b3d1c.sql",
               "hits": 2
-            },
-            {
-              "file": "supabase/migrations/20260726160244_761f8ad7-97f4-42a1-a5b2-56668e573d89.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 67,
+          "code_total_files": 69,
           "cron": [],
           "db": [
             "public.admin_apagar_novidade",
@@ -43967,9 +44055,13 @@
             {
               "file": "supabase/migrations/20261214160000_membro_desprovisionado_sem_acesso.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227134003_has_org_role_concilia_vinculo_morto_e_gerente_a015.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.get_my_ip_access",
@@ -44005,11 +44097,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261122220000_ip_allowlist.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.is_ip_allowed"
@@ -44180,6 +44276,10 @@
               "hits": 3
             },
             {
+              "file": "scripts/supabase_snapshot/snapshot.py",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/calendar-sync/index.ts",
               "hits": 1
             },
@@ -44290,13 +44390,9 @@
             {
               "file": "supabase/migrations/20260721223228_9f320c24-b3f3-4067-9e70-b9924824f7c9.sql",
               "hits": 6
-            },
-            {
-              "file": "supabase/migrations/20260723114921_c4f4d58e-b702-490c-bb58-304662fdca7e.sql",
-              "hits": 2
             }
           ],
-          "code_total_files": 79,
+          "code_total_files": 81,
           "cron": [],
           "db": [
             "public.api_latency_stats",
@@ -44765,11 +44861,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-funil.sql",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useNextBestActions.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -45327,8 +45427,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -45439,9 +45544,13 @@
             {
               "file": "supabase/migrations/20261214210000_mensageria_multicanal_g9.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.message_channel_secret"
@@ -45509,11 +45618,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/message-send/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227134000_revoga_funcoes_so_de_servidor_e016.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -46092,9 +46209,13 @@
             {
               "file": "supabase/migrations/20261217230900_aviso_de_plataforma_com_organizacao_a032.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.evaluate_circuit_breaker_alerts",
@@ -46743,11 +46864,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-dsar-erasure.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261217190000_eliminacao_de_conta_executa_no_vencimento_a157.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "276:account-deletion-due-daily"
           ],
@@ -48201,11 +48326,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 3
+            },
+            {
               "file": "src/hooks/useOrganizations.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -48680,11 +48809,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-funil.sql",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useNextBestActions.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -48997,11 +49130,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-dsar-erasure.sql",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useAccountDeletion.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -49290,6 +49427,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 11
+            },
+            {
               "file": "supabase/migrations/20261130060000_remove_exec_sql_run_readonly.sql",
               "hits": 1
             },
@@ -49298,7 +49439,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -50224,11 +50365,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useOrganizations.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -51020,6 +51165,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261130100000_alerta_cron_parado.sql",
               "hits": 2
             },
@@ -51034,9 +51183,13 @@
             {
               "file": "supabase/migrations/20261225120000_pausa_rotinas_de_expurgo.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 6,
           "cron": [
             "142:crons-parados-horario"
           ],
@@ -51177,11 +51330,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261226021500_webhooks_contract_version.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261227134010_webhook_dispara_para_qualquer_membro_e074.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.enqueue_webhook_event",
@@ -68355,24 +68516,6 @@
     ],
     "lints": [
       {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.org_leaderboard",
-        "severity": "ALTA"
-      },
-      {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.sales_goal_progress",
-        "severity": "ALTA"
-      },
-      {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.sales_goals_detailed",
-        "severity": "ALTA"
-      },
-      {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.cnpj_enrich_cache",
@@ -70494,6 +70637,24 @@
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.submit_survey_response(_token text, _score integer, _comment text)",
+        "severity": "INFO"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "Exceção aceita, executa como owner: precisa de profiles para o nome do colega; filtra por is_org_member.",
+        "object": "public.org_leaderboard",
+        "severity": "INFO"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "Exceção aceita, executa como owner: precisa de profiles para o nome do colega; filtra por is_org_member.",
+        "object": "public.sales_goal_progress",
+        "severity": "INFO"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "Exceção aceita, executa como owner: precisa de profiles para o nome do responsável; as linhas saem de sales_goal_progress, que filtra por is_org_member.",
+        "object": "public.sales_goals_detailed",
         "severity": "INFO"
       }
     ],
