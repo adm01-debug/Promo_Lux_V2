@@ -8,6 +8,7 @@ import { SafeHTML } from "@/components/lux/SafeHTML";
 import { EmailVerifyBadge } from "@/components/lux/lusha/EmailVerifyBadge";
 import { getScoreTextClass, getScoreBgClass, lifecycleLabel, lifecycleBadgeClass, type LifecycleStage } from "@/components/lux/company-filters-utils";
 import { SeloVisibilidade } from "@/components/lux/SeloVisibilidade";
+import { tecladoComoBotao } from "@/lib/tecladoDeBotao";
 
 interface Company {
   id: string;
@@ -68,6 +69,10 @@ export const CompanyTableRow = ({ company, index, isSelected, searchQuery, onSel
     transition={{ delay: index * 0.02 }}
     className={`hover:bg-secondary/20 transition-colors group cursor-pointer ${isSelected ? "bg-primary/5" : ""}`}
     onClick={() => onOpen(company)}
+    role="button"
+    tabIndex={0}
+    aria-label={`Abrir ${company.name || "empresa"}`}
+    onKeyDown={tecladoComoBotao(() => onOpen(company))}
   >
     <td className="p-3" onClick={(e) => e.stopPropagation()}>
       <Checkbox checked={isSelected} onCheckedChange={onSelect} className="h-4 w-4" />
