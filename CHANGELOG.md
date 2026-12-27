@@ -38,6 +38,7 @@ sem tocar no CHANGELOG.
 
 - **Guia de contribuição**: a tabela de testes voltou a ficar legível, e o guarda de encoding deixou de tolerar caractere de controle nesse arquivo.
 - **Falha de leitura não parece mais lista vazia**: auditoria de contas de e-mail e avaliações da empresa mostram erro com nova tentativa e não afirmam que não há nada enquanto carregam.
+- **Segundo fator**: com a exigência ligada, administrador sem o código do autenticador também não grava webhooks, integrações, matriz de papéis e tokens de BI, nem roda as rotinas de administração.
 - **Acesso ao banco**: membro removido perde o papel na organização; rotinas de servidor e de plataforma fechadas para usuário comum; consulta de diagnóstico sem acesso a cofre, login ou chave de serviço. PR #860.
 - **Automações e integrações**: webhook dispara para mudança de qualquer membro e a entrega sai; leitura de sites de terceiros com limite de tamanho; rotina parada deixa de dar alarme falso. PR #860.
 - **Dados**: moeda dos negócios antigos conferida, empresa preenchida no histórico de busca de decisores e tráfego de teste fora do consumo da API. PR #860.

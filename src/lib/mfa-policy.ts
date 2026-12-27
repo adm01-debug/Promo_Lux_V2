@@ -21,6 +21,10 @@ export interface AdminMfaPolicy {
   isAdmin: boolean;
 }
 
+/** Mesmo aviso no portão de cadastro e na recusa do banco (E011). */
+export const AVISO_MFA_ADMIN =
+  "Sua conta tem papel de administrador. A política de segurança da organização exige autenticação em duas etapas antes de liberar o sistema. Cadastre um aplicativo autenticador para continuar.";
+
 export const ADMIN_MFA_POLICY_OFF: AdminMfaPolicy = { enforced: false, isAdmin: false };
 
 /**
