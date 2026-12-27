@@ -75,6 +75,12 @@ de transferência é a decisão jurídica do controlador (art. 33) — **não ve
 Twilio e Meta entram na lista porque o código os chama em `supabase/functions/message-send/index.ts:120`
 (Twilio) e no canal WhatsApp; até 2026-12-27 a ficha do DPA não os citava (A-153, corrigido na E181).
 
+**Região medida em 2026-12-27** (E182): o único destino que o repositório não conseguia provar
+passou a ser provável pela API de gestão. O banco do Supabase está em **`us-east-2`** (Ohio, EUA),
+lido de `GET /v1/projects/pttzwlbidamibjssqiqb`; a organização está no plano **`pro`**. A hospedagem do front na **Vercel** roda em **`iad1`** (Washington, EUA), lido de `/v13/deployments/{id}` na mesma data, no plano `pro` do time `promo-brindes-2027`. As bases do
+art. 33 continuam pendentes de decisão jurídica, mas a nota "região **NÃO VERIFICADO**" que existia
+no DPA estava errada e foi corrigida na E182.
+
 ## 4. Pendências deste ROPA
 
 | Pendência                                 | Por que                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
