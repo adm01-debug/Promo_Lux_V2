@@ -18,7 +18,7 @@ const mockWorkflow: Workflow = {
   description: "Pipeline automático São Paulo",
   status: "active",
   steps: [
-    { id: "s1", type: "source", label: "Google Maps", provider: "gmaps" },
+    { id: "s1", type: "scrape", label: "Google Maps", provider: "gmaps" },
     { id: "s2", type: "enrich", label: "Enriquecer", provider: "Waterfall" },
   ],
   leads_processed: 500,

@@ -9,8 +9,9 @@ describe("declaredPhases", () => {
     expect(declaredPhases("scrape")).toEqual([]);
   });
 
-  it("ignora entradas sem phase ou com phase nao-string", () => {
+  it("ignora entradas sem phase, com phase nao-string ou que nao seja fase do pipeline", () => {
     expect(declaredPhases([{ label: "x" }, { phase: 42 }, null, "y"])).toEqual([]);
+    expect(declaredPhases([{ phase: "envio" }, { phase: "ipc_score" }])).toEqual(["ipc_score"]);
   });
 
   it("coleta as fases declaradas", () => {
@@ -26,8 +27,21 @@ describe("phaseEnabled", () => {
     for (const phase of ["scrape", "enrich", "ipc_score"] as const) {
       expect(phaseEnabled([], phase)).toBe(true);
       expect(phaseEnabled(undefined, phase)).toBe(true);
-      expect(phaseEnabled([{ label: "sem phase" }], phase)).toBe(true);
     }
+  });
+
+  it("fluxo so com passos de acao nao roda nenhuma fase do pipeline", () => {
+    const steps = [{ type: "email", config: {} }, { type: "wait", config: {} }];
+    for (const phase of ["scrape", "enrich", "ipc_score"] as const) {
+      expect(phaseEnabled(steps, phase)).toBe(false);
+    }
+  });
+
+  it("passo de acao sem phase nao liga a coleta junto", () => {
+    const steps = [{ type: "email" }, { phase: "ipc_score" }];
+    expect(phaseEnabled(steps, "ipc_score")).toBe(true);
+    expect(phaseEnabled(steps, "scrape")).toBe(false);
+    expect(phaseEnabled(steps, "enrich")).toBe(false);
   });
 
   it("steps declarados habilitam apenas as fases listadas", () => {

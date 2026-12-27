@@ -32,11 +32,9 @@ const statusConfig: Record<string, { label: string; color: string; icon: React.R
 };
 
 const stepIcons: Record<string, React.ReactNode> = {
-  source:    <Globe className="h-3.5 w-3.5" />,
   scrape:    <Globe className="h-3.5 w-3.5" />,
   enrich:    <Database className="h-3.5 w-3.5" />,
   filter:    <Filter className="h-3.5 w-3.5" />,
-  action:    <Database className="h-3.5 w-3.5" />,
   email:     <Mail className="h-3.5 w-3.5" />,
   wait:      <Clock className="h-3.5 w-3.5" />,
   condition: <GitBranch className="h-3.5 w-3.5" />,
@@ -46,11 +44,9 @@ const stepIcons: Record<string, React.ReactNode> = {
 };
 
 const stepColors: Record<string, string> = {
-  source:    "bg-info/20 text-info-text border-info/30",
   scrape:    "bg-info/20 text-info-text border-info/30",
   enrich:    "bg-primary/20 text-primary-text border-primary/30",
   filter:    "bg-warning/20 text-warning-text border-warning/30",
-  action:    "bg-success/20 text-success-text border-success/30",
   email:     "bg-success/20 text-success-text border-success/30",
   wait:      "bg-muted-foreground/20 text-muted-foreground border-muted-foreground/30",
   condition: "bg-warning/20 text-warning-text border-warning/30",
@@ -77,11 +73,12 @@ interface WorkflowCardProps {
   canEdit?: boolean;
 }
 
+// E041: os tipos têm de ser os do motor (`workflow-steps.ts`); `source` e
+// `action` não existem lá, então o fluxo montado com eles era ignorado.
 const defaultSteps = [
-  { id: "s1", type: "source" as const, label: "Google Maps Scraper", provider: "gmaps.atomicabr" },
+  { id: "s1", type: "scrape" as const, label: "Google Maps Scraper", provider: "gmaps.atomicabr" },
   { id: "s2", type: "enrich" as const, label: "Importar & Enriquecer", provider: "Waterfall" },
   { id: "s3", type: "filter" as const, label: "Scoring IPC", provider: "LUX IA" },
-  { id: "s4", type: "action" as const, label: "Salvar no Banco", provider: "Lovable Cloud" },
 ];
 
 export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onToggleExpand, onRun, onToggleStatus, onUpdateSchedule, onUpdateTriggers, onDelete, onViewRun, canDelete = true, canEdit = true }: WorkflowCardProps) => {

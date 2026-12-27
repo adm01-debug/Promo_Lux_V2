@@ -29,7 +29,7 @@ vi.mock("@/lib/api/workflows", () => ({
         name: "Test Workflow",
         description: "Desc",
         status: "active",
-        steps: [{ id: "s1", type: "source", label: "Source", config: {} }],
+        steps: [{ id: "s1", type: "scrape", label: "Source", config: {} }],
         config: {},
         leads_processed: 100,
         leads_qualified: 50,
