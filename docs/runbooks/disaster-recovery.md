@@ -24,9 +24,24 @@ Medido em produção em **2026-12-23**: o WAL está sendo arquivado sem falha
 (`pg_stat_archiver`: 105.637 segmentos, `failed_count = 0`,
 `archive_mode = on`, `archive_timeout = 120s`). É isso que permite o Supabase
 oferecer restauração a qualquer minuto dentro da janela do plano. Os snapshots
-diários e a janela de PITR são configurados no painel (Settings → Backups) — o
-banco não expõe essa informação por SQL, então **a janela contratada não é
-verificável daqui**; confirmar no painel a cada renovação do plano.
+diários e a janela de PITR **são lidos da API de gestão do Supabase** — o banco não
+expõe por SQL, mas a API sim.
+
+**Medido em 2026-12-27** (`GET /v1/projects/pttzwlbidamibjssqiqb/database/backups`):
+
+| Campo da API | Valor real | O que significa |
+| --- | --- | --- |
+| `backups` | **8 snapshots físicos, todos `COMPLETED`**, de 2026-12-20 a 2026-12-27 | um por dia, às ~07:53 UTC |
+| `walg_enabled` | `true` | o WAL é arquivado |
+| `pitr_enabled` | **`false`** | **não há ponto-no-tempo**: só os snapshots diários |
+| `region` | `us-east-2` | Ohio, EUA |
+| plano da organização | `pro` | lido em `/v1/organizations/xrrhvlfxuodojrxnebjr` |
+
+**Consequência para o negócio:** o RPO real é de **até 24 horas** (perda máxima = dado
+criado desde o último snapshot das 07:53 UTC), não os 15 minutos que o §6 simulava.
+E a retenção é de **7 dias**: um dado apagado continua existindo em backup por 7 dias.
+Se o negócio precisa de RPO de minutos ou de 90 dias de retenção, é decisão de custo do
+dono (contratar PITR / retenção estendida) — **não resolvido aqui**.
 
 Regra prática: enquanto `archive_mode = on` e `failed_count` ficar em 0, o RPO
 de minutos é atingível. `failed_count` subindo sinaliza risco — abrir chamado
@@ -111,14 +126,18 @@ curl -X POST -H "Authorization: Bearer $SERVICE_ROLE" \
 
 ## 5. Checklist RPO/RTO
 
-- [ ] Backups automáticos ativos com janela ≤ 15 min (**conferir no painel do Supabase** — o número
-  “300/300 do preflight R26” é **simulação**, não medição de backup real; ver §6)
+- [x] Backups automáticos ativos — **medido em 2026-12-27**: 8 snapshots `COMPLETED`, o mais
+  recente com < 24 h, `walg_enabled: true`
+- [ ] Janela de PITR ≤ 15 min — **hoje falha**: `pitr_enabled: false` (ver §0.1). O número
+  “300/300 do preflight R26” é **simulação**, não medição de backup real; ver §6
 - [ ] Crons críticos executaram nas últimas 24h
 - [ ] DLQs abaixo de 500 itens (senão drenar antes de aceitar novo tráfego)
 - [ ] `pg_net_health_snapshots` com snapshot ≤ 45 min de idade
 - [ ] `db_health_snapshots` com snapshot ≤ 6 h de idade
 
 ## 6. Cenários testados (preflight R26) — **SIMULAÇÃO**
+
+> O backup em si **já não depende desta seção**: a retenção real está medida no §0.1.
 
 > ⚠️ **Nada nesta seção foi medido em produção.** Os números vêm de `scripts/gen-round26-preflight.ts`, que
 > gera cenários sintéticos e não toca em backup, WAL ou cron de verdade. Servem para comparar políticas de
