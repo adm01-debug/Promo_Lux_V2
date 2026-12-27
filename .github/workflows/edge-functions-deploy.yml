@@ -203,3 +203,10 @@ jobs:
         # --yes: sem isso o CLI aborta quando stdout não é TTY (runner GH).
         # Sem --prune: functions publicadas mas ausentes da main ficam intactas.
         run: supabase functions deploy --use-api --yes
+
+      # E122: o que ficou publicado x o repositorio, com data. So informa: orfa
+      # nao desfaz o deploy; quem cobra e a conferencia semanal do workflow
+      # Functions Retirement.
+      - name: Comparativo publicadas x repositorio (pos-deploy)
+        continue-on-error: true
+        run: bash scripts/check-functions-orphans.sh
