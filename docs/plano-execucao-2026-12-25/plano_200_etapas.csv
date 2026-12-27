@@ -1,4 +1,4 @@
-﻿etapa,titulo,onda,ids_auditoria,tipo,risco,esforco,depende_de,paralelizavel_com,decisao,aprovacao_humana,status,agente,pr,deploy,data_conclusao
+etapa,titulo,onda,ids_auditoria,tipo,risco,esforco,depende_de,paralelizavel_com,decisao,aprovacao_humana,status,agente,pr,deploy,data_conclusao
 E001,Reconferir o HEAD da main e marcar os itens que outra pessoa já resolveu,0,todos,verificação,R0,P,,,,não,concluida,copilot,,,2026-12-25
 E002,"Confirmar acessos: conector do GitHub, banco, painel do Supabase e Vercel",0,A-010 A-026 A-138 A-149 A-160 G02-G11,verificação,R0,P,E001,,,não,concluida,copilot,,,2026-12-25
 E003,"Ler no painel a configuração de login, tempo real e servidor MCP",0,A-010 A-026 B06-AU4 F01-F33 A-081 A-226,verificação,R0,P,E002,,,não,concluida,copilot,,,2026-12-25
@@ -53,6 +53,8 @@ E051,"Guardar a preferência de aviso do Oráculo na conta, não no navegador",2
 E052,Desmarcar empresas enriquecidas sem dado e registrar as consultas de CNPJ,2,A-113,dado,R3,P,E004,E048 E049 E050 E051,D18,sim,pendente,,,,
 E053,Gravar a empresa do usuário no histórico de busca de decisores,2,A-183,migration,R3,P,E001,E054 E055 E056,,sim,concluida,claude,#812,,2026-01-04
 E054,Trocar o logotipo que nunca carrega por iniciais da empresa,2,I05-I15,front,R1,P,E001,E053 E055 E056,,não,concluida,claude,#893,,2026-01-04
+E054,Trocar o logotipo que nunca carrega por iniciais da empresa,2,I05-I15,front,R1,P,E001,E053 E055 E056,,não,concluida,,#863,,2026-12-27
+||||||| parent of c3c763559 (chore(monitoring): remove staleCronNames, sem uso desde que o painel passou a usar evaluateCronFreshness (E097))
 E055,Provar a análise de ligação com uma ligação real e decidir o limite,2,G02-I5,verificação,R2,M,E006,E053 E054 E056,,não,pendente,,,,
 E056,Cadastrar a primeira meta e conferir ranking e previsão com venda real,2,A-118,config,R1,P,E001,E053 E054 E055,D17,não,pendente,,,,
 E057,"Verificar a onda 2 em produção: sino, cancelar busca, painel, planilha exportada e lixeira",2,onda 2,verificação,R0,P,E034–E056,,,não,concluida,,#863,,2026-12-27
@@ -99,6 +101,7 @@ E095,Retirar a permissão do navegador para um mapa que não é mais usado,4,A-0
 E096,Remover o login antigo da Lovable e 7 sobras de tela sem uso,4,A-110 O23-lovable-index O23-ActionFeedback O23-TableSkeleton O23-VIEW_ICONS O23-getScoreTierLabel O23-isLostStage O23-TIER_LABEL O23-DeliveryStatus,front,R0,P,E001,E099 E100 E101 E102,,não,concluida,,#775,,2026-12-26
 E096,Remover o login antigo da Lovable e 7 sobras de tela sem uso,4,A-110 O23-lovable-index O23-ActionFeedback O23-TableSkeleton O23-VIEW_ICONS O23-getScoreTierLabel O23-isLostStage O23-TIER_LABEL O23-DeliveryStatus,front,R0,P,E001,E099 E100 E101 E102,,não,concluida,claude,#885,,2026-01-04
 E097,Remover 9 funções e tipos sem uso dos dados e papéis,4,O23-staleCronNames O23-useRecentCompanies O23-useMembershipAuditLog O23-dlqCategoryRetryable O23-sanitizeInput O23-sanitizeEmail O23-FeatureFlag O23-WebScrapePaginaDescoberta O23-atalhos-de-papel,front,R0,P,E096,E099 E100 E101 E102,,não,concluida,claude,#885,,2026-01-04
+||||||| parent of c3c763559 (chore(monitoring): remove staleCronNames, sem uso desde que o painel passou a usar evaluateCronFreshness (E097))
 E098,Avisar no CI quando surgir exportação sem uso,4,A-110,ci,R3,P,E097,E099 E100 E101 E102,,sim,pendente,,,,
 E099,"Ligar 3 recursos prontos: dia do aquecimento, empresa no contato e atalho Avançar",4,O23-WarmupState O23-companyNome O23-atalho-avancar,front,R1,P,E001,E096 E097 E098 E100,,nao,concluida,claude,804,2026-12-26,
 E100,Mostrar a linha do tempo no cartão do contato,4,G02-B3,front,R1,M,E001,E096 E097 E098 E099,,não,pendente,,,,
