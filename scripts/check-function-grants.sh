@@ -6,7 +6,8 @@
 #
 #   anon-execute-baseline.txt          funcoes que anon PODE executar (fechado)
 #   service-role-missing-baseline.txt  funcoes que service_role NAO pode (divida)
-#   authenticated-required.txt         RPCs do front que authenticated DEVE poder
+#   authenticated-required.txt         o que authenticated DEVE poder executar; e
+#                                      teto para SECURITY DEFINER (E017)
 #
 # A comparacao e bidirecional: falha quando aparece uma exposicao nova E tambem
 # quando uma linha do baseline virou zumbi (nao corresponde mais ao banco), para
@@ -152,8 +153,33 @@ if [[ -s "$WORK/auth_missing" ]]; then
   STATUS=1
 fi
 
+# 4) authenticated: teto das SECURITY DEFINER -- funcao nova nao nasce aberta.
+psql "$DB_URL" -At -v ON_ERROR_STOP=1 > "$WORK/db_auth_sd.raw" <<'SQL'
+SELECT p.proname
+FROM pg_proc p
+WHERE p.pronamespace = 'public'::regnamespace
+  AND p.prosecdef
+  AND p.prorettype <> 'trigger'::regtype
+  AND has_function_privilege('authenticated', p.oid, 'EXECUTE');
+SQL
+sort -u "$WORK/db_auth_sd.raw" > "$WORK/db_auth_sd"
+comm -13 "$WORK/base_auth_required" "$WORK/db_auth_sd" > "$WORK/auth_sd_fora"
+if [[ -s "$WORK/auth_sd_fora" ]]; then
+  # Em PR o banco lido e' producao, que ainda nao recebeu os REVOKE do proprio
+  # PR; o passo "Travas nas migrations da PR" repete o guard estrito no replay.
+  if [[ "${GITHUB_EVENT_NAME:-}" == "pull_request" ]]; then
+    echo "::warning::SECURITY DEFINER abertas a authenticated fora de authenticated-required.txt:"
+    print_list "$WORK/auth_sd_fora"
+  else
+    echo "::error::SECURITY DEFINER abertas a authenticated fora de authenticated-required.txt:"
+    print_list "$WORK/auth_sd_fora"
+    echo "  Acao: REVOKE EXECUTE ON FUNCTION public.<nome>(...) FROM PUBLIC, anon, authenticated; ou, se a tela precisa dela, registre nas duas listas com o motivo."
+    STATUS=1
+  fi
+fi
+
 if [[ $STATUS -eq 0 ]]; then
-  echo "OK: EXECUTE conforme os baselines -- anon=$(wc -l < "$WORK/db_anon" | tr -d ' ') funcoes (baseline $(wc -l < "$WORK/base_anon" | tr -d ' ')), service_role bloqueado em $(wc -l < "$WORK/db_svc_missing" | tr -d ' ') funcoes (divida registrada $(wc -l < "$WORK/base_svc_missing" | tr -d ' ')), authenticated executando as $(wc -l < "$WORK/base_auth_required" | tr -d ' ') RPCs exigidas pelo front; total de funcoes public: $TOTAL."
+  echo "OK: EXECUTE conforme os baselines -- anon=$(wc -l < "$WORK/db_anon" | tr -d ' ') funcoes (baseline $(wc -l < "$WORK/base_anon" | tr -d ' ')), service_role bloqueado em $(wc -l < "$WORK/db_svc_missing" | tr -d ' ') funcoes (divida registrada $(wc -l < "$WORK/base_svc_missing" | tr -d ' ')), authenticated executando as $(wc -l < "$WORK/base_auth_required" | tr -d ' ') funcoes exigidas; total de funcoes public: $TOTAL."
 fi
 
 exit $STATUS
