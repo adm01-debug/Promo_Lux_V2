@@ -21,7 +21,7 @@
 // primeira vez (header `x-idempotency-hit: true`) em vez de criar um segundo
 // registro. Sem o cabecalho o comportamento e o de sempre.
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import {
   noteRateLimitSuccess,
   parseRateLimitDecision,

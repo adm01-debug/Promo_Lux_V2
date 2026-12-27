@@ -18,7 +18,7 @@
 // Disparo manual: a aba de Analytics chama esta funcao com `{report_id}` e o
 // JWT do usuario, que precisa ser o dono do agendamento. O padrao de duas
 // portas (cron ou usuario autenticado) e o de `webhook-dispatcher`.
-import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import {

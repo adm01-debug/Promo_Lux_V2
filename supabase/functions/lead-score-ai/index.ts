@@ -10,7 +10,7 @@
 //
 // Atualiza lead_scores com o resultado (upsert).
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { montarContextoDeLead } from "../_shared/lead-score-context.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";

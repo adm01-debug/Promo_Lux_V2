@@ -8,7 +8,7 @@
 // `{"error":…}` mostraria JSON cru na tela de quem clicou. O que estava errado
 // não era o formato: era devolver texto cru em inglês, sem dizer o que fazer.
 // Agora a pessoa recebe uma página em português (`_shared/pagina-de-link-invalido.ts`).
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { verifyTrackingParams } from "../_shared/tracking-signature.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
 import { corsPara } from "../_shared/cors.ts";

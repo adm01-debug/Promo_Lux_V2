@@ -11,7 +11,7 @@ import {
   assert,
   assertEquals,
 } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { loadIpcCriteria, saveScrapeResults } from "../scrape-results-save.ts";
 
 type Row = Record<string, unknown>;

@@ -1,4 +1,4 @@
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
@@ -9,7 +9,7 @@ import { respostaDeErro } from "../_shared/erro-resposta.ts";
  *
  * Sem CORS: função server-to-server (cron), nunca chamada de browser — CORS
  * não se aplica. (Correção da etapa 178: o comentário anterior afirmava que
- * `npm:@supabase/supabase-js@2/cors` "nem existe como subpath do pacote"; ele
+ * `npm:@supabase/supabase-js@2.49.4/cors` "nem existe como subpath do pacote"; ele
  * existe — a v2.119.2 declara `"./cors"` em `exports`. O motivo de esta função
  * não montar CORS é só não ser chamada de navegador.)
  *
