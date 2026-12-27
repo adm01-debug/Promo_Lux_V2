@@ -15,27 +15,6 @@ import ts from "typescript";
 
 const url = process.env.TIPOS_DB_URL;
 
-/**
- * Diferenças que já existiam quando a guarda entrou. A lista só encolhe: ao
- * declarar um item em types.ts o teste reprova até a linha sair daqui.
- */
-const PENDENTES: string[] = [
-  "falta-coluna companies.hubspot_id",
-  "falta-coluna companies.pipedrive_id",
-  "falta-coluna companies.salesforce_id",
-  "falta-coluna data_subject_requests.updated_at",
-  "falta-coluna lusha_contacts.card_stage",
-  "falta-coluna lusha_contacts.crm_card_id",
-  "falta-coluna lusha_contacts.crm_contact_id",
-  "falta-coluna organizations.api_rate_limit_override",
-  "falta-coluna organizations.plan_id",
-  "falta-coluna qa_reaper_runs.bitrix_requeued",
-  "falta-tabela deal_task_calendar_links",
-  "falta-tabela login_attempts",
-  "falta-tabela plans",
-  "falta-tabela public_api_event_stream",
-];
-
 type Relacao = { view: boolean; formas: Set<string>[] };
 
 function membros(
@@ -146,13 +125,9 @@ function diferencas(
 }
 
 describe.skipIf(!url)("types.ts × banco das migrations", () => {
-  it("tabelas, views e colunas batem, fora as pendências registradas", () => {
+  it("tabelas, views e colunas batem", () => {
     const atuais = diferencas(lerTipos(), lerBanco(url as string));
-    // "novas": corrija types.ts à mão (Row, Insert e Update).
-    // "vencidas": já resolvido, apague a linha de PENDENTES.
-    expect({
-      novas: atuais.filter((d) => !PENDENTES.includes(d)),
-      vencidas: PENDENTES.filter((p) => !atuais.includes(p)),
-    }).toEqual({ novas: [], vencidas: [] });
+    // Falhou: corrija types.ts à mão (Row, Insert e Update).
+    expect(atuais).toEqual([]);
   });
 });

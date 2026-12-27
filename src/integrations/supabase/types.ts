@@ -1851,6 +1851,7 @@ export type Database = {
           employees: string | null
           enriched: boolean | null
           google_maps_url: string | null
+          hubspot_id: string | null
           id: string
           images: string[] | null
           instagram_url: string | null
@@ -1871,6 +1872,7 @@ export type Database = {
           organization_id: string
           owner_claimed: boolean | null
           phone: string | null
+          pipedrive_id: string | null
           place_id: string | null
           plus_code: string | null
           popular_times: Json | null
@@ -1880,6 +1882,7 @@ export type Database = {
           reservations_url: string | null
           revenue: number | null
           review_count: number | null
+          salesforce_id: string | null
           sector: string | null
           source: string
           starred: boolean | null
@@ -1913,6 +1916,7 @@ export type Database = {
           employees?: string | null
           enriched?: boolean | null
           google_maps_url?: string | null
+          hubspot_id?: string | null
           id?: string
           images?: string[] | null
           instagram_url?: string | null
@@ -1933,6 +1937,7 @@ export type Database = {
           organization_id?: string
           owner_claimed?: boolean | null
           phone?: string | null
+          pipedrive_id?: string | null
           place_id?: string | null
           plus_code?: string | null
           popular_times?: Json | null
@@ -1942,6 +1947,7 @@ export type Database = {
           reservations_url?: string | null
           revenue?: number | null
           review_count?: number | null
+          salesforce_id?: string | null
           sector?: string | null
           source?: string
           starred?: boolean | null
@@ -1975,6 +1981,7 @@ export type Database = {
           employees?: string | null
           enriched?: boolean | null
           google_maps_url?: string | null
+          hubspot_id?: string | null
           id?: string
           images?: string[] | null
           instagram_url?: string | null
@@ -1995,6 +2002,7 @@ export type Database = {
           organization_id?: string
           owner_claimed?: boolean | null
           phone?: string | null
+          pipedrive_id?: string | null
           place_id?: string | null
           plus_code?: string | null
           popular_times?: Json | null
@@ -2004,6 +2012,7 @@ export type Database = {
           reservations_url?: string | null
           revenue?: number | null
           review_count?: number | null
+          salesforce_id?: string | null
           sector?: string | null
           source?: string
           starred?: boolean | null
@@ -2420,6 +2429,7 @@ export type Database = {
           subject_name?: string | null
           subject_urls?: string[] | null
           subject_user_id?: string | null
+          updated_at?: string
         }
         Relationships: [
           {
@@ -3136,6 +3146,63 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      deal_task_calendar_links: {
+        Row: {
+          created_at: string
+          email_account_id: string
+          evento_id: string
+          id: string
+          last_error: string | null
+          last_synced_at: string | null
+          organization_id: string
+          task_id: string
+          updated_at: string
+          versao_enviada: string | null
+          versao_recebida: string | null
+        }
+        Insert: {
+          created_at?: string
+          email_account_id: string
+          evento_id: string
+          id?: string
+          last_error?: string | null
+          last_synced_at?: string | null
+          organization_id: string
+          task_id: string
+          updated_at?: string
+          versao_enviada?: string | null
+          versao_recebida?: string | null
+        }
+        Update: {
+          created_at?: string
+          email_account_id?: string
+          evento_id?: string
+          id?: string
+          last_error?: string | null
+          last_synced_at?: string | null
+          organization_id?: string
+          task_id?: string
+          updated_at?: string
+          versao_enviada?: string | null
+          versao_recebida?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "deal_task_calendar_links_email_account_id_fkey"
+            columns: ["email_account_id"]
+            isOneToOne: false
+            referencedRelation: "email_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "deal_task_calendar_links_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "deal_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       deal_tasks: {
         Row: {
@@ -4398,12 +4465,55 @@ export type Database = {
           },
         ]
       }
+      login_attempts: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          ip: string | null
+          metodo: string
+          repeticoes: number
+          resultado: string
+          session_id: string | null
+          ultima_em: string
+          user_agent: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          ip?: string | null
+          metodo?: string
+          repeticoes?: number
+          resultado?: string
+          session_id?: string | null
+          ultima_em?: string
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          ip?: string | null
+          metodo?: string
+          repeticoes?: number
+          resultado?: string
+          session_id?: string | null
+          ultima_em?: string
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       lusha_contacts: {
         Row: {
           bitrix_card_id: string | null
           bitrix_contact_id: string | null
           bitrix_stage_id: string | null
           bitrix_synced_at: string | null
+          card_stage: string | null
           company_email_domain: string | null
           company_id: string | null
           company_linkedin_followers: number | null
@@ -4413,6 +4523,8 @@ export type Database = {
           confidence_score: number | null
           contact_source: string
           created_at: string
+          crm_card_id: string | null
+          crm_contact_id: string | null
           data_freshness_ttl: number
           dedup_hash: string | null
           department_en: string | null
@@ -4465,6 +4577,7 @@ export type Database = {
           bitrix_contact_id?: string | null
           bitrix_stage_id?: string | null
           bitrix_synced_at?: string | null
+          card_stage?: string | null
           company_email_domain?: string | null
           company_id?: string | null
           company_linkedin_followers?: number | null
@@ -4474,6 +4587,8 @@ export type Database = {
           confidence_score?: number | null
           contact_source?: string
           created_at?: string
+          crm_card_id?: string | null
+          crm_contact_id?: string | null
           data_freshness_ttl?: number
           dedup_hash?: string | null
           department_en?: string | null
@@ -4526,6 +4641,7 @@ export type Database = {
           bitrix_contact_id?: string | null
           bitrix_stage_id?: string | null
           bitrix_synced_at?: string | null
+          card_stage?: string | null
           company_email_domain?: string | null
           company_id?: string | null
           company_linkedin_followers?: number | null
@@ -4535,6 +4651,8 @@ export type Database = {
           confidence_score?: number | null
           contact_source?: string
           created_at?: string
+          crm_card_id?: string | null
+          crm_contact_id?: string | null
           data_freshness_ttl?: number
           dedup_hash?: string | null
           department_en?: string | null
@@ -4588,6 +4706,20 @@ export type Database = {
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lusha_contacts_crm_card_id_fkey"
+            columns: ["crm_card_id"]
+            isOneToOne: false
+            referencedRelation: "deals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lusha_contacts_crm_contact_id_fkey"
+            columns: ["crm_contact_id"]
+            isOneToOne: false
+            referencedRelation: "stakeholders"
             referencedColumns: ["id"]
           },
           {
@@ -5432,6 +5564,7 @@ export type Database = {
       }
       organizations: {
         Row: {
+          api_rate_limit_override: number | null
           cnpj_auto_enrich_enabled: boolean
           created_at: string
           id: string
@@ -5440,11 +5573,13 @@ export type Database = {
           mfa_required: boolean
           name: string
           owner_id: string
+          plan_id: string | null
           scim_token_hash: string | null
           slug: string
           updated_at: string
         }
         Insert: {
+          api_rate_limit_override?: number | null
           cnpj_auto_enrich_enabled?: boolean
           created_at?: string
           id?: string
@@ -5453,11 +5588,13 @@ export type Database = {
           mfa_required?: boolean
           name: string
           owner_id: string
+          plan_id?: string | null
           scim_token_hash?: string | null
           slug: string
           updated_at?: string
         }
         Update: {
+          api_rate_limit_override?: number | null
           cnpj_auto_enrich_enabled?: boolean
           created_at?: string
           id?: string
@@ -5466,11 +5603,20 @@ export type Database = {
           mfa_required?: boolean
           name?: string
           owner_id?: string
+          plan_id?: string | null
           scim_token_hash?: string | null
           slug?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "organizations_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       organizations_deleted_audit: {
         Row: {
@@ -5727,6 +5873,39 @@ export type Database = {
           },
         ]
       }
+      plans: {
+        Row: {
+          api_rate_limit_per_hour: number
+          ativo: boolean
+          created_at: string
+          id: string
+          name: string
+          ordem: number
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          api_rate_limit_per_hour: number
+          ativo?: boolean
+          created_at?: string
+          id?: string
+          name: string
+          ordem?: number
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          api_rate_limit_per_hour?: number
+          ativo?: boolean
+          created_at?: string
+          id?: string
+          name?: string
+          ordem?: number
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -5757,6 +5936,45 @@ export type Database = {
           onboarding_completed?: boolean
           skin?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      public_api_event_stream: {
+        Row: {
+          action: string | null
+          actor_id: string | null
+          audit_id: string
+          created_at: string
+          metadata: Json | null
+          new_data: Json | null
+          organization_id: string | null
+          record_id: string | null
+          seq: number
+          table_name: string | null
+        }
+        Insert: {
+          action?: string | null
+          actor_id?: string | null
+          audit_id: string
+          created_at?: string
+          metadata?: Json | null
+          new_data?: Json | null
+          organization_id?: string | null
+          record_id?: string | null
+          seq?: never
+          table_name?: string | null
+        }
+        Update: {
+          action?: string | null
+          actor_id?: string | null
+          audit_id?: string
+          created_at?: string
+          metadata?: Json | null
+          new_data?: Json | null
+          organization_id?: string | null
+          record_id?: string | null
+          seq?: never
+          table_name?: string | null
         }
         Relationships: []
       }
@@ -5851,6 +6069,7 @@ export type Database = {
       }
       qa_reaper_runs: {
         Row: {
+          bitrix_requeued: number
           cnpj_requeued: number
           crm_requeued: number
           duration_ms: number | null
@@ -5867,6 +6086,7 @@ export type Database = {
           webhook_requeued: number
         }
         Insert: {
+          bitrix_requeued?: number
           cnpj_requeued?: number
           crm_requeued?: number
           duration_ms?: number | null
@@ -5883,6 +6103,7 @@ export type Database = {
           webhook_requeued?: number
         }
         Update: {
+          bitrix_requeued?: number
           cnpj_requeued?: number
           crm_requeued?: number
           duration_ms?: number | null
