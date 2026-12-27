@@ -2229,3 +2229,4 @@ ROLLBACK;
 \ir check-funil.sql
 \ir check-empresa-obrigatoria.sql
 \ir check-aviso-rotina.sql
+\ir check-api-publica-lixeira.sql
