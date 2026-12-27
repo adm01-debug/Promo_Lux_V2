@@ -101,6 +101,15 @@ export function aplicaFiltrosServidor<Q>(
   }
 
 
+  // E101 (merge com a #783): nulo ou vazio. A migration 20261202060000
+  // (linhas 29-41) normaliza o CNPJ e zera o que nao tem 14 digitos, entao no
+  // banco real nao existe CNPJ curto - medido em 2026-12-27: 85 nulos, 0
+  // vazios, 0 com menos de 14 digitos. Filtrar mais formato que isso so
+  // custaria mais no PostgREST sem trazer uma linha a mais.
+  if (filtros.onlyWithoutCnpj) {
+    q = q.or(`cnpj.is.null,cnpj.eq.${valorOr("")}`);
+  }
+
   // Situação: as duas marcadas (ou nenhuma) equivalem a não filtrar.
   if (filtros.selectedStatus.size === 1) {
     q = filtros.selectedStatus.has("enriched")
