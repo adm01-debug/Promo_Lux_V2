@@ -363,28 +363,28 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
         )}
         <div className="grid grid-cols-2 gap-4 mt-2">
           <div className="col-span-2 sm:col-span-1">
-            <Label>Nome *</Label>
-            <Input disabled={locked} value={name} onChange={(e) => { setName(e.target.value); markDirty(); clearError("name"); }} className={`mt-1 ${fieldErrors.name ? "border-destructive" : ""}`} />
+            <Label htmlFor="editar-empresa-nome">Nome *</Label>
+            <Input id="editar-empresa-nome" disabled={locked} value={name} onChange={(e) => { setName(e.target.value); markDirty(); clearError("name"); }} className={`mt-1 ${fieldErrors.name ? "border-destructive" : ""}`} />
             <FieldError message={fieldErrors.name} />
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <Label>CNPJ</Label>
-            <Input disabled={locked} value={cnpj} onChange={(e) => { setCnpj(e.target.value); markDirty(); clearError("cnpj"); }} className={`mt-1 ${fieldErrors.cnpj ? "border-destructive" : ""}`} />
+            <Label htmlFor="editar-empresa-cnpj">CNPJ</Label>
+            <Input id="editar-empresa-cnpj" disabled={locked} value={cnpj} onChange={(e) => { setCnpj(e.target.value); markDirty(); clearError("cnpj"); }} className={`mt-1 ${fieldErrors.cnpj ? "border-destructive" : ""}`} />
             <FieldError message={fieldErrors.cnpj} />
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <Label>Setor</Label>
-            <Input disabled={locked} value={sector} onChange={(e) => { setSector(e.target.value); markDirty(); clearError("sector"); }} className={`mt-1 ${fieldErrors.sector ? "border-destructive" : ""}`} />
+            <Label htmlFor="editar-empresa-setor">Setor</Label>
+            <Input id="editar-empresa-setor" disabled={locked} value={sector} onChange={(e) => { setSector(e.target.value); markDirty(); clearError("sector"); }} className={`mt-1 ${fieldErrors.sector ? "border-destructive" : ""}`} />
             <FieldError message={fieldErrors.sector} />
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <Label className="flex items-center gap-1.5">
+            <Label htmlFor="editar-empresa-localizacao" className="flex items-center gap-1.5">
               Localização
               {geoStatus === "checking" && <Loader2 className="h-3 w-3 animate-spin text-muted-foreground" />}
               {geoStatus === "found" && <CheckCircle2 className="h-3 w-3 text-success-text" />}
               {geoStatus === "not_found" && <XCircle className="h-3 w-3 text-destructive" />}
             </Label>
-            <Input disabled={locked} value={location} onChange={(e) => handleLocationChange(e.target.value)} className={`mt-1 ${fieldErrors.location ? "border-destructive" : ""}`} />
+            <Input id="editar-empresa-localizacao" disabled={locked} value={location} onChange={(e) => handleLocationChange(e.target.value)} className={`mt-1 ${fieldErrors.location ? "border-destructive" : ""}`} />
             {geoStatus === "found" && geoCoords && (
               <p className="text-[10px] text-success-text mt-1 flex items-center gap-1 font-mono">
                 <MapPin className="h-2.5 w-2.5" />
@@ -394,44 +394,44 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
             <FieldError message={fieldErrors.location} />
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <Label>Email</Label>
-            <Input disabled={locked} type="email" value={email} onChange={(e) => { setEmail(e.target.value); markDirty(); clearError("email"); }} className={`mt-1 ${fieldErrors.email ? "border-destructive" : ""}`} />
+            <Label htmlFor="editar-empresa-email">Email</Label>
+            <Input id="editar-empresa-email" disabled={locked} type="email" value={email} onChange={(e) => { setEmail(e.target.value); markDirty(); clearError("email"); }} className={`mt-1 ${fieldErrors.email ? "border-destructive" : ""}`} />
             <FieldError message={fieldErrors.email} />
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <Label>Telefone</Label>
-            <Input disabled={locked} value={phone} onChange={(e) => { setPhone(e.target.value); markDirty(); clearError("phone"); }} className={`mt-1 ${fieldErrors.phone ? "border-destructive" : ""}`} />
+            <Label htmlFor="editar-empresa-telefone">Telefone</Label>
+            <Input id="editar-empresa-telefone" disabled={locked} value={phone} onChange={(e) => { setPhone(e.target.value); markDirty(); clearError("phone"); }} className={`mt-1 ${fieldErrors.phone ? "border-destructive" : ""}`} />
             <FieldError message={fieldErrors.phone} />
           </div>
           <div className="col-span-2">
-            <Label>Website</Label>
-            <Input disabled={locked} value={website} onChange={(e) => { setWebsite(e.target.value); markDirty(); clearError("website"); }} className={`mt-1 ${fieldErrors.website ? "border-destructive" : ""}`} />
+            <Label htmlFor="editar-empresa-website">Website</Label>
+            <Input id="editar-empresa-website" disabled={locked} value={website} onChange={(e) => { setWebsite(e.target.value); markDirty(); clearError("website"); }} className={`mt-1 ${fieldErrors.website ? "border-destructive" : ""}`} />
             <FieldError message={fieldErrors.website} />
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <Label>LinkedIn</Label>
-            <Input disabled={locked} value={linkedinUrl} onChange={(e) => { setLinkedinUrl(e.target.value); markDirty(); clearError("linkedin_url"); }} className={`mt-1 ${fieldErrors.linkedin_url ? "border-destructive" : ""}`} />
+            <Label htmlFor="editar-empresa-linkedin">LinkedIn</Label>
+            <Input id="editar-empresa-linkedin" disabled={locked} value={linkedinUrl} onChange={(e) => { setLinkedinUrl(e.target.value); markDirty(); clearError("linkedin_url"); }} className={`mt-1 ${fieldErrors.linkedin_url ? "border-destructive" : ""}`} />
             <FieldError message={fieldErrors.linkedin_url} />
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <Label>Instagram</Label>
-            <Input disabled={locked} value={instagramUrl} onChange={(e) => { setInstagramUrl(e.target.value); markDirty(); clearError("instagram_url"); }} className={`mt-1 ${fieldErrors.instagram_url ? "border-destructive" : ""}`} />
+            <Label htmlFor="editar-empresa-instagram">Instagram</Label>
+            <Input id="editar-empresa-instagram" disabled={locked} value={instagramUrl} onChange={(e) => { setInstagramUrl(e.target.value); markDirty(); clearError("instagram_url"); }} className={`mt-1 ${fieldErrors.instagram_url ? "border-destructive" : ""}`} />
             <FieldError message={fieldErrors.instagram_url} />
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <Label>Funcionários</Label>
-            <Input disabled={locked} value={employees} onChange={(e) => { setEmployees(e.target.value); markDirty(); clearError("employees"); }} className={`mt-1 ${fieldErrors.employees ? "border-destructive" : ""}`} />
+            <Label htmlFor="editar-empresa-funcionarios">Funcionários</Label>
+            <Input id="editar-empresa-funcionarios" disabled={locked} value={employees} onChange={(e) => { setEmployees(e.target.value); markDirty(); clearError("employees"); }} className={`mt-1 ${fieldErrors.employees ? "border-destructive" : ""}`} />
             <FieldError message={fieldErrors.employees} />
           </div>
           <div className="col-span-2 sm:col-span-1">
-            <Label>Faturamento</Label>
-            <Input disabled={locked} value={revenue} onChange={(e) => { setRevenue(e.target.value); markDirty(); clearError("revenue"); }} className={`mt-1 ${fieldErrors.revenue ? "border-destructive" : ""}`} />
+            <Label htmlFor="editar-empresa-faturamento">Faturamento</Label>
+            <Input id="editar-empresa-faturamento" disabled={locked} value={revenue} onChange={(e) => { setRevenue(e.target.value); markDirty(); clearError("revenue"); }} className={`mt-1 ${fieldErrors.revenue ? "border-destructive" : ""}`} />
             <FieldError message={fieldErrors.revenue} />
           </div>
           <div className="col-span-2">
-            <Label>Visibilidade</Label>
+            <Label htmlFor="editar-empresa-visibilidade">Visibilidade</Label>
             <Select disabled={locked} value={visibility} onValueChange={(v) => { setVisibility(v); markDirty(); }}>
-              <SelectTrigger className="mt-1 h-9 text-sm">
+              <SelectTrigger id="editar-empresa-visibilidade" aria-label="Visibilidade" className="mt-1 h-9 text-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -445,8 +445,8 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
             </p>
           </div>
           <div className="col-span-2">
-            <Label>Descrição</Label>
-            <Input disabled={locked} value={description} onChange={(e) => { setDescription(e.target.value); markDirty(); clearError("description"); }} className={`mt-1 ${fieldErrors.description ? "border-destructive" : ""}`} />
+            <Label htmlFor="editar-empresa-descricao">Descrição</Label>
+            <Input id="editar-empresa-descricao" disabled={locked} value={description} onChange={(e) => { setDescription(e.target.value); markDirty(); clearError("description"); }} className={`mt-1 ${fieldErrors.description ? "border-destructive" : ""}`} />
             <FieldError message={fieldErrors.description} />
           </div>
         </div>
