@@ -197,7 +197,9 @@ jobs:
           npm ci --legacy-peer-deps
           npx playwright install --with-deps chromium
 
-      - name: E2E de fila e Instagram (Supabase local)
+      # O painel do Oracle v2 só existe com sessão real: usa o usuário semeado
+      # aqui. As edges dele são interceptadas no navegador.
+      - name: E2E de fila, Instagram e Oracle v2 (Supabase local)
         if: ${{ !cancelled() && steps.e2e-deps.outcome == 'success' }}
         env:
           VITE_SUPABASE_URL: ${{ steps.supa-env.outputs.url }}
@@ -214,15 +216,5 @@ jobs:
             e2e/dlq-web-smoke.spec.ts \
             e2e/instagram-worker-smoke.spec.ts \
             e2e/instagram-dlq-replay.spec.ts \
+            e2e/oracle-v2.spec.ts \
             --workers=1 --trace off
-
-      - name: E2E do Oracle v2 (modo demonstração)
-        if: ${{ !cancelled() && steps.e2e-deps.outcome == 'success' }}
-        env:
-          VITE_SUPABASE_URL: ${{ steps.supa-env.outputs.url }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ steps.supa-env.outputs.anon_key }}
-        # O Playwright mata o Vite do passo anterior sem deixá-lo soltar a trava de
-        # processo único; o Vite 8 às vezes ainda o vê vivo e recusa subir.
-        run: |
-          rm -rf node_modules/.vite/lock
-          npx playwright test e2e/oracle-v2.spec.ts --trace off
