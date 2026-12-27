@@ -351,12 +351,16 @@ DECLARE
   _cmd    "char";
   _acao   text;
   _alvo   text;
+  _recurso text;
   _faltando text[] := ARRAY[]::text[];
 BEGIN
-  FOREACH _tabela IN ARRAY ARRAY[
-    'companies', 'stakeholders', 'deals', 'campaigns', 'workflows', 'scrape_jobs'
-  ] LOOP
-    _alvo := '%has_permission(organization_id, auth.uid(), ' || quote_literal(_tabela) || '%';
+  -- E014: passos de automacao e fila do Instagram seguem o recurso do pai.
+  FOR _tabela, _recurso IN SELECT * FROM (VALUES
+    ('companies', 'companies'), ('stakeholders', 'stakeholders'), ('deals', 'deals'),
+    ('campaigns', 'campaigns'), ('workflows', 'workflows'), ('scrape_jobs', 'scrape_jobs'),
+    ('automation_steps', 'workflows'), ('instagram_scrape_queue', 'scrape_jobs')
+  ) AS t(tabela, recurso) LOOP
+    _alvo := '%has_permission(organization_id, auth.uid(), ' || quote_literal(_recurso) || '%';
     FOR _cmd, _acao IN SELECT * FROM (VALUES ('a'::"char", 'create'), ('w', 'update'), ('d', 'delete')) AS v(c, a) LOOP
       IF NOT EXISTS (
         SELECT 1
@@ -387,7 +391,76 @@ BEGIN
     RAISE EXCEPTION 'FALHOU 11b: gatilho da lixeira voltou a ignorar a matriz de permissoes';
   END IF;
 
-  RAISE NOTICE 'OK: matriz de permissoes decide as escritas das 6 tabelas de negocio';
+  -- Nestas duas, nenhuma outra politica permissiva pode deixar a escrita passar
+  -- so' por ser membro.
+  IF EXISTS (
+    SELECT 1 FROM pg_policy p
+     WHERE p.polrelid IN ('public.automation_steps'::regclass, 'public.instagram_scrape_queue'::regclass)
+       AND p.polcmd <> 'r'
+       AND p.polpermissive
+       AND p.polroles <> ARRAY[(SELECT oid FROM pg_roles WHERE rolname = 'service_role')]
+       AND coalesce(pg_get_expr(p.polqual, p.polrelid), '')
+           || coalesce(pg_get_expr(p.polwithcheck, p.polrelid), '') NOT LIKE '%has_permission(%'
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 11c: automation_steps ou instagram_scrape_queue aceita escrita sem a matriz';
+  END IF;
+
+  RAISE NOTICE 'OK: matriz de permissoes decide as escritas das 8 tabelas';
+END;
+$$;
+
+-- 11d. O que a E014 muda na pratica: leitura nao grava, operacao grava.
+DO $$
+DECLARE
+  _org    uuid := 'e0140000-0000-4000-8000-000000000001';
+  _dono   uuid := 'e0140000-0000-4000-8000-000000000002';
+  _viewer uuid := 'e0140000-0000-4000-8000-000000000003';
+  _sdr    uuid := 'e0140000-0000-4000-8000-000000000004';
+  _ator   uuid;
+  _linhas integer;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  SELECT u, 'e014-' || u || '@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'
+    FROM unnest(ARRAY[_dono, _viewer, _sdr]) AS u
+  ON CONFLICT (id) DO NOTHING;
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard E014', 'guard-e014', _dono);
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _viewer, 'viewer'), (_org, _sdr, 'sdr') ON CONFLICT DO NOTHING;
+
+  FOREACH _ator IN ARRAY ARRAY[_viewer, _sdr] LOOP
+    PERFORM set_config('request.jwt.claim.sub', _ator::text, true);
+    PERFORM set_config('request.jwt.claims',
+      json_build_object('sub', _ator, 'role', 'authenticated')::text, true);
+    SET LOCAL ROLE authenticated;
+    IF _ator = _viewer THEN
+      BEGIN
+        INSERT INTO public.automation_steps (organization_id, name) VALUES (_org, 'e014');
+        RAISE EXCEPTION 'FALHOU 11d: perfil de leitura gravou passo de automacao';
+      EXCEPTION WHEN insufficient_privilege THEN NULL;  -- 42501: esperado
+      END;
+      BEGIN
+        INSERT INTO public.instagram_scrape_queue (organization_id, target_type, target_value, config_hash)
+        VALUES (_org, 'profile', 'e014', 'e014');
+        RAISE EXCEPTION 'FALHOU 11d: perfil de leitura enfileirou coleta';
+      EXCEPTION WHEN insufficient_privilege THEN NULL;
+      END;
+    ELSE
+      INSERT INTO public.automation_steps (organization_id, name) VALUES (_org, 'e014');
+      INSERT INTO public.instagram_scrape_queue (organization_id, target_type, target_value, config_hash)
+      VALUES (_org, 'profile', 'e014', 'e014');
+      DELETE FROM public.automation_steps WHERE organization_id = _org;
+      GET DIAGNOSTICS _linhas = ROW_COUNT;
+      IF _linhas <> 0 THEN
+        RAISE EXCEPTION 'FALHOU 11d: sdr apagou passo de automacao sem permissao';
+      END IF;
+    END IF;
+    RESET ROLE;
+  END LOOP;
+
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  PERFORM set_config('request.jwt.claims', '', true);
+  RAISE NOTICE 'OK: perfil de leitura nao grava automacao nem raspagem';
 END;
 $$;
 
