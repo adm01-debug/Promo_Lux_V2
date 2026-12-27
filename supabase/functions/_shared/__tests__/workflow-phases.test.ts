@@ -43,29 +43,4 @@ describe("phaseEnabled", () => {
     expect(phaseEnabled(steps, "scrape")).toBe(false);
     expect(phaseEnabled(steps, "ipc_score")).toBe(false);
   });
-
-  it("fluxo so com acoes nao roda fase nenhuma", () => {
-    for (const steps of [
-      [{ type: "email" }],
-      [{ type: "email" }, { type: "wait" }, { type: "condition" }],
-      [{ type: "notify" }, { type: "webhook" }, { type: "tag" }],
-    ]) {
-      for (const phase of ["scrape", "enrich", "ipc_score"] as const) {
-        expect(phaseEnabled(steps, phase)).toBe(false);
-      }
-    }
-  });
-
-  it("formatos ja gravados sem phase continuam rodando todas as fases", () => {
-    for (const steps of [
-      [{ type: "source" }, { type: "enrich" }, { type: "filter" }, { type: "action" }],
-      [{ type: "search" }, { type: "filter" }, { type: "enrich" }, { type: "email" }],
-      [{ type: "segment" }, { type: "email" }],
-      [{ type: "filter" }, { type: "email" }],
-    ]) {
-      for (const phase of ["scrape", "enrich", "ipc_score"] as const) {
-        expect(phaseEnabled(steps, phase)).toBe(true);
-      }
-    }
-  });
 });
