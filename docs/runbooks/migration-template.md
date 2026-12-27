@@ -47,7 +47,8 @@ CREATE POLICY "<tabela>_select_org" ON public.<tabela>
   FOR SELECT TO authenticated
   USING (public.is_org_member(organization_id, auth.uid()));
 
--- escrita que exige só ser membro. Não use FOR ALL aqui: políticas permissivas
+-- escrita que exige só ser membro (inclui viewer; se ele não pode escrever, use
+-- has_org_role(..., 'sdr')). Não use FOR ALL aqui: políticas permissivas
 -- se somam (OR), e um FOR ALL de membro liberaria também o DELETE.
 CREATE POLICY "<tabela>_insert_org" ON public.<tabela>
   FOR INSERT TO authenticated

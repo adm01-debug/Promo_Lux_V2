@@ -123,24 +123,41 @@ As rotinas do GitHub (agendadas) estão nos arquivos de `.github/workflows/`.
 
 ## 5. Ordem de remontagem (não ensaiada)
 
-1. **Supabase:** criar o projeto e aplicar as migrations do repositório (`supabase db push`). Conferir as
-   extensões contra `docs/contexto/supabase/extensions.md`. Se for **restauração de backup**, desligue as
-   rotinas e troque o `SUPABASE_URL` do Vault **antes** de qualquer outra coisa: a cópia traz o endereço da
-   produção, e as rotinas passariam a chamar a produção.
-2. **Vault:** cadastrar `SUPABASE_SERVICE_ROLE_KEY` e `PUBLIC_API_SMOKE_KEY` e conferir `SUPABASE_URL` (a
-   migration `20261227134012` tenta deduzi-lo, mas não grava se não conseguir).
-3. **Segredos das functions** (seção 3.1) e **deploy** das functions por `edge-functions-deploy.yml`, que
+1. **Supabase:** criar o projeto vazio. Se for **restauração de backup**, desligue as rotinas e troque o
+   `SUPABASE_URL` do Vault **antes** de qualquer outra coisa: a cópia traz o endereço da produção, e as
+   rotinas passariam a chamar a produção.
+2. **Vault, antes das migrations** (no SQL Editor, com `vault.create_secret`): cadastrar `SUPABASE_URL` (o
+   endereço do projeto **novo**), `SUPABASE_SERVICE_ROLE_KEY` e `PUBLIC_API_SMOKE_KEY`. A ordem importa:
+   - a migration `20261227134012` só grava `SUPABASE_URL` se a chave de serviço já estiver no Vault quando ela
+     roda. Sem o `SUPABASE_URL`, `public.chamar_edge` devolve `null`: nenhuma rotina chama as functions, não há
+     erro e o histórico do cron ainda mostra sucesso;
+   - cadastre o `SUPABASE_URL` à mão em vez de deixar a migration deduzir: quando não tira o identificador do
+     projeto de dentro da chave, ela copia o endereço das rotinas antigas, que é o da produção;
+   - sem `PUBLIC_API_SMOKE_KEY` na hora das migrations, `public-api-smoke-15min` não é agendado e o
+     aquecimento fica sem chave (`20261124190000` e `20261125130000`). A chave de verdade só nasce depois,
+     criada no app: grave um valor provisório agora (a API responde 401 até a troca), troque o valor do segredo
+     depois (as rotinas leem o Vault a cada execução) e marque a chave como `interna` em `api_keys`, pelo
+     servidor, para o teste não contar como consumo.
+3. **Migrations:** aplicar as do repositório (`supabase db push`). Conferir as extensões contra
+   `docs/contexto/supabase/extensions.md`.
+4. **Segredos das functions** (seção 3.1) e **deploy** das functions por `edge-functions-deploy.yml`, que
    respeita o `verify_jwt` de `supabase/config.toml`.
-4. **Auth (painel):** endereço do site e redirecionamentos, login com Google se usado, proteção contra robôs
+5. **Auth (painel):** endereço do site e redirecionamentos, login com Google se usado, proteção contra robôs
    (chave secreta do Turnstile, par da `VITE_TURNSTILE_SITE_KEY`) e regras de cadastro. Nada disso está no
    repositório nem no retrato.
-5. **Storage:** buckets `avatars` (público) e `job-exports` (privado) são criados por migration; o conteúdo dos
+6. **Storage:** buckets `avatars` (público) e `job-exports` (privado) são criados por migration; o conteúdo dos
    arquivos não vem com as migrations.
-6. **Vercel:** ligar o repositório, cadastrar as variáveis da seção 3.4 e publicar.
-7. **GitHub:** recriar secrets, variáveis, Environments e o ruleset da `main`.
-8. **Fornecedores:** atualizar endereços de retorno (OAuth), webhooks e listas de IP que apontem para o projeto
+7. **Vercel:** ligar o repositório, cadastrar as variáveis da seção 3.4 e publicar.
+8. **GitHub:** recriar secrets, variáveis, Environments e o ruleset da `main`.
+9. **Fornecedores:** atualizar endereços de retorno (OAuth), webhooks e listas de IP que apontem para o projeto
    antigo.
-9. **Conferir:** `GET /functions/v1/health` (com a chave publicável no `Authorization`), login, uma raspagem pequena e, depois de alguns minutos,
-   `cron-runs.md`.
+10. **Conferir:**
+    - `GET /functions/v1/health` com a **chave de serviço** no `Authorization: Bearer` (o valor de
+      `CRON_SERVICE_KEY` ou `SUPABASE_SERVICE_ROLE_KEY` das functions). Só assim a resposta traz `checks`
+      (banco, raspagem, Places, IA e rastreio de e-mail); sem ela a função responde `{"status":"ok"}` sem
+      consultar nada. O diagnóstico completo faz uma consulta paga à Places API e grava em `health_checks`.
+    - Login e uma raspagem pequena.
+    - O `health` não olha o Vault: depois de alguns minutos, confira as respostas HTTP das rotinas
+      (`net._http_response`) além de `cron-runs.md`, que mostra sucesso mesmo quando nada foi chamado.
 
 Para perda de dados e filas, ver [`disaster-recovery.md`](disaster-recovery.md).

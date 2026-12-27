@@ -20,7 +20,7 @@ então reconfira antes de afirmar.
 |---|---|---|
 | **Supabase** | `src/integrations/supabase/`, credenciais via `Deno.env.get` nas edges | ✅ vivo |
 | **Google Maps via Omkar (raspagem)** | `gmaps-proxy`, `scrape-queue-worker`, `_shared/gmaps-mapper.ts`, `_shared/omkar-gmaps-config.ts` | ✅ rotinas `sync-gmaps-jobs` e `process-scrape-queue` ativas; `scrape_jobs` e `scrape_results` com linhas |
-| **Google Places (pago, reserva)** | `_shared/places-fallback.ts`, chamado por `gmaps-proxy` e `scrape-queue-worker` (`GOOGLE_MAPS_API_KEY`, flag `use_places_api_new`) | custo por consulta; a geocodificação do mapa usa Nominatim (`gmaps-proxy`) |
+| **Google Places (pago, reserva)** | `_shared/places-fallback.ts`, chamado por `gmaps-proxy`, `scrape-queue-worker` e `workflow-engine` (`execucao.ts`); o diagnóstico do `health` (só com credencial de rotina) também faz uma consulta direta. Chave `GOOGLE_MAPS_API_KEY`; a flag `use_places_api_new` (lida no `gmaps-proxy`) faz a raspagem ir direto à Places | custo por consulta; a geocodificação do mapa usa Nominatim (`gmaps-proxy`) |
 | **Lusha** | `lusha-search`, `lusha-reveal`, `lusha-decision-makers`, `lusha-cookie-health`, `_shared/lusha-client.ts`, `docs/LUSHA-INTEGRATION.md` | 🟨 `lusha_contacts` com linhas; `lusha_credit_usage_log` e `lusha_dm_search_history` vazias |
 | **Cofre de cookies** (`supabase.atomicabr.com.br`) | `_shared/cookies.ts`, `lusha-search`, `vault-cookie-health` | rotina `vault-cookie-health-daily` ativa |
 | **LeadContact** | `_shared/leadcontact-client.ts`, chamado por `oracle-enrich-contact` | NÃO VERIFICADO em produção |

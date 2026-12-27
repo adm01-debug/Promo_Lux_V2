@@ -19,14 +19,14 @@ sistema.
  dev local                   Pull Request                        merge na main
 ─────────────          ─────────────────────────          ─────────────────────────
  supabase migration new  CI: lint → replay efêmero         Supabase Branching aplica
- supabase db diff            → plano (só leitura)          a migration nova no banco
+ supabase db diff            → plan (não lê o banco)       a migration nova no banco
  npm run db:verify       Supabase Branching: banco de      de produção
                          prévia com as migrations novas
 ```
 
 | Gatilho de `db-migrations.yml` | O que acontece                                                        |
 | ------------------------------ | --------------------------------------------------------------------- |
-| `pull_request`                 | Lint + replay em banco efêmero + plano (leitura); nada é escrito      |
+| `pull_request`                 | Lint + replay em banco efêmero + `plan` (não lê o alvo, ver 3.3)      |
 | `push` em `main`               | Só validação (lint + replay); o job `apply` fica pulado               |
 | `schedule`                     | Regera a imagem de replay usada pelos guardas                         |
 | `workflow_dispatch`            | Regera a imagem; com ambiente escolhido, `apply` manual (recuperação) |
@@ -99,8 +99,10 @@ O CI roda automaticamente:
 
 1. **lint** — nomes, timestamps duplicados, GRANT+RLS obrigatórios, statements proibidos.
 2. **shadow** — aplica todas as migrations do zero num Postgres efêmero e checa drift.
-3. **plan** — guardas em modo informativo; lista o histórico de migrations do alvo quando o Environment
-   entrega a conexão somente leitura. Não faz `db push`.
+3. **plan** — hoje **não lê o banco alvo**: o job não declara Environment nem recebe credencial alguma. As
+   guardas saem só com aviso e o passo que listaria o histórico de migrations é sempre pulado
+   (`SUPABASE_DB_URL` não chega ao job). Verde aqui não significa que o histórico foi comparado. Não faz
+   `db push`.
 
 Fora do workflow, o **Supabase Branching** cria um banco de prévia e aplica nele as migrations novas
 (comentário do `supabase[bot]` na PR). O banco de produção não é alterado por uma PR aberta.
@@ -150,11 +152,30 @@ GRANT ALL ON public.exemplo TO service_role;
 
 ALTER TABLE public.exemplo ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "exemplo_org_isolation" ON public.exemplo
-  FOR ALL TO authenticated
-  USING (public.is_org_member(organization_id, auth.uid()))
-  WITH CHECK (public.is_org_member(organization_id, auth.uid()));
+-- Uma política por operação, sem FOR ALL: políticas permissivas se somam (OR).
+-- Ler: qualquer membro, inclusive viewer.
+CREATE POLICY "exemplo_select_org" ON public.exemplo
+  FOR SELECT TO authenticated
+  USING (public.is_org_member(organization_id, auth.uid()));
+
+-- Criar e alterar: de sdr para cima (viewer fica de fora).
+CREATE POLICY "exemplo_insert_org" ON public.exemplo
+  FOR INSERT TO authenticated
+  WITH CHECK (public.has_org_role(organization_id, auth.uid(), 'sdr'));
+
+CREATE POLICY "exemplo_update_org" ON public.exemplo
+  FOR UPDATE TO authenticated
+  USING (public.has_org_role(organization_id, auth.uid(), 'sdr'))
+  WITH CHECK (public.has_org_role(organization_id, auth.uid(), 'sdr'));
+
+-- Apagar: só admin.
+CREATE POLICY "exemplo_delete_admin" ON public.exemplo
+  FOR DELETE TO authenticated
+  USING (public.has_org_role(organization_id, auth.uid(), 'admin'));
 ```
+
+O papel mínimo de escrita é decisão de cada tabela; o exemplo completo está em
+[`migration-template.md`](migration-template.md).
 
 ---
 

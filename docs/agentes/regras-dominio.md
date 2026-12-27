@@ -63,6 +63,14 @@ sem checar o retorno transforma `23514` em nada e o contato trava no status ante
 `updateContact` de `supabase/functions/_shared/safe-update.ts` — foi assim que um bug de persistência
 sobreviveu semanas em produção.
 
+**Coluna gerada (`428C9`), com divergência em aberto.** As migrations declaram
+`lusha_contacts.linkedin_public_id` como `GENERATED ALWAYS` (`20260715135053`, `20260718142849`): não a
+inclua em `insert`/`update`, porque no banco montado pelas migrations (replay, CI) isso dá `428C9`. O retrato
+de produção de 2026-12-27 **diverge**: mostra a coluna como `text` comum, sem expressão, e nenhuma coluna
+gerada em tabela alguma (nem `scrape_queue.payload_hash`, que a `20260723134109` declara gerada). O estado
+real do banco é **NÃO VERIFICADO** (sem consulta direta); confira no catálogo antes de confiar na
+deduplicação por `(organization_id, linkedin_public_id)`.
+
 ## Filas, DLQ e reaper
 
 - Toda fila declara `queue_kind`; a cobertura é verificada por
