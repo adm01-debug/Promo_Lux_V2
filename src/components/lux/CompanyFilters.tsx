@@ -117,7 +117,7 @@ export interface CompanyFiltersState {
    * abrindo ficha por ficha. Opcional para que filtro salvo antes continue
    * valendo.
    */
-  onlyMissingCnpj?: boolean;
+  onlyWithoutCnpj?: boolean;
 }
 
 interface CompanyFiltersProps {
@@ -143,8 +143,12 @@ interface CompanyFiltersProps {
   /** E101: ver so as empresas sem CNPJ (as que a rotina nao reenfileira). */
 =======
   /** E101: ver so as empresas sem CNPJ. */
+<<<<<<< HEAD
 >>>>>>> 6b096c625 (feat(empresas): filtro "Sem CNPJ" com contagem exata (E101 / G02-D8))
   onToggleMissingCnpj?: () => void;
+=======
+  onToggleWithoutCnpj?: () => void;
+>>>>>>> 8c94d7d25 (feat(empresas): merge da E101 com a #783 - mantem a contagem exata da RPC)
 }
 
 export const CompanyFilters = ({
@@ -160,7 +164,7 @@ export const CompanyFilters = ({
   contagens,
   onToggleStage,
   onToggleFavorites,
-  onToggleMissingCnpj,
+  onToggleWithoutCnpj,
 }: CompanyFiltersProps) => {
   const isMobile = useIsMobile();
   const [mobileExpanded, setMobileExpanded] = useState(false);
@@ -171,7 +175,7 @@ export const CompanyFilters = ({
     filters.selectedStatus.size +
     filters.selectedScores.size +
     (filters.selectedStages?.size ?? 0) +
-    (filters.onlyMissingCnpj ? 1 : 0);
+    (filters.onlyWithoutCnpj ? 1 : 0);
 
   const sectorFacets: FacetItem[] = useMemo(() => {
     if (contagens) return comoFacetas(contagens.setores);
@@ -293,14 +297,18 @@ export const CompanyFilters = ({
 =======
         {/* E101: lista de trabalho para completar o CNPJ. Sem este atalho a
             empresa fica fora do rodizio de carteira sem ninguem notar. */}
+<<<<<<< HEAD
 >>>>>>> 6b096c625 (feat(empresas): filtro "Sem CNPJ" com contagem exata (E101 / G02-D8))
         {onToggleMissingCnpj && (
+=======
+        {onToggleWithoutCnpj && (
+>>>>>>> 8c94d7d25 (feat(empresas): merge da E101 com a #783 - mantem a contagem exata da RPC)
           <button
             type="button"
-            onClick={onToggleMissingCnpj}
-            aria-pressed={filters.onlyMissingCnpj === true}
+            onClick={onToggleWithoutCnpj}
+            aria-pressed={filters.onlyWithoutCnpj === true}
             className={`w-full flex items-center justify-between py-2 text-xs transition-colors ${
-              filters.onlyMissingCnpj ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              filters.onlyWithoutCnpj ? "text-primary" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <span className="flex items-center gap-1.5">
