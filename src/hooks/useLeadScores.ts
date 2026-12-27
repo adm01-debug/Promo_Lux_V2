@@ -13,14 +13,6 @@ export interface LeadScore {
   computed_at: string;
 }
 
-export type LeadTier = LeadScore["tier"];
-
-export const TIER_LABEL: Record<LeadTier, string> = {
-  hot: "Quente",
-  warm: "Morno",
-  cold: "Frio",
-};
-
 /**
  * Scores dos stakeholders da organização ativa.
  *
