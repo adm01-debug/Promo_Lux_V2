@@ -302,7 +302,7 @@ describe("montarTimelineContato", () => {
           content: "Respondeu no LinkedIn pedindo o catálogo",
           type: "linkedin",
           created_at: "2025-02-05T10:00:00Z",
-          deal_id: "d1",
+  
         },
       ],
     });
@@ -329,7 +329,7 @@ describe("montarTimelineContato", () => {
     });
 
     expect(timeline.map((e) => e.id)).toEqual(["deal-closed-d1", "deal-d1"]);
-    expect(timeline[0].action).toBe("Negócio fechado");
+    expect(timeline[0].action).toBe("Negócio fechado: Brindes de fim de ano");
   });
 
   it("traduz consentimento concedido e revogado por finalidade", () => {
