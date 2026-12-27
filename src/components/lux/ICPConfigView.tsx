@@ -224,6 +224,8 @@ export const ICPConfigView = () => {
                            () => deleteConfig(cfg.id),
                          );
                        }}
+                       aria-label="Excluir esta configuração de IPC"
+                       title="Excluir configuração"
                      >
                        <Trash2 className="h-3 w-3" />
                      </button>
