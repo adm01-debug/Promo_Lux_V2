@@ -12,6 +12,9 @@
 # ficaram ACTIVE no projeto por semanas depois de sairem do repo; ninguem era
 # avisado, so o log do job de plano mostrava.
 #
+# Tambem imprime o comparativo publicada x repositorio com a data da ultima
+# atualizacao de cada uma (E122).
+#
 # Somente leitura: faz um GET na Management API. Nunca apaga nada; a remocao
 # continua sendo responsabilidade de scripts/retire-functions.sh (lista
 # revisada em PR).
@@ -58,6 +61,8 @@ if [ "$STATUS" != "200" ]; then
   exit 1
 fi
 PUBLICADAS=$(jq -r 'if type == "array" then .[].slug // empty else empty end' "$CORPO" | sort -u)
+# updated_at vem em milissegundos desde 1970; sem o campo, "-".
+DATAS=$(jq -r 'if type == "array" then .[] | select(.slug) | [.slug, (.updated_at | if type == "number" then (. / 1000 | floor | todate) else (. // "-") end)] | @tsv else empty end' "$CORPO" | LC_ALL=C sort -u)
 rm -f "$CORPO"
 if [ -z "$PUBLICADAS" ]; then
   echo "::error::A API respondeu 200 sem nenhuma function. Resposta vazia nao prova ausencia de orfa."
@@ -83,6 +88,15 @@ TOTAL_REPO=$(printf '%s\n' "$NO_REPO" | grep -c . || true)
 
 echo "Publicadas no projeto: $TOTAL_PUB | No repositorio: $TOTAL_REPO | Aposentadas na lista: $(printf '%s\n' "$APOSENTADAS" | grep -c . || true)"
 
+# --- comparativo publicada x repositorio, com a data da ultima publicacao -----
+COMPARATIVO=$(while IFS=$'\t' read -r NOME DATA; do
+  if grep -qxF -- "$NOME" <<<"$APOSENTADAS"; then SITUACAO="aposentada, ainda publicada"
+  elif grep -qxF -- "$NOME" <<<"$NO_REPO"; then SITUACAO="no repositorio"
+  else SITUACAO="ORFA"; fi
+  printf '| %s | %s | %s |\n' "$NOME" "$DATA" "$SITUACAO"
+done <<<"$DATAS")
+printf '%s\n' "| function | ultima atualizacao (UTC) | situacao |" "| --- | --- | --- |" "$COMPARATIVO"
+
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   {
     echo "## Detector de functions orfas"
@@ -93,6 +107,12 @@ if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
     echo "| No repositorio | $TOTAL_REPO |"
     echo "| Orfas (publicadas e fora do repo) | $(printf '%s\n' "$ORFAS" | grep -c . || true) |"
     echo "| No repo mas nao publicadas | $(printf '%s\n' "$AUSENTES" | grep -c . || true) |"
+    echo
+    echo "### Publicadas x repositorio"
+    echo
+    echo "| function | ultima atualizacao (UTC) | situacao |"
+    echo "| --- | --- | --- |"
+    echo "$COMPARATIVO"
     echo
     if [ -n "$ORFAS" ]; then
       echo "### Orfas"
