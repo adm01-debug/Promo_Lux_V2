@@ -13,7 +13,7 @@ const estado = vi.hoisted(() => ({
 }));
 
 const toastSpy = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
-vi.mock("sonner", () => ({ toast: toastSpy }));
+vi.mock("@/lib/aviso", () => ({ toast: toastSpy }));
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {

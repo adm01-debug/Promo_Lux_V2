@@ -19,7 +19,7 @@ vi.mock("@/contexts/active-org-context", () => ({
 
 const toastSuccess = vi.hoisted(() => vi.fn());
 const toastError = vi.hoisted(() => vi.fn());
-vi.mock("sonner", () => ({ toast: { success: toastSuccess, error: toastError } }));
+vi.mock("@/lib/aviso", () => ({ toast: { success: toastSuccess, error: toastError } }));
 
 import { useLeadScoreModel, useTrainLeadScoreModel, useRefreshOrgScores } from "../useLeadScoreModel";
 

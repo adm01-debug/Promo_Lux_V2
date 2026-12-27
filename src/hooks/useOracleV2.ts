@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 
 // ============================================================================
 // Oracle v2 — hooks para as edges oracle-* (busca + enriquecimento)
@@ -259,11 +259,11 @@ export function useOraclePushCrm() {
     onError: (err: Error) => {
       const msg = err.message ?? "";
       if (/sem_organizacao/i.test(msg)) {
-        toast.error("Sua conta n?o est? ligada a uma organiza??o.");
+        toast.error("Sua conta não está ligada a uma organização.");
         return;
       }
       if (/contatos_invalidos/i.test(msg)) {
-        toast.error("Recarregue a p?gina: algum contato j? foi enviado ou n?o est? enriquecido.");
+        toast.error("Recarregue a página: algum contato já foi enviado ou não está enriquecido.");
         return;
       }
       toast.error(`Envio ao funil falhou: ${msg}`);
@@ -299,13 +299,13 @@ export function useCrmPull() {
       const { updated, unchanged, missing, errors } = data.summary;
       const partes: string[] = [];
       if (updated > 0) partes.push(`${updated} atualizado(s)`);
-      if (unchanged > 0) partes.push(`${unchanged} sem mudan?a`);
+      if (unchanged > 0) partes.push(`${unchanged} sem mudança`);
       if (missing > 0) partes.push(`${missing} removido(s) do funil`);
       if (errors > 0) partes.push(`${errors} com erro`);
       const resumo = partes.join(", ") || "nada a conferir";
-      if (errors > 0 && updated === 0) toast.error(`Confer?ncia do funil falhou: ${resumo}.`);
-      else toast.success(`Confer?ncia do funil: ${resumo}.`);
+      if (errors > 0 && updated === 0) toast.error(`Conferência do funil falhou: ${resumo}.`);
+      else toast.success(`Conferência do funil: ${resumo}.`);
     },
-    onError: (err: Error) => toast.error(`Confer?ncia do funil falhou: ${err.message}`),
+    onError: (err: Error) => toast.error(`Conferência do funil falhou: ${err.message}`),
   });
 }

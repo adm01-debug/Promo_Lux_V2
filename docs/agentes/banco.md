@@ -115,10 +115,11 @@ seções 2 e 3 juntas: relação grande, com `SO CRESCE` e sem função de limpe
    Nunca `supabase db push` à mão.
 5. **`REVOKE`, `DROP`, rename ou mudança de contrato de função usada pelo front/edges: nunca antes do deploy
    do código correspondente.** Com deploy automático pela Lovable no merge, o intervalo é curto, mas não é zero.
-6. **Não existe ledger.** `supabase_migrations.schema_migrations` não existe no projeto vivo — não há como
-   saber pelo banco o que já foi aplicado. Em consequência: o ambiente **não é reconstruível a partir do
-   repositório**, e `db push` pode tentar reaplicar tudo. Trate qualquer migration como alto risco e confirme
-   o estado real por catálogo (`pg_get_functiondef`, `pg_policies`, `pg_indexes`, `information_schema`).
+6. **O ledger existe e está alinhado.** `supabase_migrations.schema_migrations` existe no projeto vivo e
+   registra as mesmas migrations que estão em `supabase/migrations/` (conferido em 2026-11-22 e mantido pelo
+   workflow `db-migrations.yml`). Ainda assim, **confirme por catálogo** antes de mexer
+   (`pg_get_functiondef`, `pg_policies`, `pg_indexes`, `information_schema`): ledger e banco podem divergir,
+   e uma migration marcada como aplicada nem sempre é a que está em vigor.
 7. **6 migrations chegaram corrompidas em base64 e foram reconstruídas.** Os arquivos no repositório hoje
    estão em SQL legível (`C13 (reconstrucao)`, `D18 (reconstrucao)`) e **5 dos 6 objetos existem em produção**
    (medido em 2026-12-07): `assert_service_or_admin()`, `v_extensions_audit`, `warmup_profiles`,
@@ -144,7 +145,8 @@ seções 2 e 3 juntas: relação grande, com `SO CRESCE` e sem função de limpe
    `.txt` correspondente **na mesma migration**.
 9. Runbooks: `docs/runbooks/migrations.md`, `docs/runbooks/migration-template.md`,
    `docs/runbooks/disaster-recovery.md`. ERD e tabelas principais: `docs/erd.md`,
-   `docs/schema-tabelas-principais.md`.
+   `docs/schema-tabelas-principais.md` (indice; o schema completo esta em
+   `docs/contexto/supabase/`, na branch `contexto`).
 
 Sessões paralelas commitam no mesmo repo e miram o mesmo banco: re-sync antes de editar e confira o maior
 timestamp em `supabase/migrations/` **e** as PRs abertas tocando a pasta antes de criar arquivo.
