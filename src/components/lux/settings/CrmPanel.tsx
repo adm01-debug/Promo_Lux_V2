@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { RefreshCw, Eye, EyeOff } from "lucide-react";
 import { toast } from "@/lib/aviso";
 import { cn } from "@/lib/utils";
+import { DataError } from "@/components/lux/DataError";
 import type { ConectorCrm } from "./crm-conectores";
 
 interface RespostaSync {
@@ -18,6 +19,8 @@ interface RespostaSync {
   atualizadas?: number;
   failed?: number;
   falhas?: number;
+  /** O que veio do CRM no pull. O HubSpot não informa `unmatched`. */
+  pull?: { unmatched?: number; errors?: string[] } | null;
 }
 
 /** Resumo legível da sincronização: cada edge function usa nomes diferentes. */
@@ -50,16 +53,22 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
   const [visiveis, setVisiveis] = useState<Record<string, boolean>>({});
   const chaveQuery = [`${provider}-integration`, activeOrgId];
 
-  const { data: integration } = useQuery({
+  const {
+    data: integration,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: chaveQuery,
     queryFn: async () => {
       if (!activeOrgId) return null;
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from("org_integrations")
         .select("id, enabled, last_synced_at, config")
         .eq("organization_id", activeOrgId)
         .eq("provider", provider)
         .maybeSingle();
+      if (error) throw error;
       return data as {
         id: string;
         enabled: boolean;
@@ -116,13 +125,14 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
   });
 
   const syncMutation = useMutation({
-    mutationFn: async () => {
+    // A organização vai como variável para o aviso de uma não aparecer na outra.
+    mutationFn: async (orgId: string | null) => {
       const {
         data: { session },
       } = await supabase.auth.getSession();
       if (!session?.access_token) throw new Error("Nao autenticado");
       const res = await supabase.functions.invoke(funcao, {
-        body: { org_id: activeOrgId },
+        body: { org_id: orgId, action: "both" },
       });
       if (res.error) throw res.error;
       const corpo = res.data as RespostaSync | { error?: string };
@@ -132,6 +142,10 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
     onSuccess: (data) => {
       qc.invalidateQueries({ queryKey: chaveQuery });
       toast.success(resumoSync(data));
+      const falhaNaVolta = data.pull?.errors?.[0];
+      if (falhaNaVolta) {
+        toast.error(`Falha ao trazer do ${nome}: ${falhaNaVolta}`);
+      }
     },
     onError: (err: Error) =>
       toast.error(`Erro de sincronizacao: ${err.message}`),
@@ -141,6 +155,27 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
   const podeSalvar = campos.some(
     (c) => (valores[c.chave] ?? "").trim().length > 0,
   );
+  const semCorrespondente =
+    syncMutation.variables === activeOrgId
+      ? (syncMutation.data?.pull?.unmatched ?? 0)
+      : 0;
+
+  // Sem a leitura não dá para dizer se o CRM está configurado.
+  if (isLoading) {
+    return (
+      <p role="status" className="text-xs text-muted-foreground">
+        Carregando {nome}…
+      </p>
+    );
+  }
+  if (isError) {
+    return (
+      <DataError
+        message={`Não foi possível carregar a conexão com o ${nome}.`}
+        onRetry={() => void refetch()}
+      />
+    );
+  }
 
   return (
     <div className="space-y-5">
@@ -243,7 +278,7 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
         <Button
           variant="outline"
           size="sm"
-          onClick={() => syncMutation.mutate()}
+          onClick={() => syncMutation.mutate(activeOrgId)}
           disabled={syncMutation.isPending}
           className="gap-2"
         >
@@ -256,6 +291,14 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
           />
           Sincronizar agora
         </Button>
+      )}
+
+      {semCorrespondente > 0 && (
+        <p role="status" className="text-xs text-warning-text">
+          {semCorrespondente === 1
+            ? "1 conta do CRM sem correspondente no LUX"
+            : `${semCorrespondente} contas do CRM sem correspondente no LUX`}
+        </p>
       )}
     </div>
   );

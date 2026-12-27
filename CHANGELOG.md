@@ -28,6 +28,7 @@ sem tocar no CHANGELOG.
 ### Corrigido
 
 - **Guia de contribuição**: a tabela de testes voltou a ficar legível, e o guarda de encoding deixou de tolerar caractere de controle nesse arquivo.
+- **CRM externo**: "Sincronizar agora" envia e traz na mesma passada e mostra quantas contas do Salesforce/Pipedrive ficaram sem correspondente no LUX; falha na volta ou na leitura da conexão aparece como erro.
 - **Falha de leitura não parece mais lista vazia**: motivos de perda, auditoria de contas de e-mail, avaliações da empresa e histórico do negócio mostram erro com nova tentativa e não afirmam que não há nada enquanto carregam. Falha ao ler os motivos de perda também não grava mais os motivos padrão por cima do catálogo.
 - **Acesso ao banco**: membro removido perde o papel na organização; rotinas de servidor e de plataforma fechadas para usuário comum; consulta de diagnóstico sem acesso a cofre, login ou chave de serviço. PR #860.
 - **Automações e integrações**: webhook dispara para mudança de qualquer membro e a entrega sai; leitura de sites de terceiros com limite de tamanho; rotina parada deixa de dar alarme falso. PR #860.
