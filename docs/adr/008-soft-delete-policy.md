@@ -3,6 +3,8 @@
 ## Status
 Aceito e Implementado
 
+
+> **Corrigido em 2026-01-02 (E194 / A-177).** As afirmações abaixo sobre extensões em `public` estavam erradas: as extensões instaladas ficam em `extensions` (`pgcrypto`, `pg_trgm`, `pg_stat_statements`, `uuid-ossp`, `unaccent`, `pg_cron`, `pg_net`, `pgjwt`), não em `public`. O retrato medido está em `docs/DATA_DICTIONARY.md` (seção “Retrato de 2026-01-02”) e em `docs/12-auditoria-exaustiva-*.md`. A decisão original fica como foi escrita.
 ## Contexto
 A exclusão acidental de dados críticos (leads, deals, campanhas) por usuários pode causar prejuízos operacionais. Além disso, a manutenção de logs e históricos é necessária para auditoria e conformidade.
 

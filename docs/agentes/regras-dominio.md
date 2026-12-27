@@ -67,7 +67,7 @@ sobreviveu semanas em produção.
 
 - Toda fila declara `queue_kind`; a cobertura é verificada por
   `scripts/check-queue-kind-coverage.sh` (`scripts/sql/check-queue-kind-coverage.sql`). Fila nova sem
-  `queue_kind` passa batido hoje porque o guard vive no `ci.yml` morto — rode à mão com `SUPABASE_DB_URL`.
+  `queue_kind` é cobrado pelo job `db-guards` do `.github/workflows/ci.yml`; para rodar local, aponte `SUPABASE_DB_URL` e execute `scripts/check-queue-kind-coverage.sh`.
 - Tarefa presa é recuperada pelo cron `reap-stuck-queue-tasks` (24.884 execuções, 36 falhas;
   `qa_reaper_runs` com 24.841 linhas). Replay de DLQ tem função dedicada por domínio
   (`instagram-dlq-replay`, `web-dlq-replay`) e alertas em `dlq-alerts`.
@@ -102,8 +102,8 @@ falta `SUPABASE_DB_URL`); a informação anterior de que estaria corrompido em b
 ## Logging
 
 ADR-006: **nenhum `console.log` em código de produção** (`src/`, `supabase/functions/`). Logging é
-estruturado em JSON — nas edges, via `_shared/oracle-logger.ts` / `_shared/tracing.ts`. O scan que cobrava
-isso vive no `ci.yml` morto; a regra continua valendo.
+estruturado em JSON — nas edges, via `_shared/oracle-logger.ts` / `_shared/tracing.ts`. O scan que cobra
+isso vive no job `quality-gate` do `.github/workflows/ci.yml` e reprova a PR que violar.
 
 ## Feature flags
 

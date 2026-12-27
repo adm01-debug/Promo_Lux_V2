@@ -61,7 +61,7 @@ Base factual de tudo o que segue. Ocorrências de `Deno.env.get`:
 | 6 | **Microsoft / Outlook (OAuth)** | mesmas functions, `MS_OAUTH_CLIENT_ID/SECRET`, `sendOutlook()` em `campaign-dispatch:328` | idem — `email_accounts` = 0 |
 | 7 | **Lusha** | 53 arquivos. `lusha-search` (579 L), `lusha-reveal` (315 L), `lusha-decision-makers` (761 L), `_shared/lusha-client.ts`, `_shared/lusha-departments.ts`, `docs/LUSHA-INTEGRATION.md` | **A única integração externa com dado real: `lusha_contacts` = 12, `lusha_search_sessions` = 1.** Mas `lusha_credit_usage_log` = **0** e `lusha_dm_search_history` = **0** — controle de crédito e histórico de decisores não gravam |
 | 8 | **CNPJá** (Receita Federal) | `cnpj-enrich` (243 L), `cnpj-enrich-worker` (209 L), `cnpj-settings-status` (74 L), `/settings/cnpj` | Cron 17 com **12.460 execuções bem-sucedidas** e `cnpj_enrich_queue`, `cnpj_enrich_cache`, `cnpj_enrich_rate_state` **todas com 0 linhas**. Worker consome recurso sem nunca ter enriquecido um CNPJ |
-| 9 | **API pública REST (LUX como provedor)** | `public-api/index.ts` (251 L), `docs/openapi.ts`, `ApiDocsCard.tsx` | `api_keys` = **0** e `api_request_logs` = **0**. **Nenhuma chave emitida, nenhuma requisição recebida** |
+| 9 | **API pública REST (LUX como provedor)** | `public-api/index.ts` (251 L), `public-api/openapi.ts`, `ApiDocsCard.tsx` | `api_keys` = **0** e `api_request_logs` = **0**. **Nenhuma chave emitida, nenhuma requisição recebida** |
 
 ---
 
@@ -222,7 +222,7 @@ src/components/lux/organizations/InviteSection.tsx:39    handleResendInvite: (in
 **Duas observações para decisão:**
 
 1. **Lusha é a única integração externa com evidência de dado real** (12 contatos). Todas as demais — Apollo, Bitrix, Apify, Hiker, BrightData, Places API — têm cliente, secret e teste, mas **nenhuma linha de dado**. O custo de manutenção dessas 6 é real; o retorno, hoje, é zero.
-2. O sistema **consome** integrações razoavelmente bem, mas **como provedor** ainda não existe: `api_keys` = 0 e `api_request_logs` = 0. A API pública documentada em `docs/openapi.ts` nunca foi usada por ninguém.
+2. O sistema **consome** integrações razoavelmente bem, mas **como provedor** ainda não existe: `api_keys` = 0 e `api_request_logs` = 0. A API pública documentada em a especificação servida em `/functions/v1/public-api/openapi.json` nunca foi usada por ninguém.
 
 ---
 

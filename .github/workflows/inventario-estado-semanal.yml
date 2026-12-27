@@ -57,6 +57,12 @@ jobs:
       - name: Testar o comparador que decide o PR
         run: node --test scripts/inventario/mudou-conteudo.unit.mjs
 
+      - name: Inventario de rotinas agendadas (pg_cron)
+        run: |
+          node --test scripts/inventario/crons.unit.mjs
+          node scripts/inventario/gerar-crons.mjs
+          node scripts/inventario/gerar-crons.mjs --check
+
       - name: Inventário do repositório (edge functions)
         run: |
           # < /dev/null: sem lista de tabelas no stdin o script só grava edges.json
@@ -96,6 +102,7 @@ jobs:
             Sem auto-merge: merge em `main` dispara deploy em produção pela Lovable.
           add-paths: |
             inventario/estado/edges.json
+            inventario/estado/crons.json
 
       - name: Disparar o CI na branch do PR
         # O PR acima e aberto com GITHUB_TOKEN, e evento de push/pull_request feito com

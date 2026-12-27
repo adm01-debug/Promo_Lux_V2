@@ -1,3 +1,9 @@
+# ⚠️ RETRATO HISTÓRICO — saída capturada numa data, não é o resultado de hoje.
+# Para saber o estado atual rode: sh scripts/check-anon-grants.sh && sh scripts/check-anon-grants-view.sh
+# (e os demais scripts listados em docs/AUTOMACAO_LOCAL.md). O número “Total monitoradas: 28” abaixo
+# era o de então — hoje vem de scripts/sql/security-definer-allowlist.txt.
+# Mantido como histórico (E194 / A-181).
+
 ########## scripts/check-anon-grants-view.sh ##########
 ▶ Verificando v_sec_definer_anon_grants (funções SECURITY DEFINER com acesso anon)...
 ✅ Zero funções SECURITY DEFINER com acesso anon. Total monitoradas: 28. Postura segura.

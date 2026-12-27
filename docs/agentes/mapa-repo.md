@@ -27,9 +27,9 @@ intenção do produto, nunca para afirmar estado.
 |---|---|
 | `src/` | front Vite + React 19: `components/lux/` (telas por domínio), `components/ui/` (shadcn), `components/auth/`, `components/automation/`, `hooks/` (73 arquivos), `pages/` (9 rotas), `lib/`, `contexts/AuthContext.tsx` |
 | `src/integrations/supabase/` | `client.ts` e `types.ts` (**gerados — não editar à mão**) e `withOrg.ts`, a camada de isolamento multi-tenant |
-| `supabase/functions/` | 58 edge functions Deno + `_shared/` (clientes de integração, `org-membership.ts`, `ssrf-guard.ts`, `schemas.ts` Zod, `circuit-breaker.ts`, `rlsTableRegistry.ts`) |
+| `supabase/functions/` | Edge functions Deno (contagem: `find supabase/functions -maxdepth 1 -type d | wc -l`) + `_shared/` (clientes de integração, `org-membership.ts`, `ssrf-guard.ts`, `schemas.ts` Zod, `circuit-breaker.ts`, `rlsTableRegistry.ts`) |
 | `supabase/functions/mcp/` | servidor MCP do próprio produto (5 tools de leitura); manifesto em `.lovable/mcp/manifest.json` |
-| `supabase/migrations/` | 212 arquivos `.sql`; **4 corrompidos em base64** e sem ledger no banco (ver `banco.md`) |
+| `supabase/migrations/` | Migrations `.sql` (contagem: `ls supabase/migrations/*.sql | wc -l`), **todas em SQL legível**, aplicadas pelo workflow `db-migrations.yml` com ledger `supabase_migrations.schema_migrations` (ver `banco.md`) |
 | `supabase/config.toml` | `verify_jwt` por função — e um `project_id` divergente do projeto vivo (ver `banco.md`) |
 | `e2e/` | 20 specs Playwright + `helpers/` (`auth.ts`, `supabase.ts`, `lushaMocks.ts`, `selectors.ts`) e `fixtures/companies.json` |
 | `scripts/` | guards de banco (`check-*.sh`), SQL dos guards em `scripts/sql/`, geradores de relatório (`gen-*.ts`), `generate-audit-pdf.ts`, `seed_promo_brindes.sql` |
