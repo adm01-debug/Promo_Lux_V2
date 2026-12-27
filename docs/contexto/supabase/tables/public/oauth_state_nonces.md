@@ -42,6 +42,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_oauth_state_nonces_organization_id | btree | organization_id | não | sim |  | `CREATE INDEX idx_oauth_state_nonces_organization_id ON public.oauth_state_nonces USING btree (organization_id)` |
 | idx_oauth_state_nonces_user_expires | btree | user_id, expires_at | não | sim |  | `CREATE INDEX idx_oauth_state_nonces_user_expires ON public.oauth_state_nonces USING btree (user_id, expires_at)` |
 | oauth_state_nonces_pkey | btree | nonce | sim | sim |  | `CREATE UNIQUE INDEX oauth_state_nonces_pkey ON public.oauth_state_nonces USING btree (nonce)` |
 
@@ -63,4 +64,5 @@ _nenhum_
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

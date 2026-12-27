@@ -57,8 +57,10 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_message_logs_channel_id | btree | channel_id | não | sim |  | `CREATE INDEX idx_message_logs_channel_id ON public.message_logs USING btree (channel_id)` |
 | idx_message_logs_org_created | btree | organization_id, created_at | não | sim |  | `CREATE INDEX idx_message_logs_org_created ON public.message_logs USING btree (organization_id, created_at DESC)` |
 | idx_message_logs_status | btree | organization_id, status | não | sim | `(status = ANY (ARRAY['queued'::text, 'sending'::text, 'failed'::text]))` | `CREATE INDEX idx_message_logs_status ON public.message_logs USING btree (organization_id, status) WHERE (status = ANY (ARRAY['queued'::text, 'sending'::text, 'failed'::text]))` |
+| idx_message_logs_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_message_logs_user_id ON public.message_logs USING btree (user_id)` |
 | message_logs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX message_logs_pkey ON public.message_logs USING btree (id)` |
 | uq_message_logs_dedupe | btree | organization_id, dedupe_key | sim | sim | `(dedupe_key IS NOT NULL)` | `CREATE UNIQUE INDEX uq_message_logs_dedupe ON public.message_logs USING btree (organization_id, dedupe_key) WHERE (dedupe_key IS NOT NULL)` |
 
@@ -117,4 +119,5 @@ _nenhum_
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -41,7 +41,6 @@
 |---|---|---|---|---|---|---|
 | api_rate_limits_api_key_id_window_start_key | btree | api_key_id, window_start | sim | sim |  | `CREATE UNIQUE INDEX api_rate_limits_api_key_id_window_start_key ON public.api_rate_limits USING btree (api_key_id, window_start)` |
 | api_rate_limits_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX api_rate_limits_pkey ON public.api_rate_limits USING btree (id)` |
-| idx_api_rate_limits_window | btree | api_key_id, window_start | não | sim |  | `CREATE INDEX idx_api_rate_limits_window ON public.api_rate_limits USING btree (api_key_id, window_start DESC)` |
 
 
 ## Policies (RLS)
@@ -80,4 +79,5 @@
 |---|---|
 | authenticated | SELECT |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

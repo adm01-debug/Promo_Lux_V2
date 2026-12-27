@@ -27,7 +27,6 @@ Uso e tamanho em `stats.md`.
 | public.api_org_rate_limits | api_org_rate_limits_window_key | btree | organization_id, window_start | sim | sim |  |
 | public.api_rate_limits | api_rate_limits_api_key_id_window_start_key | btree | api_key_id, window_start | sim | sim |  |
 | public.api_rate_limits | api_rate_limits_pkey | btree | id | sim | sim |  |
-| public.api_rate_limits | idx_api_rate_limits_window | btree | api_key_id, window_start | não | sim |  |
 | public.api_request_logs | api_request_logs_pkey | btree | id | sim | sim |  |
 | public.api_request_logs | idx_api_request_logs_api_key | btree | api_key_id, created_at | não | sim |  |
 | public.api_request_logs | idx_api_request_logs_created | btree | created_at | não | sim |  |
@@ -52,7 +51,6 @@ Uso e tamanho em `stats.md`.
 | public.audit_logs | idx_audit_org_violations | btree | organization_id, created_at | não | sim | `(table_name = '__org_violation'::text)` |
 | public.audit_logs | idx_audit_record | btree | table_name, record_id, created_at | não | sim |  |
 | public.auth_rate_limits | auth_rate_limits_pkey | btree | id | sim | sim |  |
-| public.auth_rate_limits | idx_auth_rate_limits_identifier | btree | identifier | não | sim |  |
 | public.auth_rate_limits | uq_auth_rate_limits_identifier | btree | identifier | sim | sim |  |
 | public.automation_alerts | automation_alerts_pkey | btree | id | sim | sim |  |
 | public.automation_alerts | idx_automation_alerts_org | btree | organization_id | não | sim |  |
@@ -89,6 +87,8 @@ Uso e tamanho em `stats.md`.
 | public.campaign_events | idx_campaign_events_type_time | btree | event_type, occurred_at | não | sim |  |
 | public.campaign_meetings | campaign_meetings_empresa_unica | btree | company_id, campaign_id | sim | sim |  |
 | public.campaign_meetings | campaign_meetings_pkey | btree | id | sim | sim |  |
+| public.campaign_meetings | idx_campaign_meetings_campaign_id | btree | campaign_id | não | sim |  |
+| public.campaign_meetings | idx_campaign_meetings_deal_id | btree | deal_id | não | sim |  |
 | public.campaign_meetings | idx_campaign_meetings_org | btree | organization_id, created_at | não | sim |  |
 | public.campaign_messages | campaign_messages_pkey | btree | id | sim | sim |  |
 | public.campaign_messages | idx_campaign_messages_campaign | btree | campaign_id | não | sim |  |
@@ -192,7 +192,9 @@ Uso e tamanho em `stats.md`.
 | public.company_score_history | idx_company_score_history_company | btree | company_id, created_at | não | sim |  |
 | public.company_score_history | idx_company_score_history_org | btree | organization_id, created_at | não | sim |  |
 | public.consent_records | consent_records_pkey | btree | id | sim | sim |  |
+| public.consent_records | idx_consent_records_created_by | btree | created_by | não | sim |  |
 | public.consent_records | idx_consent_records_empresa | btree | company_id, created_at | não | sim | `(company_id IS NOT NULL)` |
+| public.consent_records | idx_consent_records_stakeholder_id | btree | stakeholder_id | não | sim |  |
 | public.consent_records | idx_consent_records_subject | btree | organization_id, finalidade, created_at | não | sim |  |
 | public.cron_http_archive | cron_http_archive_created_idx | btree | response_created | não | sim |  |
 | public.cron_http_archive | cron_http_archive_falhas_idx | btree | response_created | não | sim | `((status_code >= 500) OR timed_out)` |
@@ -228,6 +230,7 @@ Uso e tamanho em `stats.md`.
 | public.deal_task_calendar_links | idx_dtc_links_org | btree | organization_id | não | sim |  |
 | public.deal_task_calendar_links | ux_dtc_links_evento | btree | email_account_id, evento_id | sim | sim |  |
 | public.deal_tasks | deal_tasks_pkey | btree | id | sim | sim |  |
+| public.deal_tasks | idx_deal_tasks_assigned_to | btree | assigned_to | não | sim |  |
 | public.deal_tasks | idx_deal_tasks_deal | btree | deal_id | não | sim |  |
 | public.deal_tasks | idx_deal_tasks_org | btree | organization_id | não | sim |  |
 | public.deal_tasks | idx_deal_tasks_org_due | btree | organization_id, due_at | não | sim | `((due_at IS NOT NULL) AND (completed = false))` |
@@ -276,6 +279,7 @@ Uso e tamanho em `stats.md`.
 | public.enrichment_provider_runs | idx_enrichment_provider_runs_org_created | btree | organization_id, created_at | não | sim |  |
 | public.feature_flags | feature_flags_flag_key_uk | btree | flag_key | sim | sim |  |
 | public.feature_flags | feature_flags_pkey | btree | id | sim | sim |  |
+| public.feature_flags | idx_feature_flags_organization_id | btree | organization_id | não | sim |  |
 | public.health_checks | health_checks_pkey | btree | id | sim | sim |  |
 | public.idempotency_keys | idempotency_keys_pkey | btree | id | sim | sim |  |
 | public.idempotency_keys | idempotency_keys_user_id_key_key | btree | user_id, key | sim | sim |  |
@@ -378,11 +382,14 @@ Uso e tamanho em `stats.md`.
 | public.lusha_search_sessions | idx_lusha_sessions_user | btree | user_id | não | sim |  |
 | public.lusha_search_sessions | lusha_search_sessions_idem_uk | btree | idempotency_key | sim | sim | `(idempotency_key IS NOT NULL)` |
 | public.lusha_search_sessions | lusha_search_sessions_pkey | btree | id | sim | sim |  |
+| public.message_channels | idx_message_channels_created_by | btree | created_by | não | sim |  |
 | public.message_channels | idx_message_channels_org | btree | organization_id, channel | não | sim | `(deleted_at IS NULL)` |
 | public.message_channels | message_channels_nome_unico | btree | organization_id, name | sim | sim |  |
 | public.message_channels | message_channels_pkey | btree | id | sim | sim |  |
+| public.message_logs | idx_message_logs_channel_id | btree | channel_id | não | sim |  |
 | public.message_logs | idx_message_logs_org_created | btree | organization_id, created_at | não | sim |  |
 | public.message_logs | idx_message_logs_status | btree | organization_id, status | não | sim | `(status = ANY (ARRAY['queued'::text, 'sending'::text, 'failed'::text]))` |
+| public.message_logs | idx_message_logs_user_id | btree | user_id | não | sim |  |
 | public.message_logs | message_logs_pkey | btree | id | sim | sim |  |
 | public.message_logs | uq_message_logs_dedupe | btree | organization_id, dedupe_key | sim | sim | `(dedupe_key IS NOT NULL)` |
 | public.mirror_carriers | idx_mirror_carriers_cnpj | btree | cnpj | não | sim | `(cnpj IS NOT NULL)` |
@@ -412,6 +419,7 @@ Uso e tamanho em `stats.md`.
 | public.oauth_sandbox_snapshots | idx_oauth_snapshots_org_created | btree | organization_id, created_at | não | sim |  |
 | public.oauth_sandbox_snapshots | idx_oauth_snapshots_provider | btree | organization_id, provider, created_at | não | sim |  |
 | public.oauth_sandbox_snapshots | oauth_sandbox_snapshots_pkey | btree | id | sim | sim |  |
+| public.oauth_state_nonces | idx_oauth_state_nonces_organization_id | btree | organization_id | não | sim |  |
 | public.oauth_state_nonces | idx_oauth_state_nonces_user_expires | btree | user_id, expires_at | não | sim |  |
 | public.oauth_state_nonces | oauth_state_nonces_pkey | btree | nonce | sim | sim |  |
 | public.oracle_rate_limits | idx_oracle_rate_limits_window | btree | organization_id, window_start | não | sim |  |
@@ -442,6 +450,7 @@ Uso e tamanho em `stats.md`.
 | public.organization_members | idx_org_members_user | btree | user_id | não | sim |  |
 | public.organization_members | organization_members_organization_id_user_id_key | btree | organization_id, user_id | sim | sim |  |
 | public.organization_members | organization_members_pkey | btree | id | sim | sim |  |
+| public.organizations | idx_organizations_plan_id | btree | plan_id | não | sim |  |
 | public.organizations | organizations_pkey | btree | id | sim | sim |  |
 | public.organizations | organizations_slug_key | btree | slug | sim | sim |  |
 | public.organizations_deleted_audit | organizations_deleted_audit_org_idx | btree | organization_id | não | sim |  |
@@ -458,7 +467,6 @@ Uso e tamanho em `stats.md`.
 | public.pii_redaction_rules | idx_pii_rules_org | btree | organization_id, enabled | não | sim |  |
 | public.pii_redaction_rules | pii_redaction_rules_pkey | btree | id | sim | sim |  |
 | public.pii_redaction_rules | pii_redaction_rules_unique | btree | organization_id, category | sim | sim |  |
-| public.places_api_usage | places_api_usage_org_month_idx | btree | organization_id, month | não | sim |  |
 | public.places_api_usage | places_api_usage_organization_id_month_key | btree | organization_id, month | sim | sim |  |
 | public.places_api_usage | places_api_usage_pkey | btree | id | sim | sim |  |
 | public.plans | plans_pkey | btree | id | sim | sim |  |
@@ -506,7 +514,6 @@ Uso e tamanho em `stats.md`.
 | public.satisfaction_responses | idx_satisfaction_responses_company_id | btree | company_id | não | sim |  |
 | public.satisfaction_responses | idx_satisfaction_responses_org | btree | organization_id, responded_at | não | sim |  |
 | public.satisfaction_responses | idx_satisfaction_responses_survey | btree | survey_id, responded_at | não | sim |  |
-| public.satisfaction_responses | idx_satisfaction_responses_token | btree | token | não | sim |  |
 | public.satisfaction_responses | satisfaction_responses_pkey | btree | id | sim | sim |  |
 | public.satisfaction_responses | satisfaction_responses_token_key | btree | token | sim | sim |  |
 | public.satisfaction_surveys | idx_satisfaction_surveys_org | btree | organization_id, created_at | não | sim |  |

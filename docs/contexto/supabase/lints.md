@@ -7,8 +7,6 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | ALTA | view_security_definer | public.org_leaderboard | View em public sem security_invoker: executa como owner e ignora RLS das tabelas base. |
 | ALTA | view_security_definer | public.sales_goal_progress | View em public sem security_invoker: executa como owner e ignora RLS das tabelas base. |
 | ALTA | view_security_definer | public.sales_goals_detailed | View em public sem security_invoker: executa como owner e ignora RLS das tabelas base. |
-| ALTA | view_security_definer | public.v_extensions_audit | View em public sem security_invoker: executa como owner e ignora RLS das tabelas base. |
-| ALTA | view_security_definer | public.v_sec_definer_anon_grants | View em public sem security_invoker: executa como owner e ignora RLS das tabelas base. |
 | MÉDIA | rls_no_policies | public.cnpj_enrich_cache | RLS ligado sem policies: inacessível via API (só service_role). |
 | MÉDIA | rls_no_policies | public.cnpj_enrich_rate_state | RLS ligado sem policies: inacessível via API (só service_role). |
 | MÉDIA | rls_no_policies | public.cron_http_archive | RLS ligado sem policies: inacessível via API (só service_role). |
@@ -16,17 +14,6 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | MÉDIA | rls_no_policies | public.oauth_state_nonces | RLS ligado sem policies: inacessível via API (só service_role). |
 | MÉDIA | rls_no_policies | public.organizations_deleted_audit | RLS ligado sem policies: inacessível via API (só service_role). |
 | MÉDIA | rls_no_policies | public.qa_ingest_tokens | RLS ligado sem policies: inacessível via API (só service_role). |
-| BAIXA | fk_without_index | public.campaign_meetings.campaign_meetings_campaign_id_fkey | FK sem índice nas colunas ['campaign_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.campaign_meetings.campaign_meetings_deal_id_fkey | FK sem índice nas colunas ['deal_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.consent_records.consent_records_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.consent_records.consent_records_stakeholder_id_fkey | FK sem índice nas colunas ['stakeholder_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.deal_tasks.deal_tasks_assigned_to_fkey | FK sem índice nas colunas ['assigned_to']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.feature_flags.feature_flags_organization_id_fkey | FK sem índice nas colunas ['organization_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.message_channels.message_channels_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.message_logs.message_logs_channel_id_fkey | FK sem índice nas colunas ['channel_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.message_logs.message_logs_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.oauth_state_nonces.oauth_state_nonces_organization_id_fkey | FK sem índice nas colunas ['organization_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
-| BAIXA | fk_without_index | public.organizations.organizations_plan_id_fkey | FK sem índice nas colunas ['plan_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | policy_auth_fn_not_wrapped | public.account_deletion_requests.adr_select_own | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.agent_chat_messages.Users can delete own messages | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.agent_chat_messages.Users can insert own messages | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
@@ -364,12 +351,12 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | policy_auth_fn_not_wrapped | public.workflows.Matriz permite inserir workflows | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.workflows.Members view workflows | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.workflows.Quem pode excluir enxerga a lixeira de workflows | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
-| INFO | realtime_replica_identity | public.automation_execution_logs | Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo. |
-| INFO | realtime_replica_identity | public.companies | Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo. |
+| INFO | realtime_replica_identity | public.automation_steps | Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo. |
+| INFO | realtime_replica_identity | public.deals | Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo. |
 | INFO | realtime_replica_identity | public.lusha_dm_search_history | Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo. |
-| INFO | realtime_replica_identity | public.scrape_dead_letter | Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo. |
-| INFO | realtime_replica_identity | public.scrape_jobs | Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo. |
-| INFO | realtime_replica_identity | public.scrape_queue | Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo. |
+| INFO | realtime_replica_identity | public.notifications | Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo. |
+| INFO | realtime_replica_identity | public.scrape_results | Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo. |
+| INFO | realtime_replica_identity | public.workflows | Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo. |
 | INFO | rpc_anon_executable | public.get_public_status() | SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública). |
 | INFO | rpc_anon_executable | public.get_public_uptime(_days integer) | SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública). |
 | INFO | rpc_anon_executable | public.get_survey_by_token(_token text) | SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública). |

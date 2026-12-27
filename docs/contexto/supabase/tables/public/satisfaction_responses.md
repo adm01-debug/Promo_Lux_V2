@@ -52,7 +52,6 @@
 | idx_satisfaction_responses_company_id | btree | company_id | não | sim |  | `CREATE INDEX idx_satisfaction_responses_company_id ON public.satisfaction_responses USING btree (company_id)` |
 | idx_satisfaction_responses_org | btree | organization_id, responded_at | não | sim |  | `CREATE INDEX idx_satisfaction_responses_org ON public.satisfaction_responses USING btree (organization_id, responded_at DESC)` |
 | idx_satisfaction_responses_survey | btree | survey_id, responded_at | não | sim |  | `CREATE INDEX idx_satisfaction_responses_survey ON public.satisfaction_responses USING btree (survey_id, responded_at DESC)` |
-| idx_satisfaction_responses_token | btree | token | não | sim |  | `CREATE INDEX idx_satisfaction_responses_token ON public.satisfaction_responses USING btree (token)` |
 | satisfaction_responses_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX satisfaction_responses_pkey ON public.satisfaction_responses USING btree (id)` |
 | satisfaction_responses_token_key | btree | token | sim | sim |  | `CREATE UNIQUE INDEX satisfaction_responses_token_key ON public.satisfaction_responses USING btree (token)` |
 
@@ -103,4 +102,5 @@
 |---|---|
 | authenticated | DELETE, INSERT, SELECT |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

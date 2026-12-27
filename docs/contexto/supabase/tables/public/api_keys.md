@@ -30,6 +30,7 @@
 | 10 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 11 | `organization_id` | `uuid` | não | `default_org_for_current_user()` |  |  |
 | 12 | `deleted_at` | `timestamp with time zone` | sim |  |  |  |
+| 13 | `interna` | `boolean` | não | `false` |  | Chave de teste do proprio sistema: fora do consumo mostrado e da cota da organizacao. |
 
 
 ## Constraints
@@ -127,6 +128,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| guard_api_key_interna | BEFORE | INSERT OR UPDATE | ROW | enabled | public.guard_api_key_interna |
 | guard_soft_delete_apenas_admin | BEFORE | UPDATE | ROW | enabled | public.guard_soft_delete_apenas_admin |
 | trg_audit_api_keys | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
 
@@ -137,4 +139,5 @@
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

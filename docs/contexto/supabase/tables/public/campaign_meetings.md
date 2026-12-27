@@ -44,6 +44,8 @@
 |---|---|---|---|---|---|---|
 | campaign_meetings_empresa_unica | btree | company_id, campaign_id | sim | sim |  | `CREATE UNIQUE INDEX campaign_meetings_empresa_unica ON public.campaign_meetings USING btree (company_id, campaign_id)` |
 | campaign_meetings_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX campaign_meetings_pkey ON public.campaign_meetings USING btree (id)` |
+| idx_campaign_meetings_campaign_id | btree | campaign_id | não | sim |  | `CREATE INDEX idx_campaign_meetings_campaign_id ON public.campaign_meetings USING btree (campaign_id)` |
+| idx_campaign_meetings_deal_id | btree | deal_id | não | sim |  | `CREATE INDEX idx_campaign_meetings_deal_id ON public.campaign_meetings USING btree (deal_id)` |
 | idx_campaign_meetings_org | btree | organization_id, created_at | não | sim |  | `CREATE INDEX idx_campaign_meetings_org ON public.campaign_meetings USING btree (organization_id, created_at DESC)` |
 
 
@@ -73,4 +75,5 @@
 |---|---|
 | authenticated | SELECT |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

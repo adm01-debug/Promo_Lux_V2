@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION public.api_latency_trend(_hours integer DEFAULT 24, _bucket_minutes integer DEFAULT 60)
+CREATE OR REPLACE FUNCTION public.api_latency_trend(_hours integer DEFAULT 24, _bucket_minutes integer DEFAULT 60, _incluir_internos boolean DEFAULT false)
  RETURNS TABLE(bucket timestamp with time zone, requests bigint, errors bigint, error_rate numeric, p50_ms numeric, p95_ms numeric)
  LANGUAGE sql
  STABLE SECURITY DEFINER
@@ -19,6 +19,7 @@ AS $function$
     WHERE l.created_at >= now() - make_interval(hours => w.h)
       AND l.organization_id IS NOT NULL
       AND public.is_org_member(l.organization_id, auth.uid())
+      AND (_incluir_internos OR NOT l.interna)
   )
   SELECT
     logs.bucket,

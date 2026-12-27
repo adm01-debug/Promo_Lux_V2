@@ -9,7 +9,7 @@ DECLARE
   v_breach boolean; v_recent timestamptz; v_created boolean; v_reco text; v_admin uuid;
 BEGIN
   -- Camada 2 da 20261206120000: guard centralizado no lugar do padrao fragil.
-  PERFORM public.assert_service_or_admin();
+  PERFORM public.assert_service_or_platform_admin();
   FOR v_pol IN SELECT * FROM public.partition_policies WHERE enabled = true LOOP
     IF to_regclass('public.' || v_pol.table_name) IS NULL THEN CONTINUE; END IF;
     SELECT COALESCE(s.n_live_tup, 0) INTO v_rows FROM pg_stat_user_tables s WHERE s.schemaname = 'public' AND s.relname = v_pol.table_name;

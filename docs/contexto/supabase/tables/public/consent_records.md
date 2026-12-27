@@ -54,7 +54,9 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | consent_records_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX consent_records_pkey ON public.consent_records USING btree (id)` |
+| idx_consent_records_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_consent_records_created_by ON public.consent_records USING btree (created_by)` |
 | idx_consent_records_empresa | btree | company_id, created_at | não | sim | `(company_id IS NOT NULL)` | `CREATE INDEX idx_consent_records_empresa ON public.consent_records USING btree (company_id, created_at DESC) WHERE (company_id IS NOT NULL)` |
+| idx_consent_records_stakeholder_id | btree | stakeholder_id | não | sim |  | `CREATE INDEX idx_consent_records_stakeholder_id ON public.consent_records USING btree (stakeholder_id)` |
 | idx_consent_records_subject | btree | organization_id, finalidade, created_at | não | sim |  | `CREATE INDEX idx_consent_records_subject ON public.consent_records USING btree (organization_id, lower(subject_email), finalidade, created_at DESC)` |
 
 
@@ -92,4 +94,5 @@ _nenhum_
 |---|---|
 | authenticated | INSERT, SELECT |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

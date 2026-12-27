@@ -55,6 +55,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_message_channels_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_message_channels_created_by ON public.message_channels USING btree (created_by)` |
 | idx_message_channels_org | btree | organization_id, channel | não | sim | `(deleted_at IS NULL)` | `CREATE INDEX idx_message_channels_org ON public.message_channels USING btree (organization_id, channel) WHERE (deleted_at IS NULL)` |
 | message_channels_nome_unico | btree | organization_id, name | sim | sim |  | `CREATE UNIQUE INDEX message_channels_nome_unico ON public.message_channels USING btree (organization_id, name)` |
 | message_channels_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX message_channels_pkey ON public.message_channels USING btree (id)` |
@@ -117,4 +118,5 @@
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

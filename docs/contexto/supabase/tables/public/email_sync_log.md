@@ -1,5 +1,7 @@
 # public.email_sync_log
 
+> Histórico das tentativas de sincronização de cada conta de e-mail: resultado, mensagens varridas e gravadas, nova tentativa, necessidade de reconectar, erro e duração.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -91,4 +93,5 @@ _nenhum_
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

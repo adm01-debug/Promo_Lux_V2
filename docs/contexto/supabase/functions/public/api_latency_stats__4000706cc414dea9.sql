@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION public.api_latency_stats(_hours integer DEFAULT 24, _limit integer DEFAULT 20)
+CREATE OR REPLACE FUNCTION public.api_latency_stats(_hours integer DEFAULT 24, _limit integer DEFAULT 20, _incluir_internos boolean DEFAULT false)
  RETURNS TABLE(path text, requests bigint, errors bigint, error_rate numeric, p50_ms numeric, p95_ms numeric, p99_ms numeric, max_ms integer, avg_ms numeric)
  LANGUAGE sql
  STABLE SECURITY DEFINER
@@ -20,6 +20,7 @@ AS $function$
     AND public.is_org_member(l.organization_id, auth.uid())
     AND l.duration_ms IS NOT NULL
     AND l.created_at >= now() - make_interval(hours => GREATEST(_hours, 1))
+    AND (_incluir_internos OR NOT l.interna)
   GROUP BY l.path
   ORDER BY p95_ms DESC NULLS LAST
   LIMIT GREATEST(LEAST(_limit, 100), 1);

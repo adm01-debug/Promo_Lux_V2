@@ -9,7 +9,7 @@
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
 | policies | 6 |
-| realtime (publication) | não |
+| realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
 | usada por views | public.deal_lost_reason_stats, public.org_leaderboard, public.sales_goal_progress |
@@ -48,7 +48,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | deals_company_id_fkey | FOREIGN KEY | `FOREIGN KEY (company_id) REFERENCES companies(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
-| deals_currency_lista | CHECK | `CHECK (currency = ANY (ARRAY['BRL'::text, 'USD'::text, 'EUR'::text, 'GBP'::text, 'ARS'::text, 'CLP'::text, 'COP'::text, 'MXN'::text, 'PYG'::text, 'UYU'::text])) NOT VALID` |  |  | não |
+| deals_currency_lista | CHECK | `CHECK (currency = ANY (ARRAY['BRL'::text, 'USD'::text, 'EUR'::text, 'GBP'::text, 'ARS'::text, 'CLP'::text, 'COP'::text, 'MXN'::text, 'PYG'::text, 'UYU'::text]))` |  |  | sim |
 | deals_lost_reason_id_fkey | FOREIGN KEY | `FOREIGN KEY (lost_reason_id) REFERENCES deal_lost_reasons(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | deals_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE RESTRICT NOT VALID` | RESTRICT | NO ACTION | não |
 | deals_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
@@ -173,4 +173,5 @@
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

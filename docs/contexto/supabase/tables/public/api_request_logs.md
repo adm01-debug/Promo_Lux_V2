@@ -33,6 +33,7 @@
 | 13 | `error_message` | `text` | sim |  |  |  |
 | 14 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 15 | `trace_id` | `uuid` | sim |  |  |  |
+| 16 | `interna` | `boolean` | não | `false` |  | Chamada feita por chave interna (copiado de api_keys.interna na gravacao). |
 
 
 ## Constraints
@@ -81,7 +82,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| marcar_log_de_chave_interna | BEFORE | INSERT | ROW | enabled | public.marcar_log_de_chave_interna |
 
 
 ## Grants
@@ -90,4 +93,5 @@ _nenhum_
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

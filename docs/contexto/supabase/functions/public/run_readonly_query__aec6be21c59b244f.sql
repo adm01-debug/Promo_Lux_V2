@@ -7,6 +7,7 @@ AS $function$
 DECLARE
   v_sql        text := btrim(coalesce(query, ''));
   v_sem_string text;
+  c            refcursor;
   resultado    jsonb;
 BEGIN
   v_sql := btrim(rtrim(v_sql, ';'));
@@ -51,13 +52,37 @@ BEGIN
   PERFORM set_config('transaction_read_only', 'on', true);
   PERFORM set_config('statement_timeout', '10000', true);
 
-  EXECUTE format(
-    'SELECT coalesce(jsonb_agg(to_jsonb(t)), ''[]''::jsonb)
-       FROM (SELECT * FROM (%s) AS consulta LIMIT %s) AS t',
-    v_sql,
-    greatest(1, least(coalesce(max_rows, 1000), 10000))
-  )
-  INTO resultado;
+  -- Subbloco que sempre termina em excecao: desfaz o que a consulta gravou em
+  -- GUC. `resultado` e' variavel e sobrevive.
+  BEGIN
+    -- Cabecalhos (chave service_role), cookies e segredo JWT ficam fora do
+    -- alcance da consulta.
+    PERFORM set_config('request.headers', '', true);
+    PERFORM set_config('request.cookies', '', true);
+    PERFORM set_config('request.jwt.claims', '', true);
+    PERFORM set_config('app.settings.jwt_secret', '', true);
+
+    -- Cursor, e nao `EXECUTE ... INTO`: cursor so' abre com uma instrucao. Os
+    -- portoes de texto acima se confundem com aspas simples dentro de "..." ou
+    -- $$...$$; quem garante a instrucao unica e' o PostgreSQL, aqui.
+    OPEN c FOR EXECUTE format(
+      'SELECT coalesce(jsonb_agg(to_jsonb(t)), ''[]''::jsonb)
+         FROM (SELECT * FROM (%s) AS consulta LIMIT %s) AS t',
+      v_sql,
+      greatest(1, least(coalesce(max_rows, 1000), 10000))
+    );
+    FETCH c INTO resultado;
+    CLOSE c;
+
+    RAISE EXCEPTION USING ERRCODE = 'MCP00';
+  EXCEPTION
+    WHEN SQLSTATE 'MCP00' THEN
+      PERFORM pg_advisory_unlock_all();
+    -- `OTHERS` nao pega cancelamento por tempo limite, dai o nome explicito.
+    WHEN query_canceled OR OTHERS THEN
+      PERFORM pg_advisory_unlock_all();
+      RAISE;
+  END;
 
   RETURN coalesce(resultado, '[]'::jsonb);
 END;

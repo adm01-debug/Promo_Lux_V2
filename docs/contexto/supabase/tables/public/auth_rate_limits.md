@@ -39,7 +39,6 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | auth_rate_limits_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX auth_rate_limits_pkey ON public.auth_rate_limits USING btree (id)` |
-| idx_auth_rate_limits_identifier | btree | identifier | não | sim |  | `CREATE INDEX idx_auth_rate_limits_identifier ON public.auth_rate_limits USING btree (identifier)` |
 | uq_auth_rate_limits_identifier | btree | identifier | sim | sim |  | `CREATE UNIQUE INDEX uq_auth_rate_limits_identifier ON public.auth_rate_limits USING btree (identifier)` |
 
 
@@ -69,4 +68,5 @@
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

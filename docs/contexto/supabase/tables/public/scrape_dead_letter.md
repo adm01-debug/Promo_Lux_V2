@@ -10,7 +10,7 @@
 | RLS forçado (owner) | não |
 | policies | 1 |
 | realtime (publication) | sim |
-| replica identity | default |
+| replica identity | full |
 | vem de extensão | não |
 
 
@@ -72,4 +72,5 @@ _nenhum_
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

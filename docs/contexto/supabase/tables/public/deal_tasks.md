@@ -61,6 +61,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | deal_tasks_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX deal_tasks_pkey ON public.deal_tasks USING btree (id)` |
+| idx_deal_tasks_assigned_to | btree | assigned_to | não | sim |  | `CREATE INDEX idx_deal_tasks_assigned_to ON public.deal_tasks USING btree (assigned_to)` |
 | idx_deal_tasks_deal | btree | deal_id | não | sim |  | `CREATE INDEX idx_deal_tasks_deal ON public.deal_tasks USING btree (deal_id)` |
 | idx_deal_tasks_org | btree | organization_id | não | sim |  | `CREATE INDEX idx_deal_tasks_org ON public.deal_tasks USING btree (organization_id)` |
 | idx_deal_tasks_org_due | btree | organization_id, due_at | não | sim | `((due_at IS NOT NULL) AND (completed = false))` | `CREATE INDEX idx_deal_tasks_org_due ON public.deal_tasks USING btree (organization_id, due_at) WHERE ((due_at IS NOT NULL) AND (completed = false))` |
@@ -125,4 +126,5 @@
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

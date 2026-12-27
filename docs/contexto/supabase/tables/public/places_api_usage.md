@@ -43,7 +43,6 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
-| places_api_usage_org_month_idx | btree | organization_id, month | não | sim |  | `CREATE INDEX places_api_usage_org_month_idx ON public.places_api_usage USING btree (organization_id, month DESC)` |
 | places_api_usage_organization_id_month_key | btree | organization_id, month | sim | sim |  | `CREATE UNIQUE INDEX places_api_usage_organization_id_month_key ON public.places_api_usage USING btree (organization_id, month)` |
 | places_api_usage_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX places_api_usage_pkey ON public.places_api_usage USING btree (id)` |
 
@@ -74,4 +73,5 @@
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

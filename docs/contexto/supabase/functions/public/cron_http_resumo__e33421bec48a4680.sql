@@ -9,7 +9,7 @@ DECLARE
   v_horas integer := least(greatest(coalesce(p_horas, 24), 1), 168);
   v_desde timestamptz;
 BEGIN
-  PERFORM public.assert_service_or_admin();
+  PERFORM public.assert_service_or_platform_admin();
   v_desde := now() - make_interval(hours => v_horas);
 
   RETURN QUERY

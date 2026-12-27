@@ -8,13 +8,13 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [_v3_audit.main](tables/v3_audit/main.md) | table | não | 0 | 4 | não | It's the v3 audit table — safe to delete |
 | [public.account_deletion_requests](tables/public/account_deletion_requests.md) | table | sim | 2 | 12 | não | Etapa 152: pedido de eliminacao de conta aberto pelo proprio titular. Nao apaga dado nenhum; abre o prazo de 30 dias e espelha pedidos DSAR de erasure. |
 | [public.agent_chat_messages](tables/public/agent_chat_messages.md) | table | sim | 3 | 6 | não | Conversa do assistente de IA dentro do produto: pergunta e resposta, por usuario e organizacao. |
-| [public.api_keys](tables/public/api_keys.md) | table | sim | 6 | 12 | não | Chave da API publica: prefixo visivel, hash do segredo, escopos, validade e ultimo uso. |
+| [public.api_keys](tables/public/api_keys.md) | table | sim | 6 | 13 | não | Chave da API publica: prefixo visivel, hash do segredo, escopos, validade e ultimo uso. |
 | [public.api_latency_alert_history](tables/public/api_latency_alert_history.md) | table | sim | 1 | 11 | não | Alertas de lentidao da API ja disparados, com os numeros do momento e quem foi avisado. |
 | [public.api_latency_alert_settings](tables/public/api_latency_alert_settings.md) | table | sim | 4 | 7 | não | Limite de p95 e de taxa de erro a partir do qual a API dispara alerta, com carencia entre avisos. |
 | [public.api_latency_snapshots](tables/public/api_latency_snapshots.md) | table | sim | 1 | 10 | não | Foto periodica do desempenho da API por rota (requisicoes, erros, p50/p95/p99). |
 | [public.api_org_rate_limits](tables/public/api_org_rate_limits.md) | table | sim | 1 | 6 | não | Contagem de chamadas por organizacao dentro da janela de tempo, somando todas as chaves. |
 | [public.api_rate_limits](tables/public/api_rate_limits.md) | table | sim | 2 | 6 | não | Contagem de chamadas por chave de API dentro da janela de tempo, para aplicar o teto. |
-| [public.api_request_logs](tables/public/api_request_logs.md) | table | sim | 2 | 15 | não | Registro de cada chamada a API publica (rota, status, duracao, IP e mensagem de erro interna) para auditoria e cobranca. |
+| [public.api_request_logs](tables/public/api_request_logs.md) | table | sim | 2 | 16 | não | Registro de cada chamada a API publica (rota, status, duracao, IP e mensagem de erro interna) para auditoria e cobranca. |
 | [public.apollo_rate_state](tables/public/apollo_rate_state.md) | table | sim | 1 | 10 | não | Controle de ritmo das chamadas ao Apollo por minuto e por dia, incluindo bloqueio temporario apos erro. |
 | [public.apollo_search_cache](tables/public/apollo_search_cache.md) | table | sim | 1 | 8 | não | Cache de busca por dominio no Apollo, com validade e contagem de acertos. |
 | [public.audit_log_stream_deliveries](tables/public/audit_log_stream_deliveries.md) | table | sim | 1 | 11 | não | Uma linha por entrega do stream (periodo enviado, quantidade, status HTTP e erro). |
@@ -23,7 +23,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.auth_rate_limits](tables/public/auth_rate_limits.md) | table | sim | 1 | 7 | não | Tentativas de entrada por identificador, com bloqueio temporario depois de erros seguidos. |
 | [public.automation_alerts](tables/public/automation_alerts.md) | table | sim | 1 | 8 | não | Quem quer ser avisado de qual evento de automacao e por qual canal. |
 | [public.automation_execution_logs](tables/public/automation_execution_logs.md) | table | sim | 3 | 25 | sim | Log detalhado das execucoes de automacao: fase, nivel, mensagem e o que originou cada linha. E o que a tela de diagnostico mostra. |
-| [public.automation_steps](tables/public/automation_steps.md) | table | sim | 4 | 13 | não | Passo de uma execucao de automacao ou raspagem, com estado, mensagem e o retorno de cada etapa. |
+| [public.automation_steps](tables/public/automation_steps.md) | table | sim | 4 | 13 | sim | Passo de uma execucao de automacao ou raspagem, com estado, mensagem e o retorno de cada etapa. |
 | [public.bi_embed_tokens](tables/public/bi_embed_tokens.md) | table | sim | 4 | 14 | não | Tokens publicos de BI embutido por organizacao. Somente o hash SHA-256 e guardado; a edge bi-embed troca o token por dados agregados somente-leitura. |
 | [public.bulk_imports](tables/public/bulk_imports.md) | table | sim | 3 | 11 | não | Cada importacao de planilha: arquivo, quantas linhas entraram, quantas foram puladas e os erros por linha. |
 | [public.campaign_events](tables/public/campaign_events.md) | table | sim | 1 | 10 | não | Evento de rastreio de campanha (abertura, clique, descadastro) com URL, IP e agente, usado para montar as taxas. |
@@ -36,7 +36,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.changelog_entries](tables/public/changelog_entries.md) | table | sim | 2 | 8 | não | Novidades do produto publicadas para os usuarios (titulo, texto, categoria e versao). |
 | [public.circuit_breaker_alert_history](tables/public/circuit_breaker_alert_history.md) | table | sim | 2 | 7 | não | Alertas de disjuntor ja disparados, com servico, estado e motivo. |
 | [public.circuit_breaker_alert_settings](tables/public/circuit_breaker_alert_settings.md) | table | sim | 2 | 7 | não | A partir de quantas falhas o disjuntor avisa, e a carencia entre avisos. |
-| [public.circuit_breaker_snapshots](tables/public/circuit_breaker_snapshots.md) | table | sim | 2 | 8 | não |  |
+| [public.circuit_breaker_snapshots](tables/public/circuit_breaker_snapshots.md) | table | sim | 2 | 8 | não | Histórico do estado dos disjuntores por serviço externo: fechado, aberto ou meio aberto, quantidade de falhas e limite. Gravado por rotina do servidor e lido no monitoramento pelo administrador da plataforma. |
 | [public.circuit_breakers](tables/public/circuit_breakers.md) | table | sim | 1 | 8 | não | Estado do disjuntor de cada servico externo: aberto, fechado ou em teste, com contagem de falhas e quando reabre. |
 | [public.client_error_reports](tables/public/client_error_reports.md) | table | sim | 1 | 12 | não | Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role. |
 | [public.cnpj_enrich_cache](tables/public/cnpj_enrich_cache.md) | table | sim | 0 | 7 | não | Cache da consulta por CNPJ por provedor, com validade e contagem de acertos, para nao pagar duas vezes pelo mesmo dado. |
@@ -58,13 +58,13 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.deal_stages](tables/public/deal_stages.md) | table | sim | 4 | 10 | não | Etapas do funil da organizacao (nome, cor, ordem e probabilidade) usadas no quadro de negociacoes. |
 | [public.deal_task_calendar_links](tables/public/deal_task_calendar_links.md) | table | sim | 5 | 11 | não | Vinculo bidirecional entre deal_tasks e o evento no Google Calendar / Outlook. versao_enviada/versao_recebida sao hashes do conteudo empurrado e do conteudo lido, usados para nao sobrescrever dos dois lados ao mesmo tempo. |
 | [public.deal_tasks](tables/public/deal_tasks.md) | table | sim | 4 | 17 | não | Tarefa ligada a uma negociacao: titulo, prazo, lembrete, prioridade e conclusao. |
-| [public.deals](tables/public/deals.md) | table | sim | 6 | 22 | não | Negociacao do funil de vendas: valor, etapa, empresa, contato, previsao de fechamento e tags. |
+| [public.deals](tables/public/deals.md) | table | sim | 6 | 22 | sim | Negociacao do funil de vendas: valor, etapa, empresa, contato, previsao de fechamento e tags. |
 | [public.dlq_alert_history](tables/public/dlq_alert_history.md) | table | sim | 1 | 8 | não | Alertas de fila de erros ja disparados, com os numeros do momento. |
 | [public.dlq_alert_settings](tables/public/dlq_alert_settings.md) | table | sim | 4 | 8 | não | Quantos itens pendentes na fila de erros disparam alerta, por tipo de fila, com carencia. |
 | [public.dlq_health_snapshots](tables/public/dlq_health_snapshots.md) | table | sim | 1 | 8 | não | Foto periodica de cada fila de erros: total, pendentes, reprocessados e idade do item mais antigo. |
 | [public.email_accounts](tables/public/email_accounts.md) | table | sim | 6 | 25 | não | Caixa de e-mail conectada (Gmail/Outlook) usada para enviar e ler respostas: credenciais OAuth, estado da sincronizacao e erros. |
 | [public.email_suppressions](tables/public/email_suppressions.md) | table | sim | 5 | 10 | não | Lista de e-mails que nao podem ser abordados (descadastro, retorno invalido, pedido do titular), com motivo e origem. |
-| [public.email_sync_log](tables/public/email_sync_log.md) | table | sim | 2 | 17 | não |  |
+| [public.email_sync_log](tables/public/email_sync_log.md) | table | sim | 2 | 17 | não | Histórico das tentativas de sincronização de cada conta de e-mail: resultado, mensagens varridas e gravadas, nova tentativa, necessidade de reconectar, erro e duração. |
 | [public.email_templates](tables/public/email_templates.md) | table | sim | 5 | 17 | não | Modelo de e-mail reutilizavel (assunto, corpo, variaveis, sequencia) com contagem de uso e versao. |
 | [public.enrichment_provider_pricing](tables/public/enrichment_provider_pricing.md) | table | sim | 3 | 7 | não | D7: preco por chamada de cada provider/capacidade, por organizacao. Base do cost_estimated em enrichment_provider_runs. |
 | [public.enrichment_provider_runs](tables/public/enrichment_provider_runs.md) | table | sim | 2 | 15 | não | D7: uma linha por tentativa de provider (hit/miss/error) com custo, latencia e ordem no waterfall. |
@@ -94,7 +94,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.mirror_origins](tables/public/mirror_origins.md) | table | sim | 1 | 9 | não | Origens espelhadas no LUX (Singu_V2, Departamento Pessoal V3) e o horario do ultimo sync. last_synced_at so avanca quando o sync termina inteiro: falha no meio nao rebaixa a copia valida. |
 | [public.mirror_suppliers](tables/public/mirror_suppliers.md) | table | sim | 1 | 27 | não | Copia somente-leitura de Singu_V2.public.suppliers + companies. A edicao continua no Singu. |
 | [public.next_best_actions](tables/public/next_best_actions.md) | table | sim | 5 | 14 | não | Proxima acao sugerida para um negocio ou contato (canal, prioridade e motivo), com registro de quando foi dispensada. |
-| [public.notifications](tables/public/notifications.md) | table | sim | 5 | 9 | não | Aviso dentro do produto para uma pessoa (tipo, titulo, mensagem e se ja foi lido). |
+| [public.notifications](tables/public/notifications.md) | table | sim | 5 | 9 | sim | Aviso dentro do produto para uma pessoa (tipo, titulo, mensagem e se ja foi lido). |
 | [public.oauth_sandbox_snapshots](tables/public/oauth_sandbox_snapshots.md) | table | sim | 6 | 15 | não | Teste de configuracao OAuth de um provedor: escopos, URL de retorno e avisos encontrados, sem tocar na configuracao real. |
 | [public.oauth_state_nonces](tables/public/oauth_state_nonces.md) | table | sim | 0 | 7 | não | Etapa 164: nonce de uso unico do fluxo OAuth de e-mail (10 min). Apagado no callback; so service_role acessa. |
 | [public.oracle_rate_limits](tables/public/oracle_rate_limits.md) | table | sim | 2 | 7 | não | Teto de uso do Oraculo por organizacao e por acao, contado em janelas de tempo. |
@@ -105,7 +105,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.org_retry_policies](tables/public/org_retry_policies.md) | table | sim | 1 | 5 | não | Politica de retentativa em vigor na organizacao e de qual sugestao ela veio. |
 | [public.org_scrape_rate_limits](tables/public/org_scrape_rate_limits.md) | table | sim | 2 | 6 | não | Teto de raspagem da organizacao: quantas tarefas ao mesmo tempo e quantas por hora. |
 | [public.org_violation_alert_settings](tables/public/org_violation_alert_settings.md) | table | sim | 4 | 7 | não | A partir de quantas tentativas de acesso fora da organizacao o alerta de violacao dispara. |
-| [public.org_violation_alerts](tables/public/org_violation_alerts.md) | table | sim | 1 | 11 | não |  |
+| [public.org_violation_alerts](tables/public/org_violation_alerts.md) | table | sim | 1 | 11 | não | Alertas de organização que passou do limite de violações de isolamento (OrgMismatchError) numa janela de tempo: quantidade, tabelas mais atingidas e resultado do envio pelo webhook security.org_violation_threshold. |
 | [public.organization_invites](tables/public/organization_invites.md) | table | sim | 4 | 11 | não | Convites para entrar na organizacao: token de uso unico, papel oferecido, validade e se foi aceito ou revogado. |
 | [public.organization_members](tables/public/organization_members.md) | table | sim | 4 | 9 | não | Vinculo de uma pessoa com uma organizacao e o papel dela (admin, manager, sdr, viewer). E a tabela que todas as politicas de acesso consultam. |
 | [public.organizations](tables/public/organizations.md) | table | sim | 4 | 13 | não | Workspace (empresa cliente) que separa todos os dados do produto; guarda dono, apelido na URL, exigencia de MFA, bloqueio por IP e enriquecimento automatico por CNPJ. |
@@ -137,7 +137,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.scrape_dead_letter](tables/public/scrape_dead_letter.md) | table | sim | 1 | 12 | sim | Item de raspagem que falhou ate o limite de tentativas; fica aqui para reprocessamento manual. |
 | [public.scrape_jobs](tables/public/scrape_jobs.md) | table | sim | 5 | 18 | sim | Tarefa de raspagem pedida pelo usuario (Google Maps e afins): configuracao, estado, quantidade de resultados e erro. |
 | [public.scrape_queue](tables/public/scrape_queue.md) | table | sim | 1 | 20 | sim | Fila de trabalho da raspagem: payload, tentativas, proxima tentativa, reserva do worker e prioridade. |
-| [public.scrape_results](tables/public/scrape_results.md) | table | sim | 6 | 8 | não | Resultado bruto de uma raspagem, ligado a tarefa e a empresa criada, com a marca de ja processado. |
+| [public.scrape_results](tables/public/scrape_results.md) | table | sim | 6 | 8 | sim | Resultado bruto de uma raspagem, ligado a tarefa e a empresa criada, com a marca de ja processado. |
 | [public.scrape_worker_state](tables/public/scrape_worker_state.md) | table | sim | 2 | 6 | não | Estado de cada worker de fila: quando pode rodar de novo, tamanho do ultimo lote e quantos lotes vieram vazios. |
 | [public.sla_alert_history](tables/public/sla_alert_history.md) | table | sim | 1 | 9 | não | Alertas de prazo ja disparados, com taxa de violacao e percentis do momento. |
 | [public.sla_alert_settings](tables/public/sla_alert_settings.md) | table | sim | 4 | 8 | não | Percentual de violacao de prazo que dispara alerta, a janela observada e a amostra minima. |
@@ -157,4 +157,4 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.webhooks](tables/public/webhooks.md) | table | sim | 6 | 15 | não | Webhook cadastrado pelo cliente: URL, segredo de assinatura, eventos assinados e totais de envio. |
 | [public.workflow_run_events](tables/public/workflow_run_events.md) | table | sim | 2 | 8 | não | Linha do tempo de uma execucao (inicio, pausa, retomada, fim), com chave de deduplicacao para nao repetir evento. |
 | [public.workflow_runs](tables/public/workflow_runs.md) | table | sim | 6 | 22 | não | Cada execucao de uma automacao: estado, passo atual, resultados, erro e os campos de pausa (`waiting_until`, `paused_*`) usados pela espera entre passos. |
-| [public.workflows](tables/public/workflows.md) | table | sim | 6 | 15 | não | Automacao montada no editor: a sequencia de passos, a configuracao e o resumo dos resultados (leads processados e qualificados). |
+| [public.workflows](tables/public/workflows.md) | table | sim | 6 | 15 | sim | Automacao montada no editor: a sequencia de passos, a configuracao e o resumo dos resultados (leads processados e qualificados). |

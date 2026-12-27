@@ -154,6 +154,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_organizations_plan_id | btree | plan_id | não | sim |  | `CREATE INDEX idx_organizations_plan_id ON public.organizations USING btree (plan_id)` |
 | organizations_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX organizations_pkey ON public.organizations USING btree (id)` |
 | organizations_slug_key | btree | slug | sim | sim |  | `CREATE UNIQUE INDEX organizations_slug_key ON public.organizations USING btree (slug)` |
 
@@ -207,6 +208,7 @@
 |---|---|---|---|---|---|
 | on_organization_created | AFTER | INSERT | ROW | enabled | public.handle_new_organization |
 | trg_audit_organizations | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
+| trg_organizations_dono_so_pela_rotina | BEFORE | UPDATE | ROW | enabled | public.guard_dono_da_organizacao |
 | trg_seed_role_permissions | AFTER | INSERT | ROW | enabled | public.seed_role_permissions |
 | update_organizations_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
@@ -217,4 +219,5 @@
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

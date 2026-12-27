@@ -276,7 +276,7 @@ SELECT goal_id,
 | opções |  |
 | depende de | public.profiles, public.sales_goal_progress, public.sales_goals |
 | populada | n/a |
-| comentário | Meta de vendas com o realizado ja calculado: alvo, atingido, percentual e o nome do responsavel. |
+| comentário | Meta de vendas com o realizado ja calculado: alvo, atingido, percentual e o nome do responsavel. Executa como dono (precisa de profiles para o nome); as linhas saem de sales_goal_progress, que filtra pela organizacao de quem consulta, via is_org_member. |
 
 
 ```sql
@@ -338,11 +338,11 @@ SELECT s.id AS survey_id,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
+| security_invoker | sim |
+| opções | security_invoker=true |
 | depende de |  |
 | populada | n/a |
-| comentário | Auditoria de extens�es PostgreSQL. Identifica candidatas � migra��o para schema extensions. Consultar antes de executar migra��o de extens�es. ADR-009. |
+| comentário | Auditoria de extensões PostgreSQL. Identifica candidatas à migração para o schema extensions. Consultar antes de executar migração de extensões. ADR-009. |
 
 
 ```sql
@@ -479,11 +479,11 @@ WITH stats AS (
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
+| security_invoker | sim |
+| opções | security_invoker=true |
 | depende de | pg_catalog.pg_roles |
 | populada | n/a |
-| comentário | Detecta fun��es SECURITY DEFINER com grant EXECUTE para anon. Zero linhas = postura segura. Usado pelo CI (check-function-grants.sh). ADR-009 |
+| comentário | Detecta funções SECURITY DEFINER com grant EXECUTE para anon. O conjunto esperado está em scripts/sql/security-definer-allowlist.txt e o CI (scripts/check-anon-grants-view.sh) falha se divergir. ADR-009. |
 
 
 ```sql

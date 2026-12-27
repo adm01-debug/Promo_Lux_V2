@@ -43,6 +43,16 @@ begin
     -- um aviso falso garantido em toda instalacao nova.
     where j.active and j.jobname is distinct from 'crons-parados-horario'
   loop
+    -- E037: sem cadastro o limite caia no piso de 120 min, e todo job de hora
+    -- fixa (diario, semanal, mensal) era acusado de parado.
+    if v_job.intervalo_minutos is null
+       and split_part(v_job.schedule, ' ', 2) <> '*'
+       and v_job.schedule not like '%second%' then
+      raise warning 'cron %: sem intervalo cadastrado (schedule %); nao avaliado',
+        coalesce(v_job.jobname, 'job ' || v_job.jobid), v_job.schedule;
+      continue;
+    end if;
+
     v_limite := greatest(
       coalesce(v_job.intervalo_minutos * 3, 0),
       coalesce(v_job.tolerancia_minutos, 120),

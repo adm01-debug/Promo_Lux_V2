@@ -1,5 +1,7 @@
 # public.circuit_breaker_snapshots
 
+> Histórico do estado dos disjuntores por serviço externo: fechado, aberto ou meio aberto, quantidade de falhas e limite. Gravado por rotina do servidor e lido no monitoramento pelo administrador da plataforma.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -75,4 +77,5 @@ _nenhum_
 |---|---|
 | authenticated | SELECT |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

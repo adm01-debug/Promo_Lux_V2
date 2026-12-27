@@ -10,7 +10,7 @@
 | RLS forçado (owner) | não |
 | policies | 6 |
 | realtime (publication) | sim |
-| replica identity | default |
+| replica identity | full |
 | vem de extensão | não |
 | usada por views | public.org_leaderboard, public.sales_goal_progress |
 
@@ -242,4 +242,5 @@
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

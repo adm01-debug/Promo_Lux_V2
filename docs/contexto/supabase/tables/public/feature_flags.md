@@ -42,6 +42,7 @@
 |---|---|---|---|---|---|---|
 | feature_flags_flag_key_uk | btree | flag_key | sim | sim |  | `CREATE UNIQUE INDEX feature_flags_flag_key_uk ON public.feature_flags USING btree (flag_key)` |
 | feature_flags_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX feature_flags_pkey ON public.feature_flags USING btree (id)` |
+| idx_feature_flags_organization_id | btree | organization_id | não | sim |  | `CREATE INDEX idx_feature_flags_organization_id ON public.feature_flags USING btree (organization_id)` |
 
 
 ## Policies (RLS)
@@ -101,4 +102,5 @@
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, SELECT, UPDATE |

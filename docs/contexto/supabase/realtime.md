@@ -11,12 +11,17 @@
 
 | publication | tabela | replica identity |
 |---|---|---|
-| supabase_realtime | public.automation_execution_logs | default |
-| supabase_realtime | public.companies | default |
+| supabase_realtime | public.automation_execution_logs | full |
+| supabase_realtime | public.automation_steps | default |
+| supabase_realtime | public.companies | full |
+| supabase_realtime | public.deals | default |
 | supabase_realtime | public.lusha_dm_search_history | default |
-| supabase_realtime | public.scrape_dead_letter | default |
-| supabase_realtime | public.scrape_jobs | default |
-| supabase_realtime | public.scrape_queue | default |
+| supabase_realtime | public.notifications | default |
+| supabase_realtime | public.scrape_dead_letter | full |
+| supabase_realtime | public.scrape_jobs | full |
+| supabase_realtime | public.scrape_queue | full |
+| supabase_realtime | public.scrape_results | default |
+| supabase_realtime | public.workflows | default |
 | supabase_realtime_messages_publication | realtime.messages |  |
 
 ## Broadcast / Presence (policies em realtime.messages)

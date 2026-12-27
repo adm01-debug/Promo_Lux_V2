@@ -500,6 +500,19 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Chave de teste do proprio sistema: fora do consumo mostrado e da cota da organizacao.",
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "interna",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "api_keys",
+        "type": "boolean"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -1213,6 +1226,19 @@
         "schema": "public",
         "table": "api_request_logs",
         "type": "uuid"
+      },
+      {
+        "comment": "Chamada feita por chave interna (copiado de api_keys.interna na gravacao).",
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "interna",
+        "nullable": false,
+        "position": 16,
+        "schema": "public",
+        "table": "api_request_logs",
+        "type": "boolean"
       },
       {
         "comment": null,
@@ -29355,7 +29381,7 @@
           "currency"
         ],
         "deferrable": false,
-        "definition": "CHECK (currency = ANY (ARRAY['BRL'::text, 'USD'::text, 'EUR'::text, 'GBP'::text, 'ARS'::text, 'CLP'::text, 'COP'::text, 'MXN'::text, 'PYG'::text, 'UYU'::text])) NOT VALID",
+        "definition": "CHECK (currency = ANY (ARRAY['BRL'::text, 'USD'::text, 'EUR'::text, 'GBP'::text, 'ARS'::text, 'CLP'::text, 'COP'::text, 'MXN'::text, 'PYG'::text, 'UYU'::text]))",
         "name": "deals_currency_lista",
         "on_delete": null,
         "on_update": null,
@@ -29365,7 +29391,7 @@
         "schema": "public",
         "table": "deals",
         "type": "CHECK",
-        "validated": false
+        "validated": true
       },
       {
         "columns": [
@@ -30631,6 +30657,23 @@
         "table": "ip_allowlist",
         "type": "CHECK",
         "validated": true
+      },
+      {
+        "columns": [
+          "cidr"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (cidr::inet IS NOT NULL) NOT VALID",
+        "name": "ip_allowlist_cidr_inet",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ip_allowlist",
+        "type": "CHECK",
+        "validated": false
       },
       {
         "columns": [
@@ -36277,7 +36320,7 @@
         },
         {
           "active": true,
-          "command": "\n      SELECT net.http_get(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/gmaps-proxy?action=list',headers:=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))));\n  ",
+          "command": "\n      SELECT public.chamar_edge(metodo := 'GET', nome := 'gmaps-proxy?action=list',cabecalhos :=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))));\n  ",
           "database": "postgres",
           "jobid": 28,
           "jobname": "sync-gmaps-jobs",
@@ -36394,7 +36437,7 @@
         },
         {
           "active": true,
-          "command": "\nselect net.http_get(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/public-api/' || p,\n        headers := jsonb_build_object(\n          'x-api-key', (select decrypted_secret from vault.decrypted_secrets where name = 'PUBLIC_API_SMOKE_KEY')\n        ),\n        timeout_milliseconds := 10000\n      )\n      from unnest(array[\n        'me',\n        'companies',\n        'deals',\n        'events',\n        'events?limit=3&action=UPDATE',\n        'events?limit=3&action=INSERT',\n        'stakeholders'\n      ]) as p;\n",
+          "command": "\nselect public.chamar_edge(metodo := 'GET', nome := 'public-api/' || p,\n        cabecalhos := jsonb_build_object(\n          'x-api-key', (select decrypted_secret from vault.decrypted_secrets where name = 'PUBLIC_API_SMOKE_KEY')\n        ),\n        timeout_milliseconds := 10000\n      )\n      from unnest(array[\n        'me',\n        'companies',\n        'deals',\n        'events',\n        'events?limit=3&action=UPDATE',\n        'events?limit=3&action=INSERT',\n        'stakeholders'\n      ]) as p;\n",
           "database": "postgres",
           "jobid": 125,
           "jobname": "public-api-smoke-15min",
@@ -36403,7 +36446,7 @@
         },
         {
           "active": true,
-          "command": "\nselect net.http_get(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/public-api/me',\n        headers := jsonb_build_object(\n          'x-api-key', (select decrypted_secret from vault.decrypted_secrets where name = 'PUBLIC_API_SMOKE_KEY')\n        ),\n        timeout_milliseconds := 10000\n      );\n",
+          "command": "\nselect public.chamar_edge(metodo := 'GET', nome := 'public-api/me',\n        cabecalhos := jsonb_build_object(\n          'x-api-key', (select decrypted_secret from vault.decrypted_secrets where name = 'PUBLIC_API_SMOKE_KEY')\n        ),\n        timeout_milliseconds := 10000\n      );\n",
           "database": "postgres",
           "jobid": 130,
           "jobname": "public-api-warmup-15min",
@@ -36484,7 +36527,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/campaign-dispatch',headers:=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),body:=concat('{\"time\":\"',now(),'\"}')::jsonb);\n  ",
+          "command": "\n    SELECT public.chamar_edge(nome := 'campaign-dispatch',cabecalhos :=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),corpo :=concat('{\"time\":\"',now(),'\"}')::jsonb);\n  ",
           "database": "postgres",
           "jobid": 172,
           "jobname": "campaign-dispatch-10min",
@@ -36493,7 +36536,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/circuit-breaker-alerts',headers:=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),body:=jsonb_build_object('scheduled_at',now()));\n  ",
+          "command": "\n    SELECT public.chamar_edge(nome := 'circuit-breaker-alerts',cabecalhos :=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),corpo :=jsonb_build_object('scheduled_at',now()));\n  ",
           "database": "postgres",
           "jobid": 173,
           "jobname": "circuit-breaker-alerts-every-5min",
@@ -36502,7 +36545,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(\n              url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/cnpj-enrich-worker',\n              headers := jsonb_build_object(\n                'Content-Type', 'application/json',\n                'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n                'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n              ),\n              body := jsonb_build_object('trigger','cron','at',now())\n            );\n  ",
+          "command": "\n    SELECT public.chamar_edge(nome := 'cnpj-enrich-worker',\n              cabecalhos := jsonb_build_object(\n                'Content-Type', 'application/json',\n                'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n                'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n              ),\n              corpo := jsonb_build_object('trigger','cron','at',now())\n            );\n  ",
           "database": "postgres",
           "jobid": 174,
           "jobname": "cnpj-enrich-worker-every-2min",
@@ -36511,7 +36554,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/dlq-alerts',headers:=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),body:='{}'::jsonb);\n  ",
+          "command": "\n    SELECT public.chamar_edge(nome := 'dlq-alerts',cabecalhos :=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),corpo :='{}'::jsonb);\n  ",
           "database": "postgres",
           "jobid": 175,
           "jobname": "dlq-alerts-15min",
@@ -36520,7 +36563,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/email-poll-replies',headers:=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),body:=concat('{\"time\":\"',now(),'\"}')::jsonb);\n  ",
+          "command": "\n    SELECT public.chamar_edge(nome := 'email-poll-replies',cabecalhos :=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),corpo :=concat('{\"time\":\"',now(),'\"}')::jsonb);\n  ",
           "database": "postgres",
           "jobid": 176,
           "jobname": "email-poll-replies-5min",
@@ -36529,7 +36572,7 @@
         },
         {
           "active": true,
-          "command": "\nSELECT net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/instagram-worker',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'at', now()::text)\n        );\n",
+          "command": "\nSELECT public.chamar_edge(nome := 'instagram-worker',\n          cabecalhos := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          corpo := jsonb_build_object('trigger', 'cron', 'at', now()::text)\n        );\n",
           "database": "postgres",
           "jobid": 177,
           "jobname": "instagram-worker-1min",
@@ -36538,7 +36581,7 @@
         },
         {
           "active": false,
-          "command": "\nselect net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/prune-job-exports',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'retencao_dias', 90, 'at', now()::text)\n        );\n",
+          "command": "\nselect public.chamar_edge(nome := 'prune-job-exports',\n          cabecalhos := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          corpo := jsonb_build_object('trigger', 'cron', 'retencao_dias', 90, 'at', now()::text)\n        );\n",
           "database": "postgres",
           "jobid": 178,
           "jobname": "job-exports-retencao-diaria",
@@ -36547,7 +36590,7 @@
         },
         {
           "active": true,
-          "command": "\nSELECT net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/org-violation-alerts',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'at', now()::text)\n        );\n",
+          "command": "\nSELECT public.chamar_edge(nome := 'org-violation-alerts',\n          cabecalhos := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          corpo := jsonb_build_object('trigger', 'cron', 'at', now()::text)\n        );\n",
           "database": "postgres",
           "jobid": 179,
           "jobname": "org-violation-alerts-5min",
@@ -36556,7 +36599,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/pg-net-watchdog',headers:=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),body:=jsonb_build_object('trigger','cron','ts',now()));\n  ",
+          "command": "\n    SELECT public.chamar_edge(nome := 'pg-net-watchdog',cabecalhos :=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),corpo :=jsonb_build_object('trigger','cron','ts',now()));\n  ",
           "database": "postgres",
           "jobid": 180,
           "jobname": "pg-net-watchdog-30m",
@@ -36565,7 +36608,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/scrape-queue-worker',headers:=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),body:=concat('{\"ts\":\"',now(),'\"}')::jsonb);\n  ",
+          "command": "\n    SELECT public.chamar_edge(nome := 'scrape-queue-worker',cabecalhos :=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),corpo :=concat('{\"ts\":\"',now(),'\"}')::jsonb);\n  ",
           "database": "postgres",
           "jobid": 181,
           "jobname": "process-scrape-queue",
@@ -36574,7 +36617,7 @@
         },
         {
           "active": false,
-          "command": "\n    SELECT net.http_post(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/purge-soft-deleted',headers:=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),body:=concat('{\"time\":\"',now(),'\"}')::jsonb);\n  ",
+          "command": "\n    SELECT public.chamar_edge(nome := 'purge-soft-deleted',cabecalhos :=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),corpo :=concat('{\"time\":\"',now(),'\"}')::jsonb);\n  ",
           "database": "postgres",
           "jobid": 182,
           "jobname": "purge-soft-deleted-daily",
@@ -36583,7 +36626,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/reaper-alerts',headers:=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),body:='{}'::jsonb);\n  ",
+          "command": "\n    SELECT public.chamar_edge(nome := 'reaper-alerts',cabecalhos :=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),corpo :='{}'::jsonb);\n  ",
           "database": "postgres",
           "jobid": 183,
           "jobname": "reaper-alerts-30min",
@@ -36592,7 +36635,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/retry-policy-tuner',headers:=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),body:='{}'::jsonb);\n  ",
+          "command": "\n    SELECT public.chamar_edge(nome := 'retry-policy-tuner',cabecalhos :=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),corpo :='{}'::jsonb);\n  ",
           "database": "postgres",
           "jobid": 184,
           "jobname": "retry-policy-tuner-daily",
@@ -36601,7 +36644,7 @@
         },
         {
           "active": true,
-          "command": "\nSELECT net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/send-scheduled-reports',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'at', now()::text)\n        );\n",
+          "command": "\nSELECT public.chamar_edge(nome := 'send-scheduled-reports',\n          cabecalhos := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          corpo := jsonb_build_object('trigger', 'cron', 'at', now()::text)\n        );\n",
           "database": "postgres",
           "jobid": 185,
           "jobname": "send-scheduled-reports-hourly",
@@ -36610,7 +36653,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/sla-alerts',headers:=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),body:=concat('{\"time\":\"',now(),'\"}')::jsonb);\n  ",
+          "command": "\n    SELECT public.chamar_edge(nome := 'sla-alerts',cabecalhos :=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),corpo :=concat('{\"time\":\"',now(),'\"}')::jsonb);\n  ",
           "database": "postgres",
           "jobid": 186,
           "jobname": "sla-alerts-hourly",
@@ -36619,7 +36662,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/sla-auto-tune',headers:=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),body:=concat('{\"hours\":168,\"min_drift_pct\":20,\"at\":\"',now(),'\"}')::jsonb);\n  ",
+          "command": "\n    SELECT public.chamar_edge(nome := 'sla-auto-tune',cabecalhos :=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),corpo :=concat('{\"hours\":168,\"min_drift_pct\":20,\"at\":\"',now(),'\"}')::jsonb);\n  ",
           "database": "postgres",
           "jobid": 187,
           "jobname": "sla-auto-tune-daily",
@@ -36628,7 +36671,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/vault-cookie-health',headers:=jsonb_build_object('Content-Type','application/json','apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')),body:=jsonb_build_object('trigger','cron','scheduled_at',now()::text));\n  ",
+          "command": "\n    SELECT public.chamar_edge(nome := 'vault-cookie-health',cabecalhos :=jsonb_build_object('Content-Type','application/json','apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')),corpo :=jsonb_build_object('trigger','cron','scheduled_at',now()::text));\n  ",
           "database": "postgres",
           "jobid": 188,
           "jobname": "vault-cookie-health-daily",
@@ -36637,7 +36680,7 @@
         },
         {
           "active": true,
-          "command": "\n    SELECT net.http_post(url:='https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/web-scrape-worker',headers:=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),body:='{}'::jsonb);\n  ",
+          "command": "\n    SELECT public.chamar_edge(nome := 'web-scrape-worker',cabecalhos :=('{\"Content-Type\":\"application/json\"}'::jsonb || jsonb_build_object('apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'), 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'))),corpo :='{}'::jsonb);\n  ",
           "database": "postgres",
           "jobid": 189,
           "jobname": "web-scrape-worker-30s",
@@ -36646,7 +36689,7 @@
         },
         {
           "active": true,
-          "command": "\nselect net.http_post(\n            url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/webhook-dispatcher',\n            headers := jsonb_build_object(\n              'Content-Type', 'application/json',\n              'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n              'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n            ),\n            body := jsonb_build_object('trigger', 'cron', 'at', now()),\n            timeout_milliseconds := 60000\n          );\n",
+          "command": "\nselect public.chamar_edge(nome := 'webhook-dispatcher',\n            cabecalhos := jsonb_build_object(\n              'Content-Type', 'application/json',\n              'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n              'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n            ),\n            corpo := jsonb_build_object('trigger', 'cron', 'at', now()),\n            timeout_milliseconds := 60000\n          );\n",
           "database": "postgres",
           "jobid": 190,
           "jobname": "webhook-dispatcher-1min",
@@ -36655,7 +36698,7 @@
         },
         {
           "active": true,
-          "command": "\nselect net.http_post(\n      url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/sync-espelho',\n      headers := jsonb_build_object(\n        'Content-Type', 'application/json',\n        -- `apikey` e `Authorization` juntos: e o padrao dos outros 47 crons do\n        -- repo. Só o Bearer faz o gateway recusar antes de chegar na function.\n        'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n        'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n      ),\n      body := '{}'::jsonb,\n      timeout_milliseconds := 120000\n    );\n",
+          "command": "\nselect public.chamar_edge(nome := 'sync-espelho',\n      cabecalhos := jsonb_build_object(\n        'Content-Type', 'application/json',\n        -- `apikey` e `Authorization` juntos: e o padrao dos outros 47 crons do\n        -- repo. Só o Bearer faz o gateway recusar antes de chegar na function.\n        'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n        'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n      ),\n      corpo := '{}'::jsonb,\n      timeout_milliseconds := 120000\n    );\n",
           "database": "postgres",
           "jobid": 191,
           "jobname": "sync-espelho-6h",
@@ -36664,7 +36707,7 @@
         },
         {
           "active": true,
-          "command": "\nselect net.http_post(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/workflow-engine?action=run-scheduled&limit=5',\n        headers := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        body := jsonb_build_object('trigger', 'cron', 'at', now()),\n        timeout_milliseconds := 120000\n      );\n",
+          "command": "\nselect public.chamar_edge(nome := 'workflow-engine?action=run-scheduled&limit=5',\n        cabecalhos := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        corpo := jsonb_build_object('trigger', 'cron', 'at', now()),\n        timeout_milliseconds := 120000\n      );\n",
           "database": "postgres",
           "jobid": 193,
           "jobname": "workflow-engine-scheduled-30min",
@@ -36691,7 +36734,7 @@
         },
         {
           "active": true,
-          "command": "\n      select net.http_post(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/workflow-engine?action=resume&limit=10',\n        headers := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        body := jsonb_build_object('trigger', 'cron-resume', 'at', now()),\n        timeout_milliseconds := 120000\n      );\n    ",
+          "command": "\n      select public.chamar_edge(nome := 'workflow-engine?action=resume&limit=10',\n        cabecalhos := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        corpo := jsonb_build_object('trigger', 'cron-resume', 'at', now()),\n        timeout_milliseconds := 120000\n      );\n    ",
           "database": "postgres",
           "jobid": 267,
           "jobname": "workflow-engine-1min",
@@ -36700,7 +36743,7 @@
         },
         {
           "active": true,
-          "command": "\n        SELECT net.http_post(\n          url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/news-signals-collect',\n          headers := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          body := jsonb_build_object('trigger', 'cron', 'at', now(), 'limite', 5)\n        );\n      ",
+          "command": "\n        SELECT public.chamar_edge(nome := 'news-signals-collect',\n          cabecalhos := jsonb_build_object(\n            'Content-Type', 'application/json',\n            'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n            'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n          ),\n          corpo := jsonb_build_object('trigger', 'cron', 'at', now(), 'limite', 5)\n        );\n      ",
           "database": "postgres",
           "jobid": 271,
           "jobname": "news-signals-collect-daily",
@@ -36709,7 +36752,7 @@
         },
         {
           "active": true,
-          "command": "\n  select net.http_post(\n    url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/message-send',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n      'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n    ),\n    body := '{}'::jsonb,\n    timeout_milliseconds := 25000\n  );\n  ",
+          "command": "\n  select public.chamar_edge(nome := 'message-send',\n    cabecalhos := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n      'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n    ),\n    corpo := '{}'::jsonb,\n    timeout_milliseconds := 25000\n  );\n  ",
           "database": "postgres",
           "jobid": 273,
           "jobname": "message-dispatch-5min",
@@ -36718,7 +36761,7 @@
         },
         {
           "active": true,
-          "command": "\n      select net.http_post(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/audit-stream-runner',\n        headers := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        body := jsonb_build_object('trigger', 'cron', 'at', now()),\n        timeout_milliseconds := 120000\n      );\n    ",
+          "command": "\n      select public.chamar_edge(nome := 'audit-stream-runner',\n        cabecalhos := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        corpo := jsonb_build_object('trigger', 'cron', 'at', now()),\n        timeout_milliseconds := 120000\n      );\n    ",
           "database": "postgres",
           "jobid": 275,
           "jobname": "audit-stream-runner-5min",
@@ -36736,7 +36779,7 @@
         },
         {
           "active": true,
-          "command": "\n    with orgs as (\n      select distinct organization_id, provider\n      from public.org_integrations\n      where enabled\n        and provider in ('hubspot', 'salesforce', 'pipedrive')\n    ), chamadas as (\n      select net.http_post(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/' ||\n               (case provider\n                  when 'hubspot' then 'hubspot-sync'\n                  when 'salesforce' then 'salesforce-sync'\n                  else 'pipedrive-sync'\n                end),\n        headers := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        body := jsonb_build_object('org_id', organization_id)\n                || jsonb_build_object('action', 'both'),\n        timeout_milliseconds := 120000\n      ) as req\n      from orgs\n    )\n    select count(*) from chamadas;\n    ",
+          "command": "\n    with orgs as (\n      select distinct organization_id, provider\n      from public.org_integrations\n      where enabled\n        and provider in ('hubspot', 'salesforce', 'pipedrive')\n    ), chamadas as (\n      select public.chamar_edge(nome := '' ||\n               (case provider\n                  when 'hubspot' then 'hubspot-sync'\n                  when 'salesforce' then 'salesforce-sync'\n                  else 'pipedrive-sync'\n                end),\n        cabecalhos := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        corpo := jsonb_build_object('org_id', organization_id)\n                || jsonb_build_object('action', 'both'),\n        timeout_milliseconds := 120000\n      ) as req\n      from orgs\n    )\n    select count(*) from chamadas;\n    ",
           "database": "postgres",
           "jobid": 277,
           "jobname": "crm-sync-6h",
@@ -36754,7 +36797,7 @@
         },
         {
           "active": true,
-          "command": "\n    with orgs as (\n      -- So organizacao que tem conta de e-mail conectada tem agenda para\n      -- sincronizar; as outras gerariam chamada que sai sem fazer nada.\n      select distinct organization_id\n      from public.email_accounts\n      where active\n    ), chamadas as (\n      select net.http_post(\n        url := 'https://pttzwlbidamibjssqiqb.supabase.co/functions/v1/calendar-sync',\n        headers := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        body := jsonb_build_object(\n          'action', 'both',\n          'organization_id', organization_id,\n          'limit', 50\n        ),\n        timeout_milliseconds := 120000\n      ) as req\n      from orgs\n    )\n    select count(*) from chamadas;\n    ",
+          "command": "\n    with orgs as (\n      -- So organizacao que tem conta de e-mail conectada tem agenda para\n      -- sincronizar; as outras gerariam chamada que sai sem fazer nada.\n      select distinct organization_id\n      from public.email_accounts\n      where active\n    ), chamadas as (\n      select public.chamar_edge(nome := 'calendar-sync',\n        cabecalhos := jsonb_build_object(\n          'Content-Type', 'application/json',\n          'apikey', (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY'),\n          'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'SUPABASE_SERVICE_ROLE_KEY')\n        ),\n        corpo := jsonb_build_object(\n          'action', 'both',\n          'organization_id', organization_id,\n          'limit', 50\n        ),\n        timeout_milliseconds := 120000\n      ) as req\n      from orgs\n    )\n    select count(*) from chamadas;\n    ",
           "database": "postgres",
           "jobid": 279,
           "jobname": "calendar-sync-30min",
@@ -37349,7 +37392,7 @@
         ],
         "definition": null,
         "definition_sha": "9ed6b1cee2f6017e",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -37433,7 +37476,7 @@
         "volatility": "stable"
       },
       {
-        "args": "_hours integer, _limit integer",
+        "args": "_hours integer, _limit integer, _incluir_internos boolean",
         "callers": {
           "code": [
             {
@@ -37452,7 +37495,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "8f40775aedae98a8",
+        "definition_sha": "26fd699e519b48b5",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37468,7 +37511,7 @@
         "volatility": "stable"
       },
       {
-        "args": "_hours integer, _bucket_minutes integer",
+        "args": "_hours integer, _bucket_minutes integer, _incluir_internos boolean",
         "callers": {
           "code": [
             {
@@ -37487,7 +37530,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9ead62dc9a99e58e",
+        "definition_sha": "b460f78ef134bca1",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37526,7 +37569,7 @@
         ],
         "definition": null,
         "definition_sha": "b7c91f03e07c7e98",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -37851,13 +37894,8 @@
           "code_total_files": 12,
           "cron": [],
           "db": [
-            "public.cron_http_resumo",
             "public.erase_subject_data",
-            "public.evaluate_partition_policies",
             "public.get_sector_summary",
-            "public.pg_catalog_rls_tables",
-            "public.pg_columns_for_insert",
-            "public.pg_net_health",
             "public.process_due_account_deletions",
             "public.replay_dead_letter_batch",
             "public.replay_instagram_dead_letter_batch",
@@ -37920,11 +37958,16 @@
             "public.capture_dlq_health_snapshots",
             "public.capture_instagram_dlq_health_snapshots",
             "public.capture_web_dlq_health_snapshots",
+            "public.cron_http_resumo",
             "public.evaluate_api_latency_alerts",
             "public.evaluate_circuit_breaker_alerts",
             "public.evaluate_dlq_alerts",
+            "public.evaluate_partition_policies",
             "public.fn_web_scrape_regression_check",
             "public.limpar_restos_de_empresa_apagada",
+            "public.pg_catalog_rls_tables",
+            "public.pg_columns_for_insert",
+            "public.pg_net_health",
             "public.prune_api_latency_snapshots",
             "public.prune_dlq_health_snapshots",
             "public.prune_pg_net_health_snapshots",
@@ -37940,7 +37983,7 @@
         ],
         "definition": null,
         "definition_sha": "516a484cd22c39dd",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -38489,7 +38532,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9968096b2522bec3",
+        "definition_sha": "b0f1477bc5be19f4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -38905,7 +38948,7 @@
         ],
         "definition": null,
         "definition_sha": "f5a6439a4179096b",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -39034,7 +39077,7 @@
         ],
         "definition": null,
         "definition_sha": "a1312478c4965f9d",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -39114,7 +39157,7 @@
         ],
         "definition": null,
         "definition_sha": "6f34edaade94670a",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -39127,6 +39170,67 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "nome text, corpo jsonb, cabecalhos jsonb, timeout_milliseconds integer, metodo text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [
+            "28:sync-gmaps-jobs",
+            "125:public-api-smoke-15min",
+            "130:public-api-warmup-15min",
+            "172:campaign-dispatch-10min",
+            "173:circuit-breaker-alerts-every-5min",
+            "174:cnpj-enrich-worker-every-2min",
+            "175:dlq-alerts-15min",
+            "176:email-poll-replies-5min",
+            "177:instagram-worker-1min",
+            "178:job-exports-retencao-diaria",
+            "179:org-violation-alerts-5min",
+            "180:pg-net-watchdog-30m",
+            "181:process-scrape-queue",
+            "182:purge-soft-deleted-daily",
+            "183:reaper-alerts-30min",
+            "184:retry-policy-tuner-daily",
+            "185:send-scheduled-reports-hourly",
+            "186:sla-alerts-hourly",
+            "187:sla-auto-tune-daily",
+            "188:vault-cookie-health-daily",
+            "189:web-scrape-worker-30s",
+            "190:webhook-dispatcher-1min",
+            "191:sync-espelho-6h",
+            "193:workflow-engine-scheduled-30min",
+            "267:workflow-engine-1min",
+            "271:news-signals-collect-daily",
+            "273:message-dispatch-5min",
+            "275:audit-stream-runner-5min",
+            "277:crm-sync-6h",
+            "279:calendar-sync-30min"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Unico caminho das rotinas agendadas ate as edge functions. Endereco vem do segredo SUPABASE_URL do Vault; sem ele nao chama nada. So o dono do banco executa.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "79245bb7591f6d5c",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "chamar_edge",
+        "owner": "postgres",
+        "returns": "bigint",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "_api_key_id uuid, _limit integer",
@@ -40095,7 +40199,7 @@
         ],
         "definition": null,
         "definition_sha": "fc7d8b2c3628d631",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -40140,7 +40244,7 @@
         ],
         "definition": null,
         "definition_sha": "11a2e4565d9c5423",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -40310,6 +40414,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_org uuid, p_de uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E031: quantos registros reatribuir_registros moveria, inclusive os private/team. Admin-only.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "cb228cd428a63f79",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "contar_registros_do_membro",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "_org_id uuid, _from timestamp with time zone, _to timestamp with time zone, _action text, _table_name text, _actor_id uuid",
         "callers": {
           "code": [
@@ -40383,7 +40517,7 @@
         ],
         "definition": null,
         "definition_sha": "f51903e52d94592d",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -40494,12 +40628,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Resumo por rotina das chamadas HTTP do cron nas ultimas p_horas (1..168), para a tela de Monitoramento. Requer service_role ou admin.",
+        "comment": "Resumo por rotina das chamadas HTTP do cron nas ultimas p_horas (1..168), para a tela de Monitoramento. Requer service_role ou administrador da plataforma.",
         "config": [
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "8feae613bde46b71",
+        "definition_sha": "d599d26be558d612",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -41484,7 +41618,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "6793e79afb95c126",
+        "definition_sha": "a0ee9f8eb087dd86",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -41605,7 +41739,7 @@
         ],
         "definition": null,
         "definition_sha": "558dd078209da85f",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -41838,7 +41972,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "e7cf6953e24b1443",
+        "definition_sha": "65852f19dfb20249",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42524,7 +42658,7 @@
         ],
         "definition": null,
         "definition_sha": "b5d0a4fd1b88f24a",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -43031,6 +43165,70 @@
       {
         "args": "",
         "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.api_keys.guard_api_key_interna"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f2947e22554f06e2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "guard_api_key_interna",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.organizations.trg_organizations_dono_so_pela_rotina"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "400377fe6692934c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "guard_dono_da_organizacao",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
           "code": [
             {
               "file": "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql",
@@ -43343,6 +43541,7 @@
             "public.audit_stream_delete",
             "public.audit_stream_save",
             "public.audit_stream_set_active",
+            "public.contar_registros_do_membro",
             "public.count_audit_logs",
             "public.create_dsar_request",
             "public.dismiss_retry_advisory",
@@ -43387,7 +43586,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5577e74afd66d986",
+        "definition_sha": "66798a18e2182a04",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -43787,7 +43986,7 @@
         ],
         "definition": null,
         "definition_sha": "a807542b5d30b300",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -43823,7 +44022,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "72e97060d072d3f0",
+        "definition_sha": "be39189742417c8a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -43958,7 +44157,7 @@
         ],
         "definition": null,
         "definition_sha": "8b19270a798aa68c",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -44185,7 +44384,7 @@
         ],
         "definition": null,
         "definition_sha": "c26b76d6ca0afd63",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -44253,7 +44452,7 @@
         ],
         "definition": null,
         "definition_sha": "679419bf51571b37",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -44290,7 +44489,7 @@
         ],
         "definition": null,
         "definition_sha": "0a3bbd8875c9dde3",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -44327,7 +44526,7 @@
         ],
         "definition": null,
         "definition_sha": "e32760fe07caee1b",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -44364,7 +44563,7 @@
         ],
         "definition": null,
         "definition_sha": "70b9ac044c5782ab",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -44403,7 +44602,7 @@
         ],
         "definition": null,
         "definition_sha": "15ee815cd5cddb2d",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -45029,7 +45228,7 @@
         ],
         "definition": null,
         "definition_sha": "8269abcbe47290fe",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -45122,6 +45321,38 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.api_request_logs.marcar_log_de_chave_interna"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "e19aeac1749b7090",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "marcar_log_de_chave_interna",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -45293,7 +45524,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "18acaefb693986a4",
+        "definition_sha": "7fa353c143c383e2",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -45924,7 +46155,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "91c94b73a350d786",
+        "definition_sha": "81c941c467826f98",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -45967,7 +46198,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "5616aa668fe6b904",
+        "definition_sha": "52cbfda61a6d915d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -46006,8 +46237,8 @@
           "search_path=public, net, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "df74a9fca6845209",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "731e5b65d3770ae1",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -46042,7 +46273,7 @@
         ],
         "definition": null,
         "definition_sha": "e4c4ce6c33f71554",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -46114,7 +46345,7 @@
         ],
         "definition": null,
         "definition_sha": "d084fbc2fb0353b5",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -46240,7 +46471,7 @@
         ],
         "definition": null,
         "definition_sha": "9923153e444ef465",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -46455,7 +46686,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "533f9ad0cd35e62f",
+        "definition_sha": "62a5d25ce57a1b26",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -47752,7 +47983,7 @@
         ],
         "definition": null,
         "definition_sha": "2b0b32144ddfbc4f",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -47980,12 +48211,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "A7: move empresas/negocios/tarefas/atividades de um membro para outro dentro da org. Admin-only.",
+        "comment": "A7/E031: move empresas/negocios/tarefas/atividades/campanhas de um membro (ou ex-membro) para um membro da org. Admin-only.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0121ea95a4e7f617",
+        "definition_sha": "a4b7308b027b482b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -48385,7 +48616,7 @@
         ],
         "definition": null,
         "definition_sha": "c6b098ba55cb182f",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -48430,7 +48661,7 @@
         ],
         "definition": null,
         "definition_sha": "c7bb73558a9aa87d",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -48708,7 +48939,7 @@
         ],
         "definition": null,
         "definition_sha": "88ec933cff2d96e6",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -49073,12 +49304,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Consulta somente leitura para diagnostico, chamada so pela edge mcp-query com service_role. Aceita SELECT/WITH de instrucao unica e recusa escrita, DDL e leitura de vault/auth/pg_authid (A-001).",
+        "comment": "Consulta somente leitura para diagnostico, chamada so pela edge mcp-query com service_role. Roda como mcp_leitor, que so le public e catalogos: sem vault nem auth (A-001).",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "8aa29ab6436b1d72",
+        "definition_sha": "a11e1674f2977bd6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -49086,7 +49317,7 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "run_readonly_query",
-        "owner": "postgres",
+        "owner": "mcp_leitor",
         "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
@@ -49847,7 +50078,7 @@
         ],
         "definition": null,
         "definition_sha": "10f255ac68070ab8",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -49935,7 +50166,7 @@
         ],
         "definition": null,
         "definition_sha": "0bf3d7aad212d09d",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -50818,7 +51049,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "db8a24325e31e4cd",
+        "definition_sha": "ce139d7291f49f8c",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -50862,7 +51093,7 @@
         ],
         "definition": null,
         "definition_sha": "79efaa8a1019c142",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -51405,7 +51636,8 @@
         {
           "acl": [
             "authenticated=arwd/postgres",
-            "ci_guards_ro=r/postgres"
+            "ci_guards_ro=r/postgres",
+            "mcp_leitor=r/postgres"
           ],
           "object_type": "tables",
           "owner_role": "postgres",
@@ -51630,13 +51862,6 @@
         {
           "arguments": "_recipient_id uuid, _next_step integer, _next_action_at timestamp with time zone, _completed boolean, _error text",
           "function_name": "advance_recipient_step",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_recipient_id uuid, _next_step integer, _next_action_at timestamp with time zone, _completed boolean, _error text",
-          "function_name": "advance_recipient_step",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -51663,37 +51888,30 @@
           "schema": "public"
         },
         {
-          "arguments": "_hours integer, _limit integer",
+          "arguments": "_hours integer, _limit integer, _incluir_internos boolean",
           "function_name": "api_latency_stats",
           "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
         {
-          "arguments": "_hours integer, _limit integer",
+          "arguments": "_hours integer, _limit integer, _incluir_internos boolean",
           "function_name": "api_latency_stats",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
         },
         {
-          "arguments": "_hours integer, _bucket_minutes integer",
+          "arguments": "_hours integer, _bucket_minutes integer, _incluir_internos boolean",
           "function_name": "api_latency_trend",
           "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
         {
-          "arguments": "_hours integer, _bucket_minutes integer",
+          "arguments": "_hours integer, _bucket_minutes integer, _incluir_internos boolean",
           "function_name": "api_latency_trend",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_org_id uuid",
-          "function_name": "api_org_quota",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -51771,13 +51989,6 @@
           "arguments": "",
           "function_name": "assert_service_or_admin",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "",
-          "function_name": "assert_service_or_platform_admin",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -52015,13 +52226,6 @@
         {
           "arguments": "",
           "function_name": "capture_db_health_snapshot",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "",
-          "function_name": "capture_db_health_snapshot",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -52043,13 +52247,6 @@
         {
           "arguments": "p_hours integer",
           "function_name": "capture_sla_snapshot",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "p_hours integer",
-          "function_name": "capture_sla_snapshot",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -52058,13 +52255,6 @@
           "arguments": "",
           "function_name": "capture_web_dlq_health_snapshots",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "",
-          "function_name": "chamada_de_servico",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -52309,21 +52499,7 @@
         {
           "arguments": "_deal_id uuid",
           "function_name": "compute_deal_prediction",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_deal_id uuid",
-          "function_name": "compute_deal_prediction",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_stakeholder_id uuid",
-          "function_name": "compute_lead_score",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -52377,6 +52553,20 @@
           "schema": "public"
         },
         {
+          "arguments": "p_org uuid, p_de uuid",
+          "function_name": "contar_registros_do_membro",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "p_org uuid, p_de uuid",
+          "function_name": "contar_registros_do_membro",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
           "arguments": "_org_id uuid, _from timestamp with time zone, _to timestamp with time zone, _action text, _table_name text, _actor_id uuid",
           "function_name": "count_audit_logs",
           "grantee": "authenticated",
@@ -52387,13 +52577,6 @@
           "arguments": "_org_id uuid, _from timestamp with time zone, _to timestamp with time zone, _action text, _table_name text, _actor_id uuid",
           "function_name": "count_audit_logs",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_window_minutes integer",
-          "function_name": "count_recent_org_violations",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -52729,13 +52912,6 @@
         {
           "arguments": "_org_id uuid, _subject_email text, _subject_user_id uuid, _reason text, _subject_handles text[], _subject_urls text[]",
           "function_name": "erase_subject_data",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_org_id uuid, _subject_email text, _subject_user_id uuid, _reason text, _subject_handles text[], _subject_urls text[]",
-          "function_name": "erase_subject_data",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -52946,13 +53122,6 @@
         {
           "arguments": "_threshold numeric",
           "function_name": "fn_web_scrape_regression_check",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_threshold numeric",
-          "function_name": "fn_web_scrape_regression_check",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -53120,6 +53289,20 @@
         },
         {
           "arguments": "",
+          "function_name": "guard_api_key_interna",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
+          "function_name": "guard_dono_da_organizacao",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
           "function_name": "guard_soft_delete_apenas_admin",
           "grantee": "service_role",
           "privileges": "EXECUTE",
@@ -53240,13 +53423,6 @@
         {
           "arguments": "_user_id uuid",
           "function_name": "ip_blocked_org",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_user_id uuid",
-          "function_name": "ip_blocked_org",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -53289,13 +53465,6 @@
         {
           "arguments": "_org_id uuid, _ip text",
           "function_name": "is_ip_allowed",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_org_id uuid, _ip text",
-          "function_name": "is_ip_allowed",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -53311,13 +53480,6 @@
           "arguments": "_org_id uuid, _user_id uuid",
           "function_name": "is_org_member",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "",
-          "function_name": "is_places_api_new_enabled",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -53345,21 +53507,7 @@
         {
           "arguments": "_org_id uuid",
           "function_name": "lead_score_amostra",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_org_id uuid",
-          "function_name": "lead_score_amostra",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_org_id uuid, _pesos jsonb",
-          "function_name": "lead_score_bruto",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -53373,13 +53521,6 @@
         {
           "arguments": "_stakeholder_id uuid, _pesos jsonb",
           "function_name": "lead_score_bruto_stakeholder",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_stakeholder_id uuid, _pesos jsonb",
-          "function_name": "lead_score_bruto_stakeholder",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -53387,21 +53528,7 @@
         {
           "arguments": "_stakeholder_id uuid",
           "function_name": "lead_score_com_modelo",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_stakeholder_id uuid",
-          "function_name": "lead_score_com_modelo",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_stakeholder_id uuid",
-          "function_name": "lead_score_features",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -53576,13 +53703,6 @@
         {
           "arguments": "_organization_id uuid, _phase text, _status text, _level text, _message text, _failure_reason text, _error_detail text, _source text, _workflow_id uuid, _run_id uuid, _scrape_job_id uuid, _queue_task_id uuid, _step_name text, _step_index integer, _http_status integer, _transient boolean, _duration_ms integer, _attempt integer, _max_attempts integer, _correlation_id uuid, _worker_id text, _metadata jsonb",
           "function_name": "log_automation_event",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_organization_id uuid, _phase text, _status text, _level text, _message text, _failure_reason text, _error_detail text, _source text, _workflow_id uuid, _run_id uuid, _scrape_job_id uuid, _queue_task_id uuid, _step_name text, _step_index integer, _http_status integer, _transient boolean, _duration_ms integer, _attempt integer, _max_attempts integer, _correlation_id uuid, _worker_id text, _metadata jsonb",
-          "function_name": "log_automation_event",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -53611,6 +53731,13 @@
         {
           "arguments": "",
           "function_name": "log_queue_sla_change",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
+          "function_name": "marcar_log_de_chave_interna",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -53884,21 +54011,7 @@
         {
           "arguments": "_window_hours integer",
           "function_name": "pg_net_health",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_window_hours integer",
-          "function_name": "pg_net_health",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_admin_id uuid, _cooldown_minutes integer",
-          "function_name": "pg_net_watchdog_should_notify",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -53919,13 +54032,6 @@
         {
           "arguments": "_org_id uuid",
           "function_name": "pii_active_rules",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_org_id uuid",
-          "function_name": "pii_active_rules",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -53955,13 +54061,6 @@
           "arguments": "_value text",
           "function_name": "pii_hash",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_org_id uuid, _data jsonb",
-          "function_name": "pii_redact_jsonb",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -54269,13 +54368,6 @@
         {
           "arguments": "_user_id uuid, _type text",
           "function_name": "quer_notificacao",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_user_id uuid, _type text",
-          "function_name": "quer_notificacao",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -54423,21 +54515,7 @@
         {
           "arguments": "_deal_id uuid",
           "function_name": "refresh_deal_prediction",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_deal_id uuid",
-          "function_name": "refresh_deal_prediction",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_stakeholder_id uuid",
-          "function_name": "refresh_lead_score",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -54515,13 +54593,6 @@
           "arguments": "_organization_id uuid, _limit integer",
           "function_name": "replay_dead_letter_batch",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "p_organization_id uuid, p_dlq_ids uuid[], p_limit integer, p_actor uuid, p_reason text",
-          "function_name": "replay_instagram_dead_letter_batch",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -54641,6 +54712,13 @@
           "arguments": "_advisory_id uuid",
           "function_name": "rollback_retry_advisory",
           "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "query text, max_rows integer",
+          "function_name": "run_readonly_query",
+          "grantee": "mcp_leitor",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -54906,13 +54984,6 @@
         {
           "arguments": "",
           "function_name": "system_recovery_health",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "",
-          "function_name": "system_recovery_health",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -54921,13 +54992,6 @@
           "arguments": "",
           "function_name": "tg_mirror_set_updated_at",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_key_id uuid",
-          "function_name": "touch_api_key",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -55130,13 +55194,6 @@
         {
           "arguments": "_key_hash text",
           "function_name": "verify_api_key",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_key_hash text",
-          "function_name": "verify_api_key",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -55220,6 +55277,12 @@
           "table": "account_deletion_requests"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "account_deletion_requests"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -55238,6 +55301,12 @@
           "table": "agent_chat_messages"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "agent_chat_messages"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55256,6 +55325,12 @@
           "table": "api_keys"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "api_keys"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55274,6 +55349,12 @@
           "table": "api_latency_alert_history"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "api_latency_alert_history"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55292,6 +55373,12 @@
           "table": "api_latency_alert_settings"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "api_latency_alert_settings"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55310,6 +55397,12 @@
           "table": "api_latency_snapshots"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "api_latency_snapshots"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55328,6 +55421,12 @@
           "table": "api_org_rate_limits"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "api_org_rate_limits"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -55346,6 +55445,12 @@
           "table": "api_rate_limits"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "api_rate_limits"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -55364,6 +55469,12 @@
           "table": "api_request_logs"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "api_request_logs"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55382,6 +55493,12 @@
           "table": "apollo_rate_state"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "apollo_rate_state"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55400,6 +55517,12 @@
           "table": "apollo_search_cache"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "apollo_search_cache"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55418,6 +55541,12 @@
           "table": "audit_log_stream_deliveries"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "audit_log_stream_deliveries"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -55436,6 +55565,12 @@
           "table": "audit_log_streams"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "audit_log_streams"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -55454,6 +55589,12 @@
           "table": "audit_logs"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "audit_logs"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55472,6 +55613,12 @@
           "table": "auth_rate_limits"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "auth_rate_limits"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55490,6 +55637,12 @@
           "table": "automation_alerts"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "automation_alerts"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55508,6 +55661,12 @@
           "table": "automation_execution_logs"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "automation_execution_logs"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55526,6 +55685,12 @@
           "table": "automation_steps"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "automation_steps"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55544,6 +55709,12 @@
           "table": "bi_embed_tokens"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "bi_embed_tokens"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -55562,6 +55733,12 @@
           "table": "bulk_imports"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "bulk_imports"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -55580,6 +55757,12 @@
           "table": "campaign_events"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "campaign_events"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55598,6 +55781,12 @@
           "table": "campaign_meetings"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "campaign_meetings"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -55616,6 +55805,12 @@
           "table": "campaign_messages"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "campaign_messages"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55634,6 +55829,12 @@
           "table": "campaign_recipients"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "campaign_recipients"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55652,6 +55853,12 @@
           "table": "campaign_replies"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "campaign_replies"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55670,6 +55877,12 @@
           "table": "campaign_warmup_state"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "campaign_warmup_state"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -55688,6 +55901,12 @@
           "table": "campaigns"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "campaigns"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55706,6 +55925,12 @@
           "table": "changelog_entries"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "changelog_entries"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -55724,6 +55949,12 @@
           "table": "circuit_breaker_alert_history"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "circuit_breaker_alert_history"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55742,6 +55973,12 @@
           "table": "circuit_breaker_alert_settings"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "circuit_breaker_alert_settings"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55760,6 +55997,12 @@
           "table": "circuit_breaker_snapshots"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "circuit_breaker_snapshots"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -55778,6 +56021,12 @@
           "table": "circuit_breakers"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "circuit_breakers"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55796,6 +56045,12 @@
           "table": "client_error_reports"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "client_error_reports"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -55814,6 +56069,12 @@
           "table": "cnpj_enrich_cache"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "cnpj_enrich_cache"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55832,6 +56093,12 @@
           "table": "cnpj_enrich_queue"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "cnpj_enrich_queue"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55850,6 +56117,12 @@
           "table": "cnpj_enrich_rate_state"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "cnpj_enrich_rate_state"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55868,6 +56141,12 @@
           "table": "companies"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "companies"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55881,6 +56160,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "company_lifecycle_history"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "company_lifecycle_history"
@@ -55904,6 +56189,12 @@
           "table": "company_reviews"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "company_reviews"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55917,6 +56208,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "company_score_history"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "company_score_history"
@@ -55940,6 +56237,12 @@
           "table": "consent_records"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "consent_records"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -55958,6 +56261,12 @@
           "table": "consentimento_atual"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "consentimento_atual"
+        },
+        {
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -55965,6 +56274,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "cron_http_archive"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "cron_http_archive"
@@ -55983,6 +56298,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "cron_job_esperado"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "cron_job_esperado"
@@ -56001,6 +56322,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "dashboard_layouts"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "dashboard_layouts"
@@ -56024,6 +56351,12 @@
           "table": "data_subject_requests"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "data_subject_requests"
+        },
+        {
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56031,6 +56364,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "db_health_snapshots"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "db_health_snapshots"
@@ -56049,6 +56388,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "deal_activities"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "deal_activities"
@@ -56067,6 +56412,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "deal_lost_reason_stats"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "deal_lost_reason_stats"
@@ -56085,6 +56436,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "deal_lost_reasons"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "deal_lost_reasons"
@@ -56103,6 +56460,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "deal_predictions"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "deal_predictions"
@@ -56121,6 +56484,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "deal_stages"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "deal_stages"
@@ -56139,6 +56508,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "deal_task_calendar_links"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "deal_task_calendar_links"
@@ -56157,6 +56532,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "deal_tasks"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "deal_tasks"
@@ -56175,6 +56556,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "deals"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "deals"
@@ -56193,6 +56580,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "dlq_alert_history"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "dlq_alert_history"
@@ -56211,6 +56604,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "dlq_alert_settings"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "dlq_alert_settings"
@@ -56229,6 +56628,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "dlq_health_snapshots"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "dlq_health_snapshots"
@@ -56252,6 +56657,12 @@
           "table": "email_accounts"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "email_accounts"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56270,6 +56681,12 @@
           "table": "email_suppressions"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "email_suppressions"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56288,6 +56705,12 @@
           "table": "email_sync_log"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "email_sync_log"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56306,6 +56729,12 @@
           "table": "email_template_stats"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "email_template_stats"
+        },
+        {
           "grantee": "service_role",
           "privileges": "SELECT",
           "schema": "public",
@@ -56324,6 +56753,12 @@
           "table": "email_templates"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "email_templates"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56342,6 +56777,12 @@
           "table": "enrichment_provider_pricing"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "enrichment_provider_pricing"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56360,6 +56801,12 @@
           "table": "enrichment_provider_runs"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "enrichment_provider_runs"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56378,6 +56825,12 @@
           "table": "feature_flags"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "feature_flags"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56396,6 +56849,12 @@
           "table": "health_checks"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "health_checks"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56414,6 +56873,12 @@
           "table": "idempotency_keys"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "idempotency_keys"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56432,6 +56897,12 @@
           "table": "incidents"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "incidents"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56450,6 +56921,12 @@
           "table": "instagram_scrape_dead_letter"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "instagram_scrape_dead_letter"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56468,6 +56945,12 @@
           "table": "instagram_scrape_queue"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "instagram_scrape_queue"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56486,6 +56969,12 @@
           "table": "instagram_scrape_results"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "instagram_scrape_results"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56504,6 +56993,12 @@
           "table": "intent_signals"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "intent_signals"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56522,6 +57017,12 @@
           "table": "ip_allowlist"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "ip_allowlist"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56540,6 +57041,12 @@
           "table": "ipc_config"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "ipc_config"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56558,6 +57065,12 @@
           "table": "job_exports"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "job_exports"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56576,6 +57089,12 @@
           "table": "lead_score_models"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lead_score_models"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56594,6 +57113,12 @@
           "table": "lead_scores"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lead_scores"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56612,6 +57137,12 @@
           "table": "login_attempts"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "login_attempts"
+        },
+        {
           "grantee": "service_role",
           "privileges": "SELECT",
           "schema": "public",
@@ -56630,6 +57161,12 @@
           "table": "lusha_contacts"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lusha_contacts"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56648,6 +57185,12 @@
           "table": "lusha_credit_usage_log"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lusha_credit_usage_log"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56666,6 +57209,12 @@
           "table": "lusha_dm_search_history"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lusha_dm_search_history"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56684,6 +57233,12 @@
           "table": "lusha_search_sessions"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lusha_search_sessions"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56702,6 +57257,12 @@
           "table": "message_channels"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "message_channels"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56720,6 +57281,12 @@
           "table": "message_logs"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "message_logs"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56738,6 +57305,12 @@
           "table": "mirror_carriers"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "mirror_carriers"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56756,6 +57329,12 @@
           "table": "mirror_contacts"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "mirror_contacts"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56774,6 +57353,12 @@
           "table": "mirror_employees"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "mirror_employees"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56792,6 +57377,12 @@
           "table": "mirror_origins"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "mirror_origins"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56810,6 +57401,12 @@
           "table": "mirror_suppliers"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "mirror_suppliers"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56828,6 +57425,12 @@
           "table": "next_best_actions"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "next_best_actions"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56846,6 +57449,12 @@
           "table": "notifications"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "notifications"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56864,6 +57473,12 @@
           "table": "oauth_sandbox_snapshots"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "oauth_sandbox_snapshots"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56882,6 +57497,12 @@
           "table": "oauth_state_nonces"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "oauth_state_nonces"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56900,6 +57521,12 @@
           "table": "oracle_rate_limits"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "oracle_rate_limits"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -56907,6 +57534,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "oracle_v2_health"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "oracle_v2_health"
@@ -56924,6 +57557,12 @@
           "table": "org_credit_budgets"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "org_credit_budgets"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56942,6 +57581,12 @@
           "table": "org_function_rate_limits"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "org_function_rate_limits"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56960,6 +57605,12 @@
           "table": "org_integrations"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "org_integrations"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -56978,6 +57629,12 @@
           "table": "org_leaderboard"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "org_leaderboard"
+        },
+        {
           "grantee": "service_role",
           "privileges": "SELECT",
           "schema": "public",
@@ -56996,6 +57653,12 @@
           "table": "org_proxies"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "org_proxies"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57014,6 +57677,12 @@
           "table": "org_retry_policies"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "org_retry_policies"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57032,6 +57701,12 @@
           "table": "org_scrape_rate_limits"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "org_scrape_rate_limits"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57050,6 +57725,12 @@
           "table": "org_violation_alert_settings"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "org_violation_alert_settings"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57068,6 +57749,12 @@
           "table": "org_violation_alerts"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "org_violation_alerts"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57086,6 +57773,12 @@
           "table": "organization_invites"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "organization_invites"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57104,6 +57797,12 @@
           "table": "organization_members"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "organization_members"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57122,6 +57821,12 @@
           "table": "organizations"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "organizations"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57134,6 +57839,12 @@
           "table": "organizations_deleted_audit"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "organizations_deleted_audit"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -57152,6 +57863,12 @@
           "table": "partition_advisories"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "partition_advisories"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57170,6 +57887,12 @@
           "table": "partition_policies"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "partition_policies"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57188,6 +57911,12 @@
           "table": "pg_net_health_snapshots"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "pg_net_health_snapshots"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57206,6 +57935,12 @@
           "table": "pii_redaction_rules"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "pii_redaction_rules"
+        },
+        {
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57213,6 +57948,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "places_api_usage"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "places_api_usage"
@@ -57231,6 +57972,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "plans"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "plans"
@@ -57254,6 +58001,12 @@
           "table": "profiles"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "profiles"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57267,6 +58020,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "public_api_event_stream"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "public_api_event_stream"
@@ -57285,6 +58044,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "push_subscriptions"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "push_subscriptions"
@@ -57303,6 +58068,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "qa_ingest_tokens"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "qa_ingest_tokens"
@@ -57321,6 +58092,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "qa_reaper_runs"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "qa_reaper_runs"
@@ -57339,6 +58116,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "qa_test_runs"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "qa_test_runs"
@@ -57357,6 +58140,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "queue_sla_defaults"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "queue_sla_defaults"
@@ -57375,6 +58164,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "queue_sla_history"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "queue_sla_history"
@@ -57393,6 +58188,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "reaper_alert_history"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "reaper_alert_history"
@@ -57411,6 +58212,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "reaper_alert_settings"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "reaper_alert_settings"
@@ -57429,6 +58236,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "retry_policy_advisories"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "retry_policy_advisories"
@@ -57447,6 +58260,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "robots_cache"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "robots_cache"
@@ -57465,6 +58284,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "role_permissions"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "role_permissions"
@@ -57483,6 +58308,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "sales_goal_progress"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "sales_goal_progress"
@@ -57501,6 +58332,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "sales_goals"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "sales_goals"
@@ -57519,6 +58356,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "sales_goals_detailed"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "sales_goals_detailed"
@@ -57542,6 +58385,12 @@
           "table": "satisfaction_responses"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "satisfaction_responses"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -57560,6 +58409,12 @@
           "table": "satisfaction_stats"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "satisfaction_stats"
+        },
+        {
           "grantee": "service_role",
           "privileges": "SELECT",
           "schema": "public",
@@ -57578,6 +58433,12 @@
           "table": "satisfaction_surveys"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "satisfaction_surveys"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -57596,6 +58457,12 @@
           "table": "scheduled_report_runs"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "scheduled_report_runs"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -57614,6 +58481,12 @@
           "table": "scheduled_reports"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "scheduled_reports"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -57632,6 +58505,12 @@
           "table": "scrape_dead_letter"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "scrape_dead_letter"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57650,6 +58529,12 @@
           "table": "scrape_jobs"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "scrape_jobs"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57668,6 +58553,12 @@
           "table": "scrape_queue"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "scrape_queue"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57686,6 +58577,12 @@
           "table": "scrape_results"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "scrape_results"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57704,6 +58601,12 @@
           "table": "scrape_worker_state"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "scrape_worker_state"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -57722,6 +58625,12 @@
           "table": "sla_alert_history"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "sla_alert_history"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57740,6 +58649,12 @@
           "table": "sla_alert_settings"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "sla_alert_settings"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57758,6 +58673,12 @@
           "table": "sla_autotune_runs"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "sla_autotune_runs"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57776,6 +58697,12 @@
           "table": "sla_snapshots"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "sla_snapshots"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -57789,6 +58716,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "stakeholders"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "stakeholders"
@@ -57812,6 +58745,12 @@
           "table": "team_members"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "team_members"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -57830,6 +58769,12 @@
           "table": "teams"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "teams"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -57848,6 +58793,12 @@
           "table": "user_roles"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "user_roles"
+        },
+        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -57855,6 +58806,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "v_extensions_audit"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "v_extensions_audit"
@@ -57872,13 +58829,31 @@
           "table": "v_lusha_cache_stats"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "v_lusha_cache_stats"
+        },
+        {
           "grantee": "ci_guards_ro",
           "privileges": "SELECT",
           "schema": "public",
           "table": "v_lux_enrichment_health"
         },
         {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "v_lux_enrichment_health"
+        },
+        {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "v_sec_definer_anon_grants"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "v_sec_definer_anon_grants"
@@ -57897,6 +58872,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "vault_cookie_alert_history"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "vault_cookie_alert_history"
@@ -57915,6 +58896,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "vault_cookie_snapshots"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "vault_cookie_snapshots"
@@ -57933,6 +58920,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "warmup_profiles"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "warmup_profiles"
@@ -57951,6 +58944,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "web_scrape_dead_letter"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "web_scrape_dead_letter"
@@ -57969,6 +58968,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "web_scrape_queue"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "web_scrape_queue"
@@ -57987,6 +58992,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "web_scrape_results"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "web_scrape_results"
@@ -58005,6 +59016,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "webhook_deliveries"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "webhook_deliveries"
@@ -58023,6 +59040,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "webhooks"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "webhooks"
@@ -58041,6 +59064,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "workflow_run_events"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "workflow_run_events"
@@ -58059,6 +59088,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "workflow_runs"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "workflow_runs"
@@ -58077,6 +59112,12 @@
         },
         {
           "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "workflows"
+        },
+        {
+          "grantee": "mcp_leitor",
           "privileges": "SELECT",
           "schema": "public",
           "table": "workflows"
@@ -58559,21 +59600,6 @@
       },
       {
         "columns": [
-          "api_key_id",
-          "window_start"
-        ],
-        "definition": "CREATE INDEX idx_api_rate_limits_window ON public.api_rate_limits USING btree (api_key_id, window_start DESC)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_api_rate_limits_window",
-        "predicate": null,
-        "schema": "public",
-        "table": "api_rate_limits"
-      },
-      {
-        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX api_request_logs_pkey ON public.api_request_logs USING btree (id)",
@@ -58916,20 +59942,6 @@
         "is_valid": true,
         "method": "btree",
         "name": "auth_rate_limits_pkey",
-        "predicate": null,
-        "schema": "public",
-        "table": "auth_rate_limits"
-      },
-      {
-        "columns": [
-          "identifier"
-        ],
-        "definition": "CREATE INDEX idx_auth_rate_limits_identifier ON public.auth_rate_limits USING btree (identifier)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_auth_rate_limits_identifier",
         "predicate": null,
         "schema": "public",
         "table": "auth_rate_limits"
@@ -59449,6 +60461,34 @@
         "is_valid": true,
         "method": "btree",
         "name": "campaign_meetings_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "campaign_meetings"
+      },
+      {
+        "columns": [
+          "campaign_id"
+        ],
+        "definition": "CREATE INDEX idx_campaign_meetings_campaign_id ON public.campaign_meetings USING btree (campaign_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_campaign_meetings_campaign_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "campaign_meetings"
+      },
+      {
+        "columns": [
+          "deal_id"
+        ],
+        "definition": "CREATE INDEX idx_campaign_meetings_deal_id ON public.campaign_meetings USING btree (deal_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_campaign_meetings_deal_id",
         "predicate": null,
         "schema": "public",
         "table": "campaign_meetings"
@@ -60935,6 +61975,20 @@
       },
       {
         "columns": [
+          "created_by"
+        ],
+        "definition": "CREATE INDEX idx_consent_records_created_by ON public.consent_records USING btree (created_by)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_consent_records_created_by",
+        "predicate": null,
+        "schema": "public",
+        "table": "consent_records"
+      },
+      {
+        "columns": [
           "company_id",
           "created_at"
         ],
@@ -60945,6 +61999,20 @@
         "method": "btree",
         "name": "idx_consent_records_empresa",
         "predicate": "(company_id IS NOT NULL)",
+        "schema": "public",
+        "table": "consent_records"
+      },
+      {
+        "columns": [
+          "stakeholder_id"
+        ],
+        "definition": "CREATE INDEX idx_consent_records_stakeholder_id ON public.consent_records USING btree (stakeholder_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_consent_records_stakeholder_id",
+        "predicate": null,
         "schema": "public",
         "table": "consent_records"
       },
@@ -61448,6 +62516,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "deal_tasks_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "deal_tasks"
+      },
+      {
+        "columns": [
+          "assigned_to"
+        ],
+        "definition": "CREATE INDEX idx_deal_tasks_assigned_to ON public.deal_tasks USING btree (assigned_to)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_deal_tasks_assigned_to",
         "predicate": null,
         "schema": "public",
         "table": "deal_tasks"
@@ -62147,6 +63229,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "feature_flags_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "feature_flags"
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "definition": "CREATE INDEX idx_feature_flags_organization_id ON public.feature_flags USING btree (organization_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_feature_flags_organization_id",
         "predicate": null,
         "schema": "public",
         "table": "feature_flags"
@@ -63624,6 +64720,20 @@
       },
       {
         "columns": [
+          "created_by"
+        ],
+        "definition": "CREATE INDEX idx_message_channels_created_by ON public.message_channels USING btree (created_by)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_message_channels_created_by",
+        "predicate": null,
+        "schema": "public",
+        "table": "message_channels"
+      },
+      {
+        "columns": [
           "organization_id",
           "channel"
         ],
@@ -63668,6 +64778,20 @@
       },
       {
         "columns": [
+          "channel_id"
+        ],
+        "definition": "CREATE INDEX idx_message_logs_channel_id ON public.message_logs USING btree (channel_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_message_logs_channel_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "message_logs"
+      },
+      {
+        "columns": [
           "organization_id",
           "created_at"
         ],
@@ -63693,6 +64817,20 @@
         "method": "btree",
         "name": "idx_message_logs_status",
         "predicate": "(status = ANY (ARRAY['queued'::text, 'sending'::text, 'failed'::text]))",
+        "schema": "public",
+        "table": "message_logs"
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "definition": "CREATE INDEX idx_message_logs_user_id ON public.message_logs USING btree (user_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_message_logs_user_id",
+        "predicate": null,
         "schema": "public",
         "table": "message_logs"
       },
@@ -64112,6 +65250,20 @@
         "predicate": null,
         "schema": "public",
         "table": "oauth_sandbox_snapshots"
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "definition": "CREATE INDEX idx_oauth_state_nonces_organization_id ON public.oauth_state_nonces USING btree (organization_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_oauth_state_nonces_organization_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "oauth_state_nonces"
       },
       {
         "columns": [
@@ -64547,6 +65699,20 @@
       },
       {
         "columns": [
+          "plan_id"
+        ],
+        "definition": "CREATE INDEX idx_organizations_plan_id ON public.organizations USING btree (plan_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_organizations_plan_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "organizations"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX organizations_pkey ON public.organizations USING btree (id)",
@@ -64771,21 +65937,6 @@
         "predicate": null,
         "schema": "public",
         "table": "pii_redaction_rules"
-      },
-      {
-        "columns": [
-          "organization_id",
-          "month"
-        ],
-        "definition": "CREATE INDEX places_api_usage_org_month_idx ON public.places_api_usage USING btree (organization_id, month DESC)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "places_api_usage_org_month_idx",
-        "predicate": null,
-        "schema": "public",
-        "table": "places_api_usage"
       },
       {
         "columns": [
@@ -65457,20 +66608,6 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_satisfaction_responses_survey",
-        "predicate": null,
-        "schema": "public",
-        "table": "satisfaction_responses"
-      },
-      {
-        "columns": [
-          "token"
-        ],
-        "definition": "CREATE INDEX idx_satisfaction_responses_token ON public.satisfaction_responses USING btree (token)",
-        "is_primary": false,
-        "is_unique": false,
-        "is_valid": true,
-        "method": "btree",
-        "name": "idx_satisfaction_responses_token",
         "predicate": null,
         "schema": "public",
         "table": "satisfaction_responses"
@@ -67236,18 +68373,6 @@
         "severity": "ALTA"
       },
       {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.v_extensions_audit",
-        "severity": "ALTA"
-      },
-      {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.v_sec_definer_anon_grants",
-        "severity": "ALTA"
-      },
-      {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.cnpj_enrich_cache",
@@ -67288,72 +68413,6 @@
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.qa_ingest_tokens",
         "severity": "MÉDIA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['campaign_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.campaign_meetings.campaign_meetings_campaign_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['deal_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.campaign_meetings.campaign_meetings_deal_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.consent_records.consent_records_created_by_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['stakeholder_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.consent_records.consent_records_stakeholder_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['assigned_to']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.deal_tasks.deal_tasks_assigned_to_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['organization_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.feature_flags.feature_flags_organization_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.message_channels.message_channels_created_by_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['channel_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.message_logs.message_logs_channel_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.message_logs.message_logs_user_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['organization_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.oauth_state_nonces.oauth_state_nonces_organization_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['plan_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.organizations.organizations_plan_id_fkey",
-        "severity": "BAIXA"
       },
       {
         "code": "policy_auth_fn_not_wrapped",
@@ -69380,13 +70439,13 @@
       {
         "code": "realtime_replica_identity",
         "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
-        "object": "public.automation_execution_logs",
+        "object": "public.automation_steps",
         "severity": "INFO"
       },
       {
         "code": "realtime_replica_identity",
         "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
-        "object": "public.companies",
+        "object": "public.deals",
         "severity": "INFO"
       },
       {
@@ -69398,19 +70457,19 @@
       {
         "code": "realtime_replica_identity",
         "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
-        "object": "public.scrape_dead_letter",
+        "object": "public.notifications",
         "severity": "INFO"
       },
       {
         "code": "realtime_replica_identity",
         "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
-        "object": "public.scrape_jobs",
+        "object": "public.scrape_results",
         "severity": "INFO"
       },
       {
         "code": "realtime_replica_identity",
         "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
-        "object": "public.scrape_queue",
+        "object": "public.workflows",
         "severity": "INFO"
       },
       {
@@ -72187,6 +73246,114 @@
         "statements": 11,
         "statements_sha": "353dcae9f35713cd",
         "version": "20261226021500"
+      },
+      {
+        "name": "revoga_funcoes_so_de_servidor_e016",
+        "statements": 1,
+        "statements_sha": "96654bba481554c2",
+        "version": "20261227134000"
+      },
+      {
+        "name": "visoes_de_diagnostico_com_invoker_e023",
+        "statements": 3,
+        "statements_sha": "5592c2500da447c7",
+        "version": "20261227134001"
+      },
+      {
+        "name": "ip_in_cidr_compara_ipv6_como_endereco_a020",
+        "statements": 3,
+        "statements_sha": "845d6203d0af6e3b",
+        "version": "20261227134002"
+      },
+      {
+        "name": "has_org_role_concilia_vinculo_morto_e_gerente_a015",
+        "statements": 1,
+        "statements_sha": "9b4684b8a944011f",
+        "version": "20261227134003"
+      },
+      {
+        "name": "consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001",
+        "statements": 11,
+        "statements_sha": "6939b0381f23dff3",
+        "version": "20261227134004"
+      },
+      {
+        "name": "funcoes_de_plataforma_so_para_admin_da_plataforma_e010",
+        "statements": 6,
+        "statements_sha": "36e0621f9b0ec738",
+        "version": "20261227134005"
+      },
+      {
+        "name": "historico_decisores_empresa_das_linhas_antigas_e053",
+        "statements": 1,
+        "statements_sha": "2da8c820f0960f4d",
+        "version": "20261227134006"
+      },
+      {
+        "name": "valida_moeda_dos_negocios_a038",
+        "statements": 3,
+        "statements_sha": "26ac31c76a9739ca",
+        "version": "20261227134007"
+      },
+      {
+        "name": "indices_repetidos_e_chaves_estrangeiras_a040",
+        "statements": 16,
+        "statements_sha": "b3c8962aad339af8",
+        "version": "20261227134008"
+      },
+      {
+        "name": "cron_parado_sem_alarme_falso_e037",
+        "statements": 4,
+        "statements_sha": "c6ef6c611c22cd67",
+        "version": "20261227134009"
+      },
+      {
+        "name": "webhook_dispara_para_qualquer_membro_e074",
+        "statements": 1,
+        "statements_sha": "a563a1e630b5a3fb",
+        "version": "20261227134010"
+      },
+      {
+        "name": "trafego_de_teste_fora_do_consumo_da_api_e149",
+        "statements": 25,
+        "statements_sha": "bacf68d5effde7e4",
+        "version": "20261227134011"
+      },
+      {
+        "name": "chamar_edge_endereco_no_vault_a141",
+        "statements": 4,
+        "statements_sha": "179cbd5a03580989",
+        "version": "20261227134012"
+      },
+      {
+        "name": "rotinas_http_usam_chamar_edge_a141",
+        "statements": 1,
+        "statements_sha": "b4ab1b4c524840b5",
+        "version": "20261227134013"
+      },
+      {
+        "name": "carteira_com_campanhas_e_dono_so_pela_rotina_e031",
+        "statements": 14,
+        "statements_sha": "4805039f8826fb12",
+        "version": "20261227134014"
+      },
+      {
+        "name": "descreve_3_tabelas_e_2_visoes_e148",
+        "statements": 5,
+        "statements_sha": "7934906167f366bd",
+        "version": "20261227134015"
+      },
+      {
+        "name": "realtime_publica_tabelas_da_tela_e035",
+        "statements": 1,
+        "statements_sha": "b3c9865b186b7aa6",
+        "version": "20261227134016"
+      },
+      {
+        "name": "sessoes_lusha_iguais_a_producao_a036",
+        "statements": 8,
+        "statements_sha": "53a57c35693dda91",
+        "version": "20261227134017"
       }
     ],
     "policies": [
@@ -77071,12 +78238,27 @@
         {
           "publication": "supabase_realtime",
           "schema": "public",
+          "table": "automation_steps"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
           "table": "companies"
         },
         {
           "publication": "supabase_realtime",
           "schema": "public",
+          "table": "deals"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
           "table": "lusha_dm_search_history"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "notifications"
         },
         {
           "publication": "supabase_realtime",
@@ -77092,6 +78274,16 @@
           "publication": "supabase_realtime",
           "schema": "public",
           "table": "scrape_queue"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "scrape_results"
+        },
+        {
+          "publication": "supabase_realtime",
+          "schema": "public",
+          "table": "workflows"
         },
         {
           "publication": "supabase_realtime_messages_publication",
@@ -77188,6 +78380,18 @@
         "superuser": false
       },
       {
+        "bypass_rls": true,
+        "config": null,
+        "conn_limit": -1,
+        "create_db": false,
+        "create_role": false,
+        "inherit": true,
+        "login": false,
+        "member_of": [],
+        "name": "mcp_leitor",
+        "superuser": false
+      },
+      {
         "bypass_rls": false,
         "config": null,
         "conn_limit": -1,
@@ -77214,6 +78418,8 @@
           "authenticated",
           "authenticator",
           "ci_guards_ro",
+          "mcp_leitor",
+          "mcp_leitor",
           "pg_create_subscription",
           "pg_monitor",
           "pg_read_all_data",
@@ -77737,7 +78943,7 @@
         "parent": null,
         "partition_bound": null,
         "partition_key": null,
-        "replica_identity": "default",
+        "replica_identity": "full",
         "rls_enabled": true,
         "rls_forced": false,
         "schema": "public"
@@ -77938,7 +79144,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Histórico do estado dos disjuntores por serviço externo: fechado, aberto ou meio aberto, quantidade de falhas e limite. Gravado por rotina do servidor e lido no monitoramento pelo administrador da plataforma.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -78037,7 +79243,7 @@
         "parent": null,
         "partition_bound": null,
         "partition_key": null,
-        "replica_identity": "default",
+        "replica_identity": "full",
         "rls_enabled": true,
         "rls_forced": false,
         "schema": "public"
@@ -78358,7 +79564,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Histórico das tentativas de sincronização de cada conta de e-mail: resultado, mensagens varridas e gravadas, nova tentativa, necessidade de reconectar, erro e duração.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -78973,7 +80179,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Alertas de organização que passou do limite de violações de isolamento (OrgMismatchError) numa janela de tempo: quantidade, tabelas mais atingidas e resultado do envio pelo webhook security.org_violation_threshold.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -79417,7 +80623,7 @@
         "parent": null,
         "partition_bound": null,
         "partition_key": null,
-        "replica_identity": "default",
+        "replica_identity": "full",
         "rls_enabled": true,
         "rls_forced": false,
         "schema": "public"
@@ -79432,7 +80638,7 @@
         "parent": null,
         "partition_bound": null,
         "partition_key": null,
-        "replica_identity": "default",
+        "replica_identity": "full",
         "rls_enabled": true,
         "rls_forced": false,
         "schema": "public"
@@ -79447,7 +80653,7 @@
         "parent": null,
         "partition_bound": null,
         "partition_key": null,
-        "replica_identity": "default",
+        "replica_identity": "full",
         "rls_enabled": true,
         "rls_forced": false,
         "schema": "public"
@@ -79814,6 +81020,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER guard_api_key_interna BEFORE INSERT OR UPDATE ON api_keys FOR EACH ROW EXECUTE FUNCTION guard_api_key_interna()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.guard_api_key_interna",
+        "level": "ROW",
+        "name": "guard_api_key_interna",
+        "schema": "public",
+        "status": "enabled",
+        "table": "api_keys",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON api_keys FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
         "events": "UPDATE",
         "function": "public.guard_soft_delete_apenas_admin",
@@ -79866,6 +81083,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "api_rate_limits",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER marcar_log_de_chave_interna BEFORE INSERT ON api_request_logs FOR EACH ROW EXECUTE FUNCTION marcar_log_de_chave_interna()",
+        "events": "INSERT",
+        "function": "public.marcar_log_de_chave_interna",
+        "level": "ROW",
+        "name": "marcar_log_de_chave_interna",
+        "schema": "public",
+        "status": "enabled",
+        "table": "api_request_logs",
         "timing": "BEFORE"
       },
       {
@@ -81310,6 +82538,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER trg_organizations_dono_so_pela_rotina BEFORE UPDATE ON organizations FOR EACH ROW WHEN (old.owner_id IS DISTINCT FROM new.owner_id) EXECUTE FUNCTION guard_dono_da_organizacao()",
+        "events": "UPDATE",
+        "function": "public.guard_dono_da_organizacao",
+        "level": "ROW",
+        "name": "trg_organizations_dono_so_pela_rotina",
+        "schema": "public",
+        "status": "enabled",
+        "table": "organizations",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_seed_role_permissions AFTER INSERT ON organizations FOR EACH ROW EXECUTE FUNCTION seed_role_permissions()",
         "events": "INSERT",
         "function": "public.seed_role_permissions",
@@ -82185,6 +83424,11 @@
         "created_at": "2026-11-21T17:58:57.274375+00:00",
         "description": "chave para crons internos chamarem edge functions com gate service_role",
         "name": "SUPABASE_SERVICE_ROLE_KEY"
+      },
+      {
+        "created_at": "2026-12-27T15:26:16.617540+00:00",
+        "description": "Endereco deste projeto, usado por public.chamar_edge",
+        "name": "SUPABASE_URL"
       }
     ],
     "views": [
@@ -82292,7 +83536,7 @@
         "security_invoker": false
       },
       {
-        "comment": "Meta de vendas com o realizado ja calculado: alvo, atingido, percentual e o nome do responsavel.",
+        "comment": "Meta de vendas com o realizado ja calculado: alvo, atingido, percentual e o nome do responsavel. Executa como dono (precisa de profiles para o nome); as linhas saem de sales_goal_progress, que filtra pela organizacao de quem consulta, via is_org_member.",
         "definition": " SELECT p.goal_id,\n    p.organization_id,\n    p.owner_id,\n    p.period,\n    p.period_start,\n    p.metric,\n    p.target,\n    p.achieved,\n    p.pct,\n    pr.full_name AS owner_name,\n    g.created_at,\n    g.updated_at,\n    p.achieved_by_currency\n   FROM sales_goal_progress p\n     JOIN sales_goals g ON g.id = p.goal_id\n     LEFT JOIN profiles pr ON pr.id = p.owner_id;",
         "depends_on": [
           "public.profiles",
@@ -82325,16 +83569,18 @@
         "security_invoker": true
       },
       {
-        "comment": "Auditoria de extens�es PostgreSQL. Identifica candidatas � migra��o para schema extensions. Consultar antes de executar migra��o de extens�es. ADR-009.",
+        "comment": "Auditoria de extensões PostgreSQL. Identifica candidatas à migração para o schema extensions. Consultar antes de executar migração de extensões. ADR-009.",
         "definition": " SELECT e.extname AS extension_name,\n    n.nspname AS \"current_schema\",\n    e.extversion AS version,\n        CASE n.nspname\n            WHEN 'public'::name THEN '??  Em public - candidata � migra��o para extensions'::text\n            WHEN 'extensions'::name THEN '?  J� no schema correto'::text\n            ELSE '??  Outro schema - OK'::text\n        END AS status,\n        CASE e.extname\n            WHEN 'uuid-ossp'::name THEN '?? CR�TICO: n�o mover sem atualizar SET search_path em todas as fun��es SECURITY DEFINER'::text\n            WHEN 'pg_trgm'::name THEN '?? Mov�vel: verificar �ndices GIN/GIST existentes antes'::text\n            WHEN 'unaccent'::name THEN '?? Mov�vel: sem efeitos colaterais esperados'::text\n            WHEN 'pgcrypto'::name THEN '?? Mov�vel: verificar chamadas a crypt(), digest()'::text\n            WHEN 'pg_cron'::name THEN '?? CR�TICO: n�o mover - cron roda como postgres superuser'::text\n            ELSE '?? Avaliar individualmente'::text\n        END AS migration_risk\n   FROM pg_extension e\n     JOIN pg_namespace n ON e.extnamespace = n.oid\n  ORDER BY (\n        CASE n.nspname\n            WHEN 'public'::name THEN 0\n            ELSE 1\n        END), e.extname;",
         "depends_on": [],
         "kind": "view",
         "name": "v_extensions_audit",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       },
       {
         "comment": "Aproveitamento do cache do Oraculo: contatos com e-mail e telefone, acertos de cache, pendentes, erros e idade media dos dados.",
@@ -82369,18 +83615,20 @@
         "security_invoker": true
       },
       {
-        "comment": "Detecta fun��es SECURITY DEFINER com grant EXECUTE para anon. Zero linhas = postura segura. Usado pelo CI (check-function-grants.sh). ADR-009",
+        "comment": "Detecta funções SECURITY DEFINER com grant EXECUTE para anon. O conjunto esperado está em scripts/sql/security-definer-allowlist.txt e o CI (scripts/check-anon-grants-view.sh) falha se divergir. ADR-009.",
         "definition": " SELECT n.nspname AS schema_name,\n    p.proname AS function_name,\n    pg_get_function_identity_arguments(p.oid) AS function_args,\n    r.rolname AS grantee_role,\n    'EXECUTE'::text AS privilege_type,\n        CASE\n            WHEN r.rolname = 'anon'::name THEN '?? CR�TICO'::text\n            WHEN r.rolname = 'authenticated'::name AND p.prosecdef THEN '?? REVISAR'::text\n            ELSE '?? OK'::text\n        END AS risk_level,\n    now() AS checked_at\n   FROM pg_proc p\n     JOIN pg_namespace n ON p.pronamespace = n.oid\n     JOIN pg_auth_members am ON am.roleid = (( SELECT pg_roles.oid\n           FROM pg_roles\n          WHERE pg_roles.rolname = 'anon'::name))\n     JOIN pg_roles r ON r.oid = am.roleid\n  WHERE p.prosecdef = true AND n.nspname = 'public'::name AND has_function_privilege('anon'::name, p.oid, 'execute'::text)\n  ORDER BY (\n        CASE\n            WHEN r.rolname = 'anon'::name THEN '?? CR�TICO'::text\n            WHEN r.rolname = 'authenticated'::name AND p.prosecdef THEN '?? REVISAR'::text\n            ELSE '?? OK'::text\n        END), n.nspname, p.proname;",
         "depends_on": [
           "pg_catalog.pg_roles"
         ],
         "kind": "view",
         "name": "v_sec_definer_anon_grants",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       }
     ],
     "webhooks": []

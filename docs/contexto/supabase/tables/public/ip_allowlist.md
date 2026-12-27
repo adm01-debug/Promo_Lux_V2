@@ -32,6 +32,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | ip_allowlist_cidr_format | CHECK | `CHECK (cidr ~ '^((25[0-5]\|2[0-4][0-9]\|1[0-9]{2}\|[1-9]?[0-9])\.){3}(25[0-5]\|2[0-4][0-9]\|1[0-9]{2}\|[1-9]?[0-9])(/(3[0-2]\|[12]?[0-9]))?$'::text OR POSITION((':'::text) IN (cidr)) > 0 AND cidr ~ '^[0-9a-fA-F:]+(/[0-9]{1,3})?$'::text)` |  |  | sim |
+| ip_allowlist_cidr_inet | CHECK | `CHECK (cidr::inet IS NOT NULL) NOT VALID` |  |  | não |
 | ip_allowlist_org_cidr_key | UNIQUE | `UNIQUE (organization_id, cidr)` |  |  | sim |
 | ip_allowlist_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | ip_allowlist_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
@@ -72,4 +73,5 @@
 |---|---|
 | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | ci_guards_ro | SELECT |
+| mcp_leitor | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -9,7 +9,7 @@ declare
   v_role text;
 begin
   v_role := coalesce(
-    current_setting('request.jwt.claim.role', true),
+    nullif(current_setting('request.jwt.claim.role', true), ''),
     (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role')
   );
 
