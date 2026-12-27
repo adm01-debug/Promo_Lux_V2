@@ -45,6 +45,7 @@ sem tocar no CHANGELOG.
 
 ### Testado
 
+- **Matriz de cenários (E171)**: cada um dos 139 cenários de `docs/qa/02-CENARIOS.md` diz qual teste o cobre hoje; 86 ficam como executados e os 10 sem teste de maior impacto estão listados.
 - **Campanha e webhook (E168)**: testes do portão do disparo manual, da decisão do entregador de webhook para cada resposta, do reenvio manual e do filtro de organização dos proxies; guarda local `scripts/check-rastreio-campanha.sh`.
 - **CNPJ, cookie da Lusha e perfil ideal (E167)**: testes do cache e da fila de CNPJ, da classificação do cookie, do limite único de lead qualificado (mapa, tabela e relatório) e de duas abas no perfil ideal; guarda local `scripts/check-perfil-ideal.sh`.
 - **Filas e alertas (E162)**: testes que executam as funções de verdade cobrem o enfileiramento do Instagram e da raspagem (organização, pedido repetido), o alerta da fila de erros e o ajuste de retentativa; o guarda do reaper passa a cobrir webhook, CNPJ e contato travados.
