@@ -2,12 +2,12 @@ import type { WorkflowStep } from "@/components/automation/WorkflowEditor";
 
 // Modelos prontos de workflow (gap E8 do `02-gaps-enterprise.md`).
 //
-// O motor (`supabase/functions/workflow-engine`) executa as fases
-// `scrape`, `enrich` e `ipc_score` — `_shared/workflow-phases.ts`. Os passos
-// `email`, `wait`, `condition`, `notify`, `webhook` e `tag` existem no editor
-// mas **não são executados** hoje, então nenhum modelo here usa esses tipos:
-// entregar um modelo que não roda seria vender mentira ao usuário. Todos os
-// modelos abaixo rodam de verdade no pipeline.
+// O motor (`supabase/functions/workflow-engine`) executa as fases `scrape`,
+// `enrich` e `ipc_score` — `_shared/workflow-phases.ts` — e também os passos de
+// ação (`_shared/workflow-steps.ts`, `executarPassosDeAcao`): `email`, `wait`,
+// `condition`, `filter`, `notify`, `webhook` e `tag`. Antes desta etapa o
+// comentário dizia o contrário e nenhum modelo usava passo de ação, então o
+// modelo de cadência abaixo (e-mail, espera e condição) não existia.
 
 export interface WorkflowTemplate {
   id: string;
@@ -59,6 +59,27 @@ export const WORKFLOW_TEMPLATES: WorkflowTemplate[] = [
     passos: [
       passo("t4-coleta", "scrape", "Coletar nicho", "scrape", { keywords: "gráfica rápida", limit: "20" }),
       passo("t4-filtro", "filter", "Só score ICP ≥ 50", "ipc_score", { field: "ipc_score", operator: "gte", value: "50" }),
+    ],
+  },
+  {
+    // O `wait` no meio faz o motor pausar o run e retomar sozinho
+    // (`_shared/workflow-steps.ts` → `pausadoEm`), que é o que separa
+    // cadência de um disparo único.
+    id: "cadencia-email",
+    nome: "Cadência por e-mail",
+    descricao: "Qualifica o lead, manda o primeiro e-mail, espera dois dias e envia o retorno só para quem abriu.",
+    passos: [
+      passo("t5-filtro", "filter", "Só score ICP ≥ 60", "ipc_score", { field: "ipc_score", operator: "gte", value: "60" }),
+      passo("t5-email", "email", "Primeiro contato", "ipc_score", {
+        subject: "Uma ideia de brinde para {nome_fantasia}",
+        body: "Olá! Vi que a {nome_fantasia} atua em {cidade} e preparei uma sugestão de brinde personalizado. Posso enviar?",
+      }),
+      passo("t5-espera", "wait", "Aguardar 2 dias", "ipc_score", { amount: "2", unit: "days" }),
+      passo("t5-condicao", "condition", "Abriu o e-mail?", "ipc_score", { field: "email_opened", operator: "eq", value: "true" }),
+      passo("t5-retorno", "email", "Retorno para quem abriu", "ipc_score", {
+        subject: "Re: Uma ideia de brinde para {nome_fantasia}",
+        body: "Voltei porque acredito que essa ideia faz sentido para a {nome_fantasia}. Quer que eu mande o orçamento?",
+      }),
     ],
   },
 ];
