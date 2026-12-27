@@ -77,6 +77,7 @@ sem tocar no CHANGELOG.
 - **Diagnóstico do banco**: as visões de extensões e de funções abertas a visitante voltam a mostrar o texto com acentos.
 - **Listas mais leves**: regras de acesso de empresas, contatos, resultados de raspagem, auditoria e avisos identificam o usuário uma vez por consulta; migration nova fora desse padrão reprova.
 - **Aviso de rotina com erro**: aponta a rotina que falhou, cobre recusa, falha de conexão e rotina de banco com erro, e chega ao administrador da plataforma quando nenhuma empresa ligou o alerta.
+<<<<<<< HEAD
 - **Empresa obrigatória**: registro novo de alerta, importação, layout, previsão, exportação, nota de contato, busca de decisores e relatório agendado exige a empresa; sem empresa ativa o layout do painel fica só no navegador.
 - **Automações**: fluxo feito só de ações (e-mail, espera, condição, aviso, webhook, tag) não dispara mais coleta, enriquecimento nem pontuação; o filtro "Mantém quem tem e-mail ou telefone" passa a filtrar de verdade; fluxos antigos não mostram mais "Tipo de passo desconhecido" na coleta e no salvamento.
 - **Segundo fator**: com a exigência ligada, administrador sem o código do autenticador também não grava webhooks, integrações, matriz de papéis e tokens de BI, nem roda as rotinas de administração.
@@ -87,6 +88,9 @@ sem tocar no CHANGELOG.
 - **Sino**: avisos de automação (concluída, falhou e passo de notificação) passam a ser gravados e aparecem como "Automação".
 ### Adicionado
 - **Empresa obrigatória**: registro novo de alerta, importação, layout, previsão, exportação, nota de contato, busca de decisores e relatório agendado exige a empresa; sem empresa ativa o layout do painel fica só no navegador.
+=======
+- **Empresa obrigatória**: registro novo de alerta, importação, previsão, exportação, nota de contato, busca de decisores e relatório agendado exige a empresa.
+>>>>>>> af4f497e3 (fix(banco): layout do painel segue com empresa opcional por ora)
 - **Registros sem empresa**: linhas antigas de nota de contato, previsão, exportação, importação, layout, alerta e relatório agendado ganham a empresa quando há vínculo sem ambiguidade; relatório que ganhar empresa fica pausado.
 - **Acesso ao banco**: membro removido perde o papel na organização; rotinas de servidor e de plataforma fechadas para usuário comum; consulta de diagnóstico sem acesso a cofre, login ou chave de serviço. PR #860.
 - **Automações e integrações**: webhook dispara para mudança de qualquer membro e a entrega sai; leitura de sites de terceiros com limite de tamanho; rotina parada deixa de dar alarme falso. PR #860.

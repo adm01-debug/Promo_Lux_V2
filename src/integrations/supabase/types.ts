@@ -2370,7 +2370,7 @@ export type Database = {
           created_at: string
           dashboard_key: string
           id: string
-          organization_id: string
+          organization_id: string | null
           updated_at: string
           user_id: string
           widgets: Json
@@ -2379,7 +2379,7 @@ export type Database = {
           created_at?: string
           dashboard_key?: string
           id?: string
-          organization_id: string
+          organization_id?: string | null
           updated_at?: string
           user_id?: string
           widgets?: Json
@@ -2388,7 +2388,7 @@ export type Database = {
           created_at?: string
           dashboard_key?: string
           id?: string
-          organization_id?: string
+          organization_id?: string | null
           updated_at?: string
           user_id?: string
           widgets?: Json

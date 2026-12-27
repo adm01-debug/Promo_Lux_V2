@@ -1,9 +1,10 @@
 -- E022 (A-024): registro novo nao nasce sem empresa. Depende da E021 (20261227140500).
 --
--- Seis tabelas passam a NOT NULL. automation_alerts e lusha_dm_search_history
+-- Cinco tabelas passam a NOT NULL. automation_alerts e lusha_dm_search_history
 -- ganham a mesma exigencia como CHECK: os tipos do app ainda as tratam como
 -- opcionais. retry_policy_advisories fica opcional: sem empresa = sugestao
--- global, gravada pelo ajustador de retentativas.
+-- global, gravada pelo ajustador de retentativas. dashboard_layouts fica opcional
+-- ate a tela deixar de gravar sem empresa (arquivo em outra PR aberta).
 --
 -- Se sobrar linha antiga sem empresa numa tabela, a regra entra como gatilho de
 -- gravacao nova e sai um WARNING; nada e apagado. Nao e CHECK NOT VALID porque
@@ -37,7 +38,6 @@ BEGIN
   FOR _t IN
     SELECT * FROM (VALUES
       ('bulk_imports', true),
-      ('dashboard_layouts', true),
       ('deal_predictions', true),
       ('job_exports', true),
       ('lead_scores', true),
@@ -77,6 +77,8 @@ COMMENT ON COLUMN public.audit_logs.organization_id IS
   'Opcional (E022): acao que nao pertence a uma empresa (conta do usuario, plataforma).';
 COMMENT ON COLUMN public.client_error_reports.organization_id IS
   'Opcional (E022): erro de navegador antes do login ou de usuario sem vinculo.';
+COMMENT ON COLUMN public.dashboard_layouts.organization_id IS
+  'Opcional (E022): a tela ainda grava layout sem empresa ativa.';
 COMMENT ON COLUMN public.deal_lost_reasons.organization_id IS
   'Opcional (E022): as regras de acesso so mostram a usuarios as linhas com empresa.';
 COMMENT ON COLUMN public.feature_flags.organization_id IS
