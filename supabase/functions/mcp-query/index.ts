@@ -131,8 +131,10 @@ function isReadOnly(sql: string): boolean {
   // Palavra-chave dentro de string literal e dado, nao comando.
   const semStrings = limpo.replace(/'(?:[^']|'')*'/g, "''");
   if (WRITE_KEYWORD.test(semStrings)) return false;
-  // ponto e virgula so pode aparecer no final
-  const semFinal = limpo.replace(/;\s*$/, "");
+  // ponto e virgula so pode aparecer no final. Olha o texto ORIGINAL, o que vai
+  // para o banco: `stripComments` toma o `--` de `"--"` ou `$$--$$` por
+  // comentario e apagaria o `;` que vem depois.
+  const semFinal = sql.trim().replace(/;\s*$/, "");
   if (semFinal.includes(";")) return false;
   return true;
 }
