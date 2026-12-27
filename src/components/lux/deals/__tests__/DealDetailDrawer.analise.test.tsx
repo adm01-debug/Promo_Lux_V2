@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { DealDetailDrawer } from "../DealDetailDrawer";
 
@@ -9,6 +9,11 @@ import { DealDetailDrawer } from "../DealDetailDrawer";
 const estado = vi.hoisted(() => ({
   atividades: [] as Array<Record<string, unknown>>,
 }));
+
+const toastError = vi.hoisted(() => vi.fn());
+const invocarEdge = vi.hoisted(() => vi.fn());
+
+vi.mock("sonner", () => ({ toast: { error: toastError } }));
 
 vi.mock("@/hooks/useDeals", () => ({
   useDeals: () => ({
@@ -28,7 +33,7 @@ vi.mock("@/hooks/confirm-context", () => ({
   useConfirm: () => vi.fn().mockResolvedValue(false),
 }));
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { functions: { invoke: vi.fn() } },
+  supabase: { functions: { invoke: invocarEdge } },
 }));
 vi.mock("../DealTasksPanel", () => ({ DealTasksPanel: () => null }));
 
@@ -49,6 +54,12 @@ const abrir = () => {
     </QueryClientProvider>,
   );
 };
+
+beforeEach(() => {
+  estado.atividades = [];
+  toastError.mockClear();
+  invocarEdge.mockReset();
+});
 
 describe("análise de conversa no histórico do negócio", () => {
   it("mostra título, conteúdo e selos da análise gravada como ligação", () => {
@@ -90,5 +101,30 @@ describe("análise de conversa no histórico do negócio", () => {
     abrir();
     expect(screen.getByText("Liguei para o cliente")).toBeInTheDocument();
     expect(screen.queryByText("positive")).not.toBeInTheDocument();
+  });
+});
+
+describe("falha ao analisar a conversa com IA", () => {
+  it("avisa o usuário e devolve o botão ao estado habilitado", async () => {
+    invocarEdge.mockResolvedValue({
+      data: null,
+      error: new Error("limite de análises atingido"),
+    });
+    abrir();
+
+    fireEvent.change(screen.getByPlaceholderText("Descreva a atividade..."), {
+      target: { value: "cliente pediu proposta" },
+    });
+    const botao = screen.getByTitle("Analisar com IA");
+    fireEvent.click(botao);
+
+    await waitFor(() => expect(toastError).toHaveBeenCalled());
+    expect(toastError.mock.calls[0][0]).toBe(
+      "Não foi possível analisar a conversa",
+    );
+    expect(toastError.mock.calls[0][1]).toMatchObject({
+      description: "limite de análises atingido",
+    });
+    await waitFor(() => expect(botao).not.toBeDisabled());
   });
 });
