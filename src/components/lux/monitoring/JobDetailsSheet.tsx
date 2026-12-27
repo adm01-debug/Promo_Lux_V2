@@ -3,8 +3,10 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "
 import { useQuery } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { cancelarExecucao, podeTentarDeNovo, tentarExecucaoDeNovo } from "@/lib/api/execucoes";
 import { baixarRelatorioDoJob } from "@/lib/jobReportCsv";
 import { useActiveOrganization } from "@/contexts/active-org-context";
+import { useAuth } from "@/contexts/auth-context";
 import { supabase } from "@/integrations/supabase/client";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
@@ -61,6 +63,7 @@ type JobStage = {
 export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetailsSheetProps) => {
   const { toast } = useToast();
   const { activeOrgId } = useActiveOrganization();
+  const { user } = useAuth();
   const [confirmandoExclusao, setConfirmandoExclusao] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
@@ -165,24 +168,13 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
     try {
       const mensagem = `Sem permissão para ${action === 'delete' ? 'excluir' : 'alterar'} esta execução.`;
       if (action === 'cancel') {
-        const { data, error } = await db
-          .from("scrape_jobs")
-          // A-093: cancelar marca `cancelled` (valor do enum `scrape_job_status`).
-          // Antes gravava `failed`, o que contava cancelamento como falha nos
-          // indicadores de erro do painel.
-          .update({ status: 'cancelled', error_message: 'Cancelado pelo usuário' })
-          .eq("id", jobId)
-          .select("id");
-        if (error) throw error;
-        exigirLinhaGravada(data, mensagem);
+        // E039 (A-087): interrompe a busca no provedor antes de marcar
+        // `cancelled`. Antes só gravava o status e a busca seguia rodando.
+        await cancelarExecucao(job ?? { id: jobId });
       } else if (action === 'retry') {
-        const { data, error } = await db
-          .from("scrape_jobs")
-          .update({ status: 'pending', error_message: null, started_at: null, completed_at: null })
-          .eq("id", jobId)
-          .select("id");
-        if (error) throw error;
-        exigirLinhaGravada(data, mensagem);
+        // E039: reenfileira em `scrape_queue` (o worker só lê essa fila).
+        if (!user?.id) throw new Error("É preciso estar identificado para reenfileirar a execução.");
+        await tentarExecucaoDeNovo(job ?? { id: jobId }, user.id);
       } else if (action === 'delete') {
         const { data, error } = await db.from("scrape_jobs").delete().eq("id", jobId).select("id");
         if (error) throw error;
@@ -518,7 +510,8 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
 
                 {/* Bottom Actions */}
                 <div className="flex gap-3 pt-4">
-                  {job?.status === 'failed' && (
+                  {/* E039: fonte sem apoio do worker não ganha botão que não faz nada. */}
+                  {job?.status === 'failed' && podeTentarDeNovo(job) && (
                     <Button className="flex-1 h-12 rounded-2xl gap-2 shadow-lg shadow-primary/20" onClick={() => handleAction('retry')}>
                       <Play className="h-4 w-4" /> Tentar Novamente (Geral)
                     </Button>
