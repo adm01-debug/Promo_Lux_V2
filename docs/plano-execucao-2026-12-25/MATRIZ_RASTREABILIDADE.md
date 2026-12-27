@@ -179,6 +179,7 @@
 | G02-E1 | Passos do workflow não podem ser arrastados | E102 | – |
 | G02-G11 | Notificação push depende de chave no build da Vercel. | E002, E005, E135 | D32 |
 | G02-G6 | Sincronização com CRM descarta em silêncio conta nova do (…) | E086 | D27 — parte 1 resolvida (aviso na tela do CRM, botão em "enviar e trazer"); partes 2-3 aguardam D27 |
+| A-111 | Tela do Oráculo concentrada num arquivo só | E109, E110, E111 | E111 resolvida (busca e envio ao funil em componentes próprios); E109/E110 seguem pendentes |
 | G02-G9 | WhatsApp Business e SMS prontos e nunca ligados | E133 | D31 |
 | G02-H10 | Envio da trilha de auditoria para sistema externo pronto e (…) | E133 | D31 |
 | G02-H14 | Teste de invasão externo nunca contratado | E198 | D48 |
