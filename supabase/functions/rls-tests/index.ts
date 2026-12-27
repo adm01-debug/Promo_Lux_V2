@@ -161,8 +161,9 @@ Deno.serve(async (req) => {
 
   // Senha descartável por execução. Era fixa ("TestPass123!") em contas REAIS
   // criadas no auth de produção: se a limpeza do fim falhasse, sobrava conta
-  // viva com senha conhecida por quem lesse este arquivo (A-002).
-  const senhaDescartavel = `Aa1!${crypto.randomUUID()}${crypto.randomUUID()}`;
+  // viva com senha conhecida por quem lesse este arquivo (A-002). O Auth recusa
+  // mais de 72 caracteres.
+  const senhaDescartavel = `Aa1!${crypto.randomUUID()}`;
 
   // Helper: create temp user
   async function createTempUser(email: string) {
@@ -207,6 +208,28 @@ Deno.serve(async (req) => {
       results.push({ name: `anon_cannot_insert_${table}`, passed: !!error, detail: error?.message ?? "insert succeeded (BAD)" });
     }
 
+    // ─────────────────────────────────────────────
+    // 3b. Cria duas organizações distintas (uma owned por A, outra por B).
+    // Vem antes dos passos 4-8: desde a matriz de permissões (A-008) quem não
+    // tem organização não insere nada, e usuário novo nasce sem nenhuma.
+    // ─────────────────────────────────────────────
+    const slugA = `rls-org-a-${Date.now()}`;
+    const slugB = `rls-org-b-${Date.now()}`;
+
+    const { data: orgA, error: orgAErr } = await admin
+      .from("organizations")
+      .insert({ name: "RLS Org A", slug: slugA, owner_id: userA.id })
+      .select("id")
+      .single();
+    if (orgAErr) throw new Error(`create orgA: ${orgAErr.message}`);
+
+    const { data: orgB, error: orgBErr } = await admin
+      .from("organizations")
+      .insert({ name: "RLS Org B", slug: slugB, owner_id: userB.id })
+      .select("id")
+      .single();
+    if (orgBErr) throw new Error(`create orgB: ${orgBErr.message}`);
+
     // 4. User A inserts a company; User B cannot see it
     const { data: compA } = await clientA.from("companies").insert({ name: "RLS-Test-A-Co" }).select("id").single();
     const companyIdA = compA?.id;
@@ -240,26 +263,8 @@ Deno.serve(async (req) => {
 
     // ─────────────────────────────────────────────
     // 10. Cross-organization isolation suite
-    // Cria duas organizações distintas (uma owned por A, outra por B)
-    // e valida que membros de uma não enxergam/escrevem na outra.
+    // Valida que membros de uma organização não enxergam/escrevem na outra.
     // ─────────────────────────────────────────────
-    const slugA = `rls-org-a-${Date.now()}`;
-    const slugB = `rls-org-b-${Date.now()}`;
-
-    const { data: orgA, error: orgAErr } = await admin
-      .from("organizations")
-      .insert({ name: "RLS Org A", slug: slugA, owner_id: userA.id })
-      .select("id")
-      .single();
-    if (orgAErr) throw new Error(`create orgA: ${orgAErr.message}`);
-
-    const { data: orgB, error: orgBErr } = await admin
-      .from("organizations")
-      .insert({ name: "RLS Org B", slug: slugB, owner_id: userB.id })
-      .select("id")
-      .single();
-    if (orgBErr) throw new Error(`create orgB: ${orgBErr.message}`);
-
     // Triggers `handle_new_organization` já adiciona o owner como admin.
     // Inserir uma empresa em cada org via service role (bypass RLS) para o setup:
     const { data: orgACompany } = await admin
@@ -439,12 +444,14 @@ Deno.serve(async (req) => {
     // Cleanup orgs
     await admin.from("companies").delete().eq("id", orgACompany!.id);
     await admin.from("companies").delete().eq("id", orgBCompany!.id);
-    await admin.from("organizations").delete().eq("id", orgA.id);
-    await admin.from("organizations").delete().eq("id", orgB.id);
-
-    // Cleanup
     await admin.from("companies").delete().eq("id", companyIdA!);
     if (wfA?.id) await admin.from("workflows").delete().eq("id", wfA.id);
+    // DELETE direto em `organizations` esbarra na FK de audit_logs; só o dono
+    // apaga, pela RPC (sem isso cada execução deixava duas orgs no banco).
+    await clientA.rpc("excluir_workspace", { p_org: orgA.id, p_confirmacao: "RLS Org A" });
+    await clientB.rpc("excluir_workspace", { p_org: orgB.id, p_confirmacao: "RLS Org B" });
+
+    // Cleanup
     await admin.auth.admin.deleteUser(userA.id);
     await admin.auth.admin.deleteUser(userB.id);
 
