@@ -55,13 +55,6 @@ function traduzir(
   return traduzidas;
 }
 
-/** Mensagem já amigável: não passa pela tradução (evita mexer em texto nosso). */
-function direto(mensagem: unknown, opcoes?: ExternalToast) {
-  return (
-    chamar("call", mensagem, opcoes) ?? chamar("default", mensagem, opcoes)
-  );
-}
-
 const toast = Object.assign(
   (mensagem: unknown, opcoes?: ExternalToast) =>
     typeof base === "function"
