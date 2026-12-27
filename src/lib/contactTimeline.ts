@@ -182,3 +182,44 @@ export const ultimoContato = (
 ): CompanyTimelineEntry | null =>
   timeline.find((e) => e.type === "outreach" || e.type === "engagement") ??
   null;
+
+/**
+ * Resumo de uma linha para o cabeçalho do cartão: se a pessoa pediu descadastro
+ * ou revogou o consentimento, o vendedor precisa saber ANTES de escrever. A
+ * pergunta é "posso mandar e-mail para essa pessoa?" sem abrir a gaveta.
+ *
+ * Regra de bloqueio, na ordem em que acontece na prática:
+ * 1. pediu descadastro (`unsubscribe`) — vale mesmo que tenha consentimento;
+ * 2. consentimento revogado — art. 8º, §5º da LGPD;
+ * 3. o e-mail devolveu (`bounce`) — o endereço não existe mais.
+ */
+export const resumoDoContato = (
+  f: FonteTimelineContato,
+): {
+  aberturas: number;
+  respostas: number;
+  bloqueado: boolean;
+  motivoBloqueio: string | null;
+} => {
+  const aberturas = f.eventos.filter((e) => e.event_type === "open").length;
+  const respostas = f.eventos.filter((e) => e.event_type === "reply").length;
+
+  const descadastrou = f.eventos.some((e) => e.event_type === "unsubscribe");
+  const revogado = f.consentimentos.some((c) => c.status === "revogado");
+  const devolveu = f.eventos.some((e) => e.event_type === "bounce");
+
+  const motivoBloqueio = descadastrou
+    ? "Pediu descadastro"
+    : revogado
+      ? "Consentimento revogado"
+      : devolveu
+        ? "E-mail devolveu"
+        : null;
+
+  return {
+    aberturas,
+    respostas,
+    bloqueado: !!motivoBloqueio,
+    motivoBloqueio,
+  };
+};
