@@ -11,7 +11,7 @@ import { join } from "node:path";
  */
 const RAIZ = join(__dirname, "..", "..");
 const ACEITA = /@supabase\/supabase-js@\d+\.\d+\.\d+/g;
-const FLUTUANTE = /@supabase\/supabase-js@\d+(?=\"|'|`|\/|\s|$)/;
+const FLUTUANTE = /@supabase\/supabase-js@\d+(?=["'`/\s]|$)/;
 
 function arquivos(dir: string): string[] {
   const saida: string[] = [];
