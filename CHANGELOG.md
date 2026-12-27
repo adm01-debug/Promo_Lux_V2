@@ -43,6 +43,7 @@ sem tocar no CHANGELOG.
 ### Corrigido
 ### Corrigido
 - **Painel de preferencias de notificacao volta a ser um componente so**: o dialogo que estava copiado dentro da tela do Oraculo passa a ser usado pelo componente proprio, com os mesmos campos e o mesmo salvamento; comportamento igual na tela e 2 testes novos garantem que os ajustes continuam sendo gravados. PR #953.
+- **Registros sem empresa**: linhas antigas de nota de contato, previsao, exportacao, importacao, layout, alerta e relatorio agendado ganham a empresa quando ha vinculo sem ambiguidade; relatorio que ganhar empresa fica pausado (E021).
 - **Erro tecnico do banco nao chega cru a tela**: o painel de erro de dados e mais 29 telas passam a mostrar a mensagem em portugues no lugar do texto tecnico (`permission denied for table ...`, `Forbidden`, `Failed to fetch`); texto sem traducao conhecida continua aparecendo como veio (E047). PR #935.
 - **Sete funcoes de integracao voltam a subir**: `webhook-dispatcher`, `hubspot-sync`, `lead-score-ai`, `email-writer-bulk`, `oracle-push-crm`, `salesforce-sync` e `pipedrive-sync` tinham o mesmo import declarado duas vezes, o que derrubava o boot (`503 BOOT_ERROR`) e deixava o envio de webhooks parado com o cron rodando a cada minuto. O lint de functions passa a reprovar import de valor repetido. PR #925.
 - **Visibilidade por registro volta atras sem dor**: o arquivo de desfazer da mudanca de visibilidade permite reverter em um comando. PR #924.
