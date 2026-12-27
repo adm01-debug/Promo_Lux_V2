@@ -68,6 +68,8 @@ export async function mockSessaoLogada(page: Page, supabaseUrl: string) {
       localStorage.setItem(key, value);
       // Sem isto o tour de boas-vindas cobre a tela e engole o clique.
       localStorage.setItem("lux-onboarding-done", "true");
+      // Idem para o cartão "primeiros passos", que fica por cima do "Buscar".
+      localStorage.setItem("lux-checklist-primeiros-passos-dispensado", "true");
     },
     [`sb-${ref}-auth-token`, JSON.stringify(session)] as const,
   );
