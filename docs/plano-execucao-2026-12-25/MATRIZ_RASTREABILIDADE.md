@@ -74,7 +74,7 @@
 | A-085 | Sobras do Bitrix24 depois da substituição pelo funil próprio | E188, E189, E191 | D44 |
 | A-227 | Webhooks de saída prontos e sem nenhum cadastro | E075 | D21 |
 | C-08 | Empresas achadas pelo Lux não chegam ao Singu | E184, E185, E186, E187 | D05 |
-| C-10 | Lux mantém funil de vendas e campanhas que o manual dá a (…) | E070 | D04 |
+| C-10 | Lux mantém funil de vendas e campanhas que o manual dá a (…) | E070 | D04 — resolvido pelo ADR-031 |
 | C-11 | Nada impede um vendedor de usar o Lux | E027 | D10 |
 | I05-A1 | Guia do modo simulado descreve um motor que não existe mais | E079 | – |
 | I05-F1 | Resposta da IA na extração de sites não é validada | E076 | – |
