@@ -82,7 +82,7 @@ A plataforma LUX IA atende os titulares assim:
      que ainda não atendeu, fecha os pedidos espelhados e marca o pedido como concluído; titular sem
      organização tem o perfil global pseudonimizado pela mesma rodada. O recibo em `audit_logs` traz
      `executed_automatically: true` — `supabase/migrations/20261217190000_eliminacao_de_conta_executa_no_vencimento_a157.sql`
-     (A-157, aguardando merge);
+     (A-157, **aplicada em produção** — `process_due_account_deletions(integer)` existe no banco, conferido na E180 em 2026-12-27);
    - **enquanto estiver pendente, o próprio titular cancela** e a conta continua ativa;
    - o atendimento substitui nome, e-mail, telefone, URLs e payloads crus por tokens irreversíveis
      derivados de SHA-256, preservando o histórico de negócio e a prova de auditoria que a lei exige
@@ -128,8 +128,8 @@ A plataforma LUX IA atende os titulares assim:
   `organizations` chamam `public.aal2_quando_mfa_obrigatorio()`, então convidar gente, trocar papel de
   membro, criar chave de API, mexer na lista de IPs ou renomear/apagar a organização pela API direta exige
   sessão que passou pelo segundo fator — antes bastava a senha
-  (`supabase/migrations/20261217200000_mfa_obrigatorio_nas_escritas_privilegiadas_a009.sql`, aguardando
-  merge). Sair da própria organização e criar a própria organização continuam sem a exigência, de
+  (`supabase/migrations/20261217200000_mfa_obrigatorio_nas_escritas_privilegiadas_a009.sql`, **aplicada em
+  produção** — `aal2_quando_mfa_obrigatorio()` existe no banco, conferido na E180 em 2026-12-27). Sair da própria organização e criar a própria organização continuam sem a exigência, de
   propósito. No aplicativo o efeito já era coberto: `src/contexts/AuthContext.tsx:24` bloqueia a sessão em
   aal1 de quem tem fator verificado até o código ser digitado.
 - **Trilha de auditoria**: registro automático de criação, alteração e exclusão nas tabelas de negócio e

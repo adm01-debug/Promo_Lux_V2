@@ -8,7 +8,13 @@ import { ENCARREGADO } from "@/lib/encarregado-dados";
  * o contato do encarregado (DPO) precisam estar divulgados de forma pública e
  * acessível. Espelha `docs/LGPD.md` §1 — mudar um lado exige mudar o outro.
  */
+<<<<<<< HEAD
 const ATUALIZADA_EM = "4 de janeiro de 2027";
+||||||| parent of 347c754d4 (chore(lgpd): registro de operacoes, fichas de operador e politica publicada (E180/E181))
+const ATUALIZADA_EM = "17 de dezembro de 2026";
+=======
+const ATUALIZADA_EM = "27 de dezembro de 2026";
+>>>>>>> 347c754d4 (chore(lgpd): registro de operacoes, fichas de operador e politica publicada (E180/E181))
 
 const SECOES: { titulo: string; texto: string }[] = [
   {
@@ -29,12 +35,24 @@ const SECOES: { titulo: string; texto: string }[] = [
   {
     titulo: "Com quem compartilhamos",
     texto:
+<<<<<<< HEAD
       "Apenas com operadores que sustentam o serviço, cada um recebendo só o dado necessário à sua função: Supabase (banco de dados e autenticação, em servidores da AWS) e Vercel (hospedagem da interface e das funções); Lusha, LeadContact, HikerAPI, Bright Data e Apify (enriquecimento de contato profissional); CNPJá e Google Places (dados públicos de empresa e de estabelecimento); Google (Gmail API) e Microsoft (Graph) quando o cliente conecta a própria caixa de e-mail para enviar e ler campanhas; HubSpot, Pipedrive e Salesforce quando o cliente espelha empresas no próprio CRM; Twilio e WhatsApp Cloud API (Meta) no envio de SMS e de mensagem de WhatsApp; Cloudflare na proteção e no repasse do endereço IP; OpenStreetMap (Nominatim) na conversão de endereço em coordenada do mapa; e um provedor de inteligência artificial (gateway de IA, modelo Gemini do Google) que recebe o texto enviado para análise — por exemplo nome, cargo e empresa do contato na pontuação de lead, e o conteúdo da conversa na análise de atendimento. A ficha de cada operador, com o dado exato que o sistema envia, está em docs/LGPD-DPA.md. Não há compartilhamento para fins de publicidade.",
+||||||| parent of 347c754d4 (chore(lgpd): registro de operacoes, fichas de operador e politica publicada (E180/E181))
+      "Apenas com operadores que sustentam o serviço, cada um recebendo só o dado necessário à sua função: Supabase (banco de dados e autenticação, em servidores da AWS) e Vercel (hospedagem da interface e das funções); Lusha, LeadContact, HikerAPI, Bright Data e Apify (enriquecimento de contato profissional); CNPJá e Google Places (dados públicos de empresa e de estabelecimento); Google (Gmail API) e Microsoft (Graph) quando o cliente conecta a própria caixa de e-mail para enviar e ler campanhas; HubSpot quando o cliente espelha empresas no próprio CRM; e um provedor de inteligência artificial (gateway de IA, modelo Gemini do Google) que recebe o texto enviado para análise — por exemplo nome, cargo e empresa do contato na pontuação de lead, e o conteúdo da conversa na análise de atendimento. A ficha de cada operador, com o dado exato que o sistema envia, está em docs/LGPD-DPA.md. Não há compartilhamento para fins de publicidade.",
+=======
+      "Apenas com operadores que sustentam o serviço, cada um recebendo só o dado necessário à sua função: Supabase (banco de dados e autenticação, em servidores da AWS) e Vercel (hospedagem da interface e das funções); Lusha, LeadContact, HikerAPI, Bright Data e Apify (enriquecimento de contato profissional); CNPJá e Google Places (dados públicos de empresa e de estabelecimento); Google (Gmail API) e Microsoft (Graph) quando o cliente conecta a própria caixa de e-mail para enviar e ler campanhas e para espelhar na agenda o evento da tarefa marcada; HubSpot, Salesforce e Pipedrive quando o cliente espelha empresas no próprio CRM; Twilio (SMS) e Meta / WhatsApp Cloud API (mensagem de WhatsApp) quando o cliente dispara mensagem por esses canais; OpenStreetMap quando o mapa precisa desenhar o contorno de uma região; e um provedor de inteligência artificial (gateway de IA, modelo Gemini do Google) que recebe o texto enviado para análise — por exemplo nome, cargo e empresa do contato na pontuação de lead, e o conteúdo da conversa na análise de atendimento. A ficha de cada operador, com o dado exato que o sistema envia, está em docs/LGPD-DPA.md. Não há compartilhamento para fins de publicidade.",
+>>>>>>> 347c754d4 (chore(lgpd): registro de operacoes, fichas de operador e politica publicada (E180/E181))
   },
   {
     titulo: "Transferência internacional",
     texto:
+<<<<<<< HEAD
       "Supabase, Vercel, Google, Microsoft, Meta (WhatsApp Cloud API), Twilio, Cloudflare, Lusha, LeadContact, Apify, Bright Data e o provedor de inteligência artificial processam dados fora do Brasil, em regime de transferência internacional (art. 33 da LGPD). A base da transferência e as garantias contratuais são mantidas pelo controlador e podem ser solicitadas ao encarregado.",
+||||||| parent of 347c754d4 (chore(lgpd): registro de operacoes, fichas de operador e politica publicada (E180/E181))
+      "Supabase, Vercel, Google, Microsoft, Lusha, LeadContact, Apify, Bright Data e o provedor de inteligência artificial processam dados fora do Brasil, em regime de transferência internacional (art. 33 da LGPD). A base da transferência e as garantias contratuais são mantidas pelo controlador e podem ser solicitadas ao encarregado.",
+=======
+      "Supabase, Vercel, Google, Microsoft, Lusha, LeadContact, Apify, Bright Data, Twilio, Meta (WhatsApp), Salesforce, Pipedrive, OpenStreetMap e o provedor de inteligência artificial processam dados fora do Brasil, em regime de transferência internacional (art. 33 da LGPD). A base da transferência e as garantias contratuais são mantidas pelo controlador e podem ser solicitadas ao encarregado.",
+>>>>>>> 347c754d4 (chore(lgpd): registro de operacoes, fichas de operador e politica publicada (E180/E181))
   },
   {
     titulo: "Por quanto tempo guardamos",
