@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "32a0f3b12f3074bb71d046515bfb03cdb3c3d1aa",
+  "commit": "2971d5b5a20f14f0a592c73b51d0cb7e2db6aed5",
   "branch": "main",
-  "data_commit": "2026-12-26T20:58:32Z",
+  "data_commit": "2026-12-27T06:30:59Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "2971d5b",
+    "data": "2026-12-27",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#838)"
+   },
    {
     "sha": "32a0f3b",
     "data": "2026-12-26",
@@ -126,18 +131,13 @@
     "sha": "2c026eb",
     "data": "2026-12-25",
     "assunto": "docs(plano): adiciona o plano de execução em 200 etapas (#754)"
-   },
-   {
-    "sha": "08d9a41",
-    "data": "2026-12-25",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#753)"
    }
   ],
   "arquivos_mudados_7d": 667,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 996
+    "mudancas": 995
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -266,16 +266,16 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 284
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 5
+    "commits": 6
    }
   ]
  },

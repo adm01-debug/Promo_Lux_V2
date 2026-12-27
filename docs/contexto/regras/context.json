@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "32a0f3b12f3074bb71d046515bfb03cdb3c3d1aa",
+  "sha": "2971d5b5a20f14f0a592c73b51d0cb7e2db6aed5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-26 21:08 UTC",
+  "generated_at": "2026-12-27 07:12 UTC",
   "files_total": 2083,
   "code_files": 1788,
   "code_lines": 256955
@@ -164491,10 +164491,20 @@
   }
  },
  "git": {
-  "sha": "32a0f3b12f3074bb71d046515bfb03cdb3c3d1aa",
+  "sha": "2971d5b5a20f14f0a592c73b51d0cb7e2db6aed5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "2971d5b",
+    "date": "2026-12-27",
+    "author": "github-actions[bot]",
+    "subject": "chore: atualiza o grafo do Graphify [auto] (#838)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "32a0f3b",
     "date": "2026-12-26",
@@ -164993,21 +165003,20 @@
     "files": [
      "supabase/migrations/20261224170000_criar_workspace_devolve_linha_do_owner.sql"
     ]
-   },
-   {
-    "sha": "c1e0b38",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "chore(monitoramento): tira a gmaps-places-search do painel de latência (#748)",
-    "files": [
-     "src/components/lux/monitoring/ScrapeLatencyPanel.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     6
+   ],
+   [
+    "graphify-out/GRAPH_REPORT.md",
+    3
+   ],
+   [
+    "graphify-out/manifest.json",
+    3
    ],
    [
     "src/components/lux/LushaIntelligenceView.tsx",
@@ -165051,14 +165060,6 @@
    ],
    [
     ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    "graphify-out/GRAPH_REPORT.md",
-    2
-   ],
-   [
-    "graphify-out/manifest.json",
     2
    ],
    [
