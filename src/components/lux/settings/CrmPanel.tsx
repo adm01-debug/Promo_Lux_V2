@@ -298,6 +298,9 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
           {semCorrespondente === 1
             ? "1 conta do CRM sem correspondente no LUX"
             : `${semCorrespondente} contas do CRM sem correspondente no LUX`}
+          {/* Não é o total: a volta só lê o que mudou desde `last_synced_at`. */}
+          , entre as alteradas desde a sincronização anterior (na primeira, nos
+          últimos 7 dias)
         </p>
       )}
     </div>

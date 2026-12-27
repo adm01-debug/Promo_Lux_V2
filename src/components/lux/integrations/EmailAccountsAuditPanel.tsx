@@ -210,7 +210,8 @@ export function EmailAccountsAuditPanel() {
             <ChevronLeft className="h-3 w-3" /> Anterior
           </Button>
           <span className="text-[11px] text-muted-foreground">
-            Exibindo {rangeStart}–{rangeEnd} de {total} · página {page + 1}
+            {!isError && `Exibindo ${rangeStart}–${rangeEnd} de ${total} · `}
+            página {page + 1}
           </span>
           <Button
             size="sm"

@@ -11,7 +11,8 @@ import { ConfirmProvider } from "@/hooks/useConfirm";
  */
 
 const banco = vi.hoisted(() => ({
-  modo: "erro" as "erro" | "vazio" | "pendente",
+  modo: "erro" as "erro" | "vazio" | "pendente" | "erro-na-pagina-2",
+  inicio: 0,
   lidas: [] as string[],
   inseridas: [] as string[],
 }));
@@ -22,10 +23,21 @@ const cliente = vi.hoisted(() => {
       then: (ok: (v: unknown) => unknown, falha?: (e: unknown) => unknown) => {
         banco.lidas.push(tabela);
         if (banco.modo === "pendente") return new Promise(() => {});
-        const resposta =
-          banco.modo === "erro"
-            ? { data: null, error: new Error("banco fora do ar"), count: null }
-            : { data: [], error: null, count: 0 };
+        const falhou =
+          banco.modo === "erro" ||
+          (banco.modo === "erro-na-pagina-2" && banco.inicio > 0);
+        const linhas =
+          banco.modo === "erro-na-pagina-2"
+            ? Array.from({ length: 26 }, (_, i) => ({
+                id: `a${i}`,
+                created_at: "2026-12-01T10:00:00Z",
+                action: "create",
+                record_id: `conta-${i}`,
+              }))
+            : [];
+        const resposta = falhou
+          ? { data: null, error: new Error("banco fora do ar"), count: null }
+          : { data: linhas, error: null, count: linhas.length };
         return Promise.resolve(resposta).then(ok, falha);
       },
       insert: () => {
@@ -33,17 +45,13 @@ const cliente = vi.hoisted(() => {
         return Promise.resolve({ data: null, error: null });
       },
     };
-    for (const metodo of [
-      "select",
-      "eq",
-      "is",
-      "in",
-      "order",
-      "limit",
-      "range",
-    ]) {
+    for (const metodo of ["select", "eq", "is", "in", "order", "limit"]) {
       alvo[metodo] = () => alvo;
     }
+    alvo.range = (de: number) => {
+      banco.inicio = de;
+      return alvo;
+    };
     return alvo;
   };
   return {
@@ -79,6 +87,8 @@ vi.mock("@/hooks/useRecommendedContent", () => ({
 vi.mock("../deals/DealTasksPanel", () => ({ DealTasksPanel: () => null }));
 
 const { LostReasonsDialog } = await import("../deals/LostReasonsDialog");
+const { LostReasonPromptDialog } =
+  await import("../deals/LostReasonPromptDialog");
 const { EmailAccountsAuditPanel } =
   await import("../integrations/EmailAccountsAuditPanel");
 const { CompanyReviewsList } = await import("../CompanyReviewsList");
@@ -104,6 +114,20 @@ const blocos: Array<{
     tela: <LostReasonsDialog open onOpenChange={() => {}} deals={[]} />,
     tabela: "deal_lost_reasons",
     textoDeVazio: /Nenhum motivo cadastrado|Nenhum negócio perdido/,
+  },
+  {
+    nome: "Motivo ao mover o negócio para perdido",
+    tela: (
+      <LostReasonPromptDialog
+        open
+        onOpenChange={() => {}}
+        dealTitle="Negócio Alfa"
+        onConfirm={() => {}}
+        onCancel={() => {}}
+      />
+    ),
+    tabela: "deal_lost_reasons",
+    textoDeVazio: /Nenhum motivo cadastrado/,
   },
   {
     nome: "Auditoria de contas de e-mail",
@@ -136,6 +160,7 @@ const abrir = (tela: ReactElement) => {
 
 beforeEach(() => {
   banco.modo = "erro";
+  banco.inicio = 0;
   banco.lidas.length = 0;
   banco.inseridas.length = 0;
 });
@@ -179,5 +204,18 @@ describe("A-096 — catálogo de motivos de perda", () => {
     abrir(<LostReasonsDialog open onOpenChange={() => {}} deals={[]} />);
     await screen.findAllByRole("button", { name: /Tentar novamente/ });
     expect(banco.inseridas).toEqual([]);
+  });
+});
+
+describe("A-096 — auditoria de contas de e-mail, página seguinte", () => {
+  it("falha na página 2 não mostra total zerado e deixa voltar", async () => {
+    banco.modo = "erro-na-pagina-2";
+    abrir(<EmailAccountsAuditPanel />);
+    await screen.findByText("Exibindo 1–25 de 26 · página 1");
+    fireEvent.click(screen.getByRole("button", { name: /Próxima/ }));
+    await screen.findByRole("button", { name: /Tentar novamente/ });
+    expect(screen.queryByText(/Exibindo/)).not.toBeInTheDocument();
+    expect(screen.getByText("página 2")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Anterior/ })).toBeEnabled();
   });
 });

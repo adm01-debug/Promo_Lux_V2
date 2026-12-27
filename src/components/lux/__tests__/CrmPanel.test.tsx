@@ -46,11 +46,11 @@ const { CrmPanel } = await import("../settings/CrmPanel");
 const { CONECTORES_CRM } = await import("../settings/crm-conectores");
 const pipedrive = CONECTORES_CRM.find((c) => c.provider === "pipedrive")!;
 
-const abrir = () => {
+const abrir = (conector = pipedrive) => {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={qc}>
-      <CrmPanel conector={pipedrive} />
+      <CrmPanel conector={conector} />
     </QueryClientProvider>,
   );
 };
@@ -78,7 +78,9 @@ describe("CrmPanel — contas do CRM sem correspondente (E086)", () => {
     abrir();
     await sincronizar();
     expect(
-      await screen.findByText("3 contas do CRM sem correspondente no LUX"),
+      await screen.findByText(
+        "3 contas do CRM sem correspondente no LUX, entre as alteradas desde a sincronização anterior (na primeira, nos últimos 7 dias)",
+      ),
     ).toBeInTheDocument();
     expect(banco.invoke).toHaveBeenCalledWith("pipedrive-sync", {
       body: { org_id: "org-1", action: "both" },
@@ -122,5 +124,38 @@ describe("CrmPanel — contas do CRM sem correspondente (E086)", () => {
     banco.modo = "vazio";
     abrir();
     expect(await screen.findByText("Nao configurado")).toBeInTheDocument();
+  });
+});
+
+describe("CrmPanel — a tela diz que o CRM também sobrescreve o LUX (E086)", () => {
+  // O botão e a rotina `crm-sync-6h` pedem `action: "both"`: a volta grava por
+  // cima do LUX exatamente estes campos (ver as três edge functions `*-sync`).
+  it.each([
+    [
+      "hubspot",
+      "sobrescreve no LUX nome, telefone, cidade e setor da empresa e título, valor e data prevista do negócio",
+    ],
+    ["salesforce", "sobrescreve no LUX nome, telefone, setor e cidade"],
+    ["pipedrive", "sobrescreve no LUX nome e endereço"],
+  ])("%s", async (provider, trecho) => {
+    banco.modo = "vazio";
+    abrir(CONECTORES_CRM.find((c) => c.provider === provider)!);
+    expect(await screen.findByText(trecho, { exact: false })).toHaveTextContent(
+      "a cada 6 horas",
+    );
+  });
+
+  it("a ajuda do HubSpot pede os escopos que o envio e a volta usam", async () => {
+    banco.modo = "vazio";
+    abrir(CONECTORES_CRM.find((c) => c.provider === "hubspot")!);
+    const ajuda = await screen.findByText(/Private App no HubSpot/);
+    for (const escopo of [
+      "leitura e escrita",
+      "crm.objects.companies",
+      "crm.objects.deals",
+      "crm.objects.contacts",
+    ]) {
+      expect(ajuda).toHaveTextContent(escopo);
+    }
   });
 });
