@@ -30,9 +30,17 @@ a correção é posterior ao último registro):
 | `[withOrg] Acesso bloqueado: tabela "automation_execution_logs"` (3×) | 24/12 04:24 | idem |
 | `permission denied for table enrichment_provider_pricing` (1×) | 17/12 | verificar grant na E032 |
 
-**Pendência nova, real e não tratada:** 149 de 152 tabelas de `public` **não** têm classificação
-de escopo no comentário da tabela. O `withOrg` bloqueia acesso quando a classificação falta, o
-que explica os erros acima e vai voltar a aparecer em cada tela nova.
+**Correção de uma medição errada minha.** Primeiro contei tabelas "sem classificação de escopo"
+pelo comentário da tabela no banco e achei 149 de 152 — parecia uma pendência enorme. Não é.
+A classificação **mora no código**, em `src/integrations/supabase/withOrg.ts` (`ORG_SCOPED_TABLES`
+e `ORG_UNSCOPED_TABLES`), e o teste `withOrg.registry.test.ts` **reprova** se qualquer tabela com
+`organization_id` ficar fora dos dois conjuntos. Os 20 arquivos de teste de
+`src/integrations/supabase/` passam: **138 testes verdes, 1 pulado**. Não há tabela órfã.
+
+Os erros de 11/12 a 24/12 foram de tabelas que ainda não estavam no registry naquela data
+(`company_score_history`, `automation_execution_logs`, `company_lifecycle_history`); hoje as três
+estão em `ORG_UNSCOPED_TABLES`, com a razão documentada em comentário, e o teste garante que
+não saem.
 
 ## Onda 2 — E057
 
