@@ -18,7 +18,6 @@ admin_listar_papeis_globais  # tela: usePapeisGlobais.ts
 admin_mfa_policy  # tela: AuthContext.tsx
 admin_revogar_papel_global  # tela: usePapeisGlobais.ts
 admin_salvar_novidade  # tela: useNovidadesAdmin.ts
-api_latency_percentiles  # sem chamador no repositorio (candidata da E018)
 api_latency_stats  # tela: useApiLatency.ts
 api_latency_trend  # tela: useApiLatency.ts
 apply_retry_advisory  # tela: RetryPolicyAdvisoriesPanel.tsx
@@ -26,10 +25,8 @@ apply_sla_recommendation  # tela: SlaHistoryCard.tsx
 audit_log_facets  # tela: useAuditLogExport.ts
 audit_stream_delete  # tela: useAuditLogStreams.ts
 audit_stream_save  # tela: useAuditLogStreams.ts
-audit_stream_set_active  # sem chamador no repositorio (candidata da E018)
 campaign_ab_stats  # tela: CampaignTrackingDrawer.tsx
 campaign_step_stats  # tela: CampaignTrackingDrawer.tsx
-can_access  # sem chamador no repositorio (candidata da E018)
 cancel_account_deletion  # tela: useAccountDeletion.ts
 company_analytics_summary  # tela: useAnalyticsData.ts
 company_growth_trend  # tela: useAnalyticsData.ts
@@ -49,10 +46,8 @@ dismiss_next_best_action  # tela: useNextBestActions.ts
 dismiss_retry_advisory  # tela: RetryPolicyAdvisoriesPanel.tsx
 dlq_health_metrics  # tela: useDlqHealth.ts
 dlq_health_trend  # tela: useDlqHealth.ts
-dlq_top_reasons  # sem chamador no repositorio (candidata da E018)
 dsar_sla_alerts  # tela: useDsar.ts
 duplicate_email_template  # tela: useEmailTemplates.ts
-enqueue_scrape_task  # sem chamador no repositorio (candidata da E018)
 evaluate_partition_policies  # tela: usePartitionAdvisories.ts
 excluir_workspace  # tela: useOrganizations.ts; funcao do servidor: rls-tests
 export_audit_logs  # tela: useAuditLogExport.ts
@@ -61,7 +56,6 @@ exposicao_de_visitante  # tela: ExposicaoDeVisitanteCard.tsx
 fulfill_dsar_request  # tela: useDsar.ts
 generate_scim_token  # tela: ScimPanel.tsx
 get_dashboard_stats  # tela: useDashboardData.ts; funcao do servidor: mcp
-get_hubspot_api_key  # sem chamador no repositorio (candidata da E018)
 get_my_ip_status  # tela: useIpAllowlist.ts
 get_public_status  # tela: useStatusPage.ts
 get_public_uptime  # tela: useStatusPage.ts
@@ -70,7 +64,6 @@ has_org_role  # politicas de acesso (61 tabelas); funcao do servidor: campaign-d
 has_permission  # politicas de acesso (8 tabelas); chamada com o papel do usuario por: enforce_soft_delete_admin_only
 has_role  # politicas de acesso (29 tabelas); tela: SoAdminDaPlataforma.tsx; funcao do servidor: mcp-query, rls-tests; chamada com o papel do usuario por: enforce_soft_delete_admin_only
 is_org_member  # politicas de acesso (69 tabelas); funcao do servidor: calendar-sync
-is_service_role  # sem chamador no repositorio (candidata da E018)
 lead_score_modelo_ativo  # tela: useLeadScoreModel.ts
 limpar_restos_de_empresa_apagada  # tela: RestosDeEmpresaApagadaCard.tsx
 list_dsar_requests  # tela: useDsar.ts
@@ -112,7 +105,6 @@ restos_de_empresa_apagada  # tela: RestosDeEmpresaApagadaCard.tsx
 revoke_my_session  # tela: useActiveSessions.ts
 revoke_other_sessions  # tela: useActiveSessions.ts
 rollback_retry_advisory  # tela: RetryPolicyAdvisoriesPanel.tsx
-seed_default_lost_reasons  # sem chamador no repositorio (candidata da E018)
 set_org_cnpj_auto_enrich  # tela: useCnpjAutoEnrichSetting.ts
 set_org_credit_budget  # tela: useOrgCreditBudget.ts
 set_org_mfa_required  # tela: OrgMfaPolicyPanel.tsx
@@ -128,4 +120,3 @@ touch_last_known_ip  # tela: useIpAllowlist.ts
 transferir_propriedade  # tela: useOrganizations.ts; chamada com o papel do usuario por: guard_dono_da_organizacao
 treinar_lead_score_modelo  # tela: useLeadScoreModel.ts
 web_dlq_health_metrics  # tela: useWebScrape.ts
-workflow_run_aguardando  # sem chamador no repositorio (candidata da E018)
