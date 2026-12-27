@@ -1,5 +1,11 @@
 # ADR-016 — Rodada #22: Redução final de superfície de ataque em SECURITY DEFINER
 
+## Status
+
+Corrigido em 2026-01-02 (E194 / A-177).
+
+> **Corrigido em 2026-01-02 (E194 / A-177).** As contagens de extensões e de grants citadas abaixo foram medidas de novo: as extensões ficam em `extensions` (8 instaladas) e o número de funções `SECURITY DEFINER` válidas vem de `scripts/sql/security-definer-allowlist.txt`. A decisão original fica como foi escrita.
+
 **Data:** 2026-07-22
 **Status:** Aceito
 

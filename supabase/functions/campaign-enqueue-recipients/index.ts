@@ -14,14 +14,14 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { montarDestinatarios, type ContatoElegivel, type EmpresaElegivel } from "../_shared/lista-destinatarios.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoEnfileirarDestinatarios } from "./schema.ts";
 
 const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
     headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
-
-const UUID = /^[0-9a-f-]{36}$/i;
 
 /** Pagina de 1000 em 1000 (limite padrao do PostgREST). */
 const PAGINA = 1000;
@@ -46,12 +46,12 @@ Deno.serve(async (req) => {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  let campaignId: string | null = null;
-  try {
-    const body = await req.json();
-    if (typeof body?.campaign_id === "string" && UUID.test(body.campaign_id)) campaignId = body.campaign_id;
-  } catch { /* corpo invalido cai no 400 abaixo */ }
-  if (!campaignId) return json(req, { ok: false, error: "campaign_id_required" }, 400);
+  const validado = await validarCorpo(req, CorpoEnfileirarDestinatarios, {
+    escopo: "campaign-enqueue-recipients",
+    headers: corsPara(req),
+  });
+  if (!validado.ok) return validado.resposta;
+  const campaignId = validado.dados.campaign_id;
 
   const { data: campaign, error: campErr } = await admin
     .from("campaigns")

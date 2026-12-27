@@ -132,7 +132,10 @@ export function useCnpjEnrich() {
           setStatus("not_found");
           return null;
         }
-        if (ctx?.status === 400) {
+        // 400 = `invalid_cnpj` (digito verificador); 422 = o formato unico de
+        // validacao de contrato (`_shared/contrato.ts`), devolvido quando o
+        // campo `cnpj` nem chega no tamanho minimo. Para a tela e o mesmo caso.
+        if (ctx?.status === 400 || ctx?.status === 422) {
           setStatus("invalid");
           return null;
         }

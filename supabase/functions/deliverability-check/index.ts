@@ -1,6 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { z } from "https://esm.sh/zod@3.23.8";
 import {
   isBlockedLookupDomain,
   isRevokedDkim,
@@ -8,23 +7,12 @@ import {
 } from "../_shared/dns-guard.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { DeliverabilitySchema } from "./schema.ts";
 
 // Verifica a entregabilidade de email para um domínio remetente.
 // Checa SPF, DKIM (seletor padrão), DMARC via DNS TXT records - Deno nativo.
 // Resultado: { score, grade (A-F), checks, recommendations }
-
-const DeliverabilitySchema = z.object({
-  domain: z
-    .string()
-    .min(3)
-    .max(255)
-    .regex(/^[a-zA-Z0-9][a-zA-Z0-9.-]+[a-zA-Z0-9]$/, "Domínio inválido"),
-  dkim_selector: z
-    .string()
-    .regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/, "Seletor DKIM inválido")
-    .optional()
-    .default("default"),
-});
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -270,22 +258,16 @@ serve(async (req) => {
     error,
   } = await anonClient.auth.getUser();
   if (error || !user) return json({ error: "Unauthorized" }, 401);
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return json({ error: "Body JSON inválido" }, 400);
-  }
-  const p = DeliverabilitySchema.safeParse(body);
-  if (!p.success)
-    return json(
-      { error: "Input inválido", details: p.error.flatten().fieldErrors },
-      400,
-    );
-  if (isBlockedLookupDomain(p.data.domain))
+  const r = await validarCorpo(req, DeliverabilitySchema, {
+    escopo: "deliverability-check",
+    headers: corsPara(req),
+  });
+  if (!r.ok) return r.resposta;
+  const body = r.dados;
+  if (isBlockedLookupDomain(body.domain))
     return json({ error: "Domínio interno ou reservado não permitido" }, 400);
   try {
-    return json(await checkDeliverability(p.data.domain, p.data.dkim_selector));
+    return json(await checkDeliverability(body.domain, body.dkim_selector));
   } catch (err) {
     logErro("deliverability-check", "erro_interno", {
       motivo: err instanceof Error ? err.message : String(err),

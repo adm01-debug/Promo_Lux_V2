@@ -21,6 +21,8 @@ import {
 } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoColetaDeNoticias } from "./schema.ts";
 import {
   extrairSinais,
   montarConsultas,
@@ -201,13 +203,14 @@ Deno.serve(async (req) => {
 
   const cron = isCronAuthorized(req);
 
-  let body: { company_id?: string; organization_id?: string; limite?: number };
-  try {
-    const texto = await req.text();
-    body = texto ? JSON.parse(texto) : {};
-  } catch {
-    return json(400, { error: "JSON inválido" });
-  }
+  // Corpo vazio é chamada válida: o cron manda `{}` (modo lote).
+  const validado = await validarCorpo(req, CorpoColetaDeNoticias, {
+    escopo: "news-signals-collect",
+    headers: cors,
+    corpoVazioComoObjeto: true,
+  });
+  if (!validado.ok) return validado.resposta;
+  const body = validado.dados;
 
   const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
   const limite = Math.min(

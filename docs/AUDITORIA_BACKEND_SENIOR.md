@@ -1,5 +1,10 @@
 # Auditoria Back-End Sênior — LUX IA
 
+> ⚠️ **DOCUMENTO SUPERADO — não usar como situação atual.** Retrato de 2025 que não vale mais.
+> O estado real está em [`auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md`](auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md) e em
+> [`docs/LGPD.md`](LGPD.md). Mantido só como histórico (regra de zero perda de trabalho).
+
+
 > Análise profunda de arquitetura, segurança, performance, manutenibilidade e operação.
 > Data: 2026-07-12 · Escopo: banco de dados, edge functions, RLS, integrações, frontend data-layer.
 > Metodologia: linter do banco, security scan (44 findings), `pg_stat_statements` (slow queries), leitura de código e migrations.
@@ -92,7 +97,9 @@ Full-scan desnecessário em `ai-agent`.
 
 - ✅ Logging estruturado JSON com `request_id` (ADR-006).
 - ✅ Snapshots de saúde (`db_health_snapshots`, `dlq_health_snapshots`), circuit breakers, DLQ com replay/backoff, alertas com cooldown.
-- ✅ Integração Sentry disponível.
+- ❌ **Sentry não existe** no código: nenhum `@sentry/*` em `package.json`, nenhum `Sentry.init` em `src/` nem
+  em `supabase/functions/`. Só há um comentário em `src/components/lux/lusha/OracleV2ErrorBoundary.tsx:26`.
+  Corrigido em 2026-01-02 (E194 / A-180).
 - 🔵 **Recomendação O-1:** métricas de latência das edge functions (`duration_ms` já logado) poderiam alimentar um painel/alerta p95.
 
 ### 2.5 Integrações
@@ -121,7 +128,7 @@ Full-scan desnecessário em `ai-agent`.
 | RLS / isolamento multi-tenant | Defesa em profundidade (RLS + proxy) | RLS simples é comum → **acima da média** |
 | Secrets management | Service role só no backend | Conforme OWASP → **alinhado** |
 | Resiliência de fila | Backoff+jitter, DLQ, replay, circuit breaker | Frequentemente ausente em early-stage → **acima da média** |
-| Observabilidade | Logs estruturados + snapshots + Sentry | **alinhado** |
+| Observabilidade | Logs estruturados + snapshots (**Sentry não existe** — ver correção no topo) | **parcial** |
 | Cobertura de testes | 48 suites (unit/RTL/E2E) | **alinhado/acima** |
 | OWASP Top 10 | Sem exposições críticas | **alinhado** |
 

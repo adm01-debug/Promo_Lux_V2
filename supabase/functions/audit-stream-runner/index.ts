@@ -21,6 +21,8 @@ import { lerTextoComTeto, TETO_RESPOSTA_BYTES } from "../_shared/leitura-com-tet
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoRunner } from "./schema.ts";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import {
   assinarCorpo,
@@ -185,9 +187,14 @@ Deno.serve(async (req) => {
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
   const supabase = criarCliente(supabaseUrl, serviceKey);
 
-  const body = await req.json().catch(() => ({} as Record<string, unknown>));
-  const streamId = typeof body?.stream_id === "string" ? body.stream_id : null;
-  const dryRun = body?.dry_run === true;
+  const validado = await validarCorpo(req, CorpoRunner, {
+    escopo: "audit-stream-runner",
+    headers: corsPara(req),
+    corpoVazioComoObjeto: true,
+  });
+  if (!validado.ok) return validado.resposta;
+  const streamId = validado.dados.stream_id ?? null;
+  const dryRun = validado.dados.dry_run;
 
   const isCron = isCronAuthorized(req);
   let alvoIds: string[];
