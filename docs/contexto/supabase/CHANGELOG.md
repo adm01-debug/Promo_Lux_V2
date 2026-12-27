@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 14:15 UTC
+
+- **colunas** adicionado (1): `public.webhooks.contract_version`
+- **constraints** adicionado (1): `public.webhooks.webhooks_contract_version_check`
+- **functions** adicionado (1): `public.webhook_envelope(_contract_version text, _delivery_id uuid, _event text, _data jsonb, _organization_id uuid, _occurred_at timestamp with time zone)`
+- **functions** alterado (3): `public.authenticate_api_key(_key_hash text, _limit integer)`, `public.enqueue_webhook_event()`, `public.public_api_evento_disparar_teste(_key_hash text)`
+- **grants de funcoes** adicionado (1): `public.webhook_envelope(_contract_version text, _delivery_id uuid, _event text, _data jsonb, _organization_id uuid, _occurred_at timestamp with time zone):service_role`
+- **migrations** adicionado (1): `20261226021500_webhooks_contract_version`
+
 ## 2026-12-25 13:30 UTC
 
 - **functions** alterado (1): `public.verificar_crons_parados()`

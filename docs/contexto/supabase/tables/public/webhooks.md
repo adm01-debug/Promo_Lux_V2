@@ -32,12 +32,14 @@
 | 12 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 13 | `organization_id` | `uuid` | não | `default_org_for_current_user()` |  |  |
 | 14 | `deleted_at` | `timestamp with time zone` | sim |  |  |  |
+| 15 | `contract_version` | `text` | não | `'v1'::text` |  | Forma do corpo enviado ao integrado: v1 (legado) ou v2. Lida por versaoDoWebhook em _shared/contrato-versao.ts; ver docs/contrato-de-entrada.md. |
 
 
 ## Constraints
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| webhooks_contract_version_check | CHECK | `CHECK (contract_version = ANY (ARRAY['v1'::text, 'v2'::text]))` |  |  | sim |
 | webhooks_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE RESTRICT NOT VALID` | RESTRICT | NO ACTION | não |
 | webhooks_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 

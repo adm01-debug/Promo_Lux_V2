@@ -5,8 +5,9 @@ CREATE OR REPLACE FUNCTION public.public_api_evento_disparar_teste(_key_hash tex
  SET search_path TO 'public'
 AS $function$
 DECLARE
-  v_auth RECORD;
-  v_n    INTEGER := 0;
+  v_auth   RECORD;
+  v_n      INTEGER := 0;
+  v_quando timestamptz := now();
 BEGIN
   PERFORM set_config('TimeZone', 'UTC', true);
 
@@ -22,27 +23,28 @@ BEGIN
 
   -- Enfileira no MESMO formato que os triggers de evento gravam, para o
   -- dispatcher entregar com o mesmo HMAC e o mesmo retry.
+  WITH alvo AS (
+    SELECT w.user_id, w.organization_id, w.id, w.contract_version,
+           gen_random_uuid() AS entrega
+      FROM public.webhooks w
+     WHERE w.organization_id = v_auth.organization_id
+       AND w.active = true
+       AND w.deleted_at IS NULL
+  )
   INSERT INTO public.webhook_deliveries
-    (user_id, organization_id, webhook_id, event, payload, status, next_retry_at)
-  SELECT w.user_id,
-         w.organization_id,
-         w.id,
-         'webhook.test',
-         jsonb_build_object(
-           'event', 'webhook.test',
-           'sample', true,
-           'data', jsonb_build_object(
+    (id, user_id, organization_id, webhook_id, event, payload, status, next_retry_at)
+  SELECT a.entrega, a.user_id, a.organization_id, a.id, 'webhook.test',
+         public.webhook_envelope(
+           a.contract_version, a.entrega, 'webhook.test',
+           jsonb_build_object(
              'message', 'Entrega de teste solicitada pela API publica.',
-             'organization_id', w.organization_id
+             'organization_id', a.organization_id,
+             'sample', true
            ),
-           'timestamp', now()
+           a.organization_id, v_quando
          ),
-         'pending',
-         now()
-    FROM public.webhooks w
-   WHERE w.organization_id = v_auth.organization_id
-     AND w.active = true
-     AND w.deleted_at IS NULL;
+         'pending', now()
+    FROM alvo a;
   GET DIAGNOSTICS v_n = ROW_COUNT;
 
   RETURN jsonb_build_object(

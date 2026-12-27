@@ -506,3 +506,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261224170000 | [criar_workspace_devolve_linha_do_owner](migrations/20261224170000_criar_workspace_devolve_linha_do_owner.sql) | 2 |
 | 20261224180000 | [excluir_workspace_arquiva_auditoria](migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql) | 15 |
 | 20261225120000 | [pausa_rotinas_de_expurgo](migrations/20261225120000_pausa_rotinas_de_expurgo.sql) | 2 |
+| 20261226021500 | [webhooks_contract_version](migrations/20261226021500_webhooks_contract_version.sql) | 11 |

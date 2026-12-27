@@ -5,38 +5,41 @@ CREATE OR REPLACE FUNCTION public.enqueue_webhook_event()
  SET search_path TO 'public'
 AS $function$
 DECLARE
-  v_event   text;
-  v_payload jsonb;
-  v_user_id uuid;
-  v_org_id  uuid;
-  wh        record;
+  v_event    text;
+  v_data     jsonb;
+  v_user_id  uuid;
+  v_org_id   uuid;
+  v_quando   timestamptz := now();
+  v_entrega  uuid;
+  wh         record;
 BEGIN
-  -- R1.7: workspace sendo apagado nao dispara webhook (a linha vai embora).
-  IF current_setting('lux.exclusao_de_workspace', true) = 'on' THEN
-    RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END;
-  END IF;
-
   v_event := TG_TABLE_NAME || '.' || lower(TG_OP);
   IF TG_OP = 'DELETE' THEN
     v_user_id := OLD.user_id;
     v_org_id  := OLD.organization_id;
-    v_payload := jsonb_build_object('event', v_event, 'data', to_jsonb(OLD), 'timestamp', now());
+    v_data    := to_jsonb(OLD);
   ELSE
     v_user_id := NEW.user_id;
     v_org_id  := NEW.organization_id;
-    v_payload := jsonb_build_object('event', v_event, 'data', to_jsonb(NEW), 'timestamp', now());
+    v_data    := to_jsonb(NEW);
   END IF;
 
   FOR wh IN
-    SELECT id FROM public.webhooks
+    SELECT id, contract_version FROM public.webhooks
     WHERE user_id = v_user_id
       AND organization_id = v_org_id
       AND active = true
       AND deleted_at IS NULL
       AND v_event = ANY(events)
   LOOP
-    INSERT INTO public.webhook_deliveries (user_id, organization_id, webhook_id, event, payload, status, next_retry_at)
-    VALUES (v_user_id, v_org_id, wh.id, v_event, v_payload, 'pending', now());
+    v_entrega := gen_random_uuid();
+    INSERT INTO public.webhook_deliveries
+      (id, user_id, organization_id, webhook_id, event, payload, status, next_retry_at)
+    VALUES (
+      v_entrega, v_user_id, v_org_id, wh.id, v_event,
+      public.webhook_envelope(wh.contract_version, v_entrega, v_event, v_data, v_org_id, v_quando),
+      'pending', now()
+    );
   END LOOP;
 
   RETURN CASE WHEN TG_OP = 'DELETE' THEN OLD ELSE NEW END;

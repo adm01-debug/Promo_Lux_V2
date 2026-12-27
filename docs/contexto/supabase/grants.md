@@ -1079,6 +1079,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.verify_scim_token(p_org_id uuid, p_token text) | service_role | EXECUTE |
 | public.web_dlq_health_metrics() | authenticated | EXECUTE |
 | public.web_dlq_health_metrics() | service_role | EXECUTE |
+| public.webhook_envelope(_contract_version text, _delivery_id uuid, _event text, _data jsonb, _organization_id uuid, _occurred_at timestamp with time zone) | service_role | EXECUTE |
 | public.worker_report_batch(_worker text, _size integer) | service_role | EXECUTE |
 | public.worker_should_run(_worker text) | service_role | EXECUTE |
 | public.workflow_run_aguardando(_run_id uuid) | authenticated | EXECUTE |

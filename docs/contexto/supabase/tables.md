@@ -154,7 +154,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.web_scrape_queue](tables/public/web_scrape_queue.md) | table | sim | 1 | 23 | não | Fila de leitura de paginas da web: URL, formatos pedidos, esquema de extracao e limites por tarefa. |
 | [public.web_scrape_results](tables/public/web_scrape_results.md) | table | sim | 1 | 20 | não | Conteudo extraido de uma pagina (titulo, descricao, markdown, links e JSON extraido) com o status HTTP da coleta. |
 | [public.webhook_deliveries](tables/public/webhook_deliveries.md) | table | sim | 3 | 14 | não | Cada tentativa de entrega de webhook: payload, status HTTP, erro, tentativas e proxima tentativa. |
-| [public.webhooks](tables/public/webhooks.md) | table | sim | 6 | 14 | não | Webhook cadastrado pelo cliente: URL, segredo de assinatura, eventos assinados e totais de envio. |
+| [public.webhooks](tables/public/webhooks.md) | table | sim | 6 | 15 | não | Webhook cadastrado pelo cliente: URL, segredo de assinatura, eventos assinados e totais de envio. |
 | [public.workflow_run_events](tables/public/workflow_run_events.md) | table | sim | 2 | 8 | não | Linha do tempo de uma execucao (inicio, pausa, retomada, fim), com chave de deduplicacao para nao repetir evento. |
 | [public.workflow_runs](tables/public/workflow_runs.md) | table | sim | 6 | 22 | não | Cada execucao de uma automacao: estado, passo atual, resultados, erro e os campos de pausa (`waiting_until`, `paused_*`) usados pela espera entre passos. |
 | [public.workflows](tables/public/workflows.md) | table | sim | 6 | 15 | não | Automacao montada no editor: a sequencia de passos, a configuracao e o resumo dos resultados (leads processados e qualificados). |

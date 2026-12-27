@@ -25317,6 +25317,19 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Forma do corpo enviado ao integrado: v1 (legado) ou v2. Lida por versaoDoWebhook em _shared/contrato-versao.ts; ver docs/contrato-de-entrada.md.",
+        "default": "'v1'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "contract_version",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "webhooks",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -35944,6 +35957,23 @@
       },
       {
         "columns": [
+          "contract_version"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (contract_version = ANY (ARRAY['v1'::text, 'v2'::text]))",
+        "name": "webhooks_contract_version_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "webhooks",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "organization_id"
         ],
         "deferrable": false,
@@ -38434,9 +38464,13 @@
             {
               "file": "supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226021500_webhooks_contract_version.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.public_api_evento_assinatura",
@@ -41450,7 +41484,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "69ec6b22a5f3e4fd",
+        "definition_sha": "6793e79afb95c126",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -47407,7 +47441,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "545b84199271ae4c",
+        "definition_sha": "0c607d65aedcc4a7",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -50906,6 +50940,44 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "_contract_version text, _delivery_id uuid, _event text, _data jsonb, _organization_id uuid, _occurred_at timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261226021500_webhooks_contract_version.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.enqueue_webhook_event",
+            "public.public_api_evento_disparar_teste"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Corpo do evento na versao de contrato do webhook. Espelha envelopeDoEvento em _shared/contrato-versao.ts.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "cfee40acc3d043f3",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "webhook_envelope",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "_worker text, _size integer",
@@ -55086,6 +55158,13 @@
         {
           "arguments": "",
           "function_name": "web_dlq_health_metrics",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_contract_version text, _delivery_id uuid, _event text, _data jsonb, _organization_id uuid, _occurred_at timestamp with time zone",
+          "function_name": "webhook_envelope",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -72102,6 +72181,12 @@
         "statements": 2,
         "statements_sha": "e69f46dade9abebf",
         "version": "20261225120000"
+      },
+      {
+        "name": "webhooks_contract_version",
+        "statements": 11,
+        "statements_sha": "353dcae9f35713cd",
+        "version": "20261226021500"
       }
     ],
     "policies": [
