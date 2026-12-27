@@ -12,7 +12,7 @@ BEGIN
      AND NOT a.attnotnull
      -- Excecoes documentadas no COMMENT da coluna.
      AND c.relname NOT IN (
-       'api_request_logs', 'audit_logs', 'client_error_reports', 'deal_lost_reasons',
+       'api_request_logs', 'audit_logs', 'client_error_reports', 'dashboard_layouts', 'deal_lost_reasons',
        'feature_flags', 'oauth_state_nonces', 'public_api_event_stream', 'retry_policy_advisories')
      -- Exigencia feita por CHECK validado.
      AND NOT EXISTS (

@@ -138,8 +138,7 @@ export function useDashboardLayout<T extends string>(defaultOrder: T[]) {
 
   const persist = useMutation({
     mutationFn: async (next: { ids: T[]; ocultos: T[]; larguras: Partial<Record<T, DashboardLargura>> }) => {
-      // Sem empresa ativa o layout fica so no navegador (o banco exige a empresa).
-      if (!user || !orgId) return;
+      if (!user) return;
       const { data, error } = await supabase
         .from("dashboard_layouts")
         .upsert(
