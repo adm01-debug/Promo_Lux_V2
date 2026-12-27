@@ -6,33 +6,6 @@ import {
 import type { View } from "@/hooks/useNavigationHistory";
 import { HELP_DESTINATIONS } from "@/lib/helpLinks";
 
-export const VIEW_ICONS: Record<View, React.ElementType> = {
-  dashboard: LayoutDashboard,
-  analytics: BarChart3,
-  icp: Target,
-  companies: Building2,
-  intent: Radar,
-  stakeholders: Users,
-  workflows: Workflow,
-  gmaps: MapPin,
-  "scrape-results": Database,
-  map: Globe,
-  campaigns: Mail,
-  "ai-agent": Bot,
-  organizations: Users2,
-  settings: Settings,
-  deals: Kanban,
-  integrations: Webhook,
-  "org-violations": ShieldAlert,
-  "rls-discovery": ShieldCheck,
-  monitoring: Activity,
-  automations: Radio,
-  "recycle-bin": Trash2,
-  suppressions: ShieldOff,
-  lusha: Search,
-  espelho: Truck,
-};
-
 export const VIEW_LABELS: Record<View, string> = {
   dashboard: "Dashboard",
   analytics: "Analytics",
