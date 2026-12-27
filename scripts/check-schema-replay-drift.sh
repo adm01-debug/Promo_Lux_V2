@@ -32,7 +32,7 @@
 # Funcoes de seguranca (E009): para a lista FUNCOES_SEGURANCA o corpo diferente
 # NAO e aviso. O `pg_get_functiondef` do alvo e do replay e comparado direto no
 # catalogo (sem CR, que nao muda o comportamento) e divergencia falha o job.
-# Funcao nova de papel/vinculo usada em policia entra na lista.
+# Funcao nova de papel/vinculo usada em policia entra na lista, e as que ela chama.
 #
 # Variaveis:
 #   STRICT (opcional) - "1" (padrao) falha o job; "0" so avisa.
@@ -98,7 +98,7 @@ ler_realtime_replay() {
 FUNCOES_SEGURANCA="aal2_quando_mfa_obrigatorio assert_service_or_admin
   assert_service_or_platform_admin chamada_de_servico current_request_ip
   default_org_for_current_user default_role_permissions has_org_role has_permission
-  has_role ip_blocked_org is_ip_allowed is_org_member pode_ver_registro"
+  has_role ip_blocked_org ip_in_cidr is_ip_allowed is_org_member pode_ver_registro"
 
 # search_path fixo: os dois lados escrevem os tipos do mesmo jeito.
 SQL_FUNCOES="begin; set local search_path = public;

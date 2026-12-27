@@ -24,23 +24,17 @@ on:
     paths:
       - 'supabase/functions/retired.txt'
   workflow_dispatch:
-  # E122: conferencia semanal (segunda, 12:23 UTC), so leitura. Usa o mesmo
-  # Environment, entao tambem espera a aprovacao de reviewer quando exigida.
-  schedule:
-    - cron: '23 12 * * 1'
 
 permissions:
   contents: read
 
 concurrency:
-  # A conferencia semanal tem grupo proprio: esperando aprovacao, ela prenderia
-  # a remocao. A semana seguinte substitui a que ninguem aprovou.
-  group: functions-retirement${{ github.event_name == 'schedule' && '-semanal' || '' }}
-  cancel-in-progress: ${{ github.event_name == 'schedule' }}
+  group: functions-retirement
+  cancel-in-progress: false
 
 jobs:
   retire:
-    name: ${{ github.event_name == 'schedule' && 'Conferir functions publicadas' || 'Remover functions aposentadas' }}
+    name: Remover functions aposentadas
     runs-on: ubuntu-latest
     environment:
       name: production
@@ -55,8 +49,6 @@ jobs:
         run: bash scripts/check-edge-fn-target.sh
 
       - name: Remover as functions aposentadas
-        # A agendada so confere: nunca apaga.
-        if: github.event_name != 'schedule'
         run: bash scripts/retire-functions.sh
 
       # Read-only. Roda depois da remocao: o que continuar publicado sem existir no
