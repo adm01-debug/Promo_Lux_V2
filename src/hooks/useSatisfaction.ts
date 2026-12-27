@@ -4,6 +4,7 @@ import { db } from "@/integrations/supabase/withOrg";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "@/hooks/use-toast";
+import { textoDoErro } from "@/lib/mensagensDeErro";
 
 export type SurveyKind = "nps" | "csat";
 
@@ -139,19 +140,69 @@ export interface PublicSurvey {
   comment: string | null;
 }
 
+/**
+ * Resultado da leitura publica. Separar os tres casos e o que impede a pagina
+ * de acusar "link invalido" quando o que caiu foi a rede ou o banco: a RPC
+ * devolve NULL para token inexistente, vencido, esgotado ou pesquisa inativa
+ * (`supabase/migrations/20261202052000_survey_token_validade_tentativas.sql`)
+ * e so preenche `error` em falha tecnica (rede, 5xx, erro inesperado).
+ */
+export type PublicSurveyResult =
+  | { status: "ok"; survey: PublicSurvey }
+  | { status: "nao_encontrado" }
+  | { status: "falha_tecnica"; detalhe: string };
+
 /** Leitura publica pelo token (RPC SECURITY DEFINER, nao exige login). */
-export async function fetchSurveyByToken(token: string): Promise<PublicSurvey | null> {
+export async function fetchSurveyByToken(token: string): Promise<PublicSurveyResult> {
   const { data, error } = await supabase.rpc("get_survey_by_token", { _token: token });
-  if (error) return null;
-  return (data as unknown as PublicSurvey) ?? null;
+  if (error) return { status: "falha_tecnica", detalhe: textoDoErro(error) };
+  const survey = (data as unknown as PublicSurvey) ?? null;
+  return survey ? { status: "ok", survey } : { status: "nao_encontrado" };
 }
 
+/**
+ * Falhas que a RPC de envio levanta de proposito, todas com ERRCODE 22023
+ * (`supabase/migrations/20261202052000_survey_token_validade_tentativas.sql`,
+ * linhas 105-127). Sao PERMANENTES: tentar de novo nao muda o resultado, e
+ * mandar o cliente insistir so queima tentativa do token.
+ */
+const FALHAS_PERMANENTES = [
+  "token_invalido",
+  "token_expirado",
+  "token_esgotado",
+  "pesquisa_inativa",
+  "nota_fora_da_escala",
+] as const;
+
+export type FalhaPermanente = (typeof FALHAS_PERMANENTES)[number];
+
+/**
+ * Resultado do envio, separado como a leitura: o que nao adianta repetir
+ * (`link_invalido`, `nota_invalida`) nao pode sair como "tente de novo", e o
+ * que e falha tecnica nao pode sair como "link expirado".
+ */
+export type SubmitSurveyResult =
+  | { status: "ok" }
+  | { status: "link_invalido"; motivo: FalhaPermanente }
+  | { status: "nota_invalida" }
+  | { status: "falha_tecnica"; detalhe: string };
+
 /** Resposta publica. Valida token, escala e idempotencia no banco. */
-export async function submitSurveyResponse(token: string, score: number, comment?: string) {
+export async function submitSurveyResponse(
+  token: string,
+  score: number,
+  comment?: string,
+): Promise<SubmitSurveyResult> {
   const { error } = await supabase.rpc("submit_survey_response", {
     _token: token,
     _score: score,
     _comment: comment,
   });
-  if (error) throw error;
+  if (!error) return { status: "ok" };
+
+  const texto = textoDoErro(error);
+  const permanente = FALHAS_PERMANENTES.find((f) => texto.includes(f));
+  if (permanente === "nota_fora_da_escala") return { status: "nota_invalida" };
+  if (permanente) return { status: "link_invalido", motivo: permanente };
+  return { status: "falha_tecnica", detalhe: texto };
 }
