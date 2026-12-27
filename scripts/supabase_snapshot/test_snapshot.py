@@ -820,6 +820,39 @@ class SnapshotDBStatsTests(SnapshotFixture):
         self.assertEqual(errors, {"db_stats"})
 
 
+class SnapshotViewLintTests(SnapshotFixture):
+    FILTERED = "SELECT 1 WHERE is_org_member(organization_id, auth.uid())"
+
+    def lint(self, name, definition, base=()):
+        view = {"schema": "public", "name": name, "definition": definition, "base_definitions": list(base)}
+
+        def fake_q(_conn, sql, *_args):
+            return [view] if "c.relkind = 'v'" in sql else []
+
+        with mock.patch.object(self.snapshot, "q", side_effect=fake_q):
+            with contextlib.redirect_stdout(io.StringIO()):
+                lints = self.snapshot.get_lints(OfflineConnection())
+        return [x["severity"] for x in lints if x["code"] == "view_security_definer"]
+
+    def test_listed_view_with_org_filter_is_info(self):
+        self.assertEqual(self.lint("org_leaderboard", self.FILTERED), ["INFO"])
+        self.assertEqual(self.lint("sales_goal_progress", self.FILTERED), ["INFO"])
+        self.assertEqual(self.lint("sales_goals_detailed", "SELECT 1 FROM p", [self.FILTERED]), ["INFO"])
+
+    def test_listed_view_without_org_filter_is_alta(self):
+        self.assertEqual(self.lint("org_leaderboard", "SELECT 1"), ["ALTA"])
+
+    def test_unlisted_view_is_alta_whatever_the_sql_says(self):
+        for name, definition, base in (
+            ("vaz_or_true", self.FILTERED + " OR true", ()),
+            ("vaz_negado", "SELECT is_org_member(organization_id, auth.uid()) FROM p", ()),
+            ("vaz_union", "SELECT goal_id FROM sales_goal_progress UNION ALL SELECT id FROM sales_goals",
+             (self.FILTERED,)),
+        ):
+            with self.subTest(name):
+                self.assertEqual(self.lint(name, definition, base), ["ALTA"])
+
+
 class SnapshotConfigurationTests(unittest.TestCase):
     def test_invalid_integer_environment_is_reported_without_traceback(self):
         script = pathlib.Path(__file__).with_name("snapshot.py")
