@@ -1,5 +1,5 @@
-import { describe, it, expect, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { render, screen, within, fireEvent } from "@testing-library/react";
 
 /**
  * A-008 (etapa 12) ? a matriz nao pode prometer permissao que o banco nao
@@ -8,6 +8,7 @@ import { render, screen, within } from "@testing-library/react";
  */
 
 const toggle = vi.fn();
+const resetToDefault = vi.fn();
 
 vi.mock("@/hooks/useRolePermissions", () => ({
   useRolePermissions: () => ({
@@ -17,7 +18,7 @@ vi.mock("@/hooks/useRolePermissions", () => ({
     error: null,
     byKey: new Map(),
     toggle: { mutate: toggle, isPending: false },
-    resetToDefault: { mutate: vi.fn(), isPending: false },
+    resetToDefault: { mutate: resetToDefault, isPending: false },
   }),
 }));
 
@@ -54,5 +55,53 @@ describe("matriz de permissoes travadas (A-008 / etapa 12)", () => {
     expect(
       within(linha("Deals")).getAllByRole("button").length,
     ).toBeGreaterThan(0);
+  });
+});
+
+/**
+ * "Restaurar padrao" reescreve a matriz inteira da organizacao (todos os
+ * papeis) e nao tem desfazer: o clique precisa passar pela confirmacao.
+ */
+describe("restaurar padrao pede confirmacao", () => {
+  beforeEach(() => resetToDefault.mockClear());
+
+  const clicarRestaurar = () => {
+    render(<PermissionsMatrix editable />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Restaurar padr\u00e3o" }),
+    );
+  };
+
+  it("o clique no botao nao dispara a acao, so abre o aviso", () => {
+    clicarRestaurar();
+    expect(resetToDefault).not.toHaveBeenCalled();
+    expect(
+      screen.getByText("Restaurar as permiss\u00f5es padr\u00e3o?"),
+    ).toBeInTheDocument();
+  });
+
+  it("confirmar dispara a acao", () => {
+    clicarRestaurar();
+    fireEvent.click(
+      within(screen.getByRole("alertdialog")).getByRole("button", {
+        name: "Restaurar padr\u00e3o",
+      }),
+    );
+    expect(resetToDefault).toHaveBeenCalledTimes(1);
+  });
+
+  it("o aviso diz que o reset vale para todos os papeis", () => {
+    // Quem edita um papel so tende a achar que o reset atinge aquele papel; e a
+    // parte da frase que nao pode se perder numa reescrita de texto.
+    clicarRestaurar();
+    const texto = screen.getByRole("alertdialog").textContent ?? "";
+    expect(texto).toMatch(/todos\s+os\s+pap[eé]is/i);
+    expect(texto).toMatch(/n[aã]o [eé] poss[ií]vel\s+desfazer/i);
+  });
+
+  it("cancelar nao dispara nada", () => {
+    clicarRestaurar();
+    fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+    expect(resetToDefault).not.toHaveBeenCalled();
   });
 });
