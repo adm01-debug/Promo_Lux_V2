@@ -72,6 +72,7 @@ sem tocar no CHANGELOG.
 
 - **Guia de contribuição**: a tabela de testes voltou a ficar legível, e o guarda de encoding deixou de tolerar caractere de controle nesse arquivo.
 - **Falha de leitura não parece mais lista vazia**: auditoria de contas de e-mail e avaliações da empresa mostram erro com nova tentativa e não afirmam que não há nada enquanto carregam.
+- **Empresa obrigatória**: registro novo de alerta, importação, layout, previsão, exportação, nota de contato, busca de decisores e relatório agendado exige a empresa; sem empresa ativa o layout do painel fica só no navegador.
 - **Automações**: fluxo feito só de ações (e-mail, espera, condição, aviso, webhook, tag) não dispara mais coleta, enriquecimento nem pontuação; o filtro "Mantém quem tem e-mail ou telefone" passa a filtrar de verdade; fluxos antigos não mostram mais "Tipo de passo desconhecido" na coleta e no salvamento.
 - **Segundo fator**: com a exigência ligada, administrador sem o código do autenticador também não grava webhooks, integrações, matriz de papéis e tokens de BI, nem roda as rotinas de administração.
 - **Segundo fator**: com a exigência ligada, administrador sem o código do autenticador também não grava as configurações restritas a administrador (entre elas webhooks, integrações, matriz de papéis, tokens de BI, canais de mensagem, proxies, contas de e-mail, regras de dados pessoais, etapas do funil e equipes) nem roda as rotinas de administração do banco. Gestor e demais perfis não mudam.
@@ -79,6 +80,9 @@ sem tocar no CHANGELOG.
 - **Trava de funções**: função privilegiada nova aberta a usuário logado sem estar na lista revisada passa a ser acusada no CI.
 - **Funções sem uso fechadas**: 9 funções privilegiadas que nada no sistema chama deixaram de responder a usuário logado.
 - **Sino**: avisos de automação (concluída, falhou e passo de notificação) passam a ser gravados e aparecem como "Automação".
+### Adicionado
+- **Empresa obrigatória**: registro novo de alerta, importação, layout, previsão, exportação, nota de contato, busca de decisores e relatório agendado exige a empresa; sem empresa ativa o layout do painel fica só no navegador.
+- **Registros sem empresa**: linhas antigas de nota de contato, previsão, exportação, importação, layout, alerta e relatório agendado ganham a empresa quando há vínculo sem ambiguidade; relatório que ganhar empresa fica pausado.
 - **Acesso ao banco**: membro removido perde o papel na organização; rotinas de servidor e de plataforma fechadas para usuário comum; consulta de diagnóstico sem acesso a cofre, login ou chave de serviço. PR #860.
 - **Automações e integrações**: webhook dispara para mudança de qualquer membro e a entrega sai; leitura de sites de terceiros com limite de tamanho; rotina parada deixa de dar alarme falso. PR #860.
 - **Dados**: moeda dos negócios antigos conferida, empresa preenchida no histórico de busca de decisores e tráfego de teste fora do consumo da API. PR #860.
