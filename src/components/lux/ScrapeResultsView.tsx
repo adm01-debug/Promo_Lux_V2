@@ -17,6 +17,7 @@ import { DataError } from "@/components/lux/DataError";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
 import type { TablesInsert } from "@/integrations/supabase/types";
+import { registrarExportacao } from "@/lib/registrarExportacao";
 
 type RawData = Record<string, unknown>;
 interface ScrapeResultRow {
@@ -261,6 +262,9 @@ export const ScrapeResultsView = () => {
     a.click();
     a.remove();
     URL.revokeObjectURL(href);
+    // Ao rebaixar, a funcao nao informa a quantidade de linhas.
+    const linhas = res.headers.get("X-Export-Rows");
+    registrarExportacao("resultados-de-raspagem", linhas === null ? undefined : Number(linhas));
     return name;
   };
 

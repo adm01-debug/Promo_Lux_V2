@@ -62,6 +62,7 @@ purge_dead_letter
 read_login_attempts
 refresh_next_best_actions
 refresh_org_scores
+registrar_exportacao
 replay_dead_letter
 replay_dead_letter_batch
 reset_circuit_breaker
