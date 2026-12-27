@@ -16,6 +16,7 @@ import { LushaCreditUsagePanel } from "@/components/lux/lusha/LushaCreditUsagePa
 import { OrgCreditBudgetCard } from "@/components/lux/lusha/OrgCreditBudgetCard";
 import { usePermissions } from "@/hooks/usePermissions";
 import { useFeatureFlag } from "@/hooks/useFeatureFlags";
+import { DEFAULT_LUSHA_NOTIF_PREFS as DEFAULT_NOTIF_PREFS, useLushaNotifPrefs } from "@/hooks/useLushaNotifPrefs";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
@@ -276,39 +277,8 @@ export const LushaIntelligenceView = () => {
   // ── Estado do dialog de confirmação de exclusão ──
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
-  // ── Preferências de notificações (persistidas em localStorage) ──
-  type NotifPrefs = {
-    nativeEnabled: boolean;      // notificação nativa do navegador
-    inAppEnabled: boolean;       // grava no centro de notificações do app
-    hiddenTabOnly: boolean;      // só notifica se a aba estiver oculta
-    notifyOnFailure: boolean;    // notificar em falhas
-    notifyOnCancel: boolean;     // notificar em cancelamentos
-    thresholdMs: number;         // duração mínima para considerar "longa"
-    repeatUntilFocus: boolean;   // renotifica a cada N segundos até o usuário focar
-    repeatIntervalMs: number;    // intervalo do repeat
-  };
-  const NOTIF_PREFS_KEY = "lusha-dm:notif-prefs:v1";
-  const DEFAULT_NOTIF_PREFS: NotifPrefs = {
-    nativeEnabled: true,
-    inAppEnabled: true,
-    hiddenTabOnly: false,
-    notifyOnFailure: true,
-    notifyOnCancel: false,
-    thresholdMs: 15_000,
-    repeatUntilFocus: false,
-    repeatIntervalMs: 30_000,
-  };
-  const [notifPrefs, setNotifPrefs] = useState<NotifPrefs>(() => {
-    try {
-      const raw = typeof localStorage !== "undefined" ? localStorage.getItem(NOTIF_PREFS_KEY) : null;
-      if (!raw) return DEFAULT_NOTIF_PREFS;
-      const parsed = JSON.parse(raw) as Partial<NotifPrefs>;
-      return { ...DEFAULT_NOTIF_PREFS, ...parsed };
-    } catch { return DEFAULT_NOTIF_PREFS; }
-  });
-  useEffect(() => {
-    try { localStorage.setItem(NOTIF_PREFS_KEY, JSON.stringify(notifPrefs)); } catch { /* ignore */ }
-  }, [notifPrefs]);
+  // ── Preferências de notificações (persistidas na conta) ──
+  const [notifPrefs, setNotifPrefs] = useLushaNotifPrefs();
   const [prefsOpen, setPrefsOpen] = useState(false);
   const repeatTimersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(new Map());
   const clearRepeatTimer = useCallback((key: string) => {
