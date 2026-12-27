@@ -1993,6 +1993,116 @@ END;
 $$;
 
 -- =============================================================================
+-- 50) E009 / A-015: as demais funcoes de vinculo e de papel
+-- -----------------------------------------------------------------------------
+-- `has_permission` (17) e `has_org_role` (28) ja tinham prova. `is_org_member`,
+-- `has_role` e `pode_ver_registro` decidem leitura nas policias e nao tinham.
+-- =============================================================================
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _outra uuid := gen_random_uuid();
+  _time uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _fora uuid := gen_random_uuid();
+  _viewer uuid := gen_random_uuid();
+  _sdr uuid := gen_random_uuid();
+  _manager uuid := gen_random_uuid();
+  _admin uuid := gen_random_uuid();
+  _u uuid;
+  _estado integer;
+BEGIN
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  SELECT u, 'e009-' || u || '@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'
+    FROM unnest(ARRAY[_dono, _fora, _viewer, _sdr, _manager, _admin]) u;
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard E009', 'guard-e009-' || substr(_org::text, 1, 8), _dono),
+         (_outra, 'Guard E009 outra', 'guard-e009-' || substr(_outra::text, 1, 8), _fora);
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _viewer, 'viewer'), (_org, _sdr, 'sdr'), (_org, _manager, 'manager'), (_org, _admin, 'admin');
+  INSERT INTO public.teams (id, organization_id, name, created_by)
+  VALUES (_time, _org, 'Guard E009', _dono);
+  INSERT INTO public.team_members (team_id, user_id, organization_id, added_by)
+  VALUES (_time, _sdr, _org, _dono), (_time, _manager, _org, _dono);
+
+  -- is_org_member: todo papel vivo e o dono sim; quem e de outra organizacao nao.
+  FOREACH _u IN ARRAY ARRAY[_dono, _viewer, _sdr, _manager, _admin] LOOP
+    IF NOT public.is_org_member(_org, _u) THEN
+      RAISE EXCEPTION 'FALHOU 50a: membro ativo nao e reconhecido';
+    END IF;
+  END LOOP;
+  IF public.is_org_member(_org, _fora) OR public.is_org_member(_outra, _admin) THEN
+    RAISE EXCEPTION 'FALHOU 50b: vinculo de uma organizacao vale em outra';
+  END IF;
+
+  -- has_role e o papel de PLATAFORMA: admin de organizacao nao e admin de plataforma.
+  IF public.has_role(_admin, 'admin'::public.app_role) OR public.has_role(_dono, 'admin'::public.app_role) THEN
+    RAISE EXCEPTION 'FALHOU 50c: admin de organizacao passou como admin de plataforma';
+  END IF;
+  INSERT INTO public.user_roles (user_id, role) VALUES (_fora, 'admin');
+  IF NOT public.has_role(_fora, 'admin'::public.app_role)
+     OR public.has_role(_viewer, 'admin'::public.app_role) THEN
+    RAISE EXCEPTION 'FALHOU 50d: has_role nao segue user_roles';
+  END IF;
+
+  -- pode_ver_registro: sem sessao ninguem ve.
+  IF public.pode_ver_registro('org', _sdr, _org) THEN
+    RAISE EXCEPTION 'FALHOU 50e: chamada sem usuario ve registro';
+  END IF;
+
+  PERFORM set_config('request.jwt.claim.sub', _sdr::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _sdr::text, 'role', 'authenticated')::text, true);
+  IF NOT (public.pode_ver_registro('private', _sdr, _org)
+          AND public.pode_ver_registro('org', _admin, _org)
+          AND public.pode_ver_registro(NULL, _admin, _org)
+          AND public.pode_ver_registro('team', _manager, _org)) THEN
+    RAISE EXCEPTION 'FALHOU 50f: membro nao ve o proprio, o da organizacao ou o do time';
+  END IF;
+  IF public.pode_ver_registro('private', _manager, _org)
+     OR public.pode_ver_registro('team', _admin, _org) THEN
+    RAISE EXCEPTION 'FALHOU 50g: membro ve registro privado ou de time alheio';
+  END IF;
+
+  PERFORM set_config('request.jwt.claim.sub', _viewer::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _viewer::text, 'role', 'authenticated')::text, true);
+  IF public.pode_ver_registro('team', _manager, _org) THEN
+    RAISE EXCEPTION 'FALHOU 50h: quem nao e do time ve registro do time';
+  END IF;
+
+  PERFORM set_config('request.jwt.claim.sub', _fora::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _fora::text, 'role', 'authenticated')::text, true);
+  IF public.pode_ver_registro('org', _sdr, _org) OR public.pode_ver_registro(NULL, _sdr, _org) THEN
+    RAISE EXCEPTION 'FALHOU 50i: usuario de outra organizacao ve registro';
+  END IF;
+
+  -- Vinculo na lixeira (1) ou desligado pelo AD (2): deixa de ser membro e de ver.
+  FOR _estado IN 1..2 LOOP
+    PERFORM set_config('request.jwt.claims', '', true);
+    PERFORM set_config('request.jwt.claim.sub', '', true);
+    UPDATE public.organization_members
+       SET deleted_at = CASE _estado WHEN 1 THEN now() END,
+           scim_active = (_estado = 1)
+     WHERE organization_id = _org AND user_id = _sdr;
+    IF public.is_org_member(_org, _sdr) THEN
+      RAISE EXCEPTION 'FALHOU 50j: vinculo morto (%) ainda e membro', _estado;
+    END IF;
+    PERFORM set_config('request.jwt.claim.sub', _sdr::text, true);
+    PERFORM set_config('request.jwt.claims', json_build_object('sub', _sdr::text, 'role', 'authenticated')::text, true);
+    IF public.pode_ver_registro('org', _admin, _org) OR public.pode_ver_registro('team', _manager, _org) THEN
+      RAISE EXCEPTION 'FALHOU 50k: vinculo morto (%) ainda ve registro', _estado;
+    END IF;
+  END LOOP;
+
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  RAISE NOTICE 'OK: is_org_member, has_role e pode_ver_registro';
+END;
+$$;
+
+-- =============================================================================
 -- 30) A-001: variavel de papel vazia na conexao nao pode recusar o service_role
 -- =============================================================================
 DO $guarda$

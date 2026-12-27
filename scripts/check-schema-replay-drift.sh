@@ -29,8 +29,15 @@
 # Publicacao do realtime e replica identity (E036) nao aparecem no `db diff`:
 # sao lidas do catalogo do alvo e do replay, e usam o mesmo baseline.
 #
+# Funcoes de seguranca (E009): para a lista FUNCOES_SEGURANCA o corpo diferente
+# NAO e aviso. O `pg_get_functiondef` do alvo e do replay e comparado direto no
+# catalogo (sem CR, que nao muda o comportamento) e divergencia falha o job.
+# Funcao nova de papel/vinculo usada em policia entra na lista.
+#
 # Variaveis:
 #   STRICT (opcional) - "1" (padrao) falha o job; "0" so avisa.
+#   SO_FUNCOES (opcional) - "1" compara so as funcoes de seguranca (so precisa
+#                           de psql no alvo): sem leitura dos dois lados, falha.
 #   REPLAY_DB_URL (opcional) - banco com o replay das migrations; sem ela o
 #                              script sobe um (`supabase db start`).
 #
@@ -45,12 +52,87 @@
 set -uo pipefail
 
 STRICT="${STRICT:-1}"
+SO_FUNCOES="${SO_FUNCOES:-0}"
 LIMITE_LINHAS=25
 
-if [ -z "${SUPABASE_PROJECT_REF:-}" ]; then
+if [ "$SO_FUNCOES" = "1" ] && [ -z "${SUPABASE_DB_URL:-}" ]; then
+  echo "::error::check-schema-replay-drift: SUPABASE_DB_URL ausente; nada foi comparado."
+  exit 1
+fi
+
+if [ "$SO_FUNCOES" != "1" ] && [ -z "${SUPABASE_PROJECT_REF:-}" ]; then
   echo "::warning::check-schema-replay-drift: credenciais ausentes, guarda pulada."
   exit 0
 fi
+
+# SQL_LEITURA escolhe o que se le do catalogo (realtime ou funcoes).
+ler_realtime() {
+  PGCONNECT_TIMEOUT=15 psql -w -X -q -At -v ON_ERROR_STOP=1 "$1" -c "$SQL_LEITURA" | LC_ALL=C sort
+}
+
+# Mesma origem do `db diff` abaixo: com token, o projeto linkado (o `supabase
+# link` grava a URL do pooler, sem senha); sem token, SUPABASE_DB_URL.
+ler_realtime_alvo() {
+  if [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; then
+    ler_realtime "${SUPABASE_DB_URL:-}"
+    return
+  fi
+  local url
+  url="$(cat supabase/.temp/pooler-url 2>/dev/null)"
+  # A URL tem de ser do projeto pedido: o arquivo versionado aponta para producao.
+  case "$url" in
+    *"$SUPABASE_PROJECT_REF"*) PGPASSWORD="${SUPABASE_DB_PASSWORD:-}" ler_realtime "$url" ;;
+    *) return 1 ;;
+  esac
+}
+
+ler_realtime_replay() {
+  if [ -n "${REPLAY_DB_URL:-}" ]; then
+    ler_realtime "$REPLAY_DB_URL"
+    return
+  fi
+  { supabase db start && supabase migration up --local; } >&2 || return 1
+  ler_realtime 'postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+}
+
+FUNCOES_SEGURANCA="aal2_quando_mfa_obrigatorio assert_service_or_admin
+  assert_service_or_platform_admin chamada_de_servico current_request_ip
+  default_org_for_current_user default_role_permissions has_org_role has_permission
+  has_role ip_blocked_org is_ip_allowed is_org_member pode_ver_registro"
+
+# search_path fixo: os dois lados escrevem os tipos do mesmo jeito.
+SQL_FUNCOES="begin; set local search_path = public;
+select p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ') ' || md5(replace(pg_get_functiondef(p.oid), chr(13), ''))
+  from pg_proc p
+ where p.pronamespace = 'public'::regnamespace
+   and p.proname = any(string_to_array('$(echo $FUNCOES_SEGURANCA)', ' '));
+commit;"
+
+RC_FUNCOES=0
+SQL_LEITURA="$SQL_FUNCOES"
+if ALVO_FN="$(ler_realtime_alvo)" && REPLAY_FN="$(ler_realtime_replay)"; then
+  DIVERGEM="$({
+    # Nome da lista que o replay nao tem: a lista envelheceu e nada seria comparado.
+    for f in $FUNCOES_SEGURANCA; do
+      grep -q "^$f(" <<<"$REPLAY_FN" || printf '%s (nao existe no replay)\n' "$f"
+    done
+    LC_ALL=C comm -3 <(printf '%s\n' "$ALVO_FN") <(printf '%s\n' "$REPLAY_FN") \
+      | sed -E 's/^\t//; s/ [0-9a-f]{32}$//'
+  } | LC_ALL=C sort -u | grep . || true)"
+  if [ -n "$DIVERGEM" ]; then
+    echo "::error::Funcao de seguranca diferente entre o banco alvo e o replay das migrations:"
+    printf '%s\n' "$DIVERGEM" | sed 's/^/  /'
+    [ "$STRICT" = "1" ] && RC_FUNCOES=1
+  else
+    echo "OK: funcoes de seguranca iguais no alvo e no replay."
+  fi
+elif [ "$SO_FUNCOES" = "1" ]; then
+  echo "::error::check-schema-replay-drift: funcoes de seguranca NAO comparadas (falha ao ler o alvo ou o replay)."
+  exit 1
+else
+  echo "::warning::check-schema-replay-drift: funcoes de seguranca NAO comparadas (falha ao ler o alvo ou o replay)."
+fi
+[ "$SO_FUNCOES" = "1" ] && exit "$RC_FUNCOES"
 
 # Etapa 041: sem token, compara o banco direto (conexão somente leitura) com o
 # replay. `db diff` só escreve em banco sombra local, nunca no alvo.
@@ -72,7 +154,7 @@ if [ "$RC" -ne 0 ]; then
   fi
   echo "::warning::check-schema-replay-drift: 'supabase db diff --from linked --to migrations' falhou (rc=$RC); sem veredito de schema."
   printf '%s\n' "$SAIDA" | tail -20
-  exit 0
+  exit "$RC_FUNCOES"
 fi
 
 # Statements que provam AUSENCIA de estrutura no banco alvo. `create or replace`
@@ -98,36 +180,8 @@ select 'replica identity ' || case c.relreplident when 'f' then 'full' when 'i' 
   from pg_class c join pg_namespace n on n.oid = c.relnamespace
  where n.nspname = 'public' and c.relkind in ('r', 'p') and c.relreplident <> 'd'"
 
-ler_realtime() {
-  PGCONNECT_TIMEOUT=15 psql -w -X -At -v ON_ERROR_STOP=1 "$1" -c "$SQL_REALTIME" | LC_ALL=C sort
-}
-
-# Mesma origem do `db diff` acima: com token, o projeto linkado (o `supabase
-# link` grava a URL do pooler, sem senha); sem token, SUPABASE_DB_URL.
-ler_realtime_alvo() {
-  if [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; then
-    ler_realtime "${SUPABASE_DB_URL:-}"
-    return
-  fi
-  local url
-  url="$(cat supabase/.temp/pooler-url 2>/dev/null)"
-  # A URL tem de ser do projeto pedido: o arquivo versionado aponta para producao.
-  case "$url" in
-    *"$SUPABASE_PROJECT_REF"*) PGPASSWORD="${SUPABASE_DB_PASSWORD:-}" ler_realtime "$url" ;;
-    *) return 1 ;;
-  esac
-}
-
-ler_realtime_replay() {
-  if [ -n "${REPLAY_DB_URL:-}" ]; then
-    ler_realtime "$REPLAY_DB_URL"
-    return
-  fi
-  { supabase db start && supabase migration up --local; } >&2 || return 1
-  ler_realtime 'postgresql://postgres:postgres@127.0.0.1:54322/postgres'
-}
-
 REALTIME_LIDO=0
+SQL_LEITURA="$SQL_REALTIME"
 if ALVO_RT="$(ler_realtime_alvo)" && REPLAY_RT="$(ler_realtime_replay)"; then
   REALTIME_LIDO=1
   FALTA_RT="$(LC_ALL=C comm -23 <(printf '%s\n' "$REPLAY_RT") <(printf '%s\n' "$ALVO_RT"))"
@@ -228,7 +282,7 @@ fi
 
 if [ -z "$NOVOS" ]; then
   echo "OK: o alvo tem tudo que as migrations declaram, fora do drift conhecido em $(basename "$BASELINE_ARQUIVO")."
-  exit 0
+  exit "$RC_FUNCOES"
 fi
 
 TOTAL="$(printf '%s' "$NOVOS" | wc -l | tr -d ' ')"
@@ -248,3 +302,4 @@ if [ "$STRICT" = "1" ]; then
   exit 1
 fi
 echo "::warning::STRICT=0 - apenas avisando."
+exit "$RC_FUNCOES"
