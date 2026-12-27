@@ -4549,6 +4549,13 @@ Estas três não são etapas de código: são decisões do dono, e cada minuto c
 
 ### Etapa 293 — Remover os dois módulos de hook sem nenhum importador
 
+> ⚠️ **NÃO EXECUTAR como escrito (revisado em 2026-01-02 / E194 / A-163).** A premissa de “sem importador”
+> está errada para `src/hooks/useCircuitBreakerAlerts.ts`: ele é importado por
+> `src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx:16`,
+> `CircuitBreakerHistoryCard.tsx`, `monitoring/circuitBreakerHistory.ts` e dois testes. Apagar quebra o painel
+> de circuit breaker. O arquivo que **de fato sumiu** é `src/hooks/useFeatureFlag.ts` (singular) — esse já
+> não existe mais no repositório. Etapa considerada **encerrada por revisão**: nada a remover.
+
 **Onda / Severidade / Camada:** 8 / Baixa / Código morto
 **Achados resolvidos:** G9-1
 **Problema hoje:** `src/hooks/useFeatureFlag.ts` (singular) não tem importador — o consumidor real, `src/components/lux/LushaIntelligenceView.tsx:11`, importa de `@/hooks/useFeatureFlags` (plural). `src/hooks/useCircuitBreakerAlerts.ts` tem 117 linhas, quatro hooks exportados e zero referências.
@@ -4563,6 +4570,14 @@ Estas três não são etapas de código: são decisões do dono, e cada minuto c
 **Checklist:** [ ] só os arquivos listados · [ ] typecheck/lint/testes dos tocados · [ ] verificação executada e evidência anotada · [ ] deploy confirmado (quando se aplica) · [ ] marcada no progresso
 
 ### Etapa 294 — Remover os quatro componentes sem referência
+
+> ⚠️ **NÃO EXECUTAR como escrito (revisado em 2026-01-02 / E194 / A-163).**
+> - `src/components/automation/WorkflowEditor.tsx` **tem importador**: `WorkflowsView.tsx` e
+>   `automation/workflow-templates.ts` (que importa o tipo `WorkflowStep`). Não é código morto.
+> - `src/components/lux/LuxImage.tsx` **tem importador**: `CompanyTable.tsx`, `settings/MFASetup.tsx`,
+>   `monitoring/AuditTrailPanel.tsx` e o teste `LuxImage.test.tsx`.
+> - `src/components/NavLink.tsx` **já foi removido** (não existe mais).
+> Etapa considerada **encerrada por revisão**: a única remoção correta já aconteceu.
 
 **Onda / Severidade / Camada:** 8 / Baixa / Código morto
 **Achados resolvidos:** G25-1
