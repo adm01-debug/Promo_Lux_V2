@@ -10,7 +10,8 @@ const { toggleStatus, rows } = vi.hoisted(() => ({
 const chamadas = vi.hoisted(() => [] as SupabaseCall[]);
 
 vi.mock("@/integrations/supabase/client", async () => {
-  const { createSupabaseClientMock } = await import("@/test/mockSupabaseClient");
+  const { createSupabaseClientMock } =
+    await import("@/test/mockSupabaseClient");
   return {
     supabase: createSupabaseClientMock({
       result: () => ({ data: rows, error: null }),

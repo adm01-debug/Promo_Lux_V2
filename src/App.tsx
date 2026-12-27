@@ -1,5 +1,9 @@
 import { lazy, Suspense } from "react";
-import { QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  QueryCache,
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
 import {
   BrowserRouter,
   Route,
@@ -162,7 +166,9 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   // H3: a organizacao ativa exige segundo fator de todos os membros e este
   // membro ainda nao cadastrou nenhum.
   if (orgMfa.data?.enrollmentRequired) {
-    return <MfaEnrollmentGate origem="org" onRecheck={() => orgMfa.refetch()} />;
+    return (
+      <MfaEnrollmentGate origem="org" onRecheck={() => orgMfa.refetch()} />
+    );
   }
   return <>{children}</>;
 }
@@ -330,7 +336,10 @@ function AnimatedRoutes() {
           }
         />
         <Route path="/lusha" element={<Navigate to="/?view=lusha" replace />} />
-        <Route path="/espelho" element={<Navigate to="/?view=espelho" replace />} />
+        <Route
+          path="/espelho"
+          element={<Navigate to="/?view=espelho" replace />}
+        />
         <Route
           path="/embed/bi"
           element={

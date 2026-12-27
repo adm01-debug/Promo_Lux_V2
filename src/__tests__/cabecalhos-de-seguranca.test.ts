@@ -10,13 +10,18 @@ import { describe, expect, it } from "vitest";
  */
 const raiz = process.cwd();
 const vercel = JSON.parse(readFileSync(`${raiz}/vercel.json`, "utf8")) as {
-  headers?: Array<{ source: string; headers: Array<{ key: string; value: string }> }>;
+  headers?: Array<{
+    source: string;
+    headers: Array<{ key: string; value: string }>;
+  }>;
 };
 const html = readFileSync(`${raiz}/index.html`, "utf8");
 
 function cabecalho(nome: string): string {
   const grupo = (vercel.headers ?? []).find((h) => h.source === "/(.*)");
-  const achado = (grupo?.headers ?? []).find((h) => h.key.toLowerCase() === nome.toLowerCase());
+  const achado = (grupo?.headers ?? []).find(
+    (h) => h.key.toLowerCase() === nome.toLowerCase(),
+  );
   return achado?.value ?? "";
 }
 
@@ -45,9 +50,13 @@ describe("cabeçalhos de segurança do site (A-012)", () => {
   });
 
   it("mantém os cabeçalhos que o navegador ignora em meta tag", () => {
-    expect(cabecalho("Strict-Transport-Security")).toContain("max-age=31536000");
+    expect(cabecalho("Strict-Transport-Security")).toContain(
+      "max-age=31536000",
+    );
     expect(cabecalho("X-Content-Type-Options")).toBe("nosniff");
-    expect(cabecalho("Referrer-Policy")).toBe("strict-origin-when-cross-origin");
+    expect(cabecalho("Referrer-Policy")).toBe(
+      "strict-origin-when-cross-origin",
+    );
     // A meta de HSTS saiu: o navegador so respeita o cabeçalho.
     expect(html).not.toContain('http-equiv="Strict-Transport-Security"');
   });
@@ -78,14 +87,23 @@ describe("cabeçalhos de segurança do site (A-012)", () => {
 
     // Sem os comentários, que podem citar o serviço; testes ficam de fora.
     const impressora = ts.createPrinter({ removeComments: true });
-    const comChamada = readdirSync(`${raiz}/src`, { recursive: true, encoding: "utf8" })
-      .filter((f) => /\.tsx?$/.test(f) && !/(^|\/)(__tests__|test)\/|\.(test|spec)\./.test(f))
+    const comChamada = readdirSync(`${raiz}/src`, {
+      recursive: true,
+      encoding: "utf8",
+    })
+      .filter(
+        (f) =>
+          /\.tsx?$/.test(f) &&
+          !/(^|\/)(__tests__|test)\/|\.(test|spec)\./.test(f),
+      )
       .filter((f) => {
         const texto = readFileSync(`${raiz}/src/${f}`, "utf8");
         // Só analisa quem cita o domínio: analisar todo o src estoura o tempo na CI.
         if (!texto.includes("nominatim.openstreetmap.org")) return false;
         const fonte = ts.createSourceFile(f, texto, ts.ScriptTarget.Latest);
-        return impressora.printFile(fonte).includes("nominatim.openstreetmap.org");
+        return impressora
+          .printFile(fonte)
+          .includes("nominatim.openstreetmap.org");
       });
     expect(comChamada).toEqual([]);
   });
