@@ -1,9 +1,39 @@
 {
   "gerado_por": "scripts/inventario/gerar-crons.mjs",
-  "migrations_lidas": 344,
-  "total_ativos": 48,
+  "migrations_lidas": 502,
+  "total_ativos": 61,
   "edges_alvo_sem_pasta_no_repo": [],
   "ativos": [
+    {
+      "nome": "account-deletion-due-daily",
+      "expressao": "40 4 * * *",
+      "alvo": {
+        "tipo": "funcao_sql",
+        "nome": "process_due_account_deletions",
+        "funcoes": [
+          "process_due_account_deletions"
+        ]
+      },
+      "migration": "20261217190000_eliminacao_de_conta_executa_no_vencimento_a157.sql"
+    },
+    {
+      "nome": "audit-stream-runner-5min",
+      "expressao": "*/5 * * * *",
+      "alvo": {
+        "tipo": "edge_function",
+        "nome": "audit-stream-runner"
+      },
+      "migration": "20261214231000_audit_stream_cron.sql"
+    },
+    {
+      "nome": "calendar-sync-30min",
+      "expressao": "*/30 * * * *",
+      "alvo": {
+        "tipo": "edge_function",
+        "nome": "calendar-sync"
+      },
+      "migration": "20261223041000_cron_calendario_bidirecional.sql"
+    },
     {
       "nome": "campaign-dispatch-10min",
       "expressao": "*/10 * * * *",
@@ -11,7 +41,7 @@
         "tipo": "edge_function",
         "nome": "campaign-dispatch"
       },
-      "migration": "20261121190000_version_crons_with_vault_key.sql"
+      "migration": "20261207213000_agenda_das_automacoes.sql"
     },
     {
       "nome": "campaign-dispatch-every-10min",
@@ -32,7 +62,7 @@
           "capture_api_latency_snapshots"
         ]
       },
-      "migration": "20261124010000_cron_snapshot_org_guard.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "capture-db-health",
@@ -44,19 +74,7 @@
           "capture_db_health_snapshot"
         ]
       },
-      "migration": "20260712183806_e5a47f1b-5acb-4925-8862-6b201a553e15.sql"
-    },
-    {
-      "nome": "capture-dlq-health-hourly",
-      "expressao": "0 * * * *",
-      "alvo": {
-        "tipo": "funcao_sql",
-        "nome": "capture_dlq_health_snapshots",
-        "funcoes": [
-          "capture_dlq_health_snapshots"
-        ]
-      },
-      "migration": "20261124010000_cron_snapshot_org_guard.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "circuit-breaker-alerts-every-5min",
@@ -65,7 +83,7 @@
         "tipo": "edge_function",
         "nome": "circuit-breaker-alerts"
       },
-      "migration": "20261121190000_version_crons_with_vault_key.sql"
+      "migration": "20261207213000_agenda_das_automacoes.sql"
     },
     {
       "nome": "cnpj-enrich-worker-every-2min",
@@ -74,7 +92,31 @@
         "tipo": "edge_function",
         "nome": "cnpj-enrich-worker"
       },
-      "migration": "20261121190000_version_crons_with_vault_key.sql"
+      "migration": "20261207213000_agenda_das_automacoes.sql"
+    },
+    {
+      "nome": "conciliar-tentativas-login",
+      "expressao": "* * * * *",
+      "alvo": {
+        "tipo": "funcao_sql",
+        "nome": "conciliar_tentativas_login",
+        "funcoes": [
+          "conciliar_tentativas_login"
+        ]
+      },
+      "migration": "20261223190000_registro_de_tentativas_de_login.sql"
+    },
+    {
+      "nome": "crm-sync-6h",
+      "expressao": "40 */6 * * *",
+      "alvo": {
+        "tipo": "funcao_sql",
+        "nome": "count",
+        "funcoes": [
+          "count"
+        ]
+      },
+      "migration": "20261213190000_cron_sync_crm_diario.sql"
     },
     {
       "nome": "cron-http-archive-10min",
@@ -86,7 +128,7 @@
           "archive_cron_http_results"
         ]
       },
-      "migration": "20261125123000_cron_http_archive_7dias.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "crons-parados-horario",
@@ -98,7 +140,7 @@
           "verificar_crons_parados"
         ]
       },
-      "migration": "20261130100000_alerta_cron_parado.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "daily-campaign-logs-retention",
@@ -111,7 +153,7 @@
           "prune_email_sync_log"
         ]
       },
-      "migration": "20260721225949_e0ca6ffa-efa2-4bd0-a116-c6425eb821cd.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "daily-health-checks-retention",
@@ -123,7 +165,7 @@
           "prune_health_checks"
         ]
       },
-      "migration": "20261125233000_prune_health_checks.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "daily-log-retention",
@@ -137,7 +179,20 @@
           "prune_automation_execution_logs"
         ]
       },
-      "migration": "20261125150000_auditoria_retencao_5_anos.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
+    },
+    {
+      "nome": "daily-rate-limit-retention",
+      "expressao": "33 3 * * *",
+      "alvo": {
+        "tipo": "funcao_sql",
+        "nome": "prune_auth_rate_limits",
+        "funcoes": [
+          "prune_auth_rate_limits",
+          "prune_rate_limit_windows"
+        ]
+      },
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "dlq-alerts-15min",
@@ -146,7 +201,7 @@
         "tipo": "edge_function",
         "nome": "dlq-alerts"
       },
-      "migration": "20261121190000_version_crons_with_vault_key.sql"
+      "migration": "20261207213000_agenda_das_automacoes.sql"
     },
     {
       "nome": "email-poll-replies-5min",
@@ -155,7 +210,7 @@
         "tipo": "edge_function",
         "nome": "email-poll-replies"
       },
-      "migration": "20261121190000_version_crons_with_vault_key.sql"
+      "migration": "20261207213000_agenda_das_automacoes.sql"
     },
     {
       "nome": "evaluate-api-latency-15min",
@@ -167,7 +222,7 @@
           "evaluate_api_latency_alerts"
         ]
       },
-      "migration": "20261124125500_cron_evaluate_api_latency_15min.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "evaluate-partition-policies-daily",
@@ -179,7 +234,7 @@
           "evaluate_partition_policies"
         ]
       },
-      "migration": "20260712184705_499e82f4-33c4-443a-82b6-21735caafc4b.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "instagram-worker-1min",
@@ -188,7 +243,7 @@
         "tipo": "edge_function",
         "nome": "instagram-worker"
       },
-      "migration": "20261122280000_cron_instagram_worker.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "job-exports-retencao-diaria",
@@ -197,7 +252,37 @@
         "tipo": "edge_function",
         "nome": "prune-job-exports"
       },
-      "migration": "20261126180000_job_exports_retencao.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
+    },
+    {
+      "nome": "message-dispatch-5min",
+      "expressao": "*/5 * * * *",
+      "alvo": {
+        "tipo": "edge_function",
+        "nome": "message-send"
+      },
+      "migration": "20261214210000_mensageria_multicanal_g9.sql"
+    },
+    {
+      "nome": "news-signals-collect-daily",
+      "expressao": "20 6 * * *",
+      "alvo": {
+        "tipo": "edge_function",
+        "nome": "news-signals-collect"
+      },
+      "migration": "20261214182000_news_signals_d5.sql"
+    },
+    {
+      "nome": "notificar-tarefas-5min",
+      "expressao": "*/5 * * * *",
+      "alvo": {
+        "tipo": "funcao_sql",
+        "nome": "notificar_tarefas_vencidas",
+        "funcoes": [
+          "notificar_tarefas_vencidas"
+        ]
+      },
+      "migration": "20261210201000_lembretes_de_tarefa_servidor.sql"
     },
     {
       "nome": "org-violation-alerts-5min",
@@ -206,7 +291,7 @@
         "tipo": "edge_function",
         "nome": "org-violation-alerts"
       },
-      "migration": "20261122130000_cron_org_violation_alerts.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "pg-net-snapshots-prune-weekly",
@@ -218,7 +303,7 @@
           "prune_pg_net_health_snapshots"
         ]
       },
-      "migration": "20260722123959_e7c39e43-b1a2-4861-a445-6343f477981a.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "pg-net-watchdog-30m",
@@ -227,7 +312,7 @@
         "tipo": "edge_function",
         "nome": "pg-net-watchdog"
       },
-      "migration": "20261121190000_version_crons_with_vault_key.sql"
+      "migration": "20261207213000_agenda_das_automacoes.sql"
     },
     {
       "nome": "process-scrape-queue",
@@ -236,7 +321,7 @@
         "tipo": "edge_function",
         "nome": "scrape-queue-worker"
       },
-      "migration": "20261121190000_version_crons_with_vault_key.sql"
+      "migration": "20261207213000_agenda_das_automacoes.sql"
     },
     {
       "nome": "prune-api-latency-snapshots-daily",
@@ -248,7 +333,7 @@
           "prune_api_latency_snapshots"
         ]
       },
-      "migration": "20261124010000_cron_snapshot_org_guard.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "prune-circuit-breaker-snapshots-daily",
@@ -260,7 +345,7 @@
           "prune_circuit_breaker_snapshots"
         ]
       },
-      "migration": "20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "prune-cron-job-run-details-daily",
@@ -272,7 +357,7 @@
           "prune_cron_job_run_details"
         ]
       },
-      "migration": "20261121210000_retencao_cron_runs_e_qa_reaper.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "prune-db-health-snapshots-daily",
@@ -284,7 +369,7 @@
           "prune_db_health_snapshots"
         ]
       },
-      "migration": "20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "prune-dlq-health-snapshots-daily",
@@ -296,7 +381,7 @@
           "prune_dlq_health_snapshots"
         ]
       },
-      "migration": "20261124010000_cron_snapshot_org_guard.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "prune-qa-reaper-runs-daily",
@@ -308,7 +393,7 @@
           "prune_qa_reaper_runs"
         ]
       },
-      "migration": "20261121210000_retencao_cron_runs_e_qa_reaper.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "prune-scheduled-report-runs-monthly",
@@ -320,7 +405,7 @@
           "prune_scheduled_report_runs"
         ]
       },
-      "migration": "20261121230000_scheduled_reports_bulk_imports_role_permissions.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "public-api-smoke-15min",
@@ -329,7 +414,16 @@
         "tipo": "edge_function",
         "nome": "public-api"
       },
-      "migration": "20261124231000_public_api_smoke_cobre_filtro_action.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
+    },
+    {
+      "nome": "public-api-warmup-15min",
+      "expressao": "1,16,31,46 * * * *",
+      "alvo": {
+        "tipo": "edge_function",
+        "nome": "public-api"
+      },
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "purge-dead-letter-daily",
@@ -341,7 +435,7 @@
           "purge_dead_letter"
         ]
       },
-      "migration": "20261124010000_cron_snapshot_org_guard.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "purge-soft-deleted-daily",
@@ -350,7 +444,7 @@
         "tipo": "edge_function",
         "nome": "purge-soft-deleted"
       },
-      "migration": "20261121190000_version_crons_with_vault_key.sql"
+      "migration": "20261207213000_agenda_das_automacoes.sql"
     },
     {
       "nome": "reap-stuck-campaign-messages",
@@ -362,7 +456,7 @@
           "reap_stuck_campaign_messages"
         ]
       },
-      "migration": "20261126270000_campaign_messages_reserva_envio.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "reap-stuck-queue-tasks",
@@ -374,7 +468,7 @@
           "reap_stuck_queue_tasks"
         ]
       },
-      "migration": "20260723134028_4f3b5c29-1e04-4d63-95d1-2bb0f069e917.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "reaper-alerts-30min",
@@ -383,7 +477,19 @@
         "tipo": "edge_function",
         "nome": "reaper-alerts"
       },
-      "migration": "20261121190000_version_crons_with_vault_key.sql"
+      "migration": "20261207213000_agenda_das_automacoes.sql"
+    },
+    {
+      "nome": "reenfileirar-enriquecimento-diario",
+      "expressao": "32 4 * * *",
+      "alvo": {
+        "tipo": "funcao_sql",
+        "nome": "reenfileirar_enriquecimento",
+        "funcoes": [
+          "reenfileirar_enriquecimento"
+        ]
+      },
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "refresh-scores-daily",
@@ -395,7 +501,7 @@
           "refresh_org_scores"
         ]
       },
-      "migration": "20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "retry-policy-tuner-daily",
@@ -404,7 +510,7 @@
         "tipo": "edge_function",
         "nome": "retry-policy-tuner"
       },
-      "migration": "20261121190000_version_crons_with_vault_key.sql"
+      "migration": "20261207213000_agenda_das_automacoes.sql"
     },
     {
       "nome": "round18-capture-dlq-snapshots-10m",
@@ -416,7 +522,7 @@
           "capture_dlq_health_snapshots"
         ]
       },
-      "migration": "20261124010000_cron_snapshot_org_guard.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "round18-dlq-alerts-15m",
@@ -437,7 +543,7 @@
           "fn_web_scrape_regression_check"
         ]
       },
-      "migration": "20261124010000_cron_snapshot_org_guard.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "send-scheduled-reports-hourly",
@@ -446,7 +552,7 @@
         "tipo": "edge_function",
         "nome": "send-scheduled-reports"
       },
-      "migration": "20261121230000_scheduled_reports_bulk_imports_role_permissions.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "sla-alerts-hourly",
@@ -455,7 +561,7 @@
         "tipo": "edge_function",
         "nome": "sla-alerts"
       },
-      "migration": "20261121190000_version_crons_with_vault_key.sql"
+      "migration": "20261207213000_agenda_das_automacoes.sql"
     },
     {
       "nome": "sla-auto-tune-daily",
@@ -464,7 +570,7 @@
         "tipo": "edge_function",
         "nome": "sla-auto-tune"
       },
-      "migration": "20261121190000_version_crons_with_vault_key.sql"
+      "migration": "20261207213000_agenda_das_automacoes.sql"
     },
     {
       "nome": "sla-snapshot-daily",
@@ -476,7 +582,16 @@
           "capture_sla_snapshot"
         ]
       },
-      "migration": "20261124010000_cron_snapshot_org_guard.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
+    },
+    {
+      "nome": "sync-espelho-6h",
+      "expressao": "17 */6 * * *",
+      "alvo": {
+        "tipo": "edge_function",
+        "nome": "sync-espelho"
+      },
+      "migration": "20261212020000_versionar_crons_producao.sql"
     },
     {
       "nome": "sync-gmaps-jobs",
@@ -494,7 +609,7 @@
         "tipo": "edge_function",
         "nome": "vault-cookie-health"
       },
-      "migration": "20261121190000_version_crons_with_vault_key.sql"
+      "migration": "20261207213000_agenda_das_automacoes.sql"
     },
     {
       "nome": "web-scrape-worker-30s",
@@ -503,7 +618,7 @@
         "tipo": "edge_function",
         "nome": "web-scrape-worker"
       },
-      "migration": "20261121190000_version_crons_with_vault_key.sql"
+      "migration": "20261207213000_agenda_das_automacoes.sql"
     },
     {
       "nome": "webhook-dispatcher-1min",
@@ -512,18 +627,36 @@
         "tipo": "edge_function",
         "nome": "webhook-dispatcher"
       },
-      "migration": "20261126170000_cron_webhook_dispatcher.sql"
+      "migration": "20261212020000_versionar_crons_producao.sql"
+    },
+    {
+      "nome": "workflow-engine-1min",
+      "expressao": "* * * * *",
+      "alvo": {
+        "tipo": "edge_function",
+        "nome": "workflow-engine"
+      },
+      "migration": "20261214120000_e5_espera_real_entre_passos.sql"
+    },
+    {
+      "nome": "workflow-engine-scheduled-30min",
+      "expressao": "13,43 * * * *",
+      "alvo": {
+        "tipo": "edge_function",
+        "nome": "workflow-engine"
+      },
+      "migration": "20261212020000_versionar_crons_producao.sql"
     }
   ],
   "desagendados": [
     {
-      "nome": "latency-alerts-15min",
-      "migration": "20261125120000_consolida_alerta_latencia_na_funcao_sql.sql"
+      "nome": "capture-dlq-health-hourly",
+      "migration": "20261206234500_crons_duplicados_da_rodada_18.sql"
     },
     {
-      "nome": "public-api-warmup-15min",
-      "migration": "20261125140000_warmup_nao_agenda_sem_chave.sql"
+      "nome": "latency-alerts-15min",
+      "migration": "20261125120000_consolida_alerta_latencia_na_funcao_sql.sql"
     }
   ],
-  "unschedule_sem_nome": 1
+  "unschedule_sem_nome": 3
 }

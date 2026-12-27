@@ -269,11 +269,13 @@ export function montarExecutorDeAcoes(
     },
     entregarWebhook: async (acao) => {
       const destino = await assertSafeOutboundUrl(acao.url);
+      if (!destino.safe)
+        throw new Error(`URL de destino bloqueada (${destino.reason})`);
       const { data: alvo } = await supabase
         .from("webhooks")
         .select("id")
         .eq("organization_id", workflowOrgId)
-        .eq("url", destino.toString())
+        .eq("url", acao.url)
         .is("deleted_at", null)
         .eq("active", true)
         .limit(1)
@@ -288,6 +290,8 @@ export function montarExecutorDeAcoes(
         payload: { workflow_id, run_id: runId, body: acao.corpo },
         status: "pending",
         attempts: 0,
+        // Sem isto a linha fica NULL e o lote do cron nunca a seleciona.
+        next_retry_at: new Date().toISOString(),
       });
       if (error) throw error;
       // Quem entrega e conta tentativas e o webhook-dispatcher (cron), com

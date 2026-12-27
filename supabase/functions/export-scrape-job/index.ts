@@ -7,12 +7,13 @@
 import { corsPara } from "../_shared/cors.ts";
 import { sanitizeCell } from "../_shared/csv.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoExportarJob } from "./schema.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const MAX_ROWS = 20000;
 const PAGE = 1000;
 const BUCKET = "job-exports";
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Colunas conhecidas do lead primeiro; o resto de raw_data entra depois, na ordem em que aparece.
 const KNOWN = ["name", "address", "phone", "website", "email", "rating"];
 
@@ -58,18 +59,18 @@ Deno.serve(async (req) => {
     ? createClient(Deno.env.get("SUPABASE_URL")!, serviceKey, { auth: { persistSession: false } })
     : null;
 
-  let body: { job_id?: string; status?: string; export_id?: string };
-  try {
-    body = await req.json();
-  } catch {
-    return json(400, { error: "JSON invalido", trace_id }, req);
-  }
+  const validado = await validarCorpo(req, CorpoExportarJob, {
+    escopo: "export-scrape-job",
+    headers: corsPara(req),
+    correlacao: trace_id,
+  });
+  if (!validado.ok) return validado.resposta;
+  const body = validado.dados;
 
   // Modo rebaixar: devolve o CSV ja guardado. A RLS de job_exports garante que a
   // linha so aparece para o dono; o objeto em si e lido com a service role.
-  const exportId = String(body.export_id ?? "").trim();
+  const exportId = body.export_id ?? "";
   if (exportId) {
-    if (!UUID_RE.test(exportId)) return json(400, { error: "export_id invalido", trace_id }, req);
     const { data: exp, error: expErr } = await supabase
       .from("job_exports")
       .select("id, job_id, file_url")
@@ -112,11 +113,9 @@ Deno.serve(async (req) => {
     });
   }
 
-  const jobId = String(body.job_id ?? "").trim();
-  if (!UUID_RE.test(jobId)) {
-    return json(400, { error: "job_id invalido", trace_id }, req);
-  }
-  const filter = body.status === "processed" || body.status === "unprocessed" ? body.status : "all";
+  // O schema garante que, sem `export_id`, `job_id` veio e e um uuid.
+  const jobId = body.job_id ?? "";
+  const filter = body.status;
 
   const { data: job, error: jobErr } = await supabase
     .from("scrape_jobs")

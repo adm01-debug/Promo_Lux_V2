@@ -3,6 +3,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoCallbackOAuth } from "./schema.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
@@ -19,12 +21,15 @@ Deno.serve(async (req) => {
     if (cErr || !userRes?.user) return json(req, { error: "Unauthorized" }, 401);
     const userId = userRes.user.id;
 
-    const { provider, code, redirect_uri, state } = await req.json();
-    if (!code || !redirect_uri) return json(req, { error: "code and redirect_uri required" }, 400);
-    if (provider !== "gmail" && provider !== "outlook") return json(req, { error: "Invalid provider" }, 400);
+    const validado = await validarCorpo(req, CorpoCallbackOAuth, {
+      escopo: "email-oauth-callback",
+      headers: corsPara(req),
+    });
+    if (!validado.ok) return validado.resposta;
+    const { provider, code, redirect_uri, state } = validado.dados;
 
     // Parse state: userId.scopeType.orgId.nonce
-    const stateParts = typeof state === "string" ? state.split(".") : [];
+    const stateParts = state.split(".");
     const stateUserId = stateParts[0];
     const nonce = stateParts[3] ?? "";
     if (!stateUserId || stateUserId !== userId || !nonce) {

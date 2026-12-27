@@ -23,7 +23,8 @@ vi.mock("@/integrations/supabase/client", () => ({
 vi.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: vi.fn() }),
 }));
-vi.mock("sonner", () => ({
+// E047: o componente fala com `@/lib/aviso`, que encaminha para o sonner.
+vi.mock("@/lib/aviso", () => ({
   toast: { success: toastSuccess, error: toastError },
 }));
 
