@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1301)",
-   "SQL (546)",
-   "Markdown (163)",
+   "TypeScript (1320)",
+   "SQL (548)",
+   "Markdown (165)",
    "JSON (42)",
    "JavaScript (36)",
    "Shell (32)",
@@ -686,7 +686,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 94
+   "linhas": 102
   },
   {
    "arquivo": "CLAUDE.md",
@@ -696,12 +696,12 @@
   {
    "arquivo": "CONTRIBUTING.md",
    "titulo": "📐 Guia de Contribuição — LUX IA",
-   "linhas": 73
+   "linhas": 72
   },
   {
    "arquivo": "README.md",
    "titulo": "LUX IA — Sistema de Prospecção B2B Inteligente",
-   "linhas": 282
+   "linhas": 285
   },
   {
    "arquivo": "SECURITY.md",
@@ -726,7 +726,7 @@
   {
    "arquivo": "docs/AUDITORIA_FIRECRAWL.md",
    "titulo": "Auditoria de Paridade — LUX IA vs Firecrawl",
-   "linhas": 232
+   "linhas": 237
   },
   {
    "arquivo": "docs/AUDITORIA_TECNICA_SCORECARD.md",
@@ -746,7 +746,7 @@
   {
    "arquivo": "docs/ESTADO_ATUAL.md",
    "titulo": "ESTADO ATUAL DO SISTEMA — LUX IA",
-   "linhas": 234
+   "linhas": 237
   },
   {
    "arquivo": "docs/FUNCIONALIDADES.md",
@@ -754,9 +754,14 @@
    "linhas": 457
   },
   {
+   "arquivo": "docs/FUNCOES_SEM_USO.md",
+   "titulo": "Funções e visões do banco sem uso (lista conferida)",
+   "linhas": 76
+  },
+  {
    "arquivo": "docs/GAPS-ENTERPRISE.md",
    "titulo": "LUX IA — Gaps Enterprise",
-   "linhas": 473
+   "linhas": 482
   },
   {
    "arquivo": "docs/LGPD-DPA.md",
@@ -826,7 +831,7 @@
   {
    "arquivo": "docs/pesquisa-oss-linkedin-enrichment.md",
    "titulo": "Levantamento OSS — Descoberta de Email/Telefone a partir do LinkedIn",
-   "linhas": 200
+   "linhas": 205
   },
   {
    "arquivo": "docs/prod-readiness.md",
@@ -881,7 +886,7 @@
   },
   {
    "pasta": "docs/runbooks",
-   "arquivos_md": 5
+   "arquivos_md": 6
   },
   {
    "pasta": "docs/auditoria-design",
@@ -1595,6 +1600,10 @@
     "arquivos": 1
    },
    {
+    "host": "projeto.teste",
+    "arquivos": 1
+   },
+   {
     "host": "promolux.com.br",
     "arquivos": 1
    },
@@ -1773,7 +1782,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 33
+    "ocorrencias": 34
    },
    {
     "papel": "alert",
@@ -1788,11 +1797,11 @@
     "ocorrencias": 11
    },
    {
-    "papel": "user",
-    "ocorrencias": 7
+    "papel": "viewer",
+    "ocorrencias": 8
    },
    {
-    "papel": "viewer",
+    "papel": "user",
     "ocorrencias": 7
    },
    {
@@ -1804,12 +1813,12 @@
     "ocorrencias": 5
    },
    {
-    "papel": "system",
+    "papel": "sdr",
     "ocorrencias": 5
    },
    {
-    "papel": "sdr",
-    "ocorrencias": 4
+    "papel": "system",
+    "ocorrencias": 5
    },
    {
     "papel": "group",
@@ -1849,6 +1858,10 @@
    },
    {
     "papel": "CFO",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "Compradora",
     "ocorrencias": 1
    },
    {

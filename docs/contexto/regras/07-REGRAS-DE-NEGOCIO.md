@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8010146f5b` · branch `main` · 2026-12-27 16:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `71aea2fcb4` · branch `main` · 2026-12-27 19:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3526,7 +3526,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (3868 testes em 457 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3953 testes em 473 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3590,6 +3590,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/org-credit-budget.test.ts` | 15 | parseOrgCreditBudgetDecision · lê a linha devolvida pela RPC (array de uma linha) · aceita o objeto solto · recusa (fail-closed) quando a resposta não é uma decisão … |
 | `supabase/functions/_shared/__tests__/site-email.test.ts` | 15 | extrairEmails · descarta arquivo, dominio de lixo e caixa que nao responde · escolherEmail · prefere o dominio do site e depois o prefixo comercial … |
 | `supabase/functions/_shared/__tests__/tracking-signature.test.ts` | 15 | tracking-signature · round-trips a click URL · round-trips an open pixel (null url) · rejects a tampered url … |
+| `e2e/companies-crud.spec.ts` | 14 | Companies — List & Filters (Demo) · loads company list with header controls · real-time search filters list · filters panel exposes sector and IPC score facets … |
 | `src/components/lux/layout/__tests__/Sidebar.test.tsx` | 14 | Sidebar · renders all nav items when expanded · hides labels when collapsed · calls onNavigate when a nav item is clicked … |
 | `src/lib/social-signals.test.ts` | 14 | extrairHandleInstagram · aceita as formas que aparecem no banco · recusa link que nao aponta para perfil · classificarSentimento … |
 | `src/lib/sourceQualityReport.test.ts` | 14 | totalsForSource · soma linhas e recalcula taxas sobre os totais · retorna taxas nulas sem amostra · ignora linhas de outra fonte … |
@@ -3608,7 +3609,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/api-rate-limit.test.ts` | 13 | parseRateLimitDecision · aprova quando a RPC devolve allowed=true · bloqueia quando a RPC devolve allowed=false · marca indisponivel (e nao  … |
 | `supabase/functions/_shared/__tests__/enrichment-waterfall.test.ts` | 13 | precoPorChamada · usa o preco exato da capacidade quando existe · cai no preco  · sem preco cadastrado, custo e zero (nao inventa valor) … |
 | `supabase/functions/_shared/__tests__/leadcontact-client.test.ts` | 13 | assertLeadContactOk · deixa passar resposta sem code · deixa passar code 0 · deixa passar code 200 … |
-| `e2e/companies-crud.spec.ts` | 12 | Companies — List & Filters (Demo) · loads company list with header controls · real-time search filters list · filters panel exposes sector and IPC score facets … |
 | `src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts` | 12 | aplicaFiltrosServidor · sem filtro nenhum, nao adiciona nada a consulta · busca cobre nome, setor, localizacao e e-mail · escapa virgula e aspas no termo buscado … |
 | `src/hooks/__tests__/useAuditTrail.test.ts` | 12 | fetchAuditTrail · lê pelo leitor mascarado com a organização ativa · pagina via _limit/_offset a partir de page/pageSize (1-indexada) · envia o período como timestamps ISO inclusivos … |
 | `src/lib/__tests__/exportCSV.test.ts` | 12 | sanitizeCell · prefixes formula injection with a quote · does not corrupt legitimate negative numbers · still blocks a non-numeric string that merely starts with - … |
@@ -3629,6 +3629,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts` | 11 | checkFunctionRateLimit · libera (null) quando a RPC devolve allowed=true · recusa com 429 quando o teto foi atingido · usa escopo de usuario quando nao ha organizacao … |
 | `supabase/functions/_shared/__tests__/scrape-job-machine.test.ts` | 11 | maquina de estados de scrape_jobs · caminho feliz: pending -> running -> completed · recusa pular a execucao · recusa ressuscitar job entregue … |
 | `supabase/functions/lusha-reveal/__tests__/resposta-da-lusha.test.ts` | 11 | contrato da resposta da Lusha (V2 Person) · mapeia a resposta completa de um decisor · contato com erro entra na lista só com o motivo, sem derrubar os outros · erro só com código usa o código; erro vazio vira reveal_failed … |
+| `supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts` | 11 | webhook-dispatcher: decisão depois da resposta · 200 encerra como entregue · %i desiste na primeira, sem abrir o disjuntor · 429 tenta de novo com o dobro da espera (5 min em vez de 1) … |
 | `src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx` | 10 | CompanyDetailModal — acoes do rodape · le os dados do Google Meu Negocio escopados pela organizacao ativa · nao exibe mais o botao Iniciar Sequencia (sem motor de sequencias) · Enviar Email abre o cliente de e-mail do contato principal … |
 | `src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx` | 10 | telas de lista mostram falha em vez de vazio (A-096 / etapa 46) · lixeira: falha do banco aparece no lugar do spinner · lixeira: o aviso oferece tentar de novo · chaves de API: erro n?o deixa a tela como se n?o houvesse chave … |
 | `src/components/lux/lusha/StatusBadge.test.tsx` | 10 | StatusBadge — contrato visual (R34) · renderiza status  · cobre exatamente as 9 chaves conhecidas do map · agrupa todos os estados error* sob label  … |
@@ -3702,6 +3703,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/leitura-com-teto.test.ts` | 8 | lerTextoComTeto (A-029) · lê o corpo inteiro quando cabe no teto · corta no teto e avisa que truncou · para de ler um fluxo sem fim em vez de encher a memória … |
 | `supabase/functions/_shared/__tests__/scrape-results-save.test.ts` | 8 | saveScrapeResults: grava empresas e resultados com org e job do chamador · saveScrapeResults: linha recusada nao vira resultado nem some do log · saveScrapeResults: sem job grava a empresa e nao tenta scrape_results · saveScrapeResults: lote vazio devolve zero sem tocar no banco … |
 | `supabase/functions/_shared/__tests__/workflow-phases.test.ts` | 8 | declaredPhases · devolve vazio para steps ausente, nulo ou nao-array · ignora entradas sem phase ou com phase nao-string · coleta as fases declaradas … |
+| `supabase/functions/instagram-enqueue/__tests__/entrada.test.ts` | 8 | instagram-enqueue: entrada · prazo (SLA) de %s com 100 itens é %i s · sla_seconds informado vence o calculado, e sem limit vale 200 itens · limit fora da faixa é recusado sem gravar nada … |
 | `supabase/functions/public-api/__tests__/publicApiSpec.test.ts` | 8 | spec lista um caminho de busca e um por id para cada recurso de escrita · stakeholders e somente leitura na spec · rotas de identidade e polling existem · relatorios agregados estao na spec com os nomes reais … |
 | `supabase/functions/send-scheduled-reports/__tests__/escopo-e-disparo-manual.test.ts` | 8 | send-scheduled-reports: numeros isolados por organizacao · toda consulta de metrica filtra por organization_id · agendamento sem organizacao nao envia · a conta remetente continua presa a organizacao do agendamento … |
 | `supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts` | 8 | sync do espelho · recusa rodar sem a credencial da origem · so avanca last_synced_at quando o sync termina inteiro · nao apaga linha do espelho … |
@@ -3744,6 +3746,8 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/envelope-no-banco.test.ts` | 7 | envelope do webhook: TypeScript e banco dizem a mesma coisa · a migration existe e declara a função do envelope · as chaves da %s batem · a v1 continua com exatamente três chaves nos dois lados … |
 | `supabase/functions/_shared/__tests__/lista-destinatarios.test.ts` | 7 | emailValido · recusa vazio, sem @ e sem dominio · montarDestinatarios · inclui contato ativo com email valido e empresa ativa … |
 | `supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts` | 7 | reviews da raspagem do Google Maps · normaliza o formato aninhado do provedor · aceita a grafia user_reviews, autor em texto e epoch em segundos · descarta avaliacao sem nota e sem texto … |
+| `supabase/functions/cnpj-enrich/__tests__/cache.test.ts` | 7 | cnpj-enrich: cache, consulta e fila · cache válido responde %s sem consultar o fornecedor · CNPJ inexistente já conhecido responde 404 sem consultar · cache vencido consulta de novo e renova por 30 dias … |
+| `supabase/functions/dlq-alerts/__tests__/decisao.test.ts` | 7 | dlq-alerts: decisão de alerta · dispara quando todas as leituras chegam ao limite (igual já conta) · não dispara se uma das leituras ficou abaixo do limite · não dispara com histórico menor que o número de leituras pedido … |
 | `supabase/functions/hubspot-sync/__tests__/sync-automatico.test.ts` | 7 | sync automatico · agenda o job de 6 em 6 horas · dispara so para organizacao com integracao habilitada · resolve a chave no vault em vez de versionar segredo … |
 | `supabase/functions/public-api/__tests__/reports.test.ts` | 7 | relatorios declara os nomes esperados · summary soma empresas, raspagens, workflows e campanhas · funnel calcula taxas por etapa sobre os envios · sectors agrupa por setor e ordena por volume … |
 | `supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts` | 7 | reconhece o destino pelo host da URL · Slack recebe text obrigatorio e nao o JSON cru · Teams manda MessageCard com facts · Discord manda content … |
@@ -3755,6 +3759,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/CommandPalette.busca.test.tsx` | 6 | CommandPalette — busca no servidor (A-090) · abre com o texto do cabeçalho e manda o termo ao servidor · escolher a empresa pede a abertura dela, não só a troca de tela · ações rápidas pedem o formulário da tela de destino … |
 | `src/components/lux/__tests__/DemoRouteBanner.test.tsx` | 6 | DemoRouteBanner · aparece nas rotas de página própria sem dados de exemplo · ignora barra final na comparação da rota · não aparece fora da demonstração nem em rotas cobertas por dados de exemplo … |
 | `src/components/lux/__tests__/EmptyState.test.tsx` | 6 | EmptyState · renders title and description · renders action button when actionLabel and onAction provided · renders multiple action buttons … |
+| `src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx` | 6 | A-096 — $nome · com a consulta rejeitada oferece nova tentativa e não afirma que está vazio · enquanto carrega não afirma que está vazio · com resposta vazia mostra o texto de vazio, sem erro … |
 | `src/components/lux/__tests__/LuxImage.test.tsx` | 6 | LuxImage · mostra fallback quando não há src · mostra o ícone de fallback (não o texto N/A) quando o consumidor passa fallbackIcon · troca para o fallback quando a imagem falha (antes ficava um buraco vazio) … |
 | `src/components/lux/__tests__/RunEventsTimeline.test.tsx` | 6 | RunEventsTimeline (A-108) · mostra vazio quando o run nao tem evento gravado · distingue falha de consulta de lista vazia · nao consulta o banco enquanto a linha do tempo esta fechada … |
 | `src/components/lux/campaigns/__tests__/CampaignRecipientsDrawer.test.tsx` | 6 | CampaignRecipientsDrawer · mostra estado vazio quando a campanha nao tem destinatarios · mostra o badge de verificacao em cada destinatario com e-mail · nao oferece verificacao quando o destinatario nao tem e-mail … |
@@ -3808,6 +3813,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/ContagensDeFiltros.test.tsx` | 5 | A-106 — contagens dos filtros vêm do banco · lerContagens converte o jsonb da RPC e tolera chave faltando · painel de filtros mostra a contagem do banco, sem depender das linhas carregadas · funil usa a contagem por estágio do banco … |
 | `src/components/lux/__tests__/DataError.test.tsx` | 5 | DataError · renders default error message · renders custom error message · renders retry button when onRetry provided … |
 | `src/components/lux/__tests__/LeadScoreModelPanel.test.tsx` | 5 | LeadScoreModelPanel · explica o minimo de amostra quando nao existe modelo treinado · mostra versao, acuracia e pesos aprendidos do modelo ativo · dispara o treino e o recalculo pelos hooks … |
+| `src/components/lux/__tests__/LimiteQualificado.test.tsx` | 5 | limite de lead qualificado: fonte única · a fonte vale 60, o mesmo número conferido no banco por scripts/sql/check-perfil-ideal.sql · o marcador e o balão do mapa seguem a fonte · a tabela de automações segue a fonte … |
 | `src/components/lux/__tests__/SeloVisibilidade.test.tsx` | 5 | SeloVisibilidade · nao renderiza nada quando a visibilidade e da organizacao · nao renderiza nada quando a visibilidade vem nula ou desconhecida · mostra  … |
 | `src/components/lux/__tests__/StakeholderCriacao.test.tsx` | 5 | StakeholderEditDialog — criação (item 51) · sem empresa em contexto pede a empresa antes de deixar criar · com empresa em contexto não pede empresa e cria vinculado · criar sem empresa escolhida fica bloqueado no botão … |
 | `src/components/lux/admin/__tests__/MfaDaPlataformaCard.test.tsx` | 5 | MfaDaPlataformaCard — politica global de segundo fator ganha tela · mostra o estado que veio do banco · ligar pede confirmacao e so entao grava · recusa do banco aparece com a mensagem recebida … |
@@ -3824,13 +3830,7 @@ _nenhum item encontrado_
 | `src/components/lux/settings/__tests__/OrgMfaPolicyPanel.test.tsx` | 5 | OrgMfaPolicyPanel — exigencia de segundo fator por organizacao · mostra o estado desligado e o interruptor liberado para o admin · mostra a exigencia ligada quando a organizacao ja exige · bloqueia o interruptor para quem nao e administrador e explica o motivo … |
 | `src/components/lux/settings/__tests__/RestosDeEmpresaApagadaCard.test.tsx` | 5 | RestosDeEmpresaApagadaCard (A-030) · mostra quantos restos existem e em quais tabelas · limpa sob clique e informa o que foi tratado · sem resto, nao oferece limpeza … |
 | `src/hooks/__tests__/motivoDeFalhaAoCriarMeta.test.ts` | 5 | motivoDeFalhaAoCriarMeta (A-118) · explica meta repetida · explica recusa de permissão em vez de mostrar o erro do Postgres · explica sessão perdida quando o autor da meta vem vazio … |
-| `src/hooks/__tests__/orgCacheKeys.test.ts` | 5 | chave de cache escopada por organizacao · $nome troca de chave ao trocar de organizacao · relatorios agendados · a lista troca de chave ao trocar de organizacao … |
-| `src/hooks/__tests__/useCnpjAutoEnrichSetting.test.tsx` | 5 | useCnpjAutoEnrichSetting (A-114) · le a chave da organizacao, nao o localStorage · nao gasta credito enquanto a resposta nao chega · grava pela funcao da organizacao … |
-| `src/hooks/__tests__/useDashboardSparklines.test.tsx` | 5 | useDashboardSparklines (A-088) · le a serie real do banco, com a organizacao ativa · serie ausente vira null, nunca numero inventado · erro do banco nao vira serie … |
-| `src/hooks/__tests__/useDlqReplay.test.ts` | 5 | useDlqReplay · invoca instagram-dlq-replay com o payload correto e retorna o result · invoca web-dlq-replay quando motor é  · extrai a mensagem de FunctionsHttpError via context.text() … |
-| `src/hooks/__tests__/useLoginForm.captcha.test.ts` | 5 | useLoginForm — verificação antirrobô (A-021) · sem chave configurada, o login segue como antes · com chave e sem comprovante, não envia nem gasta tentativa · %s envia o comprovante e pede outro … |
-| `src/hooks/__tests__/usePapeisGlobais.test.tsx` | 5 | usePapeisGlobais (A-112) · lista os papeis pela RPC de administrador · grava a concessao com user_id e papel · propaga a recusa do banco ao revogar (ultimo administrador) … |
-| … +157 linhas — lista completa em `context.json` | | |
+| … +173 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

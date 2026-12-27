@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 876,
- "arestas": 3149,
+ "arestas": 3151,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
-   "importado_por": 107
+   "importado_por": 109
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -57,12 +57,12 @@
    "importado_por": 56
   },
   {
-   "arquivo": "src/components/ui/select.tsx",
+   "arquivo": "src/components/lux/DataError.tsx",
    "importado_por": 52
   },
   {
-   "arquivo": "src/components/lux/DataError.tsx",
-   "importado_por": 50
+   "arquivo": "src/components/ui/select.tsx",
+   "importado_por": 52
   },
   {
    "arquivo": "src/contexts/auth-context.ts",
@@ -89,15 +89,15 @@
    "importado_por": 36
   },
   {
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 31
+  },
+  {
    "arquivo": "src/components/lux/EmptyState.tsx",
    "importado_por": 30
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 30
-  },
-  {
-   "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 30
   },
   {
@@ -141,19 +141,19 @@
    "importado_por": 19
   },
   {
+   "arquivo": "src/components/lux/company-filters-utils.ts",
+   "importado_por": 18
+  },
+  {
    "arquivo": "src/components/lux/monitoring/PainelComEstado.tsx",
    "importado_por": 18
   },
   {
-   "arquivo": "src/components/lux/company-filters-utils.ts",
-   "importado_por": 17
+   "arquivo": "src/hooks/useConfirm.tsx",
+   "importado_por": 18
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 17
-  },
-  {
-   "arquivo": "src/hooks/useConfirm.tsx",
    "importado_por": 17
   },
   {

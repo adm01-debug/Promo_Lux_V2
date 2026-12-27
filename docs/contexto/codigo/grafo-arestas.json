@@ -348,6 +348,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/lux/CompanyReviewsList.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -1436,6 +1437,7 @@
    "src/hooks/useDryRunLogs.ts"
   ],
   "src/components/lux/integrations/EmailAccountsAuditPanel.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

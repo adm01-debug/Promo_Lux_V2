@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8010146f5bfe0f3ba24ed8510582997cd3913faf",
+  "sha": "71aea2fcb44c3a7083f9d001695346525632427d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-27 16:15 UTC",
-  "files_total": 2204,
-  "code_files": 1893,
-  "code_lines": 269675
+  "generated_at": "2026-12-27 19:11 UTC",
+  "files_total": 2227,
+  "code_files": 1914,
+  "code_lines": 272001
  },
  "version": "1.3.2",
- "facts_hash": "fa6dcb8b2e677087",
+ "facts_hash": "30a5813c55dbb4bf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -298,9 +298,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 839,
-   ".sql": 546,
-   ".tsx": 462,
+   ".ts": 854,
+   ".sql": 548,
+   ".tsx": 466,
    ".mjs": 33,
    ".py": 7,
    ".js": 5,
@@ -48492,7 +48492,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 478,
+  "components_count": 481,
   "hooks": [
    {
     "name": "useContacts",
@@ -49451,7 +49451,7 @@
   {
    "module": "(raiz)",
    "files": 7,
-   "lines": 458,
+   "lines": 474,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -49516,7 +49516,7 @@
   {
    "module": "e2e",
    "files": 19,
-   "lines": 2513,
+   "lines": 2563,
    "tables": [
     "companies",
     "dlq_health_snapshots",
@@ -49602,8 +49602,8 @@
   },
   {
    "module": "scripts",
-   "files": 76,
-   "lines": 22172,
+   "files": 78,
+   "lines": 22350,
    "tables": [],
    "exports": [
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
@@ -49735,7 +49735,9 @@
     "scripts/sql/check-dsar-erasure.sql",
     "scripts/sql/check-funil.sql",
     "scripts/sql/check-metas-ranking.sql",
+    "scripts/sql/check-perfil-ideal.sql",
     "scripts/sql/check-queue-kind-coverage.sql",
+    "scripts/sql/check-rastreio-campanha.sql",
     "scripts/sql/check-reaper-dlq.sql",
     "scripts/sql/check-view-security-definer.sql",
     "scripts/sql/levantamento-055-jobs-importados.sql",
@@ -49810,8 +49812,8 @@
   },
   {
    "module": "src/components",
-   "files": 478,
-   "lines": 78330,
+   "files": 481,
+   "lines": 78766,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -49904,10 +49906,10 @@
    "docs": [
     "FieldError.tsx: Mensagem de erro de campo de formulario. Existe como componente de modulo (e nao dentro do componente pai) porque um componente criado no corpo do pai e uma entidade nova a cada render: o React desmonta e remonta a subarvore, perdendo foco e estado do input.",
     "ai-stream.ts: Separado do componente: exportar funcao em arquivo .tsx quebra o fast refresh.",
+    "LimiteQualificado.test.tsx: E167 (Q04-J4): mapa, tabela e relatório semanal decidem \"qualificado\" pela fonte única. Aqui a fonte é trocada por um limite diferente (90): quem tiver um número solto continua respondendo como se fosse 60 e o teste reprova.",
     "OrganizationsView.remover-membro.test.tsx: E031: remover um membro avisa o que ficaria sem responsavel e oferece transferir antes; a contagem vem do banco (o RLS esconde o que e privado).",
     "ScheduledReportsTab.destinatarios.test.tsx: Etapa 143: o teto de destinatarios anunciado no formulario tem de valer. A edge function corta em `MAX_RECIPIENTS = 20`; o formulario aceitava 21+ e o excedente era descartado no envio, sem nenhum aviso.",
-    "analytics-constants.ts: E049: cores de serie dos graficos. Antes eram 6 hsl() fixos, iguais no tema claro e no escuro; agora acompanham a pele escolhida.",
-    "strength.ts: Extraido do CompanyDetailModal (N15 do ADR 021): a forca do sinal chega do banco em pt-BR ou en-US; o rotulo e a cor nunca dependem do texto cru."
+    "analytics-constants.ts: E049: cores de serie dos graficos. Antes eram 6 hsl() fixos, iguais no tema claro e no escuro; agora acompanham a pele escolhida."
    ],
    "deps": [
     "@dnd-kit/core",
@@ -50069,8 +50071,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 171,
-   "lines": 21051,
+   "files": 172,
+   "lines": 21133,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -50210,7 +50212,8 @@
    "docs": [
     "contagemTotalListas.test.ts: eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados dentro de `renderHook`; o lint nao reconhece o callback como componente",
     "orgCacheKeys.test.ts: eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados dentro de `renderHook`; o lint nao reconhece o callback como componente",
-    "orgGateQueries.test.ts: eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados direto porque `useQuery`, `useActiveOrganization`, `useDemo` e `useAuth` estao todos mockados: nenhum hook real executa."
+    "orgGateQueries.test.ts: eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados direto porque `useQuery`, `useActiveOrganization`, `useDemo` e `useAuth` estao todos mockados: nenhum hook real executa.",
+    "useICPConfigDuasAbas.test.tsx: E167 (Q04-J4): duas abas editando o mesmo perfil ideal. A decisão registrada aqui é \"o último grava\": a segunda escrita não é barrada por versão e a pessoa recebe a confirmação. Um perfil ativo por organização é garantido no banco (scripts/sql/check-perfil-ideal.sql)."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -50671,8 +50674,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 370,
-   "lines": 60345,
+   "files": 385,
+   "lines": 61909,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -79455,6 +79458,14 @@
     "name": "dialog closes via X button"
    },
    {
+    "file": "e2e/companies-crud.spec.ts",
+    "name": "Companies — keyboard"
+   },
+   {
+    "file": "e2e/companies-crud.spec.ts",
+    "name": "opens the first company row with Tab + Enter"
+   },
+   {
     "file": "e2e/dlq-web-smoke.spec.ts",
     "name": "DLQ web — smoke"
    },
@@ -81563,6 +81574,30 @@
     "name": "automações: sem erro as abas continuam na tela"
    },
    {
+    "file": "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
+    "name": "A-096 — $nome"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
+    "name": "com a consulta rejeitada oferece nova tentativa e não afirma que está vazio"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
+    "name": "enquanto carrega não afirma que está vazio"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
+    "name": "com resposta vazia mostra o texto de vazio, sem erro"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
+    "name": "A-096 — auditoria de contas de e-mail, página seguinte"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
+    "name": "falha na página 2 não mostra total zerado e deixa voltar"
+   },
+   {
     "file": "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
     "name": "telas de lista mostram falha em vez de vazio (A-096 / etapa 46)"
    },
@@ -81713,6 +81748,26 @@
    {
     "file": "src/components/lux/__tests__/LeadScoreModelPanel.test.tsx",
     "name": "avisa a falha de carregamento sem quebrar o painel"
+   },
+   {
+    "file": "src/components/lux/__tests__/LimiteQualificado.test.tsx",
+    "name": "limite de lead qualificado: fonte única"
+   },
+   {
+    "file": "src/components/lux/__tests__/LimiteQualificado.test.tsx",
+    "name": "a fonte vale 60, o mesmo número conferido no banco por scripts/sql/check-perfil-ideal.sql"
+   },
+   {
+    "file": "src/components/lux/__tests__/LimiteQualificado.test.tsx",
+    "name": "o marcador e o balão do mapa seguem a fonte"
+   },
+   {
+    "file": "src/components/lux/__tests__/LimiteQualificado.test.tsx",
+    "name": "a tabela de automações segue a fonte"
+   },
+   {
+    "file": "src/components/lux/__tests__/LimiteQualificado.test.tsx",
+    "name": "o relatório semanal segue a fonte"
    },
    {
     "file": "src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx",
@@ -82133,6 +82188,14 @@
    {
     "file": "src/components/lux/__tests__/StakeholderEditDialog.test.tsx",
     "name": "preserva e apara o conteúdo preenchido"
+   },
+   {
+    "file": "src/components/lux/__tests__/StakeholderFinderView.edicao.test.tsx",
+    "name": "StakeholderFinderView — edição de contato"
+   },
+   {
+    "file": "src/components/lux/__tests__/StakeholderFinderView.edicao.test.tsx",
+    "name": "contato da Acme abre o diálogo com "
    },
    {
     "file": "src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx",
@@ -84465,6 +84528,14 @@
    {
     "file": "src/hooks/__tests__/useEspelhoEntidades.test.ts",
     "name": "não confunde erro comum de leitura com tabela ausente"
+   },
+   {
+    "file": "src/hooks/__tests__/useICPConfigDuasAbas.test.tsx",
+    "name": "perfil ideal em duas abas"
+   },
+   {
+    "file": "src/hooks/__tests__/useICPConfigDuasAbas.test.tsx",
+    "name": "o último a salvar grava por cima e recebe a confirmação"
    },
    {
     "file": "src/hooks/__tests__/useInstagramResults.test.ts",
@@ -89395,6 +89466,46 @@
     "name": "não tenta nada sem URL ou credencial no ambiente"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/catraca-log-estruturado.test.ts",
+    "name": "catraca do log estruturado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/catraca-log-estruturado.test.ts",
+    "name": "enxerga as funções"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/catraca-log-estruturado.test.ts",
+    "name": "função nova nasce com log estruturado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/catraca-log-estruturado.test.ts",
+    "name": "função migrada sai da lista de exceções"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/catraca-log-estruturado.test.ts",
+    "name": "a lista de exceções não cresce"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+    "name": "catraca do formato único de erro"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+    "name": "enxerga as funções"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+    "name": "função nova nasce com respostaDeErro"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+    "name": "função migrada sai da lista de exceções"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+    "name": "a lista de exceções não cresce"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/chaos.chi2.test.ts",
     "name": "Chaos — χ² & colisões (Rodada #20)"
    },
@@ -93771,6 +93882,98 @@
     "name": "o que vem do provedor vira alteracao da tarefa"
    },
    {
+    "file": "supabase/functions/campaign-dispatch/__tests__/portao-de-disparo.test.ts",
+    "name": "campaign-dispatch: portão do disparo manual"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/__tests__/portao-de-disparo.test.ts",
+    "name": "sem campaign_id recebe 403 (usuário não dispara o lote inteiro)"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/__tests__/portao-de-disparo.test.ts",
+    "name": "campanha de outra empresa recebe 403"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/__tests__/portao-de-disparo.test.ts",
+    "name": "papel de leitor recebe 403"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/__tests__/portao-de-disparo.test.ts",
+    "name": "sdr da própria empresa passa e só alcança a campanha pedida"
+   },
+   {
+    "file": "supabase/functions/cnpj-enrich/__tests__/cache.test.ts",
+    "name": "cnpj-enrich: cache, consulta e fila"
+   },
+   {
+    "file": "supabase/functions/cnpj-enrich/__tests__/cache.test.ts",
+    "name": "cache válido responde %s sem consultar o fornecedor"
+   },
+   {
+    "file": "supabase/functions/cnpj-enrich/__tests__/cache.test.ts",
+    "name": "CNPJ inexistente já conhecido responde 404 sem consultar"
+   },
+   {
+    "file": "supabase/functions/cnpj-enrich/__tests__/cache.test.ts",
+    "name": "cache vencido consulta de novo e renova por 30 dias"
+   },
+   {
+    "file": "supabase/functions/cnpj-enrich/__tests__/cache.test.ts",
+    "name": "404 do fornecedor é guardado por 24 h"
+   },
+   {
+    "file": "supabase/functions/cnpj-enrich/__tests__/cache.test.ts",
+    "name": "erro de rede devolve 202 e põe o CNPJ na fila, sem gravar no cache"
+   },
+   {
+    "file": "supabase/functions/cnpj-enrich/__tests__/cache.test.ts",
+    "name": "fornecedor com %i vai para a fila"
+   },
+   {
+    "file": "supabase/functions/cnpj-enrich-worker/__tests__/retentativa.test.ts",
+    "name": "cnpj-enrich-worker: falha volta para a fila"
+   },
+   {
+    "file": "supabase/functions/cnpj-enrich-worker/__tests__/retentativa.test.ts",
+    "name": "erro de rede devolve o item como pendente, com nova tentativa no futuro"
+   },
+   {
+    "file": "supabase/functions/cnpj-enrich-worker/__tests__/retentativa.test.ts",
+    "name": "na última tentativa o erro de rede encerra o item como falho"
+   },
+   {
+    "file": "supabase/functions/cnpj-enrich-worker/__tests__/retentativa.test.ts",
+    "name": "sem vaga no limite por minuto não consulta nem gasta tentativa"
+   },
+   {
+    "file": "supabase/functions/dlq-alerts/__tests__/decisao.test.ts",
+    "name": "dlq-alerts: decisão de alerta"
+   },
+   {
+    "file": "supabase/functions/dlq-alerts/__tests__/decisao.test.ts",
+    "name": "dispara quando todas as leituras chegam ao limite (igual já conta)"
+   },
+   {
+    "file": "supabase/functions/dlq-alerts/__tests__/decisao.test.ts",
+    "name": "não dispara se uma das leituras ficou abaixo do limite"
+   },
+   {
+    "file": "supabase/functions/dlq-alerts/__tests__/decisao.test.ts",
+    "name": "não dispara com histórico menor que o número de leituras pedido"
+   },
+   {
+    "file": "supabase/functions/dlq-alerts/__tests__/decisao.test.ts",
+    "name": "respeita a pausa entre alertas e volta a avisar depois dela"
+   },
+   {
+    "file": "supabase/functions/dlq-alerts/__tests__/decisao.test.ts",
+    "name": "a fila do Instagram captura a própria leitura e gera aviso"
+   },
+   {
+    "file": "supabase/functions/dlq-alerts/__tests__/decisao.test.ts",
+    "name": "sem a credencial do cron não avalia nada"
+   },
+   {
     "file": "supabase/functions/email-oauth-callback/__tests__/nonce.test.ts",
     "name": "email-oauth-connect: o nonce e guardado"
    },
@@ -93937,6 +94140,18 @@
    {
     "file": "supabase/functions/gmaps-proxy/__tests__/nao-importa-jobs-alheios.test.ts",
     "name": "registra o job externo que nao tem vinculo local"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/proxies-da-organizacao.test.ts",
+    "name": "gmaps-proxy: proxies só da organização do pedido"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/proxies-da-organizacao.test.ts",
+    "name": "toda consulta a org_proxies filtra pela organização de quem pediu"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/proxies-da-organizacao.test.ts",
+    "name": "proxies informados no pedido dispensam a consulta"
    },
    {
     "file": "supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts",
@@ -94109,6 +94324,54 @@
    {
     "file": "supabase/functions/hubspot-sync/__tests__/vinculo-da-empresa.test.ts",
     "name": "o cron pede as duas maos para os tres provedores"
+   },
+   {
+    "file": "supabase/functions/instagram-enqueue/__tests__/entrada.test.ts",
+    "name": "instagram-enqueue: entrada"
+   },
+   {
+    "file": "supabase/functions/instagram-enqueue/__tests__/entrada.test.ts",
+    "name": "prazo (SLA) de %s com 100 itens é %i s"
+   },
+   {
+    "file": "supabase/functions/instagram-enqueue/__tests__/entrada.test.ts",
+    "name": "sla_seconds informado vence o calculado, e sem limit vale 200 itens"
+   },
+   {
+    "file": "supabase/functions/instagram-enqueue/__tests__/entrada.test.ts",
+    "name": "limit fora da faixa é recusado sem gravar nada"
+   },
+   {
+    "file": "supabase/functions/instagram-enqueue/__tests__/entrada.test.ts",
+    "name": "pedido repetido (23505) devolve a tarefa que já existe na mesma organização"
+   },
+   {
+    "file": "supabase/functions/instagram-enqueue/__tests__/entrada.test.ts",
+    "name": "erro de banco que não é repetição vira 500"
+   },
+   {
+    "file": "supabase/functions/instagram-enqueue/__tests__/entrada.test.ts",
+    "name": "organização alheia recebe 403 sem enfileirar"
+   },
+   {
+    "file": "supabase/functions/instagram-enqueue/__tests__/entrada.test.ts",
+    "name": "usuário sem organização recebe 403 sem enfileirar"
+   },
+   {
+    "file": "supabase/functions/lusha-cookie-health/__tests__/classificacao.test.ts",
+    "name": "lusha-cookie-health: classificação"
+   },
+   {
+    "file": "supabase/functions/lusha-cookie-health/__tests__/classificacao.test.ts",
+    "name": "cofre respondendo erro vira 500, sem vazar o motivo"
+   },
+   {
+    "file": "supabase/functions/lusha-cookie-health/__tests__/classificacao.test.ts",
+    "name": "cofre inalcançável vira 500, sem vazar o host"
+   },
+   {
+    "file": "supabase/functions/lusha-cookie-health/__tests__/classificacao.test.ts",
+    "name": "sem a chave do cofre o estado é desconhecido"
    },
    {
     "file": "supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts",
@@ -94487,6 +94750,22 @@
     "name": "mantem o detalhe no log da function"
    },
    {
+    "file": "supabase/functions/retry-policy-tuner/__tests__/simulacao.test.ts",
+    "name": "retry-policy-tuner: simulação"
+   },
+   {
+    "file": "supabase/functions/retry-policy-tuner/__tests__/simulacao.test.ts",
+    "name": "com menos de 50 execuções não sugere nada"
+   },
+   {
+    "file": "supabase/functions/retry-policy-tuner/__tests__/simulacao.test.ts",
+    "name": "sem falhas (50 execuções) não há o que melhorar"
+   },
+   {
+    "file": "supabase/functions/retry-policy-tuner/__tests__/simulacao.test.ts",
+    "name": "com falha alta sugere mais tentativas e grava o ganho"
+   },
+   {
     "file": "supabase/functions/rls-tests/index.test.ts",
     "name": "rls-tests: rejeita 401 quando NÃO há Authorization Bearer"
    },
@@ -94647,6 +94926,26 @@
     "name": "exclusão na origem vira marca, não DELETE"
    },
    {
+    "file": "supabase/functions/web-scrape-enqueue/__tests__/entrada.test.ts",
+    "name": "web-scrape-enqueue: organização e pedido repetido"
+   },
+   {
+    "file": "supabase/functions/web-scrape-enqueue/__tests__/entrada.test.ts",
+    "name": "organização ativa válida é a que paga a tarefa"
+   },
+   {
+    "file": "supabase/functions/web-scrape-enqueue/__tests__/entrada.test.ts",
+    "name": "organização alheia recebe 403 sem enfileirar"
+   },
+   {
+    "file": "supabase/functions/web-scrape-enqueue/__tests__/entrada.test.ts",
+    "name": "usuário sem organização recebe 403 sem enfileirar"
+   },
+   {
+    "file": "supabase/functions/web-scrape-enqueue/__tests__/entrada.test.ts",
+    "name": "pedido repetido (23505) devolve a tarefa existente em vez de criar outra"
+   },
+   {
     "file": "supabase/functions/webhook-dispatcher/__tests__/assinatura-com-horario.test.ts",
     "name": "entrega de webhook vai assinada com horário (A-077)"
    },
@@ -94665,6 +94964,50 @@
    {
     "file": "supabase/functions/webhook-dispatcher/__tests__/assinatura-com-horario.test.ts",
     "name": "o guia e a tela documentam a V2"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
+    "name": "webhook-dispatcher: decisão depois da resposta"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
+    "name": "200 encerra como entregue"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
+    "name": "%i desiste na primeira, sem abrir o disjuntor"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
+    "name": "429 tenta de novo com o dobro da espera (5 min em vez de 1)"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
+    "name": "500 tenta de novo em 1 min e conta no disjuntor"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
+    "name": "na quinta tentativa o 500 vira falha definitiva"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
+    "name": "destino que não responde em 10 s é abortado e tentado de novo"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
+    "name": "webhook-dispatcher: reenvio manual"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
+    "name": "quem não é admin da organização dona da entrega recebe 403 sem enviar nada"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
+    "name": "usuário não dispara o lote inteiro"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
+    "name": "admin reenvia só a entrega pedida"
    },
    {
     "file": "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts",
@@ -112866,6 +113209,7 @@
    "src/lib/mcp/supabase.ts",
    "src/lib/reportarErro.ts",
    "src/lib/rlsRegistry.ts",
+   "supabase/functions/_shared/__tests__/_shims/edge.ts",
    "supabase/functions/_shared/__tests__/cron-auth.test.ts",
    "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
    "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
@@ -127541,7 +127885,7 @@
   ]
  },
  "manual": [],
- "readme": "# LUX IA — Sistema de Prospecção B2B Inteligente\n\n> Plataforma de automação de raspagem, enriquecimento e scoring de empresas com IA integrada.\n\n[![Built with Lovable](https://img.shields.io/badge/Built%20with-Lovable-ff69b4)](https://lovable.dev)\n\n---\n\n## Índice\n\n- [Visão Geral](#visão-geral)\n- [Auditoria Enterprise](#auditoria-enterprise)\n- [Arquitetura](#arquitetura)\n- [Stack Tecnológico](#stack-tecnológico)\n- [Setup Local](#setup-local)\n- [Estrutura do Projeto](#estrutura-do-projeto)\n- [Edge Functions](#edge-functions)\n- [Banco de Dados](#banco-de-dados)\n- [Autenticação e Segurança](#autenticação-e-segurança)\n- [Testes](#testes)\n- [Design System](#design-system)\n- [Deploy](#deploy)\n\n---\n\n## Visão Geral\n\nLUX IA é um sistema de prospecção B2B que automatiza:\n\n1. **Raspagem** — Coleta empresas via Google Maps (GMaps Scraper)\n2. **Enriquecimento** — Extrai emails, telefones, websites e metadados\n3. **Scoring IPC** — Classifica empresas por Ideal Customer Profile (0–100)\n4. **Workflows** — Pipelines automatizados: raspar → enriquecer → pontuar\n5. **Agente IA** — Chat inteligente com contexto do banco de dados\n6. **Campanhas** — Gestão de outreach com métricas de conversão\n7. **Sinais de Intenção** — Monitoramento de atividades de prospects\n8. **Stakeholders** — Mapeamento de decisores por empresa\n\n---\n\n## Auditoria Enterprise\n\nO sistema passa por auditorias regulares de conformidade, segurança e qualidade.\n\n- **Relatório Completo (Markdown)**: [docs/AUDITORIA_FINAL_LUX_IA.md](docs/AUDITORIA_FINAL_LUX_IA.md)\n- **Relatório para Impressão (PDF)**: [docs/AUDITORIA_FINAL_LUX_IA.pdf](docs/AUDITORIA_FINAL_LUX_IA.pdf)\n\n---\n\n## Arquitetura\n\n```\n┌─────────────────────────────────────────────┐\n│                  Frontend                    │\n│  React 18 + Vite 5 + Tailwind + TypeScript  │\n│  SPA com lazy loading e code splitting      │\n└──────────────┬──────────────────────────────┘\n               │ HTTPS (JWT Bearer)\n┌──────────────▼──────────────────────────────┐\n│           Lovable Cloud (Supabase)           │\n│                                              │\n│  ┌────────────┐  ┌───────────────────────┐  │\n│  │  Auth       │  │  PostgreSQL + RLS     │  │\n│  │  (email)    │  │  12 tabelas           │  │\n│  └────────────┘  └───────────────────────┘  │\n│                                              │\n│  ┌────────────────────────────────────────┐  │\n│  │         Edge Functions (Deno)          │  │\n│  │  ai-agent │ gmaps-proxy │ workflow     │  │\n│  │  rls-tests                             │  │\n│  └────────────────────────────────────────┘  │\n│                                              │\n│  ┌────────────┐  ┌───────────────────────┐  │\n│  │  Realtime   │  │  Lovable AI Gateway  │  │\n│  │  (private   │  │  (Gemini 2.5 Flash)  │  │\n│  │   channels) │  │                      │  │\n│  └────────────┘  └───────────────────────┘  │\n└──────────────────────────────────────────────┘\n               │\n┌──────────────▼──────────────┐\n│  GMaps Scraper API Externo  │\n│  gmaps.atomicabr.com.br     │\n└─────────────────────────────┘\n```\n\n### Fluxo de Dados\n\n1. Usuário configura IPC (setores, locais, critérios)\n2. Cria um job de raspagem ou workflow automatizado\n3. Edge function `gmaps-proxy` envia job para API externa\n4. Resultados são sincronizados, empresas criadas com scoring IPC\n5. Realtime (canais privados por `user_id`) atualiza UI em tempo real\n6. Agente IA consulta dados para responder perguntas e sugerir ações\n\n---\n\n## Stack Tecnológico\n\n| Camada       | Tecnologia                                    |\n|-------------|------------------------------------------------|\n| Framework   | React 18 + TypeScript 5                        |\n| Build       | Vite 5                                         |\n| Estilização | Tailwind CSS v3 + shadcn/ui                    |\n| Estado      | TanStack React Query + Context API             |\n| Roteamento  | React Router DOM v6                            |\n| Backend     | Lovable Cloud (Supabase PostgreSQL + Auth)      | …",
+ "readme": "# LUX IA — Sistema de Prospecção B2B Inteligente\n\n> Plataforma de automação de raspagem, enriquecimento e scoring de empresas com IA integrada.\n\n[![Built with Lovable](https://img.shields.io/badge/Built%20with-Lovable-ff69b4)](https://lovable.dev)\n\n---\n\n## Índice\n\n- [Visão Geral](#visão-geral)\n- [Auditoria Enterprise](#auditoria-enterprise)\n- [Arquitetura](#arquitetura)\n- [Stack Tecnológico](#stack-tecnológico)\n- [Setup Local](#setup-local)\n- [Estrutura do Projeto](#estrutura-do-projeto)\n- [Edge Functions](#edge-functions)\n- [Banco de Dados](#banco-de-dados)\n- [Autenticação e Segurança](#autenticação-e-segurança)\n- [Testes](#testes)\n- [Design System](#design-system)\n- [Deploy](#deploy)\n\n---\n\n## Visão Geral\n\nLUX IA é um sistema de prospecção B2B que automatiza:\n\n1. **Raspagem** — Coleta empresas via Google Maps (GMaps Scraper)\n2. **Enriquecimento** — Extrai emails, telefones, websites e metadados\n3. **Scoring IPC** — Classifica empresas por Ideal Customer Profile (0–100)\n4. **Workflows** — Pipelines automatizados: raspar → enriquecer → pontuar\n5. **Agente IA** — Chat inteligente com contexto do banco de dados\n6. **Campanhas** — Gestão de outreach com métricas de conversão\n7. **Sinais de Intenção** — Monitoramento de atividades de prospects\n8. **Stakeholders** — Mapeamento de decisores por empresa\n\n---\n\n## Auditoria Enterprise\n\nO sistema passa por auditorias regulares de conformidade, segurança e qualidade.\n\n- **Relatório Completo (Markdown)**: [docs/AUDITORIA_FINAL_LUX_IA.md](docs/AUDITORIA_FINAL_LUX_IA.md)\n- **Relatório para Impressão (PDF)**: [docs/AUDITORIA_FINAL_LUX_IA.pdf](docs/AUDITORIA_FINAL_LUX_IA.pdf)\n\n---\n\n## Arquitetura\n\n```\n┌─────────────────────────────────────────────┐\n│             Frontend (Vercel)                │\n│  React 19 + Vite 8 + Tailwind 4 + TypeScript │\n│  SPA com lazy loading e code splitting       │\n└──────────────┬──────────────────────────────┘\n               │ HTTPS (JWT Bearer)\n┌──────────────▼──────────────────────────────┐\n│                  Supabase                    │\n│                                              │\n│  ┌────────────┐  ┌───────────────────────┐  │\n│  │  Auth      │  │  PostgreSQL + RLS     │  │\n│  │            │  │  (por organização)    │  │\n│  └────────────┘  └───────────────────────┘  │\n│                                              │\n│  ┌────────────────────────────────────────┐  │\n│  │  Edge Functions (Deno) + pg_cron       │  │\n│  └────────────────────────────────────────┘  │\n│                                              │\n│  ┌────────────┐  ┌───────────────────────┐  │\n│  │  Realtime  │  │  Modelo de IA         │  │\n│  │  (canais   │  │  (padrão: Lovable AI  │  │\n│  │  privados) │  │  Gateway, Gemini)     │  │\n│  └────────────┘  └───────────────────────┘  │\n└──────────────┬──────────────────────────────┘\n               │\n┌──────────────▼──────────────────────────────┐\n│  Serviços externos: GMaps Scraper, Lusha,    │\n│  CNPJá e outros (docs/agentes/               │\n│  servicos-externos.md)                       │\n└──────────────────────────────────────────────┘\n```\n\n### Fluxo de Dados\n\n1. Usuário configura IPC (setores, locais, critérios)\n2. Cria um job de raspagem ou workflow automatizado\n3. Edge function `gmaps-proxy` envia job para API externa\n4. Resultados são sincronizados, empresas criadas com scoring IPC\n5. Realtime (canais privados) atualiza a UI em tempo real\n6. Agente IA consulta dados para responder perguntas e sugerir ações\n\n---\n\n## Stack Tecnológico\n\n| Camada       | Tecnologia                                    |\n|-------------|------------------------------------------------|\n| Framework   | React 19 + TypeScript 6                        |\n| Build       | Vite 8                                         |\n| Estilização | Tailwind CSS v4 + shadcn/ui                    |\n| Estado      | TanStack React Query + Context API             |\n| Roteamento  | React Router DOM v7                            |\n| Backend     | Supabase (PostgreSQL + Auth) …",
  "code_files": {
   "commitlint.config.cjs": {
    "path": "commitlint.config.cjs",
@@ -127602,7 +127946,7 @@
   },
   "vitest.config.ts": {
    "path": "vitest.config.ts",
-   "lines": 115,
+   "lines": 131,
    "exports": [
     "default defineConfig"
    ],
@@ -127695,7 +128039,7 @@
   },
   "e2e/companies-crud.spec.ts": {
    "path": "e2e/companies-crud.spec.ts",
-   "lines": 110,
+   "lines": 160,
    "is_test": true,
    "env": [
     "E2E_TEST_EMAIL"
@@ -127717,7 +128061,9 @@
     "opens Add Company dialog",
     "validates required name field",
     "fills add-company form with valid fixture data",
-    "dialog closes via X button"
+    "dialog closes via X button",
+    "Companies — keyboard",
+    "opens the first company row with Tab + Enter"
    ]
   },
   "e2e/dlq-web-smoke.spec.ts": {
@@ -129825,6 +130171,10 @@
    "path": "scripts/sql/check-metas-ranking.sql",
    "lines": 138
   },
+  "scripts/sql/check-perfil-ideal.sql": {
+   "path": "scripts/sql/check-perfil-ideal.sql",
+   "lines": 69
+  },
   "scripts/sql/check-queue-kind-coverage.sql": {
    "path": "scripts/sql/check-queue-kind-coverage.sql",
    "lines": 58,
@@ -129835,9 +130185,13 @@
     "WHERE updated_at >= now() - interval '24 hours' AND queue_kind IS NULL;"
    ]
   },
+  "scripts/sql/check-rastreio-campanha.sql": {
+   "path": "scripts/sql/check-rastreio-campanha.sql",
+   "lines": 54
+  },
   "scripts/sql/check-reaper-dlq.sql": {
    "path": "scripts/sql/check-reaper-dlq.sql",
-   "lines": 156
+   "lines": 211
   },
   "scripts/sql/check-view-security-definer.sql": {
    "path": "scripts/sql/check-view-security-definer.sql",
@@ -131112,7 +131466,7 @@
   },
   "src/components/lux/CompanyReviewsList.tsx": {
    "path": "src/components/lux/CompanyReviewsList.tsx",
-   "lines": 301,
+   "lines": 311,
    "exports": [
     "const CompanyReviewsList"
    ]
@@ -133316,6 +133670,19 @@
     "automações: sem erro as abas continuam na tela"
    ]
   },
+  "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx": {
+   "path": "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
+   "lines": 168,
+   "is_test": true,
+   "tests": [
+    "A-096 — $nome",
+    "com a consulta rejeitada oferece nova tentativa e não afirma que está vazio",
+    "enquanto carrega não afirma que está vazio",
+    "com resposta vazia mostra o texto de vazio, sem erro",
+    "A-096 — auditoria de contas de e-mail, página seguinte",
+    "falha na página 2 não mostra total zerado e deixa voltar"
+   ]
+  },
   "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx": {
    "path": "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
    "lines": 226,
@@ -133421,6 +133788,22 @@
     "mostra versao, acuracia e pesos aprendidos do modelo ativo",
     "dispara o treino e o recalculo pelos hooks",
     "avisa a falha de carregamento sem quebrar o painel"
+   ]
+  },
+  "src/components/lux/__tests__/LimiteQualificado.test.tsx": {
+   "path": "src/components/lux/__tests__/LimiteQualificado.test.tsx",
+   "lines": 125,
+   "is_test": true,
+   "rule_comments": [
+    "fonte única. Aqui a fonte é trocada por um limite diferente (90): quem tiver"
+   ],
+   "doc": "E167 (Q04-J4): mapa, tabela e relatório semanal decidem \"qualificado\" pela fonte única. Aqui a fonte é trocada por um limite diferente (90): quem tiver um número solto continua respondendo como se fosse 60 e o teste reprova.",
+   "tests": [
+    "limite de lead qualificado: fonte única",
+    "a fonte vale 60, o mesmo número conferido no banco por scripts/sql/check-perfil-ideal.sql",
+    "o marcador e o balão do mapa seguem a fonte",
+    "a tabela de automações segue a fonte",
+    "o relatório semanal segue a fonte"
    ]
   },
   "src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx": {
@@ -133676,6 +134059,15 @@
     "comoOpcional",
     "converte campo em branco em null para não gravar string vazia",
     "preserva e apara o conteúdo preenchido"
+   ]
+  },
+  "src/components/lux/__tests__/StakeholderFinderView.edicao.test.tsx": {
+   "path": "src/components/lux/__tests__/StakeholderFinderView.edicao.test.tsx",
+   "lines": 124,
+   "is_test": true,
+   "tests": [
+    "StakeholderFinderView — edição de contato",
+    "contato da Acme abre o diálogo com "
    ]
   },
   "src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx": {
@@ -135483,7 +135875,7 @@
   },
   "src/components/lux/integrations/EmailAccountsAuditPanel.tsx": {
    "path": "src/components/lux/integrations/EmailAccountsAuditPanel.tsx",
-   "lines": 220,
+   "lines": 229,
    "exports": [
     "function EmailAccountsAuditPanel"
    ],
@@ -145488,6 +145880,16 @@
     "não confunde erro comum de leitura com tabela ausente"
    ]
   },
+  "src/hooks/__tests__/useICPConfigDuasAbas.test.tsx": {
+   "path": "src/hooks/__tests__/useICPConfigDuasAbas.test.tsx",
+   "lines": 82,
+   "is_test": true,
+   "doc": "E167 (Q04-J4): duas abas editando o mesmo perfil ideal. A decisão registrada aqui é \"o último grava\": a segunda escrita não é barrada por versão e a pessoa recebe a confirmação. Um perfil ativo por organização é garantido no banco (scripts/sql/check-perfil-ideal.sql).",
+   "tests": [
+    "perfil ideal em duas abas",
+    "o último a salvar grava por cima e recebe a confirmação"
+   ]
+  },
   "src/hooks/__tests__/useInstagramResults.test.ts": {
    "path": "src/hooks/__tests__/useInstagramResults.test.ts",
    "lines": 261,
@@ -154723,6 +155125,32 @@
     "não tenta nada sem URL ou credencial no ambiente"
    ]
   },
+  "supabase/functions/_shared/__tests__/catraca-log-estruturado.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/catraca-log-estruturado.test.ts",
+   "lines": 103,
+   "is_test": true,
+   "doc": "E156 (A-052): função de borda nova registra pelo log estruturado, para o identificador do pedido não se perder. As da lista ainda não migraram.",
+   "tests": [
+    "catraca do log estruturado",
+    "enxerga as funções",
+    "função nova nasce com log estruturado",
+    "função migrada sai da lista de exceções",
+    "a lista de exceções não cresce"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+   "lines": 114,
+   "is_test": true,
+   "doc": "E152 (A-079): função de borda nova responde erro por `respostaDeErro` (error, code, correlation_id). As da lista ainda não migraram; scim, public-api e as páginas para pessoas têm contrato próprio e continuam nela.",
+   "tests": [
+    "catraca do formato único de erro",
+    "enxerga as funções",
+    "função nova nasce com respostaDeErro",
+    "função migrada sai da lista de exceções",
+    "a lista de exceções não cresce"
+   ]
+  },
   "supabase/functions/_shared/__tests__/chaos.chi2.test.ts": {
    "path": "supabase/functions/_shared/__tests__/chaos.chi2.test.ts",
    "lines": 52,
@@ -156666,6 +157094,49 @@
    "is_test": true,
    "doc": "`Deno` dentro do vitest (A-133). Ver `_shims/deno-asserts.ts` para o porque. Só o que os testes das edge functions usam: `Deno.test` (vira `it`), `Deno.env` (lê e escreve `process.env`) e `Deno.readTextFileSync`."
   },
+  "supabase/functions/_shared/__tests__/_shims/deno-serve.ts": {
+   "path": "supabase/functions/_shared/__tests__/_shims/deno-serve.ts",
+   "lines": 9,
+   "is_test": true,
+   "exports": [
+    "function serve"
+   ],
+   "doc": "`serve` do std do Deno: cai no mesmo `Deno.serve` que o teste captura."
+  },
+  "supabase/functions/_shared/__tests__/_shims/edge.ts": {
+   "path": "supabase/functions/_shared/__tests__/_shims/edge.ts",
+   "lines": 148,
+   "is_test": true,
+   "exports": [
+    "interface Consulta",
+    "interface Resposta",
+    "interface BancoFalso",
+    "type Handler",
+    "const AMBIENTE",
+    "function filtroEq",
+    "function carregarEdge",
+    "function pedido",
+    "function pedidoDoCron"
+   ],
+   "errors": [
+    "a função não chamou Deno.serve"
+   ],
+   "doc": "Executa o `index.ts` de uma edge function dentro do vitest: captura o handler entregue ao `Deno.serve` e troca o banco por um falso que anota cada consulta.",
+   "uses_service_role": true
+  },
+  "supabase/functions/_shared/__tests__/_shims/supabase-js-falso.ts": {
+   "path": "supabase/functions/_shared/__tests__/_shims/supabase-js-falso.ts",
+   "lines": 20,
+   "is_test": true,
+   "exports": [
+    "function createClient",
+    "class SupabaseClient"
+   ],
+   "errors": [
+    "teste sem supabase falso: use carregarEdge() de _shims/edge.ts"
+   ],
+   "doc": "Entra no lugar do supabase-js (ver alias do projeto \"edge\" no vitest.config.ts) para que o teste execute o `index.ts` de verdade, sem rede nem banco. Quem decide o que cada consulta devolve é o teste, por `_shims/edge.ts`."
+  },
   "supabase/functions/_shared/domain/scrape-job-machine.ts": {
    "path": "supabase/functions/_shared/domain/scrape-job-machine.ts",
    "lines": 98,
@@ -157904,6 +158375,33 @@
     }
    ]
   },
+  "supabase/functions/campaign-dispatch/__tests__/portao-de-disparo.test.ts": {
+   "path": "supabase/functions/campaign-dispatch/__tests__/portao-de-disparo.test.ts",
+   "lines": 80,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ORG",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    },
+    {
+     "name": "ORG_ALHEIA",
+     "value": "\"22222222-2222-4222-8222-222222222222\""
+    },
+    {
+     "name": "CAMPANHA",
+     "value": "\"33333333-3333-4333-8333-333333333333\""
+    }
+   ],
+   "doc": "E168 (Q04-J6): quem pode disparar uma campanha. A função usa a chave de serviço, que ignora RLS, então o portão é o único isolamento entre empresas.",
+   "tests": [
+    "campaign-dispatch: portão do disparo manual",
+    "sem campaign_id recebe 403 (usuário não dispara o lote inteiro)",
+    "campanha de outra empresa recebe 403",
+    "papel de leitor recebe 403",
+    "sdr da própria empresa passa e só alcança a campanha pedida"
+   ]
+  },
   "supabase/functions/campaign-enqueue-recipients/index.ts": {
    "path": "supabase/functions/campaign-enqueue-recipients/index.ts",
    "lines": 174,
@@ -158160,6 +158658,38 @@
     }
    ]
   },
+  "supabase/functions/cnpj-enrich/__tests__/cache.test.ts": {
+   "path": "supabase/functions/cnpj-enrich/__tests__/cache.test.ts",
+   "lines": 154,
+   "is_test": true,
+   "errors": [
+    "rede fora"
+   ],
+   "params": [
+    {
+     "name": "CNPJ",
+     "value": "\"11222333000181\""
+    },
+    {
+     "name": "COM_PONTUACAO",
+     "value": "\"11.222.333/0001-81\""
+    },
+    {
+     "name": "DIA",
+     "value": "86"
+    }
+   ],
+   "doc": "E167 (Q04-J3): CNPJ repetido usa o cache em vez de consultar de novo, e falha do fornecedor vira item na fila. Executa o handler de verdade, sem rede.",
+   "tests": [
+    "cnpj-enrich: cache, consulta e fila",
+    "cache válido responde %s sem consultar o fornecedor",
+    "CNPJ inexistente já conhecido responde 404 sem consultar",
+    "cache vencido consulta de novo e renova por 30 dias",
+    "404 do fornecedor é guardado por 24 h",
+    "erro de rede devolve 202 e põe o CNPJ na fila, sem gravar no cache",
+    "fornecedor com %i vai para a fila"
+   ]
+  },
   "supabase/functions/cnpj-enrich-worker/index.ts": {
    "path": "supabase/functions/cnpj-enrich-worker/index.ts",
    "lines": 223,
@@ -158298,6 +158828,21 @@
     "return Math.floor(base * (1 + Math.random() * 0.2));"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/cnpj-enrich-worker/__tests__/retentativa.test.ts": {
+   "path": "supabase/functions/cnpj-enrich-worker/__tests__/retentativa.test.ts",
+   "lines": 79,
+   "is_test": true,
+   "errors": [
+    "rede fora"
+   ],
+   "doc": "E167 (Q04-J3): o que o robô da fila de CNPJ faz quando a consulta falha. Executa o handler de verdade, sem rede.",
+   "tests": [
+    "cnpj-enrich-worker: falha volta para a fila",
+    "erro de rede devolve o item como pendente, com nova tentativa no futuro",
+    "na última tentativa o erro de rede encerra o item como falho",
+    "sem vaga no limite por minuto não consulta nem gasta tentativa"
+   ]
   },
   "supabase/functions/cnpj-settings-status/index.ts": {
    "path": "supabase/functions/cnpj-settings-status/index.ts",
@@ -158581,6 +159126,34 @@
     "1"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/dlq-alerts/__tests__/decisao.test.ts": {
+   "path": "supabase/functions/dlq-alerts/__tests__/decisao.test.ts",
+   "lines": 128,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ORG",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    },
+    {
+     "name": "HORA",
+     "value": "3"
+    }
+   ],
+   "rule_comments": [
+    "verdade: limite crítico, leituras consecutivas, pausa (cooldown) e Instagram."
+   ],
+   "doc": "E162 (A-127): quando o alerta da fila de erros dispara. Executa o handler de verdade: limite crítico, leituras consecutivas, pausa (cooldown) e Instagram.",
+   "tests": [
+    "dlq-alerts: decisão de alerta",
+    "dispara quando todas as leituras chegam ao limite (igual já conta)",
+    "não dispara se uma das leituras ficou abaixo do limite",
+    "não dispara com histórico menor que o número de leituras pedido",
+    "respeita a pausa entre alertas e volta a avisar depois dela",
+    "a fila do Instagram captura a própria leitura e gera aviso",
+    "sem a credencial do cron não avalia nada"
+   ]
   },
   "supabase/functions/email-oauth-callback/index.ts": {
    "path": "supabase/functions/email-oauth-callback/index.ts",
@@ -160085,6 +160658,23 @@
     "registra o job externo que nao tem vinculo local"
    ]
   },
+  "supabase/functions/gmaps-proxy/__tests__/proxies-da-organizacao.test.ts": {
+   "path": "supabase/functions/gmaps-proxy/__tests__/proxies-da-organizacao.test.ts",
+   "lines": 93,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ORG",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    }
+   ],
+   "doc": "E168 (Q04-J7): a raspagem entrega as credenciais de proxy ao scraper externo, então a consulta a `org_proxies` (com a chave de serviço, sem RLS) tem de ser filtrada pela organização de quem pediu. Executa o handler de verdade.",
+   "tests": [
+    "gmaps-proxy: proxies só da organização do pedido",
+    "toda consulta a org_proxies filtra pela organização de quem pediu",
+    "proxies informados no pedido dispensam a consulta"
+   ]
+  },
   "supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts": {
    "path": "supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts",
    "lines": 57,
@@ -160618,6 +161208,32 @@
     "que envia apenas target_type, target_value, params.limit e organization_id)."
    ]
   },
+  "supabase/functions/instagram-enqueue/__tests__/entrada.test.ts": {
+   "path": "supabase/functions/instagram-enqueue/__tests__/entrada.test.ts",
+   "lines": 137,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ORG",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    },
+    {
+     "name": "ORG_ALHEIA",
+     "value": "\"22222222-2222-4222-8222-222222222222\""
+    }
+   ],
+   "doc": "E162 (A-126, Q04-J2): o enfileiramento do Instagram gasta API paga. Executa o handler de verdade e confere o que ele grava.",
+   "tests": [
+    "instagram-enqueue: entrada",
+    "prazo (SLA) de %s com 100 itens é %i s",
+    "sla_seconds informado vence o calculado, e sem limit vale 200 itens",
+    "limit fora da faixa é recusado sem gravar nada",
+    "pedido repetido (23505) devolve a tarefa que já existe na mesma organização",
+    "erro de banco que não é repetição vira 500",
+    "organização alheia recebe 403 sem enfileirar",
+    "usuário sem organização recebe 403 sem enfileirar"
+   ]
+  },
   "supabase/functions/instagram-worker/index.ts": {
    "path": "supabase/functions/instagram-worker/index.ts",
    "lines": 205,
@@ -160949,6 +161565,27 @@
    ],
    "rule_comments": [
     "500, nao 200: a falha nao pode chegar como sucesso a quem monitora"
+   ]
+  },
+  "supabase/functions/lusha-cookie-health/__tests__/classificacao.test.ts": {
+   "path": "supabase/functions/lusha-cookie-health/__tests__/classificacao.test.ts",
+   "lines": 95,
+   "is_test": true,
+   "errors": [
+    "getaddrinfo ENOTFOUND cofre.interno"
+   ],
+   "params": [
+    {
+     "name": "DIA",
+     "value": "86"
+    }
+   ],
+   "doc": "E167 (Q04-J3): o aviso de cookie da Lusha que a tela mostra. Executa o handler de verdade, com o cofre simulado.",
+   "tests": [
+    "lusha-cookie-health: classificação",
+    "cofre respondendo erro vira 500, sem vazar o motivo",
+    "cofre inalcançável vira 500, sem vazar o host",
+    "sem a chave do cofre o estado é desconhecido"
    ]
   },
   "supabase/functions/lusha-decision-makers/index.ts": {
@@ -164144,6 +164781,18 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/retry-policy-tuner/__tests__/simulacao.test.ts": {
+   "path": "supabase/functions/retry-policy-tuner/__tests__/simulacao.test.ts",
+   "lines": 80,
+   "is_test": true,
+   "doc": "E162 (A-127): quando o ajuste automático de retentativa sugere mudança. A simulação usa sementes fixas, então o resultado é o mesmo em toda execução.",
+   "tests": [
+    "retry-policy-tuner: simulação",
+    "com menos de 50 execuções não sugere nada",
+    "sem falhas (50 execuções) não há o que melhorar",
+    "com falha alta sugere mais tentativas e grava o ganho"
+   ]
+  },
   "supabase/functions/rls-tests/_fixtures.ts": {
    "path": "supabase/functions/rls-tests/_fixtures.ts",
    "lines": 252,
@@ -165844,6 +166493,29 @@
     "* Mudança de comportamento declarada: nenhuma regra de campo mudou; só o"
    ]
   },
+  "supabase/functions/web-scrape-enqueue/__tests__/entrada.test.ts": {
+   "path": "supabase/functions/web-scrape-enqueue/__tests__/entrada.test.ts",
+   "lines": 112,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ORG",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    },
+    {
+     "name": "ORG_ALHEIA",
+     "value": "\"22222222-2222-4222-8222-222222222222\""
+    }
+   ],
+   "doc": "E162 (Q04-J2): quem paga a raspagem e o que acontece com o pedido repetido. Executa o handler de verdade e confere o que ele grava.",
+   "tests": [
+    "web-scrape-enqueue: organização e pedido repetido",
+    "organização ativa válida é a que paga a tarefa",
+    "organização alheia recebe 403 sem enfileirar",
+    "usuário sem organização recebe 403 sem enfileirar",
+    "pedido repetido (23505) devolve a tarefa existente em vez de criar outra"
+   ]
+  },
   "supabase/functions/web-scrape-extract/index.ts": {
    "path": "supabase/functions/web-scrape-extract/index.ts",
    "lines": 136,
@@ -166340,6 +167012,35 @@
     "a V2 assina timestamp e corpo, não só o corpo",
     "o formato é o que o guia manda o cliente verificar",
     "o guia e a tela documentam a V2"
+   ]
+  },
+  "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts": {
+   "path": "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
+   "lines": 212,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ORG",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    },
+    {
+     "name": "MINUTO",
+     "value": "60"
+    }
+   ],
+   "doc": "E168 (Q04-J7): o que o entregador faz com cada resposta do destino e quem pode reenviar. Executa o handler de verdade, sem rede.",
+   "tests": [
+    "webhook-dispatcher: decisão depois da resposta",
+    "200 encerra como entregue",
+    "%i desiste na primeira, sem abrir o disjuntor",
+    "429 tenta de novo com o dobro da espera (5 min em vez de 1)",
+    "500 tenta de novo em 1 min e conta no disjuntor",
+    "na quinta tentativa o 500 vira falha definitiva",
+    "destino que não responde em 10 s é abortado e tentado de novo",
+    "webhook-dispatcher: reenvio manual",
+    "quem não é admin da organização dona da entrega recebe 403 sem enviar nada",
+    "usuário não dispara o lote inteiro",
+    "admin reenvia só a entrega pedida"
    ]
   },
   "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts": {
@@ -170225,10 +170926,71 @@
   }
  },
  "git": {
-  "sha": "8010146f5bfe0f3ba24ed8510582997cd3913faf",
+  "sha": "71aea2fcb44c3a7083f9d001695346525632427d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "71aea2f",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(plano): telas que dizem a verdade, testes e documentos do plano (leva A) (#865)",
+    "files": [
+     "AGENTS.md",
+     "CHANGELOG.md",
+     "CONTRIBUTING.md",
+     "README.md",
+     "docs/AUDITORIA_FIRECRAWL.md",
+     "docs/ESTADO_ATUAL.md",
+     "docs/FUNCOES_SEM_USO.md",
+     "docs/GAPS-ENTERPRISE.md",
+     "docs/LUSHA-INTEGRATION.md",
+     "docs/agentes/banco.md",
+     "docs/agentes/lovable-deploy.md",
+     "docs/agentes/mapa-repo.md",
+     "docs/agentes/regras-dominio.md",
+     "docs/agentes/servicos-externos.md",
+     "docs/auditoria-planejado/04-qa-plano-148-300-achados-cenarios.md",
+     "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+     "docs/auditoria-planejado/10-situacao-real-dos-achados-2026-12-12.md",
+     "docs/audits/PLANO_REMOCAO_BITRIX24.md",
+     "docs/pesquisa-oss-linkedin-enrichment.md",
+     "docs/qa/02-CENARIOS.md",
+     "docs/qa/05-PROGRESSO.md",
+     "docs/qa/LEVANTAMENTO-055-057.md",
+     "docs/runbooks/migration-template.md",
+     "docs/runbooks/migrations.md",
+     "docs/runbooks/topologia.md",
+     "e2e/companies-crud.spec.ts",
+     "scripts/check-encoding.sh",
+     "scripts/check-reaper-dlq.sh",
+     "scripts/sql/check-perfil-ideal.sql",
+     "scripts/sql/check-rastreio-campanha.sql",
+     "scripts/sql/check-reaper-dlq.sql",
+     "src/components/lux/CompanyReviewsList.tsx",
+     "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
+     "src/components/lux/__tests__/LimiteQualificado.test.tsx",
+     "src/components/lux/__tests__/StakeholderFinderView.edicao.test.tsx",
+     "src/components/lux/integrations/EmailAccountsAuditPanel.tsx",
+     "src/hooks/__tests__/useICPConfigDuasAbas.test.tsx",
+     "supabase/functions/_shared/__tests__/_shims/deno-serve.ts",
+     "supabase/functions/_shared/__tests__/_shims/edge.ts",
+     "supabase/functions/_shared/__tests__/_shims/supabase-js-falso.ts",
+     "supabase/functions/_shared/__tests__/catraca-log-estruturado.test.ts",
+     "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+     "supabase/functions/campaign-dispatch/__tests__/portao-de-disparo.test.ts",
+     "supabase/functions/cnpj-enrich-worker/__tests__/retentativa.test.ts",
+     "supabase/functions/cnpj-enrich/__tests__/cache.test.ts",
+     "supabase/functions/dlq-alerts/__tests__/decisao.test.ts",
+     "supabase/functions/gmaps-proxy/__tests__/proxies-da-organizacao.test.ts",
+     "supabase/functions/instagram-enqueue/__tests__/entrada.test.ts",
+     "supabase/functions/lusha-cookie-health/__tests__/classificacao.test.ts",
+     "supabase/functions/retry-policy-tuner/__tests__/simulacao.test.ts",
+     "supabase/functions/web-scrape-enqueue/__tests__/entrada.test.ts",
+     "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
+     "vitest.config.ts"
+    ]
+   },
    {
     "sha": "8010146",
     "date": "2026-12-27",
@@ -171077,21 +171839,20 @@
      "src/components/lux/lusha/__tests__/historyQuery.test.ts",
      "src/components/lux/lusha/historyQuery.ts"
     ]
-   },
-   {
-    "sha": "83f0cdc",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore(db): pausa rotinas de expurgo (#755)",
-    "files": [
-     "supabase/migrations/20261225120000_pausa_rotinas_de_expurgo.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     6
+   ],
+   [
+    "CHANGELOG.md",
+    3
+   ],
+   [
+    "docs/agentes/servicos-externos.md",
+    3
    ],
    [
     ".github/workflows/ci.yml",
@@ -171126,47 +171887,39 @@
     3
    ],
    [
-    "CHANGELOG.md",
+    "CONTRIBUTING.md",
     2
    ],
    [
-    "docs/auditoria-planejado/00-RESUMO.md",
+    "README.md",
     2
    ],
    [
-    "e2e/dlq-web-smoke.spec.ts",
+    "docs/AUDITORIA_FIRECRAWL.md",
     2
    ],
    [
-    "inventario/estado/crons.json",
+    "docs/ESTADO_ATUAL.md",
     2
    ],
    [
-    "scripts/automation.config.json",
+    "docs/GAPS-ENTERPRISE.md",
     2
    ],
    [
-    "src/components/lux/monitoring/ApiLatencyPanel.tsx",
+    "docs/LUSHA-INTEGRATION.md",
     2
    ],
    [
-    "src/components/lux/monitoring/MonitoringView.tsx",
+    "docs/agentes/banco.md",
     2
    ],
    [
-    "src/components/lux/monitoring/PartitionAdvisoryPanel.tsx",
+    "docs/agentes/mapa-repo.md",
     2
    ],
    [
-    "src/components/lux/monitoring/RotinasHttpPanel.tsx",
-    2
-   ],
-   [
-    "supabase/functions/mcp-query/index.ts",
-    2
-   ],
-   [
-    "docs/agentes/servicos-externos.md",
+    "docs/agentes/regras-dominio.md",
     2
    ]
   ]

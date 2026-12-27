@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 468,
+ "total": 487,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 445
+  "unit": 464
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 405
+   "arquivos": 424
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -51,11 +51,11 @@
   {
    "arquivo": "e2e/companies-crud.spec.ts",
    "tipo": "e2e",
-   "linhas": 110,
+   "linhas": 160,
    "testa": [
     "playwright-fixture.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "e2e/dlq-web-smoke.spec.ts",
@@ -724,6 +724,17 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
+   "tipo": "unit",
+   "linhas": 168,
+   "testa": [
+    "src/components/lux/CompanyReviewsList.tsx",
+    "src/components/lux/integrations/EmailAccountsAuditPanel.tsx",
+    "src/hooks/useConfirm.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
    "tipo": "unit",
    "linhas": 226,
@@ -791,6 +802,20 @@
    "linhas": 83,
    "testa": [
     "src/components/lux/settings/LeadScoreModelPanel.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/lux/__tests__/LimiteQualificado.test.tsx",
+   "tipo": "unit",
+   "linhas": 125,
+   "testa": [
+    "src/components/lux/automations/CompanyAutomationTable.tsx",
+    "src/components/lux/company-filters-utils.ts",
+    "src/components/lux/map/MapMarkerIcons.tsx",
+    "src/components/lux/map/popupEmpresa.ts",
+    "src/hooks/useWeeklyPerformance.ts",
+    "src/integrations/supabase/withOrg.ts"
    ],
    "casos": 4
   },
@@ -967,6 +992,16 @@
     "src/components/lux/stakeholders/stakeholder-form-utils.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/lux/__tests__/StakeholderFinderView.edicao.test.tsx",
+   "tipo": "unit",
+   "linhas": 124,
+   "testa": [
+    "src/components/lux/StakeholderFinderView.tsx",
+    "src/components/ui/tooltip.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx",
@@ -1920,6 +1955,16 @@
     "src/lib/viewRegistry.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useICPConfigDuasAbas.test.tsx",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/hooks/useICPConfig.ts",
+    "src/integrations/supabase/withOrg.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/hooks/__tests__/useInstagramResults.test.ts",
@@ -3142,6 +3187,27 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/_shims/deno-serve.ts",
+   "tipo": "unit",
+   "linhas": 9,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/_shims/edge.ts",
+   "tipo": "unit",
+   "linhas": 148,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/_shims/supabase-js-falso.ts",
+   "tipo": "unit",
+   "linhas": 20,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/acesso-cron-ou-admin.test.ts",
    "tipo": "unit",
    "linhas": 76,
@@ -3205,6 +3271,20 @@
    "testa": [
     "supabase/functions/_shared/aviso-por-push.ts"
    ],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/catraca-log-estruturado.test.ts",
+   "tipo": "unit",
+   "linhas": 103,
+   "testa": [],
+   "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+   "tipo": "unit",
+   "linhas": 114,
+   "testa": [],
    "casos": 5
   },
   {
@@ -4084,6 +4164,42 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/campaign-dispatch/__tests__/portao-de-disparo.test.ts",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "supabase/functions/campaign-dispatch/index.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/cnpj-enrich-worker/__tests__/retentativa.test.ts",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [
+    "supabase/functions/cnpj-enrich-worker/index.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/cnpj-enrich/__tests__/cache.test.ts",
+   "tipo": "unit",
+   "linhas": 154,
+   "testa": [
+    "supabase/functions/cnpj-enrich/index.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/dlq-alerts/__tests__/decisao.test.ts",
+   "tipo": "unit",
+   "linhas": 128,
+   "testa": [
+    "supabase/functions/dlq-alerts/index.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/email-oauth-callback/__tests__/nonce.test.ts",
    "tipo": "unit",
    "linhas": 62,
@@ -4129,6 +4245,15 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/gmaps-proxy/__tests__/proxies-da-organizacao.test.ts",
+   "tipo": "unit",
+   "linhas": 93,
+   "testa": [
+    "supabase/functions/gmaps-proxy/index.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts",
    "tipo": "unit",
    "linhas": 57,
@@ -4164,6 +4289,24 @@
    "linhas": 60,
    "testa": [],
    "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/instagram-enqueue/__tests__/entrada.test.ts",
+   "tipo": "unit",
+   "linhas": 137,
+   "testa": [
+    "supabase/functions/instagram-enqueue/index.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/lusha-cookie-health/__tests__/classificacao.test.ts",
+   "tipo": "unit",
+   "linhas": 95,
+   "testa": [
+    "supabase/functions/lusha-cookie-health/index.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts",
@@ -4261,6 +4404,15 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/retry-policy-tuner/__tests__/simulacao.test.ts",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "supabase/functions/retry-policy-tuner/index.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/rls-tests/index.test.ts",
    "tipo": "unit",
    "linhas": 220,
@@ -4302,11 +4454,29 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/web-scrape-enqueue/__tests__/entrada.test.ts",
+   "tipo": "unit",
+   "linhas": 112,
+   "testa": [
+    "supabase/functions/web-scrape-enqueue/index.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/webhook-dispatcher/__tests__/assinatura-com-horario.test.ts",
    "tipo": "unit",
    "linhas": 58,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
+   "tipo": "unit",
+   "linhas": 212,
+   "testa": [
+    "supabase/functions/webhook-dispatcher/index.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts",
@@ -4376,7 +4546,7 @@
   "src/components/lux/CompanyFilters.tsx": 5,
   "src/components/lux/CompanyPagination.tsx": 1,
   "src/components/lux/CompanyPicker.tsx": 1,
-  "src/components/lux/CompanyReviewsList.tsx": 1,
+  "src/components/lux/CompanyReviewsList.tsx": 2,
   "src/components/lux/CompanyTable.tsx": 2,
   "src/components/lux/ConnectionStatus.tsx": 1,
   "src/components/lux/DashboardView.tsx": 1,
@@ -4404,7 +4574,7 @@
   "src/components/lux/SafeHTML.tsx": 1,
   "src/components/lux/SeloVisibilidade.tsx": 1,
   "src/components/lux/SettingsView.tsx": 1,
-  "src/components/lux/StakeholderFinderView.tsx": 1,
+  "src/components/lux/StakeholderFinderView.tsx": 2,
   "src/components/lux/StatsGrid.tsx": 1,
   "src/components/lux/UnsavedChangesDialog.tsx": 1,
   "src/components/lux/VoltarAoApp.tsx": 1,
@@ -4419,6 +4589,7 @@
   "src/components/lux/analytics/ScheduledReportsTab.tsx": 1,
   "src/components/lux/auth/VerificacaoAntirrobo.tsx": 1,
   "src/components/lux/automations/AutomationsRealtimeView.tsx": 1,
+  "src/components/lux/automations/CompanyAutomationTable.tsx": 1,
   "src/components/lux/campaigns/CampaignMessagesDrawer.tsx": 1,
   "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx": 1,
   "src/components/lux/campaigns/CampaignTrackingDrawer.tsx": 1,
@@ -4431,12 +4602,13 @@
   "src/components/lux/company-detail/strength.ts": 1,
   "src/components/lux/company-detail/tabs/ContactsTab.tsx": 1,
   "src/components/lux/company-detail/timeline.tsx": 1,
-  "src/components/lux/company-filters-utils.ts": 3,
+  "src/components/lux/company-filters-utils.ts": 4,
   "src/components/lux/deals/AcoesDoDiaPanel.tsx": 1,
   "src/components/lux/deals/DealDetailDrawer.tsx": 1,
   "src/components/lux/deals/DealTasksPanel.tsx": 1,
   "src/components/lux/deals/LostReasonsDialog.tsx": 1,
   "src/components/lux/integrations/ApiKeysPanel.tsx": 2,
+  "src/components/lux/integrations/EmailAccountsAuditPanel.tsx": 1,
   "src/components/lux/integrations/OAuthSnapshotsPanel.tsx": 1,
   "src/components/lux/integrations/WebhooksPanel.tsx": 1,
   "src/components/lux/layout/Header.tsx": 1,
@@ -4453,7 +4625,8 @@
   "src/components/lux/lusha/rotuloDaOperacao.ts": 1,
   "src/components/lux/lusha/types.ts": 5,
   "src/components/lux/map/MapFilters.tsx": 1,
-  "src/components/lux/map/popupEmpresa.ts": 1,
+  "src/components/lux/map/MapMarkerIcons.tsx": 1,
+  "src/components/lux/map/popupEmpresa.ts": 2,
   "src/components/lux/monitoring/ApiLatencyPanel.tsx": 1,
   "src/components/lux/monitoring/AuditTrailPanel.tsx": 1,
   "src/components/lux/monitoring/ChaosEngineeringPanel.tsx": 4,
@@ -4509,7 +4682,7 @@
   "src/components/lux/workflows/RunEventsTimeline.tsx": 1,
   "src/components/lux/workflows/RunHistoryDrawer.tsx": 1,
   "src/components/lux/workflows/WorkflowCard.tsx": 1,
-  "src/components/ui/tooltip.tsx": 18,
+  "src/components/ui/tooltip.tsx": 19,
   "src/contexts/ActiveOrgContext.tsx": 2,
   "src/contexts/AuthContext.tsx": 1,
   "src/contexts/DemoContext.tsx": 1,
@@ -4531,7 +4704,7 @@
   "src/hooks/useCircuitBreakers.ts": 1,
   "src/hooks/useCnpjAutoEnrichSetting.ts": 1,
   "src/hooks/useCnpjEnrichFailures.ts": 2,
-  "src/hooks/useConfirm.tsx": 16,
+  "src/hooks/useConfirm.tsx": 17,
   "src/hooks/useConsentimento.ts": 1,
   "src/hooks/useDashboardData.ts": 3,
   "src/hooks/useDashboardSparklines.ts": 2,
@@ -4546,7 +4719,7 @@
   "src/hooks/useEmailTemplates.ts": 1,
   "src/hooks/useEspelhoEntidades.ts": 1,
   "src/hooks/useFeatureFlags.ts": 1,
-  "src/hooks/useICPConfig.ts": 3,
+  "src/hooks/useICPConfig.ts": 4,
   "src/hooks/useInstagramResults.ts": 1,
   "src/hooks/useKeyboardShortcuts.ts": 1,
   "src/hooks/useLeadScoreModel.ts": 2,
@@ -4584,12 +4757,12 @@
   "src/hooks/useWarmupProfile.ts": 1,
   "src/hooks/useWebScrape.ts": 1,
   "src/hooks/useWebhooks.ts": 2,
-  "src/hooks/useWeeklyPerformance.ts": 2,
+  "src/hooks/useWeeklyPerformance.ts": 3,
   "src/hooks/useWorkspaceActivity.ts": 1,
   "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json": 2,
   "src/integrations/supabase/client.ts": 1,
   "src/integrations/supabase/types.ts": 2,
-  "src/integrations/supabase/withOrg.ts": 23,
+  "src/integrations/supabase/withOrg.ts": 25,
   "src/lib/abaLaboratorio.ts": 1,
   "src/lib/acaoDeAtalho.ts": 2,
   "src/lib/api/enrichmentCost.ts": 2,
@@ -4759,11 +4932,15 @@
   "supabase/functions/bi-embed/schema.ts": 1,
   "supabase/functions/calendar-sync/calendario.ts": 1,
   "supabase/functions/calendar-sync/schema.ts": 1,
+  "supabase/functions/campaign-dispatch/index.ts": 1,
   "supabase/functions/campaign-dispatch/schema.ts": 1,
   "supabase/functions/campaign-enqueue-recipients/schema.ts": 1,
+  "supabase/functions/cnpj-enrich-worker/index.ts": 1,
+  "supabase/functions/cnpj-enrich/index.ts": 1,
   "supabase/functions/cnpj-enrich/schema.ts": 1,
   "supabase/functions/conversation-intel/schema.ts": 1,
   "supabase/functions/deliverability-check/schema.ts": 1,
+  "supabase/functions/dlq-alerts/index.ts": 1,
   "supabase/functions/email-oauth-callback/schema.ts": 1,
   "supabase/functions/email-oauth-connect/schema.ts": 1,
   "supabase/functions/email-oauth-disconnect/schema.ts": 1,
@@ -4773,12 +4950,15 @@
   "supabase/functions/export-scrape-job/schema.ts": 1,
   "supabase/functions/extension-ingest/normalize.ts": 1,
   "supabase/functions/extension-ingest/schema.ts": 1,
+  "supabase/functions/gmaps-proxy/index.ts": 1,
   "supabase/functions/gmaps-proxy/schema.ts": 1,
   "supabase/functions/hubspot-sync/mapeamento.ts": 1,
   "supabase/functions/hubspot-sync/schema.ts": 1,
   "supabase/functions/instagram-dlq-replay/schema.ts": 1,
+  "supabase/functions/instagram-enqueue/index.ts": 1,
   "supabase/functions/instagram-enqueue/schema.ts": 1,
   "supabase/functions/lead-score-ai/schema.ts": 1,
+  "supabase/functions/lusha-cookie-health/index.ts": 1,
   "supabase/functions/lusha-decision-makers/schema.ts": 1,
   "supabase/functions/lusha-reveal/resposta-da-lusha.ts": 1,
   "supabase/functions/lusha-reveal/schema.ts": 2,
@@ -4800,6 +4980,7 @@
   "supabase/functions/public-api/reports.ts": 2,
   "supabase/functions/public-api/url-publica.ts": 1,
   "supabase/functions/push-send/schema.ts": 1,
+  "supabase/functions/retry-policy-tuner/index.ts": 1,
   "supabase/functions/rls-tests/_fixtures.ts": 1,
   "supabase/functions/salesforce-sync/salesforce.ts": 2,
   "supabase/functions/salesforce-sync/schema.ts": 1,
@@ -4810,8 +4991,10 @@
   "supabase/functions/technographics-detect/schema.ts": 1,
   "supabase/functions/web-dlq-replay/schema.ts": 1,
   "supabase/functions/web-scrape-discover/schema.ts": 1,
+  "supabase/functions/web-scrape-enqueue/index.ts": 1,
   "supabase/functions/web-scrape-enqueue/schema.ts": 1,
   "supabase/functions/web-scrape-extract/schema.ts": 1,
+  "supabase/functions/webhook-dispatcher/index.ts": 1,
   "supabase/functions/webhook-dispatcher/payload-do-destino.ts": 1,
   "supabase/functions/webhook-dispatcher/schema.ts": 1,
   "supabase/functions/workflow-engine/agenda.ts": 1,
@@ -4896,15 +5079,11 @@
    "admin-list-companies",
    "ai-agent",
    "audit-stream-runner",
-   "campaign-dispatch",
    "campaign-enqueue-recipients",
    "circuit-breaker-alerts",
-   "cnpj-enrich",
-   "cnpj-enrich-worker",
    "cnpj-settings-status",
    "conversation-intel",
    "deliverability-check",
-   "dlq-alerts",
    "email-oauth-connect",
    "email-oauth-disconnect",
    "email-poll-replies",
@@ -4915,11 +5094,9 @@
    "export-scrape-job",
    "health",
    "instagram-connection-status",
-   "instagram-enqueue",
    "instagram-worker",
    "instagram-worker-health",
    "lead-score-ai",
-   "lusha-cookie-health",
    "lusha-decision-makers",
    "lusha-search",
    "mcp-query",
@@ -4935,7 +5112,6 @@
    "purge-soft-deleted",
    "push-send",
    "reaper-alerts",
-   "retry-policy-tuner",
    "scim",
    "scrape-queue-worker",
    "sla-alerts",
@@ -4947,7 +5123,6 @@
    "vault-cookie-health",
    "web-dlq-replay",
    "web-scrape-discover",
-   "web-scrape-enqueue",
    "web-scrape-extract",
    "web-scrape-status",
    "web-scrape-worker"

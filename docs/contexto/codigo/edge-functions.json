@@ -45,6 +45,9 @@
  "shared": [
   "supabase/functions/_shared/__tests__/_shims/deno-asserts.ts",
   "supabase/functions/_shared/__tests__/_shims/deno-global.ts",
+  "supabase/functions/_shared/__tests__/_shims/deno-serve.ts",
+  "supabase/functions/_shared/__tests__/_shims/edge.ts",
+  "supabase/functions/_shared/__tests__/_shims/supabase-js-falso.ts",
   "supabase/functions/_shared/__tests__/acesso-cron-ou-admin.test.ts",
   "supabase/functions/_shared/__tests__/api-rate-limit.test.ts",
   "supabase/functions/_shared/__tests__/apify-gateway.test.ts",
@@ -52,6 +55,8 @@
   "supabase/functions/_shared/__tests__/apollo-fallback.test.ts",
   "supabase/functions/_shared/__tests__/audit-stream-format.test.ts",
   "supabase/functions/_shared/__tests__/aviso-por-push.test.ts",
+  "supabase/functions/_shared/__tests__/catraca-log-estruturado.test.ts",
+  "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
   "supabase/functions/_shared/__tests__/chaos.chi2.test.ts",
   "supabase/functions/_shared/__tests__/chaos.stress.test.ts",
   "supabase/functions/_shared/__tests__/chaos.test.ts",
@@ -540,7 +545,7 @@
    ],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "campaign-enqueue-recipients",
@@ -655,7 +660,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "cnpj-enrich-worker",
@@ -696,7 +701,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "cnpj-settings-status",
@@ -839,7 +844,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "email-oauth-callback",
@@ -1320,7 +1325,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 5
+   "testes": 6
   },
   {
    "nome": "health",
@@ -1513,7 +1518,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "instagram-worker",
@@ -1667,7 +1672,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "lusha-decision-makers",
@@ -2573,7 +2578,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "rls-tests",
@@ -3198,7 +3203,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "web-scrape-extract",
@@ -3358,7 +3363,7 @@
    ],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "workflow-engine",

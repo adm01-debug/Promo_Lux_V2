@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8010146f5bfe0f3ba24ed8510582997cd3913faf",
+  "commit": "71aea2fcb44c3a7083f9d001695346525632427d",
   "branch": "main",
-  "data_commit": "2026-12-27T15:25:37Z",
+  "data_commit": "2026-12-27T15:45:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "71aea2f",
+    "data": "2026-12-27",
+    "assunto": "feat(plano): telas que dizem a verdade, testes e documentos do plano (leva A) (#865)"
+   },
    {
     "sha": "8010146",
     "data": "2026-12-27",
@@ -126,22 +131,17 @@
     "sha": "ee51449",
     "data": "2026-12-25",
     "assunto": "fix(ui): telas de lista mostram falha em vez de vazio (E046 / A-096) (#758)"
-   },
-   {
-    "sha": "fcd60db",
-    "data": "2026-12-25",
-    "assunto": "feat(paleta): ctrl+k abre o contato e a automacao escolhidos (#764)"
    }
   ],
-  "arquivos_mudados_7d": 912,
+  "arquivos_mudados_7d": 941,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1065
+    "mudancas": 1069
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 265
+    "mudancas": 270
    },
    {
     "pasta": "src/integrations/supabase",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 72
+    "mudancas": 73
    },
    {
     "pasta": "src/lib/__tests__",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "pasta": ".github/workflows/ci.yml",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "package-lock.json",
@@ -246,16 +246,16 @@
     "mudancas": 15
    },
    {
+    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    "mudancas": 14
+   },
+   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 14
    },
    {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 14
-   },
-   {
-    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    "mudancas": 13
    },
    {
     "arquivo": "src/components/lux/SettingsView.tsx",
@@ -294,7 +294,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "AGENTS.md",
     "mudancas": 10
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2179,
-  "arquivos_codigo": 1343,
-  "linhas_codigo": 214964,
+  "arquivos_total": 2202,
+  "arquivos_codigo": 1362,
+  "linhas_codigo": 217112,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,10 +328,10 @@
   "tabelas": 153,
   "migrations": 521,
   "cron_jobs": 63,
-  "testes": 468,
+  "testes": 487,
   "workflows": 16,
-  "scripts": 93,
-  "docs_md": 163
+  "scripts": 95,
+  "docs_md": 165
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -352,7 +352,7 @@
   },
   "e2e/companies-crud.spec.ts": {
    "arquivos": 1,
-   "linhas": 110
+   "linhas": 160
   },
   "e2e/dlq-web-smoke.spec.ts": {
    "arquivos": 1,
@@ -575,16 +575,16 @@
    "linhas": 332
   },
   "src/components": {
-   "arquivos": 478,
-   "linhas": 78330
+   "arquivos": 481,
+   "linhas": 78766
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 715
   },
   "src/hooks": {
-   "arquivos": 171,
-   "linhas": 21051
+   "arquivos": 172,
+   "linhas": 21133
   },
   "src/integrations": {
    "arquivos": 24,
@@ -611,8 +611,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 370,
-   "linhas": 60345
+   "arquivos": 385,
+   "linhas": 61909
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -624,7 +624,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 115
+   "linhas": 131
   }
  },
  "maiores_arquivos": [

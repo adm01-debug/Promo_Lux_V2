@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 93,
+ "total": 95,
  "scripts": [
   {
    "arquivo": "scripts/_db-guard.sh",
@@ -120,7 +120,7 @@
   {
    "arquivo": "scripts/check-encoding.sh",
    "descricao": "Etapa 253 do docs/qa/04-PLANO.md (achado G3-1). Os comentarios do contexto de autenticacao tinham vindo de uma gravacao em",
-   "linhas": 96,
+   "linhas": 88,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -268,7 +268,7 @@
   {
    "arquivo": "scripts/check-reaper-dlq.sh",
    "descricao": "============================================================================= Guarda de comportamento — item morto pelo reaper vai para a fila de erros (A-049)",
-   "linhas": 38,
+   "linhas": 39,
    "env": [],
    "npm_scripts": [
     "test:reaper-dlq"
@@ -895,6 +895,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/sql/check-perfil-ideal.sql",
+   "descricao": null,
+   "linhas": 69,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/sql/check-queue-kind-coverage.sql",
    "descricao": null,
    "linhas": 58,
@@ -904,9 +913,18 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/sql/check-rastreio-campanha.sql",
+   "descricao": null,
+   "linhas": 54,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/sql/check-reaper-dlq.sql",
    "descricao": null,
-   "linhas": 156,
+   "linhas": 211,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

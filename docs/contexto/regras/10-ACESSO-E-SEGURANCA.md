@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8010146f5b` · branch `main` · 2026-12-27 16:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `71aea2fcb4` · branch `main` · 2026-12-27 19:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -183,7 +183,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 392 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 393 arquivo(s)
 
 - `docs/plano-execucao-2026-12-25/rollback/E149_volta.sql`
 - `docs/resgate-bd-docker/9e7a70f208e9.sql`
@@ -208,6 +208,7 @@
 - `src/lib/mcp/supabase.ts`
 - `src/lib/reportarErro.ts`
 - `src/lib/rlsRegistry.ts`
+- `supabase/functions/_shared/__tests__/_shims/edge.ts`
 - `supabase/functions/_shared/__tests__/cron-auth.test.ts`
 - `supabase/functions/_shared/__tests__/lusha-credit-log.test.ts`
 - `supabase/functions/_shared/__tests__/org-credit-budget.test.ts`
@@ -334,8 +335,7 @@
 - `supabase/migrations/20260712183806_e5a47f1b-5acb-4925-8862-6b201a553e15.sql`
 - `supabase/migrations/20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql`
 - `supabase/migrations/20260712184705_499e82f4-33c4-443a-82b6-21735caafc4b.sql`
-- `supabase/migrations/20260712185444_c1c9c166-656a-49ca-8a1d-67dee4fddea0.sql`
-- … +242 (lista completa em `context.json`)
+- … +243 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

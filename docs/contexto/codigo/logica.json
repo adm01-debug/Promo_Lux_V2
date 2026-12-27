@@ -488,7 +488,7 @@
     "lib/api",
     "pages"
    ],
-   "coberto_por_testes": 23,
+   "coberto_por_testes": 25,
    "orfao": false
   },
   {

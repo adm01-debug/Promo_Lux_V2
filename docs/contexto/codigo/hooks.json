@@ -1090,7 +1090,7 @@
    "usado_por_arquivos": [
     "src/App.tsx"
    ],
-   "coberto_por_testes": 16
+   "coberto_por_testes": 17
   },
   {
    "arquivo": "src/hooks/useConfirmarAcao.ts",
@@ -1741,7 +1741,7 @@
    "usado_por_arquivos": [
     "src/components/lux/ICPConfigView.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useInstagramResults.ts",
@@ -3588,7 +3588,7 @@
    "usado_por_arquivos": [
     "src/components/lux/DashboardView.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useWorkflowRunEvents.ts",
