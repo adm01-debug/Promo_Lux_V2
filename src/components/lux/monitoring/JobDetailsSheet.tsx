@@ -6,6 +6,7 @@ import { exigirLinhaGravada } from "@/lib/write-guard";
 import { cancelarExecucao, podeTentarDeNovo, tentarExecucaoDeNovo } from "@/lib/api/execucoes";
 import { baixarRelatorioDoJob } from "@/lib/jobReportCsv";
 import { useActiveOrganization } from "@/contexts/active-org-context";
+import { useAuth } from "@/contexts/auth-context";
 import { supabase } from "@/integrations/supabase/client";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
@@ -62,6 +63,7 @@ type JobStage = {
 export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetailsSheetProps) => {
   const { toast } = useToast();
   const { activeOrgId } = useActiveOrganization();
+  const { user } = useAuth();
   const [confirmandoExclusao, setConfirmandoExclusao] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
@@ -171,7 +173,8 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
         await cancelarExecucao(job ?? { id: jobId });
       } else if (action === 'retry') {
         // E039: reenfileira em `scrape_queue` (o worker só lê essa fila).
-        await tentarExecucaoDeNovo(job ?? { id: jobId });
+        if (!user?.id) throw new Error("É preciso estar identificado para reenfileirar a execução.");
+        await tentarExecucaoDeNovo(job ?? { id: jobId }, user.id);
       } else if (action === 'delete') {
         const { data, error } = await db.from("scrape_jobs").delete().eq("id", jobId).select("id");
         if (error) throw error;
@@ -507,7 +510,8 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
 
                 {/* Bottom Actions */}
                 <div className="flex gap-3 pt-4">
-                  {job?.status === 'failed' && (
+                  {/* E039: fonte sem apoio do worker não ganha botão que não faz nada. */}
+                  {job?.status === 'failed' && podeTentarDeNovo(job) && (
                     <Button className="flex-1 h-12 rounded-2xl gap-2 shadow-lg shadow-primary/20" onClick={() => handleAction('retry')}>
                       <Play className="h-4 w-4" /> Tentar Novamente (Geral)
                     </Button>

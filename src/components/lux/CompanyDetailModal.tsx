@@ -79,6 +79,7 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
   const { enrich: enrichCnpj } = useCnpjEnrich();
   const [enriching, setEnriching] = useState(false);
   const [crmSyncing, setCrmSyncing] = useState(false);
+  const [buscandoContato, setBuscandoContato] = useState(false);
   const chaveGmb = `${company?.id ?? ""}|${open}`;
   const [gmbData, setGmbData] = useResetOnChange<{ open_hours: unknown; rating: number | null; review_count: number | null } | null>(
     chaveGmb,
@@ -185,8 +186,55 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
     }
   };
 
-  const addToCrm = async () => {
-    if (!activeOrgId) {
+  /**
+   * E078 / D22-A: busca o e-mail de contato no site da empresa. A gravação é
+   * feita pela edge `company-find-site-email`, que nunca sobrescreve um e-mail
+   * já preenchido por uma pessoa.
+   */
+  const buscarContatoNoSite = async () => {
+    setBuscandoContato(true);
+    try {
+      const { data: resp, error } = await supabase.functions.invoke<{
+        encontrado?: string | null;
+        gravado?: boolean;
+        motivo?: string;
+        error?: string;
+        detail?: string;
+      }>("company-find-site-email", { body: { company_id: company.id } });
+      if (error) {
+        const ctx = (error as { context?: Response }).context;
+        const body = ctx ? await ctx.json().catch(() => null) : null;
+        throw new Error(body?.detail ?? body?.error ?? error.message);
+      }
+      if (resp?.error) throw new Error(resp.detail ?? resp.error);
+      if (!resp?.encontrado) {
+        const motivo =
+          resp?.motivo === "campo_ja_preenchido"
+            ? "Esta empresa já tem e-mail cadastrado."
+            : "O site da empresa não publica um e-mail de contato.";
+        toast({ title: "Nenhum contato encontrado", description: motivo });
+        return;
+      }
+      if (resp.gravado) {
+        queryClient.invalidateQueries({ queryKey: ["companies-list"] });
+        queryClient.invalidateQueries({ queryKey: ["company-details", company.id] });
+      }
+      toast({
+        title: resp.gravado ? "Contato encontrado e salvo" : "Contato encontrado",
+        description: resp.encontrado,
+      });
+    } catch (err) {
+      toast({
+        title: "Erro ao buscar contato",
+        description: err instanceof Error ? err.message : "Falha ao ler o site da empresa.",
+        variant: "destructive",
+      });
+    } finally {
+      setBuscandoContato(false);
+    }
+  };
+
+  const addToCrm = async () => {    if (!activeOrgId) {
       toast({ title: "Organização não selecionada", description: "Selecione uma organização para enviar ao CRM.", variant: "destructive" });
       return;
     }
@@ -412,12 +460,25 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
             {enriching ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Zap className="h-3.5 w-3.5" />}
             {enriching ? "Enriquecendo..." : "Enriquecer"}
           </Button>
+          {company.website && !company.email && (
+            <Button
+              size="sm"
+              variant="outline"
+              className="gap-1.5 text-xs"
+              onClick={buscarContatoNoSite}
+              disabled={buscandoContato}
+              aria-busy={buscandoContato}
+              title="Ler o site da empresa e salvar o e-mail de contato encontrado"
+            >
+              {buscandoContato ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Globe className="h-3.5 w-3.5" />}
+              {buscandoContato ? "Buscando..." : "Buscar contato no site"}
+            </Button>
+          )}
           {company.website && (
             <Button size="sm" variant="ghost" className="gap-1.5 text-xs ml-auto" onClick={visitSite}>
               <ExternalLink className="h-3.5 w-3.5" />Visitar Site
             </Button>
-          )}
-        </div>
+          )}        </div>
       </DialogContent>
     </Dialog>
   );

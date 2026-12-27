@@ -85,7 +85,6 @@ import { Label } from "@/components/ui/label";
 import type { Tables } from "@/integrations/supabase/types";
 import { downloadCsv } from "@/lib/csv";
 import { baixarRelatorioDoJob } from "@/lib/jobReportCsv";
-import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useConfirm } from "@/hooks/confirm-context";
 import { VoltarAoApp } from "@/components/lux/VoltarAoApp";
 import { rotuloDoStatus, podeCancelar } from "@/lib/monitoringJobStatus";
@@ -360,8 +359,16 @@ const AutomationMonitoring = () => {
    * `pending` depois que o item existe.
    */
   const handleTentarDeNovo = async (job: ScrapeJobRow) => {
+    if (!user?.id) {
+      toast({
+        title: "Entre para continuar",
+        description: "É preciso estar identificado para reenfileirar uma execução.",
+        variant: "destructive",
+      });
+      return;
+    }
     try {
-      await tentarExecucaoDeNovo(job);
+      await tentarExecucaoDeNovo(job, user.id);
       refetchJobs();
       toast({
         title: "Execução reenfileirada",

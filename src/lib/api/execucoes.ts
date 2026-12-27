@@ -55,13 +55,17 @@ export async function cancelarExecucao(job: ExecucaoCancelavel): Promise<void> {
  * O `claim_scrape_tasks` so reserva itens com `status = 'queued'` e
  * `next_run_at <= now()`, entao o item entra em `queued` com `next_run_at`
  * no passado — qualquer espera faria o botao "tentar de novo" parecer morto.
- * O `organization_id` vem do proprio job para nao depender do contexto ativo.
+ * `user_id` identifica quem pediu a nova tentativa (a coluna e obrigatoria).
  */
-export async function tentarExecucaoDeNovo(job: ExecucaoCancelavel): Promise<void> {
+export async function tentarExecucaoDeNovo(
+  job: ExecucaoCancelavel,
+  usuarioId: string,
+): Promise<void> {
   if (!podeTentarDeNovo(job)) {
     throw new Error("Esta fonte não permite tentar de novo pela tela.");
   }
   const orgId = await getActiveOrgId();
+  if (!orgId) throw new Error("Nenhuma organização ativa para reenfileirar a execução.");
 
   const { data: atual, error: erroJob } = await db
     .from("scrape_jobs")
@@ -72,7 +76,7 @@ export async function tentarExecucaoDeNovo(job: ExecucaoCancelavel): Promise<voi
 
   const { error: erroFila } = await db.from("scrape_queue").insert({
     organization_id: orgId,
-    user_id: null,
+    user_id: usuarioId,
     scrape_job_id: job.id,
     source: FONTE_COM_CANCELAMENTO_REMOTO,
     payload: { retry: true, config: atual?.config ?? null },

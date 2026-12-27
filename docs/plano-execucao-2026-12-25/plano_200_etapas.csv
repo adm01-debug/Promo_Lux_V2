@@ -1,4 +1,4 @@
-﻿etapa,titulo,onda,ids_auditoria,tipo,risco,esforco,depende_de,paralelizavel_com,decisao,aprovacao_humana,status,agente,pr,deploy,data_conclusao
+﻿﻿﻿etapa,titulo,onda,ids_auditoria,tipo,risco,esforco,depende_de,paralelizavel_com,decisao,aprovacao_humana,status,agente,pr,deploy,data_conclusao
 E001,Reconferir o HEAD da main e marcar os itens que outra pessoa já resolveu,0,todos,verificação,R0,P,,,,não,concluida,copilot,,,2026-12-25
 E002,"Confirmar acessos: conector do GitHub, banco, painel do Supabase e Vercel",0,A-010 A-026 A-138 A-149 A-160 G02-G11,verificação,R0,P,E001,,,não,concluida,copilot,,,2026-12-25
 E003,"Ler no painel a configuração de login, tempo real e servidor MCP",0,A-010 A-026 B06-AU4 F01-F33 A-081 A-226,verificação,R0,P,E002,,,não,concluida,copilot,,,2026-12-25
@@ -37,9 +37,9 @@ E035,"Ligar a transmissão ao vivo de notificações, negócios e automações",
 E036,Igualar as regras da Lusha e o índice manual entre produção e migrations,2,A-036,migration,R3,M,E035,E038 E039 E040 E041,,sim,pendente,,,,
 E037,Parar o alarme falso de rotina parada,2,A-033,migration,R3,P,E001,E038 E039 E040 E041,,sim,pendente,,,,
 E038,Fazer a raspagem cancelada ficar cancelada e o reenvio reenviar,2,A-087 A-093,edge,R2,M,E006,E034 E035 E036 E037,,não,pendente,,,,
-E039,Ligar os botões de cancelar e tentar de novo à busca real,2,A-087,front,R1,P,E038,E034 E035 E036 E037,,não,pendente,,,,
+E039,Ligar os botões de cancelar e tentar de novo à busca real,2,A-087,front,R1,P,E038,E034 E035 E036 E037,,não,concluida,,#863,,2026-12-27
 E040,Fazer o motor de automação executar os passos que o editor grava,2,A-066,edge,R2,M,E006,E035 E036 E037 E044,,não,pendente,,,,
-E041,Alinhar os tipos de passo da tela de automações aos do motor,2,A-066,front,R1,P,E040,E034 E035 E036 E037,,não,pendente,,,,
+E041,Alinhar os tipos de passo da tela de automações aos do motor,2,A-066,front,R1,P,E040,E034 E035 E036 E037,,não,concluida,,#863,,2026-12-27
 E042,Fazer o passo de webhook das automações achar o destino cadastrado,2,R08-21,edge,R2,P,E040,E044 E045 E046 E047,,não,pendente,,,,
 E043,"Parar de enviar coordenada 0,0 nas buscas de automação",2,A-074,edge,R2,P,E040,E044 E045 E046 E047,,não,pendente,,,,
 E044,Tirar da contagem do assistente de IA as automações na lixeira,2,A-050,edge,R2,P,E006,E034 E040 E042 E043,,não,concluida,,(codigo na main),,
@@ -49,7 +49,7 @@ E047,Traduzir avisos em inglês e corrigir acentos quebrados,2,A-109,front,R1,P,
 E048,Corrigir a leitura da fila no painel do Instagram,2,I05-A3,front,R1,P,E001,E049 E050 E051 E052,,não,concluida,claude,,ja na main antes do plano,2026-12-26
 E049,Abrir o contato e a automação achados pelo Ctrl+K,2,A-090,front,R1,P,E001,E048 E050 E051 E052,,não,concluida,claude,,ja na main antes do plano,2026-12-26
 E050,Proteger as exportações de planilha contra fórmula embutida,2,A-089,edge,R2,P,E001,E048 E049 E051 E052,,não,concluida,,(codigo na main),,
-E051,"Guardar a preferência de aviso do Oráculo na conta, não no navegador",2,A-058,front,R1,P,E001,E048 E049 E050 E052,,não,pendente,,,,
+E051,"Guardar a preferência de aviso do Oráculo na conta, não no navegador",2,A-058,front,R1,P,E001,E048 E049 E050 E052,,não,concluida,,#863,,2026-12-27
 E052,Desmarcar empresas enriquecidas sem dado e registrar as consultas de CNPJ,2,A-113,dado,R3,P,E004,E048 E049 E050 E051,D18,sim,pendente,,,,
 E053,Gravar a empresa do usuário no histórico de busca de decisores,2,A-183,migration,R3,P,E001,E054 E055 E056,,sim,pendente,,,,
 E054,Trocar o logotipo que nunca carrega por iniciais da empresa,2,I05-I15,front,R1,P,E001,E053 E055 E056,,não,concluida,,#863,,2026-12-27
@@ -68,7 +68,7 @@ E066,Medir o que a leitura da caixa de e-mail realmente exige,3,DLG-DPA-S4-3,ver
 E067,Separar a agenda e reduzir a permissão pedida ao conectar e-mail,3,DLG-DPA-S4-3,edge,R3,M,E066,E070 E072 E073 E074,D19,sim,pendente,,,,
 E068,Conectar a caixa corporativa que envia relatórios e campanhas,3,A-062 A-067,config,R3,P,E067,E070 E072 E074 E075,D03,sim,pendente,,,,
 E069,Provar o relatório agendado e desligar os agendamentos de teste,3,A-062,verificação,R2,P,E068,E070 E071 E072 E073,D03,não,pendente,,,,
-E070,Registrar se funil e campanhas ficam no Lux ou em outro sistema,3,C-10,docs,R1,P,E001,E066 E067 E068 E069,D04,não,pendente,,,,
+E070,Registrar se funil e campanhas ficam no Lux ou em outro sistema,3,C-10,docs,R1,P,E001,E066 E067 E068 E069,D04 resolvida (ADR-031),não,concluida,,#863,,2026-12-27
 E071,Enviar a primeira campanha para um grupo interno pequeno,3,A-067,verificação,R2,P,E065 E068 E070,E069 E074 E075 E076,D04 D03,não,pendente,,,,
 E072,Provar em produção a sondagem de caixa de e-mail e fechar o caminho,3,A-070,edge,R2,M,E006,E066 E067 E068 E069,D20,não,pendente,,,,
 E073,Checar o e-mail enriquecido e tirar contato inexistente da campanha,3,I05-P2,edge,R2,M,E065 E072,E067 E069 E074 E075,D20,não,pendente,,,,
@@ -91,7 +91,7 @@ E089,"Verificar a onda 3 em produção: consumo registrado, teto barrando, relat
 E090,Permitir abrir os cartões pelo teclado e dar nome aos botões de ícone,4,A-092,front,R1,M,E001,E091 E092 E094 E095,,não,pendente,,,,
 E091,Pedir confirmação nas exclusões e oferecer desfazer na tarefa do negócio,4,A-094 G02-Q1,front,R1,M,E001,E090 E093 E094 E095,D28,não,pendente,,,,
 E092,Trocar as cores fixas pelos tons do tema e barrar cor nova,4,A-098,front,R1,G,E001,E090 E093 E094 E095,,não,concluida,,#770,,2026-12-26
-E093,Agrupar as ferramentas de engenharia numa aba Laboratório,4,A-103,front,R1,P,E010,E091 E092 E094 E095,D28,não,pendente,,,,
+E093,Agrupar as ferramentas de engenharia numa aba Laboratório,4,A-103,front,R1,P,E010,E091 E092 E094 E095,D28,não,concluida,,#863,,2026-12-27
 E094,Permitir escolher o ponto central do raio no mapa,4,A-107,front,R1,M,E001,E090 E091 E092 E093,,não,pendente,,,,
 E095,Retirar a permissão do navegador para um mapa que não é mais usado,4,A-073,front,R1,P,E001,E090 E091 E092 E093,,não,concluida,,#773,,2026-12-26
 E096,Remover o login antigo da Lovable e 7 sobras de tela sem uso,4,A-110 O23-lovable-index O23-ActionFeedback O23-TableSkeleton O23-VIEW_ICONS O23-getScoreTierLabel O23-isLostStage O23-TIER_LABEL O23-DeliveryStatus,front,R0,P,E001,E099 E100 E101 E102,,não,concluida,,#775,,2026-12-26
