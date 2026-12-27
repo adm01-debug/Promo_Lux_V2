@@ -175,7 +175,7 @@ Lusha › Consumo de créditos.
 | MFA obrigatória para administradores | **verdadeira desde 2026-12-04; no servidor desde a A-009** | etapa 153 implementou o mecanismo (antes: `AuthContext` só exigia código de quem já tinha fator); a flag `require_admin_mfa` foi ligada em produção em 2026-12-04 e a RPC responde `enrollment_required: true` para o admin sem fator verificado |
 | "Audit logs de todas as ações sensíveis" | **exagerada — texto corrigido para a lista real** | gatilhos por tabela; topologia verificada em `scripts/sql/check-audit-triggers.sql` |
 | Retenção de auditoria por 5 anos | **verdadeira no código e em produção** | `20261125150000_auditoria_retencao_5_anos.sql:57-59`; `cron.job` `daily-log-retention`, schedule `15 3 * * *`, `active = true` — lido em `pttzwlbidamibjssqiqb` em 2026-12-04 |
-| Backup pós-exclusão por 90 dias | **NÃO VERIFICADO** | política de backup do provedor |
+| Backup pós-exclusão por 90 dias | **falsa na configuração atual — medido em 2026-12-27** | A API de gestão devolve **8 backups físicos diários (`COMPLETED`), de 2026-12-20 a 2026-12-27, `walg_enabled: true`, `pitr_enabled: false`**. Isto é: a retenção real é de **7 dias** e não há ponto-no-tempo (PITR). Um dado excluído continua existindo em backup por até 7 dias, não 90. A promessa de 90 dias só passa a ser verdadeira se o dono contratar retenção estendida ou PITR (decisão de custo, ver D42) |
 
 Resolvido em 2026-12-04: o encarregado **Abner** (`ti@promobrindes.com.br`) foi publicado na página
 `/privacidade` e o link morto do aviso de aceite no login passou a apontar para ela — art. 41, §1 fechado.
