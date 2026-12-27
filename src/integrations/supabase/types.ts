@@ -931,7 +931,7 @@ export type Database = {
           id: string
           inserted_count: number
           invalid_count: number
-          organization_id: string | null
+          organization_id: string
           skipped_count: number
           total_rows: number
           user_id: string
@@ -944,7 +944,7 @@ export type Database = {
           id?: string
           inserted_count?: number
           invalid_count?: number
-          organization_id?: string | null
+          organization_id: string
           skipped_count?: number
           total_rows?: number
           user_id?: string
@@ -957,7 +957,7 @@ export type Database = {
           id?: string
           inserted_count?: number
           invalid_count?: number
-          organization_id?: string | null
+          organization_id?: string
           skipped_count?: number
           total_rows?: number
           user_id?: string
@@ -2349,7 +2349,7 @@ export type Database = {
           created_at: string
           dashboard_key: string
           id: string
-          organization_id: string | null
+          organization_id: string
           updated_at: string
           user_id: string
           widgets: Json
@@ -2358,7 +2358,7 @@ export type Database = {
           created_at?: string
           dashboard_key?: string
           id?: string
-          organization_id?: string | null
+          organization_id: string
           updated_at?: string
           user_id?: string
           widgets?: Json
@@ -2367,7 +2367,7 @@ export type Database = {
           created_at?: string
           dashboard_key?: string
           id?: string
-          organization_id?: string | null
+          organization_id?: string
           updated_at?: string
           user_id?: string
           widgets?: Json
@@ -3071,7 +3071,7 @@ export type Database = {
           drivers: Json
           id: string
           model_version: string
-          organization_id: string | null
+          organization_id: string
           predicted_close_date: string | null
           updated_at: string
           user_id: string
@@ -3085,7 +3085,7 @@ export type Database = {
           drivers?: Json
           id?: string
           model_version?: string
-          organization_id?: string | null
+          organization_id: string
           predicted_close_date?: string | null
           updated_at?: string
           user_id?: string
@@ -3099,7 +3099,7 @@ export type Database = {
           drivers?: Json
           id?: string
           model_version?: string
-          organization_id?: string | null
+          organization_id?: string
           predicted_close_date?: string | null
           updated_at?: string
           user_id?: string
@@ -4326,7 +4326,7 @@ export type Database = {
           format: string
           id: string
           job_id: string
-          organization_id: string | null
+          organization_id: string
           status: string | null
           user_id: string
         }
@@ -4336,7 +4336,7 @@ export type Database = {
           format: string
           id?: string
           job_id: string
-          organization_id?: string | null
+          organization_id: string
           status?: string | null
           user_id: string
         }
@@ -4346,7 +4346,7 @@ export type Database = {
           format?: string
           id?: string
           job_id?: string
-          organization_id?: string | null
+          organization_id?: string
           status?: string | null
           user_id?: string
         }
@@ -4429,7 +4429,7 @@ export type Database = {
           created_at: string
           id: string
           model_version: string
-          organization_id: string | null
+          organization_id: string
           score: number
           signals: Json
           stakeholder_id: string
@@ -4442,7 +4442,7 @@ export type Database = {
           created_at?: string
           id?: string
           model_version?: string
-          organization_id?: string | null
+          organization_id: string
           score?: number
           signals?: Json
           stakeholder_id: string
@@ -4455,7 +4455,7 @@ export type Database = {
           created_at?: string
           id?: string
           model_version?: string
-          organization_id?: string | null
+          organization_id?: string
           score?: number
           signals?: Json
           stakeholder_id?: string
@@ -6716,7 +6716,7 @@ export type Database = {
           last_sent_at: string | null
           metric: string
           name: string
-          organization_id: string | null
+          organization_id: string
           recipients: string[]
           updated_at: string
           user_id: string
@@ -6734,7 +6734,7 @@ export type Database = {
           last_sent_at?: string | null
           metric: string
           name: string
-          organization_id?: string | null
+          organization_id: string
           recipients?: string[]
           updated_at?: string
           user_id?: string
@@ -6752,7 +6752,7 @@ export type Database = {
           last_sent_at?: string | null
           metric?: string
           name?: string
-          organization_id?: string | null
+          organization_id?: string
           recipients?: string[]
           updated_at?: string
           user_id?: string
