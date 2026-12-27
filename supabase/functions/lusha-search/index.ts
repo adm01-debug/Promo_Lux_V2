@@ -48,7 +48,7 @@ async function resolveCompanyLid(
   try {
     const empresas = await searchCompanyByName(companyName);
     const primeira = empresas[0];
-    return primeira ? { name: primeira.name, company_lid: primeira.company_lid } : null;
+    return primeira ? { name: primeira.name, company_lid: String(primeira.companyLid) } : null;
   } catch (err) {
     log.error("lusha_company_resolve_exception", {
       error: (err as Error).message,
