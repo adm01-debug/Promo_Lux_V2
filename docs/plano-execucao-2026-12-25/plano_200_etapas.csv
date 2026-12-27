@@ -187,7 +187,7 @@ E178,Limpar dado pessoal dos registros técnicos,8,F01-AFL11,edge,R2,P,E156,E174
 E179,Descartar tentativas de login no prazo escolhido,8,DLG-ROPA-S1-2,migration,R3,P,E141,E175 E184 E185 E187,D35,sim,pendente,,,,
 E180,"Atualizar registro de operações, impacto e fichas de operadores",8,DLG-ROPA-S1 DLG-DPIA-S2 A-153 DLG-DPA-S4-3,docs,R0,M,E067 E174 E179,E175 E177 E184 E185,,não,aguardando_aprovacao,,#863,,
 E181,Atualizar a política de privacidade publicada,8,A-153,front,R1,P,E180,E182 E184 E185 E186,,não,aguardando_aprovacao,,#863,,
-E182,Registrar contratos de dados e a retenção do backup,8,DLG-DPA-S4-1 R08-48 A-160,docs,R0,P,E180,E176 E181 E183 E186,D42,não,pendente,,,,
+E182,Registrar contratos de dados e a retenção do backup,8,DLG-DPA-S4-1 R08-48 A-160,docs,R0,P,E180,E176 E181 E183 E186,D42,não,concluida,,#863,,2026-12-27
 E183,Publicar os termos de uso se o dono decidir abrir a terceiros,8,A-155,front,R1,P,E181,E176 E182 E186 E187,D43,não,pendente,,,,
 E184,Desenhar o contrato de envio de empresas ao Singu,8,C-08,docs,R0,P,E070,E174 E179 E180 E181,,não,concluida,,#863,,2026-12-27
 E185,Criar no Singu a entrada autenticada de empresas do Lux,8,C-08,edge,R3,M,E184,E174 E179 E180 E181,D05,sim,pendente,,,,
