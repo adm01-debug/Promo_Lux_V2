@@ -6,12 +6,18 @@ const rpc = vi.fn();
 let empresa: string | null = "org-1";
 
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { rpc: (...a: unknown[]) => rpc(...a) },
+  supabase: {
+    rpc: (...a: unknown[]) => rpc(...a),
+    auth: {
+      getSession: async () => ({ data: { session: { access_token: "t" } } }),
+    },
+  },
 }));
 vi.mock("@/integrations/supabase/withOrg", () => ({
   getActiveOrgId: () => empresa,
 }));
 
+import { gmapsApi } from "../api/gmaps";
 import { downloadCSV } from "../exportCSV";
 import { registrarExportacao } from "../registrarExportacao";
 
@@ -37,6 +43,27 @@ describe("registro de exportação", () => {
     });
     expect(JSON.stringify(rpc.mock.calls)).not.toContain("a@b.com");
   });
+
+  it.each([
+    ["csv", 'name,location\nA,"Rua 1,\nsala 2"\nB,Centro'],
+    ["json", JSON.stringify([{ name: "A" }, { name: "B" }])],
+  ] as const)(
+    "download do Google Maps em %s registra as linhas do arquivo",
+    async (formato, corpo) => {
+      vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(corpo)));
+
+      await gmapsApi.exportJob("job-1", formato);
+
+      await vi.waitFor(() =>
+        expect(rpc).toHaveBeenCalledWith("registrar_exportacao", {
+          _org_id: "org-1",
+          _tela: "resultados-do-google-maps",
+          _linhas: 2,
+        }),
+      );
+      vi.unstubAllGlobals();
+    },
+  );
 
   it("sem empresa ativa não chama o banco", () => {
     empresa = null;
