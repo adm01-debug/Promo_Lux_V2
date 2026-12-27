@@ -261,10 +261,10 @@ export function useMemberRecordCounts(orgId: string | null, userId: string | nul
     enabled: !!orgId && !!userId,
     staleTime: 0,
     queryFn: async (): Promise<ContagemDeRegistros> => {
-      const { data, error } = await supabase.rpc("contar_registros_do_membro" as never, {
+      const { data, error } = await supabase.rpc("contar_registros_do_membro", {
         p_org: orgId!,
         p_de: userId!,
-      } as never);
+      });
       if (error) throw error;
       return data as unknown as ContagemDeRegistros;
     },

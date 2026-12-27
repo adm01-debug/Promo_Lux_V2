@@ -8253,6 +8253,10 @@ export type Database = {
         Args: { _campaign_id: string; _count: number }
         Returns: undefined
       }
+      contar_registros_do_membro: {
+        Args: { p_de: string; p_org: string }
+        Returns: Json
+      }
       get_public_uptime: {
         Args: { _days?: number }
         Returns: {
