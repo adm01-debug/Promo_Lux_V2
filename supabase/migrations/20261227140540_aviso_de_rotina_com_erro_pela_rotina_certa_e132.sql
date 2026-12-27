@@ -242,3 +242,6 @@ begin
   return v_linhas;
 end
 $function$;
+
+comment on function public.archive_cron_http_results() is
+  'Copia net._http_response para cron_http_archive (7 dias), liga a resposta a rotina pelo numero do pedido (por horario so quem chama net.http_* direto) e avisa 4xx/5xx, timeout, falha de conexao e rotina SQL com erro.';
