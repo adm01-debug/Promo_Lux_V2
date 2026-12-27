@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 84,
+ "total": 85,
  "scripts": [
   {
    "arquivo": "scripts/_db-guard.sh",
@@ -283,6 +283,20 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/ci/check-changelog.mjs",
+   "descricao": "Regra unica do CHANGELOG (CONTRIBUTING.md). Roda no CI em PR. Reprova quando a PR mexe em codigo/configuracao e nao toca no ## [Unreleased].",
+   "linhas": 113,
+   "env": [
+    "CHANGELOG_BASE",
+    "GITHUB_BASE_REF"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/ci/check-claude-md-integrity.mjs",
    "descricao": "* Garante que as instrucoes para agentes nao foram apagadas, esvaziadas ou divergidas por outra sessao.",
    "linhas": 135,
@@ -541,7 +555,9 @@
     "inventario:crons",
     "inventario:crons:check"
    ],
-   "workflows": [],
+   "workflows": [
+    "inventario-estado-semanal.yml"
+   ],
    "orfao": false
   },
   {
@@ -668,7 +684,7 @@
   {
    "arquivo": "scripts/regras_negocio/generate.py",
    "descricao": null,
-   "linhas": 2152,
+   "linhas": 2162,
    "env": [],
    "npm_scripts": [
     "contexto:regras"
@@ -752,7 +768,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/sql/check-audit-triggers.sql",
@@ -797,7 +813,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/sql/check-dsar-erasure.sql",

@@ -5,9 +5,9 @@
   "linguagens": [
    "TypeScript (1291)",
    "SQL (524)",
-   "Markdown (157)",
+   "Markdown (163)",
    "JSON (42)",
-   "JavaScript (33)",
+   "JavaScript (34)",
    "Shell (28)",
    "YAML (16)",
    "Python (7)"
@@ -239,6 +239,7 @@
     "scripts/check-no-secret-echo.sh",
     "scripts/check-queue-kind-coverage.sh",
     "scripts/check-security-definer.sh",
+    "scripts/ci/check-changelog.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-mcp-bundle.mjs",
     "scripts/ci/check-org-wrapper.mjs",
@@ -542,6 +543,7 @@
     "contents: read"
    ],
    "scripts_usados": [
+    "scripts/inventario/gerar-crons.mjs",
     "scripts/inventario/gerar-repo.mjs",
     "scripts/inventario/mudou-conteudo.mjs"
    ],
@@ -602,7 +604,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 53
+   "linhas": 87
   },
   {
    "arquivo": "CLAUDE.md",
@@ -612,7 +614,7 @@
   {
    "arquivo": "CONTRIBUTING.md",
    "titulo": "📐 Guia de Contribuição — LUX IA",
-   "linhas": 47
+   "linhas": 73
   },
   {
    "arquivo": "README.md",
@@ -632,17 +634,17 @@
   {
    "arquivo": "docs/AUDITORIA_BACKEND_SENIOR.md",
    "titulo": "Auditoria Back-End Sênior — LUX IA",
-   "linhas": 136
+   "linhas": 143
   },
   {
    "arquivo": "docs/AUDITORIA_FINAL_LUX_IA.md",
    "titulo": "📝 Relatório de Auditoria Enterprise — LUX IA (v10.0)",
-   "linhas": 89
+   "linhas": 94
   },
   {
    "arquivo": "docs/AUDITORIA_FIRECRAWL.md",
    "titulo": "Auditoria de Paridade — LUX IA vs Firecrawl",
-   "linhas": 216
+   "linhas": 232
   },
   {
    "arquivo": "docs/AUDITORIA_TECNICA_SCORECARD.md",
@@ -652,27 +654,27 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Lux_V2",
-   "linhas": 124
+   "linhas": 209
   },
   {
    "arquivo": "docs/DATA_DICTIONARY.md",
    "titulo": "Dicionário de Dados — negócio → tabela",
-   "linhas": 217
+   "linhas": 273
   },
   {
    "arquivo": "docs/ESTADO_ATUAL.md",
    "titulo": "ESTADO ATUAL DO SISTEMA — LUX IA",
-   "linhas": 203
+   "linhas": 234
   },
   {
    "arquivo": "docs/FUNCIONALIDADES.md",
    "titulo": "LUX IA — Análise Executiva de Funcionalidades",
-   "linhas": 455
+   "linhas": 457
   },
   {
    "arquivo": "docs/GAPS-ENTERPRISE.md",
    "titulo": "LUX IA — Gaps Enterprise",
-   "linhas": 439
+   "linhas": 473
   },
   {
    "arquivo": "docs/LGPD-DPA.md",
@@ -697,7 +699,7 @@
   {
    "arquivo": "docs/LUSHA-INTEGRATION.md",
    "titulo": "Lusha Intelligence — Integração LUX",
-   "linhas": 181
+   "linhas": 182
   },
   {
    "arquivo": "docs/ORACLE_V2.md",
@@ -727,7 +729,7 @@
   {
    "arquivo": "docs/edge-functions.md",
    "titulo": "Edge Functions — Documentação",
-   "linhas": 348
+   "linhas": 436
   },
   {
    "arquivo": "docs/erd.md",
@@ -742,7 +744,7 @@
   {
    "arquivo": "docs/pesquisa-oss-linkedin-enrichment.md",
    "titulo": "Levantamento OSS — Descoberta de Email/Telefone a partir do LinkedIn",
-   "linhas": 184
+   "linhas": 200
   },
   {
    "arquivo": "docs/prod-readiness.md",
@@ -752,7 +754,7 @@
   {
    "arquivo": "docs/schema-tabelas-principais.md",
    "titulo": "Schema das Tabelas Principais — LUX IA",
-   "linhas": 1189
+   "linhas": 38
   },
   {
    "arquivo": "docs/state-machines.md",
@@ -762,7 +764,7 @@
   {
    "arquivo": "docs/validation-inventory.md",
    "titulo": "Inventário de validação de payload das edge functions (SC20)",
-   "linhas": 152
+   "linhas": 150
   },
   {
    "arquivo": "docs/webhooks.md",
@@ -773,11 +775,11 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/adr",
-   "arquivos_md": 29
+   "arquivos_md": 30
   },
   {
    "pasta": "docs/plano-execucao-2026-12-25",
-   "arquivos_md": 25
+   "arquivos_md": 27
   },
   {
    "pasta": "docs/auditoria-planejado",
@@ -793,7 +795,7 @@
   },
   {
    "pasta": "docs/estado",
-   "arquivos_md": 6
+   "arquivos_md": 7
   },
   {
    "pasta": "docs/runbooks",
@@ -830,9 +832,13 @@
   {
    "pasta": "docs/resgate-bd-docker",
    "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/seguranca",
+   "arquivos_md": 1
   }
  ],
- "changelog_topo": "[Unreleased] - 2026-07-22",
+ "changelog_topo": "[2026-07 a 2026-12] — resumo do período",
  "env": {
   "declaradas_no_env_example": [],
   "usadas_no_front": [
@@ -1752,6 +1758,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "progressbar",
+    "ocorrencias": 2
+   },
+   {
     "papel": "CFO",
     "ocorrencias": 1
    },
@@ -1793,10 +1803,6 @@
    },
    {
     "papel": "navigation",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "progressbar",
     "ocorrencias": 1
    },
    {

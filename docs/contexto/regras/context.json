@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e84b52fdbf45ced180523ba2aca3f395232736ca",
+  "sha": "feb1a76cc8001cc8d2193baa4b29564d0e04aa02",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-27 13:58 UTC",
-  "files_total": 2155,
-  "code_files": 1858,
-  "code_lines": 264133
+  "generated_at": "2026-12-27 14:41 UTC",
+  "files_total": 2162,
+  "code_files": 1859,
+  "code_lines": 264899
  },
  "version": "1.3.2",
- "facts_hash": "dad19cf4cb8dbf78",
+ "facts_hash": "bdbd5301ae9742c6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,10 +276,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 835,
+   ".ts": 834,
    ".sql": 524,
-   ".tsx": 456,
-   ".mjs": 30,
+   ".tsx": 457,
+   ".mjs": 31,
    ".py": 7,
    ".js": 5,
    ".cjs": 1
@@ -45205,7 +45205,6 @@
      "circuit_breaker_alert_settings",
      "circuit_breaker_snapshots",
      "circuit_breakers",
-     "companies",
      "db_health_snapshots",
      "dlq_alert_history",
      "dlq_alert_settings",
@@ -45338,7 +45337,6 @@
     "file": "src/pages/StatusPage.tsx",
     "component": "StatusPage",
     "tables_transitive": [
-     "companies",
      "incidents"
     ],
     "invokes_transitive": [],
@@ -45367,7 +45365,6 @@
     "file": "src/pages/SurveyResponse.tsx",
     "component": "SurveyResponse",
     "tables_transitive": [
-     "companies",
      "organization_invites",
      "organization_members",
      "organizations",
@@ -48009,7 +48006,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 472,
+  "components_count": 473,
   "hooks": [
    {
     "name": "useContacts",
@@ -48848,6 +48845,10 @@
     "file": "src/hooks/useWarmupProfile.ts"
    },
    {
+    "name": "useWarmupState",
+    "file": "src/hooks/useWarmupProfile.ts"
+   },
+   {
     "name": "useEnqueueWebScrape",
     "file": "src/hooks/useWebScrape.ts"
    },
@@ -49002,22 +49003,17 @@
   },
   {
    "module": "docs",
-   "files": 7,
-   "lines": 524,
+   "files": 6,
+   "lines": 441,
    "tables": [],
-   "exports": [
-    "openapi.ts: LUX_OPENAPI_SPEC"
-   ],
-   "docs": [
-    "openapi.ts: OpenAPI Specification for LUX IA Edge Functions Version: 1.0.0"
-   ],
+   "exports": [],
+   "docs": [],
    "deps": [
     "node:fs",
     "node:path"
    ],
    "imports_modules": [],
    "file_list": [
-    "docs/openapi.ts",
     "docs/auditoria-orfaos/2026-12-17/scripts/jsx-scan.mjs",
     "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs",
     "docs/resgate-bd-docker/9e7a70f208e9.sql",
@@ -49115,25 +49111,9 @@
   },
   {
    "module": "scripts",
-   "files": 70,
-   "lines": 20481,
-   "tables": [
-    "a",
-    "contacts",
-    "dashboard_table",
-    "emails",
-    "fantasma",
-    "fixture_table",
-    "ghost_table",
-    "payments",
-    "runtime_table",
-    "so_teste",
-    "t",
-    "t1",
-    "tabela",
-    "tools_runtime",
-    "tx"
-   ],
+   "files": 71,
+   "lines": 20632,
+   "tables": [],
    "exports": [
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
     "graphify-local.mjs: GraphError, run, acquire, validateConfig, fingerprint, validateGraph",
@@ -49148,7 +49128,7 @@
     "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
     "generate.py: is_app_code, log, read_text, redact, rel, is_archived_sql",
     "indice.py: git, parse_dt, read_manifest, producer_health, entry_file, main",
-    "test_generate.py: CurrentSqlSourcesTests",
+    "test_generate.py: CurrentSqlSourcesTests, TabelaFantasmaTests",
     "snapshot.py: env_int, log, valid_previous_snapshot, prepare_output_directory, record_error, jsonable",
     "test_snapshot.py: OfflineConnection, function, migration, structural_records, SnapshotFixture, SnapshotSQLRecoveryTests"
    ],
@@ -49229,6 +49209,7 @@
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
+    "scripts/ci/check-changelog.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-mcp-bundle.mjs",
     "scripts/ci/check-org-wrapper.mjs",
@@ -49333,8 +49314,8 @@
   },
   {
    "module": "src/components",
-   "files": 472,
-   "lines": 77224,
+   "files": 473,
+   "lines": 77711,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -49593,7 +49574,7 @@
   {
    "module": "src/hooks",
    "files": 171,
-   "lines": 20892,
+   "lines": 21041,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -49607,6 +49588,7 @@
     "campaign_events",
     "campaign_messages",
     "campaign_recipients",
+    "campaign_warmup_state",
     "campaigns",
     "changelog_entries",
     "circuit_breaker_alert_history",
@@ -49840,7 +49822,6 @@
    "files": 21,
    "lines": 12267,
    "tables": [
-    "automation_alerts",
     "changelog_entries",
     "companies",
     "consentimento_atual",
@@ -50067,7 +50048,7 @@
   {
    "module": "src/pages",
    "files": 20,
-   "lines": 3701,
+   "lines": 3763,
    "tables": [
     "automation_alerts",
     "automation_steps",
@@ -50532,11 +50513,6 @@
  ],
  "dataflow": {
   "tables": {
-   "a": {
-    "insert": [
-     "scripts/ai-context/cenarios.mjs"
-    ]
-   },
    "agent_chat_messages": {
     "select": [
      "src/components/lux/AIAgentView.tsx"
@@ -50609,9 +50585,6 @@
      "src/hooks/useMembershipAuditLog.ts",
      "src/hooks/useWorkspaceActivity.ts"
     ],
-    "ref": [
-     "src/hooks/__tests__/useAuditTrail.test.ts"
-    ],
     "insert": [
      "supabase/functions/email-oauth-disconnect/index.ts",
      "supabase/functions/lusha-search/index.ts",
@@ -50622,10 +50595,6 @@
     ]
    },
    "automation_alerts": {
-    "ref": [
-     "src/integrations/supabase/__tests__/withOrg.registry.test.ts",
-     "supabase/functions/workflow-engine/__tests__/aviso-de-automacao-por-email.test.ts"
-    ],
     "select": [
      "src/pages/Monitoring.tsx",
      "supabase/functions/workflow-engine/execucao.ts",
@@ -50739,6 +50708,11 @@
      "src/components/lux/campaigns/CampaignTrackingDrawer.tsx"
     ]
    },
+   "campaign_warmup_state": {
+    "select": [
+     "src/hooks/useWarmupProfile.ts"
+    ]
+   },
    "campaigns": {
     "select": [
      "src/components/lux/CampaignsView.tsx",
@@ -50746,6 +50720,7 @@
      "src/components/lux/analytics/useAtribuicao.ts",
      "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
      "src/hooks/useCompanyDetails.ts",
+     "src/hooks/useWarmupProfile.ts",
      "src/lib/exportAnalyticsPDF.ts",
      "src/lib/exportAnalyticsXLSX.ts",
      "supabase/functions/campaign-dispatch/index.ts",
@@ -50767,8 +50742,7 @@
    "changelog_entries": {
     "select": [
      "src/hooks/useChangelog.ts",
-     "src/hooks/useNovidadesAdmin.ts",
-     "src/integrations/supabase/__tests__/withOrg.readGuard.test.ts"
+     "src/hooks/useNovidadesAdmin.ts"
     ]
    },
    "circuit_breaker_alert_history": {
@@ -50839,8 +50813,10 @@
     ]
    },
    "companies": {
+    "ref": [
+     "src/components/lux/AddCompanyDialog.tsx"
+    ],
     "select": [
-     "e2e/rls-guarantees.spec.ts",
      "src/components/lux/CommandPalette.tsx",
      "src/components/lux/CompaniesMapView.tsx",
      "src/components/lux/CompaniesView.tsx",
@@ -50858,16 +50834,10 @@
      "src/hooks/useDashboardData.ts",
      "src/hooks/useVirtualCompanies.ts",
      "src/hooks/useWeeklyPerformance.ts",
-     "src/integrations/supabase/__tests__/withOrg.maliciousFilters.test.ts",
-     "src/integrations/supabase/__tests__/withOrg.readGuard.test.ts",
-     "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
-     "src/integrations/supabase/withOrg.test.ts",
-     "src/integrations/supabase/withOrg.ts",
      "src/lib/exportAnalyticsPDF.ts",
      "src/lib/exportAnalyticsXLSX.ts",
      "src/lib/mcp/tools/get-company.ts",
      "src/lib/mcp/tools/list-companies.ts",
-     "src/tests/multi-tenant.test.ts",
      "supabase/functions/_shared/companies-upsert.ts",
      "supabase/functions/_shared/crm-funil.ts",
      "supabase/functions/admin-list-companies/index.ts",
@@ -50890,13 +50860,8 @@
      "supabase/functions/workflow-engine/execucao.ts",
      "supabase/functions/workflow-engine/index.ts"
     ],
-    "ref": [
-     "src/components/lux/AddCompanyDialog.tsx"
-    ],
     "delete": [
      "src/components/lux/CompaniesView.tsx",
-     "src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts",
-     "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
      "supabase/functions/rls-tests/index.ts"
     ],
     "update": [
@@ -50904,11 +50869,6 @@
      "src/components/lux/CompanyDetailModal.tsx",
      "src/components/lux/EditCompanyDialog.tsx",
      "src/hooks/useCompanyFirmographics.ts",
-     "src/integrations/supabase/__tests__/withOrg.batch.test.ts",
-     "src/integrations/supabase/__tests__/withOrg.maliciousFilters.test.ts",
-     "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
-     "src/lib/__tests__/orgErrorHandler.e2e.test.ts",
-     "src/lib/orgErrorHandler.ts",
      "supabase/functions/_shared/companies-upsert.ts",
      "supabase/functions/gmaps-proxy/index.ts",
      "supabase/functions/hubspot-sync/index.ts",
@@ -50922,20 +50882,11 @@
     "insert": [
      "src/components/lux/ScrapeResultsView.tsx",
      "src/components/lux/companies/ImportCompaniesDialog.tsx",
-     "src/integrations/supabase/__tests__/withOrg.batch.test.ts",
-     "src/integrations/supabase/__tests__/withOrg.maliciousFilters.test.ts",
-     "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
-     "src/integrations/supabase/withOrg.test.ts",
-     "src/integrations/supabase/withOrg.ts",
-     "src/lib/orgErrorHandler.ts",
-     "src/tests/multi-tenant.test.ts",
      "supabase/functions/_shared/companies-upsert.ts",
      "supabase/functions/_shared/crm-funil.ts",
      "supabase/functions/rls-tests/index.ts"
     ],
     "upsert": [
-     "src/integrations/supabase/__tests__/withOrg.batch.test.ts",
-     "src/integrations/supabase/__tests__/withOrg.maliciousFilters.test.ts",
      "supabase/functions/_shared/companies-upsert.ts"
     ]
    },
@@ -50983,14 +50934,6 @@
     "select": [
      "src/hooks/useConsentimento.ts",
      "supabase/functions/campaign-dispatch/index.ts"
-    ],
-    "ref": [
-     "src/integrations/supabase/__tests__/consentimentoNoEnvio.test.ts"
-    ]
-   },
-   "contacts": {
-    "select": [
-     "scripts/ai-context/gerar.unit.mjs"
     ]
    },
    "dashboard_layouts": {
@@ -50999,11 +50942,6 @@
     ],
     "ref": [
      "src/hooks/useDashboardLayout.ts"
-    ]
-   },
-   "dashboard_table": {
-    "select": [
-     "scripts/ai-context/gerar.unit.mjs"
     ]
    },
    "db_health_snapshots": {
@@ -51112,8 +51050,6 @@
      "src/components/lux/analytics/usePipelineFunnel.ts",
      "src/hooks/useCompanyDetails.ts",
      "src/hooks/useDeals.ts",
-     "src/integrations/supabase/__tests__/withOrg.readGuard.test.ts",
-     "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
      "supabase/functions/_shared/crm-funil.ts",
      "supabase/functions/conversation-intel/index.ts",
      "supabase/functions/hubspot-sync/index.ts",
@@ -51153,7 +51089,6 @@
    },
    "dlq_health_snapshots": {
     "select": [
-     "e2e/dlq-web-smoke.spec.ts",
      "src/components/lux/monitoring/MultiQueueResilienceCard.tsx",
      "supabase/functions/dlq-alerts/index.ts"
     ]
@@ -51201,9 +51136,6 @@
     "delete": [
      "src/hooks/useEmailSuppressions.ts"
     ],
-    "ref": [
-     "src/integrations/supabase/__tests__/supressaoAtivaNoEnvio.test.ts"
-    ],
     "upsert": [
      "supabase/functions/email-unsubscribe/index.ts"
     ]
@@ -51233,11 +51165,6 @@
      "src/hooks/useEmailTemplates.ts"
     ]
    },
-   "emails": {
-    "insert": [
-     "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
    "enrichment_provider_pricing": {
     "select": [
      "src/lib/api/enrichmentCost.ts",
@@ -51252,11 +51179,6 @@
      "supabase/functions/oracle-enrich-contact/index.ts"
     ]
    },
-   "fantasma": {
-    "ref": [
-     "scripts/ai-context/cenarios.mjs"
-    ]
-   },
    "feature_flags": {
     "select": [
      "src/components/lux/PlacesApiNewToggle.tsx",
@@ -51268,16 +51190,6 @@
     ],
     "upsert": [
      "src/components/lux/monitoring/ChaosEngineeringPanel.tsx"
-    ]
-   },
-   "fixture_table": {
-    "select": [
-     "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
-   "ghost_table": {
-    "select": [
-     "scripts/ai-context/gerar.unit.mjs"
     ]
    },
    "health_checks": {
@@ -51314,37 +51226,21 @@
    },
    "instagram_scrape_dead_letter": {
     "select": [
-     "e2e/instagram-dlq-replay.spec.ts",
-     "e2e/instagram-worker-smoke.spec.ts",
      "src/hooks/useDlqReplay.ts",
      "supabase/functions/instagram-worker-health/index.ts"
-    ],
-    "delete": [
-     "e2e/instagram-dlq-replay.spec.ts"
     ],
     "insert": [
      "supabase/functions/instagram-worker/index.ts"
     ]
    },
    "instagram_scrape_queue": {
-    "insert": [
-     "e2e/instagram-dlq-replay.spec.ts",
-     "e2e/instagram-worker-smoke.spec.ts",
-     "supabase/functions/instagram-enqueue/index.ts"
-    ],
     "select": [
-     "e2e/instagram-dlq-replay.spec.ts",
-     "e2e/instagram-worker-smoke.spec.ts",
      "src/hooks/useInstagramResults.ts",
      "supabase/functions/instagram-enqueue/index.ts",
      "supabase/functions/instagram-worker-health/index.ts"
     ],
-    "ref": [
-     "e2e/instagram-dlq-replay.spec.ts",
-     "e2e/instagram-worker-smoke.spec.ts"
-    ],
-    "delete": [
-     "e2e/instagram-dlq-replay.spec.ts"
+    "insert": [
+     "supabase/functions/instagram-enqueue/index.ts"
     ],
     "update": [
      "supabase/functions/instagram-worker/index.ts"
@@ -51352,8 +51248,6 @@
    },
    "instagram_scrape_results": {
     "select": [
-     "e2e/instagram-dlq-replay.spec.ts",
-     "e2e/instagram-worker-smoke.spec.ts",
      "src/hooks/useCompanySocialSignals.ts",
      "src/hooks/useInstagramResults.ts"
     ],
@@ -51366,7 +51260,6 @@
      "src/components/lux/IntentSignalsView.tsx",
      "src/components/lux/layout/Sidebar.tsx",
      "src/hooks/useCompanyDetails.ts",
-     "src/integrations/supabase/__tests__/withOrg.readGuard.test.ts",
      "supabase/functions/lead-score-ai/index.ts",
      "supabase/functions/news-signals-collect/index.ts",
      "supabase/functions/technographics-detect/index.ts"
@@ -51579,16 +51472,13 @@
      "src/components/lux/NotificationsPanel.tsx",
      "src/components/lux/layout/MobileBottomNav.tsx",
      "src/hooks/useDashboardData.ts",
-     "src/hooks/useNotificationCount.ts",
-     "src/integrations/supabase/__tests__/withOrg.switching.test.ts"
+     "src/hooks/useNotificationCount.ts"
     ],
     "update": [
      "src/components/lux/NotificationsPanel.tsx"
     ],
     "delete": [
-     "src/components/lux/NotificationsPanel.tsx",
-     "src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts",
-     "src/integrations/supabase/__tests__/withOrg.maliciousFilters.test.ts"
+     "src/components/lux/NotificationsPanel.tsx"
     ]
    },
    "oauth_sandbox_snapshots": {
@@ -51611,11 +51501,7 @@
      "supabase/functions/email-oauth-callback/index.ts"
     ],
     "insert": [
-     "supabase/functions/email-oauth-callback/__tests__/nonce.test.ts",
      "supabase/functions/email-oauth-connect/index.ts"
-    ],
-    "ref": [
-     "supabase/functions/email-oauth-callback/__tests__/nonce.test.ts"
     ]
    },
    "org_integrations": {
@@ -51747,7 +51633,6 @@
      "src/components/lux/settings/ScimPanel.tsx",
      "src/hooks/useIpAllowlist.ts",
      "src/hooks/useOrganizations.ts",
-     "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
      "supabase/functions/admin-list-companies/index.ts",
      "supabase/functions/campaign-dispatch/index.ts",
      "supabase/functions/health/index.ts",
@@ -51780,11 +51665,6 @@
      "src/hooks/usePartitionAdvisories.ts"
     ]
    },
-   "payments": {
-    "insert": [
-     "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
    "pg_net_health_snapshots": {
     "insert": [
      "supabase/functions/pg-net-watchdog/index.ts"
@@ -51808,7 +51688,6 @@
      "src/hooks/useOrganizations.ts",
      "src/hooks/useSkin.ts",
      "src/hooks/useWorkspaceActivity.ts",
-     "src/integrations/supabase/__tests__/withOrg.switching.test.ts",
      "supabase/functions/_shared/notification-preferences.ts",
      "supabase/functions/message-send/index.ts",
      "supabase/functions/profile-avatar/index.ts",
@@ -51925,11 +51804,6 @@
      "src/hooks/useRolePermissions.ts"
     ]
    },
-   "runtime_table": {
-    "select": [
-     "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
    "sales_goals": {
     "insert": [
      "src/hooks/useSalesGoals.ts"
@@ -51982,9 +51856,6 @@
      "src/hooks/useScheduledReports.ts",
      "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts"
     ],
-    "ref": [
-     "src/integrations/supabase/__tests__/withOrg.registry.test.ts"
-    ],
     "insert": [
      "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts",
      "supabase/functions/send-scheduled-reports/index.ts"
@@ -52004,9 +51875,6 @@
     "update": [
      "src/hooks/useScheduledReports.ts",
      "supabase/functions/send-scheduled-reports/index.ts"
-    ],
-    "ref": [
-     "src/integrations/supabase/__tests__/withOrg.registry.test.ts"
     ]
    },
    "scrape_dead_letter": {
@@ -52033,10 +51901,6 @@
      "supabase/functions/scrape-queue-worker/index.ts",
      "supabase/functions/workflow-engine/execucao.ts"
     ],
-    "ref": [
-     "src/components/lux/monitoring/JobDetailsSheet.tsx",
-     "supabase/functions/workflow-engine/execucao.ts"
-    ],
     "update": [
      "src/components/lux/monitoring/JobDetailsSheet.tsx",
      "src/pages/Monitoring.tsx",
@@ -52049,8 +51913,10 @@
      "supabase/functions/gmaps-proxy/index.ts"
     ],
     "insert": [
-     "supabase/functions/gmaps-proxy/__tests__/nao-importa-jobs-alheios.test.ts",
      "supabase/functions/gmaps-proxy/index.ts",
+     "supabase/functions/workflow-engine/execucao.ts"
+    ],
+    "ref": [
      "supabase/functions/workflow-engine/execucao.ts"
     ]
    },
@@ -52114,11 +51980,6 @@
      "src/components/lux/monitoring/SlaTrendChart.tsx"
     ]
    },
-   "so_teste": {
-    "ref": [
-     "scripts/ai-context/cenarios.mjs"
-    ]
-   },
    "stakeholders": {
     "select": [
      "src/components/lux/CommandPalette.tsx",
@@ -52140,25 +52001,6 @@
     "insert": [
      "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
      "supabase/functions/oracle-push-crm/index.ts"
-    ],
-    "ref": [
-     "supabase/functions/hubspot-sync/__tests__/contatos-e-pull.test.ts"
-    ]
-   },
-   "t": {
-    "ref": [
-     "scripts/ai-context/cenarios.mjs"
-    ]
-   },
-   "t1": {
-    "ref": [
-     "scripts/ai-context/cenarios.mjs"
-    ]
-   },
-   "tabela": {
-    "ref": [
-     "scripts/ci/check-org-wrapper.mjs",
-     "scripts/inventario/gerar-repo.mjs"
     ]
    },
    "team_members": {
@@ -52181,16 +52023,6 @@
     ],
     "update": [
      "src/components/lux/organizations/TeamsSection.tsx"
-    ]
-   },
-   "tools_runtime": {
-    "select": [
-     "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
-   "tx": {
-    "ref": [
-     "scripts/ai-context/cenarios.mjs"
     ]
    },
    "user_roles": {
@@ -52229,18 +52061,11 @@
    },
    "web_scrape_dead_letter": {
     "select": [
-     "e2e/dlq-web-smoke.spec.ts",
      "src/hooks/useDlqReplay.ts"
     ]
    },
    "web_scrape_queue": {
-    "insert": [
-     "e2e/dlq-web-smoke.spec.ts",
-     "supabase/functions/web-scrape-discover/index.ts",
-     "supabase/functions/web-scrape-enqueue/index.ts"
-    ],
     "select": [
-     "e2e/dlq-web-smoke.spec.ts",
      "src/components/lux/monitoring/MultiQueueResilienceCard.tsx",
      "src/hooks/useWebScrape.ts",
      "supabase/functions/retry-policy-tuner/index.ts",
@@ -52248,6 +52073,10 @@
      "supabase/functions/web-scrape-enqueue/index.ts",
      "supabase/functions/web-scrape-extract/index.ts",
      "supabase/functions/web-scrape-status/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/web-scrape-discover/index.ts",
+     "supabase/functions/web-scrape-enqueue/index.ts"
     ]
    },
    "web_scrape_results": {
@@ -52328,7 +52157,6 @@
      "src/components/lux/WorkflowsView.tsx",
      "src/components/lux/analytics/useAnalyticsData.ts",
      "src/components/lux/layout/Sidebar.tsx",
-     "src/integrations/supabase/__tests__/withOrg.readGuard.test.ts",
      "src/lib/exportAnalyticsPDF.ts",
      "src/lib/exportAnalyticsXLSX.ts",
      "supabase/functions/ai-agent/index.ts",
@@ -52532,6 +52360,12 @@
     "recipient_id",
     "snippet",
     "subject"
+   ],
+   "campaign_warmup_state": [
+    "campaign_id",
+    "current_day",
+    "emails_sent_today",
+    "last_reset_date"
    ],
    "campaigns": [
     "ab_min_confidence",
@@ -53537,6 +53371,9 @@
    "BRIGHTDATA_API_TOKEN": [
     "supabase/functions/instagram-connection-status/index.ts"
    ],
+   "CHANGELOG_BASE": [
+    "scripts/ci/check-changelog.mjs"
+   ],
    "CI": [
     "playwright.config.ts"
    ],
@@ -53640,6 +53477,9 @@
    ],
    "GEN_TYPES": [
     "scripts/supabase_snapshot/snapshot.py"
+   ],
+   "GITHUB_BASE_REF": [
+    "scripts/ci/check-changelog.mjs"
    ],
    "GMAPS_OMKAR_API_KEY": [
     "supabase/functions/scrape-queue-worker/index.ts"
@@ -55170,23 +55010,7 @@
     "deal_task_calendar_links"
    ]
   },
-  "tables_only_in_code": [
-   "a",
-   "contacts",
-   "dashboard_table",
-   "emails",
-   "fantasma",
-   "fixture_table",
-   "ghost_table",
-   "payments",
-   "runtime_table",
-   "so_teste",
-   "t",
-   "t1",
-   "tabela",
-   "tools_runtime",
-   "tx"
-  ],
+  "tables_only_in_code": [],
   "tables_only_in_schema": [
    "account_deletion_requests",
    "api_latency_snapshots",
@@ -55195,7 +55019,6 @@
    "apollo_search_cache",
    "auth_rate_limits",
    "campaign_meetings",
-   "campaign_warmup_state",
    "cron_http_archive",
    "cron_job_esperado",
    "data_subject_requests",
@@ -57011,14 +56834,6 @@
     "msg": "[e2e] não foi possível falar com o backend (código ${error.code ?? "
    },
    {
-    "file": "scripts/automation.unit.mjs",
-    "msg": "falha fixture"
-   },
-   {
-    "file": "scripts/ai-context/cenarios.mjs",
-    "msg": "${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)}"
-   },
-   {
     "file": "scripts/ci/lint-ratchet.mjs",
     "msg": "${label} falhou com exit ${result.status}: ${normalizeWhitespace(result.stderr)}"
    },
@@ -57101,10 +56916,6 @@
    {
     "file": "scripts/maintenance/lib.mjs",
     "msg": "skipped_busy"
-   },
-   {
-    "file": "scripts/maintenance/maintenance.unit.mjs",
-    "msg": "formatter fixture failed"
    },
    {
     "file": "scripts/maintenance/run.mjs",
@@ -59769,6 +59580,10 @@
    {
     "file": "src/hooks/useWarmupProfile.ts",
     "text": "* Limite do dia para um dia do ramp-up: start + incremento*(dia-1), truncado em max. */"
+   },
+   {
+    "file": "src/hooks/useWarmupProfile.ts",
+    "text": "hoje. Somente leitura - quem grava o contador e `consume_warmup_slot` pela"
    },
    {
     "file": "src/integrations/supabase/withOrg.ts",
@@ -77460,7 +77275,7 @@
     "file": "src/hooks/useWarmupProfile.ts",
     "name": "validate",
     "params": "input: WarmupInput",
-    "body": "if (!Number.isInteger(input.start_per_day) || input.start_per_day < 1) return \"Envios no dia 1 deve ser >= 1.\"; if (!Number.isInteger(input.daily_increment) || input.daily_increment < 0) return \"Incremento diário inválido.\"; if (!Number.isInteger(input.max_per_day) || input.max_per_day < input.start_per_day) return \"Teto diário deve ser >= envios do dia 1.\"; if (!Number.isInteger(input.ramp_days) || input.ramp_days < 1) return \"Duração do ramp-up deve ser >= 1 dia.\"; if (input.allowed_weekdays.l …"
+    "body": "if (!Number.isInteger(input.start_per_day) || input.start_per_day < 1) return \"Envios no dia 1 deve ser >= 1.\"; if (!Number.isInteger(input.daily_increment) || input.daily_increment < 0) return \"Incremento diário inválido.\"; if ( !Number.isInteger(input.max_per_day) || input.max_per_day < input.start_per_day ) return \"Teto diário deve ser >= envios do dia 1.\"; if (!Number.isInteger(input.ramp_days) || input.ramp_days < 1) return \"Duração do ramp-up deve ser >= 1 dia.\"; if (input.allowed_weekdays …"
    },
    {
     "file": "src/lib/attribution.ts",
@@ -79493,6 +79308,718 @@
    {
     "file": "e2e/rls-guarantees.spec.ts",
     "name": "um usuário autenticado consulta suas próprias empresas sem erro de permissão"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "fixture"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "doctor static le workflow com fim de linha CRLF sem falso positivo"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "doctor static verifica alias, arquivos, eventos e run real sem ativar Git"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "doctor bloqueia script novo órfão e legado catch-all ou sem justificativa"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "doctor não confunde comentário de workflow com execução"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "CLI/config desconhecidos falham e check/heal exigem ref explícita"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "test propaga falha real de node:test"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "erro"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "check/heal preservam root/ref e encaminham configuração do motor"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "graph usa seu próprio config e traduz doctor/build, sem instalar implicitamente"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "nightly tenta grafo e heal independentes e agrega falha"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "install/uninstall idempotentes restauram hooksPath e exclusões anteriores"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "uninstall funciona se o config versionado foi removido e não apaga mudança de terceiro"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "commit real aciona ponte e conserva falha original antes de nossos testes"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "commit-msg original também permanece obrigatório"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "ponte preserva argumentos e stdin completos do pre-push"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "hook versionado Husky executa via sh quando bootstrap não existe"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "sem Husky, ponte não reformata nem perde partial staging"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "pre-commit executa testes de tooling e conserva erro de suite"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "bloqueia"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "hook recursivo original é bloqueado sem bypass"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "timeout encerra subprocesso e retorna 124 em prazo finito"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "captura preserva UTF-8 dividido em eventos de saída"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "ponte compartilhada usa raiz e staging da worktree que disparou o hook"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "snapshot aprovado atende pré-merge sem afirmar source/CI integrados"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "não sobrescreve arquivos de terceiros na instalação nem na reversão"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "dependência ausente falha no doctor local sem instalação automática"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "registro operacional manual não é executado por hooks ou nightly"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "commit com Git env absoluto preserva hook/partial staging e isola fixtures filhas"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "isolamento Git"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "info/exclude append e reversao preservam inode e linhas concorrentes"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "info/exclude recusa symlink sem modificar destino em install ou reversao"
+   },
+   {
+    "file": "scripts/automation.unit.mjs",
+    "name": "info/exclude troca de inode durante leitura aborta sem tocar novo arquivo"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "mark é leve, aceita flags intercaladas e não importa runtime nem gera grafo"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "ensure gera em staging, valida e status usa fonte/config/versão/HEAD"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "query/path/explain sempre verificam freshness e usam CLI local"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "mark com hash igual não desperdiça nova extração"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "arquivo novo e alteração de configuração tornam o snapshot stale"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "fingerprint ignora secrets/env, dependências, saídas e symlinks"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "runtime ausente/divergente e CLI global por symlink falham fechados"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "grafo vazio ou inválido não substitui snapshot anterior"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "mudança de código durante geração impede promoção"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "saída rastreada é preservada e exige fluxo versionado"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "corpus parcial permite apenas imports externos documentados"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "trava local impede concorrência e recupera apenas dono comprovadamente morto"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "lease global é interoperável com flock e libera FD ao terminar"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "timeout termina grupos de subprocessos e não deixa grafo parcial"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "configuração não pode desativar rede, escapar raiz ou trocar corpus silenciosamente"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "adoção inicial exige bytes, corpus, commit, pin e escopo iguais"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "lock global da manutenção impede extração e libera lock local"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "install preserva ambiente individual válido sem chamar CLI global"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "chaves do processo pai não chegam ao extrator"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "corpus de geração contém apenas arquivos permitidos e hashes grandes usam streaming"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "config relativo resolve em root mesmo com cwd diferente"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "descritor do grafo bloqueia troca concorrente: ${mode}"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "grafo recusa diretório, FIFO e arquivo maior que512MB sem seguir caminhos"
+   },
+   {
+    "file": "scripts/graphify-local.unit.mjs",
+    "name": "política de recursos usa amostra determinística e bloqueia memória/carga insuficientes"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "gera todos os arquivos e sem erros de seção"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "rotas: aninhamento, index, lazy, proteção herdada e fecho transitivo"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "rotas HTTP de backend (express) e Python (FastAPI)"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "menu: resolve destino, grupo, papéis e aponta item sem destino"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "módulos: menu → módulo → hooks → edges → tabelas"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "barrel re-export não gera órfão; componente sem uso é órfão"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "hooks: tabelas/edges e cobertura por teste"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "edge functions: verify_jwt, env, quem chama, cron e órfãs"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "banco: migrations em ordem (add/drop coluna, drop+create policy, drop table), cron, buckets, drift"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "ferramentas: env, workflows, scripts, integrações, permissões, flags, providers"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "grafo, convenções e determinismo"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "INDEX.md: rodapé de publicação é genérico por padrão e segue ai-context.config.json → publicacao"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "git: histórico preserva data, assunto e barras verticais sem executar shell"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "banco: arquivos _foreign e _superseded não alteram a reconstrução vigente"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "alertas de aplicação ignoram testes, stories e tooling, preservando seus inventários"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "alertas respeitam srcDirs explícito quando uma pasta de ferramentas contém a aplicação"
+   },
+   {
+    "file": "scripts/ai-context/gerar.unit.mjs",
+    "name": "diretórios de fixtures permanecem no inventário de testes sem criar alertas de aplicação"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "ignora artefatos gerados de coverage no comando do ESLint"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "baseline e deterministico e aceita o mesmo relatorio"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "bloqueia troca de uma ocorrencia antiga por outra com a mesma contagem"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "bloqueia codigo diferente no mesmo local com a mesma regra e mensagem"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "aceita deslocamento de linha quando a ocorrencia e a ancora permanecem"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "stripVolatilePosition tira numero de linha e posicao do arquivo, sem tocar no resto"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "code frame com numeros de linha nao faz ocorrencia deslocada parecer nova"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "normalizacao do code frame nao engole divida nova"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "bloqueia substituicao por ancora identica em outra posicao sem contexto estavel"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "aceita remocao de arquivo como reducao de divida"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "reconhece renomeacao unica de arquivo sem alteracao"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "bloqueia renomeacao com edicao para exigir revisao explicita"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "nao permite mover divida para arquivo novo enquanto o arquivo antigo continua limpo"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "nao adivinha renomeacao quando hashes identicos sao ambiguos"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "mudanca de severidade e nova divida"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "mensagens com caminho absoluto sao normalizadas para a raiz"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "rejeita baseline gerado por comando incompatível"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "le fonte do disco quando o relatorio nao inclui source"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "CLI falha fechado quando o relatorio nao e JSON valido"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "CLI retorna falha quando uma nova divida aparece"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "eslintCommandArguments aceita alvos e silencia aviso de arquivo ignorado"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "stagedLintableFiles devolve so fontes staged que ainda existem"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "scopeBaseline mantem so os arquivos escaneados e os removidos no commit"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "stagedRemovedFiles lista remocoes e origens de renomeacao do commit"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "--staged ignora divida antiga fora do commit e acusa divida nova nos arquivos staged"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "--staged reconhece arquivo renomeado pelo hash em vez de contar divida nova"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "--staged sem arquivo lintavel no commit sai com sucesso sem rodar o ESLint"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "--staged nao combina com --update-baseline"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "changedLintableFiles/changedRemovedFiles listam alterado, removido e renomeado desde a base"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "--base ignora divida antiga fora do diff e acusa divida nova no arquivo mudado"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "--base reconhece arquivo renomeado pelo hash em vez de contar divida nova"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "--base sem arquivo alterado desde a ref sai com sucesso sem rodar o ESLint"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "--base nao combina com --staged"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "--base nao combina com --update-baseline"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "avisa quando o baseline registra divida ja paga"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.unit.mjs",
+    "name": "nao avisa quando o baseline bate com a varredura"
+   },
+   {
+    "file": "scripts/inventario/crons.unit.mjs",
+    "name": "le cron.schedule escrito em varias linhas (o falso negativo da auditoria)"
+   },
+   {
+    "file": "scripts/inventario/crons.unit.mjs",
+    "name": "ignora cron.schedule citado em comentario"
+   },
+   {
+    "file": "scripts/inventario/crons.unit.mjs",
+    "name": "resolve unschedule por variavel a partir do predicado jobname"
+   },
+   {
+    "file": "scripts/inventario/crons.unit.mjs",
+    "name": "resolve unschedule em laco com jobname in (...)"
+   },
+   {
+    "file": "scripts/inventario/crons.unit.mjs",
+    "name": "conta unschedule sem nome literal nenhum"
+   },
+   {
+    "file": "scripts/inventario/crons.unit.mjs",
+    "name": "alvo reconhece funcao SQL, inclusive com SELECT * FROM e varias chamadas"
+   },
+   {
+    "file": "scripts/inventario/crons.unit.mjs",
+    "name": "estado liquido: ultima migration que cita o nome manda"
+   },
+   {
+    "file": "scripts/inventario/crons.unit.mjs",
+    "name": "remocao e reagendamento no mesmo arquivo deixam o job ativo"
+   },
+   {
+    "file": "scripts/inventario/mudou-conteudo.unit.mjs",
+    "name": "o padrao e o edges.json deste repo"
+   },
+   {
+    "file": "scripts/inventario/mudou-conteudo.unit.mjs",
+    "name": "so a data mudou (arquivo numa linha, como o gerador grava) -> false"
+   },
+   {
+    "file": "scripts/inventario/mudou-conteudo.unit.mjs",
+    "name": "mudanca real na mesma linha da data -> true"
+   },
+   {
+    "file": "scripts/inventario/mudou-conteudo.unit.mjs",
+    "name": "carimbo aninhado e ordem de chaves nao contam; valor aninhado conta"
+   },
+   {
+    "file": "scripts/inventario/mudou-conteudo.unit.mjs",
+    "name": "arquivo novo ou apagado conta; ausente nos dois lados nao"
+   },
+   {
+    "file": "scripts/inventario/mudou-conteudo.unit.mjs",
+    "name": "texto que nao e JSON e comparado cru, sem quebrar"
+   },
+   {
+    "file": "scripts/inventario/mudou-conteudo.unit.mjs",
+    "name": "ordem de itens dentro de array conta (lista de edges e ordenada pelo gerador)"
+   },
+   {
+    "file": "scripts/lib/seguranca-processo.unit.mjs",
+    "name": "resolve o binario pela extensao do PATHEXT (git -> git.exe, node -> node.exe)"
+   },
+   {
+    "file": "scripts/lib/seguranca-processo.unit.mjs",
+    "name": "sem PATHEXT a extensao nao e inferida; com extensao explicita resolve"
+   },
+   {
+    "file": "scripts/lib/seguranca-processo.unit.mjs",
+    "name": "lanca quando nenhuma extensao do PATHEXT existe na pasta"
+   },
+   {
+    "file": "scripts/lib/seguranca-processo.unit.mjs",
+    "name": "o PATH real deste ambiente resolve node e git"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "CLI e config desconhecidas falham fechadas"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "tsconfig vazio impede doctor saudável"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "trava atômica impede segundo executor"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "timeout mata grupo de subprocessos e distingue resultado"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "gate baseline falha sem criar branch ou tocar clone sujo"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "patch isolado é validado, commitado localmente e não duplicado"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "gate após patch falha sem commit nem branch restante"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "formatter fora do escopo é descartado antes de commit"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "código de saída baseline timeout é bloqueante"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "sem alterações termina sem branch ou pending"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "dependências divergentes da referência bloqueiam reutilização"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "índice alterado por gate bloqueia commit de arquivos indevidos"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "gate que modifica o patch é descartado"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "trava de pid morto é recuperada, trava recente sem dono fica bloqueante"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "namespace de rede impede acesso externo de todos os filhos"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "patch integrado por squash é reconhecido e não bloqueia manutenção"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "TypeScript 7 sem API usa CLI isolada e valida o patch"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "TypeScript 7 com CLI sem arquivos bloqueia doctor"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "scan Prettier rejeita ${name}"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "check/heal validam tsconfig da ref e doctor continua validando checkout sujo"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "stdout e stderr preservam UTF8 partido entre eventos"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "patch Git real com linha longa UTF8 é preservado na exportação e no commit"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "trava recovery abandonada também é recuperada e recovery de dono vivo permanece"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "recovery antiga sem dono é recuperada e token alheio impede limpeza"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "crash libera flock automaticamente e permite recuperar a trava de PID morto"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "dependência vendor por link idêntico é reutilizada sem instalar pacotes"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "vendor sujo e referência com vendor diferente bloqueiam antes dos gates"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "link instalado para outro vendor divergente e file externo são recusados"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "mudança do vendor durante gate impede sucesso mesmo em check sem patch"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "hook ${name} bloqueante impede commit validado"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "hooks versionados rodam offline sem .env/segredo e commit inclui escopo obrigatório"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "hook que altera e adiciona o patch é rejeitado depois do commit isolado"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "hook que remove o escopo da mensagem não produz commit validado"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "hook customizado instalado fora dos arquivos versionados não é ignorado"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "post-commit que altera a worktree também invalida o resultado"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "NODE_ENV é escolhido por gate e variáveis privadas não chegam aos filhos"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "ambiente público explícito aceita placeholders e rejeita secret/host de produção"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "generated e types.ts ficam fora de candidatos e alterações laterais são rejeitadas"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "formatter não pode mudar permissões ou remover arquivos rastreados"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "ESLint não aceita diretivas inline para regras fora da allowlist"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "scans ESLint em lotes cabem em 4MB e orçamento de 20 arquivos continua global"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "API TypeScript rejeita cada projeto vazio mesmo com outro projeto válido"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "leitura vendor rejeita symlink trocado após inspeção sem seguir seu alvo"
+   },
+   {
+    "file": "scripts/maintenance/maintenance.unit.mjs",
+    "name": "leitura vendor vincula validação e bytes ao mesmo inode"
+   },
+   {
+    "file": "scripts/staged-autofix/run.unit.mjs",
+    "name": "corrige e formata arquivo staged com espacos no caminho"
+   },
+   {
+    "file": "scripts/staged-autofix/run.unit.mjs",
+    "name": "preserva alteracao nao staged do mesmo arquivo e nao adiciona WIP"
+   },
+   {
+    "file": "scripts/staged-autofix/run.unit.mjs",
+    "name": "rejeita erro staged mesmo se a copia nao staged ja foi corrigida"
+   },
+   {
+    "file": "scripts/staged-autofix/run.unit.mjs",
+    "name": "mantem divida antiga permitida pelo ratchet"
+   },
+   {
+    "file": "scripts/staged-autofix/run.unit.mjs",
+    "name": "erro de analise bloqueia commit e preserva indice"
    },
    {
     "file": "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx",
@@ -82835,6 +83362,18 @@
     "name": "declara o endpoint de Groups junto dos demais"
    },
    {
+    "file": "src/components/lux/settings/__tests__/WarmupPanel.progresso.test.tsx",
+    "name": "WarmupPanel ? ritmo por campanha (O23)"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/WarmupPanel.progresso.test.tsx",
+    "name": "mostra dia e envios de cada campanha usando o teto da rampa"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/WarmupPanel.progresso.test.tsx",
+    "name": "n?o renderiza a se??o quando n?o h? estado de campanha"
+   },
+   {
     "file": "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
     "name": "ActiveOrgProvider - aviso de organizacao carregando (etapa 258)"
    },
@@ -83417,6 +83956,22 @@
    {
     "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
     "name": "atalho é ignorado enquanto o usuário digita em um campo"
+   },
+   {
+    "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    "name": "useKeyboardShortcuts — Alt+ArrowRight (O23-atalho-avancar)"
+   },
+   {
+    "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    "name": "avança quando há para onde avançar"
+   },
+   {
+    "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    "name": "não faz nada quando não há histórico à frente"
+   },
+   {
+    "file": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+    "name": "não dispara sem Alt"
    },
    {
     "file": "src/hooks/__tests__/useLeadScoreModel.test.ts",
@@ -125469,112 +126024,6 @@
     "where": []
    },
    {
-    "kind": "tabela",
-    "msg": "tabela `a` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ai-context/cenarios.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `contacts` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `dashboard_table` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `emails` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `fantasma` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ai-context/cenarios.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `fixture_table` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `ghost_table` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `payments` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `runtime_table` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `so_teste` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ai-context/cenarios.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `t` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ai-context/cenarios.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `t1` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ai-context/cenarios.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `tabela` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ci/check-org-wrapper.mjs",
-     "scripts/inventario/gerar-repo.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `tools_runtime` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `tx` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "scripts/ai-context/cenarios.mjs"
-    ]
-   },
-   {
     "kind": "rls",
     "msg": "`audit_log_streams`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
     "where": [
@@ -126130,8 +126579,7 @@
    "`consentimento_atual.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_extensions_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "12/164 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`",
-   "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
+   "12/164 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`"
   ]
  },
  "manual": [],
@@ -126209,14 +126657,6 @@
     "// 70% em tudo e NUNCA era cobrado: o CI rodava `npm run test` (sem",
     "// branches 47.27%, functions 48%, lines 60.43% — ligar 70% deixaria o"
    ]
-  },
-  "docs/openapi.ts": {
-   "path": "docs/openapi.ts",
-   "lines": 83,
-   "exports": [
-    "const LUX_OPENAPI_SPEC"
-   ],
-   "doc": "OpenAPI Specification for LUX IA Edge Functions Version: 1.0.0"
   },
   "docs/auditoria-orfaos/2026-12-17/scripts/jsx-scan.mjs": {
    "path": "docs/auditoria-orfaos/2026-12-17/scripts/jsx-scan.mjs",
@@ -127005,6 +127445,7 @@
   "scripts/automation.unit.mjs": {
    "path": "scripts/automation.unit.mjs",
    "lines": 698,
+   "is_test": true,
    "env": [
     "FIXTURE_GRAPH_EXIT"
    ],
@@ -127014,6 +127455,41 @@
    "temporal": [
     "timeout: 15000,",
     "{ timeout: 100, capture: true },"
+   ],
+   "tests": [
+    "fixture",
+    "doctor static le workflow com fim de linha CRLF sem falso positivo",
+    "doctor static verifica alias, arquivos, eventos e run real sem ativar Git",
+    "doctor bloqueia script novo órfão e legado catch-all ou sem justificativa",
+    "doctor não confunde comentário de workflow com execução",
+    "CLI/config desconhecidos falham e check/heal exigem ref explícita",
+    "test propaga falha real de node:test",
+    "erro",
+    "check/heal preservam root/ref e encaminham configuração do motor",
+    "graph usa seu próprio config e traduz doctor/build, sem instalar implicitamente",
+    "nightly tenta grafo e heal independentes e agrega falha",
+    "install/uninstall idempotentes restauram hooksPath e exclusões anteriores",
+    "uninstall funciona se o config versionado foi removido e não apaga mudança de terceiro",
+    "commit real aciona ponte e conserva falha original antes de nossos testes",
+    "commit-msg original também permanece obrigatório",
+    "ponte preserva argumentos e stdin completos do pre-push",
+    "hook versionado Husky executa via sh quando bootstrap não existe",
+    "sem Husky, ponte não reformata nem perde partial staging",
+    "pre-commit executa testes de tooling e conserva erro de suite",
+    "bloqueia",
+    "hook recursivo original é bloqueado sem bypass",
+    "timeout encerra subprocesso e retorna 124 em prazo finito",
+    "captura preserva UTF-8 dividido em eventos de saída",
+    "ponte compartilhada usa raiz e staging da worktree que disparou o hook",
+    "snapshot aprovado atende pré-merge sem afirmar source/CI integrados",
+    "não sobrescreve arquivos de terceiros na instalação nem na reversão",
+    "dependência ausente falha no doctor local sem instalação automática",
+    "registro operacional manual não é executado por hooks ou nightly",
+    "commit com Git env absoluto preserva hook/partial staging e isola fixtures filhas",
+    "isolamento Git",
+    "info/exclude append e reversao preservam inode e linhas concorrentes",
+    "info/exclude recusa symlink sem modificar destino em install ou reversao",
+    "info/exclude troca de inode durante leitura aborta sem tocar novo arquivo"
    ]
   },
   "scripts/closed-at-levantamento.py": {
@@ -127258,10 +127734,37 @@
   "scripts/graphify-local.unit.mjs": {
    "path": "scripts/graphify-local.unit.mjs",
    "lines": 577,
+   "is_test": true,
    "env": [
     "GRAPHIFY_FIXTURE_",
     "GRAPHIFY_FIXTURE_SECRET",
     "PATH"
+   ],
+   "tests": [
+    "mark é leve, aceita flags intercaladas e não importa runtime nem gera grafo",
+    "ensure gera em staging, valida e status usa fonte/config/versão/HEAD",
+    "query/path/explain sempre verificam freshness e usam CLI local",
+    "mark com hash igual não desperdiça nova extração",
+    "arquivo novo e alteração de configuração tornam o snapshot stale",
+    "fingerprint ignora secrets/env, dependências, saídas e symlinks",
+    "runtime ausente/divergente e CLI global por symlink falham fechados",
+    "grafo vazio ou inválido não substitui snapshot anterior",
+    "mudança de código durante geração impede promoção",
+    "saída rastreada é preservada e exige fluxo versionado",
+    "corpus parcial permite apenas imports externos documentados",
+    "trava local impede concorrência e recupera apenas dono comprovadamente morto",
+    "lease global é interoperável com flock e libera FD ao terminar",
+    "timeout termina grupos de subprocessos e não deixa grafo parcial",
+    "configuração não pode desativar rede, escapar raiz ou trocar corpus silenciosamente",
+    "adoção inicial exige bytes, corpus, commit, pin e escopo iguais",
+    "lock global da manutenção impede extração e libera lock local",
+    "install preserva ambiente individual válido sem chamar CLI global",
+    "chaves do processo pai não chegam ao extrator",
+    "corpus de geração contém apenas arquivos permitidos e hashes grandes usam streaming",
+    "config relativo resolve em root mesmo com cwd diferente",
+    "descritor do grafo bloqueia troca concorrente: ${mode}",
+    "grafo recusa diretório, FIFO e arquivo maior que512MB sem seguir caminhos",
+    "política de recursos usa amostra determinística e bloqueia memória/carga insuficientes"
    ]
   },
   "scripts/mc-r35-preflight.ts": {
@@ -127330,40 +127833,7 @@
   "scripts/ai-context/cenarios.mjs": {
    "path": "scripts/ai-context/cenarios.mjs",
    "lines": 173,
-   "tables": [
-    {
-     "table": "t",
-     "op": "ref"
-    },
-    {
-     "table": "fantasma",
-     "op": "ref"
-    },
-    {
-     "table": "so_teste",
-     "op": "ref"
-    },
-    {
-     "table": "t",
-     "op": "ref"
-    },
-    {
-     "table": "tx",
-     "op": "ref"
-    },
-    {
-     "table": "t",
-     "op": "ref"
-    },
-    {
-     "table": "a",
-     "op": "insert"
-    },
-    {
-     "table": "t1",
-     "op": "ref"
-    }
-   ],
+   "is_test": true,
    "rpc": [
     "r1"
    ],
@@ -127615,43 +128085,10 @@
   "scripts/ai-context/gerar.unit.mjs": {
    "path": "scripts/ai-context/gerar.unit.mjs",
    "lines": 361,
+   "is_test": true,
    "exports": [
     "function AppRoutes",
     "function useContacts"
-   ],
-   "tables": [
-    {
-     "table": "contacts",
-     "op": "select"
-    },
-    {
-     "table": "emails",
-     "op": "insert"
-    },
-    {
-     "table": "payments",
-     "op": "insert"
-    },
-    {
-     "table": "ghost_table",
-     "op": "select"
-    },
-    {
-     "table": "runtime_table",
-     "op": "select"
-    },
-    {
-     "table": "tools_runtime",
-     "op": "select"
-    },
-    {
-     "table": "fixture_table",
-     "op": "select"
-    },
-    {
-     "table": "dashboard_table",
-     "op": "select"
-    }
    ],
    "rpc": [
     "dashboard_rpc",
@@ -127732,10 +128169,44 @@
     "nightly 0 3 * * *",
     "archived-job * * * * *"
    ],
+   "tests": [
+    "gera todos os arquivos e sem erros de seção",
+    "rotas: aninhamento, index, lazy, proteção herdada e fecho transitivo",
+    "rotas HTTP de backend (express) e Python (FastAPI)",
+    "menu: resolve destino, grupo, papéis e aponta item sem destino",
+    "módulos: menu → módulo → hooks → edges → tabelas",
+    "barrel re-export não gera órfão; componente sem uso é órfão",
+    "hooks: tabelas/edges e cobertura por teste",
+    "edge functions: verify_jwt, env, quem chama, cron e órfãs",
+    "banco: migrations em ordem (add/drop coluna, drop+create policy, drop table), cron, buckets, drift",
+    "ferramentas: env, workflows, scripts, integrações, permissões, flags, providers",
+    "grafo, convenções e determinismo",
+    "INDEX.md: rodapé de publicação é genérico por padrão e segue ai-context.config.json → publicacao",
+    "git: histórico preserva data, assunto e barras verticais sem executar shell",
+    "banco: arquivos _foreign e _superseded não alteram a reconstrução vigente",
+    "alertas de aplicação ignoram testes, stories e tooling, preservando seus inventários",
+    "alertas respeitam srcDirs explícito quando uma pasta de ferramentas contém a aplicação",
+    "diretórios de fixtures permanecem no inventário de testes sem criar alertas de aplicação"
+   ],
    "side_effects": [
     "invoke("
    ],
    "uses_service_role": true
+  },
+  "scripts/ci/check-changelog.mjs": {
+   "path": "scripts/ci/check-changelog.mjs",
+   "lines": 113,
+   "env": [
+    "CHANGELOG_BASE",
+    "GITHUB_BASE_REF"
+   ],
+   "rule_comments": [
+    "Regra unica do CHANGELOG (CONTRIBUTING.md). Roda no CI em PR.",
+    "deixaria a regra do CHANGELOG sem efeito justamente no CI.",
+    "nesse caso exigir item na secao e o maximo que da para provar, e e melhor",
+    "Sem base (checkout raso) exige item na secao: passar calado deixaria a regra"
+   ],
+   "doc": "!/usr/bin/env node Regra unica do CHANGELOG (CONTRIBUTING.md). Roda no CI em PR. Reprova quando a PR mexe em codigo/configuracao e nao toca no ## [Unreleased]."
   },
   "scripts/ci/check-claude-md-integrity.mjs": {
    "path": "scripts/ci/check-claude-md-integrity.mjs",
@@ -127789,12 +128260,6 @@
   "scripts/ci/check-org-wrapper.mjs": {
    "path": "scripts/ci/check-org-wrapper.mjs",
    "lines": 124,
-   "tables": [
-    {
-     "table": "tabela",
-     "op": "ref"
-    }
-   ],
    "rule_comments": [
     "apareca. Este guard mede e, a partir de um limite, recusa.",
     "* Regra: em `src/`, chamar `supabase.from(\"<tabela de ORG_SCOPED_TABLES>\")` e"
@@ -127875,12 +128340,48 @@
   "scripts/ci/lint-ratchet.unit.mjs": {
    "path": "scripts/ci/lint-ratchet.unit.mjs",
    "lines": 736,
+   "is_test": true,
    "rule_comments": [
     "legacy.ts tem divida no baseline mas nao esta no commit: nao pode contar como remocao nem como nova.",
     "legacy.ts tem divida no baseline mas nao esta no diff: nao pode contar como nova nem como removida."
    ],
-   "percents": [
-    "// acima do teto de 90.000 do fechar, porque as 79 do Inbox sao 75% do total). Esta parte tira do"
+   "tests": [
+    "ignora artefatos gerados de coverage no comando do ESLint",
+    "baseline e deterministico e aceita o mesmo relatorio",
+    "bloqueia troca de uma ocorrencia antiga por outra com a mesma contagem",
+    "bloqueia codigo diferente no mesmo local com a mesma regra e mensagem",
+    "aceita deslocamento de linha quando a ocorrencia e a ancora permanecem",
+    "stripVolatilePosition tira numero de linha e posicao do arquivo, sem tocar no resto",
+    "code frame com numeros de linha nao faz ocorrencia deslocada parecer nova",
+    "normalizacao do code frame nao engole divida nova",
+    "bloqueia substituicao por ancora identica em outra posicao sem contexto estavel",
+    "aceita remocao de arquivo como reducao de divida",
+    "reconhece renomeacao unica de arquivo sem alteracao",
+    "bloqueia renomeacao com edicao para exigir revisao explicita",
+    "nao permite mover divida para arquivo novo enquanto o arquivo antigo continua limpo",
+    "nao adivinha renomeacao quando hashes identicos sao ambiguos",
+    "mudanca de severidade e nova divida",
+    "mensagens com caminho absoluto sao normalizadas para a raiz",
+    "rejeita baseline gerado por comando incompatível",
+    "le fonte do disco quando o relatorio nao inclui source",
+    "CLI falha fechado quando o relatorio nao e JSON valido",
+    "CLI retorna falha quando uma nova divida aparece",
+    "eslintCommandArguments aceita alvos e silencia aviso de arquivo ignorado",
+    "stagedLintableFiles devolve so fontes staged que ainda existem",
+    "scopeBaseline mantem so os arquivos escaneados e os removidos no commit",
+    "stagedRemovedFiles lista remocoes e origens de renomeacao do commit",
+    "--staged ignora divida antiga fora do commit e acusa divida nova nos arquivos staged",
+    "--staged reconhece arquivo renomeado pelo hash em vez de contar divida nova",
+    "--staged sem arquivo lintavel no commit sai com sucesso sem rodar o ESLint",
+    "--staged nao combina com --update-baseline",
+    "changedLintableFiles/changedRemovedFiles listam alterado, removido e renomeado desde a base",
+    "--base ignora divida antiga fora do diff e acusa divida nova no arquivo mudado",
+    "--base reconhece arquivo renomeado pelo hash em vez de contar divida nova",
+    "--base sem arquivo alterado desde a ref sai com sucesso sem rodar o ESLint",
+    "--base nao combina com --staged",
+    "--base nao combina com --update-baseline",
+    "avisa quando o baseline registra divida ja paga",
+    "nao avisa quando o baseline bate com a varredura"
    ]
   },
   "scripts/inventario/crons.mjs": {
@@ -127904,6 +128405,7 @@
   "scripts/inventario/crons.unit.mjs": {
    "path": "scripts/inventario/crons.unit.mjs",
    "lines": 74,
+   "is_test": true,
    "doc": "Testes do leitor de agendamentos (scripts/inventario/crons.mjs). Rode: node --test scripts/inventario/crons.unit.mjs",
    "cron": [
     "nao-existe * * * * *",
@@ -127912,6 +128414,16 @@
     "k * * * * *",
     "j * * * * *",
     "j 5 * * * *"
+   ],
+   "tests": [
+    "le cron.schedule escrito em varias linhas (o falso negativo da auditoria)",
+    "ignora cron.schedule citado em comentario",
+    "resolve unschedule por variavel a partir do predicado jobname",
+    "resolve unschedule em laco com jobname in (...)",
+    "conta unschedule sem nome literal nenhum",
+    "alvo reconhece funcao SQL, inclusive com SELECT * FROM e varias chamadas",
+    "estado liquido: ultima migration que cita o nome manda",
+    "remocao e reagendamento no mesmo arquivo deixam o job ativo"
    ]
   },
   "scripts/inventario/gerar-crons.mjs": {
@@ -127922,12 +128434,6 @@
   "scripts/inventario/gerar-repo.mjs": {
    "path": "scripts/inventario/gerar-repo.mjs",
    "lines": 85,
-   "tables": [
-    {
-     "table": "tabela",
-     "op": "ref"
-    }
-   ],
    "errors": [
     "ripgrep (rg) falhou com exit ${status}; o inventário não foi gerado.",
     "ripgrep (rg) não encontrado; o inventário não pode ser gerado com segurança."
@@ -127947,7 +128453,17 @@
   "scripts/inventario/mudou-conteudo.unit.mjs": {
    "path": "scripts/inventario/mudou-conteudo.unit.mjs",
    "lines": 54,
-   "doc": "!/usr/bin/env node"
+   "is_test": true,
+   "doc": "!/usr/bin/env node",
+   "tests": [
+    "o padrao e o edges.json deste repo",
+    "so a data mudou (arquivo numa linha, como o gerador grava) -> false",
+    "mudanca real na mesma linha da data -> true",
+    "carimbo aninhado e ordem de chaves nao contam; valor aninhado conta",
+    "arquivo novo ou apagado conta; ausente nos dois lados nao",
+    "texto que nao e JSON e comparado cru, sem quebrar",
+    "ordem de itens dentro de array conta (lista de edges e ordenada pelo gerador)"
+   ]
   },
   "scripts/lib/seguranca-processo.mjs": {
    "path": "scripts/lib/seguranca-processo.mjs",
@@ -127976,9 +128492,16 @@
   "scripts/lib/seguranca-processo.unit.mjs": {
    "path": "scripts/lib/seguranca-processo.unit.mjs",
    "lines": 57,
+   "is_test": true,
    "env": [
     "PATH",
     "PATHEXT"
+   ],
+   "tests": [
+    "resolve o binario pela extensao do PATHEXT (git -> git.exe, node -> node.exe)",
+    "sem PATHEXT a extensao nao e inferida; com extensao explicita resolve",
+    "lanca quando nenhuma extensao do PATHEXT existe na pasta",
+    "o PATH real deste ambiente resolve node e git"
    ]
   },
   "scripts/maintenance/lib.mjs": {
@@ -128024,6 +128547,7 @@
   "scripts/maintenance/maintenance.unit.mjs": {
    "path": "scripts/maintenance/maintenance.unit.mjs",
    "lines": 1098,
+   "is_test": true,
    "external_urls": [
     "http://192.0.2.1:9"
    ],
@@ -128041,6 +128565,52 @@
    ],
    "temporal": [
     "const gates = `import fs from 'node:fs';import {spawnSync} from 'node:child_process';\\nconst text=fs.readFileSync('src/value.ts','utf8'); const phase=process.ar …"
+   ],
+   "tests": [
+    "CLI e config desconhecidas falham fechadas",
+    "tsconfig vazio impede doctor saudável",
+    "trava atômica impede segundo executor",
+    "timeout mata grupo de subprocessos e distingue resultado",
+    "gate baseline falha sem criar branch ou tocar clone sujo",
+    "patch isolado é validado, commitado localmente e não duplicado",
+    "gate após patch falha sem commit nem branch restante",
+    "formatter fora do escopo é descartado antes de commit",
+    "código de saída baseline timeout é bloqueante",
+    "sem alterações termina sem branch ou pending",
+    "dependências divergentes da referência bloqueiam reutilização",
+    "índice alterado por gate bloqueia commit de arquivos indevidos",
+    "gate que modifica o patch é descartado",
+    "trava de pid morto é recuperada, trava recente sem dono fica bloqueante",
+    "namespace de rede impede acesso externo de todos os filhos",
+    "patch integrado por squash é reconhecido e não bloqueia manutenção",
+    "TypeScript 7 sem API usa CLI isolada e valida o patch",
+    "TypeScript 7 com CLI sem arquivos bloqueia doctor",
+    "scan Prettier rejeita ${name}",
+    "check/heal validam tsconfig da ref e doctor continua validando checkout sujo",
+    "stdout e stderr preservam UTF8 partido entre eventos",
+    "patch Git real com linha longa UTF8 é preservado na exportação e no commit",
+    "trava recovery abandonada também é recuperada e recovery de dono vivo permanece",
+    "recovery antiga sem dono é recuperada e token alheio impede limpeza",
+    "crash libera flock automaticamente e permite recuperar a trava de PID morto",
+    "dependência vendor por link idêntico é reutilizada sem instalar pacotes",
+    "vendor sujo e referência com vendor diferente bloqueiam antes dos gates",
+    "link instalado para outro vendor divergente e file externo são recusados",
+    "mudança do vendor durante gate impede sucesso mesmo em check sem patch",
+    "hook ${name} bloqueante impede commit validado",
+    "hooks versionados rodam offline sem .env/segredo e commit inclui escopo obrigatório",
+    "hook que altera e adiciona o patch é rejeitado depois do commit isolado",
+    "hook que remove o escopo da mensagem não produz commit validado",
+    "hook customizado instalado fora dos arquivos versionados não é ignorado",
+    "post-commit que altera a worktree também invalida o resultado",
+    "NODE_ENV é escolhido por gate e variáveis privadas não chegam aos filhos",
+    "ambiente público explícito aceita placeholders e rejeita secret/host de produção",
+    "generated e types.ts ficam fora de candidatos e alterações laterais são rejeitadas",
+    "formatter não pode mudar permissões ou remover arquivos rastreados",
+    "ESLint não aceita diretivas inline para regras fora da allowlist",
+    "scans ESLint em lotes cabem em 4MB e orçamento de 20 arquivos continua global",
+    "API TypeScript rejeita cada projeto vazio mesmo com outro projeto válido",
+    "leitura vendor rejeita symlink trocado após inspeção sem seguir seu alvo",
+    "leitura vendor vincula validação e bytes ao mesmo inode"
    ]
   },
   "scripts/maintenance/run.mjs": {
@@ -128069,7 +128639,7 @@
   },
   "scripts/regras_negocio/generate.py": {
    "path": "scripts/regras_negocio/generate.py",
-   "lines": 2152,
+   "lines": 2162,
    "exports": [
     "def is_app_code",
     "def log",
@@ -128196,9 +128766,10 @@
   },
   "scripts/regras_negocio/test_generate.py": {
    "path": "scripts/regras_negocio/test_generate.py",
-   "lines": 164,
+   "lines": 192,
    "exports": [
-    "class CurrentSqlSourcesTests"
+    "class CurrentSqlSourcesTests",
+    "class TabelaFantasmaTests"
    ],
    "doc": "Regressões offline do gerador de regras; não acessam banco nem APIs de LLM.",
    "cron": [
@@ -128323,8 +128894,16 @@
   "scripts/staged-autofix/run.unit.mjs": {
    "path": "scripts/staged-autofix/run.unit.mjs",
    "lines": 161,
+   "is_test": true,
    "temporal": [
     "timeout: 30_000,"
+   ],
+   "tests": [
+    "corrige e formata arquivo staged com espacos no caminho",
+    "preserva alteracao nao staged do mesmo arquivo e nao adiciona WIP",
+    "rejeita erro staged mesmo se a copia nao staged ja foi corrigida",
+    "mantem divida antiga permitida pelo ratchet",
+    "erro de analise bloqueia commit e preserva indice"
    ]
   },
   "scripts/supabase_snapshot/snapshot.py": {
@@ -130040,7 +130619,7 @@
   },
   "src/components/lux/KeyboardShortcutsDialog.tsx": {
    "path": "src/components/lux/KeyboardShortcutsDialog.tsx",
-   "lines": 149,
+   "lines": 168,
    "exports": [
     "const KeyboardShortcutsDialog"
    ],
@@ -130073,7 +130652,7 @@
     },
     {
      "table": "lusha_dm_search_history",
-     "op": "delete"
+     "op": "delete,select"
     },
     {
      "table": "notifications",
@@ -130852,7 +131431,7 @@
   },
   "src/components/lux/StakeholderFinderView.tsx": {
    "path": "src/components/lux/StakeholderFinderView.tsx",
-   "lines": 606,
+   "lines": 922,
    "exports": [
     "const StakeholderFinderView"
    ],
@@ -133923,6 +134502,7 @@
     "email_accounts": [
      "active",
      "created_at",
+     "deleted_at",
      "display_name",
      "email",
      "id",
@@ -135464,7 +136044,7 @@
     },
     {
      "table": "scrape_jobs",
-     "op": "ref"
+     "op": "select,update"
     },
     {
      "table": "scrape_jobs",
@@ -137550,7 +138130,7 @@
   },
   "src/components/lux/settings/WarmupPanel.tsx": {
    "path": "src/components/lux/settings/WarmupPanel.tsx",
-   "lines": 234,
+   "lines": 304,
    "exports": [
     "function WarmupPanel"
    ],
@@ -137714,6 +138294,16 @@
     "ScimPanel — grupos de papel",
     "mostra os grupos que o IdP deve mapear para cada papel",
     "declara o endpoint de Groups junto dos demais"
+   ]
+  },
+  "src/components/lux/settings/__tests__/WarmupPanel.progresso.test.tsx": {
+   "path": "src/components/lux/settings/__tests__/WarmupPanel.progresso.test.tsx",
+   "lines": 82,
+   "is_test": true,
+   "tests": [
+    "WarmupPanel ? ritmo por campanha (O23)",
+    "mostra dia e envios de cada campanha usando o teto da rampa",
+    "n?o renderiza a se??o quando n?o h? estado de campanha"
    ]
   },
   "src/components/lux/skeletons/DashboardSkeleton.tsx": {
@@ -140838,7 +141428,7 @@
   },
   "src/hooks/useKeyboardShortcuts.ts": {
    "path": "src/hooks/useKeyboardShortcuts.ts",
-   "lines": 81,
+   "lines": 100,
    "exports": [
     "function useKeyboardShortcuts"
    ],
@@ -143205,14 +143795,16 @@
   },
   "src/hooks/useWarmupProfile.ts": {
    "path": "src/hooks/useWarmupProfile.ts",
-   "lines": 123,
+   "lines": 200,
    "exports": [
     "interface WarmupProfile",
     "interface WarmupState",
     "interface WarmupInput",
     "const WEEKDAY_LABELS",
     "function dailyLimitFor",
-    "function useWarmupProfile"
+    "function useWarmupProfile",
+    "interface WarmupCampaignState",
+    "function useWarmupState"
    ],
    "tables": [
     {
@@ -143230,25 +143822,45 @@
     {
      "table": "warmup_profiles",
      "op": "delete,select"
+    },
+    {
+     "table": "campaign_warmup_state",
+     "op": "select"
+    },
+    {
+     "table": "campaigns",
+     "op": "select"
     }
    ],
    "table_cols": {
     "warmup_profiles": [
      "id"
+    ],
+    "campaign_warmup_state": [
+     "campaign_id",
+     "current_day",
+     "emails_sent_today",
+     "last_reset_date"
+    ],
+    "campaigns": [
+     "id",
+     "name"
     ]
    },
    "rule_comments": [
     "perfil, `get_warmup_slot` barra o envio diario acima do limite, fora da",
-    "* Limite do dia para um dia do ramp-up: start + incremento*(dia-1), truncado em max. */"
+    "* Limite do dia para um dia do ramp-up: start + incremento*(dia-1), truncado em max. */",
+    "hoje. Somente leitura - quem grava o contador e `consume_warmup_slot` pela"
    ],
    "hooks": [
-    "useWarmupProfile"
+    "useWarmupProfile",
+    "useWarmupState"
    ],
    "calc_fns": [
     {
      "name": "validate",
      "params": "input: WarmupInput",
-     "body": "if (!Number.isInteger(input.start_per_day) || input.start_per_day < 1) return \"Envios no dia 1 deve ser >= 1.\"; if (!Number.isInteger(input.daily_increment) || input.daily_increment < 0) return \"Incremento diário inválido.\"; if (!Number.isInteger(input.max_per_day) || input.max_per_day < input.start_per_day) return \"Teto diário deve ser >= envios do dia 1.\"; if (!Number.isInteger(input.ramp_days) || input.ramp_days < 1) return \"Duração do ramp-up deve ser >= 1 dia.\"; if (input.allowed_weekdays.l …"
+     "body": "if (!Number.isInteger(input.start_per_day) || input.start_per_day < 1) return \"Envios no dia 1 deve ser >= 1.\"; if (!Number.isInteger(input.daily_increment) || input.daily_increment < 0) return \"Incremento diário inválido.\"; if ( !Number.isInteger(input.max_per_day) || input.max_per_day < input.start_per_day ) return \"Teto diário deve ser >= envios do dia 1.\"; if (!Number.isInteger(input.ramp_days) || input.ramp_days < 1) return \"Duração do ramp-up deve ser >= 1 dia.\"; if (input.allowed_weekdays …"
     }
    ],
    "pagination": [
@@ -143604,12 +144216,6 @@
    "path": "src/hooks/__tests__/useAuditTrail.test.ts",
    "lines": 154,
    "is_test": true,
-   "tables": [
-    {
-     "table": "audit_logs",
-     "op": "ref"
-    }
-   ],
    "tests": [
     "fetchAuditTrail",
     "lê pelo leitor mascarado com a organização ativa",
@@ -143837,7 +144443,7 @@
   },
   "src/hooks/__tests__/useKeyboardShortcuts.test.ts": {
    "path": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
-   "lines": 72,
+   "lines": 125,
    "is_test": true,
    "tests": [
     "useKeyboardShortcuts — layout do teclado",
@@ -143848,7 +144454,11 @@
     "Alt+, abre as Configurações",
     "Alt+D navega no macOS, onde Option+D chega como e.key ",
     "Cmd+B no macOS alterna a barra lateral",
-    "atalho é ignorado enquanto o usuário digita em um campo"
+    "atalho é ignorado enquanto o usuário digita em um campo",
+    "useKeyboardShortcuts — Alt+ArrowRight (O23-atalho-avancar)",
+    "avança quando há para onde avançar",
+    "não faz nada quando não há histórico à frente",
+    "não dispara sem Alt"
    ]
   },
   "src/hooks/__tests__/useLeadScoreModel.test.ts": {
@@ -144495,20 +145105,6 @@
     "interface TrashRow",
     "const db"
    ],
-   "tables": [
-    {
-     "table": "companies",
-     "op": "select"
-    },
-    {
-     "table": "companies",
-     "op": "insert"
-    },
-    {
-     "table": "companies",
-     "op": "select"
-    }
-   ],
    "dyn_from": 1,
    "rpc": [
     "lixeira_excluir_definitivo",
@@ -144984,10 +145580,6 @@
    "lines": 91,
    "is_test": true,
    "tables": [
-    {
-     "table": "automation_alerts",
-     "op": "ref"
-    },
     {
      "table": "scheduled_reports",
      "op": "ref"
@@ -146783,21 +147375,6 @@
     "function handleOrgError",
     "function installGlobalOrgErrorHandler"
    ],
-   "tables": [
-    {
-     "table": "companies",
-     "op": "insert"
-    },
-    {
-     "table": "companies",
-     "op": "update"
-    }
-   ],
-   "table_cols": {
-    "companies": [
-     "id"
-    ]
-   },
    "rpc": [
     "record_org_violation"
    ],
@@ -149421,7 +149998,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 305,
+   "lines": 367,
    "exports": [
     "default Index"
    ],
@@ -155953,6 +156530,7 @@
     "campaigns": [
      "ab_test_enabled",
      "ab_winner_variant",
+     "deleted_at",
      "id",
      "name",
      "organization_id",
@@ -168402,10 +168980,83 @@
   }
  },
  "git": {
-  "sha": "e84b52fdbf45ced180523ba2aca3f395232736ca",
+  "sha": "feb1a76cc8001cc8d2193baa4b29564d0e04aa02",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "feb1a76",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "docs(e191-e193): retrato real do estado, instrucoes dos agentes e guias de migration/automacao/CHANGELOG (#834)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/inventario-estado-semanal.yml",
+     "CHANGELOG.md",
+     "CONTRIBUTING.md",
+     "README.md",
+     "docs/AUDITORIA_BACKEND_SENIOR.md",
+     "docs/AUDITORIA_FINAL_LUX_IA.md",
+     "docs/AUDITORIA_FINAL_LUX_IA.pdf",
+     "docs/AUDITORIA_FIRECRAWL.md",
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/DATA_DICTIONARY.md",
+     "docs/ESTADO_ATUAL.md",
+     "docs/FUNCIONALIDADES.md",
+     "docs/GAPS-ENTERPRISE.md",
+     "docs/LUSHA-INTEGRATION.md",
+     "docs/adr/003-edge-functions-proxy.md",
+     "docs/adr/008-soft-delete-policy.md",
+     "docs/adr/009-security-baseline.md",
+     "docs/adr/012-round18-observability.md",
+     "docs/adr/016-round22-attack-surface-reduction.md",
+     "docs/adr/018-round24-operational-depth.md",
+     "docs/adr/030-rodadas-36-40-sao-simulacao.md",
+     "docs/agentes/banco.md",
+     "docs/agentes/mapa-repo.md",
+     "docs/agentes/regras-dominio.md",
+     "docs/agentes/servicos-externos.md",
+     "docs/auditoria-planejado/00-RESUMO.md",
+     "docs/edge-functions.md",
+     "docs/estado/04-integracoes.md",
+     "docs/estado/06-fontes-de-entidades.md",
+     "docs/estado/schema-tabelas-principais-2026-12-12.md",
+     "docs/openapi.ts",
+     "docs/pendencias/_backlog-verificado.md",
+     "docs/pendencias/_estado-itens-1-3.md",
+     "docs/pesquisa-oss-linkedin-enrichment.md",
+     "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
+     "docs/plano-execucao-2026-12-25/RELATORIO-E199-RECONFERENCIA.md",
+     "docs/plano-execucao-2026-12-25/RELATORIO-E200-COBERTURA-FINAL.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "docs/qa/04-PLANO.md",
+     "docs/qa/05-PROGRESSO.md",
+     "docs/qa/299-saida-guardas.txt",
+     "docs/qa/LEVANTAMENTO-055-057.md",
+     "docs/runbooks/disaster-recovery.md",
+     "docs/runbooks/migration-template.md",
+     "docs/runbooks/migrations.md",
+     "docs/schema-tabelas-principais.md",
+     "docs/seguranca/README.md",
+     "docs/validation-inventory.md",
+     "inventario/estado/README.md",
+     "inventario/estado/crons.json",
+     "inventario/estado/edges.json",
+     "public/reports/README.md",
+     "scripts/automation.config.json",
+     "scripts/ci/check-changelog.mjs",
+     "scripts/regras_negocio/generate.py",
+     "scripts/regras_negocio/test_generate.py",
+     "src/components/lux/KeyboardShortcutsDialog.tsx",
+     "src/components/lux/StakeholderFinderView.tsx",
+     "src/components/lux/settings/WarmupPanel.tsx",
+     "src/components/lux/settings/__tests__/WarmupPanel.progresso.test.tsx",
+     "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
+     "src/hooks/useKeyboardShortcuts.ts",
+     "src/hooks/useWarmupProfile.ts",
+     "src/pages/Index.tsx"
+    ]
+   },
    {
     "sha": "e84b52f",
     "date": "2026-12-27",
@@ -169116,22 +169767,16 @@
      "docs/plano-execucao-2026-12-25/etapas/onda-9-fechamento-2.md",
      "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
     ]
-   },
-   {
-    "sha": "08d9a41",
-    "date": "2026-12-25",
-    "author": "github-actions[bot]",
-    "subject": "chore: atualiza o grafo do Graphify [auto] (#753)",
-    "files": [
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    6
+    7
+   ],
+   [
+    "src/components/lux/StakeholderFinderView.tsx",
+    3
    ],
    [
     "src/components/lux/ICPConfigView.tsx",
@@ -169146,14 +169791,6 @@
     3
    ],
    [
-    "graphify-out/GRAPH_REPORT.md",
-    3
-   ],
-   [
-    "graphify-out/manifest.json",
-    3
-   ],
-   [
     "src/components/lux/LushaIntelligenceView.tsx",
     3
    ],
@@ -169164,6 +169801,22 @@
    [
     "src/components/lux/stakeholders/StakeholderCard.tsx",
     3
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    "docs/agentes/servicos-externos.md",
+    2
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
+    2
+   ],
+   [
+    "src/hooks/useWarmupProfile.ts",
+    2
    ],
    [
     "src/components/lux/IntentSignalsView.tsx",
@@ -169195,18 +169848,6 @@
    ],
    [
     "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
-    2
-   ],
-   [
-    "src/components/lux/monitoring/DLQReplayPanel.tsx",
-    2
-   ],
-   [
-    "src/components/lux/monitoring/DlqHealthCard.tsx",
-    2
-   ],
-   [
-    "src/components/lux/monitoring/DlqTriageView.tsx",
     2
    ]
   ]

@@ -5985,13 +5985,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_campaign_warmup_state_updated"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "campaigns": {
    "colunas": {
@@ -6321,7 +6321,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 7,
+   "usada_no_front": 8,
    "usada_em_edges": [
     "campaign-dispatch",
     "campaign-enqueue-recipients",

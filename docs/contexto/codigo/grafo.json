@@ -240,7 +240,6 @@
  "orfaos": [
   "docs/auditoria-orfaos/2026-12-17/scripts/jsx-scan.mjs",
   "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs",
-  "docs/openapi.ts",
   "extension/background.js",
   "extension/content.js",
   "extension/popup.js",

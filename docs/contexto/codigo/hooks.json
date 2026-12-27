@@ -1828,7 +1828,7 @@
    "hooks_exportados": [
     "useKeyboardShortcuts"
    ],
-   "linhas": 81,
+   "linhas": 100,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3473,11 +3473,14 @@
   {
    "arquivo": "src/hooks/useWarmupProfile.ts",
    "hooks_exportados": [
-    "useWarmupProfile"
+    "useWarmupProfile",
+    "useWarmupState"
    ],
-   "linhas": 123,
+   "linhas": 200,
    "dominio": "hooks",
    "tabelas": [
+    "campaign_warmup_state",
+    "campaigns",
     "warmup_profiles"
    ],
    "rpcs": [],
@@ -3493,7 +3496,7 @@
    "usado_por_arquivos": [
     "src/components/lux/settings/WarmupPanel.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useWebhooks.ts",

@@ -2090,7 +2090,7 @@
     "KeyboardShortcutsDialog"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 168,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4211,11 +4211,12 @@
     "WarmupPanel"
    ],
    "export_default": null,
-   "linhas": 234,
+   "linhas": 304,
    "dominio": "components/lux",
    "hooks_locais": [
     "useConfirmarAcao",
-    "useWarmupProfile"
+    "useWarmupProfile",
+    "useWarmupState"
    ],
    "tabelas": [],
    "edges": [],
@@ -4304,7 +4305,7 @@
     "StakeholderFinderView"
    ],
    "export_default": null,
-   "linhas": 606,
+   "linhas": 922,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",
@@ -5261,7 +5262,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 305,
+   "linhas": 367,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveOrganization",

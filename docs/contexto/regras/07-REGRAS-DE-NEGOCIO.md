@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e84b52fdbf` · branch `main` · 2026-12-27 13:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `feb1a76cc8` · branch `main` · 2026-12-27 14:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2177,7 +2177,7 @@ _nenhum item encontrado_
   ```
 - **validate(input: WarmupInput)** — `src/hooks/useWarmupProfile.ts`
   ```
-  if (!Number.isInteger(input.start_per_day) || input.start_per_day < 1) return "Envios no dia 1 deve ser >= 1."; if (!Number.isInteger(input.daily_increment) || input.daily_increment < 0) return "Incremento diário inválido."; if (!Number.isInteger(input.max_per_day) || input.max_per_day < input.start_per_day) return "Teto diário deve ser >= envios do dia 1."; if (!Number.isInteger(input.ramp_days) || input.ramp_days < 1) return "Duração do ramp-up deve ser >= 1 dia."; if (input.allowed_weekdays.l …
+  if (!Number.isInteger(input.start_per_day) || input.start_per_day < 1) return "Envios no dia 1 deve ser >= 1."; if (!Number.isInteger(input.daily_increment) || input.daily_increment < 0) return "Incremento diário inválido."; if ( !Number.isInteger(input.max_per_day) || input.max_per_day < input.start_per_day ) return "Teto diário deve ser >= envios do dia 1."; if (!Number.isInteger(input.ramp_days) || input.ramp_days < 1) return "Duração do ramp-up deve ser >= 1 dia."; if (input.allowed_weekdays …
   ```
 - **calcularAtribuicao(toques: ToqueDeCampanha[], negocios: NegocioFechado[], modelo: ModeloAtribuicao = "ultimo",)** — `src/lib/attribution.ts`
   ```
@@ -3172,8 +3172,6 @@ _nenhum item encontrado_
 | Sessao E2E nao aplicada para ${creds.email}: ${error.message} | `e2e/helpers/supabase.ts` |
 | [e2e] defina ${names.join( | `e2e/helpers/supabase.ts` |
 | [e2e] não foi possível falar com o backend (código ${error.code ??  | `e2e/helpers/supabase.ts` |
-| falha fixture | `scripts/automation.unit.mjs` |
-| ${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)} | `scripts/ai-context/cenarios.mjs` |
 | ${label} falhou com exit ${result.status}: ${normalizeWhitespace(result.stderr)} | `scripts/ci/lint-ratchet.mjs` |
 | --base nao combina com --staged. | `scripts/ci/lint-ratchet.mjs` |
 | --base nao combina com --update-baseline. | `scripts/ci/lint-ratchet.mjs` |
@@ -3195,7 +3193,6 @@ _nenhum item encontrado_
 | failed | `scripts/maintenance/lib.mjs` |
 | missing_dependencies | `scripts/maintenance/lib.mjs` |
 | skipped_busy | `scripts/maintenance/lib.mjs` |
-| formatter fixture failed | `scripts/maintenance/maintenance.unit.mjs` |
 | blocked_network_sandbox | `scripts/maintenance/run.mjs` |
 | pending_patch | `scripts/maintenance/run.mjs` |
 | ESLint encontrou erro de analise; correcao interrompida. | `scripts/staged-autofix/run.mjs` |
@@ -3466,7 +3463,10 @@ _nenhum item encontrado_
 | Erro ao salvar | `src/hooks/useICPConfig.ts` |
 | Falha ao adicionar | `src/hooks/useIpAllowlist.ts` |
 | Falha ao alterar | `src/hooks/useIpAllowlist.ts` |
-| … +212 linhas — lista completa em `context.json` | |
+| Falha ao remover | `src/hooks/useIpAllowlist.ts` |
+| Organização não selecionada | `src/hooks/useIpAllowlist.ts` |
+| Seu IP não está liberado | `src/hooks/useIpBlockedNotice.ts` |
+| … +209 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3510,22 +3510,26 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 
-## K. Testes como especificação (3650 testes em 438 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3835 testes em 448 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `supabase/functions/_shared/__tests__/lusha-client.test.ts` | 80 | normalizeLushaCookie · JWT cru ganha o nome  · cookie string já nomeado passa intacto · string completa do DevTools passa intacta … |
 | `src/hooks/__tests__/useRateLimit.logic.test.ts` | 78 | BUG REGRESSION — else if (locked) vs else if (!locked) · BUG: UI permanece LOCKED após expiração (demonstração do bug original) · FIX: UI desbloqueada automaticamente após expiração · FIX: isLocked() e UI em sincronia após unlock … |
+| `scripts/maintenance/maintenance.unit.mjs` | 44 | CLI e config desconhecidas falham fechadas · tsconfig vazio impede doctor saudável · trava atômica impede segundo executor · timeout mata grupo de subprocessos e distingue resultado … |
 | `supabase/functions/_shared/__tests__/workflow-steps.test.ts` | 44 | passosDeAcao · ignora entradas invalidas e nao-array · traz os passos na ordem declarada · resolverTemplate … |
 | `supabase/functions/_shared/__tests__/contrato.test.ts` | 42 | caminhoDoCampo · valorNoCaminho · acha chave presente mesmo com valor falso · distingue ausente de presente-com-undefined … |
 | `e2e/navigation.spec.ts` | 40 | Login Page · renders login form with all elements · switches between login and signup tabs · shows demo mode button … |
 | `src/lib/dlq/__tests__/aggregations.test.ts` | 39 | filterByPeriod · retorna tudo quando period é null · filtra por janela de 24h · filtra por janela de 7 dias … |
+| `scripts/ci/lint-ratchet.unit.mjs` | 36 | ignora artefatos gerados de coverage no comando do ESLint · baseline e deterministico e aceita o mesmo relatorio · bloqueia troca de uma ocorrencia antiga por outra com a mesma contagem · bloqueia codigo diferente no mesmo local com a mesma regra e mensagem … |
+| `scripts/automation.unit.mjs` | 33 | fixture · doctor static le workflow com fim de linha CRLF sem falso positivo · doctor static verifica alias, arquivos, eventos e run real sem ativar Git · doctor bloqueia script novo órfão e legado catch-all ou sem justificativa … |
 | `src/lib/__tests__/sanitize.test.ts` | 33 | escapeHtml · escapes & < > \ · leaves safe strings unchanged · handles empty string … |
 | `supabase/functions/_shared/__tests__/conversation-intel-core.test.ts` | 33 | validacao de audio · aceita wav e calcula os bytes reais · reconhece mp3 com parametro de codec no mime · recusa formato desconhecido listando os aceitos … |
 | `supabase/functions/_shared/__tests__/scim-core.test.ts` | 32 | normalizeScimPath strips gateway prefix · normalizeScimPath strips bare /scim mount · normalizeScimPath keeps /v2 paths and normalizes leading slash · parseUserNameFilter extracts quoted value … |
 | `supabase/functions/_shared/__tests__/ssrf-guard.test.ts` | 32 | isPrivateOrReservedIPv4 · bloqueia ${nome} (${ip}) · permite ${nome} (${ip}) · isPrivateOrReservedIPv6 … |
 | `supabase/functions/_shared/__tests__/contrato-versao.test.ts` | 26 | versaoPedida · lê do cabeçalho, com maiúsculas e espaço · lê do parâmetro contract_version e do atalho v · cabeçalho vence o parâmetro … |
 | `supabase/functions/_shared/__tests__/email-writer.test.ts` | 25 | lerTextoPersonalizado · aceita JSON puro · remove cerca de markdown · devolve null quando nao e JSON … |
+| `scripts/graphify-local.unit.mjs` | 24 | mark é leve, aceita flags intercaladas e não importa runtime nem gera grafo · ensure gera em staging, valida e status usa fonte/config/versão/HEAD · query/path/explain sempre verificam freshness e usam CLI local · mark com hash igual não desperdiça nova extração … |
 | `supabase/functions/_shared/__tests__/lead-identity.test.ts` | 24 | normalizePersonName · remove acento, caixa e espaço extra · remove título de tratamento e sufixo geracional · remove pronomes/siglas entre parênteses e e-mail colado … |
 | `src/components/lux/__tests__/CompanyTableRow.test.tsx` | 23 | HighlightText · highlights matching text · returns plain text when no match · returns plain text for short queries … |
 | `supabase/functions/news-signals-collect/__tests__/news-signals.test.ts` | 23 | montarConsultas · cria uma consulta por tipo e ignora nome vazio · urlFeedGoogleNews · codifica a consulta e fixa pt-BR/BR … |
@@ -3543,6 +3547,7 @@ _nenhum item encontrado_
 | `src/integrations/supabase/__tests__/withOrg.maliciousFilters.test.ts` | 18 | db (withOrg) — malicious payloads & filter bypass attempts · UPDATE — tentativas de mover registro para outra org · bloqueia update com organization_id divergente no payload (singular) · bloqueia update com organization_id divergente em array (bulk) … |
 | `supabase/functions/_shared/__tests__/apollo-cache.test.ts` | 18 | buildApolloCacheKey · é estável independente da ordem dos filtros · normaliza caixa do domínio e dos filtros · remove duplicatas dos filtros … |
 | `supabase/functions/hubspot-sync/__tests__/contatos-e-pull.test.ts` | 18 | mapeamento de contato · quebra o nome completo em firstname/lastname · normaliza o e-mail e mantem os campos que o HubSpot usa · nao envia propriedade vazia (o HubSpot apagaria o dado la) … |
+| `scripts/ai-context/gerar.unit.mjs` | 17 | gera todos os arquivos e sem erros de seção · rotas: aninhamento, index, lazy, proteção herdada e fecho transitivo · rotas HTTP de backend (express) e Python (FastAPI) · menu: resolve destino, grupo, papéis e aponta item sem destino … |
 | `src/components/lux/__tests__/CompanyFilters.test.tsx` | 17 | CompanyFilters — P0 Mobile Collapsible · renders filter title with icon · renders all facet groups on desktop · computes sector facets correctly … |
 | `supabase/functions/_shared/__tests__/apollo-fallback.test.ts` | 17 | normalizeDomain · normaliza URLs completas · extrai domínio de e-mail corporativo · rejeita valores inválidos e provedores gratuitos … |
 | `supabase/functions/_shared/__tests__/contrato-compat.test.ts` | 17 | respostaDeValidacaoCompat · v1 responde o status e o corpo antigos, byte a byte · v1 anuncia a descontinuação e carrega a correlação · v2 responde o formato único, sem cabeçalho de descontinuação … |
@@ -3577,6 +3582,7 @@ _nenhum item encontrado_
 | `supabase/functions/extension-ingest/__tests__/normalize.test.ts` | 14 | canonizarLinkedinUrl · descarta query string, idioma e barra final · mantem URL fora do padrao apenas sem sujeira · normalizarPerfil … |
 | `src/components/lux/__tests__/StakeholderCard.test.tsx` | 13 | StakeholderCard utilities · getInitials returns first+last initials · getInitials devolve vazio para nome ausente · getSeniority returns correct config … |
 | `src/components/lux/__tests__/WorkflowCard.test.tsx` | 13 | WorkflowCard · renders workflow name and description · renders status badge · calls onToggleExpand when clicked … |
+| `src/hooks/__tests__/useKeyboardShortcuts.test.ts` | 13 | useKeyboardShortcuts — layout do teclado · Alt+1 navega no Windows/Linux, onde e.key é o próprio dígito · Alt+1 navega no macOS, onde Option+1 chega como e.key  · Alt+9 abre o Mapa de Empresas, como promete o doc de funcionalidades … |
 | `src/hooks/__tests__/useLushaCreditUsage.test.ts` | 13 | monthStartIso · devolve o primeiro dia do mês em UTC · não recua de mês no último instante do mês · summarizeLushaCreditUsage … |
 | `src/hooks/__tests__/useRealtimeScrapeJobs.test.ts` | 13 | useRealtimeScrapeJobs · uses private channel name scoped to org id · applies organization_id filter for UPDATE events only · does not subscribe when user is null … |
 | `src/lib/__tests__/campaigns.test.ts` | 13 | checkCampaignTransition (etapa 108) · campanha concluida nao volta a ativa · campanha concluida nao vai para pausada nem rascunho · rascunho vira ativa e pausada volta a ativa … |
@@ -3629,7 +3635,6 @@ _nenhum item encontrado_
 | `src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx` | 9 | matriz de permissoes travadas (A-008 / etapa 12) · %s aparece travada com explicacao · %s nao tem botao clicavel mesmo com a matriz editavel · uma entidade de negocio continua editavel … |
 | `src/components/lux/settings/__tests__/AccountDeletionPanel.test.tsx` | 9 | AccountDeletionPanel · só libera o botão depois da frase exata de confirmação · confirmar no diálogo envia a frase em maiúsculas e o motivo · avisa, antes de confirmar, que nada é apagado agora e que depois é irreversível … |
 | `src/hooks/__tests__/useDsar.test.ts` | 9 | useDsar · lista os pedidos e os alertas de prazo da organização ativa · registra o pedido do titular e avisa que o prazo de 30 dias começou · falha ao registrar mostra o erro do banco em vez de silenciar … |
-| `src/hooks/__tests__/useKeyboardShortcuts.test.ts` | 9 | useKeyboardShortcuts — layout do teclado · Alt+1 navega no Windows/Linux, onde e.key é o próprio dígito · Alt+1 navega no macOS, onde Option+1 chega como e.key  · Alt+9 abre o Mapa de Empresas, como promete o doc de funcionalidades … |
 | `src/integrations/supabase/__tests__/withOrg.bulkDelete.test.ts` | 9 | db (withOrg) — bulk DELETE scope guards · injeta organization_id ANTES de filtros adicionais (.in) · soft delete: em companies, DELETE vira UPDATE deleted_at mantendo escopo de org · soft delete cobre TODAS as tabelas da lixeira — nenhuma delas emite DELETE real … |
 | `src/integrations/supabase/__tests__/withOrg.switching.test.ts` | 9 | withOrg — E2E switching de organização ativa · fluxo completo: opera em Org A, troca para Org B, e o filtro de leitura acompanha · bloqueia leitura cross-org: estando em Org A, cliente NÃO consegue forçar SELECT em Org B · bloqueia escrita cross-org após switch: tentar inserir com org antiga é interceptado … |
 | `src/lib/helpContent.test.ts` | 9 | central de ajuda · todo artigo tem titulo, resumo, categoria valida e pelo menos um passo · nao publica o dominio morto lux-ai.com.br · termo vazio devolve todos os artigos … |
@@ -3650,6 +3655,7 @@ _nenhum item encontrado_
 | `supabase/functions/calendar-sync/__tests__/decisao.test.ts` | 9 | sem mudanca dos dois lados nao empurra nem aceita · tarefa alterada vai para o provedor · evento alterado volta para a tarefa · os dois mudaram: vence o lado alterado por ultimo … |
 | `supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts` | 9 | corpo do lusha-reveal · valida por esquema, pela camada de contrato · corpo que nao e JSON vira resposta de erro, e nao 500 · recusa antes de chamar a Lusha (nao gasta credito com corpo invalido) … |
 | `supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts` | 9 | public-api: erro de banco nao vaza para o cliente · nenhuma resposta devolve error.message no corpo · usa o helper que troca o detalhe por texto seguro · o corpo do cliente vem do formato unico de erro … |
+| `scripts/inventario/crons.unit.mjs` | 8 | le cron.schedule escrito em varias linhas (o falso negativo da auditoria) · ignora cron.schedule citado em comentario · resolve unschedule por variavel a partir do predicado jobname · resolve unschedule em laco com jobname in (...) … |
 | `src/__tests__/cabecalhos-de-seguranca.test.ts` | 8 | cabeçalhos de segurança do site (A-012) · serve a política de conteúdo como cabeçalho HTTP · barra o site dentro de outro site · não libera script embutido nem os domínios da Lovable (morta) … |
 | `src/components/lux/__tests__/CompanyTable.test.tsx` | 8 | CompanyTable — Virtualized list · renders Score IPC header · renders company names · applies correct score color classes … |
 | `src/components/lux/__tests__/DashboardView.test.tsx` | 8 | DashboardView — P1 Chart Legibility · renders Performance Semanal chart section · renders chart with strokeWidth 2.5 for better legibility · renders chart dots for data points … |
@@ -3684,6 +3690,7 @@ _nenhum item encontrado_
 | `supabase/functions/send-scheduled-reports/__tests__/escopo-e-disparo-manual.test.ts` | 8 | send-scheduled-reports: numeros isolados por organizacao · toda consulta de metrica filtra por organization_id · agendamento sem organizacao nao envia · a conta remetente continua presa a organizacao do agendamento … |
 | `supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts` | 8 | sync do espelho · recusa rodar sem a credencial da origem · so avanca last_synced_at quando o sync termina inteiro · nao apaga linha do espelho … |
 | `e2e/protected-navigation.spec.ts` | 7 | Navegação protegida — redirecionamento · rota protegida ${route} redireciona para /login sem sessão · rota inexistente renderiza página 404 · Navegação protegida — modo demo … |
+| `scripts/inventario/mudou-conteudo.unit.mjs` | 7 | o padrao e o edges.json deste repo · so a data mudou (arquivo numa linha, como o gerador grava) -> false · mudanca real na mesma linha da data -> true · carimbo aninhado e ordem de chaves nao contam; valor aninhado conta … |
 | `src/components/lux/__tests__/AutomationsList.test.tsx` | 7 | AutomationsList · le os workflows escopados pela organizacao ativa e sem itens na lixeira · navega para a tela de automacoes pelo botao Nova · mostra botao de criar workflow no estado vazio e navega … |
 | `src/components/lux/__tests__/CompaniesView.test.tsx` | 7 | CompaniesView — P0 Mobile Actions & P1 Score Tooltip · renders the view title · renders Score column header with HelpCircle tooltip · renders export CSV button … |
 | `src/components/lux/__tests__/ErroVersusVazio.test.tsx` | 7 | erro de rede nunca vira estado vazio (A-096) · supressão de e-mail: erro aparece como falha, não como lista vazia · supressão de e-mail: sem erro continua mostrando lista vazia · pipeline: erro nas etapas não vira  … |
@@ -3771,6 +3778,7 @@ _nenhum item encontrado_
 | `supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts` | 6 | qa-ingest-run: idempotencia da ingestao · grava com a chave natural da execucao · usa upsert com conflito em run_key em vez de insert cego · deduplica chaves repetidas no mesmo corpo … |
 | `supabase/functions/workflow-engine/__tests__/eventos.test.ts` | 6 | normalizarGatilhos devolve vazio sem triggers no config · normalizarGatilhos descarta evento desconhecido e filtro malformado vira {} · normalizarGatilhos deduplica e respeita o teto · gatilhoCasa: filtro vazio casa, filtro com chave exige valor igual … |
 | `e2e/monitoring-navigation.spec.ts` | 5 | Monitoramento — demonstração · explica a ausência de dados em vez de mostrar tela vazia · Monitoramento — navegação · carrega a página com o título e as abas de monitoramento … |
+| `scripts/staged-autofix/run.unit.mjs` | 5 | corrige e formata arquivo staged com espacos no caminho · preserva alteracao nao staged do mesmo arquivo e nao adiciona WIP · rejeita erro staged mesmo se a copia nao staged ja foi corrigida · mantem divida antiga permitida pelo ratchet … |
 | `src/__tests__/aviso-alteracoes-nao-salvas.test.tsx` | 5 | aviso de alteracoes nao salvas · fica dentro do UnsavedChangesProvider em src/App.tsx · abre o aviso quando ha alteracao pendente e so entao executa a navegacao · nao abre o aviso quando nao ha alteracao pendente … |
 | `src/components/lux/__tests__/AIAgentView.stream.test.ts` | 5 | lerRespostaEmStream · usa o evento done como texto final · monta o texto pelos deltas quando nao ha done · aceita resposta JSON do formato antigo … |
 | `src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts` | 5 | blocos clicaveis abrem pelo teclado · %s declara role, tabIndex e onKeyDown · helper de teclado · abre com Enter e com Espaco, e ignora outras teclas … |
@@ -3806,15 +3814,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePapeisGlobais.test.tsx` | 5 | usePapeisGlobais (A-112) · lista os papeis pela RPC de administrador · grava a concessao com user_id e papel · propaga a recusa do banco ao revogar (ultimo administrador) … |
 | `src/hooks/__tests__/useRateLimit.registroLogin.test.ts` | 5 | checkServerRateLimit · envia purpose quando é login · não envia purpose nos demais usos · respeita o bloqueio que já valia (429), em vez de deixar passar … |
 | `src/hooks/__tests__/useRolePermissions.test.tsx` | 5 | useRolePermissions · aplica a mudanca antes da resposta do banco · desfaz a mudanca otimista e avisa quando a gravacao falha · desfaz a mudanca e avisa quando a RLS barra sem devolver erro … |
-| `src/integrations/supabase/__tests__/withOrg.trashRpc.test.ts` | 5 | lixeira passa pelas funcoes de administrador · db.trash chama lixeira_listar com org, tabela e coluna de rotulo · db.restore chama lixeira_restaurar e nao escreve na tabela · db.hardDelete chama lixeira_excluir_definitivo … |
-| `src/lib/__tests__/acaoDeAtalho.test.tsx` | 5 | acaoDeAtalho (A-090) · a tela que monta depois da navegação ainda recebe o pedido · a tela já montada recebe o pedido pelo evento · pedido de outra tela ou de outra ação é ignorado … |
-| `src/lib/__tests__/deal-stage-erros.test.ts` | 5 | mensagemDeErroDeEtapa · traduz a violacao do indice unico de nome em mensagem de negocio · mantem a mensagem original para qualquer outra falha · explica a recusa de remover estagio que ainda tem negocios … |
-| `src/lib/__tests__/demoDeals.test.ts` | 5 | funil do modo demonstracao · a tela de negocios mostra o funil em vez do aviso de demo · todo negocio aponta para uma etapa existente · tem pelo menos um negocio aberto, um ganho e um perdido … |
-| `src/lib/__tests__/motivoDeEntregaDeWebhook.test.ts` | 5 | explicarMotivoDaEntrega · explica redirecionamento para a rede interna (A-007) · explica tambem a recusa do endereco cadastrado · devolve a mensagem intacta quando o motivo nao e conhecido … |
-| `src/lib/__tests__/safe-next-path.test.ts` | 5 | safeNextPath · aceita caminho relativo same-origin · recusa destino absoluto com //, evitando open redirect · recusa URL absoluta (http) e javascript: … |
-| `src/lib/__tests__/ta[REDACTED].test.ts` | 5 | proximoVencimento · nao repete quando recurrence e none · avanca um dia, uma semana e um mes · mensal em dia 31 nao transborda para o mes seguinte … |
-| `src/lib/__tests__/tecladoDeBotao.test.ts` | 5 | tecladoComoBotao (E090) · abre com Enter · abre com Espaço e não deixa a página rolar · ignora as demais teclas … |
-| … +138 linhas — lista completa em `context.json` | | |
+| … +148 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4056,6 +4056,7 @@ _nenhum item encontrado_
 | `active` vem de quem chama: editar um relatorio pausado nao pode | `src/hooks/useScheduledReports.ts` |
 | perfil, `get_warmup_slot` barra o envio diario acima do limite, fora da | `src/hooks/useWarmupProfile.ts` |
 | * Limite do dia para um dia do ramp-up: start + incremento*(dia-1), truncado em max. */ | `src/hooks/useWarmupProfile.ts` |
+| hoje. Somente leitura - quem grava o contador e `consume_warmup_slot` pela | `src/hooks/useWarmupProfile.ts` |
 | `any`, modelamos apenas o contrato realmente usado pelo wrapper e a cadeia de | `src/integrations/supabase/withOrg.ts` |
 | ou apenas por edge functions / admin). Ficam sob RLS específica e NÃO | `src/integrations/supabase/withOrg.ts` |
 | destino deve executar assim que montar. | `src/lib/acaoDeAtalho.ts` |
@@ -4209,5 +4210,4 @@ _nenhum item encontrado_
 | `json.result as T` são **conversão de tipo**, não validação — o TypeScript | `supabase/functions/_shared/forma-resposta.ts` |
 | * Parser CSV mínimo RFC 4180 — trata aspas e vírgulas dentro de campos. | `supabase/functions/_shared/gmaps-mapper.ts` |
 | prazo em vez de a função dormir esperando. | `supabase/functions/_shared/hiker-client.ts` |
-| - Mesma tupla (organization_id, target_type, target_value normalizado, limit) | `supabase/functions/_shared/instagram-config-hash.ts` |
-| … +323 linhas — lista completa em `context.json` | |
+| … +324 linhas — lista completa em `context.json` | |

@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 458,
+ "total": 459,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 434
+  "unit": 435
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 396
+   "arquivos": 397
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -256,7 +256,7 @@
   {
    "arquivo": "scripts/regras_negocio/test_generate.py",
    "tipo": "pytest",
-   "linhas": 164,
+   "linhas": 192,
    "testa": [],
    "casos": 0
   },
@@ -1629,6 +1629,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/lux/settings/__tests__/WarmupPanel.progresso.test.tsx",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/components/lux/settings/WarmupPanel.tsx",
+    "src/hooks/useWarmupProfile.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
    "tipo": "unit",
    "linhas": 88,
@@ -1883,12 +1893,12 @@
   {
    "arquivo": "src/hooks/__tests__/useKeyboardShortcuts.test.ts",
    "tipo": "unit",
-   "linhas": 72,
+   "linhas": 125,
    "testa": [
     "src/hooks/useKeyboardShortcuts.ts",
     "src/hooks/useNavigationHistory.ts"
    ],
-   "casos": 8
+   "casos": 11
   },
   {
    "arquivo": "src/hooks/__tests__/useLeadScoreModel.test.ts",
@@ -4408,6 +4418,7 @@
   "src/components/lux/settings/RLSDiscoveryView.tsx": 1,
   "src/components/lux/settings/RestosDeEmpresaApagadaCard.tsx": 1,
   "src/components/lux/settings/ScimPanel.tsx": 1,
+  "src/components/lux/settings/WarmupPanel.tsx": 1,
   "src/components/lux/stakeholders/StakeholderCard.tsx": 1,
   "src/components/lux/stakeholders/StakeholderEditDialog.tsx": 1,
   "src/components/lux/stakeholders/stakeholder-form-utils.ts": 1,
@@ -4486,6 +4497,7 @@
   "src/hooks/useStatusPage.ts": 3,
   "src/hooks/useUnsavedChanges.tsx": 1,
   "src/hooks/useVirtualCompanies.ts": 4,
+  "src/hooks/useWarmupProfile.ts": 1,
   "src/hooks/useWebScrape.ts": 1,
   "src/hooks/useWebhooks.ts": 2,
   "src/hooks/useWeeklyPerformance.ts": 2,
@@ -4794,7 +4806,6 @@
    "src/hooks/useTentativasLogin.ts",
    "src/hooks/useThemeColors.ts",
    "src/hooks/useVirtualization.ts",
-   "src/hooks/useWarmupProfile.ts",
    "src/hooks/useWorkflowRunEvents.ts"
   ],
   "edges": [
