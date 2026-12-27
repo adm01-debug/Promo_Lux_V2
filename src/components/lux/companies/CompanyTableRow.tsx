@@ -8,6 +8,7 @@ import { SafeHTML } from "@/components/lux/SafeHTML";
 import { EmailVerifyBadge } from "@/components/lux/lusha/EmailVerifyBadge";
 import { getScoreTextClass, getScoreBgClass, lifecycleLabel, lifecycleBadgeClass, type LifecycleStage } from "@/components/lux/company-filters-utils";
 import { SeloVisibilidade } from "@/components/lux/SeloVisibilidade";
+import { tecladoComoBotao } from "@/lib/tecladoDeBotao";
 
 interface Company {
   id: string;
@@ -68,12 +69,27 @@ export const CompanyTableRow = ({ company, index, isSelected, searchQuery, onSel
     transition={{ delay: index * 0.02 }}
     className={`hover:bg-secondary/20 transition-colors group cursor-pointer ${isSelected ? "bg-primary/5" : ""}`}
     onClick={() => onOpen(company)}
+    role="button"
+    tabIndex={0}
+    aria-label={`Abrir ${company.name || "empresa"}`}
+    onKeyDown={tecladoComoBotao(() => onOpen(company))}
   >
     <td className="p-3" onClick={(e) => e.stopPropagation()}>
       <Checkbox checked={isSelected} onCheckedChange={onSelect} className="h-4 w-4" />
     </td>
-    <td className="p-3" onClick={(e) => { e.stopPropagation(); onToggleStar(company.id, !company.starred); }}>
-      <Star className={`h-4 w-4 cursor-pointer transition-all duration-200 hover:scale-125 ${company.starred ? "text-primary fill-primary" : "text-muted-foreground hover:text-primary/50"}`} />
+    <td className="p-3" onClick={(e) => e.stopPropagation()}>
+      <button
+        type="button"
+        // `h-7 w-7` igual aos outros icones de acao da linha: o alvo de clique
+        // era a celula inteira, e um <button> sem tamanho encolheria para 16px.
+        className="inline-flex h-7 w-7 items-center justify-center rounded-md hover:bg-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        aria-pressed={company.starred}
+        aria-label={company.starred ? `Desfavoritar ${company.name}` : `Favoritar ${company.name}`}
+        title={company.starred ? "Desfavoritar" : "Favoritar"}
+        onClick={() => onToggleStar(company.id, !company.starred)}
+      >
+        <Star className={`h-4 w-4 cursor-pointer transition-all duration-200 hover:scale-125 ${company.starred ? "text-primary fill-primary" : "text-muted-foreground hover:text-primary/50"}`} aria-hidden="true" />
+      </button>
     </td>
     <td className="p-3">
       <div className="flex items-center gap-2">

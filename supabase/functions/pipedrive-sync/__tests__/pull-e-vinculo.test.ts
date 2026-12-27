@@ -1,5 +1,5 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { organizacoesAlteradas } from "./pipedrive.ts";
+import { organizacoesAlteradas } from "../pipedrive.ts";
 
 // G6 / R3.6: o Pipedrive era mao unica. O pull depende de duas coisas que o
 // teste fixa: o filtro `since` ir para a API certa (`organizations/collection`,

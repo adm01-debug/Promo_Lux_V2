@@ -10,54 +10,40 @@ import { useQueryClient } from "@tanstack/react-query";
 import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { supabase } from "@/integrations/supabase/client";
 import { companySchema } from "@/lib/schemas/company";
-
-/** Colunas aceitas no CSV (case-insensitive). Aliases → campo canônico. */
-const COLUMN_ALIASES: Record<string, string> = {
-  nome: "name", name: "name", empresa: "name", razao_social: "name",
-  cnpj: "cnpj",
-  setor: "sector", sector: "sector", segmento: "sector",
-  localizacao: "location", location: "location", cidade: "location", local: "location",
-  email: "email", "e-mail": "email",
-  telefone: "phone", phone: "phone", fone: "phone",
-  website: "website", site: "website", url: "website",
-  linkedin: "linkedin_url", linkedin_url: "linkedin_url",
-  instagram: "instagram_url", instagram_url: "instagram_url",
-  funcionarios: "employees", employees: "employees",
-  faturamento: "revenue", revenue: "revenue",
-  descricao: "description", description: "description",
-};
-
-/** Parser CSV simples com suporte a aspas e vírgulas dentro de campos. */
-function parseCSV(text: string): string[][] {
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let field = "";
-  let inQuotes = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (inQuotes) {
-      if (c === '"') {
-        if (text[i + 1] === '"') { field += '"'; i++; }
-        else inQuotes = false;
-      } else field += c;
-    } else if (c === '"') inQuotes = true;
-    else if (c === ",") { row.push(field); field = ""; }
-    else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(field); field = "";
-      if (row.some((v) => v.trim() !== "")) rows.push(row);
-      row = [];
-    } else field += c;
-  }
-  if (field !== "" || row.length) { row.push(field); if (row.some((v) => v.trim() !== "")) rows.push(row); }
-  return rows;
-}
+import {
+  COMPANY_IMPORT_FIELDS, decodeCsv, parseCsv, suggestMapping, type CompanyImportField,
+} from "@/lib/csv-import";
 
 interface ImportResult {
   inserted: number;
   skipped: number;
   invalid: number;
   errors: string[];
+}
+
+/** Arquivo lido, aguardando o passo "Conferir colunas". */
+interface PendingImport {
+  fileName: string;
+  rows: string[][];
+  mapping: (CompanyImportField | null)[];
+}
+
+const PAGE_SIZE = 1000;
+
+/** Lê todas as empresas em páginas: o servidor limita as linhas por resposta. */
+async function fetchExistingCompanies() {
+  const all: { name: string; cnpj: string | null }[] = [];
+  for (;;) {
+    const { data, error } = await db
+      .from("companies")
+      .select("name, cnpj")
+      .order("id")
+      .range(all.length, all.length + PAGE_SIZE - 1);
+    if (error) throw error;
+    // Só a página vazia encerra: o teto do servidor pode ser menor que PAGE_SIZE.
+    if (!data?.length) return all;
+    all.push(...data);
+  }
 }
 
 export const ImportCompaniesDialog = () => {
@@ -67,6 +53,7 @@ export const ImportCompaniesDialog = () => {
   const [open, setOpen] = useState(false);
   const [importing, setImporting] = useState(false);
   const [result, setResult] = useState<ImportResult | null>(null);
+  const [pending, setPending] = useState<PendingImport | null>(null);
 
   const { data: history } = useQuery({
     queryKey: ["bulk_imports-history"],
@@ -86,27 +73,46 @@ export const ImportCompaniesDialog = () => {
     },
   });
 
+  const showError = (e: unknown) => {
+    const message = e instanceof Error ? e.message : String(e);
+    toast({ title: "Erro na importação", description: message, variant: "destructive" });
+  };
+
   const handleFile = async (file: File) => {
-    setImporting(true);
     setResult(null);
+    setPending(null);
+    try {
+      const rows = parseCsv(decodeCsv(await file.arrayBuffer()));
+      if (rows.length < 2) throw new Error("CSV vazio ou sem linhas de dados.");
+      setPending({ fileName: file.name, rows, mapping: suggestMapping(rows[0], rows.slice(1)) });
+    } catch (e) {
+      showError(e);
+    } finally {
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  };
+
+  /** Troca o campo de uma coluna; um campo só pode vir de uma coluna. */
+  const setColumnField = (column: number, field: CompanyImportField | null) => {
+    setPending((p) => p && {
+      ...p,
+      mapping: p.mapping.map((current, i) => {
+        if (i === column) return field;
+        return current === field ? null : current;
+      }),
+    });
+  };
+
+  const handleImport = async ({ fileName, rows, mapping }: PendingImport) => {
+    setImporting(true);
     try {
       const orgId = getActiveOrgId();
       if (!orgId) throw new Error("Nenhuma organização ativa.");
 
-      const text = await file.text();
-      const rows = parseCSV(text);
-      if (rows.length < 2) throw new Error("CSV vazio ou sem linhas de dados.");
-
-      // Mapeia cabeçalho → campos canônicos
-      const header = rows[0].map((h) => COLUMN_ALIASES[h.trim().toLowerCase()] ?? null);
-      if (!header.includes("name")) {
-        throw new Error("CSV precisa de uma coluna de nome (ex: 'nome' ou 'name').");
-      }
-
       // Empresas existentes para dedup (por CNPJ e por nome)
-      const { data: existing } = await db.from("companies").select("name, cnpj");
-      const existingCnpj = new Set((existing ?? []).map((c: { cnpj: string | null }) => c.cnpj?.replace(/\D/g, "")).filter(Boolean));
-      const existingNames = new Set((existing ?? []).map((c: { name: string }) => c.name.trim().toLowerCase()));
+      const existing = await fetchExistingCompanies();
+      const existingCnpj = new Set(existing.map((c) => c.cnpj?.replace(/\D/g, "")).filter(Boolean));
+      const existingNames = new Set(existing.map((c) => c.name.trim().toLowerCase()));
 
       const toInsert: Record<string, unknown>[] = [];
       const seenInBatch = new Set<string>();
@@ -114,7 +120,7 @@ export const ImportCompaniesDialog = () => {
 
       for (let r = 1; r < rows.length; r++) {
         const record: Record<string, string> = {};
-        header.forEach((field, idx) => {
+        mapping.forEach((field, idx) => {
           if (field) record[field] = (rows[r][idx] ?? "").trim();
         });
 
@@ -168,7 +174,7 @@ export const ImportCompaniesDialog = () => {
           user_id: userData.user?.id,
           organization_id: orgId,
           entity: "companies",
-          file_name: file.name,
+          file_name: fileName,
           total_rows: rows.length - 1,
           inserted_count: res.inserted,
           skipped_count: res.skipped,
@@ -180,6 +186,7 @@ export const ImportCompaniesDialog = () => {
         console.warn("bulk_imports log falhou:", logEx);
       }
 
+      setPending(null);
       setResult(res);
       queryClient.invalidateQueries({ queryKey: ["companies-list"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
@@ -189,16 +196,14 @@ export const ImportCompaniesDialog = () => {
         description: `${res.inserted} adicionada(s), ${res.skipped} duplicada(s) ignorada(s), ${res.invalid} inválida(s).`,
       });
     } catch (e) {
-      const message = e instanceof Error ? e.message : String(e);
-      toast({ title: "Erro na importação", description: message, variant: "destructive" });
+      showError(e);
     } finally {
       setImporting(false);
-      if (fileRef.current) fileRef.current.value = "";
     }
   };
 
   return (
-    <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (!o) setResult(null); }}>
+    <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (!o) { setResult(null); if (!importing) setPending(null); } }}>
       <DialogTrigger asChild>
         <Button variant="outline" className="gap-2 text-sm">
           <Upload className="h-4 w-4" /> Importar CSV
@@ -208,8 +213,8 @@ export const ImportCompaniesDialog = () => {
         <DialogHeader>
           <DialogTitle>Importar empresas via CSV</DialogTitle>
           <DialogDescription>
-            O arquivo deve ter uma linha de cabeçalho. Colunas reconhecidas: nome, cnpj, setor,
-            localização, email, telefone, website, linkedin, instagram, funcionários, faturamento, descrição.
+            O arquivo deve ter uma linha de cabeçalho e pode ser separado por vírgula, ponto e vírgula
+            ou tabulação. Antes de gravar, você confere o campo de cada coluna.
             Duplicadas (por CNPJ ou nome) são ignoradas automaticamente.
           </DialogDescription>
         </DialogHeader>
@@ -217,12 +222,46 @@ export const ImportCompaniesDialog = () => {
         <input
           ref={fileRef}
           type="file"
-          accept=".csv,text/csv"
+          accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values"
           className="hidden"
           onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }}
         />
 
-        {result ? (
+        {pending ? (
+          <div className="space-y-2 py-2">
+            <h3 className="text-sm font-medium">Conferir colunas</h3>
+            <ul className="max-h-[40vh] space-y-2 overflow-y-auto pr-1">
+              {pending.rows[0].map((column, i) => {
+                const label = column.trim() || `Coluna ${i + 1}`;
+                return (
+                  <li key={i} className="flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="truncate text-sm">{label}</p>
+                      <p className="truncate text-xs text-muted-foreground">
+                        {pending.mapping[i] ? `Ex.: ${pending.rows[1][i] ?? ""}` : "não importada"}
+                      </p>
+                    </div>
+                    <select
+                      aria-label={`Campo da coluna ${label}`}
+                      className="h-9 w-40 shrink-0 rounded-md border border-input bg-background px-2 text-sm"
+                      value={pending.mapping[i] ?? ""}
+                      disabled={importing}
+                      onChange={(e) => setColumnField(i, (e.target.value || null) as CompanyImportField | null)}
+                    >
+                      <option value="">Ignorar</option>
+                      {Object.entries(COMPANY_IMPORT_FIELDS).map(([value, text]) => (
+                        <option key={value} value={value}>{text}</option>
+                      ))}
+                    </select>
+                  </li>
+                );
+              })}
+            </ul>
+            {!pending.mapping.includes("name") && (
+              <p className="text-xs text-warning">Escolha qual coluna é o nome da empresa.</p>
+            )}
+          </div>
+        ) : result ? (
           <div className="space-y-2 py-2">
             <div className="flex items-center gap-2 text-sm text-success">
               <CheckCircle2 className="h-4 w-4" /> {result.inserted} empresa(s) importada(s)
@@ -249,10 +288,25 @@ export const ImportCompaniesDialog = () => {
         )}
 
         <DialogFooter>
-          <Button onClick={() => fileRef.current?.click()} disabled={importing} className="gap-2">
-            {importing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
-            {importing ? "Importando..." : result ? "Importar outro arquivo" : "Escolher arquivo"}
+          <Button
+            variant={pending ? "outline" : "default"}
+            onClick={() => fileRef.current?.click()}
+            disabled={importing}
+            className="gap-2"
+          >
+            <Upload className="h-4 w-4" />
+            {pending ? "Trocar arquivo" : result ? "Importar outro arquivo" : "Escolher arquivo"}
           </Button>
+          {pending && (
+            <Button
+              onClick={() => handleImport(pending)}
+              disabled={importing || !pending.mapping.includes("name")}
+              className="gap-2"
+            >
+              {importing && <Loader2 className="h-4 w-4 animate-spin" />}
+              {importing ? "Importando..." : `Importar ${pending.rows.length - 1} linha(s)`}
+            </Button>
+          )}
         </DialogFooter>
 
         {!!(history ?? []).length && (
