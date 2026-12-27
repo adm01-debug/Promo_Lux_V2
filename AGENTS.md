@@ -91,6 +91,9 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   `supabase/migrations/` (**merge em `main` aplica no banco de produção**, pelo Supabase Branching, não pelo
   `db-migrations.yml`, cujo `apply` é `workflow_dispatch` manual — ver `banco.md`); `.github/workflows/`,
   segredos, `.env`; deleção de dado, arquitetura ou custo; conflito com PR de outro agente.
+- **Trava de banco:** PR que toca em `supabase/migrations/` só entra com o rótulo `liberado-<7 primeiros do commit>`
+  do commit atual, posto pelo coordenador (`claude/joaquim-x`). Commit novo pede rótulo novo. Não ponha o rótulo
+  você mesmo: peça. PR sem banco passa sozinha (`.github/workflows/liberacao-banco.yml`).
 - Conflito: rebase em `main`; `--force-with-lease` só na sua branch.
 - Merge em `main` = **deploy em produção pela Vercel** (`docs/agentes/lovable-deploy.md`): confira e reporte. Quebrou? `docs/agentes/volta-atras.md`.
 - Hermes/multi-agente: isolamento por worktree é obrigatório — ver `.hermes.md`.

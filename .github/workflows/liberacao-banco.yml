@@ -1,0 +1,73 @@
+name: Liberacao de banco
+
+# Entrar na main pode aplicar migration em produção. Por isso, entrega que toca em
+# supabase/migrations só passa com o rótulo "liberado-<7 primeiros do commit>" igual ao
+# commit atual da PR; commit novo pede rótulo novo. Quem libera é o coordenador
+# (claude/joaquim-x). Sem banco, passa sozinha.
+#
+# pull_request_target: vale sempre a versão deste arquivo que está na main, então uma PR não
+# consegue afrouxar a própria trava. Nenhum código da PR é baixado nem executado.
+
+on:
+  pull_request_target:
+    branches: [main]
+    types:
+      [
+        opened,
+        reopened,
+        synchronize,
+        edited,
+        ready_for_review,
+        labeled,
+        unlabeled,
+      ]
+
+permissions: {}
+
+# Rótulo que não é de liberação fica em grupo próprio, para não cancelar a avaliação.
+concurrency:
+  group: liberacao-banco-${{ github.event.pull_request.number }}-${{ github.event.label && !startsWith(github.event.label.name, 'liberado-') && github.run_id || 'avaliar' }}
+  cancel-in-progress: true
+
+jobs:
+  avaliar:
+    name: Avaliar entrega com banco
+    if: ${{ !github.event.label || startsWith(github.event.label.name, 'liberado-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      pull-requests: read
+      statuses: write
+    steps:
+      - name: Publicar o resultado em "Liberacao de banco"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          for _ in 1 2 3; do
+            pr=$(gh api "repos/$REPO/pulls/$PR")
+            sha=$(jq -r .head.sha <<<"$pr")
+            total=$(jq -r .changed_files <<<"$pr")
+            arquivos=$(gh api --paginate "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[] | "/" + .filename, (.previous_filename // empty | "de:/" + .)')
+            lidos=$(grep -c '^/' <<<"$arquivos" || true)
+            [ "$lidos" -ge "$total" ] && break
+            sleep 3
+          done
+          if [ "$(gh api "repos/$REPO/pulls/$PR" --jq .head.sha)" != "$sha" ]; then
+            echo "Chegou commit novo durante a leitura; a avaliação dele vem em seguida."
+            exit 0
+          fi
+          rotulo="liberado-${sha:0:7}"
+          # Só a pasta de migrations do projeto; cópia em docs/ ou em pasta de resgate não conta.
+          # Lista incompleta (o GitHub mostra até 3.000 arquivos) conta como entrega com banco.
+          if [ "$lidos" -ge "$total" ] && ! grep -qE '^(de:)?/((site-supabase/)?supabase/migrations(/|$)|\.github/workflows/liberacao-banco\.yml$)' <<<"$arquivos"; then
+            estado=success texto="sem banco"
+          elif jq -e --arg r "$rotulo" 'any(.labels[]; .name == $r)' <<<"$pr" >/dev/null; then
+            estado=success texto="entrega com banco liberada: $rotulo"
+          else
+            estado=failure texto="entrega com banco: peça ao coordenador (claude/joaquim-x)"
+          fi
+          gh api -X POST "repos/$REPO/statuses/$sha" -f context="Liberacao de banco" -f state="$estado" -f description="$texto" --silent
+          echo "PR $PR, commit ${sha:0:7}: $estado, $texto"
