@@ -15,3 +15,6 @@
 # (medido: 0 funcoes public sem has_function_privilege('service_role', oid, 'EXECUTE')).
 # A baseline continua existindo para que uma divida nova apareca como erro e possa
 # ser declarada aqui com consciencia.
+
+# chamar_edge (A-141): de proposito. So o dono do banco executa; quem chama e o pg_cron.
+chamar_edge

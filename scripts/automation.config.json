@@ -30,6 +30,14 @@
   },
   "registrations": [
     {
+      "id": "legacy-seed-e2e-local",
+      "kind": "legacy",
+      "files": ["scripts/ci/seed-e2e-local.mjs"],
+      "manual": ["node", "scripts/ci/seed-e2e-local.mjs"],
+      "triggers": ["manual"],
+      "reason": "Semente do Supabase local das suites E2E, chamada por edge-tests-daily.yml; o dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-check-view-security-definer",
       "kind": "legacy",
       "files": ["scripts/check-view-security-definer.sh"],
