@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { getSeniority, getScoreGradient, getInitials } from "./stakeholder-utils";
 import { Flame, Snowflake, ThermometerSun } from "lucide-react";
 import { tecladoComoBotao } from "@/lib/tecladoDeBotao";
+import { ContactHistory } from "./ContactHistory";
 
 interface Stakeholder {
   id: string;
@@ -168,6 +169,11 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
           ))}
         </div>
       )}
+
+      {/* E100: o historico so entra na arvore quando o cartao esta aberto - a
+          lista de contatos pode ter centenas de cartoes e cada gaveta monta
+          proprio hook. */}
+      {isExpanded && <ContactHistory stakeholderId={s.id} email={s.email} aberto={isExpanded} />}
     </motion.div>
   );
 };
