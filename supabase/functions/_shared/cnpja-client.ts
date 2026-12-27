@@ -32,11 +32,12 @@ export class CnpjaError extends Error {
   constructor(
     public readonly errorClass: CnpjaErrorClass,
     message: string,
-    public readonly cause?: unknown,
+    public override readonly cause?: unknown,
   ) {
     super(message);
     this.name = "CnpjaError";
   }
+
   get retryable(): boolean {
     return true;
   }
