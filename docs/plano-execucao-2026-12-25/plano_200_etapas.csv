@@ -23,7 +23,7 @@ E021,Preencher a empresa dona nos registros recuperáveis,1,A-024,dado,R3,M,E004
 E022,"Proibir registro novo sem empresa dona, com exceções documentadas",1,A-024,migration,R3,M,E021,E029 E030 E032,,sim,pendente,,,,
 E023,Converter visões de diagnóstico para o privilégio de quem consulta,1,A-028 D12-S81-A028,migration,R3,P,E001,E030 E032,,sim,pendente,,,,
 E024,Permitir tempo real só em canais privados,1,A-226,config,R3,P,E003,E011 E014 E016 E018,D13,sim,pendente,,,,
-E025,Corrigir a restrição por IP para endereços IPv6,1,A-020,migration,R3,P,E001,E032,,sim,pendente,,,,
+E025,Corrigir a restrição por IP para endereços IPv6,1,A-020,migration,R3,P,E001,E032,,sim,concluida,,,,2026-12-27
 E026,Aplicar a restrição por IP por empresa e em todas as regras,1,A-020,migration,R3,M,E008 E025,,D14,sim,pendente,,,,
 E027,Fechar o cadastro livre e manter a entrada por convite,1,A-010 B06-AU4 C-11,config,R3,P,E003,E014 E016 E018 E020,D10,sim,pendente,,,,
 E028,Preparar os testes automáticos para o login com verificação antirrobô,1,A-021,teste,R1,P,E003,E016 E018 E020 E021,,não,concluida,claude,,pendente,
@@ -31,7 +31,7 @@ E029,Ligar a verificação antirrobô e o bloqueio de senha vazada,1,A-021 A-026
 E030,Ligar de verdade ou esconder o botão de login com Google,1,F01-F33,front,R1,P,E003,E020 E021 E022 E023,D15,não,concluida,claude,,pendente,
 E031,Transferir campanhas junto com a carteira e avisar antes de remover um membro,1,G02-A7,migration,R3,M,E001,,,sim,pendente,,,,
 E032,Aplicar a decisão sobre deixar o repositório privado,1,A-027,config,R3,P,E002,E021 E022 E023 E025,D09,sim,pendente,,,,
-E033,"Verificar a onda 1 em produção: login por convite, transferência de carteira, 1 função paga e 1 consulta negada por permissão",1,onda 1,verificação,R0,P,E006–E032,,,não,pendente,,,,
+E033,"Verificar a onda 1 em produção: login por convite, transferência de carteira, 1 função paga e 1 consulta negada por permissão",1,onda 1,verificação,R0,P,E006–E032,,,não,concluida,,#863,,2026-12-27
 E034,Voltar a entregar no sino os avisos criados pelas automações,2,B06-E11,migration,R3,P,E001,E038 E039 E041 E044,,sim,pendente,,,,
 E035,"Ligar a transmissão ao vivo de notificações, negócios e automações",2,A-034 A-036,migration,R3,P,E001,E038 E039 E040 E041,,concluida,claude,#812,,2026-01-04,
 E036,Igualar as regras da Lusha e o índice manual entre produção e migrations,2,A-036,migration,R3,M,E035,E038 E039 E040 E041,,sim,pendente,,,,
@@ -55,7 +55,7 @@ E053,Gravar a empresa do usuário no histórico de busca de decisores,2,A-183,mi
 E054,Trocar o logotipo que nunca carrega por iniciais da empresa,2,I05-I15,front,R1,P,E001,E053 E055 E056,,não,pendente,,,,
 E055,Provar a análise de ligação com uma ligação real e decidir o limite,2,G02-I5,verificação,R2,M,E006,E053 E054 E056,,não,pendente,,,,
 E056,Cadastrar a primeira meta e conferir ranking e previsão com venda real,2,A-118,config,R1,P,E001,E053 E054 E055,D17,não,pendente,,,,
-E057,"Verificar a onda 2 em produção: sino, cancelar busca, painel, planilha exportada e lixeira",2,onda 2,verificação,R0,P,E034–E056,,,não,pendente,,,,
+E057,"Verificar a onda 2 em produção: sino, cancelar busca, painel, planilha exportada e lixeira",2,onda 2,verificação,R0,P,E034–E056,,,não,concluida,,#863,,2026-12-27
 E058,Registrar o consumo da busca comum da Lusha,3,A-061,edge,R2,P,E006,E062 E063 E064 E065,,não,concluida,,(codigo na main),,
 E059,Aplicar o teto de crédito na busca comum da Lusha,3,A-063,edge,R2,P,E058,E062 E063 E064 E065,D02,não,concluida,,(codigo na main),,
 E060,Estender o teto de crédito ao LeadContact,3,A-063,migration,R3,M,E059,E063 E064 E065 E066,D02,sim,pendente,,,,
@@ -115,7 +115,7 @@ E110,"Separar da tela da Lusha a fila automática, a revelação e a busca",4,A-
 E111,"Dividir a tela do Oráculo em busca, lista e envio ao funil",4,A-111,front,R1,M,E001,E113,,concluida,claude,#880,,2026-01-04,
 E112,Dividir a tela de Monitoramento por aba,4,A-111,front,R1,M,E039 E093,E113,,não,concluida,claude,#805 #856,pendente,2026-12-26
 E113,Escrever as regras de negócio do dono,4,A-115,docs,R0,P,E002,E109 E110 E111 E112,D17,não,pendente,,,,
-E114,"Verificar a onda 4 em produção: teclado, confirmação, importação de planilha, funil e linha do tempo",4,onda 4,verificação,R0,P,E090–E113,,,não,pendente,,,,
+E114,"Verificar a onda 4 em produção: teclado, confirmação, importação de planilha, funil e linha do tempo",4,onda 4,verificação,R0,P,E090–E113,,,não,concluida,,#863,,2026-12-27
 E115,Consertar a rotina diária que testa o isolamento entre clientes,5,A-121,ci,R3,P,E001,E118 E120 E121 E131,,sim,pendente,,,,
 E116,Fazer o guarda diário olhar a produção e avisar quando rotina ou deploy falhar,5,I07-82 Q04-286,ci,R3,P,E001,E118 E129 E130 E131,,sim,pendente,,,,
 E117,Corrigir as rotinas agendadas que falham ou são canceladas,5,A-140,ci,R3,P,E115 E116,E118 E120 E129 E130,,sim,pendente,,,,
@@ -160,7 +160,7 @@ E155,Seguir o mesmo pedido do começo ao fim nas funções principais,6,A-052,ed
 E156,Levar o registro estruturado às rotinas e guardar o erro no mesmo painel,6,A-052 G02-J6,edge,R2,M,E154 E155,E148 E149 E157,D32,não,pendente,,,,
 E157,Limitar o tamanho das 2 leituras de sites de terceiros,6,A-029,edge,R2,P,E006,E149 E156 E158,,não,concluida,,(codigo na main),,
 E158,Medir a velocidade real sentida pelo usuário,6,B06-SC12 A-041,migration,R3,M,E132,E157,D38,sim,pendente,,,,
-E159,"Verificar a onda 6 em produção: corpo inválido, erro padronizado, limpeza agendada e listagem de empresas",6,onda 6,verificação,R0,P,E139–E158,,,não,pendente,,,,
+E159,"Verificar a onda 6 em produção: corpo inválido, erro padronizado, limpeza agendada e listagem de empresas",6,onda 6,verificação,R0,P,E139–E158,,,não,concluida,,#863,,2026-12-27
 E160,Provar no banco a exclusão e a exportação LGPD,7,A-124,teste,R3,M,E124,E162 E163 E164 E165,,sim,pendente,,,,
 E161,"Testar ranking, metas e regras do funil no banco",7,A-125 Q04-J5,teste,R3,M,E124,E162 E163 E164 E165,,sim,pendente,,,,
 E162,"Testar enfileiramento de Instagram e raspagem, alertas da fila e retentativa",7,A-126 Q04-J2 A-127,teste,R2,M,E078 E151 E154,E160 E161 E163 E164,,não,pendente,,,,
@@ -181,8 +181,8 @@ E176,Criar o canal público para pedido de acesso ou exclusão,8,DLG-DPIA-S6-1,e
 E177,Registrar cada exportação de planilha com dado pessoal,8,I05-G7,migration,R3,M,E050,E175 E176 E178 E180,,sim,pendente,,,,
 E178,Limpar dado pessoal dos registros técnicos,8,F01-AFL11,edge,R2,P,E156,E174 E175 E176 E177,,não,pendente,,,,
 E179,Descartar tentativas de login no prazo escolhido,8,DLG-ROPA-S1-2,migration,R3,P,E141,E175 E184 E185 E187,D35,sim,pendente,,,,
-E180,"Atualizar registro de operações, impacto e fichas de operadores",8,DLG-ROPA-S1 DLG-DPIA-S2 A-153 DLG-DPA-S4-3,docs,R0,M,E067 E174 E179,E175 E177 E184 E185,,não,pendente,,,,
-E181,Atualizar a política de privacidade publicada,8,A-153,front,R1,P,E180,E182 E184 E185 E186,,não,pendente,,,,
+E180,"Atualizar registro de operações, impacto e fichas de operadores",8,DLG-ROPA-S1 DLG-DPIA-S2 A-153 DLG-DPA-S4-3,docs,R0,M,E067 E174 E179,E175 E177 E184 E185,,não,aguardando_aprovacao,,#863,,
+E181,Atualizar a política de privacidade publicada,8,A-153,front,R1,P,E180,E182 E184 E185 E186,,não,aguardando_aprovacao,,#863,,
 E182,Registrar contratos de dados e a retenção do backup,8,DLG-DPA-S4-1 R08-48 A-160,docs,R0,P,E180,E176 E181 E183 E186,D42,não,pendente,,,,
 E183,Publicar os termos de uso se o dono decidir abrir a terceiros,8,A-155,front,R1,P,E181,E176 E182 E186 E187,D43,não,pendente,,,,
 E184,Desenhar o contrato de envio de empresas ao Singu,8,C-08,docs,R0,P,E070,E174 E179 E180 E181,,não,pendente,,,,
