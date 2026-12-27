@@ -36,6 +36,7 @@ const makeSnapshot = (over: Partial<FakeDbSnapshot> = {}): FakeDbSnapshot => ({
 });
 
 const estado = vi.hoisted(() => ({
+  argsLatencia: [] as unknown[][],
   latency: [] as Array<Record<string, unknown>>,
   trend: [] as Array<Record<string, unknown>>,
   db: [] as unknown[],
@@ -46,8 +47,14 @@ const estado = vi.hoisted(() => ({
 }));
 
 vi.mock("@/hooks/useApiLatency", () => ({
-  useApiLatency: () => ({ data: estado.latency, isLoading: false }),
-  useApiLatencyTrend: () => ({ data: estado.trend, isLoading: false }),
+  useApiLatency: (...args: unknown[]) => {
+    estado.argsLatencia.push(args);
+    return { data: estado.latency, isLoading: false };
+  },
+  useApiLatencyTrend: (...args: unknown[]) => {
+    estado.argsLatencia.push(args);
+    return { data: estado.trend, isLoading: false };
+  },
   latencySeverity: (stat: { p95_ms: number; error_rate: number }) =>
     stat.p95_ms >= 1500 || stat.error_rate >= 5
       ? "critical"
@@ -87,6 +94,7 @@ vi.mock("@/hooks/usePiiRules", async (importOriginal) => {
 });
 
 beforeEach(() => {
+  estado.argsLatencia = [];
   estado.latency = [];
   estado.trend = [];
   estado.db = [];
@@ -105,6 +113,12 @@ class ResizeObserverStub {
 vi.stubGlobal("ResizeObserver", ResizeObserverStub);
 
 describe("MonitoringView com fontes reais", () => {
+  it("a saúde da API inclui o teste automático, que detecta a API fora do ar", () => {
+    render(<MonitoringView />);
+    expect(estado.argsLatencia).toContainEqual([24, 20, true]);
+    expect(estado.argsLatencia).toContainEqual([24, 60, true]);
+  });
+
   it("sem nenhuma fonte: selo fica em 'Sem dados' e não promete saúde", () => {
     render(<MonitoringView />);
     expect(screen.getByText("Status do Sistema")).toBeInTheDocument();

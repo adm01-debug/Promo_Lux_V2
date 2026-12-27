@@ -74,8 +74,9 @@ export const MonitoringView = memo(() => {
   const { data: uptimeDays } = usePublicUptime(30);
   const { data: dbSnapshots, isLoading: loadingDb } = useDbHealth();
   const { data: dlq, isLoading: loadingDlq } = useDlqHealth();
-  const { data: latencyStats, isLoading: loadingLatency } = useApiLatency(24, 20);
-  const { data: latencyTrend } = useApiLatencyTrend(24, 60);
+  // Saúde da API: inclui o teste automático, que é a sonda quando não há cliente chamando.
+  const { data: latencyStats, isLoading: loadingLatency } = useApiLatency(24, 20, true);
+  const { data: latencyTrend } = useApiLatencyTrend(24, 60, true);
   const { data: auditTrail, isLoading: loadingAudit, isError: auditFailed, refetch: refetchAudit } = useAuditTrail({ ...DEFAULT_AUDIT_FILTERS, pageSize: 10 });
   const auditLogs = auditTrail?.rows ?? [];
 
@@ -172,7 +173,7 @@ export const MonitoringView = memo(() => {
             <div className="text-2xl font-bold">{loadingLatency ? "..." : fmtPct(errorRate)}</div>
             <p className="text-xs text-muted-foreground">
               {totalRequests > 0
-                ? `${totalErrors} erro(s) em ${totalRequests} requisição(ões) nas últimas 24 h`
+                ? `${totalErrors} erro(s) em ${totalRequests} requisição(ões), com o teste automático, em 24 h`
                 : "Nenhuma requisição registrada em 24 h"}
             </p>
           </CardContent>
