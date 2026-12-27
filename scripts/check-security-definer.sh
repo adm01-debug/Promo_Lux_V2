@@ -2,14 +2,12 @@
 # =============================================================================
 # CI Guard — SECURITY DEFINER anti-regression (Rodada #24 hardening)
 # =============================================================================
-# Bidirecional:
-#   1) Falha se o banco expõe a anon uma função SECURITY DEFINER que NÃO está em
-#      scripts/sql/security-definer-allowlist.txt. O critério é anon (execução
-#      SEM LOGIN), e não anon/authenticated: 107 das 178 funções SECURITY
-#      DEFINER são executáveis por authenticated por default do PostgreSQL, e
-#      listar todas transformaria a allowlist em ruído.
-#   2) Falha se a allowlist contém uma função que já não é mais exposta
-#      (evita "allowlist zumbi" que mascara futuras exposições acidentais).
+# Bidirecional, para os dois papeis que entram pela API:
+#   anon (execucao SEM LOGIN)  x scripts/sql/security-definer-allowlist.txt
+#   authenticated (nao-gatilho) x scripts/sql/security-definer-authenticated-baseline.txt
+# Falha quando ha funcao SECURITY DEFINER exposta fora da lista e quando a lista
+# tem nome que nao esta mais exposto (lista zumbi mascara regressao futura). Na
+# lista de authenticated cada linha precisa de motivo depois de '#'.
 #
 # Ver: docs/adr/009-security-baseline.md e docs/adr/018-round24-operational-depth.md
 # =============================================================================
@@ -21,11 +19,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/_db-guard.sh"
 require_db_url "$DB_URL" "guard de SECURITY DEFINER"
 ALLOWLIST="$SCRIPT_DIR/sql/security-definer-allowlist.txt"
+AUTH_BASELINE="$SCRIPT_DIR/sql/security-definer-authenticated-baseline.txt"
 
-if [[ ! -f "$ALLOWLIST" ]]; then
-  echo "::error::Allowlist não encontrada: $ALLOWLIST"
-  exit 1
-fi
+for f in "$ALLOWLIST" "$AUTH_BASELINE"; do
+  if [[ ! -f "$f" ]]; then
+    echo "::error::Allowlist não encontrada: $f"
+    exit 1
+  fi
+done
 
 echo "▶ Verificando SECURITY DEFINER expostas em public…"
 
@@ -64,7 +65,58 @@ if [[ -n "$DRIFT_STALE" ]]; then
 fi
 
 if [[ $STATUS -eq 0 ]]; then
-  echo "✅ Allowlist SECURITY DEFINER em sincronia com o banco."
+  echo "✅ Allowlist SECURITY DEFINER (anon) em sincronia com o banco."
+fi
+
+# --- authenticated -----------------------------------------------------------
+EXPOSED_AUTH=$(psql "$DB_URL" -At -v ON_ERROR_STOP=1 <<'SQL'
+SELECT p.proname
+FROM pg_proc p
+WHERE p.pronamespace = 'public'::regnamespace
+  AND p.prosecdef
+  AND p.prorettype <> 'trigger'::regtype
+  AND has_function_privilege('authenticated', p.oid, 'EXECUTE');
+SQL
+)
+
+SEM_MOTIVO=$(grep -vE '^[[:space:]]*(#|$)' "$AUTH_BASELINE" | grep -vE '#[[:space:]]*[^[:space:]]' || true)
+ALLOWED_AUTH=$(sed -E 's/[[:space:]]*#.*$//' "$AUTH_BASELINE" | grep -vE '^[[:space:]]*$' | sort -u || true)
+EXPOSED_AUTH=$(printf '%s\n' "$EXPOSED_AUTH" | grep -vE '^\s*$' | sort -u || true)
+
+AUTH_NEW=$(comm -23 <(printf '%s\n' "$EXPOSED_AUTH") <(printf '%s\n' "$ALLOWED_AUTH"))
+AUTH_STALE=$(comm -13 <(printf '%s\n' "$EXPOSED_AUTH") <(printf '%s\n' "$ALLOWED_AUTH"))
+
+AUTH_STATUS=0
+if [[ -n "$SEM_MOTIVO" ]]; then
+  echo "::error::Linhas sem motivo em scripts/sql/security-definer-authenticated-baseline.txt:"
+  echo "$SEM_MOTIVO" | sed 's/^/  /'
+  STATUS=1
+  AUTH_STATUS=1
+fi
+
+# Em PR o banco lido e' producao, que ainda nao recebeu as migrations do proprio
+# PR: a diferenca vira aviso. Quem reprova e' o replay do mesmo job (e a main).
+NIVEL=error
+[[ "${GITHUB_EVENT_NAME:-}" == "pull_request" ]] && NIVEL=warning
+
+if [[ -n "$AUTH_NEW" ]]; then
+  echo "::${NIVEL}::SECURITY DEFINER abertas a authenticated fora da lista:"
+  echo "$AUTH_NEW" | sed 's/^/  + /'
+  echo "  Ação: revogue EXECUTE ou registre em security-definer-authenticated-baseline.txt com o motivo."
+  AUTH_STATUS=1
+  [[ "$NIVEL" == error ]] && STATUS=1
+fi
+
+if [[ -n "$AUTH_STALE" ]]; then
+  echo "::${NIVEL}::Entradas zumbis na lista de authenticated (não mais abertas no banco):"
+  echo "$AUTH_STALE" | sed 's/^/  - /'
+  echo "  Ação: remova de scripts/sql/security-definer-authenticated-baseline.txt."
+  AUTH_STATUS=1
+  [[ "$NIVEL" == error ]] && STATUS=1
+fi
+
+if [[ $AUTH_STATUS -eq 0 ]]; then
+  echo "✅ Lista SECURITY DEFINER de authenticated em sincronia com o banco ($(printf '%s\n' "$EXPOSED_AUTH" | grep -c .) funções)."
 fi
 
 exit $STATUS

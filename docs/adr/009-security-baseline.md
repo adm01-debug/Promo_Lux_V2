@@ -10,24 +10,13 @@ O Supabase linter reporta 20 warnings de segurança no banco. Auditoria em três
 
 ## Decisão
 
-### 1) 19 SECURITY DEFINER aceitas
+### 1) SECURITY DEFINER abertas: só as listadas, com motivo
 
-Todas as funções abaixo permanecem `SECURITY DEFINER` com `EXECUTE` para `authenticated`. Justificativas:
+Revisão de 2026-12-27 (E017), sobre o replay de todas as migrations: `anon` não executa nenhuma; `authenticated` executa 119 (fora as de gatilho).
 
-**Helpers de RLS (4)** — precisam de `SECURITY DEFINER` para evitar recursão infinita nas policies que as usam:
-- `has_role`, `has_org_role`, `is_org_member`, `default_org_for_current_user`
+Critério para uma função ficar aberta a `authenticated`: a tela a chama por `supabase.rpc`, uma função do servidor a chama com o JWT do usuário, ou uma política de acesso, um padrão de coluna ou um gatilho que roda com o papel do usuário depende dela. Em todos os casos a checagem de papel fica dentro da própria função. Função sem nada disso perde o `EXECUTE`.
 
-**RPCs do frontend (15)** — leituras agregadas ou operações com regras de negócio que exigem bypass de RLS controlado:
-- `accept_org_invite` — valida token e cria membership
-- `api_latency_stats`, `api_latency_trend` — leituras agregadas de snapshots
-- `campaign_ab_stats` — leitura agregada de resultados A/B
-- `create_default_deal_stages` — bootstrap de pipeline por usuário
-- `dlq_health_metrics`, `dlq_health_trend` — leituras agregadas de DLQ
-- `evaluate_partition_policies` — leitura consolidada de advisories
-- `get_dashboard_stats` — agregação cross-table por org
-- `pg_catalog_rls_tables`, `pg_columns_for_insert` — introspecção controlada de catálogo
-- `purge_dead_letter`, `replay_dead_letter`, `replay_dead_letter_batch` — operações admin
-- `reset_circuit_breaker` — operação admin
+Os nomes e o motivo de cada um estão nas listas abaixo; este documento não os repete.
 
 ### 2) `pg_net` em schema `public`
 
@@ -37,12 +26,13 @@ Mantido em `public`. Todas as chamadas em cron jobs (webhook-dispatcher, vault-c
 - **Positivo:** superfície de ataque anônima em SECURITY DEFINER = zero; funções internas (triggers/cron/workers) inacessíveis via API.
 - **Positivo:** critérios explícitos para revisão de novas SDs.
 - **Negativo:** linter continua reportando 20 warnings — devem ser interpretados como baseline, não como falhas.
-- **Guarda:** `scripts/check-security-definer.sh` executa no CI e falha o build se surgir SD nova fora da allowlist.
+- **Guarda:** `scripts/check-security-definer.sh` executa no CI e falha o build se surgir SD aberta fora das listas.
 
-## Allowlist canônica
-Fonte de verdade: `scripts/sql/security-definer-allowlist.txt`. Qualquer nova função `SECURITY DEFINER` em `public` com `EXECUTE` para `anon` ou `authenticated` deve:
-1. Ser adicionada à allowlist com justificativa neste ADR, **ou**
-2. Ter o `EXECUTE` revogado.
+## Listas canônicas
+- `anon`: `scripts/sql/security-definer-allowlist.txt` (hoje vazia).
+- `authenticated`: `scripts/sql/security-definer-authenticated-baseline.txt` (nome e motivo), repetidos como piso e teto em `scripts/sql/authenticated-required.txt`.
+
+`scripts/check-security-definer.sh` compara as duas com o banco nos dois sentidos, e `scripts/check-function-grants.sh` reprova `SECURITY DEFINER` aberta fora de `authenticated-required.txt`. Função nova: `REVOKE ALL ... FROM PUBLIC, anon, authenticated` na migration, ou entrada nas listas com o motivo. Em PR, o banco lido pelo primeiro passo é o de produção, então a diferença de `authenticated` só avisa; o replay do mesmo job e a `main` reprovam.
 
 ## Referências
 - Migrations: `20260721153915_*.sql` (revoke anon), `20260721154002_*.sql` (revoke authenticated).
