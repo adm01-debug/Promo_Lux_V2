@@ -29,6 +29,11 @@ const OPERADORES = [
   "Gmail API",
   "Graph",
   "HubSpot",
+  "Twilio",
+  "WhatsApp",
+  "Salesforce",
+  "Pipedrive",
+  "OpenStreetMap",
 ];
 
 const renderizar = () =>
