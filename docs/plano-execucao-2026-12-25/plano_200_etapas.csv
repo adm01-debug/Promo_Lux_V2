@@ -186,7 +186,7 @@ E184,Desenhar o contrato de envio de empresas ao Singu,8,C-08,docs,R0,P,E070,E17
 E185,Criar no Singu a entrada autenticada de empresas do Lux,8,C-08,edge,R3,M,E184,E174 E179 E180 E181,D05,sim,pendente,,,,
 E186,Preparar no Lux o envio em lote e a tela de conferência,8,C-08,migration,R3,G,E075 E185,E181 E182 E183 E188,D05,sim,pendente,,,,
 E187,Provar o envio ao Singu com 5 empresas escolhidas pelo dono,8,C-08,verificação,R3,P,E186,E174 E179 E183 E188,D05,sim,pendente,,,,
-E188,Tirar rótulos do Bitrix das telas e campos das funções,8,A-085,edge,R2,M,E087 E111,E186 E187,,não,pendente,,,,
+E188,Tirar rótulos do Bitrix das telas e campos das funções,8,A-085,edge,R2,M,E087 E111,E186 E187,,não,aguardando_aprovacao,,#861,,
 E189,Apagar as colunas vazias do Bitrix,8,A-085,migration,R3,M,E147 E188,,D44,sim,pendente,,,,
 E190,"Verificar a onda 8 em produção: pedido de exclusão, exportação registrada e envio ao Singu",8,onda 8,verificação,R0,P,E174–E189,,,não,pendente,,,,
 E191,Corrigir as instruções dos agentes e o guia de serviços externos,9,A-164 I05-S3 I07-102 O23-gmaps-places-search I05-L1 C-06 A-085,docs,R0,M,E190,E193 E194 E195 E198,,não,concluida,,834,,2026-01-02
