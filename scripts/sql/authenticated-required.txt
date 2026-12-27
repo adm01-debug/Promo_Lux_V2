@@ -21,7 +21,6 @@ admin_listar_papeis_globais
 admin_mfa_policy
 admin_revogar_papel_global
 admin_salvar_novidade
-api_latency_percentiles
 api_latency_stats
 api_latency_trend
 apply_retry_advisory
@@ -29,10 +28,8 @@ apply_sla_recommendation
 audit_log_facets
 audit_stream_delete
 audit_stream_save
-audit_stream_set_active
 campaign_ab_stats
 campaign_step_stats
-can_access
 cancel_account_deletion
 company_analytics_summary
 company_growth_trend
@@ -53,10 +50,8 @@ dismiss_next_best_action
 dismiss_retry_advisory
 dlq_health_metrics
 dlq_health_trend
-dlq_top_reasons
 dsar_sla_alerts
 duplicate_email_template
-enqueue_scrape_task
 enrichment_funnel_counts
 evaluate_partition_policies
 excluir_workspace
@@ -66,7 +61,6 @@ exposicao_de_visitante
 fulfill_dsar_request
 generate_scim_token
 get_dashboard_stats
-get_hubspot_api_key
 get_my_ip_status
 get_public_status
 get_public_uptime
@@ -75,7 +69,6 @@ has_org_role
 has_permission
 has_role
 is_org_member
-is_service_role
 lead_score_modelo_ativo
 limpar_restos_de_empresa_apagada
 list_dsar_requests
@@ -117,7 +110,6 @@ restos_de_empresa_apagada
 revoke_my_session
 revoke_other_sessions
 rollback_retry_advisory
-seed_default_lost_reasons
 set_org_cnpj_auto_enrich
 set_org_credit_budget
 set_org_mfa_required
@@ -134,4 +126,3 @@ touch_last_known_ip
 transferir_propriedade
 treinar_lead_score_modelo
 web_dlq_health_metrics
-workflow_run_aguardando
