@@ -165,9 +165,9 @@ SQL
 sort -u "$WORK/db_auth_sd.raw" > "$WORK/db_auth_sd"
 comm -13 "$WORK/base_auth_required" "$WORK/db_auth_sd" > "$WORK/auth_sd_fora"
 if [[ -s "$WORK/auth_sd_fora" ]]; then
-  # Em PR o banco lido e' producao, que ainda nao recebeu os REVOKE do proprio
-  # PR; o passo "Travas nas migrations da PR" repete o guard estrito no replay.
-  if [[ "${GITHUB_EVENT_NAME:-}" == "pull_request" ]]; then
+  # So avisa enquanto a decisao D07 estiver pendente (TRAVAS_SO_AVISAM) e em PR,
+  # onde o banco lido e' producao, ainda sem os REVOKE do proprio PR.
+  if [[ "${GITHUB_EVENT_NAME:-}" == "pull_request" || "${TRAVAS_SO_AVISAM:-}" == "true" ]]; then
     echo "::warning::SECURITY DEFINER abertas a authenticated fora de authenticated-required.txt:"
     print_list "$WORK/auth_sd_fora"
   else

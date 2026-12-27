@@ -9,6 +9,9 @@
 # tem nome que nao esta mais exposto (lista zumbi mascara regressao futura). Na
 # lista de authenticated cada linha precisa de motivo depois de '#'.
 #
+# A parte de authenticated so avisa enquanto TRAVAS_SO_AVISAM=true (decisao D07
+# pendente) e em pull_request; a parte de anon sempre reprova.
+#
 # Ver: docs/adr/009-security-baseline.md e docs/adr/018-round24-operational-depth.md
 # =============================================================================
 set -euo pipefail
@@ -79,6 +82,13 @@ WHERE p.pronamespace = 'public'::regnamespace
 SQL
 )
 
+# D07: trava nova nao barra a main. Em PR, alem disso, o banco lido e' producao,
+# que ainda nao recebeu as migrations do proprio PR.
+NIVEL=error
+if [[ "${GITHUB_EVENT_NAME:-}" == "pull_request" || "${TRAVAS_SO_AVISAM:-}" == "true" ]]; then
+  NIVEL=warning
+fi
+
 SEM_MOTIVO=$(grep -vE '^[[:space:]]*(#|$)' "$AUTH_BASELINE" | grep -vE '#[[:space:]]*[^[:space:]]' || true)
 ALLOWED_AUTH=$(sed -E 's/[[:space:]]*#.*$//' "$AUTH_BASELINE" | grep -vE '^[[:space:]]*$' | sort -u || true)
 EXPOSED_AUTH=$(printf '%s\n' "$EXPOSED_AUTH" | grep -vE '^\s*$' | sort -u || true)
@@ -88,16 +98,12 @@ AUTH_STALE=$(comm -13 <(printf '%s\n' "$EXPOSED_AUTH") <(printf '%s\n' "$ALLOWED
 
 AUTH_STATUS=0
 if [[ -n "$SEM_MOTIVO" ]]; then
-  echo "::error::Linhas sem motivo em scripts/sql/security-definer-authenticated-baseline.txt:"
+  echo "::${NIVEL}::Linhas sem motivo em scripts/sql/security-definer-authenticated-baseline.txt:"
   echo "$SEM_MOTIVO" | sed 's/^/  /'
-  STATUS=1
   AUTH_STATUS=1
+  # Arquivo do repositorio: em PR reprova (nao depende do banco), salvo D07.
+  [[ "${TRAVAS_SO_AVISAM:-}" == "true" ]] || STATUS=1
 fi
-
-# Em PR o banco lido e' producao, que ainda nao recebeu as migrations do proprio
-# PR: a diferenca vira aviso. Quem reprova e' o replay do mesmo job (e a main).
-NIVEL=error
-[[ "${GITHUB_EVENT_NAME:-}" == "pull_request" ]] && NIVEL=warning
 
 if [[ -n "$AUTH_NEW" ]]; then
   echo "::${NIVEL}::SECURITY DEFINER abertas a authenticated fora da lista:"

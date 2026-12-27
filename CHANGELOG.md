@@ -61,6 +61,7 @@ sem tocar no CHANGELOG.
 - **Falha de leitura não parece mais lista vazia**: auditoria de contas de e-mail e avaliações da empresa mostram erro com nova tentativa e não afirmam que não há nada enquanto carregam.
 - **Automações**: fluxo feito só de ações (e-mail, espera, condição, aviso, webhook, tag) não dispara mais coleta, enriquecimento nem pontuação; o filtro "Mantém quem tem e-mail ou telefone" passa a filtrar de verdade; fluxos antigos não mostram mais "Tipo de passo desconhecido" na coleta e no salvamento.
 - **Segundo fator**: com a exigência ligada, administrador sem o código do autenticador também não grava webhooks, integrações, matriz de papéis e tokens de BI, nem roda as rotinas de administração.
+- **Segundo fator**: com a exigência ligada, administrador sem o código do autenticador também não grava as configurações restritas a administrador (entre elas webhooks, integrações, matriz de papéis, tokens de BI, canais de mensagem, proxies, contas de e-mail, regras de dados pessoais, etapas do funil e equipes) nem roda as rotinas de administração do banco. Gestor e demais perfis não mudam.
 - **Permissões**: perfil de leitura não grava mais passos de automação nem a fila de coleta do Instagram por acesso direto ao banco.
 - **Trava de funções**: função privilegiada nova aberta a usuário logado sem estar na lista revisada passa a ser acusada no CI.
 - **Funções sem uso fechadas**: 9 funções privilegiadas que nada no sistema chama deixaram de responder a usuário logado.
