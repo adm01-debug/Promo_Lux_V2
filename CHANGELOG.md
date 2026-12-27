@@ -79,6 +79,7 @@ sem tocar no CHANGELOG.
 - **Aviso de rotina com erro**: aponta a rotina que falhou, cobre recusa, falha de conexão e rotina de banco com erro, e chega ao administrador da plataforma quando nenhuma empresa ligou o alerta.
 - **Empresa obrigatória**: registro novo de alerta, importação, previsão, exportação, nota de contato, busca de decisores e relatório agendado exige a empresa; sem empresa ativa o layout do painel fica só no navegador.
 - **Registros sem empresa**: linhas antigas de nota de contato, previsão, exportação, importação, layout, alerta e relatório agendado ganham a empresa quando há vínculo sem ambiguidade; relatório que ganhar empresa fica pausado.
+- **Inventário de rotinas agendadas**: separa as pausadas das ativas e bate com a produção (46 ativas, 13 pausadas), em vez de listar 61 como ativas (E196).
 - **Acesso ao banco**: membro removido perde o papel na organização; rotinas de servidor e de plataforma fechadas para usuário comum; consulta de diagnóstico sem acesso a cofre, login ou chave de serviço. PR #860.
 - **Automações e integrações**: webhook dispara para mudança de qualquer membro e a entrega sai; leitura de sites de terceiros com limite de tamanho; rotina parada deixa de dar alarme falso. PR #860.
 - **Dados**: moeda dos negócios antigos conferida, empresa preenchida no histórico de busca de decisores e tráfego de teste fora do consumo da API. PR #860.
