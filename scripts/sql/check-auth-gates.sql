@@ -1190,7 +1190,7 @@ BEGIN
   -- a pessoa saiu antes de alguem transferir
   DELETE FROM public.organization_members WHERE organization_id = _org AND user_id = _sai;
 
-  PERFORM set_config('request.jwt.claims', json_build_object('sub', _admin, 'role', 'authenticated')::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _admin, 'role', 'authenticated', 'aal', 'aal2')::text, true);
   PERFORM set_config('request.jwt.claim.sub', _admin::text, true);
   SET LOCAL ROLE authenticated;
 
@@ -2213,6 +2213,153 @@ BEGIN
   END IF;
   RESET ROLE;
   RAISE NOTICE 'OK: consulta MCP nao deixa estado na conexao';
+END;
+$guarda$;
+
+ROLLBACK;
+
+BEGIN;
+
+-- =============================================================================
+-- E011: segundo fator nas demais escritas e funcoes de administracao
+-- -----------------------------------------------------------------------------
+-- Completa a A-009 (bloco 10): webhooks, integracoes, matriz de papeis, tokens de
+-- BI e as funcoes SECURITY DEFINER de administracao. Uma funcao redefinida por
+-- migration posterior sem a chamada falha aqui. Transacao propria: os blocos do
+-- MCP deixam a anterior em somente leitura.
+-- =============================================================================
+DO $guarda$
+DECLARE
+  _admin uuid := 'e0110000-0000-4000-8000-000000000001';
+  _sdr   uuid := 'e0110000-0000-4000-8000-000000000002';
+  _org   uuid := 'e0110000-0000-4000-8000-000000000003';
+  _aal1  text;
+  _aal2  text;
+  _funcoes text[] := ARRAY[
+    'admin_apagar_novidade', 'admin_conceder_papel_global', 'admin_revogar_papel_global',
+    'admin_salvar_novidade', 'apply_retry_advisory', 'apply_sla_recommendation',
+    'audit_stream_delete', 'audit_stream_save', 'create_dsar_request', 'dismiss_retry_advisory',
+    'evaluate_partition_policies', 'excluir_workspace', 'export_audit_logs', 'export_subject_data',
+    'fulfill_dsar_request', 'generate_scim_token', 'limpar_restos_de_empresa_apagada',
+    'lixeira_excluir_definitivo', 'lixeira_restaurar', 'reatribuir_registros',
+    'replay_web_dead_letter_batch', 'reset_circuit_breaker', 'rollback_retry_advisory',
+    'set_org_cnpj_auto_enrich', 'set_org_credit_budget', 'set_org_mfa_required', 'set_pii_rule',
+    'set_places_api_new_flag', 'set_require_admin_mfa_flag', 'transferir_propriedade',
+    'treinar_lead_score_modelo'];
+  _nome text;
+  _args text;
+  _tabela text;
+  _cmd "char";
+  _sql text;
+  _n integer;
+BEGIN
+  -- a) toda politica que permite escrever nestas tabelas cobra o segundo fator
+  FOREACH _tabela IN ARRAY ARRAY['webhooks','org_integrations','role_permissions','bi_embed_tokens'] LOOP
+    FOREACH _cmd IN ARRAY ARRAY['a','w','d']::"char"[] LOOP
+      SELECT count(*) INTO _n
+        FROM pg_policy p
+       WHERE p.polrelid = ('public.' || _tabela)::regclass
+         AND p.polcmd IN (_cmd, '*')
+         AND p.polpermissive
+         AND p.polroles <> ARRAY[(SELECT oid FROM pg_roles WHERE rolname = 'service_role')]
+         AND coalesce(pg_get_expr(p.polqual, p.polrelid), '')
+             || coalesce(pg_get_expr(p.polwithcheck, p.polrelid), '') NOT LIKE '%aal2%';
+      IF _n > 0 THEN
+        RAISE EXCEPTION 'FALHOU E011a: % tem politica de escrita (%) sem segundo fator', _tabela, _cmd;
+      END IF;
+    END LOOP;
+  END LOOP;
+
+  IF has_function_privilege('authenticated', 'public.exigir_aal2_admin()', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.exigir_aal2_admin()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FALHOU E011b: exigir_aal2_admin exposta pela API';
+  END IF;
+
+  DELETE FROM public.feature_flags WHERE flag_key = 'require_admin_mfa';
+  INSERT INTO public.feature_flags (flag_key, is_enabled, organization_id)
+  VALUES ('require_admin_mfa', true, NULL);
+
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_admin, 'e011-admin@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_sdr, 'e011-sdr@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated')
+  ON CONFLICT (id) DO NOTHING;
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard E011', 'guard-e011', _admin);
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _sdr, 'sdr') ON CONFLICT DO NOTHING;
+  INSERT INTO public.org_integrations (organization_id, provider) VALUES (_org, 'hubspot');
+
+  _aal1 := json_build_object('sub', _admin, 'aal', 'aal1', 'role', 'authenticated')::text;
+  _aal2 := json_build_object('sub', _admin, 'aal', 'aal2', 'role', 'authenticated')::text;
+
+  SET LOCAL ROLE authenticated;
+  PERFORM set_config('request.jwt.claim.sub', _admin::text, true);
+  PERFORM set_config('request.jwt.claims', _aal1, true);
+
+  -- b) admin sem segundo fator nao grava nas tabelas
+  FOREACH _sql IN ARRAY ARRAY[
+    format('INSERT INTO public.webhooks (organization_id, name, url) VALUES (%L, ''e011'', ''https://exemplo.com/e011'')', _org),
+    format('INSERT INTO public.org_integrations (organization_id, provider) VALUES (%L, ''pipedrive'')', _org),
+    format('INSERT INTO public.role_permissions (organization_id, role, resource) VALUES (%L, ''sdr'', ''deals'')', _org),
+    format('INSERT INTO public.bi_embed_tokens (organization_id, name, token_prefix, token_hash, created_by) VALUES (%L, ''e011'', ''e011'', ''e011-hash'', %L)', _org, _admin)
+  ] LOOP
+    BEGIN
+      EXECUTE _sql;
+      RAISE EXCEPTION 'FALHOU E011c: admin sem segundo fator gravou: %', _sql;
+    EXCEPTION WHEN insufficient_privilege THEN NULL;  -- 42501: esperado
+    END;
+  END LOOP;
+
+  UPDATE public.org_integrations SET provider = provider WHERE organization_id = _org;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU E011d: admin sem segundo fator alterou integracao';
+  END IF;
+  SELECT count(*) INTO _n FROM public.org_integrations WHERE organization_id = _org;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU E011e: a leitura de integracoes passou a exigir segundo fator';
+  END IF;
+
+  -- c) nem chama as funcoes de administracao (a trava vem antes dos argumentos)
+  FOREACH _nome IN ARRAY _funcoes LOOP
+    SELECT coalesce(string_agg('NULL::' || t.tipo::regtype::text, ', ' ORDER BY t.pos), '')
+      INTO _args
+      FROM pg_proc p
+      LEFT JOIN LATERAL unnest(p.proargtypes::oid[]) WITH ORDINALITY AS t(tipo, pos) ON true
+     WHERE p.pronamespace = 'public'::regnamespace AND p.proname = _nome
+       AND t.tipo IS NOT NULL;
+    BEGIN
+      EXECUTE format('SELECT * FROM public.%I(%s)', _nome, _args);
+      RAISE EXCEPTION 'FALHOU E011f: % aceitou administrador sem segundo fator', _nome;
+    EXCEPTION WHEN insufficient_privilege THEN
+      IF SQLERRM <> 'segundo fator obrigatorio para administradores' THEN
+        RAISE EXCEPTION 'FALHOU E011f: % sem a trava de segundo fator (%)', _nome, SQLERRM;
+      END IF;
+    END;
+  END LOOP;
+
+  -- d) com segundo fator o admin grava e chama
+  PERFORM set_config('request.jwt.claims', _aal2, true);
+  INSERT INTO public.webhooks (organization_id, name, url)
+  VALUES (_org, 'e011', 'https://exemplo.com/e011');
+  PERFORM public.audit_stream_delete(gen_random_uuid());
+
+  -- e) quem nao e' administrador nao passa a precisar de segundo fator
+  PERFORM set_config('request.jwt.claim.sub', _sdr::text, true);
+  PERFORM set_config('request.jwt.claims',
+    json_build_object('sub', _sdr, 'aal', 'aal1', 'role', 'authenticated')::text, true);
+  PERFORM public.audit_stream_delete(gen_random_uuid());
+
+  -- f) interruptor desligado: admin volta a entrar so' com senha
+  RESET ROLE;
+  UPDATE public.feature_flags SET is_enabled = false WHERE flag_key = 'require_admin_mfa';
+  SET LOCAL ROLE authenticated;
+  PERFORM set_config('request.jwt.claim.sub', _admin::text, true);
+  PERFORM set_config('request.jwt.claims', _aal1, true);
+  PERFORM public.audit_stream_delete(gen_random_uuid());
+  RESET ROLE;
+
+  RAISE NOTICE 'OK: segundo fator nas escritas e funcoes de administracao';
 END;
 $guarda$;
 
