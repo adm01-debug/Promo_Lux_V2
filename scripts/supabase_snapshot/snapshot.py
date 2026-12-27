@@ -754,6 +754,17 @@ def get_webhooks(conn):
         ORDER BY 1, 2, 3""")
 
 
+# Visões que rodam como dono por decisão registrada em docs/prod-readiness.md (A-028). Lista
+# fechada de propósito: ler o texto do SQL não prova que o filtro por empresa vale (`OR true`,
+# UNION com ramo sem filtro), então visão nova só entra aqui depois de revisada à mão.
+DEFINER_VIEW_EXCEPTIONS = {
+    "public.org_leaderboard": "precisa de profiles para o nome do colega; filtra por is_org_member",
+    "public.sales_goal_progress": "precisa de profiles para o nome do colega; filtra por is_org_member",
+    "public.sales_goals_detailed": "precisa de profiles para o nome do responsável; "
+                                   "as linhas saem de sales_goal_progress, que filtra por is_org_member",
+}
+
+
 @section("lints")
 def get_lints(conn):
     """Verificações objetivas de segurança/perf que um agente deve conhecer antes de planejar."""
@@ -794,11 +805,24 @@ def get_lints(conn):
         out.append({"severity": "ALTA", "code": "secdef_mutable_search_path", "object": f"{r['schema']}.{r['name']}({r['args']})",
                     "detail": "SECURITY DEFINER sem `SET search_path`: vulnerável a sequestro de search_path."})
     for r in q(conn, """
-        SELECT n.nspname AS schema, c.relname AS name FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+        SELECT n.nspname AS schema, c.relname AS name, pg_get_viewdef(c.oid) AS definition,
+               ARRAY(SELECT pg_get_viewdef(b.oid) FROM pg_rewrite rw
+                     JOIN pg_depend d ON d.classid = 'pg_rewrite'::regclass AND d.objid = rw.oid
+                                     AND d.refclassid = 'pg_class'::regclass
+                     JOIN pg_class b ON b.oid = d.refobjid AND b.relkind = 'v' AND b.oid <> c.oid
+                     WHERE rw.ev_class = c.oid) AS base_definitions
+        FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
         WHERE c.relkind = 'v' AND n.nspname = 'public'
           AND coalesce(array_to_string(c.reloptions, ','), '') NOT ILIKE '%security_invoker=true%'"""):
-        out.append({"severity": "ALTA", "code": "view_security_definer", "object": f"{r['schema']}.{r['name']}",
-                    "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base."})
+        # Só rebaixa visão que está na lista fechada E ainda cita is_org_member (nela ou na visão
+        # de onde lê). Sair da lista ou perder o filtro volta a ser ALTA.
+        obj = f"{r['schema']}.{r['name']}"
+        definitions = [r["definition"] or "", *(r["base_definitions"] or [])]
+        reason = DEFINER_VIEW_EXCEPTIONS.get(obj)
+        accepted = bool(reason) and any(re.search(r"\bis_org_member\s*\(", d) for d in definitions)
+        out.append({"severity": "INFO" if accepted else "ALTA", "code": "view_security_definer", "object": obj,
+                    "detail": (f"Exceção aceita, executa como owner: {reason}." if accepted else
+                               "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.")})
     for r in q(conn, f"""
         SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args
         FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace

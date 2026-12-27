@@ -20,8 +20,9 @@ name: Avisar falha
 # viram comentário nela em vez de uma issue nova. Fechar é manual (de propósito:
 # fechar sozinho esconderia uma falha que voltou).
 #
-# Reutilizável (`workflow_call`) para que ci.yml e production-smoke.yml usem o
-# mesmo aviso sem copiar o script. O chamador precisa conceder `issues: write`.
+# Reutilizável (`workflow_call`) para que ci.yml, production-smoke.yml e
+# vigia-rotinas.yml usem o mesmo aviso sem copiar o script. O chamador precisa
+# conceder `issues: write`.
 # ---------------------------------------------------------------------------
 
 on:
@@ -34,6 +35,16 @@ on:
       titulo:
         description: Título fixo da issue de aviso (a idempotência depende de ele ser estável).
         required: true
+        type: string
+      # Os quatro abaixo só são passados pelo vigia-rotinas.yml, que avisa a
+      # falha de OUTRA execução. Vazios = a própria execução.
+      run_url:
+        type: string
+      commit:
+        type: string
+      referencia:
+        type: string
+      evento:
         type: string
 
 permissions:
@@ -50,10 +61,10 @@ jobs:
       REPO: ${{ github.repository }}
       TITULO: ${{ inputs.titulo }}
       WORKFLOW: ${{ inputs.workflow }}
-      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      COMMIT: ${{ github.sha }}
-      REFERENCIA: ${{ github.ref_name }}
-      EVENTO: ${{ github.event_name }}
+      RUN_URL: ${{ inputs.run_url || format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id) }}
+      COMMIT: ${{ inputs.commit || github.sha }}
+      REFERENCIA: ${{ inputs.referencia || github.ref_name }}
+      EVENTO: ${{ inputs.evento || github.event_name }}
     steps:
       - name: Abrir ou comentar a issue de aviso
         shell: bash

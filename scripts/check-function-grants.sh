@@ -110,6 +110,17 @@ if [[ -s "$WORK/new_svc_missing" ]]; then
 fi
 
 comm -23 "$WORK/base_svc_missing" "$WORK/db_svc_missing" > "$WORK/stale_svc_missing"
+# Em PR, funcao que nasce nas migrations do proprio PR ainda nao existe em
+# producao: a linha dela no baseline nao e zumbi. Em push/schedule segue estrito.
+if [[ "${GITHUB_EVENT_NAME:-}" == "pull_request" ]]; then
+  comm -12 "$WORK/stale_svc_missing" <(cut -d'|' -f1 "$WORK/grants.raw" | sort -u) > "$WORK/stale_svc_em_prod"
+  comm -23 "$WORK/stale_svc_missing" "$WORK/stale_svc_em_prod" > "$WORK/svc_novas"
+  if [[ -s "$WORK/svc_novas" ]]; then
+    echo "::notice::Funcoes do baseline de service_role ainda nao existem em producao (nascem nas migrations deste PR):"
+    print_list "$WORK/svc_novas"
+  fi
+  mv "$WORK/stale_svc_em_prod" "$WORK/stale_svc_missing"
+fi
 if [[ -s "$WORK/stale_svc_missing" ]]; then
   echo "::error::Divida de service_role com linhas zumbis (estas funcoes ja sao executaveis):"
   print_list "$WORK/stale_svc_missing"

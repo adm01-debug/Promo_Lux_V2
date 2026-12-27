@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
+import { SoAdminDaPlataforma } from "@/components/lux/permissions/SoAdminDaPlataforma";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { ShieldAlert } from "lucide-react";
 import { downloadCSV } from "@/lib/exportCSV";
@@ -110,7 +111,7 @@ function buildRegistrySnippet(tables: string[]): string {
  * e permite exportar em CSV ou copiar um snippet TypeScript pronto para colar
  * no whitelist do edge function `rls-tests`.
  */
-export const RLSDiscoveryView = () => {
+const DescobertaDeRls = () => {
   const currentEnv = useMemo(() => {
     const url = window.location.href;
     if (url.includes("localhost") || url.includes("127.0.0.1")) return "dev";
@@ -255,17 +256,6 @@ export const RLSDiscoveryView = () => {
   };
 
   return (
-    <PermissionGate
-      entity="integrations"
-      action="view"
-      fallback={
-        <EmptyState
-          icon={ShieldAlert}
-          title="Acesso restrito a administradores"
-          description="A descoberta de regras de acesso expõe a estrutura de segurança do banco e só pode ser consultada por administradores do workspace."
-        />
-      }
-    >
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold bg-gradient-to-r from-foreground via-foreground to-primary bg-clip-text text-transparent">
@@ -505,8 +495,25 @@ export const RLSDiscoveryView = () => {
         </DialogContent>
       </Dialog>
     </div>
-    </PermissionGate>
   );
 };
+
+export const RLSDiscoveryView = () => (
+  <PermissionGate
+    entity="integrations"
+    action="view"
+    fallback={
+      <EmptyState
+        icon={ShieldAlert}
+        title="Acesso restrito a administradores"
+        description="A descoberta de regras de acesso expõe a estrutura de segurança do banco e só pode ser consultada pelo administrador da plataforma."
+      />
+    }
+  >
+    <SoAdminDaPlataforma area="A descoberta de regras de acesso">
+      <DescobertaDeRls />
+    </SoAdminDaPlataforma>
+  </PermissionGate>
+);
 
 export default RLSDiscoveryView;

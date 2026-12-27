@@ -66,6 +66,16 @@ extorsao.
 Nao existe programa de recompensa financeira no momento. Reconhecemos o relato no
 `CHANGELOG.md` ou na nota de release, se o relator concordar em ser citado.
 
+## Revisao interna e teste de invasao externo
+
+- **Revisao interna:** a cada trimestre, pela TI, sobre os alvos no escopo acima. A primeira esta
+  marcada para ate **31/03/2027**.
+- **Teste de invasao externo:** nao esta contratado; depende de decisao do dono do produto. Se for
+  aprovado, cobre o site, a API publica e o isolamento entre organizacoes, numa copia de teste com
+  dados sinteticos, em data marcada depois que as correcoes estiverem no ar. Teste contra producao
+  so com autorizacao escrita do dono e dos fornecedores.
+- **Relatorios:** achados e relatorios ficam fora deste repositorio, que e publico.
+
 ---
-Ultima revisao: 2026-12-11. Ao mudar o canal de contato, atualize tambem
+Ultima revisao: 2026-12-27. Ao mudar o canal de contato, atualize tambem
 `public/.well-known/security.txt`, `docs/LGPD.md` e `src/pages/PrivacyPolicy.tsx`.

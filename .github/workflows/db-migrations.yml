@@ -103,6 +103,10 @@ jobs:
     name: Replay em banco efêmero
     runs-on: ubuntu-latest
     needs: lint
+    env:
+      # E124: D07 sem resposta do dono, entao a trava nova so avisa. 'false'
+      # faz passar a reprovar (e `apply`/`publicar-replay` dependem deste job).
+      TRAVAS_SO_AVISAM: 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -138,6 +142,13 @@ jobs:
             exit 1
           fi
           echo "OK: anon limitado as 4 RPCs publicas."
+
+      # A-123: visao sem security_invoker roda como o dono e ignora a RLS.
+      - name: Visões sem security_invoker (A-123)
+        continue-on-error: ${{ env.TRAVAS_SO_AVISAM == 'true' }}
+        env:
+          SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: bash scripts/check-view-security-definer.sh
 
       # A-131: o limite de tentativas de login e o segundo fator do admin viviam
       # sem teste nenhum. Como o guard escreve (conta tentativas, liga e desliga

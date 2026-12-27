@@ -20,14 +20,16 @@ import {
   useMyOrganizations, useActiveOrganization, useOrgMembers, useOrgInvites,
   useCreateOrganization, useCreateInvite, useRevokeInvite,
   useUpdateMemberRole, useRemoveMember, useSetMemberActive, useTransferOwnership,
-  useDeleteOrganization, type AppRole,
+  useDeleteOrganization, useMemberRecordCounts, totalDeRegistros, type AppRole,
 } from "@/hooks/useOrganizations";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { DataError } from "@/components/lux/DataError";
 import { PermissionsMatrix } from "@/components/lux/permissions/PermissionsMatrix";
 import { MembershipAuditLog } from "@/components/lux/organizations/MembershipAuditLog";
 import { MemberRow } from "@/components/lux/organizations/MemberRow";
-import { TransferRecordsDialog } from "@/components/lux/organizations/TransferRecordsDialog";
+import {
+  TransferRecordsDialog, ListaDeRegistros,
+} from "@/components/lux/organizations/TransferRecordsDialog";
 import { downloadCSV } from "@/lib/exportCSV";
 import { WorkspaceSelector } from "./organizations/WorkspaceSelector";
 import { InviteSection } from "./organizations/InviteSection";
@@ -57,7 +59,7 @@ export const OrganizationsView = () => {
   const [inviteRole, setInviteRole] = useState<AppRole>("viewer");
   // A2/R1.3: e-mail de quem vai receber o convite (vazio = so copiar o link).
   const [inviteEmail, setInviteEmail] = useState("");
-  const [removeTarget, setRemoveTarget] = useState<{ id: string; label: string; isMe: boolean } | null>(null);
+  const [removeTarget, setRemoveTarget] = useState<{ id: string; user_id: string; nome: string; label: string; isMe: boolean } | null>(null);
   // A7: reatribuicao de registros e transferencia de propriedade
   const [recordsTarget, setRecordsTarget] = useState<{ user_id: string; nome: string } | null>(null);
   const [ownershipTarget, setOwnershipTarget] = useState<{ user_id: string; nome: string } | null>(null);
@@ -122,6 +124,10 @@ export const OrganizationsView = () => {
 
   const myMembership = (members ?? []).find(m => m.user_id === user?.id);
   const isAdmin = myMembership?.role === "admin";
+  // E031: avisa o que ficaria sem responsavel. So admin conta e transfere.
+  const contagemDaRemocao = useMemberRecordCounts(activeOrgId, isAdmin ? removeTarget?.user_id : null);
+  const registrosDaRemocao = contagemDaRemocao.data;
+  const temRegistros = !!registrosDaRemocao && totalDeRegistros(registrosDaRemocao) > 0;
   const myRole = (myMembership?.role as AppRole | undefined) ?? null;
   // R1.7: só o dono (organizations.owner_id) pode excluir o workspace — a RPC
   // recusa qualquer outro, e a tela nem oferece a ação.
@@ -510,7 +516,7 @@ export const OrganizationsView = () => {
                         index={i}
                         onRoleChange={handleRoleChange}
                         onSetActive={isAdmin ? handleSetActive : undefined}
-                        onRemove={(member) => setRemoveTarget({ id: member.id, label: member.user_id === user?.id ? "Você" : member.profile?.full_name?.trim() || `${member.user_id.slice(0, 8)}…`, isMe: member.user_id === user?.id })}
+                        onRemove={(member) => setRemoveTarget({ id: member.id, user_id: member.user_id, nome: nomeDoMembro(member), label: member.user_id === user?.id ? "Você" : nomeDoMembro(member), isMe: member.user_id === user?.id })}
                         isCurrentUserOwner={activeOrg.organizations.owner_id === user?.id}
                         onTransferRecords={(member) => setRecordsTarget({ user_id: member.user_id, nome: nomeDoMembro(member) })}
                         onTransferOwnership={(member) => setOwnershipTarget({ user_id: member.user_id, nome: nomeDoMembro(member) })}
@@ -682,7 +688,8 @@ export const OrganizationsView = () => {
         </AlertDialogContent>
       </AlertDialog>
 
-      <AlertDialog open={!!removeTarget} onOpenChange={(o) => !o && setRemoveTarget(null)}>
+      {/* Some enquanto a transferencia esta aberta e volta com a contagem nova. */}
+      <AlertDialog open={!!removeTarget && !recordsTarget} onOpenChange={(o) => !o && setRemoveTarget(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
@@ -694,9 +701,33 @@ export const OrganizationsView = () => {
                 : `${removeTarget?.label} perderá acesso a este workspace imediatamente. Esta ação pode ser desfeita gerando um novo convite.`}
             </AlertDialogDescription>
           </AlertDialogHeader>
+          {contagemDaRemocao.isFetching ? (
+            <p className="text-xs text-muted-foreground">Contando os registros...</p>
+          ) : contagemDaRemocao.error ? (
+            <p className="text-xs text-destructive">
+              Não foi possível contar os registros. Remover agora pode deixar dados sem responsável.
+            </p>
+          ) : temRegistros ? (
+            <div className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-xs space-y-1">
+              <p className="text-foreground">
+                Há registros no nome de {removeTarget?.isMe ? "você" : removeTarget?.label}. Sem transferir,
+                eles ficam sem responsável.
+              </p>
+              <ListaDeRegistros dados={registrosDaRemocao} />
+            </div>
+          ) : null}
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            {temRegistros && removeTarget && (
+              <Button
+                variant="outline"
+                onClick={() => setRecordsTarget({ user_id: removeTarget.user_id, nome: removeTarget.nome })}
+              >
+                Transferir antes
+              </Button>
+            )}
             <AlertDialogAction
+              disabled={contagemDaRemocao.isFetching}
               onClick={() => {
                 if (!removeTarget) return;
                 removeMember.mutate(removeTarget.id, {

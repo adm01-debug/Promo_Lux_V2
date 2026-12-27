@@ -34,5 +34,5 @@ Backup pré-escrita preservado em artefato local de sessão (JSON do tracking co
 
 ## Segurança do deploy (verificado em 2026-11-13)
 
-Environment \production\ tem \equired_reviewers\ (reviewer: adm01-debug) + \ranch_policy\
+Environment `production` tem `required_reviewers` (reviewer: adm01-debug) + `branch_policy`
 (custom branch policies) — DDL requer aprovação humana.
