@@ -18,6 +18,7 @@ import {
   type PartitionAdvisory,
 } from "@/hooks/usePartitionAdvisories";
 import { PainelComEstado } from "./PainelComEstado";
+import { SoAdminDaPlataforma } from "@/components/lux/permissions/SoAdminDaPlataforma";
 
 function pct(current: number, threshold: number): number {
   if (threshold <= 0) return 0;
@@ -78,6 +79,14 @@ function PolicyCard({ policy, advisories }: { policy: PartitionPolicy; advisorie
 }
 
 export function PartitionAdvisoryPanel() {
+  return (
+    <SoAdminDaPlataforma area="O aviso de particionamento">
+      <Particionamento />
+    </SoAdminDaPlataforma>
+  );
+}
+
+function Particionamento() {
   const {
     data: policies = [],
     isLoading: loadingPolicies,
