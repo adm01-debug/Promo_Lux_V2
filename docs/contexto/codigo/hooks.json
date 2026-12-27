@@ -1902,7 +1902,7 @@
    "hooks_exportados": [
     "useLeadScores"
    ],
-   "linhas": 73,
+   "linhas": 65,
    "dominio": "hooks",
    "tabelas": [
     "lead_scores"
@@ -1954,7 +1954,7 @@
     "useLostReasonStats",
     "useLostReasons"
    ],
-   "linhas": 165,
+   "linhas": 160,
    "dominio": "hooks",
    "tabelas": [
     "deal_lost_reason_stats",

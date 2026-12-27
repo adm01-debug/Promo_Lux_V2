@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2971d5b5a20f14f0a592c73b51d0cb7e2db6aed5",
+  "sha": "199cb6ca0c2a09792079f42505fcf53475218cc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-27 07:12 UTC",
+  "generated_at": "2026-12-27 12:30 UTC",
   "files_total": 2083,
   "code_files": 1788,
-  "code_lines": 256955
+  "code_lines": 256915
  },
  "version": "1.3.2",
- "facts_hash": "49603f96a43d7a77",
+ "facts_hash": "28556b437659bda9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -49274,7 +49274,7 @@
   {
    "module": "src/components",
    "files": 468,
-   "lines": 76608,
+   "lines": 76581,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -49533,7 +49533,7 @@
   {
    "module": "src/hooks",
    "files": 171,
-   "lines": 20851,
+   "lines": 20838,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -59004,10 +59004,6 @@
    {
     "file": "src/hooks/useKeyboardShortcuts.ts",
     "text": "Only if not in a modal or menu (those handle Esc themselves)"
-   },
-   {
-    "file": "src/hooks/useLostReasons.ts",
-    "text": "* Marcador de que o negócio foi perdido — usado no formulário de fechamento. */"
    },
    {
     "file": "src/hooks/useLushaNotifPrefs.ts",
@@ -131139,9 +131135,8 @@
   },
   "src/components/lux/command-palette/commandPaletteData.ts": {
    "path": "src/components/lux/command-palette/commandPaletteData.ts",
-   "lines": 121,
+   "lines": 94,
    "exports": [
-    "const VIEW_ICONS",
     "const VIEW_LABELS",
     "const helpItems",
     "const sections"
@@ -138760,11 +138755,9 @@
   },
   "src/hooks/useLeadScores.ts": {
    "path": "src/hooks/useLeadScores.ts",
-   "lines": 73,
+   "lines": 65,
    "exports": [
     "interface LeadScore",
-    "type LeadTier",
-    "const TIER_LABEL",
     "function useLeadScores"
    ],
    "tables": [
@@ -138854,7 +138847,7 @@
   },
   "src/hooks/useLostReasons.ts": {
    "path": "src/hooks/useLostReasons.ts",
-   "lines": 165,
+   "lines": 160,
    "exports": [
     "type LostReasonCategory",
     "interface LostReason",
@@ -138862,7 +138855,6 @@
     "const CATEGORY_LABEL",
     "function useLostReasons",
     "function useLostReasonStats",
-    "function isLostStage",
     "const DEFAULT_LOST_REASONS",
     "function useLostReasonSeed"
    ],
@@ -138919,9 +138911,6 @@
      "name": "LostReasonCategory",
      "values": "price | competitor | timing | no_budget | no_fit | no_response | internal | other"
     }
-   ],
-   "rule_comments": [
-    "* Marcador de que o negócio foi perdido — usado no formulário de fechamento. */"
    ],
    "hooks": [
     "useLostReasons",
@@ -164491,10 +164480,21 @@
   }
  },
  "git": {
-  "sha": "2971d5b5a20f14f0a592c73b51d0cb7e2db6aed5",
+  "sha": "199cb6ca0c2a09792079f42505fcf53475218cc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "199cb6c",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(front): remover sobras de tela sem uso (E096) (#819)",
+    "files": [
+     "src/components/lux/command-palette/commandPaletteData.ts",
+     "src/hooks/useLeadScores.ts",
+     "src/hooks/useLostReasons.ts"
+    ]
+   },
    {
     "sha": "2971d5b",
     "date": "2026-12-27",
@@ -164993,15 +164993,6 @@
     "subject": "fix(ci): autentica no ghcr para o guarda do banco conseguir baixar a imagem de replay (#744)",
     "files": [
      ".github/workflows/ci.yml"
-    ]
-   },
-   {
-    "sha": "df2d52a",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(rls): criar workspace devolvia 403 porque o returning esbarrava no SELECT (#747)",
-    "files": [
-     "supabase/migrations/20261224170000_criar_workspace_devolve_linha_do_owner.sql"
     ]
    }
   ],

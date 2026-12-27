@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2971d5b5a2` · branch `main` · 2026-12-27 07:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `199cb6ca0c` · branch `main` · 2026-12-27 12:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3766,7 +3766,6 @@ _nenhum item encontrado_
 | * Incrementa usage_count. Best-effort: falhar aqui nao deve travar o envio. */ | `src/hooks/useEmailTemplates.ts` |
 | apenas copia. Por isso a tela é somente leitura — nada aqui escreve no | `src/hooks/useEspelhoEntidades.ts` |
 | Only if not in a modal or menu (those handle Esc themselves) | `src/hooks/useKeyboardShortcuts.ts` |
-| * Marcador de que o negócio foi perdido — usado no formulário de fechamento. */ | `src/hooks/useLostReasons.ts` |
 | padrão não é escolha do usuário e não pode ocupar a conta antes da de outro PC. | `src/hooks/useLushaNotifPrefs.ts` |
 | - SQL action must be `delete` | `src/hooks/useMembershipAuditLog.ts` |
 | - `old_data` must exist with an explicit `user_id` (cascades that null | `src/hooks/useMembershipAuditLog.ts` |
@@ -3960,4 +3959,5 @@ _nenhum item encontrado_
 | * Cliente mínimo: só a RPC é usada, e só com service_role. */ | `supabase/functions/_shared/org-credit-budget.ts` |
 | * Créditos que a chamada deve consumir. Default 1. */ | `supabase/functions/_shared/org-credit-budget.ts` |
 | * `_shared/api-rate-limit.ts` resolve o caso da API publica, onde a contagem | `supabase/functions/_shared/org-function-rate-limit.ts` |
-| … +229 linhas — lista completa em `context.json` | |
+| * Regra de falha, igual a da etapa 038: FECHADO. Sem decisao da RPC a chamada | `supabase/functions/_shared/org-function-rate-limit.ts` |
+| … +228 linhas — lista completa em `context.json` | |

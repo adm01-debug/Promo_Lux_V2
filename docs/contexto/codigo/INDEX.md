@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2971d5b5a20f14f0a592c73b51d0cb7e2db6aed5` (2026-12-27T06:30:59Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `199cb6ca0c2a09792079f42505fcf53475218cc7` (2026-12-27T12:17:22Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2058 |
 | arquivos_codigo | 1261 |
-| linhas_codigo | 205621 |
+| linhas_codigo | 205581 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -302,8 +302,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12817 nós · 27868 arestas · 1136 comunidades · grafo do commit `2971d5b5`
-- comunidades maiores: button.tsx (266), react (180), cn (169), ref_node_fs (159), DealDetailDrawer.tsx (155), lucide-react (144), corsPara (143), vitest (136), LushaIntelligenceView.tsx (123), fetchComPrazo (101), withOrg.ts (93), public-api/index.ts (90)
+- 12813 nós · 27861 arestas · 1120 comunidades · grafo do commit `199cb6ca`
+- comunidades maiores: react (299), lucide-react (295), useActiveOrganization (243), cn (192), vitest (183), @tanstack/react-query (174), ref_node_fs (158), ref_https (158), workflow-engine/index.ts (123), tooltip.tsx (119), req (119), gmaps-proxy/index.ts (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -440,6 +440,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-27 `199cb6c` chore(front): remover sobras de tela sem uso (E096) (#819)
 - 2026-12-27 `2971d5b` chore: atualiza o grafo do Graphify [auto] (#838)
 - 2026-12-26 `32a0f3b` chore: lote de 3 entregas (#792, #767, #782) (#837)
 - 2026-12-26 `f78f98c` ci: não repete o E2E de PR que só recebeu a main e pula o que não se aplica (#835)
@@ -454,7 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `bafde26` chore(front): remove login antigo da Lovable e sobras de tela sem uso (E096) (#775)
 - 2026-12-25 `9890066` feat(design): cores do tema e barreira contra cor fixa (E092 / A-098) (#770)
 - 2026-12-25 `ab3cf8c` fix(painel): cartoes param de afirmar tendencia que nao foi medida (E045) (#761)
-- 2026-12-25 `932b9bc` fix(empresa): ficha mostra as iniciais no lugar do logo bloqueado (E054 / I05-I15) (#766)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
