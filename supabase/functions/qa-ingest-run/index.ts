@@ -6,25 +6,42 @@
 // Administração dos tokens: header x-qa-action (rotate|list|revoke) com JWT de admin.
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { corsPara } from "../_shared/cors.ts";
+import { validarCorpoCompat } from "../_shared/contrato-compat.ts";
+import {
+  resolverVersao,
+  type PoliticaDeVersao,
+} from "../_shared/contrato-versao.ts";
+import { CorpoQaIngest } from "./schema.ts";
 import { timingSafeEqual } from "../_shared/cron-auth.ts";
 import { qaRunKey } from "../_shared/qa-run-key.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 
-interface RunPayload {
-  round?: number | null;
-  kind: "unit" | "edge" | "e2e" | "integration" | "lint" | "typecheck";
-  suite?: string | null;
-  tests_total: number;
-  tests_passed: number;
-  tests_failed: number;
-  tests_skipped?: number;
-  duration_ms: number;
-  coverage_pct?: number | null;
-  commit_sha?: string | null;
-  branch?: string | null;
-  metadata?: Record<string, unknown>;
-  /** Etapa 166: chave natural da execucao do CI (ver `_shared/qa-run-key.ts`). */
-  run_key?: string | null;
+/**
+ * v1 = o corpo que o workflow do CI le hoje (`invalid payload` com
+ * `invalidIndexes`, status 400). v2 = o formato unico, que diz o campo.
+ */
+const POLITICA_CONTRATO: PoliticaDeVersao = {
+  suportadas: ["v1", "v2"],
+  padrao: "v1",
+  descontinuadas: {
+    v1: {
+      desde: "2026-12-25",
+      sunset: "Wed, 01 Jul 2026 00:00:00 GMT",
+      substituta: "v2",
+      documentacao:
+        "https://github.com/adm01-debug/Promo_Lux_V2/blob/main/docs/contrato-de-entrada.md",
+    },
+  },
+};
+
+/** `0.tests_total` -> 0. Reconstroi a lista de indices da resposta v1. */
+function indicesDeFalha(fields: { field: string }[]): number[] {
+  const vistos = new Set<number>();
+  for (const c of fields) {
+    const i = Number.parseInt(c.field.split(".")[0], 10);
+    if (Number.isInteger(i)) vistos.add(i);
+  }
+  return [...vistos].sort((a, b) => a - b);
 }
 
 function badRequest(req: Request, msg: string, extra?: unknown) {
@@ -39,24 +56,6 @@ function unauthorized(req: Request) {
     status: 401,
     headers: { ...corsPara(req), "Content-Type": "application/json" },
   });
-}
-
-function validate(p: unknown): p is RunPayload {
-  if (!p || typeof p !== "object") return false;
-  const r = p as Record<string, unknown>;
-  const kinds = ["unit", "edge", "e2e", "integration", "lint", "typecheck"];
-  if (typeof r.kind !== "string" || !kinds.includes(r.kind)) return false;
-  const nums = ["tests_total", "tests_passed", "tests_failed", "duration_ms"];
-  for (const k of nums) {
-    if (typeof r[k] !== "number" || !Number.isFinite(r[k] as number) || (r[k] as number) < 0) return false;
-  }
-  if (r.tests_skipped !== undefined && typeof r.tests_skipped !== "number") return false;
-  if (r.run_key !== undefined && r.run_key !== null && typeof r.run_key !== "string") return false;
-  if (r.coverage_pct !== undefined && r.coverage_pct !== null) {
-    const c = r.coverage_pct as number;
-    if (typeof c !== "number" || c < 0 || c > 100) return false;
-  }
-  return true;
 }
 
 // supabase/functions não usa os tipos gerados em src/integrations/supabase/types.ts
@@ -188,15 +187,34 @@ Deno.serve(async (req) => {
     : await acceptDbToken(supabase, provided);
   if (!authorized) return unauthorized(req);
 
-  let body: unknown;
-  try { body = await req.json(); } catch { return badRequest(req, "invalid json"); }
+  const versao = resolverVersao(req, POLITICA_CONTRATO, {
+    escopo: "qa-ingest-run",
+    headers: corsPara(req),
+  });
+  if (!versao.ok) return versao.resposta;
 
-  const runs: unknown[] = Array.isArray(body) ? body : [body];
-  const invalid: number[] = [];
-  runs.forEach((r, i) => { if (!validate(r)) invalid.push(i); });
-  if (invalid.length > 0) return badRequest(req, "invalid payload", { invalidIndexes: invalid });
+  const validacao = await validarCorpoCompat(req, CorpoQaIngest, {
+    versao: versao.versao,
+    politica: POLITICA_CONTRATO,
+    escopo: "qa-ingest-run",
+    headers: corsPara(req),
+    // v1: mesmo corpo de antes — so os indices das execucoes recusadas.
+    legado: (fields) => ({
+      status: 400,
+      body: {
+        error: "invalid payload",
+        details: { invalidIndexes: indicesDeFalha(fields) },
+      },
+    }),
+    legadoJsonInvalido: () => ({
+      status: 400,
+      body: { error: "invalid json", details: null },
+    }),
+  });
+  if (!validacao.ok) return validacao.resposta;
 
-  const rows = (runs as RunPayload[]).map((r) => ({
+  const runs = validacao.dados;
+  const rows = runs.map((r) => ({
     round: r.round ?? null,
     kind: r.kind,
     suite: r.suite ?? null,

@@ -2,6 +2,8 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { getClientIp } from "../_shared/request-ip.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { respostaJsonInvalido, validarValor } from "../_shared/contrato.ts";
+import { CorpoErroDeCliente, MAX_UA } from "./schema.ts";
 
 /**
  * error-report — coletor de erro do navegador (etapa 291).
@@ -20,10 +22,6 @@ import { corsPara } from "../_shared/cors.ts";
  */
 
 const MAX_BODY = 8 * 1024;
-const MAX_MESSAGE = 1000;
-const MAX_STACK = 4000;
-const MAX_URL = 500;
-const MAX_UA = 300;
 const WINDOW_MINUTES = 15;
 const MAX_PER_IP = 30;
 
@@ -56,20 +54,20 @@ serve(async (req) => {
     const raw = await req.text();
     if (raw.length > MAX_BODY) return json({ error: "payload_too_large" }, 413);
 
-    let body: Record<string, unknown> = {};
-    try { body = JSON.parse(raw) as Record<string, unknown>; }
-    catch { return json({ error: "invalid json" }, 400); }
+    // O corpo já foi lido para medir o tamanho, então a validação recebe o
+    // valor em vez da Request (`validarValor` em vez de `validarCorpo`).
+    const opcoesContrato = { escopo: "error-report", headers: corsPara(req) };
+    let bruto: unknown;
+    try {
+      bruto = JSON.parse(raw);
+    } catch {
+      return respostaJsonInvalido(opcoesContrato);
+    }
 
-    const texto = (v: unknown, max: number): string | null =>
-      typeof v === "string" && v.trim() ? v.slice(0, max) : null;
-
-    const message = texto(body.message, MAX_MESSAGE);
-    if (!message) return json({ error: "message obrigatoria" }, 400);
-
-    const origemBruta = typeof body.origem === "string" ? body.origem : "error";
-    const origem = ["error", "unhandledrejection", "react", "query"].includes(origemBruta)
-      ? origemBruta
-      : "error";
+    const validado = validarValor(bruto, CorpoErroDeCliente, opcoesContrato);
+    if (!validado.ok) return validado.resposta;
+    const body = validado.dados;
+    const { message, origem } = body;
 
     const callerIp = getClientIp(req) ?? "unknown";
     const supabaseAdmin = createClient(
@@ -109,11 +107,12 @@ serve(async (req) => {
 
     const { error } = await supabaseAdmin.from("client_error_reports").insert({
       message,
-      stack: texto(body.stack, MAX_STACK),
+      stack: body.stack,
       origem,
-      url: texto(body.url, MAX_URL),
-      user_agent: texto(req.headers.get("user-agent"), MAX_UA)
-        ?? texto(body.user_agent, MAX_UA),
+      url: body.url,
+      user_agent: (req.headers.get("user-agent") ?? "").trim()
+        ? (req.headers.get("user-agent") as string).slice(0, MAX_UA)
+        : body.user_agent,
       organization_id: organizationId,
       actor_id: actorId,
       ip: callerIp,

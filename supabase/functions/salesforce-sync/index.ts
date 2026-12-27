@@ -14,11 +14,13 @@
 // org_integrations (provider='salesforce').
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { validarCorpo } from "../_shared/contrato.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 import type { EmpresaParaCrm } from "../_shared/crm-empresa.ts";
 import { contasAlteradas, gravarConta, obterToken } from "./salesforce.ts";
 import type { ConfigSalesforce } from "./salesforce.ts";
+import { CorpoSalesforceSync } from "./schema.ts";
 
 const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -28,12 +30,6 @@ const json = (req: Request, body: unknown, status = 200) =>
 
 const CAMPOS =
   "id, name, website, phone, email, location, sector, description, employees, revenue, cnpj, linkedin_url, raw_data, salesforce_id";
-
-// "push" (padrao) empurra o LUX para o Salesforce; "pull" traz o que mudou la;
-// "both" faz os dois. Acao desconhecida cai em "push", igual ao hubspot-sync.
-function lerAcao(valor: unknown): "push" | "pull" | "both" {
-  return valor === "pull" || valor === "both" ? valor : "push";
-}
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS")
@@ -46,7 +42,7 @@ Deno.serve(async (req: Request) => {
 
   let orgId: string | undefined;
   let companyId: string | undefined;
-  let corpo: Record<string, unknown>;
+  let corpo: CorpoSalesforceSync;
 
   if (!isCronAuthorized(req)) {
     const token = (req.headers.get("authorization") ?? "").replace(
@@ -59,13 +55,14 @@ Deno.serve(async (req: Request) => {
     } = await supabase.auth.getUser(token);
     if (error || !user) return json(req, { error: "unauthorized" }, 401);
 
-    corpo = ((await req.json().catch(() => ({}))) ?? {}) as Record<
-      string,
-      unknown
-    >;
-    orgId = corpo.org_id as string | undefined;
-    companyId = corpo.company_id as string | undefined;
-    if (!orgId) return json(req, { error: "org_id obrigatorio" }, 400);
+    const r = await validarCorpo(req, CorpoSalesforceSync, {
+      escopo: "salesforce-sync",
+      headers: corsPara(req),
+    });
+    if (!r.ok) return r.resposta;
+    corpo = r.dados;
+    orgId = corpo.org_id;
+    companyId = corpo.company_id;
 
     const { data: member } = await supabase
       .from("organization_members")
@@ -81,16 +78,16 @@ Deno.serve(async (req: Request) => {
       );
     }
   } else {
-    corpo = ((await req.json().catch(() => ({}))) ?? {}) as Record<
-      string,
-      unknown
-    >;
-    orgId = corpo.org_id as string | undefined;
-    if (!orgId)
-      return json(req, { error: "org_id obrigatorio em modo cron" }, 400);
+    const r = await validarCorpo(req, CorpoSalesforceSync, {
+      escopo: "salesforce-sync",
+      headers: corsPara(req),
+    });
+    if (!r.ok) return r.resposta;
+    corpo = r.dados;
+    orgId = corpo.org_id;
   }
 
-  const acao = lerAcao(corpo.action);
+  const acao = corpo.action;
 
   const { data: integracao } = await supabase
     .from("org_integrations")

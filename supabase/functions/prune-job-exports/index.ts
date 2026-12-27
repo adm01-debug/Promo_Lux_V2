@@ -1,6 +1,8 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { selecionarOrfaos, type Arquivo } from "./regras.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { EntradaPrune } from "./schema.ts";
 
 /**
  * Expurgo do bucket `job-exports` (retencao dos CSVs de exportacao de leads).
@@ -31,7 +33,6 @@ import { selecionarOrfaos, type Arquivo } from "./regras.ts";
  * (remover objeto inexistente nao da erro) e a linha continua intacta ate la.
  */
 const BUCKET = "job-exports";
-const RETENCAO_DIAS_PADRAO = 90;
 const LOTE = 500;
 const FATIA = 100;
 const PAGINA_LIST = 1000;
@@ -54,12 +55,13 @@ Deno.serve(async (req) => {
     return json(405, { error: "Use POST" });
   }
 
-  const corpo = await req.json().catch(() => ({})) as { retencao_dias?: unknown; dry_run?: unknown };
-  const pedido = Number(corpo?.retencao_dias ?? RETENCAO_DIAS_PADRAO);
-  const dias = Number.isFinite(pedido)
-    ? Math.min(Math.max(Math.trunc(pedido), 7), 3650)
-    : RETENCAO_DIAS_PADRAO;
-  const simular = corpo?.dry_run === true;
+  const validado = await validarCorpo(req, EntradaPrune, {
+    escopo: "prune-job-exports",
+    corpoVazioComoObjeto: true,
+  });
+  if (!validado.ok) return validado.resposta;
+  const dias = validado.dados.retencao_dias;
+  const simular = validado.dados.dry_run;
 
   try {
     const supabase = createClient(

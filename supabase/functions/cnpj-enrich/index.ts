@@ -10,7 +10,8 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsPara } from "../_shared/cors.ts";
-import { z } from "https://esm.sh/zod@3.23.8";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoCnpjEnrich } from "./schema.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -21,8 +22,6 @@ const TTL_SUCCESS_MS = 30 * 24 * 60 * 60 * 1000; // 30 dias
 const TTL_NOT_FOUND_MS = 24 * 60 * 60 * 1000; // 24h
 const LIMIT_AUTH_RPM = Number(Deno.env.get("CNPJA_LIMIT_RPM") ?? 60);
 const LIMIT_OPEN_RPM = Number(Deno.env.get("CNPJA_OPEN_LIMIT_RPM") ?? 5);
-
-const BodySchema = z.object({ cnpj: z.string().min(11).max(20) });
 
 function json(status: number, body: unknown, req?: Request) {
   return new Response(JSON.stringify(body), {
@@ -147,12 +146,14 @@ Deno.serve(async (req) => {
     const { data: { user }, error: userErr } = await supabase.auth.getUser();
     if (userErr || !user) return json(401, { error: "invalid_auth", trace_id: traceId }, req);
 
-    const parsed = BodySchema.safeParse(await req.json());
-    if (!parsed.success) {
-      return json(400, { error: "invalid_body", details: parsed.error.flatten(), trace_id: traceId }, req);
-    }
+    const parsed = await validarCorpo(req, CorpoCnpjEnrich, {
+      escopo: "cnpj-enrich",
+      headers: corsPara(req),
+      correlacao: traceId,
+    });
+    if (!parsed.ok) return parsed.resposta;
 
-    const cnpjClean = onlyDigits(parsed.data.cnpj);
+    const cnpjClean = onlyDigits(parsed.dados.cnpj);
     if (!isValidCnpj(cnpjClean)) return json(400, { error: "invalid_cnpj", trace_id: traceId }, req);
 
     const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
