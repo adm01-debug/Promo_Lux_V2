@@ -89,6 +89,7 @@ import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useConfirm } from "@/hooks/confirm-context";
 import { VoltarAoApp } from "@/components/lux/VoltarAoApp";
 import { rotuloDoStatus, podeCancelar } from "@/lib/monitoringJobStatus";
+import { cancelarExecucao, podeTentarDeNovo, tentarExecucaoDeNovo } from "@/lib/api/execucoes";
 
 type ScrapeJobRow = Tables<"scrape_jobs">;
 
@@ -327,8 +328,9 @@ const AutomationMonitoring = () => {
   };
 
   /**
-   * A-087 + A-093: "Cancelar Execução" não tinha ação. Agora pede confirmação e
-   * marca `cancelled` (valor do enum), sem apagar o histórico.
+   * A-087 + A-093 (E039): "Cancelar Execução" pede confirmação e interrompe a
+   * busca no provedor (`gmaps-proxy?action=cancel`) antes de marcar `cancelled`.
+   * Antes só gravava o status e a busca seguia rodando.
    */
   const handleCancelarExecucao = async (job: ScrapeJobRow) => {
     const ok = await confirmar({
@@ -339,13 +341,7 @@ const AutomationMonitoring = () => {
     });
     if (!ok) return;
     try {
-      const { data, error } = await db
-        .from("scrape_jobs")
-        .update({ status: "cancelled", error_message: "Cancelado pelo usuário" })
-        .eq("id", job.id)
-        .select("id");
-      if (error) throw error;
-      exigirLinhaGravada(data, "Sem permissão para cancelar esta execução.");
+      await cancelarExecucao(job);
       refetchJobs();
       toast({ title: "Execução cancelada", description: job.name ?? job.id.slice(0, 8) });
     } catch (erro) {
@@ -357,8 +353,30 @@ const AutomationMonitoring = () => {
     }
   };
 
-  const jobsData = jobs?.data || [];
-  const totalCount = jobs?.count || 0;
+  /**
+   * E039 (A-087): "Tentar de novo" só trocava o status para `pending`, o que
+   * nenhum worker pegava — o `scrape-queue-worker` lê `scrape_queue`. Agora a
+   * execução volta para a fila e o worker é acordado; a linha do job só vira
+   * `pending` depois que o item existe.
+   */
+  const handleTentarDeNovo = async (job: ScrapeJobRow) => {
+    try {
+      await tentarExecucaoDeNovo(job);
+      refetchJobs();
+      toast({
+        title: "Execução reenfileirada",
+        description: `"${job.name ?? job.id.slice(0, 8)}" voltou para a fila e será reprocessada.`,
+      });
+    } catch (erro) {
+      toast({
+        title: "Erro ao tentar de novo",
+        description: erro instanceof Error ? erro.message : "Não foi possível reenfileirar a execução.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const jobsData = jobs?.data || [];  const totalCount = jobs?.count || 0;
   const totalPages = Math.ceil(totalCount / pageSize);
 
   const getStatusBadgeVariant = (status: string): "default" | "destructive" | "outline" | "secondary" => {
@@ -815,6 +833,15 @@ const AutomationMonitoring = () => {
                               <ExternalLink className="h-3 w-3" />
                               Exportar Resultados
                             </DropdownMenuItem>
+                            {podeTentarDeNovo(job) && (
+                              <DropdownMenuItem
+                                className="gap-2 text-xs"
+                                onClick={(e) => { e.stopPropagation(); void handleTentarDeNovo(job); }}
+                              >
+                                <RotateCcw className="h-3 w-3" />
+                                Tentar Novamente
+                              </DropdownMenuItem>
+                            )}
                             <DropdownMenuItem
                               className="gap-2 text-xs text-destructive"
                               disabled={!podeCancelar(job.status)}
