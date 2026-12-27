@@ -1380,4 +1380,85 @@ BEGIN
 END;
 $$;
 
+-- ---------------------------------------------------------------------------
+-- 36) E036 / A-036: busca de contatos (Lusha) e de quem buscou ou do admin
+-- ---------------------------------------------------------------------------
+-- UPDATE e DELETE sem WHERE de proposito: com WHERE o Postgres aplica tambem a
+-- policy de SELECT, que esconderia uma policy de escrita aberta.
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _autor uuid := gen_random_uuid();
+  _colega uuid := gen_random_uuid();
+  _sessao uuid := gen_random_uuid();
+  _n integer;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'dono-a036@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_autor, 'autor-a036@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_colega, 'colega-a036@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard A-036', 'guard-a036-' || substr(_org::text, 1, 8), _dono);
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _autor, 'sdr'), (_org, _colega, 'manager');
+  -- a organizacao do teste tem de ser a padrao do colega (regra antiga)
+  UPDATE public.organization_members SET created_at = now() - interval '1 year'
+   WHERE organization_id = _org;
+  INSERT INTO public.lusha_search_sessions (id, user_id, organization_id, company_name)
+  VALUES (_sessao, _autor, _org, 'Guard A-036');
+
+  PERFORM set_config('request.jwt.claim.sub', _colega::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _colega::text, 'role', 'authenticated')::text, true);
+  IF public.default_org_for_current_user() IS DISTINCT FROM _org THEN
+    RAISE EXCEPTION 'FALHOU 36: preparo invalido, a organizacao padrao do colega nao e a do teste';
+  END IF;
+  SET LOCAL ROLE authenticated;
+  SELECT count(*) INTO _n FROM public.lusha_search_sessions WHERE id = _sessao;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 36a: colega sem papel de admin le a busca de outra pessoa (lss_select)';
+  END IF;
+  UPDATE public.lusha_search_sessions SET error_message = 'colega';
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 36b: colega altera a busca de outra pessoa (lss_update)';
+  END IF;
+  DELETE FROM public.lusha_search_sessions;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 36c: colega apaga a busca de outra pessoa (lss_delete)';
+  END IF;
+  RESET ROLE;
+
+  PERFORM set_config('request.jwt.claim.sub', _autor::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _autor::text, 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  UPDATE public.lusha_search_sessions SET error_message = 'autor' WHERE id = _sessao;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 36d: quem fez a busca nao consegue mais ler e alterar a propria';
+  END IF;
+  RESET ROLE;
+
+  PERFORM set_config('request.jwt.claim.sub', _dono::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _dono::text, 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  UPDATE public.lusha_search_sessions SET error_message = 'admin' WHERE id = _sessao;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 36e: admin da organizacao nao consegue ler e alterar a busca da equipe';
+  END IF;
+  DELETE FROM public.lusha_search_sessions WHERE id = _sessao;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 36f: admin da organizacao nao consegue apagar a busca da equipe';
+  END IF;
+  RESET ROLE;
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+
+  RAISE NOTICE 'OK: busca de contatos so para quem buscou e para o admin';
+END;
+$$;
+
 ROLLBACK;
