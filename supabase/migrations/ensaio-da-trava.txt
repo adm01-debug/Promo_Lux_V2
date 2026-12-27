@@ -1,1 +1,2 @@
 Ensaio da trava de liberação. Pode ignorar.
+Segundo commit do ensaio.
