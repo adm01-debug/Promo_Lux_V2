@@ -17,7 +17,6 @@ import { useConfirm } from "@/hooks/confirm-context";
 import { checkStageTransition } from "@/lib/deal-stages";
 import { toast } from "@/lib/aviso";
 import { DealTasksPanel } from "./DealTasksPanel";
-import { DataError } from "@/components/lux/DataError";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -48,10 +47,7 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
   const { data: stages = [] } = useDealStages();
   const { reasons } = useLostReasons();
   const lostStage = stages.find((s) => s.id === deal?.stage_id)?.type === "lost";
-  const {
-    data: activities = [], isLoading: carregandoAtividades, isError: atividadesFalharam,
-    refetch: recarregarAtividades, addActivity,
-  } = useDealActivities(deal?.id ?? null);
+  const { data: activities = [], addActivity } = useDealActivities(deal?.id ?? null);
   const etapaAtual = stages.find((s) => s.id === deal?.stage_id);
   // Contrato de entrada memoizado: sem isto o cálculo de recomendação roda a
   // cada render (o objeto literal muda de identidade sempre).
@@ -415,14 +411,7 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
                   </div>
                 );
               })}
-              {carregandoAtividades ? (
-                <p role="status" className="text-xs text-muted-foreground text-center py-6">Carregando atividades…</p>
-              ) : atividadesFalharam ? (
-                <DataError
-                  message="Não foi possível carregar o histórico deste negócio."
-                  onRetry={() => void recarregarAtividades()}
-                />
-              ) : activities.length === 0 && (
+              {activities.length === 0 && (
                 <p className="text-xs text-muted-foreground text-center py-6">Nenhuma atividade ainda</p>
               )}
             </div>

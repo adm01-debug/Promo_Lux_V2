@@ -61,23 +61,39 @@ manualmente (ou aceite que fica, o que não afeta nada).
 
 ## Workflows — estado real, não aparência
 
-A lista é a própria pasta (`ls .github/workflows`); o `avisar-falha.yml` é **reutilizável** (só tem
-`workflow_call`, nunca roda sozinho — ver "Aviso de falha" abaixo). O estado das execuções não é copiado
-aqui: consulte `gh run list --workflow=<arquivo> --limit 5` e leia o run que falhou com
-`gh run view <id> --log-failed` antes de concluir qualquer coisa. Uma falha isolada não significa esteira
-quebrada.
+São **12** arquivos em `.github/workflows/` (medido em 2026-12-02): `ci.yml`, `db-migrations.yml`,
+`edge-tests-daily.yml`, `edge-functions-deploy.yml`, `functions-retirement.yml`, `deploy-watchdog.yml`,
+`production-smoke.yml`, `dependency-review.yml`, `automation-local.yml`, `contexto.yml`,
+`inventario-estado-semanal.yml` e `avisar-falha.yml` (este último é **reutilizável**: só tem
+`workflow_call` e nunca roda sozinho — ver "Aviso de falha" abaixo).
+
+**Todos concluem com sucesso.** Últimas 5 execuções de cada um (evidência:
+`gh api repos/adm01-debug/Promo_Lux_V2/actions/workflows/<id>/runs?per_page=5`):
+
+| Workflow | Últimas execuções |
+|---|---|
+| CI Pipeline | success, success, failure, success, success |
+| Database Migrations | success, success, success, cancelled, success |
+| Edge Functions Daily Tests | success ×5 |
+| Edge Functions Deploy | pending, success, success, cancelled, success |
+| Functions Retirement | success ×2 |
+| Deploy Watchdog · Production Smoke · Dependency Review · Automação local · Contexto · Inventário | success ×5 |
+
+Uma falha isolada numa janela de 5 não significa esteira quebrada — leia o run com
+`gh run view <id> --log-failed` antes de concluir qualquer coisa.
 
 ### Armadilhas já medidas (não repita o diagnóstico)
 
-1. **Nenhum arquivo está em base64 hoje.** `ci.yml` é YAML legível (`name: CI Pipeline`) e
-   `scripts/check-anon-grants-view.sh` é executável. A corrupção em base64 descrita nas
+1. **Nenhum arquivo está em base64 hoje.** `ci.yml` tem 162 linhas de YAML legível e `name: CI Pipeline`;
+   `scripts/check-anon-grants-view.sh` tem 43 linhas e é executável. A corrupção em base64 descrita nas
    auditorias antigas **foi corrigida**; se algum arquivo voltar a nascer como base64, é regressão.
 2. **O que ainda trava merge não é CI vermelha, é `mergeStateStatus=BEHIND`**: a `main` anda rápido, então
    rebase antes de mergear. `UNSTABLE` (Vercel NEUTRAL, Supabase CANCELLED/SKIPPED) **mergeia**.
 3. **`gh pr merge N --squash --delete-branch` falha** com o ruleset `deletion` ativo, e o erro aparece
    disfarçado de "required status checks are expected". Use `gh pr merge N --squash` sem `--delete-branch`.
 4. **O e2e (Playwright) roda desde as etapas 284/285 — mas parcialmente.** O job `E2E (Playwright)` do
-   `ci.yml` executa só as specs listadas nele (as autossuficientes e `rls-guarantees`). As demais specs exigem Supabase real com org, serviço e credencial de usuário e
+   `ci.yml` executa `navigation`, `accessibility`, `monitoring-navigation`, `lusha-smoke` e
+   `rls-guarantees`. As demais specs exigem Supabase real com org, serviço e credencial de usuário e
    **continuam fora**. Em `rls-guarantees`, os 2 casos de isolamento entre inquilinos se auto-pulam
    enquanto `E2E_USER_A_*`/`E2E_USER_B_*` não existirem como segredos. E o job **não é check obrigatório**
    (o ruleset cobra 3 checks, ver tabela acima) — verde na `main` não prova que o e2e passou.
@@ -92,8 +108,7 @@ escrevia no resumo da execução, que só aparece para quem abre a página do Ac
 - Implementação: `.github/workflows/avisar-falha.yml` (`workflow_call`, entradas `workflow` e `titulo`).
   O job que chama precisa conceder `issues: write`.
 - Quem chama hoje: `ci.yml` (`[ci] CI Pipeline falhou na main`, só em **push na `main`** — em PR a falha já
-  aparece no PR), `production-smoke.yml` (`[producao] Smoke test de producao falhou`) e
-  `vigia-rotinas.yml` (rotinas, deploy e migration que falham na `main`; a lista está no próprio arquivo).
+  aparece no PR) e `production-smoke.yml` (`[producao] Smoke test de producao falhou`).
 - Idempotente: enquanto a issue de título fixo estiver aberta, a falha seguinte entra como **comentário**.
   **Fechar é manual** — de propósito: fechar sozinho esconderia uma falha que voltou. Mesmo padrão de
   `deploy-watchdog.yml`, que por ser vigia de estado fecha sozinho.

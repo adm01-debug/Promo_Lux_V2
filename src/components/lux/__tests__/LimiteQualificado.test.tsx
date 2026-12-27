@@ -52,7 +52,7 @@ const empresa = (ipc_score: number) => ({
 });
 
 describe("limite de lead qualificado: fonte única", () => {
-  it("a fonte vale 60, o mesmo número conferido no banco por scripts/check-perfil-ideal.sh", async () => {
+  it("a fonte vale 60, o mesmo número conferido no banco por scripts/sql/check-perfil-ideal.sql", async () => {
     const real = await vi.importActual<
       typeof import("@/components/lux/company-filters-utils")
     >("@/components/lux/company-filters-utils");

@@ -1254,22 +1254,6 @@
       "reason": "Guarda de comportamento das regras do funil (Q04-J5) para banco local; na CI o SQL scripts/sql/check-funil.sql roda pelo \\ir no fim de scripts/sql/check-auth-gates.sql. O dispatcher nao executa esta operacao."
     },
     {
-      "id": "legacy-check-perfil-ideal",
-      "kind": "legacy",
-      "files": ["scripts/check-perfil-ideal.sh"],
-      "manual": ["bash", "scripts/check-perfil-ideal.sh"],
-      "triggers": ["manual"],
-      "reason": "Guarda de comportamento do perfil ideal e do limite de lead qualificado (E167) para banco local, com o SQL em scripts/sql/check-perfil-ideal.sql; nenhum workflow o executa ainda. O dispatcher nao executa esta operacao."
-    },
-    {
-      "id": "legacy-check-rastreio-campanha",
-      "kind": "legacy",
-      "files": ["scripts/check-rastreio-campanha.sh"],
-      "manual": ["bash", "scripts/check-rastreio-campanha.sh"],
-      "triggers": ["manual"],
-      "reason": "Guarda de comportamento da abertura de e-mail e do fim de campanha (E168) para banco local, com o SQL em scripts/sql/check-rastreio-campanha.sql; nenhum workflow o executa ainda. O dispatcher nao executa esta operacao."
-    },
-    {
       "id": "legacy-check-changelog",
       "kind": "legacy",
       "files": [
