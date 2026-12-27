@@ -52,9 +52,6 @@ export interface LinhaDeEmpresa {
 export const soDigitos = (valor: string | null | undefined): string =>
   (valor ?? "").replace(/\D/g, "");
 
-export const temCnpjValido = (valor: string | null | undefined): boolean =>
-  soDigitos(valor).length === 14;
-
 const lista = (bruto: unknown): ContagemDeValor[] =>
   Array.isArray(bruto)
     ? bruto
@@ -114,7 +111,7 @@ export const contagensDeLinhas = (
 ): ContagensDeEmpresas => ({
   total: linhas.length,
   enriquecidas: linhas.filter((l) => l.enriched).length,
-  semCnpj: linhas.filter((l) => !soDigitos(l.cnpj)).length,
+  semCnpj: linhas.filter((l) => soDigitos(l.cnpj).length !== 14).length,
   setores: contar(linhas, (l) => l.sector || "—"),
   cidades: contar(linhas, (l) => getCity(l.location || "") || "—"),
   fontes: contar(linhas, (l) => l.source || "manual"),
