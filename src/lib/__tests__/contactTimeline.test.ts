@@ -1,5 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { montarTimelineContato, resumoDoContato, type FonteTimelineContato } from "../contactTimeline";
+import {
+  cortaTexto,
+  FINALIDADE_CONSENTIMENTO,
+  montarTimelineContato,
+  resumoDoContato,
+  type FonteTimelineContato,
+} from "../contactTimeline";
 
 const base = (extra: Partial<FonteTimelineContato> = {}): FonteTimelineContato => ({
   campanhas: [],
@@ -192,5 +198,209 @@ describe("E100 — resumo do contato", () => {
   it("contato sem histórico não fica bloqueado", () => {
     const r = resumoDoContato(base());
     expect(r).toEqual({ campanhas: 0, aberturas: 0, respostas: 0, bloqueado: false, motivoBloqueio: null });
+  });
+});
+
+// --- Casos vindos da PR #778 (linha do tempo do contato) ---
+const vazio: FonteTimelineContato = {
+  campanhas: [],
+  eventos: [],
+  negocios: [],
+  atividades: [],
+  consentimentos: [],
+  criadoEm: null,
+};
+
+describe("montarTimelineContato", () => {
+  it("ordena da fonte mais recente para a mais antiga", () => {
+    const timeline = montarTimelineContato({
+      ...vazio,
+      criadoEm: "2025-01-10T10:00:00Z",
+      eventos: [
+        {
+          id: "e2",
+          event_type: "reply",
+          occurred_at: "2025-03-02T10:00:00Z",
+          url: null,
+        },
+        {
+          id: "e1",
+          event_type: "sent",
+          occurred_at: "2025-02-01T10:00:00Z",
+          url: null,
+        },
+      ],
+      consentimentos: [
+        {
+          id: "c1",
+          finalidade: "marketing_email",
+          status: "concedido",
+          created_at: "2025-01-20T10:00:00Z",
+        },
+      ],
+    });
+
+    expect(timeline.map((e) => e.id)).toEqual([
+      "event-e2",
+      "event-e1",
+      "consent-c1",
+      "created",
+    ]);
+  });
+
+  it("rotula evento de campanha e junta nome da campanha ao detalhe", () => {
+    const [evento] = montarTimelineContato({
+      ...vazio,
+      eventos: [
+        {
+          id: "e1",
+          event_type: "click",
+          occurred_at: "2025-02-01T10:00:00Z",
+          url: "https://promo.example/landing",
+          campanha: "Black Friday",
+        },
+      ],
+    });
+
+    expect(evento.action).toBe("Link clicado");
+    expect(evento.type).toBe("engagement");
+    expect(evento.detail).toBe("Black Friday · https://promo.example/landing");
+  });
+
+  it("mantém evento desconhecido de campanha com o nome cru", () => {
+    const [evento] = montarTimelineContato({
+      ...vazio,
+      eventos: [
+        {
+          id: "x",
+          event_type: "spam_report",
+          occurred_at: "2025-02-01T10:00:00Z",
+          url: null,
+        },
+      ],
+    });
+
+    expect(evento.action).toBe("Evento de campanha: spam_report");
+    expect(evento.type).toBe("outreach");
+    expect(evento.detail).toBe("Campanha de e-mail");
+  });
+
+  it("mostra atividade do negócio com o rótulo do toque e o nome do negócio", () => {
+    const timeline = montarTimelineContato({
+      ...vazio,
+      negocios: [
+        {
+          id: "d1",
+          title: "Kit personalizado",
+          created_at: "2025-02-01T10:00:00Z",
+        },
+      ],
+      atividades: [
+        {
+          id: "a1",
+          title: null,
+          content: "Respondeu no LinkedIn pedindo o catálogo",
+          type: "linkedin",
+          created_at: "2025-02-05T10:00:00Z",
+  
+        },
+      ],
+    });
+
+    const toque = timeline.find((e) => e.id === "activity-a1");
+    expect(toque?.action).toBe("Toque no LinkedIn");
+    expect(toque?.detail).toBe("Respondeu no LinkedIn pedindo o catálogo");
+    expect(timeline.find((e) => e.id === "deal-d1")?.action).toBe(
+      "Negócio aberto: Kit personalizado",
+    );
+  });
+
+  it("registra o fechamento do negócio separado da abertura", () => {
+    const timeline = montarTimelineContato({
+      ...vazio,
+      negocios: [
+        {
+          id: "d1",
+          title: "Brindes de fim de ano",
+          created_at: "2025-02-01T10:00:00Z",
+          closed_at: "2025-03-01T10:00:00Z",
+        },
+      ],
+    });
+
+    expect(timeline.map((e) => e.id)).toEqual(["deal-closed-d1", "deal-d1"]);
+    expect(timeline[0].action).toBe("Negócio fechado: Brindes de fim de ano");
+  });
+
+  it("traduz consentimento concedido e revogado por finalidade", () => {
+    const timeline = montarTimelineContato({
+      ...vazio,
+      consentimentos: [
+        {
+          id: "c2",
+          finalidade: "marketing_email",
+          status: "revogado",
+          created_at: "2025-03-01T10:00:00Z",
+        },
+        {
+          id: "c1",
+          finalidade: "enriquecimento",
+          status: "concedido",
+          created_at: "2025-02-01T10:00:00Z",
+        },
+      ],
+    });
+
+    expect(timeline[0]).toMatchObject({
+      action: "Consentimento revogado",
+      type: "consent-gap",
+    });
+    expect(timeline[0].detail).toBe(FINALIDADE_CONSENTIMENTO.marketing_email);
+    expect(timeline[1].action).toBe("Consentimento concedido");
+    expect(timeline[1].detail).toBe("Enriquecimento de dados");
+  });
+
+  it("não quebra quando a data é inválida: cai para o fim com traço", () => {
+    const timeline = montarTimelineContato({
+      ...vazio,
+      criadoEm: "2025-01-10T10:00:00Z",
+      consentimentos: [
+        {
+          id: "c1",
+          finalidade: "analytics",
+          status: "concedido",
+          created_at: "data-quebrada",
+        },
+      ],
+    });
+
+    expect(timeline[timeline.length - 1]).toMatchObject({
+      id: "consent-c1",
+      date: "—",
+    });
+  });
+
+  it("respeita o limite de itens", () => {
+    const eventos = Array.from({ length: 10 }, (_, i) => ({
+      id: `e${i}`,
+      event_type: "open",
+      occurred_at: `2025-02-${String(i + 1).padStart(2, "0")}T10:00:00Z`,
+      url: null,
+    }));
+
+    expect(montarTimelineContato({ ...vazio, eventos }, 3)).toHaveLength(3);
+  });
+
+  it("devolve lista vazia quando o contato não teve nenhum evento", () => {
+    expect(montarTimelineContato(vazio)).toEqual([]);
+  });
+});
+
+describe("cortaTexto", () => {
+  it("colapsa espaços e limita o tamanho", () => {
+    expect(cortaTexto("  a   b  ", 10)).toBe("a b");
+    expect(cortaTexto("abcdefghij", 5)).toBe("abcd…");
+    expect(cortaTexto(null)).toBe("");
+    expect(cortaTexto(undefined, 3)).toBe("");
   });
 });

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import {
+  consentimentoVigente,
   montarTimelineContato,
   resumoDoContato,
   type CompanyTimelineEntry,
@@ -12,6 +13,15 @@ export type { CompanyTimelineEntry };
 export interface ContatoTimeline {
   timeline: CompanyTimelineEntry[];
   resumo: ReturnType<typeof resumoDoContato>;
+  /** Quantos negócios têm este contato como contato principal. */
+  negocios: number;
+  /** Consentimento vigente por finalidade (o último evento de cada uma vence). */
+  consentimentos: { finalidade: string; status: string; em: string | null }[];
+}
+
+interface ContatoBusca {
+  id: string;
+  email?: string | null;
 }
 
 /**
@@ -22,18 +32,24 @@ export interface ContatoTimeline {
  * complementares de propósito: se a campanha falhar (RLS, tabela vazia), o
  * negócio e o consentimento ainda aparecem — a gaveta não pode ficar em branco
  * por causa de uma consulta secundária.
+ *
+ * O consentimento é buscado pelo vínculo (`stakeholder_id`) **e** pelo e-mail do
+ * titular (`subject_email`): registro feito antes de o contato existir só tem o
+ * e-mail gravado, e é justamente a revogação que não pode passar despercebida.
  */
 export function useContactTimeline(
-  stakeholderId: string | null | undefined,
+  contato: ContatoBusca | string | null | undefined,
   enabled: boolean,
 ) {
   const orgId = getActiveOrgId();
+  const stakeholderId = typeof contato === "string" ? contato : contato?.id ?? null;
+  const email = (typeof contato === "string" ? null : contato?.email)?.trim().toLowerCase() || null;
 
   return useQuery<ContatoTimeline>({
-    queryKey: ["contact-timeline", stakeholderId, orgId],
+    queryKey: ["contact-timeline", stakeholderId, email, orgId],
     enabled: !!stakeholderId && enabled && !!orgId,
     queryFn: async () => {
-      const [contatoRes, destinatariosRes, negociosRes, consentRes] = await Promise.all([
+      const [contatoRes, destinatariosRes, negociosRes, consentVinculoRes, consentEmailRes] = await Promise.all([
         db
           .from("stakeholders")
           .select("id, created_at, last_contacted_at")
@@ -60,6 +76,14 @@ export function useContactTimeline(
           .eq("stakeholder_id", stakeholderId!)
           .order("created_at", { ascending: false })
           .limit(40),
+        email
+          ? db
+              .from("consent_records")
+              .select("id, finalidade, status, created_at, origem")
+              .eq("subject_email", email)
+              .order("created_at", { ascending: false })
+              .limit(40)
+          : Promise.resolve({ data: null }),
       ]);
 
       if (contatoRes.error) throw contatoRes.error;
@@ -93,7 +117,15 @@ export function useContactTimeline(
               .in("recipient_id", destinatarioIds)
               .order("occurred_at", { ascending: false })
               .limit(120)
-          : Promise.resolve({ data: [] as { id: string; event_type: string; occurred_at: string; url: string | null; recipient_id: string }[] }),
+          : Promise.resolve({
+              data: [] as {
+                id: string;
+                event_type: string;
+                occurred_at: string;
+                url: string | null;
+                recipient_id: string;
+              }[],
+            }),
         negocioIds.length
           ? db
               .from("deal_activities")
@@ -101,10 +133,20 @@ export function useContactTimeline(
               .in("deal_id", negocioIds)
               .order("created_at", { ascending: false })
               .limit(60)
-          : Promise.resolve({ data: [] as { id: string; title: string | null; content: string | null; type: string | null; created_at: string }[] }),
+          : Promise.resolve({
+              data: [] as {
+                id: string;
+                title: string | null;
+                content: string | null;
+                type: string | null;
+                created_at: string;
+              }[],
+            }),
         // Nome da campanha: sem ele a gaveta dizia só "Campanha de e-mail".
         (() => {
-          const ids = Array.from(new Set(destinatarios.map((d) => d.campaign_id).filter((id): id is string => !!id)));
+          const ids = Array.from(
+            new Set(destinatarios.map((d) => d.campaign_id).filter((id): id is string => !!id)),
+          );
           return ids.length
             ? db.from("campaigns").select("id, name").in("id", ids)
             : Promise.resolve({ data: [] as { id: string; name: string }[] });
@@ -112,40 +154,44 @@ export function useContactTimeline(
       ]);
 
       const nomesDeCampanha = new Map(
-        ((campanhasRes.data ?? []) as { id: string; name: string }[]).map((c) => [c.id, c.name]),
+        ((campanhasRes.data ?? []) as { id: string; name: string }[]).map((c) => [c.id, c.name] as const),
       );
-      const nomeDaCampanha = (campaignId: string | null) => (campaignId ? nomesDeCampanha.get(campaignId) ?? null : null);
+      const nomeDaCampanha = (campaignId: string | null) =>
+        campaignId ? nomesDeCampanha.get(campaignId) ?? null : null;
+      const campanhaDoDestinatario = new Map(destinatarios.map((d) => [d.id, d.campaign_id] as const));
+
+      type RegistroConsentimento = NonNullable<FonteTimelineContato["consentimentos"]>[number];
+      const porVinculo = (consentVinculoRes.data ?? []) as RegistroConsentimento[];
+      const porEmail = (consentEmailRes.data ?? []) as RegistroConsentimento[];
+      // O mesmo registro pode vir pelos dois caminhos; a chave de dedup é o id.
+      const consentimentos = [...new Map([...porVinculo, ...porEmail].map((c) => [c.id, c])).values()].sort(
+        (a, b) => Date.parse(b.created_at) - Date.parse(a.created_at),
+      );
 
       const fonte: FonteTimelineContato = {
         campanhas: destinatarios.map((d) => ({ ...d, campanha: nomeDaCampanha(d.campaign_id) })),
         eventos: (
-          (eventosRes.data ?? []) as { id: string; event_type: string; occurred_at: string; url: string | null; recipient_id: string }[]
-        ).map((e) => ({
-          ...e,
-          campanha: nomeDaCampanha(
-            destinatarios.find((d) => d.id === e.recipient_id)?.campaign_id ?? null,
-          ),
-        })),
+          (eventosRes.data ?? []) as {
+            id: string;
+            event_type: string;
+            occurred_at: string;
+            url: string | null;
+            recipient_id: string;
+          }[]
+        ).map((e) => ({ ...e, campanha: nomeDaCampanha(campanhaDoDestinatario.get(e.recipient_id) ?? null) })),
         negocios: negocios.map((n) => ({ ...n, valor: n.value, moeda: n.currency })),
-        atividades: (atividadesRes.data ?? []) as {
-          id: string;
-          title: string | null;
-          content: string | null;
-          type: string | null;
-          created_at: string;
-        }[],
-        consentimentos: (consentRes.data ?? []) as {
-          id: string;
-          finalidade: string | null;
-          status: string | null;
-          created_at: string;
-          origem: string | null;
-        }[],
+        atividades: (atividadesRes.data ?? []) as NonNullable<FonteTimelineContato["atividades"]>,
+        consentimentos,
         criadoEm: (contatoRes.data?.created_at as string | null) ?? null,
         ultimoContatoEm: (contatoRes.data?.last_contacted_at as string | null) ?? null,
       };
 
-      return { timeline: montarTimelineContato(fonte), resumo: resumoDoContato(fonte) };
+      return {
+        timeline: montarTimelineContato(fonte),
+        resumo: resumoDoContato(fonte),
+        negocios: negocios.length,
+        consentimentos: consentimentoVigente(consentimentos),
+      } satisfies ContatoTimeline;
     },
   });
 }

@@ -33,7 +33,7 @@ import { useCan } from "@/hooks/usePermissions";
 import { useConfirm } from "@/hooks/confirm-context";
 import { useCnpjEnrich } from "@/hooks/useCnpjEnrich";
 import { camposDoEnriquecimento } from "@/lib/cnpjEnrichPatch";
-import { contagensDeLinhas, lerContagens, type ContagensDeEmpresas } from "@/lib/companyFacets";
+import { contagensDeLinhas, lerContagens, soDigitos, type ContagensDeEmpresas } from "@/lib/companyFacets";
 
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -144,7 +144,7 @@ function filtraEmMemoria(
     const matchStage = !etapas || etapas.size === 0 || etapas.has(c.lifecycleStage ?? "lead");
     const matchFavorito = !filtros.onlyFavorites || c.starred;
     // E101: mesma regra do servidor - 14 digitos contam como CNPJ presente.
-    const matchSemCnpj = !filtros.onlyWithoutCnpj || semCnpj(c.cnpj);
+    const matchSemCnpj = !filtros.onlyWithoutCnpj || soDigitos(c.cnpj).length !== 14;
     return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore && matchStage && matchFavorito && matchSemCnpj;
   });
   resultado.sort((a, b) => {
