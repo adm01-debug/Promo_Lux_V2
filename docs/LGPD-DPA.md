@@ -22,6 +22,11 @@ e é isso que está tabelado abaixo, com `arquivo:linha`.
 | **Google — Gmail API**             | Envio e leitura da caixa do cliente      | **conteúdo integral da caixa de e-mail do cliente**: enviar e ler mensagens                               | `supabase/functions/email-oauth-connect/index.ts:5-10` — escopos `gmail.send`, `gmail.readonly`, `userinfo.email`, `openid` | `gmail.googleapis.com`                                                     | **NÃO VERIFICADO**; escopo `readonly` é amplo e precisa de justificativa no contrato                                                          |
 | **Microsoft — Graph**              | Envio e leitura da caixa do cliente      | idem, para Outlook                                                                                        | `supabase/functions/email-oauth-connect/index.ts:11-17` — `Mail.Send`, `Mail.Read`, `openid`, `email`, `offline_access`     | `graph.microsoft.com`                                                      | **NÃO VERIFICADO**                                                                                                                            |
 | **HubSpot**                        | Espelho de empresa no CRM do cliente     | nome, domínio, telefone, cidade, setor, descrição, nº de funcionários, receita, site, LinkedIn da empresa | `supabase/functions/hubspot-sync/index.ts:38-51` (`buildCompanyProps`)                                                      | `api.hubapi.com`                                                           | **NÃO VERIFICADO**                                                                                                                            |
+| **Salesforce**                     | Espelho de conta no CRM do cliente       | nome, telefone, setor e cidade da conta — `supabase/functions/salesforce-sync/index.ts:141-142` (`instance_url` + Connected App configurados pelo admin) |
+| **Pipedrive**                      | Espelho de empresa no CRM do cliente     | nome, domínio e telefone da empresa — `supabase/functions/pipedrive-sync/pipedrive.ts:16` |
+| **OpenStreetMap**                  | Desenho de mapa e contorno de região     | texto da busca e o retângulo de coordenadas — `supabase/functions/gmaps-proxy/index.ts:186,220` (Nominatim); os ladrilhos do mapa saem para `*.tile.openstreetmap.org` |
+| **Twilio**                         | Envio de SMS do cliente                  | número de destino (`to`), corpo da mensagem e o `account_ref` do canal — `supabase/functions/message-send/index.ts:120` |
+| **Meta (WhatsApp Cloud API)**      | Envio de WhatsApp do cliente             | número de destino, corpo da mensagem e o `account_ref` do canal — `supabase/functions/message-send/index.ts:86,94` |
 | **Gateway de IA (Lovable) → Gemini** | Análise por IA: pontuação de lead, análise de conversa, redação de e-mail e extração de página | texto do prompt: nome, cargo, senioridade, departamento e empresa do contato; conteúdo (e áudio) da conversa de atendimento; rascunho de e-mail; trecho da página raspada | `supabase/functions/_shared/llm-config.ts:17`; chamadas em `lead-score-ai/index.ts:144`, `conversation-intel/index.ts:119`, `email-writer-bulk`, `ai-agent`, `web-scrape-extract`; contexto montado em `_shared/lead-score-context.ts:56-67` | `ai.gateway.lovable.dev` → modelo `google/gemini-2.5-flash` | **NÃO VERIFICADO**. A cláusula de não treinar modelo com o dado enviado é a mais importante desta linha |
 
 A Lovable **não é mais operadora de hospedagem** (ambiente legado, projeto Supabase extinto —
@@ -29,6 +34,12 @@ A Lovable **não é mais operadora de hospedagem** (ambiente legado, projeto Sup
 `_shared/llm-config.ts:17` e todas as chamadas de IA passam por ele enquanto `AI_ENDPOINT` não for trocada
 por ambiente. A linha do gateway acima foi acrescentada em 2026-12-17 (A-153), quando se mediu que a ficha
 tinha 10 destinos e o sistema enviava para 11.
+
+**Dezesseis destinos (E180, 2026-12-27).** Twilio e Meta entraram quando se mediu a operação 13 do ROPA:
+o `message-send` envia SMS por `api.twilio.com` e WhatsApp por `graph.facebook.com`. Somados aos 11 medidos em
+2026-12-17, a ficha passa a descrever **13** destinos. Salesforce, Pipedrive e OpenStreetMap, medidos no mesmo dia nas edges `salesforce-sync`, `pipedrive-sync` e `gmaps-proxy`, fecham em **16**. `Calendars.ReadWrite` e `calendar.events` **ficam**:
+o `calendar-sync` realmente cria e altera evento de tarefa (`supabase/functions/calendar-sync/index.ts:47,241`),
+sem acesso a agenda de terceiro.
 
 ## 2. Cláusulas que o instrumento assinado precisa ter (art. 39)
 
@@ -40,7 +51,7 @@ Para cada linha da tabela acima, o contrato deve prever, no mínimo:
    contém envio fora da finalidade declarada — este é o ponto que a tabela acima comprova.
 3. **Subcontratação:** avisar antes de contratar novo suboperador (o Supabase e a Vercel têm suboperadores
    próprios; Lusha e Google também).
-4. **Segurança:** criptografia em trânsito (os dez destinos usam HTTPS; o código não permite `http://`) e
+4. **Segurança:** criptografia em trânsito (os dezesseis destinos usam HTTPS; o código não permite `http://`) e
    em repouso (garantia da plataforma, **NÃO VERIFICADO** no repositório).
 5. **Violação de dados:** notificar o controlador sem demora injustificada — prazo a fixar no contrato.
 6. **Eliminação ao término:** devolver ou eliminar, à escolha do controlador. No sistema, a eliminação é por
