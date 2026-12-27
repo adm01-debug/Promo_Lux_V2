@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `199cb6ca0c` · branch `main` · 2026-12-27 12:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f8943effda` · branch `main` · 2026-12-27 13:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -328,6 +328,10 @@ _nenhum item encontrado_
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/contexts/ActiveOrgContext.tsx` |
 | status | valor `TIMED_OUT` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/contexts/ActiveOrgContext.tsx` |
 | status | valor `already_completed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useDsar.ts` |
+| status | valor `nao_encontrado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SurveyResponse.tsx`<br>`escreve:src/hooks/useSatisfaction.ts` |
+| status | valor `falha_tecnica` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SurveyResponse.tsx`<br>`escreve:src/hooks/useSatisfaction.ts` |
+| status | valor `link_invalido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SurveyResponse.tsx`<br>`escreve:src/hooks/useSatisfaction.ts` |
+| status | valor `nota_invalida` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/SurveyResponse.tsx`<br>`escreve:src/hooks/useSatisfaction.ts` |
 | status | valor `accepting` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/AcceptInvite.tsx` |
 | status | valor `masked` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/lusha-client.ts`<br>`escreve:supabase/functions/_shared/lusha-client.ts` |
 | status | valor `processed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/export-scrape-job/index.ts` |

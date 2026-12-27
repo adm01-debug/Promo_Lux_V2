@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (383)",
+   "co-localizado (__tests__) (386)",
    "co-localizado (*.test) (28)",
    "e2e/ (20)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(front): acessibilidade e estados de erro de 4 telas da auditoria (#791)",
+   "test(a11y): guard de acessibilidade dos blocos clicaveis que faltava na main (#839)",
    "chore(front): remover sobras de tela sem uso (E096) (#819)",
    "chore: atualiza o grafo do Graphify [auto] (#838)",
-   "chore: lote de 3 entregas (#792, #767, #782) (#837)",
-   "ci: não repete o E2E de PR que só recebeu a main e pula o que não se aplica (#835)",
-   "chore(e028, e030): registra verificacao antirrobo e o botao do Google (#832)"
+   "chore: lote de 3 entregas (#792, #767, #782) (#837)"
   ]
  },
  "pr_template": null,

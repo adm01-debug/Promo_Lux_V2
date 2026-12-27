@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "199cb6ca0c2a09792079f42505fcf53475218cc7",
+  "commit": "f8943effda83ad40777c6995847e37846c7e304f",
   "branch": "main",
-  "data_commit": "2026-12-27T12:17:22Z",
+  "data_commit": "2026-12-27T12:41:51Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f8943ef",
+    "data": "2026-12-27",
+    "assunto": "fix(front): acessibilidade e estados de erro de 4 telas da auditoria (#791)"
+   },
+   {
+    "sha": "b6aaa04",
+    "data": "2026-12-27",
+    "assunto": "test(a11y): guard de acessibilidade dos blocos clicaveis que faltava na main (#839)"
+   },
    {
     "sha": "199cb6c",
     "data": "2026-12-27",
@@ -121,23 +131,13 @@
     "sha": "3c05458",
     "data": "2026-12-25",
     "assunto": "fix(login): esconder o botao Entrar com Google onde o provedor esta desligado (#756)"
-   },
-   {
-    "sha": "e168772",
-    "data": "2026-12-25",
-    "assunto": "fix(oraculo): historico de busca de decisores passa a seguir a empresa ativa (#757)"
-   },
-   {
-    "sha": "83f0cdc",
-    "data": "2026-12-25",
-    "assunto": "chore(db): pausa rotinas de expurgo (#755)"
    }
   ],
-  "arquivos_mudados_7d": 667,
+  "arquivos_mudados_7d": 671,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 994
+    "mudancas": 1001
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -168,12 +168,12 @@
     "mudancas": 29
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 27
-   },
-   {
     "pasta": "supabase/functions/public-api",
     "mudancas": 26
+   },
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 25
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
@@ -202,12 +202,12 @@
     "mudancas": 41
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 27
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 26
+   },
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 25
    },
    {
     "arquivo": "package-lock.json",
@@ -286,15 +286,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/lux/EditCompanyDialog.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/lux/OrganizationsView.tsx",
     "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/db-migrations.yml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "AGENTS.md",
     "mudancas": 9
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2058,
-  "arquivos_codigo": 1261,
-  "linhas_codigo": 205581,
+  "arquivos_total": 2061,
+  "arquivos_codigo": 1264,
+  "linhas_codigo": 206109,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 502,
   "cron_jobs": 63,
-  "testes": 445,
+  "testes": 448,
   "workflows": 13,
   "scripts": 84,
   "docs_md": 155
@@ -583,8 +583,8 @@
    "linhas": 332
   },
   "src/components": {
-   "arquivos": 468,
-   "linhas": 76581
+   "arquivos": 470,
+   "linhas": 76814
   },
   "src/contexts": {
    "arquivos": 10,
@@ -592,7 +592,7 @@
   },
   "src/hooks": {
    "arquivos": 171,
-   "linhas": 20838
+   "linhas": 20889
   },
   "src/integrations": {
    "arquivos": 21,
@@ -607,8 +607,8 @@
    "linhas": 49
   },
   "src/pages": {
-   "arquivos": 19,
-   "linhas": 3431
+   "arquivos": 20,
+   "linhas": 3675
   },
   "src/test": {
    "arquivos": 4,

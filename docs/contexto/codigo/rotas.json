@@ -2143,11 +2143,13 @@
     "submit_survey_response",
     "transferir_propriedade"
    ],
-   "edges": [],
+   "edges": [
+    "error-report"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   }
  ],
  "rotas_http_backend": [],

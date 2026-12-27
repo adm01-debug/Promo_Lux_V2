@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `199cb6ca0c2a09792079f42505fcf53475218cc7` (2026-12-27T12:17:22Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f8943effda83ad40777c6995847e37846c7e304f` (2026-12-27T12:41:51Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1222), SQL (523), Markdown (155), JSON (42), JavaScript (33), Shell (28), YAML (16), Python (7)
+- linguagens: TypeScript (1225), SQL (523), Markdown (155), JSON (42), JavaScript (33), Shell (28), YAML (16), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2058 |
-| arquivos_codigo | 1261 |
-| linhas_codigo | 205581 |
+| arquivos_total | 2061 |
+| arquivos_codigo | 1264 |
+| linhas_codigo | 206109 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 153 |
 | migrations | 502 |
 | cron_jobs | 63 |
-| testes | 445 |
+| testes | 448 |
 | workflows | 13 |
 | scripts | 84 |
 | docs_md | 155 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (299), src/pages (15), src/contexts (3)
 - hooks: src/hooks (123), src/components (4), src/contexts (3)
 - servicos_logica: src/lib (95), src/contexts (3), src/integrations (3)
-- testes: co-localizado (__tests__) (383), co-localizado (*.test) (28), e2e/ (20)
+- testes: co-localizado (__tests__) (386), co-localizado (*.test) (28), e2e/ (20)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (15), scripts/ci (5), scripts/inventario (4)
@@ -274,12 +274,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Supabase, react-query, zod
-- hosts mais citados: promo-lux-v2.vercel.app, linkedin.com, www.linkedin.com, exemplo.com, graph.microsoft.com, instagram.com, oauth2.googleapis.com, gmaps.atomicabr.com.br, login.microsoftonline.com, www.acme.com.br, x.com, br.linkedin.com, supabase.atomicabr.com.br, acme.com.br, empresa.com
+- hosts mais citados: promo-lux-v2.vercel.app, linkedin.com, instagram.com, www.linkedin.com, exemplo.com, graph.microsoft.com, oauth2.googleapis.com, gmaps.atomicabr.com.br, login.microsoftonline.com, www.acme.com.br, x.com, br.linkedin.com, supabase.atomicabr.com.br, acme.com.br, empresa.com
 - webhooks recebidos: admin-list-companies, audit-stream-runner, bi-embed, calendar-sync, campaign-dispatch, campaign-enqueue-recipients, circuit-breaker-alerts, dlq-alerts, email-oauth-callback, email-poll-replies, email-unsubscribe, extension-ingest, gmaps-proxy, hubspot-sync, mcp, message-send, pg-net-watchdog, pipedrive-sync, prune-job-exports, public-api, purge-soft-deleted, push-send, qa-ingest-run, reaper-alerts, retry-policy-tuner, salesforce-sync, scim, scrape-queue-worker, send-scheduled-reports, sla-alerts, sla-auto-tune, sync-espelho, track-click, track-open, vault-cookie-health, web-scrape-discover, web-scrape-worker
 - env de integração (só nomes): APIFY_API_KEY, APIFY_TOKEN, APOLLO_API_KEY, BRIGHTDATA_API_TOKEN, CNPJA_API_KEY, DP_SECRET_KEY, GMAPS_OMKAR_API_KEY, GOOGLE_MAPS_API_KEY, GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, HIKER_API_KEY, LOVABLE_API_KEY, LUSHA_API_KEY, MCP_SECRET, MS_OAUTH_CLIENT_ID, MS_OAUTH_CLIENT_SECRET, QA_INGEST_TOKEN, SINGU_SECRET_KEY, TRACKING_SIGNING_SECRET, VITE_GOOGLE_LOGIN_ENABLED
 
 ## Permissões / papéis
-- papéis no código: admin (29), alert (16), status (13), button (10), user (7), viewer (7), dialog (5), manager (5), system (5), sdr (4), group (3), main (3), presentation (3), CEO (2), CTO (2), img (2), menu (2), owner (2), CFO (1), Compras (1), Diretora (1), agent (1), combobox (1), link (1), listitem (1), log (1), member (1), navigation (1), progressbar (1), region (1), separator (1)
+- papéis no código: admin (29), alert (16), status (13), button (11), user (7), viewer (7), dialog (5), manager (5), system (5), sdr (4), group (3), main (3), presentation (3), CEO (2), CTO (2), img (2), menu (2), owner (2), CFO (1), Compras (1), Diretora (1), agent (1), combobox (1), link (1), listitem (1), log (1), member (1), navigation (1), progressbar (1), region (1), separator (1)
 - enums de papel: app_role: admin|sdr|viewer|manager
 - guards: nenhum · rotas protegidas: 6 · públicas: /*, /ajuda, /embed/bi, /invite/:token, /login, /privacidade, /reset-password, /status, /survey/:token
 - feature flags: FEATURE_LABEL, oracle_v2
@@ -302,15 +302,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 12813 nós · 27861 arestas · 1120 comunidades · grafo do commit `199cb6ca`
-- comunidades maiores: react (299), lucide-react (295), useActiveOrganization (243), cn (192), vitest (183), @tanstack/react-query (174), ref_node_fs (158), ref_https (158), workflow-engine/index.ts (123), tooltip.tsx (119), req (119), gmaps-proxy/index.ts (116)
+- 12829 nós · 27897 arestas · 1127 comunidades · grafo do commit `f8943eff`
+- comunidades maiores: Monitoring.tsx (243), react (224), ref_https (165), workflow-engine/index.ts (140), @tanstack/react-query (138), useActiveOrganization (137), CompaniesView.tsx (129), ref_node_fs (128), lucide-react (126), cn (120), useAuth (113), gmaps-proxy/index.ts (93)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditoria-planejado/02-gaps-enterprise.md (41)
-- docs/qa/05-PROGRESSO.md (27)
 - src/integrations/supabase/types.ts (26)
+- docs/qa/05-PROGRESSO.md (25)
 - package-lock.json (21)
 - package.json (21)
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (16)
@@ -440,6 +440,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased] - 2026-07-22
 
 ## Últimos commits
+- 2026-12-27 `f8943ef` fix(front): acessibilidade e estados de erro de 4 telas da auditoria (#791)
+- 2026-12-27 `b6aaa04` test(a11y): guard de acessibilidade dos blocos clicaveis que faltava na main (#839)
 - 2026-12-27 `199cb6c` chore(front): remover sobras de tela sem uso (E096) (#819)
 - 2026-12-27 `2971d5b` chore: atualiza o grafo do Graphify [auto] (#838)
 - 2026-12-26 `32a0f3b` chore: lote de 3 entregas (#792, #767, #782) (#837)
@@ -453,8 +455,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `55c003b` feat(empresas): importar CSV do Excel brasileiro e conferir colunas (E105) (#774)
 - 2026-12-26 `93c2ff3` fix(seguranca): retira do site a permissão para um mapa que não é mais usado (E095) (#773)
 - 2026-12-26 `bafde26` chore(front): remove login antigo da Lovable e sobras de tela sem uso (E096) (#775)
-- 2026-12-25 `9890066` feat(design): cores do tema e barreira contra cor fixa (E092 / A-098) (#770)
-- 2026-12-25 `ab3cf8c` fix(painel): cartoes param de afirmar tendencia que nao foi medida (E045) (#761)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

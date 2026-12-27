@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1222)",
+   "TypeScript (1225)",
    "SQL (523)",
    "Markdown (155)",
    "JSON (42)",
@@ -979,7 +979,11 @@
    },
    {
     "host": "linkedin.com",
-    "arquivos": 16
+    "arquivos": 17
+   },
+   {
+    "host": "instagram.com",
+    "arquivos": 8
    },
    {
     "host": "www.linkedin.com",
@@ -991,10 +995,6 @@
    },
    {
     "host": "graph.microsoft.com",
-    "arquivos": 7
-   },
-   {
-    "host": "instagram.com",
     "arquivos": 7
    },
    {
@@ -1059,6 +1059,10 @@
    },
    {
     "host": "a.com",
+    "arquivos": 2
+   },
+   {
+    "host": "acme.com",
     "arquivos": 2
    },
    {
@@ -1131,10 +1135,6 @@
    },
    {
     "host": "accounts.google.com",
-    "arquivos": 1
-   },
-   {
-    "host": "acme.com",
     "arquivos": 1
    },
    {
@@ -1668,7 +1668,7 @@
    },
    {
     "papel": "button",
-    "ocorrencias": 10
+    "ocorrencias": 11
    },
    {
     "papel": "user",

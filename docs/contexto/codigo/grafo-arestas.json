@@ -3142,6 +3142,7 @@
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/write-guard.ts"
   ],
   "src/hooks/useScheduledReports.ts": [
@@ -3550,6 +3551,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useSatisfaction.ts",
+   "src/lib/reportarErro.ts",
    "src/lib/utils.ts"
   ],
   "supabase/functions/_shared/apify-gateway.ts": [

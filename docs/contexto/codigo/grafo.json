@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 817,
- "arestas": 2959,
+ "arestas": 2961,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -125,11 +125,11 @@
    "importado_por": 20
   },
   {
-   "arquivo": "src/components/lux/monitoring/PainelComEstado.tsx",
-   "importado_por": 18
+   "arquivo": "src/lib/mensagensDeErro.ts",
+   "importado_por": 19
   },
   {
-   "arquivo": "src/lib/mensagensDeErro.ts",
+   "arquivo": "src/components/lux/monitoring/PainelComEstado.tsx",
    "importado_por": 18
   },
   {

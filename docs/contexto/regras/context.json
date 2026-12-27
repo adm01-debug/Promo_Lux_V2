@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "199cb6ca0c2a09792079f42505fcf53475218cc7",
+  "sha": "f8943effda83ad40777c6995847e37846c7e304f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-27 12:30 UTC",
-  "files_total": 2083,
-  "code_files": 1788,
-  "code_lines": 256915
+  "generated_at": "2026-12-27 13:44 UTC",
+  "files_total": 2086,
+  "code_files": 1791,
+  "code_lines": 257443
  },
  "version": "1.3.2",
- "facts_hash": "28556b437659bda9",
+ "facts_hash": "5a16d4100f4b8138",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,9 +276,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 770,
+   ".ts": 771,
    ".sql": 523,
-   ".tsx": 452,
+   ".tsx": 454,
    ".mjs": 30,
    ".py": 7,
    ".js": 5,
@@ -45299,7 +45299,18 @@
     "deps_count": 5
    },
    {
-    "path": "",
+    "path": "/login",
+    "file": "src/pages/Login.tsx",
+    "component": "Login",
+    "tables_transitive": [],
+    "invokes_transitive": [
+     "auth-rate-limit"
+    ],
+    "rpc_transitive": [],
+    "deps_count": 36
+   },
+   {
+    "path": "/survey/:token",
     "file": "src/pages/SurveyResponse.tsx",
     "component": "SurveyResponse",
     "tables_transitive": [
@@ -45323,18 +45334,7 @@
      "submit_survey_response",
      "transferir_propriedade"
     ],
-    "deps_count": 16
-   },
-   {
-    "path": "/login",
-    "file": "src/pages/Login.tsx",
-    "component": "Login",
-    "tables_transitive": [],
-    "invokes_transitive": [
-     "auth-rate-limit"
-    ],
-    "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 17
    }
   ],
   "edge_functions": [
@@ -47789,6 +47789,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/survey/:token",
+    "component": "SurveyResponse",
+    "guard": "",
+    "roles": [],
+    "file": "src/pages/__tests__/SurveyResponse.test.tsx"
+   },
+   {
     "path": "/x",
     "component": "L",
     "guard": "",
@@ -47949,7 +47956,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 468,
+  "components_count": 470,
   "hooks": [
    {
     "name": "useContacts",
@@ -49273,8 +49280,8 @@
   },
   {
    "module": "src/components",
-   "files": 468,
-   "lines": 76581,
+   "files": 470,
+   "lines": 76814,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -49533,7 +49540,7 @@
   {
    "module": "src/hooks",
    "files": 171,
-   "lines": 20838,
+   "lines": 20889,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -50007,8 +50014,8 @@
   },
   {
    "module": "src/pages",
-   "files": 19,
-   "lines": 3431,
+   "files": 20,
+   "lines": 3675,
    "tables": [
     "automation_alerts",
     "automation_steps",
@@ -50073,6 +50080,7 @@
     "src/pages/SurveyResponse.tsx",
     "src/pages/__tests__/AdminCompanies.demo.test.tsx",
     "src/pages/__tests__/PrivacyPolicy.test.tsx",
+    "src/pages/__tests__/SurveyResponse.test.tsx",
     "src/pages/__tests__/avisoDeCanalDeAlerta.test.ts"
    ]
   },
@@ -55554,6 +55562,66 @@
   "rhf": [],
   "html_constraints": [
    {
+    "file": "src/components/lux/EditCompanyDialog.tsx",
+    "field": "editar-empresa-nome",
+    "rules": "disabled=locked"
+   },
+   {
+    "file": "src/components/lux/EditCompanyDialog.tsx",
+    "field": "editar-empresa-cnpj",
+    "rules": "disabled=locked"
+   },
+   {
+    "file": "src/components/lux/EditCompanyDialog.tsx",
+    "field": "editar-empresa-setor",
+    "rules": "disabled=locked"
+   },
+   {
+    "file": "src/components/lux/EditCompanyDialog.tsx",
+    "field": "editar-empresa-localizacao",
+    "rules": "disabled=locked"
+   },
+   {
+    "file": "src/components/lux/EditCompanyDialog.tsx",
+    "field": "editar-empresa-email",
+    "rules": "disabled=locked, type=email"
+   },
+   {
+    "file": "src/components/lux/EditCompanyDialog.tsx",
+    "field": "editar-empresa-telefone",
+    "rules": "disabled=locked"
+   },
+   {
+    "file": "src/components/lux/EditCompanyDialog.tsx",
+    "field": "editar-empresa-website",
+    "rules": "disabled=locked"
+   },
+   {
+    "file": "src/components/lux/EditCompanyDialog.tsx",
+    "field": "editar-empresa-linkedin",
+    "rules": "disabled=locked"
+   },
+   {
+    "file": "src/components/lux/EditCompanyDialog.tsx",
+    "field": "editar-empresa-instagram",
+    "rules": "disabled=locked"
+   },
+   {
+    "file": "src/components/lux/EditCompanyDialog.tsx",
+    "field": "editar-empresa-funcionarios",
+    "rules": "disabled=locked"
+   },
+   {
+    "file": "src/components/lux/EditCompanyDialog.tsx",
+    "field": "editar-empresa-faturamento",
+    "rules": "disabled=locked"
+   },
+   {
+    "file": "src/components/lux/EditCompanyDialog.tsx",
+    "field": "editar-empresa-descricao",
+    "rules": "disabled=locked"
+   },
+   {
     "file": "src/components/lux/SettingsView.tsx",
     "field": "settings-email",
     "rules": "disabled"
@@ -57072,6 +57140,10 @@
    {
     "file": "src/components/lux/deals/DealDetailDrawer.tsx",
     "msg": "Escreva o texto ou anexe o áudio da ligação"
+   },
+   {
+    "file": "src/components/lux/deals/DealDetailDrawer.tsx",
+    "msg": "Não foi possível analisar a conversa"
    },
    {
     "file": "src/components/lux/deals/DealDetailDrawer.tsx",
@@ -59138,6 +59210,14 @@
     "text": "tela mostra uma permissao que o banco recusou. Coberto por"
    },
    {
+    "file": "src/hooks/useSatisfaction.ts",
+    "text": "(`link_invalido`, `nota_invalida`) nao pode sair como \"tente de novo\", e o"
+   },
+   {
+    "file": "src/hooks/useSatisfaction.ts",
+    "text": "que e falha tecnica nao pode sair como \"link expirado\"."
+   },
+   {
     "file": "src/hooks/useScheduledReports.ts",
     "text": "`active` vem de quem chama: editar um relatorio pausado nao pode"
    },
@@ -59484,6 +59564,10 @@
    {
     "file": "src/pages/OAuthConsent.tsx",
     "text": "apenas os três métodos usados, sem depender de tipos ainda não publicados."
+   },
+   {
+    "file": "src/pages/SurveyResponse.tsx",
+    "text": "nao pode mostrar nome de tabela nem de coluna."
    },
    {
     "file": "supabase/functions/_shared/acesso-cron-ou-admin.ts",
@@ -71781,6 +71865,90 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/useSatisfaction.ts",
+    "field": "status",
+    "value": "ok",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSatisfaction.ts",
+    "field": "status",
+    "value": "nao_encontrado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSatisfaction.ts",
+    "field": "status",
+    "value": "falha_tecnica",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSatisfaction.ts",
+    "field": "status",
+    "value": "falha_tecnica",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSatisfaction.ts",
+    "field": "status",
+    "value": "ok",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSatisfaction.ts",
+    "field": "status",
+    "value": "nao_encontrado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSatisfaction.ts",
+    "field": "status",
+    "value": "ok",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSatisfaction.ts",
+    "field": "status",
+    "value": "link_invalido",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSatisfaction.ts",
+    "field": "status",
+    "value": "nota_invalida",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSatisfaction.ts",
+    "field": "status",
+    "value": "falha_tecnica",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSatisfaction.ts",
+    "field": "status",
+    "value": "ok",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSatisfaction.ts",
+    "field": "status",
+    "value": "nota_invalida",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSatisfaction.ts",
+    "field": "status",
+    "value": "link_invalido",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSatisfaction.ts",
+    "field": "status",
+    "value": "falha_tecnica",
+    "kind": "escreve"
+   },
+   {
     "file": "src/hooks/useScheduledReports.ts",
     "field": "status",
     "value": "pending",
@@ -72726,6 +72894,36 @@
     "file": "src/pages/StatusPage.tsx",
     "field": "status",
     "value": "resolved",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/SurveyResponse.tsx",
+    "field": "status",
+    "value": "falha_tecnica",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/SurveyResponse.tsx",
+    "field": "status",
+    "value": "nao_encontrado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/SurveyResponse.tsx",
+    "field": "status",
+    "value": "ok",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/SurveyResponse.tsx",
+    "field": "status",
+    "value": "link_invalido",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/SurveyResponse.tsx",
+    "field": "status",
+    "value": "nota_invalida",
     "kind": "compara"
    },
    {
@@ -78463,6 +78661,26 @@
     "name": "nao mostra controle de pausa em estado sem efeito"
    },
    {
+    "file": "src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts",
+    "name": "blocos clicaveis abrem pelo teclado"
+   },
+   {
+    "file": "src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts",
+    "name": "%s declara role, tabIndex e onKeyDown"
+   },
+   {
+    "file": "src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts",
+    "name": "helper de teclado"
+   },
+   {
+    "file": "src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts",
+    "name": "abre com Enter e com Espaco, e ignora outras teclas"
+   },
+   {
+    "file": "src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts",
+    "name": "nao deixa o Espaco rolar a pagina nem vazar para o cartao de fora"
+   },
+   {
     "file": "src/components/lux/__tests__/BotoesIconeComRotulo.test.ts",
     "name": "botoes de icone tem nome acessivel"
    },
@@ -78940,7 +79158,23 @@
    },
    {
     "file": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
-    "name": "calls onToggleStar when star is clicked"
+    "name": "favoritar e um <button> nativo focavel, com nome e estado"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
+    "name": "o alvo de clique do favorito nao encolheu para o tamanho do icone"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
+    "name": "o botao anuncia que a empresa nao esta favoritada"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
+    "name": "o botao anuncia que a empresa esta favoritada"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
+    "name": "desfavorita a empresa ja favoritada"
    },
    {
     "file": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
@@ -79113,6 +79347,14 @@
    {
     "file": "src/components/lux/__tests__/DemoRouteBanner.test.tsx",
     "name": "compara rota e modo em precisaDeAvisoDemo"
+   },
+   {
+    "file": "src/components/lux/__tests__/EditCompanyDialog.rotulos.test.tsx",
+    "name": "EditCompanyDialog — rótulos acessíveis"
+   },
+   {
+    "file": "src/components/lux/__tests__/EditCompanyDialog.rotulos.test.tsx",
+    "name": "campo %s tem nome acessível"
    },
    {
     "file": "src/components/lux/__tests__/EmptyState.test.tsx",
@@ -80241,6 +80483,14 @@
    {
     "file": "src/components/lux/deals/__tests__/DealDetailDrawer.analise.test.tsx",
     "name": "nota comum sem análise não ganha selo de sentimento"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/DealDetailDrawer.analise.test.tsx",
+    "name": "falha ao analisar a conversa com IA"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/DealDetailDrawer.analise.test.tsx",
+    "name": "avisa o usuário e devolve o botão ao estado habilitado"
    },
    {
     "file": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
@@ -86305,6 +86555,42 @@
    {
     "file": "src/pages/__tests__/PrivacyPolicy.test.tsx",
     "name": "cada operador da página consta da ficha interna de operadores"
+   },
+   {
+    "file": "src/pages/__tests__/SurveyResponse.test.tsx",
+    "name": "SurveyResponse — falha tecnica x token invalido"
+   },
+   {
+    "file": "src/pages/__tests__/SurveyResponse.test.tsx",
+    "name": "falha de rede nao vira link invalido e oferece nova tentativa"
+   },
+   {
+    "file": "src/pages/__tests__/SurveyResponse.test.tsx",
+    "name": "erro do banco nao imprime o texto cru na tela do cliente"
+   },
+   {
+    "file": "src/pages/__tests__/SurveyResponse.test.tsx",
+    "name": "nova tentativa recarrega e mostra a pesquisa quando o banco volta"
+   },
+   {
+    "file": "src/pages/__tests__/SurveyResponse.test.tsx",
+    "name": "token invalido de verdade continua dizendo que o link expirou"
+   },
+   {
+    "file": "src/pages/__tests__/SurveyResponse.test.tsx",
+    "name": "falha no envio mostra texto generico, nao a mensagem do banco"
+   },
+   {
+    "file": "src/pages/__tests__/SurveyResponse.test.tsx",
+    "name": "token morto no envio nao manda o cliente tentar de novo"
+   },
+   {
+    "file": "src/pages/__tests__/SurveyResponse.test.tsx",
+    "name": "nota fora da escala e erro do formulario, nao falha tecnica"
+   },
+   {
+    "file": "src/pages/__tests__/SurveyResponse.test.tsx",
+    "name": "a tela de falha tecnica nao promete que o link continua valido"
    },
    {
     "file": "src/pages/__tests__/avisoDeCanalDeAlerta.test.ts",
@@ -106342,8 +106628,10 @@
       "compara:src/components/lux/monitoring/ScrapeQueuePanel.tsx",
       "compara:src/components/lux/monitoring/SlaCompliancePanel.tsx",
       "compara:src/pages/AcceptInvite.tsx",
+      "compara:src/pages/SurveyResponse.tsx",
       "compara:supabase/functions/sync-espelho/index.ts",
       "escreve:src/components/lux/monitoring/SlaCompliancePanel.tsx",
+      "escreve:src/hooks/useSatisfaction.ts",
       "escreve:supabase/functions/health/index.ts",
       "escreve:supabase/functions/sync-espelho/index.ts"
      ],
@@ -106654,6 +106942,22 @@
      "updated": [
       "escreve:src/hooks/useOracleV2.ts",
       "escreve:supabase/functions/oracle-pull-crm/index.ts"
+     ],
+     "nao_encontrado": [
+      "compara:src/pages/SurveyResponse.tsx",
+      "escreve:src/hooks/useSatisfaction.ts"
+     ],
+     "falha_tecnica": [
+      "compara:src/pages/SurveyResponse.tsx",
+      "escreve:src/hooks/useSatisfaction.ts"
+     ],
+     "link_invalido": [
+      "compara:src/pages/SurveyResponse.tsx",
+      "escreve:src/hooks/useSatisfaction.ts"
+     ],
+     "nota_invalida": [
+      "compara:src/pages/SurveyResponse.tsx",
+      "escreve:src/hooks/useSatisfaction.ts"
      ],
      "accepting": [
       "compara:src/pages/AcceptInvite.tsx"
@@ -123085,6 +123389,38 @@
    },
    {
     "kind": "status",
+    "msg": "valor `nao_encontrado` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/SurveyResponse.tsx",
+     "escreve:src/hooks/useSatisfaction.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `falha_tecnica` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/SurveyResponse.tsx",
+     "escreve:src/hooks/useSatisfaction.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `link_invalido` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/SurveyResponse.tsx",
+     "escreve:src/hooks/useSatisfaction.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `nota_invalida` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/SurveyResponse.tsx",
+     "escreve:src/hooks/useSatisfaction.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `accepting` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/pages/AcceptInvite.tsx"
@@ -127667,6 +128003,56 @@
     "Organização incompatível",
     "Organização não carregada"
    ],
+   "html_constraints": [
+    {
+     "field": "editar-empresa-nome",
+     "rules": "disabled=locked"
+    },
+    {
+     "field": "editar-empresa-cnpj",
+     "rules": "disabled=locked"
+    },
+    {
+     "field": "editar-empresa-setor",
+     "rules": "disabled=locked"
+    },
+    {
+     "field": "editar-empresa-localizacao",
+     "rules": "disabled=locked"
+    },
+    {
+     "field": "editar-empresa-email",
+     "rules": "disabled=locked, type=email"
+    },
+    {
+     "field": "editar-empresa-telefone",
+     "rules": "disabled=locked"
+    },
+    {
+     "field": "editar-empresa-website",
+     "rules": "disabled=locked"
+    },
+    {
+     "field": "editar-empresa-linkedin",
+     "rules": "disabled=locked"
+    },
+    {
+     "field": "editar-empresa-instagram",
+     "rules": "disabled=locked"
+    },
+    {
+     "field": "editar-empresa-funcionarios",
+     "rules": "disabled=locked"
+    },
+    {
+     "field": "editar-empresa-faturamento",
+     "rules": "disabled=locked"
+    },
+    {
+     "field": "editar-empresa-descricao",
+     "rules": "disabled=locked"
+    }
+   ],
    "rule_comments": [
     "Validação imediata ao abrir: se a org do registro não bate com a"
    ]
@@ -129199,6 +129585,18 @@
     "nao mostra controle de pausa em estado sem efeito"
    ]
   },
+  "src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts": {
+   "path": "src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "blocos clicaveis abrem pelo teclado",
+    "%s declara role, tabIndex e onKeyDown",
+    "helper de teclado",
+    "abre com Enter e com Espaco, e ignora outras teclas",
+    "nao deixa o Espaco rolar a pagina nem vazar para o cartao de fora"
+   ]
+  },
   "src/components/lux/__tests__/BotoesIconeComRotulo.test.ts": {
    "path": "src/components/lux/__tests__/BotoesIconeComRotulo.test.ts",
    "lines": 70,
@@ -129493,8 +129891,11 @@
   },
   "src/components/lux/__tests__/CompanyTableRow.test.tsx": {
    "path": "src/components/lux/__tests__/CompanyTableRow.test.tsx",
-   "lines": 163,
+   "lines": 201,
    "is_test": true,
+   "rule_comments": [
+    "~24px de area de quem usa mouse ou toque (minimo de toque: 24x24)."
+   ],
    "tests": [
     "HighlightText",
     "highlights matching text",
@@ -129512,7 +129913,11 @@
     "renders enriched badge",
     "renders pending badge when not enriched",
     "renders correctly for click interaction",
-    "calls onToggleStar when star is clicked",
+    "favoritar e um <button> nativo focavel, com nome e estado",
+    "o alvo de clique do favorito nao encolheu para o tamanho do icone",
+    "o botao anuncia que a empresa nao esta favoritada",
+    "o botao anuncia que a empresa esta favoritada",
+    "desfavorita a empresa ja favoritada",
     "abre o detalhe da empresa pelo icone da versao de computador",
     "as acoes da linha aparecem com foco de teclado e em tela sem mouse (A-092)"
    ]
@@ -129615,6 +130020,18 @@
     "não aparece fora da demonstração nem em rotas cobertas por dados de exemplo",
     "sair da demonstração desliga o modo",
     "compara rota e modo em precisaDeAvisoDemo"
+   ]
+  },
+  "src/components/lux/__tests__/EditCompanyDialog.rotulos.test.tsx": {
+   "path": "src/components/lux/__tests__/EditCompanyDialog.rotulos.test.tsx",
+   "lines": 81,
+   "is_test": true,
+   "rule_comments": [
+    "anuncia apenas \"caixa de edição\"."
+   ],
+   "tests": [
+    "EditCompanyDialog — rótulos acessíveis",
+    "campo %s tem nome acessível"
    ]
   },
   "src/components/lux/__tests__/EmptyState.test.tsx": {
@@ -131144,7 +131561,7 @@
   },
   "src/components/lux/companies/CompanyTableRow.tsx": {
    "path": "src/components/lux/companies/CompanyTableRow.tsx",
-   "lines": 193,
+   "lines": 204,
    "exports": [
     "const HighlightText",
     "const CompanyTableRow"
@@ -131598,7 +132015,7 @@
   },
   "src/components/lux/deals/DealDetailDrawer.tsx": {
    "path": "src/components/lux/deals/DealDetailDrawer.tsx",
-   "lines": 458,
+   "lines": 464,
    "exports": [
     "function DealDetailDrawer"
    ],
@@ -131607,6 +132024,7 @@
    ],
    "errors": [
     "Escreva o texto ou anexe o áudio da ligação",
+    "Não foi possível analisar a conversa",
     "Não foi possível ler o arquivo de áudio"
    ],
    "status_values": [
@@ -131677,12 +132095,14 @@
   },
   "src/components/lux/deals/__tests__/DealDetailDrawer.analise.test.tsx": {
    "path": "src/components/lux/deals/__tests__/DealDetailDrawer.analise.test.tsx",
-   "lines": 95,
+   "lines": 131,
    "is_test": true,
    "tests": [
     "análise de conversa no histórico do negócio",
     "mostra título, conteúdo e selos da análise gravada como ligação",
-    "nota comum sem análise não ganha selo de sentimento"
+    "nota comum sem análise não ganha selo de sentimento",
+    "falha ao analisar a conversa com IA",
+    "avisa o usuário e devolve o botão ao estado habilitado"
    ]
   },
   "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx": {
@@ -140489,7 +140909,7 @@
   },
   "src/hooks/useSatisfaction.ts": {
    "path": "src/hooks/useSatisfaction.ts",
-   "lines": 157,
+   "lines": 208,
    "exports": [
     "type SurveyKind",
     "interface SurveyStats",
@@ -140500,7 +140920,10 @@
     "function useDeleteSurvey",
     "function useCreateSurveyInvite",
     "interface PublicSurvey",
+    "type PublicSurveyResult",
     "function fetchSurveyByToken",
+    "type FalhaPermanente",
+    "type SubmitSurveyResult",
     "function submitSurveyResponse"
    ],
    "tables": [
@@ -140550,6 +140973,82 @@
      "name": "SurveyKind",
      "values": "nps | csat"
     }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "nao_encontrado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falha_tecnica",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falha_tecnica",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "nao_encontrado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "link_invalido",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "nota_invalida",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falha_tecnica",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "nota_invalida",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "link_invalido",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falha_tecnica",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "(`link_invalido`, `nota_invalida`) nao pode sair como \"tente de novo\", e o",
+    "que e falha tecnica nao pode sair como \"link expirado\"."
    ],
    "hooks": [
     "useSurveys",
@@ -147415,9 +147914,39 @@
   },
   "src/pages/SurveyResponse.tsx": {
    "path": "src/pages/SurveyResponse.tsx",
-   "lines": 160,
+   "lines": 218,
    "exports": [
     "default SurveyResponse"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "falha_tecnica",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "nao_encontrado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "link_invalido",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "nota_invalida",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "nao pode mostrar nome de tabela nem de coluna."
    ]
   },
   "src/pages/__tests__/AdminCompanies.demo.test.tsx": {
@@ -147446,6 +147975,39 @@
     "declara os dados pessoais de terceiros que a prospecção trata",
     "informa os prazos de retenção que o expurgo automático aplica",
     "cada operador da página consta da ficha interna de operadores"
+   ]
+  },
+  "src/pages/__tests__/SurveyResponse.test.tsx": {
+   "path": "src/pages/__tests__/SurveyResponse.test.tsx",
+   "lines": 186,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/survey/:token",
+     "component": "SurveyResponse",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "params": [
+    {
+     "name": "ERRO_CRU",
+     "value": "'relation \""
+    }
+   ],
+   "rule_comments": [
+    "pagina nao pode garantir ao cliente que o link esta bom."
+   ],
+   "tests": [
+    "SurveyResponse — falha tecnica x token invalido",
+    "falha de rede nao vira link invalido e oferece nova tentativa",
+    "erro do banco nao imprime o texto cru na tela do cliente",
+    "nova tentativa recarrega e mostra a pesquisa quando o banco volta",
+    "token invalido de verdade continua dizendo que o link expirou",
+    "falha no envio mostra texto generico, nao a mensagem do banco",
+    "token morto no envio nao manda o cliente tentar de novo",
+    "nota fora da escala e erro do formulario, nao falha tecnica",
+    "a tela de falha tecnica nao promete que o link continua valido"
    ]
   },
   "src/pages/__tests__/avisoDeCanalDeAlerta.test.ts": {
@@ -164480,10 +165042,36 @@
   }
  },
  "git": {
-  "sha": "199cb6ca0c2a09792079f42505fcf53475218cc7",
+  "sha": "f8943effda83ad40777c6995847e37846c7e304f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "f8943ef",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(front): acessibilidade e estados de erro de 4 telas da auditoria (#791)",
+    "files": [
+     "src/components/lux/EditCompanyDialog.tsx",
+     "src/components/lux/__tests__/CompanyTableRow.test.tsx",
+     "src/components/lux/__tests__/EditCompanyDialog.rotulos.test.tsx",
+     "src/components/lux/companies/CompanyTableRow.tsx",
+     "src/components/lux/deals/DealDetailDrawer.tsx",
+     "src/components/lux/deals/__tests__/DealDetailDrawer.analise.test.tsx",
+     "src/hooks/useSatisfaction.ts",
+     "src/pages/SurveyResponse.tsx",
+     "src/pages/__tests__/SurveyResponse.test.tsx"
+    ]
+   },
+   {
+    "sha": "b6aaa04",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "test(a11y): guard de acessibilidade dos blocos clicaveis que faltava na main (#839)",
+    "files": [
+     "src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts"
+    ]
+   },
    {
     "sha": "199cb6c",
     "date": "2026-12-27",
@@ -164967,39 +165555,16 @@
      "src/components/lux/motion-variants.ts",
      "src/pages/NotFound.tsx"
     ]
-   },
-   {
-    "sha": "74ecf3e",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(workspaces): excluir workspace passa a funcionar de verdade (#751)",
-    "files": [
-     "scripts/sql/authenticated-required.txt",
-     "src/components/lux/OrganizationsView.tsx",
-     "src/hooks/__tests__/useOrganizations.deleteOrg.test.ts",
-     "src/hooks/useOrganizations.ts",
-     "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-     "src/integrations/supabase/types.ts",
-     "src/integrations/supabase/withOrg.ts",
-     "supabase/migrations/20261130010000_soft_delete_somente_admin.sql",
-     "supabase/migrations/20261212140000_soft_delete_apenas_admin.sql",
-     "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql"
-    ]
-   },
-   {
-    "sha": "a89eb00",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(ci): autentica no ghcr para o guarda do banco conseguir baixar a imagem de replay (#744)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     6
+   ],
+   [
+    "src/components/lux/companies/CompanyTableRow.tsx",
+    3
    ],
    [
     "graphify-out/GRAPH_REPORT.md",
@@ -165022,6 +165587,18 @@
     3
    ],
    [
+    "src/components/lux/EditCompanyDialog.tsx",
+    2
+   ],
+   [
+    "src/components/lux/deals/DealDetailDrawer.tsx",
+    2
+   ],
+   [
+    "src/pages/SurveyResponse.tsx",
+    2
+   ],
+   [
     "src/components/lux/ActivityFeed.tsx",
     2
    ],
@@ -165038,19 +165615,11 @@
     2
    ],
    [
-    "src/components/lux/companies/CompanyTableRow.tsx",
-    2
-   ],
-   [
     "src/components/lux/layout/Header.tsx",
     2
    ],
    [
     "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx",
-    2
-   ],
-   [
-    ".github/workflows/ci.yml",
     2
    ],
    [
@@ -165067,14 +165636,6 @@
    ],
    [
     "src/components/lux/StatsGrid.tsx",
-    2
-   ],
-   [
-    "src/components/lux/WorkflowsView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/__tests__/StakeholderCard.test.tsx",
     2
    ]
   ]

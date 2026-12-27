@@ -2065,7 +2065,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "usado_por_modulos": [
     "components/lux",
     "hooks",
@@ -2376,9 +2376,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
-    "components/lux"
+    "components/lux",
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -2890,7 +2891,7 @@
    "usado_por_modulos": [
     "components/lux"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

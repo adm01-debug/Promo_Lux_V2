@@ -897,7 +897,7 @@
     "HighlightText"
    ],
    "export_default": null,
-   "linhas": 193,
+   "linhas": 204,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -1417,7 +1417,7 @@
     "DealDetailDrawer"
    ],
    "export_default": null,
-   "linhas": 458,
+   "linhas": 464,
    "dominio": "components/lux",
    "hooks_locais": [
     "useConfirm",
@@ -5405,7 +5405,7 @@
     "SurveyResponse"
    ],
    "export_default": "SurveyResponse",
-   "linhas": 160,
+   "linhas": 218,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

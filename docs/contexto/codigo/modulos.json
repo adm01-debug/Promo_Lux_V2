@@ -153,8 +153,8 @@
   {
    "modulo": "components/lux",
    "arquivos": 301,
-   "testes": 127,
-   "linhas": 60703,
+   "testes": 129,
+   "linhas": 60720,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -1079,7 +1079,7 @@
    "modulo": "hooks",
    "arquivos": 123,
    "testes": 0,
-   "linhas": 14679,
+   "linhas": 14730,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2844,7 +2844,7 @@
    "modulo": "pages",
    "arquivos": 15,
    "testes": 1,
-   "linhas": 3195,
+   "linhas": 3253,
    "itens_menu": [
     "Central de Ajuda",
     "Empresas (Admin)",
@@ -3460,7 +3460,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 3,
+   "testes": 4,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
