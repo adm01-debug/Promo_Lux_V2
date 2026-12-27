@@ -155,9 +155,22 @@ export const SettingsView = () => {
           setConfirmPassword("");
         }
       } else if (activeTab === "notifications") {
+        // A coluna também guarda o que é de outras telas (`lusha_dm`, do Oráculo):
+        // relê agora e troca só as chaves desta tela.
+        const { data: perfil, error: erroLeitura } = await supabase
+          .from("profiles")
+          .select("notification_prefs")
+          .eq("id", user.id)
+          .single();
+        if (erroLeitura) throw erroLeitura;
+        const daTela = Object.fromEntries(
+          (Object.keys(DEFAULT_PREFS) as (keyof NotifPrefs)[]).map((k) => [k, notifPrefs[k]]),
+        );
         const { data, error } = await supabase
           .from("profiles")
-          .update({ notification_prefs: notifPrefs as unknown as Record<string, boolean> })
+          .update({
+            notification_prefs: { ...(perfil.notification_prefs as Record<string, unknown> | null), ...daTela } as never,
+          })
           .eq("id", user.id)
           .select("id");
         if (error) throw error;

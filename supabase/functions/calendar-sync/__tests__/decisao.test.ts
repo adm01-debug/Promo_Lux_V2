@@ -8,7 +8,7 @@ import {
   type Evento,
   type Tarefa,
   type Vinculo,
-} from "./calendario.ts";
+} from "../calendario.ts";
 
 const TAREFA: Tarefa = {
   id: "t1",

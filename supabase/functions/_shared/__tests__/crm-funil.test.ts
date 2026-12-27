@@ -1,5 +1,5 @@
 // ============================================================================
-// _shared/crm-funil.test.ts
+// _shared/__tests__/crm-funil.test.ts
 // Funcoes puras do substituto proprio do Bitrix (dominio, telefone, LinkedIn).
 // As chaves de dedup sao as mesmas do push externo: se mudarem aqui sem mudar
 // la, o contato passa a ser duplicado a cada dossie.
@@ -10,7 +10,7 @@ import {
   digitosTelefone,
   dominioDoEmail,
   nomeDoDominio,
-} from "./crm-funil.ts";
+} from "../crm-funil.ts";
 
 Deno.test("dominioDoEmail: dominio da empresa", () => {
   assertEquals(dominioDoEmail("joao@acme.com.br"), "acme.com.br");
@@ -42,13 +42,12 @@ Deno.test("digitosTelefone: curto demais nao vale como chave", () => {
 
 Deno.test("chaveLinkedin: normaliza protocolo, query e maiusculas", () => {
   assertEquals(
-    chaveLinkedin("https://www.linkedin.com/in/Joao-Silva/?originalSubdomain=br"),
+    chaveLinkedin(
+      "https://www.linkedin.com/in/Joao-Silva/?originalSubdomain=br",
+    ),
     "in/joao-silva",
   );
-  assertEquals(
-    chaveLinkedin("linkedin.com/in/maria#top"),
-    "in/maria",
-  );
+  assertEquals(chaveLinkedin("linkedin.com/in/maria#top"), "in/maria");
 });
 
 Deno.test("chaveLinkedin: url fora do linkedin nao gera chave", () => {

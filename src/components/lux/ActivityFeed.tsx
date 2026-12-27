@@ -8,6 +8,7 @@ import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { motion } from "framer-motion";
 import { GradientAvatar } from "@/components/lux/GradientAvatar";
+import { tecladoComoBotao } from "@/lib/tecladoDeBotao";
 
 const iconMap: Record<string, { icon: React.ReactNode; bg: string; ring: string }> = {
   success: { icon: <CheckCircle2 className="h-3.5 w-3.5 text-success" />, bg: "bg-success/10", ring: "ring-success/30" },
@@ -103,6 +104,14 @@ export const ActivityFeed = memo(({ onNavigate }: { onNavigate?: (view: string) 
                     if (a.type === "deal") onNavigate?.("deals");
                     if (a.type === "enrichment") onNavigate?.("companies");
                   }}
+                  role={(a.type === "deal" || a.type === "enrichment") ? "button" : undefined}
+                  tabIndex={(a.type === "deal" || a.type === "enrichment") ? 0 : undefined}
+                  aria-label={(a.type === "deal" || a.type === "enrichment")
+                    ? `Ver ${a.type === "deal" ? "negócios" : "empresas"}: ${a.title}`
+                    : undefined}
+                  onKeyDown={(a.type === "deal" || a.type === "enrichment")
+                    ? tecladoComoBotao(() => onNavigate?.(a.type === "deal" ? "deals" : "companies"))
+                    : undefined}
                   className={cn(
                     "relative flex items-start gap-3 px-4 py-3 transition-colors group cursor-default",
                     (a.type === "deal" || a.type === "enrichment") ? "hover:bg-primary/10 cursor-pointer" : "hover:bg-secondary/15"

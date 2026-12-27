@@ -39,12 +39,52 @@ export function assertMatch(atual: string, padrao: RegExp, mensagem?: string): v
   expect(atual, mensagem).toMatch(padrao);
 }
 
-export function assertThrows(fn: () => unknown, _erro?: unknown, mensagem?: string): void {
-  expect(fn, mensagem).toThrow();
+// Assinatura do std: (fn, Classe?, trecho?, msg?) ou (fn, msg?). Sem conferir a
+// classe e o trecho, um erro qualquer passaria pelo teste do erro certo.
+type ClasseDeErro = new (...args: never[]) => Error;
+
+function conferirErro(erro: unknown, classe?: ClasseDeErro | string, trecho = "", msg?: string) {
+  if (typeof classe !== "function") return;
+  expect(erro, msg).toBeInstanceOf(classe);
+  expect((erro as Error).message, msg).toContain(trecho);
 }
 
-export async function assertRejects(fn: () => Promise<unknown>, mensagem?: string): Promise<void> {
-  await expect(fn(), mensagem).rejects.toThrow();
+export function assertThrows(
+  fn: () => unknown,
+  classeOuMensagem?: ClasseDeErro | string,
+  trecho?: string,
+  mensagem?: string,
+): unknown {
+  const msg = typeof classeOuMensagem === "string" ? classeOuMensagem : mensagem;
+  let lancou = false;
+  let erro: unknown;
+  try {
+    fn();
+  } catch (e) {
+    lancou = true;
+    erro = e;
+  }
+  expect(lancou, msg ?? "era para lançar").toBe(true);
+  conferirErro(erro, classeOuMensagem, trecho, msg);
+  return erro;
+}
+
+export async function assertRejects(
+  fn: () => Promise<unknown>,
+  classeOuMensagem?: ClasseDeErro | string,
+  trecho?: string,
+  mensagem?: string,
+): Promise<unknown> {
+  const msg = typeof classeOuMensagem === "string" ? classeOuMensagem : mensagem;
+  let rejeitou = false;
+  let erro: unknown;
+  await fn().catch((e) => {
+    rejeitou = true;
+    erro = e;
+  });
+  expect(rejeitou, msg ?? "era para rejeitar").toBe(true);
+  conferirErro(erro, classeOuMensagem, trecho, msg);
+  return erro;
 }
 
 export function fail(mensagem = "falhou"): never {
