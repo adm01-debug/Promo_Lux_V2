@@ -1,4 +1,4 @@
--- Volta da E149 (migration 20261226040000). NAO roda sozinho: se precisar, vira
+-- Volta da E149 (migration 20261227134011). NAO roda sozinho: se precisar, vira
 -- migration nova em supabase/migrations/, com aprovacao do dono.
 -- Publique antes o front anterior (a tela passa a pedir `_incluir_internos`).
 

@@ -6,7 +6,7 @@
 ## Visões com privilégio de dono — veredito do A-028 (2026-12-26)
 
 O verificador do banco acusava 5 visões como risco ALTO. Não era falso positivo: as 5 rodavam como dono.
-Vale para o banco depois de aplicada a migration `20261226012600_visoes_de_diagnostico_com_invoker_e023.sql`.
+Vale para o banco depois de aplicada a migration `20261227134001_visoes_de_diagnostico_com_invoker_e023.sql`.
 
 | Visão                       | Veredito              | Motivo                                                                                                            |
 | --------------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------- |

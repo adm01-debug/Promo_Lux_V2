@@ -33,7 +33,7 @@
 # protecao. Nenhuma linha aqui pode ser removida sem criar o objeto de verdade.
 #
 # E036 (2026-12-27): as linhas lss_select/lss_update/lss_delete sairam, a
-# migration 20261227124600 as igualou a producao. As lc_select/lc_update/
+# migration 20261227134017 as igualou a producao. As lc_select/lc_update/
 # lc_delete continuam e NAO sao so nomenclatura: o replay libera qualquer membro
 # da organizacao e producao exige dono ou admin. Pendente.
 # ---------------------------------------------------------------------------

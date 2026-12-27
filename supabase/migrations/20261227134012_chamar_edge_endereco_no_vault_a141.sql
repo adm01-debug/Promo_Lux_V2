@@ -6,7 +6,7 @@
 --
 -- public.chamar_edge() le o segredo SUPABASE_URL do Vault. Sem o segredo ela nao faz
 -- nada (devolve null), entao uma copia sem o segredo nao chama ninguem.
--- A migration 20261226041100 troca as rotinas para usar a funcao.
+-- A migration 20261227134013 troca as rotinas para usar a funcao.
 
 create or replace function public.chamar_edge(
   nome text,
@@ -97,7 +97,7 @@ begin
     end if;
   end if;
 
-  -- Sem endereco determinado nao grava; a 20261226041100 aborta se houver rotina para trocar.
+  -- Sem endereco determinado nao grava; a 20261227134013 aborta se houver rotina para trocar.
   if v_base is not null then
     perform vault.create_secret(v_base, 'SUPABASE_URL', 'Endereco deste projeto, usado por public.chamar_edge');
   end if;

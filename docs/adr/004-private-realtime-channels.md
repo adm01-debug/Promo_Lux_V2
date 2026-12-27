@@ -27,7 +27,7 @@ ninguem de fora ve nada), e para dado pessoal por `user_id`.
 ## Tabelas publicadas (E035)
 
 Estado final da publicacao `supabase_realtime`, declarado pela migration
-`20261227124500_realtime_publica_tabelas_da_tela_e035.sql`:
+`20261227134016_realtime_publica_tabelas_da_tela_e035.sql`:
 
 | Tabela | Replica identity | Quem recebe (RLS de `SELECT`) |
 |---|---|---|
