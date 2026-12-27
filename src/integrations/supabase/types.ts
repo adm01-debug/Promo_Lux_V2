@@ -8427,6 +8427,10 @@ export type Database = {
         Args: { p_de: string; p_org: string; p_para: string }
         Returns: Json
       }
+      registrar_exportacao: {
+        Args: { _linhas?: number; _org_id: string; _tela: string }
+        Returns: undefined
+      }
       registrar_tentativa_login: {
         Args: {
           p_bloqueada?: boolean
