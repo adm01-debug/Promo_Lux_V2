@@ -11,10 +11,16 @@
     "scripts/lib/seguranca-processo.unit.mjs",
     "scripts/inventario/crons.unit.mjs"
   ],
-  "motor": ["sh", "scripts/maintenance/run.sh"],
+  "motor": [
+    "sh",
+    "scripts/maintenance/run.sh"
+  ],
   "motorConfig": "scripts/maintenance/config.json",
   "motorSource": "scripts/maintenance/run.sh",
-  "graph": ["node", "scripts/graphify-local.mjs"],
+  "graph": [
+    "node",
+    "scripts/graphify-local.mjs"
+  ],
   "graphConfig": "graphify.local.json",
   "aliases": {
     "automation:doctor": "node scripts/automation.mjs doctor",
@@ -31,17 +37,38 @@
     {
       "id": "legacy-mcp-bundle-guard",
       "kind": "legacy",
-      "files": ["scripts/ci/check-mcp-bundle.mjs"],
-      "manual": ["node", "scripts/ci/check-mcp-bundle.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/ci/check-mcp-bundle.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/check-mcp-bundle.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Roda direto no job do CI; nunca foi encadeado pelo automation.mjs."
     },
     {
       "id": "core",
       "kind": "tool",
-      "files": ["scripts/automation.mjs", "package.json"],
-      "manual": ["node", "scripts/automation.mjs", "doctor"],
-      "triggers": ["manual", "precommit", "prepush", "PR", "pushmain", "nightly"]
+      "files": [
+        "scripts/automation.mjs",
+        "package.json"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor"
+      ],
+      "triggers": [
+        "manual",
+        "precommit",
+        "prepush",
+        "PR",
+        "pushmain",
+        "nightly"
+      ]
     },
     {
       "id": "automation-suites",
@@ -55,8 +82,18 @@
         "scripts/lib/seguranca-processo.unit.mjs",
         "scripts/inventario/crons.unit.mjs"
       ],
-      "manual": ["node", "scripts/automation.mjs", "test"],
-      "triggers": ["manual", "precommit", "prepush", "PR", "pushmain"]
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "test"
+      ],
+      "triggers": [
+        "manual",
+        "precommit",
+        "prepush",
+        "PR",
+        "pushmain"
+      ]
     },
     {
       "id": "motor-isolado",
@@ -67,572 +104,1163 @@
         "scripts/maintenance/lib.mjs",
         "scripts/maintenance/typecheck.mjs"
       ],
-      "manual": ["node", "scripts/automation.mjs", "heal", "--ref", "origin/main"],
-      "triggers": ["manual", "nightly"]
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "heal",
+        "--ref",
+        "origin/main"
+      ],
+      "triggers": [
+        "manual",
+        "nightly"
+      ]
     },
     {
       "id": "graph-local",
       "kind": "graph",
-      "files": ["scripts/graphify-local.mjs"],
-      "manual": ["node", "scripts/automation.mjs", "graph", "status"],
-      "triggers": ["manual", "precommit", "postcommit", "postmerge", "postcheckout", "nightly"]
+      "files": [
+        "scripts/graphify-local.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "graph",
+        "status"
+      ],
+      "triggers": [
+        "manual",
+        "precommit",
+        "postcommit",
+        "postmerge",
+        "postcheckout",
+        "nightly"
+      ]
     },
     {
       "id": "helper-patch-mcp-plugin",
       "kind": "helper",
-      "files": ["scripts/patch-mcp-plugin.mjs"],
-      "manual": ["node", "scripts/patch-mcp-plugin.mjs"],
-      "triggers": ["manual", "precommit", "PR"],
-      "callers": ["package.json"]
+      "files": [
+        "scripts/patch-mcp-plugin.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/patch-mcp-plugin.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "precommit",
+        "PR"
+      ],
+      "callers": [
+        "package.json"
+      ]
     },
     {
       "id": "helper-a66c7eed64d4",
       "kind": "helper",
-      "files": ["scripts/staged-autofix/run.mjs"],
-      "manual": ["node", "scripts/staged-autofix/run.mjs"],
-      "triggers": ["manual", "PR", "pushmain"],
-      "callers": ["package.json"]
+      "files": [
+        "scripts/staged-autofix/run.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/staged-autofix/run.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "PR",
+        "pushmain"
+      ],
+      "callers": [
+        "package.json"
+      ]
     },
     {
       "id": "legacy-status-levantamento-109",
       "kind": "legacy",
-      "files": ["scripts/status-levantamento-109.py"],
-      "manual": ["python3", "scripts/status-levantamento-109.py"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/status-levantamento-109.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/status-levantamento-109.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Somente leitura. Levanta os valores de status existentes antes de uma migration com CHECK (etapa 109); roda junto do contexto.yml."
     },
     {
       "id": "hook-original-d2bc4bbf14ea",
       "kind": "legacy",
-      "files": [".husky/pre-commit"],
-      "manual": ["sh", ".husky/pre-commit"],
-      "triggers": ["manual"],
+      "files": [
+        ".husky/pre-commit"
+      ],
+      "manual": [
+        "sh",
+        ".husky/pre-commit"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Hook original preservado; acionado pelo Git conforme hooksPath local. Registro manual limita apenas o dispatcher novo, que encadeia o original pela ponte."
     },
     {
       "id": "legacy-cac78e0a4578fcbb",
       "kind": "legacy",
-      "files": ["scripts/ai-context/cenarios.mjs"],
-      "manual": ["node", "scripts/ai-context/cenarios.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/ai-context/cenarios.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ai-context/cenarios.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/contexto.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-d7cb6b51ce58499f",
       "kind": "legacy",
-      "files": ["scripts/ai-context/gerar.mjs"],
-      "manual": ["node", "scripts/ai-context/gerar.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/ai-context/gerar.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ai-context/gerar.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/contexto.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-ac9e14a43aebfb27",
       "kind": "legacy",
-      "files": ["scripts/ai-context/gerar.unit.mjs"],
-      "manual": ["node", "--test", "scripts/ai-context/gerar.unit.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/ai-context/gerar.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ai-context/gerar.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/contexto.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-916b4966ccf831e0",
       "kind": "legacy",
-      "files": ["scripts/check-anon-grants-view.sh"],
-      "manual": ["sh", "scripts/check-anon-grants-view.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-anon-grants-view.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-anon-grants-view.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-2f0f01a6f142ddb1",
       "kind": "legacy",
-      "files": ["scripts/check-anon-grants.sh"],
-      "manual": ["bash", "scripts/check-anon-grants.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-anon-grants.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-anon-grants.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Etapa 023 (seguimento): guard de grants de tabela do anon. Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-909977c776e6adf1",
       "kind": "legacy",
-      "files": ["scripts/check-auth-grants.sh"],
-      "manual": ["bash", "scripts/check-auth-grants.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-auth-grants.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-auth-grants.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "A-016 (regressao 23/12/2026): guard de leitura do authenticated em tabelas e views de public; sem ele, 33 erros 'permission denied' em producao passaram sem nenhum check vermelho. Legado mantido no fluxo existente; referencias literais: .github/workflows/ci.yml. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-3090e300ba85f482",
       "kind": "legacy",
-      "files": ["scripts/check-audit-triggers.sh"],
-      "manual": ["sh", "scripts/check-audit-triggers.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-audit-triggers.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-audit-triggers.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-3de9d0d114cfed12",
       "kind": "legacy",
-      "files": ["scripts/check-function-grants.sh"],
-      "manual": ["sh", "scripts/check-function-grants.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-function-grants.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-function-grants.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-1dfade0578eb4e44",
       "kind": "legacy",
-      "files": ["scripts/check-hardcoded-secrets.sh"],
-      "manual": ["sh", "scripts/check-hardcoded-secrets.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-hardcoded-secrets.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-hardcoded-secrets.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Varredura de segredos hardcoded chamada pelo job security-scan; referência literal: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-e2e3f28bab9a8e4a",
       "kind": "legacy",
-      "files": ["scripts/check-migration-target.sh"],
-      "manual": ["sh", "scripts/check-migration-target.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-migration-target.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-migration-target.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/db-migrations.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-cea957d6dac45c85",
       "kind": "legacy",
-      "files": ["scripts/check-migration-drift.sh"],
-      "manual": ["sh", "scripts/check-migration-drift.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-migration-drift.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-migration-drift.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Guarda de drift entre repo e banco alvo; chamado por .github/workflows/db-migrations.yml (job plan com STRICT=0, job apply estrito apos o db push). O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-7c1e9a4b2f60d135",
       "kind": "legacy",
-      "files": ["scripts/check-schema-replay-drift.sh"],
-      "manual": ["sh", "scripts/check-schema-replay-drift.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-schema-replay-drift.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-schema-replay-drift.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Guarda de drift de schema: compara o banco alvo com o replay limpo das migrations; referências literais: .github/workflows/db-migrations.yml (job plan informativo, job apply estrito após o db push). O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-3f8d5c2a9b174e60",
       "kind": "legacy",
-      "files": ["scripts/check-run-freshness.sh"],
-      "manual": ["sh", "scripts/check-run-freshness.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-run-freshness.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-run-freshness.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Guarda de run superado: impede run antigo preso na aprovação do environment de aplicar migrations por cima de um main mais novo; referências literais: .github/workflows/db-migrations.yml (job apply, gate dos steps que tocam o banco). O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-98513bf7a8d2048b",
       "kind": "legacy",
-      "files": ["scripts/check-migrations.sh"],
-      "manual": ["sh", "scripts/check-migrations.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-migrations.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-migrations.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/db-migrations.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "fn-lint",
       "kind": "legacy",
-      "files": ["scripts/check-functions-lint.sh"],
-      "manual": ["sh", "scripts/check-functions-lint.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-functions-lint.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-functions-lint.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Lint estático das edge functions (novo workflow edge-functions-deploy.yml). O dispatcher não executa esta operação."
     },
     {
       "id": "fn-target",
       "kind": "legacy",
-      "files": ["scripts/check-edge-fn-target.sh"],
-      "manual": ["sh", "scripts/check-edge-fn-target.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-edge-fn-target.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-edge-fn-target.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Guarda de ambiente para deploy de edge functions (novo workflow edge-functions-deploy.yml). O dispatcher não executa esta operação."
     },
     {
       "id": "fn-retirement",
       "kind": "legacy",
-      "files": ["scripts/retire-functions.sh"],
-      "manual": ["bash", "scripts/retire-functions.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/retire-functions.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/retire-functions.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Remove do projeto as edge functions listadas em supabase/functions/retired.txt (o deploy roda sem --prune, então o repo não é a fonte do que está publicado). Roda no workflow functions-retirement.yml, no Environment production. O dispatcher não executa esta operação."
     },
     {
       "id": "fn-orphans",
       "kind": "legacy",
-      "files": ["scripts/check-functions-orphans.sh"],
-      "manual": ["bash", "scripts/check-functions-orphans.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-functions-orphans.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-functions-orphans.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Compara o que está publicado no projeto (Management API, read-only) com o que existe no repositório e falha quando sobra function publicada fora das duas listas. Roda depois da remoção no workflow functions-retirement.yml, no Environment production. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-2d7c4232a46150c6",
       "kind": "legacy",
-      "files": ["scripts/check-queue-kind-coverage.sh"],
-      "manual": ["sh", "scripts/check-queue-kind-coverage.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-queue-kind-coverage.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-queue-kind-coverage.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "helper-db-guard",
       "kind": "helper",
-      "files": ["scripts/_db-guard.sh"],
-      "manual": ["bash", "scripts/_db-guard.sh"],
-      "triggers": ["manual"],
-      "callers": ["scripts/check-anon-grants-view.sh", "scripts/check-anon-grants.sh", "scripts/check-auth-grants.sh"],
+      "files": [
+        "scripts/_db-guard.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/_db-guard.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "callers": [
+        "scripts/check-anon-grants-view.sh",
+        "scripts/check-anon-grants.sh",
+        "scripts/check-auth-grants.sh"
+      ],
       "reason": "Etapa 001: helper carregado por source nos seis guardas do job db-guards (.github/workflows/ci.yml) para falhar o build quando SUPABASE_DB_URL nao existe com CI/GITHUB_ACTIONS definida. O caller listado e o guard que o carrega; os outros quatro (check-audit-triggers, check-function-grants, check-queue-kind-coverage, check-security-definer) usam o mesmo source."
     },
     {
       "id": "legacy-check-encoding-253",
       "kind": "legacy",
-      "files": ["scripts/check-encoding.sh"],
-      "manual": ["sh", "scripts/check-encoding.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-encoding.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-encoding.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Etapa 253: reprova arquivo gravado em outro charset ou com duplo encoding; referência literal: .github/workflows/ci.yml (job Security Scan)."
     },
     {
       "id": "legacy-closed-at-levantamento-101",
       "kind": "legacy",
-      "files": ["scripts/closed-at-levantamento.py"],
-      "manual": ["python3", "scripts/closed-at-levantamento.py"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/closed-at-levantamento.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/closed-at-levantamento.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Etapa 101: levantamento somente leitura dos negocios fechados sem closed_at antes do backfill; roda no job de snapshot do .github/workflows/contexto.yml."
     },
     {
       "id": "legacy-0aa12c2c8f701f43",
       "kind": "legacy",
-      "files": ["scripts/check-no-secret-echo.sh"],
-      "manual": ["sh", "scripts/check-no-secret-echo.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-no-secret-echo.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-no-secret-echo.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Guarda de segredo no corpo de resposta, chamada antes do deploy; referências literais: .github/workflows/ci.yml, .github/workflows/edge-functions-deploy.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-57c30fa982e3ca8a",
       "kind": "legacy",
-      "files": ["scripts/check-security-definer.sh"],
-      "manual": ["sh", "scripts/check-security-definer.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-security-definer.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-security-definer.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-cfb6af160a6179d3",
       "kind": "legacy",
-      "files": ["scripts/ci/check-claude-md-integrity.mjs"],
-      "manual": ["node", "scripts/ci/check-claude-md-integrity.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/ci/check-claude-md-integrity.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/check-claude-md-integrity.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-d164a3856b0bc209",
       "kind": "legacy",
-      "files": ["scripts/ci/lint-ratchet.mjs"],
-      "manual": ["node", "scripts/ci/lint-ratchet.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/ci/lint-ratchet.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/lint-ratchet.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-ci-gerar-org-scoped-fixture",
       "kind": "legacy",
-      "files": ["scripts/ci/gerar-org-scoped-fixture.mjs"],
-      "manual": ["node", "scripts/ci/gerar-org-scoped-fixture.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/ci/gerar-org-scoped-fixture.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/gerar-org-scoped-fixture.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Gerador do fixture multi-tenant; referências literais: package.json:scripts (org:fixture, org:fixture:check) e src/integrations/supabase/__tests__/orgFixtureSync.test.ts. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-d9614d949e38b1f0",
       "kind": "legacy",
-      "files": ["scripts/gen-current-report.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-current-report.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-0c49ff6128518471",
       "kind": "legacy",
-      "files": ["scripts/gen-legacy-baseline.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-legacy-baseline.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-7e26815429a47074",
       "kind": "legacy",
-      "files": ["scripts/gen-round18-preflight.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-round18-preflight.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-975b110424e519d2",
       "kind": "legacy",
-      "files": ["scripts/gen-round19-preflight.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-round19-preflight.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-93f9acb017c3778a",
       "kind": "legacy",
-      "files": ["scripts/gen-round19-validation.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-round19-validation.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-fd2dc6a24d3378b9",
       "kind": "legacy",
-      "files": ["scripts/gen-round20-validation.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-round20-validation.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-ef74b312191980fa",
       "kind": "legacy",
-      "files": ["scripts/gen-round21-preflight.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-round21-preflight.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-b4dfee7499c82676",
       "kind": "legacy",
-      "files": ["scripts/gen-round24-preflight.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-round24-preflight.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-7abbfb96305f5d7d",
       "kind": "legacy",
-      "files": ["scripts/gen-round25-preflight.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-round25-preflight.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-c9cea5aaf62ff542",
       "kind": "legacy",
-      "files": ["scripts/gen-round26-preflight.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-round26-preflight.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-d5efcbb0994d82ff",
       "kind": "legacy",
-      "files": ["scripts/gen-round27-qa-preflight.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-round27-qa-preflight.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-f46dcb50736d55e4",
       "kind": "legacy",
-      "files": ["scripts/gen-round28-preflight.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-round28-preflight.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-ebb2c049acd551c1",
       "kind": "legacy",
-      "files": ["scripts/gen-round29-preflight.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-round29-preflight.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-e0c2504d4c1ab6e1",
       "kind": "legacy",
-      "files": ["scripts/gen-round36-preflight.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-round36-preflight.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-247970b253a1d63e",
       "kind": "legacy",
-      "files": ["scripts/gen-web-scrape-reports.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/gen-web-scrape-reports.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-d2c92526dc47e54e",
       "kind": "legacy",
-      "files": ["scripts/generate-audit-pdf.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/generate-audit-pdf.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-166d2b1258cd82b5",
       "kind": "legacy",
-      "files": ["scripts/graphify/setup.sh"],
-      "manual": ["sh", "scripts/graphify/setup.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/graphify/setup.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/graphify/setup.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-56b5f90d4f8afc35",
       "kind": "legacy",
-      "files": ["scripts/inventario/gerar-repo.mjs"],
-      "manual": ["node", "scripts/inventario/gerar-repo.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/inventario/gerar-repo.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/inventario/gerar-repo.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/inventario-estado-semanal.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-fd1c962a8dd907cf",
       "kind": "legacy",
-      "files": ["scripts/inventario/mudou-conteudo.mjs"],
-      "manual": ["node", "scripts/inventario/mudou-conteudo.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/inventario/mudou-conteudo.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/inventario/mudou-conteudo.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/inventario-estado-semanal.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-90917534123a7cef",
       "kind": "legacy",
-      "files": ["scripts/inventario/mudou-conteudo.unit.mjs"],
-      "manual": ["node", "--test", "scripts/inventario/mudou-conteudo.unit.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/inventario/mudou-conteudo.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/inventario/mudou-conteudo.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/inventario-estado-semanal.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-7aee729849378d20",
       "kind": "legacy",
-      "files": ["scripts/lib/seguranca-processo.mjs"],
-      "manual": ["node", "scripts/lib/seguranca-processo.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/lib/seguranca-processo.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/lib/seguranca-processo.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: scripts/staged-autofix/run.unit.mjs. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-8c7b6ead01c1767c",
       "kind": "legacy",
-      "files": ["scripts/mc-r35-preflight.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/mc-r35-preflight.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-88395392a7cdf325",
       "kind": "legacy",
-      "files": ["scripts/mc-r40-preflight.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/mc-r40-preflight.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-6add96711eef222b",
       "kind": "legacy",
-      "files": ["scripts/regras_negocio/generate.py"],
-      "manual": ["python3", "scripts/regras_negocio/generate.py"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/regras_negocio/generate.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/regras_negocio/generate.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/contexto.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-cb7e8f79aa5ae356",
       "kind": "legacy",
-      "files": ["scripts/regras_negocio/indice.py"],
-      "manual": ["python3", "scripts/regras_negocio/indice.py"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/regras_negocio/indice.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/regras_negocio/indice.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/contexto.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-374636fa80eccbb2",
       "kind": "legacy",
-      "files": ["scripts/regras_negocio/publish.sh"],
-      "manual": ["sh", "scripts/regras_negocio/publish.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/regras_negocio/publish.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/regras_negocio/publish.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/contexto.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-f24d5fbdddb2b362",
       "kind": "legacy",
-      "files": ["scripts/regras_negocio/test_generate.py"],
-      "manual": ["python3", "scripts/regras_negocio/test_generate.py"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/regras_negocio/test_generate.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/regras_negocio/test_generate.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/contexto.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-6c3ed3595cb212f5",
       "kind": "legacy",
-      "files": ["scripts/sim-scrape.ts"],
-      "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/sim-scrape.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
       "id": "legacy-fe3157cf160e24f3",
       "kind": "legacy",
-      "files": ["scripts/supabase_snapshot/snapshot.py"],
-      "manual": ["python3", "scripts/supabase_snapshot/snapshot.py"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/supabase_snapshot/snapshot.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/supabase_snapshot/snapshot.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/contexto.yml, .github/workflows/inventario-estado-semanal.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-5b3736bc4f83232f",
       "kind": "legacy",
-      "files": ["scripts/supabase_snapshot/test_snapshot.py"],
-      "manual": ["python3", "scripts/supabase_snapshot/test_snapshot.py"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/supabase_snapshot/test_snapshot.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/supabase_snapshot/test_snapshot.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/contexto.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-org-wrapper-gate",
       "kind": "legacy",
-      "files": ["scripts/ci/check-org-wrapper.mjs"],
-      "manual": ["node", "scripts/ci/check-org-wrapper.mjs", "--strict"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/ci/check-org-wrapper.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/check-org-wrapper.mjs",
+        "--strict"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Guarda da etapa 300 executado pelo job security-scan de .github/workflows/ci.yml e por npm run check:org-wrapper; roda fora do dispatcher, como os demais scripts chamados direto por workflow."
     },
     {
       "id": "inventario-crons-leitor",
       "kind": "helper",
-      "files": ["scripts/inventario/crons.mjs"],
-      "triggers": ["manual"],
-      "callers": ["scripts/inventario/gerar-crons.mjs", "scripts/inventario/crons.unit.mjs"]
+      "files": [
+        "scripts/inventario/crons.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "callers": [
+        "scripts/inventario/gerar-crons.mjs",
+        "scripts/inventario/crons.unit.mjs"
+      ]
     },
     {
       "id": "legacy-inventario-crons-gerador",
       "kind": "legacy",
-      "files": ["scripts/inventario/gerar-crons.mjs"],
-      "manual": ["node", "scripts/inventario/gerar-crons.mjs", "--check"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/inventario/gerar-crons.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/inventario/gerar-crons.mjs",
+        "--check"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Gerador de inventario/estado/crons.json chamado por npm run inventario:crons e inventario:crons:check; nenhum workflow o executa (o semanal roda gerar-repo.mjs). O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-medir-tamanho-relacoes",
       "kind": "legacy",
-      "files": ["scripts/medir-tamanho-relacoes.sh"],
-      "manual": ["bash", "scripts/medir-tamanho-relacoes.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/medir-tamanho-relacoes.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/medir-tamanho-relacoes.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Levantamento somente leitura do banco (npm run db:tamanhos, etapa 250) que exige SUPABASE_DB_URL do dono; não pode rodar sozinho em CI nem em hook. O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-check-auth-gates",
       "kind": "legacy",
-      "files": ["scripts/check-auth-gates.sh"],
-      "manual": ["bash", "scripts/check-auth-gates.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-auth-gates.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-auth-gates.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Guarda de comportamento dos portoes de autenticacao (A-131): chamada por .github/workflows/db-migrations.yml e package.json (test:auth-gates), com o SQL em scripts/sql/check-auth-gates.sql. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-check-reaper-dlq",
       "kind": "legacy",
-      "files": ["scripts/check-reaper-dlq.sh"],
-      "manual": ["bash", "scripts/check-reaper-dlq.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-reaper-dlq.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-reaper-dlq.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Guarda de comportamento do reaper/DLQ (A-049/A-126): chamada por .github/workflows/db-migrations.yml e package.json (test:reaper-dlq), com o SQL em scripts/sql/check-reaper-dlq.sql. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-check-fila-sem-duplicata",
       "kind": "legacy",
-      "files": ["scripts/check-fila-sem-duplicata.sh"],
-      "manual": ["bash", "scripts/check-fila-sem-duplicata.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-fila-sem-duplicata.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-fila-sem-duplicata.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Guarda de concorrencia da fila de raspagem (A-128): chamada por .github/workflows/db-migrations.yml e package.json (test:fila-corrida), com o SQL em scripts/sql/check-fila-sem-duplicata.sql. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-changelog",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/check-changelog.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/check-changelog.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guarda do registro de mudanca exigido pelo CONTRIBUTING: executado pelo job security-scan de .github/workflows/ci.yml em toda PR. Roda fora do dispatcher, como os demais scripts chamados direto por workflow. O script so tem efeito dentro de PR (compara com origin/main), por isso nao entra em push de main nem no agendamento."
     }
   ],
   "ci": [
     {
       "file": ".github/workflows/automation-local.yml",
-      "events": ["PR", "pushmain"],
+      "events": [
+        "PR",
+        "pushmain"
+      ],
       "command": "node scripts/automation.mjs test"
     }
   ],
   "nightly": {
-    "command": ["node", "scripts/automation.mjs", "nightly", "--ref", "origin/main"]
+    "command": [
+      "node",
+      "scripts/automation.mjs",
+      "nightly",
+      "--ref",
+      "origin/main"
+    ]
   },
   "timeoutMs": 900000,
-  "toolingPatterns": ["scripts/**", ".github/**", ".husky/**", "package.json", "*lock*", "graphify.local.json"],
-  "sourcePatterns": ["src/**", "tests/**", "e2e/**", "api/**", "shared/**", "supabase/functions/**"]
+  "toolingPatterns": [
+    "scripts/**",
+    ".github/**",
+    ".husky/**",
+    "package.json",
+    "*lock*",
+    "graphify.local.json"
+  ],
+  "sourcePatterns": [
+    "src/**",
+    "tests/**",
+    "e2e/**",
+    "api/**",
+    "shared/**",
+    "supabase/functions/**"
+  ]
 }

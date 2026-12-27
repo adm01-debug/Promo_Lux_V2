@@ -181,3 +181,19 @@ Adotar cascata em 4 camadas, mantendo o Oracle existente como orquestrador:
 ---
 
 _Documento gerado em jan/2025 como parte da auditoria da arquitetura de enriquecimento do LUX._
+
+---
+
+## Decisao de 2026-01-02 (E195 / I05-P7)
+
+**Nao adotar enriquecimento de LinkedIn por OSS.** O caminho em producao continua sendo
+`oracle-enrich-contact` (`supabase/functions/oracle-enrich-contact/index.ts`), que exige
+`linkedin_url` no contato e resolve email pelo provedor pago. As estrategias OSS levantadas
+(scraping com cookie, permutacao + SMTP, dorks) dependem de contas que violam os termos da
+plataforma e quebram sem aviso - e por isso a manutencao seria permanente e sem garantia.
+
+**Reabre se:** o provedor pago subir de preco de forma relevante, passar a bloquear a
+operacao, ou o volume justificar um caminho proprio com base legal.
+
+> A pesquisa acima continua valida como levantamento de mercado. O que fica decidido e a
+> adocao: nao sera feita.

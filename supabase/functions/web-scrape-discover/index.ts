@@ -22,7 +22,8 @@ import {
   baixarRobots,
   descobrirPaginas,
 } from "../_shared/web-scrape/discover.ts";
-import { z } from "https://esm.sh/zod@3.23.8";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoScrapeDiscover } from "./schema.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -31,21 +32,6 @@ const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 // Cada descoberta enfileira ate `max_paginas` raspagens. Limite por hora menor
 // que o do enqueue simples de proposito: uma chamada daqui vale por varias.
 const LIMITE_POR_HORA = 60;
-
-const BodySchema = z
-  .object({
-    url: z
-      .string()
-      .url()
-      .refine((u) => u.startsWith("http://") || u.startsWith("https://"), {
-        message: "URL deve ser http(s)",
-      }),
-    max_paginas: z.number().int().min(1).max(8).default(4),
-    organization_id: z.string().uuid().optional(),
-    // Simula sem enfileirar: devolve o que seria raspado.
-    dry_run: z.boolean().default(false),
-  })
-  .strict();
 
 function json(status: number, body: unknown, req?: Request) {
   return new Response(JSON.stringify(body), {
@@ -75,21 +61,12 @@ Deno.serve(async (req) => {
 
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
 
-  let raw: unknown;
-  try {
-    raw = await req.json();
-  } catch {
-    return json(400, { error: "invalid_json" }, req);
-  }
-  const parsed = BodySchema.safeParse(raw);
-  if (!parsed.success) {
-    return json(
-      400,
-      { error: "invalid_body", details: parsed.error.flatten() },
-      req,
-    );
-  }
-  const body = parsed.data;
+  const validado = await validarCorpo(req, CorpoScrapeDiscover, {
+    escopo: "web-scrape-discover",
+    headers: corsPara(req),
+  });
+  if (!validado.ok) return validado.resposta;
+  const body = validado.dados;
 
   // Dois modos, como no antigo `bitrix-pull`: usuario (so a propria organizacao) e
   // cron (organizacao no corpo, porque nao ha usuario logado). A checagem de

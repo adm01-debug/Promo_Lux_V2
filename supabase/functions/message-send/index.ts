@@ -1,10 +1,11 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { z } from "https://esm.sh/zod@3.23.8";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { logEstruturado, type LogLevel } from "../_shared/log-estruturado.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoSchema, LIMITE_TEXTO_WHATSAPP } from "./schema.ts";
 
 /**
  * G9 - envio multicanal (WhatsApp Cloud API + Twilio SMS).
@@ -50,19 +51,7 @@ function getCorsHeaders(req: Request) {
 const ENVIO_RATE_LIMIT_PER_HOUR = 30;
 // Linhas processadas por rodada do cron (a cada 5 min).
 const CRON_LOTE = 20;
-const LIMITE_TEXTO_WHATSAPP = 4096;
 const LIMITE_TEXTO_SMS = 1600;
-
-const CorpoSchema = z.object({
-  channel_id: z.string().uuid().optional(),
-  to: z.string().min(8, "Informe o telefone com DDD").optional(),
-  body: z.string().min(1, "Mensagem vazia").max(LIMITE_TEXTO_WHATSAPP, "Mensagem longa demais").optional(),
-  dedupe_key: z.string().max(200).optional(),
-  campaign_id: z.string().uuid().optional(),
-  recipient_id: z.string().uuid().optional(),
-});
-
-type Corpo = z.infer<typeof CorpoSchema>;
 
 interface Canal {
   id: string;
@@ -291,14 +280,12 @@ serve(async (req) => {
   const orgId = (orgData as string | null) ?? null;
   if (!orgId) return json({ error: "no_organization" }, 403);
 
-  const parsed = CorpoSchema.safeParse(await req.json().catch(() => null));
-  if (!parsed.success) {
-    const primeira = parsed.error.issues[0];
-    return json({ error: primeira?.message ?? "Corpo invalido", campo: primeira?.path?.[0] ?? null }, 400);
-  }
-  const corpo = parsed.data;
-  if (!corpo.channel_id) return json({ error: "channel_id obrigatorio" }, 400);
-  if (!corpo.body) return json({ error: "Mensagem vazia" }, 400);
+  const validado = await validarCorpo(req, CorpoSchema, {
+    escopo: "message-send",
+    headers: corsHeaders,
+  });
+  if (!validado.ok) return validado.resposta;
+  const corpo = validado.dados;
 
   const { data: rl } = await admin.rpc("check_oracle_rate_limit", {
     _organization_id: orgId,

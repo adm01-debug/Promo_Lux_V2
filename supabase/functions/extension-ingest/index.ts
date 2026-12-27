@@ -16,18 +16,38 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsPara } from "../_shared/cors.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 import { novaCorrelacao } from "../_shared/erro-resposta.ts";
+import { validarCorpoCompat } from "../_shared/contrato-compat.ts";
 import {
-  inferirSenioridade,
-  normalizarPerfil,
-  validarPerfil,
-} from "./normalize.ts";
+  resolverVersao,
+  type PoliticaDeVersao,
+} from "../_shared/contrato-versao.ts";
+import { inferirSenioridade, normalizarPerfil } from "./normalize.ts";
+import { PerfilLinkedInSchema } from "./schema.ts";
+
+/**
+ * v1 = o corpo de erro que a extensao instalada hoje le
+ * (`{"error":"Payload invalido","issues":[...]}` com status 400). v2 = o
+ * formato unico (422 com `fields`). Quem nao pede versao fica na v1, que sai
+ * com `Deprecation`/`Sunset` ate a extensao em campo migrar.
+ */
+const POLITICA_CONTRATO: PoliticaDeVersao = {
+  suportadas: ["v1", "v2"],
+  padrao: "v1",
+  descontinuadas: {
+    v1: {
+      desde: "2026-12-25",
+      sunset: "Wed, 01 Jul 2026 00:00:00 GMT",
+      substituta: "v2",
+      documentacao:
+        "https://github.com/adm01-debug/Promo_Lux_V2/blob/main/docs/contrato-de-entrada.md",
+    },
+  },
+};
 
 const SCOPE_EXTENSAO = "extension";
 const SCOPE_GENERICO = "write";
 const TABELA_EMPRESA = "companies";
 const TABELA_PESSOA = "stakeholders";
-
-type Corpo = Record<string, unknown>;
 
 function json(
   body: unknown,
@@ -158,23 +178,33 @@ Deno.serve(async (req) => {
       });
     }
 
-    let bruto: Corpo;
-    try {
-      bruto = (await req.json()) as Corpo;
-    } catch {
-      return json({ error: "JSON invalido" }, 400, req);
-    }
+    const versaoPedida = resolverVersao(req, POLITICA_CONTRATO, {
+      escopo: "extension-ingest",
+      headers: corsPara(req),
+    });
+    if (!versaoPedida.ok) return versaoPedida.resposta;
 
-    const validacao = validarPerfil(bruto);
-    if (!validacao.perfil) {
-      return json(
-        { error: "Payload invalido", issues: validacao.erros },
-        400,
-        req,
-      );
-    }
+    const validacao = await validarCorpoCompat(req, PerfilLinkedInSchema, {
+      versao: versaoPedida.versao,
+      politica: POLITICA_CONTRATO,
+      escopo: "extension-ingest",
+      headers: corsPara(req),
+      // v1: mesma forma de antes — `issues` em lista de texto, status 400.
+      legado: (fields) => ({
+        status: 400,
+        body: {
+          error: "Payload invalido",
+          issues: fields.map((c) => `${c.field}: ${c.message}`),
+        },
+      }),
+      legadoJsonInvalido: () => ({
+        status: 400,
+        body: { error: "JSON invalido" },
+      }),
+    });
+    if (!validacao.ok) return validacao.resposta;
 
-    const perfil = normalizarPerfil(validacao.perfil);
+    const perfil = normalizarPerfil(validacao.dados);
 
     const { data: empresaExistente, error: erroBusca } = await admin
       .from(TABELA_EMPRESA)

@@ -17,6 +17,8 @@ import {
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoCalendarSync } from "./schema.ts";
 import {
   corpoGoogle,
   corpoOutlook,
@@ -47,10 +49,6 @@ const GRAPH = "https://graph.microsoft.com/v1.0";
 
 type Acao = "push" | "pull" | "both";
 
-function lerAcao(bruta: unknown): Acao {
-  return bruta === "push" || bruta === "pull" ? bruta : "both";
-}
-
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS")
     return new Response("ok", { headers: corsPara(req) });
@@ -66,14 +64,16 @@ Deno.serve(async (req) => {
     const ehServico = token === serviceKey;
     const admin = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey);
 
-    const corpo = (await req.json().catch(() => ({}))) as {
-      action?: unknown;
-      task_id?: string;
-      organization_id?: string;
-      limit?: number;
-    };
-    const acao = lerAcao(corpo.action);
-    const limite = Math.min(Math.max(corpo.limit ?? 50, 1), 200);
+    const validado = await validarCorpo(req, CorpoCalendarSync, {
+      escopo: "calendar-sync",
+      headers: corsPara(req),
+      // O cron chama sem corpo: corpo ausente continua sendo chamada valida.
+      corpoVazioComoObjeto: true,
+    });
+    if (!validado.ok) return validado.resposta;
+    const corpo = validado.dados;
+    const acao = corpo.action;
+    const limite = corpo.limit;
 
     let orgDoUsuario: string | null = null;
     if (!ehServico) {

@@ -1,9 +1,9 @@
 import type { Variants } from "framer-motion";
 
 /**
- * Anima??o dos blocos internos de uma p?gina. Pensada para rodar junto com o
- * cont?iner `MotionSection` (`./PageTransition`): o pai usa `animate="animate"`
- * com `staggerChildren`, ent?o cada filho com estas variants entra em cascata.
+ * Animação dos blocos internos de uma página. Pensada para rodar junto com o
+ * container `MotionSection` (`./PageTransition`): o pai usa `animate="animate"`
+ * com `staggerChildren`, então cada filho com estas variants entra em cascata.
  */
 export const itemVariants: Variants = {
   initial: { opacity: 0, y: 20 },

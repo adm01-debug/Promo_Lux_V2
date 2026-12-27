@@ -5,7 +5,11 @@ import { useKeyboardShortcuts } from "../useKeyboardShortcuts";
 import type { View } from "@/hooks/useNavigationHistory";
 
 function dispara(init: KeyboardEventInit) {
-  const ev = new KeyboardEvent("keydown", { bubbles: true, cancelable: true, ...init });
+  const ev = new KeyboardEvent("keydown", {
+    bubbles: true,
+    cancelable: true,
+    ...init,
+  });
   window.dispatchEvent(ev);
   return ev;
 }
@@ -64,9 +68,57 @@ describe("useKeyboardShortcuts — layout do teclado", () => {
     document.body.appendChild(input);
     input.focus();
     input.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "1", code: "Digit1", altKey: true, bubbles: true, cancelable: true }),
+      new KeyboardEvent("keydown", {
+        key: "1",
+        code: "Digit1",
+        altKey: true,
+        bubbles: true,
+        cancelable: true,
+      }),
     );
     expect(onNavigate).not.toHaveBeenCalled();
     input.remove();
+  });
+});
+describe("useKeyboardShortcuts — Alt+ArrowRight (O23-atalho-avancar)", () => {
+  let onForward: Mock<() => void>;
+
+  function monta(canGoForward: boolean) {
+    onForward = vi.fn();
+    onNavigate = vi.fn();
+    onToggleSidebar = vi.fn();
+    renderHook(() =>
+      useKeyboardShortcuts({
+        onNavigate,
+        onToggleSidebar,
+        onForward,
+        canGoForward,
+      }),
+    );
+  }
+
+  let onNavigate: Mock<(view: View) => void>;
+  let onToggleSidebar: Mock<() => void>;
+
+  afterEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("avança quando há para onde avançar", () => {
+    monta(true);
+    dispara({ key: "ArrowRight", code: "ArrowRight", altKey: true });
+    expect(onForward).toHaveBeenCalledTimes(1);
+  });
+
+  it("não faz nada quando não há histórico à frente", () => {
+    monta(false);
+    dispara({ key: "ArrowRight", code: "ArrowRight", altKey: true });
+    expect(onForward).not.toHaveBeenCalled();
+  });
+
+  it("não dispara sem Alt", () => {
+    monta(true);
+    dispara({ key: "ArrowRight", code: "ArrowRight" });
+    expect(onForward).not.toHaveBeenCalled();
   });
 });
