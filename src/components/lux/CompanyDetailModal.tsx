@@ -31,6 +31,7 @@ import { LifecycleTab } from "@/components/lux/company-detail/tabs/LifecycleTab"
 import { SocialTab } from "@/components/lux/company-detail/tabs/SocialTab";
 import { ConsentTab } from "@/components/lux/company-detail/tabs/ConsentTab";
 import { FirmographicsPanel } from "@/components/lux/company-detail/FirmographicsPanel";
+import { AvisoSemCnpj } from "@/components/lux/company-detail/AvisoSemCnpj";
 
 const getScoreColor = (score: number) => getScoreTextClass(score);
 
@@ -78,6 +79,11 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
   const { activeOrgId } = useActiveOrganization();
   const { enrich: enrichCnpj } = useCnpjEnrich();
   const [enriching, setEnriching] = useState(false);
+  // E101: CNPJ gravado nesta sessao. A prop `company` vem da lista e nao e
+  // recarregada pelo modal, entao sem este estado o aviso continuaria na tela
+  // depois de a pessoa preencher o CNPJ.
+  const [cnpjGravado, setCnpjGravado] = useState<string | null>(null);
+  const cnpjAtual = cnpjGravado ?? company?.cnpj ?? null;
   const [crmSyncing, setCrmSyncing] = useState(false);
   const [buscandoContato, setBuscandoContato] = useState(false);
   const chaveGmb = `${company?.id ?? ""}|${open}`;
@@ -125,14 +131,44 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
     window.open(`mailto:${to}`, "_blank", "noopener,noreferrer");
   };
 
-  const enrichCompany = async () => {
-    if (!company.cnpj) {
+  /**
+   * E101 / G02-D8: grava o CNPJ digitado na ficha e manda a empresa para o
+   * enriquecimento pelo caminho que ja existe (`enrichCnpj` -> edge
+   * `cnpj-enrich`, que enfileira em `cnpj_enrich_queue` quando precisa). Antes
+   * disso, empresa sem CNPJ nao tinha como sair desse estado pela tela.
+   */
+  const salvarCnpj = async (cnpj: string) => {
+    if (!company) return;
+    const { data: gravado, error } = await db
+      .from("companies")
+      .update({ cnpj })
+      .eq("id", company.id)
+      .select("id");
+    if (error) throw error;
+    exigirLinhaGravada(
+      gravado,
+      "O CNPJ não foi gravado: sem permissão para alterar esta empresa ou ela foi modificada por outra pessoa.",
+    );
+
+    setCnpjGravado(cnpj);
+    queryClient.invalidateQueries({ queryKey: ["companies-list"] });
+    queryClient.invalidateQueries({ queryKey: ["company-details", company.id] });
+    toast({ title: "CNPJ salvo", description: "Buscando os dados oficiais da empresa." });
+
+    // Depois de gravar, segue para o enriquecimento. Falha aqui nao desfaz o
+    // CNPJ: a rotina diaria recolhe a empresa por ter CNPJ valido.
+    await enrichCompany(cnpj);
+  };
+
+  const enrichCompany = async (cnpjInformado?: string) => {
+    const cnpjParaEnriquecer = cnpjInformado ?? cnpjAtual;
+    if (!cnpjParaEnriquecer) {
       toast({ title: "CNPJ não cadastrado", description: "Cadastre o CNPJ da empresa para enriquecer pelo provedor.", variant: "destructive" });
       return;
     }
     setEnriching(true);
     try {
-      const result = await enrichCnpj(company.cnpj);
+      const result = await enrichCnpj(cnpjParaEnriquecer);
       if (!result) {
         toast({ title: "Enriquecimento indisponível", description: "O provedor não retornou dados para este CNPJ. Tente novamente em alguns minutos.", variant: "destructive" });
         return;
@@ -299,8 +335,8 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
                   <Badge variant="outline" className={`text-[10px] ${lifecycleBadgeClass(ciclo?.stage)}`}>
                     Ciclo de vida: {lifecycleLabel(ciclo?.stage)}
                   </Badge>
-                  {company.cnpj && (
-                    <Badge variant="outline" className="text-[10px] bg-secondary/50 font-mono">CNPJ: {company.cnpj}</Badge>
+                  {cnpjAtual && (
+                    <Badge variant="outline" className="text-[10px] bg-secondary/50 font-mono">CNPJ: {cnpjAtual}</Badge>
                   )}
                   {company.enriched ? (
                     <Badge variant="outline" className="text-[10px] bg-success/10 text-success border-success/30">Enriquecido</Badge>
@@ -317,6 +353,13 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
               </div>
             </div>
           </DialogHeader>
+
+          {/* E101 / G02-D8: sem CNPJ a empresa fica fora do enriquecimento
+              automatico e do rodizio de carteira. O aviso existe para isso
+              nao passar em branco. */}
+          {!cnpjAtual && (
+            <AvisoSemCnpj companyName={company.name} onSalvar={salvarCnpj} />
+          )}
 
           {/* Quick info row */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
@@ -394,7 +437,7 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
           <div className="flex-1 overflow-y-auto">
             {/* Signals Tab */}
             <TabsContent value="signals" className="p-5 space-y-2 mt-0">
-              <FirmographicsPanel companyId={company.id} cnpj={company.cnpj} />
+              <FirmographicsPanel companyId={company.id} cnpj={cnpjAtual} />
               <Separator className="my-3" />
               <SignalsTab signals={signals} isLoading={isLoading} />
             </TabsContent>
@@ -452,10 +495,10 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
             size="sm"
             variant="outline"
             className="gap-1.5 text-xs"
-            onClick={enrichCompany}
+            onClick={() => void enrichCompany()}
             disabled={enriching}
             aria-busy={enriching}
-            title={company.cnpj ? "Preencher campos vazios com dados oficiais do CNPJ" : "Cadastre o CNPJ para enriquecer"}
+            title={cnpjAtual ? "Preencher campos vazios com dados oficiais do CNPJ" : "Cadastre o CNPJ para enriquecer"}
           >
             {enriching ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Zap className="h-3.5 w-3.5" />}
             {enriching ? "Enriquecendo..." : "Enriquecer"}
