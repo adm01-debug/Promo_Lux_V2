@@ -13,6 +13,7 @@ import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import type { Deal } from "@/hooks/useDeals";
 import { groupByCurrency, formatCurrencyTotals, type CurrencyTotal } from "@/lib/money";
 import { useCan } from "@/hooks/usePermissions";
+import { DataError } from "@/components/lux/DataError";
 
 const CATEGORIES = Object.keys(CATEGORY_LABEL) as LostReasonCategory[];
 
@@ -30,9 +31,14 @@ export function LostReasonsDialog({
   /** Negócios da organização ativa; a moeda de cada um vem de `currency`. */
   deals: Deal[];
 }) {
-  const { reasons, isLoading, createReason, updateReason, deleteReason } = useLostReasons();
+  const {
+    reasons, isLoading, error: erroMotivos, refetch: recarregarMotivos,
+    createReason, updateReason, deleteReason,
+  } = useLostReasons();
   const confirmarAcao = useConfirmarAcao();
-  const { data: stats = [], isLoading: statsLoading } = useLostReasonStats();
+  const {
+    data: stats = [], isLoading: statsLoading, isError: statsFalhou, refetch: recarregarStats,
+  } = useLostReasonStats();
   useLostReasonSeed();
   // Catálogo de motivos: `sdr+` cria, só admin remove (RLS em produção).
   const podeCriar = useCan("deals", "create");
@@ -86,9 +92,13 @@ export function LostReasonsDialog({
             <TrendingDown className="h-4 w-4 text-destructive" /> Análise de perdas
           </DialogTitle>
           <DialogDescription>
-            {totalDeals > 0
-              ? `${totalDeals} negócio(s) perdido(s)${lostTotals.length > 0 ? ` · ${formatCurrencyTotals(lostTotals)} em valor` : ""}`
-              : "Nenhum negócio perdido com motivo registrado ainda."}
+            {statsFalhou
+              ? "Volume de perdas indisponível."
+              : statsLoading
+                ? "Carregando perdas…"
+                : totalDeals > 0
+                  ? `${totalDeals} negócio(s) perdido(s)${lostTotals.length > 0 ? ` · ${formatCurrencyTotals(lostTotals)} em valor` : ""}`
+                  : "Nenhum negócio perdido com motivo registrado ainda."}
           </DialogDescription>
         </DialogHeader>
 
@@ -121,6 +131,11 @@ export function LostReasonsDialog({
 
           {isLoading ? (
             <p className="text-sm text-muted-foreground">Carregando motivos…</p>
+          ) : erroMotivos ? (
+            <DataError
+              message="Não foi possível carregar os motivos de perda."
+              onRetry={() => void recarregarMotivos()}
+            />
           ) : reasons.length === 0 ? (
             <p className="text-sm text-muted-foreground">Nenhum motivo cadastrado. Adicione o primeiro acima.</p>
           ) : (
@@ -173,7 +188,14 @@ export function LostReasonsDialog({
             </div>
           )}
 
-          {!statsLoading && stats.length > 0 && (
+          {statsFalhou && (
+            <DataError
+              message="Não foi possível carregar o volume de perdas."
+              onRetry={() => void recarregarStats()}
+            />
+          )}
+
+          {!statsLoading && !statsFalhou && stats.length > 0 && (
             <div className="rounded-md bg-muted/40 px-3 py-2">
               <p className="text-[11px] text-muted-foreground">
                 {stats[0].label} lidera as perdas ({stats[0].deal_count} de {totalDeals}).

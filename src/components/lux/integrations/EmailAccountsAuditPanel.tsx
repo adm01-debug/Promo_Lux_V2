@@ -7,6 +7,7 @@ import {
   type EmailAccountAuditAction,
 } from "@/hooks/useEmailAccountAuditLog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { DataError } from "@/components/lux/DataError";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -104,7 +105,7 @@ export function EmailAccountsAuditPanel() {
   const { activeOrgId } = useActiveOrganization();
   const [page, setPage] = useState(0);
   const pageSize = 25;
-  const { data, isLoading, isFetching } = useEmailAccountAuditLog(activeOrgId, page, pageSize);
+  const { data, isLoading, isFetching, isError, refetch } = useEmailAccountAuditLog(activeOrgId, page, pageSize);
   const entries = data?.entries ?? [];
   // Contagem total do servidor: sem ela o rotulo mostraria so o tamanho da pagina.
   const total = data?.total ?? entries.length;
@@ -116,9 +117,11 @@ export function EmailAccountsAuditPanel() {
       <div className="flex items-center gap-2 mb-3">
         <History className="h-4 w-4 text-primary" />
         <h3 className="text-sm font-semibold">Histórico de auditoria</h3>
-        <Badge variant="outline" className="text-[10px]">
-          {total} {total === 1 ? "evento" : "eventos"}
-        </Badge>
+        {!isLoading && !isError && (
+          <Badge variant="outline" className="text-[10px]">
+            {total} {total === 1 ? "evento" : "eventos"}
+          </Badge>
+        )}
         <p className="text-[11px] text-muted-foreground ml-auto">
           Conexões, atualizações e desconexões de contas OAuth desta organização.
         </p>
@@ -130,6 +133,11 @@ export function EmailAccountsAuditPanel() {
             <Skeleton key={i} className="h-14 w-full" />
           ))}
         </div>
+      ) : isError ? (
+        <DataError
+          message="Não foi possível carregar o histórico de auditoria."
+          onRetry={() => void refetch()}
+        />
       ) : entries.length === 0 ? (
         <p className="text-xs text-muted-foreground text-center py-6">
           Nenhum evento registrado ainda. Conecte ou desconecte uma caixa para ver o histórico aqui.
