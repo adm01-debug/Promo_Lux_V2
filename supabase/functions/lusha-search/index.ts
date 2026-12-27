@@ -5,33 +5,22 @@ import { CorpoBusca } from "./schema.ts";
 import { resolveDepartments, findPtLabelForEn } from "../_shared/departmentMap.ts";
 import { noteRateLimitSuccess, withinFailOpenTolerance } from "../_shared/api-rate-limit.ts";
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
-import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
+import { CookieVaultUnavailable, CookieNotReady } from "../_shared/cookies.ts";
+import {
+  searchCompanyByName,
+  searchDecisors,
+  newSessionId,
+  type LushaSearchContact,
+} from "../_shared/lusha-client.ts";
 
 // ── Quota diária por usuário (server-side) ──
 const DAILY_SEARCH_QUOTA = Number(Deno.env.get("LUSHA_DAILY_QUOTA") ?? "50");
 
-// ── CORS ──
-const ALLOWED_ORIGINS = [
-  "https://promo-lux-v2.vercel.app",
-  "http://localhost:8080",
-  "http://localhost:8081",
-  "http://localhost:8082",
-  "http://localhost:5173",
-  "http://127.0.0.1:8080",
-  "http://127.0.0.1:8081",
-  "http://127.0.0.1:8082",
-  "http://127.0.0.1:5173",
-];
-
+// ── CORS: usa o helper compartilhado (`corsPara`), que já conhece as origens
+// do projeto. Antes esta função mantinha a própria lista (I05-L7 / E087).
 function getCorsHeaders(req: Request) {
-  const origin = req.headers.get("Origin") ?? "";
-  const allowed = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
-  return {
-    "Access-Control-Allow-Origin": allowed,
-    "Access-Control-Allow-Headers": CABECALHOS_SDK,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Vary": "Origin",
-  };
+  return corsPara(req);
 }
 
 // ── Structured Logger ──
@@ -50,73 +39,21 @@ function createLogger(requestId: string) {
 // DEPT_MAP e resolveDepartments movidos para ../_shared/departmentMap.ts
 // (P2-15: single source of truth entre Edge Function e front-end)
 
-async function fetchLushaCookie(log: ReturnType<typeof createLogger>): Promise<{ cookie: string; token: string; cnpj: string } | null> {
-  const selfHostedUrl = Deno.env.get("SUPABASE_EXTERNAL_URL") ?? "https://supabase.atomicabr.com.br";
-  const selfHostedKey = (Deno.env.get("EXTERNAL_VAULT_ANON_KEY") ?? Deno.env.get("SUPABASE_EXTERNAL_ANON_KEY") ?? "");
-
-  if (!selfHostedKey) {
-    log.error("cookie_fetch_missing_env", { hint: "Set SUPABASE_EXTERNAL_ANON_KEY" });
-    return null;
-  }
-
-  const res = await fetch(
-    `${selfHostedUrl}/rest/v1/cookies_config?servico=eq.lusha&select=cookie,token,cnpj,health_status&limit=1`,
-    {
-      headers: {
-        "apikey": selfHostedKey,
-        "Authorization": `Bearer ${selfHostedKey}`,
-      },
-      signal: AbortSignal.timeout(5000),
-    }
-  );
-
-  if (!res.ok) {
-    log.error("cookie_fetch_error", { status: res.status });
-    return null;
-  }
-
-  const rows: Array<{ cookie: string; token: string; cnpj: string; health_status: string }> = await res.json();
-  if (!rows.length) {
-    log.error("cookie_not_found");
-    return null;
-  }
-
-  const row = rows[0];
-  if (row.health_status === "expired" || row.health_status === "error") {
-    log.warn("cookie_unhealthy", { health_status: row.health_status });
-  }
-
-  return { cookie: row.cookie, token: row.token, cnpj: row.cnpj };
-}
-
 async function resolveCompanyLid(
   companyName: string,
-  cookie: string,
   log: ReturnType<typeof createLogger>
 ): Promise<{ name: string; company_lid: string } | null> {
-  const url = `https://dashboard-services.lusha.com/v2/filters/companyName?text=${encodeURIComponent(companyName)}`;
-
+  // Cliente unico da Lusha (I05-L7 / E087): mesma URL, cabecalhos, prazo e
+  // leitura de erro do Oraculo.
   try {
-    const res = await fetch(url, {
-      headers: {
-        "cookie": cookie,
-        "Origin": "https://dashboard.lusha.com",
-        "Referer": "https://dashboard.lusha.com/",
-        "Accept": "application/json",
-      },
-      signal: AbortSignal.timeout(8000),
-    });
-
-    if (!res.ok) {
-      log.error("lusha_company_resolve_error", { status: res.status, company: companyName });
-      return null;
-    }
-
-    const data = await res.json();
-    const companies: Array<{ name: string; company_lid: string }> = data?.companyName ?? data ?? [];
-    return Array.isArray(companies) && companies.length > 0 ? companies[0] : null;
+    const empresas = await searchCompanyByName(companyName);
+    const primeira = empresas[0];
+    return primeira ? { name: primeira.name, company_lid: primeira.company_lid } : null;
   } catch (err) {
-    log.error("lusha_company_resolve_exception", { error: (err as Error).message });
+    log.error("lusha_company_resolve_exception", {
+      error: (err as Error).message,
+      company: companyName,
+    });
     return null;
   }
 }
@@ -124,90 +61,35 @@ async function resolveCompanyLid(
 async function searchContacts(
   companyInfo: { name: string; company_lid: string },
   departmentEn: string,
-  cookie: string,
   sessionSize: number,
-  log: ReturnType<typeof createLogger>
-): Promise<Array<Record<string, unknown>>> {
-  const body = {
-    filters: {
-      contactName: [],
-      companyName: [{
-        name: companyInfo.name,
-        isExclude: false,
-        company_lid: companyInfo.company_lid,
-        domains_homepage: "",
-      }],
-      companyLocation: [],
-      contactLocation: [],
-      contactDepartment: [{ value: departmentEn, label: departmentEn, isExclude: false }],
-      contactJobTitle: [],
-      companyRevenue: [],
-      contactExistingDataPoints: [],
-      companySize: [],
-      contactSeniority: [],
-      companyIndustryLabels: [],
-      companyLinkedinUrls: [],
-      contactLinkedinUrls: [],
-      companyType: [],
-      companyFoundedYear: [],
-      contactJobChange: [],
-      previousJobTitle: [],
-      previousCompanyName: [],
-      companyFundingDates: [],
-      companyFundingAmounts: [],
-      companyFundingStages: [],
-      companyFundingTypes: [],
-      companyFundingIsIPO: [],
-      companyKeywords: [],
-    },
-    filtersMetadata: {
-      excludeRevealedContacts: false,
-      isViewEmployeesMode: false,
-      excludePartialProfiles: false,
-    },
-    display: "contacts",
-    results_offset: { offset: 0, size: sessionSize },
-    sessionId: crypto.randomUUID(),
-    searchTrigger: "agents_filter_panel_draft",
-    product: "agents_api",
-    savedSearchId: 0,
-    isSaved: false,
-    pageAbove400: null,
-    totalPagesAbove400: 0,
-  };
-
+  log: ReturnType<typeof createLogger>,
+): Promise<LushaSearchContact[]> {
+  // Cliente unico da Lusha (I05-L7 / E087): repete e abre o disjuntor como no
+  // Oraculo. A falha continua devolvendo lista vazia: um departamento sem
+  // resultado nao derruba a busca inteira.
   try {
-    const res = await fetch("https://dashboard-services.lusha.com/api/v1/prospecting/search-agent", {
-      method: "POST",
-      headers: {
-        "cookie": cookie,
-        "Origin": "https://dashboard.lusha.com",
-        "Referer": "https://dashboard.lusha.com/",
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-      },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(15000),
+    const resultado = await searchDecisors({
+      companyName: companyInfo.name,
+      companyLid: companyInfo.company_lid,
+      departmentsEn: [departmentEn],
+      size: sessionSize,
+      sessionId: newSessionId(),
     });
-
-    if (!res.ok) {
-      log.error("lusha_search_error", { status: res.status, dept: departmentEn });
-      return [];
-    }
-
-    const data = await res.json();
-    const results = data?.contacts?.results ?? data?.results ?? [];
     log.info("lusha_search_result", {
       dept: departmentEn,
-      total: data?.contacts?.total ?? 0,
-      returned: results.length,
+      total: resultado.total,
+      returned: resultado.contacts.length,
     });
-    return Array.isArray(results) ? results : [];
+    return resultado.contacts;
   } catch (err) {
-    log.error("lusha_search_exception", { error: (err as Error).message, dept: departmentEn });
+    log.error("lusha_search_exception", {
+      error: (err as Error).message,
+      dept: departmentEn,
+    });
     return [];
   }
 }
+
 
 serve(async (req) => {
   const requestId = crypto.randomUUID();
@@ -437,25 +319,10 @@ serve(async (req) => {
   };
 
   try {
-    const cookieData = await fetchLushaCookie(log);
-    if (!cookieData) {
-      await supabase.from("lusha_search_sessions").update({
-        status: "error",
-        error_message: "Lusha cookie not available or unhealthy. Check cookies_health_dashboard.",
-        completed_at: new Date().toISOString(),
-      }).eq("id", sessionId);
-
-      return new Response(
-        JSON.stringify({
-          error: "Lusha cookie unavailable",
-          session_id: sessionId,
-          hint: "Update cookie at supabase.atomicabr.com.br → cookies_config where servico=lusha",
-        }),
-        { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
-    }
-
-    const companyInfo = await resolveCompanyLid(input.company_name, cookieData.cookie, log);
+    // O cookie e lido pelo cliente unico da Lusha (`_shared/lusha-client.ts`).
+    // Se ele faltar ou estiver vencido, a chamada abaixo lanca e o `catch` desta
+    // funcao responde 503 com a mesma mensagem de antes.
+    const companyInfo = await resolveCompanyLid(input.company_name, log);
     if (!companyInfo) {
       await supabase.from("lusha_search_sessions").update({
         status: "error",
@@ -490,7 +357,6 @@ serve(async (req) => {
       const contacts = await searchContacts(
         companyInfo,
         deptEn,
-        cookieData.cookie,
         input.session_size,
         log
       );
@@ -500,9 +366,10 @@ serve(async (req) => {
       const deptPt = findPtLabelForEn(deptEn, input.departments);
 
       for (const contact of contacts) {
-        const socialLink = (contact.social_link as string) ?? null;
-        const fullName   = (contact as { name?: { full?: string } })?.name?.full ?? (contact.full_name as string) ?? "";
-        const jobTitle   = (contact as { job_title?: { raw?: string } })?.job_title?.raw ?? (contact.job_title as string) ?? null;
+        // O cliente compartilhado ja normaliza os campos da Lusha.
+        const socialLink = contact.linkedinUrl || null;
+        const fullName   = contact.fullName;
+        const jobTitle   = contact.jobTitle || null;
 
         if (!fullName) continue;
 
@@ -524,7 +391,7 @@ serve(async (req) => {
             linkedin_url:      socialLink,
             enrichment_status: "pending",
             confidence_score:  60,
-            raw_lusha_payload: contact as Record<string, unknown>,
+            raw_lusha_payload: contact.raw,
             n8n_workflow_id:   "lusha-search-edge-fn",
             n8n_execution_id:  requestId,
           }, {
@@ -612,22 +479,54 @@ serve(async (req) => {
 
   } catch (err) {
     const duration = Math.round(performance.now() - start);
-    log.error("search_failed", { error: (err as Error).message, session_id: sessionId, duration_ms: duration });
+    const mensagem = (err as Error).message;
+    log.error("search_failed", { error: mensagem, session_id: sessionId, duration_ms: duration });
+
+    // Cookie do cofre ausente ou vencido tem resposta propria: e falha de
+    // configuracao, nao defeito da busca. Antes a checagem era feita aqui;
+    // agora o erro vem do cliente unico da Lusha.
+    const erroDeCookie =
+      err instanceof CookieVaultUnavailable ||
+      err instanceof CookieNotReady ||
+      /cookie/i.test(mensagem);
+
+    if (erroDeCookie) {
+      await supabase.from("lusha_search_sessions").update({
+        status: "error",
+        error_message: "Lusha cookie not available or unhealthy. Check cookies_health_dashboard.",
+        completed_at: new Date().toISOString(),
+      }).eq("id", sessionId);
+
+      await writeExecutionAudit("error", {
+        status: "error",
+        error_message: mensagem,
+        duration_ms: duration,
+      });
+
+      return new Response(
+        JSON.stringify({
+          error: "Lusha cookie unavailable",
+          session_id: sessionId,
+          hint: "Update cookie at supabase.atomicabr.com.br → cookies_config where servico=lusha",
+        }),
+        { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
 
     await supabase.from("lusha_search_sessions").update({
       status:        "error",
-      error_message: (err as Error).message,
+      error_message: mensagem,
       completed_at:  new Date().toISOString(),
     }).eq("id", sessionId);
 
     await writeExecutionAudit("error", {
       status: "error",
-      error_message: (err as Error).message,
+      error_message: mensagem,
       duration_ms: duration,
     });
 
     return new Response(
-      JSON.stringify({ error: (err as Error).message, session_id: sessionId }),
+      JSON.stringify({ error: mensagem, session_id: sessionId }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }

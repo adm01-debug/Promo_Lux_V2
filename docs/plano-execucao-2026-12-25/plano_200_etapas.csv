@@ -85,7 +85,7 @@ E083,"Renovar os acessos vencidos de Lusha, LeadContact e LinkedIn",3,I05-O1,con
 E084,Tornar opcional o telefone que depende da sessão do LinkedIn,3,I05-P6,edge,R3,M,E083,E085 E086 E087 E088,D25,sim,pendente,,,,
 E085,Provar ou remover a tela de consentimento para assistentes,3,A-081,config,R3,P,E003 E007,E083 E084 E086 E087,D26,sim,pendente,,,,
 E086,Avisar quantas contas do CRM externo ficaram sem correspondente,3,G02-G6,front,R2,P,E001,E083 E084 E085 E087,parte 1 feita; partes 2-3 dependem de D27,não,concluida,#863,2026-12-27,,
-E087,Usar um cliente único da Lusha nas duas buscas,3,I05-L7,edge,R2,M,E015 E059,E084 E085 E086 E088,,não,pendente,,,,
+E087,Usar um cliente único da Lusha nas duas buscas,3,I05-L7,edge,R2,M,E015 E059,E084 E085 E086 E088,testes pendentes (regra do coordenador: sem suite ate 16h25),não,pendente,#863,,,
 E088,Usar um cliente único do CNPJá nas duas funções,3,I05-S1,edge,R2,P,E006,E084 E087,,não,pendente,,,,
 E089,"Verificar a onda 3 em produção: consumo registrado, teto barrando, relatório recebido e campanha interna",3,onda 3,verificação,R0,P,E058–E088,,,não,pendente,,,,
 E090,Permitir abrir os cartões pelo teclado e dar nome aos botões de ícone,4,A-092,front,R1,M,E001,E091 E092 E094 E095,,não,concluido,,#816,nao_aplicavel,2026-12-26
