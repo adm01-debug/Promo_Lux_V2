@@ -1,5 +1,6 @@
 import { format } from "date-fns";
 import { sanitizeCell } from "./exportCSV";
+import { registrarExportacao } from "./registrarExportacao";
 
 export interface JobDoRelatorio {
   id: string;
@@ -150,4 +151,5 @@ export const baixarRelatorioDoJob = (
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
+  registrarExportacao("relatorio-do-job", resultados.length);
 };

@@ -102,6 +102,7 @@ reatribuir_registros
 record_org_violation
 refresh_next_best_actions
 refresh_org_scores
+registrar_exportacao
 replay_dead_letter
 replay_dead_letter_batch
 replay_web_dead_letter_batch
