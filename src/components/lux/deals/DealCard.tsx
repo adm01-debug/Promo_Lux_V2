@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import type { Deal } from "@/hooks/useDeals";
+import { tecladoComoBotao } from "@/lib/tecladoDeBotao";
 
 interface Prediction {
   win_probability: number;
@@ -56,6 +57,10 @@ export function DealCard({ deal, onClick, prediction }: Props) {
       {...attributes}
       {...listeners}
       onClick={onClick}
+      role="button"
+      tabIndex={0}
+      aria-label={`Abrir negócio ${deal.title}`}
+      onKeyDown={tecladoComoBotao(onClick)}
       whileHover={{ y: -2 }}
       className={cn(
         "glass rounded-lg p-3 cursor-grab active:cursor-grabbing border border-border/40",
