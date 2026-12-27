@@ -15,7 +15,7 @@
  *
  * O endpoint não retorna dados sensíveis: apenas resumo agregado.
  */
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { corsPara } from "../_shared/cors.ts";

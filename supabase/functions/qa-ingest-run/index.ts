@@ -4,7 +4,7 @@
 // (quando existir) ou um token ativo em public.qa_ingest_tokens — só o hash SHA-256
 // fica no banco, porque a Management API do Supabase não permite gravar segredos aqui.
 // Administração dos tokens: header x-qa-action (rotate|list|revoke) com JWT de admin.
-import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpoCompat } from "../_shared/contrato-compat.ts";
 import {

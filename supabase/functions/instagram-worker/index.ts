@@ -12,7 +12,7 @@
  * Invocação: POST vazio (agendado ou manual). Header opcional `x-worker-id`.
  * Não expõe payload sensível — retorna somente resumo.
  */
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { HikerClient, HikerError, computeBackoff } from "../_shared/hiker-client.ts";

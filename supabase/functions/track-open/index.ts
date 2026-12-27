@@ -1,5 +1,5 @@
 // Pixel 1x1 tracking de aberturas — público, sem JWT
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { verifyTrackingParams } from "../_shared/tracking-signature.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
 import { corsPara } from "../_shared/cors.ts";

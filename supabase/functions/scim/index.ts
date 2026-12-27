@@ -21,7 +21,7 @@
 // renomeações/rotação de e-mail. E-mail e nome vêm da Admin API (service_role),
 // pois `auth.users` não é exposto pelo PostgREST.
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import {
   type AuthUserInfo,

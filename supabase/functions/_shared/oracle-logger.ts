@@ -3,7 +3,7 @@
 // Logger estruturado para as edges do Oracle v2. Grava em automation_execution_logs
 // e emite JSON no stdout (ADR-006).
 // ============================================================================
-import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 
 export interface OracleLoggerInit {
   admin: SupabaseClient;

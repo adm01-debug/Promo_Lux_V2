@@ -3,7 +3,7 @@
 // (Gemini 2.5 Flash) com structured output. Grava extracted_json em
 // web_scrape_results. Só executa se `web_scrape_extract_enabled=true`.
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoScrapeExtract } from "./schema.ts";

@@ -8,7 +8,7 @@
 //  5. Persiste no cache (TTL 30d success / 24h not_found).
 //  6. Em 429/5xx/timeout → enfileira e retorna 202.
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoCnpjEnrich } from "./schema.ts";

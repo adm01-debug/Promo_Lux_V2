@@ -26,7 +26,7 @@
 // 20261122120000 aplicada â€” e o merge manual cobre a janela em que as functions
 // sao deployadas antes da migration entrar.
 // ============================================================================
-import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 
 /** PostgREST responde 42P10 quando o onConflict nao casa com indice unico total. */
 function isMissingConstraint(error: { code?: string; message?: string } | null): boolean {
