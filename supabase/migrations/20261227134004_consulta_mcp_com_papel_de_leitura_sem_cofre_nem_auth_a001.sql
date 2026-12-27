@@ -158,7 +158,13 @@ $function$;
 
 -- Sem ser membro, quem aplica a migration nao consegue entregar a funcao ao
 -- papel nem redefini-la depois.
-GRANT mcp_leitor TO CURRENT_USER;
+-- O nome do papel vai por extenso: `GRANT ... TO CURRENT_USER` derruba o servidor
+-- (SIGSEGV) no supabase/postgres 17.6.1.147, a imagem do projeto.
+DO $$
+BEGIN
+  EXECUTE format('GRANT mcp_leitor TO %I', current_user);
+END;
+$$;
 
 GRANT USAGE ON SCHEMA public TO mcp_leitor;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO mcp_leitor;

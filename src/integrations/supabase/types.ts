@@ -7692,6 +7692,7 @@ export type Database = {
       webhooks: {
         Row: {
           active: boolean
+          contract_version: string
           created_at: string
           deleted_at: string | null
           events: string[]
@@ -7708,6 +7709,7 @@ export type Database = {
         }
         Insert: {
           active?: boolean
+          contract_version?: string
           created_at?: string
           deleted_at?: string | null
           events?: string[]
@@ -7724,6 +7726,7 @@ export type Database = {
         }
         Update: {
           active?: boolean
+          contract_version?: string
           created_at?: string
           deleted_at?: string | null
           events?: string[]

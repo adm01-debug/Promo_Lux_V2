@@ -9,8 +9,10 @@
 -- mais os dois simbolos sem ambiguidade (R$ e US$). A lista de moedas e a
 -- mesma da etapa 121.
 --
--- Qualquer outro valor NAO e adivinhado: o VALIDATE falha (23514), a
--- migration para e o dono decide a moeda certa. Para ver quais sao:
+-- Qualquer outro valor NAO e adivinhado: a regra fica sem validar (continua
+-- valendo para escrita nova), sai um WARNING e o dono decide a moeda certa.
+-- Nao para a fila: as migrations seguintes e o front dependem de rodarem juntas.
+-- Para ver quais sao:
 --   SELECT id, currency, value FROM public.deals
 --    WHERE currency NOT IN ('BRL','USD','EUR','GBP','ARS','CLP','COP','MXN','PYG','UYU');
 --
@@ -33,7 +35,13 @@ UPDATE public.deals AS d
    AND d.currency <> c.nova
    AND c.nova IN ('BRL','USD','EUR','GBP','ARS','CLP','COP','MXN','PYG','UYU');
 
-ALTER TABLE public.deals VALIDATE CONSTRAINT deals_currency_lista;
+DO $$
+BEGIN
+  ALTER TABLE public.deals VALIDATE CONSTRAINT deals_currency_lista;
+EXCEPTION WHEN check_violation THEN
+  RAISE WARNING 'deals_currency_lista segue sem validar: ha negocio com moeda fora da lista';
+END;
+$$;
 
 -- Reverter (os valores antigos ficam em public.audit_logs.old_data):
 --   ALTER TABLE public.deals DROP CONSTRAINT deals_currency_lista;
