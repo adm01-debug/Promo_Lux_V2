@@ -3,6 +3,7 @@ import { Loader2, LogOut, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MFASetup } from "@/components/lux/settings/MFASetup";
 import { useAuth } from "@/contexts/auth-context";
+import { AVISO_MFA_ADMIN } from "@/lib/mfa-policy";
 
 /**
  * Etapa 153 (achado G7-2): portão de cadastro de segundo fator para quem tem
@@ -51,7 +52,7 @@ export function MfaEnrollmentGate({
           <p className="text-sm text-muted-foreground">
             {origem === "org"
               ? "A organização à qual você pertence exige autenticação em duas etapas para todos os membros. Cadastre um aplicativo autenticador para continuar."
-              : "Sua conta tem papel de administrador. A política de segurança da organização exige autenticação em duas etapas antes de liberar o sistema. Cadastre um aplicativo autenticador para continuar."}
+              : AVISO_MFA_ADMIN}
           </p>
         </div>
 
