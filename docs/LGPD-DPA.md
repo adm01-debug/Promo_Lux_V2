@@ -12,8 +12,8 @@ e é isso que está tabelado abaixo, com `arquivo:linha`.
 
 | Operador                           | Papel                                    | Dado enviado (medido no código)                                                                           | Evidência                                                                                                                   | Local do envio                                                             | Situação do contrato                                                                                                                          |
 | ---------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Supabase**                       | Armazenamento e autenticação             | todo o banco e as credenciais OAuth do cliente                                                            | projeto `pttzwlbidamibjssqiqb`; `organizations`, `email_accounts.access_token`                                              | `sm-us-west-2` — **NÃO VERIFICADO** pelo código (é configuração do painel) | contrato do plano Supabase — **NÃO VERIFICADO**                                                                                               |
-| **Vercel**                         | Hospedagem do front e das edge functions | requisição HTTP (IP, agente), conteúdo das respostas                                                      | `https://promo-lux-v2.vercel.app` (`docs/agentes/lovable-deploy.md`)                                                        | região automática — **NÃO VERIFICADO**                                     | contrato do plano Vercel — **NÃO VERIFICADO**                                                                                                 |
+| **Supabase**                       | Armazenamento e autenticação             | todo o banco e as credenciais OAuth do cliente                                                            | projeto `pttzwlbidamibjssqiqb`; `organizations`, `email_accounts.access_token`                                              | **`us-east-2`** (Ohio, EUA) — lido da API de gestão do Supabase em **2026-12-27** (`GET /v1/projects/pttzwlbidamibjssqiqb` → `"region": "us-east-2"`; o documento dizia `sm-us-west-2`, que estava errado) | **Plano `pro`** da organização `Promo Brindes | 2027`, lido na mesma data. Termo de tratamento: os DPA padrão do Supabase são aceitos **na criação da conta** e não ficam acessíveis para leitura (`/v1/organizations/{id}` não os expõe); a data de aceite **não é recuperável por código** — depende do dono confirmar no painel (D42) |                                                                                               |
+| **Vercel**                         | Hospedagem do front e das edge functions | requisição HTTP (IP, agente), conteúdo das respostas                                                      | `https://promo-lux-v2.vercel.app` (`docs/agentes/lovable-deploy.md`)                                                        | **`iad1`** (Washington, EUA) — lido da API da Vercel em **2026-12-27** (`GET /v13/deployments/{id}` → `"regions": ["iad1"]`, deployment `dpl_4h3AGkEJL1iQ7ywBc7TFwoAeC9mC`) | **Plano `pro`** do time `promo-brindes-2027`, lido em `/v2/teams`. Termo: mesma limitação do Supabase — aceito no cadastro e a API não expõe a data (D42) |                                                                                                 |
 | **Lusha**                          | Enriquecimento de contato B2B            | `requestId` + lista de `contactIds` já existentes na Lusha                                                | `supabase/functions/lusha-reveal/index.ts:282-292`                                                                          | `https://api.lusha.com`                                                    | **NÃO VERIFICADO**                                                                                                                            |
 | **LeadContact**                    | Enriquecimento de contato B2B            | corpo do pedido com o identificador do contato e o cookie de sessão da conta                              | `supabase/functions/_shared/leadcontact-client.ts:85-96` (`api.leadcontact.ai`)                                             | `api.leadcontact.ai`                                                       | **NÃO VERIFICADO**                                                                                                                            |
 | **HikerAPI / Bright Data / Apify** | Motores de raspagem de Instagram         | login de Instagram e `@` do perfil a consultar                                                            | `supabase/functions/_shared/hiker-client.ts`, `instagram-connection-status/index.ts:61,89`                                  | `hikerapi.com`, `api.brightdata.com`, `api.apify.com`                      | **NÃO VERIFICADO**. Atenção: `instagram-connection-status` só **testa credencial** (GET `/users/me`, `/dca/datasets`), não envia dado pessoal |
@@ -85,10 +85,46 @@ Para cada linha da tabela acima, o contrato deve prever, no mínimo:
   Google Places vivem em secret do Supabase (`Deno.env`), não em coluna de negócio.
 - **Teto de gasto** por organização nas integrações pagas: `20261202080000_teto_gasto_credito_por_organizacao.sql`.
 
+## 3.1 Prazo do backup e o que o código consegue provar
+
+| Pergunta | Resposta em 2026-12-27 | Como foi medido |
+| --- | --- | --- |
+| Quantos backups existem hoje | **8 snapshots físicos, todos `COMPLETED`** | `GET /v1/projects/pttzwlbidamibjssqiqb/database/backups` |
+| Janela coberta | **2026-12-20 a 2026-12-27** (7 dias) | os 8 `inserted_at` da mesma resposta |
+| Arquivo contínuo do WAL | **ligado** (`walg_enabled: true`) | mesma resposta |
+| Restauração a qualquer minuto | **desligada** (`pitr_enabled: false`) | mesma resposta |
+| Região | **`us-east-2`** (Ohio, EUA) | `GET /v1/projects/pttzwlbidamibjssqiqb` |
+| Plano | **`pro`** | `GET /v1/organizations/xrrhvlfxuodojrxnebjr` |
+| Data de aceite do termo do Supabase | **não recuperável por código** — o DPA do Supabase é aceito na criação da conta e a API não o expõe | tentativa em `/v1/organizations/{id}`; a rota devolve só nome, plano e canais |
+
+**O que isso significa para o titular:** a promessa "backup pós-exclusão por 90 dias" **não é
+verdadeira hoje**. O que existe é 7 dias de snapshot diário. Depois disso o dado sai do backup
+sozinho, e antes disso ele não pode ser apagado a pedido — o que é aceitável pela LGPD (art. 16, I,
+guarda obrigatória para exercício de direito) **desde que o aviso de privacidade diga 7 dias e não
+90**. Alinhar o texto público com o número real é decisão do dono (D42).
+
+## 3.2 Termo de dados por operador
+
+"Não versionar contrato nem aceitar termo em nome do dono" é a regra da E182, e ela foi respeitada:
+a coluna abaixo registra **o que se sabe**, com data da leitura, e o que falta fica com o motivo.
+
+| Operador | Há termo? | Data conhecida | Responsável |
+| --- | --- | --- | --- |
+| Supabase | DPA padrão aceito na criação da conta; **data não recuperável por API** | conta criada em **2026-07-21** (`created_at` do projeto, lido em 2026-12-27) — o aceite é anterior ou igual a esta data | dono, no painel |
+| Vercel (plano `pro`, time `promo-brindes-2027`) | DPA padrão do plano; **data não recuperável por API** | time `promo-brindes-2027` verificado em 2026-12-27; data do aceite **não recuperável** | dono, no painel |
+| Google (Gmail API) | Termo do Cloud/Workspace; **data não verificada** | — | dono |
+| Microsoft (Graph) | Termo do Entra/Azure; **data não verificada** | — | dono |
+| Lusha, LeadContact, HikerAPI, Bright Data, Apify, CNPJá, Google Places, HubSpot, Salesforce, Pipedrive, Twilio, WhatsApp, OpenStreetMap/Nominatim | **não verificados** | — | dono ou jurídico |
+| Gateway de IA (Lovable → Gemini) | **não verificado**; a cláusula que importa é a de não treinar modelo com o dado enviado | — | dono |
+
+O levantamento acima fecha o que é **possível** fechar por código. O que sobra é leitura de painel
+ou contrato assinado — é a lista D42 do dono.
+
 ## 4. Pendências
 
 | Pendência                                              | Por que                                                                                                                                                                                            |
 | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Instrumento assinado de cada operador                  | fora do repositório; é assinatura do controlador                                                                                                                                                   |
-| Região de armazenamento do Supabase e da Vercel        | configuração de painel, **NÃO VERIFICADO**                                                                                                                                                         |
+| Região da **Vercel**                                   | **resolvida**: `iad1` (Washington, EUA), lida de `/v13/deployments/{id}` em 2026-12-27; plano `pro` do time `promo-brindes-2027`                                                                                                                                    |
+| Retenção de backup de **90 dias** (A-160)              | **hoje são 7 dias** e sem PITR — medido em 2026-12-27 (`pitr_enabled: false`, 8 snapshots diários de 20 a 27/12). Fechar a promessa exige contratar retenção estendida: **decisão de custo do dono** |
 | Justificativa do escopo `gmail.readonly` / `Mail.Read` | o sistema lê a caixa inteira para achar respostas (`email-poll-replies`); precisa de cláusula explícita no contrato do Google/Microsoft — escopo mínimo seria `gmail.metadata` ou busca por thread |
