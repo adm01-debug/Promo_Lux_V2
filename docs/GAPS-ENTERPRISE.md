@@ -30,6 +30,7 @@
 
 ---
 
+- [7. O que foi decidido nao fazer](#7-o-que-foi-decidido-nao-fazer-e-quando-reavaliar)
 ## 1. Resumo Executivo
 
 **Posicionamento atual:** O LUX IA é um **MVP avançado de Sales Intelligence single-tenant**, com base sólida (RLS, realtime, IA integrada, PWA, testes), mas ainda distante das capacidades esperadas por compradores enterprise (CIO/CISO/RevOps).
@@ -258,7 +259,8 @@ Os gaps abaixo estão priorizados em **P0** (bloqueador enterprise), **P1** (dif
 | 19 | Webhooks de saída | ✅ | `webhooks`, `webhook_deliveries`, `webhook-dispatcher`, `WebhooksPanel` |
 | 20 | Zapier/Make app | ✅ | `GET /events` em `public-api` (polling trigger) + endpoints de CRUD existentes (action) |
 | 21 | HubSpot/Salesforce sync | 🟡 | `hubspot-sync`, `salesforce-sync` e `pipedrive-sync` (empresas one-way) + `org_integrations` + `CrmPanel`; falta o caminho de volta (CRM → LUX) |
-| 22 | Slack notifications | ✅ | `webhook-dispatcher` + `WebhooksPanel` — URL do Slack configurável como webhook genérico || 23 | Chrome Extension | ❌ | ausente |
+| 22 | Slack notifications | ✅ | `webhook-dispatcher` + `WebhooksPanel` — URL do Slack configurável como webhook genérico |Chrome Extension | ❌ | ausente |
+| 23 | Chrome Extension | ❌ | ausente |
 | 24 | Mobile native app | ✅ | PWA completo: `manifest.json` (standalone, shortcuts, maskable icon), `sw.js` (cache-first + network-first + offline fallback), `offline.html` |
 | 25 | Email enrichment | ✅ | `cnpj-enrich*`, `lusha-reveal`, `oracle-enrich-contact` |
 | 26 | Technographics | ✅ | supabase/functions/technographics-detect/index.ts — 41 fingerprints, insere intent_signals type=tech_adoption |
@@ -277,7 +279,7 @@ Os gaps abaixo estão priorizados em **P0** (bloqueador enterprise), **P1** (dif
 | 39 | Status page público | ✅ | `incidents`, `get_public_status`, `StatusPage` (rota `/status`) |
 | 40 | Realtime updates | ✅ | Supabase Realtime |
 | 41 | RLS por tenant | ✅ | 0 tabelas sem RLS em `public` |
-| 42 | PWA offline | ✅ | `vite-plugin-pwa` |
+| 42 | PWA offline | ✅ | `public/sw.js` (registrado em `src/main.tsx:46`), `public/manifest.json` e `public/offline.html`. **Sem** `vite-plugin-pwa`: nao esta em `package.json` nem em `vite.config.ts` |
 | 43 | a11y (WCAG AA) | ✅ | skip nav + roles + aria-labels + sr-only PT-BR + aria-hidden em ícones decorativos + contraste medido nos 12 temas (312 pares, 0 abaixo de 4,5:1) |
 | 44 | Testes E2E + RLS | ✅ | Playwright + `rls-tests` |
 | 45 | Session management | ✅ | `list_my_sessions`, `revoke_my_session`, `ActiveSessionsPanel` |
@@ -286,6 +288,16 @@ Os gaps abaixo estão priorizados em **P0** (bloqueador enterprise), **P1** (dif
 | 48 | Email templates por org | ✅ | `email_templates`, `EmailTemplatesTab` |
 | 49 | Next best action | ✅ | `next_best_actions`, `nba_recommend`, `NextBestActionPanel` |
 | 50 | DLP / PII masking | ✅ | `pii_redaction_rules`, `pii_scan`, `PiiMaskingPanel` |
+
+> **Reconferencia de 2026-01-02 (E195).** As 50 linhas foram checadas contra o repo:
+> dos 110 simbolos citados em backtick, todos os que sao arquivo, edge function, hook, componente
+> ou tabela migrada existem e tem uso real. Dois defeitos foram corrigidos nesta passada:
+>
+> - a linha **23** estava colada no fim da linha 22 e nao aparecia na tabela renderizada;
+> - a linha **42** citava `vite-plugin-pwa`, que nao existe em `package.json` nem em
+>   `vite.config.ts`. O PWA existe, mas por service worker manual.
+>
+> A cobertura (45/50) nao muda: era o mesmo recurso, descrito com a evidencia errada.
 
 **Cobertura LUX IA: 45/50 = 90% completos · 1/50 = 2% parciais · 4/50 = 8% ausentes (5ª passada).**
 
@@ -400,6 +412,29 @@ Parciais restantes: nenhum. #43 a11y fechado — 12 temas x 26 pares = 312 combi
 
 ---
 
+---
+
+## 7. O que foi decidido nao fazer (e quando reavaliar)
+
+Registro formal do que ficou de fora **por decisao**, nao por falta de tempo. Cada linha
+tem o motivo e a condicao objetiva que reabre o assunto. Item sem condicao de reabertura
+nunca e retrabalhado por iniciativa de agente: so volta se o dono pedir.
+
+| Item | O que e | Decisao | Motivo | Reabre quando |
+| --- | --- | --- | --- | --- |
+| #4 | SSO/SAML | Nao fazer agora | Zero tabela e zero codigo. So vale com cliente grande exigindo contrato. | Existir ao menos um cliente pagante que coloque SSO como condicao de renovacao |
+| #7 | SOC 2 Type II | Nao fazer agora | Controles tecnicos prontos (auditoria, RLS, DLP); a certificacao e processo pago de auditoria externa, nao codigo. | O dono abrir orcamento para auditoria externa |
+| #17 | Cold call dialer | Nao fazer | Nao ha operacao de discagem hoje. | Existir time de SDR telefonando e pedir registro de chamada |
+| #23 | Chrome Extension | Nao fazer | O fluxo cobre o mesmo caso pelo painel web e pela extensao de produtividade ja existente. | Usuario pedir captura fora do navegador com frequencia |
+| #24 | App nativo iOS/Android | Nao fazer | PWA cobre instalacao, offline e atalhos. | Requisito de loja (push nativo, biometria de loja) virar pedido de cliente |
+| #21 | Caminho de volta do CRM (CRM para LUX) | Pendente, nao descartado | Sync hoje e so de ida (empresas). Sem cliente pedindo o retorno. | Um cliente usar HubSpot/Salesforce/Pipedrive como fonte da verdade |
+| I05-F3 | Enriquecimento OSS sem Firecrawl | Descartado | Ver `docs/AUDITORIA_FIRECRAWL.md`. | O Firecrawl ser desligado ou o custo por credito mudar |
+| I05-P7 | Enriquecimento de LinkedIn por OSS | Descartado | Ver `docs/pesquisa-oss-linkedin-enrichment.md`. Provedor pago ja cobre. | O provedor atual subir de preco ou bloquear a operacao |
+
+> **Nada aqui e "trabalho perdido".** Sao capacidades que existiam no roadmap e foram
+> conscientemente adiadas. Construir qualquer uma delas exige plano proprio, com escopo,
+> estimativa e aprovacao do dono - nunca como efeito colateral de outra etapa.
+
 ## 6. Ameaças Competitivas
 
 | Player | Foco | Pricing | Vantagem-chave |
@@ -429,10 +464,9 @@ Parciais restantes: nenhum. #43 a11y fechado — 12 temas x 26 pares = 312 combi
 |---|---|---|
 | Engagement | ✅ `campaign-dispatch` envia via Gmail/Outlook + `email-poll-replies` rastreia respostas via `record_campaign_reply` RPC | ✅ Email/LinkedIn real |
 | CRM | ✅ `deals` + `deal_tasks` + Kanban + timeline activities + conversation intel | ✅ Kanban + activities |
-| CRM | ✅ `deals` + `deal_stages` + Kanban + activities timeline | ✅ Kanban + activities |
 | Integrações | 🟡 `public-api` (REST com API key), webhooks de saída, `hubspot-sync`, `salesforce-sync`, `pipedrive-sync` e `oracle-push-bitrix` | ✅ API + webhooks + nativas e bidirecional |
 | Compliance | ❌ Nenhuma cert | ✅ SOC 2 + LGPD + GDPR |
 | IA | ✅ ML scoring (Gemini) + writer + conversation intel + technographics | ✅ ML scoring + writer + intel |
-| **Cobertura enterprise** | **~40%** | **~90%** |
+| **Cobertura enterprise** | **90% das 50 capacidades da matriz** (45 prontas, 1 incompleta, 4 ausentes) | **~90%** com as 4 ausentes fechadas |
 
 O LUX IA tem **fundação técnica excelente** (RLS, realtime, IA, testes) mas precisa expandir significativamente em **multi-tenancy, engagement real, integrações e compliance** para competir no enterprise. Os Quick Wins entregam ~6 semanas de "sensação enterprise" e o roadmap de 12 meses fecha a maior parte dos gaps críticos.

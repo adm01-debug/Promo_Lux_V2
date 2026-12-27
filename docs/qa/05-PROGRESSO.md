@@ -28,6 +28,14 @@
 > foi rastreada aqui. Ela foi criada nesta sessão, já conferida como implementada na `main`
 > (`src/hooks/useDeals.ts:149-170`). O arquivo passa a ter as **300**.
 
+
+> ⚠️ **ERRATA — “300 de 300” não significa sistema pronto.** A contagem de 2026-12-04 mede
+> **linhas do plano com evidência anexada**, não funcionalidade validada em uso. Foi encontrado depois
+> que: itens marcados `[x]` têm evidência de execução mas não de comportamento (teto de crédito,
+> registro da Lusha, segundo fator, matriz de permissão, isolamento no CI); e as etapas 293/294 estavam
+> erradas sobre quais arquivos têm importador (ver nota abaixo). Leia o estado real em
+> `auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md`. Use a contagem daqui como histórico de execução, nunca como selo de concluído.
+
 ## Onda 1 — Segurança e risco de perda de dado
 
 - [x] **001** — Fazer os guardas de banco do CI falharem quando não houver conexão com o banco — onda 1 — Crítica · **APROV** — achados: G13-1 · **FECHADO 2026-12-03** — `scripts/_db-guard.sh` (helper carregado por `source` nos cinco guardas) faz o build **falhar** quando `SUPABASE_DB_URL`/`DATABASE_URL` não existe com `CI`/`GITHUB_ACTIONS` definida e apenas avisar fora do CI (máquina local). Unificadas as duas implementações paralelas: o corpo bidirecional das PRs [#228](https://github.com/adm01-debug/Promo_Lux_V2/pull/228)/[#322](https://github.com/adm01-debug/Promo_Lux_V2/pull/322) foi trazido para esta branch e cada script passou a usar o helper único. Prova medida em 2026-12-03 contra produção: `SEM URL + CI=true` → `exit=1` com `::error::`; `SEM URL local` → `exit=0` com `::warning::`. Registro em `docs/agentes/github-ci.md`: quando o helper `_db-guard` dispara, o job `db-guards` do `ci.yml` passa em PR (o segredo não chega ao runner de PR) e falha no push/schedule/dispatch — é o desenho da 228 que sobreviveu, sem afrouxar nada.

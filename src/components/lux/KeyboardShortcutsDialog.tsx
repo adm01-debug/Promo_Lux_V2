@@ -1,8 +1,17 @@
 import { useEffect, useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Keyboard, Navigation, Layout, Zap } from "lucide-react";
 import { motion } from "framer-motion";
-import { NAV_ITEMS, SHORTCUT_VIEWS, isNavLink } from "@/components/lux/layout/nav-items";
+import {
+  NAV_ITEMS,
+  SHORTCUT_VIEWS,
+  isNavLink,
+} from "@/components/lux/layout/nav-items";
 import type { View } from "@/hooks/useNavigationHistory";
 
 interface ShortcutGroup {
@@ -38,6 +47,10 @@ const groups: ShortcutGroup[] = [
       { keys: ["Alt", ","], description: "Abrir Configurações" },
       { keys: ["⌘", "⇧", "F"], description: "Modo Foco" },
       { keys: ["Esc"], description: "Voltar para a tela anterior" },
+      {
+        keys: ["Alt", "→"],
+        description: "Avançar para a tela de onde você voltou",
+      },
     ],
   },
   {
@@ -114,7 +127,9 @@ export const KeyboardShortcutsDialog = () => {
                     key={s.description}
                     className="flex items-center justify-between py-1.5 px-2 rounded-lg hover:bg-secondary/30 transition-colors"
                   >
-                    <span className="text-sm text-muted-foreground">{s.description}</span>
+                    <span className="text-sm text-muted-foreground">
+                      {s.description}
+                    </span>
                     <div className="flex items-center gap-1">
                       {s.keys.map((k) => (
                         <kbd
@@ -134,11 +149,15 @@ export const KeyboardShortcutsDialog = () => {
 
         <div className="flex items-center justify-center gap-4 pt-3 border-t border-border/50">
           <span className="text-[10px] text-muted-foreground flex items-center gap-1">
-            <kbd className="px-1 rounded bg-secondary border border-border text-[10px] font-mono">?</kbd>
+            <kbd className="px-1 rounded bg-secondary border border-border text-[10px] font-mono">
+              ?
+            </kbd>
             Abrir/fechar
           </span>
           <span className="text-[10px] text-muted-foreground flex items-center gap-1">
-            <kbd className="px-1 rounded bg-secondary border border-border text-[10px] font-mono">Esc</kbd>
+            <kbd className="px-1 rounded bg-secondary border border-border text-[10px] font-mono">
+              Esc
+            </kbd>
             Fechar
           </span>
         </div>
