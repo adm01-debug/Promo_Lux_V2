@@ -325,4 +325,31 @@ describe("CompanyDetailModal — acoes do rodape", () => {
       expect(updateMock).toHaveBeenCalledWith({ enriched: true }),
     );
   });
+
+  it("buscar contato no site grava o e-mail achado (E078)", async () => {
+    invokeMock.mockResolvedValue({
+      data: { encontrado: "contato@alfa.com.br", gravado: true },
+      error: null,
+    });
+    const { invalidateSpy } = renderModal({ email: "" });
+
+    fireEvent.click(screen.getByRole("button", { name: /Buscar contato no site/ }));
+
+    await waitFor(() =>
+      expect(invokeMock).toHaveBeenCalledWith("company-find-site-email", {
+        body: { company_id: "comp-1" },
+      }),
+    );
+    // A tela so pode dizer "salvo" se o banco foi atualizado de fato.
+    await waitFor(() =>
+      expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ["company-details", "comp-1"] }),
+    );
+  });
+
+  it("empresa que ja tem e-mail nao mostra o botao de buscar contato", () => {
+    renderModal({ email: "ja@alfa.com.br" });
+    expect(
+      screen.queryByRole("button", { name: /Buscar contato no site/ }),
+    ).toBeNull();
+  });
 });
