@@ -107,7 +107,7 @@ export interface CompanyFiltersState {
    * abrindo ficha por ficha. Opcional para que filtro salvo antes continue
    * valendo.
    */
-  onlyMissingCnpj?: boolean;
+  onlyWithoutCnpj?: boolean;
 }
 
 interface CompanyFiltersProps {
@@ -130,7 +130,7 @@ interface CompanyFiltersProps {
   /** Item 52: ver so os favoritos. */
   onToggleFavorites?: () => void;
   /** E101: ver so as empresas sem CNPJ. */
-  onToggleMissingCnpj?: () => void;
+  onToggleWithoutCnpj?: () => void;
 }
 
 export const CompanyFilters = ({
@@ -146,7 +146,7 @@ export const CompanyFilters = ({
   contagens,
   onToggleStage,
   onToggleFavorites,
-  onToggleMissingCnpj,
+  onToggleWithoutCnpj,
 }: CompanyFiltersProps) => {
   const isMobile = useIsMobile();
   const [mobileExpanded, setMobileExpanded] = useState(false);
@@ -157,7 +157,7 @@ export const CompanyFilters = ({
     filters.selectedStatus.size +
     filters.selectedScores.size +
     (filters.selectedStages?.size ?? 0) +
-    (filters.onlyMissingCnpj ? 1 : 0);
+    (filters.onlyWithoutCnpj ? 1 : 0);
 
   const sectorFacets: FacetItem[] = useMemo(() => {
     if (contagens) return comoFacetas(contagens.setores);
@@ -277,13 +277,13 @@ export const CompanyFilters = ({
         )}
         {/* E101: lista de trabalho para completar o CNPJ. Sem este atalho a
             empresa fica fora do rodizio de carteira sem ninguem notar. */}
-        {onToggleMissingCnpj && (
+        {onToggleWithoutCnpj && (
           <button
             type="button"
-            onClick={onToggleMissingCnpj}
-            aria-pressed={filters.onlyMissingCnpj === true}
+            onClick={onToggleWithoutCnpj}
+            aria-pressed={filters.onlyWithoutCnpj === true}
             className={`w-full flex items-center justify-between py-2 text-xs transition-colors ${
-              filters.onlyMissingCnpj ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              filters.onlyWithoutCnpj ? "text-primary" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <span className="flex items-center gap-1.5">

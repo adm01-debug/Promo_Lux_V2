@@ -101,27 +101,13 @@ export function aplicaFiltrosServidor<Q>(
   }
 
 
-  // E101: empresas sem CNPJ de 14 digitos. O PostgREST nao tem regex de
-  // digitos, entao o filtro e por tamanho do texto bruto mais os formatos
-  // comuns com pontuacao (14 digitos crus, 18 com mascara, 18 com espacos).
-  // Empresa sem CNPJ gravado (`null`) entra sempre. Falso negativo aqui e
-  // aceitavel - a lista e de trabalho, e a ficha mostra o valor real; falso
-  // positivo nao acontece, porque todo formato abaixo tem 14 digitos.
-  if (filtros.onlyMissingCnpj) {
-    q = q.or(
-      [
-        "cnpj.is.null",
-        "cnpj.eq.",
-        "cnpj.like.________",           // 8 (curto)
-        "cnpj.like.___________",        // 11 (CPF)
-        "cnpj.like.____________",       // 12
-        "cnpj.like._____________",      // 13
-        "cnpj.like._______________",    // 15
-        "cnpj.like.________________",   // 16
-        "cnpj.like._________________",  // 17
-        "cnpj.like.___________________",// 19
-      ].join(","),
-    );
+  // E101 (merge com a #783): nulo ou vazio. A migration 20261202060000
+  // (linhas 29-41) normaliza o CNPJ e zera o que nao tem 14 digitos, entao no
+  // banco real nao existe CNPJ curto - medido em 2026-12-27: 85 nulos, 0
+  // vazios, 0 com menos de 14 digitos. Filtrar mais formato que isso so
+  // custaria mais no PostgREST sem trazer uma linha a mais.
+  if (filtros.onlyWithoutCnpj) {
+    q = q.or(`cnpj.is.null,cnpj.eq.${valorOr("")}`);
   }
 
   // Situação: as duas marcadas (ou nenhuma) equivalem a não filtrar.
