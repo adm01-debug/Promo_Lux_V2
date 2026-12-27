@@ -31,10 +31,12 @@ configurar e diagnosticar as duas filas de forma independente.
    `retry_policy_advisories` deixar `queue_kind` NULL — prevenindo regressão
    silenciosa do discriminador.
 
-4. **Preflight Monte Carlo** — `scripts/gen-round18-preflight.ts` roda a
-   simulação combinada (scrape + web) e escreve
-   `public/reports/web-scrape-round18.json`. Regression gate: 0pp de delta vs
-   Rodada #17 (81.9% success médio web, estável).
+4. **Preflight Monte Carlo (simulação, não medição real)** — `scripts/gen-round18-preflight.ts` gera a
+   simulação combinada (scrape + web) e grava em `public/reports/round18-preflight.json`
+   (**o nome `web-scrape-round18.json` que este ADR citava nunca existiu**; o relatório de web-scrape
+   real da rodada é `public/reports/web-scrape-round17.json`, o último gerado pelo scraper).
+   Regression gate: 0pp de delta vs Rodada #17 (81.9% success médio web) — **número simulado**, não
+   amostra de produção. Corrigido em 2026-01-02 (E194 / I07-23, A-169).
 
 ## Consequências
 
@@ -51,3 +53,10 @@ configurar e diagnosticar as duas filas de forma independente.
 - Extensão do registry `withOrg` não é necessária: `queue_kind` é discriminador
   puramente semântico, sem interação com escopo multi-tenant (o `organization_id`
   continua sendo a chave de isolamento).
+
+## Reavaliar quando
+
+O volume de eventos de observabilidade passar de **10.000/semana** por mais de duas semanas seguidas
+(`select count(*) / 2 from public.fn_log where created_at > now() - interval '14 days';` — ajustar ao nome
+real da tabela de log de função) ou quando o painel de monitoramento ficar sem responsável definido. Antes
+disso, a decisão abaixo vale como está, sem revisão.

@@ -213,3 +213,19 @@ rg -n 'claim_scrape_tasks\|fail_scrape_task\|circuit-breaker\|chaos_scrape_enabl
 > por grupo (contato/equipe/carreiras/produtos), mesmo host, respeitando robots.txt, e
 > enfileira no máximo `max_paginas` — evita varrer o site inteiro e multiplicar custo.
 > Não há dependência de Firecrawl a instalar; G4/G5 continuam fora do escopo.
+
+---
+
+## 10. Decisao de 2026-01-02 (E195 / I05-F3)
+
+**Nao construir enriquecimento OSS sem Firecrawl.** O sistema usa Firecrawl/crawl proprio
+para coleta generica de web, e a vertical de Google Maps + enriquecimento
+LinkedIn/Lusha/LeadContact cobre o caso de negocio. Reproduzir o nucleo do Firecrawl dentro
+do LUX duplicaria um componente que ja funciona e trocaria custo por credito por custo de
+manutencao permanente.
+
+**Reabre se:** o Firecrawl for desligado, o custo por credito mudar de patamar, ou aparecer
+necessidade de coleta generica fora de Maps e LinkedIn.
+
+> A auditoria acima continua valida como comparativo tecnico. O que fica decidido e o
+> § "construir o equivalente OSS": nao sera feito.

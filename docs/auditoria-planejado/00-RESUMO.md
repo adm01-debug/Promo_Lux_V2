@@ -1,5 +1,10 @@
 # Auditoria — planejado nos docs × implementado no código
 
+> ⚠️ **Documento histórico (auditoria de 2026-11-28).** O estado atual está em
+> [`12-auditoria-exaustiva-2026-12-14.md`](12-auditoria-exaustiva-2026-12-14.md) e no
+> [`../ESTADO_ATUAL.md`](../ESTADO_ATUAL.md). Itens abaixo podem já estar resolvidos — confira no doc 12
+> antes de agir.
+
 > **Reverificada em 2026-12-05:** 17 dos 76 itens abaixo foram resolvidos; 59 seguem abertos e há 30 novos (89 no total). Estado atual em [`08-reverificacao-2026-12-05.md`](08-reverificacao-2026-12-05.md).
 
 > **Data:** 2026-11-28 · **Base auditada:** `main` `e6143c2` (a `main` avançou para `0312acb` durante a auditoria, só com docs — PR #285 — sem efeito no código).

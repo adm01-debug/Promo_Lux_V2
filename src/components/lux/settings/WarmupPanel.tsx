@@ -10,6 +10,7 @@ import {
   WEEKDAY_LABELS,
   dailyLimitFor,
   useWarmupProfile,
+  useWarmupState,
   type WarmupInput,
 } from "@/hooks/useWarmupProfile";
 
@@ -27,6 +28,7 @@ const EMPTY: WarmupInput = {
 /** Painel de aquecimento de domínio: teto diário de envio por organização. */
 export function WarmupPanel() {
   const { data: profile, isLoading, save, remove } = useWarmupProfile();
+  const { data: estados } = useWarmupState();
   const confirmarAcao = useConfirmarAcao();
   const [form, setForm] = useSyncedState<WarmupInput>(
     profile
@@ -35,7 +37,9 @@ export function WarmupPanel() {
           daily_increment: profile.daily_increment,
           max_per_day: profile.max_per_day,
           ramp_days: profile.ramp_days,
-          allowed_weekdays: [...(profile.allowed_weekdays ?? [])].sort((a, b) => a - b),
+          allowed_weekdays: [...(profile.allowed_weekdays ?? [])].sort(
+            (a, b) => a - b,
+          ),
           send_window_start: profile.send_window_start,
           send_window_end: profile.send_window_end,
           enabled: profile.enabled,
@@ -51,7 +55,10 @@ export function WarmupPanel() {
     const current = new Set(formAtual.allowed_weekdays);
     if (current.has(day)) current.delete(day);
     else current.add(day);
-    set("allowed_weekdays", [...current].sort((a, b) => a - b));
+    set(
+      "allowed_weekdays",
+      [...current].sort((a, b) => a - b),
+    );
   };
 
   const day1 = dailyLimitFor(formAtual, 1);
@@ -62,7 +69,9 @@ export function WarmupPanel() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Flame className="h-4 w-4 text-primary" aria-hidden />
-          <h3 className="text-lg font-semibold text-foreground">Aquecimento de Domínio</h3>
+          <h3 className="text-lg font-semibold text-foreground">
+            Aquecimento de Domínio
+          </h3>
           {profile ? (
             <Badge variant={profile.enabled ? "default" : "secondary"}>
               {profile.enabled ? "Ativo" : "Desativado"}
@@ -81,7 +90,8 @@ export function WarmupPanel() {
               void confirmarAcao(
                 {
                   titulo: "Remover o aquecimento?",
-                  descricao: "O limite diário volta ao padrão e a rampa recomeça do zero se for criada de novo.",
+                  descricao:
+                    "O limite diário volta ao padrão e a rampa recomeça do zero se for criada de novo.",
                   rotulo: "Remover aquecimento",
                 },
                 () => remove.mutate(profile.id),
@@ -95,9 +105,9 @@ export function WarmupPanel() {
       </div>
 
       <p className="text-sm text-muted-foreground">
-        Limita quantos e-mails cada campanha envia por dia e cresce aos poucos. Sem configuração,
-        o envio não tem teto diário — um domínio novo enviando de uma vez derruba a entregabilidade
-        de todas as campanhas.
+        Limita quantos e-mails cada campanha envia por dia e cresce aos poucos.
+        Sem configuração, o envio não tem teto diário — um domínio novo enviando
+        de uma vez derruba a entregabilidade de todas as campanhas.
       </p>
 
       {isLoading ? (
@@ -106,6 +116,55 @@ export function WarmupPanel() {
         </div>
       ) : (
         <div className="space-y-5">
+          {estados && estados.length > 0 && (
+            <div className="space-y-2 rounded-md border border-border/60 p-3">
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                Ritmo de envio por campanha
+              </p>
+              <ul className="space-y-2">
+                {estados.map((e) => {
+                  const teto = dailyLimitFor(formAtual, e.current_day);
+                  const pct =
+                    teto > 0
+                      ? Math.min(
+                          100,
+                          Math.round((e.emails_sent_today / teto) * 100),
+                        )
+                      : 0;
+                  return (
+                    <li key={e.campaign_id} className="space-y-1">
+                      <div className="flex items-center justify-between gap-2 text-sm">
+                        <span className="truncate text-foreground">
+                          {e.campaign_name}
+                        </span>
+                        <span className="shrink-0 text-muted-foreground">
+                          Dia {e.current_day} · {e.emails_sent_today} de {teto}{" "}
+                          hoje
+                        </span>
+                      </div>
+                      <div
+                        className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+                        role="progressbar"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={pct}
+                        aria-label={`Envios de hoje em ${e.campaign_name}`}
+                      >
+                        <div
+                          className={
+                            pct >= 100
+                              ? "h-full bg-destructive"
+                              : "h-full bg-primary"
+                          }
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="space-y-1.5">
               <Label htmlFor="warmup-start">Envios no dia 1</Label>
@@ -172,14 +231,18 @@ export function WarmupPanel() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="warmup-from">Janela de envio — início (UTC)</Label>
+              <Label htmlFor="warmup-from">
+                Janela de envio — início (UTC)
+              </Label>
               <Input
                 id="warmup-from"
                 type="number"
                 min={0}
                 max={23}
                 value={formAtual.send_window_start}
-                onChange={(e) => set("send_window_start", Number(e.target.value))}
+                onChange={(e) =>
+                  set("send_window_start", Number(e.target.value))
+                }
               />
             </div>
             <div className="space-y-1.5">
@@ -197,9 +260,12 @@ export function WarmupPanel() {
 
           <div className="flex items-center justify-between gap-3 rounded-lg border border-border/40 p-3">
             <div>
-              <p className="text-sm font-medium text-foreground">Aplicar teto no envio</p>
+              <p className="text-sm font-medium text-foreground">
+                Aplicar teto no envio
+              </p>
               <p className="text-xs text-muted-foreground">
-                Desligado, o dispatcher ignora o perfil e envia sem limite diário.
+                Desligado, o dispatcher ignora o perfil e envia sem limite
+                diário.
               </p>
             </div>
             <Switch
@@ -212,13 +278,17 @@ export function WarmupPanel() {
           <div className="flex items-start gap-2 rounded-lg bg-muted/40 p-3 text-sm text-muted-foreground">
             <Gauge className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
             <span>
-              Dia 1: <strong className="text-foreground">{day1}</strong> e-mails · no dia {formAtual.ramp_days}:{" "}
-              <strong className="text-foreground">{plateau}</strong> e-mails/dia. Daí em diante o limite
-              fica estável.
+              Dia 1: <strong className="text-foreground">{day1}</strong> e-mails
+              · no dia {formAtual.ramp_days}:{" "}
+              <strong className="text-foreground">{plateau}</strong>{" "}
+              e-mails/dia. Daí em diante o limite fica estável.
             </span>
           </div>
 
-          <Button disabled={save.isPending} onClick={() => save.mutate(formAtual)}>
+          <Button
+            disabled={save.isPending}
+            onClick={() => save.mutate(formAtual)}
+          >
             {save.isPending ? (
               <Loader2 className="mr-1 h-4 w-4 animate-spin" aria-hidden />
             ) : (
