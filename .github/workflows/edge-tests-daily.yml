@@ -138,8 +138,20 @@ jobs:
           mkdir -p supabase/.temp
           printf 'v2.197.0' > supabase/.temp/gotrue-version
 
+      # Etapa E165: o worker do Instagram do stack local usa os fixtures do
+      # hiker-client, sem chave e sem gastar crédito. O `supabase start` lê este
+      # arquivo para o ambiente das functions.
+      - name: Liga o modo mock do provedor de Instagram
+        run: printf 'HIKER_MOCK_MODE=true\n' > supabase/functions/.env
+
       - name: Start Supabase local (migrations limpas)
         run: supabase start
+
+      # Várias migrations agendam `net.http_post` para a URL de produção. No banco
+      # descartável nenhum agendamento deve rodar: nem chamar produção, nem
+      # disputar a fila com os testes.
+      - name: Desagenda os crons do banco local
+        run: psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -Atc "select count(cron.unschedule(jobid)) from cron.job"
 
       - name: Coleta URL e chaves do stack local
         id: supa-env
@@ -167,3 +179,50 @@ jobs:
             --no-check \
             --reporter=pretty \
             supabase/functions/rls-tests/
+
+      # Etapa E165 (I07-37): as suítes E2E de fila, Instagram e Oráculo não tinham
+      # executor. Rodam aqui, contra o stack local, sem nenhum segredo.
+      # `!cancelled()`: um vermelho na suíte Deno acima não as esconde.
+      - name: Setup Node (E2E)
+        if: ${{ !cancelled() && steps.supa-env.outcome == 'success' }}
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Instala dependências e navegador (E2E)
+        id: e2e-deps
+        if: ${{ !cancelled() && steps.supa-env.outcome == 'success' }}
+        run: |
+          npm ci --legacy-peer-deps
+          npx playwright install --with-deps chromium
+
+      - name: E2E de fila e Instagram (Supabase local)
+        if: ${{ !cancelled() && steps.e2e-deps.outcome == 'success' }}
+        env:
+          VITE_SUPABASE_URL: ${{ steps.supa-env.outputs.url }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ steps.supa-env.outputs.anon_key }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ steps.supa-env.outputs.service_key }}
+          E2E_TEST_EMAIL: e2e-admin@local.test
+        run: |
+          set -euo pipefail
+          export E2E_TEST_PASSWORD="$(openssl rand -hex 16)"
+          SMOKE_TEST_ORG_ID="$(node scripts/ci/seed-e2e-local.mjs)"
+          # Sem a organização as specs se auto-pulam e o passo sairia verde.
+          export SMOKE_TEST_ORG_ID="${SMOKE_TEST_ORG_ID:?a semente não devolveu a organização}"
+          npx playwright test \
+            e2e/dlq-web-smoke.spec.ts \
+            e2e/instagram-worker-smoke.spec.ts \
+            e2e/instagram-dlq-replay.spec.ts \
+            --workers=1 --trace off
+
+      - name: E2E do Oracle v2 (modo demonstração)
+        if: ${{ !cancelled() && steps.e2e-deps.outcome == 'success' }}
+        env:
+          VITE_SUPABASE_URL: ${{ steps.supa-env.outputs.url }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ steps.supa-env.outputs.anon_key }}
+        # O Playwright mata o Vite do passo anterior sem deixá-lo soltar a trava de
+        # processo único; o Vite 8 às vezes ainda o vê vivo e recusa subir.
+        run: |
+          rm -rf node_modules/.vite/lock
+          npx playwright test e2e/oracle-v2.spec.ts --trace off
