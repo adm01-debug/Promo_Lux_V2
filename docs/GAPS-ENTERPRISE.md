@@ -5,7 +5,7 @@
 **Versão:** 1.0
 **Data:** 2026-04-22
 **Escopo:** Funcionalidades, segurança, compliance, integrações e operações esperadas em SaaS B2B enterprise.
-> **Revisão 2026-11-22 (2ª passada):** linhas marcadas ✅ foram verificadas contra migrations **e** código com busca recursiva (ripgrep). Corrigidas nesta passada: `deal_predictions`/pipeline value, `deal_activities`, OAuth Gmail/Outlook, email tracking, reply detection, A/B testing, relatórios agendados, API pública, `api_keys`, `webhook_dispatcher`, MFA/TOTP, changelog in-app, `feature_flags`, bulk import/export. Os demais "Inexistente" foram re-checados e seguem ausentes (0 tabelas, 0 refs): SSO/SAML, SCIM, IP allowlist, DLP/PII masking, CRM sync, Slack/Teams/Calendly/WhatsApp, leaderboards, goals/quotas, lost reasons, email templates compartilhados, status page, help center, NPS/CSAT, sandbox.
+> **Revisão 2026-11-22 (2ª passada, superada pela matriz §3):** linhas marcadas ✅ foram verificadas contra migrations **e** código com busca recursiva (ripgrep). Corrigidas nesta passada: `deal_predictions`/pipeline value, `deal_activities`, OAuth Gmail/Outlook, email tracking, reply detection, A/B testing, relatórios agendados, API pública, `api_keys`, `webhook_dispatcher`, MFA/TOTP, changelog in-app, `feature_flags`, bulk import/export. Os demais "Inexistente" foram re-checados e seguem ausentes (0 tabelas, 0 refs): SSO/SAML, SCIM, IP allowlist, DLP/PII masking, CRM sync, Slack/Teams/Calendly/WhatsApp, leaderboards, goals/quotas, lost reasons, email templates compartilhados, status page, help center, NPS/CSAT, sandbox.
 
 ---
 
@@ -32,6 +32,10 @@
 
 - [7. O que foi decidido nao fazer](#7-o-que-foi-decidido-nao-fazer-e-quando-reavaliar)
 ## 1. Resumo Executivo
+
+> ⚠️ **As seções 1, 2, 4, 5 e 6 partem da análise de 2026-04-22 e não foram reconferidas.** Várias coisas
+> descritas nelas como inexistentes já existem. O estado conferido está na [matriz §3](#3-matriz-comparativa) e o que ficou para
+> depois, na [§7](#7-o-que-foi-decidido-nao-fazer-e-quando-reavaliar).
 
 **Posicionamento atual:** O LUX IA é um **MVP avançado de Sales Intelligence single-tenant**, com base sólida (RLS, realtime, IA integrada, PWA, testes), mas ainda distante das capacidades esperadas por compradores enterprise (CIO/CISO/RevOps).
 
@@ -231,43 +235,42 @@ Os gaps abaixo estão priorizados em **P0** (bloqueador enterprise), **P1** (dif
 
 ## 3. Matriz Comparativa
 
-> **Reconciliado em 2026-11-22 contra o repo e o banco de produção** (REST real em
-> `pttzwlbidamibjssqiqb` + inventário de `supabase/migrations/` e `supabase/functions/`).
-> A versão anterior marcava ❌ em quase tudo; a maioria já existia. Legenda: ✅ existe e está
-> ligada ponta a ponta · 🟡 existe incompleto · ❌ ausente de verdade.
+> **Reconferida em 2026-12-27** contra o código e o retrato do banco (branch `contexto`, mesmo dia).
+> Legenda: ✅ existe e está ligada no código · 🟡 existe incompleta · ❌ ausente.
+> **✅ não quer dizer usada:** ver a lista de recursos sem nenhum registro logo abaixo da tabela.
 
 | # | Capacidade | Estado | Evidência |
 |---|---|---|---|
 | 1 | Multi-tenant org/teams | ✅ | `organizations`, `organization_members`, `withOrg.ts` |
-| 2 | RBAC (Admin/SDR/Viewer) | ✅ | `role_permissions` (210 linhas), `usePermissions`, `PermissionGate` em 13 componentes |
+| 2 | RBAC (Admin/SDR/Viewer) | ✅ | `role_permissions`, `usePermissions`, `PermissionGate` |
 | 3 | Audit log | ✅ | `audit_logs`, `useAuditTrail`, `AuditTrailPanel` em `Monitoring.tsx` |
 | 4 | SSO/SAML | ❌ | 0 tabela, 0 código. Custo/decisão de produto |
-| 5 | SCIM | ✅ | `scim` function (SCIM 2.0 Users CRUD + ServiceProviderConfig), `generate_scim_token`/`verify_scim_token`, `ScimPanel` |
+| 5 | SCIM | ✅ | `scim` function (SCIM 2.0: Users, Groups por papel e ServiceProviderConfig), `generate_scim_token`/`verify_scim_token`, `ScimPanel` |
 | 6 | MFA/2FA | ✅ | `MFASetup.tsx`, `MFAVerify.tsx`, `useMFA` (TOTP nativo do Supabase Auth) |
-| 7 | SOC 2 Type II | 🟡 | controles técnicos prontos (auditoria, RLS, DLP); certificação é processo pago |
+| 7 | SOC 2 Type II | ❌ | há controles técnicos (auditoria, RLS, mascaramento); não há certificação |
 | 8 | GDPR/LGPD docs | ✅ | `data_subject_requests`, `DsarPanel`, `pii_redaction_rules`, `PiiMaskingPanel` |
 | 9 | Deals/Pipeline (Kanban) | ✅ | `deals`, `DealsView.tsx`, `deal_lost_reasons` |
 | 10 | Activities timeline | ✅ | `deal_activities`, `DealDetailDrawer.tsx` |
 | 11 | Tasks & reminders | ✅ | `deal_tasks`, `DealTasksPanel` |
 | 12 | Email send engine | ✅ | `campaign-dispatch`, `email_accounts`, OAuth Gmail/M365 (`email-oauth-connect`) |
 | 13 | Email tracking (opens/clicks) | ✅ | `track-open`, `track-click`, `CampaignTrackingDrawer.tsx` |
-| 14 | Reply detection | ✅ | `email-poll-replies` (IMAP), `CampaignTrackingDrawer.tsx` |
+| 14 | Reply detection | ✅ | `email-poll-replies` (Gmail API e Microsoft Graph), `CampaignTrackingDrawer.tsx` |
 | 15 | A/B testing campaigns | ✅ | `CampaignFormFields.tsx` com `SequenceVariant`, `AbConfig`; editor por step com add/remove variantes |
-| 16 | LinkedIn touches | ✅ | `lusha-*`, `scrape-queue-worker`, `StakeholderFinderView` |
+| 16 | LinkedIn touches | ❌ | campanhas não têm passo de LinkedIn (só e-mail e espera); existe captura (`extension/`) e enriquecimento |
 | 17 | Cold call dialer | ❌ | ausente |
 | 18 | API REST pública | ✅ | `public-api` function + `api_keys` |
 | 19 | Webhooks de saída | ✅ | `webhooks`, `webhook_deliveries`, `webhook-dispatcher`, `WebhooksPanel` |
-| 20 | Zapier/Make app | ✅ | `GET /events` em `public-api` (polling trigger) + endpoints de CRUD existentes (action) |
-| 21 | HubSpot/Salesforce sync | 🟡 | `hubspot-sync`, `salesforce-sync` e `pipedrive-sync` (empresas one-way) + `org_integrations` + `CrmPanel`; falta o caminho de volta (CRM → LUX) |
-| 22 | Slack notifications | ✅ | `webhook-dispatcher` + `WebhooksPanel` — URL do Slack configurável como webhook genérico |Chrome Extension | ❌ | ausente |
-| 23 | Chrome Extension | ❌ | ausente |
-| 24 | Mobile native app | ✅ | PWA completo: `manifest.json` (standalone, shortcuts, maskable icon), `sw.js` (cache-first + network-first + offline fallback), `offline.html` |
+| 20 | Zapier/Make app | 🟡 | `GET /events` em `public-api` serve de gatilho; não há app de Zapier/Make no repositório |
+| 21 | HubSpot/Salesforce sync | 🟡 | `hubspot-sync`, `salesforce-sync`, `pipedrive-sync`, `org_integrations`, `CrmPanel`; conta nova do CRM não entra sozinha |
+| 22 | Slack notifications | ✅ | `webhook-dispatcher` adapta o corpo para Slack, Teams, Discord e Google Chat (`payload-do-destino.ts`) |
+| 23 | Chrome Extension | 🟡 | `extension/` + `extension-ingest`; instala só em modo desenvolvedor, fora da loja |
+| 24 | Mobile native app | ❌ | não há app de loja; o PWA (`manifest.json`, `sw.js`, `offline.html`) cobre instalação e uso offline |
 | 25 | Email enrichment | ✅ | `cnpj-enrich*`, `lusha-reveal`, `oracle-enrich-contact` |
 | 26 | Technographics | ✅ | supabase/functions/technographics-detect/index.ts — 41 fingerprints, insere intent_signals type=tech_adoption |
 | 27 | Intent signals | ✅ | `IntentSignalsView.tsx` (manual) + `technographics-detect` (auto-scan de tecnologias) |
-| 28 | Lead scoring ML | ✅ | `lead_scores` heurístico (Postgres) + `lead-score-ai` edge fn com Gemini 2.5 Flash — botão "Score IA" no StakeholderFinderView, upsert em lead_scores |
+| 28 | Lead scoring ML | ✅ | `lead_scores`, `lead-score-ai` e modelo treinável (`treinar_lead_score_modelo`, `LeadScoreModelPanel`) |
 | 29 | Conversation intelligence | ✅ | `conversation-intel` edge fn + UI no DealDetailDrawer — Gemini 2.5 Flash analisa sentiment, buying signals, action items, next steps |
-| 30 | Email writer (AI) | ✅ | `ai-agent` function + `AIAgentView.tsx` |
+| 30 | Email writer (AI) | ✅ | `ai-agent`, `AIAgentView.tsx`, `email-writer-bulk`, `BulkEmailWriter.tsx` |
 | 31 | Workflow visual editor | ✅ | `WorkflowEditor.tsx` (implementado): 9 tipos de etapa (scrape/enrich/filter/email/wait/condition/notify/webhook/tag), reorder, config contextual, integrado ao `WorkflowsView` como modo Avançado |
 | 32 | Workflow scheduling | ✅ | crons versionados + `workflow-engine` |
 | 33 | Custom dashboards | ✅ | `dashboard_layouts`, `useDashboardLayout`, `DashboardView.tsx` |
@@ -278,9 +281,9 @@ Os gaps abaixo estão priorizados em **P0** (bloqueador enterprise), **P1** (dif
 | 38 | Field history | ✅ | `audit_logs.old_data/new_data` + `AuditTrailPanel` |
 | 39 | Status page público | ✅ | `incidents`, `get_public_status`, `StatusPage` (rota `/status`) |
 | 40 | Realtime updates | ✅ | Supabase Realtime |
-| 41 | RLS por tenant | ✅ | 0 tabelas sem RLS em `public` |
+| 41 | RLS por tenant | ✅ | todas as tabelas de `public` listadas no retrato têm RLS habilitado |
 | 42 | PWA offline | ✅ | `public/sw.js` (registrado em `src/main.tsx:46`), `public/manifest.json` e `public/offline.html`. **Sem** `vite-plugin-pwa`: nao esta em `package.json` nem em `vite.config.ts` |
-| 43 | a11y (WCAG AA) | ✅ | skip nav + roles + aria-labels + sr-only PT-BR + aria-hidden em ícones decorativos + contraste medido nos 12 temas (312 pares, 0 abaixo de 4,5:1) |
+| 43 | a11y (WCAG AA) | ✅ | skip nav, roles, aria-labels; contraste dos temas testado em `temaContraste.test.ts` |
 | 44 | Testes E2E + RLS | ✅ | Playwright + `rls-tests` |
 | 45 | Session management | ✅ | `list_my_sessions`, `revoke_my_session`, `ActiveSessionsPanel` |
 | 46 | IP allowlist | ✅ | `ip_allowlist`, `IpAllowlistPanel` |
@@ -289,38 +292,16 @@ Os gaps abaixo estão priorizados em **P0** (bloqueador enterprise), **P1** (dif
 | 49 | Next best action | ✅ | `next_best_actions`, `nba_recommend`, `NextBestActionPanel` |
 | 50 | DLP / PII masking | ✅ | `pii_redaction_rules`, `pii_scan`, `PiiMaskingPanel` |
 
-> **Reconferencia de 2026-01-02 (E195).** As 50 linhas foram checadas contra o repo:
-> dos 110 simbolos citados em backtick, todos os que sao arquivo, edge function, hook, componente
-> ou tabela migrada existem e tem uso real. Dois defeitos foram corrigidos nesta passada:
->
-> - a linha **23** estava colada no fim da linha 22 e nao aparecia na tabela renderizada;
-> - a linha **42** citava `vite-plugin-pwa`, que nao existe em `package.json` nem em
->   `vite.config.ts`. O PWA existe, mas por service worker manual.
->
-> A cobertura (45/50) nao muda: era o mesmo recurso, descrito com a evidencia errada.
+**Ligadas no código: 42 de 50 (84%) · incompletas: 3 (#20, #21, #23) · ausentes: 5 (#4, #7, #16, #17, #24).**
 
-**Cobertura LUX IA: 45/50 = 90% completos · 1/50 = 2% parciais · 4/50 = 8% ausentes (5ª passada).**
+**Isso não é o índice de maturidade em uso.** No retrato de 2026-12-27 (contagem aproximada do Postgres) não há
+nenhum registro em: tarefas e atividades de negócio, contas de e-mail conectadas, eventos e mensagens de
+campanha, webhooks, integrações de CRM, modelos de e-mail, metas de venda, respostas de satisfação, pedidos de
+titular (LGPD), importações em lote, incidentes, regras de mascaramento, IPs liberados e modelos treinados de
+lead score. Ou seja, parte grande do que está ligado nunca rodou com dado real. A auditoria de 2026-11-28
+([`auditoria-planejado/00-RESUMO.md`](auditoria-planejado/00-RESUMO.md)) mediu **24 de 50 (≈48%)** ponta a
+ponta naquela data; a porcentagem de 90% que aparecia aqui não se sustenta.
 
-> Revisão 2026-11-23 (5ª passada): fechados #20 (Zapier/Make — `GET /events` em `public-api`),
-> #24 (PWA completo), #26 (technographics-detect), #27 (intent signals manual + auto-scan),
-> #28 (lead-score-ai com Gemini), #29 (conversation-intel), #43 (a11y WCAG AA), #5 (SCIM 2.0)
-> e #21 (HubSpot sync one-way de empresas).
-
-Ausentes de verdade (3): `saml_sso` (4), `cold_call_dialer` (17) e `chrome_extension` (23).
-Os três dependem de decisão de custo/produto e **não** de engenharia.
-
-Medido em 2026-12-07 (antes este bloco dizia "5" em contagem que contradizia o "4" acima):
-`scim` (5) **existe** — edge `scim` com 7 rotas (ServiceProviderConfig + Users CRUD),
-`generate_scim_token`/`verify_scim_token` em produção e `ScimPanel` montado em
-`SettingsView.tsx:403`. `hubspot_sync` (21) existe como `hubspot-sync` (empresas, one-way),
-deliberadamente sem deals. `salesforce_bidirecional` **também está entregue**: a edge
-`salesforce-sync` (`supabase/functions/salesforce-sync/index.ts:34`) aceita `push` (padrão),
-`pull` e `both`; o pull traz `Name/Phone/Industry/BillingCity` das contas alteradas desde a
-última sincronização por SOQL (`:126`) e traduz `dealstage` → `deals.status` (`:5`). Conta que
-nasceu no Salesforce **não** entra sozinha no banco — o código marca `unmatched` e deixa a
-importação como decisão do time (`:161`). Conferido em 2026-12-24.
-
-Parciais restantes: nenhum. #43 a11y fechado — 12 temas x 26 pares = 312 combinações, todas ≥ 4,5:1.
 ---
 
 ## 4. Roadmap em 4 Fases (12 meses)
@@ -417,19 +398,47 @@ Parciais restantes: nenhum. #43 a11y fechado — 12 temas x 26 pares = 312 combi
 ## 7. O que foi decidido nao fazer (e quando reavaliar)
 
 Registro formal do que ficou de fora **por decisao**, nao por falta de tempo. Cada linha
-tem o motivo e a condicao objetiva que reabre o assunto. Item sem condicao de reabertura
+tem a situacao e a condicao objetiva que reabre o assunto. Item sem condicao de reabertura
 nunca e retrabalhado por iniciativa de agente: so volta se o dono pedir.
 
-| Item | O que e | Decisao | Motivo | Reabre quando |
-| --- | --- | --- | --- | --- |
-| #4 | SSO/SAML | Nao fazer agora | Zero tabela e zero codigo. So vale com cliente grande exigindo contrato. | Existir ao menos um cliente pagante que coloque SSO como condicao de renovacao |
-| #7 | SOC 2 Type II | Nao fazer agora | Controles tecnicos prontos (auditoria, RLS, DLP); a certificacao e processo pago de auditoria externa, nao codigo. | O dono abrir orcamento para auditoria externa |
-| #17 | Cold call dialer | Nao fazer | Nao ha operacao de discagem hoje. | Existir time de SDR telefonando e pedir registro de chamada |
-| #23 | Chrome Extension | Nao fazer | O fluxo cobre o mesmo caso pelo painel web e pela extensao de produtividade ja existente. | Usuario pedir captura fora do navegador com frequencia |
-| #24 | App nativo iOS/Android | Nao fazer | PWA cobre instalacao, offline e atalhos. | Requisito de loja (push nativo, biometria de loja) virar pedido de cliente |
-| #21 | Caminho de volta do CRM (CRM para LUX) | Pendente, nao descartado | Sync hoje e so de ida (empresas). Sem cliente pedindo o retorno. | Um cliente usar HubSpot/Salesforce/Pipedrive como fonte da verdade |
-| I05-F3 | Enriquecimento OSS sem Firecrawl | Descartado | Ver `docs/AUDITORIA_FIRECRAWL.md`. | O Firecrawl ser desligado ou o custo por credito mudar |
-| I05-P7 | Enriquecimento de LinkedIn por OSS | Descartado | Ver `docs/pesquisa-oss-linkedin-enrichment.md`. Provedor pago ja cobre. | O provedor atual subir de preco ou bloquear a operacao |
+Registro de **2026-12-27** (E195). O dono **não respondeu** às decisões D27, D45, D46 e D47 do
+[plano](plano-execucao-2026-12-25/PLANO_200_ETAPAS.md); vale o padrão previsto para quando não há resposta.
+Resposta "sim" no futuro não autoriza construir direto: cada recurso pede plano próprio.
+
+Motivo de cada grupo:
+
+- **D45** (fora de escopo): não há decisão de vender o Lux a outras empresas; esses itens só fazem sentido aí.
+- **D46** (adiado): não há demanda registrada e cada um exige plano próprio.
+- **D47** (nada contratado): custo novo por consulta antes de medir o acerto das bases atuais.
+- **D27** (nada novo): ninguém confirmou que usa algum desses CRMs com o Lux.
+
+| Item (rastreio)                                                                                   | O que é                                 | Situação hoje                                       | Reabre quando                                    |
+| ------------------------------------------------------------------------------------------------- | --------------------------------------- | --------------------------------------------------- | ------------------------------------------------ |
+| G02-A5, R08-56, D00-56, I05-I14 (D45)                                                             | cobrança por assento ou plano           | ausente, fora de escopo                             | primeiro cliente externo                         |
+| G02-H1, A-025, DPEN-S0 (D45)                                                                      | login corporativo (SSO/SAML)            | ausente, fora de escopo                             | primeiro cliente externo                         |
+| G02-H6, DPEN-S0 (D45)                                                                             | certificações SOC 2 e ISO 27001         | ausente, fora de escopo                             | primeiro cliente externo                         |
+| G02-H9, F01-AF14, I05-I18 (D45)                                                                   | escolher a região dos dados por empresa | ausente, fora de escopo                             | primeiro cliente externo                         |
+| G02-H12, DPEN-S0 (D45)                                                                            | chave de criptografia do cliente (BYOK) | ausente, fora de escopo                             | primeiro cliente externo                         |
+| G02-J8 (D45)                                                                                      | ambiente de testes por cliente          | ausente, fora de escopo                             | primeiro cliente externo                         |
+| G02-G5 (D45)                                                                                      | app no marketplace do Zapier ou Make    | só o gatilho `GET /events`                          | primeiro cliente externo                         |
+| G02-G1 (D45)                                                                                      | GraphQL na API pública                  | só REST                                             | primeiro cliente externo                         |
+| G02-I9, A-025 (D45)                                                                               | agente de voz e discador                | ausente, fora de escopo                             | primeiro cliente externo e operação de telefone  |
+| I05-F8 (D45)                                                                                      | ligar a raspagem de sites por empresa   | só a chave geral `web_scrape_enabled`               | primeiro cliente externo                         |
+| DPEN-S0                                                                                           | app nativo iOS/Android                  | ausente; o PWA cobre                                | exigência de loja virar pedido de cliente        |
+| G02-E8 (D46)                                                                                      | troca de modelos de workflow            | modelos só locais                                   | duas ou mais equipes pedirem os mesmos modelos   |
+| G02-F1 (D46)                                                                                      | bloco próprio no painel inicial         | só organizar os blocos existentes                   | pedido de usuário que os blocos atuais não cubram |
+| G02-G8 (D46)                                                                                      | link público de agendamento             | ausente                                             | reuniões passarem a ser marcadas pelo Lux        |
+| G02-J4 (D46)                                                                                      | vídeos e chat na central de ajuda       | só artigos                                          | entrada de usuários de fora da equipe            |
+| G02-C6 (D46)                                                                                      | melhor horário aprendido                | janela de envio definida à mão                                | haver envios suficientes para medir abertura     |
+| G02-R2.5 (D46)                                                                                    | campanha que ramifica                   | sequência linear (e-mail e espera)                  | campanhas reais em uso                           |
+| G02-G10 (D46)                                                                                     | extensão do Chrome na loja              | instala em modo desenvolvedor                       | duas ou mais pessoas usarem a extensão           |
+| I05-F3 (D46)                                                                                      | busca na web, captura de tela e marca   | ausente; ver `AUDITORIA_FIRECRAWL.md`               | prospecção fora do Google Maps virar necessidade |
+| I05-P7 (D46)                                                                                      | validar o celular do contato            | só normaliza o número; ver a pesquisa de LinkedIn   | envio por WhatsApp em uso com número errado      |
+| G02-D1, G02-I7, A-076 (D47)                                                                       | outra base de contatos ou de intenção   | nada contratado; A-076 é a People Data Labs         | medir por 30 dias o acerto das bases atuais      |
+| D00-40, R08-40, G02-P3 (D27) | RD Station | ausente, nada novo | alguém passar a usar RD Station |
+| #21, G02-G6 (D27) | conta e etapa do CRM voltando ao LUX | parcial; a tela não mostra contas sem par (E086) | alguém passar a usar HubSpot, Salesforce ou Pipedrive |
+| #17                                                                                               | discador                                | ver G02-I9                                          | haver time telefonando                           |
+| G02-DOC, A-167                                                                                    | este documento e o placar               | corrigidos nesta revisão                            | —                                                |
 
 > **Nada aqui e "trabalho perdido".** Sao capacidades que existiam no roadmap e foram
 > conscientemente adiadas. Construir qualquer uma delas exige plano proprio, com escopo,
@@ -460,13 +469,13 @@ nunca e retrabalhado por iniciativa de agente: so volta se o dono pedir.
 
 ## Resumo Final
 
-| Pilar | Status atual | Após Fase 4 |
-|---|---|---|
-| Engagement | ✅ `campaign-dispatch` envia via Gmail/Outlook + `email-poll-replies` rastreia respostas via `record_campaign_reply` RPC | ✅ Email/LinkedIn real |
-| CRM | ✅ `deals` + `deal_tasks` + Kanban + timeline activities + conversation intel | ✅ Kanban + activities |
-| Integrações | 🟡 `public-api` (REST com API key), webhooks de saída, `hubspot-sync`, `salesforce-sync`, `pipedrive-sync` e `oracle-push-bitrix` | ✅ API + webhooks + nativas e bidirecional |
-| Compliance | ❌ Nenhuma cert | ✅ SOC 2 + LGPD + GDPR |
-| IA | ✅ ML scoring (Gemini) + writer + conversation intel + technographics | ✅ ML scoring + writer + intel |
-| **Cobertura enterprise** | **90% das 50 capacidades da matriz** (45 prontas, 1 incompleta, 4 ausentes) | **~90%** com as 4 ausentes fechadas |
+Conferido em 2026-12-27.
 
-O LUX IA tem **fundação técnica excelente** (RLS, realtime, IA, testes) mas precisa expandir significativamente em **multi-tenancy, engagement real, integrações e compliance** para competir no enterprise. Os Quick Wins entregam ~6 semanas de "sensação enterprise" e o roadmap de 12 meses fecha a maior parte dos gaps críticos.
+| Pilar       | Situação                                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------------------------- |
+| Engagement  | Envio por Gmail/Outlook, rastreio e detecção de resposta ligados; nenhuma caixa de e-mail conectada           |
+| CRM         | Funil próprio (`deals`, tarefas, linha do tempo) ligado; pouco usado                                          |
+| Integrações | API pública em uso; webhooks de saída e sincronização com três CRMs ligados, sem configuração       |
+| Compliance  | Ferramentas de LGPD e auditoria; nenhuma certificação                                                         |
+| IA          | Pontuação, redação e análise de conversa ligadas; o modelo treinável ainda não foi treinado                   |
+| **Matriz**  | **42 de 50 ligadas no código, 3 incompletas, 5 ausentes. Uso real é bem menor: ver nota abaixo da matriz §3** |

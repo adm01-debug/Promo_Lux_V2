@@ -197,3 +197,8 @@ operacao, ou o volume justificar um caminho proprio com base legal.
 
 > A pesquisa acima continua valida como levantamento de mercado. O que fica decidido e a
 > adocao: nao sera feita.
+
+> **Correção de 2026-12-27.** O item de rastreio **I05-P7** é a validação do celular do contato (`ignorant` /
+> `phoneintel`, item 5 da lista de prioridades acima), e não a adoção de raspagem OSS de LinkedIn. Situação:
+> ausente (só há normalização do número), **adiado** por falta de resposta do dono (D46); reabre se o envio por
+> WhatsApp em uso esbarrar em número errado. Registro em [`GAPS-ENTERPRISE.md`](GAPS-ENTERPRISE.md) §7.
