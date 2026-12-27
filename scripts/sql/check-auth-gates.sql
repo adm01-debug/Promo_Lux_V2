@@ -1498,6 +1498,60 @@ $$;
 -- `has_org_role` divergiu entre producao e replay: uma versao esquecia o
 -- `manager`, a outra deixava passar quem tinha sido removido ou desligado.
 -- =============================================================================
+
+-- =============================================================================
+-- 35) E035 (A-034, A-036): a publicacao do Realtime e' exatamente o que a tela assina
+--
+-- Tabela assinada fora da publicacao nao da erro: a tela so' para de se atualizar.
+-- Tabela a mais publicada entrega linha que ninguem pediu. A lista abaixo e'
+-- conferida contra o codigo do front por `realtimePublicacao.test.ts`.
+DO $$
+DECLARE
+  _esperadas text[] := ARRAY[
+    'automation_execution_logs','automation_steps','companies','deals',
+    'lusha_dm_search_history','notifications','scrape_dead_letter','scrape_jobs',
+    'scrape_queue','scrape_results','workflows'];
+  _full text[] := ARRAY[
+    'automation_execution_logs','companies','scrape_dead_letter','scrape_jobs','scrape_queue'];
+  _txt text;
+BEGIN
+  SELECT string_agg(format('%s.%s', schemaname, tablename), ',' ORDER BY schemaname, tablename COLLATE "C")
+    INTO _txt FROM pg_publication_tables WHERE pubname = 'supabase_realtime';
+  IF _txt IS DISTINCT FROM 'public.' || array_to_string(_esperadas, ',public.') THEN
+    RAISE EXCEPTION 'FALHOU 35a: publicacao supabase_realtime diferente do esperado: %', _txt;
+  END IF;
+
+  SELECT string_agg(c.relname, ',' ORDER BY c.relname COLLATE "C") INTO _txt
+    FROM pg_class c
+   WHERE c.relnamespace = 'public'::regnamespace
+     AND c.relname = ANY (_esperadas) AND c.relreplident = 'f';
+  IF _txt IS DISTINCT FROM array_to_string(_full, ',') THEN
+    RAISE EXCEPTION 'FALHOU 35b: REPLICA IDENTITY FULL diferente do esperado: %', _txt;
+  END IF;
+
+  -- o Realtime so' filtra por usuario quando a tabela tem RLS e regra de leitura
+  SELECT string_agg(t, ',') INTO _txt
+    FROM unnest(_esperadas) t
+   WHERE NOT (SELECT relrowsecurity FROM pg_class WHERE oid = ('public.' || t)::regclass)
+      OR NOT EXISTS (SELECT 1 FROM pg_policies p
+                      WHERE p.schemaname = 'public' AND p.tablename = t AND p.cmd IN ('SELECT','ALL')
+                        AND p.roles && ARRAY['authenticated','public']::name[])
+      OR EXISTS (SELECT 1 FROM pg_policies p
+                  WHERE p.schemaname = 'public' AND p.tablename = t AND p.cmd IN ('SELECT','ALL')
+                    AND p.roles && ARRAY['authenticated','public']::name[] AND p.qual = 'true');
+  IF _txt IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 35c: tabela publicada sem RLS de leitura restrita: %', _txt;
+  END IF;
+
+  RAISE NOTICE 'OK: Realtime publica so o que a tela assina, com RLS de leitura';
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 36) E036 / A-036: busca de contatos (Lusha) e de quem buscou ou do admin
+-- ---------------------------------------------------------------------------
+-- UPDATE e DELETE sem WHERE de proposito: com WHERE o Postgres aplica tambem a
+-- policy de SELECT, que esconderia uma policy de escrita aberta.
 DO $$
 DECLARE
   _org uuid := gen_random_uuid();
@@ -1982,6 +2036,77 @@ BEGIN
   END IF;
 
   RAISE NOTICE 'OK: rotinas sem endereco fixo e chamar_edge fora do alcance da API';
+
+-- =============================================================================
+  _autor uuid := gen_random_uuid();
+  _colega uuid := gen_random_uuid();
+  _sessao uuid := gen_random_uuid();
+  _n integer;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'dono-a036@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_autor, 'autor-a036@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_colega, 'colega-a036@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard A-036', 'guard-a036-' || substr(_org::text, 1, 8), _dono);
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _autor, 'sdr'), (_org, _colega, 'manager');
+  -- a organizacao do teste tem de ser a padrao do colega (regra antiga)
+  UPDATE public.organization_members SET created_at = now() - interval '1 year'
+   WHERE organization_id = _org;
+  INSERT INTO public.lusha_search_sessions (id, user_id, organization_id, company_name)
+  VALUES (_sessao, _autor, _org, 'Guard A-036');
+
+  PERFORM set_config('request.jwt.claim.sub', _colega::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _colega::text, 'role', 'authenticated')::text, true);
+  IF public.default_org_for_current_user() IS DISTINCT FROM _org THEN
+    RAISE EXCEPTION 'FALHOU 36: preparo invalido, a organizacao padrao do colega nao e a do teste';
+  END IF;
+  SET LOCAL ROLE authenticated;
+  SELECT count(*) INTO _n FROM public.lusha_search_sessions WHERE id = _sessao;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 36a: colega sem papel de admin le a busca de outra pessoa (lss_select)';
+  END IF;
+  UPDATE public.lusha_search_sessions SET error_message = 'colega';
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 36b: colega altera a busca de outra pessoa (lss_update)';
+  END IF;
+  DELETE FROM public.lusha_search_sessions;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 36c: colega apaga a busca de outra pessoa (lss_delete)';
+  END IF;
+  RESET ROLE;
+
+  PERFORM set_config('request.jwt.claim.sub', _autor::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _autor::text, 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  UPDATE public.lusha_search_sessions SET error_message = 'autor' WHERE id = _sessao;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 36d: quem fez a busca nao consegue mais ler e alterar a propria';
+  END IF;
+  RESET ROLE;
+
+  PERFORM set_config('request.jwt.claim.sub', _dono::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _dono::text, 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  UPDATE public.lusha_search_sessions SET error_message = 'admin' WHERE id = _sessao;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 36e: admin da organizacao nao consegue ler e alterar a busca da equipe';
+  END IF;
+  DELETE FROM public.lusha_search_sessions WHERE id = _sessao;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 36f: admin da organizacao nao consegue apagar a busca da equipe';
+  END IF;
+  RESET ROLE;
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+
+  RAISE NOTICE 'OK: busca de contatos so para quem buscou e para o admin';
 END;
 $$;
 

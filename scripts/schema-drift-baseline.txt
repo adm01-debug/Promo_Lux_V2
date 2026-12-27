@@ -31,6 +31,11 @@
 #     idempotency_keys, pii_redaction_rules.
 # Conclusao: divida de nomenclatura/definicao, nao ausencia de objeto nem de
 # protecao. Nenhuma linha aqui pode ser removida sem criar o objeto de verdade.
+#
+# E036 (2026-12-27): as linhas lss_select/lss_update/lss_delete sairam, a
+# migration 20261227124600 as igualou a producao. As lc_select/lc_update/
+# lc_delete continuam e NAO sao so nomenclatura: o replay libera qualquer membro
+# da organizacao e producao exige dono ou admin. Pendente.
 # ---------------------------------------------------------------------------
 create index idx_lcul_operation
 create view "public"."v_extensions_audit"
@@ -51,9 +56,6 @@ create policy "users can create their own idempotency keys"
 create policy "lc_delete"
 create policy "lc_select"
 create policy "lc_update"
-create policy "lss_delete"
-create policy "lss_select"
-create policy "lss_update"
 create policy "pii_rules_select_admin"
 
 # ---------------------------------------------------------------------------

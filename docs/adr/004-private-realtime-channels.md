@@ -24,6 +24,32 @@ ninguem de fora ve nada), e para dado pessoal por `user_id`.
    intencao explicita no codigo.
 4. **Canal so e criado quando o escopo existe** (usuario autenticado e/ou organizacao ativa).
 
+## Tabelas publicadas (E035)
+
+Estado final da publicacao `supabase_realtime`, declarado pela migration
+`20261227124500_realtime_publica_tabelas_da_tela_e035.sql`:
+
+| Tabela | Replica identity | Quem recebe (RLS de `SELECT`) |
+|---|---|---|
+| `automation_execution_logs` | FULL | membros da organizacao |
+| `automation_steps` | DEFAULT | membros da organizacao |
+| `companies` | FULL | membros da organizacao, conforme a visibilidade do registro (lixeira: quem pode excluir) |
+| `deals` | DEFAULT | membros da organizacao (lixeira: quem pode excluir) |
+| `lusha_dm_search_history` | DEFAULT | o proprio usuario |
+| `notifications` | DEFAULT | o proprio usuario |
+| `scrape_dead_letter` | FULL | membros da organizacao |
+| `scrape_jobs` | FULL | membros da organizacao |
+| `scrape_queue` | FULL | membros da organizacao |
+| `scrape_results` | DEFAULT | membros da organizacao |
+| `workflows` | DEFAULT | membros da organizacao (lixeira: quem pode excluir) |
+
+Nao publicar `audit_logs`, `public_api_event_stream`, tabelas de credencial nem de
+telemetria. `scrape_results` nao recebe `REPLICA IDENTITY FULL` (volume). `DELETE` nao passa
+pela RLS no Realtime: com RLS ligada, o registro antigo traz so a chave primaria.
+
+Guardas: `realtimePublicacao.test.ts` (o front assina exatamente a lista) e a secao 35 de
+`scripts/sql/check-auth-gates.sql` (o banco do replay publica exatamente a lista).
+
 ## Consequencias
 - **Positivo**: isolamento garantido pelo banco, nao pelo nome do canal; menos canais que
   a versao original (um por org em vez de um por usuario).
