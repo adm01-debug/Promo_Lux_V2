@@ -13,6 +13,8 @@ import { isTransientFailure, isRateLimited } from "../_shared/retry-classificati
 import { webhookCircuitService, webhookRetryDelayMs } from "../_shared/webhook-backoff.ts";
 import { checkCircuitBreaker, reportFailure, reportSuccess } from "../_shared/circuit-breaker.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoDisparoWebhook } from "./schema.ts";
 
 const MAX_ATTEMPTS = 5;
 const BATCH = 25;
@@ -72,8 +74,13 @@ Deno.serve(async (req) => {
   // (status='success') ou já esgotadas (attempts>=MAX_ATTEMPTS).
   let deliveryIds: string[] | null = null;
   if (req.method === "POST") {
-    const body = await req.json().catch(() => ({}));
-    if (body?.delivery_id) deliveryIds = [body.delivery_id];
+    const validado = await validarCorpo(req, CorpoDisparoWebhook, {
+      escopo: "webhook-dispatcher",
+      headers: corsPara(req),
+      corpoVazioComoObjeto: true,
+    });
+    if (!validado.ok) return validado.resposta;
+    if (validado.dados.delivery_id) deliveryIds = [validado.dados.delivery_id];
   }
 
   // Etapa 032 (G12-2): alem de autenticado, o chamador de usuario precisa ser
