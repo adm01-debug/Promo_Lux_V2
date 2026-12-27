@@ -15,17 +15,10 @@
 // nao finge sucesso.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import webpush from "npm:web-push@3.6.7";
+import { validarCorpo } from "../_shared/contrato.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
-
-interface CorpoEnvio {
-  organization_id?: string;
-  user_ids?: string[];
-  title?: string;
-  body?: string;
-  url?: string;
-  tag?: string;
-}
+import { CorpoEnvioPush } from "./schema.ts";
 
 interface Assinatura {
   id: string;
@@ -64,17 +57,15 @@ Deno.serve(async (req) => {
     auth: { persistSession: false },
   });
 
-  let corpo: CorpoEnvio;
-  try {
-    corpo = (await req.json()) as CorpoEnvio;
-  } catch {
-    return json(400, { error: "Corpo JSON invalido." }, req);
-  }
+  const r = await validarCorpo(req, CorpoEnvioPush, {
+    escopo: "push-send",
+    headers: corsPara(req),
+  });
+  if (!r.ok) return r.resposta;
+  const corpo = r.dados;
 
-  const titulo = (corpo.title ?? "").trim();
-  const texto = (corpo.body ?? "").trim();
-  if (!titulo || !texto)
-    return json(400, { error: "Informe title e body." }, req);
+  const titulo = corpo.title;
+  const texto = corpo.body;
 
   let organizationId = corpo.organization_id ?? null;
   let userIds = corpo.user_ids ?? null;
