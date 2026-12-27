@@ -1,0 +1,55 @@
+# docs:
+#   gatilho: agendado (seg 10:41 UTC) e dispatch, só na main.
+#   prova: migrations (número e nome), funções no ar e última publicação iguais à main.
+#   falha: o job fica vermelho com uma linha por divergência; nada é aplicado, publicado ou apagado.
+#   avisa: issue "[producao] Producao diferente da main", aberta pelo vigia-rotinas.yml.
+name: Producao x main (semanal)
+
+# Sem gatilho de pull request: o segredo do banco nunca chega a código de PR.
+on:
+  schedule:
+    - cron: '41 10 * * 1' # segunda 07:41 em São Paulo, fora do horário dos outros crons do repo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read # ler as execuções do edge-functions-deploy.yml
+
+concurrency:
+  group: producao-x-main
+  cancel-in-progress: false
+
+jobs:
+  comparar:
+    name: Comparar produção com a main
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04 # a imagem já traz o psql 16
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # o histórico diz qual foi o último commit das funções
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+
+      - name: Ler o registro de migrations da produção (transação só de leitura)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_DB_URL:-}" ]; then
+            echo "::error title=Comparação sem alvo::SUPABASE_DB_URL ausente. Nada foi comparado."
+            exit 1
+          fi
+          PGCONNECT_TIMEOUT=15 psql -w -X -q -At -v ON_ERROR_STOP=1 "$SUPABASE_DB_URL" \
+            -c 'begin read only' \
+            -c "select coalesce(json_agg(json_build_object('version', version, 'name', name)), '[]') from supabase_migrations.schema_migrations" \
+            -c 'rollback' > "$RUNNER_TEMP/registro.json"
+
+      - name: Comparar com a main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/inventario/producao-x-main.mjs "$RUNNER_TEMP/registro.json"
