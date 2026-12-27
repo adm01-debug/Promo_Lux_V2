@@ -3,6 +3,10 @@ import { Check, X, Shield, RotateCcw, Loader2, Lock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import {
   ACTIONS, ACTION_LABEL, ENTITIES, ENTITY_LABEL, ROLES, ROLE_DESCRIPTION, ROLE_LABEL,
   PERMISSION_MATRIX, type Action, type AppRole, type Entity,
 } from "@/lib/permissions";
@@ -47,6 +51,12 @@ const FLAG: Record<Action, PermissionFlag> = {
 export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
   const { byKey, toggle, resetToDefault, isLoading } = useRolePermissions();
   const [selectedRole, setSelectedRole] = useState<AppRole>(currentRole ?? "sdr");
+  /**
+   * Restaurar o padrao reescreve a matriz inteira da organizacao (todos os
+   * papeis, nao so o selecionado) e nao tem desfazer, entao o clique abre a
+   * confirmacao em vez de disparar a mutacao.
+   */
+  const [confirmandoReset, setConfirmandoReset] = useState(false);
 
   /** Valor efetivo da célula: banco quando existe, senão o padrão do TS. */
   const valueFor = (entity: Entity, action: Action, role: AppRole): boolean => {
@@ -99,7 +109,7 @@ export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
             size="sm"
             variant="ghost"
             className="h-7 text-xs gap-1.5 text-muted-foreground"
-            onClick={() => resetToDefault.mutate()}
+            onClick={() => setConfirmandoReset(true)}
             disabled={resetToDefault.isPending || isLoading}
           >
             {resetToDefault.isPending
@@ -107,6 +117,29 @@ export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
               : <RotateCcw className="h-3.5 w-3.5" />}
             Restaurar padrão
           </Button>
+
+          <AlertDialog open={confirmandoReset} onOpenChange={setConfirmandoReset}>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Restaurar as permissões padrão?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Todos os ajustes de permissão desta organização serão apagados e
+                  substituídos pelo padrão do sistema — de <span className="font-semibold">todos
+                  os papéis</span>, não só do papel que você está editando. Não é possível
+                  desfazer: quem quiser as regras de antes precisa remontá-las uma a uma.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={() => resetToDefault.mutate()}
+                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                >
+                  Restaurar padrão
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       )}
 
