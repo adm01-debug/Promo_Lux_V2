@@ -47,21 +47,21 @@ GRANT EXECUTE ON FUNCTION public.aal2_se_administrador() TO authenticated, servi
 DROP POLICY IF EXISTS "Admins insert webhooks" ON public.webhooks;
 CREATE POLICY "Admins insert webhooks" ON public.webhooks
   FOR INSERT TO authenticated
-  WITH CHECK (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  WITH CHECK (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
               AND public.aal2_quando_mfa_obrigatorio());
 
 DROP POLICY IF EXISTS "Admins update webhooks" ON public.webhooks;
 CREATE POLICY "Admins update webhooks" ON public.webhooks
   FOR UPDATE TO authenticated
-  USING (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  USING (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
          AND public.aal2_quando_mfa_obrigatorio())
-  WITH CHECK (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  WITH CHECK (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
               AND public.aal2_quando_mfa_obrigatorio());
 
 DROP POLICY IF EXISTS "Admins delete webhooks" ON public.webhooks;
 CREATE POLICY "Admins delete webhooks" ON public.webhooks
   FOR DELETE TO authenticated
-  USING (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  USING (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
          AND public.aal2_quando_mfa_obrigatorio());
 
 -- `org_integrations` tinha uma politica unica para tudo: separa a leitura.
@@ -69,67 +69,67 @@ DROP POLICY IF EXISTS "admins can manage integrations" ON public.org_integration
 DROP POLICY IF EXISTS "admins view integrations" ON public.org_integrations;
 CREATE POLICY "admins view integrations" ON public.org_integrations
   FOR SELECT TO authenticated
-  USING (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role));
+  USING (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role));
 
 DROP POLICY IF EXISTS "admins insert integrations" ON public.org_integrations;
 CREATE POLICY "admins insert integrations" ON public.org_integrations
   FOR INSERT TO authenticated
-  WITH CHECK (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  WITH CHECK (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
               AND public.aal2_quando_mfa_obrigatorio());
 
 DROP POLICY IF EXISTS "admins update integrations" ON public.org_integrations;
 CREATE POLICY "admins update integrations" ON public.org_integrations
   FOR UPDATE TO authenticated
-  USING (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  USING (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
          AND public.aal2_quando_mfa_obrigatorio())
-  WITH CHECK (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  WITH CHECK (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
               AND public.aal2_quando_mfa_obrigatorio());
 
 DROP POLICY IF EXISTS "admins delete integrations" ON public.org_integrations;
 CREATE POLICY "admins delete integrations" ON public.org_integrations
   FOR DELETE TO authenticated
-  USING (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  USING (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
          AND public.aal2_quando_mfa_obrigatorio());
 
 DROP POLICY IF EXISTS "Admins insert role_permissions" ON public.role_permissions;
 CREATE POLICY "Admins insert role_permissions" ON public.role_permissions
   FOR INSERT TO authenticated
-  WITH CHECK (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  WITH CHECK (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
               AND public.aal2_quando_mfa_obrigatorio());
 
 DROP POLICY IF EXISTS "Admins update role_permissions" ON public.role_permissions;
 CREATE POLICY "Admins update role_permissions" ON public.role_permissions
   FOR UPDATE TO authenticated
-  USING (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  USING (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
          AND public.aal2_quando_mfa_obrigatorio())
-  WITH CHECK (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  WITH CHECK (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
               AND public.aal2_quando_mfa_obrigatorio());
 
 DROP POLICY IF EXISTS "Admins delete role_permissions" ON public.role_permissions;
 CREATE POLICY "Admins delete role_permissions" ON public.role_permissions
   FOR DELETE TO authenticated
-  USING (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  USING (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
          AND public.aal2_quando_mfa_obrigatorio());
 
 DROP POLICY IF EXISTS bi_embed_tokens_admin_insert ON public.bi_embed_tokens;
 CREATE POLICY bi_embed_tokens_admin_insert ON public.bi_embed_tokens
   FOR INSERT TO authenticated
-  WITH CHECK (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
-              AND created_by = auth.uid()
+  WITH CHECK (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
+              AND created_by = (select auth.uid())
               AND public.aal2_quando_mfa_obrigatorio());
 
 DROP POLICY IF EXISTS bi_embed_tokens_admin_update ON public.bi_embed_tokens;
 CREATE POLICY bi_embed_tokens_admin_update ON public.bi_embed_tokens
   FOR UPDATE TO authenticated
-  USING (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  USING (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
          AND public.aal2_quando_mfa_obrigatorio())
-  WITH CHECK (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  WITH CHECK (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
               AND public.aal2_quando_mfa_obrigatorio());
 
 DROP POLICY IF EXISTS bi_embed_tokens_admin_delete ON public.bi_embed_tokens;
 CREATE POLICY bi_embed_tokens_admin_delete ON public.bi_embed_tokens
   FOR DELETE TO authenticated
-  USING (public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)
+  USING (public.has_org_role(organization_id, (select auth.uid()), 'admin'::public.app_role)
          AND public.aal2_quando_mfa_obrigatorio());
 
 -- ---------------------------------------------------------------------------
