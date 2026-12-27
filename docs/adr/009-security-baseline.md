@@ -12,7 +12,7 @@ O Supabase linter reporta 20 warnings de segurança no banco. Auditoria em três
 
 ### 1) SECURITY DEFINER abertas: só as listadas, com motivo
 
-Revisão de 2026-12-27 (E017), sobre o replay de todas as migrations: `anon` não executa nenhuma; `authenticated` executa 119 (fora as de gatilho).
+Revisão de 2026-12-27 (E017), sobre o replay de todas as migrations: `anon` não executa nenhuma; `authenticated` executa 119 (fora as de gatilho). A E018 revogou 9 sem chamador: ficam 110.
 
 Critério para uma função ficar aberta a `authenticated`: a tela a chama por `supabase.rpc`, uma função do servidor a chama com o JWT do usuário, ou uma política de acesso, um padrão de coluna ou um gatilho que roda com o papel do usuário depende dela. Em todos os casos a checagem de papel fica dentro da própria função. Função sem nada disso perde o `EXECUTE`.
 
