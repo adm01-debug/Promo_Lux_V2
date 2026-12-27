@@ -79,7 +79,7 @@
 | I05-A1 | Guia do modo simulado descreve um motor que não existe mais | E079 | – |
 | I05-F1 | Resposta da IA na extração de sites não é validada | E076 | – |
 | I05-F10 | Site feito só em JavaScript sempre falha na raspagem | E077 | D22 |
-| I05-F2 | Descoberta de páginas do site existe, mas nenhuma tela usa | E078 | D22 |
+| I05-F2 | Descoberta de páginas do site existe, mas nenhuma tela usa | E078 | D22 — resolvido (botão na ficha) |
 | I05-G7 | Exportar dados em CSV não deixa registro | E177 | – |
 | I05-I15 | Logotipo da empresa nunca carrega | E054 | – |
 | I05-L7 | Busca comum usa um cliente próprio da Lusha | E087 | – |
@@ -178,7 +178,8 @@
 | G02-D8 | Empresa sem CNPJ nunca é reenriquecida | E101 | – |
 | G02-E1 | Passos do workflow não podem ser arrastados | E102 | – |
 | G02-G11 | Notificação push depende de chave no build da Vercel. | E002, E005, E135 | D32 |
-| G02-G6 | Sincronização com CRM descarta em silêncio conta nova do (…) | E086 | D27 |
+| G02-G6 | Sincronização com CRM descarta em silêncio conta nova do (…) | E086 | D27 — parte 1 resolvida (aviso na tela do CRM, botão em "enviar e trazer"); partes 2-3 aguardam D27 |
+| A-111 | Tela do Oráculo concentrada num arquivo só | E109, E110, E111 | E111 resolvida (busca e envio ao funil em componentes próprios); E109/E110 seguem pendentes |
 | G02-G9 | WhatsApp Business e SMS prontos e nunca ligados | E133 | D31 |
 | G02-H10 | Envio da trilha de auditoria para sistema externo pronto e (…) | E133 | D31 |
 | G02-H14 | Teste de invasão externo nunca contratado | E198 | D48 |

@@ -24,6 +24,8 @@ import {
 import { DataError } from "@/components/lux/DataError";
 import { SUGGESTED_DEPARTMENTS_PT } from "@/lib/lusha/departmentMap";
 import { EmailVerifyBadge } from "./EmailVerifyBadge";
+import { OracleSearchCard } from "./OracleSearchCard";
+import { OraclePushCard } from "./OraclePushCard";
 import { cn } from "@/lib/utils";
 import {
   useOraclePreflight,
@@ -183,149 +185,35 @@ export function OracleV2Panel() {
     <div className="space-y-6">
       <VaultHealthBanner data={preflight.data} isLoading={preflight.isLoading} />
 
+      <OracleSearchCard
+        companyName={companyName}
+        onCompanyNameChange={setCompanyName}
+        selectedDepts={selectedDepts}
+        onToggleDept={toggleDept}
+        onSearch={handleSearch}
+        canSearch={canSearch}
+        isSearching={search.isPending}
+        pendingCount={pendingIds.length}
+        onEnrichAll={handleEnrichAll}
+        isEnriching={enrich.isPending}
+      />
+
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary" />
-            Oracle v2 — Busca de decisores (sem crédito Lusha)
-          </CardTitle>
-          <CardDescription>
-            Selecione a empresa e os departamentos. A automação busca os decisores
-            na Lusha (sem consumir crédito) e depois usa o LeadContact para revelar
-            e-mail e telefone.
-          </CardDescription>
+        <CardHeader className="pb-3">
+          <CardTitle className="text-base">Envio ao funil</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="oracle-company">Empresa</Label>
-            <Input
-              id="oracle-company"
-              placeholder="Ex.: Ambev, Vale, Itaú..."
-              value={companyName}
-              onChange={(e) => setCompanyName(e.target.value)}
-              disabled={search.isPending}
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label>Departamentos</Label>
-            <div className="flex flex-wrap gap-2">
-              {SUGGESTED_DEPARTMENTS_PT.map((d) => {
-                const active = selectedDepts.has(d);
-                return (
-                  <Badge
-                    key={d}
-                    variant={active ? "default" : "outline"}
-                    className={cn(
-                      "cursor-pointer transition-colors",
-                      active ? "bg-primary text-primary-foreground" : "hover:bg-muted",
-                    )}
-                    onClick={() => toggleDept(d)}
-                  >
-                    {d}
-                  </Badge>
-                );
-              })}
-            </div>
-          </div>
-
-
-          <div className="space-y-2 rounded-lg border border-dashed p-3">
-            <Label className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Building2 className="h-3.5 w-3.5" />
-              Destino: funil de negócios do LUX (a empresa é opcional)
-            </Label>
-            <div className="space-y-1">
-              <Label htmlFor="crm-company" className="text-xs">Empresa j? cadastrada (opcional)</Label>
-              <Input
-                id="crm-company"
-                placeholder="Deixe vazio para usar o domínio do e-mail do decisor"
-                value={crmCompanyId}
-                onChange={(e) => setCrmCompanyId(e.target.value)}
-              />
-              <p className="text-[11px] text-muted-foreground">
-                Os decisores entram como contatos e abrem um negócio na primeira etapa do funil.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex gap-2 pt-2">
-            <Button onClick={handleSearch} disabled={!canSearch} aria-busy={search.isPending}>
-              {search.isPending ? (
-                <Loader2 className="h-4 w-4 animate-spin mr-2" />
-              ) : (
-                <Search className="h-4 w-4 mr-2" />
-              )}
-              Buscar decisores
-            </Button>
-            {pendingIds.length > 0 && (
-              <Button
-                variant="secondary"
-                onClick={handleEnrichAll}
-                disabled={enrich.isPending}
-                aria-busy={enrich.isPending}
-              >
-                {enrich.isPending ? (
-                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                ) : (
-                  <Sparkles className="h-4 w-4 mr-2" />
-                )}
-                Enriquecer {pendingIds.length} pendente(s)
-              </Button>
-            )}
-            {enrichedIds.length > 0 && (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <span tabIndex={crmPronto ? -1 : 0}>
-                    <Button
-                      variant="default"
-                      onClick={handlePushAll}
-                      disabled={pushCrm.isPending || !crmPronto}
-                      aria-busy={pushCrm.isPending}
-                    >
-                      {pushCrm.isPending ? (
-                        <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                      ) : (
-                        <Building2 className="h-4 w-4 mr-2" />
-                      )}
-                      Enviar {enrichedIds.length} ao funil
-                    </Button>
-                  </span>
-                </TooltipTrigger>
-                <TooltipContent side="top" className="max-w-xs text-xs">
-                  {crmPronto
-                    ? "Cria os contatos enriquecidos desta busca e abre um negócio para cada um (limite de 50 por lote)."
-                    : "Envio bloqueado. Sua conta precisa estar ligada a uma organiza??o."}
-                </TooltipContent>
-              </Tooltip>
-            )}
-            {contacts.length > 0 && (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <span tabIndex={crmPronto ? -1 : 0}>
-                    <Button
-                      variant="outline"
-                      onClick={handlePull}
-                      disabled={pullCrm.isPending || !crmPronto}
-                      aria-busy={pullCrm.isPending}
-                    >
-                      {pullCrm.isPending ? (
-                        <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                      ) : (
-                        <RefreshCw className="h-4 w-4 mr-2" />
-                      )}
-                      Conferir no funil
-                    </Button>
-                  </span>
-                </TooltipTrigger>
-                <TooltipContent side="top" className="max-w-xs text-xs">
-                  {crmPronto
-                    ? "Traz do funil o que a equipe mudou (estagio do negocio e nome). Nao altera e-mail, telefone, cargo nem departamento - esses vem do enriquecimento."
-                    : "Conferencia bloqueada. Sua conta precisa estar ligada a uma organizacao."}
-                </TooltipContent>
-              </Tooltip>
-            )}
-          </div>
+        <CardContent>
+          <OraclePushCard
+            crmCompanyId={crmCompanyId}
+            onCrmCompanyIdChange={setCrmCompanyId}
+            enrichedCount={enrichedIds.length}
+            onPushAll={handlePushAll}
+            isPushing={pushCrm.isPending}
+            contactCount={contacts.length}
+            onPull={handlePull}
+            isPulling={pullCrm.isPending}
+            crmPronto={crmPronto}
+          />
         </CardContent>
       </Card>
 

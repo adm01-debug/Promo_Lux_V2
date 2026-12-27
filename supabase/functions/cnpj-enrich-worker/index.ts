@@ -5,10 +5,15 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { CnpjaClient, type CnpjaError } from "../_shared/cnpja-client.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const CNPJA_API_KEY = Deno.env.get("CNPJA_API_KEY");
+const cnpja = new CnpjaClient();
+
+// Falha de rede/prazo do CNPJa: mesma classificacao das duas funcoes.
+type ErroDeRede = CnpjaError;
 
 const TTL_SUCCESS_MS = 30 * 24 * 60 * 60 * 1000;
 const TTL_NOT_FOUND_MS = 24 * 60 * 60 * 1000;
@@ -68,20 +73,11 @@ function normalize(raw: any, cnpjClean: string) {
   };
 }
 
+// Chamada ao CNPJa pelo cliente unico (`_shared/cnpja-client.ts`, E088):
+// URL, cabecalho e prazo deixam de ser copia local. A politica de fila
+// (recuo, tentativas) continua aqui.
 async function callProvider(cnpjClean: string, useAuth: boolean): Promise<Response> {
-  const url = useAuth
-    ? `https://api.cnpja.com/office/${cnpjClean}`
-    : `https://open.cnpja.com/office/${cnpjClean}`;
-  const ctrl = new AbortController();
-  const to = setTimeout(() => ctrl.abort(), 15_000);
-  try {
-    return await fetch(url, {
-      headers: useAuth
-        ? { Authorization: CNPJA_API_KEY!, Accept: "application/json" }
-        : { Accept: "application/json" },
-      signal: ctrl.signal,
-    });
-  } finally { clearTimeout(to); }
+  return await cnpja.consultar(cnpjClean, { useAuth });
 }
 
 function backoffSeconds(attempts: number): number {
@@ -192,7 +188,9 @@ Deno.serve(async (req) => {
         }).eq("id", job.id);
         summary.completed++;
       } catch (err) {
-        const msg = (err as Error).message ?? String(err);
+        // `err` pode ser `CnpjaError` (rede caiu ou prazo de 15 s estourou) ou
+        // erro de banco. Nos dois casos a resposta e retentar com recuo.
+        const msg = err instanceof Error ? err.message : String(err);
         if (job.attempts >= job.max_attempts) {
           await admin.from("cnpj_enrich_queue").update({
             status: "failed", last_error: msg, source,

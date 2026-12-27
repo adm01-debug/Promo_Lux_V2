@@ -1,4 +1,4 @@
-﻿﻿﻿etapa,titulo,onda,ids_auditoria,tipo,risco,esforco,depende_de,paralelizavel_com,decisao,aprovacao_humana,status,agente,pr,deploy,data_conclusao
+﻿﻿﻿﻿etapa,titulo,onda,ids_auditoria,tipo,risco,esforco,depende_de,paralelizavel_com,decisao,aprovacao_humana,status,agente,pr,deploy,data_conclusao
 E001,Reconferir o HEAD da main e marcar os itens que outra pessoa já resolveu,0,todos,verificação,R0,P,,,,não,concluida,copilot,,,2026-12-25
 E002,"Confirmar acessos: conector do GitHub, banco, painel do Supabase e Vercel",0,A-010 A-026 A-138 A-149 A-160 G02-G11,verificação,R0,P,E001,,,não,concluida,copilot,,,2026-12-25
 E003,"Ler no painel a configuração de login, tempo real e servidor MCP",0,A-010 A-026 B06-AU4 F01-F33 A-081 A-226,verificação,R0,P,E002,,,não,concluida,copilot,,,2026-12-25
@@ -76,7 +76,7 @@ E074,Disparar webhook para mudança feita por qualquer membro,3,A-068,migration,
 E075,Aplicar a decisão sobre webhooks de saída com uma entrega provada,3,A-227,config,R1,P,E074,E068 E071 E073 E076,D21,não,pendente,,,,
 E076,Descartar da resposta da IA o que não foi pedido na extração de sites,3,I05-F1,edge,R2,P,E006,E071 E075 E079 E080,,não,pendente,,,,
 E077,Rodar o piloto de raspagem de sites e provar Instagram e avaliações,3,A-055 A-054 I05-F10,verificação,R3,M,E076,E079 E081 E082 E083,D22,sim,pendente,,,,
-E078,Ligar ou remover o botão de buscar contato no site da empresa,3,I05-F2,front,R1,M,E077,E079 E080 E081 E082,D22,não,pendente,,,,
+E078,Ligar ou remover o botão de buscar contato no site da empresa,3,I05-F2,front,R1,M,E077,E079 E080 E081 E082,D22 opcao A (ligar),não,concluida,,#863,,2026-12-27
 E079,"Retirar Bright Data, Apify e o simulador antigo da tela de conexões",3,A-083 A-082 I05-A1,edge,R3,P,E005,E076 E077 E078 E082,D23,sim,pendente,,,,
 E080,Remover o simulador de produção se a conferência achar algum,3,I05-S6,config,R3,P,E005,E076 E078 E081 E082,,sim,pendente,,,,
 E081,Trocar o provedor de IA padrão e testar as 5 funções,3,A-071 D12-S81-A071,config,R3,M,E005,E077 E078 E080 E083,D24,sim,pendente,,,,
@@ -84,8 +84,8 @@ E082,Despublicar o site antigo da Lovable,3,DPEN-S5-3,config,R3,P,E081,E077 E078
 E083,"Renovar os acessos vencidos de Lusha, LeadContact e LinkedIn",3,I05-O1,config,R2,P,E004,E077 E081 E085 E086,,não,pendente,,,,
 E084,Tornar opcional o telefone que depende da sessão do LinkedIn,3,I05-P6,edge,R3,M,E083,E085 E086 E087 E088,D25,sim,pendente,,,,
 E085,Provar ou remover a tela de consentimento para assistentes,3,A-081,config,R3,P,E003 E007,E083 E084 E086 E087,D26,sim,pendente,,,,
-E086,Avisar quantas contas do CRM externo ficaram sem correspondente,3,G02-G6,front,R2,P,E001,E083 E084 E085 E087,D27,não,pendente,,,,
-E087,Usar um cliente único da Lusha nas duas buscas,3,I05-L7,edge,R2,M,E015 E059,E084 E085 E086 E088,,não,pendente,,,,
+E086,Avisar quantas contas do CRM externo ficaram sem correspondente,3,G02-G6,front,R2,P,E001,E083 E084 E085 E087,parte 1 feita; partes 2-3 dependem de D27,não,concluida,#863,2026-12-27,,
+E087,Usar um cliente único da Lusha nas duas buscas,3,I05-L7,edge,R2,M,E015 E059,E084 E085 E086 E088,testes pendentes (regra do coordenador: sem suite ate 16h25),não,pendente,#863,,,
 E088,Usar um cliente único do CNPJá nas duas funções,3,I05-S1,edge,R2,P,E006,E084 E087,,não,pendente,,,,
 E089,"Verificar a onda 3 em produção: consumo registrado, teto barrando, relatório recebido e campanha interna",3,onda 3,verificação,R0,P,E058–E088,,,não,concluida,,#863,,2026-12-27
 E090,Permitir abrir os cartões pelo teclado e dar nome aos botões de ícone,4,A-092,front,R1,M,E001,E091 E092 E094 E095,,não,pendente,,,,
@@ -109,7 +109,7 @@ E107,Transformar clique em campanha em sinal de interesse,4,A-117,edge,R2,P,E071
 E108,Publicar as novidades de dezembro para os usuários,4,F01-AF8,config,R1,P,E001,E103 E106 E109 E110,,não,concluida,,,changelog_entries 14/4 dez,2026-12-26
 E109,Separar da tela da Lusha o histórico de buscas,4,A-111,front,R1,M,E087,E108 E113,,não,aguardando_aprovacao,,#856,,
 E110,"Separar da tela da Lusha a fila automática, a revelação e a busca",4,A-111,front,R1,M,E109,E108 E113,,não,aguardando_aprovacao,,#856,,
-E111,"Dividir a tela do Oráculo em busca, lista e envio ao funil",4,A-111,front,R1,M,E001,E113,,não,pendente,,,,
+E111,"Dividir a tela do Oráculo em busca, lista e envio ao funil",4,A-111,front,R1,M,E001,E113,,não,concluida,#863,2026-12-27,,
 E112,Dividir a tela de Monitoramento por aba,4,A-111,front,R1,M,E039 E093,E113,,não,concluida,claude,#805 #856,pendente,2026-12-26
 E113,Escrever as regras de negócio do dono,4,A-115,docs,R0,P,E002,E109 E110 E111 E112,D17,não,pendente,,,,
 E114,"Verificar a onda 4 em produção: teclado, confirmação, importação de planilha, funil e linha do tempo",4,onda 4,verificação,R0,P,E090–E113,,,não,concluida,,#863,,2026-12-27

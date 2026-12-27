@@ -5,10 +5,21 @@ import { useActiveOrganization } from "@/contexts/active-org-context";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { RefreshCw, Eye, EyeOff } from "lucide-react";
 import { toast } from "@/lib/aviso";
 import { cn } from "@/lib/utils";
 import type { ConectorCrm } from "./crm-conectores";
+
+interface PullResumo {
+  unmatched?: number;
+}
 
 interface RespostaSync {
   companies_synced: number;
@@ -18,6 +29,18 @@ interface RespostaSync {
   atualizadas?: number;
   failed?: number;
   falhas?: number;
+  /** Presente quando a acao incluiu pull (salesforce e pipedrive). */
+  pull?: PullResumo | null;
+  /** O hubspot devolve o resultado do pull no topo da resposta. */
+  unmatched?: number;
+}
+
+/**
+ * Contas que existem no CRM e nao no LUX. Antes nao apareciam na tela e a conta
+ * nova sumia em silencio (E086). Cada edge expoe o numero num lugar diferente.
+ */
+function contasSemCorrespondente(d: RespostaSync): number {
+  return d.pull?.unmatched ?? d.unmatched ?? 0;
 }
 
 /** Resumo legível da sincronização: cada edge function usa nomes diferentes. */
@@ -25,7 +48,12 @@ function resumoSync(d: RespostaSync): string {
   const criadas = d.created ?? d.criadas ?? 0;
   const atualizadas = d.updated ?? d.atualizadas ?? 0;
   const falhas = d.failed ?? d.falhas ?? 0;
-  return `Sincronizado: ${d.companies_synced} empresas (${criadas} criadas, ${atualizadas} atualizadas, ${falhas} falhas)`;
+  const semCorrespondente = contasSemCorrespondente(d);
+  const aviso =
+    semCorrespondente > 0
+      ? `, ${semCorrespondente} conta(s) do CRM sem correspondente no LUX`
+      : "";
+  return `Sincronizado: ${d.companies_synced} empresas (${criadas} criadas, ${atualizadas} atualizadas, ${falhas} falhas${aviso})`;
 }
 
 /**
@@ -46,8 +74,11 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
   } = conector;
   const { activeOrgId } = useActiveOrganization();
   const qc = useQueryClient();
+  /** "both" e o que faz o pull acontecer e a contagem de contas sem par existir. */
+  const [acao, setAcao] = useState<"push" | "pull" | "both">("both");
   const [valores, setValores] = useState<Record<string, string>>({});
   const [visiveis, setVisiveis] = useState<Record<string, boolean>>({});
+  const [semCorrespondente, setSemCorrespondente] = useState<number | null>(null);
   const chaveQuery = [`${provider}-integration`, activeOrgId];
 
   const { data: integration } = useQuery({
@@ -122,7 +153,7 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
       } = await supabase.auth.getSession();
       if (!session?.access_token) throw new Error("Nao autenticado");
       const res = await supabase.functions.invoke(funcao, {
-        body: { org_id: activeOrgId },
+        body: { org_id: activeOrgId, action: acao },
       });
       if (res.error) throw res.error;
       const corpo = res.data as RespostaSync | { error?: string };
@@ -131,6 +162,8 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
     },
     onSuccess: (data) => {
       qc.invalidateQueries({ queryKey: chaveQuery });
+      const semCorrespondente = contasSemCorrespondente(data);
+      setSemCorrespondente(semCorrespondente);
       toast.success(resumoSync(data));
     },
     onError: (err: Error) =>
@@ -172,6 +205,20 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
         <p className="text-xs text-muted-foreground">
           Ultima sincronizacao:{" "}
           {new Date(integration.last_synced_at).toLocaleString("pt-BR")}
+        </p>
+      )}
+
+      {isConfigured && semCorrespondente !== null && (
+        <p
+          className={
+            semCorrespondente > 0
+              ? "text-xs text-warning-text"
+              : "text-xs text-muted-foreground"
+          }
+        >
+          {semCorrespondente > 0
+            ? `${semCorrespondente} conta(s) do CRM sem correspondente no LUX — elas existem no ${nome} e nao foram importadas.`
+            : "Todas as contas do CRM tem correspondente no LUX."}
         </p>
       )}
 
@@ -240,22 +287,34 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
       </div>
 
       {isConfigured && (
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => syncMutation.mutate()}
-          disabled={syncMutation.isPending}
-          className="gap-2"
-        >
-          <RefreshCw
-            className={cn(
-              "h-3.5 w-3.5",
-              syncMutation.isPending && "animate-spin",
-            )}
-            aria-hidden="true"
-          />
-          Sincronizar agora
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Select value={acao} onValueChange={(v) => setAcao(v as typeof acao)}>
+            <SelectTrigger className="h-8 w-[190px] text-xs" aria-label="O que sincronizar">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="both">Enviar e trazer</SelectItem>
+              <SelectItem value="push">So enviar (LUX para o CRM)</SelectItem>
+              <SelectItem value="pull">So trazer (CRM para o LUX)</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => syncMutation.mutate()}
+            disabled={syncMutation.isPending}
+            className="gap-2"
+          >
+            <RefreshCw
+              className={cn(
+                "h-3.5 w-3.5",
+                syncMutation.isPending && "animate-spin",
+              )}
+              aria-hidden="true"
+            />
+            Sincronizar agora
+          </Button>
+        </div>
       )}
     </div>
   );
