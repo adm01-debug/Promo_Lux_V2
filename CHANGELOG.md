@@ -45,6 +45,7 @@ sem tocar no CHANGELOG.
 
 ### Testado
 
+- **Catraca do log estruturado (E156)**: função de borda nova sem log estruturado reprova; a lista das 55 que ainda não migraram só pode diminuir.
 - **Catraca do formato único de erro (E152)**: função de borda nova sem `respostaDeErro` reprova; a lista das 65 que ainda não migraram só pode diminuir.
 - **Matriz de cenários (E171)**: cada um dos 139 cenários de `docs/qa/02-CENARIOS.md` diz qual teste o cobre hoje; 86 ficam como executados e os 10 sem teste de maior impacto estão listados.
 - **Campanha e webhook (E168)**: testes do portão do disparo manual, da decisão do entregador de webhook para cada resposta, do reenvio manual e do filtro de organização dos proxies; guarda local `scripts/check-rastreio-campanha.sh`.
