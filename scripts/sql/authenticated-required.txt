@@ -14,6 +14,7 @@
 # Ao adicionar um supabase.rpc novo no front, adicione o nome aqui.
 
 aal2_quando_mfa_obrigatorio
+aal2_se_administrador
 accept_org_invite
 admin_apagar_novidade
 admin_conceder_papel_global
