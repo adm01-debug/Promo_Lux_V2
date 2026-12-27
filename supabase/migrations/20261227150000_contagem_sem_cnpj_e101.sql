@@ -8,7 +8,7 @@
 -- A tela precisa do numero exato ao lado do filtro "Sem CNPJ" (a contagem em
 -- memoria so existe no modo demonstracao, porque a lista e paginada de 20 em 20).
 --
--- A regra de "sem CNPJ" aqui e a mesma do front (`temCnpjValido`): 14 digitos
+-- A regra de "sem CNPJ" aqui e a mesma do front (`semCnpj` em CompaniesView e companyFacets): 14 digitos
 -- depois de tirar a pontuacao. Vazio conta como sem CNPJ.
 --
 -- `SECURITY INVOKER` pelo mesmo motivo da 20261217040000: a contagem tem que ser
