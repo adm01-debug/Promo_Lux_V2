@@ -2481,3 +2481,4 @@ ROLLBACK;
 \ir check-metas-ranking.sql
 \ir check-funil.sql
 \ir check-empresa-obrigatoria.sql
+\ir check-aviso-rotina.sql

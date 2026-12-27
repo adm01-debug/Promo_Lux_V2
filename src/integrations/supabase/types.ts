@@ -2272,6 +2272,27 @@ export type Database = {
         }
         Relationships: []
       }
+      cron_http_pedidos: {
+        Row: {
+          request_id: number
+          jobid: number | null
+          jobname: string
+          created_at: string
+        }
+        Insert: {
+          request_id: number
+          jobid?: number | null
+          jobname: string
+          created_at?: string
+        }
+        Update: {
+          request_id?: number
+          jobid?: number | null
+          jobname?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
       cron_job_esperado: {
         Row: {
           jobname: string
