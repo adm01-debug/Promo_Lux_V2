@@ -1,8 +1,8 @@
 # Lusha Intelligence — Integração LUX
 
 > **Criado:** 14/07/2026 | **Atualizado por:** Claude (via MCP)  
-> **Status:** ✅ Implementado. `lusha_contacts` com 12 linhas reais — ver a tabela de evidência em
-> `docs/agentes/servicos-externos.md` e `docs/estado/04-integracoes.md`, que são a fonte atual.
+> **Status:** ✅ Implementado, com contatos gravados em `lusha_contacts`. O estado atual está na tabela de
+> `docs/agentes/servicos-externos.md`; contagens, no retrato da branch `contexto`.
 
 ---
 
@@ -50,7 +50,7 @@ O módulo **Lusha Intelligence** permite que o time comercial da Promo Brindes b
 
 ## 🔧 Configuração
 
-### Variáveis de Ambiente (Lovable Supabase)
+### Segredos (projeto Supabase)
 
 | Variável | Descrição | Status |
 |---------|-----------|--------|
@@ -116,14 +116,14 @@ WHERE servico = 'lusha';
 | `id` | UUID | PK |
 | `session_id` | UUID | FK → lusha_search_sessions |
 | `full_name` | TEXT | Nome completo |
-| `first_name` | TEXT | Primeiro nome (coluna gerada a partir de `full_name`) |
+| `first_name` | TEXT | Primeiro nome. Coluna comum (não é calculada); `lusha-search` grava só `full_name` |
 | `job_title` | TEXT | Cargo |
 | `department_pt` | TEXT | Departamento em PT |
 | `department_en` | TEXT | Departamento em EN (Lusha enum) |
 | `linkedin_url` | TEXT | URL do LinkedIn |
 | `email` | TEXT | Email |
 | `phone_formatted` | TEXT | Telefone formatado BR |
-| `enrichment_status` | TEXT | pending/found/not_found |
+| `enrichment_status` | TEXT | `pending` ao entrar pela busca; `pending_enrichment`, `enriching`, `enriched`, `not_found`, `error*`, `pushing_crm`, `sent_to_crm` etc. Lista completa: constraint `lusha_contacts_enrichment_status_chk` |
 | `raw_lusha_payload` | JSONB | Payload completo da Lusha |
 
 ---

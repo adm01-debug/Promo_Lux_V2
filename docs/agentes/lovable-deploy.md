@@ -35,7 +35,7 @@ Ler quando for confirmar um deploy, mexer em env var, domínio ou deploy de edge
 - Vars `VITE_*` entram no bundle e são **públicas** — nunca segredo com esse prefixo.
 - **Nunca** colocar no front chave de servidor: `SUPABASE_SERVICE_ROLE_KEY`, `LOVABLE_API_KEY`,
   `LUSHA_API_KEY`, `APIFY_*`, `HIKER_API_KEY`, `APOLLO_API_KEY`, `CNPJA_API_KEY`, `GOOGLE_MAPS_API_KEY`,
-  `BITRIX_WEBHOOK_BASE`, `TRACKING_SIGNING_SECRET`, OAuth client secrets. Tudo isso é secret de edge
+  `TRACKING_SIGNING_SECRET`, OAuth client secrets. Tudo isso é secret de edge
   function (`Deno.env.get`) — inventário completo em `docs/estado/04-integracoes.md` §1.
 - Vars usadas pelo front (`src/integrations/supabase/client.ts`): `VITE_SUPABASE_URL` e
   `VITE_SUPABASE_PUBLISHABLE_KEY`. `VITE_SUPABASE_PROJECT_ID` também existe no `.env`.

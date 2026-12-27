@@ -67,19 +67,11 @@ while IFS= read -r arquivo; do
   esac
   LINHAS=$(LC_ALL=C grep -naP "$CONTROLE" "$arquivo" | cut -d: -f1)
   [ -n "$LINHAS" ] || continue
-  # CONTRIBUTING.md esta na PR aberta #834: as 4 linhas quebradas que ele ja tem
-  # ficam toleradas. Uma quinta reprova. Corrigidas as 4, apague a excecao.
-  TOLERADO=0
-  [ "$arquivo" = "CONTRIBUTING.md" ] && TOLERADO=4
-  if [ "$(wc -l <<< "$LINHAS")" -gt "$TOLERADO" ]; then
-    for NUM in $LINHAS; do
-      echo "::error file=$arquivo,line=$NUM::caractere de controle no texto (so tab e quebra de linha)"
-    done
-    ARQUIVOS_COM_FALHA=$((ARQUIVOS_COM_FALHA + 1))
-    FALHOU=1
-  else
-    echo "::warning file=$arquivo::caractere de controle ainda pendente (PR #834) nas linhas: $(echo $LINHAS)"
-  fi
+  for NUM in $LINHAS; do
+    echo "::error file=$arquivo,line=$NUM::caractere de controle no texto (so tab e quebra de linha)"
+  done
+  ARQUIVOS_COM_FALHA=$((ARQUIVOS_COM_FALHA + 1))
+  FALHOU=1
 done <<< "$(git ls-files \
   'src/*.ts' 'src/*.tsx' 'src/*.css' \
   'supabase/*.ts' 'supabase/*.sql' \

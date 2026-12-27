@@ -3,7 +3,7 @@
 Este documento existe para **impedir retrabalho**. O `04-qa-plano-148-300-achados-cenarios.md` é um
 retrato de **2026-11-28** (`main` = `e6143c2`) e ficou defasado: várias linhas marcadas `AUSENTE` já
 estão resolvidas em produção e na `main`. O status vivo do plano é `docs/qa/05-PROGRESSO.md`
-(hoje: **300 de 300 etapas concluídas**).
+(hoje: **300 de 300 etapas concluídas** — leia a [errata](../qa/05-PROGRESSO.md): isso não significa sistema pronto).
 
 ## Como isto foi verificado
 

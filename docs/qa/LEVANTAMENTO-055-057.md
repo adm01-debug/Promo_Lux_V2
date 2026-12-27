@@ -15,6 +15,12 @@ psql "$SUPABASE_DB_URL" -f scripts/sql/levantamento-057-entregas-webhook.sql
 
 ---
 
+> **Atualização de 2026-12-27:** o agendamento citado na etapa 057 já existe (rotina `webhook-dispatcher-1min`,
+> ativa no retrato `docs/contexto/supabase/cron.md` da branch `contexto`), então a pergunta "antes de ligar"
+> ficou para trás. As tabelas abaixo continuam sem valor: exigem leitura em produção, não feita.
+
+---
+
 ## Etapa 055 — jobs importados indevidamente (achado G16-3)
 
 **Consulta:** `scripts/sql/levantamento-055-jobs-importados.sql`

@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useCompanyReviews, useCompanyReviewMutations, type CompanyReview } from "@/hooks/useCompanyReviews";
+import { DataError } from "@/components/lux/DataError";
 import { usePermissions } from "@/hooks/usePermissions";
 import { useConfirm } from "@/hooks/confirm-context";
 import { cn } from "@/lib/utils";
@@ -55,7 +56,7 @@ const Stars = ({ value }: { value: number | null }) => {
 };
 
 export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
-  const { data: reviews = [], isLoading } = useCompanyReviews(companyId, 10);
+  const { data: reviews = [], isLoading, isError, refetch } = useCompanyReviews(companyId, 10);
   const { criar, atualizar, excluir } = useCompanyReviewMutations(companyId);
   const { can } = usePermissions();
   const confirmar = useConfirm();
@@ -188,6 +189,15 @@ export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
       <div className="flex items-center justify-center py-8 text-xs text-muted-foreground gap-2">
         <Loader2 className="h-3.5 w-3.5 animate-spin" /> Carregando avaliações...
       </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <DataError
+        message="Não foi possível carregar as avaliações desta empresa."
+        onRetry={() => void refetch()}
+      />
     );
   }
 
