@@ -6,33 +6,6 @@ import {
 import type { View } from "@/hooks/useNavigationHistory";
 import { HELP_DESTINATIONS } from "@/lib/helpLinks";
 
-export const VIEW_ICONS: Record<View, React.ElementType> = {
-  dashboard: LayoutDashboard,
-  analytics: BarChart3,
-  icp: Target,
-  companies: Building2,
-  intent: Radar,
-  stakeholders: Users,
-  workflows: Workflow,
-  gmaps: MapPin,
-  "scrape-results": Database,
-  map: Globe,
-  campaigns: Mail,
-  "ai-agent": Bot,
-  organizations: Users2,
-  settings: Settings,
-  deals: Kanban,
-  integrations: Webhook,
-  "org-violations": ShieldAlert,
-  "rls-discovery": ShieldCheck,
-  monitoring: Activity,
-  automations: Radio,
-  "recycle-bin": Trash2,
-  suppressions: ShieldOff,
-  lusha: Search,
-  espelho: Truck,
-};
-
 export const VIEW_LABELS: Record<View, string> = {
   dashboard: "Dashboard",
   analytics: "Analytics",
@@ -111,10 +84,15 @@ export const sections = [
       { id: "organizations" as View, label: "Workspaces", icon: Users2 },
       { id: "integrations" as View, label: "API & Webhooks", icon: Webhook },
       { id: "org-violations" as View, label: "Violações de Organização", icon: ShieldAlert },
-      { id: "rls-discovery" as View, label: "RLS Discovery", icon: ShieldCheck },
       { id: "monitoring" as View, label: "Status do Sistema", icon: Activity },
       { id: "recycle-bin" as View, label: "Lixeira", icon: Trash2 },
       { id: "settings" as View, label: "Configurações", icon: Settings },
+    ],
+  },
+  {
+    label: "Laboratório",
+    items: [
+      { id: "rls-discovery" as View, label: "RLS Discovery", icon: ShieldCheck },
     ],
   },
 ];

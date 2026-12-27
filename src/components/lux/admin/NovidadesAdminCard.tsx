@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Megaphone, Pencil, RefreshCw, Save, Trash2, X } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {

@@ -7,7 +7,7 @@ import { Skull, Clock, TrendingUp, RotateCcw, Inbox, Activity, Download, ArrowUp
 import { Area, AreaChart, ReferenceLine, ReferenceDot, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useActiveOrganization } from "@/hooks/useOrganizations";
 import { useDlqAlertSettings, useDlqAlertHistory } from "@/hooks/useDlqAlertSettings";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { downloadCsv } from "@/lib/csv";
 import { usePersistedFilters } from "@/hooks/usePersistedFilters";
 import { computePeriodDelta, computeAlertDots, correlateSpikesWithLogs } from "@/lib/dlq/aggregations";

@@ -287,6 +287,18 @@ describe("avisos de erro nas mutacoes (etapa 216)", () => {
     });
     fireEvent.click(chave);
 
+    // E093: ligar o Chaos agora pede confirmação explícita antes do UPDATE.
+    // O AlertDialog abre em portal, fora do contêiner do painel.
+    const confirmar = await waitFor(() => {
+      const el = Array.from(document.querySelectorAll('[role="alertdialog"] button')).find(
+        (b) => b.textContent?.trim() === "Ligar Chaos",
+      );
+      expect(el).not.toBeUndefined();
+      return el as HTMLButtonElement;
+    });
+    fireEvent.click(confirmar);
+    await waitFor(() => expect(document.querySelector('[role="alertdialog"]')).toBeNull());
+
     await waitFor(() => expect(toast).toHaveBeenCalled());
     const aviso = ultimoAviso();
     expect(aviso.title).toBe("Erro ao ligar ou desligar o chaos");

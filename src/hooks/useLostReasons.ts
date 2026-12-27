@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
@@ -119,11 +119,6 @@ export function useLostReasonStats() {
       return (data ?? []) as LostReasonStat[];
     },
   });
-}
-
-/** Marcador de que o negócio foi perdido — usado no formulário de fechamento. */
-export function isLostStage(stageType: "open" | "won" | "lost" | undefined) {
-  return stageType === "lost";
 }
 
 /** Motivos canônicos semeados quando a organização ainda não tem catálogo. */

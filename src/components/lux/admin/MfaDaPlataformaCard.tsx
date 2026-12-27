@@ -1,5 +1,5 @@
 import { ShieldAlert } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,

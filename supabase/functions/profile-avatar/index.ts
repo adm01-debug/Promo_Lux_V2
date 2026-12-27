@@ -14,14 +14,11 @@
 // antes de gravar - assim trocar PNG por JPG nao deixa arquivo orfao no bucket.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsPara } from "../_shared/cors.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { EntradaAvatar, TIPOS } from "./schema.ts";
 
 const BUCKET = "avatars";
 const MAX_BYTES = 2 * 1024 * 1024;
-const TIPOS: Record<string, string> = {
-  "image/png": "png",
-  "image/jpeg": "jpg",
-  "image/webp": "webp",
-};
 
 function json(req: Request, body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -47,12 +44,12 @@ Deno.serve(async (req) => {
 
   const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
-  let corpo: { action?: string; contentType?: string; base64?: string };
-  try {
-    corpo = await req.json();
-  } catch {
-    return json(req, { error: "json_invalido" }, 400);
-  }
+  const validado = await validarCorpo(req, EntradaAvatar, {
+    escopo: "profile-avatar",
+    headers: corsPara(req),
+  });
+  if (!validado.ok) return validado.resposta;
+  const corpo = validado.dados;
 
   try {
     if (corpo.action === "remove") {
@@ -68,13 +65,7 @@ Deno.serve(async (req) => {
       return json(req, { removed: true });
     }
 
-    if (corpo.action !== "upload") return json(req, { error: "action_invalida" }, 400);
-
-    const ext = TIPOS[corpo.contentType ?? ""];
-    if (!ext) return json(req, { error: "tipo_nao_suportado" }, 415);
-    if (typeof corpo.base64 !== "string" || corpo.base64.length === 0) {
-      return json(req, { error: "arquivo_ausente" }, 400);
-    }
+    const ext = TIPOS[corpo.contentType];
 
     let bytes: Uint8Array;
     try {
