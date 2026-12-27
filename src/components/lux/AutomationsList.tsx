@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { useDemo } from "@/contexts/demo-context";
 import { DEMO_WORKFLOWS } from "@/lib/demoData";
 import { workflowApi } from "@/lib/api/workflows";
+import { tecladoComoBotao } from "@/lib/tecladoDeBotao";
 import { useCan } from "@/hooks/usePermissions";
 import { toast } from "@/hooks/use-toast";
 
@@ -155,6 +156,10 @@ export const AutomationsList = ({ onNavigate }: AutomationsListProps) => {
                   isRunning && config.glow
                 )}
                 onClick={openWorkflows}
+                role="button"
+                tabIndex={0}
+                aria-label={`Abrir automações, ${wf.name}`}
+                onKeyDown={tecladoComoBotao(openWorkflows)}
               >
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-3">
