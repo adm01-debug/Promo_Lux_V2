@@ -12,6 +12,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoCnpjEnrich } from "./schema.ts";
+import { CnpjaClient } from "../_shared/cnpja-client.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -111,25 +112,11 @@ function normalize(raw: CnpjaResponse, cnpjClean: string) {
   };
 }
 
-// ------ shared with worker ------
+// ------ cliente unico do CNPJa (E088) ------
 
-export async function fetchCnpjaProvider(cnpjClean: string, useAuth: boolean, timeoutMs = 15_000) {
-  const url = useAuth
-    ? `https://api.cnpja.com/office/${cnpjClean}`
-    : `https://open.cnpja.com/office/${cnpjClean}`;
-  const controller = new AbortController();
-  const to = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      headers: useAuth
-        ? { Authorization: CNPJA_API_KEY!, Accept: "application/json" }
-        : { Accept: "application/json" },
-      signal: controller.signal,
-    });
-    return res;
-  } finally {
-    clearTimeout(to);
-  }
+// Mantido exportado porque o worker e os testes ja importam este nome.
+export function fetchCnpjaProvider(cnpjClean: string, useAuth: boolean, timeoutMs = 15_000) {
+  return new CnpjaClient({ timeoutMs }).consultar(cnpjClean, { useAuth });
 }
 
 Deno.serve(async (req) => {
