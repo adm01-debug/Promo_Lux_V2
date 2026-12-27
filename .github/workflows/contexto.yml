@@ -40,7 +40,7 @@ on:
       - 'tsconfig*.json'
       - '.github/workflows/**'
   schedule:
-    - cron: '3-59/10 * * * *' # minuto 3: fora do minuto 0 (fila do GitHub) e dos outros crons do repo
+    - cron: '3 * * * *' # de hora em hora, como nos outros repositórios; o push na main já regera na hora
   workflow_dispatch:
     inputs:
       graphify:
