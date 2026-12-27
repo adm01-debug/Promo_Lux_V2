@@ -3,7 +3,9 @@
 -- Primeiro pelo registro-pai, que sempre tem empresa: nota do contato, previsao
 -- do negocio e exportacao da raspagem. Onde nao ha pai, pelo dono da linha, so
 -- quando nao ha o que adivinhar (regra da E053): um unico vinculo (contando os
--- removidos) ativo, ou o dono da empresa. Os demais casos continuam nulos.
+-- removidos) ativo, ou o dono da empresa. A tela apaga o vinculo de quem sai da
+-- empresa, entao quem tem na trilha de auditoria vinculo com outra tambem fica
+-- de fora. Os demais casos continuam nulos.
 -- lusha_dm_search_history ja foi preenchida pela 20261227134006.
 --
 -- Relatorio agendado sem empresa nao era enviado. Ao ganhar empresa ele fica
@@ -71,13 +73,22 @@ BEGIN
   LOOP
     BEGIN
       EXECUTE format($f$
-        WITH vinculo_unico AS (
+        WITH vinculo_atual AS (
           SELECT m.user_id, (array_agg(m.organization_id))[1] AS organization_id
             FROM public.organization_members m
             JOIN public.organizations o ON o.id = m.organization_id
            GROUP BY m.user_id
           HAVING count(*) = 1
              AND bool_and((m.deleted_at IS NULL AND m.scim_active) OR o.owner_id = m.user_id)
+        ), vinculo_unico AS (
+          SELECT v.user_id, v.organization_id
+            FROM vinculo_atual v
+           WHERE NOT EXISTS (
+             SELECT 1 FROM public.audit_logs a
+              CROSS JOIN LATERAL (VALUES (a.old_data), (a.new_data)) AS d(linha)
+              WHERE a.table_name = 'organization_members'
+                AND d.linha->>'user_id' = v.user_id::text
+                AND d.linha->>'organization_id' <> v.organization_id::text)
         ), feitas AS (%s)
         SELECT count(*), string_agg(id::text, ',') FROM feitas
       $f$, _passo.comando) INTO _n, _ids;
