@@ -10,7 +10,7 @@ import { defineTool } from "npm:@lovable.dev/mcp-js@3.7.2";
 import { z } from "npm:zod@^4.6.7";
 
 // src/lib/mcp/supabase.ts
-import { createClient } from "npm:@supabase/supabase-js@2.49.4";
+import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 function supabaseForUser(ctx) {
   const url = process.env.SUPABASE_URL;
   const anonKey = process.env.SUPABASE_PUBLISHABLE_KEY;
