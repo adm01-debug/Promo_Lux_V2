@@ -29,6 +29,14 @@
   },
   "registrations": [
     {
+      "id": "legacy-check-view-security-definer",
+      "kind": "legacy",
+      "files": ["scripts/check-view-security-definer.sh"],
+      "manual": ["bash", "scripts/check-view-security-definer.sh"],
+      "triggers": ["manual"],
+      "reason": "Guarda de banco chamada direto pelos workflows do repositorio; o dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-mcp-bundle-guard",
       "kind": "legacy",
       "files": ["scripts/ci/check-mcp-bundle.mjs"],
