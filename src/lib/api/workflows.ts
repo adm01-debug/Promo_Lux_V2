@@ -8,11 +8,21 @@ export type WorkflowPhase = "scrape" | "enrich" | "ipc_score";
 
 export interface WorkflowStep {
   id: string;
-  type: "source" | "enrich" | "filter" | "action";
+  type:
+    | "scrape"
+    | "enrich"
+    | "filter"
+    | "email"
+    | "wait"
+    | "condition"
+    | "notify"
+    | "webhook"
+    | "tag";
   label: string;
   provider?: string;
   /** Fase do engine que este step liga. Ausente em workflows legados = todas rodam. */
   phase?: WorkflowPhase;
+  config?: Record<string, unknown>;
 }
 
 export interface WorkflowRunResults {
