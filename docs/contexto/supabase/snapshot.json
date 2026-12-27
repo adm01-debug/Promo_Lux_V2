@@ -42866,6 +42866,10 @@
               "hits": 1
             },
             {
+              "file": "scripts/sql/check-perfil-ideal.sql",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useDashboardData.ts",
               "hits": 1
             },
@@ -42878,7 +42882,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -44175,6 +44179,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-perfil-ideal.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/functions/workflow-engine/execucao.ts",
               "hits": 2
             },
@@ -44187,7 +44195,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.calcular_ciclo_de_vida_empresa",
@@ -48469,6 +48477,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-rastreio-campanha.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/functions/campaign-dispatch/index.ts",
               "hits": 4
             },
@@ -48497,7 +48509,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.record_campaign_reply"
