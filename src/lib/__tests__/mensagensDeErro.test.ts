@@ -4,6 +4,7 @@ import {
   textoDoErro,
   traduzirErroTecnico,
 } from "@/lib/mensagensDeErro";
+import { AVISO_MFA_ADMIN } from "@/lib/mfa-policy";
 
 // A-109: erro técnico em inglês não pode chegar ao usuário.
 describe("tradução de erro técnico", () => {
@@ -30,6 +31,12 @@ describe("tradução de erro técnico", () => {
         'new row for relation "deals" violates check constraint "deals_status_check"',
       ),
     ).toBe("Algum valor informado não é aceito pelo sistema.");
+  });
+
+  it("recusa de segundo fator usa o mesmo aviso do portão de cadastro", () => {
+    expect(
+      traduzirErroTecnico("segundo fator obrigatorio para administradores"),
+    ).toBe(AVISO_MFA_ADMIN);
   });
 
   it("traduz falta de permissão sem citar tabela nem política", () => {
