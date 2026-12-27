@@ -121,11 +121,6 @@ export function useLostReasonStats() {
   });
 }
 
-/** Marcador de que o negócio foi perdido — usado no formulário de fechamento. */
-export function isLostStage(stageType: "open" | "won" | "lost" | undefined) {
-  return stageType === "lost";
-}
-
 /** Motivos canônicos semeados quando a organização ainda não tem catálogo. */
 export const DEFAULT_LOST_REASONS: { label: string; category: LostReasonCategory }[] = [
   { label: "Preço acima do orçamento", category: "price" },
