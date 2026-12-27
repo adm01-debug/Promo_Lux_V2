@@ -77,20 +77,7 @@ sem tocar no CHANGELOG.
 - **Diagnóstico do banco**: as visões de extensões e de funções abertas a visitante voltam a mostrar o texto com acentos.
 - **Listas mais leves**: regras de acesso de empresas, contatos, resultados de raspagem, auditoria e avisos identificam o usuário uma vez por consulta; migration nova fora desse padrão reprova.
 - **Aviso de rotina com erro**: aponta a rotina que falhou, cobre recusa, falha de conexão e rotina de banco com erro, e chega ao administrador da plataforma quando nenhuma empresa ligou o alerta.
-<<<<<<< HEAD
-- **Empresa obrigatória**: registro novo de alerta, importação, layout, previsão, exportação, nota de contato, busca de decisores e relatório agendado exige a empresa; sem empresa ativa o layout do painel fica só no navegador.
-- **Automações**: fluxo feito só de ações (e-mail, espera, condição, aviso, webhook, tag) não dispara mais coleta, enriquecimento nem pontuação; o filtro "Mantém quem tem e-mail ou telefone" passa a filtrar de verdade; fluxos antigos não mostram mais "Tipo de passo desconhecido" na coleta e no salvamento.
-- **Segundo fator**: com a exigência ligada, administrador sem o código do autenticador também não grava webhooks, integrações, matriz de papéis e tokens de BI, nem roda as rotinas de administração.
-- **Segundo fator**: com a exigência ligada, administrador sem o código do autenticador também não grava as configurações restritas a administrador (entre elas webhooks, integrações, matriz de papéis, tokens de BI, canais de mensagem, proxies, contas de e-mail, regras de dados pessoais, etapas do funil e equipes) nem roda as rotinas de administração do banco. Gestor e demais perfis não mudam.
-- **Permissões**: perfil de leitura não grava mais passos de automação nem a fila de coleta do Instagram por acesso direto ao banco.
-- **Trava de funções**: função privilegiada nova aberta a usuário logado sem estar na lista revisada passa a ser acusada no CI.
-- **Funções sem uso fechadas**: 9 funções privilegiadas que nada no sistema chama deixaram de responder a usuário logado.
-- **Sino**: avisos de automação (concluída, falhou e passo de notificação) passam a ser gravados e aparecem como "Automação".
-### Adicionado
-- **Empresa obrigatória**: registro novo de alerta, importação, layout, previsão, exportação, nota de contato, busca de decisores e relatório agendado exige a empresa; sem empresa ativa o layout do painel fica só no navegador.
-=======
-- **Empresa obrigatória**: registro novo de alerta, importação, previsão, exportação, nota de contato, busca de decisores e relatório agendado exige a empresa.
->>>>>>> af4f497e3 (fix(banco): layout do painel segue com empresa opcional por ora)
+- **Empresa obrigatória**: registro novo de alerta, importação, previsão, exportação, nota de contato, busca de decisores e relatório agendado exige a empresa; sem empresa ativa o layout do painel fica só no navegador.
 - **Registros sem empresa**: linhas antigas de nota de contato, previsão, exportação, importação, layout, alerta e relatório agendado ganham a empresa quando há vínculo sem ambiguidade; relatório que ganhar empresa fica pausado.
 - **Acesso ao banco**: membro removido perde o papel na organização; rotinas de servidor e de plataforma fechadas para usuário comum; consulta de diagnóstico sem acesso a cofre, login ou chave de serviço. PR #860.
 - **Automações e integrações**: webhook dispara para mudança de qualquer membro e a entrega sai; leitura de sites de terceiros com limite de tamanho; rotina parada deixa de dar alarme falso. PR #860.
@@ -128,6 +115,7 @@ sem tocar no CHANGELOG.
 
 
 - **Produção conferida toda semana**: rotina de leitura compara migrations, funções e última publicação com a `main` e abre issue quando divergir. PR #864.
+- **Guarda das regras de acesso**: o CI testa as demais funções de papel e vínculo, e a conferência diária de produção falha quando uma função de segurança difere da versão do repositório (E009).
 - **Guard do CHANGELOG ligado ao CI**: PR que mexe em `src/`, `supabase/functions/`, `supabase/migrations/` ou `scripts/` sem linha nova em `[Unreleased]` passa a falhar no check `security-scan`. O script `scripts/ci/check-changelog.mjs` existia desde a E193 e o `CONTRIBUTING.md` mandava rodá-lo, mas nenhum workflow o executava; o `doctor --static` do job "Automação local" já acusava esse script órfão. Registrado em `scripts/automation.config.json`, endurecido para não passar em silêncio quando o checkout é raso, e executado só em `pull_request`. PR #834.
 - **Aquecimento de domínio com ritmo por campanha**: o painel de Configurações agora mostra, para cada campanha, o dia da rampa, quantos e-mails saíram hoje e o teto do dia, com barra de progresso (vermelha a partir de 100%). Lê `campaign_warmup_state` por organização; a escrita continua só pelo `consume_warmup_slot`. PR #834.
 - **Nome da empresa no diálogo de edição de decisor**: o diálogo já recebia o nome, mas a busca de decisores nunca preenchia — quem editava via só o registro solto, sem saber de que empresa era. Agora a consulta traz `companies(name)` e o nome aparece no cabeçalho. PR #834.
