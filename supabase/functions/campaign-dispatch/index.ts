@@ -28,6 +28,8 @@ import { personalizarModelo } from "../_shared/template-campanha.ts";
 import { textoDoEnvio } from "../_shared/email-writer.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
+import { validarValor } from "../_shared/contrato.ts";
+import { CorpoConviteOrg } from "./schema.ts";
 
 const BATCH_PER_CAMPAIGN = 25; // limite defensivo por ciclo para respeitar rate limits do provedor
 
@@ -267,13 +269,15 @@ async function enviarConvitePorEmail(
   body: Record<string, unknown>,
   req: Request,
 ): Promise<Response> {
-  const token = typeof body.invite_token === "string" ? body.invite_token.trim() : "";
-  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  const inviteUrl = typeof body.invite_url === "string" ? body.invite_url.trim() : "";
-  const emailValido = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
-  if (!token || !emailValido || !/^https:\/\/.+/i.test(inviteUrl)) {
-    return json(req, { ok: false, error: "invalid_payload" }, 400);
-  }
+  // O corpo ja foi lido pelo handler, entao a validacao recebe o valor.
+  const validado = validarValor(body, CorpoConviteOrg, {
+    escopo: "campaign-dispatch",
+    headers: corsPara(req),
+  });
+  if (!validado.ok) return validado.resposta;
+  const token = validado.dados.invite_token;
+  const email = validado.dados.email;
+  const inviteUrl = validado.dados.invite_url;
 
   const { data: convite, error: conviteErr } = await admin
     .from("organization_invites")

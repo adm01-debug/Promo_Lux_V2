@@ -35,6 +35,11 @@ vi.mock("@/hooks/use-toast", () => ({
   ToastProvider: ({ children }: { children: ReactNode }) => children,
 }));
 
+// E093: o painel de caos pergunta antes de ligar; o teste só exercita o portão.
+vi.mock("@/hooks/useConfirmarAcao", () => ({
+  useConfirmarAcao: () => () => Promise.resolve(true),
+}));
+
 vi.mock("@/hooks/usePermissions", () => ({
   useCan: () => acesso.permitido,
   usePermissions: () => ({

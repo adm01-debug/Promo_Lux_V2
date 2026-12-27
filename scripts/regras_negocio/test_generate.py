@@ -161,3 +161,32 @@ export type Database = {
 
 if __name__ == "__main__":
     unittest.main()
+
+class TabelaFantasmaTests(CurrentSqlSourcesTests):
+    """A-184: nome de tabela inventado em teste ou comentario nao e uso real."""
+
+    def test_nome_em_arquivo_de_teste_nao_conta_como_uso(self):
+        for nome in ("src/a.test.ts", "src/a.unit.mjs", "src/__tests__/a.ts",
+                     "e2e/a.ts", "scripts/ai-context/cenarios.mjs", "src/fixtures/a.ts"):
+            self.write(nome, "db.from('inventada')\n")
+        schema = self.schema()
+        code = {}
+        for f in self.files:
+            info = generator.analyze_code_file(f, self.root)
+            if info:
+                code[info["path"]] = info
+        fluxo = generator.build_dataflow(code, {}, schema)
+        self.assertEqual(fluxo["tables_only_in_code"], [])
+
+    def test_nome_real_em_codigo_de_app_continua_contando(self):
+        self.write("supabase/migrations/1.sql", "create table public.real (id int);")
+        self.write("src/a.ts", "db.from('real').select('*')\n")
+        schema = self.schema()
+        code = {}
+        for f in self.files:
+            info = generator.analyze_code_file(f, self.root)
+            if info:
+                code[info["path"]] = info
+        fluxo = generator.build_dataflow(code, {}, schema)
+        self.assertEqual(fluxo["tables_only_in_code"], [])
+        self.assertIn("real", fluxo["tables"])

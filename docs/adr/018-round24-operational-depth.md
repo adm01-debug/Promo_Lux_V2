@@ -55,3 +55,9 @@ Roda apenas quando `SUPABASE_SERVICE_ROLE_KEY` + `SMOKE_TEST_ORG_ID` estão conf
 
 ## Referências
 ADR-009, ADR-013, ADR-016, ADR-017. Relatório: `public/reports/round24-preflight.json`.
+
+## Reavaliar quando
+
+A fila passar de **5.000 itens pendentes** em um dia
+(`select queue_kind, count(*) from public.fila_processamento where status = 'pendente' group by 1;`) ou quando
+a DLQ acumular mais de **100 mensagens** sem drenagem em 24h. Abaixo disso, a decisão abaixo vale como está.

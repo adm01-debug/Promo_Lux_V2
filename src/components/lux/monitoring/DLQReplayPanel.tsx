@@ -8,7 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Loader2, RefreshCw, RotateCcw, ShieldAlert, Camera, Globe } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { EmptyState } from "@/components/lux/EmptyState";
