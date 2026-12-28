@@ -18,7 +18,7 @@ import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoEnriquecerContato } from "./schema.ts";
 import { getCookie, CookieVaultUnavailable, CookieNotReady } from "../_shared/cookies.ts";
 import { findEmailAll, findPhone, LeadContactError, type FoundEmail, type FoundPhone } from "../_shared/leadcontact-client.ts";
-import { formatPhoneBitrix } from "../_shared/phone-br.ts";
+import { formatPhoneE164 } from "../_shared/phone-br.ts";
 import { checkCircuitBreaker, reportFailure, reportSuccess } from "../_shared/circuit-breaker.ts";
 import { OracleLogger } from "../_shared/oracle-logger.ts";
 import { updateContact } from "../_shared/safe-update.ts";
@@ -285,7 +285,7 @@ async function enrichOne(
   }
   if (coletado.phone && !contact.phone_formatted) {
     updates.phone_raw = coletado.phone.raw;
-    updates.phone_formatted = formatPhoneBitrix(coletado.phone.normalized) ?? coletado.phone.raw;
+    updates.phone_formatted = formatPhoneE164(coletado.phone.normalized) ?? coletado.phone.raw;
     updates.phone_source = "leadcontact";
   }
 

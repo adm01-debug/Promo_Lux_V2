@@ -502,7 +502,6 @@ export const CASOS: CasoDeEndpoint[] = [
       domains: "natura.com.br",
       cache_ttl_hours: "24",
       force_refresh: "true",
-      bitrix_card_id: 42,
       company_linkedin_url: 42,
       organization_id: 42,
     },
@@ -526,7 +525,7 @@ export const CASOS: CasoDeEndpoint[] = [
       contactIds: "ct-1",
       revealEmails: "false",
       revealPhones: 1,
-      metadata: "bitrix",
+      metadata: 42,
     },
     vazios: {
       requestId: "",
@@ -547,8 +546,6 @@ export const CASOS: CasoDeEndpoint[] = [
       departments: "vendas",
       company_id: 42,
       organization_id: 42,
-      bitrix_card_id: 42,
-      bitrix_user_id: 42,
       session_size: "20",
     },
     vazios: {
@@ -676,8 +673,6 @@ export const CASOS: CasoDeEndpoint[] = [
       company_id: 42,
       session_id: 42,
       max_per_department: "25",
-      bitrix_company_id: 42,
-      bitrix_user_id: 42,
     },
     vazios: {
       company_name: "",

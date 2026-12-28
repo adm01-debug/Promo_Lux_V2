@@ -84,7 +84,7 @@ describe("corpo do lusha-reveal", () => {
   it("metadata desconhecido passa, mas nao vira campo tipado", () => {
     const r = CorpoRevelacao.safeParse({
       ...valido,
-      metadata: { bitrix_card_id: "42", qualquer_coisa: 1 },
+      metadata: { chave_conhecida: "42", qualquer_coisa: 1 },
     });
     expect(r.success).toBe(true);
   });

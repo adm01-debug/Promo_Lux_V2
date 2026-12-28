@@ -309,13 +309,11 @@ serve(async (req) => {
   try {
     const {
       domains,
-      bitrix_card_id,
       cache_ttl_hours,
       force_refresh,
       company_linkedin_url,
     } = validado.dados;
     const companyLinkedinUrl = str(company_linkedin_url);
-    const bitrixCardId = str(bitrix_card_id);
     const cleanDomains = Array.from(
       new Set(
         domains
@@ -370,7 +368,6 @@ serve(async (req) => {
 
     log("info", correlationId, "request_received", {
       domains: cleanDomains.length,
-      bitrix_card_id: bitrixCardId,
       cache_ttl_hours: ttlHours,
       force_refresh: skipCache,
     });
@@ -504,7 +501,7 @@ serve(async (req) => {
       }
       const companies = pendingDomains.map((domain, idx) => ({
         domain,
-        clientReferenceId: bitrixCardId ? `${bitrixCardId}-${idx}` : `req-${idx}`,
+        clientReferenceId: `req-${idx}`,
       }));
 
       // ── 3. Chamada Lusha V3 (apenas domínios sem cache) ──
@@ -745,8 +742,7 @@ serve(async (req) => {
               // toda a base pela mesma migração/commit que introduziu o
               // índice parcial em enrichment_status = 'pending_enrichment'.
               enrichment_status: "pending_enrichment",
-              bitrix_card_id: bitrixCardId,
-              confidence_score: 60,
+                      confidence_score: 60,
               raw_lusha_payload: dm,
               linkedin_followers_count: dm.linkedinFollowersCount as number | null,
               linkedin_connections_count: dm.linkedinConnectionsCount as number | null,
@@ -817,7 +813,6 @@ serve(async (req) => {
       endpoint: LUSHA_DM_ENDPOINT,
       operation: LUSHA_DM_OPERATION,
       apiVersion: LUSHA_DM_API_VERSION,
-      bitrixCardId,
       success: true,
       creditsCharged: pendingDomains.length,
       recordsReturned: totalDMs,
