@@ -10,7 +10,7 @@ E008,Conciliar as funções que decidem o vínculo do membro,1,A-015,migration,R
 E009,Barrar no CI função de vínculo diferente da versão oficial,1,A-015,ci,R3,M,E008,E006 E012 E013 E015,,sim,pendente,,,,
 E010,Restringir 5 funções de plataforma e esconder as telas de quem não pode,1,A-014,migration,R3,P,E001,E006 E012 E013 E015,,sim,pendente,,,,
 E011,"Exigir segundo fator para as ações de administrador, com aviso na tela",1,A-009,migration,R3,M,E010,E006 E017 E019 E024,,sim,pendente,,,,
-E012,Travar na matriz as linhas que não obedecem à matriz,1,A-008,front,R1,P,E001,E007 E008 E009 E010,D12,não,pendente,,,,
+E012,Travar na matriz as linhas que não obedecem à matriz,1,A-008,front,R1,P,E001,E007 E008 E009 E010,D12,não,concluida,,#863,,2026-12-28
 E013,Fazer as funções do servidor obedecerem à matriz de permissões,1,A-008,edge,R3,M,E012,E007 E008 E009 E010,D12,sim,pendente,,,,
 E014,Aplicar a matriz de permissões nas tabelas de automação e raspagem,1,A-008,migration,R3,M,E013,E017 E019 E024 E027,D12,sim,pendente,,,,
 E015,"Respeitar a empresa ativa em Lusha, mensagens, e-mail em lote, agenda e push",1,A-017,edge,R2,M,E006,E007 E008 E009 E010,,não,pendente,,,,
@@ -92,7 +92,7 @@ E090,Permitir abrir os cartões pelo teclado e dar nome aos botões de ícone,4,
 E091,Pedir confirmação nas exclusões e oferecer desfazer na tarefa do negócio,4,A-094 G02-Q1,front,R1,M,E001,E090 E093 E094 E095,D28,não,concluida,,#863,,2026-12-28
 E092,Trocar as cores fixas pelos tons do tema e barrar cor nova,4,A-098,front,R1,G,E001,E090 E093 E094 E095,,não,concluida,,#770,,2026-12-26
 E093,Agrupar as ferramentas de engenharia numa aba Laboratório,4,A-103,front,R1,P,E010,E091 E092 E094 E095,D28,não,concluida,,#863,,2026-12-27
-E094,Permitir escolher o ponto central do raio no mapa,4,A-107,front,R1,M,E001,E090 E091 E092 E093,,não,pendente,,,,
+E094,Permitir escolher o ponto central do raio no mapa,4,A-107,front,R1,M,E001,E090 E091 E092 E093,,não,concluida,,#863,,2026-12-28
 E095,Retirar a permissão do navegador para um mapa que não é mais usado,4,A-073,front,R1,P,E001,E090 E091 E092 E093,,não,concluida,,#773,,2026-12-26
 E096,Remover o login antigo da Lovable e 7 sobras de tela sem uso,4,A-110 O23-lovable-index O23-ActionFeedback O23-TableSkeleton O23-VIEW_ICONS O23-getScoreTierLabel O23-isLostStage O23-TIER_LABEL O23-DeliveryStatus,front,R0,P,E001,E099 E100 E101 E102,,não,concluida,,#775,,2026-12-26
 E097,"Remover 9 funcoes e tipos sem uso dos dados e papeis (feito: staleCronNames; pendente de decisao: sanitizeInput/sanitizeEmail, useRecentCompanies, dlqCategoryRetryable, FeatureFlag, WebScrapePaginaDescoberta, atalhos)",4,O23-staleCronNames O23-useRecentCompanies O23-useMembershipAuditLog O23-dlqCategoryRetryable O23-sanitizeInput O23-sanitizeEmail O23-FeatureFlag O23-WebScrapePaginaDescoberta O23-atalhos-de-papel,front,R0,P,E096,E099 E100 E101 E102,,não,aguardando_aprovacao,,#863,,
@@ -165,7 +165,7 @@ E163,Testar busca e revelação da Lusha com clique real,7,A-129,teste,R1,P,E110
 E164,Levar 10 testes de funções para a verificação obrigatória,7,A-133,teste,R1,P,E151,E160 E161 E162 E163,,não,pendente,,,,
 E165,Religar 5 suítes de ponta a ponta paradas,7,I07-37,teste,R1,M,E126 E162,E160 E161 E167 E168,,não,pendente,,,,
 E166,Testar os fluxos principais com usuário logado,7,Q04-284,teste,R3,M,E165,E167 E168 E169,,sim,pendente,,,,
-E167,"Testar enriquecimento de CNPJ, cookie da Lusha e perfil ideal",7,Q04-J3 Q04-J4,teste,R1,M,E088,E165 E166 E168 E169,,não,pendente,,,,
+E167,"Testar enriquecimento de CNPJ, cookie da Lusha e perfil ideal",7,Q04-J3 Q04-J4,teste,R1,M,E088,E165 E166 E168 E169,,não,concluida,,#863,,2026-12-28
 E168,"Testar rastreio de abertura, disparo de campanha e entrega de webhook",7,Q04-J6 Q04-J7,teste,R2,M,E065 E074,E165 E166 E167 E169,,não,pendente,,,,
 E169,"Testar API pública, lixeira e consulta administrativa",7,Q04-J8 Q04-J9,teste,R3,M,E007 E149,E166 E167 E168 E170,,sim,pendente,,,,
 E170,Rodar o isolamento com duas empresas reais de teste,7,R08-62,dado,R3,P,E027 E125,E169 E171 E172,D39,sim,pendente,,,,

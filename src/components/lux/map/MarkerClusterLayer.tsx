@@ -36,8 +36,12 @@ export const MarkerClusterLayer = ({
   const clusterRef = useRef<L.MarkerClusterGroup | null>(null);
   const circuloRef = useRef<L.Circle | null>(null);
   const pinoRef = useRef<L.CircleMarker | null>(null);
+  // Ref espelhando o callback: os handlers do Leaflet são criados uma vez e
+  // não podem enxergar a prop antiga.
   const escolherCentroRef = useRef(onEscolherCentro);
-  escolherCentroRef.current = onEscolherCentro;
+  useEffect(() => {
+    escolherCentroRef.current = onEscolherCentro;
+  }, [onEscolherCentro]);
 
   useEffect(() => {
     if (clusterRef.current) map.removeLayer(clusterRef.current);
