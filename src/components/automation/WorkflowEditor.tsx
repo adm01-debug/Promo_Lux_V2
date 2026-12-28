@@ -15,6 +15,23 @@ import {
   Save,
   Loader2,
 } from "lucide-react";
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  arrayMove,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -405,6 +422,37 @@ function defaultConfig(type: StepType): Record<string, unknown> {
   }
 }
 
+/**
+ * E102: cada passo pode ser arrastado para mudar de posicao. Os botoes subir e
+ * descer continuam na linha, para quem usa teclado ou leitor de tela — o
+ * arrasto usa o `KeyboardSensor` do dnd-kit, mas o botao e o caminho previsivel.
+ */
+function PassoArrastavel({
+  id,
+  readOnly,
+  children,
+}: {
+  id: string;
+  readOnly: boolean;
+  children: React.ReactNode;
+}) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
+    useSortable({ id, disabled: readOnly });
+  return (
+    <div
+      ref={setNodeRef}
+      style={{ transform: CSS.Transform.toString(transform), transition }}
+      className={cn(isDragging && "opacity-60")}
+      {...attributes}
+      {...listeners}
+      data-passo-arrastavel={id}
+      aria-label={`Passo arrastavel ${id}`}
+    >
+      {children}
+    </div>
+  );
+}
+
 export function WorkflowEditor({
   initialSteps = [],
   onSave,
@@ -446,6 +494,30 @@ export function WorkflowEditor({
   const removeStep = useCallback((id: string) => {
     setSteps((prev) => prev.filter((s) => s.id !== id));
   }, []);
+
+  // Arrastar: troca a posicao do passo de origem com o de destino.
+  const reordenarPasso = useCallback((origem: string, destino: string) => {
+    if (origem === destino) return;
+    setSteps((prev) => {
+      const de = prev.findIndex((s) => s.id === origem);
+      const para = prev.findIndex((s) => s.id === destino);
+      if (de < 0 || para < 0) return prev;
+      return arrayMove(prev, de, para);
+    });
+  }, []);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
+
+  const aoTerminarArrasto = useCallback(
+    (evento: DragEndEvent) => {
+      const { active, over } = evento;
+      if (over) reordenarPasso(String(active.id), String(over.id));
+    },
+    [reordenarPasso],
+  );
 
   const moveStep = useCallback((id: string, dir: -1 | 1) => {
     setSteps((prev) => {
@@ -493,13 +565,15 @@ export function WorkflowEditor({
         </div>
       )}
 
+      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={aoTerminarArrasto}>
+      <SortableContext items={steps.map((s) => s.id)} strategy={verticalListSortingStrategy}>
       <div className="space-y-2">
         {steps.map((step, idx) => {
           const meta = STEP_META[step.type];
           const isExpanded = expandedId === step.id;
           return (
+            <PassoArrastavel key={step.id} id={step.id} readOnly={readOnly}>
             <div
-              key={step.id}
               className={cn(
                 "rounded-md border p-2.5",
                 meta.color,
@@ -585,9 +659,12 @@ export function WorkflowEditor({
                 </div>
               )}
             </div>
+            </PassoArrastavel>
           );
         })}
       </div>
+      </SortableContext>
+      </DndContext>
 
       {!readOnly && (
         <div className="space-y-2">
