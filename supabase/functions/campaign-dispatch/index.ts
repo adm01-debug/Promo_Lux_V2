@@ -200,21 +200,37 @@ Deno.serve(async (req) => {
   // agora" de src/components/lux/CampaignsView.tsx, que sempre envia
   // campaign_id.
   if (!isServiceRole) {
-    if (!campaignFilter) return json(req, { ok: false, error: "forbidden_bulk_dispatch" }, 403);
+    // E168: a decisao (403 sem campanha / 404 / 403 de organizacao) virou
+    // `decidirPortaoDeDisparo`, com teste proprio em __tests__/portao.test.ts.
+    if (!campaignFilter) {
+      const negado = decidirPortaoDeDisparo({
+        ehServiceRole: false, campaignFilter, organizacaoDaCampanha: null, temPapelSdr: false,
+      });
+      if (!negado.permitido) return json(req, { ok: false, error: negado.erro }, negado.status);
+    }
     const { data: alvo, error: alvoErr } = await admin
       .from("campaigns")
       .select("organization_id")
       .eq("id", campaignFilter)
       .maybeSingle();
     if (alvoErr) return json(req, { error: alvoErr.message }, 500);
-    if (!alvo) return json(req, { ok: false, error: "campaign_not_found" }, 404);
-    const { data: autorizado, error: permErr } = await admin.rpc("has_org_role", {
-      _org_id: (alvo as { organization_id: string }).organization_id,
-      _user_id: authedUserId!,
-      _min_role: "sdr",
+    const organizacaoDaCampanha = alvo
+      ? (alvo as { organization_id: string }).organization_id
+      : null;
+    let temPapelSdr = false;
+    if (organizacaoDaCampanha) {
+      const { data: autorizado, error: permErr } = await admin.rpc("has_org_role", {
+        _org_id: organizacaoDaCampanha,
+        _user_id: authedUserId!,
+        _min_role: "sdr",
+      });
+      if (permErr) return json(req, { error: permErr.message }, 500);
+      temPapelSdr = !!autorizado;
+    }
+    const portao = decidirPortaoDeDisparo({
+      ehServiceRole: false, campaignFilter, organizacaoDaCampanha, temPapelSdr,
     });
-    if (permErr) return json(req, { error: permErr.message }, 500);
-    if (!autorizado) return json(req, { ok: false, error: "forbidden_organization" }, 403);
+    if (!portao.permitido) return json(req, { ok: false, error: portao.erro }, portao.status);
   }
 
   let cq = admin
