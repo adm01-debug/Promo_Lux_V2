@@ -14,10 +14,10 @@ import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { workflowApi, type Workflow, type WorkflowPhase } from "@/lib/api/workflows";
+import { workflowApi, type Workflow, type WorkflowPhase, type WorkflowStep } from "@/lib/api/workflows";
 import type { Json, Tables } from "@/integrations/supabase/types";
 import { JobDetailsSheet } from "@/components/lux/monitoring/JobDetailsSheet";
-import { WorkflowEditor, type WorkflowStep } from "@/components/automation/WorkflowEditor";
+import { WorkflowEditor } from "@/components/automation/WorkflowEditor";
 import { useDemo } from "@/contexts/demo-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { DEMO_WORKFLOWS } from "@/lib/demoData";
@@ -38,20 +38,15 @@ const stepIcons: Record<string, React.ReactNode> = {
   filter: <Filter className="h-3.5 w-3.5" />,
 };
 
-type DefaultStep = {
-  // E041: mesmos tipos que o motor (`workflow-steps.ts`) e o editor entendem.
-  // `source` e `action` não existem no motor, então o fluxo montado com eles
-  // era ignorado na execução.
-  type: "scrape" | "enrich" | "filter";
-  label: string;
-  provider: string;
-  phase?: WorkflowPhase;
-};
+// E041: mesmos tipos que o motor (`workflow-steps.ts`) e o editor entendem.
+// `source` e `action` não existem no motor, então o fluxo montado com eles
+// era ignorado na execução.
+type DefaultStep = WorkflowStep;
 
 const defaultSteps: DefaultStep[] = [
-  { id: "s1", type: "scrape", label: "Google Maps Scraper", provider: "gmaps.atomicabr", phase: "scrape" },
-  { id: "s2", type: "enrich", label: "Importar & Enriquecer", provider: "Waterfall", phase: "enrich" },
-  { id: "s3", type: "filter", label: "Scoring IPC", provider: "LUX IA", phase: "ipc_score" },
+  { id: "s1", type: "scrape", label: "Google Maps Scraper", provider: "gmaps.atomicabr", phase: "scrape", config: {} },
+  { id: "s2", type: "enrich", label: "Importar & Enriquecer", provider: "Waterfall", phase: "enrich", config: {} },
+  { id: "s3", type: "filter", label: "Scoring IPC", provider: "LUX IA", phase: "ipc_score", config: {} },
 ];
 
 const phaseOptions: { phase: WorkflowPhase; label: string; hint: string }[] = [
@@ -238,7 +233,7 @@ export const WorkflowsView = () => {
     if (!newName.trim()) return;
     if (createMode === "advanced") {
       if (advancedSteps.length === 0) return;
-      createMutation.mutate({ name: newName.trim(), description: newDescription.trim(), steps: advancedSteps as unknown as DefaultStep[], config: {} });
+      createMutation.mutate({ name: newName.trim(), description: newDescription.trim(), steps: advancedSteps, config: {} });
       return;
     }
     if (enabledPhases.length === 0) return;
