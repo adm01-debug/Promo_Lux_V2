@@ -50,6 +50,8 @@
     "inventario:crons": "node scripts/inventario/gerar-crons.mjs",
     "inventario:crons:check": "node scripts/inventario/gerar-crons.mjs --check",
     "inventario:crons:test": "node --test scripts/inventario/crons.unit.mjs",
+    "inventario:testes:check": "node scripts/ci/testes-deno-executados.mjs --check",
+    "inventario:testes:test": "node --test scripts/ci/testes-deno-executados.unit.mjs",
     "lint:ratchet": "node scripts/ci/lint-ratchet.mjs",
     "lint:ratchet:update": "node scripts/ci/lint-ratchet.mjs --update-baseline",
     "lint:ratchet:test": "node --test scripts/ci/lint-ratchet.unit.mjs",
