@@ -44,9 +44,9 @@ const stepIcons: Record<string, React.ReactNode> = {
 type DefaultStep = WorkflowStep;
 
 const defaultSteps: DefaultStep[] = [
-  { id: "s1", type: "scrape", label: "Google Maps Scraper", provider: "gmaps.atomicabr", phase: "scrape" },
-  { id: "s2", type: "enrich", label: "Importar & Enriquecer", provider: "Waterfall", phase: "enrich" },
-  { id: "s3", type: "filter", label: "Scoring IPC", provider: "LUX IA", phase: "ipc_score" },
+  { id: "s1", type: "scrape", label: "Google Maps Scraper", provider: "gmaps.atomicabr", phase: "scrape", config: {} },
+  { id: "s2", type: "enrich", label: "Importar & Enriquecer", provider: "Waterfall", phase: "enrich", config: {} },
+  { id: "s3", type: "filter", label: "Scoring IPC", provider: "LUX IA", phase: "ipc_score", config: {} },
 ];
 
 const phaseOptions: { phase: WorkflowPhase; label: string; hint: string }[] = [

@@ -1,4 +1,4 @@
-import type { WorkflowStep } from "@/components/automation/WorkflowEditor";
+import type { WorkflowPhase, WorkflowStep } from "@/lib/api/workflows";
 
 // Modelos prontos de workflow (gap E8 do `02-gaps-enterprise.md`).
 //
@@ -20,7 +20,7 @@ const passo = (
   id: string,
   type: WorkflowStep["type"],
   label: string,
-  phase: string,
+  phase: WorkflowPhase,
   config: Record<string, unknown>,
 ): WorkflowStep => ({ id, type, label, phase, config });
 
