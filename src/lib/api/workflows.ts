@@ -22,7 +22,8 @@ export interface WorkflowStep {
   provider?: string;
   /** Fase do engine que este step liga. Ausente em workflows legados = todas rodam. */
   phase?: WorkflowPhase;
-  config?: Record<string, unknown>;
+  /** Sempre presente em memoria; ausente em passos legados lidos do banco. */
+  config: Record<string, unknown>;
 }
 
 export interface WorkflowRunResults {

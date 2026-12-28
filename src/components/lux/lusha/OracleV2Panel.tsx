@@ -5,6 +5,9 @@ import { toast } from "@/lib/aviso";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
 import { Button } from "@/components/ui/button";
+=======
+import { Badge } from "@/components/ui/badge";
+>>>>>>> 4e7c46966 (feat(empresas): aviso e atalho para informar o CNPJ na ficha (E101))
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -18,6 +21,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+<<<<<<< HEAD
 import { cn } from "@/lib/utils";
 import {
   useOraclePreflight,
