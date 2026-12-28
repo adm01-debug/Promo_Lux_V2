@@ -66,4 +66,16 @@ describe("dentroDoRaio", () => {
     const d = distanciaKm(sp, rj);
     expect(dentroDoRaio(sp, rj, d + 0.001)).toBe(true);
   });
+
+
+  it("com centro em Curitiba e raio de 50 km, São Paulo fica de fora (E094)", () => {
+    const curitiba = { lat: -25.4284, lng: -49.2733 };
+    const saoPaulo = { lat: -23.5505, lng: -46.6333 };
+    const saoJoseDosPinhais = { lat: -25.5347, lng: -49.2061 };
+
+    expect(dentroDoRaio(curitiba, saoPaulo, 50)).toBe(false);
+    expect(dentroDoRaio(curitiba, saoJoseDosPinhais, 50)).toBe(true);
+    // raio 0 continua sendo "sem limite", isto é, o filtro desligado.
+    expect(dentroDoRaio(curitiba, saoPaulo, 0)).toBe(true);
+  });
 });
