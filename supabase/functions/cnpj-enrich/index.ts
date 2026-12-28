@@ -19,8 +19,6 @@ const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const CNPJA_API_KEY = Deno.env.get("CNPJA_API_KEY");
 
-const TTL_SUCCESS_MS = 30 * 24 * 60 * 60 * 1000; // 30 dias
-const TTL_NOT_FOUND_MS = 24 * 60 * 60 * 1000; // 24h
 const LIMIT_AUTH_RPM = Number(Deno.env.get("CNPJA_LIMIT_RPM") ?? 60);
 const LIMIT_OPEN_RPM = Number(Deno.env.get("CNPJA_OPEN_LIMIT_RPM") ?? 5);
 
@@ -188,31 +186,33 @@ Deno.serve(async (req) => {
       return json(202, { queued: true, job_id: job?.id ?? null, reason: "network_error", trace_id: traceId }, req);
     }
 
-    if (res.status === 404) {
+    const doProvedor = res.ok
+      ? decidirProvedor(res.status)
+      : decidirProvedor(res.status, await res.text().catch(() => ""));
+
+    if (doProvedor.tipo === "not_found") {
       await admin.from("cnpj_enrich_cache").upsert({
         cnpj: cnpjClean, source, status: "not_found", payload: null,
-        expires_at: new Date(Date.now() + TTL_NOT_FOUND_MS).toISOString(),
+        expires_at: new Date(Date.now() + doProvedor.ttlMs).toISOString(),
       });
       return json(404, { error: "cnpj_not_found", trace_id: traceId }, req);
     }
-    if (res.status === 429 || res.status >= 500) {
-      const details = await res.text().catch(() => "");
+    if (doProvedor.tipo === "enfileirar") {
       const { data: job } = await admin.from("cnpj_enrich_queue")
         .insert({
           cnpj: cnpjClean, requested_by: user.id, source,
-          last_error: `provider_${res.status}: ${details.slice(0, 300)}`,
+          last_error: doProvedor.detalhe,
         })
         .select("id").single();
       return json(202, {
         queued: true, job_id: job?.id ?? null,
-        reason: res.status === 429 ? "provider_rate_limited" : "provider_error",
+        reason: doProvedor.motivo === "provedor_sem_vaga" ? "provider_rate_limited" : doProvedor.motivo,
         trace_id: traceId,
       });
     }
-    if (!res.ok) {
-      const details = await res.text().catch(() => "");
-      console.error(JSON.stringify({ level: "error", trace_id: traceId, status: res.status, details }));
-      return json(res.status, { error: "provider_error", status: res.status, trace_id: traceId });
+    if (doProvedor.tipo === "falhar") {
+      console.error(JSON.stringify({ level: "error", trace_id: traceId, status: doProvedor.status }));
+      return json(doProvedor.status, { error: "provider_error", status: doProvedor.status, trace_id: traceId }, req);
     }
 
     const raw = (await res.json()) as CnpjaResponse;
@@ -220,7 +220,7 @@ Deno.serve(async (req) => {
 
     await admin.from("cnpj_enrich_cache").upsert({
       cnpj: cnpjClean, source, status: "success", payload: data,
-      expires_at: new Date(Date.now() + TTL_SUCCESS_MS).toISOString(),
+      expires_at: new Date(Date.now() + doProvedor.ttlMs).toISOString(),
     });
 
     return json(200, { source, data, cached: false, trace_id: traceId }, req);
