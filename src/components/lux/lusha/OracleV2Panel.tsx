@@ -35,27 +35,15 @@ import {
 } from "@/hooks/useOracleV2";
 
 import { useActiveOrganization } from "@/hooks/useOrganizations";
+import type { OracleContact } from "@/components/lux/lusha/oraculo/types";
+import { BuscaDeDecisoresCard } from "@/components/lux/lusha/oraculo/BuscaDeDecisoresCard";
+import { ResultadosDoOraculoList } from "@/components/lux/lusha/oraculo/ResultadosDoOraculoList";
 
 // ============================================================================
 // Oracle v2 Panel — busca decisores + enriquece contatos
 // Sem crédito Lusha pago. Cookies vêm do vault self-hosted.
 // ============================================================================
 
-interface OracleContact {
-  id: string;
-  full_name: string;
-  job_title: string | null;
-  department_en: string | null;
-  linkedin_url: string | null;
-  email: string | null;
-  phone_formatted: string | null;
-  enrichment_status: string | null;
-  last_error: string | null;
-  bitrix_contact_id: string | null;
-  crm_contact_id: string | null;
-  crm_card_id: string | null;
-  card_stage: string | null;
-}
 
 export function OracleV2Panel() {
   const { user } = useAuth();
@@ -339,7 +327,7 @@ export function OracleV2Panel() {
       {pushResult && <PushResultSummary result={pushResult} />}
 
       {sessionId && (
-        <ResultsList
+        <ResultadosDoOraculoList
           contacts={contacts}
           isLoading={contactsQuery.isLoading}
           error={contactsQuery.error}

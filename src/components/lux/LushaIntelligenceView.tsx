@@ -3,20 +3,28 @@ import { useResetOnChange } from "@/hooks/useSyncedState";
 import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Switch } from "@/components/ui/switch";
-import { AlertTriangle, Bell, Building2, CheckCircle2, Clock, Coins, Copy, Download, ExternalLink, Globe, History, Keyboard, Link2, Loader2, RotateCw, Search, Settings2, Sparkles, Trash2, Users2, X, XCircle } from "lucide-react";
+import { AlertTriangle, Bell, Building2, CheckCircle2, Clock, Coins, Copy, Download, ExternalLink, Globe, History, Keyboard, Link2, Loader2, RotateCw, Search, Settings2, Sparkles, Trash2, Users2, X, XCircle, type LucideIcon } from "lucide-react";
 import { downloadCSV } from "@/lib/exportCSV";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 import { filterHistory, formatDurationMs, findRecentDuplicate, buildHistoryCsvRows, type DMHistoryEntry as DMHistoryEntryShared } from "@/components/lux/lusha/historyUtils";
-import { consultarHistoricoLusha, type HistoryQueryBuilder } from "@/components/lux/lusha/historyQuery";
+import { useHistoricoDeBuscas } from "@/components/lux/lusha/historico/useHistoricoDeBuscas";
+import { HistoricoDeBuscasCard } from "@/components/lux/lusha/historico/HistoricoDeBuscasCard";
 import { LushaCookieHealthBanner } from "@/components/lux/lusha/LushaCookieHealthBanner";
 import { OracleV2Panel } from "@/components/lux/lusha/OracleV2Panel";
 import { OracleV2ErrorBoundary } from "@/components/lux/lusha/OracleV2ErrorBoundary";
 import { LushaCreditUsagePanel } from "@/components/lux/lusha/LushaCreditUsagePanel";
 import { OrgCreditBudgetCard } from "@/components/lux/lusha/OrgCreditBudgetCard";
+import { ResultadosDaBuscaTab } from "@/components/lux/lusha/ResultadosDaBuscaTab";
+import { PreferenciasDeNotificacoesDialog } from "@/components/lux/lusha/PreferenciasDeNotificacoesDialog";
+import { CardNovaBusca } from "@/components/lux/lusha/CardNovaBusca";
+import {
+  gravarNotifPrefs,
+  lerNotifPrefs,
+  type NotifPrefs,
+} from "@/components/lux/lusha/notifPrefs";
 import { usePermissions } from "@/hooks/usePermissions";
 import { useFeatureFlag } from "@/hooks/useFeatureFlags";
-import { DEFAULT_LUSHA_NOTIF_PREFS as DEFAULT_NOTIF_PREFS, useLushaNotifPrefs } from "@/hooks/useLushaNotifPrefs";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
@@ -57,6 +65,23 @@ import type {
   DMResponse,
 } from "@/components/lux/lusha/types";
 
+type AbaDoResultado = {
+  valor: "oracle" | "results" | "history" | "credits";
+  icone: LucideIcon;
+  rotulo: string;
+  exigeOracle?: boolean;
+  exigeAdmin?: boolean;
+  contador?: "contacts";
+};
+
+/** Mapa das abas de resultado — ordem e regras de exibição em dados. */
+const ABAS: AbaDoResultado[] = [
+  { valor: "oracle", icone: Sparkles, rotulo: "Oracle v2", exigeOracle: true },
+  { valor: "results", icone: Users2, rotulo: "Resultados (Lusha pago)", contador: "contacts" },
+  { valor: "history", icone: History, rotulo: "Histórico" },
+  { valor: "credits", icone: Coins, rotulo: "Consumo", exigeAdmin: true },
+];
+
 export const LushaIntelligenceView = () => {
   const queryClient = useQueryClient();
   const { activeOrgId } = useActiveOrganization();
@@ -89,441 +114,30 @@ export const LushaIntelligenceView = () => {
   const [rateLimitCountdown, setRateLimitCountdown] = useState<number | null>(null);
   const [copiedLinkedin, setCopiedLinkedin] = useState(false);
 
-  // ── Histórico de buscas por domínio (sincronizado no Supabase) ──
-  type DMHistoryEntry = DMHistoryEntryShared;
-
-  type DMHistoryRow = {
-    id: string;
-    domain: string;
-    linkedin_url: string | null;
-    status: string;
-    decision_makers_count: number;
-    error_message: string | null;
-    duration_ms: number | null;
-    created_at: string;
-    updated_at: string;
-  };
-
-  const rowToEntry = (r: DMHistoryRow): DMHistoryEntry => ({
-    id: r.id,
-    domain: r.domain,
-    linkedin: r.linkedin_url,
-    startedAt: r.created_at,
-    finishedAt: r.updated_at,
-    status: (["done", "failed", "cancelled", "processing", "queued"].includes(r.status)
-      ? r.status
-      : "failed") as DMHistoryEntry["status"],
-    total: r.decision_makers_count ?? 0,
-    message: r.error_message,
-    durationMs: r.duration_ms ?? null,
-  });
-
-  const { data: dmHistory = [] } = useQuery({
-    queryKey: ["lusha-dm-history", activeOrgId],
-    queryFn: async () => {
-      const { data, error } = await consultarHistoricoLusha(
-        supabase.from("lusha_dm_search_history") as unknown as HistoryQueryBuilder,
-        activeOrgId as string,
-      );
-      if (error) throw error;
-      return ((data ?? []) as DMHistoryRow[]).map(rowToEntry);
-    },
-    enabled: !!activeOrgId,
-    staleTime: 30_000,
-  });
-
-  // Sincronização em tempo real entre abas/dispositivos — com debounce para
-  // evitar N refetches quando o backend emite dezenas de eventos em rajada
-  // (auto-retry queue, importações em massa, etc.).
-  useEffect(() => {
-    // ADR-004: canal sem escopo recebe evento de todas as organizacoes. O nome leva o
-    // user_id e o filtro repete o escopo, mesmo com a RLS ja restringindo por user_id.
-    let cancelado = false;
-    let debounceId: ReturnType<typeof setTimeout> | null = null;
-    let canalAtual: ReturnType<typeof supabase.channel> | null = null;
-    const scheduleInvalidate = () => {
-      if (debounceId) clearTimeout(debounceId);
-      debounceId = setTimeout(() => {
-        queryClient.invalidateQueries({ queryKey: ["lusha-dm-history"] });
-      }, 500);
-    };
-
-    void supabase.auth.getUser().then(({ data }) => {
-      const uid = data?.user?.id;
-      if (cancelado || !uid) return;
-      const channel = supabase
-        .channel(`private:${uid}:lusha-dm-history`)
-        .on(
-          "postgres_changes",
-          {
-            event: "*",
-            schema: "public",
-            table: "lusha_dm_search_history",
-            filter: `organization_id=eq.${activeOrgId}`,
-          },
-          scheduleInvalidate,
-        )
-        .subscribe((status) => {
-          if (status !== "SUBSCRIBED" && status !== "CLOSED") {
-            console.warn("[oraculo] realtime channel status:", status);
-          }
-        });
-      canalAtual = channel;
-    });
-
-    return () => {
-      cancelado = true;
-      if (debounceId) clearTimeout(debounceId);
-      if (canalAtual) supabase.removeChannel(canalAtual);
-    };
-  }, [queryClient, activeOrgId]);
-
-  // Ref do id da linha da busca em andamento — permite atualizar o mesmo registro
-  // conforme a busca avança pelas fases (queued → processing → done/failed/cancelled).
-  const currentHistoryIdRef = useRef<string | null>(null);
-
-  const startHistory = useCallback(
-    async (entry: { domain: string; linkedin: string | null }): Promise<string | null> => {
-      try {
-        const { data: userRes } = await supabase.auth.getUser();
-        const uid = userRes?.user?.id;
-        if (!uid) return null;
-        const { data, error } = await supabase
-          .from("lusha_dm_search_history")
-          .insert({
-            user_id: uid,
-            organization_id: activeOrgId,
-            domain: entry.domain,
-            linkedin_url: entry.linkedin,
-            status: "queued",
-            decision_makers_count: 0,
-            duration_ms: 0,
-          })
-          .select("id")
-          .single();
-        if (error) return null;
-        queryClient.invalidateQueries({ queryKey: ["lusha-dm-history"] });
-        return data?.id ?? null;
-      } catch {
-        return null;
-      }
-    },
-    [queryClient, activeOrgId],
-  );
-
-  const updateHistory = useCallback(
-    async (
-      id: string | null,
-      patch: {
-        status: DMHistoryEntry["status"];
-        total?: number;
-        message?: string | null;
-        startedAt?: string;
-      },
-    ) => {
-      if (!id) return;
-      try {
-        const payload: TablesUpdate<"lusha_dm_search_history"> = { status: patch.status };
-        if (patch.total != null) payload.decision_makers_count = patch.total;
-        if (patch.message !== undefined) payload.error_message = patch.message;
-        if (patch.startedAt) {
-          payload.duration_ms = Math.max(0, Date.now() - new Date(patch.startedAt).getTime());
-        }
-        await supabase.from("lusha_dm_search_history").update(payload).eq("id", id);
-        queryClient.invalidateQueries({ queryKey: ["lusha-dm-history"] });
-      } catch {
-        /* silencioso */
-      }
-    },
-    [queryClient],
-  );
-
-  const clearHistory = useCallback(async () => {
-    try {
-      const { data: userRes } = await supabase.auth.getUser();
-      const uid = userRes?.user?.id;
-      if (!uid) return;
-      await supabase.from("lusha_dm_search_history").delete().eq("user_id", uid);
-      queryClient.invalidateQueries({ queryKey: ["lusha-dm-history"] });
-    } catch { /* ignore */ }
-  }, [queryClient]);
-
-  // ── Exclusão individual de item do histórico ──
-  const deleteHistoryEntry = useCallback(async (id: string) => {
-    if (!id) return;
-    try {
-      const { data: userRes } = await supabase.auth.getUser();
-      const uid = userRes?.user?.id;
-      if (!uid) return;
-      const { data, error } = await supabase
-        .from("lusha_dm_search_history")
-        .delete()
-        .eq("id", id)
-        .eq("user_id", uid) // defesa em profundidade além do RLS
-        .select("id");
-      if (error) throw error;
-      exigirLinhaGravada(data, "A entrada não foi encontrada no seu histórico.");
-      queryClient.invalidateQueries({ queryKey: ["lusha-dm-history"] });
-      toast({ title: "Item removido", description: "A entrada foi removida do histórico." });
-    } catch (err) {
-      toast({
-        title: "Falha ao remover",
-        description: err instanceof Error ? err.message : String(err),
-        variant: "destructive",
-      });
-    }
-  }, [queryClient]);
-
-  // ── Estado do dialog de confirmação de exclusão ──
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
-
-  // ── Preferências de notificações (persistidas na conta) ──
-  const [notifPrefs, setNotifPrefs] = useLushaNotifPrefs();
-  const [prefsOpen, setPrefsOpen] = useState(false);
-  const repeatTimersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(new Map());
-  const clearRepeatTimer = useCallback((key: string) => {
-    const t = repeatTimersRef.current.get(key);
-    if (t) { clearInterval(t); repeatTimersRef.current.delete(key); }
-  }, []);
-  useEffect(() => {
-    const onFocus = () => {
-      for (const [, t] of repeatTimersRef.current) clearInterval(t);
-      repeatTimersRef.current.clear();
-    };
-    window.addEventListener("focus", onFocus);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) onFocus(); });
-    return () => window.removeEventListener("focus", onFocus);
-  }, []);
-
-  // ── Notificações de buscas longas ──
-  const [browserNotifPermission, setBrowserNotifPermission] = useState<NotificationPermission>(
-    typeof Notification !== "undefined" ? Notification.permission : "denied",
-  );
-  const requestBrowserNotifPermission = useCallback(async () => {
-    if (typeof Notification === "undefined") {
-      toast({ title: "Notificações indisponíveis", description: "Seu navegador não suporta notificações.", variant: "destructive" });
-      return;
-    }
-    try {
-      const p = await Notification.requestPermission();
-      setBrowserNotifPermission(p);
-      if (p === "granted") {
-        toast({ title: "Notificações ativadas", description: "Você será avisado quando buscas longas terminarem." });
-      }
-    } catch { /* ignore */ }
-  }, []);
-
-  const notifyLongSearch = useCallback(
-    async (params: { domain: string; status: "done" | "failed" | "cancelled"; elapsedMs: number; total?: number; message?: string | null; historyId?: string | null }) => {
-      const { domain: d, status, elapsedMs, total, message, historyId } = params;
-      if (status === "failed" && !notifPrefs.notifyOnFailure) return;
-      if (status === "cancelled" && !notifPrefs.notifyOnCancel) return;
-
-      const isLong = elapsedMs >= notifPrefs.thresholdMs;
-      const wasAway = typeof document !== "undefined" && document.hidden;
-      const shouldNotify = notifPrefs.hiddenTabOnly ? wasAway : (isLong || wasAway);
-      if (!shouldNotify) return;
-
-      const seconds = (elapsedMs / 1000).toFixed(1);
-      const title =
-        status === "done" ? `Busca concluída — ${d}`
-        : status === "failed" ? `Busca falhou — ${d}`
-        : `Busca cancelada — ${d}`;
-      const description =
-        status === "done" ? `${total ?? 0} decisor(es) localizado(s) em ${seconds}s.`
-        : status === "failed" ? `${message ?? "Erro desconhecido"} (após ${seconds}s).`
-        : `Interrompida após ${seconds}s.`;
-
-      // Deep-link direto para o histórico/resultado
-      const deepLink = `/?view=lusha&tab=history${historyId ? `&historyId=${encodeURIComponent(historyId)}` : ""}`;
-
-      const fireNative = () => {
-        try {
-          if (
-            notifPrefs.nativeEnabled &&
-            typeof Notification !== "undefined" &&
-            Notification.permission === "granted"
-          ) {
-            const n = new Notification(title, {
-              body: description,
-              tag: `lusha-dm-${d}`,
-              icon: "/favicon.ico",
-              data: { deepLink },
-            });
-            n.onclick = () => {
-              try {
-                window.focus();
-                n.close();
-                // Notification.onclick roda fora da árvore React → dispara evento
-                // que o app escuta para navegar via react-router (mantém SPA + cache).
-                window.dispatchEvent(new CustomEvent("lux:deep-link", { detail: { url: deepLink } }));
-              } catch {
-                // Se o CustomEvent falhar por qualquer razão, faz hard-nav.
-                window.location.assign(deepLink);
-              }
-            };
-          }
-        } catch { /* ignore */ }
-      };
-      fireNative();
-
-      // Repetição até o usuário focar — chave por historyId (fallback: domínio)
-      // para não sobrescrever timers de buscas concorrentes no mesmo domínio.
-      const timerKey = historyId ?? `dom:${d}`;
-      if (notifPrefs.repeatUntilFocus && document.hidden) {
-        clearRepeatTimer(timerKey);
-        const interval = Math.max(5_000, notifPrefs.repeatIntervalMs);
-        const t = setInterval(() => {
-          if (!document.hidden) { clearRepeatTimer(timerKey); return; }
-          fireNative();
-        }, interval);
-        repeatTimersRef.current.set(timerKey, t);
-      }
-
-      // Centro de notificações do app
-      if (notifPrefs.inAppEnabled) {
-        try {
-          const { data: userRes } = await supabase.auth.getUser();
-          const uid = userRes?.user?.id;
-          if (!uid) return;
-          const { error: insertErr } = await db.from("notifications").insert({
-            user_id: uid,
-            title,
-            message: description,
-            type: status === "failed" ? "system" : "enrichment",
-            metadata: {
-              source: "lusha_dm",
-              domain: d,
-              status,
-              elapsed_ms: elapsedMs,
-              total: total ?? 0,
-              deep_link: deepLink,
-              history_id: historyId ?? null,
-            } as unknown as never,
-          });
-          if (insertErr) {
-            // Loga em dev para diagnosticar RLS / schema drift silenciosos
-            console.warn("[oraculo] falha ao gravar notificação:", insertErr.message);
-          } else {
-            queryClient.invalidateQueries({ queryKey: ["notifications"] });
-            queryClient.invalidateQueries({ queryKey: ["notifications-count"] });
-          }
-        } catch (e) {
-          console.warn("[oraculo] exceção ao gravar notificação:", (e as Error).message);
-        }
-      }
-    },
-    [queryClient, notifPrefs, clearRepeatTimer],
-  );
-
-  // ── Filtros do histórico (persistidos em localStorage) ──
-  const HISTORY_FILTERS_KEY = "oraculo:historyFilters:v1";
-  type PersistedFilters = { q: string; status: "all" | DMHistoryEntry["status"]; from: string; to: string };
-  const loadPersistedFilters = (): PersistedFilters => {
-    try {
-      const raw = localStorage.getItem(HISTORY_FILTERS_KEY);
-      if (!raw) return { q: "", status: "all", from: "", to: "" };
-      const p = JSON.parse(raw) as Partial<PersistedFilters>;
-      const allowedStatus: PersistedFilters["status"][] = ["all", "done", "failed", "cancelled", "processing", "queued"];
-      return {
-        q: typeof p.q === "string" ? p.q : "",
-        status: allowedStatus.includes(p.status as PersistedFilters["status"]) ? (p.status as PersistedFilters["status"]) : "all",
-        from: typeof p.from === "string" ? p.from : "",
-        to: typeof p.to === "string" ? p.to : "",
-      };
-    } catch { return { q: "", status: "all", from: "", to: "" }; }
-  };
-  const initialFilters = loadPersistedFilters();
-  const [historyQ, setHistoryQ] = useState(initialFilters.q);
-  const [historyStatus, setHistoryStatus] = useState<"all" | DMHistoryEntry["status"]>(initialFilters.status);
-  const [historyFrom, setHistoryFrom] = useState<string>(initialFilters.from);
-  const [historyTo, setHistoryTo] = useState<string>(initialFilters.to);
-  useEffect(() => {
-    try {
-      localStorage.setItem(HISTORY_FILTERS_KEY, JSON.stringify({ q: historyQ, status: historyStatus, from: historyFrom, to: historyTo }));
-    } catch { /* quota/private mode — silencioso */ }
-  }, [historyQ, historyStatus, historyFrom, historyTo]);
-
-  const filteredHistory = useMemo(
-    () => filterHistory(dmHistory, { q: historyQ, status: historyStatus, from: historyFrom, to: historyTo }),
-    [dmHistory, historyQ, historyStatus, historyFrom, historyTo],
-  );
-
-  // ── Tempo médio por domínio (apenas buscas concluídas com sucesso) ──
-  const avgDurationByDomain = useMemo(() => {
-    const acc = new Map<string, { total: number; count: number }>();
-    for (const h of dmHistory) {
-      if (h.status !== "done" || !h.durationMs || h.durationMs <= 0) continue;
-      const prev = acc.get(h.domain) ?? { total: 0, count: 0 };
-      prev.total += h.durationMs;
-      prev.count += 1;
-      acc.set(h.domain, prev);
-    }
-    const map = new Map<string, number>();
-    for (const [k, v] of acc.entries()) map.set(k, v.total / v.count);
-    return map;
-  }, [dmHistory]);
-
-  // ── Deep-link: abrir aba de histórico e destacar item quando ?tab=history&historyId=... ──
-  const [searchParams, setSearchParams] = useSearchParams();
-  const oracleV2Enabled = useFeatureFlag("oracle_v2");
-  const { isAdmin } = usePermissions();
-  // A URL e a fonte de verdade da aba/destaque: mudou o parametro, o estado
-  // deriva dele no proprio render.
-  const tabDaUrl = searchParams.get("tab");
-  const historyIdDaUrl = searchParams.get("historyId");
-  const chaveDaUrl = `${tabDaUrl ?? ""}|${historyIdDaUrl ?? ""}`;
-  const [resultsTab, setResultsTab] = useResetOnChange<"oracle" | "results" | "history" | "credits">(
-    chaveDaUrl,
-    () =>
-      tabDaUrl === "history"
-        ? "history"
-        : tabDaUrl === "credits" && isAdmin
-          ? "credits"
-          : oracleV2Enabled
-            ? "oracle"
-            : "results",
-  );
-  const [highlightedHistoryId, setHighlightedHistoryId] = useResetOnChange<string | null>(
-    chaveDaUrl,
-    historyIdDaUrl,
-  );
-  useEffect(() => {
-    if (!highlightedHistoryId) return;
-    // Aguarda a renderização e faz scroll suave até o item
-    const t = setTimeout(() => {
-      const el = document.getElementById(`dm-history-${highlightedHistoryId}`);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 100);
-    // Auto-limpa o destaque após 6s e remove parâmetro da URL
-    const clear = setTimeout(() => {
-      setHighlightedHistoryId(null);
-      const next = new URLSearchParams(searchParams);
-      next.delete("historyId");
-      setSearchParams(next, { replace: true });
-    }, 6000);
-    return () => { clearTimeout(t); clearTimeout(clear); };
-  }, [highlightedHistoryId, searchParams, setSearchParams, setHighlightedHistoryId]);
-
-  const formatDuration = formatDurationMs;
-
-  // ── Detecção de duplicidade recente (últimas 24h) — via utilitário testado ──
-  const recentDuplicate = useMemo(
-    () => findRecentDuplicate(dmHistory, domain),
-    [domain, dmHistory],
-  );
-
-  // ── Exportar histórico filtrado para CSV ──
-  const exportHistoryCsv = useCallback(() => {
-    if (filteredHistory.length === 0) {
-      toast({ title: "Nada para exportar", description: "Ajuste os filtros ou faça buscas antes de exportar." });
-      return;
-    }
-    const rows = buildHistoryCsvRows(filteredHistory);
-    const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-    downloadCSV(rows, `oraculo-historico-${stamp}.csv`);
-    toast({ title: "CSV exportado", description: `${rows.length} linha(s) baixada(s).` });
-  }, [filteredHistory]);
+  // ── Histórico de buscas: leitura, filtros, exportação e CRUD (hook) ──
+  const {
+    dmHistory,
+    filteredHistory,
+    avgDurationByDomain,
+    historyQ,
+    setHistoryQ,
+    historyStatus,
+    setHistoryStatus,
+    historyFrom,
+    setHistoryFrom,
+    historyTo,
+    setHistoryTo,
+    filtrosAtivos,
+    limparFiltros,
+    exportHistoryCsv: exportarHistoricoCsv,
+    recentDuplicate,
+    currentHistoryIdRef,
+    startHistory,
+    updateHistory,
+    clearHistory,
+    deleteHistoryEntry,
+  } = useHistoricoDeBuscas(activeOrgId);
+  const exportHistoryCsv = useCallback(() => exportarHistoricoCsv(downloadCSV), [exportarHistoricoCsv]);
 
   // ── Auto-retry de buscas falhadas (respeita fila + rate-limit) ──
   const [autoRetryEnabled, setAutoRetryEnabled] = useState(false);
@@ -901,6 +515,22 @@ export const LushaIntelligenceView = () => {
       }
     },
   });
+
+  // Preenche o formulário com a entrada do histórico (sem disparar busca).
+  const retomarBusca = useCallback(
+    (h: DMHistoryEntry) => {
+      setDomain(h.domain);
+      setLinkedinCompanyUrl(h.linkedin ?? "");
+      setDomainError(null);
+      setLinkedinError(null);
+    },
+    [setDomain, setLinkedinCompanyUrl],
+  );
+
+  // Preenche o formulário e dispara a busca do zero.
+  const reprocessarBusca = useCallback(() => {
+    setTimeout(() => dmMutation.mutate(), 0);
+  }, [dmMutation]);
 
   // ── Processador do auto-retry: dispara o próximo item da fila quando livre ──
   useEffect(() => {
@@ -1603,267 +1233,35 @@ export const LushaIntelligenceView = () => {
             </div>
           )}
 
-          {/* ── Histórico local de buscas por domínio ── */}
-          {dmHistory.length > 0 && (
-            <div className="rounded-lg border border-border/50 bg-card/40">
-              <div className="flex items-center justify-between px-3 py-2 border-b border-border/40">
-                <div className="flex items-center gap-2 text-sm font-medium">
-                  <History className="h-4 w-4 text-muted-foreground" />
-                  Histórico de buscas{" "}
-                  <span className="text-xs text-muted-foreground font-normal">
-                    ({filteredHistory.length}/{dmHistory.length})
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <label className="flex items-center gap-1.5 text-xs text-muted-foreground cursor-pointer select-none">
-                    <Checkbox
-                      checked={autoRetryEnabled}
-                      onCheckedChange={(v) => setAutoRetryEnabled(v === true)}
-                      className="h-3.5 w-3.5"
-                    />
-                    Auto-retry de falhas
-                  </label>
-                  {browserNotifPermission !== "granted" && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={requestBrowserNotifPermission}
-                      className="h-7 text-xs text-muted-foreground hover:text-primary"
-                      title="Receber notificações do navegador quando buscas longas terminarem"
-                    >
-                      🔔 Ativar notificações
-                    </Button>
-                  )}
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setPrefsOpen(true)}
-                    className="h-7 text-xs text-muted-foreground hover:text-primary"
-                    title="Preferências de notificações"
-                  >
-                    <Settings2 className="h-3 w-3 mr-1" /> Notificações
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={exportHistoryCsv}
-                    className="h-7 text-xs text-muted-foreground hover:text-primary"
-                    title="Exportar histórico filtrado em CSV"
-                  >
-                    <Download className="h-3 w-3 mr-1" /> CSV
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={clearHistory}
-                    className="h-7 text-xs text-muted-foreground hover:text-destructive"
-                    title="Limpar histórico"
-                  >
-                    <Trash2 className="h-3 w-3 mr-1" /> Limpar
-                  </Button>
-                </div>
-              </div>
-
-              {/* Filtros */}
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-2 px-3 py-2 border-b border-border/40 bg-muted/20">
-                <Input
-                  placeholder="Buscar por domínio ou LinkedIn…"
-                  value={historyQ}
-                  onChange={(e) => setHistoryQ(e.target.value)}
-                  className="h-8 text-xs md:col-span-2"
-                />
-                <select
-                  value={historyStatus}
-                  onChange={(e) => setHistoryStatus(e.target.value as typeof historyStatus)}
-                  className="h-8 rounded-md border border-input bg-background px-2 text-xs"
-                  aria-label="Filtrar por status"
-                >
-                  <option value="all">Todos os status</option>
-                  <option value="done">Concluído</option>
-                  <option value="failed">Falhou</option>
-                  <option value="cancelled">Cancelado</option>
-                  <option value="processing">Processando</option>
-                  <option value="queued">Em fila</option>
-                </select>
-                <div className="flex items-center gap-1">
-                  <Input
-                    type="date"
-                    value={historyFrom}
-                    onChange={(e) => setHistoryFrom(e.target.value)}
-                    className="h-8 text-xs"
-                    aria-label="Data inicial"
-                  />
-                  <span className="text-xs text-muted-foreground">→</span>
-                  <Input
-                    type="date"
-                    value={historyTo}
-                    onChange={(e) => setHistoryTo(e.target.value)}
-                    className="h-8 text-xs"
-                    aria-label="Data final"
-                  />
-                </div>
-              </div>
-
-              {(historyQ || historyStatus !== "all" || historyFrom || historyTo) && (
-                <div className="flex items-center justify-between gap-2 px-3 py-1.5 border-b border-border/40 bg-muted/10 text-xs text-muted-foreground">
-                  <span>
-                    Mostrando <strong className="text-foreground">{filteredHistory.length}</strong> de {dmHistory.length}
-                    {" · "}filtros ativos
-                  </span>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    className="h-6 text-xs"
-                    onClick={() => { setHistoryQ(""); setHistoryStatus("all"); setHistoryFrom(""); setHistoryTo(""); }}
-                  >
-                    <X className="h-3 w-3 mr-1" /> Limpar filtros
-                  </Button>
-                </div>
-              )}
-
-              <ScrollArea className="max-h-64">
-                {filteredHistory.length === 0 ? (
-                  <div className="px-3 py-6 text-center text-xs text-muted-foreground">
-                    Nenhum item corresponde aos filtros atuais.
-                  </div>
-                ) : (
-
-                  <ul className="divide-y divide-border/40">
-                    {filteredHistory.map((h) => {
-                      const badge =
-                        h.status === "done"
-                          ? { cls: "bg-success/15 text-success-text border-success/30", label: "Concluído", Icon: CheckCircle2 }
-                          : h.status === "cancelled"
-                          ? { cls: "bg-muted text-muted-foreground border-border/50", label: "Cancelado", Icon: X }
-                          : h.status === "processing"
-                          ? { cls: "bg-primary/15 text-primary border-primary/30", label: "Processando", Icon: Loader2 }
-                          : h.status === "queued"
-                          ? { cls: "bg-warning/15 text-warning-text border-warning/30", label: "Em fila", Icon: Clock }
-                          : { cls: "bg-destructive/15 text-destructive border-destructive/30", label: "Falhou", Icon: XCircle };
-                      const queuedForRetry = autoRetryQueue.includes(h.domain);
-                      return (
-                        <li
-                          key={h.id}
-                          id={`dm-history-${h.id}`}
-                          className={`flex items-center justify-between gap-3 px-3 py-2 text-sm transition-colors ${
-                            highlightedHistoryId === h.id ? "bg-primary/10 ring-1 ring-primary/40" : ""
-                          }`}
-                        >
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <Globe className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                              <span className="font-medium truncate">{h.domain}</span>
-                              <Badge variant="outline" className={`text-[10px] px-1.5 py-0 ${badge.cls}`}>
-                                <badge.Icon className="h-3 w-3 mr-1" />
-                                {badge.label}
-                              </Badge>
-                              {h.status === "done" && (
-                                <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
-                                  {h.total} decisor{h.total === 1 ? "" : "es"}
-                                </Badge>
-                              )}
-                              {h.durationMs != null && h.durationMs > 0 && (h.status === "done" || h.status === "failed" || h.status === "cancelled") && (
-                                <Badge
-                                  variant="outline"
-                                  className="text-[10px] px-1.5 py-0 border-border/60 text-muted-foreground"
-                                  title="duration_ms desta busca"
-                                >
-                                  <Clock className="h-3 w-3 mr-1" /> {formatDuration(h.durationMs)}
-                                </Badge>
-                              )}
-                              {queuedForRetry && (
-                                <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-primary/40 text-primary">
-                                  <Clock className="h-3 w-3 mr-1" /> Aguardando retry
-                                </Badge>
-                              )}
-                            </div>
-                            <div className="text-xs text-muted-foreground mt-0.5 truncate">
-                              {formatDistanceToNow(new Date(h.finishedAt), { addSuffix: true, locale: ptBR })}
-                              {avgDurationByDomain.get(h.domain) != null && (
-                                <> · <span title="Tempo médio deste domínio">μ {formatDuration(avgDurationByDomain.get(h.domain) ?? null)}</span></>
-                              )}
-                              {h.linkedin && <> · <span className="truncate">{h.linkedin}</span></>}
-                              {h.message && <> · <span className="text-destructive/80">{h.message}</span></>}
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-1 shrink-0">
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="sm"
-                              className="h-7 text-xs"
-                              title="Preencher campos com este domínio"
-                              onClick={() => {
-                                setDomain(h.domain);
-                                setLinkedinCompanyUrl(h.linkedin ?? "");
-                                setDomainError(null);
-                                setLinkedinError(null);
-                              }}
-                            >
-                              Retomar
-                            </Button>
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              className="h-7 text-xs"
-                              title="Preencher e buscar novamente"
-                              disabled={dmMutation.isPending || (rateLimitCountdown != null && rateLimitCountdown > 0)}
-                              onClick={() => {
-                                setDomain(h.domain);
-                                setLinkedinCompanyUrl(h.linkedin ?? "");
-                                setDomainError(null);
-                                setLinkedinError(null);
-                                setTimeout(() => dmMutation.mutate(), 0);
-                              }}
-                            >
-                              <RotateCw className="h-3 w-3 mr-1" /> Reprocessar
-                            </Button>
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon"
-                              className="h-7 w-7 text-muted-foreground hover:text-foreground"
-                              title="Copiar deep-link deste resultado"
-                              aria-label="Copiar o link direto deste resultado"
-                              onClick={async () => {
-                                const url = `${window.location.origin}/?view=lusha&tab=history&historyId=${encodeURIComponent(h.id)}`;
-                                try {
-                                  await navigator.clipboard.writeText(url);
-                                  toast({ title: "Link copiado", description: "Cole em qualquer lugar para abrir este resultado." });
-                                } catch {
-                                  toast({ title: "Falha ao copiar", description: "Copie manualmente: " + url, variant: "destructive" });
-                                }
-                              }}
-                            >
-                              <Link2 className="h-3.5 w-3.5" />
-                            </Button>
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon"
-                              className="h-7 w-7 text-muted-foreground hover:text-destructive"
-                              title="Excluir esta entrada do histórico"
-                              aria-label="Excluir esta entrada do histórico"
-                              onClick={() => setConfirmDeleteId(h.id)}
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </Button>
-
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </ScrollArea>
-            </div>
-          )}
+                    <HistoricoDeBuscasCard
+            dmHistory={dmHistory}
+            filteredHistory={filteredHistory}
+            avgDurationByDomain={avgDurationByDomain}
+            historyQ={historyQ}
+            setHistoryQ={setHistoryQ}
+            historyStatus={historyStatus}
+            setHistoryStatus={setHistoryStatus}
+            historyFrom={historyFrom}
+            setHistoryFrom={setHistoryFrom}
+            historyTo={historyTo}
+            setHistoryTo={setHistoryTo}
+            filtrosAtivos={filtrosAtivos}
+            limparFiltros={limparFiltros}
+            exportHistoryCsv={() => exportHistoryCsv(downloadCSV)}
+            autoRetryEnabled={autoRetryEnabled}
+            setAutoRetryEnabled={setAutoRetryEnabled}
+            autoRetryQueue={autoRetryQueue}
+            browserNotifPermission={browserNotifPermission}
+            requestBrowserNotifPermission={requestBrowserNotifPermission}
+            onAbrirPreferencias={() => setPrefsOpen(true)}
+            onLimparHistorico={clearHistory}
+            onExcluirEntrada={setConfirmDeleteId}
+            onRetomar={retomarBusca}
+            onReprocessar={reprocessarBusca}
+            buscaEmAndamento={dmMutation.isPending}
+            rateLimitCountdown={rateLimitCountdown}
+            highlightedHistoryId={highlightedHistoryId}
+          />
 
           {dmMutation.isPending && (
             <div className="space-y-2">
@@ -1894,128 +1292,34 @@ export const LushaIntelligenceView = () => {
       </Card>
 
       {/* Card de busca */}
-      <Card className="border-border/60 bg-card/60 backdrop-blur-sm">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Search className="h-4 w-4 text-primary" />
-            Nova busca
-          </CardTitle>
-          <CardDescription>
-            Selecione a empresa alvo e um ou mais departamentos para localizar decisores.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          {/* Empresa */}
-          <div className="space-y-2">
-            <Label htmlFor="lusha-company">Nome da empresa</Label>
-            <div className="relative">
-              <Building2 className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                id="lusha-company"
-                value={companyName}
-                onChange={(e) => setCompanyName(e.target.value)}
-                placeholder="Ex: Nestlé, Ambev, Lactalis..."
-                className="pl-9"
-                disabled={searchMutation.isPending}
-              />
-            </div>
-          </div>
-
-          {/* Departamentos */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <Label>Departamentos {totalSelected > 0 && <span className="text-muted-foreground font-normal">({totalSelected} selecionado{totalSelected > 1 ? "s" : ""})</span>}</Label>
-              {totalSelected > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setSelectedDepts(new Set())}
-                  className="text-xs text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  Limpar seleção
-                </button>
-              )}
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {groupsMemo.map((group) => (
-                <div
-                  key={group.label}
-                  className="rounded-xl border border-border/50 bg-background/40 p-3 space-y-2"
-                >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                    {group.label}
-                  </p>
-                  <div className="space-y-1.5">
-                    {group.items.map((item) => {
-                      const id = `dept-${item}`;
-                      const checked = selectedDepts.has(item);
-                      return (
-                        <label
-                          key={item}
-                          htmlFor={id}
-                          className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-muted/50 cursor-pointer transition-colors"
-                        >
-                          <Checkbox
-                            id={id}
-                            checked={checked}
-                            onCheckedChange={(c) => toggleDept(item, c === true)}
-                            disabled={searchMutation.isPending}
-                          />
-                          <span className="text-sm">{item}</span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Ação */}
-          <div className="flex items-center justify-end gap-3">
-            <Button
-              onClick={() => searchMutation.mutate()}
-              disabled={!canSearch}
-              className="min-w-[180px]"
-            >
-              {searchMutation.isPending ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Buscando decisores...
-                </>
-              ) : (
-                <>
-                  <Search className="mr-2 h-4 w-4" />
-                  Buscar Decisores
-                </>
-              )}
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+      <CardNovaBusca
+        companyName={companyName}
+        setCompanyName={setCompanyName}
+        selectedDepts={selectedDepts}
+        toggleDept={toggleDept}
+        totalSelected={totalSelected}
+        limparSelecao={() => setSelectedDepts(new Set())}
+        grupos={groupsMemo}
+        buscando={searchMutation.isPending}
+        podeBuscar={canSearch}
+        onBuscar={() => searchMutation.mutate()}
+      />
 
       {/* Resultados / Histórico */}
       <Tabs value={resultsTab} onValueChange={(v) => setResultsTab(v as "oracle" | "results" | "history" | "credits")} className="space-y-4">
         <TabsList>
-          {oracleV2Enabled && (
-            <TabsTrigger value="oracle" className="gap-2">
-              <Sparkles className="h-4 w-4" /> Oracle v2 <Badge variant="secondary" className="ml-1">grátis</Badge>
-            </TabsTrigger>
-          )}
-          <TabsTrigger value="results" className="gap-2">
-            <Users2 className="h-4 w-4" /> Resultados (Lusha pago)
-            {contacts.length > 0 && (
-              <Badge variant="secondary" className="ml-1">{contacts.length}</Badge>
-            )}
-          </TabsTrigger>
-          <TabsTrigger value="history" className="gap-2">
-            <History className="h-4 w-4" /> Histórico
-          </TabsTrigger>
-          {isAdmin && (
-            <TabsTrigger value="credits" className="gap-2">
-              <Coins className="h-4 w-4" /> Consumo
-            </TabsTrigger>
-          )}
+          {ABAS.map(({ valor, icone: Icone, rotulo, exigeOracle, exigeAdmin, contador }) => {
+            if (exigeOracle && !oracleV2Enabled) return null;
+            if (exigeAdmin && !isAdmin) return null;
+            const total = contador === "contacts" ? contacts.length : 0;
+            return (
+              <TabsTrigger key={valor} value={valor} className="gap-2">
+                <Icone className="h-4 w-4" /> {rotulo}
+                {rotulo === "Oracle v2" && <Badge variant="secondary" className="ml-1">grátis</Badge>}
+                {total > 0 && <Badge variant="secondary" className="ml-1">{total}</Badge>}
+              </TabsTrigger>
+            );
+          })}
         </TabsList>
 
         {oracleV2Enabled && (
@@ -2027,80 +1331,12 @@ export const LushaIntelligenceView = () => {
         )}
 
         <TabsContent value="results">
-          <Card className="border-border/60 bg-card/60 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="text-base">
-                {lastResult
-                  ? `Decisores de ${lastResult.company_resolved}`
-                  : activeSessionId
-                    ? "Decisores da última sessão"
-                    : "Nenhuma busca ainda"}
-              </CardTitle>
-              {lastResult?.departments_skipped && lastResult.departments_skipped.length > 0 && (
-                <CardDescription className="text-warning-text">
-                  Departamentos não mapeados: {lastResult.departments_skipped.join(", ")}
-                </CardDescription>
-              )}
-            </CardHeader>
-            <CardContent>
-              {loadingContacts ? (
-                <div className="flex items-center justify-center py-12 text-muted-foreground">
-                  <Loader2 className="h-5 w-5 animate-spin mr-2" />
-                  Carregando contatos...
-                </div>
-              ) : contacts.length === 0 ? (
-                <div className="text-center py-12 text-muted-foreground text-sm">
-                  Execute uma busca para ver decisores aqui.
-                </div>
-              ) : (
-                <div className="rounded-lg border border-border/50 overflow-hidden">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Nome</TableHead>
-                        <TableHead>Cargo</TableHead>
-                        <TableHead>Departamento</TableHead>
-                        <TableHead>LinkedIn</TableHead>
-                        <TableHead className="text-right">Status</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {contacts.map((c) => (
-                        <TableRow key={c.id}>
-                          <TableCell className="font-medium">{c.full_name}</TableCell>
-                          <TableCell className="text-muted-foreground">{c.job_title ?? "—"}</TableCell>
-                          <TableCell>
-                            {c.department_pt ? (
-                              <Badge variant="outline" className="border-border/50">
-                                {c.department_pt}
-                              </Badge>
-                            ) : "—"}
-                          </TableCell>
-                          <TableCell>
-                            {c.linkedin_url ? (
-                              <a
-                                href={c.linkedin_url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-primary hover:underline text-sm"
-                              >
-                                Perfil <ExternalLink className="h-3 w-3" />
-                              </a>
-                            ) : (
-                              <span className="text-muted-foreground text-sm">—</span>
-                            )}
-                          </TableCell>
-                          <TableCell className="text-right">
-                            <StatusBadge status={c.enrichment_status} />
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+          <ResultadosDaBuscaTab
+            lastResult={lastResult}
+            activeSessionId={activeSessionId}
+            loadingContacts={loadingContacts}
+            contacts={contacts}
+          />
         </TabsContent>
 
         <TabsContent value="history">
@@ -2140,139 +1376,14 @@ export const LushaIntelligenceView = () => {
         </AlertDialogContent>
       </AlertDialog>
 
-      {/* Preferências de notificações */}
-      <Dialog open={prefsOpen} onOpenChange={setPrefsOpen}>
-        <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Bell className="h-4 w-4 text-primary" /> Preferências de notificações
-            </DialogTitle>
-            <DialogDescription>
-              Controle como você é avisado quando uma busca termina.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="space-y-4 py-2">
-            {/* Canais */}
-            <div className="space-y-3">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Canais</p>
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <Label className="text-sm">Notificação nativa do navegador</Label>
-                  <p className="text-xs text-muted-foreground">
-                    Alerta do sistema operacional {browserNotifPermission !== "granted" && "(permissão necessária)"}
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  {notifPrefs.nativeEnabled && browserNotifPermission !== "granted" && (
-                    <Button type="button" size="sm" variant="outline" className="h-7 text-xs" onClick={requestBrowserNotifPermission}>
-                      Permitir
-                    </Button>
-                  )}
-                  <Switch
-                    checked={notifPrefs.nativeEnabled}
-                    onCheckedChange={(v) => setNotifPrefs((p) => ({ ...p, nativeEnabled: v }))}
-                  />
-                </div>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <Label className="text-sm">Centro de notificações do app</Label>
-                  <p className="text-xs text-muted-foreground">Persistido no seu histórico entre dispositivos.</p>
-                </div>
-                <Switch
-                  checked={notifPrefs.inAppEnabled}
-                  onCheckedChange={(v) => setNotifPrefs((p) => ({ ...p, inAppEnabled: v }))}
-                />
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <Label className="text-sm">Apenas quando a aba estiver oculta</Label>
-                  <p className="text-xs text-muted-foreground">Silencia notificações se você estiver com a página em foco.</p>
-                </div>
-                <Switch
-                  checked={notifPrefs.hiddenTabOnly}
-                  onCheckedChange={(v) => setNotifPrefs((p) => ({ ...p, hiddenTabOnly: v }))}
-                />
-              </div>
-            </div>
-
-            {/* Eventos */}
-            <div className="space-y-3 border-t border-border/50 pt-4">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Eventos</p>
-              <div className="flex items-center justify-between gap-3">
-                <Label className="text-sm">Notificar em falhas</Label>
-                <Switch
-                  checked={notifPrefs.notifyOnFailure}
-                  onCheckedChange={(v) => setNotifPrefs((p) => ({ ...p, notifyOnFailure: v }))}
-                />
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <Label className="text-sm">Notificar em cancelamentos</Label>
-                <Switch
-                  checked={notifPrefs.notifyOnCancel}
-                  onCheckedChange={(v) => setNotifPrefs((p) => ({ ...p, notifyOnCancel: v }))}
-                />
-              </div>
-              <div className="space-y-1">
-                <Label className="text-sm">Considerar "longa" a partir de (segundos)</Label>
-                <Input
-                  type="number"
-                  min={1}
-                  max={600}
-                  value={Math.round(notifPrefs.thresholdMs / 1000)}
-                  onChange={(e) => {
-                    const s = Math.max(1, Math.min(600, Number(e.target.value) || 15));
-                    setNotifPrefs((p) => ({ ...p, thresholdMs: s * 1000 }));
-                  }}
-                  className="h-8"
-                />
-              </div>
-            </div>
-
-            {/* Repetição */}
-            <div className="space-y-3 border-t border-border/50 pt-4">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Repetição</p>
-              <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <Label className="text-sm">Repetir até você focar a aba</Label>
-                  <p className="text-xs text-muted-foreground">Reenvia a notificação nativa em intervalos regulares.</p>
-                </div>
-                <Switch
-                  checked={notifPrefs.repeatUntilFocus}
-                  onCheckedChange={(v) => setNotifPrefs((p) => ({ ...p, repeatUntilFocus: v }))}
-                />
-              </div>
-              {notifPrefs.repeatUntilFocus && (
-                <div className="space-y-1">
-                  <Label className="text-sm">Intervalo (segundos)</Label>
-                  <Input
-                    type="number"
-                    min={5}
-                    max={600}
-                    value={Math.round(notifPrefs.repeatIntervalMs / 1000)}
-                    onChange={(e) => {
-                      const s = Math.max(5, Math.min(600, Number(e.target.value) || 30));
-                      setNotifPrefs((p) => ({ ...p, repeatIntervalMs: s * 1000 }));
-                    }}
-                    className="h-8"
-                  />
-                </div>
-              )}
-            </div>
-          </div>
-          <div className="flex items-center justify-between gap-3 pt-2 border-t border-border/50">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => setNotifPrefs(DEFAULT_NOTIF_PREFS)}
-            >
-              Restaurar padrões
-            </Button>
-            <Button type="button" size="sm" onClick={() => setPrefsOpen(false)}>Concluído</Button>
-          </div>
-        </DialogContent>
-      </Dialog>
+      <PreferenciasDeNotificacoesDialog
+        open={prefsOpen}
+        onOpenChange={setPrefsOpen}
+        prefs={notifPrefs}
+        onPrefsChange={setNotifPrefs}
+        permissao={browserNotifPermission}
+        onPedirPermissao={requestBrowserNotifPermission}
+      />
 
       <DetailsModal state={detailsModal} onClose={() => setDetailsModal(null)} />
     </div>
