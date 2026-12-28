@@ -431,7 +431,7 @@ export function useDealTasks(dealId?: string | null) {
   // mas o aviso oferece Desfazer, que recria a tarefa com os mesmos campos.
   const deleteTask = useMutation({
     mutationFn: async (id: string) => {
-      const removida = tasks.find((t) => t.id === id) ?? null;
+      const removida = query.data?.find((t) => t.id === id) ?? null;
       const { error } = await db.from("deal_tasks").delete().eq("id", id);
       if (error) throw error;
       return removida;

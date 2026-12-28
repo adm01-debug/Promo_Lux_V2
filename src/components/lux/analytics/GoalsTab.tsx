@@ -26,6 +26,7 @@ import {
   type GoalPeriod,
 } from "@/hooks/useSalesGoals";
 import { useCan } from "@/hooks/usePermissions";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { DataError } from "@/components/lux/DataError";
 
 const formatCurrency = (v: number, currency = "BRL") =>
@@ -53,6 +54,7 @@ const GoalCard = ({
   onEdit: (id: string, target: number) => void;
   onDelete: (id: string) => void;
 }) => {
+  const confirmarAcao = useConfirmarAcao();
   const pct = Math.min(Math.round(goal.pct), 100);
   const hit = goal.pct >= 100;
   const byCurrency = parseCurrencyTotals(goal.achieved_by_currency);
@@ -107,7 +109,14 @@ const GoalCard = ({
               size="sm"
               variant="ghost"
               className="h-7 gap-1 text-xs text-destructive"
-              onClick={() => onDelete(goal.goal_id)}
+              onClick={() => confirmarAcao(
+                {
+                  titulo: "Remover esta meta?",
+                  descricao: "O acompanhamento e o histórico desta meta deixam de aparecer. As vendas já registradas não são afetadas.",
+                  rotulo: "Remover",
+                },
+                () => onDelete(goal.goal_id),
+              )}
             >
               <Trash2 className="h-3 w-3" /> Remover
             </Button>
