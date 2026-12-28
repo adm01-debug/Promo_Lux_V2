@@ -165,6 +165,13 @@ BEGIN
   -- 11) webhook_deliveries presa em 'sending' com tentativas esgotadas -> 'failed'
   v_wh_cheia := gen_random_uuid();
   v_wh_restante := gen_random_uuid();
+  -- webhook_deliveries.webhook_id tem FK para public.webhooks: sem a linha
+  -- de origem o INSERT da entrega e recusado e a prova nunca roda.
+  INSERT INTO public.webhooks (id, user_id, url, events, name)
+  VALUES (v_webhook, v_user, 'https://exemplo.com.br/guarda-a049',
+          ARRAY['company.created'], 'Guarda A-049')
+  ON CONFLICT (id) DO NOTHING;
+
   INSERT INTO public.webhook_deliveries
       (id, user_id, webhook_id, event, payload, status, attempts, created_at)
   VALUES
