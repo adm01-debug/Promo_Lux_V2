@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { classificarCookie } from "./saude.ts";
 
 // ── CORS restrito ──
 const ALLOWED_ORIGINS = [
@@ -133,38 +134,10 @@ serve(async (req) => {
     }
 
     const row = rows[0];
-    const now = Date.now();
-    const daysSinceUpdate = row.atualizado_em
-      ? Math.floor((now - new Date(row.atualizado_em).getTime()) / 86_400_000)
-      : null;
-    const expiresInDays = row.expires_at
-      ? Math.floor((new Date(row.expires_at).getTime() - now) / 86_400_000)
-      : null;
-
-    // Deriva status final (self-hosted health_status + expiração)
-    let status: "healthy" | "expiring_soon" | "expired" | "error" = "healthy";
-    if (row.health_status === "expired" || (expiresInDays !== null && expiresInDays < 0)) {
-      status = "expired";
-    } else if (row.health_status === "error") {
-      status = "error";
-    } else if (row.health_status === "expiring_soon" || (expiresInDays !== null && expiresInDays <= 7)) {
-      status = "expiring_soon";
-    }
-
-    const messages: Record<typeof status, string> = {
-      healthy: "Cookie Lusha saudável.",
-      expiring_soon: `Cookie Lusha expira em ${expiresInDays ?? "?"} dia(s). Renove em breve.`,
-      expired: "Cookie Lusha expirado. Renovação necessária para novas buscas.",
-      error: row.health_error ?? "Cookie Lusha com erro. Verifique o vault.",
-    };
+    const saude = classificarCookie(row, Date.now());
 
     return new Response(
-      JSON.stringify({
-        status,
-        message: messages[status],
-        days_since_update: daysSinceUpdate,
-        expires_in_days: expiresInDays,
-      }),
+      JSON.stringify(saude),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (err) {
