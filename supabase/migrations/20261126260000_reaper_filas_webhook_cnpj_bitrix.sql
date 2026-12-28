@@ -108,7 +108,7 @@ BEGIN
            last_error = COALESCE(NULLIF(q.last_error, ''), '') ||
                         CASE WHEN q.last_error IS NOT NULL AND q.last_error <> '' THEN ' | ' ELSE '' END ||
                         '[reaper] worker timeout — exceeded max_attempts',
-           updated_at = now()
+           updated_at = clock_timestamp()
       FROM stuck s
      WHERE q.id = s.id AND s.attempt >= s.max_attempts
      RETURNING q.id
@@ -161,7 +161,7 @@ BEGIN
            last_error = COALESCE(NULLIF(q.last_error, ''), '') ||
                         CASE WHEN q.last_error IS NOT NULL AND q.last_error <> '' THEN ' | ' ELSE '' END ||
                         '[reaper] worker timeout — exceeded max_attempts',
-           updated_at = now()
+           updated_at = clock_timestamp()
       FROM stuck s
      WHERE q.id = s.id AND s.attempts >= s.max_attempts
      RETURNING q.id
@@ -201,7 +201,7 @@ BEGIN
            last_error = COALESCE(NULLIF(q.last_error, ''), '') ||
                         CASE WHEN q.last_error IS NOT NULL AND q.last_error <> '' THEN ' | ' ELSE '' END ||
                         '[reaper] worker timeout — exceeded max_attempts',
-           updated_at = now()
+           updated_at = clock_timestamp()
       FROM stuck s
      WHERE q.id = s.id AND s.attempts >= s.max_attempts
      RETURNING q.id
@@ -222,6 +222,40 @@ BEGIN
   SELECT (SELECT count(*) FROM requeue), (SELECT count(*) FROM dead)
     INTO v_ws_requeued, v_ws_dead;
 
+  -- --- scrape_dead_letter (legado gmaps) ---
+  INSERT INTO public.scrape_dead_letter (
+    queue_id, organization_id, user_id, scrape_job_id, source, payload,
+    attempts, last_error, failed_at
+  )
+  SELECT q.id, q.organization_id, q.user_id, q.scrape_job_id, q.source, q.payload,
+         q.attempts, COALESCE(q.last_error, '[reaper] worker timeout'), now()
+    FROM public.scrape_queue q
+   WHERE q.status = 'dead'
+     AND q.updated_at >= v_started
+     AND NOT EXISTS (
+       SELECT 1 FROM public.scrape_dead_letter d WHERE d.queue_id = q.id
+     );
+
+  -- --- web_scrape_dead_letter (sites) ---
+  INSERT INTO public.web_scrape_dead_letter (
+    organization_id, user_id, original_task_id, url, payload,
+    attempts, last_error, failure_reason, failed_at
+  )
+  SELECT q.organization_id, q.user_id, q.id, q.url,
+         jsonb_build_object(
+           'url', q.url, 'formats', q.formats,
+           'extract_schema', q.extract_schema,
+           'extract_schema_hash', q.extract_schema_hash,
+           'wait_for_ms', q.wait_for_ms, 'max_bytes', q.max_bytes,
+           'config_hash', q.config_hash, 'trace_id', q.trace_id),
+         q.attempts, COALESCE(q.last_error, '[reaper] worker timeout'),
+         'reaper_timeout', now()
+    FROM public.web_scrape_queue q
+   WHERE q.status = 'dead'
+     AND q.updated_at >= v_started
+     AND NOT EXISTS (
+       SELECT 1 FROM public.web_scrape_dead_letter d WHERE d.original_task_id = q.id
+     );
   -- --- webhook_deliveries (etapa 058) ---
   -- 'sending' nao tem carimbo proprio: created_at e a hora em que a entrega
   -- entrou na fila, sempre anterior ao claim. attempts >= 5 ja e o teto do

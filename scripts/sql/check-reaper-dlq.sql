@@ -18,6 +18,12 @@ DECLARE
   v_ws   UUID := gen_random_uuid();
   v_ig   UUID := gen_random_uuid();
   v_sq_viva UUID := gen_random_uuid();
+  v_wh_cheia UUID;
+  v_wh_restante UUID;
+  v_cnpj UUID;
+  v_lc   UUID;
+  v_webhook UUID := gen_random_uuid();
+  v_extra TEXT;
   v_run  public.qa_reaper_runs;
   v_n    INT;
   v_txt  TEXT;
@@ -148,7 +154,71 @@ BEGIN
     RAISE EXCEPTION 'FALHOU 10: segunda execucao duplicou a linha da fila de erros (linhas=%)', v_n;
   END IF;
 
-  RAISE NOTICE 'OK: as tres filas gravam na fila de erros e o job de raspagem fecha.';
+
+  -- ===========================================================================
+  -- Etapa E162 (Q04-J2): as outras tres filas da mesma funcao de reap.
+  -- Cada uma tem destino proprio — nenhuma delas usa as tabelas de DLQ de
+  -- raspagem; o "erro" e o estado final em que a linha fica presa sem que
+  -- ninguem mais a devolva.
+  -- ===========================================================================
+
+  -- 11) webhook_deliveries presa em 'sending' com tentativas esgotadas -> 'failed'
+  v_wh_cheia := gen_random_uuid();
+  v_wh_restante := gen_random_uuid();
+  INSERT INTO public.webhook_deliveries
+      (id, user_id, webhook_id, event, payload, status, attempts, created_at)
+  VALUES
+      (v_wh_cheia, v_user, v_webhook, 'company.created', '{}'::jsonb, 'sending', 5,
+       now() - interval '3600 seconds'),
+      (v_wh_restante, v_user, v_webhook, 'company.created', '{}'::jsonb, 'sending', 1,
+       now() - interval '3600 seconds');
+
+  PERFORM public.reap_stuck_queue_tasks(900);
+
+  SELECT status::TEXT, coalesce(error_message, '') INTO v_txt, v_extra
+    FROM public.webhook_deliveries WHERE id = v_wh_cheia;
+  IF v_txt IS DISTINCT FROM 'failed' THEN
+    RAISE EXCEPTION 'FALHOU 11: entrega de webhook presa com 5 tentativas deveria virar failed, esta %',
+      coalesce(v_txt, 'NULL');
+  END IF;
+  IF v_extra NOT LIKE '%[reaper]%' THEN
+    RAISE EXCEPTION 'FALHOU 12: entrega failed pelo reaper sem registro do motivo (error_message=%)',
+      coalesce(v_extra, 'NULL');
+  END IF;
+
+  SELECT status::TEXT INTO v_txt FROM public.webhook_deliveries WHERE id = v_wh_restante;
+  IF v_txt IS DISTINCT FROM 'retrying' THEN
+    RAISE EXCEPTION 'FALHOU 13: entrega com tentativas sobrando deveria voltar para retrying, esta %',
+      coalesce(v_txt, 'NULL');
+  END IF;
+
+  -- 12) cnpj_enrich_queue travada em 'processing' -> 'pending'
+  v_cnpj := gen_random_uuid();
+  INSERT INTO public.cnpj_enrich_queue (id, cnpj, requested_by, status, attempts, updated_at)
+  VALUES (v_cnpj, '11222333000181', v_user, 'processing', 1, now() - interval '7200 seconds');
+
+  PERFORM public.reap_stuck_queue_tasks(900);
+
+  SELECT status::TEXT INTO v_txt FROM public.cnpj_enrich_queue WHERE id = v_cnpj;
+  IF v_txt IS DISTINCT FROM 'pending' THEN
+    RAISE EXCEPTION 'FALHOU 14: enriquecimento de CNPJ travado deveria voltar para pending, esta %',
+      coalesce(v_txt, 'NULL');
+  END IF;
+
+  -- 13) lusha_contacts travado em 'pushing_bitrix' -> 'enriched'
+  v_lc := gen_random_uuid();
+  INSERT INTO public.lusha_contacts (id, user_id, enrichment_status, updated_at)
+  VALUES (v_lc, v_user, 'pushing_bitrix', now() - interval '7200 seconds');
+
+  PERFORM public.reap_stuck_queue_tasks(900);
+
+  SELECT enrichment_status::TEXT INTO v_txt FROM public.lusha_contacts WHERE id = v_lc;
+  IF v_txt IS DISTINCT FROM 'enriched' THEN
+    RAISE EXCEPTION 'FALHOU 15: contato travado no envio deveria voltar para enriched, esta %',
+      coalesce(v_txt, 'NULL');
+  END IF;
+
+  RAISE NOTICE 'OK: as seis filas (scrape, web, instagram, webhook, cnpj, contato) destravam e as tres de raspagem gravam na fila de erros.';
 END;
 $$;
 
