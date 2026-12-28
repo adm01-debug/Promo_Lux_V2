@@ -67,29 +67,38 @@ Deno.serve(async (req) => {
   // A organizacao ativa da tela vem no corpo: resolver pela primeira associacao
   // do usuario cobrava a raspagem da conta errada. Sem ela, mantem o default.
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
-  let organizationId: string | null | undefined = body.organization_id;
-  if (organizationId) {
-    // service_role ignora RLS: sem esta checagem um usuario autenticado em
-    // qualquer org cobraria a raspagem de uma organizacao alheia.
-    const { data: membership } = await admin
-      .from("organization_members")
-      .select("organization_id")
-      .eq("user_id", user.id)
-      .eq("organization_id", organizationId)
-      .maybeSingle();
-    if (!membership) return json(403, { error: "not_a_member" }, req);
-  } else {
-    const { data: org } = await admin.rpc("default_org_for_current_user").single();
-    const { data: memberRow } = await admin
-      .from("organization_members")
-      .select("organization_id")
-      .eq("user_id", user.id)
-      .order("created_at", { ascending: true })
-      .limit(1)
-      .maybeSingle();
-    organizationId = (org as string | null) ?? (memberRow as { organization_id: string } | null)?.organization_id;
+  // service_role ignora RLS: a checagem de vinculo mora em
+  // _shared/organizacao-do-pedido.ts (etapa E162, Q04-J2).
+  const membros: ClienteDeMembros = {
+    async buscarMembro(uid, orgId) {
+      const { data, error } = await admin
+        .from("organization_members")
+        .select("organization_id")
+        .eq("user_id", uid)
+        .eq("organization_id", orgId)
+        .maybeSingle();
+      return { organization_id: (data?.organization_id as string) ?? null, error };
+    },
+    async buscarPadrao(uid) {
+      // Ordem de preferencia preservada: RPC da organizacao padrao primeiro,
+      // primeira associacao depois.
+      const { data: org, error } = await admin.rpc("default_org_for_current_user").single();
+      if (!error && org) return { organization_id: org as string, error: null };
+      const { data: memberRow, error: erroMembro } = await admin
+        .from("organization_members")
+        .select("organization_id")
+        .eq("user_id", uid)
+        .order("created_at", { ascending: true })
+        .limit(1)
+        .maybeSingle();
+      return { organization_id: (memberRow as { organization_id: string } | null)?.organization_id ?? null, error: erroMembro };
+    },
+  };
+  const orgResolvida = await resolverOrganizacaoDoPedido(membros, user.id, body.organization_id);
+  if (!orgResolvida.ok) {
+    return json(orgResolvida.status, { error: orgResolvida.error }, req);
   }
-  if (!organizationId) return json(403, { error: "no_organization" }, req);
+  const organizationId = orgResolvida.organization_id;
 
   const recusa = await checkFunctionRateLimit(admin, {
     functionName: "web-scrape-enqueue",
