@@ -109,9 +109,9 @@
 | A-123 | CI não reprova alerta ALTO do verificador de segurança do (…) | E124 | – |
 | A-124 | Exclusão e exportação LGPD testadas na tela, mas a prova no (…) | E160 | – |
 | A-125 | Ranking e metas sem teste de cenário | E161 | – |
-| A-126 | Falta teste do enfileiramento do Instagram | E162 | – |
-| A-127 | Alertas da fila de erros e ajuste de retentativa sem teste | E162 | – |
-| A-129 | Fluxos de busca e revelação Lusha fora do CI e sem clique (…) | E163 | – |
+| A-126 | Falta teste do enfileiramento do Instagram | E162 | resolvido (49 testes + guard SQL) |
+| A-127 | Alertas da fila de erros e ajuste de retentativa sem teste | E162 | resolvido (49 testes + guard SQL) |
+| A-129 | Fluxos de busca e revelação Lusha fora do CI e sem clique (…) | E163 | resolvido (11/11 na suíte, cliques reais, no job E2E) |
 | A-130 | Guarda de permissão pública em tabelas só avisa na PR | E124 | D07 |
 | A-132 | Disparo de campanha sem teste de duplicidade | E065 | – |
 | A-133 | Dez testes de funções do servidor ainda só rodam na rotina (…) | E164 | – |
@@ -139,7 +139,7 @@
 | Q04-283 | Cobertura mínima de testes parada no piso de 2/12 | E172 | D40 |
 | Q04-284 | Fluxos com usuário logado nunca são testados de ponta a (…) | E166 | – |
 | Q04-286 | Falha de rotina noturna, deploy ou migration não avisa (…) | E116 | – |
-| Q04-J2 | Enfileiramento de raspagem sem teste de empresa ativa (…) | E162 | – |
+| Q04-J2 | Enfileiramento de raspagem sem teste de empresa ativa (…) | E162 | resolvido (guard das 6 filas) |
 | Q04-J3 | Enriquecimento de CNPJ e saúde do cookie Lusha sem teste | E167 | – |
 | Q04-J4 | Perfil ideal ativo e limite de 'qualificado' sem teste | E167 | – |
 | Q04-J5 | Regras do funil no banco e números do painel sem teste | E161 | – |
