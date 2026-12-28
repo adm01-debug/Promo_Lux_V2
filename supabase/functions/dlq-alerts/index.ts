@@ -11,6 +11,7 @@
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { decidirAlerta, type CapturaSaude } from "./decisao.ts";
 
 type QueueKind = string;
 
@@ -68,11 +69,6 @@ async function processKind(supa: SupabaseClient, kind: QueueKind): Promise<numbe
       .eq("queue_kind", kind)
       .order("captured_at", { ascending: false })
       .limit(consecutive);
-    if (!snap || snap.length < consecutive) continue;
-
-    const critical = s.pending_critical ?? 100;
-    const allBreach = snap.every((r: { pending_items: number | null }) => (r.pending_items ?? 0) >= critical);
-    if (!allBreach) continue;
 
     const { data: last } = await supa
       .from("dlq_alert_history")
@@ -82,10 +78,18 @@ async function processKind(supa: SupabaseClient, kind: QueueKind): Promise<numbe
       .order("triggered_at", { ascending: false })
       .limit(1)
       .maybeSingle();
-    const cooldownMs = (s.cooldown_hours ?? 6) * 3600_000;
-    if (last && new Date((last as { triggered_at: string }).triggered_at).getTime() > Date.now() - cooldownMs) continue;
 
-    const topPending = (snap[0] as { pending_items: number }).pending_items;
+    // Regra (limite, consecutivas, cooldown) em decisao.ts â€” etapa E162, A-127.
+    const decisao = decidirAlerta(
+      s,
+      (snap ?? []) as CapturaSaude[],
+      (last as { triggered_at: string } | null)?.triggered_at,
+      Date.now(),
+    );
+    if (!decisao.alertar) continue;
+
+    const critical = decisao.limite_critico;
+    const topPending = decisao.pendentes_no_topo;
 
     await supa.from("dlq_alert_history").insert({
       organization_id: s.organization_id,

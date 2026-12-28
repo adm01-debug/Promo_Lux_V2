@@ -166,7 +166,7 @@ E164,Levar 10 testes de funções para a verificação obrigatória,7,A-133,test
 E165,Religar 5 suítes de ponta a ponta paradas,7,I07-37,teste,R1,M,E126 E162,E160 E161 E167 E168,,não,pendente,,,,
 E166,Testar os fluxos principais com usuário logado,7,Q04-284,teste,R3,M,E165,E167 E168 E169,,sim,pendente,,,,
 E167,"Testar enriquecimento de CNPJ, cookie da Lusha e perfil ideal",7,Q04-J3 Q04-J4,teste,R1,M,E088,E165 E166 E168 E169,,não,concluida,,#863,,2026-12-28
-E168,"Testar rastreio de abertura, disparo de campanha e entrega de webhook",7,Q04-J6 Q04-J7,teste,R2,M,E065 E074,E165 E166 E167 E169,,não,pendente,,,,
+E168,"Testar rastreio de abertura, disparo de campanha e entrega de webhook",7,Q04-J6 Q04-J7,teste,R2,M,E065 E074,E165 E166 E167 E169,,não,concluida,copilot,#863,,2026-12-28
 E169,"Testar API pública, lixeira e consulta administrativa",7,Q04-J8 Q04-J9,teste,R3,M,E007 E149,E166 E167 E168 E170,,sim,pendente,,,,
 E170,Rodar o isolamento com duas empresas reais de teste,7,R08-62,dado,R3,P,E027 E125,E169 E171 E172,D39,sim,pendente,,,,
 E171,Automatizar os 20 cenários de maior risco do plano de QA,7,R08-68 D00-68,teste,R0,G,E166,E170,,não,pendente,,,,
