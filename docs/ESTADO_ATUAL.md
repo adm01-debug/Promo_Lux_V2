@@ -202,6 +202,9 @@ Comparação item a item com o documento anterior (`890c18d`). Nenhum destes é 
 
 ## 9. Critério de pronto — autoavaliação honesta
 
+> **Histórico (revisão de 2026-11-21).** Os números desta tabela são daquela data; os de hoje estão nas
+> seções 1 e 2, no topo.
+
 | Critério | Estado |
 |---|---|
 | CI verde e bloqueante | ✅ |

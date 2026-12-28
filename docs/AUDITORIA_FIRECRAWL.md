@@ -229,3 +229,8 @@ necessidade de coleta generica fora de Maps e LinkedIn.
 
 > A auditoria acima continua valida como comparativo tecnico. O que fica decidido e o
 > § "construir o equivalente OSS": nao sera feito.
+
+> **Correção de 2026-12-27.** O item de rastreio **I05-F3** é a busca na web com raspagem dos resultados,
+> captura de tela e marca (G4/G5 deste documento), e não o "enriquecimento OSS sem Firecrawl" descrito acima.
+> Situação: ausente, **adiado** por falta de resposta do dono (D46); reabre se a prospecção fora do Google Maps
+> virar necessidade. Registro em [`GAPS-ENTERPRISE.md`](GAPS-ENTERPRISE.md) §7.
