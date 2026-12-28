@@ -85,7 +85,7 @@ export const MapFilters = ({
       </Select>
       <p className="text-[10px] text-muted-foreground">
         {center
-          ? "A distância é medida do centro do mapa até cada empresa."
+          ? "A distância é medida do centro escolhido até cada empresa. Escolha o centro clicando no mapa ou usando \"usar esta empresa como centro\" no balão."
           : "Sem empresa com coordenada no mapa: o raio fica indisponível."}
       </p>
     </div>
