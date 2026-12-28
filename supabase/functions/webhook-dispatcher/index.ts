@@ -9,7 +9,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { assertSafeOutboundUrl, fetchSemSairParaRedeInterna } from "../_shared/ssrf-guard.ts";
 import { adaptarPayload, type PayloadDoEvento } from "./payload-do-destino.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
-import { isTransientFailure, isRateLimited } from "../_shared/retry-classification.ts";
+import { isTransientFailure } from "../_shared/retry-classification.ts";
+import { decidirEntrega } from "./decisao.ts";
 import { webhookCircuitService, webhookRetryDelayMs } from "../_shared/webhook-backoff.ts";
 import { checkCircuitBreaker, reportFailure, reportSuccess } from "../_shared/circuit-breaker.ts";
 import { corsPara } from "../_shared/cors.ts";
@@ -294,10 +295,13 @@ Deno.serve(async (req) => {
         // 4xx do destino (404 de endereco errado, 401 de segredo trocado) nao
         // melhora com nova tentativa: vai direto para a fila morta com o motivo.
         // 5xx, timeout (408), 425 e 429 continuam sendo retentados.
+        // E168: a regra "quando desistir / quando esperar mais" saiu daqui e
+        // virou `decidirEntrega`, que tem teste proprio (decisao.test.ts).
         const permanente = !isTransientFailure(res.status);
         const isFinal = permanente || attempts >= MAX_ATTEMPTS;
+        const decisao = decidirEntrega(res.status, attempts, MAX_ATTEMPTS);
         // 429: o destino pediu calma; espera o dobro do backoff normal.
-        const espera = isRateLimited(res.status) ? attempts + 1 : attempts;
+        const espera = decisao.espera;
         await supabase.from("webhook_deliveries").update({
           status: isFinal ? "failed" : "retrying",
           status_code: res.status,
