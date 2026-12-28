@@ -426,14 +426,39 @@ export function useDealTasks(dealId?: string | null) {
       toast.error("Não foi possível atualizar a tarefa", { description: traduzirErroTecnico(e) }),
   });
 
+  // G02-Q1 — a tarefa do negócio era apagada de vez, diferente das outras
+  // doze tabelas que vão para a lixeira. Aqui a exclusão continua definitiva,
+  // mas o aviso oferece Desfazer, que recria a tarefa com os mesmos campos.
   const deleteTask = useMutation({
     mutationFn: async (id: string) => {
+      const removida = query.data?.find((t) => t.id === id) ?? null;
       const { error } = await db.from("deal_tasks").delete().eq("id", id);
       if (error) throw error;
+      return removida;
     },
-    onSuccess: () => {
+    onSuccess: (removida) => {
       qc.invalidateQueries({ queryKey: ["deal_tasks"] });
-      toast.success("Tarefa removida");
+      if (!removida) {
+        toast.success("Tarefa removida");
+        return;
+      }
+      toast.success("Tarefa removida", {
+        action: {
+          label: "Desfazer",
+          onClick: () => {
+            createTask.mutate({
+              deal_id: removida.deal_id,
+              title: removida.title,
+              description: removida.description,
+              due_at: removida.due_at,
+              remind_at: removida.remind_at,
+              priority: removida.priority,
+              assigned_to: removida.assigned_to,
+              recurrence: removida.recurrence,
+            });
+          },
+        },
+      });
     },
     onError: (e: Error) => toast.error("Não foi possível remover a tarefa", { description: traduzirErroTecnico(e) }),
   });

@@ -22,6 +22,7 @@ import { useDemo } from "@/contexts/demo-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { DEMO_WORKFLOWS } from "@/lib/demoData";
 import { toast } from "@/hooks/use-toast";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { WorkflowCard } from "./workflows/WorkflowCard";
 import { useCan } from "@/hooks/usePermissions";
 import type { GatilhoDeWorkflow } from "@/lib/workflows/eventos";
@@ -214,6 +215,8 @@ export const WorkflowsView = () => {
     onError: (err: Error) => toast({ title: "Erro ao ligar ou desligar o fluxo", description: err.message, variant: "destructive" }),
   });
 
+  const confirmarAcao = useConfirmarAcao();
+
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
       try { await workflowApi.delete(id); } catch (err) {
@@ -358,7 +361,14 @@ export const WorkflowsView = () => {
               onToggleStatus={(id, status) => toggleMutation.mutate({ id, status })}
               onUpdateSchedule={(id, minutos) => scheduleMutation.mutate({ id, minutos })}
               onUpdateTriggers={(id, gatilhos) => triggersMutation.mutate({ id, gatilhos })}
-              onDelete={(id) => deleteMutation.mutate(id)}
+              onDelete={(id) => confirmarAcao(
+                {
+                  titulo: "Remover esta automação?",
+                  descricao: "As execuções já registradas continuam no histórico, mas a automação para de rodar.",
+                  rotulo: "Remover",
+                },
+                () => deleteMutation.mutate(id),
+              )}
               onViewRun={(runId) => { setSelectedRunId(runId); setRunDetailsOpen(true); }}
               canEdit={canEdit}
               canDelete={canDelete}

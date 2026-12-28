@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { Copy, Loader2, Mail, Pencil, Plus, Search, Trash2, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -50,6 +51,7 @@ export function EmailTemplatesTab() {
   const { data: stats } = useEmailTemplateStats();
   const save = useSaveEmailTemplate();
   const remove = useDeleteEmailTemplate();
+  const confirmarAcao = useConfirmarAcao();
   const duplicate = useDuplicateEmailTemplate();
 
   const [open, setOpen] = useState(false);
@@ -192,7 +194,16 @@ export function EmailTemplatesTab() {
                   </Button>
                   <Button
                     size="sm" variant="ghost"
-                    onClick={() => remove.mutate(t.id)}
+                    onClick={() =>
+                      void confirmarAcao(
+                        {
+                          titulo: "Excluir este modelo de e-mail?",
+                          descricao: `"${t.name}" some da lista de modelos. Campanhas que já usaram o modelo continuam enviadas.`,
+                          rotulo: "Excluir modelo",
+                        },
+                        () => remove.mutate(t.id),
+                      )
+                    }
                     disabled={remove.isPending}
                     className="h-7 gap-1 px-2 text-[11px] text-destructive hover:text-destructive"
                   >
