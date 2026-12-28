@@ -31,6 +31,11 @@ import { EmailTemplatePicker } from "@/components/lux/campaigns/EmailTemplatePic
 import { configDoPassoDeEmail } from "@/components/automation/email-step-template";
 import { WORKFLOW_TEMPLATES, passosDoModelo } from "@/components/automation/workflow-templates";
 
+// O passo do editor e o que o motor executa sao o mesmo contrato: o tipo
+// canonico vive em `@/lib/api/workflows` e e reexportado aqui para nao
+// divergirem (um campo em um e nao no outro quebrava a compilacao da tela).
+import type { WorkflowPhase, WorkflowStep } from "@/lib/api/workflows";
+export type { WorkflowStep };
 export type StepType =
   | "email"
   | "wait"
@@ -41,14 +46,6 @@ export type StepType =
   | "scrape"
   | "enrich"
   | "filter";
-
-export interface WorkflowStep {
-  id: string;
-  type: StepType;
-  label: string;
-  config: Record<string, unknown>;
-  phase?: string;
-}
 
 export interface WorkflowEditorProps {
   initialSteps?: WorkflowStep[];
@@ -425,7 +422,7 @@ export function WorkflowEditor({
       type,
       label: meta.label,
       config: defaultConfig(type),
-      ...(meta.phase ? { phase: meta.phase } : {}),
+      ...(meta.phase ? { phase: meta.phase as WorkflowPhase } : {}),
     };
     setSteps((prev) => [...prev, newStep]);
     setExpandedId(newStep.id);

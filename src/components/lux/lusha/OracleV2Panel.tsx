@@ -1,14 +1,12 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Loader2, Search, Sparkles, ShieldAlert, CheckCircle2, Mail, Phone, Inbox, Building2, ExternalLink, Copy, Check, RefreshCw } from "lucide-react";
+import { Loader2, ShieldAlert, CheckCircle2, Mail, Phone, Inbox, Building2, ExternalLink, Copy, Check } from "lucide-react";
 import { toast } from "@/lib/aviso";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
@@ -22,7 +20,6 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { DataError } from "@/components/lux/DataError";
-import { SUGGESTED_DEPARTMENTS_PT } from "@/lib/lusha/departmentMap";
 import { EmailVerifyBadge } from "./EmailVerifyBadge";
 import { OracleSearchCard } from "./OracleSearchCard";
 import { OraclePushCard } from "./OraclePushCard";

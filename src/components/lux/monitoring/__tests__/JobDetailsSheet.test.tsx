@@ -177,7 +177,7 @@ describe("JobDetailsSheet — cancelar e tentar de novo (E039 / A-087)", () => {
     );
 
     await waitFor(() => expect(insertMock).toHaveBeenCalledTimes(1));
-    const item = insertMock.mock.calls[0][0] as Record<string, unknown>;
+    const item = (insertMock.mock.calls[0] as unknown[])[0] as Record<string, unknown>;
     expect(item).toMatchObject({
       scrape_job_id: "job-gps",
       source: "gmaps",
