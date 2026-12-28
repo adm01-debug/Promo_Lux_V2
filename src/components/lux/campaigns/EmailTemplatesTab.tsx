@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { Copy, Loader2, Mail, Pencil, Plus, Search, Trash2, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -52,6 +53,7 @@ export function EmailTemplatesTab() {
   const { data: stats } = useEmailTemplateStats();
   const save = useSaveEmailTemplate();
   const remove = useDeleteEmailTemplate();
+  const confirmarAcao = useConfirmarAcao();
   const duplicate = useDuplicateEmailTemplate();
 
   const [open, setOpen] = useState(false);

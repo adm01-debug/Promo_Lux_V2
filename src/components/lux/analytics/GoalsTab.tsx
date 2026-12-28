@@ -27,6 +27,7 @@ import {
   type GoalPeriod,
 } from "@/hooks/useSalesGoals";
 import { useCan } from "@/hooks/usePermissions";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { DataError } from "@/components/lux/DataError";
 
 const formatCurrency = (v: number, currency = "BRL") =>

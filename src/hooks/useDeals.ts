@@ -462,6 +462,9 @@ export function useDealTasks(dealId?: string | null) {
       toast.error("Não foi possível atualizar a tarefa", { description: traduzirErroTecnico(e) }),
   });
 
+  // G02-Q1 — a tarefa do negócio era apagada de vez, diferente das outras
+  // doze tabelas que vão para a lixeira. Aqui a exclusão continua definitiva,
+  // mas o aviso oferece Desfazer, que recria a tarefa com os mesmos campos.
   const deleteTask = useMutation({
     mutationFn: async (id: string) => {
       // G02-Q1 / E091: guardar a linha antes de apagar para poder recriar no

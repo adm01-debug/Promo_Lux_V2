@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { useScrapeQueue, useDeadLetterQueue, useReplayDeadLetter, useReplayDeadLetterBatch, usePurgeDeadLetter } from "@/hooks/useScrapeQueue";
 import { useScrapeQueueJobs } from "@/hooks/useScrapeQueueJobs";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
@@ -61,6 +62,7 @@ export function ScrapeQueuePanel() {
   const replay = useReplayDeadLetter();
   const replayBatch = useReplayDeadLetterBatch();
   const purge = usePurgeDeadLetter();
+  const confirmarAcao = useConfirmarAcao();
 
   const counts = useMemo(() => {
     const c = { queued: 0, processing: 0, succeeded: 0, dead: 0 };

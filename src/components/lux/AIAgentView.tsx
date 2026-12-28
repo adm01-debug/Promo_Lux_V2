@@ -184,12 +184,16 @@ export const AIAgentView = () => {
     }
   };
 
+  const confirmarAcao = useConfirmarAcao();
+
   const clearMutation = useMutation({
     mutationFn: async () => {
-      await db
+      const { error } = await db
         .from("agent_chat_messages")
         .delete()
         .neq("id", "00000000-0000-0000-0000-000000000000");
+      // Sem isto a tela dizia "Conversa limpa" mesmo quando o banco recusava.
+      if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["agent-chat-messages"] });
