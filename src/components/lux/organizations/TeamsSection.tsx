@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Plus, Trash2, UserMinus, UserPlus, Users2, Pencil, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -39,6 +40,7 @@ const nomeDoMembro = (
  * configurar na prática, então esta tela é parte da funcionalidade, não um extra.
  */
 export const TeamsSection = ({ orgId, membros, canManage }: TeamsSectionProps) => {
+  const confirmarAcao = useConfirmarAcao();
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -295,7 +297,16 @@ export const TeamsSection = ({ orgId, membros, canManage }: TeamsSectionProps) =
                           variant="ghost"
                           className="h-8 w-8 text-destructive hover:text-destructive"
                           disabled={excluirTime.isPending}
-                          onClick={() => excluirTime.mutate(time.id)}
+                          onClick={() =>
+                            void confirmarAcao(
+                              {
+                                titulo: `Excluir o time "${time.name}"?`,
+                                descricao: "O time some da lista e os membros deixam de fazer parte dele. As pessoas continuam na organização.",
+                                rotulo: "Excluir time",
+                              },
+                              () => excluirTime.mutate(time.id),
+                            )
+                          }
                           aria-label="Excluir time"
                         >
                           <Trash2 className="h-3.5 w-3.5" />

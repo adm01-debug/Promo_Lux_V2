@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { CalendarClock, Plus, Trash2, Loader2, Mail, AlertTriangle, Clock, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -78,6 +79,7 @@ const EMPTY_FORM: FormState = {
 };
 
 export const ScheduledReportsTab = () => {
+  const confirmarAcao = useConfirmarAcao();
   const { data, isLoading, error, refetch, runs, create, update, toggleActive, remove, sendNow } = useScheduledReports();
   const [open, setOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -217,7 +219,16 @@ export const ScheduledReportsTab = () => {
                 <Button variant="ghost" size="sm" onClick={() => openEdit(r)}>Editar</Button>
                 <Button
                   variant="ghost" size="icon"
-                  onClick={() => remove.mutate(r.id)}
+                  onClick={() =>
+                    void confirmarAcao(
+                      {
+                        titulo: "Excluir este relatório agendado?",
+                        descricao: `O envio automático de "${r.name ?? "este relatório"}" para de acontecer e a programação não volta.`,
+                        rotulo: "Excluir relatório",
+                      },
+                      () => remove.mutate(r.id),
+                    )
+                  }
                   aria-label="Excluir relatório"
                   className="text-muted-foreground hover:text-destructive"
                 >

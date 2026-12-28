@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { useScrapeQueue, useDeadLetterQueue, useReplayDeadLetter, useReplayDeadLetterBatch, usePurgeDeadLetter } from "@/hooks/useScrapeQueue";
 import { useScrapeQueueJobs } from "@/hooks/useScrapeQueueJobs";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
@@ -59,6 +60,7 @@ export function ScrapeQueuePanel() {
   const replay = useReplayDeadLetter();
   const replayBatch = useReplayDeadLetterBatch();
   const purge = usePurgeDeadLetter();
+  const confirmarAcao = useConfirmarAcao();
 
   const counts = useMemo(() => {
     const c = { queued: 0, processing: 0, succeeded: 0, dead: 0 };
@@ -206,7 +208,16 @@ export function ScrapeQueuePanel() {
                 variant="ghost"
                 className="gap-1.5 h-8 text-muted-foreground hover:text-destructive"
                 disabled={purge.isPending}
-                onClick={() => purge.mutate()}
+                onClick={() =>
+                  void confirmarAcao(
+                    {
+                      titulo: "Expurgar a fila agora?",
+                      descricao: "Todo item com erro nesta fila é apagado de vez. Os que seriam reprocessados não voltam.",
+                      rotulo: "Expurgar fila",
+                    },
+                    () => purge.mutate(),
+                  )
+                }
               >
                 <Trash2 className={cn("h-3.5 w-3.5", purge.isPending && "animate-pulse")} />
                 Expurgar agora
