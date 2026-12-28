@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "71aea2fcb44c3a7083f9d001695346525632427d",
+  "commit": "65e3768a3c229f598099c63b6891a4a37d1c2b0d",
   "branch": "main",
-  "data_commit": "2026-12-27T15:45:41-03:00",
+  "data_commit": "2026-12-28T06:41:42Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "65e3768",
+    "data": "2026-12-28",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#871)"
+   },
    {
     "sha": "71aea2f",
     "data": "2026-12-27",
@@ -126,18 +131,13 @@
     "sha": "4712982",
     "data": "2026-12-25",
     "assunto": "test(e2e): login das provas com a verificacao antirrobo ligada (E028 / A-021) (#760)"
-   },
-   {
-    "sha": "ee51449",
-    "data": "2026-12-25",
-    "assunto": "fix(ui): telas de lista mostram falha em vez de vazio (E046 / A-096) (#758)"
    }
   ],
   "arquivos_mudados_7d": 941,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1069
+    "mudancas": 1068
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "package-lock.json",
@@ -255,7 +255,7 @@
    },
    {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/lux/SettingsView.tsx",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 284
+    "commits": 283
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 6
+    "commits": 7
    }
   ]
  },

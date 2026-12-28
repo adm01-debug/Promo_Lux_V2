@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: atualiza o grafo do Graphify [auto] (#871)",
    "feat(plano): telas que dizem a verdade, testes e documentos do plano (leva A) (#865)",
    "chore(integracao): leva à main as entregas do plano de execução (#860)",
    "docs(e191-e193): retrato real do estado, instrucoes dos agentes e guias de migration/automacao/CHANGELOG (#834)",
-   "chore(integracao): junta as ondas 5, Lusha e 6 sobre a main sem apagar o que entrou depois (#856)",
-   "fix(front): acessibilidade e estados de erro de 4 telas da auditoria (#791)"
+   "chore(integracao): junta as ondas 5, Lusha e 6 sobre a main sem apagar o que entrou depois (#856)"
   ]
  },
  "pr_template": null,

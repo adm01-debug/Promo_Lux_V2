@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "71aea2fcb44c3a7083f9d001695346525632427d",
+  "sha": "65e3768a3c229f598099c63b6891a4a37d1c2b0d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-27 19:11 UTC",
+  "generated_at": "2026-12-28 07:15 UTC",
   "files_total": 2227,
   "code_files": 1914,
   "code_lines": 272001
@@ -170926,10 +170926,20 @@
   }
  },
  "git": {
-  "sha": "71aea2fcb44c3a7083f9d001695346525632427d",
+  "sha": "65e3768a3c229f598099c63b6891a4a37d1c2b0d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "65e3768",
+    "date": "2026-12-28",
+    "author": "github-actions[bot]",
+    "subject": "chore: atualiza o grafo do Graphify [auto] (#871)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "71aea2f",
     "date": "2026-12-27",
@@ -171826,25 +171836,20 @@
      "src/hooks/useLoginForm.ts",
      "src/lib/google-auth.ts"
     ]
-   },
-   {
-    "sha": "e168772",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(oraculo): historico de busca de decisores passa a seguir a empresa ativa (#757)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/ONDA-0-EXECUCAO.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/lux/LushaIntelligenceView.tsx",
-     "src/components/lux/lusha/__tests__/historyQuery.test.ts",
-     "src/components/lux/lusha/historyQuery.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    6
+    5
+   ],
+   [
+    "graphify-out/GRAPH_REPORT.md",
+    3
+   ],
+   [
+    "graphify-out/manifest.json",
+    3
    ],
    [
     "CHANGELOG.md",
@@ -171872,10 +171877,6 @@
    ],
    [
     "src/components/lux/companies/CompanyTableRow.tsx",
-    3
-   ],
-   [
-    "src/components/lux/LushaIntelligenceView.tsx",
     3
    ],
    [
@@ -171916,10 +171917,6 @@
    ],
    [
     "docs/agentes/mapa-repo.md",
-    2
-   ],
-   [
-    "docs/agentes/regras-dominio.md",
     2
    ]
   ]
