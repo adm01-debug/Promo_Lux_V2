@@ -44,7 +44,6 @@ describe("buildLushaRevealUsageRow", () => {
       organizationId: "org-1",
       userId: "user-1",
       requestId: "req-9",
-      bitrixCardId: "card-7",
       creditsCharged: 4,
       recordsReturned: 4,
       success: true,
@@ -56,7 +55,6 @@ describe("buildLushaRevealUsageRow", () => {
       endpoint: LUSHA_REVEAL_ENDPOINT,
       operation: LUSHA_REVEAL_OPERATION,
       api_version: LUSHA_REVEAL_API_VERSION,
-      bitrix_card_id: "card-7",
       success: true,
       credits_charged: 4,
       records_returned: 4,
@@ -78,7 +76,6 @@ describe("buildLushaRevealUsageRow", () => {
     expect(row.credits_charged).toBe(0);
     expect(row.records_returned).toBe(0);
     expect(row.error_code).toBe("http_402");
-    expect(row.bitrix_card_id).toBeNull();
   });
 
   it("não inventa custo quando a API omite creditsCharged", () => {
@@ -151,7 +148,6 @@ describe("buildLushaLinhaDeUso (endpoints além do reveal)", () => {
       endpoint: "/v3/contacts/decision-makers",
       operation: "decision_makers",
       apiVersion: "v3",
-      bitrixCardId: "card-9",
       success: true,
       creditsCharged: "4",
       recordsReturned: 7,
@@ -163,7 +159,6 @@ describe("buildLushaLinhaDeUso (endpoints além do reveal)", () => {
     expect(row.endpoint).toBe("/v3/contacts/decision-makers");
     expect(row.operation).toBe("decision_makers");
     expect(row.api_version).toBe("v3");
-    expect(row.bitrix_card_id).toBe("card-9");
     expect(row.credits_charged).toBe(4);
     expect(row.records_returned).toBe(7);
     expect(row.request_id).toBe("req-1");

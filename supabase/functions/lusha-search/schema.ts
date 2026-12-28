@@ -24,8 +24,6 @@ export const CorpoBusca = z.object({
   departments: z.array(z.string().min(1).max(100)).min(1).max(10),
   company_id: z.string().uuid().optional(),
   organization_id: z.string().uuid().optional(),
-  bitrix_card_id: z.string().optional(),
-  bitrix_user_id: z.string().optional(),
   session_size: z.number().int().min(1).max(25).default(20),
 });
 

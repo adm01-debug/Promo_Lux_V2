@@ -266,8 +266,6 @@ serve(async (req) => {
       departments_requested: input.departments,
       departments_mapped:    deptsMapped,
       departments_not_found: deptsNotFound,
-      bitrix_card_id:        input.bitrix_card_id ?? null,
-      bitrix_user_id:        input.bitrix_user_id ?? null,
       organization_id:      organizationId,
       status:               "running",
     })
@@ -308,7 +306,6 @@ serve(async (req) => {
             departments_mapped: deptsMapped,
             departments_not_found: deptsNotFound,
             session_size: input.session_size,
-            bitrix_card_id: input.bitrix_card_id ?? null,
           },
           result: extra,
         },

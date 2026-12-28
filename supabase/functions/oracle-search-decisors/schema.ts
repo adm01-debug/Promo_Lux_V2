@@ -24,10 +24,6 @@ export const EntradaBuscaDecisores = z.object({
   company_id: z.string().uuid().optional(),
   session_id: z.string().uuid().optional(),
   max_per_department: z.number().int().min(1).max(50).default(25),
-  // Aceitos e IGNORADOS: o funil proprio nao usa id de card do Bitrix. Ficam no
-  // contrato so para nao quebrar chamador antigo; nada e gravado a partir deles.
-  bitrix_company_id: z.string().min(1).max(32).optional(),
-  bitrix_user_id: z.string().min(1).max(32).optional(),
 });
 
 export type EntradaBuscaDecisores = z.infer<typeof EntradaBuscaDecisores>;
