@@ -1,0 +1,65 @@
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { useToast } from "@/hooks/use-toast";
+import {
+  CheckCircle2,
+  Clock,
+  Globe,
+  History,
+  Link2,
+  Loader2,
+  RotateCw,
+  Trash2,
+  X,
+  XCircle,
+} from "lucide-react";
+import { formatDistanceToNow } from "date-fns";
+import { ptBR } from "date-fns/locale";
+import { formatDurationMs, type DMHistoryEntry } from "./historyUtils";
+
+export type FiltrosHistoricoLusha = {
+  q: string;
+  status: string;
+  from: string;
+  to: string;
+};
+
+export type HistoricoBuscasLushaProps = {
+  historico: DMHistoryEntry[];
+  historicoFiltrado: DMHistoryEntry[];
+  filtros: FiltrosHistoricoLusha;
+  setFiltros: (patch: Partial<FiltrosHistoricoLusha>) => void;
+  avgDurationByDomain: Map<string, number | null>;
+  autoRetryQueue: string[];
+  highlightedHistoryId: string | null;
+  onExcluir: (id: string) => void;
+  onRetomar: (entrada: DMHistoryEntry, reprocessar: boolean) => void;
+  reprocessarDesabilitado: boolean;
+};
+
+/**
+ * E109: historico de buscas da Lusha em componente proprio, retirado da tela
+ * de 2.282 linhas. Mesmo visual, mesmos dados, mesmo consumo de credito.
+ */
+export function HistoricoBuscasLusha({
+  historico,
+  historicoFiltrado,
+  filtros,
+  setFiltros,
+  avgDurationByDomain,
+  autoRetryQueue,
+  highlightedHistoryId,
+  onExcluir,
+  onRetomar,
+  reprocessarDesabilitado,
+}: HistoricoBuscasLushaProps) {
+  const { toast } = useToast();
+  const formatDuration = formatDurationMs;
+  const { q: historyQ, status: historyStatus, from: historyFrom, to: historyTo } = filtros;
+
+  if (historico.length === 0) return null;
+
+  return (
