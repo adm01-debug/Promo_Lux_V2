@@ -114,7 +114,7 @@
 | A-129 | Fluxos de busca e revelação Lusha fora do CI e sem clique (…) | E163 | resolvido (11/11 na suíte, cliques reais, no job E2E) |
 | A-130 | Guarda de permissão pública em tabelas só avisa na PR | E124 | D07 |
 | A-132 | Disparo de campanha sem teste de duplicidade | E065 | – |
-| A-133 | Dez testes de funções do servidor ainda só rodam na rotina (…) | E164 | – |
+| A-133 | Dez testes de funções do servidor ainda só rodam na rotina (…) | E164 | resolvido (10 arquivos no vitest + guarda por varredura) |
 | A-135 | Senha do banco de produção segue disponível para qualquer (…) | E118, E119, E120 | D06 |
 | A-136 | Merge na main publica site, funções e banco sem revisão de (…) | E127 | D08 |
 | A-137 | Publicação das funções do servidor presa esperando aprovação | E006 | D01 |
