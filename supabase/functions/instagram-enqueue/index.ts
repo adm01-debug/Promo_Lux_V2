@@ -25,6 +25,12 @@ import {
   normalizeTarget,
   type InstagramTargetType,
 } from "../_shared/instagram-config-hash.ts";
+import { resolverOrganizacaoDoPedido, type ClienteDeMembros } from "../_shared/organizacao-do-pedido.ts";
+import {
+  ehPedidoRepetido,
+  respostaEnfileiramento,
+  slaDoPedido,
+} from "./entrada.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -67,20 +73,8 @@ Deno.serve(async (req) => {
   const maxAttempts = params.max_attempts ?? 4;
   const correlation_id = params.correlation_id ?? null;
 
-  // SLA sensível ao tipo de alvo e ao volume solicitado.
-  //   profile    → 60 + 2.0s/item   (custo por post fetchado)
-  //   posts      → 60 + 1.5s/item
-  //   hashtag    → 60 + 1.2s/item
-  //   comments   → 60 + 0.8s/item
-  //   override:  params.sla_seconds (10..3600)
-  const perItem: Record<InstagramTargetType, number> = {
-    profile: 2.0, posts: 1.5, hashtag: 1.2, comments: 0.8,
-  };
-  const derivedSla = Math.max(
-    30,
-    Math.min(3600, Math.round(60 + perItem[target_type as InstagramTargetType] * limit)),
-  );
-  const slaSeconds = params.sla_seconds ?? derivedSla;
+  // SLA sensível ao tipo de alvo e ao volume (entrada.ts, etapa E162).
+  const slaSeconds = slaDoPedido(target_type as InstagramTargetType, limit, params.sla_seconds);
 
   const service = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE, {
     auth: { persistSession: false },
@@ -88,30 +82,33 @@ Deno.serve(async (req) => {
 
   // Organizacao ativa da tela. Sem ela, cai na primeira associacao do usuario,
   // que e o comportamento antigo (compativel com clientes ja publicados).
-  const requestedOrgId = body.organization_id ?? "";
-  let organization_id: string;
-  if (requestedOrgId) {
-    // service_role ignora RLS: sem esta checagem um usuario autenticado em
-    // qualquer org enfileiraria coleta cobrada de uma organizacao alheia.
-    const { data: membership, error: memErr } = await service
-      .from("organization_members")
-      .select("organization_id")
-      .eq("user_id", userId)
-      .eq("organization_id", requestedOrgId)
-      .maybeSingle();
-    if (memErr) return json(500, { error: "membership_check_failed", details: memErr.message }, req);
-    if (!membership) return json(403, { error: "not_a_member" }, req);
-    organization_id = membership.organization_id as string;
-  } else {
-    const { data: membership, error: memErr } = await service
-      .from("organization_members")
-      .select("organization_id")
-      .eq("user_id", userId)
-      .limit(1)
-      .maybeSingle();
-    if (memErr || !membership) return json(403, { error: "no_organization" }, req);
-    organization_id = membership.organization_id as string;
+  // service_role ignora RLS: a checagem de vinculo mora em
+  // _shared/organizacao-do-pedido.ts (etapa E162, Q04-J2).
+  const membros: ClienteDeMembros = {
+    async buscarMembro(uid, orgId) {
+      const { data, error } = await service
+        .from("organization_members")
+        .select("organization_id")
+        .eq("user_id", uid)
+        .eq("organization_id", orgId)
+        .maybeSingle();
+      return { organization_id: (data?.organization_id as string) ?? null, error };
+    },
+    async buscarPadrao(uid) {
+      const { data, error } = await service
+        .from("organization_members")
+        .select("organization_id")
+        .eq("user_id", uid)
+        .limit(1)
+        .maybeSingle();
+      return { organization_id: (data?.organization_id as string) ?? null, error };
+    },
+  };
+  const orgResolvida = await resolverOrganizacaoDoPedido(membros, userId, body.organization_id);
+  if (!orgResolvida.ok) {
+    return json(orgResolvida.status, { error: orgResolvida.error, details: orgResolvida.details }, req);
   }
+  const organization_id = orgResolvida.organization_id;
   const normalizedTarget = normalizeTarget(target_value);
   const config_hash = await computeConfigHash({
     organization_id,
@@ -146,7 +143,7 @@ Deno.serve(async (req) => {
   if (insErr) {
     // 23505 = unique_violation: ja existe tarefa ativa com o mesmo
     // (organization_id, config_hash). Devolve a existente.
-    if ((insErr.code ?? "").startsWith("23")) {
+    if (ehPedidoRepetido(insErr.code)) {
       const { data: existing } = await service
         .from("instagram_scrape_queue")
         .select("id, trace_id")
@@ -155,12 +152,14 @@ Deno.serve(async (req) => {
         .in("status", ["queued", "running"])
         .maybeSingle();
       if (existing) {
-        return json(200, { queue_id: existing.id, trace_id: existing.trace_id, deduplicated: true }, req);
+        const r = respostaEnfileiramento(existing, true);
+        return json(r.status, r.body, req);
       }
     }
     logErro("instagram-enqueue", "insert_falhou", { motivo: insErr instanceof Error ? insErr.message : String(insErr) });
     return json(500, { error: "insert_failed", details: insErr.message }, req);
   }
 
-  return json(200, { queue_id: inserted.id, trace_id: inserted.trace_id, deduplicated: false }, req);
+  const resposta = respostaEnfileiramento(inserted, false);
+  return json(resposta.status, resposta.body, req);
 });
