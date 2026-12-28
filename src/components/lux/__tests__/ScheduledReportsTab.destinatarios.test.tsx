@@ -3,6 +3,7 @@
 // excedente era descartado no envio, sem nenhum aviso.
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { ConfirmProvider } from "@/hooks/useConfirm";
 
 vi.mock("@/hooks/useScheduledReports", () => ({
   useScheduledReports: () => ({
@@ -24,7 +25,7 @@ const { ScheduledReportsTab } = await import("../analytics/ScheduledReportsTab")
 const vinteUm = Array.from({ length: 21 }, (_, i) => `p${i + 1}@empresa.com`).join(", ");
 
 function abrirFormulario() {
-  render(<ScheduledReportsTab />);
+  render(<ConfirmProvider><ScheduledReportsTab /></ConfirmProvider>);
   fireEvent.click(screen.getByRole("button", { name: /Novo relatório/i }));
   fireEvent.change(screen.getByLabelText("Nome"), { target: { value: "Resumo" } });
   return screen.getByLabelText("Destinatários");
