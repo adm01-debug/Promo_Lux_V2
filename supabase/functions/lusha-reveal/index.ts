@@ -77,7 +77,7 @@ const logCreditLogError = (msg: string, detail: string) =>
  *   contactIds: string[],
  *   revealEmails?: boolean,   // default true
  *   revealPhones?: boolean,   // default true
- *   metadata?: { bitrix_card_id?: string }
+ *   metadata?: Record<string, unknown>
  * }
  */
 serve(async (req) => {
@@ -261,7 +261,6 @@ serve(async (req) => {
           organizationId: orgId,
           userId: userData.user.id,
           requestId,
-          bitrixCardId: metadata?.bitrix_card_id ?? null,
           creditsCharged: 0,
           recordsReturned: 0,
           success: false,
@@ -293,7 +292,6 @@ serve(async (req) => {
           organizationId: orgId,
           userId: userData.user.id,
           requestId,
-          bitrixCardId: metadata?.bitrix_card_id ?? null,
           creditsCharged: 0,
           recordsReturned: 0,
           success: false,
@@ -324,7 +322,6 @@ serve(async (req) => {
         organizationId: orgId,
         userId: userData.user.id,
         requestId: data.requestId ?? requestId,
-        bitrixCardId: metadata?.bitrix_card_id ?? null,
         creditsCharged: data.creditsCharged ?? null,
         recordsReturned: revelados,
         success: true,

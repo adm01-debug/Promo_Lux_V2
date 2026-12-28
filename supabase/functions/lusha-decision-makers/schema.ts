@@ -12,7 +12,7 @@
  * O que o schema PRESERVA de propósito:
  *   * `cache_ttl_hours` continua sendo grampeado em `index.ts:371`
  *     (0..720, padrão 24) — o teto é de quem usa, não do contrato;
- *   * `bitrix_card_id` e `company_linkedin_url` continuam aceitando `null` e
+ *   * `company_linkedin_url` continua aceitando `null` e
  *     texto em branco, que `str()` transforma em `null`. O chamador real manda
  *     `company_linkedin_url: l.value || null`
  *     (`src/components/lux/LushaIntelligenceView.tsx:817`): recusar `null`
@@ -34,7 +34,6 @@ import { z } from "https://esm.sh/zod@3.23.8";
 export const CorpoDecisores = z.object({
   domains: z.array(z.string().trim().min(1)).min(1),
   organization_id: z.string().trim().min(1).nullish(),
-  bitrix_card_id: z.string().nullish(),
   cache_ttl_hours: z.number().optional(),
   force_refresh: z.boolean().optional(),
   company_linkedin_url: z.string().nullish(),

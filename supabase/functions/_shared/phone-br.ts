@@ -62,12 +62,12 @@ export function normalizePhoneBR(input: string | null | undefined): NormalizedPh
 }
 
 /**
- * Formata no padrão que o n8n gravava no Bitrix: "+55 11 91234-5678".
+ * Formata no padrão E.164 com espaços: "+55 11 91234-5678".
  * Paridade obrigatória: sem isso, o dedup por telefone nunca casa com os
  * contatos que o n8n já inseriu no CRM (que estão nesse formato).
  * Quirk herdado do n8n: números de 10 dígitos ganham um "9" injetado.
  */
-export function formatPhoneBitrix(n: NormalizedPhone): string | null {
+export function formatPhoneE164(n: NormalizedPhone): string | null {
   if (n.country === "INTL") return n.e164;
   if (n.country !== "BR" || !n.e164) return null;
   let num = n.e164.slice(3);

@@ -50,7 +50,6 @@ interface OracleContact {
   phone_formatted: string | null;
   enrichment_status: string | null;
   last_error: string | null;
-  bitrix_contact_id: string | null;
   crm_contact_id: string | null;
   crm_card_id: string | null;
   card_stage: string | null;
@@ -93,7 +92,7 @@ export function OracleV2Panel() {
     queryFn: async (): Promise<OracleContact[]> => {
       const { data, error } = await supabase
         .from("lusha_contacts")
-        .select("id, full_name, job_title, department_en, linkedin_url, email, phone_formatted, enrichment_status, last_error, bitrix_contact_id, crm_contact_id, crm_card_id, card_stage")
+        .select("id, full_name, job_title, department_en, linkedin_url, email, phone_formatted, enrichment_status, last_error, crm_contact_id, crm_card_id, card_stage")
         .eq("session_id", sessionId!)
         .order("created_at", { ascending: true });
       if (error) throw error;
@@ -110,7 +109,7 @@ export function OracleV2Panel() {
   const enrichedIds = useMemo(
     () =>
       contacts
-        .filter((c) => c.enrichment_status === "enriched" && !c.crm_contact_id && !c.bitrix_contact_id)
+        .filter((c) => c.enrichment_status === "enriched" && !c.crm_contact_id)
         .map((c) => c.id),
     [contacts],
   );
@@ -505,7 +504,7 @@ function ContactRow({
             {isEnriching ? <Loader2 className="h-3 w-3 animate-spin" /> : "Revelar"}
           </Button>
         )}
-        {contact.enrichment_status === "enriched" && !contact.crm_contact_id && !contact.bitrix_contact_id && (
+        {contact.enrichment_status === "enriched" && !contact.crm_contact_id && (
           <Tooltip>
             <TooltipTrigger asChild>
               <span tabIndex={crmPronto ? -1 : 0}>
@@ -705,26 +704,6 @@ const STATUS_INFO: Record<
     label: "duplicado",
     variant: "outline",
     explanation: "Contato duplicado dentro desta mesma busca — ignorado para não gerar cadastro repetido.",
-  },
-  pushing_bitrix: {
-    label: "enviando ao Bitrix?",
-    variant: "secondary",
-    explanation: "Envio para o Bitrix em andamento (registro anterior a migracao para o funil proprio).",
-  },
-  sent_to_bitrix: {
-    label: "no Bitrix (antigo)",
-    variant: "outline",
-    explanation: "Contato cadastrado no Bitrix antes de o funil proprio assumir. O card antigo continua acessivel.",
-  },
-  bitrix_duplicate: {
-    label: "ja existia no Bitrix (antigo)",
-    variant: "outline",
-    explanation: "O Bitrix ja tinha esse contato. Registro anterior a migracao para o funil proprio.",
-  },
-  error_bitrix: {
-    label: "erro no Bitrix (antigo)",
-    variant: "destructive",
-    explanation: "O Bitrix rejeitou o cadastro em um envio anterior. Reenvie pelo funil proprio.",
   },
   pushing_crm: {
     label: "enviando ao funil?",

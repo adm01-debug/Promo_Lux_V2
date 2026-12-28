@@ -17,7 +17,6 @@ export interface LushaCreditUsageRow {
   api_version?: string | null;
   user_id?: string | null;
   session_id?: string | null;
-  bitrix_card_id?: string | null;
   company_name?: string | null;
   domain?: string | null;
   success?: boolean;
@@ -36,7 +35,6 @@ export interface LushaRevealUsageInput {
   organizationId: string;
   userId?: string | null;
   requestId?: string | null;
-  bitrixCardId?: string | null;
   creditsCharged?: number | string | null;
   recordsReturned?: number | string | null;
   success: boolean;
@@ -63,7 +61,6 @@ export function buildLushaRevealUsageRow(
     endpoint: LUSHA_REVEAL_ENDPOINT,
     operation: LUSHA_REVEAL_OPERATION,
     api_version: LUSHA_REVEAL_API_VERSION,
-    bitrix_card_id: input.bitrixCardId ?? null,
     success: input.success,
     credits_charged: toCreditCount(input.creditsCharged),
     records_returned: toCreditCount(input.recordsReturned),
@@ -86,7 +83,6 @@ export interface LushaLinhaDeUsoInput {
   operation: string;
   apiVersion?: string | null;
   sessionId?: string | null;
-  bitrixCardId?: string | null;
   companyName?: string | null;
   domain?: string | null;
   success?: boolean;
@@ -106,7 +102,6 @@ export function buildLushaLinhaDeUso(
     operation: input.operation,
     api_version: input.apiVersion ?? null,
     session_id: input.sessionId ?? null,
-    bitrix_card_id: input.bitrixCardId ?? null,
     company_name: input.companyName ?? null,
     domain: input.domain ?? null,
     success: input.success ?? true,
