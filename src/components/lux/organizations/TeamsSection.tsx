@@ -328,7 +328,14 @@ export const TeamsSection = ({ orgId, membros, canManage }: TeamsSectionProps) =
                       <button
                         type="button"
                         className="text-muted-foreground hover:text-destructive"
-                        onClick={() => removerMembro.mutate({ teamId: time.id, userId })}
+                        onClick={() => confirmarAcao(
+                          {
+                            titulo: `Remover ${nomeDoMembro(membros, userId)} do time "${time.name}"?`,
+                            descricao: "A pessoa continua na organização; só deixa de fazer parte deste time.",
+                            rotulo: "Remover do time",
+                          },
+                          () => removerMembro.mutate({ teamId: time.id, userId }),
+                        )}
                         aria-label="Remover membro do time"
                       >
                         <UserMinus className="h-3 w-3" />

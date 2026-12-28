@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ConfirmProvider } from "@/hooks/useConfirm";
+import { TeamsSection } from "@/components/lux/organizations/TeamsSection";
 
 /**
  * A-094 — ação destrutiva pergunta antes.
@@ -62,9 +63,33 @@ vi.mock("@/hooks/useActiveSessions", () => ({
 // E091 (A-094) — os cinco pontos que ainda disparavam a exclusao num clique.
 const excluirRelatorio = vi.hoisted(() => vi.fn());
 const excluirPesquisa = vi.hoisted(() => vi.fn());
-const excluirTime = vi.hoisted(() => vi.fn());
 const expurgarFila = vi.hoisted(() => vi.fn());
 const excluirModelo = vi.hoisted(() => vi.fn());
+const excluirTimeMock = vi.fn();
+
+vi.mock("@/integrations/supabase/withOrg", () => {
+  const encadeavel = (dados: unknown[]) => {
+    const p = Promise.resolve({ data: dados, error: null }) as Promise<unknown> & Record<string, unknown>;
+    p.order = () => p;
+    p.is = () => p;
+    p.eq = () => p;
+    p.select = () => p;
+    return p;
+  };
+  return {
+    db: {
+      from: (tabela: string) => ({
+        select: () => encadeavel(tabela === "teams" ? [{ id: "time-1", name: "Comercial" }] : []),
+        update: () => ({ eq: () => ({ select: excluirTimeMock }) }),
+        insert: vi.fn(),
+        delete: () => ({ eq: vi.fn() }),
+      }),
+    },
+  };
+});
+
+vi.mock("@/contexts/auth-context", () => ({ useAuth: () => ({ user: { id: "u1" } }) }));
+vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }), toast: vi.fn() }));
 
 vi.mock("@/hooks/useScheduledReports", () => ({
   useScheduledReports: () => ({
@@ -239,5 +264,14 @@ describe("confirmação em ação destrutiva (A-094)", () => {
     expect(excluirModelo).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Excluir modelo" }));
     await waitFor(() => expect(excluirModelo).toHaveBeenCalledWith("t1"));
+  });
+
+  it("excluir time pergunta antes e nomeia o time", async () => {
+    renderizar(<TeamsSection orgId="o1" membros={[]} canManage />);
+    fireEvent.click(await screen.findByRole("button", { name: "Excluir time" }));
+    expect(await screen.findByText(/Excluir o time "Comercial"/)).toBeInTheDocument();
+    expect(excluirTimeMock).not.toHaveBeenCalled();
+    fireEvent.click(await screen.findByRole("button", { name: "Excluir time" }));
+    await waitFor(() => expect(excluirTimeMock).toHaveBeenCalled());
   });
 });

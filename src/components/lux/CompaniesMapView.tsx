@@ -138,13 +138,20 @@ export const CompaniesMapView = () => {
   }, [allMappable]);
 
   /**
-   * Centro do raio: a primeira empresa com coordenada. É a mesma referência que
-   * o `MapContainer` usa em `center`, então o recorte corresponde ao que a tela
-   * mostra — sem um pino extra que o usuário teria de arrastar.
+   * Centro do raio. O vendedor escolhe de onde medir: clicando no mapa ou
+   * "usar esta empresa" no balão. Sem escolha, vale a primeira empresa com
+   * coordenada — o mesmo padrão de antes, para quem só quer ver o mapa.
+   * `escolhido` guarda a decisão e sobrevive a mudanças no filtro; se a empresa
+   * de onde se escolheu sumir da lista, o centro escolhido continua valendo
+   * porque é um ponto geográfico, não uma empresa.
    */
+  const [escolhido, setEscolhido] = useState<{ lat: number; lng: number } | null>(null);
+
   const center = useMemo(
-    () => (allMappable.length > 0 ? { lat: allMappable[0].lat, lng: allMappable[0].lng } : null),
-    [allMappable],
+    () =>
+      escolhido ??
+      (allMappable.length > 0 ? { lat: allMappable[0].lat, lng: allMappable[0].lng } : null),
+    [escolhido, allMappable],
   );
 
   const filtered = useMemo(() => {
@@ -218,7 +225,7 @@ export const CompaniesMapView = () => {
           </div>
         ) : (
           <MapContainer
-            key={`map-${filtered.length}-${filtered[0]?.lat ?? 0}-${filtered[0]?.lng ?? 0}`}
+            key={`map-${filtered.length}-${filtered[0]?.lat ?? 0}-${filtered[0]?.lng ?? 0}-${escolhido?.lat ?? ""}-${escolhido?.lng ?? ""}`}
             center={filtered.length > 0 ? [filtered[0].lat, filtered[0].lng] : [-14.235, -51.925]}
             zoom={4}
             style={{ height: "100%", width: "100%" }}
@@ -228,7 +235,12 @@ export const CompaniesMapView = () => {
               attribution='&copy; <a href="https://carto.com/">CARTO</a>'
               url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
             />
-            <MarkerClusterLayer companies={filtered} />
+            <MarkerClusterLayer
+              companies={filtered}
+              centro={center}
+              radiusKm={radiusKm}
+              onEscolherCentro={radiusKm > 0 ? setEscolhido : undefined}
+            />
           </MapContainer>
         )}
       </div>
