@@ -82,6 +82,9 @@ DECLARE
   v_wh_failed INT := 0;
   v_cnpj_requeued INT := 0;
   v_bitrix_requeued INT := 0;
+  v_ig_dead_ids UUID[] := '{}';
+  v_sq_dead_ids UUID[] := '{}';
+  v_ws_dead_ids UUID[] := '{}';
   v_row public.qa_reaper_runs;
 BEGIN
   -- Um item e "travado" se locked_at < now() - stale_threshold(row),
@@ -126,8 +129,9 @@ BEGIN
      WHERE q.id = s.id AND s.attempt < s.max_attempts
      RETURNING q.id
   )
-  SELECT (SELECT count(*) FROM requeue), (SELECT count(*) FROM dead)
-    INTO v_ig_requeued, v_ig_dead;
+  SELECT (SELECT count(*) FROM requeue), (SELECT count(*) FROM dead),
+           (SELECT array_agg(id) FROM dead)
+    INTO v_ig_requeued, v_ig_dead, v_ig_dead_ids;
 
   INSERT INTO public.instagram_scrape_dead_letter (
     queue_id, organization_id, target_type, target_value, params,
@@ -136,8 +140,7 @@ BEGIN
   SELECT q.id, q.organization_id, q.target_type, q.target_value, q.params,
          q.attempt, COALESCE(q.last_error, '[reaper] worker timeout'), 'reaper_timeout'
     FROM public.instagram_scrape_queue q
-   WHERE q.status = 'dead'
-     AND q.updated_at >= v_started
+   WHERE q.id = ANY (v_ig_dead_ids)
      AND NOT EXISTS (
        SELECT 1 FROM public.instagram_scrape_dead_letter d WHERE d.queue_id = q.id
      );
@@ -179,8 +182,9 @@ BEGIN
      WHERE q.id = s.id AND s.attempts < s.max_attempts
      RETURNING q.id
   )
-  SELECT (SELECT count(*) FROM requeue), (SELECT count(*) FROM dead)
-    INTO v_sq_requeued, v_sq_dead;
+  SELECT (SELECT count(*) FROM requeue), (SELECT count(*) FROM dead),
+           (SELECT array_agg(id) FROM dead)
+    INTO v_sq_requeued, v_sq_dead, v_sq_dead_ids;
 
   -- --- web_scrape_queue ---
   WITH stuck AS (
@@ -219,8 +223,9 @@ BEGIN
      WHERE q.id = s.id AND s.attempts < s.max_attempts
      RETURNING q.id
   )
-  SELECT (SELECT count(*) FROM requeue), (SELECT count(*) FROM dead)
-    INTO v_ws_requeued, v_ws_dead;
+  SELECT (SELECT count(*) FROM requeue), (SELECT count(*) FROM dead),
+           (SELECT array_agg(id) FROM dead)
+    INTO v_ws_requeued, v_ws_dead, v_ws_dead_ids;
 
   -- --- scrape_dead_letter (legado gmaps) ---
   INSERT INTO public.scrape_dead_letter (
@@ -230,10 +235,25 @@ BEGIN
   SELECT q.id, q.organization_id, q.user_id, q.scrape_job_id, q.source, q.payload,
          q.attempts, COALESCE(q.last_error, '[reaper] worker timeout'), now()
     FROM public.scrape_queue q
-   WHERE q.status = 'dead'
-     AND q.updated_at >= v_started
+   WHERE q.id = ANY (v_sq_dead_ids)
      AND NOT EXISTS (
        SELECT 1 FROM public.scrape_dead_letter d WHERE d.queue_id = q.id
+     );
+
+  -- --- fecha o job de raspagem legado ---
+  -- A tarefa da fila morre, mas o job (o que o usuario ve) ficava 'running'
+  -- para sempre: sem esta baixa o dono do job nunca recebe resposta.
+  UPDATE public.scrape_jobs j
+     SET status = 'failed',
+         error_message = COALESCE(NULLIF(j.error_message, ''), '') ||
+                         CASE WHEN j.error_message IS NOT NULL AND j.error_message <> '' THEN ' | ' ELSE '' END ||
+                         '[reaper] tarefa travada apos o limite de tentativas',
+         completed_at = clock_timestamp(),
+         updated_at = clock_timestamp()
+   WHERE j.status = 'running'
+     AND j.id IN (
+       SELECT q.scrape_job_id FROM public.scrape_queue q
+        WHERE q.id = ANY (v_sq_dead_ids) AND q.scrape_job_id IS NOT NULL
      );
 
   -- --- web_scrape_dead_letter (sites) ---
@@ -251,8 +271,7 @@ BEGIN
          q.attempts, COALESCE(q.last_error, '[reaper] worker timeout'),
          'reaper_timeout', now()
     FROM public.web_scrape_queue q
-   WHERE q.status = 'dead'
-     AND q.updated_at >= v_started
+   WHERE q.id = ANY (v_ws_dead_ids)
      AND NOT EXISTS (
        SELECT 1 FROM public.web_scrape_dead_letter d WHERE d.original_task_id = q.id
      );
