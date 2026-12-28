@@ -16,6 +16,8 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsPara } from "../_shared/cors.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { z } from "https://esm.sh/zod@3.23.8";
 import { getUserOrgIds } from "../_shared/org-membership.ts";
 import { emailDoSite, hostDoSite } from "../_shared/site-email.ts";
 
@@ -26,6 +28,11 @@ function json(req: Request, corpo: unknown, status = 200): Response {
   });
 }
 
+const CorpoBusca = z.object({
+  company_id: z.string().min(1, "company_id_obrigatorio"),
+  dry_run: z.boolean().optional(),
+});
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsPara(req) });
   if (req.method !== "POST") return json(req, { error: "method_not_allowed" }, 405);
@@ -33,15 +40,13 @@ Deno.serve(async (req) => {
   const authHeader = req.headers.get("Authorization") ?? "";
   if (!authHeader) return json(req, { error: "unauthorized" }, 401);
 
-  let corpo: { company_id?: unknown; dry_run?: unknown };
-  try {
-    corpo = await req.json();
-  } catch {
-    return json(req, { error: "json_invalido" }, 400);
-  }
-  const companyId = typeof corpo.company_id === "string" ? corpo.company_id : "";
-  const dryRun = corpo.dry_run === true;
-  if (!companyId) return json(req, { error: "company_id_obrigatorio" }, 400);
+  const validado = await validarCorpo(req, CorpoBusca, {
+    escopo: "company-find-site-email",
+    headers: corsPara(req),
+  });
+  if (!validado.ok) return validado.resposta;
+  const companyId = validado.dados.company_id;
+  const dryRun = validado.dados.dry_run === true;
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
