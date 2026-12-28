@@ -14,21 +14,15 @@
  * exibível é um só (`Dados inválidos.`) e o detalhe vai em `fields`, campo a
  * campo. Mantê-las seria código morto.
  *
- * `bitrix_card_id` é o único campo conhecido de `metadata`. Chave desconhecida
- * continua PASSANDO (`.passthrough()`), para não quebrar chamador que mande
- * algo a mais.
+ * `metadata` aceita qualquer chave: ela continua PASSANDO (`.passthrough()`),
+ * para não quebrar chamador que mande algo a mais.
  */
 
 import { z } from "https://esm.sh/zod@3.23.8";
 
 export const MAX_CONTATOS = 100;
-export const MAX_BITRIX_CARD_ID = 100;
 
-const MetadataSchema = z
-  .object({
-    bitrix_card_id: z.string().max(MAX_BITRIX_CARD_ID).nullish(),
-  })
-  .passthrough();
+const MetadataSchema = z.object({}).passthrough();
 
 export const CorpoRevelacao = z.object({
   requestId: z.string().min(1),

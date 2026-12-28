@@ -21,7 +21,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-<<<<<<< HEAD
 import { cn } from "@/lib/utils";
 import {
   useOraclePreflight,
@@ -42,6 +41,7 @@ import { ResultsList } from "@/components/lux/lusha/oraculo/ResultadosDoOraculoL
 // Sem crédito Lusha pago. Cookies vêm do vault self-hosted.
 // ============================================================================
 
+<<<<<<< HEAD
 
 export function OracleV2Panel() {
   const { user } = useAuth();
@@ -80,7 +80,7 @@ export function OracleV2Panel() {
     queryFn: async (): Promise<OracleContact[]> => {
       const { data, error } = await supabase
         .from("lusha_contacts")
-        .select("id, full_name, job_title, department_en, linkedin_url, email, phone_formatted, enrichment_status, last_error, bitrix_contact_id, crm_contact_id, crm_card_id, card_stage")
+        .select("id, full_name, job_title, department_en, linkedin_url, email, phone_formatted, enrichment_status, last_error, crm_contact_id, crm_card_id, card_stage")
         .eq("session_id", sessionId!)
         .order("created_at", { ascending: true });
       if (error) throw error;
@@ -97,7 +97,7 @@ export function OracleV2Panel() {
   const enrichedIds = useMemo(
     () =>
       contacts
-        .filter((c) => c.enrichment_status === "enriched" && !c.crm_contact_id && !c.bitrix_contact_id)
+        .filter((c) => c.enrichment_status === "enriched" && !c.crm_contact_id)
         .map((c) => c.id),
     [contacts],
   );
@@ -346,6 +346,201 @@ function VaultHealthBanner({
   );
 }
 
+=======
+function ResultsList({
+  contacts,
+  isLoading,
+  error,
+  onRetry,
+  onEnrichOne,
+  enrichingContactIds,
+  onPushOne,
+  pushingContactIds,
+  crmPronto,
+  pushResultByContact,
+}: {
+  contacts: OracleContact[];
+  isLoading: boolean;
+  error: Error | null;
+  onRetry: () => void;
+  onEnrichOne: (id: string) => void;
+  enrichingContactIds: Set<string>;
+  onPushOne: (id: string) => void;
+  pushingContactIds: Set<string>;
+  crmPronto: boolean;
+  pushResultByContact: Map<string, PushCrmResultItem>;
+}) {
+  if (isLoading) {
+    return (
+      <Card>
+        <CardContent className="py-6 space-y-2" aria-busy="true">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <Skeleton key={i} className="h-14 w-full rounded-md" />
+          ))}
+        </CardContent>
+      </Card>
+    );
+  }
+  // Sem este ramo, falha de leitura cai no vazio abaixo e o operador conclui que
+  // a busca nao achou decisor em vez de ver que a consulta falhou. So vale com a
+  // lista vazia: a query repete a cada 5s (linha 93) e uma falha de um poll nao
+  // pode apagar da tela os decisores ja carregados.
+  if (error && contacts.length === 0) {
+    return (
+      <Card>
+        <CardContent className="py-6">
+          <DataError
+            message={`Falha ao carregar os decisores desta busca: ${error.message}`}
+            onRetry={onRetry}
+          />
+        </CardContent>
+      </Card>
+    );
+  }
+  if (contacts.length === 0) {
+    return (
+      <Card>
+        <CardContent className="py-10 flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
+          <Inbox className="h-8 w-8 opacity-50" />
+          <p className="font-medium text-foreground">Nenhum decisor nesta sessão</p>
+          <p className="text-xs">
+            Tente outra empresa ou adicione mais departamentos à busca.
+          </p>
+        </CardContent>
+      </Card>
+    );
+  }
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base">Decisores encontrados ({contacts.length})</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-2">
+        {contacts.map((c) => (
+          <ContactRow
+            key={c.id}
+            contact={c}
+            onEnrich={() => onEnrichOne(c.id)}
+            isEnriching={enrichingContactIds.has(c.id) || c.enrichment_status === "enriching"}
+            onPush={() => onPushOne(c.id)}
+            isPushing={pushingContactIds.has(c.id)}
+            crmPronto={crmPronto}
+            pushResult={pushResultByContact.get(c.id) ?? null}
+          />
+        ))}
+      </CardContent>
+    </Card>
+  );
+}
+
+function ContactRow({
+  contact,
+  onEnrich,
+  isEnriching,
+  onPush,
+  isPushing,
+  crmPronto,
+  pushResult,
+}: {
+  contact: OracleContact;
+  onEnrich: () => void;
+  isEnriching: boolean;
+  onPush: () => void;
+  isPushing: boolean;
+  crmPronto: boolean;
+  pushResult: PushCrmResultItem | null;
+}) {
+  const status = contact.enrichment_status;
+  const revealed = !!contact.email || !!contact.phone_formatted;
+  return (
+    <div className="flex flex-col gap-1 rounded-md border px-3 py-2 hover:bg-muted/50">
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="flex-1 min-w-[200px]">
+          <p className="font-medium text-sm">{contact.full_name}</p>
+          <p className="text-xs text-muted-foreground">
+            {contact.job_title ?? "—"}
+            {contact.department_en && <> · {contact.department_en}</>}
+          </p>
+        </div>
+        <div className="flex items-center gap-3 text-xs">
+          {!contact.email && (
+            <EmailVerifyBadge email="" contactId={contact.id} podePermutar className="ml-1" />
+          )}
+          {contact.email && (
+            <span className="flex items-center gap-1 text-foreground">
+              <Mail className="h-3 w-3" /> {contact.email}
+              <EmailVerifyBadge email={contact.email} contactId={contact.id} className="ml-1" />
+            </span>
+          )}
+          {contact.phone_formatted && (
+            <span className="flex items-center gap-1 text-foreground">
+              <Phone className="h-3 w-3" /> {contact.phone_formatted}
+            </span>
+          )}
+        </div>
+        <StatusBadge status={status} error={contact.last_error} />
+        {!revealed && status !== "enriching" && (
+          <Button size="sm" variant="outline" onClick={onEnrich} disabled={isEnriching}>
+            {isEnriching ? <Loader2 className="h-3 w-3 animate-spin" /> : "Revelar"}
+          </Button>
+        )}
+        {contact.enrichment_status === "enriched" && !contact.crm_contact_id && (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <span tabIndex={crmPronto ? -1 : 0}>
+                <Button
+                  size="sm"
+                  onClick={onPush}
+                  disabled={isPushing || !crmPronto}
+                >
+                  {isPushing ? <Loader2 className="h-3 w-3 animate-spin" /> : "Enviar ao funil"}
+                </Button>
+              </span>
+            </TooltipTrigger>
+            <TooltipContent side="top" className="max-w-xs text-xs">
+              {crmPronto
+                ? "Cadastra este contato e abre um negócio na primeira etapa do funil."
+                : "Envio bloqueado. Sua conta precisa estar ligada a uma organiza??o."}
+            </TooltipContent>
+          </Tooltip>
+        )}
+        {contact.crm_card_id && (
+          <a
+            href="/?view=deals"
+            className="flex items-center gap-1 text-xs text-primary hover:underline"
+            title="Abrir o funil de negócios"
+          >
+            <ExternalLink className="h-3 w-3" /> ver no funil
+          </a>
+        )}
+        {contact.card_stage && (
+          <span className="text-[10px] text-muted-foreground">etapa: {contact.card_stage}</span>
+        )}
+      </div>
+      {pushResult && <PushResultLine result={pushResult} />}
+    </div>
+  );
+}
+
+function PushResultLine({ result }: { result: PushCrmResultItem }) {
+  const map: Record<PushCrmResultItem["status"], { label: string; className: string }> = {
+    sent_to_crm: {
+      label: "Enviado ao funil e negocio aberto",
+      className: "text-success-text dark:text-success-text",
+    },
+    crm_duplicate: {
+      label: `Ja existia no funil${result.matched_by ? ` - casou por ${result.matched_by}` : ""}`,
+      className: "text-muted-foreground",
+    },
+    error_crm: {
+      label: `Erro no envio ao funil - ${result.error ?? "sem detalhe"}`,
+      className: "text-destructive",
+    },
+  };
+  const info = map[result.status];
+  return <p className={cn("text-xs pl-1", info.className)}>{info.label}</p>;
+}
+>>>>>>> 53a06012b (chore: tira os rotulos e campos do Bitrix das telas e das funcoes (E188))
 
 function PushProgressBar({
   batchIds,
@@ -446,6 +641,7 @@ function PushResultSummary({
   );
 }
 
+<<<<<<< HEAD
 
 function CopyIdButton({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);

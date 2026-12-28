@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { normalizePhoneBR, formatPhoneBitrix } from "../phone-br.ts";
+import { normalizePhoneBR, formatPhoneE164 } from "../phone-br.ts";
 
 describe("normalizePhoneBR", () => {
   it("normaliza celular BR 11 dígitos", () => {
@@ -72,25 +72,25 @@ describe("normalizePhoneBR", () => {
   });
 });
 
-describe("formatPhoneBitrix", () => {
+describe("formatPhoneE164", () => {
   it("formata celular no padrão do CRM", () => {
-    expect(formatPhoneBitrix(normalizePhoneBR("11912345678"))).toBe("+55 11 91234-5678");
+    expect(formatPhoneE164(normalizePhoneBR("11912345678"))).toBe("+55 11 91234-5678");
   });
 
   it("injeta o 9 em número de 10 dígitos (paridade com n8n)", () => {
-    expect(formatPhoneBitrix(normalizePhoneBR("1130001234"))).toBe("+55 11 93000-1234");
+    expect(formatPhoneE164(normalizePhoneBR("1130001234"))).toBe("+55 11 93000-1234");
   });
 
   it("mantém internacional em E.164, sem converter para BR", () => {
-    expect(formatPhoneBitrix(normalizePhoneBR("+1 415 555 2671"))).toBe("+14155552671");
+    expect(formatPhoneE164(normalizePhoneBR("+1 415 555 2671"))).toBe("+14155552671");
   });
 
   it("retorna null para entrada inválida", () => {
-    expect(formatPhoneBitrix(normalizePhoneBR("abc"))).toBeNull();
+    expect(formatPhoneE164(normalizePhoneBR("abc"))).toBeNull();
   });
 
   it("é idempotente (formatar o já formatado não muda)", () => {
-    const uma = formatPhoneBitrix(normalizePhoneBR("11912345678"))!;
-    expect(formatPhoneBitrix(normalizePhoneBR(uma))).toBe(uma);
+    const uma = formatPhoneE164(normalizePhoneBR("11912345678"))!;
+    expect(formatPhoneE164(normalizePhoneBR(uma))).toBe(uma);
   });
 });
