@@ -161,7 +161,7 @@ E159,"Verificar a onda 6 em produção: corpo inválido, erro padronizado, limpe
 E160,Provar no banco a exclusão e a exportação LGPD,7,A-124,teste,R3,M,E124,E162 E163 E164 E165,,sim,pendente,,,,
 E161,"Testar ranking, metas e regras do funil no banco",7,A-125 Q04-J5,teste,R3,M,E124,E162 E163 E164 E165,,sim,pendente,,,,
 E162,"Testar enfileiramento de Instagram e raspagem, alertas da fila e retentativa",7,A-126 Q04-J2 A-127,teste,R2,M,E078 E151 E154,E160 E161 E163 E164,,não,concluida,,#863,,2026-12-28
-E163,Testar busca e revelação da Lusha com clique real,7,A-129,teste,R1,P,E110,E160 E161 E162 E164,,não,pendente,,,,
+E163,Testar busca e revelação da Lusha com clique real,7,A-129,teste,R1,P,E110,E160 E161 E162 E164,,não,concluida,,#863,,2026-12-28
 E164,Levar 10 testes de funções para a verificação obrigatória,7,A-133,teste,R1,P,E151,E160 E161 E162 E163,,não,pendente,,,,
 E165,Religar 5 suítes de ponta a ponta paradas,7,I07-37,teste,R1,M,E126 E162,E160 E161 E167 E168,,não,pendente,,,,
 E166,Testar os fluxos principais com usuário logado,7,Q04-284,teste,R3,M,E165,E167 E168 E169,,sim,pendente,,,,
