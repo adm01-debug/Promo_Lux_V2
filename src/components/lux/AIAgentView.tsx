@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/hooks/use-toast";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { lerRespostaEmStream } from "./ai-stream";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 
@@ -182,12 +183,16 @@ export const AIAgentView = () => {
     }
   };
 
+  const confirmarAcao = useConfirmarAcao();
+
   const clearMutation = useMutation({
     mutationFn: async () => {
-      await db
+      const { error } = await db
         .from("agent_chat_messages")
         .delete()
         .neq("id", "00000000-0000-0000-0000-000000000000");
+      // Sem isto a tela dizia "Conversa limpa" mesmo quando o banco recusava.
+      if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["agent-chat-messages"] });
@@ -228,7 +233,14 @@ export const AIAgentView = () => {
           variant="ghost"
           size="sm"
           className="gap-1.5 text-xs"
-          onClick={() => clearMutation.mutate()}
+          onClick={() => confirmarAcao(
+            {
+              titulo: "Limpar a conversa com o agente?",
+              descricao: "As mensagens desta conversa deixam de aparecer e não podem ser recuperadas.",
+              rotulo: "Limpar conversa",
+            },
+            () => clearMutation.mutate(),
+          )}
         >
           <Trash2 className="h-3.5 w-3.5" /> Limpar
         </Button>

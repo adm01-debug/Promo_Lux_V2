@@ -1,6 +1,6 @@
 import { test, expect, aguardarEstabilizacao } from "../playwright-fixture";
 import { injectAxe, checkA11y } from "axe-playwright";
-import { enterDemoMode } from "./helpers/auth";
+import { enterDemoMode, navigateToView } from "./helpers/auth";
 
 /**
  * Auditoria de acessibilidade (WCAG 2 A/AA) via axe-core.
@@ -23,6 +23,20 @@ test.describe("Acessibilidade (axe-core)", () => {
     await checkA11y(page, undefined, {
       axeOptions: { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa"] } },
     });
+  });
+
+  // E090 / A-092: quem não usa mouse precisa abrir a ficha da empresa.
+  test("Tab + Enter na primeira linha de Empresas abre o detalhe", async ({ page }) => {
+    await navigateToView(page, /Empresas/);
+    await expect(page.getByText("Empresas Identificadas")).toBeVisible({ timeout: 5000 });
+    await aguardarEstabilizacao(page);
+
+    const primeiraLinha = page.getByRole("button", { name: /^Abrir / }).first();
+    await primeiraLinha.focus();
+    await expect(primeiraLinha).toBeFocused();
+    await page.keyboard.press("Enter");
+
+    await expect(page.getByRole("dialog")).toBeVisible({ timeout: 5000 });
   });
 
   test("Configurações não tem violações WCAG 2 A/AA", async ({ page }) => {

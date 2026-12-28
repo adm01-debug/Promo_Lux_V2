@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -70,6 +71,7 @@ export const SatisfactionTab = () => {
   const createSurvey = useCreateSurvey();
   const toggleSurvey = useToggleSurvey();
   const deleteSurvey = useDeleteSurvey();
+  const confirmarAcao = useConfirmarAcao();
   const createInvite = useCreateSurveyInvite();
 
   const [open, setOpen] = useState(false);
@@ -220,7 +222,16 @@ export const SatisfactionTab = () => {
                     size="sm"
                     variant="ghost"
                     className="h-7 gap-1 text-xs text-destructive"
-                    onClick={() => deleteSurvey.mutate(s.survey_id)}
+                    onClick={() =>
+                      void confirmarAcao(
+                        {
+                          titulo: "Remover esta pesquisa de satisfação?",
+                          descricao: "A pesquisa sai da lista e as respostas já recebidas deixam de aparecer no painel. Não há como recuperar.",
+                          rotulo: "Remover pesquisa",
+                        },
+                        () => deleteSurvey.mutate(s.survey_id),
+                      )
+                    }
                   >
                     <Trash2 className="h-3 w-3" /> Remover
                   </Button>
