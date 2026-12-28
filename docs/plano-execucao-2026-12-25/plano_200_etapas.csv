@@ -169,7 +169,7 @@ E167,"Testar enriquecimento de CNPJ, cookie da Lusha e perfil ideal",7,Q04-J3 Q0
 E168,"Testar rastreio de abertura, disparo de campanha e entrega de webhook",7,Q04-J6 Q04-J7,teste,R2,M,E065 E074,E165 E166 E167 E169,,não,concluida,copilot,#863,,2026-12-28
 E169,"Testar API pública, lixeira e consulta administrativa",7,Q04-J8 Q04-J9,teste,R3,M,E007 E149,E166 E167 E168 E170,,sim,pendente,,,,
 E170,Rodar o isolamento com duas empresas reais de teste,7,R08-62,dado,R3,P,E027 E125,E169 E171 E172,D39,sim,pendente,,,,
-E171,Automatizar os 20 cenários de maior risco do plano de QA,7,R08-68 D00-68,teste,R0,G,E166,E170,,não,pendente,,,,
+E171,Automatizar os 20 cenários de maior risco do plano de QA,7,R08-68 D00-68,teste,R0,G,E166,E170,,não,concluida,copilot,#876,sem deploy (testes locais; cobertura ja ligada ao project app/edge),2026-12-28
 E172,Subir o piso de cobertura para o valor medido,7,Q04-283 R08-64,ci,R3,P,E171,E170,D40,sim,pendente,,,,
 E173,Verificar a onda 7 em produção: todas as suítes novas no CI da main,7,onda 7,verificação,R0,P,E160–E172,,,não,pendente,,,,
 E174,Definir o que sai e o que fica na eliminação e cobrir as tabelas novas,8,DLG-LGPD-S4,migration,R3,M,E160,E178 E184 E185 E187,D41,sim,pendente,,,,
