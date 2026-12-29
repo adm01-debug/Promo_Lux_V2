@@ -47,3 +47,17 @@ export const CorpoQaIngest = z.preprocess(
 );
 
 export type ExecucaoDeSuite = z.infer<typeof ExecucaoDeSuite>;
+
+/**
+ * Revogacao de token (`action: "revoke"`).
+ *
+ * Antes o corpo era lido cru e um `id` que nao fosse texto era descartado em
+ * silencio: a chamada seguia e revogava TODOS os tokens ativos. O schema mantem
+ * o "sem `id` = revoga todos" (e o uso do botao) e passa a recusar `id` de tipo
+ * ou formato errado, para que um corpo torto nao apague mais do que o pedido.
+ */
+export const CorpoRevogarToken = z.object({
+  id: z.string().uuid().optional(),
+});
+
+export type CorpoRevogarToken = z.infer<typeof CorpoRevogarToken>;
