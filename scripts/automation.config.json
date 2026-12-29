@@ -10,6 +10,7 @@
     "scripts/ci/lint-ratchet.unit.mjs",
     "scripts/lib/seguranca-processo.unit.mjs",
     "scripts/inventario/crons.unit.mjs",
+    "scripts/inventario/producao-x-main.unit.mjs",
     "scripts/ci/check-actions-pinned.unit.mjs"
   ],
   "motor": [
@@ -98,6 +99,7 @@
         "scripts/ci/lint-ratchet.unit.mjs",
         "scripts/lib/seguranca-processo.unit.mjs",
         "scripts/inventario/crons.unit.mjs",
+        "scripts/inventario/producao-x-main.unit.mjs",
         "scripts/ci/check-actions-pinned.unit.mjs"
       ],
       "manual": [
@@ -1178,6 +1180,21 @@
       "reason": "Gerador de inventario/estado/crons.json chamado por npm run inventario:crons e inventario:crons:check; nenhum workflow o executa (o semanal roda gerar-repo.mjs). O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-inventario-producao-x-main",
+      "kind": "legacy",
+      "files": [
+        "scripts/inventario/producao-x-main.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/inventario/producao-x-main.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Comparação semanal entre produção e main (só leitura), chamada por .github/workflows/producao-x-main.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-medir-tamanho-relacoes",
       "kind": "legacy",
       "files": [
@@ -1267,6 +1284,21 @@
         "manual"
       ],
       "reason": "Guarda do registro de mudanca exigido pelo CONTRIBUTING: executado pelo job security-scan de .github/workflows/ci.yml em toda PR. Roda fora do dispatcher, como os demais scripts chamados direto por workflow. O script so tem efeito dentro de PR (compara com origin/main), por isso nao entra em push de main nem no agendamento."
+    },
+    {
+      "id": "legacy-check-exports-sem-uso",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/check-exports-sem-uso.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/check-exports-sem-uso.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guarda da E098 (A-110): executado pelo job quality-gate de .github/workflows/ci.yml em toda PR. Roda fora do dispatcher, como os demais scripts chamados direto por workflow. O script so tem efeito dentro de PR (compara com origin/main), por isso nao entra em push de main nem no agendamento."
     }
   ],
   "ci": [

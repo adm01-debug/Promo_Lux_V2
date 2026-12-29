@@ -23,11 +23,15 @@ O CHANGELOG ficou parado em 2026-07-22. O período seguinte está registrado ape
 `npm run changelog:check` (ver `CONTRIBUTING.md`) reprova PR que mexe em `src/`, `supabase/` ou `scripts/`
 sem tocar no CHANGELOG.
 
-## [Unreleased] - 2026-07-22
+## [Unreleased]
 
 ### Corrigido
+- **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
+- **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #897.
+- **Desfazer em vez de so excluir**: a exclusao de tarefa do negocio ganhou a opcao de desfazer. PR #895.
+- **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #899.
 - **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
-
+- **E086 — conta do CRM sem correspondente não some mais**: ao sincronizar, o painel de integração avisa quantas contas existem no CRM e não têm correspondente no LUX, e a sincronização manual passou a puxar e enviar na mesma chamada. Avisar não é importar: quem decide o que trazer continua sendo o time. PR #911.
 - **E188:** os rotulos de status que ainda citavam o CRM externo passam a falar do funil proprio ("enviando ao funil", "ja estava no funil", "erro no envio"); a tela do Oraculo deixa de consultar e de exibir o campo antigo do CRM.
 - **E110:** a revelacao de contato sai da tela da Lusha para o hook useRevelarDecisor (tela de 2211 para 2062 linhas).
 
@@ -45,9 +49,21 @@ sem tocar no CHANGELOG.
 - **Vendas e telas**: transferência de campanhas antes de remover membro, dono da organização travado e telas atualizando ao vivo. PR #860.
 
 ### Adicionado
+- **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
+- **Filtro "Empresas sem CNPJ"**: a lista mostra só as empresas cujo cadastro ainda não tem CNPJ (as que a rotina diária nunca reenfileira), e a ficha avisa que falta o CNPJ. PR #PR101.
+- **Filtro "Empresas sem CNPJ"**: a lista mostra só as empresas cujo cadastro ainda não tem CNPJ (as que a rotina diária nunca reenfileira), e a ficha avisa que falta o CNPJ. PR #897.
 
+- **Aviso no CI quando nasce exportação sem uso**: o quality-gate passa a falhar quando um PR deixa `export` novo sem ninguém consumindo, com exceção registrada por arquivo. PR #829.
+- **Cancelar e tentar novamente ligados à busca**: interromper uma coleta do Google Maps agora para a execução no serviço (antes só mudava a tela) e o tentar novamente reenfileira a busca de verdade. PR #889.
+- **Cancelar e tentar novamente ligados à busca**: interromper uma coleta do Google Maps agora para a execução no serviço (antes só mudava a tela) e o tentar novamente reenfileira a busca de verdade. PR #PR039.
+- **Cliente único do CNPJá**: a consulta de CNPJ sob demanda e a fila de enriquecimento passam a usar o mesmo cliente (`_shared/cnpja-client.ts`) para URL, cabeçalho, prazo e tradução de erro -- antes cada função montava a sua chamada e as duas podiam divergir sem ninguém notar. PR #PR088.
+- **Cliente único do CNPJá**: a consulta de CNPJ sob demanda e a fila de enriquecimento passam a usar o mesmo cliente (`_shared/cnpja-client.ts`) para URL, cabeçalho, prazo e tradução de erro -- antes cada função montava a sua chamada e as duas podiam divergir sem ninguém notar. PR #899.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #890.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #PR041.
+- **Ficha da empresa sem imagem quebrada**: o logo vinha de um dominio bloqueado pela politica do site e nunca carregava; agora aparecem as iniciais da empresa. PR #893.
+- **Ficha da empresa sem imagem quebrada**: o logo vinha de um dominio bloqueado pela politica do site e nunca carregava; agora aparecem as iniciais da empresa. PR #PR054.
+- **Politica de privacidade com a lista real de operadores**: entram Salesforce, Pipedrive, Twilio, WhatsApp Cloud API, Cloudflare e OpenStreetMap, cada um com o dado exato que recebe no DPA; a contagem fixa "dez destinos" sai do documento. PR #892.
+- **Politica de privacidade com a lista real de operadores**: entram Salesforce, Pipedrive, Twilio, WhatsApp Cloud API, Cloudflare e OpenStreetMap, cada um com o dado exato que recebe no DPA; a contagem fixa "dez destinos" sai do documento. PR #PR181.
 - **Preferência de aviso do Oráculo na conta**: quem escolhe quando quer ser avisado das buscas longas passa a levar a escolha para qualquer computador, e quem já tinha escolhido no navegador é migrado uma vez. PR #888.
 - **Codigo sem uso removido**: saíram 9 funções e tipos que nenhuma tela ou serviço chamava (sanitizadores de e-mail, listagem de empresa recente, rótulo de reprocessamento da fila e atalhos de papel sem tela). Nada muda para quem usa. PR #885.
 - **Buscar contato no site da empresa**: a ficha da empresa ganha o botao que dispara a descoberta das paginas de contato, equipe e carreiras no site dela, com aviso quando nao ha site cadastrado (E078). A funcao e o gancho existiam sem nenhum botao que os chamasse. PR #888.
@@ -61,6 +77,7 @@ sem tocar no CHANGELOG.
 - **Telas da Lusha e do Monitoramento divididas**: a busca de decisores virou `CardNovaBusca` e `ResultadosDaBuscaTab`, o histórico e as preferências de notificação saíram do painel, e a aba Execuções do Monitoramento ganhou componente próprio com busca, filtros de status e período e exportação em CSV. Nada de tela muda, apenas o mesmo comportamento em arquivos menores.
 
 
+- **Produção conferida toda semana**: rotina de leitura compara migrations, funções e última publicação com a `main` e abre issue quando divergir. PR #864.
 - **Guard do CHANGELOG ligado ao CI**: PR que mexe em `src/`, `supabase/functions/`, `supabase/migrations/` ou `scripts/` sem linha nova em `[Unreleased]` passa a falhar no check `security-scan`. O script `scripts/ci/check-changelog.mjs` existia desde a E193 e o `CONTRIBUTING.md` mandava rodá-lo, mas nenhum workflow o executava; o `doctor --static` do job "Automação local" já acusava esse script órfão. Registrado em `scripts/automation.config.json`, endurecido para não passar em silêncio quando o checkout é raso, e executado só em `pull_request`. PR #834.
 - **Aquecimento de domínio com ritmo por campanha**: o painel de Configurações agora mostra, para cada campanha, o dia da rampa, quantos e-mails saíram hoje e o teto do dia, com barra de progresso (vermelha a partir de 100%). Lê `campaign_warmup_state` por organização; a escrita continua só pelo `consume_warmup_slot`. PR #834.
 - **Nome da empresa no diálogo de edição de decisor**: o diálogo já recebia o nome, mas a busca de decisores nunca preenchia — quem editava via só o registro solto, sem saber de que empresa era. Agora a consulta traz `companies(name)` e o nome aparece no cabeçalho. PR #834.
@@ -100,7 +117,6 @@ sem tocar no CHANGELOG.
 - **Rodada #20 — Validação exaustiva multi-camada**: 8 camadas (A–H) cobrindo chaos determinístico (χ² em 100k amostras, rate=0/1 absolutos), regressão web (SQL + Monte Carlo 1200 cenários, FPR 0,08% / FNR 0,58% / p95 detecção 2h), auditoria de crons (últimas 24h — todos `succeeded`), RLS multi-tenant (notifications/DLQ snapshots/advisories) e linter (0 ERRORs, 28 WARNs). Novo `scripts/gen-round20-validation.ts` e `chaos.chi2.test.ts`. Relatório em `public/reports/round20-validation.json`. ADR-014.
 - **Rodada #19 — Chaos determinístico + regressão automática (web)**: injetor de chaos determinístico por `task_id` (`_shared/web-scrape/chaos.ts`) com auditoria em `automation_execution_logs`; função `fn_web_scrape_regression_check` agendada a cada hora via `pg_cron` para notificar admins quando a taxa de sucesso 24h cair ≥ 5pp vs 7d; novo card `MultiQueueResilienceCard` unificando DLQ, advisories e sucesso 24h por motor. ADR-013.
 
-## [Unreleased] - 2026-07-21
 
 ### Adicionado
 
