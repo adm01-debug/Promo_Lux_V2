@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "909ad1d5e9c7a875aaa23e767445ed887f6725da",
+  "commit": "e27af1656000d9b1e3de7532499008930974f0be",
   "branch": "main",
-  "data_commit": "2026-12-29T16:33:49Z",
+  "data_commit": "2026-12-29T17:29:24Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e27af16",
+    "data": "2026-12-29",
+    "assunto": "refactor(edge): cliente unico do CNPJa nas duas funcoes (E088) (#906)"
+   },
    {
     "sha": "909ad1d",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "0b34380",
     "data": "2026-12-29",
     "assunto": "feat(lusha): finaliza a divisão de telas da Lusha e das Execuções de Monitoring (#877)"
-   },
-   {
-    "sha": "be9bdbe",
-    "data": "2026-12-29",
-    "assunto": "chore(edge): fixa a versao do supabase-js em todas as funcoes (E129/E130) (#862)"
    }
   ],
-  "arquivos_mudados_7d": 1028,
+  "arquivos_mudados_7d": 1034,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 276
+    "mudancas": 282
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,19 +165,19 @@
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 28
+    "mudancas": 29
+   },
+   {
+    "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    "mudancas": 27
    },
    {
     "pasta": "supabase/functions/public-api",
     "mudancas": 27
-   },
-   {
-    "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 26
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -258,6 +258,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "mudancas": 13
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 12
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2244,
-  "arquivos_codigo": 1403,
-  "linhas_codigo": 223239,
+  "arquivos_total": 2247,
+  "arquivos_codigo": 1406,
+  "linhas_codigo": 223582,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 521,
   "cron_jobs": 63,
-  "testes": 504,
+  "testes": 506,
   "workflows": 17,
   "scripts": 97,
   "docs_md": 165
@@ -611,8 +611,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 388,
-   "linhas": 62179
+   "arquivos": 391,
+   "linhas": 62522
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -686,11 +686,11 @@
   },
   {
    "arquivo": "supabase/functions/lusha-decision-makers/index.ts",
-   "linhas": 870
+   "linhas": 873
   },
   {
    "arquivo": "supabase/functions/oracle-search-decisors/index.ts",
-   "linhas": 804
+   "linhas": 806
   },
   {
    "arquivo": "src/components/lux/OrganizationsView.tsx",
@@ -731,7 +731,7 @@
  ],
  "qualidade": {
   "any": 10,
-  "console_log": 106,
+  "console_log": 97,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 9,

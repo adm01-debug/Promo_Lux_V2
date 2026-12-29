@@ -3838,11 +3838,15 @@
    "supabase/functions/_shared/phone-br.ts"
   ],
   "supabase/functions/_shared/log-estruturado.ts": [
+   "supabase/functions/_shared/dado-pessoal.ts",
    "supabase/functions/_shared/tracing.ts"
   ],
   "supabase/functions/_shared/lusha-client.ts": [
    "supabase/functions/_shared/cookies.ts",
    "supabase/functions/_shared/lusha-departments.ts"
+  ],
+  "supabase/functions/_shared/oracle-logger.ts": [
+   "supabase/functions/_shared/dado-pessoal.ts"
   ],
   "supabase/functions/_shared/org-function-rate-limit.ts": [
    "supabase/functions/_shared/api-rate-limit.ts"
@@ -3980,11 +3984,13 @@
   "supabase/functions/email-oauth-connect/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/dado-pessoal.ts",
    "supabase/functions/email-oauth-connect/schema.ts"
   ],
   "supabase/functions/email-oauth-disconnect/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/dado-pessoal.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/email-oauth-disconnect/schema.ts"
   ],
@@ -4131,6 +4137,7 @@
   "supabase/functions/lusha-decision-makers/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/dado-pessoal.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/lusha-credit-log.ts",
    "supabase/functions/_shared/org-credit-budget.ts",
@@ -4139,6 +4146,7 @@
   "supabase/functions/lusha-reveal/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/dado-pessoal.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/lusha-credit-log.ts",
    "supabase/functions/_shared/org-credit-budget.ts",
@@ -4149,6 +4157,7 @@
    "supabase/functions/_shared/api-rate-limit.ts",
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/dado-pessoal.ts",
    "supabase/functions/_shared/departmentMap.ts",
    "supabase/functions/_shared/lusha-client.ts",
    "supabase/functions/_shared/notification-preferences.ts",
@@ -4218,6 +4227,7 @@
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cookies.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/dado-pessoal.ts",
    "supabase/functions/_shared/lead-identity.ts",
    "supabase/functions/_shared/linkedin-url.ts",
    "supabase/functions/_shared/lusha-client.ts",

@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 504,
+ "total": 506,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 481
+  "unit": 483
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 439
+   "arquivos": 441
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3665,6 +3665,15 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+   "tipo": "unit",
+   "linhas": 123,
+   "testa": [
+    "supabase/functions/_shared/dado-pessoal.ts"
+   ],
+   "casos": 17
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/descadastro.test.ts",
    "tipo": "unit",
    "linhas": 125,
@@ -3902,6 +3911,16 @@
     "supabase/functions/_shared/log-estruturado.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/log-mascara.test.ts",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "supabase/functions/_shared/log-estruturado.ts",
+    "supabase/functions/_shared/oracle-logger.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/lusha-client.test.ts",
@@ -5031,6 +5050,7 @@
   "supabase/functions/_shared/crm-funil.ts": 1,
   "supabase/functions/_shared/cron-auth.ts": 1,
   "supabase/functions/_shared/csv.ts": 1,
+  "supabase/functions/_shared/dado-pessoal.ts": 1,
   "supabase/functions/_shared/descadastro.ts": 1,
   "supabase/functions/_shared/dns-guard.ts": 1,
   "supabase/functions/_shared/domain/ipc/normalizarCriterios.ts": 1,
@@ -5053,13 +5073,14 @@
   "supabase/functions/_shared/linkedin-url.ts": 2,
   "supabase/functions/_shared/lista-destinatarios.ts": 1,
   "supabase/functions/_shared/llm-config.ts": 1,
-  "supabase/functions/_shared/log-estruturado.ts": 1,
+  "supabase/functions/_shared/log-estruturado.ts": 2,
   "supabase/functions/_shared/lusha-client.ts": 1,
   "supabase/functions/_shared/lusha-credit-log.ts": 1,
   "supabase/functions/_shared/lusha-departments.ts": 1,
   "supabase/functions/_shared/news-signals.ts": 1,
   "supabase/functions/_shared/notification-preferences.ts": 3,
   "supabase/functions/_shared/omkar-gmaps-config.ts": 1,
+  "supabase/functions/_shared/oracle-logger.ts": 1,
   "supabase/functions/_shared/org-credit-budget.ts": 1,
   "supabase/functions/_shared/org-function-rate-limit.ts": 1,
   "supabase/functions/_shared/pagina-de-link-invalido.ts": 1,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `909ad1d5e9` · branch `main` · 2026-12-29 16:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e27af16560` · branch `main` · 2026-12-29 17:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2715,6 +2715,7 @@ _nenhum item encontrado_
 | `MAX_CAMPOS` | `50` | `supabase/functions/_shared/contrato.ts` |
 | `MAX_AUDIO_BYTES` | `15` | `supabase/functions/_shared/conversation-intel-core.ts` |
 | `MAX_TRANSCRICAO_SEGMENTOS` | `400` | `supabase/functions/_shared/conversation-intel-core.ts` |
+| `MASCARA` | `"***"` | `supabase/functions/_shared/dado-pessoal.ts` |
 | `UNSUBSCRIBE_MAX_AGE_SECONDS` | `180` | `supabase/functions/_shared/descadastro.ts` |
 | `UNSUBSCRIBE_TARGET` | `"unsubscribe"` | `supabase/functions/_shared/descadastro.ts` |
 | `LIMITE_POR_LOTE` | `25` | `supabase/functions/_shared/email-writer.ts` |
@@ -3552,7 +3553,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (4045 testes em 489 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4075 testes em 491 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3573,6 +3574,7 @@ _nenhum item encontrado_
 | `scripts/graphify-local.unit.mjs` | 24 | mark é leve, aceita flags intercaladas e não importa runtime nem gera grafo · ensure gera em staging, valida e status usa fonte/config/versão/HEAD · query/path/explain sempre verificam freshness e usam CLI local · mark com hash igual não desperdiça nova extração … |
 | `supabase/functions/_shared/__tests__/lead-identity.test.ts` | 24 | normalizePersonName · remove acento, caixa e espaço extra · remove título de tratamento e sufixo geracional · remove pronomes/siglas entre parênteses e e-mail colado … |
 | `src/components/lux/__tests__/CompanyTableRow.test.tsx` | 23 | HighlightText · highlights matching text · returns plain text when no match · returns plain text for short queries … |
+| `supabase/functions/_shared/__tests__/dado-pessoal.test.ts` | 23 | mascararEmail · mascara o caso do checklist · mantem o TLD composto · mascara mais de um e-mail na mesma mensagem … |
 | `supabase/functions/news-signals-collect/__tests__/news-signals.test.ts` | 23 | montarConsultas · cria uma consulta por tipo e ignora nome vazio · urlFeedGoogleNews · codifica a consulta e fixa pt-BR/BR … |
 | `src/lib/__tests__/bi-embed.test.ts` | 22 | lerParametrosBI · le o token e cai no relatorio padrao sem  · aceita relatorio conhecido · ignora relatorio desconhecido em vez de quebrar … |
 | `src/hooks/__tests__/useInstagramResults.test.ts` | 21 | flattenInstagramResult · achata o contato que vive dentro do JSONB normalized · aceita normalized serializado como texto JSON · não inventa dado quando normalized vem nulo ou inválido … |
@@ -3776,6 +3778,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/download-de-export-so-do-dono.test.ts` | 7 | A-006: download de export so do proprio arquivo · a edge monta o caminho canonico a partir do usuario da sessao · a edge recusa quando o file_url guardado nao e o canonico · o download usa o caminho canonico, nao o file_url cru … |
 | `supabase/functions/_shared/__tests__/envelope-no-banco.test.ts` | 7 | envelope do webhook: TypeScript e banco dizem a mesma coisa · a migration existe e declara a função do envelope · as chaves da %s batem · a v1 continua com exatamente três chaves nos dois lados … |
 | `supabase/functions/_shared/__tests__/lista-destinatarios.test.ts` | 7 | emailValido · recusa vazio, sem @ e sem dominio · montarDestinatarios · inclui contato ativo com email valido e empresa ativa … |
+| `supabase/functions/_shared/__tests__/log-mascara.test.ts` | 7 | logEstruturado (E178) · nao deixa e-mail nem telefone chegarem ao stdout · limpa dado pessoal que veio nos extras · preserva trace_id e ts … |
 | `supabase/functions/_shared/__tests__/reviews-da-raspagem.test.ts` | 7 | reviews da raspagem do Google Maps · normaliza o formato aninhado do provedor · aceita a grafia user_reviews, autor em texto e epoch em segundos · descarta avaliacao sem nota e sem texto … |
 | `supabase/functions/cnpj-enrich/__tests__/cache.test.ts` | 7 | cnpj-enrich: cache, consulta e fila · cache válido responde %s sem consultar o fornecedor · CNPJ inexistente já conhecido responde 404 sem consultar · cache vencido consulta de novo e renova por 30 dias … |
 | `supabase/functions/dlq-alerts/__tests__/decisao.test.ts` | 7 | dlq-alerts: decisão de alerta · dispara quando todas as leituras chegam ao limite (igual já conta) · não dispara se uma das leituras ficou abaixo do limite · não dispara com histórico menor que o número de leituras pedido … |
@@ -3854,9 +3857,7 @@ _nenhum item encontrado_
 | `src/components/lux/admin/__tests__/PapeisGlobaisCard.test.tsx` | 5 | PapeisGlobaisCard (A-112) · mostra os papeis vindos do banco · so concede com UUID valido e chama a RPC com o papel escolhido · pede confirmacao antes de revogar e mostra a recusa do banco … |
 | `src/components/lux/companies/__tests__/ImportCompaniesDialog.test.tsx` | 5 | ImportCompaniesDialog — conferir colunas · mostra o campo sugerido e marca coluna desconhecida como  · só importa depois que o usuário aponta a coluna do nome, respeitando o que ignorou · um campo escolhido em outra coluna sai da anterior … |
 | `src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts` | 5 | contarPorEstagio · conta estagio nulo como lead · devolve os seis estagios na ordem do funil, com zero quando vazio · soma o total de linhas recebidas … |
-| `src/components/lux/deals/__tests__/AcoesDoDiaPanel.test.tsx` | 5 | AcoesDoDiaPanel · mostra a contagem de sugestoes fechado · usa singular para uma sugestao · abre o painel ao clicar … |
-| `src/components/lux/deals/__tests__/DealDetailDrawer.analise.test.tsx` | 5 | análise de conversa no histórico do negócio · mostra título, conteúdo e selos da análise gravada como ligação · nota comum sem análise não ganha selo de sentimento · falha ao analisar a conversa com IA … |
-| … +189 linhas — lista completa em `context.json` | | |
+| … +191 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4254,8 +4255,8 @@ _nenhum item encontrado_
 | * Cria o card (negocio) na primeira etapa aberta. */ | `supabase/functions/_shared/crm-funil.ts` |
 | o gate apenas libera a execução, e todas as operações internas usam o client | `supabase/functions/_shared/cron-auth.ts` |
 | * E050 / A-089: mesma regra de `src/lib/exportCSV.ts` (sanitizeCell) para uso | `supabase/functions/_shared/csv.ts` |
+| // Regra: mascara o valor mas deixa o formato reconhecivel, porque quem le o log | `supabase/functions/_shared/dado-pessoal.ts` |
+| — devolve `"[ciclo]"`, porque log nao pode derrubar a requisicao. | `supabase/functions/_shared/dado-pessoal.ts` |
 | caminho relativo. NÃO adicionar deps externas aqui — deve permanecer puro. | `supabase/functions/_shared/departmentMap.ts` |
 | Business Development | `supabase/functions/_shared/departmentMap.ts` |
-| assinando o destinatario em lugar da URL, com `t` e prazo. Assim a rota nao | `supabase/functions/_shared/descadastro.ts` |
-| * true quando o domínio NÃO pode ser consultado (interno, reservado ou IP literal). */ | `supabase/functions/_shared/dns-guard.ts` |
-| … +352 linhas — lista completa em `context.json` | |
+| … +355 linhas — lista completa em `context.json` | |

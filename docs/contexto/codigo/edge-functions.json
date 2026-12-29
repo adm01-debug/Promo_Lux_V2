@@ -78,6 +78,7 @@
   "supabase/functions/_shared/__tests__/crm-sync.test.ts",
   "supabase/functions/_shared/__tests__/cron-auth.test.ts",
   "supabase/functions/_shared/__tests__/csv.test.ts",
+  "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
   "supabase/functions/_shared/__tests__/descadastro.test.ts",
   "supabase/functions/_shared/__tests__/discover.test.ts",
   "supabase/functions/_shared/__tests__/dns-guard.test.ts",
@@ -105,6 +106,7 @@
   "supabase/functions/_shared/__tests__/lista-destinatarios.test.ts",
   "supabase/functions/_shared/__tests__/llm-config.test.ts",
   "supabase/functions/_shared/__tests__/log-estruturado.test.ts",
+  "supabase/functions/_shared/__tests__/log-mascara.test.ts",
   "supabase/functions/_shared/__tests__/lusha-client.test.ts",
   "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
   "supabase/functions/_shared/__tests__/notification-preferences.test.ts",
@@ -171,6 +173,7 @@
   "supabase/functions/_shared/crm-funil.ts",
   "supabase/functions/_shared/cron-auth.ts",
   "supabase/functions/_shared/csv.ts",
+  "supabase/functions/_shared/dado-pessoal.ts",
   "supabase/functions/_shared/departmentMap.ts",
   "supabase/functions/_shared/descadastro.ts",
   "supabase/functions/_shared/dns-guard.ts",
@@ -897,7 +900,7 @@
    "nome": "email-oauth-connect",
    "entrada": "supabase/functions/email-oauth-connect/index.ts",
    "arquivos": 2,
-   "linhas": 233,
+   "linhas": 235,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -928,7 +931,8 @@
    ],
    "usa_shared": [
     "contrato.ts",
-    "cors.ts"
+    "cors.ts",
+    "dado-pessoal.ts"
    ],
    "chamada_pelo_front": [
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
@@ -943,7 +947,7 @@
    "nome": "email-oauth-disconnect",
    "entrada": "supabase/functions/email-oauth-disconnect/index.ts",
    "arquivos": 2,
-   "linhas": 164,
+   "linhas": 165,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -968,6 +972,7 @@
    "usa_shared": [
     "contrato.ts",
     "cors.ts",
+    "dado-pessoal.ts",
     "fetch-timeout.ts"
    ],
    "chamada_pelo_front": [
@@ -1677,7 +1682,7 @@
    "nome": "lusha-decision-makers",
    "entrada": "supabase/functions/lusha-decision-makers/index.ts",
    "arquivos": 2,
-   "linhas": 914,
+   "linhas": 917,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1702,6 +1707,7 @@
    "usa_shared": [
     "contrato.ts",
     "cors.ts",
+    "dado-pessoal.ts",
     "fetch-timeout.ts",
     "lusha-credit-log.ts",
     "org-credit-budget.ts"
@@ -1718,7 +1724,7 @@
    "nome": "lusha-reveal",
    "entrada": "supabase/functions/lusha-reveal/index.ts",
    "arquivos": 3,
-   "linhas": 522,
+   "linhas": 524,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1744,6 +1750,7 @@
    "usa_shared": [
     "contrato.ts",
     "cors.ts",
+    "dado-pessoal.ts",
     "fetch-timeout.ts",
     "lusha-credit-log.ts",
     "org-credit-budget.ts"
@@ -1758,7 +1765,7 @@
    "nome": "lusha-search",
    "entrada": "supabase/functions/lusha-search/index.ts",
    "arquivos": 2,
-   "linhas": 621,
+   "linhas": 623,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1790,6 +1797,7 @@
     "api-rate-limit.ts",
     "contrato.ts",
     "cors.ts",
+    "dado-pessoal.ts",
     "departmentMap.ts",
     "lusha-client.ts",
     "notification-preferences.ts"
@@ -2121,7 +2129,7 @@
    "nome": "oracle-search-decisors",
    "entrada": "supabase/functions/oracle-search-decisors/index.ts",
    "arquivos": 2,
-   "linhas": 838,
+   "linhas": 840,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2154,6 +2162,7 @@
     "contrato.ts",
     "cookies.ts",
     "cors.ts",
+    "dado-pessoal.ts",
     "lead-identity.ts",
     "linkedin-url.ts",
     "lusha-client.ts",

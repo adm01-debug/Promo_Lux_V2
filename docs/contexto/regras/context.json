@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "909ad1d5e9c7a875aaa23e767445ed887f6725da",
+  "sha": "e27af1656000d9b1e3de7532499008930974f0be",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 16:37 UTC",
-  "files_total": 2269,
-  "code_files": 1955,
-  "code_lines": 278128
+  "generated_at": "2026-12-29 17:33 UTC",
+  "files_total": 2272,
+  "code_files": 1958,
+  "code_lines": 278471
  },
  "version": "1.3.2",
- "facts_hash": "8424a9c286eefcf8",
+ "facts_hash": "0e6b7c651cb8ff96",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,7 +306,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 870,
+   ".ts": 873,
    ".sql": 548,
    ".tsx": 488,
    ".mjs": 36,
@@ -50699,8 +50699,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 388,
-   "lines": 62179,
+   "files": 391,
+   "lines": 62522,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -50813,6 +50813,7 @@
     "crm-funil.ts: CrmStatus, ContactParaCrm, ResultadoCrm, dominioDoEmail, digitosTelefone, chaveLinkedin",
     "cron-auth.ts: timingSafeEqual, requestToken, isCronAuthorized",
     "csv.ts: DANGEROUS_PREFIXES, sanitizeCell",
+    "dado-pessoal.ts: mascararEmail, mascararTelefone, mascararDocumento, mascararToken, limparDadoPessoal, limparDadoPessoalProfundo",
     "departmentMap.ts: DEPT_MAP, SUGGESTED_DEPARTMENTS_PT, DepartmentResolution, resolveDepartments, findPtLabelForEn",
     "descadastro.ts: UNSUBSCRIBE_PATH, UNSUBSCRIBE_MAX_AGE_SECONDS, UNSUBSCRIBE_TARGET, unsubscribeUrl, verifyUnsubscribe, comRodapeDeDescadastro",
     "dns-guard.ts: isBlockedLookupDomain, isNullMx, usableMx, isRevokedDkim",
@@ -50827,8 +50828,7 @@
     "hiker-client.ts: HikerErrorClass, HikerError, HikerClientOptions, FetchResult, computeBackoff, HikerClient",
     "instagram-config-hash.ts: InstagramTargetType, ConfigHashInput, normalizeTarget, clampLimit, canonicalizeConfig, computeConfigHash",
     "lead-identity.ts: normalizePersonName, normalizeJobTitle, LeadIdentityInput, LeadIdentity, leadIdentity, DedupeResult",
-    "lead-score-context.ts: LinhaDeContato, ContextoDeLead, montarContextoDeLead",
-    "leadcontact-client.ts: LeadContactError, assertLeadContactOk, FoundEmail, findEmailAll, FoundPhone, findPhone"
+    "lead-score-context.ts: LinhaDeContato, ContextoDeLead, montarContextoDeLead"
    ],
    "docs": [
     "acesso-cron-ou-admin.ts: Gate de rotas operacionais que o agendador E uma pessoa precisam abrir. Problema que este módulo resolve (A-086): rotas como `instagram-worker-health` e `email-poll-replies` só aceitavam `isCronAuthorized`. Os painéis do produto chamam as mesmas rotas com o JWT de quem clicou, então o botão existia …",
@@ -50880,6 +50880,7 @@
     "supabase/functions/_shared/crm-funil.ts",
     "supabase/functions/_shared/cron-auth.ts",
     "supabase/functions/_shared/csv.ts",
+    "supabase/functions/_shared/dado-pessoal.ts",
     "supabase/functions/_shared/departmentMap.ts",
     "supabase/functions/_shared/descadastro.ts",
     "supabase/functions/_shared/dns-guard.ts",
@@ -50934,8 +50935,7 @@
     "supabase/functions/_shared/tracing.ts",
     "supabase/functions/_shared/tracking-links.ts",
     "supabase/functions/_shared/tracking-signature.ts",
-    "supabase/functions/_shared/webhook-backoff.ts",
-    "supabase/functions/_shared/workflow-phases.ts"
+    "supabase/functions/_shared/webhook-backoff.ts"
    ]
   },
   {
@@ -60823,6 +60823,14 @@
     "text": "* E050 / A-089: mesma regra de `src/lib/exportCSV.ts` (sanitizeCell) para uso"
    },
    {
+    "file": "supabase/functions/_shared/dado-pessoal.ts",
+    "text": "// Regra: mascara o valor mas deixa o formato reconhecivel, porque quem le o log"
+   },
+   {
+    "file": "supabase/functions/_shared/dado-pessoal.ts",
+    "text": "— devolve `\"[ciclo]\"`, porque log nao pode derrubar a requisicao."
+   },
+   {
     "file": "supabase/functions/_shared/departmentMap.ts",
     "text": "caminho relativo. NÃO adicionar deps externas aqui — deve permanecer puro."
    },
@@ -60977,6 +60985,10 @@
    {
     "file": "supabase/functions/_shared/omkar-gmaps-config.ts",
     "text": "* O omkar aceita apenas o código base ISO-639-1 (\"pt-BR\" → \"pt\"). */"
+   },
+   {
+    "file": "supabase/functions/_shared/oracle-logger.ts",
+    "text": "e dado de negocio que o operador consulta na tela."
    },
    {
     "file": "supabase/functions/_shared/org-credit-budget.ts",
@@ -70199,6 +70211,11 @@
     "file": "supabase/functions/_shared/conversation-intel-core.ts",
     "name": "MAX_TRANSCRICAO_SEGMENTOS",
     "value": "400"
+   },
+   {
+    "file": "supabase/functions/_shared/dado-pessoal.ts",
+    "name": "MASCARA",
+    "value": "\"***\""
    },
    {
     "file": "supabase/functions/_shared/descadastro.ts",
@@ -91397,6 +91414,98 @@
     "name": "texto comum e vazio passam iguais"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "mascararEmail"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "mascara o caso do checklist"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "mantem o TLD composto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "mascara mais de um e-mail na mesma mensagem"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "nao mexe em texto sem e-mail"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "mascararTelefone"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "mascara o caso do checklist e guarda os 4 ultimos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "mascara telefone fixo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "mascara numero com +55"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "nao mexe em ano nem valor curto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "mascararDocumento"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "mascara CPF guardando os 4 ultimos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "mascara CNPJ guardando os 4 ultimos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "mascararToken"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "apaga Bearer"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "apaga JWT"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "apaga chave secreta do Supabase"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "limparDadoPessoal"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "limpa uma mensagem de erro que tem tudo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "string vazia continua vazia"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "limparDadoPessoalProfundo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "limpa strings dentro de objeto e array"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+    "name": "ciclo nao estoura"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/descadastro.test.ts",
     "name": "unsubscribeUrl"
    },
@@ -92487,6 +92596,34 @@
    {
     "file": "supabase/functions/_shared/__tests__/log-estruturado.test.ts",
     "name": "campaign-dispatch nao grava o e-mail do destinatario na linha de log"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/log-mascara.test.ts",
+    "name": "logEstruturado (E178)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/log-mascara.test.ts",
+    "name": "nao deixa e-mail nem telefone chegarem ao stdout"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/log-mascara.test.ts",
+    "name": "limpa dado pessoal que veio nos extras"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/log-mascara.test.ts",
+    "name": "preserva trace_id e ts"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/log-mascara.test.ts",
+    "name": "nivel error vai para console.error"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/log-mascara.test.ts",
+    "name": "OracleLogger (E178)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/log-mascara.test.ts",
+    "name": "mascara o stdout e mantem a linha do banco intacta"
    },
    {
     "file": "supabase/functions/_shared/__tests__/lusha-client.test.ts",
@@ -155182,6 +155319,29 @@
    ],
    "doc": "E050 / A-089: mesma regra de `src/lib/exportCSV.ts` (sanitizeCell) para uso nas funcoes de borda, que nao importam de `src/`. Sem isso, uma celula que comeca com `=`, `+`, `-`, `@`, tab ou CR vira formula ao abrir a planilha exportada — e o dado vem de fora (nome de empresa, e-mail, campo cru de ras …"
   },
+  "supabase/functions/_shared/dado-pessoal.ts": {
+   "path": "supabase/functions/_shared/dado-pessoal.ts",
+   "lines": 110,
+   "exports": [
+    "function mascararEmail",
+    "function mascararTelefone",
+    "function mascararDocumento",
+    "function mascararToken",
+    "function limparDadoPessoal",
+    "function limparDadoPessoalProfundo"
+   ],
+   "params": [
+    {
+     "name": "MASCARA",
+     "value": "\"***\""
+    }
+   ],
+   "rule_comments": [
+    "// Regra: mascara o valor mas deixa o formato reconhecivel, porque quem le o log",
+    "— devolve `\"[ciclo]\"`, porque log nao pode derrubar a requisicao."
+   ],
+   "doc": "============================================================================ _shared/dado-pessoal.ts E178 — tira dado pessoal dos registros tecnicos. O plano de conformidade prometia que telefone e e-mail de cliente nao ficassem nos logs das funcoes; existia mascaramento na leitura do banco e um cas …"
+  },
   "supabase/functions/_shared/departmentMap.ts": {
    "path": "supabase/functions/_shared/departmentMap.ts",
    "lines": 189,
@@ -155754,7 +155914,7 @@
   },
   "supabase/functions/_shared/log-estruturado.ts": {
    "path": "supabase/functions/_shared/log-estruturado.ts",
-   "lines": 84,
+   "lines": 89,
    "exports": [
     "type LogLevel",
     "function traceIdDaRequisicao",
@@ -156036,7 +156196,7 @@
   },
   "supabase/functions/_shared/oracle-logger.ts": {
    "path": "supabase/functions/_shared/oracle-logger.ts",
-   "lines": 85,
+   "lines": 89,
    "exports": [
     "interface OracleLoggerInit",
     "type LogLevel",
@@ -156061,6 +156221,9 @@
      "value": "error",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "e dado de negocio que o operador consulta na tela."
    ],
    "doc": "============================================================================ _shared/oracle-logger.ts Logger estruturado para as edges do Oracle v2. Grava em automation_execution_logs e emite JSON no stdout (ADR-006). ============================================================================"
   },
@@ -157720,6 +157883,36 @@
     "texto comum e vazio passam iguais"
    ]
   },
+  "supabase/functions/_shared/__tests__/dado-pessoal.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+   "lines": 123,
+   "is_test": true,
+   "tests": [
+    "mascararEmail",
+    "mascara o caso do checklist",
+    "mantem o TLD composto",
+    "mascara mais de um e-mail na mesma mensagem",
+    "nao mexe em texto sem e-mail",
+    "mascararTelefone",
+    "mascara o caso do checklist e guarda os 4 ultimos",
+    "mascara telefone fixo",
+    "mascara numero com +55",
+    "nao mexe em ano nem valor curto",
+    "mascararDocumento",
+    "mascara CPF guardando os 4 ultimos",
+    "mascara CNPJ guardando os 4 ultimos",
+    "mascararToken",
+    "apaga Bearer",
+    "apaga JWT",
+    "apaga chave secreta do Supabase",
+    "limparDadoPessoal",
+    "limpa uma mensagem de erro que tem tudo",
+    "string vazia continua vazia",
+    "limparDadoPessoalProfundo",
+    "limpa strings dentro de objeto e array",
+    "ciclo nao estoura"
+   ]
+  },
   "supabase/functions/_shared/__tests__/descadastro.test.ts": {
    "path": "supabase/functions/_shared/__tests__/descadastro.test.ts",
    "lines": 125,
@@ -158260,6 +158453,23 @@
     "extras com referencia circular nao lancam",
     "campaign-dispatch e email-unsubscribe nao voltaram ao console cru",
     "campaign-dispatch nao grava o e-mail do destinatario na linha de log"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/log-mascara.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/log-mascara.test.ts",
+   "lines": 89,
+   "is_test": true,
+   "rule_comments": [
+    "A tabela de negocio guarda o texto original, que o operador consulta."
+   ],
+   "tests": [
+    "logEstruturado (E178)",
+    "nao deixa e-mail nem telefone chegarem ao stdout",
+    "limpa dado pessoal que veio nos extras",
+    "preserva trace_id e ts",
+    "nivel error vai para console.error",
+    "OracleLogger (E178)",
+    "mascara o stdout e mantem a linha do banco intacta"
    ]
   },
   "supabase/functions/_shared/__tests__/lusha-client.test.ts": {
@@ -161412,7 +161622,7 @@
   },
   "supabase/functions/email-oauth-connect/index.ts": {
    "path": "supabase/functions/email-oauth-connect/index.ts",
-   "lines": 189,
+   "lines": 191,
    "tables": [
     {
      "table": "oauth_state_nonces",
@@ -161485,7 +161695,7 @@
   },
   "supabase/functions/email-oauth-disconnect/index.ts": {
    "path": "supabase/functions/email-oauth-disconnect/index.ts",
-   "lines": 132,
+   "lines": 133,
    "tables": [
     {
      "table": "email_accounts",
@@ -163722,7 +163932,7 @@
   },
   "supabase/functions/lusha-decision-makers/index.ts": {
    "path": "supabase/functions/lusha-decision-makers/index.ts",
-   "lines": 870,
+   "lines": 873,
    "tables": [
     {
      "table": "organization_members",
@@ -163822,7 +164032,7 @@
   },
   "supabase/functions/lusha-reveal/index.ts": {
    "path": "supabase/functions/lusha-reveal/index.ts",
-   "lines": 353,
+   "lines": 355,
    "rpc": [
     "check_oracle_rate_limit",
     "default_org_for_current_user"
@@ -163943,7 +164153,7 @@
   },
   "supabase/functions/lusha-search/index.ts": {
    "path": "supabase/functions/lusha-search/index.ts",
-   "lines": 588,
+   "lines": 590,
    "tables": [
     {
      "table": "organization_members",
@@ -165179,7 +165389,7 @@
   },
   "supabase/functions/oracle-search-decisors/index.ts": {
    "path": "supabase/functions/oracle-search-decisors/index.ts",
-   "lines": 804,
+   "lines": 806,
    "tables": [
     {
      "table": "lusha_search_sessions",
@@ -173057,10 +173267,38 @@
   }
  },
  "git": {
-  "sha": "909ad1d5e9c7a875aaa23e767445ed887f6725da",
+  "sha": "e27af1656000d9b1e3de7532499008930974f0be",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e27af16",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "refactor(edge): cliente unico do CNPJa nas duas funcoes (E088) (#906)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "scripts/secrets-allowlist.txt",
+     "supabase/functions/_shared/__tests__/dado-pessoal.test.ts",
+     "supabase/functions/_shared/__tests__/log-estruturado.test.ts",
+     "supabase/functions/_shared/__tests__/log-mascara.test.ts",
+     "supabase/functions/_shared/dado-pessoal.ts",
+     "supabase/functions/_shared/log-estruturado.ts",
+     "supabase/functions/_shared/oracle-logger.ts",
+     "supabase/functions/ai-agent/index.ts",
+     "supabase/functions/circuit-breaker-alerts/index.ts",
+     "supabase/functions/email-oauth-connect/index.ts",
+     "supabase/functions/email-oauth-disconnect/index.ts",
+     "supabase/functions/lusha-decision-makers/index.ts",
+     "supabase/functions/lusha-reveal/index.ts",
+     "supabase/functions/lusha-search/index.ts",
+     "supabase/functions/oracle-search-decisors/index.ts",
+     "supabase/functions/org-violation-alerts/index.ts",
+     "supabase/functions/vault-cookie-health/index.ts",
+     "supabase/functions/workflow-engine/index.ts"
+    ]
+   },
    {
     "sha": "909ad1d",
     "date": "2026-12-29",
@@ -173571,25 +173809,64 @@
     "files": [
      "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
     ]
-   },
-   {
-    "sha": "e8f8454",
-    "date": "2026-12-29",
-    "author": "github-actions[bot]",
-    "subject": "chore: inventario do estado real [auto] (#875)",
-    "files": [
-     "inventario/estado/edges.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    24
+    25
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    19
+    20
+   ],
+   [
+    "supabase/functions/lusha-search/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/_shared/oracle-logger.ts",
+    2
+   ],
+   [
+    "supabase/functions/ai-agent/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/circuit-breaker-alerts/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/email-oauth-connect/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/email-oauth-disconnect/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/lusha-decision-makers/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/lusha-reveal/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/oracle-search-decisors/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/org-violation-alerts/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/vault-cookie-health/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/workflow-engine/index.ts",
+    2
    ],
    [
     "scripts/automation.config.json",
@@ -173608,60 +173885,12 @@
     2
    ],
    [
-    "supabase/functions/lusha-search/index.ts",
-    2
-   ],
-   [
     "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
     2
    ],
    [
     "src/components/automation/WorkflowEditor.tsx",
     2
-   ],
-   [
-    "src/components/lux/WorkflowsView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
-    2
-   ],
-   [
-    "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
-    2
-   ],
-   [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/lusha/OracleV2Panel.tsx",
-    2
-   ],
-   [
-    "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
-    2
-   ],
-   [
-    "src/components/lux/lusha/oraculo/types.ts",
-    2
-   ],
-   [
-    "src/pages/Monitoring.tsx",
-    2
-   ],
-   [
-    "src/components/lux/settings/CrmPanel.tsx",
-    1
-   ],
-   [
-    "src/components/lux/settings/__tests__/CrmPanel.e086.test.tsx",
-    1
-   ],
-   [
-    ".github/workflows/producao-x-main.yml",
-    1
    ]
   ]
  }

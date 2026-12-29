@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (439)",
+   "co-localizado (__tests__) (441)",
    "co-localizado (*.test) (29)",
    "e2e/ (19)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(edge): cliente unico do CNPJa nas duas funcoes (E088) (#906)",
    "feat(crm): avisa quantas contas do CRM ficaram sem correspondente (E086) (#907)",
    "ci(producao): compara produção e main toda semana e avisa quando divergir (#864)",
    "refactor(edge): cliente único do CNPJá nas duas funções (E088) (#899)",
-   "feat(monitoring): cancelar e tentar novamente chegam à busca real (E039) (#889)",
-   "chore(docs): registrar a E091 (confirmacao e desfazer) como concluida (#895)"
+   "feat(monitoring): cancelar e tentar novamente chegam à busca real (E039) (#889)"
   ]
  },
  "pr_template": null,
