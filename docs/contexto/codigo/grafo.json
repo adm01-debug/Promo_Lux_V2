@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 876,
- "arestas": 3164,
+ "nos": 879,
+ "arestas": 3179,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 184
+   "importado_por": 186
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 148
+   "importado_por": 149
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 98
+   "importado_por": 100
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -33,12 +33,12 @@
    "importado_por": 83
   },
   {
-   "arquivo": "supabase/functions/_shared/cors.ts",
+   "arquivo": "src/components/ui/card.tsx",
    "importado_por": 77
   },
   {
-   "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 75
+   "arquivo": "supabase/functions/_shared/cors.ts",
+   "importado_por": 77
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 44
+   "importado_por": 45
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -90,7 +90,7 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 31
+   "importado_por": 33
   },
   {
    "arquivo": "src/components/lux/EmptyState.tsx",

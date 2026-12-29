@@ -7,7 +7,7 @@
    "src/pages (15)"
   ],
   "componentes": [
-   "src/components (300)",
+   "src/components (302)",
    "src/pages (15)",
    "src/contexts (3)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (321)"
+  ".tsx (323)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(oraculo): divide o painel e mantem o aviso de falha ao carregar (E047) (#810)",
    "feat(monitoramento): ferramentas de engenharia na aba Laborat?rio (E093 / A-103) (#771)",
    "feat(ux): desfazer ao excluir tarefa e confirmacao antes de apagar (E091 / A-094) (#769)",
    "chore(plano): E090 e E091 concluídas (#817)",
-   "chore: inventario do estado real [auto] (#875)",
-   "chore: atualiza o grafo do Graphify [auto] (#871)"
+   "chore: inventario do estado real [auto] (#875)"
   ]
  },
  "pr_template": null,

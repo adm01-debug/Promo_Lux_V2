@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ceca924792` · branch `main` · 2026-12-29 05:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5917042bbf` · branch `main` · 2026-12-29 05:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1295,7 +1295,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `draft` | escreve | `src/components/lux/CampaignsView.tsx`<br>`src/lib/demoData.ts` |
 | `status` | `empty` | compara, escreve | `src/components/lux/settings/AuditLogStreamPanel.tsx`<br>`supabase/functions/_shared/apollo-cache.ts`<br>`supabase/functions/audit-stream-runner/index.ts` |
 | `status` | `enriched` | compara, escreve | `src/hooks/useOracleV2.ts`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
-| `status` | `enriching` | compara | `src/components/lux/lusha/OracleV2Panel.tsx` |
+| `status` | `enriching` | compara | `src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx` |
 | `status` | `error` | compara, escreve | `src/components/lux/LuxImage.tsx`<br>`src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`src/pages/AcceptInvite.tsx`<br>`supabase/functions/_shared/enrichment-waterfall.ts`<br>`supabase/functions/_shared/oracle-logger.ts`<br>… +9 |
 | `status` | `error_auth` | compara | `supabase/functions/oracle-enrich-contact/index.ts` |
 | `status` | `error_crm` | escreve | `supabase/functions/oracle-push-crm/index.ts` |
@@ -1369,8 +1369,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `last_status` | `failed` | compara | `src/components/lux/monitoring/SystemRecoveryPanel.tsx` |
 | `last_status` | `ok` | compara, escreve | `src/components/lux/EspelhoView.tsx`<br>`src/hooks/useEspelhoEntidades.ts` |
 | `enrichment_status` | `crm_duplicate` | compara, escreve | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-push-crm/index.ts` |
-| `enrichment_status` | `enriched` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-push-crm/index.ts`<br>`supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql` |
-| `enrichment_status` | `enriching` | compara, escreve, filtra | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
+| `enrichment_status` | `enriched` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/OracleV2Panel.tsx`<br>`src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx`<br>`supabase/functions/oracle-push-crm/index.ts`<br>`supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql` |
+| `enrichment_status` | `enriching` | compara, escreve, filtra | `src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
 | `enrichment_status` | `error_crm` | compara, escreve | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-push-crm/index.ts` |
 | `enrichment_status` | `error_other` | escreve | `supabase/functions/oracle-enrich-contact/index.ts` |
 | `enrichment_status` | `not_found` | compara, escreve | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
@@ -3989,6 +3989,7 @@ _nenhum item encontrado_
 | o portão real é a regra do banco (etapa 138). | `src/components/lux/layout/nav-items.ts` |
 | * Requisito de permissão de um item de menu, ou `null` se não há. */ | `src/components/lux/layout/nav-items.ts` |
 | Degradado: serviços bloqueantes prontos, apenas opcionais (LinkedIn) com falha. | `src/components/lux/lusha/OracleV2Panel.tsx` |
+| lista vazia: a query repete a cada 5s e uma falha de um poll nao pode apagar | `src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx` |
 | * Raio em km. `0` significa "sem limite" (filtro desligado). */ | `src/components/lux/map/MapFilters.tsx` |
 | Verde = lead qualificado. O limite vem da fonte unica do front (etapa 099), | `src/components/lux/map/MapMarkerIcons.tsx` |
 | terceiro e o rate limit era controlado por `setTimeout` no cliente. O cache | `src/components/lux/map/MapMarkerIcons.tsx` |
@@ -4227,5 +4228,4 @@ _nenhum item encontrado_
 | * Prazo total da chamada, em milissegundos. Padrão: `PRAZO_PADRAO_MS`. */ | `supabase/functions/_shared/fetch-timeout.ts` |
 | * `fetch` com prazo. Em vez de esperar para sempre, rejeita com | `supabase/functions/_shared/fetch-timeout.ts` |
 | `estourouPrazo` é a prova de que o aborto veio do nosso prazo, e não de | `supabase/functions/_shared/fetch-timeout.ts` |
-| `json.result as T` são **conversão de tipo**, não validação — o TypeScript | `supabase/functions/_shared/forma-resposta.ts` |
-| … +329 linhas — lista completa em `context.json` | |
+| … +330 linhas — lista completa em `context.json` | |

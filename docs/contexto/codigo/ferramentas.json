@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1325)",
+   "TypeScript (1328)",
    "SQL (548)",
    "Markdown (165)",
    "JSON (42)",
@@ -686,7 +686,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 106
+   "linhas": 108
   },
   {
    "arquivo": "CLAUDE.md",

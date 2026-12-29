@@ -1,9 +1,13 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 321,
+ "total": 323,
  "orfaos": 0,
  "nomes_duplicados": {
+  "StatusBadge": [
+   "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
+   "src/components/lux/lusha/StatusBadge.tsx"
+  ],
   "Toaster": [
    "src/components/ui/sonner.tsx",
    "src/components/ui/toaster.tsx"
@@ -2255,7 +2259,7 @@
     "OracleV2Panel"
    ],
    "export_default": null,
-   "linhas": 924,
+   "linhas": 478,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -2269,6 +2273,37 @@
    "tabelas": [
     "lusha_contacts"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/lusha/oraculo/BuscaDeDecisoresCard.tsx",
+   "exports": [
+    "BuscaDeDecisoresCard"
+   ],
+   "export_default": null,
+   "linhas": 224,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
+   "exports": [
+    "ContactRow",
+    "PushResultLine",
+    "ResultsList",
+    "StatusBadge"
+   ],
+   "export_default": null,
+   "linhas": 383,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -4661,7 +4696,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 148,
+   "usado_por": 149,
    "orfao": false
   },
   {
@@ -4696,7 +4731,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 184,
+   "usado_por": 186,
    "orfao": false
   },
   {
@@ -4715,7 +4750,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 75,
+   "usado_por": 77,
    "orfao": false
   },
   {
@@ -4966,7 +5001,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 44,
+   "usado_por": 45,
    "orfao": false
   },
   {
@@ -5114,7 +5149,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 12,
+   "usado_por": 14,
    "orfao": false
   },
   {

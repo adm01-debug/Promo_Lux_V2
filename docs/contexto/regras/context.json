@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ceca9247920b171365c3961d906bff2a1195ffb0",
+  "sha": "5917042bbf2dd84842f3723b23b28c155a95d823",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 05:07 UTC",
-  "files_total": 2232,
-  "code_files": 1919,
-  "code_lines": 272684
+  "generated_at": "2026-12-29 05:23 UTC",
+  "files_total": 2235,
+  "code_files": 1922,
+  "code_lines": 272862
  },
  "version": "1.3.2",
- "facts_hash": "4e4dcffb2262ac17",
+ "facts_hash": "52fafa3c1bc8c08f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -298,9 +298,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 856,
+   ".ts": 857,
    ".sql": 548,
-   ".tsx": 469,
+   ".tsx": 471,
    ".mjs": 33,
    ".py": 7,
    ".js": 5,
@@ -48492,7 +48492,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 483,
+  "components_count": 486,
   "hooks": [
    {
     "name": "useContacts",
@@ -49812,8 +49812,8 @@
   },
   {
    "module": "src/components",
-   "files": 483,
-   "lines": 79084,
+   "files": 486,
+   "lines": 79262,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -59758,6 +59758,10 @@
    {
     "file": "src/components/lux/lusha/OracleV2Panel.tsx",
     "text": "Degradado: serviços bloqueantes prontos, apenas opcionais (LinkedIn) com falha."
+   },
+   {
+    "file": "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
+    "text": "lista vazia: a query repete a cada 5s e uma falha de um poll nao pode apagar"
    },
    {
     "file": "src/components/lux/map/MapFilters.tsx",
@@ -72256,24 +72260,6 @@
    {
     "file": "src/components/lux/lusha/OracleV2Panel.tsx",
     "field": "enrichment_status",
-    "value": "enriching",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/lusha/OracleV2Panel.tsx",
-    "field": "status",
-    "value": "enriching",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/lusha/OracleV2Panel.tsx",
-    "field": "enrichment_status",
-    "value": "enriched",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/lusha/OracleV2Panel.tsx",
-    "field": "enrichment_status",
     "value": "sent_to_crm",
     "kind": "compara"
    },
@@ -72365,6 +72351,24 @@
     "file": "src/components/lux/lusha/historyUtils.ts",
     "field": "status",
     "value": "processing",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
+    "field": "enrichment_status",
+    "value": "enriching",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
+    "field": "status",
+    "value": "enriching",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
+    "field": "enrichment_status",
+    "value": "enriched",
     "kind": "compara"
    },
    {
@@ -110326,7 +110330,7 @@
       "compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx"
      ],
      "enriching": [
-      "compara:src/components/lux/lusha/OracleV2Panel.tsx"
+      "compara:src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx"
      ],
      "started": [
       "compara:src/components/lux/monitoring/AutomationStatusPanel.tsx"
@@ -110605,6 +110609,7 @@
     "enrichment_status": {
      "enriched": [
       "compara:src/components/lux/lusha/OracleV2Panel.tsx",
+      "compara:src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
       "escreve:src/components/lux/LushaIntelligenceView.tsx",
       "filtra:supabase/functions/oracle-push-crm/index.ts",
       "filtra:supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql"
@@ -110613,11 +110618,6 @@
       "compara:src/components/lux/lusha/OracleV2Panel.tsx",
       "escreve:supabase/functions/lusha-decision-makers/index.ts",
       "escreve:supabase/functions/oracle-search-decisors/index.ts"
-     ],
-     "enriching": [
-      "compara:src/components/lux/lusha/OracleV2Panel.tsx",
-      "escreve:supabase/functions/oracle-enrich-contact/index.ts",
-      "filtra:supabase/functions/oracle-enrich-contact/index.ts"
      ],
      "sent_to_crm": [
       "compara:src/components/lux/lusha/OracleV2Panel.tsx",
@@ -110634,6 +110634,11 @@
      "error_crm": [
       "compara:src/components/lux/lusha/OracleV2Panel.tsx",
       "escreve:supabase/functions/oracle-push-crm/index.ts"
+     ],
+     "enriching": [
+      "compara:src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
+      "escreve:supabase/functions/oracle-enrich-contact/index.ts",
+      "filtra:supabase/functions/oracle-enrich-contact/index.ts"
      ],
      "pending": [
       "escreve:supabase/functions/lusha-search/index.ts"
@@ -136586,7 +136591,7 @@
   },
   "src/components/lux/lusha/OracleV2Panel.tsx": {
    "path": "src/components/lux/lusha/OracleV2Panel.tsx",
-   "lines": 924,
+   "lines": 478,
    "exports": [
     "function OracleV2Panel"
    ],
@@ -136614,9 +136619,6 @@
      "session_id"
     ]
    },
-   "navigates": [
-    "/?view=deals"
-   ],
    "errors": [
     "\n      aria-live=",
     "Não foi possível copiar. Copie manualmente."
@@ -136625,21 +136627,6 @@
     {
      "field": "enrichment_status",
      "value": "pending_enrichment",
-     "kind": "compara"
-    },
-    {
-     "field": "enrichment_status",
-     "value": "enriched",
-     "kind": "compara"
-    },
-    {
-     "field": "enrichment_status",
-     "value": "enriching",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "enriching",
      "kind": "compara"
     },
     {
@@ -137020,6 +137007,54 @@
     "traduz os rótulos gravados pelas edge functions",
     "mostra a chave crua quando o rótulo é novo, em vez de esconder o gasto"
    ]
+  },
+  "src/components/lux/lusha/oraculo/BuscaDeDecisoresCard.tsx": {
+   "path": "src/components/lux/lusha/oraculo/BuscaDeDecisoresCard.tsx",
+   "lines": 224,
+   "exports": [
+    "function BuscaDeDecisoresCard"
+   ]
+  },
+  "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx": {
+   "path": "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
+   "lines": 383,
+   "exports": [
+    "function ResultsList",
+    "function ContactRow",
+    "function PushResultLine",
+    "function StatusBadge"
+   ],
+   "navigates": [
+    "/?view=deals"
+   ],
+   "status_values": [
+    {
+     "field": "enrichment_status",
+     "value": "enriching",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "enriching",
+     "kind": "compara"
+    },
+    {
+     "field": "enrichment_status",
+     "value": "enriched",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "lista vazia: a query repete a cada 5s e uma falha de um poll nao pode apagar"
+   ]
+  },
+  "src/components/lux/lusha/oraculo/types.ts": {
+   "path": "src/components/lux/lusha/oraculo/types.ts",
+   "lines": 17,
+   "exports": [
+    "interface OracleContact"
+   ],
+   "doc": "Decisor retornado pela busca do Oráculo (linha de `lusha_contacts`)."
   },
   "src/components/lux/map/MapFilters.tsx": {
    "path": "src/components/lux/map/MapFilters.tsx",
@@ -171071,10 +171106,23 @@
   }
  },
  "git": {
-  "sha": "ceca9247920b171365c3961d906bff2a1195ffb0",
+  "sha": "5917042bbf2dd84842f3723b23b28c155a95d823",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "5917042",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "refactor(oraculo): divide o painel e mantem o aviso de falha ao carregar (E047) (#810)",
+    "files": [
+     "CHANGELOG.md",
+     "src/components/lux/lusha/OracleV2Panel.tsx",
+     "src/components/lux/lusha/oraculo/BuscaDeDecisoresCard.tsx",
+     "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
+     "src/components/lux/lusha/oraculo/types.ts"
+    ]
+   },
    {
     "sha": "ceca924",
     "date": "2026-12-29",
@@ -171979,39 +172027,19 @@
      "e2e/dlq-web-smoke.spec.ts",
      "e2e/helpers/supabase.ts"
     ]
-   },
-   {
-    "sha": "ee51449",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(ui): telas de lista mostram falha em vez de vazio (E046 / A-096) (#758)",
-    "files": [
-     "src/components/lux/RecycleBinView.tsx",
-     "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx",
-     "src/components/lux/analytics/GoalsTab.tsx",
-     "src/components/lux/analytics/LeaderboardTab.tsx",
-     "src/components/lux/analytics/SatisfactionTab.tsx",
-     "src/components/lux/integrations/ApiKeysPanel.tsx",
-     "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
-     "src/components/lux/integrations/WebhooksPanel.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "CHANGELOG.md",
+    6
+   ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     6
    ],
    [
-    "CHANGELOG.md",
-    5
-   ],
-   [
-    "src/components/lux/analytics/SatisfactionTab.tsx",
-    3
-   ],
-   [
-    "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
+    "src/components/lux/lusha/OracleV2Panel.tsx",
     3
    ],
    [
@@ -172063,7 +172091,7 @@
     2
    ],
    [
-    "src/components/lux/analytics/GoalsTab.tsx",
+    "src/components/lux/analytics/SatisfactionTab.tsx",
     2
    ],
    [
@@ -172072,6 +172100,10 @@
    ],
    [
     "src/components/lux/integrations/BiEmbedPanel.tsx",
+    2
+   ],
+   [
+    "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
     2
    ],
    [

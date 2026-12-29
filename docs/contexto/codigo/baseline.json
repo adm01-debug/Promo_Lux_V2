@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ceca9247920b171365c3961d906bff2a1195ffb0",
+  "commit": "5917042bbf2dd84842f3723b23b28c155a95d823",
   "branch": "main",
-  "data_commit": "2026-12-29T05:05:53Z",
+  "data_commit": "2026-12-29T05:22:46Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "5917042",
+    "data": "2026-12-29",
+    "assunto": "refactor(oraculo): divide o painel e mantem o aviso de falha ao carregar (E047) (#810)"
+   },
    {
     "sha": "ceca924",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "bafde26",
     "data": "2026-12-26",
     "assunto": "chore(front): remove login antigo da Lovable e sobras de tela sem uso (E096) (#775)"
-   },
-   {
-    "sha": "9890066",
-    "data": "2026-12-25",
-    "assunto": "feat(design): cores do tema e barreira contra cor fixa (E092 / A-098) (#770)"
    }
   ],
-  "arquivos_mudados_7d": 930,
+  "arquivos_mudados_7d": 933,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1088
+    "mudancas": 1084
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 82
+    "mudancas": 79
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 66
+    "mudancas": 65
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -172,11 +172,11 @@
     "mudancas": 27
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 25
+    "pasta": "docs/plano-execucao-2026-12-25/etapas",
+    "mudancas": 24
    },
    {
-    "pasta": "docs/plano-execucao-2026-12-25/etapas",
+    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 24
    },
    {
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "package.json",
@@ -230,19 +230,15 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 16
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 15
    },
    {
@@ -254,6 +250,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "mudancas": 14
+   },
+   {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 13
    },
@@ -262,15 +262,15 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 13
    },
    {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 12
    },
    {
@@ -294,18 +294,18 @@
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "src/components/lux/EditCompanyDialog.tsx",
     "mudancas": 10
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 284
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 9
+    "commits": 8
    },
    {
     "autor": "github-actions[bot]",
@@ -314,15 +314,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2207,
-  "arquivos_codigo": 1367,
-  "linhas_codigo": 217795,
+  "arquivos_total": 2210,
+  "arquivos_codigo": 1370,
+  "linhas_codigo": 217973,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 32,
   "modulos": 23,
-  "componentes": 321,
+  "componentes": 323,
   "hooks": 131,
   "edge_functions": 79,
   "tabelas": 153,
@@ -575,8 +575,8 @@
    "linhas": 332
   },
   "src/components": {
-   "arquivos": 483,
-   "linhas": 79084
+   "arquivos": 486,
+   "linhas": 79262
   },
   "src/contexts": {
    "arquivos": 10,
@@ -681,10 +681,6 @@
    "linhas": 937
   },
   {
-   "arquivo": "src/components/lux/lusha/OracleV2Panel.tsx",
-   "linhas": 924
-  },
-  {
    "arquivo": "src/components/lux/StakeholderFinderView.tsx",
    "linhas": 922
   },
@@ -727,6 +723,10 @@
   {
    "arquivo": "scripts/ci/lint-ratchet.mjs",
    "linhas": 651
+  },
+  {
+   "arquivo": "src/components/automation/WorkflowEditor.tsx",
+   "linhas": 637
   }
  ],
  "qualidade": {
@@ -735,7 +735,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 9,
-  "arquivos_acima_500_linhas": 45
+  "arquivos_acima_500_linhas": 44
  },
  "todos": [
   {
@@ -821,6 +821,7 @@
   ],
   "componentes_orfaos": [],
   "componentes_com_nome_duplicado": [
+   "StatusBadge",
    "Toaster"
   ],
   "scripts_orfaos": [],
