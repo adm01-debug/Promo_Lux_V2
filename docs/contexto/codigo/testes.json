@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 493,
+ "total": 495,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 470
+  "unit": 472
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 429
+   "arquivos": 431
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1341,6 +1341,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/lux/lusha/historico/__tests__/useHistoricoDeBuscas.test.ts",
+   "tipo": "unit",
+   "linhas": 26,
+   "testa": [
+    "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/lux/lusha/SessionsPanel.test.tsx",
    "tipo": "unit",
    "linhas": 376,
@@ -1443,6 +1452,15 @@
     "src/hooks/useDlqHealth.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/components/lux/monitoring/__tests__/ExecucoesTab.test.tsx",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "src/components/lux/monitoring/ExecucoesTab.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/lux/monitoring/__tests__/InstagramEnqueuePanel.test.tsx",
@@ -4671,6 +4689,7 @@
   "src/components/lux/lusha/SessionsPanel.tsx": 1,
   "src/components/lux/lusha/StatusBadge.tsx": 1,
   "src/components/lux/lusha/constants.ts": 1,
+  "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts": 1,
   "src/components/lux/lusha/historyQuery.ts": 1,
   "src/components/lux/lusha/historyUtils.ts": 2,
   "src/components/lux/lusha/rotuloDaOperacao.ts": 1,
@@ -4687,6 +4706,7 @@
   "src/components/lux/monitoring/DlqHealthCard.tsx": 1,
   "src/components/lux/monitoring/DlqTriageView.tsx": 1,
   "src/components/lux/monitoring/ErrosClientePanel.tsx": 1,
+  "src/components/lux/monitoring/ExecucoesTab.tsx": 1,
   "src/components/lux/monitoring/InstagramEnqueuePanel.tsx": 2,
   "src/components/lux/monitoring/JobDetailsSheet.tsx": 2,
   "src/components/lux/monitoring/MonitoringView.tsx": 2,
@@ -5072,6 +5092,7 @@
    "src/components/lux/analytics/useAtribuicao.ts",
    "src/components/lux/analytics/useCohort.ts",
    "src/components/lux/analytics/usePipelineFunnel.ts",
+   "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
    "src/hooks/useAccountDeletion.ts",
    "src/hooks/useActiveSessions.ts",
    "src/hooks/useApiLatencyAlertSettings.ts",

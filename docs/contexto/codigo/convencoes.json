@@ -7,13 +7,13 @@
    "src/pages (15)"
   ],
   "componentes": [
-   "src/components (302)",
+   "src/components (307)",
    "src/pages (15)",
    "src/contexts (3)"
   ],
   "hooks": [
    "src/hooks (123)",
-   "src/components (4)",
+   "src/components (6)",
    "src/contexts (3)"
   ],
   "servicos_logica": [
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (429)",
+   "co-localizado (__tests__) (431)",
    "co-localizado (*.test) (29)",
    "e2e/ (19)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (323)"
+  ".tsx (328)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(lusha): finaliza a divisão de telas da Lusha e das Execuções de Monitoring (#877)",
    "chore(edge): fixa a versao do supabase-js em todas as funcoes (E129/E130) (#862)",
    "refactor(oraculo): divide o painel e mantem o aviso de falha ao carregar (E047) (#810)",
    "feat(monitoramento): ferramentas de engenharia na aba Laborat?rio (E093 / A-103) (#771)",
-   "feat(ux): desfazer ao excluir tarefa e confirmacao antes de apagar (E091 / A-094) (#769)",
-   "chore(plano): E090 e E091 concluídas (#817)"
+   "feat(ux): desfazer ao excluir tarefa e confirmacao antes de apagar (E091 / A-094) (#769)"
   ]
  },
  "pr_template": null,

@@ -154,9 +154,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 305,
-   "testes": 141,
-   "linhas": 61684,
+   "arquivos": 312,
+   "testes": 143,
+   "linhas": 63950,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -213,7 +213,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 270,
+   "componentes": 275,
    "hooks_locais": [
     "useAcaoDeAtalho",
     "useAccountDeletion",
@@ -306,6 +306,7 @@
     "useEvaluatePartitions",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useIncidents",
     "useInstagramQueue",
@@ -359,6 +360,7 @@
     "usePushSubscription",
     "useQuotaDaApi",
     "useRealtimeJobDetails",
+    "useRealtimeScrapeJobs",
     "useReaperAlertSettings",
     "useReaperAlerts",
     "useReaperHistory",
@@ -433,7 +435,9 @@
     "useAnalyticsData",
     "useAtribuicao",
     "useCohort",
-    "usePipelineFunnel"
+    "usePipelineFunnel",
+    "useHistoricoDeBuscas",
+    "useNotificacoesDeBusca"
    ],
    "edges": [
     "ai-agent",
@@ -712,6 +716,7 @@
    "canais_realtime": [
     "job-details:${jobId}",
     "org:${activeOrgId}:automations",
+    "org:${activeOrgId}:scrape-jobs",
     "private:${uid}:lusha-dm-history",
     "private:${user.id}:${activeOrgId}:dashboard",
     "private:${user.id}:gmaps-jobs",
@@ -2866,7 +2871,7 @@
    "modulo": "pages",
    "arquivos": 15,
    "testes": 1,
-   "linhas": 3336,
+   "linhas": 3127,
    "itens_menu": [
     "Central de Ajuda",
     "Empresas (Admin)",
@@ -3456,10 +3461,8 @@
     ],
     "tabelas": [
      "automation_alerts",
-     "automation_steps",
      "email_accounts",
-     "scrape_jobs",
-     "scrape_results"
+     "scrape_jobs"
     ],
     "rpcs": [
      "accept_org_invite"

@@ -584,8 +584,8 @@
    "src/components/lux/lusha/OracleV2ErrorBoundary.tsx",
    "src/components/lux/lusha/OracleV2Panel.tsx",
    "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
+   "src/components/lux/lusha/ResultadosDaBuscaTab.tsx",
    "src/components/lux/lusha/SessionsPanel.tsx",
-   "src/components/lux/lusha/StatusBadge.tsx",
    "src/components/lux/lusha/constants.ts",
    "src/components/lux/lusha/historyQuery.ts",
    "src/components/lux/lusha/historyUtils.ts",
@@ -602,7 +602,6 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
-   "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
@@ -1587,6 +1586,22 @@
    "src/hooks/useNavigationHistory.ts",
    "src/lib/permissions.ts"
   ],
+  "src/components/lux/lusha/CardNovaBusca.tsx": [
+   "src/components/lux/lusha/DecisionMakersGrid.tsx",
+   "src/components/lux/lusha/DetailsModal.tsx",
+   "src/components/lux/lusha/historyUtils.ts",
+   "src/components/lux/lusha/types.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/checkbox.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/progress.tsx",
+   "src/components/ui/scroll-area.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/lib/aviso.ts"
+  ],
   "src/components/lux/lusha/DecisionMakersGrid.test-d.ts": [
    "src/components/lux/lusha/DecisionMakersGrid.tsx",
    "src/components/lux/lusha/types.ts"
@@ -1656,6 +1671,13 @@
    "src/hooks/usePermissions.ts",
    "src/hooks/useSyncedState.ts"
   ],
+  "src/components/lux/lusha/ResultadosDaBuscaTab.tsx": [
+   "src/components/lux/lusha/StatusBadge.tsx",
+   "src/components/lux/lusha/types.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/table.tsx"
+  ],
   "src/components/lux/lusha/SessionsPanel.tsx": [
    "src/components/lux/lusha/StatusBadge.tsx",
    "src/components/lux/lusha/types.ts",
@@ -1675,6 +1697,36 @@
   ],
   "src/components/lux/lusha/constants.ts": [
    "src/components/lux/lusha/types.ts"
+  ],
+  "src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx": [
+   "src/components/lux/lusha/historyUtils.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/checkbox.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/scroll-area.tsx",
+   "src/hooks/use-toast.ts"
+  ],
+  "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts": [
+   "src/components/lux/lusha/historyQuery.ts",
+   "src/components/lux/lusha/historyUtils.ts",
+   "src/hooks/use-toast.ts",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/lib/write-guard.ts"
+  ],
+  "src/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog.tsx": [
+   "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/switch.tsx"
+  ],
+  "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts": [
+   "src/hooks/use-toast.ts",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/withOrg.ts"
   ],
   "src/components/lux/lusha/oraculo/BuscaDeDecisoresCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -1886,6 +1938,25 @@
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useErrosCliente.ts"
+  ],
+  "src/components/lux/monitoring/ExecucoesTab.tsx": [
+   "src/components/lux/monitoring/JobDetailsSheet.tsx",
+   "src/components/lux/monitoring/PainelComEstado.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dropdown-menu.tsx",
+   "src/components/ui/input.tsx",
+   "src/contexts/auth-context.ts",
+   "src/hooks/confirm-context.ts",
+   "src/hooks/use-toast.ts",
+   "src/hooks/useRealtimeScrapeJobs.ts",
+   "src/integrations/supabase/types.ts",
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/csv.ts",
+   "src/lib/jobReportCsv.ts",
+   "src/lib/monitoringJobStatus.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/components/lux/monitoring/IncidentsPanel.tsx": [
    "src/components/lux/DataError.tsx",
@@ -3583,11 +3654,11 @@
    "src/components/lux/monitoring/DbHealthDashboard.tsx",
    "src/components/lux/monitoring/DlqTriageView.tsx",
    "src/components/lux/monitoring/ErrosClientePanel.tsx",
+   "src/components/lux/monitoring/ExecucoesTab.tsx",
    "src/components/lux/monitoring/IncidentsPanel.tsx",
    "src/components/lux/monitoring/InstagramConnectionPanel.tsx",
    "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
    "src/components/lux/monitoring/InstagramResultsPanel.tsx",
-   "src/components/lux/monitoring/JobDetailsSheet.tsx",
    "src/components/lux/monitoring/MonteCarloReportPanel.tsx",
    "src/components/lux/monitoring/MultiQueueResilienceCard.tsx",
    "src/components/lux/monitoring/OrgRateLimitsView.tsx",
@@ -3613,9 +3684,7 @@
    "src/components/lux/monitoring/WebScrapeView.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
-   "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/switch.tsx",
@@ -3623,7 +3692,6 @@
    "src/contexts/active-org-context.ts",
    "src/contexts/auth-context.ts",
    "src/contexts/demo-context.ts",
-   "src/hooks/confirm-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/usePermissions.ts",
    "src/hooks/useRealtimeScrapeJobs.ts",
@@ -3631,9 +3699,7 @@
    "src/integrations/supabase/withOrg.ts",
    "src/lib/abaLaboratorio.ts",
    "src/lib/csv.ts",
-   "src/lib/jobReportCsv.ts",
-   "src/lib/monitoringJobStatus.ts",
-   "src/lib/write-guard.ts"
+   "src/lib/monitoringJobStatus.ts"
   ],
   "src/pages/NotFound.tsx": [
    "src/components/lux/PageTransition.tsx",

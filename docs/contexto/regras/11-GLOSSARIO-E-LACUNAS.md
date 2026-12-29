@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be9bdbef4d` · branch `main` · 2026-12-29 06:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0b34380f1b` · branch `main` · 2026-12-29 07:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -185,6 +185,7 @@
 | `ScoreTier` (TS) | excelente \| bom \| regular \| baixo |  | `src/components/lux/company-filters-utils.ts` |
 | `ScoreStyleVariant` (TS) | padrao \| anel \| simples |  | `src/components/lux/company-filters-utils.ts` |
 | `Forca` (TS) | high \| medium \| low |  | `src/components/lux/company-detail/strength.ts` |
+| `SearchPhase` (TS) | idle \| queued \| processing \| done \| failed \| cancelled |  | `src/components/lux/lusha/CardNovaBusca.tsx` |
 | `DetailsKind` (TS) | certifications \| courses \| awards |  | `src/components/lux/lusha/DetailsModal.tsx` |
 | `DMHistoryStatus` (TS) | done \| failed \| cancelled \| processing \| queued |  | `src/components/lux/lusha/historyUtils.ts` |
 | `InviteFilter` (TS) | all \| pending \| accepted \| revoked \| expired |  | `src/components/lux/organizations/InviteSection.tsx` |
@@ -306,8 +307,7 @@
 | `NivelPresencaOnline` (TS) | strong \| medium \| any |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | `Provedor` (TS) | gmail \| outlook |  | `supabase/functions/calendar-sync/calendario.ts` |
 | `ACOES` (TS) | "push", "pull", "both" |  | `supabase/functions/calendar-sync/schema.ts` |
-| `PROVIDERS` (TS) | "gmail", "outlook" |  | `supabase/functions/email-oauth-callback/schema.ts` |
-| … +14 linhas — lista completa em `context.json` | | | |
+| … +15 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -320,8 +320,8 @@ _nenhum item encontrado_
 | Tipo | Problema | Onde |
 |---|---|---|
 | status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFAVerify.tsx`<br>`compara:src/components/lux/settings/MFASetup.tsx`<br>`compara:src/hooks/useMFA.ts`<br>`compara:src/lib/mfa-policy.ts` |
-| status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx`<br>`compara:src/contexts/ActiveOrgContext.tsx` |
-| status | valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx`<br>`compara:src/contexts/ActiveOrgContext.tsx` |
+| status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx`<br>`compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts`<br>`compara:src/contexts/ActiveOrgContext.tsx` |
+| status | valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx`<br>`compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts`<br>`compara:src/contexts/ActiveOrgContext.tsx` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/StakeholderFinderView.tsx` |
 | status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
 | status | valor `expiring_soon` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx` |

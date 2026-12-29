@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 323,
- "orfaos": 0,
+ "total": 328,
+ "orfaos": 3,
  "nomes_duplicados": {
   "StatusBadge": [
    "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
@@ -2161,6 +2161,21 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/lusha/CardNovaBusca.tsx",
+   "exports": [
+    "CardNovaBusca",
+    "SearchPhase"
+   ],
+   "export_default": null,
+   "linhas": 775,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "src/components/lux/lusha/DecisionMakersGrid.tsx",
    "exports": [
     "DecisionMakersGrid",
@@ -2172,7 +2187,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -2188,7 +2203,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -2206,6 +2221,20 @@
    ],
    "usado_por": 3,
    "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
+   "exports": [
+    "HistoricoDeBuscasCard"
+   ],
+   "export_default": null,
+   "linhas": 356,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/lux/lusha/LushaCookieHealthBanner.tsx",
@@ -2238,6 +2267,20 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog.tsx",
+   "exports": [
+    "PreferenciasDeNotificacoesDialog"
+   ],
+   "export_default": null,
+   "linhas": 162,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/lux/lusha/OracleV2ErrorBoundary.tsx",
@@ -2328,6 +2371,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/lusha/ResultadosDaBuscaTab.tsx",
+   "exports": [
+    "ResultadosDaBuscaTab"
+   ],
+   "export_default": null,
+   "linhas": 99,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/lusha/SessionsPanel.tsx",
    "exports": [
     "RetryOutcome",
@@ -2370,7 +2427,7 @@
     "LushaIntelligenceView"
    ],
    "export_default": "LushaIntelligenceView",
-   "linhas": 2283,
+   "linhas": 2212,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -2719,6 +2776,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/monitoring/ExecucoesTab.tsx",
+   "exports": [
+    "ExecucoesTab"
+   ],
+   "export_default": null,
+   "linhas": 433,
+   "dominio": "components/lux",
+   "hooks_locais": [
+    "useAuth",
+    "useConfirm",
+    "useRealtimeScrapeJobs",
+    "useToast"
+   ],
+   "tabelas": [
+    "automation_steps",
+    "scrape_jobs",
+    "scrape_results"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/monitoring/IncidentsPanel.tsx",
    "exports": [
     "IncidentsPanel"
@@ -2912,7 +2992,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -4696,7 +4776,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 149,
+   "usado_por": 153,
    "orfao": false
   },
   {
@@ -4731,7 +4811,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 186,
+   "usado_por": 190,
    "orfao": false
   },
   {
@@ -4750,7 +4830,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 77,
+   "usado_por": 79,
    "orfao": false
   },
   {
@@ -4764,7 +4844,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 8,
+   "usado_por": 10,
    "orfao": false
   },
   {
@@ -4809,7 +4889,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "orfao": false
   },
   {
@@ -4868,7 +4948,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 85,
+   "usado_por": 89,
    "orfao": false
   },
   {
@@ -4882,7 +4962,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 64,
+   "usado_por": 66,
    "orfao": false
   },
   {
@@ -4912,7 +4992,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "orfao": false
   },
   {
@@ -4927,7 +5007,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 26,
    "orfao": false
   },
   {
@@ -5001,7 +5081,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 45,
+   "usado_por": 46,
    "orfao": false
   },
   {
@@ -5043,7 +5123,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "orfao": false
   },
   {
@@ -5373,13 +5453,12 @@
     "AutomationMonitoring"
    ],
    "export_default": "AutomationMonitoring",
-   "linhas": 962,
+   "linhas": 753,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveOrganization",
     "useAuth",
     "useCan",
-    "useConfirm",
     "useDemo",
     "usePermissions",
     "useRealtimeScrapeJobs",
@@ -5387,10 +5466,8 @@
    ],
    "tabelas": [
     "automation_alerts",
-    "automation_steps",
     "email_accounts",
-    "scrape_jobs",
-    "scrape_results"
+    "scrape_jobs"
    ],
    "edges": [],
    "usado_por": 1,

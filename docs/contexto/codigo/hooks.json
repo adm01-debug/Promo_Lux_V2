@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 131,
+ "total": 133,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -113,6 +113,58 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+   "hooks_exportados": [
+    "useHistoricoDeBuscas"
+   ],
+   "linhas": 316,
+   "dominio": "components/lux",
+   "tabelas": [
+    "lusha_dm_search_history"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useMemo",
+    "useQuery",
+    "useQueryClient",
+    "useState"
+   ],
+   "canais_realtime": [
+    "private:${uid}:lusha-dm-history"
+   ],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
+   "hooks_exportados": [
+    "useNotificacoesDeBusca"
+   ],
+   "linhas": 196,
+   "dominio": "components/lux",
+   "tabelas": [
+    "notifications"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useQueryClient",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/contexts/active-org-context.ts",
    "hooks_exportados": [
     "useActiveOrganization"
@@ -175,7 +227,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 49,
+   "usado_por": 50,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/CampaignsView.tsx",
@@ -191,6 +243,7 @@
     "src/components/lux/deals/DealTasksPanel.tsx",
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
     "src/components/lux/lusha/OracleV2Panel.tsx",
+    "src/components/lux/monitoring/ExecucoesTab.tsx",
     "src/components/lux/onboarding/BoasVindasMembro.tsx",
     "src/components/lux/organizations/TeamsSection.tsx",
     "src/components/lux/permissions/SoAdminDaPlataforma.tsx",
@@ -205,8 +258,7 @@
     "src/hooks/useConsentimento.ts",
     "src/hooks/useDashboardData.ts",
     "src/hooks/useDashboardLayout.ts",
-    "src/hooks/useDealPredictions.ts",
-    "src/hooks/useDeals.ts"
+    "src/hooks/useDealPredictions.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -286,9 +338,9 @@
     "src/components/lux/deals/StagesManagerDialog.tsx",
     "src/components/lux/integrations/DryRunLogsPanel.tsx",
     "src/components/lux/integrations/EnvProfilesPanel.tsx",
+    "src/components/lux/monitoring/ExecucoesTab.tsx",
     "src/hooks/useConfirm.tsx",
-    "src/hooks/useConfirmarAcao.ts",
-    "src/pages/Monitoring.tsx"
+    "src/hooks/useConfirmarAcao.ts"
    ],
    "coberto_por_testes": 2
   },
@@ -352,7 +404,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 71,
+   "usado_por": 75,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -2846,8 +2898,9 @@
    "canais_realtime": [
     "org:${activeOrgId}:scrape-jobs"
    ],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/lux/monitoring/ExecucoesTab.tsx",
     "src/pages/Index.tsx",
     "src/pages/Monitoring.tsx"
    ],

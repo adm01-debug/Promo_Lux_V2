@@ -1,24 +1,24 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 879,
- "arestas": 3179,
+ "nos": 886,
+ "arestas": 3231,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 186
+   "importado_por": 190
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 158
+   "importado_por": 160
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 149
+   "importado_por": 153
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
-   "importado_por": 109
+   "importado_por": 111
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 85
+   "importado_por": 89
   },
   {
    "arquivo": "src/contexts/active-org-context.ts",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 77
+   "importado_por": 79
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
@@ -42,15 +42,15 @@
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 72
+   "importado_por": 76
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 64
+   "importado_por": 66
   },
   {
    "arquivo": "src/lib/aviso.ts",
-   "importado_por": 58
+   "importado_por": 59
   },
   {
    "arquivo": "supabase/functions/_shared/contrato.ts",
@@ -66,19 +66,19 @@
   },
   {
    "arquivo": "src/contexts/auth-context.ts",
-   "importado_por": 50
+   "importado_por": 51
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 45
+   "importado_por": 46
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 42
+   "importado_por": 43
   },
   {
    "arquivo": "src/lib/write-guard.ts",
-   "importado_por": 39
+   "importado_por": 40
   },
   {
    "arquivo": "src/contexts/demo-context.ts",
@@ -93,11 +93,11 @@
    "importado_por": 33
   },
   {
-   "arquivo": "src/components/lux/EmptyState.tsx",
-   "importado_por": 30
+   "arquivo": "src/components/ui/switch.tsx",
+   "importado_por": 31
   },
   {
-   "arquivo": "src/components/ui/switch.tsx",
+   "arquivo": "src/components/lux/EmptyState.tsx",
    "importado_por": 30
   },
   {
@@ -107,6 +107,10 @@
   {
    "arquivo": "src/hooks/useSyncedState.ts",
    "importado_por": 27
+  },
+  {
+   "arquivo": "src/components/ui/scroll-area.tsx",
+   "importado_por": 26
   },
   {
    "arquivo": "supabase/functions/_shared/fetch-timeout.ts",
@@ -121,12 +125,8 @@
    "importado_por": 25
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 24
-  },
-  {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 23
+   "importado_por": 25
   },
   {
    "arquivo": "src/hooks/useNavigationHistory.ts",
@@ -141,6 +141,10 @@
    "importado_por": 20
   },
   {
+   "arquivo": "src/components/lux/monitoring/PainelComEstado.tsx",
+   "importado_por": 19
+  },
+  {
    "arquivo": "src/hooks/useConfirm.tsx",
    "importado_por": 19
   },
@@ -150,10 +154,6 @@
   },
   {
    "arquivo": "src/components/lux/company-filters-utils.ts",
-   "importado_por": 18
-  },
-  {
-   "arquivo": "src/components/lux/monitoring/PainelComEstado.tsx",
    "importado_por": 18
   },
   {
@@ -252,7 +252,11 @@
   "extension/popup.js",
   "playwright-fixture.ts",
   "public/sw.js",
+  "src/components/lux/lusha/CardNovaBusca.tsx",
   "src/components/lux/lusha/DecisionMakersGrid.test-d.ts",
+  "src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
+  "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+  "src/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog.tsx",
   "src/lib/mcp/index.ts",
   "supabase/functions/public-api/url-publica.ts"
  ],

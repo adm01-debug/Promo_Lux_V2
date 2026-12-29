@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "be9bdbef4d3acb205044e720da2bb14aeb72ff89",
+  "commit": "0b34380f1b902cb6d13c2a06ebb6e1d9d6e4f218",
   "branch": "main",
-  "data_commit": "2026-12-29T06:27:52Z",
+  "data_commit": "2026-12-29T03:50:45-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "0b34380",
+    "data": "2026-12-29",
+    "assunto": "feat(lusha): finaliza a divisão de telas da Lusha e das Execuções de Monitoring (#877)"
+   },
    {
     "sha": "be9bdbe",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "55c003b",
     "data": "2026-12-26",
     "assunto": "feat(empresas): importar CSV do Excel brasileiro e conferir colunas (E105) (#774)"
-   },
-   {
-    "sha": "93c2ff3",
-    "data": "2026-12-26",
-    "assunto": "fix(seguranca): retira do site a permissão para um mapa que não é mais usado (E095) (#773)"
    }
   ],
-  "arquivos_mudados_7d": 964,
+  "arquivos_mudados_7d": 973,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1084
+    "mudancas": 1094
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
@@ -192,7 +192,7 @@
     "mudancas": 18
    },
    {
-    "pasta": ".github/workflows/ci.yml",
+    "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     "mudancas": 16
    }
   ],
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "package.json",
@@ -218,16 +218,16 @@
     "mudancas": 18
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 16
-   },
-   {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     "mudancas": 16
    },
    {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 16
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 15
    },
    {
     "arquivo": "src/App.tsx",
@@ -250,16 +250,16 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 14
+   },
+   {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 14
-   },
-   {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-    "mudancas": 13
    },
    {
     "arquivo": "src/components/lux/SettingsView.tsx",
@@ -290,11 +290,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/db-migrations.yml",
+    "arquivo": "src/components/lux/EditCompanyDialog.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/lux/EditCompanyDialog.tsx",
+    "arquivo": "src/components/lux/IntentSignalsView.tsx",
     "mudancas": 10
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2211,
-  "arquivos_codigo": 1371,
-  "linhas_codigo": 218022,
+  "arquivos_total": 2220,
+  "arquivos_codigo": 1380,
+  "linhas_codigo": 220150,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 32,
   "modulos": 23,
-  "componentes": 323,
-  "hooks": 131,
+  "componentes": 328,
+  "hooks": 133,
   "edge_functions": 79,
   "tabelas": 153,
   "migrations": 521,
   "cron_jobs": 63,
-  "testes": 493,
+  "testes": 495,
   "workflows": 16,
   "scripts": 95,
   "docs_md": 165
@@ -575,8 +575,8 @@
    "linhas": 332
   },
   "src/components": {
-   "arquivos": 486,
-   "linhas": 79262
+   "arquivos": 495,
+   "linhas": 81599
   },
   "src/contexts": {
    "arquivos": 10,
@@ -600,7 +600,7 @@
   },
   "src/pages": {
    "arquivos": 20,
-   "linhas": 3758
+   "linhas": 3549
   },
   "src/test": {
    "arquivos": 6,
@@ -634,7 +634,7 @@
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-   "linhas": 2283
+   "linhas": 2212
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -673,10 +673,6 @@
    "linhas": 1031
   },
   {
-   "arquivo": "src/pages/Monitoring.tsx",
-   "linhas": 962
-  },
-  {
    "arquivo": "scripts/maintenance/lib.mjs",
    "linhas": 937
   },
@@ -701,6 +697,14 @@
    "linhas": 786
   },
   {
+   "arquivo": "src/components/lux/lusha/CardNovaBusca.tsx",
+   "linhas": 775
+  },
+  {
+   "arquivo": "src/pages/Monitoring.tsx",
+   "linhas": 753
+  },
+  {
    "arquivo": "src/components/lux/CompaniesView.tsx",
    "linhas": 731
   },
@@ -723,10 +727,6 @@
   {
    "arquivo": "scripts/ci/lint-ratchet.mjs",
    "linhas": 651
-  },
-  {
-   "arquivo": "src/components/automation/WorkflowEditor.tsx",
-   "linhas": 637
   }
  ],
  "qualidade": {
@@ -735,7 +735,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 9,
-  "arquivos_acima_500_linhas": 44
+  "arquivos_acima_500_linhas": 45
  },
  "todos": [
   {
@@ -819,7 +819,11 @@
    "create_dsar_request",
    "export_subject_data"
   ],
-  "componentes_orfaos": [],
+  "componentes_orfaos": [
+   "src/components/lux/lusha/CardNovaBusca.tsx",
+   "src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
+   "src/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog.tsx"
+  ],
   "componentes_com_nome_duplicado": [
    "StatusBadge",
    "Toaster"
