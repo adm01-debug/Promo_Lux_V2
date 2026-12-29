@@ -45,6 +45,7 @@ sem tocar no CHANGELOG.
 
 ### Adicionado
 
+- **Politica de privacidade com a lista real de operadores**: entram Salesforce, Pipedrive, Twilio, WhatsApp Cloud API, Cloudflare e OpenStreetMap, cada um com o dado exato que recebe no DPA; a contagem fixa "dez destinos" sai do documento. PR #892.
 - **Politica de privacidade com a lista real de operadores**: entram Salesforce, Pipedrive, Twilio, WhatsApp Cloud API, Cloudflare e OpenStreetMap, cada um com o dado exato que recebe no DPA; a contagem fixa "dez destinos" sai do documento. PR #PR181.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #890.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #PR041.
