@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c24a0a68ecfd42cd5d0e36226c1b0a94dae25969` (2026-12-29T19:37:29Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8a0e618c16844484adb8dfdd2a96257222f2b368` (2026-12-29T20:18:22Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -302,7 +302,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:34, supabase/functions/_shared/__tests__/lusha-client.test.ts:37
 
 ## Grafo de código (graphify)
-- 13709 nós · 30138 arestas · 1215 comunidades · grafo do commit `c24a0a68`
+- 13709 nós · 30138 arestas · 1215 comunidades · grafo do commit `8a0e618c`
 - comunidades maiores: lucide-react (279), react (264), @tanstack/react-query (229), ref_node_fs (161), cn (140), framer-motion (136), ref_https (132), vitest (124), erro-resposta.ts (121), contrato.ts (109), OrgViolationsView.tsx (97), LushaIntelligenceView.tsx (97)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -310,7 +310,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditoria-planejado/02-gaps-enterprise.md (42)
 - CHANGELOG.md (32)
-- docs/plano-execucao-2026-12-25/plano_200_etapas.csv (29)
+- docs/plano-execucao-2026-12-25/plano_200_etapas.csv (30)
 - src/integrations/supabase/types.ts (24)
 - src/components/lux/CompanyDetailModal.tsx (17)
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (16)
@@ -446,6 +446,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-29 `8a0e618` chore(plano): marcar E152, E153, E154 e E155 como concluidas (#917)
 - 2026-12-29 `c24a0a6` chore(plano): marcar E101, E150, E151, E153 e E155 como concluidas (#913)
 - 2026-12-29 `59a6009` fix(edge): reaplicar a E154 sobre a main sem desfazer a E153/E155 (#916)
 - 2026-12-29 `f231b6e` refactor(edge): erro padronizado nas funcoes de IA/CRM e trace correlacionado (E153/E155) (#912)
@@ -460,7 +461,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `54594ba` feat(lgpd): politica de privacidade com todos os operadores do codigo (E181) (#892)
 - 2026-12-29 `7906fb7` ci: avisa no CI quando nasce exportação sem uso (E098) (#829)
 - 2026-12-29 `f913164` feat(empresas): filtro de empresas sem CNPJ e aviso na ficha (E101) (#897)
-- 2026-12-29 `73bb276` refactor(lusha): E087 — busca avulsa e Oráculo usam o mesmo cliente HTTP (#900)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

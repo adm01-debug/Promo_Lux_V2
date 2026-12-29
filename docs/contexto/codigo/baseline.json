@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c24a0a68ecfd42cd5d0e36226c1b0a94dae25969",
+  "commit": "8a0e618c16844484adb8dfdd2a96257222f2b368",
   "branch": "main",
-  "data_commit": "2026-12-29T19:37:29Z",
+  "data_commit": "2026-12-29T20:18:22Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "8a0e618",
+    "data": "2026-12-29",
+    "assunto": "chore(plano): marcar E152, E153, E154 e E155 como concluidas (#917)"
+   },
    {
     "sha": "c24a0a6",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "a245e64",
     "data": "2026-12-29",
     "assunto": "feat(lusha): preferência de aviso do Oráculo passa a ficar na conta (E051) (#888)"
-   },
-   {
-    "sha": "3ef3216",
-    "data": "2026-12-29",
-    "assunto": "feat: recupera E102 (arrastar passos) e E103 (reordenar etapas do funil) de PRs fechadas sem merge (#886)"
    }
   ],
   "arquivos_mudados_7d": 830,
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c24a0a68ecfd42cd5d0e36226c1b0a94dae25969",
+  "sha": "8a0e618c16844484adb8dfdd2a96257222f2b368",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 20:15 UTC",
+  "generated_at": "2026-12-29 21:10 UTC",
   "files_total": 2274,
   "code_files": 1960,
   "code_lines": 279059
@@ -173361,10 +173361,19 @@
   }
  },
  "git": {
-  "sha": "c24a0a68ecfd42cd5d0e36226c1b0a94dae25969",
+  "sha": "8a0e618c16844484adb8dfdd2a96257222f2b368",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "8a0e618",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(plano): marcar E152, E153, E154 e E155 como concluidas (#917)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
    {
     "sha": "c24a0a6",
     "date": "2026-12-29",
@@ -173818,36 +173827,16 @@
      "graphify-out/GRAPH_REPORT.md",
      "graphify-out/manifest.json"
     ]
-   },
-   {
-    "sha": "0b34380",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(lusha): finaliza a divisão de telas da Lusha e das Execuções de Monitoring (#877)",
-    "files": [
-     "CHANGELOG.md",
-     "src/components/lux/LushaIntelligenceView.tsx",
-     "src/components/lux/lusha/CardNovaBusca.tsx",
-     "src/components/lux/lusha/ResultadosDaBuscaTab.tsx",
-     "src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
-     "src/components/lux/lusha/historico/__tests__/useHistoricoDeBuscas.test.ts",
-     "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
-     "src/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog.tsx",
-     "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
-     "src/components/lux/monitoring/ExecucoesTab.tsx",
-     "src/components/lux/monitoring/__tests__/ExecucoesTab.test.tsx",
-     "src/pages/Monitoring.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    24
+    23
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    21
+    22
    ],
    [
     "supabase/functions/ai-agent/index.ts",
