@@ -18,6 +18,7 @@ interface RespostaSync {
   atualizadas?: number;
   failed?: number;
   falhas?: number;
+  pull?: { unmatched?: number };
 }
 
 /** Resumo legível da sincronização: cada edge function usa nomes diferentes. */
@@ -26,6 +27,17 @@ function resumoSync(d: RespostaSync): string {
   const atualizadas = d.updated ?? d.atualizadas ?? 0;
   const falhas = d.failed ?? d.falhas ?? 0;
   return `Sincronizado: ${d.companies_synced} empresas (${criadas} criadas, ${atualizadas} atualizadas, ${falhas} falhas)`;
+}
+
+/**
+ * Contas que existem no CRM e não têm correspondente no LUX. Elas não entram
+ * sozinhas (quem escolhe o que importar é o time), mas antes sumiam em
+ * silêncio: a tela dizia "sincronizado" e ninguém sabia que ficaram de fora.
+ */
+function fraseSemCorrespondente(quantidade: number): string {
+  return `${quantidade} ${
+    quantidade === 1 ? "conta do CRM" : "contas do CRM"
+  } sem correspondente no LUX`;
 }
 
 /**
@@ -48,6 +60,7 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
   const qc = useQueryClient();
   const [valores, setValores] = useState<Record<string, string>>({});
   const [visiveis, setVisiveis] = useState<Record<string, boolean>>({});
+  const [semCorrespondente, setSemCorrespondente] = useState<number | null>(null);
   const chaveQuery = [`${provider}-integration`, activeOrgId];
 
   const { data: integration } = useQuery({
@@ -122,7 +135,9 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
       } = await supabase.auth.getSession();
       if (!session?.access_token) throw new Error("Nao autenticado");
       const res = await supabase.functions.invoke(funcao, {
-        body: { org_id: activeOrgId },
+        // `both` = enviar e puxar. Sem o pull a conta nova do CRM nunca é
+        // contada e a tela não tem como avisar que ela ficou de fora.
+        body: { org_id: activeOrgId, action: "both" },
       });
       if (res.error) throw res.error;
       const corpo = res.data as RespostaSync | { error?: string };
@@ -131,6 +146,7 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
     },
     onSuccess: (data) => {
       qc.invalidateQueries({ queryKey: chaveQuery });
+      setSemCorrespondente(data.pull?.unmatched ?? 0);
       toast.success(resumoSync(data));
     },
     onError: (err: Error) =>
@@ -256,6 +272,19 @@ export function CrmPanel({ conector }: { conector: ConectorCrm }) {
           />
           Sincronizar agora
         </Button>
+      )}
+
+      {semCorrespondente !== null && semCorrespondente > 0 && (
+        <p
+          role="status"
+          className="rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-xs text-warning"
+        >
+          {fraseSemCorrespondente(semCorrespondente)}.{" "}
+          {semCorrespondente === 1
+            ? "Ela não é importada sozinha"
+            : "Elas não são importadas sozinhas"}{" "}
+          — decida no LUX quais trazer.
+        </p>
       )}
     </div>
   );
