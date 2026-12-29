@@ -1,4 +1,5 @@
-/**
+
+import { avisarNoConsole } from "@/lib/consoleDeErro";/**
  * Snapshot dos gráficos para o PDF de Analytics (gap F4).
  *
  * Os gráficos da tela são SVG do Recharts. Para entrar no PDF eles precisam
@@ -85,7 +86,7 @@ export async function capturarGraficos(raiz: ParentNode): Promise<GraficoCaptura
       const png = await desenhaPng(svgParaXml(svg as unknown as SvgLike), width, height);
       capturados.push({ titulo: tituloDoGrafico(svg as unknown as SvgLike, indice), png });
     } catch (erro) {
-      console.warn("capturarGraficos: grafico ignorado", erro);
+      avisarNoConsole('react', "capturarGraficos: grafico ignorado", erro);
     }
   }
 

@@ -10,6 +10,7 @@ import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 
+import { avisarNoConsole } from "@/lib/consoleDeErro";
 export type LushaNotifPrefs = {
   nativeEnabled: boolean; // notificação nativa do navegador
   inAppEnabled: boolean; // grava no centro de notificações do app
@@ -120,7 +121,7 @@ export function useLushaNotifPrefs() {
     naFila(() => sincronizar(userId, {}))
       .then((lidas) => aplicar({ ...lidas, ...mexidas.current }))
       .catch((e: { message?: string }) => {
-        console.warn(
+        avisarNoConsole('query', 
           "[oraculo] falha ao ler preferências de aviso:",
           e.message,
         );
