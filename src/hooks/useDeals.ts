@@ -10,6 +10,7 @@ import { proximoVencimento, type TaskRecurrence } from "@/lib/task-recurrence";
 import { mensagemDeErroDeEtapa } from "@/lib/deal-stage-erros";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
+import type { TablesInsert } from "@/integrations/supabase/types";
 import { useDemo } from "@/contexts/demo-context";
 import { DEMO_DEALS, DEMO_DEAL_STAGES } from "@/lib/demoDeals";
 import { DEMO_ACTIVITY_ID, DEMO_DEAL_ACTIVITIES } from "@/lib/demoDealModelo";
@@ -375,14 +376,16 @@ export const CAMPOS_RESTAURAVEIS_DA_TAREFA = [
   "snoozed_until",
 ] as const satisfies readonly (keyof DealTask)[];
 
-export function tarefaParaReinserir(original: DealTask): Record<string, unknown> {
+export function tarefaParaReinserir(
+  original: DealTask,
+): TablesInsert<"deal_tasks"> {
   const linha: Record<string, unknown> = {};
   for (const campo of CAMPOS_RESTAURAVEIS_DA_TAREFA) {
     linha[campo] = original[campo] ?? null;
   }
   // `title` é NOT NULL no banco, então nunca vira `null`.
   linha.title = original.title;
-  return linha;
+  return linha as TablesInsert<"deal_tasks">;
 }
 
 export function useDealTasks(dealId?: string | null) {
@@ -486,7 +489,7 @@ export function useDealTasks(dealId?: string | null) {
         action: {
           label: "Desfazer",
           onClick: () => {
-            void db
+            return db
               .from("deal_tasks")
               .insert(tarefaParaReinserir(original))
               .then(({ error }) => {

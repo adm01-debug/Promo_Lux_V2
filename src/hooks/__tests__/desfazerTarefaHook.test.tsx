@@ -111,7 +111,7 @@ describe("useDealTasks — desfazer", () => {
     // O toast recebido tem o botao "Desfazer" e o nome da tarefa na descricao.
     type AvisoComDesfazer = {
       description?: string;
-      action?: { label?: string; onClick?: () => void };
+      action?: { label?: string; onClick?: () => void | Promise<void> };
     };
     const [, opcoes] = avisos.success.mock.calls[0] as [
       string,
@@ -120,9 +120,10 @@ describe("useDealTasks — desfazer", () => {
     expect(opcoes.description).toBe("Ligar");
     expect(opcoes.action?.label).toBe("Desfazer");
 
-    await act(async () => {
-      opcoes.action?.onClick();
+    act(() => {
+      void opcoes.action?.onClick?.();
     });
+    await waitFor(() => expect(banco.inseridos).toHaveLength(1));
 
     expect(banco.inseridos).toHaveLength(1);
     expect(banco.inseridos[0]).toMatchObject({
@@ -133,9 +134,12 @@ describe("useDealTasks — desfazer", () => {
       completed_at: "x",
     });
     expect(banco.inseridos[0]).not.toHaveProperty("id");
-    await waitFor(() =>
-      expect(avisos.success).toHaveBeenCalledWith("Tarefa restaurada"),
-    );
+    await waitFor(() => {
+      const restauros = avisos.success.mock.calls.filter(
+        ([mensagem]) => mensagem === "Tarefa restaurada",
+      );
+      expect(restauros).toHaveLength(1);
+    });
   });
 
   it("falha do banco ao restaurar não some em silêncio", async () => {
@@ -152,7 +156,7 @@ describe("useDealTasks — desfazer", () => {
     // O toast recebido tem o botao "Desfazer" e o nome da tarefa na descricao.
     type AvisoComDesfazer = {
       description?: string;
-      action?: { label?: string; onClick?: () => void };
+      action?: { label?: string; onClick?: () => void | Promise<void> };
     };
     const [, opcoes] = avisos.success.mock.calls[0] as [
       string,
@@ -161,7 +165,7 @@ describe("useDealTasks — desfazer", () => {
 
     banco.erroDeInsert = new Error("permission denied for table deal_tasks");
     await act(async () => {
-      opcoes.action?.onClick();
+      await opcoes.action?.onClick?.();
     });
 
     await waitFor(() => expect(avisos.error).toHaveBeenCalledTimes(1));
