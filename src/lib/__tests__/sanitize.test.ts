@@ -80,3 +80,4 @@ describe("sanitizeUrl", () => {
     expect(sanitizeUrl("  https://example.com  ")).toBe("https://example.com");
   });
 });
+
