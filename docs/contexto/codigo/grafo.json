@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 901,
- "arestas": 3288,
+ "arestas": 3318,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -51,6 +51,10 @@
   {
    "arquivo": "src/lib/aviso.ts",
    "importado_por": 59
+  },
+  {
+   "arquivo": "supabase/functions/_shared/erro-resposta.ts",
+   "importado_por": 58
   },
   {
    "arquivo": "supabase/functions/_shared/contrato.ts",
@@ -103,10 +107,6 @@
   {
    "arquivo": "src/hooks/useOrganizations.ts",
    "importado_por": 30
-  },
-  {
-   "arquivo": "supabase/functions/_shared/erro-resposta.ts",
-   "importado_por": 28
   },
   {
    "arquivo": "src/hooks/useSyncedState.ts",

@@ -3421,7 +3421,7 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
    "tipo": "unit",
-   "linhas": 105,
+   "linhas": 75,
    "testa": [],
    "casos": 5
   },

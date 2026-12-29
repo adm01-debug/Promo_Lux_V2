@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f231b6e80fee1a50a74a7a23c08095b1c4fd93f8",
+  "sha": "59a6009c150ab3669ad5580cc6dcd6654f23dbed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 18:22 UTC",
+  "generated_at": "2026-12-29 19:32 UTC",
   "files_total": 2274,
   "code_files": 1960,
-  "code_lines": 278850
+  "code_lines": 279059
  },
  "version": "1.3.2",
- "facts_hash": "1fc7f0ef32de10b6",
+ "facts_hash": "227e37855a42c228",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -50700,7 +50700,7 @@
   {
    "module": "supabase/functions",
    "files": 393,
-   "lines": 62901,
+   "lines": 63110,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -157458,7 +157458,7 @@
   },
   "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts": {
    "path": "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
-   "lines": 105,
+   "lines": 75,
    "is_test": true,
    "doc": "E152 (A-079): função de borda nova responde erro por `respostaDeErro` (error, code, correlation_id). As da lista ainda não migraram; scim, public-api e as páginas para pessoas têm contrato próprio e continuam nela.",
    "tests": [
@@ -159809,7 +159809,7 @@
   },
   "supabase/functions/admin-list-companies/index.ts": {
    "path": "supabase/functions/admin-list-companies/index.ts",
-   "lines": 147,
+   "lines": 148,
    "tables": [
     {
      "table": "organization_members",
@@ -159863,7 +159863,7 @@
   },
   "supabase/functions/ai-agent/index.ts": {
    "path": "supabase/functions/ai-agent/index.ts",
-   "lines": 335,
+   "lines": 333,
    "tables": [
     {
      "table": "organization_members",
@@ -160003,7 +160003,7 @@
   },
   "supabase/functions/audit-stream-runner/index.ts": {
    "path": "supabase/functions/audit-stream-runner/index.ts",
-   "lines": 260,
+   "lines": 269,
    "tables": [
     {
      "table": "audit_log_streams",
@@ -160118,7 +160118,7 @@
   },
   "supabase/functions/auth-rate-limit/index.ts": {
    "path": "supabase/functions/auth-rate-limit/index.ts",
-   "lines": 138,
+   "lines": 140,
    "rpc": [
     "check_auth_rate_limit",
     "check_auth_rate_limit_distinct_ips",
@@ -160468,7 +160468,7 @@
   },
   "supabase/functions/campaign-dispatch/index.ts": {
    "path": "supabase/functions/campaign-dispatch/index.ts",
-   "lines": 1215,
+   "lines": 1240,
    "tables": [
     {
      "table": "campaigns",
@@ -160816,7 +160816,7 @@
   },
   "supabase/functions/campaign-enqueue-recipients/index.ts": {
    "path": "supabase/functions/campaign-enqueue-recipients/index.ts",
-   "lines": 174,
+   "lines": 190,
    "tables": [
     {
      "table": "campaigns",
@@ -160927,7 +160927,7 @@
   },
   "supabase/functions/circuit-breaker-alerts/index.ts": {
    "path": "supabase/functions/circuit-breaker-alerts/index.ts",
-   "lines": 116,
+   "lines": 119,
    "rpc": [
     "capture_circuit_breaker_snapshots",
     "evaluate_circuit_breaker_alerts"
@@ -161105,7 +161105,7 @@
   },
   "supabase/functions/cnpj-enrich-worker/index.ts": {
    "path": "supabase/functions/cnpj-enrich-worker/index.ts",
-   "lines": 215,
+   "lines": 218,
    "tables": [
     {
      "table": "cnpj_enrich_queue",
@@ -161260,7 +161260,7 @@
   },
   "supabase/functions/cnpj-settings-status/index.ts": {
    "path": "supabase/functions/cnpj-settings-status/index.ts",
-   "lines": 75,
+   "lines": 80,
    "tables": [
     {
      "table": "cnpj_enrich_cache",
@@ -161317,7 +161317,7 @@
   },
   "supabase/functions/conversation-intel/index.ts": {
    "path": "supabase/functions/conversation-intel/index.ts",
-   "lines": 222,
+   "lines": 230,
    "tables": [
     {
      "table": "deals",
@@ -161460,7 +161460,7 @@
   },
   "supabase/functions/dlq-alerts/index.ts": {
    "path": "supabase/functions/dlq-alerts/index.ts",
-   "lines": 167,
+   "lines": 169,
    "tables": [
     {
      "table": "dlq_alert_settings",
@@ -161571,7 +161571,7 @@
   },
   "supabase/functions/email-oauth-callback/index.ts": {
    "path": "supabase/functions/email-oauth-callback/index.ts",
-   "lines": 178,
+   "lines": 187,
    "tables": [
     {
      "table": "oauth_state_nonces",
@@ -161694,7 +161694,7 @@
   },
   "supabase/functions/email-oauth-connect/index.ts": {
    "path": "supabase/functions/email-oauth-connect/index.ts",
-   "lines": 191,
+   "lines": 196,
    "tables": [
     {
      "table": "oauth_state_nonces",
@@ -161767,7 +161767,7 @@
   },
   "supabase/functions/email-oauth-disconnect/index.ts": {
    "path": "supabase/functions/email-oauth-disconnect/index.ts",
-   "lines": 133,
+   "lines": 142,
    "tables": [
     {
      "table": "email_accounts",
@@ -162118,7 +162118,7 @@
   },
   "supabase/functions/email-writer-bulk/index.ts": {
    "path": "supabase/functions/email-writer-bulk/index.ts",
-   "lines": 385,
+   "lines": 402,
    "tables": [
     {
      "table": "email_templates",
@@ -162282,7 +162282,7 @@
   },
   "supabase/functions/error-report/index.ts": {
    "path": "supabase/functions/error-report/index.ts",
-   "lines": 128,
+   "lines": 133,
    "tables": [
     {
      "table": "organization_members",
@@ -162376,7 +162376,7 @@
   },
   "supabase/functions/export-scrape-job/index.ts": {
    "path": "supabase/functions/export-scrape-job/index.ts",
-   "lines": 238,
+   "lines": 250,
    "tables": [
     {
      "table": "job_exports",
@@ -162628,7 +162628,7 @@
   },
   "supabase/functions/gmaps-proxy/index.ts": {
    "path": "supabase/functions/gmaps-proxy/index.ts",
-   "lines": 1487,
+   "lines": 1489,
    "tables": [
     {
      "table": "scrape_jobs",
@@ -163211,7 +163211,7 @@
   },
   "supabase/functions/hubspot-sync/index.ts": {
    "path": "supabase/functions/hubspot-sync/index.ts",
-   "lines": 724,
+   "lines": 725,
    "tables": [
     {
      "table": "companies",
@@ -163490,7 +163490,7 @@
   },
   "supabase/functions/instagram-connection-status/index.ts": {
    "path": "supabase/functions/instagram-connection-status/index.ts",
-   "lines": 157,
+   "lines": 159,
    "external_urls": [
     "https://api.apify.com/v2/users/…",
     "https://api.brightdata.com/dca/…",
@@ -163554,7 +163554,7 @@
   },
   "supabase/functions/instagram-enqueue/index.ts": {
    "path": "supabase/functions/instagram-enqueue/index.ts",
-   "lines": 167,
+   "lines": 176,
    "tables": [
     {
      "table": "organization_members",
@@ -163663,7 +163663,7 @@
   },
   "supabase/functions/instagram-worker/index.ts": {
    "path": "supabase/functions/instagram-worker/index.ts",
-   "lines": 205,
+   "lines": 210,
    "tables": [
     {
      "table": "instagram_scrape_results",
@@ -163823,7 +163823,7 @@
   },
   "supabase/functions/lead-score-ai/index.ts": {
    "path": "supabase/functions/lead-score-ai/index.ts",
-   "lines": 209,
+   "lines": 218,
    "tables": [
     {
      "table": "stakeholders",
@@ -164117,7 +164117,7 @@
   },
   "supabase/functions/lusha-reveal/index.ts": {
    "path": "supabase/functions/lusha-reveal/index.ts",
-   "lines": 355,
+   "lines": 358,
    "rpc": [
     "check_oracle_rate_limit",
     "default_org_for_current_user"
@@ -164238,7 +164238,7 @@
   },
   "supabase/functions/lusha-search/index.ts": {
    "path": "supabase/functions/lusha-search/index.ts",
-   "lines": 590,
+   "lines": 592,
    "tables": [
     {
      "table": "organization_members",
@@ -164588,7 +164588,7 @@
   },
   "supabase/functions/message-send/index.ts": {
    "path": "supabase/functions/message-send/index.ts",
-   "lines": 369,
+   "lines": 378,
    "tables": [
     {
      "table": "message_logs",
@@ -164739,7 +164739,7 @@
   },
   "supabase/functions/news-signals-collect/index.ts": {
    "path": "supabase/functions/news-signals-collect/index.ts",
-   "lines": 292,
+   "lines": 300,
    "tables": [
     {
      "table": "intent_signals",
@@ -164942,7 +164942,7 @@
   },
   "supabase/functions/oracle-enrich-contact/index.ts": {
    "path": "supabase/functions/oracle-enrich-contact/index.ts",
-   "lines": 458,
+   "lines": 462,
    "tables": [
     {
      "table": "enrichment_provider_pricing",
@@ -165206,7 +165206,7 @@
   },
   "supabase/functions/oracle-pull-crm/index.ts": {
    "path": "supabase/functions/oracle-pull-crm/index.ts",
-   "lines": 177,
+   "lines": 182,
    "tables": [
     {
      "table": "lusha_contacts",
@@ -165325,7 +165325,7 @@
   },
   "supabase/functions/oracle-push-crm/index.ts": {
    "path": "supabase/functions/oracle-push-crm/index.ts",
-   "lines": 267,
+   "lines": 268,
    "tables": [
     {
      "table": "lusha_contacts",
@@ -165474,7 +165474,7 @@
   },
   "supabase/functions/oracle-search-decisors/index.ts": {
    "path": "supabase/functions/oracle-search-decisors/index.ts",
-   "lines": 806,
+   "lines": 811,
    "tables": [
     {
      "table": "lusha_search_sessions",
@@ -165987,7 +165987,7 @@
   },
   "supabase/functions/pipedrive-sync/index.ts": {
    "path": "supabase/functions/pipedrive-sync/index.ts",
-   "lines": 261,
+   "lines": 262,
    "tables": [
     {
      "table": "organization_members",
@@ -166876,7 +166876,7 @@
   },
   "supabase/functions/push-send/index.ts": {
    "path": "supabase/functions/push-send/index.ts",
-   "lines": 171,
+   "lines": 179,
    "tables": [
     {
      "table": "organization_members",
@@ -167079,7 +167079,7 @@
   },
   "supabase/functions/reaper-alerts/index.ts": {
    "path": "supabase/functions/reaper-alerts/index.ts",
-   "lines": 206,
+   "lines": 211,
    "tables": [
     {
      "table": "reaper_alert_settings",
@@ -167523,7 +167523,7 @@
   },
   "supabase/functions/salesforce-sync/index.ts": {
    "path": "supabase/functions/salesforce-sync/index.ts",
-   "lines": 270,
+   "lines": 271,
    "tables": [
     {
      "table": "organization_members",
@@ -167752,7 +167752,7 @@
   },
   "supabase/functions/scrape-queue-worker/index.ts": {
    "path": "supabase/functions/scrape-queue-worker/index.ts",
-   "lines": 552,
+   "lines": 554,
    "tables": [
     {
      "table": "scrape_jobs",
@@ -167887,7 +167887,7 @@
   },
   "supabase/functions/send-scheduled-reports/index.ts": {
    "path": "supabase/functions/send-scheduled-reports/index.ts",
-   "lines": 448,
+   "lines": 453,
    "tables": [
     {
      "table": "companies",
@@ -168138,7 +168138,7 @@
   },
   "supabase/functions/sla-alerts/index.ts": {
    "path": "supabase/functions/sla-alerts/index.ts",
-   "lines": 146,
+   "lines": 151,
    "tables": [
     {
      "table": "sla_alert_settings",
@@ -168441,7 +168441,7 @@
   },
   "supabase/functions/technographics-detect/index.ts": {
    "path": "supabase/functions/technographics-detect/index.ts",
-   "lines": 248,
+   "lines": 257,
    "tables": [
     {
      "table": "organization_members",
@@ -168592,7 +168592,7 @@
   },
   "supabase/functions/vault-cookie-health/index.ts": {
    "path": "supabase/functions/vault-cookie-health/index.ts",
-   "lines": 240,
+   "lines": 243,
    "tables": [
     {
      "table": "organization_members",
@@ -168803,7 +168803,7 @@
   },
   "supabase/functions/web-scrape-enqueue/index.ts": {
    "path": "supabase/functions/web-scrape-enqueue/index.ts",
-   "lines": 151,
+   "lines": 156,
    "tables": [
     {
      "table": "organization_members",
@@ -169197,7 +169197,7 @@
   },
   "supabase/functions/webhook-dispatcher/index.ts": {
    "path": "supabase/functions/webhook-dispatcher/index.ts",
-   "lines": 373,
+   "lines": 374,
    "tables": [
     {
      "table": "webhook_deliveries",
@@ -173361,10 +173361,62 @@
   }
  },
  "git": {
-  "sha": "f231b6e80fee1a50a74a7a23c08095b1c4fd93f8",
+  "sha": "59a6009c150ab3669ad5580cc6dcd6654f23dbed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "59a6009",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(edge): reaplicar a E154 sobre a main sem desfazer a E153/E155 (#916)",
+    "files": [
+     "CHANGELOG.md",
+     "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+     "supabase/functions/admin-list-companies/index.ts",
+     "supabase/functions/ai-agent/index.ts",
+     "supabase/functions/audit-stream-runner/index.ts",
+     "supabase/functions/auth-rate-limit/index.ts",
+     "supabase/functions/campaign-dispatch/index.ts",
+     "supabase/functions/campaign-enqueue-recipients/index.ts",
+     "supabase/functions/circuit-breaker-alerts/index.ts",
+     "supabase/functions/cnpj-enrich-worker/index.ts",
+     "supabase/functions/cnpj-settings-status/index.ts",
+     "supabase/functions/conversation-intel/index.ts",
+     "supabase/functions/dlq-alerts/index.ts",
+     "supabase/functions/email-oauth-callback/index.ts",
+     "supabase/functions/email-oauth-connect/index.ts",
+     "supabase/functions/email-oauth-disconnect/index.ts",
+     "supabase/functions/email-writer-bulk/index.ts",
+     "supabase/functions/error-report/index.ts",
+     "supabase/functions/export-scrape-job/index.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
+     "supabase/functions/hubspot-sync/index.ts",
+     "supabase/functions/instagram-connection-status/index.ts",
+     "supabase/functions/instagram-enqueue/index.ts",
+     "supabase/functions/instagram-worker/index.ts",
+     "supabase/functions/lead-score-ai/index.ts",
+     "supabase/functions/lusha-reveal/index.ts",
+     "supabase/functions/lusha-search/index.ts",
+     "supabase/functions/message-send/index.ts",
+     "supabase/functions/news-signals-collect/index.ts",
+     "supabase/functions/oracle-enrich-contact/index.ts",
+     "supabase/functions/oracle-pull-crm/index.ts",
+     "supabase/functions/oracle-push-crm/index.ts",
+     "supabase/functions/oracle-search-decisors/index.ts",
+     "supabase/functions/pipedrive-sync/index.ts",
+     "supabase/functions/push-send/index.ts",
+     "supabase/functions/reaper-alerts/index.ts",
+     "supabase/functions/salesforce-sync/index.ts",
+     "supabase/functions/scrape-queue-worker/index.ts",
+     "supabase/functions/send-scheduled-reports/index.ts",
+     "supabase/functions/sla-alerts/index.ts",
+     "supabase/functions/technographics-detect/index.ts",
+     "supabase/functions/vault-cookie-health/index.ts",
+     "supabase/functions/web-scrape-enqueue/index.ts",
+     "supabase/functions/webhook-dispatcher/index.ts"
+    ]
+   },
    {
     "sha": "f231b6e",
     "date": "2026-12-29",
@@ -173880,19 +173932,6 @@
      "supabase/functions/workflow-engine/execucao.ts",
      "supabase/functions/workflow-engine/index.ts"
     ]
-   },
-   {
-    "sha": "5917042",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "refactor(oraculo): divide o painel e mantem o aviso de falha ao carregar (E047) (#810)",
-    "files": [
-     "CHANGELOG.md",
-     "src/components/lux/lusha/OracleV2Panel.tsx",
-     "src/components/lux/lusha/oraculo/BuscaDeDecisoresCard.tsx",
-     "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
-     "src/components/lux/lusha/oraculo/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -173906,75 +173945,75 @@
    ],
    [
     "supabase/functions/ai-agent/index.ts",
-    3
+    4
    ],
    [
     "supabase/functions/lusha-search/index.ts",
+    4
+   ],
+   [
+    "supabase/functions/circuit-breaker-alerts/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/cnpj-enrich-worker/index.ts",
     3
    ],
    [
     "supabase/functions/conversation-intel/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/email-writer-bulk/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/gmaps-proxy/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/hubspot-sync/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/lead-score-ai/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/oracle-push-crm/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/pipedrive-sync/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/salesforce-sync/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/webhook-dispatcher/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/qa-ingest-run/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/oracle-logger.ts",
-    2
-   ],
-   [
-    "supabase/functions/circuit-breaker-alerts/index.ts",
-    2
+    3
    ],
    [
     "supabase/functions/email-oauth-connect/index.ts",
-    2
+    3
    ],
    [
     "supabase/functions/email-oauth-disconnect/index.ts",
-    2
+    3
    ],
    [
-    "supabase/functions/lusha-decision-makers/index.ts",
-    2
+    "supabase/functions/email-writer-bulk/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/gmaps-proxy/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/hubspot-sync/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/lead-score-ai/index.ts",
+    3
    ],
    [
     "supabase/functions/lusha-reveal/index.ts",
-    2
+    3
+   ],
+   [
+    "supabase/functions/oracle-push-crm/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/oracle-search-decisors/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/pipedrive-sync/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/salesforce-sync/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/vault-cookie-health/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/webhook-dispatcher/index.ts",
+    3
    ]
   ]
  }

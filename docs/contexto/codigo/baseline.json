@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f231b6e80fee1a50a74a7a23c08095b1c4fd93f8",
+  "commit": "59a6009c150ab3669ad5580cc6dcd6654f23dbed",
   "branch": "main",
-  "data_commit": "2026-12-29T18:04:07Z",
+  "data_commit": "2026-12-29T19:22:25Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "59a6009",
+    "data": "2026-12-29",
+    "assunto": "fix(edge): reaplicar a E154 sobre a main sem desfazer a E153/E155 (#916)"
+   },
    {
     "sha": "f231b6e",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "7a1fea3",
     "data": "2026-12-29",
     "assunto": "chore: recupera E096/E097 (código sem uso) de PRs fechadas, preservando a regra de validação do DLQ (#885)"
-   },
-   {
-    "sha": "de4d2db",
-    "data": "2026-12-29",
-    "assunto": "feat: recupera 5 entregas de PRs fechadas sem merge (E094, E101, E104, timeline do contato) (#883)"
    }
   ],
   "arquivos_mudados_7d": 830,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 284
+    "mudancas": 285
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "pasta": "src/components/automation",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -242,6 +242,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+    "mudancas": 14
+   },
+   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 13
    },
@@ -250,7 +254,7 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 13
    },
    {
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 12
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2249,
   "arquivos_codigo": 1408,
-  "linhas_codigo": 223961,
+  "linhas_codigo": 224170,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -612,7 +612,7 @@
   },
   "supabase/functions": {
    "arquivos": 393,
-   "linhas": 62901
+   "linhas": 63110
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -650,7 +650,7 @@
   },
   {
    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-   "linhas": 1487
+   "linhas": 1489
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -658,7 +658,7 @@
   },
   {
    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-   "linhas": 1215
+   "linhas": 1240
   },
   {
    "arquivo": "scripts/automation.mjs",
@@ -690,7 +690,7 @@
   },
   {
    "arquivo": "supabase/functions/oracle-search-decisors/index.ts",
-   "linhas": 806
+   "linhas": 811
   },
   {
    "arquivo": "src/components/lux/OrganizationsView.tsx",
@@ -714,7 +714,7 @@
   },
   {
    "arquivo": "supabase/functions/hubspot-sync/index.ts",
-   "linhas": 724
+   "linhas": 725
   },
   {
    "arquivo": "src/components/automation/WorkflowEditor.tsx",
