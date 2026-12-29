@@ -26,6 +26,8 @@ sem tocar no CHANGELOG.
 ## [Unreleased]
 
 ### Corrigido
+- **Erro padronizado nas funcoes de IA e CRM**: `ai-agent`, `conversation-intel`, `lead-score-ai`, `email-writer-bulk`, `hubspot-sync`, `salesforce-sync`, `pipedrive-sync`, `webhook-dispatcher` e `oracle-push-crm` passam a responder no formato unico (`error`, `code`, `correlation_id`) e param de devolver texto do banco ao cliente. Catraca 65 -> 56 (E153).
+- **Busca rastreavel ponta a ponta**: o `gmaps-proxy` reusava o trace da requisicao em vez de gerar um novo, entao o log do proxy e o do worker saiam com ids diferentes (E155).
 - **Entrada de edge function validada**: `qa-ingest-run` recusava em silencio um `id` de token fora do formato e revogava TODOS os tokens ativos. Agora sai 422 com o campo. Teste-guarda novo reprova funcao critica que leia o corpo sem o leitor unico (E150/E151).
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
 - **Desfazer em vez de so excluir**: a exclusao de tarefa do negocio ganhou a opcao de desfazer. PR #895.
