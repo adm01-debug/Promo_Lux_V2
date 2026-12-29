@@ -142,8 +142,8 @@ describe("E104 — atribuição por canal", () => {
       [negocioDoCanal("d1", "e1", 1000, "2026-11-25T00:00:00Z")],
       "ultimo",
     );
-    expect(r.canais[0].canal).toBe("reuniao");
-    expect(r.canais[0].receita).toBe(1000);
+    expect(r.canais![0].canal).toBe("reuniao");
+    expect(r.canais![0].receita).toBe(1000);
     expect(r.receitaSemAtribuicao).toBe(0);
   });
 
@@ -156,8 +156,8 @@ describe("E104 — atribuição por canal", () => {
       [negocioDoCanal("d2", "e2", 500, "2026-11-15T00:00:00Z")],
       "primeiro",
     );
-    expect(r.canais).toHaveLength(1);
-    expect(r.canais[0].canal).toBe("linkedin");
+    expect(r.canais ?? []).toHaveLength(1);
+    expect(r.canais![0].canal).toBe("linkedin");
   });
 
   it("divide a receita entre os canais no modelo linear", () => {
@@ -170,8 +170,8 @@ describe("E104 — atribuição por canal", () => {
       [negocioDoCanal("d3", "e3", 900, "2026-11-10T00:00:00Z")],
       "linear",
     );
-    expect(r.canais).toHaveLength(2);
-    const ligacao = r.canais.find((c) => c.canal === "ligacao")!;
+    expect(r.canais ?? []).toHaveLength(2);
+    const ligacao = (r.canais ?? []).find((c) => c.canal === "ligacao")!;
     expect(ligacao.receita).toBe(450);
     expect(ligacao.toques).toBe(2);
   });
@@ -185,7 +185,7 @@ describe("E104 — atribuição por canal", () => {
       ],
       "ultimo",
     );
-    expect(r.canais).toHaveLength(0);
+    expect(r.canais ?? []).toHaveLength(0);
     expect(r.receitaSemAtribuicao).toBe(1000);
     expect(r.negociosSemAtribuicao).toBe(2);
   });
