@@ -1111,6 +1111,7 @@ Deno.serve(async (req) => {
     const corr = novaCorrelacao();
     registrarErroInterno({
       escopo: "public-api",
+      req,
       correlacao: corr,
       codigo: "erro_inesperado",
       detalheInterno: e,
