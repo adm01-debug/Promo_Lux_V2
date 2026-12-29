@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "65e3768a3c229f598099c63b6891a4a37d1c2b0d",
+  "sha": "3032387a94f510840f3c2afa57c2d0d3315f5101",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-28 07:15 UTC",
+  "generated_at": "2026-12-29 04:23 UTC",
   "files_total": 2227,
   "code_files": 1914,
   "code_lines": 272001
@@ -170926,10 +170926,28 @@
   }
  },
  "git": {
-  "sha": "65e3768a3c229f598099c63b6891a4a37d1c2b0d",
+  "sha": "3032387a94f510840f3c2afa57c2d0d3315f5101",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "3032387",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(plano): E090 e E091 concluídas (#817)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
+   {
+    "sha": "e8f8454",
+    "date": "2026-12-29",
+    "author": "github-actions[bot]",
+    "subject": "chore: inventario do estado real [auto] (#875)",
+    "files": [
+     "inventario/estado/edges.json"
+    ]
+   },
    {
     "sha": "65e3768",
     "date": "2026-12-28",
@@ -171813,35 +171831,12 @@
      "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
      "src/components/lux/monitoring/__tests__/InstagramEnqueuePanel.test.tsx"
     ]
-   },
-   {
-    "sha": "1a69e65",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(permissoes): travar na matriz as linhas que o banco nao aplica (E012 / A-008) (#759)",
-    "files": [
-     "src/components/lux/permissions/PermissionsMatrix.tsx",
-     "src/components/lux/permissions/__tests__/PermissionsMatrix.test.tsx"
-    ]
-   },
-   {
-    "sha": "3c05458",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(login): esconder o botao Entrar com Google onde o provedor esta desligado (#756)",
-    "files": [
-     "e2e/auth.spec.ts",
-     "e2e/navigation.spec.ts",
-     "src/components/lux/auth/LoginCard.tsx",
-     "src/hooks/useLoginForm.ts",
-     "src/lib/google-auth.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    5
+    6
    ],
    [
     "graphify-out/GRAPH_REPORT.md",
@@ -171880,12 +171875,12 @@
     3
    ],
    [
-    "src/components/lux/permissions/PermissionsMatrix.tsx",
+    "src/components/lux/stakeholders/StakeholderCard.tsx",
     3
    ],
    [
-    "src/components/lux/stakeholders/StakeholderCard.tsx",
-    3
+    "inventario/estado/edges.json",
+    2
    ],
    [
     "CONTRIBUTING.md",

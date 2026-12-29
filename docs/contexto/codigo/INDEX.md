@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `65e3768a3c229f598099c63b6891a4a37d1c2b0d` (2026-12-28T06:41:42Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3032387a94f510840f3c2afa57c2d0d3315f5101` (2026-12-29T04:15:09Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -302,7 +302,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 13514 nós · 29378 arestas · 1165 comunidades · grafo do commit `65e3768a`
+- 13514 nós · 29378 arestas · 1165 comunidades · grafo do commit `3032387a`
 - comunidades maiores: react (261), lucide-react (202), LushaIntelligenceView.tsx (171), @tanstack/react-query (166), ref_https (153), ref_node_fs (147), gmaps-proxy/index.ts (145), vitest (140), cn (128), contrato.ts (121), public-api/index.ts (117), useAuth (114)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts), useToast() (src/hooks/use-toast.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -311,8 +311,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/auditoria-planejado/02-gaps-enterprise.md (42)
 - src/integrations/supabase/types.ts (27)
 - docs/qa/05-PROGRESSO.md (25)
-- package-lock.json (21)
 - package.json (21)
+- package-lock.json (20)
 - .github/workflows/ci.yml (16)
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (16)
 - src/components/lux/CompanyDetailModal.tsx (16)
@@ -445,6 +445,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-29 `3032387` chore(plano): E090 e E091 concluídas (#817)
+- 2026-12-29 `e8f8454` chore: inventario do estado real [auto] (#875)
 - 2026-12-28 `65e3768` chore: atualiza o grafo do Graphify [auto] (#871)
 - 2026-12-27 `71aea2f` feat(plano): telas que dizem a verdade, testes e documentos do plano (leva A) (#865)
 - 2026-12-27 `8010146` chore(integracao): leva à main as entregas do plano de execução (#860)
@@ -458,8 +460,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `f78f98c` ci: não repete o E2E de PR que só recebeu a main e pula o que não se aplica (#835)
 - 2026-12-26 `1ddfa8b` chore(e028, e030): registra verificacao antirrobo e o botao do Google (#832)
 - 2026-12-26 `36c2452` chore(plano): E045-E049 concluidas (#815)
-- 2026-12-26 `3452a7f` docs(plano): marcar E099 e E112 como concluidas (#808)
-- 2026-12-26 `5e56484` docs(plano): marca E092, E095, E096, E103, E104, E105 e E108 como concluidas (#803)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

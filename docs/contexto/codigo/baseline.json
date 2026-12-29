@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "65e3768a3c229f598099c63b6891a4a37d1c2b0d",
+  "commit": "3032387a94f510840f3c2afa57c2d0d3315f5101",
   "branch": "main",
-  "data_commit": "2026-12-28T06:41:42Z",
+  "data_commit": "2026-12-29T04:15:09Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3032387",
+    "data": "2026-12-29",
+    "assunto": "chore(plano): E090 e E091 concluídas (#817)"
+   },
+   {
+    "sha": "e8f8454",
+    "data": "2026-12-29",
+    "assunto": "chore: inventario do estado real [auto] (#875)"
+   },
    {
     "sha": "65e3768",
     "data": "2026-12-28",
@@ -121,19 +131,9 @@
     "sha": "932b9bc",
     "data": "2026-12-25",
     "assunto": "fix(empresa): ficha mostra as iniciais no lugar do logo bloqueado (E054 / I05-I15) (#766)"
-   },
-   {
-    "sha": "a071a2e",
-    "data": "2026-12-25",
-    "assunto": "fix(seguranca): planilha exportada nao executa formula vinda de fora (#765)"
-   },
-   {
-    "sha": "4712982",
-    "data": "2026-12-25",
-    "assunto": "test(e2e): login das provas com a verificacao antirrobo ligada (E028 / A-021) (#760)"
    }
   ],
-  "arquivos_mudados_7d": 941,
+  "arquivos_mudados_7d": 919,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -180,12 +180,12 @@
     "mudancas": 24
    },
    {
-    "pasta": "package-lock.json",
+    "pasta": "package.json",
     "mudancas": 21
    },
    {
-    "pasta": "package.json",
-    "mudancas": 21
+    "pasta": "package-lock.json",
+    "mudancas": 20
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
@@ -210,12 +210,12 @@
     "mudancas": 25
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "package.json",
     "mudancas": 21
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 21
+    "arquivo": "package-lock.json",
+    "mudancas": 20
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -294,14 +294,14 @@
     "mudancas": 10
    },
    {
-    "arquivo": "AGENTS.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 10
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 282
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 7
+    "commits": 8
    }
   ]
  },

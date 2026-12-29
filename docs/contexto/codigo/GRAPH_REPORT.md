@@ -1,4 +1,4 @@
-# Graph Report - Promo_Lux_V2  (2026-12-28)
+# Graph Report - Promo_Lux_V2  (2026-12-29)
 
 ## Corpus Check
 - 2157 files · ~1,660,014 words
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `65e3768a`
+- Built from commit: `3032387a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
