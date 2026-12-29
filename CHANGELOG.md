@@ -27,6 +27,8 @@ sem tocar no CHANGELOG.
 
 ### Corrigido
 
+- **E111:** a tela do Oráculo foi dividida em componentes próprios (banner do cofre, progresso do envio, resumo do envio e botão de copiar); o painel agora só orquestra o estado.
+
 - **Painel do Oráculo dividido**: busca, lista e tipos saíram do arquivo único, e a falha ao carregar os decisores aparece com botão de tentar de novo em vez de parecer lista vazia. PR #810.
 
 - **Comentário duplicado**: a explicação de por que a aba Laboratório é restrita ao admin da plataforma aparecia duas vezes no monitoramento. PR #771.
