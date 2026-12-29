@@ -31,6 +31,7 @@ import {
   type TabelaDePrecos,
 } from "../_shared/enrichment-waterfall.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -375,10 +376,11 @@ serve(async (req) => {
       message: "cookie leadcontact indisponível",
       errorDetail: (err as Error).message, transient: isUnavailable,
     });
-    return new Response(
-      JSON.stringify({ error: isNotReady ? "cookie_not_ready" : "vault_unavailable", detail: (err as Error).message }),
-      { status: 503, headers: { ...cors, "Content-Type": "application/json" } },
-    );
+    return respostaDeErro({
+      status: 503, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (err as Error).message, escopo: "oracle-enrich-contact",
+    });;
   }
 
   // service_role ignora RLS: sem esta checagem, um usuário autenticado em
@@ -405,9 +407,11 @@ serve(async (req) => {
 
   if (lockErr) {
     await logger.log({ step: "lock_contacts", status: "error", level: "error", message: "falha ao travar contatos", errorDetail: lockErr.message });
-    return new Response(JSON.stringify({ error: "lock_failed", detail: lockErr.message }), {
-      status: 500, headers: { ...cors, "Content-Type": "application/json" },
-    });
+    return respostaDeErro({
+      status: 500, codigo: "lock_failed",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: lockErr.message, escopo: "oracle-enrich-contact",
+    });;
   }
 
   const contacts = (locked ?? []) as unknown as ContactRow[];

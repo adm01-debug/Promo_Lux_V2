@@ -16,6 +16,7 @@ import { checkCircuitBreaker, reportFailure, reportSuccess } from "../_shared/ci
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoDisparoWebhook } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const MAX_ATTEMPTS = 5;
 const BATCH = 25;
@@ -118,9 +119,9 @@ Deno.serve(async (req) => {
             return respostaDeErro({
         status: 500,
         codigo: "consulta_falhou",
-        mensagem: "Falha ao consultar a entrega.",
+        mensagem: "Não foi possível concluir a operação.",
         headers: corsPara(req),
-        detalheInterno: alvoErr,
+        detalheInterno: alvoErr.message,
         escopo: "webhook-dispatcher",
       });
     }
@@ -142,9 +143,9 @@ Deno.serve(async (req) => {
             return respostaDeErro({
         status: 500,
         codigo: "consulta_falhou",
-        mensagem: "Falha ao consultar a entrega.",
+        mensagem: "Não foi possível concluir a operação.",
         headers: corsPara(req),
-        detalheInterno: permErr,
+        detalheInterno: permErr.message,
         escopo: "webhook-dispatcher",
       });
     }
@@ -173,9 +174,9 @@ Deno.serve(async (req) => {
           return respostaDeErro({
         status: 500,
         codigo: "consulta_falhou",
-        mensagem: "Falha ao consultar a entrega.",
+        mensagem: "Não foi possível concluir a operação.",
         headers: corsPara(req),
-        detalheInterno: candErr,
+        detalheInterno: candErr.message,
         escopo: "webhook-dispatcher",
       });
   }
@@ -198,9 +199,9 @@ Deno.serve(async (req) => {
             return respostaDeErro({
         status: 500,
         codigo: "consulta_falhou",
-        mensagem: "Falha ao consultar a entrega.",
+        mensagem: "Não foi possível concluir a operação.",
         headers: corsPara(req),
-        detalheInterno: claimErr,
+        detalheInterno: claimErr.message,
         escopo: "webhook-dispatcher",
       });
     }

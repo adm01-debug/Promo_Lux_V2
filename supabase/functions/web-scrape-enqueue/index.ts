@@ -12,6 +12,7 @@ import {
   checkFunctionRateLimit,
   rateLimitResponseBody,
 } from "../_shared/org-function-rate-limit.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -143,7 +144,11 @@ Deno.serve(async (req) => {
         .maybeSingle();
       if (existing) return json(200, { ...existing, deduplicated: true }, req);
     }
-    return json(500, { error: "insert_failed", message: insErr.message }, req);
+    return respostaDeErro({
+      status: 500, codigo: "insert_failed",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: insErr.message, escopo: "web-scrape-enqueue",
+    });
   }
 
   return json(202, { task_id: inserted.id, trace_id: inserted.trace_id }, req);
