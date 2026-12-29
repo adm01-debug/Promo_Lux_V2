@@ -38,7 +38,7 @@ const getScoreColor = (score: number) => getScoreTextClass(score);
 const getScoreBg = (score: number) => getScoreBgClass(score, "padrao");
 
 import { supabase } from "@/integrations/supabase/client";
-import { db } from "@/integrations/supabase/withOrg";
+import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { camposDoEnriquecimento } from "@/lib/cnpjEnrichPatch";
 
 interface Company {
@@ -96,6 +96,9 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0,
 
   useEffect(() => {
     if (!company?.id || !open) return;
+    // Sem organização ativa (modo demonstração) o `withOrg` lançaria
+    // MissingOrgContextError e derrubava a tela de Empresas no ErrorBoundary.
+    if (!getActiveOrgId()) return;
     let cancelled = false;
     db
       .from("companies")
