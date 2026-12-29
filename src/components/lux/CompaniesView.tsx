@@ -496,13 +496,13 @@ export const CompaniesView = () => {
 
       const alvos = (linhas ?? []) as unknown as EmpresaParaEnriquecer[];
       let enriquecidas = 0;
-      let semCnpj = 0;
+      let semCnpjNoLote = 0;
       let semRetorno = 0;
       let naoGravadas = 0;
 
       for (const [indice, alvo] of alvos.entries()) {
         setProgressoEnriquecimento({ feitas: indice, total: alvos.length });
-        if (!alvo.cnpj) { semCnpj += 1; continue; }
+        if (!alvo.cnpj) { semCnpjNoLote += 1; continue; }
         const resultado = await enrichCnpj(alvo.cnpj);
         if (!resultado) { semRetorno += 1; continue; }
         const patch = camposDoEnriquecimento(alvo, resultado);
@@ -522,7 +522,7 @@ export const CompaniesView = () => {
 
       const detalhes = [
         `${enriquecidas} enriquecida(s)`,
-        semCnpj ? `${semCnpj} sem CNPJ cadastrado` : null,
+        semCnpjNoLote ? `${semCnpjNoLote} sem CNPJ cadastrado` : null,
         semRetorno ? `${semRetorno} sem retorno do provedor` : null,
         naoGravadas ? `${naoGravadas} alterada(s) por outra pessoa` : null,
       ].filter(Boolean).join(" · ");

@@ -142,8 +142,6 @@ interface CompanyFiltersProps {
   onToggleStage?: (val: string) => void;
   /** Item 52: ver so os favoritos. */
   onToggleFavorites?: () => void;
-  /** E101: ver so as empresas sem CNPJ. */
-  onToggleWithoutCnpj?: () => void;
 }
 
 export const CompanyFilters = ({
@@ -161,7 +159,6 @@ export const CompanyFilters = ({
   onToggleWithoutCnpj,
   onToggleStage,
   onToggleFavorites,
-  onToggleWithoutCnpj,
 }: CompanyFiltersProps) => {
   const isMobile = useIsMobile();
   const [mobileExpanded, setMobileExpanded] = useState(false);
@@ -286,8 +283,10 @@ export const CompanyFilters = ({
               <Building2 className="h-3 w-3" />
               Sem CNPJ
             </span>
-            {totalSemCnpj !== undefined && (
-              <span className="text-[10px] tabular-nums opacity-70">{totalSemCnpj}</span>
+            {(totalSemCnpj ?? contagens?.semCnpj ?? (companies.length ? companies.filter((c) => !c.cnpj).length : undefined)) !== undefined && (
+              <span className="text-[10px] tabular-nums opacity-70">
+                {totalSemCnpj ?? contagens?.semCnpj ?? companies.filter((c) => !c.cnpj).length}
+              </span>
             )}
           </button>
         )}
@@ -309,27 +308,7 @@ export const CompanyFilters = ({
             )}
           </button>
         )}
-        {/* E101: lista de trabalho para completar o CNPJ. Sem este atalho a
-            empresa fica fora do rodizio de carteira sem ninguem notar. */}
-        {onToggleWithoutCnpj && (
-          <button
-            type="button"
-            onClick={onToggleWithoutCnpj}
-            aria-pressed={filters.onlyWithoutCnpj === true}
-            className={`w-full flex items-center justify-between py-2 text-xs transition-colors ${
-              filters.onlyWithoutCnpj ? "text-primary" : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <span className="flex items-center gap-1.5">
-              <Building2 className="h-3 w-3" />
-              Sem CNPJ
-            </span>
-            <span className="text-[9px] text-muted-foreground">
-              {contagens?.semCnpj ?? companies.filter((c) => !c.cnpj).length}
-            </span>
-          </button>
-        )}
-        <FacetGroup title="Fonte" items={sourceFacets} selected={filters.selectedSources} onToggle={onToggleSource} />
+                <FacetGroup title="Fonte" items={sourceFacets} selected={filters.selectedSources} onToggle={onToggleSource} />
       </div>
     </>
   );
