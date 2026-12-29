@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fb47d7d4d321db2f51a52857f931d4a8db21a9e1",
+  "commit": "09cb54fe3a04b84b117d3882ea7f6ce695a2b2d4",
   "branch": "main",
-  "data_commit": "2026-12-29T11:44:51Z",
+  "data_commit": "2026-12-29T12:15:43Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "09cb54f",
+    "data": "2026-12-29",
+    "assunto": "chore(docs): registrar a E012 (matriz de permissoes travada) como concluida (#891)"
+   },
    {
     "sha": "fb47d7d",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "e84b52f",
     "data": "2026-12-27",
     "assunto": "chore(integracao): junta as ondas 5, Lusha e 6 sobre a main sem apagar o que entrou depois (#856)"
-   },
-   {
-    "sha": "f8943ef",
-    "data": "2026-12-27",
-    "assunto": "fix(front): acessibilidade e estados de erro de 4 telas da auditoria (#791)"
    }
   ],
   "arquivos_mudados_7d": 1017,
@@ -176,6 +176,10 @@
     "mudancas": 24
    },
    {
+    "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    "mudancas": 20
+   },
+   {
     "pasta": "src/components/automation",
     "mudancas": 20
    },
@@ -184,12 +188,8 @@
     "mudancas": 20
    },
    {
-    "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 19
-   },
-   {
     "pasta": "CHANGELOG.md",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "pasta": "package-lock.json",
@@ -207,19 +207,15 @@
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 18
-   },
-   {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 17
    },
    {
     "arquivo": "package.json",
@@ -227,6 +223,10 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 16
    },
    {

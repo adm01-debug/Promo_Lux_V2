@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fb47d7d4d321db2f51a52857f931d4a8db21a9e1` (2026-12-29T11:44:51Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `09cb54fe3a04b84b117d3882ea7f6ce695a2b2d4` (2026-12-29T12:15:43Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -302,20 +302,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 13645 nós · 29891 arestas · 1159 comunidades · grafo do commit `fb47d7d4`
-- comunidades maiores: vitest (299), button.tsx (239), badge.tsx (211), cn (201), ref_node_fs (159), useActiveOrganization (148), DealsView.tsx (138), client.ts (128), useAuth (124), corsPara (122), react (119), withOrg.ts (117)
+- 13644 nós · 29890 arestas · 1162 comunidades · grafo do commit `09cb54fe`
+- comunidades maiores: lucide-react (333), react (287), utils.ts (207), vitest (166), ref_node_fs (155), ref_https (153), Monitoring.tsx (140), contrato.ts (131), exigirLinhaGravada (118), useActiveOrganization (113), fetchComPrazo (108), cn (106)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditoria-planejado/02-gaps-enterprise.md (42)
 - src/integrations/supabase/types.ts (24)
-- docs/plano-execucao-2026-12-25/plano_200_etapas.csv (19)
-- CHANGELOG.md (18)
+- docs/plano-execucao-2026-12-25/plano_200_etapas.csv (20)
+- CHANGELOG.md (19)
 - package-lock.json (18)
-- docs/qa/05-PROGRESSO.md (17)
 - package.json (17)
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (16)
+- docs/qa/05-PROGRESSO.md (16)
 - src/components/lux/CompanyDetailModal.tsx (16)
 - docs/auditoria-planejado/08-reverificacao-2026-12-05.md (14)
 - src/App.tsx (14)
@@ -406,7 +406,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Documentos (raiz e docs/)
 - `AGENTS.md` — AGENTS.md — Promo Lux V2 (LUX IA) (207 linhas)
-- `CHANGELOG.md` — Changelog (129 linhas)
+- `CHANGELOG.md` — Changelog (128 linhas)
 - `CLAUDE.md` (2 linhas)
 - `CONTRIBUTING.md` — 📐 Guia de Contribuição — LUX IA (72 linhas)
 - `README.md` — LUX IA — Sistema de Prospecção B2B Inteligente (285 linhas)
@@ -445,6 +445,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-29 `09cb54f` chore(docs): registrar a E012 (matriz de permissoes travada) como concluida (#891)
 - 2026-12-29 `fb47d7d` test(e054): provar as iniciais no lugar do logo que nunca carrega (#893)
 - 2026-12-29 `07a83df` chore(docs): registrar a E090 (teclado e nomes nos botoes) como concluida (#894)
 - 2026-12-29 `09ec66d` chore(docs): registrar a E093 (aba Laboratorio) como concluida (#896)
@@ -459,7 +460,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `bdb1725` chore: atualiza o grafo do Graphify [auto] (#879)
 - 2026-12-29 `0b34380` feat(lusha): finaliza a divisão de telas da Lusha e das Execuções de Monitoring (#877)
 - 2026-12-29 `be9bdbe` chore(edge): fixa a versao do supabase-js em todas as funcoes (E129/E130) (#862)
-- 2026-12-29 `5917042` refactor(oraculo): divide o painel e mantem o aviso de falha ao carregar (E047) (#810)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

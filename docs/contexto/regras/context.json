@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "fb47d7d4d321db2f51a52857f931d4a8db21a9e1",
+  "sha": "09cb54fe3a04b84b117d3882ea7f6ce695a2b2d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 12:03 UTC",
+  "generated_at": "2026-12-29 12:30 UTC",
   "files_total": 2261,
   "code_files": 1948,
   "code_lines": 277163
@@ -172639,10 +172639,20 @@
   }
  },
  "git": {
-  "sha": "fb47d7d4d321db2f51a52857f931d4a8db21a9e1",
+  "sha": "09cb54fe3a04b84b117d3882ea7f6ce695a2b2d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "09cb54f",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registrar a E012 (matriz de permissoes travada) como concluida (#891)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
    {
     "sha": "fb47d7d",
     "date": "2026-12-29",
@@ -173578,29 +173588,16 @@
      "src/lib/__tests__/tecladoDeBotao.test.ts",
      "src/lib/tecladoDeBotao.ts"
     ]
-   },
-   {
-    "sha": "f78f98c",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "ci: não repete o E2E de PR que só recebeu a main e pula o que não se aplica (#835)",
-    "files": [
-     ".github/actions/escopo/action.yml",
-     ".github/workflows/automation-local.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/contexto.yml",
-     ".github/workflows/dependency-review.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    17
+    18
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    13
+    14
    ],
    [
     "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
@@ -173624,10 +173621,6 @@
    ],
    [
     "src/pages/Monitoring.tsx",
-    3
-   ],
-   [
-    ".github/workflows/ci.yml",
     3
    ],
    [
@@ -173672,6 +173665,10 @@
    ],
    [
     "src/components/lux/stakeholders/StakeholderCard.tsx",
+    2
+   ],
+   [
+    "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
     2
    ]
   ]
