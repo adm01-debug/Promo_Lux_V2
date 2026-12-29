@@ -124,7 +124,6 @@
     "useMap",
     "useMapEvents",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
     "useMessageChannels",
@@ -166,7 +165,6 @@
     "useRealtimeScrapeJobs",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecentViews",
     "useRecommendedContent",
     "useRef",
@@ -307,7 +305,6 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
     "useMyOrganizations",
@@ -341,7 +338,6 @@
     "useRealtimeScrapeJobs",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecentViews",
     "useRecommendedContent",
     "useRefreshNextBestActions",
@@ -635,10 +631,8 @@
     "navigation",
     "presentation",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "arquivos_puxados": 433
   },
@@ -993,7 +987,6 @@
     "useMap",
     "useMapEvents",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
     "useMessageChannels",
@@ -1031,7 +1024,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRef",
     "useRefreshNextBestActions",
@@ -1163,7 +1155,6 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
     "useMyOrganizations",
@@ -1193,7 +1184,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRefreshNextBestActions",
     "useRefreshOrgScores",
@@ -1472,10 +1462,8 @@
     "log",
     "manager",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "arquivos_puxados": 391
   },
@@ -1895,9 +1883,7 @@
     "group",
     "img",
     "manager",
-    "sdr",
-    "status",
-    "viewer"
+    "status"
    ],
    "arquivos_puxados": 154
   },
@@ -2419,9 +2405,7 @@
    "papeis": [
     "admin",
     "group",
-    "manager",
-    "sdr",
-    "viewer"
+    "manager"
    ],
    "arquivos_puxados": 64
   },
@@ -2605,7 +2589,6 @@
     "useMap",
     "useMapEvents",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
     "useMessageChannels",
@@ -2642,7 +2625,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRef",
     "useRefreshNextBestActions",
@@ -2774,7 +2756,6 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
     "useMyOrganizations",
@@ -2804,7 +2785,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRefreshNextBestActions",
     "useRefreshOrgScores",
@@ -3082,10 +3062,8 @@
     "log",
     "manager",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "arquivos_puxados": 389
   },
@@ -3189,7 +3167,6 @@
     "useMap",
     "useMapEvents",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
     "useMessageChannels",
@@ -3226,7 +3203,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRef",
     "useRefreshNextBestActions",
@@ -3358,7 +3334,6 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
     "useMyOrganizations",
@@ -3388,7 +3363,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRefreshNextBestActions",
     "useRefreshOrgScores",
@@ -3666,10 +3640,8 @@
     "log",
     "manager",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "arquivos_puxados": 389
   },
@@ -3773,7 +3745,6 @@
     "useMap",
     "useMapEvents",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
     "useMessageChannels",
@@ -3810,7 +3781,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRef",
     "useRefreshNextBestActions",
@@ -3942,7 +3912,6 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
     "useMyOrganizations",
@@ -3972,7 +3941,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRefreshNextBestActions",
     "useRefreshOrgScores",
@@ -4250,10 +4218,8 @@
     "log",
     "manager",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "arquivos_puxados": 389
   },
@@ -4421,9 +4387,7 @@
     "admin",
     "button",
     "img",
-    "manager",
-    "sdr",
-    "viewer"
+    "manager"
    ],
    "arquivos_puxados": 70
   },
@@ -4504,9 +4468,7 @@
    "flags": [],
    "papeis": [
     "admin",
-    "manager",
-    "sdr",
-    "viewer"
+    "manager"
    ],
    "arquivos_puxados": 19
   },
@@ -4610,7 +4572,6 @@
     "useMap",
     "useMapEvents",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
     "useMessageChannels",
@@ -4647,7 +4608,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRef",
     "useRefreshNextBestActions",
@@ -4779,7 +4739,6 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
     "useMyOrganizations",
@@ -4809,7 +4768,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRefreshNextBestActions",
     "useRefreshOrgScores",
@@ -5087,10 +5045,8 @@
     "log",
     "manager",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "arquivos_puxados": 389
   },
@@ -5311,9 +5267,7 @@
    "papeis": [
     "admin",
     "alert",
-    "manager",
-    "sdr",
-    "viewer"
+    "manager"
    ],
    "arquivos_puxados": 68
   },
@@ -5345,7 +5299,6 @@
     "useQueryClient",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRemoveMember",
     "useRevokeInvite",
     "useSetMemberActive",
@@ -5370,7 +5323,6 @@
     "useOrgMembers",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRemoveMember",
     "useRevokeInvite",
     "useSetMemberActive",
@@ -5550,9 +5502,7 @@
     "button",
     "manager",
     "progressbar",
-    "sdr",
-    "status",
-    "viewer"
+    "status"
    ],
    "arquivos_puxados": 70
   },
@@ -5770,9 +5720,7 @@
     "admin",
     "alert",
     "manager",
-    "sdr",
-    "status",
-    "viewer"
+    "status"
    ],
    "arquivos_puxados": 30
   },
@@ -5793,7 +5741,6 @@
     "useDeleteOrganization",
     "useEffect",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
     "useMutation",
@@ -5823,7 +5770,6 @@
     "useCreateOrganization",
     "useDeleteOrganization",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMyOrganizations",
     "useNow",
@@ -5974,9 +5920,7 @@
     "admin",
     "alert",
     "manager",
-    "sdr",
-    "status",
-    "viewer"
+    "status"
    ],
    "arquivos_puxados": 26
   },
@@ -6070,9 +6014,7 @@
    "papeis": [
     "admin",
     "button",
-    "manager",
-    "sdr",
-    "viewer"
+    "manager"
    ],
    "arquivos_puxados": 27
   },
@@ -6284,9 +6226,7 @@
     "alert",
     "manager",
     "progressbar",
-    "sdr",
-    "status",
-    "viewer"
+    "status"
    ],
    "arquivos_puxados": 96
   },
@@ -6390,7 +6330,6 @@
     "useMap",
     "useMapEvents",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
     "useMessageChannels",
@@ -6427,7 +6366,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRef",
     "useRefreshNextBestActions",
@@ -6559,7 +6497,6 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
     "useMyOrganizations",
@@ -6589,7 +6526,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRefreshNextBestActions",
     "useRefreshOrgScores",
@@ -6867,10 +6803,8 @@
     "log",
     "manager",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "arquivos_puxados": 389
   },
@@ -7043,7 +6977,6 @@
     "useMap",
     "useMapEvents",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMemo",
     "useMessageChannels",
@@ -7080,7 +7013,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRef",
     "useRefreshNextBestActions",
@@ -7212,7 +7144,6 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
     "useMyOrganizations",
@@ -7242,7 +7173,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRefreshNextBestActions",
     "useRefreshOrgScores",
@@ -7520,10 +7450,8 @@
     "log",
     "manager",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "arquivos_puxados": 389
   }

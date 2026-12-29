@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: recupera E096/E097 (código sem uso) de PRs fechadas, preservando a regra de validação do DLQ (#885)",
    "feat: recupera 5 entregas de PRs fechadas sem merge (E094, E101, E104, timeline do contato) (#883)",
    "refactor(oraculo): separa os blocos internos em componentes proprios (E111) (#880)",
    "chore: atualiza o grafo do Graphify [auto] (#879)",
-   "feat(lusha): finaliza a divisão de telas da Lusha e das Execuções de Monitoring (#877)",
-   "chore(edge): fixa a versao do supabase-js em todas as funcoes (E129/E130) (#862)"
+   "feat(lusha): finaliza a divisão de telas da Lusha e das Execuções de Monitoring (#877)"
   ]
  },
  "pr_template": null,

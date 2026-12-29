@@ -648,7 +648,7 @@
   {
    "arquivo": "src/components/lux/__tests__/DashboardView.test.tsx",
    "tipo": "unit",
-   "linhas": 175,
+   "linhas": 174,
    "testa": [
     "src/components/lux/DashboardView.tsx",
     "src/components/ui/tooltip.tsx"
@@ -974,7 +974,7 @@
   {
    "arquivo": "src/components/lux/__tests__/SidebarFooter.test.tsx",
    "tipo": "unit",
-   "linhas": 191,
+   "linhas": 189,
    "testa": [
     "src/components/lux/layout/Sidebar.tsx",
     "src/components/lux/layout/nav-items.ts",
@@ -1256,7 +1256,7 @@
   {
    "arquivo": "src/components/lux/layout/__tests__/Sidebar.test.tsx",
    "tipo": "unit",
-   "linhas": 185,
+   "linhas": 183,
    "testa": [
     "src/components/lux/layout/Sidebar.tsx",
     "src/components/lux/layout/nav-items.ts",
@@ -1408,7 +1408,7 @@
   {
    "arquivo": "src/components/lux/monitoring/__tests__/ChaosEngineeringPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 122,
+   "linhas": 120,
    "testa": [
     "src/components/lux/monitoring/ChaosEngineeringPanel.tsx"
    ],
@@ -1437,11 +1437,11 @@
   {
    "arquivo": "src/components/lux/monitoring/__tests__/cronFreshness.test.ts",
    "tipo": "unit",
-   "linhas": 65,
+   "linhas": 54,
    "testa": [
     "src/components/lux/monitoring/cronFreshness.ts"
    ],
-   "casos": 7
+   "casos": 6
   },
   {
    "arquivo": "src/components/lux/monitoring/__tests__/DlqAlertSettingsCard.test.tsx",
@@ -1507,7 +1507,7 @@
   {
    "arquivo": "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
    "tipo": "unit",
-   "linhas": 224,
+   "linhas": 222,
    "testa": [
     "src/components/lux/EnrichmentFunnel.tsx",
     "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
@@ -1529,7 +1529,7 @@
   {
    "arquivo": "src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx",
    "tipo": "unit",
-   "linhas": 157,
+   "linhas": 155,
    "testa": [
     "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
     "src/components/lux/monitoring/PainelComEstado.tsx",
@@ -1541,7 +1541,7 @@
   {
    "arquivo": "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
    "tipo": "unit",
-   "linhas": 90,
+   "linhas": 88,
    "testa": [
     "src/components/lux/monitoring/AuditTrailPanel.tsx",
     "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
@@ -1849,7 +1849,7 @@
   {
    "arquivo": "src/hooks/__tests__/orgCacheKeys.test.ts",
    "tipo": "unit",
-   "linhas": 185,
+   "linhas": 184,
    "testa": [
     "src/hooks/useApiKeys.ts",
     "src/hooks/useApiLatency.ts",
@@ -1877,7 +1877,7 @@
   {
    "arquivo": "src/hooks/__tests__/orgGateQueries.test.ts",
    "tipo": "unit",
-   "linhas": 129,
+   "linhas": 128,
    "testa": [
     "src/hooks/useAuditTrail.ts",
     "src/hooks/useDashboardData.ts",
@@ -2140,7 +2140,7 @@
   {
    "arquivo": "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
    "tipo": "unit",
-   "linhas": 115,
+   "linhas": 111,
    "testa": [
     "src/hooks/usePermissions.ts"
    ],
@@ -2894,11 +2894,11 @@
   {
    "arquivo": "src/lib/__tests__/sanitize.test.ts",
    "tipo": "unit",
-   "linhas": 128,
+   "linhas": 83,
    "testa": [
     "src/lib/sanitize.ts"
    ],
-   "casos": 28
+   "casos": 18
   },
   {
    "arquivo": "src/lib/__tests__/signal-groups.test.ts",

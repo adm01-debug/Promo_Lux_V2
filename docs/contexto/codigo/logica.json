@@ -434,7 +434,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 24,
+   "usado_por": 23,
    "usado_por_modulos": [
     "components/lux",
     "hooks",
@@ -1433,11 +1433,10 @@
     "DlqReasonCategory",
     "DlqReasonLabel",
     "classifyDlqReason",
-    "dlqCategoryLabel",
-    "dlqCategoryRetryable"
+    "dlqCategoryLabel"
    ],
    "export_default": null,
-   "linhas": 77,
+   "linhas": 74,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2707,13 +2706,11 @@
    "camada": "lib",
    "exports": [
     "escapeHtml",
-    "sanitizeEmail",
-    "sanitizeInput",
     "sanitizeUrl",
     "stripTags"
    ],
    "export_default": null,
-   "linhas": 51,
+   "linhas": 40,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

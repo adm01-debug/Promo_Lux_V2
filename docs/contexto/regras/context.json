@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "de4d2dbff364a985574ccdcf58899df39b46fb3c",
+  "sha": "7a1fea3cce40de5174ee4a114b11b9332c51f758",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 07:56 UTC",
+  "generated_at": "2026-12-29 08:09 UTC",
   "files_total": 2256,
   "code_files": 1943,
-  "code_lines": 276781
+  "code_lines": 276572
  },
  "version": "1.3.2",
- "facts_hash": "862b6411818f4092",
+ "facts_hash": "bbee8a1eb4c29f87",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -48439,16 +48439,6 @@
     "file": "src/components/lux/monitoring/__tests__/cronFreshness.test.ts"
    },
    {
-    "kind": "cron (código)",
-    "detail": "*/15 * * * *",
-    "file": "src/components/lux/monitoring/__tests__/cronFreshness.test.ts"
-   },
-   {
-    "kind": "cron (código)",
-    "detail": "*/15 * * * *",
-    "file": "src/components/lux/monitoring/__tests__/cronFreshness.test.ts"
-   },
-   {
     "kind": "GitHub Actions cron",
     "detail": "17 9 * * *",
     "file": ".github/workflows/ci.yml"
@@ -48729,10 +48719,6 @@
     "file": "src/hooks/useDashboardData.ts"
    },
    {
-    "name": "useRecentCompanies",
-    "file": "src/hooks/useDashboardData.ts"
-   },
-   {
     "name": "useRecentActivity",
     "file": "src/hooks/useDashboardData.ts"
    },
@@ -48943,10 +48929,6 @@
    {
     "name": "useMFA",
     "file": "src/hooks/useMFA.ts"
-   },
-   {
-    "name": "useMembershipAuditLog",
-    "file": "src/hooks/useMembershipAuditLog.ts"
    },
    {
     "name": "useMembershipAuditLogPaged",
@@ -49835,7 +49817,7 @@
   {
    "module": "src/components",
    "files": 502,
-   "lines": 82204,
+   "lines": 82176,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50096,7 +50078,7 @@
   {
    "module": "src/hooks",
    "files": 176,
-   "lines": 21895,
+   "lines": 21773,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -50226,7 +50208,7 @@
     "useConfirmarAcao.ts: useConfirmarAcao",
     "useConsentimento.ts: FINALIDADES, Finalidade, StatusConsentimento, FINALIDADE_LABEL, BASE_LEGAL_LABEL, ORIGEM_LABEL",
     "useContactTimeline.ts: HistoricoDoContato, useContactTimeline",
-    "useDashboardData.ts: DashboardStats, useDashboardStats, RecentCompany, useRecentCompanies, ActivityItem, useRecentActivity",
+    "useDashboardData.ts: DashboardStats, useDashboardStats, RecentCompany, ActivityItem, useRecentActivity",
     "useDashboardLayout.ts: DashboardWidget, useDashboardLayout",
     "useDashboardSparklines.ts: SeriesDoPainel, CHAVE_SERIES_DO_PAINEL, DIAS_DA_SERIE, useDashboardSparklines",
     "useDbHealth.ts: DbHealthSnapshot, AlertSeverity, HealthAlert, computeAlerts, useDbHealth",
@@ -50408,7 +50390,7 @@
   {
    "module": "src/lib",
    "files": 173,
-   "lines": 16944,
+   "lines": 16885,
    "tables": [
     "campaigns",
     "companies",
@@ -51372,7 +51354,6 @@
      "src/hooks/useCompanyDetails.ts",
      "src/hooks/useCompanyFirmographics.ts",
      "src/hooks/useCompanyLifecycle.ts",
-     "src/hooks/useDashboardData.ts",
      "src/hooks/useVirtualCompanies.ts",
      "src/hooks/useWeeklyPerformance.ts",
      "src/lib/exportAnalyticsPDF.ts",
@@ -59509,14 +59490,6 @@
     "value": "manager"
    },
    {
-    "file": "src/hooks/usePermissions.ts",
-    "value": "sdr"
-   },
-   {
-    "file": "src/hooks/usePermissions.ts",
-    "value": "viewer"
-   },
-   {
     "file": "src/hooks/useRolePermissions.ts",
     "value": "input"
    },
@@ -60091,10 +60064,6 @@
     "text": "- `actor_id` must be present and equal to `old_data.user_id` (not merely"
    },
    {
-    "file": "src/hooks/useMembershipAuditLog.ts",
-    "text": "* Backward-compatible single-page fetch (used by callers that pass a flat limit)."
-   },
-   {
     "file": "src/hooks/useNextBestActions.ts",
     "text": "nova aba, mas nada ficava gravado: o negocio continuava \"sem contato\" e a"
    },
@@ -60437,10 +60406,6 @@
    {
     "file": "src/lib/reportarErro.ts",
     "text": "- no maximo 5 envios por carregamento e 1 por segundo, para erro em laco;"
-   },
-   {
-    "file": "src/lib/sanitize.ts",
-    "text": "* Sanitize user input: trim, strip tags, limit length */"
    },
    {
     "file": "src/lib/sourceQualityReport.ts",
@@ -73679,18 +73644,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/hooks/usePermissions.ts",
-    "field": "role",
-    "value": "sdr",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/usePermissions.ts",
-    "field": "role",
-    "value": "viewer",
-    "kind": "compara"
-   },
-   {
     "file": "src/hooks/usePushSubscription.ts",
     "field": "estado",
     "value": "ligado",
@@ -84235,10 +84188,6 @@
     "name": "não inventa alerta sem cadência conhecida nem sem execução registrada"
    },
    {
-    "file": "src/components/lux/monitoring/__tests__/cronFreshness.test.ts",
-    "name": "lista somente os nomes parados"
-   },
-   {
     "file": "src/components/lux/monitoring/__tests__/slaHistoryChartData.test.ts",
     "name": "buildSlaChartData"
    },
@@ -88868,26 +88817,6 @@
    },
    {
     "file": "src/lib/__tests__/sanitize.test.ts",
-    "name": "sanitizeInput"
-   },
-   {
-    "file": "src/lib/__tests__/sanitize.test.ts",
-    "name": "strips tags and trims whitespace"
-   },
-   {
-    "file": "src/lib/__tests__/sanitize.test.ts",
-    "name": "limits length to maxLength"
-   },
-   {
-    "file": "src/lib/__tests__/sanitize.test.ts",
-    "name": "uses default maxLength of 1000"
-   },
-   {
-    "file": "src/lib/__tests__/sanitize.test.ts",
-    "name": "handles script injection"
-   },
-   {
-    "file": "src/lib/__tests__/sanitize.test.ts",
     "name": "sanitizeUrl"
    },
    {
@@ -88917,34 +88846,6 @@
    {
     "file": "src/lib/__tests__/sanitize.test.ts",
     "name": "trims whitespace"
-   },
-   {
-    "file": "src/lib/__tests__/sanitize.test.ts",
-    "name": "sanitizeEmail"
-   },
-   {
-    "file": "src/lib/__tests__/sanitize.test.ts",
-    "name": "accepts valid email"
-   },
-   {
-    "file": "src/lib/__tests__/sanitize.test.ts",
-    "name": "lowercases email"
-   },
-   {
-    "file": "src/lib/__tests__/sanitize.test.ts",
-    "name": "trims whitespace"
-   },
-   {
-    "file": "src/lib/__tests__/sanitize.test.ts",
-    "name": "rejects invalid email"
-   },
-   {
-    "file": "src/lib/__tests__/sanitize.test.ts",
-    "name": "rejects email without @"
-   },
-   {
-    "file": "src/lib/__tests__/sanitize.test.ts",
-    "name": "rejects email without domain"
    },
    {
     "file": "src/lib/__tests__/signal-groups.test.ts",
@@ -111304,13 +111205,6 @@
       "compara:src/components/lux/company-detail/tabs/ConsentTab.tsx",
       "compara:src/hooks/usePermissions.ts"
      ],
-     "sdr": [
-      "compara:src/hooks/usePermissions.ts"
-     ],
-     "viewer": [
-      "compara:src/hooks/usePermissions.ts",
-      "escreve:supabase/functions/scim/index.ts"
-     ],
      "CTO": [
       "escreve:src/lib/demoData.ts"
      ],
@@ -111326,6 +111220,9 @@
       "escreve:supabase/functions/email-writer-bulk/index.ts",
       "escreve:supabase/functions/lead-score-ai/index.ts",
       "escreve:supabase/functions/web-scrape-extract/index.ts"
+     ],
+     "viewer": [
+      "escreve:supabase/functions/scim/index.ts"
      ]
     },
     "last_status": {
@@ -134394,7 +134291,7 @@
   },
   "src/components/lux/__tests__/DashboardView.test.tsx": {
    "path": "src/components/lux/__tests__/DashboardView.test.tsx",
-   "lines": 175,
+   "lines": 174,
    "is_test": true,
    "tests": [
     "DashboardView — P1 Chart Legibility",
@@ -134828,7 +134725,7 @@
   },
   "src/components/lux/__tests__/SidebarFooter.test.tsx": {
    "path": "src/components/lux/__tests__/SidebarFooter.test.tsx",
-   "lines": 191,
+   "lines": 189,
    "is_test": true,
    "tests": [
     "Sidebar — P1 Dynamic Footer",
@@ -137168,7 +137065,7 @@
   },
   "src/components/lux/layout/__tests__/Sidebar.test.tsx": {
    "path": "src/components/lux/layout/__tests__/Sidebar.test.tsx",
-   "lines": 185,
+   "lines": 183,
    "is_test": true,
    "rule_comments": [
     "Etapa 160: as views que já recusam quem não tem a permissão saem do menu."
@@ -139765,13 +139662,12 @@
   },
   "src/components/lux/monitoring/cronFreshness.ts": {
    "path": "src/components/lux/monitoring/cronFreshness.ts",
-   "lines": 108,
+   "lines": 104,
    "exports": [
     "interface CronScheduleEntry",
     "interface CronFreshness",
     "function expectedIntervalSecs",
-    "function evaluateCronFreshness",
-    "function staleCronNames"
+    "function evaluateCronFreshness"
    ],
    "params": [
     {
@@ -139858,7 +139754,7 @@
   },
   "src/components/lux/monitoring/__tests__/ChaosEngineeringPanel.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/ChaosEngineeringPanel.test.tsx",
-   "lines": 122,
+   "lines": 120,
    "is_test": true,
    "tests": [
     "ChaosEngineeringPanel — switch sem linha de flag no banco",
@@ -139977,7 +139873,7 @@
   },
   "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
-   "lines": 224,
+   "lines": 222,
    "is_test": true,
    "tests": [
     "painéis de monitoramento: erro não se confunde com vazio",
@@ -139999,7 +139895,7 @@
   },
   "src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx",
-   "lines": 157,
+   "lines": 155,
    "is_test": true,
    "errors": [
     ")).not.toBeInTheDocument();\n  });\n});\n\ndescribe(",
@@ -140022,7 +139918,7 @@
   },
   "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
-   "lines": 90,
+   "lines": 88,
    "is_test": true,
    "rule_comments": [
     "montar para viewer/sdr. O portao real e a regra do banco (migration da etapa"
@@ -140075,16 +139971,14 @@
   },
   "src/components/lux/monitoring/__tests__/cronFreshness.test.ts": {
    "path": "src/components/lux/monitoring/__tests__/cronFreshness.test.ts",
-   "lines": 65,
+   "lines": 54,
    "is_test": true,
    "cron": [
     "*/10 * * * *",
     "*/10 * * * *",
     "20 4 * * *",
     "0 4 1 * * */2",
-    "*/5 * * * *",
-    "*/15 * * * *",
-    "*/15 * * * *"
+    "*/5 * * * *"
    ],
    "tests": [
     "expectedIntervalSecs",
@@ -140094,8 +139988,7 @@
     "não marca job de 10 min executado há 8 min",
     "marca job de 10 min parado há 3 h — o caso que o last_status esconde",
     "deixa o expurgo diário passar até 36 h e marca depois disso",
-    "não inventa alerta sem cadência conhecida nem sem execução registrada",
-    "lista somente os nomes parados"
+    "não inventa alerta sem cadência conhecida nem sem execução registrada"
    ]
   },
   "src/components/lux/monitoring/__tests__/slaHistoryChartData.test.ts": {
@@ -143256,37 +143149,21 @@
   },
   "src/hooks/useDashboardData.ts": {
    "path": "src/hooks/useDashboardData.ts",
-   "lines": 210,
+   "lines": 188,
    "exports": [
     "interface DashboardStats",
     "function useDashboardStats",
     "interface RecentCompany",
-    "function useRecentCompanies",
     "interface ActivityItem",
     "function useRecentActivity"
    ],
    "tables": [
-    {
-     "table": "companies",
-     "op": "select"
-    },
     {
      "table": "notifications",
      "op": "select"
     }
    ],
    "table_cols": {
-    "companies": [
-     "cnpj",
-     "enriched",
-     "id",
-     "ipc_score",
-     "location",
-     "name",
-     "sector",
-     "source",
-     "website"
-    ],
     "notifications": [
      "created_at",
      "id",
@@ -143305,7 +143182,6 @@
    ],
    "hooks": [
     "useDashboardStats",
-    "useRecentCompanies",
     "useRecentActivity"
    ],
    "pagination": [
@@ -144162,9 +144038,8 @@
   },
   "src/hooks/useFeatureFlags.ts": {
    "path": "src/hooks/useFeatureFlags.ts",
-   "lines": 41,
+   "lines": 32,
    "exports": [
-    "interface FeatureFlag",
     "const useFeatureFlags",
     "const useFeatureFlag"
    ],
@@ -144756,24 +144631,15 @@
   },
   "src/hooks/useMembershipAuditLog.ts": {
    "path": "src/hooks/useMembershipAuditLog.ts",
-   "lines": 225,
+   "lines": 147,
    "exports": [
     "type MembershipAuditAction",
     "type AppRole",
     "interface MembershipAuditEntry",
     "interface MembershipAuditPage",
-    "function useMembershipAuditLog",
     "function useMembershipAuditLogPaged"
    ],
    "tables": [
-    {
-     "table": "audit_logs",
-     "op": "select"
-    },
-    {
-     "table": "profiles",
-     "op": "select"
-    },
     {
      "table": "audit_logs",
      "op": "select"
@@ -144809,11 +144675,9 @@
    "rule_comments": [
     "- SQL action must be `delete`",
     "- `old_data` must exist with an explicit `user_id` (cascades that null",
-    "- `actor_id` must be present and equal to `old_data.user_id` (not merely",
-    "* Backward-compatible single-page fetch (used by callers that pass a flat limit)."
+    "- `actor_id` must be present and equal to `old_data.user_id` (not merely"
    ],
    "hooks": [
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged"
    ]
   },
@@ -145520,7 +145384,7 @@
   },
   "src/hooks/usePermissions.ts": {
    "path": "src/hooks/usePermissions.ts",
-   "lines": 88,
+   "lines": 86,
    "exports": [
     "function usePermissions",
     "function useCan"
@@ -145540,23 +145404,11 @@
      "field": "role",
      "value": "manager",
      "kind": "compara"
-    },
-    {
-     "field": "role",
-     "value": "sdr",
-     "kind": "compara"
-    },
-    {
-     "field": "role",
-     "value": "viewer",
-     "kind": "compara"
     }
    ],
    "role_checks": [
     "admin",
-    "manager",
-    "sdr",
-    "viewer"
+    "manager"
    ],
    "rule_comments": [
     "* A permissão vem de `public.role_permissions` (editável pelo admin). Enquanto a",
@@ -146924,13 +146776,12 @@
   },
   "src/hooks/useWebScrape.ts": {
    "path": "src/hooks/useWebScrape.ts",
-   "lines": 229,
+   "lines": 224,
    "exports": [
     "interface WebScrapeTask",
     "interface WebScrapeResult",
     "interface EnqueueOptions",
     "function useEnqueueWebScrape",
-    "interface WebScrapePaginaDescoberta",
     "interface WebScrapeDescoberta",
     "function useDescobrirPaginasWebScrape",
     "function useWebScrapeTasks",
@@ -147267,7 +147118,7 @@
   },
   "src/hooks/__tests__/orgCacheKeys.test.ts": {
    "path": "src/hooks/__tests__/orgCacheKeys.test.ts",
-   "lines": 185,
+   "lines": 184,
    "is_test": true,
    "doc": "eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados dentro de `renderHook`; o lint nao reconhece o callback como componente",
    "tests": [
@@ -147280,7 +147131,7 @@
   },
   "src/hooks/__tests__/orgGateQueries.test.ts": {
    "path": "src/hooks/__tests__/orgGateQueries.test.ts",
-   "lines": 129,
+   "lines": 128,
    "is_test": true,
    "doc": "eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados direto porque `useQuery`, `useActiveOrganization`, `useDemo` e `useAuth` estao todos mockados: nenhum hook real executa.",
    "tests": [
@@ -147701,7 +147552,7 @@
   },
   "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts": {
    "path": "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
-   "lines": 115,
+   "lines": 111,
    "is_test": true,
    "tests": [
     "usePermissions - papel desconhecido nao e administrador",
@@ -150832,16 +150683,11 @@
   },
   "src/lib/sanitize.ts": {
    "path": "src/lib/sanitize.ts",
-   "lines": 51,
+   "lines": 40,
    "exports": [
     "function escapeHtml",
     "function stripTags",
-    "function sanitizeInput",
-    "function sanitizeUrl",
-    "function sanitizeEmail"
-   ],
-   "rule_comments": [
-    "* Sanitize user input: trim, strip tags, limit length */"
+    "function sanitizeUrl"
    ],
    "doc": "Input sanitization utilities to prevent XSS. Use these before rendering user-generated content or sending to APIs."
   },
@@ -152031,7 +151877,7 @@
   },
   "src/lib/__tests__/sanitize.test.ts": {
    "path": "src/lib/__tests__/sanitize.test.ts",
-   "lines": 128,
+   "lines": 83,
    "is_test": true,
    "tests": [
     "escapeHtml",
@@ -152047,11 +151893,6 @@
     "handles empty string",
     "strips an unclosed tag at the end of the string",
     "strips a trailing < with no matching >",
-    "sanitizeInput",
-    "strips tags and trims whitespace",
-    "limits length to maxLength",
-    "uses default maxLength of 1000",
-    "handles script injection",
     "sanitizeUrl",
     "allows https urls",
     "allows http urls",
@@ -152059,14 +151900,7 @@
     "adds https to bare domains",
     "rejects javascript: protocol",
     "rejects data: protocol",
-    "trims whitespace",
-    "sanitizeEmail",
-    "accepts valid email",
-    "lowercases email",
-    "trims whitespace",
-    "rejects invalid email",
-    "rejects email without @",
-    "rejects email without domain"
+    "trims whitespace"
    ]
   },
   "src/lib/__tests__/signal-groups.test.ts": {
@@ -152409,14 +152243,13 @@
   },
   "src/lib/dlq/classify.ts": {
    "path": "src/lib/dlq/classify.ts",
-   "lines": 77,
+   "lines": 74,
    "exports": [
     "type DlqReasonCategory",
     "interface DlqReasonLabel",
     "function classifyDlqReason",
     "const DLQ_CATEGORIES",
-    "function dlqCategoryLabel",
-    "function dlqCategoryRetryable"
+    "function dlqCategoryLabel"
    ],
    "rule_comments": [
     "(`supabase/functions/_shared/contrato.ts`); sem isto a falha de validacao"
@@ -172627,10 +172460,40 @@
   }
  },
  "git": {
-  "sha": "de4d2dbff364a985574ccdcf58899df39b46fb3c",
+  "sha": "7a1fea3cce40de5174ee4a114b11b9332c51f758",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "7a1fea3",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore: recupera E096/E097 (código sem uso) de PRs fechadas, preservando a regra de validação do DLQ (#885)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "src/components/lux/__tests__/DashboardView.test.tsx",
+     "src/components/lux/__tests__/SidebarFooter.test.tsx",
+     "src/components/lux/layout/__tests__/Sidebar.test.tsx",
+     "src/components/lux/monitoring/__tests__/ChaosEngineeringPanel.test.tsx",
+     "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
+     "src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx",
+     "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
+     "src/components/lux/monitoring/__tests__/cronFreshness.test.ts",
+     "src/components/lux/monitoring/cronFreshness.ts",
+     "src/hooks/__tests__/orgCacheKeys.test.ts",
+     "src/hooks/__tests__/orgGateQueries.test.ts",
+     "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
+     "src/hooks/useDashboardData.ts",
+     "src/hooks/useFeatureFlags.ts",
+     "src/hooks/useMembershipAuditLog.ts",
+     "src/hooks/usePermissions.ts",
+     "src/hooks/useWebScrape.ts",
+     "src/lib/__tests__/sanitize.test.ts",
+     "src/lib/dlq/classify.ts",
+     "src/lib/sanitize.ts"
+    ]
+   },
    {
     "sha": "de4d2db",
     "date": "2026-12-29",
@@ -173546,32 +173409,16 @@
      "src/__tests__/cabecalhos-de-seguranca.test.ts",
      "vercel.json"
     ]
-   },
-   {
-    "sha": "bafde26",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore(front): remove login antigo da Lovable e sobras de tela sem uso (E096) (#775)",
-    "files": [
-     "package-lock.json",
-     "package.json",
-     "src/components/lux/StepProgress.tsx",
-     "src/components/lux/ViewSkeleton.tsx",
-     "src/components/lux/__tests__/company-filters-utils.test.ts",
-     "src/components/lux/company-filters-utils.ts",
-     "src/hooks/useCampaignMessages.ts",
-     "src/integrations/lovable/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    10
+    11
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    8
+    9
    ],
    [
     "graphify-out/GRAPH_REPORT.md",
@@ -173580,6 +173427,10 @@
    [
     "graphify-out/manifest.json",
     4
+   ],
+   [
+    "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
+    3
    ],
    [
     "src/components/lux/LushaIntelligenceView.tsx",
@@ -173600,6 +173451,22 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "src/components/lux/monitoring/__tests__/ChaosEngineeringPanel.test.tsx",
+    2
+   ],
+   [
+    "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/useWebScrape.ts",
+    2
+   ],
+   [
+    "src/lib/dlq/classify.ts",
+    2
    ],
    [
     "src/components/lux/EditCompanyDialog.tsx",
@@ -173623,26 +173490,6 @@
    ],
    [
     "supabase/functions/ai-agent/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/audit-stream-runner/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/auth-rate-limit/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/bi-embed/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/calendar-sync/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/campaign-dispatch/index.ts",
     2
    ]
   ]

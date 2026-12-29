@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "de4d2dbff364a985574ccdcf58899df39b46fb3c",
+  "commit": "7a1fea3cce40de5174ee4a114b11b9332c51f758",
   "branch": "main",
-  "data_commit": "2026-12-29T04:55:26-03:00",
+  "data_commit": "2026-12-29T05:07:26-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "7a1fea3",
+    "data": "2026-12-29",
+    "assunto": "chore: recupera E096/E097 (código sem uso) de PRs fechadas, preservando a regra de validação do DLQ (#885)"
+   },
    {
     "sha": "de4d2db",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "3452a7f",
     "data": "2026-12-26",
     "assunto": "docs(plano): marcar E099 e E112 como concluidas (#808)"
-   },
-   {
-    "sha": "5e56484",
-    "data": "2026-12-26",
-    "assunto": "docs(plano): marca E092, E095, E096, E103, E104, E105 e E108 como concluidas (#803)"
    }
   ],
-  "arquivos_mudados_7d": 994,
+  "arquivos_mudados_7d": 1008,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1093
+    "mudancas": 1102
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 74
+    "mudancas": 77
    },
    {
     "pasta": "src/integrations/supabase",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "package-lock.json",
@@ -258,6 +258,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "CHANGELOG.md",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
     "mudancas": 12
    },
@@ -282,7 +286,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "CHANGELOG.md",
+    "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     "mudancas": 11
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/components/lux/OrganizationsView.tsx",
     "mudancas": 11
-   },
-   {
-    "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 10
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2231,
   "arquivos_codigo": 1391,
-  "linhas_codigo": 221892,
+  "linhas_codigo": 221683,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -576,7 +576,7 @@
   },
   "src/components": {
    "arquivos": 502,
-   "linhas": 82204
+   "linhas": 82176
   },
   "src/contexts": {
    "arquivos": 10,
@@ -584,7 +584,7 @@
   },
   "src/hooks": {
    "arquivos": 176,
-   "linhas": 21895
+   "linhas": 21773
   },
   "src/integrations": {
    "arquivos": 24,
@@ -592,7 +592,7 @@
   },
   "src/lib": {
    "arquivos": 173,
-   "linhas": 16944
+   "linhas": 16885
   },
   "src/main.tsx": {
    "arquivos": 1,

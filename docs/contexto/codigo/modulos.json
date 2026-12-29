@@ -156,7 +156,7 @@
    "modulo": "components/lux",
    "arquivos": 318,
    "testes": 144,
-   "linhas": 64487,
+   "linhas": 64483,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -324,7 +324,6 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
     "useMyOrganizations",
@@ -368,7 +367,6 @@
     "useReaperHistory",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecentViews",
     "useRecommendedContent",
     "useRefreshNextBestActions",
@@ -760,11 +758,9 @@
     "presentation",
     "progressbar",
     "region",
-    "sdr",
     "separator",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "diretos": {
     "edges": [
@@ -1099,7 +1095,7 @@
    "modulo": "hooks",
    "arquivos": 125,
    "testes": 0,
-   "linhas": 15322,
+   "linhas": 15206,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1217,7 +1213,6 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
     "useMyOrganizations",
@@ -1261,7 +1256,6 @@
     "useReaperHistory",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecentViews",
     "useRecommendedContent",
     "useRefreshNextBestActions",
@@ -1377,7 +1371,6 @@
     "useContactTimeline",
     "useDashboardStats",
     "useRecentActivity",
-    "useRecentCompanies",
     "useDashboardLayout",
     "useDashboardSparklines",
     "useDbHealth",
@@ -1429,7 +1422,6 @@
     "useLostReasons",
     "useLushaCreditUsage",
     "useLushaNotifPrefs",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
     "useMFA",
@@ -1840,10 +1832,8 @@
     "manager",
     "menu",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "diretos": {
     "edges": [
@@ -2138,7 +2128,7 @@
    "modulo": "lib",
    "arquivos": 74,
    "testes": 9,
-   "linhas": 8021,
+   "linhas": 8010,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2227,7 +2217,6 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
     "useMyOrganizations",
@@ -2257,7 +2246,6 @@
     "useRealtimeJobDetails",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecommendedContent",
     "useRefreshNextBestActions",
     "useRefreshOrgScores",
@@ -2549,10 +2537,8 @@
     "log",
     "manager",
     "progressbar",
-    "sdr",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "diretos": {
     "edges": [
@@ -2679,7 +2665,7 @@
    "modulo": "lib/dlq",
    "arquivos": 2,
    "testes": 2,
-   "linhas": 391,
+   "linhas": 388,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3029,7 +3015,6 @@
     "useLushaNotifPrefs",
     "useMFA",
     "useMemberRecordCounts",
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged",
     "useMessageChannels",
     "useMyOrganizations",
@@ -3075,7 +3060,6 @@
     "useReaperHistory",
     "useReassignRecords",
     "useRecentActivity",
-    "useRecentCompanies",
     "useRecentViews",
     "useRecommendedContent",
     "useRefreshNextBestActions",
@@ -3468,11 +3452,9 @@
     "navigation",
     "presentation",
     "progressbar",
-    "sdr",
     "separator",
     "status",
-    "user",
-    "viewer"
+    "user"
    ],
    "diretos": {
     "edges": [

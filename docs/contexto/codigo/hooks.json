@@ -1249,13 +1249,11 @@
    "arquivo": "src/hooks/useDashboardData.ts",
    "hooks_exportados": [
     "useDashboardStats",
-    "useRecentActivity",
-    "useRecentCompanies"
+    "useRecentActivity"
    ],
-   "linhas": 210,
+   "linhas": 188,
    "dominio": "hooks",
    "tabelas": [
-    "companies",
     "notifications"
    ],
    "rpcs": [
@@ -1770,7 +1768,7 @@
     "useFeatureFlag",
     "useFeatureFlags"
    ],
-   "linhas": 41,
+   "linhas": 32,
    "dominio": "hooks",
    "tabelas": [
     "feature_flags"
@@ -2127,10 +2125,9 @@
   {
    "arquivo": "src/hooks/useMembershipAuditLog.ts",
    "hooks_exportados": [
-    "useMembershipAuditLog",
     "useMembershipAuditLogPaged"
    ],
-   "linhas": 225,
+   "linhas": 147,
    "dominio": "hooks",
    "tabelas": [
     "audit_logs",
@@ -2656,7 +2653,7 @@
     "useCan",
     "usePermissions"
    ],
-   "linhas": 88,
+   "linhas": 86,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3662,7 +3659,7 @@
     "useWebScrapeStatus",
     "useWebScrapeTasks"
    ],
-   "linhas": 229,
+   "linhas": 224,
    "dominio": "hooks",
    "tabelas": [
     "web_scrape_queue"
