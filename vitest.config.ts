@@ -96,6 +96,15 @@ export default defineConfig({
                 "./supabase/functions/_shared/__tests__/_shims/supabase-js-falso.ts",
               ),
             },
+            // Testes Deno que usam bdd (`describe`/`it` de testing/bdd.ts)
+            // em vez de `Deno.test`. Mesmo motivo da ponte de asserções.
+            {
+              find: /^https:\/\/deno\.land\/std@[\d.]+\/testing\/bdd\.ts$/,
+              replacement: path.resolve(
+                __dirname,
+                "./supabase/functions/_shared/__tests__/_shims/deno-bdd.ts",
+              ),
+            },
             {
               find: /^https:\/\/deno\.land\/std@[\d.]+\/http\/server\.ts$/,
               replacement: path.resolve(
