@@ -28,7 +28,7 @@ sem tocar no CHANGELOG.
 ### Corrigido
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #897.
-
+- **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #899.
 - **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
 
 - **E188:** os rotulos de status que ainda citavam o CRM externo passam a falar do funil proprio ("enviando ao funil", "ja estava no funil", "erro no envio"); a tela do Oraculo deixa de consultar e de exibir o campo antigo do CRM.
