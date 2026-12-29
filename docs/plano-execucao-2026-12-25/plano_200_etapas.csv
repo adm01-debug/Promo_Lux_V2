@@ -37,7 +37,7 @@ E035,"Ligar a transmissão ao vivo de notificações, negócios e automações",
 E036,Igualar as regras da Lusha e o índice manual entre produção e migrations,2,A-036,migration,R3,M,E035,E038 E039 E040 E041,,sim,pendente,,,,
 E037,Parar o alarme falso de rotina parada,2,A-033,migration,R3,P,E001,E038 E039 E040 E041,,sim,pendente,,,,
 E038,Fazer a raspagem cancelada ficar cancelada e o reenvio reenviar,2,A-087 A-093,edge,R2,M,E006,E034 E035 E036 E037,,não,pendente,,,,
-E039,Ligar os botões de cancelar e tentar de novo à busca real,2,A-087,front,R1,P,E038,E034 E035 E036 E037,,não,pendente,,,,
+E039,Ligar os botões de cancelar e tentar de novo à busca real,2,A-087,front,R1,P,E038,E034 E035 E036 E037,,não,concluida,claude,#889,,2026-01-04
 E040,Fazer o motor de automação executar os passos que o editor grava,2,A-066,edge,R2,M,E006,E035 E036 E037 E044,,não,pendente,,,,
 E041,Alinhar os tipos de passo da tela de automações aos do motor,2,A-066,front,R1,P,E040,E034 E035 E036 E037,,não,concluida,claude,#890,,2026-01-04
 E042,Fazer o passo de webhook das automações achar o destino cadastrado,2,R08-21,edge,R2,P,E040,E044 E045 E046 E047,,não,pendente,,,,
@@ -90,6 +90,8 @@ E088,Usar um cliente único do CNPJá nas duas funções,3,I05-S1,edge,R2,P,E006
 E089,"Verificar a onda 3 em produção: consumo registrado, teto barrando, relatório recebido e campanha interna",3,onda 3,verificação,R0,P,E058–E088,,,não,pendente,,,,
 E090,Permitir abrir os cartões pelo teclado e dar nome aos botões de ícone,4,A-092,front,R1,M,E001,E091 E092 E094 E095,,não,concluida,claude,#894,nao_aplicavel,2026-01-04
 E091,Pedir confirmação nas exclusões e oferecer desfazer na tarefa do negócio,4,A-094 G02-Q1,front,R1,M,E001,E090 E093 E094 E095,D28,não,concluido,,#816,nao_aplicavel,2026-12-26
+E090,Permitir abrir os cartões pelo teclado e dar nome aos botões de ícone,4,A-092,front,R1,M,E001,E091 E092 E094 E095,,não,concluido,,#816,nao_aplicavel,2026-12-26
+E091,Pedir confirmação nas exclusões e oferecer desfazer na tarefa do negócio,4,A-094 G02-Q1,front,R1,M,E001,E090 E093 E094 E095,D28,não,concluida,claude,#895,nao_aplicavel,2026-01-04
 E092,Trocar as cores fixas pelos tons do tema e barrar cor nova,4,A-098,front,R1,G,E001,E090 E093 E094 E095,,não,concluida,,#770,,2026-12-26
 E093,Agrupar as ferramentas de engenharia numa aba Laboratório,4,A-103,front,R1,P,E010,E091 E092 E094 E095,D28,não,concluida,claude,#896,,2026-01-04
 E094,Permitir escolher o ponto central do raio no mapa,4,A-107,front,R1,M,E001,E090 E091 E092 E093,,não,concluida,,#882,,2026-12-26
@@ -183,7 +185,7 @@ E177,Registrar cada exportação de planilha com dado pessoal,8,I05-G7,migration
 E178,Limpar dado pessoal dos registros técnicos,8,F01-AFL11,edge,R2,P,E156,E174 E175 E176 E177,,não,pendente,,,,
 E179,Descartar tentativas de login no prazo escolhido,8,DLG-ROPA-S1-2,migration,R3,P,E141,E175 E184 E185 E187,D35,sim,pendente,,,,
 E180,"Atualizar registro de operações, impacto e fichas de operadores",8,DLG-ROPA-S1 DLG-DPIA-S2 A-153 DLG-DPA-S4-3,docs,R0,M,E067 E174 E179,E175 E177 E184 E185,,não,pendente,,,,
-E181,Atualizar a política de privacidade publicada,8,A-153,front,R1,P,E180,E182 E184 E185 E186,,não,pendente,,,,
+E181,Atualizar a política de privacidade publicada,8,A-153,front,R1,P,E180,E182 E184 E185 E186,,não,concluida,claude,#892,,2026-01-04
 E182,Registrar contratos de dados e a retenção do backup,8,DLG-DPA-S4-1 R08-48 A-160,docs,R0,P,E180,E176 E181 E183 E186,D42,não,pendente,,,,
 E183,Publicar os termos de uso se o dono decidir abrir a terceiros,8,A-155,front,R1,P,E181,E176 E182 E186 E187,D43,não,pendente,,,,
 E184,Desenhar o contrato de envio de empresas ao Singu,8,C-08,docs,R0,P,E070,E174 E179 E180 E181,,não,pendente,,,,
