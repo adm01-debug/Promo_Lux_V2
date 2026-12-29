@@ -20,6 +20,7 @@
 // originou (note/call/email/meeting, os aceitos pelo banco) e
 // `metadata.kind = "conversation_intel"`, que é como a tela identifica a análise.
 
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";
@@ -53,13 +54,21 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsPara(req) });
 
   const authHeader = req.headers.get("authorization");
-  if (!authHeader) return json(401, { error: "Unauthorized" });
+  if (!authHeader) return respostaDeErro({
+    status: 401,
+    codigo: "unauthorized",
+    mensagem: "Unauthorized",
+  });
 
   const anonClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     global: { headers: { authorization: authHeader } },
   });
   const { data: { user }, error: authErr } = await anonClient.auth.getUser();
-  if (authErr || !user) return json(401, { error: "Unauthorized" });
+  if (authErr || !user) return respostaDeErro({
+    status: 401,
+    codigo: "unauthorized",
+    mensagem: "Unauthorized",
+  });
 
   const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
@@ -85,7 +94,11 @@ Deno.serve(async (req) => {
     .select("id, title, company_id, organization_id")
     .eq("id", deal_id)
     .maybeSingle();
-  if (!deal) return json(404, { error: "Deal nao encontrado" });
+  if (!deal) return respostaDeErro({
+    status: 404,
+    codigo: "deal_nao_encontrado",
+    mensagem: "Deal nao encontrado",
+  });
 
   const { data: member } = await adminClient
     .from("organization_members")
@@ -93,7 +106,11 @@ Deno.serve(async (req) => {
     .eq("user_id", user.id)
     .eq("organization_id", deal.organization_id)
     .maybeSingle();
-  if (!member) return json(403, { error: "Negocio de outra organizacao" });
+  if (!member) return respostaDeErro({
+    status: 403,
+    codigo: "org_divergente",
+    mensagem: "Negocio de outra organizacao",
+  });
 
   // deals nao tem coluna company_name: o nome vem de companies via company_id.
   let companyName = "";
@@ -163,7 +180,11 @@ Deno.serve(async (req) => {
     // pode omitir/renomear campos. `normalizarAnalise` garante o contrato.
     analysis = normalizarAnalise(extrairJsonDaResposta(rawContent)) as unknown as Record<string, unknown>;
   } catch (err) {
-    return json(502, { error: `Falha na analise: ${(err as Error).message}` });
+    return respostaDeErro({
+      status: 502, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: err, escopo: "conversation-intel",
+    });
   }
 
   // Salva como deal_activity
@@ -199,7 +220,11 @@ Deno.serve(async (req) => {
     .select("id")
     .single();
 
-  if (insertErr) return json(500, { error: insertErr.message });
+  if (insertErr) return respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: insertErr, escopo: "conversation-intel",
+  });
 
   return json(200, { analysis, activity_id: activity.id });
 });
