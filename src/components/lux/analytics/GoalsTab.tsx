@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Target, Plus, Trash2, Pencil, Users } from "lucide-react";
 import { formatCurrencyTotals, formatMoney, parseCurrencyTotals, type CurrencyTotal } from "@/lib/money";
 import { useActiveOrganization } from "@/contexts/active-org-context";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { useOrgMembers } from "@/hooks/useOrganizations";
 import {
   METRIC_LABEL,
@@ -53,6 +54,7 @@ const GoalCard = ({
   onEdit: (id: string, target: number) => void;
   onDelete: (id: string) => void;
 }) => {
+  const confirmarAcao = useConfirmarAcao();
   const pct = Math.min(Math.round(goal.pct), 100);
   const hit = goal.pct >= 100;
   const byCurrency = parseCurrencyTotals(goal.achieved_by_currency);
@@ -107,7 +109,14 @@ const GoalCard = ({
               size="sm"
               variant="ghost"
               className="h-7 gap-1 text-xs text-destructive"
-              onClick={() => onDelete(goal.goal_id)}
+              onClick={() => void confirmarAcao(
+                {
+                  titulo: "Remover esta meta?",
+                  descricao: "O acompanhamento dessa meta some do painel, sem volta.",
+                  rotulo: "Remover meta",
+                },
+                () => onDelete(goal.goal_id),
+              )}
             >
               <Trash2 className="h-3 w-3" /> Remover
             </Button>
