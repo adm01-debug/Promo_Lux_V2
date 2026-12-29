@@ -51,7 +51,7 @@ describe("cnpj-enrich-worker: falha volta para a fila", () => {
   it("erro de rede devolve o item como pendente, com nova tentativa no futuro", async () => {
     const { summary, item } = await rodar({ fornecedor: semRede });
     expect(summary).toMatchObject({ retried: 1, failed: 0 });
-    expect(item).toMatchObject({ status: "pending", last_error: "rede fora" });
+    expect(item).toMatchObject({ status: "pending", last_error: "cnpja_network: rede fora" });
     expect(Date.parse(item.next_retry_at as string)).toBeGreaterThan(
       Date.now(),
     );

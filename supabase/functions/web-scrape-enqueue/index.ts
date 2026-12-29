@@ -12,6 +12,7 @@ import {
   checkFunctionRateLimit,
   rateLimitResponseBody,
 } from "../_shared/org-function-rate-limit.ts";
+import { resolverOrganizacaoDoPedido } from "../_shared/organizacao-do-pedido.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
