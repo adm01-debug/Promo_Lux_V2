@@ -9,6 +9,7 @@
 //
 // Config: org admin guarda a API key da Private App em org_integrations (provider='hubspot').
 
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
@@ -435,7 +436,13 @@ Deno.serve(async (req: Request) => {
     const authHeader = req.headers.get("authorization") ?? "";
     const token = authHeader.replace("Bearer ", "");
     const { data: { user }, error } = await supabase.auth.getUser(token);
-    if (error || !user) return json(req, { error: "unauthorized" }, 401);
+    if (error || !user) return respostaDeErro({
+    status: 401,
+    codigo: "unauthorized",
+    mensagem: "unauthorized",
+    headers: corsPara(req),
+    escopo: "hubspot-sync",
+  });
 
     const validado = await validarCorpo(req, CorpoHubspotSync, {
       escopo: "hubspot-sync",
@@ -453,7 +460,13 @@ Deno.serve(async (req: Request) => {
       .eq("user_id", user.id)
       .single();
     if (!member || member.role !== "admin") {
-      return json(req, { error: "apenas administradores podem sincronizar" }, 403);
+      return respostaDeErro({
+    status: 403,
+    codigo: "nao_administrador",
+    mensagem: "apenas administradores podem sincronizar",
+    headers: corsPara(req),
+    escopo: "hubspot-sync",
+  });
     }
   } else {
     // Modo cron nao le `company_id`: a sincronia e da organizacao inteira.
@@ -475,7 +488,13 @@ Deno.serve(async (req: Request) => {
     .single();
 
   const apiKey = (orgData?.config as { api_key?: string } | null)?.api_key;
-  if (!apiKey) return json(req, { error: "HubSpot nao configurado para esta org" }, 400);
+  if (!apiKey) return respostaDeErro({
+    status: 400,
+    codigo: "hubspot_nao_configurado",
+    mensagem: "HubSpot nao configurado para esta org",
+    headers: corsPara(req),
+    escopo: "hubspot-sync",
+  });
 
   // Janela do pull: desde a ultima sincronizacao; sem historico, 7 dias.
   const desde = (orgData?.last_synced_at as string | null) ??
@@ -521,10 +540,20 @@ Deno.serve(async (req: Request) => {
     if (companyId || !data || data.length < PAGINA) break;
   }
 
+<<<<<<< HEAD
   if (compErr) respostaDeErro({
     status: 500, codigo: "consulta_falhou",
     mensagem: "Não foi possível concluir a operação.",
     detalheInterno: compErr.message, escopo: "hubspot-sync",
+=======
+  if (compErr) return respostaDeErro({
+    status: 500,
+    codigo: "consulta_falhou",
+    mensagem: "Falha ao consultar as empresas.",
+    headers: corsPara(req),
+    detalheInterno: compErr,
+    escopo: "hubspot-sync",
+>>>>>>> origin/main
   });
 
   const results = { created: 0, updated: 0, failed: 0, errors: [] as string[] };

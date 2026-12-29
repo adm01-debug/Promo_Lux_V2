@@ -13,6 +13,7 @@
 // client_secret, refresh_token) OU um access_token colado, em
 // org_integrations (provider='salesforce').
 
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
@@ -54,7 +55,12 @@ Deno.serve(async (req: Request) => {
       data: { user },
       error,
     } = await supabase.auth.getUser(token);
-    if (error || !user) return json(req, { error: "unauthorized" }, 401);
+    if (error || !user) return respostaDeErro({
+    status: 401,
+    codigo: "unauthorized",
+    mensagem: "unauthorized",
+    headers: corsPara(req),
+  });
 
     const r = await validarCorpo(req, CorpoSalesforceSync, {
       escopo: "salesforce-sync",
@@ -113,8 +119,14 @@ Deno.serve(async (req: Request) => {
     return respostaDeErro({
       status: 400,
       codigo: "requisicao_invalida",
+<<<<<<< HEAD
       mensagem: "Não foi possível concluir a operação.",
       detalheInterno: (err as Error).message,
+=======
+      mensagem: "Requisicao invalida para sincronizar.",
+      headers: corsPara(req),
+      detalheInterno: err,
+>>>>>>> origin/main
       escopo: "salesforce-sync",
     });
   }
@@ -198,6 +210,7 @@ Deno.serve(async (req: Request) => {
   if (companyId) consulta = consulta.eq("id", companyId);
 
   const { data: empresas, error: erroConsulta } = await consulta;
+<<<<<<< HEAD
   if (erroConsulta)
     respostaDeErro({
       status: 500,
@@ -206,6 +219,16 @@ Deno.serve(async (req: Request) => {
       detalheInterno: erroConsulta.message,
       escopo: "salesforce-sync",
     });
+=======
+  if (erroConsulta) return respostaDeErro({
+    status: 500,
+    codigo: "consulta_falhou",
+    mensagem: "Falha ao consultar as empresas.",
+    headers: corsPara(req),
+    detalheInterno: erroConsulta,
+    escopo: "salesforce-sync",
+  });
+>>>>>>> origin/main
 
   const resultado = {
     criadas: 0,

@@ -3,6 +3,7 @@ import {
   createClient,
   type SupabaseClient,
 } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import { traceIdDaRequisicao } from "../_shared/log-estruturado.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { sanitizeCell } from "../_shared/csv.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
@@ -783,8 +784,10 @@ serve(async (req) => {
         if (orgProxies.length) body.proxies = orgProxies;
       }
 
-      // Melhoria #8: trace_id correlacionado (gmaps-proxy → scrape_jobs → worker)
-      const traceId = crypto.randomUUID();
+      // Melhoria #8 / A-052: trace_id correlacionado (gmaps-proxy → scrape_jobs →
+      // worker). Usa o trace da requisicao quando o navegador manda `traceparent`;
+      // so gera um novo quando falta, senao a busca perde o fio no meio do caminho.
+      const traceId = traceIdDaRequisicao(req) ?? crypto.randomUUID().replace(/-/g, "");
       const configPayload = {
         keywords: parsed.dados.config.keywords,
         lang: parsed.dados.config.lang,

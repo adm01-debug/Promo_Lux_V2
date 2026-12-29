@@ -8,6 +8,7 @@
 //  - Cron: header CRON_SERVICE_KEY (isCronAuthorized). Body: { org_id }.
 //  - Admin JWT: Authorization Bearer <user jwt>, body { org_id, company_id? }.
 
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
@@ -52,7 +53,12 @@ Deno.serve(async (req: Request) => {
       data: { user },
       error,
     } = await supabase.auth.getUser(token);
-    if (error || !user) return json(req, { error: "unauthorized" }, 401);
+    if (error || !user) return respostaDeErro({
+    status: 401,
+    codigo: "unauthorized",
+    mensagem: "unauthorized",
+    headers: corsPara(req),
+  });
 
     const validado = await validarCorpo(
       req,
@@ -101,7 +107,12 @@ Deno.serve(async (req: Request) => {
   const config = (integracao?.config ?? {}) as { api_token?: string };
   const apiToken = config.api_token?.trim();
   if (!apiToken)
-    return json(req, { error: "Pipedrive nao configurado para esta org" }, 400);
+    return respostaDeErro({
+    status: 400,
+    codigo: "pipedrive_nao_configurado",
+    mensagem: "Pipedrive nao configurado para esta org",
+    headers: corsPara(req),
+  });
 
   // --- Pull: o que o time mudou no Pipedrive desde a ultima sincronizacao ---
   let pull: {
@@ -185,6 +196,7 @@ Deno.serve(async (req: Request) => {
   if (companyId) consulta = consulta.eq("id", companyId);
 
   const { data: empresas, error: erroConsulta } = await consulta;
+<<<<<<< HEAD
   if (erroConsulta)
     respostaDeErro({
       status: 500,
@@ -193,6 +205,16 @@ Deno.serve(async (req: Request) => {
       detalheInterno: erroConsulta.message,
       escopo: "pipedrive-sync",
     });
+=======
+  if (erroConsulta) return respostaDeErro({
+    status: 500,
+    codigo: "consulta_falhou",
+    mensagem: "Falha ao consultar as empresas.",
+    headers: corsPara(req),
+    detalheInterno: erroConsulta,
+    escopo: "pipedrive-sync",
+  });
+>>>>>>> origin/main
 
   const resultado = {
     criadas: 0,

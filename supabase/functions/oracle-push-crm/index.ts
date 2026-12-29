@@ -13,6 +13,7 @@
 //   - sem lock de "pushing_bitrix": o lock e o proprio UPDATE condicional
 //     de `enrichment_status` para `pushing_crm`
 // ============================================================================
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
@@ -40,10 +41,22 @@ function json(req: Request, corpo: unknown, status = 200): Response {
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsPara(req) });
-  if (req.method !== "POST") return json(req, { error: "method_not_allowed" }, 405);
+  if (req.method !== "POST") return respostaDeErro({
+    status: 405,
+    codigo: "method_not_allowed",
+    mensagem: "method_not_allowed",
+    headers: corsPara(req),
+    escopo: "oracle-push-crm",
+  });
 
   const authHeader = req.headers.get("Authorization") ?? "";
-  if (!authHeader) return json(req, { error: "unauthorized" }, 401);
+  if (!authHeader) return respostaDeErro({
+    status: 401,
+    codigo: "unauthorized",
+    mensagem: "unauthorized",
+    headers: corsPara(req),
+    escopo: "oracle-push-crm",
+  });
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -53,7 +66,13 @@ Deno.serve(async (req) => {
     global: { headers: { Authorization: authHeader } },
   });
   const { data: auth, error: authErr } = await userClient.auth.getUser();
-  if (authErr || !auth?.user) return json(req, { error: "unauthorized" }, 401);
+  if (authErr || !auth?.user) return respostaDeErro({
+    status: 401,
+    codigo: "unauthorized",
+    mensagem: "unauthorized",
+    headers: corsPara(req),
+    escopo: "oracle-push-crm",
+  });
   const userId = auth.user.id;
 
   const validado = await validarCorpo(req, EntradaPushCrm, {
@@ -66,7 +85,13 @@ Deno.serve(async (req) => {
 
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
   const orgIds = await getUserOrgIds(admin, userId);
-  if (orgIds.length === 0) return json(req, { error: "sem_organizacao" }, 403);
+  if (orgIds.length === 0) return respostaDeErro({
+    status: 403,
+    codigo: "org_ausente",
+    mensagem: "sem_organizacao",
+    headers: corsPara(req),
+    escopo: "oracle-push-crm",
+  });
 
   const { data: candidatos, error: selErr } = await admin
     .from("lusha_contacts")
@@ -76,10 +101,20 @@ Deno.serve(async (req) => {
     .in("id", ids)
     .in("organization_id", orgIds)
     .eq("enrichment_status", "enriched");
+<<<<<<< HEAD
   if (selErr) respostaDeErro({
     status: 500, codigo: "falha_leitura_contatos",
     mensagem: "Não foi possível concluir a operação.",
     detalheInterno: selErr.message, escopo: "oracle-push-crm",
+=======
+  if (selErr) return respostaDeErro({
+    status: 500,
+    codigo: "falha_leitura_contatos",
+    mensagem: "Falha ao ler os contatos para enviar.",
+    headers: corsPara(req),
+    detalheInterno: selErr,
+    escopo: "oracle-push-crm",
+>>>>>>> origin/main
   });
 
   const contatos = (candidatos ?? []) as ContactParaCrm[];

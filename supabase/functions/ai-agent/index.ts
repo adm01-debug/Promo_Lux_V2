@@ -1,3 +1,4 @@
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
@@ -132,10 +133,13 @@ serve(async (req) => {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
       log.warn("auth_missing");
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return respostaDeErro({
+  status: 401,
+  codigo: "unauthorized",
+  mensagem: "Unauthorized",
+  headers: corsHeaders,
+  escopo: "ai-agent",
+});
     }
     const anonClient = createClient(supabaseUrl, anonKey, {
       global: { headers: { Authorization: authHeader } },
@@ -143,10 +147,13 @@ serve(async (req) => {
     const { data: { user }, error: userError } = await anonClient.auth.getUser();
     if (userError || !user) {
       log.warn("auth_invalid", { error: userError?.message });
-      return new Response(JSON.stringify({ error: "Unauthorized" }), {
-        status: 401,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return respostaDeErro({
+  status: 401,
+  codigo: "unauthorized",
+  mensagem: "Unauthorized",
+  headers: corsHeaders,
+  escopo: "ai-agent",
+});
     }
     const userId = user.id;
 
@@ -174,10 +181,13 @@ serve(async (req) => {
         .eq("organization_id", organizationId)
         .maybeSingle();
       if (!membership) {
-        return new Response(JSON.stringify({ error: "not_a_member" }), {
-          status: 403,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
+          return respostaDeErro({
+    status: 403,
+    codigo: "nao_membro",
+    mensagem: "not_a_member",
+    headers: corsHeaders,
+    escopo: "ai-agent",
+  });
       }
     } else {
       const { data: org } = await supabase.rpc("default_org_for_current_user").single();
@@ -192,10 +202,13 @@ serve(async (req) => {
         (org as string | null) ?? (memberRow as { organization_id: string } | null)?.organization_id;
     }
     if (!organizationId) {
-      return new Response(JSON.stringify({ error: "no_organization" }), {
-        status: 403,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return respostaDeErro({
+  status: 403,
+  codigo: "org_ausente",
+  mensagem: "no_organization",
+  headers: corsHeaders,
+  escopo: "ai-agent",
+});
     }
 
     const recusa = await checkFunctionRateLimit(supabase, {
@@ -311,9 +324,19 @@ Se o usuário pedir algo que requer ação (criar workflow, raspar, etc.), descr
     const duration = Math.round(performance.now() - start);
     log.error("request_failed", { error: (err as Error).message, duration_ms: duration });
     return respostaDeErro({
+<<<<<<< HEAD
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",
       detalheInterno: (err as Error).message, escopo: "ai-agent",
     });;
+=======
+  status: 500,
+  codigo: "erro_inesperado",
+  mensagem: "Falha ao processar a solicitacao.",
+  headers: corsHeaders,
+  escopo: "ai-agent",
+  detalheInterno: (err as Error),
+});
+>>>>>>> origin/main
   }
 });

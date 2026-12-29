@@ -10,19 +10,45 @@ const PADRAO = /respostaDeErro/;
 
 // Só pode diminuir: ao migrar uma função, apague o nome daqui.
 const SEM_FORMATO_UNICO = [
+<<<<<<< HEAD
+=======
+  "audit-stream-runner",
+  "auth-rate-limit",
+>>>>>>> origin/main
   "bi-embed",
   "calendar-sync",
   "cnpj-enrich",
+<<<<<<< HEAD
+=======
+  "cnpj-enrich-worker",
+  "cnpj-settings-status",
+>>>>>>> origin/main
   "deliverability-check",
   "email-unsubscribe",
   "email-verify",
+<<<<<<< HEAD
+=======
+  "error-report",
+>>>>>>> origin/main
   "extension-ingest",
   "health",
+<<<<<<< HEAD
+=======
+  "instagram-connection-status",
+  "instagram-enqueue",
+  "instagram-worker",
+>>>>>>> origin/main
   "instagram-worker-health",
   "lusha-cookie-health",
   "lusha-decision-makers",
   "mcp",
   "oracle-cookies-preflight",
+<<<<<<< HEAD
+=======
+  "oracle-enrich-contact",
+  "oracle-pull-crm",
+  "oracle-search-decisors",
+>>>>>>> origin/main
   "profile-avatar",
   "public-api",
   "qa-ingest-run",
@@ -68,6 +94,10 @@ describe("catraca do formato único de erro", () => {
   });
 
   it("a lista de exceções não cresce", () => {
+<<<<<<< HEAD
     expect(SEM_FORMATO_UNICO.length).toBeLessThanOrEqual(25);
+=======
+    expect(SEM_FORMATO_UNICO.length).toBeLessThanOrEqual(56);
+>>>>>>> origin/main
   });
 });

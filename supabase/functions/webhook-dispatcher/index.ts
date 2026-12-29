@@ -4,6 +4,7 @@
 // (etapa 174): host com falha repetida fica de quarentena e para de consumir
 // o lote dos outros clientes.
 
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { lerTextoComTeto, TETO_RESPOSTA_BYTES } from "../_shared/leitura-com-teto.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { assertSafeOutboundUrl, fetchSemSairParaRedeInterna } from "../_shared/ssrf-guard.ts";
@@ -49,9 +50,12 @@ Deno.serve(async (req) => {
   if (!isCron) {
     const authHeader = req.headers.get("Authorization");
     if (!authHeader?.startsWith("Bearer ")) {
-      return new Response(JSON.stringify({ error: "unauthorized" }), {
+            return respostaDeErro({
         status: 401,
-        headers: { ...corsPara(req), "Content-Type": "application/json" },
+        codigo: "unauthorized",
+        mensagem: "unauthorized",
+        headers: corsPara(req),
+        escopo: "webhook-dispatcher",
       });
     }
     const anonClient = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY")!, {
@@ -59,9 +63,12 @@ Deno.serve(async (req) => {
     });
     const { data: { user } } = await anonClient.auth.getUser();
     if (!user) {
-      return new Response(JSON.stringify({ error: "unauthorized" }), {
+            return respostaDeErro({
         status: 401,
-        headers: { ...corsPara(req), "Content-Type": "application/json" },
+        codigo: "unauthorized",
+        mensagem: "unauthorized",
+        headers: corsPara(req),
+        escopo: "webhook-dispatcher",
       });
     }
     authedUserId = user.id;
@@ -95,9 +102,12 @@ Deno.serve(async (req) => {
   // manual de uma entrega especifica (src/hooks/useWebhooks.ts).
   if (authedUserId) {
     if (!deliveryIds) {
-      return new Response(JSON.stringify({ error: "forbidden_bulk_dispatch" }), {
+            return respostaDeErro({
         status: 403,
-        headers: { ...corsPara(req), "Content-Type": "application/json" },
+        codigo: "forbidden_bulk_dispatch",
+        mensagem: "forbidden_bulk_dispatch",
+        headers: corsPara(req),
+        escopo: "webhook-dispatcher",
       });
     }
     const { data: alvo, error: alvoErr } = await supabase
@@ -106,16 +116,30 @@ Deno.serve(async (req) => {
       .eq("id", deliveryIds[0])
       .maybeSingle();
     if (alvoErr) {
+<<<<<<< HEAD
       return respostaDeErro({
         status: 500, codigo: "consulta_falhou",
         mensagem: "Não foi possível concluir a operação.",
         detalheInterno: alvoErr.message, escopo: "webhook-dispatcher",
       });;
+=======
+            return respostaDeErro({
+        status: 500,
+        codigo: "consulta_falhou",
+        mensagem: "Falha ao consultar a entrega.",
+        headers: corsPara(req),
+        detalheInterno: alvoErr,
+        escopo: "webhook-dispatcher",
+      });
+>>>>>>> origin/main
     }
     if (!alvo) {
-      return new Response(JSON.stringify({ error: "delivery_not_found" }), {
+            return respostaDeErro({
         status: 404,
-        headers: { ...corsPara(req), "Content-Type": "application/json" },
+        codigo: "delivery_not_found",
+        mensagem: "delivery_not_found",
+        headers: corsPara(req),
+        escopo: "webhook-dispatcher",
       });
     }
     const { data: podeReenviar, error: permErr } = await supabase.rpc("has_org_role", {
@@ -124,16 +148,30 @@ Deno.serve(async (req) => {
       _min_role: "admin",
     });
     if (permErr) {
+<<<<<<< HEAD
       return respostaDeErro({
         status: 500, codigo: "consulta_falhou",
         mensagem: "Não foi possível concluir a operação.",
         detalheInterno: permErr.message, escopo: "webhook-dispatcher",
       });;
+=======
+            return respostaDeErro({
+        status: 500,
+        codigo: "consulta_falhou",
+        mensagem: "Falha ao consultar a entrega.",
+        headers: corsPara(req),
+        detalheInterno: permErr,
+        escopo: "webhook-dispatcher",
+      });
+>>>>>>> origin/main
     }
     if (!podeReenviar) {
-      return new Response(JSON.stringify({ error: "forbidden_organization" }), {
+            return respostaDeErro({
         status: 403,
-        headers: { ...corsPara(req), "Content-Type": "application/json" },
+        codigo: "forbidden_organization",
+        mensagem: "forbidden_organization",
+        headers: corsPara(req),
+        escopo: "webhook-dispatcher",
       });
     }
   }
@@ -149,11 +187,22 @@ Deno.serve(async (req) => {
 
   const { data: candidates, error: candErr } = await candidatesQ;
   if (candErr) {
+<<<<<<< HEAD
     return respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",
       detalheInterno: candErr.message, escopo: "webhook-dispatcher",
     });;
+=======
+          return respostaDeErro({
+        status: 500,
+        codigo: "consulta_falhou",
+        mensagem: "Falha ao consultar a entrega.",
+        headers: corsPara(req),
+        detalheInterno: candErr,
+        escopo: "webhook-dispatcher",
+      });
+>>>>>>> origin/main
   }
   const candidateIds = (candidates ?? []).map((c) => c.id as string);
 
@@ -171,11 +220,22 @@ Deno.serve(async (req) => {
       .in("status", ["pending", "retrying"])
       .select("*");
     if (claimErr) {
+<<<<<<< HEAD
       return respostaDeErro({
         status: 500, codigo: "consulta_falhou",
         mensagem: "Não foi possível concluir a operação.",
         detalheInterno: claimErr.message, escopo: "webhook-dispatcher",
       });;
+=======
+            return respostaDeErro({
+        status: 500,
+        codigo: "consulta_falhou",
+        mensagem: "Falha ao consultar a entrega.",
+        headers: corsPara(req),
+        detalheInterno: claimErr,
+        escopo: "webhook-dispatcher",
+      });
+>>>>>>> origin/main
     }
     deliveries = claimed ?? [];
   }
