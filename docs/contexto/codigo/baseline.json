@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "73bb276211718ead82ac3e0d8840985dfbdd2677",
+  "commit": "f9131641b2919f80c06bf90b16c3ac8328e2f86f",
   "branch": "main",
-  "data_commit": "2026-12-29T12:53:24Z",
+  "data_commit": "2026-12-29T13:14:53Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f913164",
+    "data": "2026-12-29",
+    "assunto": "feat(empresas): filtro de empresas sem CNPJ e aviso na ficha (E101) (#897)"
+   },
    {
     "sha": "73bb276",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "71aea2f",
     "data": "2026-12-27",
     "assunto": "feat(plano): telas que dizem a verdade, testes e documentos do plano (leva A) (#865)"
-   },
-   {
-    "sha": "8010146",
-    "data": "2026-12-27",
-    "assunto": "chore(integracao): leva à main as entregas do plano de execução (#860)"
    }
   ],
-  "arquivos_mudados_7d": 1019,
+  "arquivos_mudados_7d": 1020,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1113
+    "mudancas": 1118
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -177,11 +177,11 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "pasta": "src/components/automation",
@@ -207,14 +207,18 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "package-lock.json",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 17
    },
    {
@@ -226,15 +230,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-    "mudancas": 16
+    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    "mudancas": 14
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 14
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lux/EditCompanyDialog.tsx",
+    "arquivo": "src/components/lux/CompaniesView.tsx",
     "mudancas": 11
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2236,
   "arquivos_codigo": 1396,
-  "linhas_codigo": 222339,
+  "linhas_codigo": 222404,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -576,7 +576,7 @@
   },
   "src/components": {
    "arquivos": 507,
-   "linhas": 82755
+   "linhas": 82820
   },
   "src/contexts": {
    "arquivos": 10,
@@ -706,7 +706,7 @@
   },
   {
    "arquivo": "src/components/lux/CompaniesView.tsx",
-   "linhas": 731
+   "linhas": 735
   },
   {
    "arquivo": "src/components/automation/WorkflowEditor.tsx",

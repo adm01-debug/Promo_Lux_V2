@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(empresas): filtro de empresas sem CNPJ e aviso na ficha (E101) (#897)",
    "refactor(lusha): E087 — busca avulsa e Oráculo usam o mesmo cliente HTTP (#900)",
    "fix(changelog): uma unica secao [Unreleased] para o guarda voltar a funcionar (#904)",
    "chore(docs): registrar a E012 (matriz de permissoes travada) como concluida (#891)",
-   "test(e054): provar as iniciais no lugar do logo que nunca carrega (#893)",
-   "chore(docs): registrar a E090 (teclado e nomes nos botoes) como concluida (#894)"
+   "test(e054): provar as iniciais no lugar do logo que nunca carrega (#893)"
   ]
  },
  "pr_template": null,

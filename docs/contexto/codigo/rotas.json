@@ -646,6 +646,7 @@
     "manager",
     "menu",
     "navigation",
+    "note",
     "presentation",
     "progressbar",
     "status",
@@ -1495,6 +1496,7 @@
     "img",
     "log",
     "manager",
+    "note",
     "progressbar",
     "status",
     "user"
@@ -3112,6 +3114,7 @@
     "img",
     "log",
     "manager",
+    "note",
     "progressbar",
     "status",
     "user"
@@ -3707,6 +3710,7 @@
     "img",
     "log",
     "manager",
+    "note",
     "progressbar",
     "status",
     "user"
@@ -4302,6 +4306,7 @@
     "img",
     "log",
     "manager",
+    "note",
     "progressbar",
     "status",
     "user"
@@ -5146,6 +5151,7 @@
     "img",
     "log",
     "manager",
+    "note",
     "progressbar",
     "status",
     "user"
@@ -6921,6 +6927,7 @@
     "img",
     "log",
     "manager",
+    "note",
     "progressbar",
     "status",
     "user"
@@ -7585,6 +7592,7 @@
     "img",
     "log",
     "manager",
+    "note",
     "progressbar",
     "status",
     "user"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "73bb276211718ead82ac3e0d8840985dfbdd2677",
+  "sha": "f9131641b2919f80c06bf90b16c3ac8328e2f86f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 12:55 UTC",
+  "generated_at": "2026-12-29 13:21 UTC",
   "files_total": 2261,
   "code_files": 1948,
-  "code_lines": 277228
+  "code_lines": 277293
  },
  "version": "1.3.2",
- "facts_hash": "14710f281e726b1d",
+ "facts_hash": "cd6ef0eb0ee216fe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -49815,7 +49815,7 @@
   {
    "module": "src/components",
    "files": 507,
-   "lines": 82755,
+   "lines": 82820,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -81457,6 +81457,14 @@
    {
     "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
     "name": "as duas situacoes marcadas equivalem a nao filtrar"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+    "name": "empresa sem CNPJ vira filtro de nulo ou string vazia (E101)"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+    "name": "sem o filtro de CNPJ ligado, a consulta nao menciona cnpj"
    },
    {
     "file": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
@@ -132131,7 +132139,7 @@
   },
   "src/components/lux/CompaniesView.tsx": {
    "path": "src/components/lux/CompaniesView.tsx",
-   "lines": 731,
+   "lines": 735,
    "exports": [
     "const CompaniesView"
    ],
@@ -132213,7 +132221,7 @@
   },
   "src/components/lux/CompanyDetailModal.tsx": {
    "path": "src/components/lux/CompanyDetailModal.tsx",
-   "lines": 457,
+   "lines": 469,
    "exports": [
     "const CompanyDetailModal"
    ],
@@ -132258,7 +132266,7 @@
   },
   "src/components/lux/CompanyFilters.tsx": {
    "path": "src/components/lux/CompanyFilters.tsx",
-   "lines": 316,
+   "lines": 343,
    "exports": [
     "interface CompanyFiltersState",
     "const CompanyFilters"
@@ -134136,7 +134144,7 @@
   },
   "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts": {
    "path": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
-   "lines": 142,
+   "lines": 158,
    "is_test": true,
    "rule_comments": [
     "navegador, a pagina 2 passa a filtrar apenas o que veio na pagina 2."
@@ -134152,6 +134160,8 @@
     "cidade cobre o valor exato e o prefixo antes da virgula",
     "situacao enriquecida vira igualdade; pendente aceita falso ou nulo",
     "as duas situacoes marcadas equivalem a nao filtrar",
+    "empresa sem CNPJ vira filtro de nulo ou string vazia (E101)",
+    "sem o filtro de CNPJ ligado, a consulta nao menciona cnpj",
     "faixas de nota viram intervalos; a faixa mais baixa inclui nota nula",
     "combina busca, setor, situacao e nota na mesma consulta"
    ]
@@ -136210,7 +136220,7 @@
   },
   "src/components/lux/companies/companyListFilters.ts": {
    "path": "src/components/lux/companies/companyListFilters.ts",
-   "lines": 139,
+   "lines": 145,
    "exports": [
     "const COLUNA_ORDENACAO",
     "function filtroOuPorTexto",
@@ -172671,10 +172681,25 @@
   }
  },
  "git": {
-  "sha": "73bb276211718ead82ac3e0d8840985dfbdd2677",
+  "sha": "f9131641b2919f80c06bf90b16c3ac8328e2f86f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "f913164",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(empresas): filtro de empresas sem CNPJ e aviso na ficha (E101) (#897)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "src/components/lux/CompaniesView.tsx",
+     "src/components/lux/CompanyDetailModal.tsx",
+     "src/components/lux/CompanyFilters.tsx",
+     "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+     "src/components/lux/companies/companyListFilters.ts"
+    ]
+   },
    {
     "sha": "73bb276",
     "date": "2026-12-29",
@@ -173590,27 +173615,16 @@
     "files": [
      "src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts"
     ]
-   },
-   {
-    "sha": "199cb6c",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore(front): remover sobras de tela sem uso (E096) (#819)",
-    "files": [
-     "src/components/lux/command-palette/commandPaletteData.ts",
-     "src/hooks/useLeadScores.ts",
-     "src/hooks/useLostReasons.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    19
+    20
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    14
+    15
    ],
    [
     "supabase/functions/lusha-search/index.ts",
@@ -173627,6 +173641,10 @@
    [
     "src/pages/Monitoring.tsx",
     3
+   ],
+   [
+    "src/components/lux/CompanyDetailModal.tsx",
+    2
    ],
    [
     "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
@@ -173678,10 +173696,6 @@
    ],
    [
     "src/components/lux/lusha/oraculo/types.ts",
-    2
-   ],
-   [
-    "graphify-out/GRAPH_REPORT.md",
     2
    ]
   ]

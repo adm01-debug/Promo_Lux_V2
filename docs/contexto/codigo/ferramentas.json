@@ -686,7 +686,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 131
+   "linhas": 134
   },
   {
    "arquivo": "CLAUDE.md",
@@ -1906,6 +1906,10 @@
    },
    {
     "papel": "navigation",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "note",
     "ocorrencias": 1
    },
    {

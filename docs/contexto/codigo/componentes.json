@@ -972,7 +972,7 @@
     "CompaniesView"
    ],
    "export_default": null,
-   "linhas": 731,
+   "linhas": 735,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",
@@ -1177,7 +1177,7 @@
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 457,
+   "linhas": 469,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -1203,7 +1203,7 @@
     "CompanyFiltersState"
    ],
    "export_default": null,
-   "linhas": 316,
+   "linhas": 343,
    "dominio": "components/lux",
    "hooks_locais": [
     "useIsMobile"

@@ -164,7 +164,7 @@
    "modulo": "components/lux",
    "arquivos": 319,
    "testes": 146,
-   "linhas": 64673,
+   "linhas": 64722,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -763,6 +763,7 @@
     "manager",
     "menu",
     "navigation",
+    "note",
     "presentation",
     "progressbar",
     "region",
@@ -1839,6 +1840,7 @@
     "log",
     "manager",
     "menu",
+    "note",
     "progressbar",
     "status",
     "user"
@@ -2553,6 +2555,7 @@
     "img",
     "log",
     "manager",
+    "note",
     "progressbar",
     "status",
     "user"
@@ -3468,6 +3471,7 @@
     "manager",
     "menu",
     "navigation",
+    "note",
     "presentation",
     "progressbar",
     "separator",

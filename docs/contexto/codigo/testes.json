@@ -461,13 +461,13 @@
   {
    "arquivo": "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
    "tipo": "unit",
-   "linhas": 142,
+   "linhas": 158,
    "testa": [
     "src/components/lux/CompanyFilters.tsx",
     "src/components/lux/companies/companyListFilters.ts",
     "src/components/lux/company-filters-utils.ts"
    ],
-   "casos": 11
+   "casos": 13
   },
   {
    "arquivo": "src/components/lux/__tests__/CompaniesView.test.tsx",
