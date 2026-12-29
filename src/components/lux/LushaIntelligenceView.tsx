@@ -34,18 +34,15 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import {
-  Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
-} from "@/components/ui/table";
 import { toast } from "@/hooks/use-toast";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 // ── Tipos, constantes e componentes extraídos (R30 — refactor safety) ──
 import { DEPT_GROUPS } from "@/components/lux/lusha/constants";
-import { StatusBadge } from "@/components/lux/lusha/StatusBadge";
 import { DecisionMakersGrid } from "@/components/lux/lusha/DecisionMakersGrid";
 import { SessionsPanel } from "@/components/lux/lusha/SessionsPanel";
+import { ResultadosDaBuscaTab } from "@/components/lux/lusha/ResultadosDaBuscaTab";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { DetailsModal, type DetailsModalState } from "@/components/lux/lusha/DetailsModal";
 import type {
@@ -2026,82 +2023,14 @@ export const LushaIntelligenceView = () => {
           </TabsContent>
         )}
 
-        <TabsContent value="results">
-          <Card className="border-border/60 bg-card/60 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="text-base">
-                {lastResult
-                  ? `Decisores de ${lastResult.company_resolved}`
-                  : activeSessionId
-                    ? "Decisores da última sessão"
-                    : "Nenhuma busca ainda"}
-              </CardTitle>
-              {lastResult?.departments_skipped && lastResult.departments_skipped.length > 0 && (
-                <CardDescription className="text-warning-text">
-                  Departamentos não mapeados: {lastResult.departments_skipped.join(", ")}
-                </CardDescription>
-              )}
-            </CardHeader>
-            <CardContent>
-              {loadingContacts ? (
-                <div className="flex items-center justify-center py-12 text-muted-foreground">
-                  <Loader2 className="h-5 w-5 animate-spin mr-2" />
-                  Carregando contatos...
-                </div>
-              ) : contacts.length === 0 ? (
-                <div className="text-center py-12 text-muted-foreground text-sm">
-                  Execute uma busca para ver decisores aqui.
-                </div>
-              ) : (
-                <div className="rounded-lg border border-border/50 overflow-hidden">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Nome</TableHead>
-                        <TableHead>Cargo</TableHead>
-                        <TableHead>Departamento</TableHead>
-                        <TableHead>LinkedIn</TableHead>
-                        <TableHead className="text-right">Status</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {contacts.map((c) => (
-                        <TableRow key={c.id}>
-                          <TableCell className="font-medium">{c.full_name}</TableCell>
-                          <TableCell className="text-muted-foreground">{c.job_title ?? "—"}</TableCell>
-                          <TableCell>
-                            {c.department_pt ? (
-                              <Badge variant="outline" className="border-border/50">
-                                {c.department_pt}
-                              </Badge>
-                            ) : "—"}
-                          </TableCell>
-                          <TableCell>
-                            {c.linkedin_url ? (
-                              <a
-                                href={c.linkedin_url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-primary hover:underline text-sm"
-                              >
-                                Perfil <ExternalLink className="h-3 w-3" />
-                              </a>
-                            ) : (
-                              <span className="text-muted-foreground text-sm">—</span>
-                            )}
-                          </TableCell>
-                          <TableCell className="text-right">
-                            <StatusBadge status={c.enrichment_status} />
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
+          <TabsContent value="results">
+            <ResultadosDaBuscaTab
+              lastResult={lastResult}
+              activeSessionId={activeSessionId}
+              loadingContacts={loadingContacts}
+              contacts={contacts}
+            />
+          </TabsContent>
 
         <TabsContent value="history">
           <SessionsPanel />
