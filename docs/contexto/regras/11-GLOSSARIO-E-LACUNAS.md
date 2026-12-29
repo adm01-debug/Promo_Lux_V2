@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3032387a94` · branch `main` · 2026-12-29 04:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `41e7055990` · branch `main` · 2026-12-29 04:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -200,6 +200,7 @@
 | `StatusConsentimento` (TS) | concedido \| revogado |  | `src/hooks/useConsentimento.ts` |
 | `FINALIDADES` (TS) | "marketing_email", "marketing_whatsapp", "marketing_sms", "enriquecimento", "analytics", "compartilhamento_terceiros", |  | `src/hooks/useConsentimento.ts` |
 | `AlertSeverity` (TS) | critical \| warning \| ok |  | `src/hooks/useDbHealth.ts` |
+| `CAMPOS_RESTAURAVEIS_DA_TAREFA` (TS) | "deal_id", "title", "description", "due_at", "remind_at", "priority", "assigned_to", "recurrence", "completed", "completed_at", "snoozed_until", |  | `src/hooks/useDeals.ts` |
 | `DlqQueueKind` (TS) | scrape \| web |  | `src/hooks/useDlqAlertSettings.ts` |
 | `DlqHealthSeverity` (TS) | critical \| warning \| ok |  | `src/hooks/useDlqHealth.ts` |
 | `DlqMotor` (TS) | instagram \| web |  | `src/hooks/useDlqReplay.ts` |
@@ -306,8 +307,7 @@
 | `Provedor` (TS) | gmail \| outlook |  | `supabase/functions/calendar-sync/calendario.ts` |
 | `ACOES` (TS) | "push", "pull", "both" |  | `supabase/functions/calendar-sync/schema.ts` |
 | `PROVIDERS` (TS) | "gmail", "outlook" |  | `supabase/functions/email-oauth-callback/schema.ts` |
-| `PROVEDORES` (TS) | "gmail", "outlook" |  | `supabase/functions/email-oauth-connect/schema.ts` |
-| … +13 linhas — lista completa em `context.json` | | | |
+| … +14 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

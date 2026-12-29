@@ -290,7 +290,7 @@
     "src/hooks/useConfirmarAcao.ts",
     "src/pages/Monitoring.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/unsaved-changes-context.ts",
@@ -1090,7 +1090,7 @@
    "usado_por_arquivos": [
     "src/App.tsx"
    ],
-   "coberto_por_testes": 17
+   "coberto_por_testes": 18
   },
   {
    "arquivo": "src/hooks/useConfirmarAcao.ts",
@@ -1107,20 +1107,32 @@
     "useConfirm"
    ],
    "canais_realtime": [],
-   "usado_por": 13,
+   "usado_por": 25,
    "usado_por_arquivos": [
+    "src/components/lux/AIAgentView.tsx",
     "src/components/lux/CampaignsView.tsx",
+    "src/components/lux/GmapsScraperView.tsx",
     "src/components/lux/ICPConfigView.tsx",
     "src/components/lux/IntentSignalsView.tsx",
     "src/components/lux/ScrapeResultsView.tsx",
+    "src/components/lux/WorkflowsView.tsx",
+    "src/components/lux/analytics/GoalsTab.tsx",
+    "src/components/lux/analytics/SatisfactionTab.tsx",
+    "src/components/lux/analytics/ScheduledReportsTab.tsx",
+    "src/components/lux/campaigns/EmailTemplatesTab.tsx",
     "src/components/lux/deals/LostReasonsDialog.tsx",
     "src/components/lux/integrations/ApiKeysPanel.tsx",
     "src/components/lux/integrations/BiEmbedPanel.tsx",
+    "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
     "src/components/lux/integrations/WebhooksPanel.tsx",
+    "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
     "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
+    "src/components/lux/monitoring/ScrapeQueuePanel.tsx",
+    "src/components/lux/organizations/TeamsSection.tsx",
     "src/components/lux/settings/ActiveSessionsPanel.tsx",
     "src/components/lux/settings/IpAllowlistPanel.tsx",
     "src/components/lux/settings/PushNotificationsPanel.tsx",
+    "src/components/lux/settings/RestosDeEmpresaApagadaCard.tsx",
     "src/components/lux/settings/WarmupPanel.tsx"
    ],
    "coberto_por_testes": 0
@@ -1292,7 +1304,7 @@
     "useDealTasks",
     "useDeals"
    ],
-   "linhas": 454,
+   "linhas": 523,
    "dominio": "hooks",
    "tabelas": [
     "deal_activities",
@@ -1327,7 +1339,7 @@
     "src/lib/demoDealModelo.ts",
     "src/lib/demoDeals.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/useDlqAlertSettings.ts",

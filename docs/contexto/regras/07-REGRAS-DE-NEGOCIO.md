@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3032387a94` · branch `main` · 2026-12-29 04:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `41e7055990` · branch `main` · 2026-12-29 04:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1473,6 +1473,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | StatusConsentimento | concedido \| revogado | `src/hooks/useConsentimento.ts` |
 | FINALIDADES | "marketing_email", "marketing_whatsapp", "marketing_sms", "enriquecimento", "analytics", "compartilhamento_terceiros", | `src/hooks/useConsentimento.ts` |
 | AlertSeverity | critical \| warning \| ok | `src/hooks/useDbHealth.ts` |
+| CAMPOS_RESTAURAVEIS_DA_TAREFA | "deal_id", "title", "description", "due_at", "remind_at", "priority", "assigned_to", "recurrence", "completed", "completed_at", "snoozed_until", | `src/hooks/useDeals.ts` |
 | DlqQueueKind | scrape \| web | `src/hooks/useDlqAlertSettings.ts` |
 | DlqHealthSeverity | critical \| warning \| ok | `src/hooks/useDlqHealth.ts` |
 | DlqMotor | instagram \| web | `src/hooks/useDlqReplay.ts` |
@@ -3463,6 +3464,7 @@ _nenhum item encontrado_
 | Não foi possível atualizar a tarefa | `src/hooks/useDeals.ts` |
 | Não foi possível criar a tarefa | `src/hooks/useDeals.ts` |
 | Não foi possível criar as etapas padrão do funil | `src/hooks/useDeals.ts` |
+| Não foi possível desfazer | `src/hooks/useDeals.ts` |
 | Não foi possível remover | `src/hooks/useDeals.ts` |
 | Não foi possível remover a tarefa | `src/hooks/useDeals.ts` |
 | Não foi possível remover o negócio | `src/hooks/useDeals.ts` |
@@ -3480,8 +3482,7 @@ _nenhum item encontrado_
 | Falha ao adicionar | `src/hooks/useIpAllowlist.ts` |
 | Falha ao alterar | `src/hooks/useIpAllowlist.ts` |
 | Falha ao remover | `src/hooks/useIpAllowlist.ts` |
-| Organização não selecionada | `src/hooks/useIpAllowlist.ts` |
-| … +211 linhas — lista completa em `context.json` | |
+| … +212 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3526,7 +3527,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (3953 testes em 473 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3966 testes em 477 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3768,6 +3769,7 @@ _nenhum item encontrado_
 | `src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx` | 6 | ChecklistPrimeirosPassos · mostra o progresso e os passos pendentes · leva para a tela do passo ao clicar · some quando todos os passos estão concluídos … |
 | `src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx` | 6 | MemberRow — suspensao de vinculo · mostra o selo Suspenso quando scim_active = false · nao mostra o selo Suspenso com vinculo ativo · pede suspensao (ativo=false) ao clicar com vinculo ativo … |
 | `src/components/lux/settings/__tests__/AvatarUploader.test.tsx` | 6 | AvatarUploader (F25) · manda a imagem para a edge function e grava a URL devolvida no perfil · recusa formato fora da lista sem chamar a funcao · recusa arquivo acima de 2 MB … |
+| `src/hooks/__tests__/desfazerTarefa.test.ts` | 6 | tarefaParaReinserir · devolve a tarefa com tudo o que a pessoa preencheu · nao manda id nem created_at: quem gera é o banco · tarefa concluida volta concluida, com a data original … |
 | `src/hooks/__tests__/useDemoDealData.test.ts` | 6 | negocios no modo demonstracao · lista o historico de exemplo sem exigir sessao · negocio sem historico de exemplo devolve lista vazia, nao undefined · adicionar atividade na demonstracao nao grava no banco e aparece na sessao … |
 | `src/hooks/__tests__/useScrapeQueueJobs.test.ts` | 6 | useScrapeQueueJobs · usa o prefixo que o realtime de scrape_jobs invalida · nao consulta quando nenhuma tarefa tem job ligado · deduplica e ordena os ids para a chave nao variar com a ordem da fila … |
 | `src/hooks/__tests__/useSidebarState.test.ts` | 6 | useSidebarState · starts expanded by default · toggles collapse state · persists collapsed state to localStorage … |
@@ -3829,8 +3831,7 @@ _nenhum item encontrado_
 | `src/components/lux/settings/__tests__/ExposicaoDeVisitanteCard.test.tsx` | 5 | ExposicaoDeVisitanteCard (A-016) · diz que nada esta aberto quando a contagem e zero · acusa tabela legivel sem login e lista o nome · acusa tabela gravavel sem login … |
 | `src/components/lux/settings/__tests__/OrgMfaPolicyPanel.test.tsx` | 5 | OrgMfaPolicyPanel — exigencia de segundo fator por organizacao · mostra o estado desligado e o interruptor liberado para o admin · mostra a exigencia ligada quando a organizacao ja exige · bloqueia o interruptor para quem nao e administrador e explica o motivo … |
 | `src/components/lux/settings/__tests__/RestosDeEmpresaApagadaCard.test.tsx` | 5 | RestosDeEmpresaApagadaCard (A-030) · mostra quantos restos existem e em quais tabelas · limpa sob clique e informa o que foi tratado · sem resto, nao oferece limpeza … |
-| `src/hooks/__tests__/motivoDeFalhaAoCriarMeta.test.ts` | 5 | motivoDeFalhaAoCriarMeta (A-118) · explica meta repetida · explica recusa de permissão em vez de mostrar o erro do Postgres · explica sessão perdida quando o autor da meta vem vazio … |
-| … +173 linhas — lista completa em `context.json` | | |
+| … +177 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3948,6 +3949,7 @@ _nenhum item encontrado_
 | * Negocio esperando o motivo da perda antes de entrar numa etapa de perdido. */ | `src/components/lux/DealsView.tsx` |
 | depois da escolha. Um negocio ja perdido que recebe o motivo nao | `src/components/lux/DealsView.tsx` |
 | Validação imediata ao abrir: se a org do registro não bate com a | `src/components/lux/EditCompanyDialog.tsx` |
+| A-094: excluir raspagem não pode acontecer num clique só. | `src/components/lux/GmapsScraperView.tsx` |
 | a tela não tem como saber se o limite cortou algo. | `src/components/lux/IntentSignalsView.tsx` |
 | ── Tempo médio por domínio (apenas buscas concluídas com sucesso) ── | `src/components/lux/LushaIntelligenceView.tsx` |
 | ── Auto-retry de buscas falhadas (respeita fila + rate-limit) ── | `src/components/lux/LushaIntelligenceView.tsx` |
@@ -4226,5 +4228,4 @@ _nenhum item encontrado_
 | * `fetch` com prazo. Em vez de esperar para sempre, rejeita com | `supabase/functions/_shared/fetch-timeout.ts` |
 | `estourouPrazo` é a prova de que o aborto veio do nosso prazo, e não de | `supabase/functions/_shared/fetch-timeout.ts` |
 | `json.result as T` são **conversão de tipo**, não validação — o TypeScript | `supabase/functions/_shared/forma-resposta.ts` |
-| * Parser CSV mínimo RFC 4180 — trata aspas e vírgulas dentro de campos. | `supabase/functions/_shared/gmaps-mapper.ts` |
-| … +328 linhas — lista completa em `context.json` | |
+| … +329 linhas — lista completa em `context.json` | |

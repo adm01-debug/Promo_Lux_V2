@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (424)",
+   "co-localizado (__tests__) (428)",
    "co-localizado (*.test) (29)",
    "e2e/ (19)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ux): desfazer ao excluir tarefa e confirmacao antes de apagar (E091 / A-094) (#769)",
    "chore(plano): E090 e E091 concluídas (#817)",
    "chore: inventario do estado real [auto] (#875)",
    "chore: atualiza o grafo do Graphify [auto] (#871)",
-   "feat(plano): telas que dizem a verdade, testes e documentos do plano (leva A) (#865)",
-   "chore(integracao): leva à main as entregas do plano de execução (#860)"
+   "feat(plano): telas que dizem a verdade, testes e documentos do plano (leva A) (#865)"
   ]
  },
  "pr_template": null,

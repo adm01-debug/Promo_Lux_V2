@@ -2189,6 +2189,8 @@
     "useActiveOrganization",
     "useAuth",
     "useCallback",
+    "useConfirm",
+    "useConfirmarAcao",
     "useContext",
     "useCreateInvite",
     "useCreateOrganization",
@@ -2214,6 +2216,8 @@
    "hooks_locais": [
     "useActiveOrganization",
     "useAuth",
+    "useConfirm",
+    "useConfirmarAcao",
     "useCreateInvite",
     "useCreateOrganization",
     "useDeleteOrganization",
@@ -2254,7 +2258,7 @@
     "agent",
     "user"
    ],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 20
   },
   {
    "id": "analytics",
@@ -2266,8 +2270,11 @@
     "useAnalyticsData",
     "useAtribuicao",
     "useAuth",
+    "useCallback",
     "useCan",
     "useCohort",
+    "useConfirm",
+    "useConfirmarAcao",
     "useContext",
     "useCreateGoal",
     "useCreateInvite",
@@ -2314,6 +2321,8 @@
     "useAuth",
     "useCan",
     "useCohort",
+    "useConfirm",
+    "useConfirmarAcao",
     "useCreateGoal",
     "useCreateInvite",
     "useCreateOrganization",
@@ -2394,7 +2403,7 @@
     "sdr",
     "viewer"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 64
   },
   {
    "id": "automations",
@@ -5363,6 +5372,8 @@
     "useAuth",
     "useCallback",
     "useCan",
+    "useConfirm",
+    "useConfirmarAcao",
     "useContext",
     "useCreateInvite",
     "useCreateOrganization",
@@ -5406,6 +5417,8 @@
     "useActiveOrganization",
     "useAuth",
     "useCan",
+    "useConfirm",
+    "useConfirmarAcao",
     "useCreateInvite",
     "useCreateOrganization",
     "useCrmPull",
@@ -5487,7 +5500,7 @@
     "status",
     "viewer"
    ],
-   "arquivos_puxados": 59
+   "arquivos_puxados": 61
   },
   {
    "id": "map",
@@ -5715,6 +5728,9 @@
    "hooks": [
     "useActiveOrganization",
     "useAuth",
+    "useCallback",
+    "useConfirm",
+    "useConfirmarAcao",
     "useContext",
     "useCreateInvite",
     "useCreateOrganization",
@@ -5745,6 +5761,8 @@
    "hooks_locais": [
     "useActiveOrganization",
     "useAuth",
+    "useConfirm",
+    "useConfirmarAcao",
     "useCreateInvite",
     "useCreateOrganization",
     "useDeleteOrganization",
@@ -5794,7 +5812,7 @@
     "admin",
     "button"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 47
   },
   {
    "id": "recycle-bin",

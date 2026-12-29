@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 487,
+ "total": 492,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 464
+  "unit": 469
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 424
+   "arquivos": 428
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -26,7 +26,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 14
+   "arquivos": 15
   }
  ],
  "arquivos": [
@@ -345,6 +345,13 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/lux/__tests__/a11y.destrutivo.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/lux/__tests__/AIAgentView.stream.test.ts",
    "tipo": "unit",
    "linhas": 30,
@@ -607,6 +614,16 @@
    "casos": 4
   },
   {
+   "arquivo": "src/components/lux/__tests__/ConfirmacaoTelasRestantes.test.tsx",
+   "tipo": "unit",
+   "linhas": 96,
+   "testa": [
+    "src/components/lux/analytics/ScheduledReportsTab.tsx",
+    "src/hooks/useConfirm.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx",
    "tipo": "unit",
    "linhas": 69,
@@ -859,7 +876,7 @@
   {
    "arquivo": "src/components/lux/__tests__/MutationsErroAviso.test.tsx",
    "tipo": "unit",
-   "linhas": 338,
+   "linhas": 340,
    "testa": [
     "src/components/lux/CampaignsView.tsx",
     "src/components/lux/IntentSignalsView.tsx",
@@ -930,7 +947,7 @@
   {
    "arquivo": "src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx",
    "tipo": "unit",
-   "linhas": 51,
+   "linhas": 56,
    "testa": [
     "src/components/lux/analytics/ScheduledReportsTab.tsx"
    ],
@@ -1047,7 +1064,7 @@
   {
    "arquivo": "src/components/lux/__tests__/WorkflowsView.test.tsx",
    "tipo": "unit",
-   "linhas": 106,
+   "linhas": 109,
    "testa": [
     "src/components/lux/WorkflowsView.tsx",
     "src/components/ui/tooltip.tsx"
@@ -1463,7 +1480,7 @@
   {
    "arquivo": "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
    "tipo": "unit",
-   "linhas": 221,
+   "linhas": 224,
    "testa": [
     "src/components/lux/EnrichmentFunnel.tsx",
     "src/components/lux/monitoring/ChaosEngineeringPanel.tsx",
@@ -1688,7 +1705,7 @@
   {
    "arquivo": "src/components/lux/settings/__tests__/RestosDeEmpresaApagadaCard.test.tsx",
    "tipo": "unit",
-   "linhas": 86,
+   "linhas": 89,
    "testa": [
     "src/components/lux/settings/RestosDeEmpresaApagadaCard.tsx"
    ],
@@ -1765,6 +1782,24 @@
     "src/hooks/useMembershipAuditLog.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/desfazerTarefa.test.ts",
+   "tipo": "unit",
+   "linhas": 103,
+   "testa": [
+    "src/hooks/useDeals.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/hooks/__tests__/desfazerTarefaHook.test.tsx",
+   "tipo": "unit",
+   "linhas": 176,
+   "testa": [
+    "src/hooks/useDeals.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/motivoDeFalhaAoCriarMeta.test.ts",
@@ -3110,6 +3145,15 @@
     "src/pages/PrivacyPolicy.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/confirmarAceitando.tsx",
+   "tipo": "unit",
+   "linhas": 22,
+   "testa": [
+    "src/hooks/confirm-context.ts"
+   ],
+   "casos": 0
   },
   {
    "arquivo": "src/test/e2e-specs-com-executor.test.ts",
@@ -4586,7 +4630,7 @@
   "src/components/lux/analytics/GoalsTab.tsx": 1,
   "src/components/lux/analytics/LeaderboardTab.tsx": 1,
   "src/components/lux/analytics/SatisfactionTab.tsx": 1,
-  "src/components/lux/analytics/ScheduledReportsTab.tsx": 1,
+  "src/components/lux/analytics/ScheduledReportsTab.tsx": 2,
   "src/components/lux/auth/VerificacaoAntirrobo.tsx": 1,
   "src/components/lux/automations/AutomationsRealtimeView.tsx": 1,
   "src/components/lux/automations/CompanyAutomationTable.tsx": 1,
@@ -4689,7 +4733,7 @@
   "src/contexts/active-org-context.ts": 4,
   "src/contexts/auth-context.ts": 1,
   "src/contexts/demo-context.ts": 2,
-  "src/hooks/confirm-context.ts": 1,
+  "src/hooks/confirm-context.ts": 2,
   "src/hooks/unsaved-changes-context.ts": 1,
   "src/hooks/use-mobile.tsx": 1,
   "src/hooks/use-toast.ts": 1,
@@ -4704,12 +4748,12 @@
   "src/hooks/useCircuitBreakers.ts": 1,
   "src/hooks/useCnpjAutoEnrichSetting.ts": 1,
   "src/hooks/useCnpjEnrichFailures.ts": 2,
-  "src/hooks/useConfirm.tsx": 17,
+  "src/hooks/useConfirm.tsx": 18,
   "src/hooks/useConsentimento.ts": 1,
   "src/hooks/useDashboardData.ts": 3,
   "src/hooks/useDashboardSparklines.ts": 2,
   "src/hooks/useDbHealth.ts": 2,
-  "src/hooks/useDeals.ts": 3,
+  "src/hooks/useDeals.ts": 5,
   "src/hooks/useDlqHealth.ts": 3,
   "src/hooks/useDlqReplay.ts": 1,
   "src/hooks/useDsar.ts": 1,

@@ -156,10 +156,11 @@
     "AIAgentView"
    ],
    "export_default": null,
-   "linhas": 297,
+   "linhas": 306,
    "dominio": "components/lux",
    "hooks_locais": [
-    "useActiveOrganization"
+    "useActiveOrganization",
+    "useConfirmarAcao"
    ],
    "tabelas": [
     "agent_chat_messages"
@@ -280,11 +281,12 @@
     "GoalsTab"
    ],
    "export_default": null,
-   "linhas": 348,
+   "linhas": 357,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
     "useCan",
+    "useConfirmarAcao",
     "useCreateGoal",
     "useDeleteGoal",
     "useOrgMembers",
@@ -334,9 +336,10 @@
     "SatisfactionTab"
    ],
    "export_default": null,
-   "linhas": 235,
+   "linhas": 244,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useConfirmarAcao",
     "useCreateSurvey",
     "useCreateSurveyInvite",
     "useDeleteSurvey",
@@ -354,9 +357,10 @@
     "ScheduledReportsTab"
    ],
    "export_default": null,
-   "linhas": 383,
+   "linhas": 392,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useConfirmarAcao",
     "useScheduledReports"
    ],
    "tabelas": [],
@@ -812,9 +816,10 @@
     "EmailTemplatesTab"
    ],
    "export_default": null,
-   "linhas": 302,
+   "linhas": 311,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useConfirmarAcao",
     "useDeleteEmailTemplate",
     "useDuplicateEmailTemplate",
     "useEmailTemplateStats",
@@ -1707,11 +1712,12 @@
     "GmapsScraperView"
    ],
    "export_default": null,
-   "linhas": 497,
+   "linhas": 510,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",
-    "useAuth"
+    "useAuth",
+    "useConfirmarAcao"
    ],
    "tabelas": [],
    "edges": [],
@@ -1823,7 +1829,7 @@
     "BiEmbedPanel"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 309,
    "dominio": "components/lux",
    "hooks_locais": [
     "useBiEmbedTokens",
@@ -1998,9 +2004,10 @@
     "OAuthSnapshotsPanel"
    ],
    "export_default": null,
-   "linhas": 333,
+   "linhas": 342,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useConfirmarAcao",
     "useDeleteOAuthSnapshot",
     "useOAuthSandboxSnapshots",
     "usePermissions",
@@ -2272,9 +2279,10 @@
     "OrgCreditBudgetCard"
    ],
    "export_default": null,
-   "linhas": 136,
+   "linhas": 145,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useConfirmarAcao",
     "useOrgCreditBudget",
     "usePermissions",
     "useResetOnChange"
@@ -3048,9 +3056,10 @@
     "ScrapeQueuePanel"
    ],
    "export_default": null,
-   "linhas": 277,
+   "linhas": 286,
    "dominio": "components/lux",
    "hooks_locais": [
+    "useConfirmarAcao",
     "useDeadLetterQueue",
     "usePurgeDeadLetter",
     "useReplayDeadLetter",
@@ -3525,10 +3534,11 @@
     "TeamsSection"
    ],
    "export_default": null,
-   "linhas": 356,
+   "linhas": 372,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
+    "useConfirmarAcao",
     "useToast"
    ],
    "tabelas": [
@@ -4150,9 +4160,11 @@
     "RestosDeEmpresaApagadaCard"
    ],
    "export_default": null,
-   "linhas": 156,
+   "linhas": 165,
    "dominio": "components/lux",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useConfirmarAcao"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -4565,12 +4577,13 @@
     "WorkflowsView"
    ],
    "export_default": null,
-   "linhas": 384,
+   "linhas": 393,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",
     "useActiveOrganization",
     "useCan",
+    "useConfirmarAcao",
     "useDemo"
    ],
    "tabelas": [

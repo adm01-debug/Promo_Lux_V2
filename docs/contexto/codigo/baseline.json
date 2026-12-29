@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3032387a94f510840f3c2afa57c2d0d3315f5101",
+  "commit": "41e7055990010219816d50ca6ab7b744331c13aa",
   "branch": "main",
-  "data_commit": "2026-12-29T04:15:09Z",
+  "data_commit": "2026-12-29T04:49:32Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "41e7055",
+    "data": "2026-12-29",
+    "assunto": "feat(ux): desfazer ao excluir tarefa e confirmacao antes de apagar (E091 / A-094) (#769)"
+   },
    {
     "sha": "3032387",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "ab3cf8c",
     "data": "2026-12-25",
     "assunto": "fix(painel): cartoes param de afirmar tendencia que nao foi medida (E045) (#761)"
-   },
-   {
-    "sha": "932b9bc",
-    "data": "2026-12-25",
-    "assunto": "fix(empresa): ficha mostra as iniciais no lugar do logo bloqueado (E054 / I05-I15) (#766)"
    }
   ],
-  "arquivos_mudados_7d": 919,
+  "arquivos_mudados_7d": 930,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1068
+    "mudancas": 1088
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 73
+    "mudancas": 75
    },
    {
     "pasta": "src/lib/__tests__",
@@ -181,15 +181,15 @@
    },
    {
     "pasta": "package.json",
-    "mudancas": 21
-   },
-   {
-    "pasta": "package-lock.json",
     "mudancas": 20
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
     "mudancas": 20
+   },
+   {
+    "pasta": "package-lock.json",
+    "mudancas": 19
    },
    {
     "pasta": ".github/workflows/ci.yml",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2202,
-  "arquivos_codigo": 1362,
-  "linhas_codigo": 217112,
+  "arquivos_total": 2207,
+  "arquivos_codigo": 1367,
+  "linhas_codigo": 217800,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 521,
   "cron_jobs": 63,
-  "testes": 487,
+  "testes": 492,
   "workflows": 16,
   "scripts": 95,
   "docs_md": 165
@@ -575,16 +575,16 @@
    "linhas": 332
   },
   "src/components": {
-   "arquivos": 481,
-   "linhas": 78766
+   "arquivos": 483,
+   "linhas": 79084
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 715
   },
   "src/hooks": {
-   "arquivos": 172,
-   "linhas": 21133
+   "arquivos": 174,
+   "linhas": 21481
   },
   "src/integrations": {
    "arquivos": 24,
@@ -603,8 +603,8 @@
    "linhas": 3763
   },
   "src/test": {
-   "arquivos": 5,
-   "linhas": 234
+   "arquivos": 6,
+   "linhas": 256
   },
   "src/tests": {
    "arquivos": 3,
@@ -735,7 +735,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 9,
-  "arquivos_acima_500_linhas": 43
+  "arquivos_acima_500_linhas": 45
  },
  "todos": [
   {

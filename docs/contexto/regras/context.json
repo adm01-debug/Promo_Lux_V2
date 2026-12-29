@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3032387a94f510840f3c2afa57c2d0d3315f5101",
+  "sha": "41e7055990010219816d50ca6ab7b744331c13aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 04:23 UTC",
-  "files_total": 2227,
-  "code_files": 1914,
-  "code_lines": 272001
+  "generated_at": "2026-12-29 04:50 UTC",
+  "files_total": 2232,
+  "code_files": 1919,
+  "code_lines": 272689
  },
  "version": "1.3.2",
- "facts_hash": "30a5813c55dbb4bf",
+ "facts_hash": "a5d4d9f077275245",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -298,9 +298,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 854,
+   ".ts": 856,
    ".sql": 548,
-   ".tsx": 466,
+   ".tsx": 469,
    ".mjs": 33,
    ".py": 7,
    ".js": 5,
@@ -48492,7 +48492,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 481,
+  "components_count": 483,
   "hooks": [
    {
     "name": "useContacts",
@@ -49812,8 +49812,8 @@
   },
   {
    "module": "src/components",
-   "files": 481,
-   "lines": 78766,
+   "files": 483,
+   "lines": 79084,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50071,8 +50071,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 172,
-   "lines": 21133,
+   "files": 174,
+   "lines": 21481,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -50622,14 +50622,16 @@
   },
   {
    "module": "src/test",
-   "files": 5,
-   "lines": 234,
+   "files": 6,
+   "lines": 256,
    "tables": [],
    "exports": [
+    "confirmarAceitando.tsx: ConfirmarAceitando, ConfirmarRecusando",
     "mockFramerMotion.ts: mockFramerMotion",
     "mockSupabaseClient.ts: SupabaseCall, createSupabaseClientMock"
    ],
    "docs": [
+    "confirmarAceitando.tsx: O ConfirmProvider real abre um di?logo e espera clique: em teste, usar o provider real trava qualquer bot?o que pe?a confirma??o. Este provider responde \"sim\" na hora, para que o teste foque no efeito da a??o.",
     "mockFramerMotion.ts: Shared framer-motion mock factory for Vitest. Usage in test files: vi.mock(\"framer-motion\", () => mockFramerMotion()); Supports all motion.* elements including SVG (circle, path, etc.) and all commonly used hooks (useInView, useMotionValue, etc.)."
    ],
    "deps": [
@@ -50639,8 +50641,11 @@
     "react",
     "vitest"
    ],
-   "imports_modules": [],
+   "imports_modules": [
+    "src/hooks"
+   ],
    "file_list": [
+    "src/test/confirmarAceitando.tsx",
     "src/test/e2e-specs-com-executor.test.ts",
     "src/test/example.test.ts",
     "src/test/mockFramerMotion.ts",
@@ -56700,6 +56705,11 @@
     "values": "critical | warning | ok"
    },
    {
+    "file": "src/hooks/useDeals.ts",
+    "name": "CAMPOS_RESTAURAVEIS_DA_TAREFA",
+    "values": "\"deal_id\", \"title\", \"description\", \"due_at\", \"remind_at\", \"priority\", \"assigned_to\", \"recurrence\", \"completed\", \"completed_at\", \"snoozed_until\","
+   },
+   {
     "file": "src/hooks/useDlqAlertSettings.ts",
     "name": "DlqQueueKind",
     "values": "scrape | web"
@@ -58431,6 +58441,10 @@
    },
    {
     "file": "src/hooks/useDeals.ts",
+    "msg": "Não foi possível desfazer"
+   },
+   {
+    "file": "src/hooks/useDeals.ts",
     "msg": "Não foi possível remover"
    },
    {
@@ -59584,6 +59598,10 @@
    {
     "file": "src/components/lux/EditCompanyDialog.tsx",
     "text": "Validação imediata ao abrir: se a org do registro não bate com a"
+   },
+   {
+    "file": "src/components/lux/GmapsScraperView.tsx",
+    "text": "A-094: excluir raspagem não pode acontecer num clique só."
    },
    {
     "file": "src/components/lux/IntentSignalsView.tsx",
@@ -81358,6 +81376,14 @@
     "name": "sair dos outros dispositivos também pergunta"
    },
    {
+    "file": "src/components/lux/__tests__/ConfirmacaoTelasRestantes.test.tsx",
+    "name": "confirmação em ação destrutiva — telas restantes (E091)"
+   },
+   {
+    "file": "src/components/lux/__tests__/ConfirmacaoTelasRestantes.test.tsx",
+    "name": "excluir relatório agendado: cancela sem apagar e nomeia o relatório"
+   },
+   {
     "file": "src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx",
     "name": "ConnectionStatus - tempo real (F29)"
    },
@@ -82372,6 +82398,14 @@
    {
     "file": "src/components/lux/__tests__/a11y.botoes.test.ts",
     "name": "nenhum botão de ícone fica sem aria-label ou title"
+   },
+   {
+    "file": "src/components/lux/__tests__/a11y.destrutivo.test.ts",
+    "name": "ação destrutiva não dispara mutação direto no clique (A-094 / E091)"
+   },
+   {
+    "file": "src/components/lux/__tests__/a11y.destrutivo.test.ts",
+    "name": "nenhum botão Remover/Excluir/Apagar chama mutate sem confirmação"
    },
    {
     "file": "src/components/lux/__tests__/company-filters-utils.test.ts",
@@ -84132,6 +84166,42 @@
    {
     "file": "src/hooks/__tests__/contagemTotalListas.test.ts",
     "name": "$nome cai para o que foi carregado quando o servidor nao manda contagem"
+   },
+   {
+    "file": "src/hooks/__tests__/desfazerTarefa.test.ts",
+    "name": "tarefaParaReinserir"
+   },
+   {
+    "file": "src/hooks/__tests__/desfazerTarefa.test.ts",
+    "name": "devolve a tarefa com tudo o que a pessoa preencheu"
+   },
+   {
+    "file": "src/hooks/__tests__/desfazerTarefa.test.ts",
+    "name": "nao manda id nem created_at: quem gera é o banco"
+   },
+   {
+    "file": "src/hooks/__tests__/desfazerTarefa.test.ts",
+    "name": "tarefa concluida volta concluida, com a data original"
+   },
+   {
+    "file": "src/hooks/__tests__/desfazerTarefa.test.ts",
+    "name": "campos opcionais vazios viram null em vez de sumirem"
+   },
+   {
+    "file": "src/hooks/__tests__/desfazerTarefa.test.ts",
+    "name": "a lista de campos cobertos inclui tudo o que o insert já gravava antes"
+   },
+   {
+    "file": "src/hooks/__tests__/desfazerTarefaHook.test.tsx",
+    "name": "useDealTasks — desfazer"
+   },
+   {
+    "file": "src/hooks/__tests__/desfazerTarefaHook.test.tsx",
+    "name": "avisa com Desfazer e reinsere a tarefa quando a pessoa desfaz"
+   },
+   {
+    "file": "src/hooks/__tests__/desfazerTarefaHook.test.tsx",
+    "name": "falha do banco ao restaurar não some em silêncio"
    },
    {
     "file": "src/hooks/__tests__/motivoDeFalhaAoCriarMeta.test.ts",
@@ -130798,7 +130868,7 @@
   },
   "src/components/lux/AIAgentView.tsx": {
    "path": "src/components/lux/AIAgentView.tsx",
-   "lines": 297,
+   "lines": 306,
    "exports": [
     "const AIAgentView"
    ],
@@ -131757,7 +131827,7 @@
   },
   "src/components/lux/GmapsScraperView.tsx": {
    "path": "src/components/lux/GmapsScraperView.tsx",
-   "lines": 497,
+   "lines": 510,
    "exports": [
     "const GmapsScraperView"
    ],
@@ -131838,6 +131908,9 @@
      "value": "pending",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "A-094: excluir raspagem não pode acontecer num clique só."
    ],
    "percents": [
     "transition={{ delay: i * 0.03 }}"
@@ -132943,7 +133016,7 @@
   },
   "src/components/lux/WorkflowsView.tsx": {
    "path": "src/components/lux/WorkflowsView.tsx",
-   "lines": 384,
+   "lines": 393,
    "exports": [
     "const WorkflowsView"
    ],
@@ -133529,6 +133602,15 @@
     "sair dos outros dispositivos também pergunta"
    ]
   },
+  "src/components/lux/__tests__/ConfirmacaoTelasRestantes.test.tsx": {
+   "path": "src/components/lux/__tests__/ConfirmacaoTelasRestantes.test.tsx",
+   "lines": 96,
+   "is_test": true,
+   "tests": [
+    "confirmação em ação destrutiva — telas restantes (E091)",
+    "excluir relatório agendado: cancela sem apagar e nomeia o relatório"
+   ]
+  },
   "src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx": {
    "path": "src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx",
    "lines": 69,
@@ -133857,7 +133939,7 @@
   },
   "src/components/lux/__tests__/MutationsErroAviso.test.tsx": {
    "path": "src/components/lux/__tests__/MutationsErroAviso.test.tsx",
-   "lines": 338,
+   "lines": 340,
    "is_test": true,
    "params": [
     {
@@ -133958,7 +134040,7 @@
   },
   "src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx": {
    "path": "src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx",
-   "lines": 51,
+   "lines": 56,
    "is_test": true,
    "doc": "Etapa 143: o teto de destinatarios anunciado no formulario tem de valer. A edge function corta em `MAX_RECIPIENTS = 20`; o formulario aceitava 21+ e o excedente era descartado no envio, sem nenhum aviso.",
    "tests": [
@@ -134144,7 +134226,7 @@
   },
   "src/components/lux/__tests__/WorkflowsView.test.tsx": {
    "path": "src/components/lux/__tests__/WorkflowsView.test.tsx",
-   "lines": 106,
+   "lines": 109,
    "is_test": true,
    "tests": [
     "WorkflowsView",
@@ -134160,6 +134242,19 @@
    "tests": [
     "E090 — botão só-ícone tem nome acessível",
     "nenhum botão de ícone fica sem aria-label ou title"
+   ]
+  },
+  "src/components/lux/__tests__/a11y.destrutivo.test.ts": {
+   "path": "src/components/lux/__tests__/a11y.destrutivo.test.ts",
+   "lines": 76,
+   "is_test": true,
+   "rule_comments": [
+    "* A regra é por verbo, não por palavra solta, exatamente porque palavra solta",
+    "não pode é um botão \"Remover\"/\"Excluir\" apagar no primeiro clique."
+   ],
+   "tests": [
+    "ação destrutiva não dispara mutação direto no clique (A-094 / E091)",
+    "nenhum botão Remover/Excluir/Apagar chama mutate sem confirmação"
    ]
   },
   "src/components/lux/__tests__/company-filters-utils.test.ts": {
@@ -134338,7 +134433,7 @@
   },
   "src/components/lux/analytics/GoalsTab.tsx": {
    "path": "src/components/lux/analytics/GoalsTab.tsx",
-   "lines": 348,
+   "lines": 357,
    "exports": [
     "const GoalsTab"
    ],
@@ -134372,14 +134467,14 @@
   },
   "src/components/lux/analytics/SatisfactionTab.tsx": {
    "path": "src/components/lux/analytics/SatisfactionTab.tsx",
-   "lines": 235,
+   "lines": 244,
    "exports": [
     "const SatisfactionTab"
    ]
   },
   "src/components/lux/analytics/ScheduledReportsTab.tsx": {
    "path": "src/components/lux/analytics/ScheduledReportsTab.tsx",
-   "lines": 383,
+   "lines": 392,
    "exports": [
     "const ScheduledReportsTab"
    ],
@@ -135166,7 +135261,7 @@
   },
   "src/components/lux/campaigns/EmailTemplatesTab.tsx": {
    "path": "src/components/lux/campaigns/EmailTemplatesTab.tsx",
-   "lines": 302,
+   "lines": 311,
    "exports": [
     "function EmailTemplatesTab"
    ]
@@ -135819,7 +135914,7 @@
   },
   "src/components/lux/integrations/BiEmbedPanel.tsx": {
    "path": "src/components/lux/integrations/BiEmbedPanel.tsx",
-   "lines": 298,
+   "lines": 309,
    "exports": [
     "function BiEmbedPanel"
    ],
@@ -136046,7 +136141,7 @@
   },
   "src/components/lux/integrations/OAuthSnapshotsPanel.tsx": {
    "path": "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
-   "lines": 333,
+   "lines": 342,
    "exports": [
     "function OAuthSnapshotsPanel"
    ],
@@ -136582,7 +136677,7 @@
   },
   "src/components/lux/lusha/OrgCreditBudgetCard.tsx": {
    "path": "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
-   "lines": 136,
+   "lines": 145,
    "exports": [
     "function OrgCreditBudgetCard"
    ]
@@ -137892,7 +137987,7 @@
   },
   "src/components/lux/monitoring/ScrapeQueuePanel.tsx": {
    "path": "src/components/lux/monitoring/ScrapeQueuePanel.tsx",
-   "lines": 277,
+   "lines": 286,
    "exports": [
     "function ScrapeQueuePanel"
    ],
@@ -138575,7 +138670,7 @@
   },
   "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
-   "lines": 221,
+   "lines": 224,
    "is_test": true,
    "tests": [
     "painéis de monitoramento: erro não se confunde com vazio",
@@ -138891,7 +138986,7 @@
   },
   "src/components/lux/organizations/TeamsSection.tsx": {
    "path": "src/components/lux/organizations/TeamsSection.tsx",
-   "lines": 356,
+   "lines": 372,
    "exports": [
     "const TeamsSection"
    ],
@@ -139539,7 +139634,7 @@
   },
   "src/components/lux/settings/RestosDeEmpresaApagadaCard.tsx": {
    "path": "src/components/lux/settings/RestosDeEmpresaApagadaCard.tsx",
-   "lines": 156,
+   "lines": 165,
    "exports": [
     "function RestosDeEmpresaApagadaCard"
    ],
@@ -139730,7 +139825,7 @@
   },
   "src/components/lux/settings/__tests__/RestosDeEmpresaApagadaCard.test.tsx": {
    "path": "src/components/lux/settings/__tests__/RestosDeEmpresaApagadaCard.test.tsx",
-   "lines": 86,
+   "lines": 89,
    "is_test": true,
    "tests": [
     "RestosDeEmpresaApagadaCard (A-030)",
@@ -141913,7 +142008,7 @@
   },
   "src/hooks/useDeals.ts": {
    "path": "src/hooks/useDeals.ts",
-   "lines": 454,
+   "lines": 523,
    "exports": [
     "interface DealStage",
     "interface Deal",
@@ -141922,6 +142017,8 @@
     "interface DealActivity",
     "function useDealActivities",
     "interface DealTask",
+    "const CAMPOS_RESTAURAVEIS_DA_TAREFA",
+    "function tarefaParaReinserir",
     "function useDealTasks"
    ],
    "tables": [
@@ -141983,7 +142080,15 @@
     },
     {
      "table": "deal_tasks",
+     "op": "select"
+    },
+    {
+     "table": "deal_tasks",
      "op": "delete"
+    },
+    {
+     "table": "deal_tasks",
+     "op": "insert"
     },
     {
      "table": "deal_tasks",
@@ -142016,9 +142121,16 @@
     "Não foi possível atualizar a tarefa",
     "Não foi possível criar a tarefa",
     "Não foi possível criar as etapas padrão do funil",
+    "Não foi possível desfazer",
     "Não foi possível remover",
     "Não foi possível remover a tarefa",
     "Não foi possível remover o negócio"
+   ],
+   "enums": [
+    {
+     "name": "CAMPOS_RESTAURAVEIS_DA_TAREFA",
+     "values": "\"deal_id\", \"title\", \"description\", \"due_at\", \"remind_at\", \"priority\", \"assigned_to\", \"recurrence\", \"completed\", \"completed_at\", \"snoozed_until\","
+    }
    ],
    "status_values": [
     {
@@ -145628,6 +145740,29 @@
     "$nome pede a contagem exata ao servidor",
     "$nome devolve o total vindo do servidor",
     "$nome cai para o que foi carregado quando o servidor nao manda contagem"
+   ]
+  },
+  "src/hooks/__tests__/desfazerTarefa.test.ts": {
+   "path": "src/hooks/__tests__/desfazerTarefa.test.ts",
+   "lines": 103,
+   "is_test": true,
+   "tests": [
+    "tarefaParaReinserir",
+    "devolve a tarefa com tudo o que a pessoa preencheu",
+    "nao manda id nem created_at: quem gera é o banco",
+    "tarefa concluida volta concluida, com a data original",
+    "campos opcionais vazios viram null em vez de sumirem",
+    "a lista de campos cobertos inclui tudo o que o insert já gravava antes"
+   ]
+  },
+  "src/hooks/__tests__/desfazerTarefaHook.test.tsx": {
+   "path": "src/hooks/__tests__/desfazerTarefaHook.test.tsx",
+   "lines": 176,
+   "is_test": true,
+   "tests": [
+    "useDealTasks — desfazer",
+    "avisa com Desfazer e reinsere a tarefa quando a pessoa desfaz",
+    "falha do banco ao restaurar não some em silêncio"
    ]
   },
   "src/hooks/__tests__/motivoDeFalhaAoCriarMeta.test.ts": {
@@ -151897,6 +152032,16 @@
     "mostra o recado nos dois eventos, e só quando falta conta",
     "os dois canais que o servidor entrega continuam na tela"
    ]
+  },
+  "src/test/confirmarAceitando.tsx": {
+   "path": "src/test/confirmarAceitando.tsx",
+   "lines": 22,
+   "is_test": true,
+   "exports": [
+    "function ConfirmarAceitando",
+    "function ConfirmarRecusando"
+   ],
+   "doc": "O ConfirmProvider real abre um di?logo e espera clique: em teste, usar o provider real trava qualquer bot?o que pe?a confirma??o. Este provider responde \"sim\" na hora, para que o teste foque no efeito da a??o."
   },
   "src/test/e2e-specs-com-executor.test.ts": {
    "path": "src/test/e2e-specs-com-executor.test.ts",
@@ -170926,10 +171071,43 @@
   }
  },
  "git": {
-  "sha": "3032387a94f510840f3c2afa57c2d0d3315f5101",
+  "sha": "41e7055990010219816d50ca6ab7b744331c13aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "41e7055",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ux): desfazer ao excluir tarefa e confirmacao antes de apagar (E091 / A-094) (#769)",
+    "files": [
+     "CHANGELOG.md",
+     "src/components/lux/AIAgentView.tsx",
+     "src/components/lux/GmapsScraperView.tsx",
+     "src/components/lux/WorkflowsView.tsx",
+     "src/components/lux/__tests__/ConfirmacaoTelasRestantes.test.tsx",
+     "src/components/lux/__tests__/MutationsErroAviso.test.tsx",
+     "src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx",
+     "src/components/lux/__tests__/WorkflowsView.test.tsx",
+     "src/components/lux/__tests__/a11y.destrutivo.test.ts",
+     "src/components/lux/analytics/GoalsTab.tsx",
+     "src/components/lux/analytics/SatisfactionTab.tsx",
+     "src/components/lux/analytics/ScheduledReportsTab.tsx",
+     "src/components/lux/campaigns/EmailTemplatesTab.tsx",
+     "src/components/lux/integrations/BiEmbedPanel.tsx",
+     "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
+     "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
+     "src/components/lux/monitoring/ScrapeQueuePanel.tsx",
+     "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
+     "src/components/lux/organizations/TeamsSection.tsx",
+     "src/components/lux/settings/RestosDeEmpresaApagadaCard.tsx",
+     "src/components/lux/settings/__tests__/RestosDeEmpresaApagadaCard.test.tsx",
+     "src/hooks/__tests__/desfazerTarefa.test.ts",
+     "src/hooks/__tests__/desfazerTarefaHook.test.tsx",
+     "src/hooks/useDeals.ts",
+     "src/test/confirmarAceitando.tsx"
+    ]
+   },
    {
     "sha": "3032387",
     "date": "2026-12-29",
@@ -171821,16 +171999,6 @@
      "src/components/lux/stakeholders/StakeholderCard.tsx",
      "src/components/lux/workflows/WorkflowCard.tsx"
     ]
-   },
-   {
-    "sha": "88b5de9",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(instagram): painel le a fila no formato que a funcao devolve (E048 / I05-A3) (#763)",
-    "files": [
-     "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
-     "src/components/lux/monitoring/__tests__/InstagramEnqueuePanel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -171839,15 +172007,31 @@
     6
    ],
    [
+    "CHANGELOG.md",
+    4
+   ],
+   [
+    "src/components/lux/WorkflowsView.tsx",
+    3
+   ],
+   [
+    "src/components/lux/analytics/SatisfactionTab.tsx",
+    3
+   ],
+   [
+    "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
+    3
+   ],
+   [
+    "src/hooks/useDeals.ts",
+    3
+   ],
+   [
     "graphify-out/GRAPH_REPORT.md",
     3
    ],
    [
     "graphify-out/manifest.json",
-    3
-   ],
-   [
-    "CHANGELOG.md",
     3
    ],
    [
@@ -171879,39 +172063,23 @@
     3
    ],
    [
-    "inventario/estado/edges.json",
+    "src/components/lux/GmapsScraperView.tsx",
     2
    ],
    [
-    "CONTRIBUTING.md",
+    "src/components/lux/__tests__/MutationsErroAviso.test.tsx",
     2
    ],
    [
-    "README.md",
+    "src/components/lux/analytics/GoalsTab.tsx",
     2
    ],
    [
-    "docs/AUDITORIA_FIRECRAWL.md",
+    "src/components/lux/analytics/ScheduledReportsTab.tsx",
     2
    ],
    [
-    "docs/ESTADO_ATUAL.md",
-    2
-   ],
-   [
-    "docs/GAPS-ENTERPRISE.md",
-    2
-   ],
-   [
-    "docs/LUSHA-INTEGRATION.md",
-    2
-   ],
-   [
-    "docs/agentes/banco.md",
-    2
-   ],
-   [
-    "docs/agentes/mapa-repo.md",
+    "src/components/lux/integrations/BiEmbedPanel.tsx",
     2
    ]
   ]
