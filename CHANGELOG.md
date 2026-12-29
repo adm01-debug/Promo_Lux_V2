@@ -45,6 +45,7 @@ sem tocar no CHANGELOG.
 
 ### Adicionado
 
+- **Ficha da empresa sem imagem quebrada**: o logo vinha de um dominio bloqueado pela politica do site e nunca carregava; agora aparecem as iniciais da empresa. PR #893.
 - **Ficha da empresa sem imagem quebrada**: o logo vinha de um dominio bloqueado pela politica do site e nunca carregava; agora aparecem as iniciais da empresa. PR #PR054.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #890.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #PR041.
