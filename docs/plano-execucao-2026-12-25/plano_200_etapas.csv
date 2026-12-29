@@ -10,7 +10,7 @@ E008,Conciliar as funções que decidem o vínculo do membro,1,A-015,migration,R
 E009,Barrar no CI função de vínculo diferente da versão oficial,1,A-015,ci,R3,M,E008,E006 E012 E013 E015,,sim,pendente,,,,
 E010,Restringir 5 funções de plataforma e esconder as telas de quem não pode,1,A-014,migration,R3,P,E001,E006 E012 E013 E015,,sim,pendente,,,,
 E011,"Exigir segundo fator para as ações de administrador, com aviso na tela",1,A-009,migration,R3,M,E010,E006 E017 E019 E024,,sim,pendente,,,,
-E012,Travar na matriz as linhas que não obedecem à matriz,1,A-008,front,R1,P,E001,E007 E008 E009 E010,D12,não,pendente,,,,
+E012,Travar na matriz as linhas que não obedecem à matriz,1,A-008,front,R1,P,E001,E007 E008 E009 E010,D12,não,concluida,claude,#759,,2025-12-20
 E013,Fazer as funções do servidor obedecerem à matriz de permissões,1,A-008,edge,R3,M,E012,E007 E008 E009 E010,D12,sim,pendente,,,,
 E014,Aplicar a matriz de permissões nas tabelas de automação e raspagem,1,A-008,migration,R3,M,E013,E017 E019 E024 E027,D12,sim,pendente,,,,
 E015,"Respeitar a empresa ativa em Lusha, mensagens, e-mail em lote, agenda e push",1,A-017,edge,R2,M,E006,E007 E008 E009 E010,,não,pendente,,,,
@@ -96,6 +96,8 @@ E091,Pedir confirmação nas exclusões e oferecer desfazer na tarefa do negóci
 E092,Trocar as cores fixas pelos tons do tema e barrar cor nova,4,A-098,front,R1,G,E001,E090 E093 E094 E095,,não,concluida,,#770,,2026-12-26
 E093,Agrupar as ferramentas de engenharia numa aba Laboratório,4,A-103,front,R1,P,E010,E091 E092 E094 E095,D28,não,concluida,claude,#896,,2026-01-04
 E094,Permitir escolher o ponto central do raio no mapa,4,A-107,front,R1,M,E001,E090 E091 E092 E093,,não,concluida,,#882,,2026-12-26
+E093,Agrupar as ferramentas de engenharia numa aba Laboratório,4,A-103,front,R1,P,E010,E091 E092 E094 E095,D28,não,concluida,claude,#876,,2026-01-03
+E094,Permitir escolher o ponto central do raio no mapa,4,A-107,front,R1,M,E001,E090 E091 E092 E093,,não,pendente,,,,
 E095,Retirar a permissão do navegador para um mapa que não é mais usado,4,A-073,front,R1,P,E001,E090 E091 E092 E093,,não,concluida,,#773,,2026-12-26
 E096,Remover o login antigo da Lovable e 7 sobras de tela sem uso,4,A-110 O23-lovable-index O23-ActionFeedback O23-TableSkeleton O23-VIEW_ICONS O23-getScoreTierLabel O23-isLostStage O23-TIER_LABEL O23-DeliveryStatus,front,R0,P,E001,E099 E100 E101 E102,,não,concluida,claude,#885,,2026-01-04
 E097,Remover 9 funções e tipos sem uso dos dados e papéis,4,O23-staleCronNames O23-useRecentCompanies O23-useMembershipAuditLog O23-dlqCategoryRetryable O23-sanitizeInput O23-sanitizeEmail O23-FeatureFlag O23-WebScrapePaginaDescoberta O23-atalhos-de-papel,front,R0,P,E096,E099 E100 E101 E102,,não,concluida,claude,#885,,2026-01-04
@@ -124,7 +126,7 @@ E112,Dividir a tela de Monitoramento por aba,4,A-111,front,R1,M,E039 E093,E113,,
 E113,Escrever as regras de negócio do dono,4,A-115,docs,R0,P,E002,E109 E110 E111 E112,D17,não,pendente,,,,
 E114,"Verificar a onda 4 em produção: teclado, confirmação, importação de planilha, funil e linha do tempo",4,onda 4,verificação,R0,P,E090–E113,,,não,concluida,,#863,,2026-12-27
 E115,Consertar a rotina diária que testa o isolamento entre clientes,5,A-121,ci,R3,P,E001,E118 E120 E121 E131,,sim,pendente,,,,
-E116,Fazer o guarda diário olhar a produção e avisar quando rotina ou deploy falhar,5,I07-82 Q04-286,ci,R3,P,E001,E118 E129 E130 E131,,sim,pendente,,,,
+E116,Fazer o guarda diário olhar a produção e avisar quando rotina ou deploy falhar,5,I07-82 Q04-286,ci,R3,P,E001,E118 E129 E130 E131,,sim,concluida,claude,#-,,2025-12-28
 E117,Corrigir as rotinas agendadas que falham ou são canceladas,5,A-140,ci,R3,P,E115 E116,E118 E120 E129 E130,,sim,pendente,,,,
 E118,Criar o usuário de banco só de leitura para o CI,5,A-135,segredo,R3,P,E002,E115 E116 E117 E123,D06,sim,pendente,,,,
 E119,Restringir a credencial do banco à main e trocar os workflows,5,A-135,ci,R3,M,E116 E118,E129 E130 E131 E132,D06,sim,pendente,,,,
@@ -132,9 +134,9 @@ E120,"Apagar o segredo antigo, trocar a senha e corrigir os runbooks",5,A-135 D1
 E121,Incluir no retrato as funções publicadas e a configuração de login,5,A-149,segredo,R3,P,E119,E115 E120 E123 E124,D30,sim,pendente,,,,
 E122,Comparar toda semana as funções publicadas com o repositório,5,A-145,ci,R3,P,E006 E121,E120 E129 E130 E131,,sim,pendente,,,,
 E123,Versionar a análise automática de vulnerabilidade,5,A-139,ci,R3,P,E002,E118 E121 E132 E133,D30,sim,pendente,,,,
-E124,Reprovar permissão pública indevida e visão insegura na própria PR,5,A-130 A-123,ci,R3,M,E001,E121 E132 E133 E134,D07,sim,pendente,,,,
+E124,Reprovar permissão pública indevida e visão insegura na própria PR,5,A-130 A-123,ci,R3,M,E001,E121 E132 E133 E134,D07,sim,concluida,claude,#-,,2025-12-28
 E125,Rodar o teste de isolamento em toda PR de banco,5,A-122,ci,R3,M,E115 E124,E132 E133 E134 E135,D07,sim,pendente,,,,
-E126,Tornar o teste de ponta a ponta obrigatório para o merge,5,A-122,ci,R3,P,E125,E133 E134 E135 E136,D07,sim,pendente,,,,
+E126,Tornar o teste de ponta a ponta obrigatório para o merge,5,A-122,ci,R3,P,E125,E133 E134 E135 E136,D07,sim,concluida,claude,#-,,2025-12-28
 E127,"Exigir a aprovação escolhida pelo dono para banco, CI e publicação",5,A-136 A-143,ci,R3,P,E002,E134 E135 E136 E137,D08,sim,pendente,,,,
 E128,Travar a versão da automação de terceiro e desligar o workflow de teste,5,A-150 A-152,ci,R3,P,E001,E135 E136 E137,,sim,pendente,,,,
 E129,Fixar a versão da biblioteca do banco em 5 funções piloto,5,A-080,edge,R2,P,E006 E115,E116 E117 E119 E122,D07,não,concluida,claude,#862,,2026-01-04
@@ -155,7 +157,7 @@ E143,Validar a moeda dos negócios e fechar a lista de origens e categorias,6,A-
 E144,Retirar índices repetidos e criar os que faltam,6,A-040,migration,R3,P,E001,E139 E147 E153 E154,,sim,pendente,,,,
 E145,Reescrever as regras de acesso das 6 tabelas mais lidas e barrar o padrão lento,6,A-042,migration,R3,M,E014 E106 E144,E147 E153 E154 E155,,sim,pendente,,,,
 E146,Reescrever as regras de acesso das demais tabelas,6,A-042,migration,R3,M,E145,E147 E153 E154 E155,,sim,pendente,,,,
-E147,Atualizar os tipos do banco no código e comparar no CI,6,A-035,ci,R3,P,E142 E143,E140 E144 E145 E146,,sim,pendente,,,,
+E147,Atualizar os tipos do banco no código e comparar no CI,6,A-035,ci,R3,P,E142 E143,E140 E144 E145 E146,,sim,concluida,claude,#-,,2025-12-28
 E148,Descrever 3 tabelas e corrigir comentários com letras quebradas,6,A-170 A-179,migration,R3,P,E001,E153 E154 E155 E156,,sim,pendente,,,,
 E149,Separar o tráfego de teste do uso real da API,6,A-057,migration,R3,P,E020,E155 E156 E157,,sim,pendente,,,,
 E150,Criar o leitor único de dados recebidos e aplicar na entrada externa,6,A-023 F01-F36,edge,R2,M,E130,E140 E141 E142 E143,,não,pendente,,,,
@@ -174,6 +176,8 @@ E162,"Testar enfileiramento de Instagram e raspagem, alertas da fila e retentati
 E163,Testar busca e revelação da Lusha com clique real,7,A-129,teste,R1,P,E110,E160 E161 E162 E164,,não,pendente,,,,
 E164,Levar 10 testes de funções para a verificação obrigatória,7,A-133,teste,R1,P,E151,E160 E161 E162 E163,,não,pendente,,,,
 E165,Religar 5 suítes de ponta a ponta paradas,7,I07-37,teste,R1,M,E126 E162,E160 E161 E167 E168,,não,concluida,claude,#812,,2026-01-04
+E164,Levar 10 testes de funções para a verificação obrigatória,7,A-133,teste,R1,P,E151,E160 E161 E162 E163,,não,concluida,claude,#781,,2025-12-22
+E165,Religar 5 suítes de ponta a ponta paradas,7,I07-37,teste,R1,M,E126 E162,E160 E161 E167 E168,,não,pendente,,,,
 E166,Testar os fluxos principais com usuário logado,7,Q04-284,teste,R3,M,E165,E167 E168 E169,,sim,pendente,,,,
 E167,"Testar enriquecimento de CNPJ, cookie da Lusha e perfil ideal",7,Q04-J3 Q04-J4,teste,R1,M,E088,E165 E166 E168 E169,,não,pendente,,,,
 E168,"Testar rastreio de abertura, disparo de campanha e entrega de webhook",7,Q04-J6 Q04-J7,teste,R2,M,E065 E074,E165 E166 E167 E169,,não,pendente,,,,
