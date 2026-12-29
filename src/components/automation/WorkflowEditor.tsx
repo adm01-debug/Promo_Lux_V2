@@ -49,6 +49,7 @@ import { cn } from "@/lib/utils";
 import { EmailTemplatePicker } from "@/components/lux/campaigns/EmailTemplatePicker";
 import { configDoPassoDeEmail } from "@/components/automation/email-step-template";
 import { WORKFLOW_TEMPLATES, passosDoModelo } from "@/components/automation/workflow-templates";
+import type { WorkflowPhase } from "@/lib/api/workflows";
 
 export type StepType =
   | "email"
@@ -66,7 +67,8 @@ export interface WorkflowStep {
   type: StepType;
   label: string;
   config: Record<string, unknown>;
-  phase?: string;
+  /** Fase do motor; é o mesmo tipo que a API aceita desde a E041. */
+  phase?: WorkflowPhase;
 }
 
 export interface WorkflowEditorProps {
@@ -79,7 +81,7 @@ export interface WorkflowEditorProps {
 
 const STEP_META: Record<
   StepType,
-  { icon: React.ReactNode; label: string; color: string; phase?: string }
+  { icon: React.ReactNode; label: string; color: string; phase?: WorkflowPhase }
 > = {
   scrape: {
     icon: <Globe className="h-3.5 w-3.5" />,
