@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7a1fea3cce40de5174ee4a114b11b9332c51f758",
+  "sha": "3ef32160081f684b018c3b428caff50d193650fb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 08:09 UTC",
-  "files_total": 2256,
-  "code_files": 1943,
-  "code_lines": 276572
+  "generated_at": "2026-12-29 08:33 UTC",
+  "files_total": 2260,
+  "code_files": 1947,
+  "code_lines": 276878
  },
  "version": "1.3.2",
- "facts_hash": "bbee8a1eb4c29f87",
+ "facts_hash": "a7c18c691547b3a1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -298,9 +298,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 866,
+   ".ts": 868,
    ".sql": 548,
-   ".tsx": 483,
+   ".tsx": 485,
    ".mjs": 33,
    ".py": 7,
    ".js": 5,
@@ -48484,7 +48484,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 502,
+  "components_count": 506,
   "hooks": [
    {
     "name": "useContacts",
@@ -49816,8 +49816,8 @@
   },
   {
    "module": "src/components",
-   "files": 502,
-   "lines": 82176,
+   "files": 506,
+   "lines": 82482,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -49871,6 +49871,7 @@
     "MFAVerify.tsx: MFAVerify",
     "WorkflowEditor.tsx: StepType, WorkflowStep, WorkflowEditorProps, WorkflowEditor",
     "email-step-template.ts: configDoPassoDeEmail",
+    "reordenaPassos.ts: reordenaPassos",
     "workflow-templates.ts: WorkflowTemplate, WORKFLOW_TEMPLATES, passosDoModelo",
     "AIAgentView.tsx: AIAgentView",
     "ActivityFeed.tsx: ActivityFeed",
@@ -49906,8 +49907,7 @@
     "EspelhoView.tsx: EspelhoView",
     "FalhaDaTela.tsx: FalhaDaTela",
     "FieldError.tsx: FieldError",
-    "GmapsScraperView.tsx: GmapsScraperView",
-    "GradientAvatar.tsx: GradientAvatar"
+    "GmapsScraperView.tsx: GmapsScraperView"
    ],
    "docs": [
     "FieldError.tsx: Mensagem de erro de campo de formulario. Existe como componente de modulo (e nao dentro do componente pai) porque um componente criado no corpo do pai e uma entidade nova a cada render: o React desmonta e remonta a subarvore, perdendo foco e estado do input.",
@@ -49957,9 +49957,11 @@
     "src/components/auth/MFAVerify.tsx",
     "src/components/automation/WorkflowEditor.tsx",
     "src/components/automation/email-step-template.ts",
+    "src/components/automation/reordenaPassos.ts",
     "src/components/automation/workflow-templates.ts",
     "src/components/automation/__tests__/WorkflowEditor.acessibilidade.test.tsx",
     "src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx",
+    "src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx",
     "src/components/automation/__tests__/WorkflowEditor.template.test.tsx",
     "src/components/automation/__tests__/workflow-templates.test.ts",
     "src/components/lux/AIAgentView.tsx",
@@ -50031,9 +50033,7 @@
     "src/components/lux/UnsavedChangesDialog.tsx",
     "src/components/lux/ViewSkeleton.tsx",
     "src/components/lux/VoltarAoApp.tsx",
-    "src/components/lux/WorkflowsView.tsx",
-    "src/components/lux/ai-stream.ts",
-    "src/components/lux/company-filters-utils.ts"
+    "src/components/lux/WorkflowsView.tsx"
    ]
   },
   {
@@ -81128,6 +81128,30 @@
     "name": "guarda no passo filter o valor digitado"
    },
    {
+    "file": "src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx",
+    "name": "WorkflowEditor — reordenar passos (E102)"
+   },
+   {
+    "file": "src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx",
+    "name": "mostra alça de arraste para cada passo quando editável"
+   },
+   {
+    "file": "src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx",
+    "name": "não mostra alça em modo somente leitura"
+   },
+   {
+    "file": "src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx",
+    "name": "os botões subir e descer continuam mudando a ordem salva"
+   },
+   {
+    "file": "src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx",
+    "name": "reordenar pelo id de origem e destino devolve a nova ordem"
+   },
+   {
+    "file": "src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx",
+    "name": "id desconhecido ou igual nao mexe na ordem"
+   },
+   {
     "file": "src/components/automation/__tests__/WorkflowEditor.template.test.tsx",
     "name": "WorkflowEditor - template no passo de e-mail"
    },
@@ -83206,6 +83230,34 @@
    {
     "file": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
     "name": "mostra o erro do provedor quando a agenda recusa"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/StagesManagerDialog.tipo.test.tsx",
+    "name": "trocaDePosicao"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/StagesManagerDialog.tipo.test.tsx",
+    "name": "troca as posições de duas etapas vizinhas"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/StagesManagerDialog.tipo.test.tsx",
+    "name": "não move a primeira para cima nem a última para baixo"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/StagesManagerDialog.tipo.test.tsx",
+    "name": "ignora id inexistente"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/StagesManagerDialog.tipo.test.tsx",
+    "name": "StagesManagerDialog"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/StagesManagerDialog.tipo.test.tsx",
+    "name": "cria a etapa com o tipo escolhido e sem position fixa"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/StagesManagerDialog.tipo.test.tsx",
+    "name": "grava a nova ordem ao descer uma etapa"
    },
    {
     "file": "src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts",
@@ -131326,7 +131378,7 @@
   },
   "src/components/automation/WorkflowEditor.tsx": {
    "path": "src/components/automation/WorkflowEditor.tsx",
-   "lines": 637,
+   "lines": 718,
    "exports": [
     "type StepType",
     "interface WorkflowStep",
@@ -131447,6 +131499,13 @@
     "function configDoPassoDeEmail"
    ]
   },
+  "src/components/automation/reordenaPassos.ts": {
+   "path": "src/components/automation/reordenaPassos.ts",
+   "lines": 14,
+   "exports": [
+    "function reordenaPassos"
+   ]
+  },
   "src/components/automation/workflow-templates.ts": {
    "path": "src/components/automation/workflow-templates.ts",
    "lines": 79,
@@ -131477,6 +131536,19 @@
     "WorkflowEditor — configuracao do passo de filtro",
     "mostra campo, operador e valor para o passo filter",
     "guarda no passo filter o valor digitado"
+   ]
+  },
+  "src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx": {
+   "path": "src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "WorkflowEditor — reordenar passos (E102)",
+    "mostra alça de arraste para cada passo quando editável",
+    "não mostra alça em modo somente leitura",
+    "os botões subir e descer continuam mudando a ordem salva",
+    "reordenar pelo id de origem e destino devolve a nova ordem",
+    "id desconhecido ou igual nao mexe na ordem"
    ]
   },
   "src/components/automation/__tests__/WorkflowEditor.template.test.tsx": {
@@ -136513,9 +136585,16 @@
   },
   "src/components/lux/deals/StagesManagerDialog.tsx": {
    "path": "src/components/lux/deals/StagesManagerDialog.tsx",
-   "lines": 75,
+   "lines": 134,
    "exports": [
     "function StagesManagerDialog"
+   ]
+  },
+  "src/components/lux/deals/trocaDePosicao.ts": {
+   "path": "src/components/lux/deals/trocaDePosicao.ts",
+   "lines": 19,
+   "exports": [
+    "function trocaDePosicao"
    ]
   },
   "src/components/lux/deals/__tests__/AcoesDoDiaPanel.test.tsx": {
@@ -136554,6 +136633,20 @@
     "converte o lembrete em alarme antes do vencimento",
     "sincroniza a tarefa com a agenda e avisa quando da certo",
     "mostra o erro do provedor quando a agenda recusa"
+   ]
+  },
+  "src/components/lux/deals/__tests__/StagesManagerDialog.tipo.test.tsx": {
+   "path": "src/components/lux/deals/__tests__/StagesManagerDialog.tipo.test.tsx",
+   "lines": 72,
+   "is_test": true,
+   "tests": [
+    "trocaDePosicao",
+    "troca as posições de duas etapas vizinhas",
+    "não move a primeira para cima nem a última para baixo",
+    "ignora id inexistente",
+    "StagesManagerDialog",
+    "cria a etapa com o tipo escolhido e sem position fixa",
+    "grava a nova ordem ao descer uma etapa"
    ]
   },
   "src/components/lux/icons/LinkedinIcon.tsx": {
@@ -172460,10 +172553,26 @@
   }
  },
  "git": {
-  "sha": "7a1fea3cce40de5174ee4a114b11b9332c51f758",
+  "sha": "3ef32160081f684b018c3b428caff50d193650fb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "3ef3216",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat: recupera E102 (arrastar passos) e E103 (reordenar etapas do funil) de PRs fechadas sem merge (#886)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "src/components/automation/WorkflowEditor.tsx",
+     "src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx",
+     "src/components/automation/reordenaPassos.ts",
+     "src/components/lux/deals/StagesManagerDialog.tsx",
+     "src/components/lux/deals/__tests__/StagesManagerDialog.tipo.test.tsx",
+     "src/components/lux/deals/trocaDePosicao.ts"
+    ]
+   },
    {
     "sha": "7a1fea3",
     "date": "2026-12-29",
@@ -173398,27 +173507,16 @@
      "src/lib/__tests__/csv-import.test.ts",
      "src/lib/csv-import.ts"
     ]
-   },
-   {
-    "sha": "93c2ff3",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): retira do site a permissão para um mapa que não é mais usado (E095) (#773)",
-    "files": [
-     "index.html",
-     "src/__tests__/cabecalhos-de-seguranca.test.ts",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    11
+    12
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    9
+    10
    ],
    [
     "graphify-out/GRAPH_REPORT.md",

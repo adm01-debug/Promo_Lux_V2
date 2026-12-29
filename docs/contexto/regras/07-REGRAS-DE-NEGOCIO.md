@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7a1fea3cce` · branch `main` · 2026-12-29 08:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ef3216008` · branch `main` · 2026-12-29 08:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3547,7 +3547,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (3997 testes em 482 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4010 testes em 484 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3738,6 +3738,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/ErrorBoundary.test.tsx` | 7 | ErrorBoundary · renders children when no error · renders error UI when child throws · shows error message in details … |
 | `src/components/lux/__tests__/company-filters-utils.test.ts` | 7 | classificacao de empresa por nota · cada nota cai numa unica faixa · o nivel e derivado da faixa, nunca da tela · o rotulo acompanha o nivel … |
 | `src/components/lux/deals/__tests__/DealTasksPanel.test.tsx` | 7 | DealTasksPanel · oferece adicionar ao calendario a tarefa com vencimento · nao oferece calendario para tarefa concluida · nao oferece calendario para tarefa sem vencimento … |
+| `src/components/lux/deals/__tests__/StagesManagerDialog.tipo.test.tsx` | 7 | trocaDePosicao · troca as posições de duas etapas vizinhas · não move a primeira para cima nem a última para baixo · ignora id inexistente … |
 | `src/components/lux/lusha/DetailsModal.test.tsx` | 7 | DetailsModal · fechado nao renderiza conteudo · certificacoes: titulo, contagem e contexto do decisor · cursos e premios usam o titulo certo … |
 | `src/components/lux/lusha/constants.test.ts` | 7 | DEPT_GROUPS (R34) — estrutura e invariantes · expõe exatamente 5 grupos · labels PT-BR canônicos em ordem estável · grupo  … |
 | `src/components/lux/monitoring/__tests__/DlqAlertSettingsCard.test.tsx` | 7 | DlqAlertSettingsCard · renderiza título e campos de configuração · chama a mutação de salvar com valores saneados ao clicar em Salvar · desabilita edição para não-administradores … |
@@ -3777,6 +3778,7 @@ _nenhum item encontrado_
 | `supabase/functions/workflow-engine/__tests__/aviso-de-automacao-por-email.test.ts` | 7 | aviso de automação chega pelo canal escolhido (A-078) · ${nome}: lê todos os canais ligados, não só um · ${nome}: trata o canal e-mail com transporte de verdade · ${nome}: trata o canal push chamando o transporte que existe … |
 | `supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts` | 7 | historico de nota ipc · o recalculo manual grava com origem recalculo · o motor grava com origem workflow · os dois guardam a nota anterior e a nova, nao so a nova … |
 | `e2e/mobile-screens.spec.ts` | 6 | Celular — telas principais · painel inicial mostra o bloco de visao geral no celular · lista de empresas cabe na largura do celular sem rolagem horizontal · lista de empresas troca os botoes por menu de acoes no celular … |
+| `src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx` | 6 | WorkflowEditor — reordenar passos (E102) · mostra alça de arraste para cada passo quando editável · não mostra alça em modo somente leitura · os botões subir e descer continuam mudando a ordem salva … |
 | `src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx` | 6 | AppBreadcrumbs - avançar (F30) · sem histórico para frente não mostra o botão Avançar · com histórico para frente mostra o botão e dispara onGoForward · Alt+ArrowRight dispara onGoForward quando há histórico para frente … |
 | `src/components/lux/__tests__/CampaignsView.test.tsx` | 6 | CampaignsView · renders heading · renders create button · shows campaign card when data loads … |
 | `src/components/lux/__tests__/CommandPalette.busca.test.tsx` | 6 | CommandPalette — busca no servidor (A-090) · abre com o texto do cabeçalho e manda o termo ao servidor · escolher a empresa pede a abertura dela, não só a troca de tela · ações rápidas pedem o formulário da tela de destino … |
@@ -3849,9 +3851,7 @@ _nenhum item encontrado_
 | `src/components/lux/deals/__tests__/DealDetailDrawer.analise.test.tsx` | 5 | análise de conversa no histórico do negócio · mostra título, conteúdo e selos da análise gravada como ligação · nota comum sem análise não ganha selo de sentimento · falha ao analisar a conversa com IA … |
 | `src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts` | 5 | resumirMotivo · mantem motivo curto intacto · corta motivo longo e sinaliza com reticencias · nao vaza quebras de linha nem espacos repetidos … |
 | `src/components/lux/layout/__tests__/menuSemDuplicata.test.ts` | 5 | menu sem duplicata (A-102) · nenhum rótulo aparece duas vezes · nenhum destino (view ou rota) aparece duas vezes · o console técnico não repete a tela de automações em tempo real … |
-| `src/components/lux/lusha/historico/__tests__/useHistoricoDeBuscas.test.ts` | 5 | loadPersistedFilters · sem nada gravado devolve os filtros vazios · devolve o que foi gravado · status desconhecido volta para  … |
-| `src/components/lux/monitoring/__tests__/RotinasHttpPanel.test.tsx` | 5 | RotinasHttpPanel — rotinas HTTP do cron ganham tela · mostra falhas por rotina, com o último erro do banco · a janela escolhida vai para a RPC · recusa do banco aparece como erro, nao como  … |
-| … +182 linhas — lista completa em `context.json` | | |
+| … +184 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

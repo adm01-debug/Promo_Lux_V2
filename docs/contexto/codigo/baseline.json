@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7a1fea3cce40de5174ee4a114b11b9332c51f758",
+  "commit": "3ef32160081f684b018c3b428caff50d193650fb",
   "branch": "main",
-  "data_commit": "2026-12-29T05:07:26-03:00",
+  "data_commit": "2026-12-29T05:30:21-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3ef3216",
+    "data": "2026-12-29",
+    "assunto": "feat: recupera E102 (arrastar passos) e E103 (reordenar etapas do funil) de PRs fechadas sem merge (#886)"
+   },
    {
     "sha": "7a1fea3",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "36c2452",
     "data": "2026-12-26",
     "assunto": "chore(plano): E045-E049 concluidas (#815)"
-   },
-   {
-    "sha": "3452a7f",
-    "data": "2026-12-26",
-    "assunto": "docs(plano): marcar E099 e E112 como concluidas (#808)"
    }
   ],
-  "arquivos_mudados_7d": 1008,
+  "arquivos_mudados_7d": 1012,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1102
+    "mudancas": 1105
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
@@ -188,12 +188,12 @@
     "mudancas": 18
    },
    {
-    "pasta": "package.json",
-    "mudancas": 17
+    "pasta": "src/components/automation",
+    "mudancas": 18
    },
    {
-    "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 16
+    "pasta": "package.json",
+    "mudancas": 17
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "package-lock.json",
@@ -246,6 +246,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "CHANGELOG.md",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 13
    },
@@ -258,11 +262,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "CHANGELOG.md",
+    "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
     "mudancas": 12
    },
    {
-    "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
+    "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     "mudancas": 12
    },
    {
@@ -284,10 +288,6 @@
    {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 12
-   },
-   {
-    "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 11
    },
    {
     "arquivo": "src/components/lux/EditCompanyDialog.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2231,
-  "arquivos_codigo": 1391,
-  "linhas_codigo": 221683,
+  "arquivos_total": 2235,
+  "arquivos_codigo": 1395,
+  "linhas_codigo": 221989,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 521,
   "cron_jobs": 63,
-  "testes": 497,
+  "testes": 499,
   "workflows": 16,
   "scripts": 95,
   "docs_md": 165
@@ -575,8 +575,8 @@
    "linhas": 332
   },
   "src/components": {
-   "arquivos": 502,
-   "linhas": 82176
+   "arquivos": 506,
+   "linhas": 82482
   },
   "src/contexts": {
    "arquivos": 10,
@@ -709,6 +709,10 @@
    "linhas": 731
   },
   {
+   "arquivo": "src/components/automation/WorkflowEditor.tsx",
+   "linhas": 718
+  },
+  {
    "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
    "linhas": 704
   },
@@ -723,10 +727,6 @@
   {
    "arquivo": "src/components/lux/CampaignsView.tsx",
    "linhas": 658
-  },
-  {
-   "arquivo": "scripts/ci/lint-ratchet.mjs",
-   "linhas": 651
   }
  ],
  "qualidade": {

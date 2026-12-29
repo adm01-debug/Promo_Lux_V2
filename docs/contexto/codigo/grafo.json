@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 895,
- "arestas": 3258,
+ "nos": 897,
+ "arestas": 3262,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -57,11 +57,11 @@
    "importado_por": 56
   },
   {
-   "arquivo": "src/components/lux/DataError.tsx",
-   "importado_por": 52
+   "arquivo": "src/components/ui/select.tsx",
+   "importado_por": 53
   },
   {
-   "arquivo": "src/components/ui/select.tsx",
+   "arquivo": "src/components/lux/DataError.tsx",
    "importado_por": 52
   },
   {
@@ -161,8 +161,8 @@
    "importado_por": 17
   },
   {
-   "arquivo": "src/hooks/confirm-context.ts",
-   "importado_por": 16
+   "arquivo": "src/hooks/useDeals.ts",
+   "importado_por": 17
   }
  ],
  "ciclos": {

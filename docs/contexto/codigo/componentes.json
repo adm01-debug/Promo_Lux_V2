@@ -59,7 +59,7 @@
     "WorkflowStep"
    ],
    "export_default": null,
-   "linhas": 637,
+   "linhas": 718,
    "dominio": "components/automation",
    "hooks_locais": [],
    "tabelas": [],
@@ -1508,7 +1508,7 @@
     "StagesManagerDialog"
    ],
    "export_default": null,
-   "linhas": 75,
+   "linhas": 134,
    "dominio": "components/lux",
    "hooks_locais": [
     "useConfirm",
@@ -5119,7 +5119,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 52,
+   "usado_por": 53,
    "orfao": false
   },
   {

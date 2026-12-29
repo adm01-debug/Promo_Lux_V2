@@ -96,6 +96,7 @@
   ],
   "src/components/automation/WorkflowEditor.tsx": [
    "src/components/automation/email-step-template.ts",
+   "src/components/automation/reordenaPassos.ts",
    "src/components/automation/workflow-templates.ts",
    "src/components/lux/campaigns/EmailTemplatePicker.tsx",
    "src/components/ui/button.tsx",
@@ -1383,10 +1384,15 @@
    "src/lib/money.ts"
   ],
   "src/components/lux/deals/StagesManagerDialog.tsx": [
+   "src/components/lux/deals/trocaDePosicao.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
    "src/hooks/confirm-context.ts",
+   "src/hooks/useDeals.ts"
+  ],
+  "src/components/lux/deals/trocaDePosicao.ts": [
    "src/hooks/useDeals.ts"
   ],
   "src/components/lux/integrations/ApiKeysPanel.tsx": [

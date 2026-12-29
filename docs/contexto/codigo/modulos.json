@@ -76,9 +76,9 @@
   },
   {
    "modulo": "components/automation",
-   "arquivos": 3,
-   "testes": 4,
-   "linhas": 737,
+   "arquivos": 4,
+   "testes": 5,
+   "linhas": 832,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -133,7 +133,9 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "button"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -149,14 +151,17 @@
     "lib"
    ],
    "pacotes_externos": [
+    "@dnd-kit/core",
+    "@dnd-kit/sortable",
+    "@dnd-kit/utilities",
     "lucide-react"
    ]
   },
   {
    "modulo": "components/lux",
-   "arquivos": 318,
-   "testes": 144,
-   "linhas": 64483,
+   "arquivos": 319,
+   "testes": 145,
+   "linhas": 64561,
    "itens_menu": [
     "Agente IA",
     "Analytics",
