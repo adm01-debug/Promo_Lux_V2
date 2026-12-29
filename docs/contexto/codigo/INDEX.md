@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `41e7055990010219816d50ca6ab7b744331c13aa` (2026-12-29T04:49:32Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ceca9247920b171365c3961d906bff2a1195ffb0` (2026-12-29T05:05:53Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2207 |
 | arquivos_codigo | 1367 |
-| linhas_codigo | 217800 |
+| linhas_codigo | 217795 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -302,7 +302,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:33, supabase/functions/_shared/__tests__/lusha-client.test.ts:36
 
 ## Grafo de código (graphify)
-- 13535 nós · 29462 arestas · 1199 comunidades · grafo do commit `41e70559`
+- 13535 nós · 29462 arestas · 1199 comunidades · grafo do commit `ceca9247`
 - comunidades maiores: react (243), lucide-react (215), @tanstack/react-query (150), cn (148), useDemo (135), vitest (134), LushaIntelligenceView.tsx (129), CampaignsView.tsx (126), ref_node_fs (126), corsPara (122), useActiveOrganization (109), exigirLinhaGravada (101)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -311,8 +311,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/auditoria-planejado/02-gaps-enterprise.md (42)
 - src/integrations/supabase/types.ts (27)
 - docs/qa/05-PROGRESSO.md (25)
-- package.json (20)
-- package-lock.json (19)
+- package.json (19)
+- package-lock.json (18)
 - .github/workflows/ci.yml (16)
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (16)
 - src/components/lux/CompanyDetailModal.tsx (16)
@@ -406,7 +406,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Documentos (raiz e docs/)
 - `AGENTS.md` — AGENTS.md — Promo Lux V2 (LUX IA) (207 linhas)
-- `CHANGELOG.md` — Changelog (104 linhas)
+- `CHANGELOG.md` — Changelog (106 linhas)
 - `CLAUDE.md` (2 linhas)
 - `CONTRIBUTING.md` — 📐 Guia de Contribuição — LUX IA (72 linhas)
 - `README.md` — LUX IA — Sistema de Prospecção B2B Inteligente (285 linhas)
@@ -445,6 +445,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-29 `ceca924` feat(monitoramento): ferramentas de engenharia na aba Laborat?rio (E093 / A-103) (#771)
 - 2026-12-29 `41e7055` feat(ux): desfazer ao excluir tarefa e confirmacao antes de apagar (E091 / A-094) (#769)
 - 2026-12-29 `3032387` chore(plano): E090 e E091 concluídas (#817)
 - 2026-12-29 `e8f8454` chore: inventario do estado real [auto] (#875)
@@ -459,7 +460,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `2971d5b` chore: atualiza o grafo do Graphify [auto] (#838)
 - 2026-12-26 `32a0f3b` chore: lote de 3 entregas (#792, #767, #782) (#837)
 - 2026-12-26 `f78f98c` ci: não repete o E2E de PR que só recebeu a main e pula o que não se aplica (#835)
-- 2026-12-26 `1ddfa8b` chore(e028, e030): registra verificacao antirrobo e o botao do Google (#832)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

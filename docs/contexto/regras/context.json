@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "41e7055990010219816d50ca6ab7b744331c13aa",
+  "sha": "ceca9247920b171365c3961d906bff2a1195ffb0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 04:50 UTC",
+  "generated_at": "2026-12-29 05:07 UTC",
   "files_total": 2232,
   "code_files": 1919,
-  "code_lines": 272689
+  "code_lines": 272684
  },
  "version": "1.3.2",
- "facts_hash": "a5d4d9f077275245",
+ "facts_hash": "4e4dcffb2262ac17",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -50552,7 +50552,7 @@
   {
    "module": "src/pages",
    "files": 20,
-   "lines": 3763,
+   "lines": 3758,
    "tables": [
     "automation_alerts",
     "automation_steps",
@@ -151689,7 +151689,7 @@
   },
   "src/pages/Monitoring.tsx": {
    "path": "src/pages/Monitoring.tsx",
-   "lines": 967,
+   "lines": 962,
    "exports": [
     "default AutomationMonitoring"
    ],
@@ -171071,10 +171071,20 @@
   }
  },
  "git": {
-  "sha": "41e7055990010219816d50ca6ab7b744331c13aa",
+  "sha": "ceca9247920b171365c3961d906bff2a1195ffb0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "ceca924",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(monitoramento): ferramentas de engenharia na aba Laborat?rio (E093 / A-103) (#771)",
+    "files": [
+     "CHANGELOG.md",
+     "src/pages/Monitoring.tsx"
+    ]
+   },
    {
     "sha": "41e7055",
     "date": "2026-12-29",
@@ -171985,20 +171995,6 @@
      "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
      "src/components/lux/integrations/WebhooksPanel.tsx"
     ]
-   },
-   {
-    "sha": "fcd60db",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(paleta): ctrl+k abre o contato e a automacao escolhidos (#764)",
-    "files": [
-     "src/components/lux/CommandPalette.tsx",
-     "src/components/lux/StakeholderFinderView.tsx",
-     "src/components/lux/WorkflowsView.tsx",
-     "src/components/lux/__tests__/CommandPalette.busca.test.tsx",
-     "src/components/lux/stakeholders/StakeholderCard.tsx",
-     "src/components/lux/workflows/WorkflowCard.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -172008,11 +172004,7 @@
    ],
    [
     "CHANGELOG.md",
-    4
-   ],
-   [
-    "src/components/lux/WorkflowsView.tsx",
-    3
+    5
    ],
    [
     "src/components/lux/analytics/SatisfactionTab.tsx",
@@ -172043,10 +172035,6 @@
     3
    ],
    [
-    "src/components/lux/StakeholderFinderView.tsx",
-    3
-   ],
-   [
     "src/components/lux/ICPConfigView.tsx",
     3
    ],
@@ -172059,11 +172047,15 @@
     3
    ],
    [
-    "src/components/lux/stakeholders/StakeholderCard.tsx",
-    3
+    "src/pages/Monitoring.tsx",
+    2
    ],
    [
     "src/components/lux/GmapsScraperView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/WorkflowsView.tsx",
     2
    ],
    [
@@ -172080,6 +172072,10 @@
    ],
    [
     "src/components/lux/integrations/BiEmbedPanel.tsx",
+    2
+   ],
+   [
+    "src/components/lux/monitoring/ScrapeQueuePanel.tsx",
     2
    ]
   ]

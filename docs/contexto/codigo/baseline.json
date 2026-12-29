@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "41e7055990010219816d50ca6ab7b744331c13aa",
+  "commit": "ceca9247920b171365c3961d906bff2a1195ffb0",
   "branch": "main",
-  "data_commit": "2026-12-29T04:49:32Z",
+  "data_commit": "2026-12-29T05:05:53Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "ceca924",
+    "data": "2026-12-29",
+    "assunto": "feat(monitoramento): ferramentas de engenharia na aba Laborat?rio (E093 / A-103) (#771)"
+   },
    {
     "sha": "41e7055",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "9890066",
     "data": "2026-12-25",
     "assunto": "feat(design): cores do tema e barreira contra cor fixa (E092 / A-098) (#770)"
-   },
-   {
-    "sha": "ab3cf8c",
-    "data": "2026-12-25",
-    "assunto": "fix(painel): cartoes param de afirmar tendencia que nao foi medida (E045) (#761)"
    }
   ],
   "arquivos_mudados_7d": 930,
@@ -180,16 +180,16 @@
     "mudancas": 24
    },
    {
-    "pasta": "package.json",
-    "mudancas": 20
-   },
-   {
     "pasta": "supabase/functions/gmaps-proxy",
     "mudancas": 20
    },
    {
-    "pasta": "package-lock.json",
+    "pasta": "package.json",
     "mudancas": 19
+   },
+   {
+    "pasta": "package-lock.json",
+    "mudancas": 18
    },
    {
     "pasta": ".github/workflows/ci.yml",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 282
+    "commits": 283
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 10
+    "commits": 9
    },
    {
     "autor": "github-actions[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2207,
   "arquivos_codigo": 1367,
-  "linhas_codigo": 217800,
+  "linhas_codigo": 217795,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -600,7 +600,7 @@
   },
   "src/pages": {
    "arquivos": 20,
-   "linhas": 3763
+   "linhas": 3758
   },
   "src/test": {
    "arquivos": 6,
@@ -674,7 +674,7 @@
   },
   {
    "arquivo": "src/pages/Monitoring.tsx",
-   "linhas": 967
+   "linhas": 962
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
