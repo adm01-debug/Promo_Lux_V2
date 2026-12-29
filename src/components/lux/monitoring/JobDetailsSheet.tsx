@@ -6,7 +6,6 @@ import { exigirLinhaGravada } from "@/lib/write-guard";
 import { baixarRelatorioDoJob } from "@/lib/jobReportCsv";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { supabase } from "@/integrations/supabase/client";
-import { gmapsApi } from "@/lib/api/gmaps";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { Building2, FileText, CheckCircle2, XCircle, Clock, Download, AlertTriangle, Play, Pause, Trash2, Activity, Zap, Globe, Database, ChevronRight, Info, Search, RotateCcw, Terminal, Filter } from "lucide-react";
@@ -59,14 +58,6 @@ type JobStage = {
   icon?: LucideIcon;
 };
 
-/**
- * E039: só a busca do Google Maps tem como ser interrompida do lado do serviço
- * (`gmaps-proxy?action=cancel`) e reenfileirada. Nas demais fontes o botão grava
- * direto no banco e não faz sentido oferecer cancelamento.
- */
-const ehJobDoGmaps = (job: { source?: string | null; external_id?: string | null } | null | undefined): boolean =>
-  !!job && (job.source ?? "gmaps").toLowerCase() === "gmaps" && !!job.external_id;
-
 export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetailsSheetProps) => {
   const { toast } = useToast();
   const { activeOrgId } = useActiveOrganization();
@@ -88,11 +79,6 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
     },
     enabled: !!jobId && open && !!activeOrgId,
   });
-
-  // E039 / A-087: quando a busca roda no Google Maps, gravar o status aqui só
-  // mudava a tela — a coleta continuava rodando lá. Para essa fonte quem manda
-  // parar (e reenfileirar) é o próprio serviço de busca.
-  const ehGmaps = ehJobDoGmaps(job);
 
     // Cabecalho alternativo para runs de workflow (sem scrape_job associado)
     const { data: workflowRun } = useQuery({
@@ -178,12 +164,6 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
     if (!jobId) return;
     try {
       const mensagem = `Sem permissão para ${action === 'delete' ? 'excluir' : 'alterar'} esta execução.`;
-      if (action === 'cancel' && ehGmaps) {
-        await gmapsApi.cancelJob(jobId);
-        refetchJob();
-        toast({ title: "Busca cancelada", description: "A coleta no Google Maps foi interrompida." });
-        return;
-      }
       if (action === 'cancel') {
         const { data, error } = await db
           .from("scrape_jobs")
@@ -194,28 +174,6 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
           .eq("id", jobId)
           .select("id");
         if (error) throw error;
-        exigirLinhaGravada(data, mensagem);
-      } else if (action === 'retry' && ehGmaps) {
-        // E039: reenfileirar é o que faz a busca realmente rodar de novo; só
-        // devolver o status para `pending` deixava o job parado na tela.
-        const { data: sessao } = await supabase.auth.getUser();
-        const { error } = await db.from("scrape_queue").insert({
-          organization_id: job!.organization_id,
-          payload: {
-            query: (job as { name?: string }).name ?? "",
-            config: job?.config ?? {},
-          },
-          scrape_job_id: jobId,
-          source: "gmaps",
-          user_id: sessao.user?.id ?? job!.user_id,
-        });
-        if (error) throw error;
-        const { data, error: erroStatus } = await db
-          .from("scrape_jobs")
-          .update({ status: 'pending', error_message: null, started_at: null, completed_at: null })
-          .eq("id", jobId)
-          .select("id");
-        if (erroStatus) throw erroStatus;
         exigirLinhaGravada(data, mensagem);
       } else if (action === 'retry') {
         const { data, error } = await db
@@ -565,9 +523,7 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
                       <Play className="h-4 w-4" /> Tentar Novamente (Geral)
                     </Button>
                   )}
-                  {/* E039: sem reenfileiramento pela fila, interromper só mudaria a
-                      tela e a coleta seguiria no serviço — o botão não aparece. */}
-                  {ehGmaps && (job?.status === 'running' || job?.status === 'working' || job?.status === 'pending') && (
+                  {(job?.status === 'running' || job?.status === 'working' || job?.status === 'pending') && (
                     <Button variant="outline" className="flex-1 h-12 rounded-2xl gap-2 border-destructive/30 text-destructive hover:bg-destructive/10 hover:border-destructive/50" onClick={() => handleAction('cancel')}>
                       <Pause className="h-4 w-4" /> Interromper
                     </Button>
