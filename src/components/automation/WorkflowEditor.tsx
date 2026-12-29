@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { createContext, useCallback, useContext, useState } from "react";
 import {
   Trash2,
   ChevronUp,
@@ -14,6 +14,7 @@ import {
   Filter,
   Save,
   Loader2,
+  GripVertical,
 } from "lucide-react";
 import {
   DndContext,
@@ -426,7 +427,32 @@ function defaultConfig(type: StepType): Record<string, unknown> {
  * E102: cada passo pode ser arrastado para mudar de posicao. Os botoes subir e
  * descer continuam na linha, para quem usa teclado ou leitor de tela — o
  * arrasto usa o `KeyboardSensor` do dnd-kit, mas o botao e o caminho previsivel.
+ *
+ * O arraste comeca so na alca (`PassoAlca`): o resto do cartao continua
+ * respondendo ao toque para expandir e editar.
  */
+const AlcancaPasso = createContext<{
+  refAlca: (no: HTMLElement | null) => void;
+  listeners: Record<string, unknown> | undefined;
+}>({ refAlca: () => {}, listeners: undefined });
+
+function PassoAlca({ indice, readOnly }: { indice: number; readOnly: boolean }) {
+  const { refAlca, listeners } = useContext(AlcancaPasso);
+  if (readOnly) return null;
+  return (
+    <span
+      ref={refAlca}
+      {...listeners}
+      role="button"
+      tabIndex={0}
+      aria-label={`Mover o passo ${indice}`}
+      className="shrink-0 cursor-grab text-muted-foreground active:cursor-grabbing"
+    >
+      <GripVertical className="h-4 w-4" />
+    </span>
+  );
+}
+
 function PassoArrastavel({
   id,
   readOnly,
@@ -436,7 +462,7 @@ function PassoArrastavel({
   readOnly: boolean;
   children: React.ReactNode;
 }) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } =
+  const { attributes, setNodeRef, setActivatorNodeRef, transform, transition, isDragging, listeners } =
     useSortable({ id, disabled: readOnly });
   return (
     <div
@@ -444,11 +470,12 @@ function PassoArrastavel({
       style={{ transform: CSS.Transform.toString(transform), transition }}
       className={cn(isDragging && "opacity-60")}
       {...attributes}
-      {...listeners}
       data-passo-arrastavel={id}
       aria-label={`Passo arrastavel ${id}`}
     >
-      {children}
+      <AlcancaPasso.Provider value={{ refAlca: setActivatorNodeRef, listeners }}>
+        {children}
+      </AlcancaPasso.Provider>
     </div>
   );
 }
@@ -580,6 +607,8 @@ export function WorkflowEditor({
                 "bg-opacity-10",
               )}
             >
+              <div className="flex items-start gap-1.5">
+                <PassoAlca indice={idx + 1} readOnly={readOnly} />
               <div className="flex items-center gap-2">
                 <span
                   className={cn(

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // Timeline do decisor (E100 do plano de 2026-12-25, gap G02-B3 do
 // `docs/auditoria-planejado/02-gaps-enterprise.md`).
 //
@@ -34,6 +35,20 @@ export const FINALIDADE_CONSENTIMENTO: Record<string, string> = {
 };
 
 /** Tipo de atividade do negócio, do jeito que está gravado em `deal_activities`. */
+=======
+import { EVENTO_CAMPANHA, type CompanyTimelineEntry } from "./companyTimeline";
+
+/**
+ * Timeline do decisor (G02-B3) — o vendedor vê a conversa inteira com a pessoa
+ * antes de ligar. Reaproveita o formato e os rótulos de `companyTimeline` para
+ * que o histórico do contato e o da empresa falem a mesma língua.
+ *
+ * Não existe tabela nova: os toques de LinkedIn são atividades do negócio
+ * (`deal_activities.type = 'linkedin'`, ver `useNextBestActions`) e o
+ * consentimento vem de `consent_records`, filtrado pelo e-mail do titular.
+ */
+
+>>>>>>> refs/tmp/pr825
 export const TOQUE_LABEL: Record<string, string> = {
   call: "Ligação registrada",
   email: "E-mail enviado manualmente",
@@ -43,6 +58,7 @@ export const TOQUE_LABEL: Record<string, string> = {
   stage_change: "Mudança de etapa",
 };
 
+<<<<<<< HEAD
 /** Status de consentimento e o que ele significa na prática. */
 export const STATUS_CONSENTIMENTO: Record<string, { acao: string; tipo: string }> = {
   granted: { acao: "Consentimento concedido", tipo: "consent" },
@@ -70,11 +86,33 @@ export interface FonteTimelineContato {
   /** Eventos de `campaign_events` desses destinatários. */
   eventos: { id: string; event_type: string; occurred_at: string; url: string | null; campanha?: string | null }[];
   /** Negócios em que o contato é o contato principal (`deals.stakeholder_id`). */
+=======
+export const CONSENTIMENTO_LABEL: Record<string, string> = {
+  marketing_email: "E-mail marketing",
+  marketing_whatsapp: "WhatsApp marketing",
+  marketing_sms: "SMS marketing",
+  enriquecimento: "Enriquecimento de dados",
+  analytics: "Analytics",
+  compartilhamento_terceiros: "Compartilhamento com terceiros",
+};
+
+export interface FonteTimelineContato {
+  /** `campaign_events` do contato (enviado/aberto/clicado/respondido). */
+  eventos: {
+    id: string;
+    event_type: string;
+    occurred_at: string;
+    url: string | null;
+    campanha?: string | null;
+  }[];
+  /** Negócios em que o contato é o decisor (`deals.stakeholder_id`). */
+>>>>>>> refs/tmp/pr825
   negocios: {
     id: string;
     title: string | null;
     created_at: string;
     closed_at?: string | null;
+<<<<<<< HEAD
     valor?: number | null;
     moeda?: string | null;
   }[];
@@ -98,12 +136,47 @@ const fmtData = (iso: string) =>
 
 /** Corta texto longo para caber numa linha de detalhe. */
 export const cortaTexto = (texto: string | null | undefined, limite = 90): string => {
+=======
+  }[];
+  /** Atividades registradas nesses negócios. */
+  atividades: {
+    id: string;
+    title: string | null;
+    content: string | null;
+    type: string | null;
+    created_at: string;
+    deal_id: string;
+  }[];
+  /** Eventos de consentimento (LGPD) do titular. */
+  consentimentos: {
+    id: string;
+    finalidade: string;
+    status: string;
+    created_at: string;
+  }[];
+  /** Primeiro registro do contato na base (`stakeholders.created_at`). */
+  criadoEm: string | null;
+}
+
+const fmtData = (iso: string) =>
+  new Date(iso).toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+
+export const cortaTexto = (
+  texto: string | null | undefined,
+  limite = 90,
+): string => {
+>>>>>>> refs/tmp/pr825
   if (!texto) return "";
   const limpo = texto.replace(/\s+/g, " ").trim();
   return limpo.length > limite ? `${limpo.slice(0, limite - 1)}…` : limpo;
 };
 
 /**
+<<<<<<< HEAD
  * Junta as fontes do contato numa timeline única, da mais recente para a mais
  * antiga, cortada em `limite` eventos.
  *
@@ -125,12 +198,44 @@ export const montarTimelineContato = (f: FonteTimelineContato, limite = 60): Com
 
   // Eventos de campanha: a fonte mais detalhada, então vem primeiro.
   const eventosPorTipo = new Set(f.eventos.map((e) => e.event_type));
+=======
+ * Junta as fontes do contato numa lista única, da mais recente para a mais
+ * antiga. Igual a `montarTimeline`: data inválida cai para o fim em vez de
+ * quebrar a ordenação.
+ */
+export const montarTimelineDoContato = (
+  f: FonteTimelineContato,
+  limite = 60,
+): CompanyTimelineEntry[] => {
+  const itens: { entry: CompanyTimelineEntry; ts: number }[] = [];
+  const push = (
+    iso: string | null | undefined,
+    entry: Omit<CompanyTimelineEntry, "date">,
+  ) => {
+    const ts = iso ? Date.parse(iso) : NaN;
+    itens.push({
+      entry: { ...entry, date: iso && !isNaN(ts) ? fmtData(iso) : "—" },
+      ts: isNaN(ts) ? -Infinity : ts,
+    });
+  };
+
+  if (f.criadoEm) {
+    push(f.criadoEm, {
+      id: "contato-criado",
+      action: "Contato cadastrado",
+      type: "discovery",
+      detail: "",
+    });
+  }
+
+>>>>>>> refs/tmp/pr825
   for (const e of f.eventos) {
     const meta = EVENTO_CAMPANHA[e.event_type];
     push(e.occurred_at, {
       id: `event-${e.id}`,
       action: meta?.acao ?? `Evento de campanha: ${e.event_type}`,
       type: meta?.tipo ?? "outreach",
+<<<<<<< HEAD
       detail: [e.campanha, e.url ? cortaTexto(e.url) : null].filter(Boolean).join(" · ") || "Campanha de e-mail",
     });
   }
@@ -152,10 +257,34 @@ export const montarTimelineContato = (f: FonteTimelineContato, limite = 60): Com
         action: "Descadastro solicitado",
         type: "opt-out",
         detail: nome,
+=======
+      detail: [e.campanha, cortaTexto(e.url)].filter(Boolean).join(" · "),
+    });
+  }
+
+  const tituloDoNegocio = new Map(
+    f.negocios.map((n) => [n.id, n.title ?? "Negócio"] as const),
+  );
+
+  for (const n of f.negocios) {
+    push(n.created_at, {
+      id: `deal-${n.id}`,
+      action: "Negócio aberto",
+      type: "deal",
+      detail: n.title ?? "",
+    });
+    if (n.closed_at) {
+      push(n.closed_at, {
+        id: `deal-fechado-${n.id}`,
+        action: "Negócio fechado",
+        type: "deal",
+        detail: n.title ?? "",
+>>>>>>> refs/tmp/pr825
       });
     }
   }
 
+<<<<<<< HEAD
   // Negócio aberto e fechado são linhas distintas, como na timeline da empresa:
   // só a abertura esconderia o desfecho.
   for (const n of f.negocios) {
@@ -180,17 +309,35 @@ export const montarTimelineContato = (f: FonteTimelineContato, limite = 60): Com
 
   // Tipo conhecido vira o rótulo comercial ("Toque no LinkedIn"); tipo novo ou
   // nulo cai no título que a pessoa escreveu, e nunca numa linha "Atividade".
+=======
+>>>>>>> refs/tmp/pr825
   for (const a of f.atividades) {
     const toque = a.type ? TOQUE_LABEL[a.type] : undefined;
     push(a.created_at, {
       id: `activity-${a.id}`,
+<<<<<<< HEAD
       action: toque ?? a.title ?? "Atividade no negócio",
       type: a.type === "stage_change" ? "workflow" : "qualification",
       detail: cortaTexto([toque ? a.title : null, a.content].filter(Boolean).join(" · ")) || a.type || "",
+=======
+      action: toque ?? a.title ?? "Atividade registrada",
+      type:
+        a.type === "stage_change" || a.type === "system"
+          ? "workflow"
+          : "acquisition",
+      detail: [
+        a.title && toque ? a.title : null,
+        tituloDoNegocio.get(a.deal_id),
+        cortaTexto(a.content),
+      ]
+        .filter(Boolean)
+        .join(" · "),
+>>>>>>> refs/tmp/pr825
     });
   }
 
   for (const c of f.consentimentos) {
+<<<<<<< HEAD
     const meta = STATUS_CONSENTIMENTO[(c.status ?? "").toLowerCase()];
     const finalidade =
       FINALIDADE_CONSENTIMENTO[(c.finalidade ?? "").toLowerCase()] ?? c.finalidade ?? "Uso de dados pessoais";
@@ -283,3 +430,26 @@ export const resumoDoContato = (f: FonteTimelineContato): {
     motivoBloqueio,
   };
 };
+=======
+    push(c.created_at, {
+      id: `consent-${c.id}`,
+      action:
+        c.status === "revogado"
+          ? "Consentimento revogado"
+          : "Consentimento concedido",
+      type: "compliance",
+      detail: CONSENTIMENTO_LABEL[c.finalidade] ?? c.finalidade,
+    });
+  }
+
+  itens.sort((a, b) => b.ts - a.ts);
+  return itens.slice(0, limite).map((i) => i.entry);
+};
+
+/** Último toque comercial do contato, para o resumo do cartão. */
+export const ultimoContato = (
+  timeline: CompanyTimelineEntry[],
+): CompanyTimelineEntry | null =>
+  timeline.find((e) => e.type === "outreach" || e.type === "engagement") ??
+  null;
+>>>>>>> refs/tmp/pr825
