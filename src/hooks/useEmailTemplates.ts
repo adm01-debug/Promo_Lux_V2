@@ -7,6 +7,7 @@ import type { SequenceStep } from "@/components/lux/campaigns/CampaignFormFields
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "@/lib/aviso";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
+import { avisarDiagnostico } from "@/lib/registrarDiagnostico";
 
 export type EmailTemplate = {
   id: string;
@@ -181,5 +182,5 @@ export function useDuplicateEmailTemplate() {
 /** Incrementa usage_count. Best-effort: falhar aqui nao deve travar o envio. */
 export async function markEmailTemplateUsed(id: string) {
   const { error } = await supabase.rpc("mark_email_template_used", { _template_id: id });
-  if (error) console.warn("markEmailTemplateUsed", error.message);
+  if (error) avisarDiagnostico("markEmailTemplateUsed", error.message);
 }
