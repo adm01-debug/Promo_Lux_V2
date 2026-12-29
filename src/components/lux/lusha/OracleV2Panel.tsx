@@ -73,7 +73,7 @@ export function OracleV2Panel() {
     queryFn: async (): Promise<OracleContact[]> => {
       const { data, error } = await supabase
         .from("lusha_contacts")
-        .select("id, full_name, job_title, department_en, linkedin_url, email, phone_formatted, enrichment_status, last_error, bitrix_contact_id, crm_contact_id, crm_card_id, card_stage")
+        .select("id, full_name, job_title, department_en, linkedin_url, email, phone_formatted, enrichment_status, last_error, crm_contact_id, crm_card_id, card_stage")
         .eq("session_id", sessionId!)
         .order("created_at", { ascending: true });
       if (error) throw error;
@@ -90,7 +90,7 @@ export function OracleV2Panel() {
   const enrichedIds = useMemo(
     () =>
       contacts
-        .filter((c) => c.enrichment_status === "enriched" && !c.crm_contact_id && !c.bitrix_contact_id)
+        .filter((c) => c.enrichment_status === "enriched" && !c.crm_contact_id)
         .map((c) => c.id),
     [contacts],
   );

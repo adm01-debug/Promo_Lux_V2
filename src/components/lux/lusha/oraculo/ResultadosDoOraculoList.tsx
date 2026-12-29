@@ -177,8 +177,7 @@ export function ContactRow({
           </Button>
         )}
         {contact.enrichment_status === "enriched" &&
-          !contact.crm_contact_id &&
-          !contact.bitrix_contact_id && (
+          !contact.crm_contact_id && (
             <Tooltip>
               <TooltipTrigger asChild>
                 <span tabIndex={crmPronto ? -1 : 0}>
@@ -333,28 +332,28 @@ const STATUS_INFO: Record<
       "Contato duplicado dentro desta mesma busca — ignorado para não gerar cadastro repetido.",
   },
   pushing_bitrix: {
-    label: "enviando ao Bitrix?",
+    label: "enviando ao funil?",
     variant: "secondary",
     explanation:
-      "Envio para o Bitrix em andamento (registro anterior a migracao para o funil proprio).",
+      "Envio para o funil em andamento (registro anterior a migracao do CRM externo).",
   },
   sent_to_bitrix: {
-    label: "no Bitrix (antigo)",
+    label: "no funil (registro antigo)",
     variant: "outline",
     explanation:
-      "Contato cadastrado no Bitrix antes de o funil proprio assumir. O card antigo continua acessivel.",
+      "Contato cadastrado antes de o funil proprio assumir. O registro antigo continua acessivel.",
   },
   bitrix_duplicate: {
-    label: "ja existia no Bitrix (antigo)",
+    label: "ja estava no funil (registro antigo)",
     variant: "outline",
     explanation:
-      "O Bitrix ja tinha esse contato. Registro anterior a migracao para o funil proprio.",
+      "Esse contato ja existia antes da migracao para o funil proprio.",
   },
   error_bitrix: {
-    label: "erro no Bitrix (antigo)",
+    label: "erro no envio (registro antigo)",
     variant: "destructive",
     explanation:
-      "O Bitrix rejeitou o cadastro em um envio anterior. Reenvie pelo funil proprio.",
+      "O cadastro foi rejeitado em um envio anterior. Reenvie pelo funil proprio.",
   },
   pushing_crm: {
     label: "enviando ao funil?",
