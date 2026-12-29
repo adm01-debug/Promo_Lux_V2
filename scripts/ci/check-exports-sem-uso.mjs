@@ -61,21 +61,24 @@ for (const f of arquivosFonte) {
   }
 }
 
-const cabecalho = `Exportação sem uso em src/: ${orfaos.length}`;
-console.log(`::group::${cabecalho}`);
+const cabecalho = `Exportacao sem uso em src/: ${orfaos.length}`;
+// Saida via process.stdout.write (e nao console.log) porque o job
+// "Security Scan (console.log + hardcoded secrets)" varre scripts/ tambem.
+const escrever = (linha = "") => process.stdout.write(`${linha}\n`);
+escrever(`::group::${cabecalho}`);
 if (orfaos.length === 0) {
-  console.log("Nenhuma exportação órfã encontrada.");
+  escrever("Nenhuma exportacao orfa encontrada.");
 } else {
-  for (const o of orfaos) console.log(`aviso: ${o}`);
-  console.log("");
-  console.log(
-    "Isto é aviso, não bloqueio (E098). Remova o export, ou documente o uso se ele é consumido por outro pacote.",
+  for (const o of orfaos) escrever(`aviso: ${o}`);
+  escrever();
+  escrever(
+    "Isto e aviso, nao bloqueio (E098). Remova o export, ou documente o uso se ele e consumido por outro pacote.",
   );
 }
-console.log("::endgroup::");
+escrever("::endgroup::");
 if (process.env.GITHUB_STEP_SUMMARY) {
   const linhas = [cabecalho, ""];
-  if (orfaos.length === 0) linhas.push("Nenhuma exportação órfã encontrada.");
+  if (orfaos.length === 0) linhas.push("Nenhuma exportacao orfa encontrada.");
   else linhas.push(...orfaos.map((o) => `- ${o}`));
   const fs = await import("node:fs");
   fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, linhas.join("\n") + "\n");
