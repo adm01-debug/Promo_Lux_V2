@@ -5,7 +5,7 @@
  * janela de espera (`config.schedule_minutes`) e a paginacao sao a regra de
  * negocio do agendador, nao detalhe de infraestrutura.
  */
-import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 
 /** Sem `schedule_minutes` no config, o workflow ativo roda a cada 6 horas. */
 export const JANELA_PADRAO_MINUTOS = 360;

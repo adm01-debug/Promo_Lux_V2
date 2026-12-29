@@ -3,7 +3,7 @@
 // de cada fila (scrape/web/instagram) quando o desvio entre o prazo configurado
 // e a recomendação (p95 × 1,3) ultrapassa a tolerância. Filas com `auto_tune=false`
 // são ignoradas. Toda alteração é registrada em `queue_sla_history` pelo trigger.
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";

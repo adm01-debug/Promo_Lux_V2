@@ -9,6 +9,31 @@
  */
 export type ModeloAtribuicao = "primeiro" | "ultimo" | "linear";
 
+/**
+ * E104 (G02-F5): canal de um toque. Até aqui só a campanha de e-mail contava
+ * como toque; reunião, ligação, LinkedIn e mensagem ficavam de fora e a receita
+ * deles caía em "sem atribuição".
+ */
+export type CanalDeToque = "campanha" | "ligacao" | "reuniao" | "linkedin" | "mensagem";
+
+export const ROTULO_DO_CANAL: Record<CanalDeToque, string> = {
+  campanha: "Campanha",
+  ligacao: "Ligação",
+  reuniao: "Reunião",
+  linkedin: "LinkedIn",
+  mensagem: "Mensagem",
+};
+
+export type Toque = {
+  companyId: string;
+  /** Id da origem do toque (campanha, atividade ou mensagem). */
+  origemId: string;
+  /** Nome da origem; quando ausente cai no rótulo do canal. */
+  nome: string;
+  em: string;
+  canal: CanalDeToque;
+};
+
 export type ToqueDeCampanha = {
   companyId: string;
   campaignId: string;
@@ -33,6 +58,14 @@ export type CampanhaAtribuida = {
   participacao: number;
 };
 
+export type CanalAtribuido = {
+  canal: CanalDeToque;
+  negocios: number;
+  toques: number;
+  receita: number;
+  participacao: number;
+};
+
 export type Atribuicao = {
   modelo: ModeloAtribuicao;
   campanhas: CampanhaAtribuida[];
@@ -40,6 +73,8 @@ export type Atribuicao = {
   receitaAtribuida: number;
   receitaSemAtribuicao: number;
   negociosSemAtribuicao: number;
+  /** E104: quadro por canal, além do quadro por campanha. */
+  canais?: CanalAtribuido[];
 };
 
 function emMilissegundos(iso: string): number | null {
@@ -142,3 +177,124 @@ export function calcularAtribuicao(
     negociosSemAtribuicao,
   };
 }
+/**
+ * E104 (G02-F5): atribuição por **canal**. Recebe toques de qualquer origem
+ * (campanha, ligação, reunião, LinkedIn, mensagem) e devolve, para o modelo
+ * escolhido, quanto de receita cada canal levou.
+ *
+ * Regra preservada de `calcularAtribuicao`: toque posterior ao fechamento não
+ * conta; negócio sem nenhum toque anterior continua em "sem atribuição".
+ */
+export function calcularAtribuicaoPorCanal(
+  toques: Toque[],
+  negocios: NegocioFechado[],
+  modelo: ModeloAtribuicao = "ultimo",
+): Atribuicao {
+  const porEmpresa = new Map<string, Toque[]>();
+  const totalDeToques = new Map<CanalDeToque, number>();
+
+  for (const t of toques) {
+    if (!t?.companyId || !t.canal) continue;
+    if (emMilissegundos(t.em) === null) continue;
+    const lista = porEmpresa.get(t.companyId);
+    if (lista) lista.push(t);
+    else porEmpresa.set(t.companyId, [t]);
+    totalDeToques.set(t.canal, (totalDeToques.get(t.canal) ?? 0) + 1);
+  }
+
+  const acumulado = new Map<CanalDeToque, { receita: number; negocios: Set<string> }>();
+  let receitaTotal = 0;
+  let receitaSemAtribuicao = 0;
+  let negociosSemAtribuicao = 0;
+
+  for (const n of negocios) {
+    const valor = Number(n.valor);
+    if (!Number.isFinite(valor) || valor <= 0) continue;
+    const fechou = emMilissegundos(n.fechadoEm);
+    if (fechou === null) continue;
+    receitaTotal += valor;
+
+    // Um canal conta uma única vez por negócio: o primeiro ou o último toque
+    // daquele canal antes do fechamento.
+    const porCanal = new Map<CanalDeToque, number>();
+    for (const t of porEmpresa.get(n.companyId) ?? []) {
+      const quando = emMilissegundos(t.em);
+      if (quando === null || quando > fechou) continue;
+      const atual = porCanal.get(t.canal);
+      if (atual === undefined) porCanal.set(t.canal, quando);
+      else if (modelo === "primeiro" ? quando < atual : quando > atual) porCanal.set(t.canal, quando);
+    }
+
+    if (porCanal.size === 0) {
+      receitaSemAtribuicao += valor;
+      negociosSemAtribuicao += 1;
+      continue;
+    }
+
+    let escolhidos: CanalDeToque[];
+    if (modelo === "linear") {
+      escolhidos = [...porCanal.keys()];
+    } else {
+      const ordenado = [...porCanal.entries()].sort((a, b) => a[1] - b[1]);
+      const escolhido = modelo === "primeiro" ? ordenado[0] : ordenado[ordenado.length - 1];
+      escolhidos = [escolhido[0]];
+    }
+
+    const parte = valor / escolhidos.length;
+    for (const canal of escolhidos) {
+      const atual = acumulado.get(canal);
+      if (atual) {
+        atual.receita += parte;
+        atual.negocios.add(n.id);
+      } else {
+        acumulado.set(canal, { receita: parte, negocios: new Set([n.id]) });
+      }
+    }
+  }
+
+  const receitaAtribuida = receitaTotal - receitaSemAtribuicao;
+  const canais: CanalAtribuido[] = [...acumulado.entries()]
+    .map(([canal, dados]) => ({
+      canal,
+      negocios: dados.negocios.size,
+      toques: totalDeToques.get(canal) ?? 0,
+      receita: dados.receita,
+      participacao: receitaAtribuida > 0 ? (dados.receita / receitaAtribuida) * 100 : 0,
+    }))
+    .sort((a, b) => b.receita - a.receita);
+
+  return {
+    modelo,
+    campanhas: [],
+    canais,
+    receitaTotal,
+    receitaAtribuida,
+    receitaSemAtribuicao,
+    negociosSemAtribuicao,
+  };
+}
+
+/** E104: mapeia o `type` de `deal_activities` para o canal do toque. */
+export const canalDaAtividade = (tipo: string): CanalDeToque | null => {
+  switch (tipo) {
+    case "call":
+      return "ligacao";
+    case "meeting":
+      return "reuniao";
+    case "linkedin":
+      return "linkedin";
+    case "email":
+      return "campanha";
+    default:
+      return null;
+  }
+};
+
+/** E104: mapeia o `channel` de `message_logs` para o canal do toque. */
+export const canalDaMensagem = (canal: string | null): CanalDeToque | null => {
+  if (!canal) return null;
+  const c = canal.toLowerCase();
+  if (["whatsapp", "sms", "telegram", "waba"].includes(c)) return "mensagem";
+  if (["email", "e-mail", "mail"].includes(c)) return "campanha";
+  return null;
+};

@@ -1,7 +1,8 @@
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Loader2, MapPin, Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
 /** Raio em km. `0` significa "sem limite" (filtro desligado). */
@@ -20,12 +21,20 @@ interface MapFiltersProps {
   onRadiusChange: (km: number) => void;
   /** Centro do raio; `null` quando nenhuma empresa está desenhada no mapa. */
   center: { lat: number; lng: number } | null;
+  /** Nome do centro escolhido (empresa ou endereço); `null` = centro automático. */
+  centroRotulo: string | null;
+  endereco: string;
+  onEnderecoChange: (v: string) => void;
+  onBuscarEndereco: () => void;
+  buscandoEndereco: boolean;
+  onLimparCentro: () => void;
 }
 
 export const MapFilters = ({
   searchQuery, onSearchChange, minScore, onMinScoreChange,
   selectedSector, onSectorChange, sectors, filteredCount,
   radiusKm, onRadiusChange, center,
+  centroRotulo, endereco, onEnderecoChange, onBuscarEndereco, buscandoEndereco, onLimparCentro,
 }: MapFiltersProps) => (
   <div className="glass rounded-lg p-4 space-y-4">
     <div className="relative">
@@ -83,10 +92,36 @@ export const MapFilters = ({
           ))}
         </SelectContent>
       </Select>
-      <p className="text-[10px] text-muted-foreground">
-        {center
-          ? "A distância é medida do centro do mapa até cada empresa."
-          : "Sem empresa com coordenada no mapa: o raio fica indisponível."}
+      <div className="flex gap-1.5">
+        <Input
+          placeholder="Endereço do centro (ex.: Curitiba)"
+          value={endereco}
+          onChange={(e) => onEnderecoChange(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Enter") onBuscarEndereco(); }}
+          className="h-8 text-xs"
+          aria-label="Endereço do centro do raio"
+        />
+        <Button
+          variant="outline" size="sm" className="h-8 px-2 text-xs shrink-0"
+          onClick={onBuscarEndereco} disabled={buscandoEndereco || !endereco.trim()}
+        >
+          {buscandoEndereco ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Buscar"}
+        </Button>
+      </div>
+      <p className="text-[10px] text-muted-foreground flex items-start gap-1">
+        <MapPin className="h-3 w-3 mt-px shrink-0" />
+        <span>
+          {centroRotulo
+            ? <>Centro: <strong>{centroRotulo}</strong> — clique no mapa ou em "Usar como centro do raio" para trocar.</>
+            : center
+              ? "Centro automático: a primeira empresa do mapa. Clique no mapa ou busque um endereço para escolher outro."
+              : "Sem empresa com coordenada nem endereço escolhido: o raio fica indisponível."}
+        </span>
+        {centroRotulo && (
+          <Button variant="ghost" size="sm" className="h-4 w-4 p-0 shrink-0" onClick={onLimparCentro} aria-label="Voltar ao centro automático">
+            <X className="h-3 w-3" />
+          </Button>
+        )}
       </p>
     </div>
     <div className="flex items-center gap-4 text-[10px] text-muted-foreground pt-1 border-t border-border/30">
