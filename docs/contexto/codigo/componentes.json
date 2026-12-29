@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 332,
+ "total": 334,
  "orfaos": 3,
  "nomes_duplicados": {
   "StatusBadge": [
@@ -225,7 +225,7 @@
     "AttributionTab"
    ],
    "export_default": null,
-   "linhas": 163,
+   "linhas": 196,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAtribuicao"
@@ -241,10 +241,11 @@
     "CohortCard"
    ],
    "export_default": null,
-   "linhas": 80,
+   "linhas": 120,
    "dominio": "components/lux",
    "hooks_locais": [
-    "useCohort"
+    "useCohort",
+    "useOrigensDeEmpresa"
    ],
    "tabelas": [],
    "edges": [],
@@ -953,7 +954,7 @@
     "CompaniesMapView"
    ],
    "export_default": null,
-   "linhas": 238,
+   "linhas": 363,
    "dominio": "components/lux",
    "hooks_locais": [
     "useToast"
@@ -1079,7 +1080,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -1575,7 +1576,7 @@
     "EditCompanyDialog"
    ],
    "export_default": null,
-   "linhas": 461,
+   "linhas": 505,
    "dominio": "components/lux",
    "hooks_locais": [
     "useResetOnChange",
@@ -1583,6 +1584,7 @@
     "useUnsavedChanges"
    ],
    "tabelas": [
+    "cnpj_enrich_queue",
     "companies"
    ],
    "edges": [],
@@ -2525,7 +2527,7 @@
     "MapFilters"
    ],
    "export_default": null,
-   "linhas": 106,
+   "linhas": 141,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -2539,7 +2541,22 @@
     "MarkerClusterLayer"
    ],
    "export_default": null,
-   "linhas": 70,
+   "linhas": 87,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/map/RaioNoMapa.tsx",
+   "exports": [
+    "PontoRaio",
+    "RaioNoMapa"
+   ],
+   "export_default": null,
+   "linhas": 68,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4508,11 +4525,12 @@
     "StakeholderFinderView"
    ],
    "export_default": null,
-   "linhas": 922,
+   "linhas": 934,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",
     "useActiveOrganization",
+    "useContactTimeline",
     "useDemo",
     "useLeadScores",
     "useResetOnChange"
@@ -4527,12 +4545,26 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/stakeholders/ContactHistorico.tsx",
+   "exports": [
+    "ContactHistorico"
+   ],
+   "export_default": null,
+   "linhas": 119,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/stakeholders/StakeholderCard.tsx",
    "exports": [
     "StakeholderCard"
    ],
    "export_default": null,
-   "linhas": 174,
+   "linhas": 178,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4868,7 +4900,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 190,
+   "usado_por": 191,
    "orfao": false
   },
   {

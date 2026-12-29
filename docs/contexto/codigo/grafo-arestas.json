@@ -250,6 +250,7 @@
    "src/components/lux/map/MapFilters.tsx",
    "src/components/lux/map/MapMarkerIcons.tsx",
    "src/components/lux/map/MarkerClusterLayer.tsx",
+   "src/components/lux/map/RaioNoMapa.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/hooks/use-toast.ts",
@@ -438,6 +439,7 @@
    "src/hooks/unsaved-changes-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/useSyncedState.ts",
+   "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/orgErrorHandler.ts",
@@ -819,6 +821,7 @@
    "src/components/lux/DataError.tsx",
    "src/components/lux/ViewSkeleton.tsx",
    "src/components/lux/icons/LinkedinIcon.tsx",
+   "src/components/lux/stakeholders/ContactHistorico.tsx",
    "src/components/lux/stakeholders/StakeholderCard.tsx",
    "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
    "src/components/lux/stakeholders/StakeholderListRow.tsx",
@@ -827,6 +830,7 @@
    "src/contexts/active-org-context.ts",
    "src/contexts/demo-context.ts",
    "src/hooks/use-toast.ts",
+   "src/hooks/useContactTimeline.ts",
    "src/hooks/useLeadScores.ts",
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
@@ -1769,6 +1773,7 @@
    "src/hooks/useOracleV2.ts"
   ],
   "src/components/lux/map/MapFilters.tsx": [
+   "src/components/ui/button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -2649,6 +2654,13 @@
    "src/components/lux/skeletons/SkeletonPrimitives.tsx",
    "src/components/ui/skeleton.tsx"
   ],
+  "src/components/lux/stakeholders/ContactHistorico.tsx": [
+   "src/components/lux/company-detail/tabs/EmptyTab.tsx",
+   "src/components/lux/company-detail/timeline.tsx",
+   "src/hooks/useContactTimeline.ts",
+   "src/lib/companyTimeline.ts",
+   "src/lib/contactTimeline.ts"
+  ],
   "src/components/lux/stakeholders/StakeholderCard.tsx": [
    "src/components/lux/icons/LinkedinIcon.tsx",
    "src/components/lux/stakeholders/stakeholder-utils.ts",
@@ -2967,6 +2979,11 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/write-guard.ts"
+  ],
+  "src/hooks/useContactTimeline.ts": [
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/companyTimeline.ts",
+   "src/lib/contactTimeline.ts"
   ],
   "src/hooks/useDashboardData.ts": [
    "src/contexts/auth-context.ts",
@@ -3442,6 +3459,9 @@
   ],
   "src/lib/companyFacets.ts": [
    "src/components/lux/company-filters-utils.ts"
+  ],
+  "src/lib/contactTimeline.ts": [
+   "src/lib/companyTimeline.ts"
   ],
   "src/lib/csv.ts": [
    "src/lib/exportCSV.ts"

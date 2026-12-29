@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1343)",
+   "TypeScript (1349)",
    "SQL (548)",
    "Markdown (165)",
    "JSON (42)",
@@ -686,7 +686,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 116
+   "linhas": 119
   },
   {
    "arquivo": "CLAUDE.md",
@@ -1604,6 +1604,10 @@
     "arquivos": 1
    },
    {
+    "host": "promo.example",
+    "arquivos": 1
+   },
+   {
     "host": "promolux.com.br",
     "arquivos": 1
    },
@@ -1822,7 +1826,7 @@
    },
    {
     "papel": "group",
-    "ocorrencias": 3
+    "ocorrencias": 4
    },
    {
     "papel": "main",

@@ -7,22 +7,22 @@
    "src/pages (15)"
   ],
   "componentes": [
-   "src/components (311)",
+   "src/components (313)",
    "src/pages (15)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (124)",
+   "src/hooks (125)",
    "src/components (6)",
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (98)",
+   "src/lib (99)",
    "src/contexts (3)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (431)",
+   "co-localizado (__tests__) (433)",
    "co-localizado (*.test) (29)",
    "e2e/ (19)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (90%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (74%)",
+  "servicos": "camelCase (75%)",
   "edge_functions": "kebab-case (96%)",
   "tabelas": "snake_case (92%)"
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (332)"
+  ".tsx (334)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: recupera 5 entregas de PRs fechadas sem merge (E094, E101, E104, timeline do contato) (#883)",
    "refactor(oraculo): separa os blocos internos em componentes proprios (E111) (#880)",
    "chore: atualiza o grafo do Graphify [auto] (#879)",
    "feat(lusha): finaliza a divisão de telas da Lusha e das Execuções de Monitoring (#877)",
-   "chore(edge): fixa a versao do supabase-js em todas as funcoes (E129/E130) (#862)",
-   "refactor(oraculo): divide o painel e mantem o aviso de falha ao carregar (E047) (#810)"
+   "chore(edge): fixa a versao do supabase-js em todas as funcoes (E129/E130) (#862)"
   ]
  },
  "pr_template": null,

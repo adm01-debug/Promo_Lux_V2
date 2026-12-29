@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a46bd78cbf` · branch `main` · 2026-12-29 07:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `de4d2dbff3` · branch `main` · 2026-12-29 07:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -244,9 +244,11 @@
 | `AcaoDoWorkspace` (TS) | convite_criado \| convite_revogado \| convite_aceito \| convite_expirado \| convite_atualizado \| workspace_criado \| workspace_renomeado \| workspace_atualizado |  | `src/hooks/useWorkspaceActivity.ts` |
 | `ABAS_DO_LABORATORIO` (TS) | 'resilience', 'resilience-report', 'retry-tuner', 'chaos', 'monte-carlo', 'qa-history', |  | `src/lib/abaLaboratorio.ts` |
 | `ModeloAtribuicao` (TS) | primeiro \| ultimo \| linear |  | `src/lib/attribution.ts` |
+| `CanalDeToque` (TS) | campanha \| ligacao \| reuniao \| linkedin \| mensagem |  | `src/lib/attribution.ts` |
 | `RELATORIOS_BI` (TS) | "summary", "funnel", "sectors", "sources", "campaigns", "scrapes", "workflows", |  | `src/lib/bi-embed.ts` |
 | `SituacaoDeInicio` (TS) | sem-data \| agendada \| iniciada |  | `src/lib/campaign-start.ts` |
 | `CampaignStatus` (TS) | active \| paused \| draft \| completed |  | `src/lib/campaigns.ts` |
+| `EventoConversao` (TS) | aberto \| ganho |  | `src/lib/cohort.ts` |
 | `DealStageKind` (TS) | open \| won \| lost |  | `src/lib/contentRecommendation.ts` |
 | `CsvDelimiter` (TS) | , \| ; \| \t |  | `src/lib/csv-import.ts` |
 | `DashboardLargura` (TS) | full \| half |  | `src/lib/dashboard-layout.ts` |
@@ -305,9 +307,7 @@
 | `ScrapeJobStatus` (TS) | pending \| running \| working \| completed \| failed \| cancelled |  | `supabase/functions/_shared/domain/scrape-job-machine.ts` |
 | `CriterioId` (TS) | sector \| location \| employees \| revenue \| online_presence |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | `NivelPresencaOnline` (TS) | strong \| medium \| any |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
-| `Provedor` (TS) | gmail \| outlook |  | `supabase/functions/calendar-sync/calendario.ts` |
-| `ACOES` (TS) | "push", "pull", "both" |  | `supabase/functions/calendar-sync/schema.ts` |
-| … +15 linhas — lista completa em `context.json` | | | |
+| … +17 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

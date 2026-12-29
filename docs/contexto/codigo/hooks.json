@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 134,
+ "total": 135,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -40,11 +40,12 @@
    "hooks_exportados": [
     "useAtribuicao"
    ],
-   "linhas": 93,
+   "linhas": 139,
    "dominio": "components/lux",
    "tabelas": [
     "campaign_recipients",
     "campaigns",
+    "deal_activities",
     "deal_stages",
     "deals"
    ],
@@ -65,9 +66,10 @@
   {
    "arquivo": "src/components/lux/analytics/useCohort.ts",
    "hooks_exportados": [
-    "useCohort"
+    "useCohort",
+    "useOrigensDeEmpresa"
    ],
-   "linhas": 61,
+   "linhas": 113,
    "dominio": "components/lux",
    "tabelas": [
     "companies",
@@ -1215,6 +1217,33 @@
     "src/components/lux/company-detail/tabs/ConsentTab.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useContactTimeline.ts",
+   "hooks_exportados": [
+    "useContactTimeline"
+   ],
+   "linhas": 188,
+   "dominio": "hooks",
+   "tabelas": [
+    "campaign_events",
+    "campaign_recipients",
+    "campaigns",
+    "consent_records",
+    "deal_activities",
+    "deals",
+    "stakeholders"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/lux/StakeholderFinderView.tsx",
+    "src/components/lux/stakeholders/ContactHistorico.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useDashboardData.ts",

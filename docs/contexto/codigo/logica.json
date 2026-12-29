@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 109,
+ "total": 110,
  "por_camada": {
   "contexts": 3,
   "integrations": 3,
-  "lib": 98,
+  "lib": 99,
   "python": 5
  },
  "arquivos": [
@@ -398,7 +398,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 160,
+   "usado_por": 161,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -479,7 +479,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 86,
+   "usado_por": 87,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -684,13 +684,20 @@
    "exports": [
     "Atribuicao",
     "CampanhaAtribuida",
+    "CanalAtribuido",
+    "CanalDeToque",
     "ModeloAtribuicao",
     "NegocioFechado",
+    "ROTULO_DO_CANAL",
+    "Toque",
     "ToqueDeCampanha",
-    "calcularAtribuicao"
+    "calcularAtribuicao",
+    "calcularAtribuicaoPorCanal",
+    "canalDaAtividade",
+    "canalDaMensagem"
    ],
    "export_default": null,
-   "linhas": 144,
+   "linhas": 301,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -912,16 +919,18 @@
    "camada": "lib",
    "exports": [
     "EmpresaDaCoorte",
+    "EventoConversao",
     "EventoDaCoorte",
     "LinhaDeCoorte",
     "mesDaCoorte",
     "mesesDeDiferenca",
     "montarCoortes",
     "percentualDaCelula",
+    "rotuloDoEvento",
     "rotuloDoMes"
    ],
    "export_default": null,
-   "linhas": 107,
+   "linhas": 120,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -984,10 +993,40 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 5,
    "usado_por_modulos": [
+    "components/lux",
     "hooks",
     "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/contactTimeline.ts",
+   "camada": "lib",
+   "exports": [
+    "CONSENTIMENTO_LABEL",
+    "FonteTimelineContato",
+    "TOQUE_LABEL",
+    "cortaTexto",
+    "montarTimelineDoContato",
+    "ultimoContato"
+   ],
+   "export_default": null,
+   "linhas": 185,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/lux",
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -1679,7 +1718,7 @@
    "usado_por_modulos": [
     "components/lux"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
