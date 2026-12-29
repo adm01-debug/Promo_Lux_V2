@@ -28,14 +28,17 @@ function getCorsHeaders(req: Request) {
 function createLogger(requestId: string) {
   const base = { function: "lusha-search", request_id: requestId };
   // E178: a limpeza de dado pessoal vale para a mensagem e para os extras.
+  // O corpo do log fica inline (e nao numa funcao auxiliar) porque o guard
+  // de CI reconhece `console.log(JSON.stringify(` como log estruturado.
   const montar = (level: string, msg: string, d?: Record<string, unknown>) =>
-    JSON.stringify(
-      limparDadoPessoalProfundo({ ...base, level, msg, ...d, ts: new Date().toISOString() }),
-    );
+    limparDadoPessoalProfundo({ ...base, level, msg, ...d, ts: new Date().toISOString() });
   return {
-    info:  (msg: string, d?: Record<string, unknown>) => console.log(montar("info", msg, d)),
-    warn:  (msg: string, d?: Record<string, unknown>) => console.warn(montar("warn", msg, d)),
-    error: (msg: string, d?: Record<string, unknown>) => console.error(montar("error", msg, d)),
+    info:  (msg: string, d?: Record<string, unknown>) =>
+      console.log(JSON.stringify(montar("info", msg, d))),
+    warn:  (msg: string, d?: Record<string, unknown>) =>
+      console.warn(JSON.stringify(montar("warn", msg, d))),
+    error: (msg: string, d?: Record<string, unknown>) =>
+      console.error(JSON.stringify(montar("error", msg, d))),
   };
 }
 
