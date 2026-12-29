@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dea2e2019d365dd25d4d98897d3d678eac7d3c85",
+  "sha": "909ad1d5e9c7a875aaa23e767445ed887f6725da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 16:03 UTC",
-  "files_total": 2268,
-  "code_files": 1954,
-  "code_lines": 277968
+  "generated_at": "2026-12-29 16:37 UTC",
+  "files_total": 2269,
+  "code_files": 1955,
+  "code_lines": 278128
  },
  "version": "1.3.2",
- "facts_hash": "6ba6c84de3e4970f",
+ "facts_hash": "8424a9c286eefcf8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -308,7 +308,7 @@
   "languages": {
    ".ts": 870,
    ".sql": 548,
-   ".tsx": 487,
+   ".tsx": 488,
    ".mjs": 36,
    ".py": 7,
    ".js": 5,
@@ -48495,7 +48495,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 508,
+  "components_count": 509,
   "hooks": [
    {
     "name": "useContacts",
@@ -49830,8 +49830,8 @@
   },
   {
    "module": "src/components",
-   "files": 508,
-   "lines": 82968,
+   "files": 509,
+   "lines": 83128,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -84723,6 +84723,22 @@
    {
     "file": "src/components/lux/settings/__tests__/AvatarUploader.test.tsx",
     "name": "mostra as iniciais quando ainda nao ha avatar"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/CrmPanel.e086.test.tsx",
+    "name": "CrmPanel — contas do CRM sem correspondente (E086)"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/CrmPanel.e086.test.tsx",
+    "name": "mostra a quantidade de contas sem correspondente que a sincronizacao devolveu"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/CrmPanel.e086.test.tsx",
+    "name": "nao avisa nada quando todas as contas tem correspondente"
+   },
+   {
+    "file": "src/components/lux/settings/__tests__/CrmPanel.e086.test.tsx",
+    "name": "envia action both na sincronizacao manual para o pull acontecer"
    },
    {
     "file": "src/components/lux/settings/__tests__/ExposicaoDeVisitanteCard.test.tsx",
@@ -141095,7 +141111,7 @@
   },
   "src/components/lux/settings/CrmPanel.tsx": {
    "path": "src/components/lux/settings/CrmPanel.tsx",
-   "lines": 263,
+   "lines": 292,
    "exports": [
     "function CrmPanel"
    ],
@@ -141466,6 +141482,17 @@
     "recusa arquivo acima de 2 MB",
     "traduz o codigo de erro da funcao para mensagem legivel",
     "mostra as iniciais quando ainda nao ha avatar"
+   ]
+  },
+  "src/components/lux/settings/__tests__/CrmPanel.e086.test.tsx": {
+   "path": "src/components/lux/settings/__tests__/CrmPanel.e086.test.tsx",
+   "lines": 131,
+   "is_test": true,
+   "tests": [
+    "CrmPanel — contas do CRM sem correspondente (E086)",
+    "mostra a quantidade de contas sem correspondente que a sincronizacao devolveu",
+    "nao avisa nada quando todas as contas tem correspondente",
+    "envia action both na sincronizacao manual para o pull acontecer"
    ]
   },
   "src/components/lux/settings/__tests__/ExposicaoDeVisitanteCard.test.tsx": {
@@ -173030,10 +173057,21 @@
   }
  },
  "git": {
-  "sha": "dea2e2019d365dd25d4d98897d3d678eac7d3c85",
+  "sha": "909ad1d5e9c7a875aaa23e767445ed887f6725da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "909ad1d",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(crm): avisa quantas contas do CRM ficaram sem correspondente (E086) (#907)",
+    "files": [
+     "CHANGELOG.md",
+     "src/components/lux/settings/CrmPanel.tsx",
+     "src/components/lux/settings/__tests__/CrmPanel.e086.test.tsx"
+    ]
+   },
    {
     "sha": "dea2e20",
     "date": "2026-12-29",
@@ -173542,22 +173580,12 @@
     "files": [
      "inventario/estado/edges.json"
     ]
-   },
-   {
-    "sha": "65e3768",
-    "date": "2026-12-28",
-    "author": "github-actions[bot]",
-    "subject": "chore: atualiza o grafo do Graphify [auto] (#871)",
-    "files": [
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    23
+    24
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -173620,16 +173648,16 @@
     2
    ],
    [
-    "graphify-out/GRAPH_REPORT.md",
-    2
-   ],
-   [
-    "graphify-out/manifest.json",
-    2
-   ],
-   [
     "src/pages/Monitoring.tsx",
     2
+   ],
+   [
+    "src/components/lux/settings/CrmPanel.tsx",
+    1
+   ],
+   [
+    "src/components/lux/settings/__tests__/CrmPanel.e086.test.tsx",
+    1
    ],
    [
     ".github/workflows/producao-x-main.yml",

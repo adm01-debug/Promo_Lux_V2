@@ -163,8 +163,8 @@
   {
    "modulo": "components/lux",
    "arquivos": 319,
-   "testes": 147,
-   "linhas": 64745,
+   "testes": 148,
+   "linhas": 64774,
    "itens_menu": [
     "Agente IA",
     "Analytics",

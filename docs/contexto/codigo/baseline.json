@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dea2e2019d365dd25d4d98897d3d678eac7d3c85",
+  "commit": "909ad1d5e9c7a875aaa23e767445ed887f6725da",
   "branch": "main",
-  "data_commit": "2026-12-29T16:01:17Z",
+  "data_commit": "2026-12-29T16:33:49Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "909ad1d",
+    "data": "2026-12-29",
+    "assunto": "feat(crm): avisa quantas contas do CRM ficaram sem correspondente (E086) (#907)"
+   },
    {
     "sha": "dea2e20",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "be9bdbe",
     "data": "2026-12-29",
     "assunto": "chore(edge): fixa a versao do supabase-js em todas as funcoes (E129/E130) (#862)"
-   },
-   {
-    "sha": "5917042",
-    "data": "2026-12-29",
-    "assunto": "refactor(oraculo): divide o painel e mantem o aviso de falha ao carregar (E047) (#810)"
    }
   ],
-  "arquivos_mudados_7d": 1027,
+  "arquivos_mudados_7d": 1028,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1121
+    "mudancas": 1122
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 73
+    "mudancas": 71
    },
    {
     "pasta": "src/lib/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -226,10 +226,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 14
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 14
    },
@@ -246,15 +242,15 @@
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 14
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 13
    },
    {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "arquivo": "supabase/config.toml",
     "mudancas": 13
    },
    {
@@ -274,7 +270,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 12
    },
    {
@@ -296,12 +292,16 @@
    {
     "arquivo": "src/components/lux/CompaniesView.tsx",
     "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/lux/EditCompanyDialog.tsx",
+    "mudancas": 11
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 286
    },
    {
     "autor": "github-actions[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 5
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2243,
-  "arquivos_codigo": 1402,
-  "linhas_codigo": 223079,
+  "arquivos_total": 2244,
+  "arquivos_codigo": 1403,
+  "linhas_codigo": 223239,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 521,
   "cron_jobs": 63,
-  "testes": 503,
+  "testes": 504,
   "workflows": 17,
   "scripts": 97,
   "docs_md": 165
@@ -575,8 +575,8 @@
    "linhas": 332
   },
   "src/components": {
-   "arquivos": 508,
-   "linhas": 82968
+   "arquivos": 509,
+   "linhas": 83128
   },
   "src/contexts": {
    "arquivos": 10,

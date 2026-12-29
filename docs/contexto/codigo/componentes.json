@@ -4164,7 +4164,7 @@
     "CrmPanel"
    ],
    "export_default": null,
-   "linhas": 263,
+   "linhas": 292,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization"
