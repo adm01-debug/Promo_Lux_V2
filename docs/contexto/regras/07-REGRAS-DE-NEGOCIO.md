@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5917042bbf` · branch `main` · 2026-12-29 05:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be9bdbef4d` · branch `main` · 2026-12-29 06:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3527,7 +3527,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (3966 testes em 477 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3969 testes em 478 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3831,7 +3831,7 @@ _nenhum item encontrado_
 | `src/components/lux/settings/__tests__/ExposicaoDeVisitanteCard.test.tsx` | 5 | ExposicaoDeVisitanteCard (A-016) · diz que nada esta aberto quando a contagem e zero · acusa tabela legivel sem login e lista o nome · acusa tabela gravavel sem login … |
 | `src/components/lux/settings/__tests__/OrgMfaPolicyPanel.test.tsx` | 5 | OrgMfaPolicyPanel — exigencia de segundo fator por organizacao · mostra o estado desligado e o interruptor liberado para o admin · mostra a exigencia ligada quando a organizacao ja exige · bloqueia o interruptor para quem nao e administrador e explica o motivo … |
 | `src/components/lux/settings/__tests__/RestosDeEmpresaApagadaCard.test.tsx` | 5 | RestosDeEmpresaApagadaCard (A-030) · mostra quantos restos existem e em quais tabelas · limpa sob clique e informa o que foi tratado · sem resto, nao oferece limpeza … |
-| … +177 linhas — lista completa em `context.json` | | |
+| … +178 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5917042bbf2dd84842f3723b23b28c155a95d823",
+  "sha": "be9bdbef4d3acb205044e720da2bb14aeb72ff89",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 05:23 UTC",
-  "files_total": 2235,
-  "code_files": 1922,
-  "code_lines": 272862
+  "generated_at": "2026-12-29 06:32 UTC",
+  "files_total": 2236,
+  "code_files": 1923,
+  "code_lines": 272911
  },
  "version": "1.3.2",
- "facts_hash": "52fafa3c1bc8c08f",
+ "facts_hash": "ec203acb4e0ef33d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -298,7 +298,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 857,
+   ".ts": 858,
    ".sql": 548,
    ".tsx": 471,
    ".mjs": 33,
@@ -50679,8 +50679,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 385,
-   "lines": 61909,
+   "files": 386,
+   "lines": 61958,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -93330,6 +93330,18 @@
    {
     "file": "supabase/functions/_shared/__tests__/tracking-signature.test.ts",
     "name": "janela de transicao: link antigo (sem data) continua aceito"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",
+    "name": "versao do supabase-js nas funcoes do servidor"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",
+    "name": "nenhum arquivo usa serie flutuante (E129/E130)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",
+    "name": "quem importa usa a mesma versao fixa"
    },
    {
     "file": "supabase/functions/_shared/__tests__/web-scrape.test.ts",
@@ -153105,7 +153117,7 @@
     "nenhuma funcao do repositorio deve mais usa-lo. O caminho certo e",
     "`corsPara(req)`, que devolve a origem exata. O objeto fica apenas como valor"
    ],
-   "doc": "Cabeçalho de origem das edge functions (etapa 178 de docs/qa/04-PLANO.md, achado G23-4). Problema que este módulo resolve: 16 funções importavam `corsHeaders` de `npm:@supabase/supabase-js@2/cors` — um subcaminho **não essencial** da biblioteca, preso só na linha principal (`@2`). Qualquer publicaçã …"
+   "doc": "Cabeçalho de origem das edge functions (etapa 178 de docs/qa/04-PLANO.md, achado G23-4). Problema que este módulo resolve: 16 funções importavam `corsHeaders` de `npm:@supabase/supabase-js@2.49.4/cors` — um subcaminho **não essencial** da biblioteca, preso só na linha principal (`@2`). Qualquer publ …"
   },
   "supabase/functions/_shared/crm-empresa.ts": {
    "path": "supabase/functions/_shared/crm-empresa.ts",
@@ -157100,6 +157112,16 @@
     "recusa data no futuro alem da tolerancia de relogio",
     "recusa troca da data mantendo a assinatura (a data entra na mensagem)",
     "janela de transicao: link antigo (sem data) continua aceito"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "versao do supabase-js nas funcoes do servidor",
+    "nenhum arquivo usa serie flutuante (E129/E130)",
+    "quem importa usa a mesma versao fixa"
    ]
   },
   "supabase/functions/_shared/__tests__/web-scrape.test.ts": {
@@ -171106,10 +171128,113 @@
   }
  },
  "git": {
-  "sha": "5917042bbf2dd84842f3723b23b28c155a95d823",
+  "sha": "be9bdbef4d3acb205044e720da2bb14aeb72ff89",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "be9bdbe",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(edge): fixa a versao do supabase-js em todas as funcoes (E129/E130) (#862)",
+    "files": [
+     "CHANGELOG.md",
+     "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
+     "supabase/functions/_shared/__tests__/importacoes-de-edge.test.ts",
+     "supabase/functions/_shared/__tests__/reviews-na-gravacao.test.ts",
+     "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
+     "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",
+     "supabase/functions/_shared/circuit-breaker.ts",
+     "supabase/functions/_shared/companies-upsert.ts",
+     "supabase/functions/_shared/cors.ts",
+     "supabase/functions/_shared/crm-funil.ts",
+     "supabase/functions/_shared/oracle-logger.ts",
+     "supabase/functions/_shared/org-membership.ts",
+     "supabase/functions/_shared/places-usage.ts",
+     "supabase/functions/_shared/safe-update.ts",
+     "supabase/functions/_shared/scrape-results-save.ts",
+     "supabase/functions/admin-list-companies/index.ts",
+     "supabase/functions/ai-agent/index.ts",
+     "supabase/functions/audit-stream-runner/index.ts",
+     "supabase/functions/auth-rate-limit/index.ts",
+     "supabase/functions/bi-embed/index.ts",
+     "supabase/functions/calendar-sync/index.ts",
+     "supabase/functions/campaign-dispatch/index.ts",
+     "supabase/functions/campaign-enqueue-recipients/index.ts",
+     "supabase/functions/circuit-breaker-alerts/index.ts",
+     "supabase/functions/cnpj-enrich-worker/index.ts",
+     "supabase/functions/cnpj-enrich/index.ts",
+     "supabase/functions/cnpj-settings-status/index.ts",
+     "supabase/functions/conversation-intel/index.ts",
+     "supabase/functions/deliverability-check/index.ts",
+     "supabase/functions/dlq-alerts/index.ts",
+     "supabase/functions/email-oauth-callback/index.ts",
+     "supabase/functions/email-oauth-connect/index.ts",
+     "supabase/functions/email-oauth-disconnect/index.ts",
+     "supabase/functions/email-poll-replies/index.ts",
+     "supabase/functions/email-unsubscribe/index.ts",
+     "supabase/functions/email-verify/index.ts",
+     "supabase/functions/email-writer-bulk/index.ts",
+     "supabase/functions/error-report/index.ts",
+     "supabase/functions/export-scrape-job/index.ts",
+     "supabase/functions/extension-ingest/index.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
+     "supabase/functions/health/index.ts",
+     "supabase/functions/hubspot-sync/index.ts",
+     "supabase/functions/instagram-connection-status/index.ts",
+     "supabase/functions/instagram-dlq-replay/index.ts",
+     "supabase/functions/instagram-enqueue/index.ts",
+     "supabase/functions/instagram-worker-health/index.ts",
+     "supabase/functions/instagram-worker/index.ts",
+     "supabase/functions/lead-score-ai/index.ts",
+     "supabase/functions/lusha-cookie-health/index.ts",
+     "supabase/functions/lusha-decision-makers/index.ts",
+     "supabase/functions/lusha-reveal/index.ts",
+     "supabase/functions/lusha-search/index.ts",
+     "supabase/functions/message-send/index.ts",
+     "supabase/functions/news-signals-collect/index.ts",
+     "supabase/functions/oracle-cookies-preflight/index.ts",
+     "supabase/functions/oracle-enrich-contact/index.ts",
+     "supabase/functions/oracle-pull-crm/index.ts",
+     "supabase/functions/oracle-push-crm/index.ts",
+     "supabase/functions/oracle-search-decisors/index.ts",
+     "supabase/functions/org-violation-alerts/index.ts",
+     "supabase/functions/pg-net-watchdog/index.ts",
+     "supabase/functions/pipedrive-sync/index.ts",
+     "supabase/functions/profile-avatar/index.ts",
+     "supabase/functions/prune-job-exports/index.ts",
+     "supabase/functions/public-api/__tests__/reports.test.ts",
+     "supabase/functions/public-api/index.ts",
+     "supabase/functions/public-api/reports.ts",
+     "supabase/functions/purge-soft-deleted/index.ts",
+     "supabase/functions/push-send/index.ts",
+     "supabase/functions/qa-ingest-run/index.ts",
+     "supabase/functions/reaper-alerts/index.ts",
+     "supabase/functions/retry-policy-tuner/index.ts",
+     "supabase/functions/salesforce-sync/index.ts",
+     "supabase/functions/scim/index.ts",
+     "supabase/functions/scrape-queue-worker/index.ts",
+     "supabase/functions/send-scheduled-reports/index.ts",
+     "supabase/functions/sla-alerts/index.ts",
+     "supabase/functions/sla-auto-tune/index.ts",
+     "supabase/functions/sync-espelho/index.ts",
+     "supabase/functions/system-recovery-status/index.ts",
+     "supabase/functions/technographics-detect/index.ts",
+     "supabase/functions/track-click/index.ts",
+     "supabase/functions/track-open/index.ts",
+     "supabase/functions/vault-cookie-health/index.ts",
+     "supabase/functions/web-dlq-replay/index.ts",
+     "supabase/functions/web-scrape-discover/index.ts",
+     "supabase/functions/web-scrape-enqueue/index.ts",
+     "supabase/functions/web-scrape-extract/index.ts",
+     "supabase/functions/web-scrape-status/index.ts",
+     "supabase/functions/web-scrape-worker/index.ts",
+     "supabase/functions/webhook-dispatcher/index.ts",
+     "supabase/functions/workflow-engine/agenda.ts",
+     "supabase/functions/workflow-engine/execucao.ts",
+     "supabase/functions/workflow-engine/index.ts"
+    ]
+   },
    {
     "sha": "5917042",
     "date": "2026-12-29",
@@ -172017,26 +172142,24 @@
      "supabase/functions/export-scrape-job/index.ts",
      "supabase/functions/gmaps-proxy/index.ts"
     ]
-   },
-   {
-    "sha": "4712982",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "test(e2e): login das provas com a verificacao antirrobo ligada (E028 / A-021) (#760)",
-    "files": [
-     "e2e/dlq-web-smoke.spec.ts",
-     "e2e/helpers/supabase.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    6
+    7
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     6
+   ],
+   [
+    "supabase/functions/export-scrape-job/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/gmaps-proxy/index.ts",
+    3
    ],
    [
     "src/components/lux/lusha/OracleV2Panel.tsx",
@@ -172075,39 +172198,31 @@
     3
    ],
    [
-    "src/pages/Monitoring.tsx",
+    "supabase/functions/ai-agent/index.ts",
     2
    ],
    [
-    "src/components/lux/GmapsScraperView.tsx",
+    "supabase/functions/audit-stream-runner/index.ts",
     2
    ],
    [
-    "src/components/lux/WorkflowsView.tsx",
+    "supabase/functions/auth-rate-limit/index.ts",
     2
    ],
    [
-    "src/components/lux/__tests__/MutationsErroAviso.test.tsx",
+    "supabase/functions/bi-embed/index.ts",
     2
    ],
    [
-    "src/components/lux/analytics/SatisfactionTab.tsx",
+    "supabase/functions/calendar-sync/index.ts",
     2
    ],
    [
-    "src/components/lux/analytics/ScheduledReportsTab.tsx",
+    "supabase/functions/campaign-dispatch/index.ts",
     2
    ],
    [
-    "src/components/lux/integrations/BiEmbedPanel.tsx",
-    2
-   ],
-   [
-    "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
-    2
-   ],
-   [
-    "src/components/lux/monitoring/ScrapeQueuePanel.tsx",
+    "supabase/functions/campaign-enqueue-recipients/index.ts",
     2
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5917042bbf2dd84842f3723b23b28c155a95d823",
+  "commit": "be9bdbef4d3acb205044e720da2bb14aeb72ff89",
   "branch": "main",
-  "data_commit": "2026-12-29T05:22:46Z",
+  "data_commit": "2026-12-29T06:27:52Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "be9bdbe",
+    "data": "2026-12-29",
+    "assunto": "chore(edge): fixa a versao do supabase-js em todas as funcoes (E129/E130) (#862)"
+   },
    {
     "sha": "5917042",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "93c2ff3",
     "data": "2026-12-26",
     "assunto": "fix(seguranca): retira do site a permissão para um mapa que não é mais usado (E095) (#773)"
-   },
-   {
-    "sha": "bafde26",
-    "data": "2026-12-26",
-    "assunto": "chore(front): remove login antigo da Lovable e sobras de tela sem uso (E096) (#775)"
    }
   ],
-  "arquivos_mudados_7d": 933,
+  "arquivos_mudados_7d": 964,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 270
+    "mudancas": 284
    },
    {
     "pasta": "src/integrations/supabase",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 32
+    "mudancas": 35
    },
    {
     "pasta": "supabase/functions/public-api",
-    "mudancas": 27
+    "mudancas": 30
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
@@ -177,11 +177,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "pasta": "package.json",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "package.json",
@@ -254,6 +254,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "mudancas": 14
+   },
+   {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 13
    },
@@ -262,23 +266,19 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
     "mudancas": 13
    },
    {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
     "mudancas": 12
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2210,
-  "arquivos_codigo": 1370,
-  "linhas_codigo": 217973,
+  "arquivos_total": 2211,
+  "arquivos_codigo": 1371,
+  "linhas_codigo": 218022,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 521,
   "cron_jobs": 63,
-  "testes": 492,
+  "testes": 493,
   "workflows": 16,
   "scripts": 95,
   "docs_md": 165
@@ -611,8 +611,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 385,
-   "linhas": 61909
+   "arquivos": 386,
+   "linhas": 61958
   },
   "tailwind.config.ts": {
    "arquivos": 1,

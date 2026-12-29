@@ -140,6 +140,7 @@
   "supabase/functions/_shared/__tests__/toda-chamada-externa-com-prazo.test.ts",
   "supabase/functions/_shared/__tests__/tracking-links.test.ts",
   "supabase/functions/_shared/__tests__/tracking-signature.test.ts",
+  "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",
   "supabase/functions/_shared/__tests__/web-scrape.test.ts",
   "supabase/functions/_shared/__tests__/webhook-backoff.test.ts",
   "supabase/functions/_shared/__tests__/webhook-sem-pular-para-rede-interna.test.ts",
