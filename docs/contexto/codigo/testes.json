@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 502,
+ "total": 503,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 479
+  "unit": 480
  },
  "onde_ficam": [
   {
@@ -26,7 +26,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 15
+   "arquivos": 16
   }
  ],
  "arquivos": [
@@ -233,6 +233,15 @@
     "scripts/inventario/mudou-conteudo.mjs"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "scripts/inventario/producao-x-main.unit.mjs",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "scripts/inventario/producao-x-main.mjs"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "scripts/lib/seguranca-processo.unit.mjs",
@@ -4666,6 +4675,7 @@
   "scripts/graphify-local.mjs": 1,
   "scripts/inventario/crons.mjs": 1,
   "scripts/inventario/mudou-conteudo.mjs": 1,
+  "scripts/inventario/producao-x-main.mjs": 1,
   "scripts/lib/seguranca-processo.mjs": 2,
   "scripts/maintenance/lib.mjs": 1,
   "scripts/maintenance/run.mjs": 1,

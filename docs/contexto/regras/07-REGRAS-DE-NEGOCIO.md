@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9a830dbffe` · branch `main` · 2026-12-29 15:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dea2e2019d` · branch `main` · 2026-12-29 16:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3230,6 +3230,9 @@ _nenhum item encontrado_
 | Valor ausente para ${argument}. | `scripts/ci/lint-ratchet.mjs` |
 | ripgrep (rg) falhou com exit ${status}; o inventário não foi gerado. | `scripts/inventario/gerar-repo.mjs` |
 | ripgrep (rg) não encontrado; o inventário não pode ser gerado com segurança. | `scripts/inventario/gerar-repo.mjs` |
+| GitHub respondeu ${r.status} em ${caminho} | `scripts/inventario/producao-x-main.mjs` |
+| project_id não encontrado em supabase/config.toml | `scripts/inventario/producao-x-main.mjs` |
+| uso: producao-x-main.mjs <registro.json> | `scripts/inventario/producao-x-main.mjs` |
 | caminho de  | `scripts/lib/seguranca-processo.mjs` |
 | comando nao encontrado no PATH:  | `scripts/lib/seguranca-processo.mjs` |
 | failed | `scripts/maintenance/lib.mjs` |
@@ -3505,10 +3508,7 @@ _nenhum item encontrado_
 | Falha ao atender pedido | `src/hooks/useDsar.ts` |
 | Falha ao exportar | `src/hooks/useDsar.ts` |
 | Falha ao registrar pedido | `src/hooks/useDsar.ts` |
-| Organização não selecionada | `src/hooks/useDsar.ts` |
-| Informe um e-mail válido. | `src/hooks/useEmailSuppressions.ts` |
-| Não foi possível duplicar o modelo | `src/hooks/useEmailTemplates.ts` |
-| … +222 linhas — lista completa em `context.json` | |
+| … +225 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3552,7 +3552,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (4033 testes em 487 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4041 testes em 488 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3701,6 +3701,7 @@ _nenhum item encontrado_
 | `supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts` | 9 | corpo do lusha-reveal · valida por esquema, pela camada de contrato · corpo que nao e JSON vira resposta de erro, e nao 500 · recusa antes de chamar a Lusha (nao gasta credito com corpo invalido) … |
 | `supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts` | 9 | public-api: erro de banco nao vaza para o cliente · nenhuma resposta devolve error.message no corpo · usa o helper que troca o detalhe por texto seguro · o corpo do cliente vem do formato unico de erro … |
 | `scripts/inventario/crons.unit.mjs` | 8 | le cron.schedule escrito em varias linhas (o falso negativo da auditoria) · ignora cron.schedule citado em comentario · resolve unschedule por variavel a partir do predicado jobname · resolve unschedule em laco com jobname in (...) … |
+| `scripts/inventario/producao-x-main.unit.mjs` | 8 | migrations iguais em número e nome -> sem problema · acusa os dois sentidos e o nome trocado · número repetido e nome fora do padrão não passam calados · leitura vazia nunca vira  … |
 | `src/__tests__/cabecalhos-de-seguranca.test.ts` | 8 | cabeçalhos de segurança do site (A-012) · serve a política de conteúdo como cabeçalho HTTP · barra o site dentro de outro site · não libera script embutido nem os domínios da Lovable (morta) … |
 | `src/components/lux/__tests__/CompanyTable.test.tsx` | 8 | CompanyTable — Virtualized list · renders Score IPC header · renders company names · applies correct score color classes … |
 | `src/components/lux/__tests__/DashboardView.test.tsx` | 8 | DashboardView — P1 Chart Legibility · renders Performance Semanal chart section · renders chart with strokeWidth 2.5 for better legibility · renders chart dots for data points … |
@@ -3855,8 +3856,7 @@ _nenhum item encontrado_
 | `src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts` | 5 | contarPorEstagio · conta estagio nulo como lead · devolve os seis estagios na ordem do funil, com zero quando vazio · soma o total de linhas recebidas … |
 | `src/components/lux/deals/__tests__/AcoesDoDiaPanel.test.tsx` | 5 | AcoesDoDiaPanel · mostra a contagem de sugestoes fechado · usa singular para uma sugestao · abre o painel ao clicar … |
 | `src/components/lux/deals/__tests__/DealDetailDrawer.analise.test.tsx` | 5 | análise de conversa no histórico do negócio · mostra título, conteúdo e selos da análise gravada como ligação · nota comum sem análise não ganha selo de sentimento · falha ao analisar a conversa com IA … |
-| `src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts` | 5 | resumirMotivo · mantem motivo curto intacto · corta motivo longo e sinaliza com reticencias · nao vaza quebras de linha nem espacos repetidos … |
-| … +187 linhas — lista completa em `context.json` | | |
+| … +188 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

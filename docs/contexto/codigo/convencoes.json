@@ -31,7 +31,7 @@
   "scripts": [
    "scripts/sql (20)",
    "scripts/ci (8)",
-   "scripts/inventario (4)"
+   "scripts/inventario (5)"
   ],
   "docs": [
    "docs (30)",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "ci(producao): compara produção e main toda semana e avisa quando divergir (#864)",
    "refactor(edge): cliente único do CNPJá nas duas funções (E088) (#899)",
    "feat(monitoring): cancelar e tentar novamente chegam à busca real (E039) (#889)",
    "chore(docs): registrar a E091 (confirmacao e desfazer) como concluida (#895)",
-   "feat(lgpd): politica de privacidade com todos os operadores do codigo (E181) (#892)",
-   "ci: avisa no CI quando nasce exportação sem uso (E098) (#829)"
+   "feat(lgpd): politica de privacidade com todos os operadores do codigo (E181) (#892)"
   ]
  },
  "pr_template": null,

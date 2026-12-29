@@ -7,9 +7,9 @@
    "SQL (548)",
    "Markdown (165)",
    "JSON (42)",
-   "JavaScript (37)",
+   "JavaScript (39)",
    "Shell (32)",
-   "YAML (19)",
+   "YAML (20)",
    "Python (7)"
   ],
   "linguagem_principal": "TypeScript",
@@ -591,6 +591,36 @@
    ]
   },
   {
+   "arquivo": ".github/workflows/producao-x-main.yml",
+   "nome": "Producao x main (semanal)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "41 10 * * 1"
+   ],
+   "branches": [],
+   "jobs": [
+    "comparar"
+   ],
+   "permissoes": [
+    "contents: read",
+    "actions: read # ler as execuções do edge-functions-deploy.yml"
+   ],
+   "scripts_usados": [
+    "scripts/inventario/producao-x-main.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_DB_URL"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
+  },
+  {
    "arquivo": ".github/workflows/production-smoke.yml",
    "nome": "Production Smoke Test",
    "gatilhos": [
@@ -687,7 +717,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 142
+   "linhas": 143
   },
   {
    "arquivo": "CLAUDE.md",
@@ -737,7 +767,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Lux_V2",
-   "linhas": 209
+   "linhas": 211
   },
   {
    "arquivo": "docs/DATA_DICTIONARY.md",

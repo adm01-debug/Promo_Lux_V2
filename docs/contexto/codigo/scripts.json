@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 96,
+ "total": 97,
  "scripts": [
   {
    "arquivo": "scripts/_db-guard.sh",
@@ -646,6 +646,21 @@
    "npm_scripts": [],
    "workflows": [
     "inventario-estado-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/inventario/producao-x-main.mjs",
+   "descricao": "* Compara a produção com a main, toda semana. Só leitura: não aplica, não publica e não apaga nada.",
+   "linhas": 217,
+   "env": [
+    "GH_TOKEN",
+    "GITHUB_REPOSITORY",
+    "GITHUB_STEP_SUMMARY"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "producao-x-main.yml"
    ],
    "orfao": false
   },

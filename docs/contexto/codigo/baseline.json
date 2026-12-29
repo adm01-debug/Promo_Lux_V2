@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9a830dbffe0bce39aeeb0767221f5819240c2302",
+  "commit": "dea2e2019d365dd25d4d98897d3d678eac7d3c85",
   "branch": "main",
-  "data_commit": "2026-12-29T15:35:43Z",
+  "data_commit": "2026-12-29T16:01:17Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "dea2e20",
+    "data": "2026-12-29",
+    "assunto": "ci(producao): compara produção e main toda semana e avisa quando divergir (#864)"
+   },
    {
     "sha": "9a830db",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "5917042",
     "data": "2026-12-29",
     "assunto": "refactor(oraculo): divide o painel e mantem o aviso de falha ao carregar (E047) (#810)"
-   },
-   {
-    "sha": "ceca924",
-    "data": "2026-12-29",
-    "assunto": "feat(monitoramento): ferramentas de engenharia na aba Laborat?rio (E093 / A-103) (#771)"
    }
   ],
-  "arquivos_mudados_7d": 1024,
+  "arquivos_mudados_7d": 1027,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -168,12 +168,12 @@
     "mudancas": 33
    },
    {
-    "pasta": "supabase/functions/public-api",
+    "pasta": "CHANGELOG.md",
     "mudancas": 27
    },
    {
-    "pasta": "CHANGELOG.md",
-    "mudancas": 26
+    "pasta": "supabase/functions/public-api",
+    "mudancas": 27
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -222,15 +222,15 @@
     "mudancas": 16
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 15
-   },
-   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 14
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 14
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2240,
-  "arquivos_codigo": 1400,
-  "linhas_codigo": 222785,
+  "arquivos_total": 2243,
+  "arquivos_codigo": 1402,
+  "linhas_codigo": 223079,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,9 +328,9 @@
   "tabelas": 153,
   "migrations": 521,
   "cron_jobs": 63,
-  "testes": 502,
-  "workflows": 16,
-  "scripts": 96,
+  "testes": 503,
+  "workflows": 17,
+  "scripts": 97,
   "docs_md": 165
  },
  "por_pasta": {
@@ -523,8 +523,8 @@
    "linhas": 577
   },
   "scripts/inventario": {
-   "arquivos": 6,
-   "linhas": 488
+   "arquivos": 8,
+   "linhas": 782
   },
   "scripts/lib": {
    "arquivos": 2,
@@ -731,7 +731,7 @@
  ],
  "qualidade": {
   "any": 10,
-  "console_log": 103,
+  "console_log": 106,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 9,
