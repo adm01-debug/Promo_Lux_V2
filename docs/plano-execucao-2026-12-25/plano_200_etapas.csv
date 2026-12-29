@@ -182,7 +182,7 @@ E177,Registrar cada exportação de planilha com dado pessoal,8,I05-G7,migration
 E178,Limpar dado pessoal dos registros técnicos,8,F01-AFL11,edge,R2,P,E156,E174 E175 E176 E177,,não,pendente,,,,
 E179,Descartar tentativas de login no prazo escolhido,8,DLG-ROPA-S1-2,migration,R3,P,E141,E175 E184 E185 E187,D35,sim,pendente,,,,
 E180,"Atualizar registro de operações, impacto e fichas de operadores",8,DLG-ROPA-S1 DLG-DPIA-S2 A-153 DLG-DPA-S4-3,docs,R0,M,E067 E174 E179,E175 E177 E184 E185,,não,pendente,,,,
-E181,Atualizar a política de privacidade publicada,8,A-153,front,R1,P,E180,E182 E184 E185 E186,,não,pendente,,,,
+E181,Atualizar a política de privacidade publicada,8,A-153,front,R1,P,E180,E182 E184 E185 E186,,não,concluida,claude,#PR181,,2026-01-04
 E182,Registrar contratos de dados e a retenção do backup,8,DLG-DPA-S4-1 R08-48 A-160,docs,R0,P,E180,E176 E181 E183 E186,D42,não,pendente,,,,
 E183,Publicar os termos de uso se o dono decidir abrir a terceiros,8,A-155,front,R1,P,E181,E176 E182 E186 E187,D43,não,pendente,,,,
 E184,Desenhar o contrato de envio de empresas ao Singu,8,C-08,docs,R0,P,E070,E174 E179 E180 E181,,não,pendente,,,,
