@@ -41,6 +41,7 @@ sem tocar no CHANGELOG.
 ### Adicionado
 
 - **Desfazer ao excluir tarefa**: apagar uma tarefa mostra aviso por 8 segundos com botão "Desfazer" e as demais exclusões destrutivas pedem confirmação antes de acontecer. PR #769.
+- **Versao do cliente Supabase fixada no backend**: as 101 importacoes de `@supabase/supabase-js` nas funcoes de borda trocaram a serie flutuante `@2` pela versao 2.49.4, a mais alta ja usada ali. Uma publicacao nova do pacote nao muda mais o comportamento das funcoes sem ninguem tocar nelas. PR #862.
 - **Telas da Lusha e do Monitoramento divididas**: a busca de decisores virou `CardNovaBusca` e `ResultadosDaBuscaTab`, o histórico e as preferências de notificação saíram do painel, e a aba Execuções do Monitoramento ganhou componente próprio com busca, filtros de status e período e exportação em CSV. Nada de tela muda, apenas o mesmo comportamento em arquivos menores.
 
 

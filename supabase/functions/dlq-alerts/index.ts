@@ -8,7 +8,7 @@
 // momento em que tem configuração ligada, sem novo deploy desta função.
 // Snapshots: 'scrape' tem cron próprio (`capture_dlq_health_snapshots`); as
 // demais são capturadas aqui, antes da avaliação, pelas RPC de SNAPSHOT_RPC.
-import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 

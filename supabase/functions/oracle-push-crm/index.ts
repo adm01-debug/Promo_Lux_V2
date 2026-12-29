@@ -14,7 +14,7 @@
 //     de `enrichment_status` para `pushing_crm`
 // ============================================================================
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { getUserOrgIds } from "../_shared/org-membership.ts";
 import { updateContact } from "../_shared/safe-update.ts";

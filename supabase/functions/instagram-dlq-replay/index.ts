@@ -4,7 +4,7 @@
 
 import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { logErro } from "../_shared/log-estruturado.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoReplayDlq } from "./schema.ts";

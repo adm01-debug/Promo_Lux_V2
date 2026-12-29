@@ -2,7 +2,7 @@
 // Rodada #17: agora processa dois motores em uma execução — `scrape` (fila
 // legada) e `web` (motor de scrape web nativo). Cada motor gera um advisory
 // independente em `retry_policy_advisories.queue_kind`.
-import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 

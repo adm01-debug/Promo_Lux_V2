@@ -7,7 +7,7 @@
 // anterior e ninguém fica sabendo. Foi assim que um bug de persistência
 // sobreviveu semanas em produção.
 // ============================================================================
-import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import type { OracleLogger } from "./oracle-logger.ts";
 
 export async function updateContact(

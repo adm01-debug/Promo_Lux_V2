@@ -14,7 +14,7 @@
 //  - nao faz nada sem `crm_contact_id`: sem pareamento, nao ha pull
 // ============================================================================
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { getUserOrgIds } from "../_shared/org-membership.ts";
 import { lerCardLocal, lerStakeholderLocal } from "../_shared/crm-funil.ts";
