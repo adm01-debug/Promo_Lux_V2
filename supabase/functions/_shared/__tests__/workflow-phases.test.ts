@@ -44,3 +44,13 @@ describe("phaseEnabled", () => {
     expect(phaseEnabled(steps, "ipc_score")).toBe(false);
   });
 });
+
+  // E041 / A-066: passo de ação (`email`) não liga fase nenhuma, então não
+  // ressuscita a coleta; só a fase declarada por um passo de coleta vale.
+  it("passo de acao nao declara fase e nao liga a coleta", () => {
+    expect(declaredPhases([{ type: "email" }])).toEqual([]);
+    const comColeta = [{ type: "scrape", phase: "scrape" }, { type: "email" }];
+    expect(phaseEnabled(comColeta, "scrape")).toBe(true);
+    expect(phaseEnabled(comColeta, "enrich")).toBe(false);
+    expect(phaseEnabled([{ type: "email", phase: "enrich" }], "scrape")).toBe(false);
+  });
