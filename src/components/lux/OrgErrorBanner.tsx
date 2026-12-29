@@ -55,7 +55,7 @@ export function OrgErrorBanner() {
                 <p className="text-sm font-semibold text-foreground">{state.title}</p>
                 <p className="text-xs text-muted-foreground mt-0.5">{state.description}</p>
                 {(state.table || state.op) && (
-                  <p className="text-[10px] font-mono text-muted-foreground mt-1">
+                  <p className="text-[10px] font-mono text-muted-foreground/80 mt-1">
                     {state.op ? `${state.op} ` : ""}
                     {state.table ? `→ ${state.table}` : ""}
                     {state.expected ? ` · esperado ${state.expected.slice(0, 8)}…` : ""}

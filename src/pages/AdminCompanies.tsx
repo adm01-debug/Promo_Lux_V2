@@ -72,7 +72,7 @@ export default function AdminCompaniesView() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <ShieldAlert className="h-5 w-5 text-warning-text" />
+              <ShieldAlert className="h-5 w-5 text-amber-500" />
               Acesso restrito
             </CardTitle>
           </CardHeader>

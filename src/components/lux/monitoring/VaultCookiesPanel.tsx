@@ -95,8 +95,8 @@ function computeStatus(snap: SnapshotRow | undefined): StatusMeta {
     return {
       label: "Vault indisponível",
       icon: ShieldAlert,
-      badge: "border-destructive/40 text-destructive-text bg-destructive/10",
-      dot: "bg-destructive",
+      badge: "border-red-500/40 text-red-400 bg-red-500/10",
+      dot: "bg-red-400",
       desc: snap.error_message ?? "Sem detalhes.",
     };
   }
@@ -104,8 +104,8 @@ function computeStatus(snap: SnapshotRow | undefined): StatusMeta {
     return {
       label: "Não saudável",
       icon: ShieldAlert,
-      badge: "border-destructive/40 text-destructive-text bg-destructive/10",
-      dot: "bg-destructive",
+      badge: "border-red-500/40 text-red-400 bg-red-500/10",
+      dot: "bg-red-400",
       desc: "Cookie marcado como não saudável pelo provedor.",
     };
   }
@@ -113,8 +113,8 @@ function computeStatus(snap: SnapshotRow | undefined): StatusMeta {
     return {
       label: "Expirado",
       icon: ShieldAlert,
-      badge: "border-destructive/40 text-destructive-text bg-destructive/10",
-      dot: "bg-destructive",
+      badge: "border-red-500/40 text-red-400 bg-red-500/10",
+      dot: "bg-red-400",
       desc: "Renovar cookie imediatamente.",
     };
   }
@@ -122,8 +122,8 @@ function computeStatus(snap: SnapshotRow | undefined): StatusMeta {
     return {
       label: "Expira em breve",
       icon: ShieldAlert,
-      badge: "border-destructive/40 text-destructive-text bg-destructive/10",
-      dot: "bg-destructive",
+      badge: "border-red-500/40 text-red-400 bg-red-500/10",
+      dot: "bg-red-400",
       desc: "Menos de 2 dias — renovação urgente.",
     };
   }
@@ -131,16 +131,16 @@ function computeStatus(snap: SnapshotRow | undefined): StatusMeta {
     return {
       label: "Atenção",
       icon: ShieldQuestion,
-      badge: "border-warning/40 text-warning-text bg-warning/10",
-      dot: "bg-warning",
+      badge: "border-amber-500/40 text-amber-400 bg-amber-500/10",
+      dot: "bg-amber-400",
       desc: "Menos de 7 dias para expirar.",
     };
   }
   return {
     label: "Saudável",
     icon: ShieldCheck,
-    badge: "border-success/40 text-success-text bg-success/10",
-    dot: "bg-success",
+    badge: "border-emerald-500/40 text-emerald-400 bg-emerald-500/10",
+    dot: "bg-emerald-400",
     desc: "Cookie válido e operacional.",
   };
 }
@@ -324,7 +324,7 @@ function CookieCard({ servico, snap }: CookieCardProps) {
             <span
               className={cn(
                 "font-mono font-medium",
-                failuresLast20 === 0 ? "text-success-text" : "text-warning-text",
+                failuresLast20 === 0 ? "text-emerald-400" : "text-amber-400",
               )}
             >
               {history.isLoading ? "…" : `${failuresLast20}/${history.data?.length ?? 0}`}
@@ -356,7 +356,7 @@ function AlertHistoryTable({
       vazio={rows.length === 0}
       conteudoVazio={
         <div className="flex flex-col items-center justify-center py-8 text-muted-foreground">
-          <CheckCircle2 className="h-8 w-8 mb-2 text-success-text" />
+          <CheckCircle2 className="h-8 w-8 mb-2 text-emerald-400" />
           <p className="text-sm">Nenhum alerta disparado nos registros recentes.</p>
         </div>
       }
@@ -380,15 +380,15 @@ function AlertHistoryTable({
               className={cn(
                 "flex items-center justify-between rounded-lg border p-3 text-sm",
                 isCritical
-                  ? "border-destructive/30 bg-destructive/5"
-                  : "border-warning/30 bg-warning/5",
+                  ? "border-red-500/30 bg-red-500/5"
+                  : "border-amber-500/30 bg-amber-500/5",
               )}
             >
               <div className="flex items-center gap-3">
                 {isCritical ? (
-                  <XCircle className="h-4 w-4 text-destructive-text shrink-0" />
+                  <XCircle className="h-4 w-4 text-red-400 shrink-0" />
                 ) : (
-                  <AlertTriangle className="h-4 w-4 text-warning-text shrink-0" />
+                  <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0" />
                 )}
                 <div>
                   <div className="font-mono text-foreground">
@@ -397,7 +397,7 @@ function AlertHistoryTable({
                     <span
                       className={cn(
                         "text-xs uppercase",
-                        isCritical ? "text-destructive-text" : "text-warning-text",
+                        isCritical ? "text-red-400" : "text-amber-400",
                       )}
                     >
                       {r.severity}

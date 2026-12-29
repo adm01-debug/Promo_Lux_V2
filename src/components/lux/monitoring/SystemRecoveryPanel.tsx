@@ -99,7 +99,7 @@ function AgeBadge({ secs }: { secs: number | null }) {
   }
   if (secs <= 24 * 3600) {
     return (
-      <Badge variant="outline" className="gap-1 border-warning/40 text-warning-text">
+      <Badge variant="outline" className="gap-1 border-yellow-500/40 text-yellow-500">
         <Clock className="h-3 w-3" /> atrasado
       </Badge>
     );

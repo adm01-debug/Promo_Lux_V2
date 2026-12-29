@@ -86,7 +86,7 @@ export function QuickActions({ onNavigate }: QuickActionsProps) {
                 <action.icon className={`h-4.5 w-4.5 ${action.iconColor} drop-shadow-[0_0_4px_hsl(var(--primary)/0.3)]`} />
               </div>
             </motion.div>
-            <span className="text-[9px] font-mono text-muted-foreground bg-secondary/30 px-1.5 py-0.5 rounded border border-border/30 opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="text-[9px] font-mono text-muted-foreground/50 bg-secondary/30 px-1.5 py-0.5 rounded border border-border/30 opacity-0 group-hover:opacity-100 transition-opacity">
               {action.kbd}
             </span>
           </div>

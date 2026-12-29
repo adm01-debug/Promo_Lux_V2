@@ -94,7 +94,7 @@ export function ChangelogDialog({ open, onClose }: Props) {
                   <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-muted-foreground">
                     {entry.body}
                   </p>
-                  <time className="mt-1 block text-[10px] text-muted-foreground">
+                  <time className="mt-1 block text-[10px] text-muted-foreground/70">
                     {format(new Date(entry.published_at), "d 'de' MMMM 'de' yyyy", { locale: ptBR })}
                   </time>
                 </li>

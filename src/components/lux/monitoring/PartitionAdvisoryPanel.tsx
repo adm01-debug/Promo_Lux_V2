@@ -67,7 +67,7 @@ function PolicyCard({ policy, advisories }: { policy: PartitionPolicy; advisorie
               <AlertTriangle className="h-3.5 w-3.5" /> Threshold atingido — particionamento recomendado
             </span>
           ) : (
-            <span className="flex items-center gap-1 text-success-text">
+            <span className="flex items-center gap-1 text-emerald-500">
               <CheckCircle2 className="h-3.5 w-3.5" /> Dentro do baseline
             </span>
           )}

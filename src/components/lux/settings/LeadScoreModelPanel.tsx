@@ -111,13 +111,13 @@ export function LeadScoreModelPanel() {
                   <TableRow key={chave}>
                     <TableCell className="text-sm">{FEATURE_LABEL[chave]}</TableCell>
                     <TableCell className="text-right text-sm tabular-nums">
-                      <span className={peso >= 0 ? "text-success-text dark:text-success-text" : "text-destructive"}>
+                      <span className={peso >= 0 ? "text-emerald-600 dark:text-emerald-500" : "text-destructive"}>
                         {peso > 0 ? "+" : ""}
                         {numFmt.format(peso)}
                       </span>
                       <span className="ml-2 inline-block h-1.5 w-16 rounded bg-muted align-middle">
                         <span
-                          className={peso >= 0 ? "block h-full rounded bg-success" : "block h-full rounded bg-destructive"}
+                          className={peso >= 0 ? "block h-full rounded bg-emerald-500" : "block h-full rounded bg-destructive"}
                           style={{ width: maiorPeso > 0 ? `${(Math.abs(peso) / maiorPeso) * 100}%` : "0%" }}
                         />
                       </span>

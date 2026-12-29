@@ -16,14 +16,14 @@ import { useAutomationLogs, type AutomationLogFilters, type AutomationExecutionL
 
 const levelStyle: Record<string, string> = {
   error: "border-destructive/50 bg-destructive/5",
-  warn: "border-warning/40 bg-warning/5",
+  warn: "border-amber-500/40 bg-amber-500/5",
   info: "border-border/50",
 };
 
 const levelBadge: Record<string, string> = {
   error: "bg-destructive/15 text-destructive",
-  warn: "bg-warning/15 text-warning-text",
-  info: "bg-info/15 text-info-text",
+  warn: "bg-amber-500/15 text-amber-500",
+  info: "bg-sky-500/15 text-sky-500",
 };
 
 const levelIcon: Record<string, typeof Info> = {
