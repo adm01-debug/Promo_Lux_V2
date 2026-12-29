@@ -4,6 +4,7 @@ import {
   FINALIDADE_CONSENTIMENTO,
   montarTimelineContato,
   resumoDoContato,
+  ultimoContato,
   type FonteTimelineContato,
 } from "../contactTimeline";
 
@@ -402,5 +403,32 @@ describe("cortaTexto", () => {
     expect(cortaTexto("abcdefghij", 5)).toBe("abcd…");
     expect(cortaTexto(null)).toBe("");
     expect(cortaTexto(undefined, 3)).toBe("");
+  });
+});
+
+// --- Casos mantidos da PR #778 (mesma feature, arquivo unificado) ---
+const vazioCom = (extra: Partial<FonteTimelineContato>): FonteTimelineContato => ({
+  campanhas: [],
+  eventos: [],
+  negocios: [],
+  atividades: [],
+  consentimentos: [],
+  criadoEm: null,
+  ...extra,
+});
+describe("ultimoContato", () => {
+  it("devolve null quando só houve cadastro", () => {
+    const timeline = montarTimelineContato(vazioCom({ criadoEm: "2025-01-10T10:00:00Z" }));
+    expect(ultimoContato(timeline)).toBeNull();
+  });
+
+  it("devolve o toque mais recente entre outreach e engagement", () => {
+    const timeline = montarTimelineContato(vazioCom({
+      eventos: [
+        { id: "e1", event_type: "open", occurred_at: "2025-02-01T10:00:00Z", url: null },
+        { id: "e2", event_type: "sent", occurred_at: "2025-03-01T10:00:00Z", url: null },
+      ],
+    }));
+    expect(ultimoContato(timeline)?.id).toBe("event-e2");
   });
 });

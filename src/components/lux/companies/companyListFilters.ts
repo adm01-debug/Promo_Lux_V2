@@ -99,8 +99,6 @@ export function aplicaFiltrosServidor<Q>(
   if (filtros.onlyFavorites) {
     q = q.eq("starred", true);
   }
-
-
   // E101 (merge com a #783): nulo ou vazio. A migration 20261202060000
   // (linhas 29-41) normaliza o CNPJ e zera o que nao tem 14 digitos, entao no
   // banco real nao existe CNPJ curto - medido em 2026-12-27: 85 nulos, 0
@@ -145,3 +143,10 @@ export function aplicaFiltrosServidor<Q>(
   return q as unknown as Q;
 }
 
+/**
+ * E101: "sem CNPJ" aceita nulo, vazio e o que não tiver 14 dígitos — a
+ * migration `20261202060000` já anulou o que sobrava fora do padrão, mas o
+ * dado de demonstração vem mascarado (`12.345.678/0001-90`).
+ */
+export const semCnpj = (cnpj: string | null | undefined): boolean =>
+  (cnpj ?? "").replace(/\D/g, "").length !== 14;
