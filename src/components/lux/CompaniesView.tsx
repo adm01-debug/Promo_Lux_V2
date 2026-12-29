@@ -143,14 +143,8 @@ function filtraEmMemoria(
     const etapas = filtros.selectedStages;
     const matchStage = !etapas || etapas.size === 0 || etapas.has(c.lifecycleStage ?? "lead");
     const matchFavorito = !filtros.onlyFavorites || c.starred;
-<<<<<<< HEAD
-    const matchCnpj = !filtros.onlyMissingCnpj || !((c as Company & { cnpj?: string | null }).cnpj ?? "").trim();
-    return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore && matchStage && matchFavorito && matchCnpj;
-=======
-    // E101: mesma regra do servidor - 14 digitos contam como CNPJ presente.
     const matchSemCnpj = !filtros.onlyWithoutCnpj || soDigitos(c.cnpj).length !== 14;
     return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore && matchStage && matchFavorito && matchSemCnpj;
->>>>>>> 6b096c625 (feat(empresas): filtro "Sem CNPJ" com contagem exata (E101 / G02-D8))
   });
   resultado.sort((a, b) => {
     let cmp = 0;
@@ -624,7 +618,7 @@ export const CompaniesView = () => {
           onToggleScore={(v) => setFilters((f) => ({ ...f, selectedScores: toggleSet(f.selectedScores, v as ScoreRange) }))}
           onToggleStage={(v) => setFilters((f) => ({ ...f, selectedStages: toggleSet(f.selectedStages ?? new Set<string>(), v) }))}
           onToggleFavorites={() => setFilters((f) => ({ ...f, onlyFavorites: !f.onlyFavorites }))}
-          onToggleWithoutCnpj={() => setFilters((f) => ({ ...f, onlyWithoutCnpj: !f.onlyWithoutCnpj }))}
+          onToggleMissingCnpj={() => setFilters((f) => ({ ...f, onlyWithoutCnpj: !f.onlyWithoutCnpj }))}
           onClearAll={resetFilters}
           contagens={facetas}
         />

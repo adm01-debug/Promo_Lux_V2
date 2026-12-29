@@ -54,7 +54,6 @@ E052,Desmarcar empresas enriquecidas sem dado e registrar as consultas de CNPJ,2
 E053,Gravar a empresa do usuário no histórico de busca de decisores,2,A-183,migration,R3,P,E001,E054 E055 E056,,sim,concluida,claude,#812,,2026-01-04
 E054,Trocar o logotipo que nunca carrega por iniciais da empresa,2,I05-I15,front,R1,P,E001,E053 E055 E056,,não,concluida,claude,#893,,2026-01-04
 E054,Trocar o logotipo que nunca carrega por iniciais da empresa,2,I05-I15,front,R1,P,E001,E053 E055 E056,,não,concluida,,#863,,2026-12-27
-||||||| parent of c3c763559 (chore(monitoring): remove staleCronNames, sem uso desde que o painel passou a usar evaluateCronFreshness (E097))
 E055,Provar a análise de ligação com uma ligação real e decidir o limite,2,G02-I5,verificação,R2,M,E006,E053 E054 E056,,não,pendente,,,,
 E056,Cadastrar a primeira meta e conferir ranking e previsão com venda real,2,A-118,config,R1,P,E001,E053 E054 E055,D17,não,pendente,,,,
 E057,"Verificar a onda 2 em produção: sino, cancelar busca, painel, planilha exportada e lixeira",2,onda 2,verificação,R0,P,E034–E056,,,não,concluida,,#863,,2026-12-27
@@ -101,16 +100,12 @@ E095,Retirar a permissão do navegador para um mapa que não é mais usado,4,A-0
 E096,Remover o login antigo da Lovable e 7 sobras de tela sem uso,4,A-110 O23-lovable-index O23-ActionFeedback O23-TableSkeleton O23-VIEW_ICONS O23-getScoreTierLabel O23-isLostStage O23-TIER_LABEL O23-DeliveryStatus,front,R0,P,E001,E099 E100 E101 E102,,não,concluida,,#775,,2026-12-26
 E096,Remover o login antigo da Lovable e 7 sobras de tela sem uso,4,A-110 O23-lovable-index O23-ActionFeedback O23-TableSkeleton O23-VIEW_ICONS O23-getScoreTierLabel O23-isLostStage O23-TIER_LABEL O23-DeliveryStatus,front,R0,P,E001,E099 E100 E101 E102,,não,concluida,claude,#885,,2026-01-04
 E097,Remover 9 funções e tipos sem uso dos dados e papéis,4,O23-staleCronNames O23-useRecentCompanies O23-useMembershipAuditLog O23-dlqCategoryRetryable O23-sanitizeInput O23-sanitizeEmail O23-FeatureFlag O23-WebScrapePaginaDescoberta O23-atalhos-de-papel,front,R0,P,E096,E099 E100 E101 E102,,não,concluida,claude,#885,,2026-01-04
-||||||| parent of c3c763559 (chore(monitoring): remove staleCronNames, sem uso desde que o painel passou a usar evaluateCronFreshness (E097))
 E098,Avisar no CI quando surgir exportação sem uso,4,A-110,ci,R3,P,E097,E099 E100 E101 E102,,sim,pendente,,,,
 E099,"Ligar 3 recursos prontos: dia do aquecimento, empresa no contato e atalho Avançar",4,O23-WarmupState O23-companyNome O23-atalho-avancar,front,R1,P,E001,E096 E097 E098 E100,,nao,concluida,claude,804,2026-12-26,
-<<<<<<< HEAD
 E100,Mostrar a linha do tempo no cartão do contato,4,G02-B3,front,R1,M,E001,E096 E097 E098 E099,,não,pendente,,,,
 E101,Filtrar empresas sem CNPJ e reenriquecer quando ele for preenchido,4,G02-D8,front,R1,P,E001,E096 E097 E098 E102,,não,concluida,claude,#897,,2026-01-04
-=======
 E100,Mostrar a linha do tempo no cartão do contato,4,G02-B3,front,R1,M,E001,E096 E097 E098 E099,,não,concluida,,#863,,2026-12-27
 E101,Filtrar empresas sem CNPJ e reenriquecer quando ele for preenchido,4,G02-D8,front,R1,P,E001,E096 E097 E098 E102,,não,concluida,,#882,,2026-12-26
->>>>>>> 113f69e9c (chore(plano): E100 concluida na #863)
 E102,Permitir arrastar os passos da automação,4,G02-E1,front,R1,P,E041,E096 E097 E098 E101,,não,pendente,,,,
 E103,Reordenar etapas do funil e marcar ganho ou perdido na tela,4,G02-F3,front,R1,P,E001,E104 E105 E107 E108,,não,concluida,,#796,,2026-12-26
 E101,Filtrar empresas sem CNPJ e reenriquecer quando ele for preenchido,4,G02-D8,front,R1,P,E001,E096 E097 E098 E102,,não,pendente,,,,
@@ -192,18 +187,11 @@ E176,Criar o canal público para pedido de acesso ou exclusão,8,DLG-DPIA-S6-1,e
 E177,Registrar cada exportação de planilha com dado pessoal,8,I05-G7,migration,R3,M,E050,E175 E176 E178 E180,,sim,pendente,,,,
 E178,Limpar dado pessoal dos registros técnicos,8,F01-AFL11,edge,R2,P,E156,E174 E175 E176 E177,,não,pendente,,,,
 E179,Descartar tentativas de login no prazo escolhido,8,DLG-ROPA-S1-2,migration,R3,P,E141,E175 E184 E185 E187,D35,sim,pendente,,,,
-<<<<<<< HEAD
 E180,"Atualizar registro de operações, impacto e fichas de operadores",8,DLG-ROPA-S1 DLG-DPIA-S2 A-153 DLG-DPA-S4-3,docs,R0,M,E067 E174 E179,E175 E177 E184 E185,,não,pendente,,,,
 E181,Atualizar a política de privacidade publicada,8,A-153,front,R1,P,E180,E182 E184 E185 E186,,não,concluida,claude,#892,,2026-01-04
-=======
 E180,"Atualizar registro de operações, impacto e fichas de operadores",8,DLG-ROPA-S1 DLG-DPIA-S2 A-153 DLG-DPA-S4-3,docs,R0,M,E067 E174 E179,E175 E177 E184 E185,,não,aguardando_aprovacao,,#863,,
 E181,Atualizar a política de privacidade publicada,8,A-153,front,R1,P,E180,E182 E184 E185 E186,,não,aguardando_aprovacao,,#863,,
-<<<<<<< HEAD
->>>>>>> 18f4ceda4 (docs(plano): verificacao das ondas 1, 2, 3, 4 e 6 medida no banco de producao)
 E182,Registrar contratos de dados e a retenção do backup,8,DLG-DPA-S4-1 R08-48 A-160,docs,R0,P,E180,E176 E181 E183 E186,D42,não,pendente,,,,
-=======
-E182,Registrar contratos de dados e a retenção do backup,8,DLG-DPA-S4-1 R08-48 A-160,docs,R0,P,E180,E176 E181 E183 E186,D42,não,concluida,,#863,,2026-12-27
->>>>>>> 2099e7f37 (docs(lgpd): retencao real de backup medida e contratos por operador (E182))
 E183,Publicar os termos de uso se o dono decidir abrir a terceiros,8,A-155,front,R1,P,E181,E176 E182 E186 E187,D43,não,pendente,,,,
 E184,Desenhar o contrato de envio de empresas ao Singu,8,C-08,docs,R0,P,E070,E174 E179 E180 E181,,não,concluida,,#863,,2026-12-27
 E185,Criar no Singu a entrada autenticada de empresas do Lux,8,C-08,edge,R3,M,E184,E174 E179 E180 E181,D05,sim,pendente,,,,
