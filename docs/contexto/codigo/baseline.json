@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "05a4847968d159cf5295187e7083b8b7a8f35b5a",
+  "commit": "33e8b85742ef5076a337b772cc8daa2cfefb58b6",
   "branch": "main",
-  "data_commit": "2026-12-29T09:33:27Z",
+  "data_commit": "2026-12-29T09:52:19Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "33e8b85",
+    "data": "2026-12-29",
+    "assunto": "feat(e078): botão buscar contato no site da empresa (#887)"
+   },
    {
     "sha": "05a4847",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "32a0f3b",
     "data": "2026-12-26",
     "assunto": "chore: lote de 3 entregas (#792, #767, #782) (#837)"
-   },
-   {
-    "sha": "f78f98c",
-    "data": "2026-12-26",
-    "assunto": "ci: não repete o E2E de PR que só recebeu a main e pula o que não se aplica (#835)"
    }
   ],
-  "arquivos_mudados_7d": 1016,
+  "arquivos_mudados_7d": 1017,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1110
+    "mudancas": 1112
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -218,23 +218,23 @@
     "mudancas": 17
    },
    {
+    "arquivo": "CHANGELOG.md",
+    "mudancas": 16
+   },
+   {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     "mudancas": 16
    },
    {
-    "arquivo": "CHANGELOG.md",
-    "mudancas": 15
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+    "mudancas": 16
    },
    {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+    "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     "mudancas": 15
    },
    {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     "mudancas": 14
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2236,
   "arquivos_codigo": 1396,
-  "linhas_codigo": 222189,
+  "linhas_codigo": 222253,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -576,7 +576,7 @@
   },
   "src/components": {
    "arquivos": 507,
-   "linhas": 82670
+   "linhas": 82734
   },
   "src/contexts": {
    "arquivos": 10,

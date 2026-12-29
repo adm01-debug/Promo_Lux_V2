@@ -1177,14 +1177,15 @@
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 425,
+   "linhas": 457,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
     "useCnpjEnrich",
     "useCompanyDetails",
     "useCompanyLifecycle",
-    "useDemo"
+    "useDemo",
+    "useDescobrirPaginasWebScrape"
    ],
    "tabelas": [
     "companies"
