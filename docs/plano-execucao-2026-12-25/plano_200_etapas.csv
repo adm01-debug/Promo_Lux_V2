@@ -108,7 +108,7 @@ E106,Aplicar aos negócios a regra de quem pode ver,4,G02-A4,migration,R3,M,E014
 E107,Transformar clique em campanha em sinal de interesse,4,A-117,edge,R2,P,E071,E103 E104 E105 E106,D29,não,pendente,,,,
 E108,Publicar as novidades de dezembro para os usuários,4,F01-AF8,config,R1,P,E001,E103 E106 E109 E110,,não,concluida,,,changelog_entries 14/4 dez,2026-12-26
 E109,Separar da tela da Lusha o histórico de buscas,4,A-111,front,R1,M,E087,E108 E113,,não,concluida,claude,#880,,2026-01-04
-E110,"Separar da tela da Lusha a fila automática, a revelação e a busca",4,A-111,front,R1,M,E109,E108 E113,,não,aguardando_aprovacao,,#856,,
+E110,"Separar da tela da Lusha a fila automática, a revelação e a busca",4,A-111,front,R1,M,E109,E108 E113,,concluida,claude,#881,#856,2026-01-04,
 E111,"Dividir a tela do Oráculo em busca, lista e envio ao funil",4,A-111,front,R1,M,E001,E113,,concluida,claude,#880,,2026-01-04,
 E112,Dividir a tela de Monitoramento por aba,4,A-111,front,R1,M,E039 E093,E113,,não,concluida,claude,#805 #856,pendente,2026-12-26
 E113,Escrever as regras de negócio do dono,4,A-115,docs,R0,P,E002,E109 E110 E111 E112,D17,não,pendente,,,,
