@@ -26,6 +26,7 @@ sem tocar no CHANGELOG.
 ## [Unreleased]
 
 ### Corrigido
+- **Fim do vazamento de texto interno nas respostas de erro (A-056/A-079)**: 49 funcoes pararam de devolver ao navegador o texto cru do banco (`err.message`, `detail: erro.message`). O cliente recebe `error`, `code` e `correlation_id`; o detalhe vai para o log com a mesma correlacao. Catraca 65 -> 26 (E154).
 - **Entrada de edge function validada**: `qa-ingest-run` recusava em silencio um `id` de token fora do formato e revogava TODOS os tokens ativos. Agora sai 422 com o campo. Teste-guarda novo reprova funcao critica que leia o corpo sem o leitor unico (E150/E151).
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
 - **Desfazer em vez de so excluir**: a exclusao de tarefa do negocio ganhou a opcao de desfazer. PR #895.

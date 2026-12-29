@@ -9,6 +9,7 @@ import {
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { MessageSchema } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -309,9 +310,10 @@ Se o usuário pedir algo que requer ação (criar workflow, raspar, etc.), descr
   } catch (err) {
     const duration = Math.round(performance.now() - start);
     log.error("request_failed", { error: (err as Error).message, duration_ms: duration });
-    return new Response(JSON.stringify({ error: (err as Error).message }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (err as Error).message, escopo: "ai-agent",
+    });;
   }
 });

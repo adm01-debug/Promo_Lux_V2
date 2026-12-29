@@ -163,7 +163,11 @@ Deno.serve(async (req) => {
     // pode omitir/renomear campos. `normalizarAnalise` garante o contrato.
     analysis = normalizarAnalise(extrairJsonDaResposta(rawContent)) as unknown as Record<string, unknown>;
   } catch (err) {
-    return json(502, { error: `Falha na analise: ${(err as Error).message}` });
+    return respostaDeErro({
+      status: 502, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: err, escopo: "conversation-intel",
+    });
   }
 
   // Salva como deal_activity
@@ -199,7 +203,11 @@ Deno.serve(async (req) => {
     .select("id")
     .single();
 
-  if (insertErr) return json(500, { error: insertErr.message });
+  if (insertErr) return respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: insertErr, escopo: "conversation-intel",
+  });
 
   return json(200, { analysis, activity_id: activity.id });
 });

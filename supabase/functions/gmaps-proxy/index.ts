@@ -75,6 +75,7 @@ import {
   saveScrapeResults,
 } from "../_shared/scrape-results-save.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const GMAPS_API_BASE = "https://gmaps.atomicabr.com.br/api/v1";
 
@@ -1475,9 +1476,10 @@ serve(async (req) => {
       action,
       duration_ms: duration,
     });
-    return new Response(JSON.stringify({ error: (err as Error).message }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (err as Error).message, escopo: "gmaps-proxy",
+    });;
   }
 });

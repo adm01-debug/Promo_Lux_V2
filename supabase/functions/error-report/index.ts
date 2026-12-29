@@ -4,6 +4,7 @@ import { getClientIp } from "../_shared/request-ip.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { respostaJsonInvalido, validarValor } from "../_shared/contrato.ts";
 import { CorpoErroDeCliente, MAX_UA } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 /**
  * error-report — coletor de erro do navegador (etapa 291).
@@ -123,6 +124,10 @@ serve(async (req) => {
     // 204: nada para o cliente fazer com a resposta.
     return new Response(null, { status: 204, headers: corsPara(req) });
   } catch (err) {
-    return json({ error: (err as Error).message }, 500);
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (err as Error).message, escopo: "error-report",
+    });
   }
 });

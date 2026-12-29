@@ -19,6 +19,7 @@ import {
   loadIpcCriteria,
   saveScrapeResults,
 } from "../_shared/scrape-results-save.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 
 /** Serviço externo protegido pelo circuit breaker. */
@@ -543,9 +544,10 @@ Deno.serve(async (req) => {
     );
   } catch (err) {
     log("error", "worker_error", { error: (err as Error).message });
-    return new Response(JSON.stringify({ error: (err as Error).message }), {
-      status: 500,
-      headers: { ...corsPara(req), "Content-Type": "application/json" },
-    });
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (err as Error).message, escopo: "scrape-queue-worker",
+    });;
   }
 });

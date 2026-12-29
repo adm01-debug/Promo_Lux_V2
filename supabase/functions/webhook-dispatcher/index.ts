@@ -15,6 +15,7 @@ import { checkCircuitBreaker, reportFailure, reportSuccess } from "../_shared/ci
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoDisparoWebhook } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const MAX_ATTEMPTS = 5;
 const BATCH = 25;
@@ -105,10 +106,11 @@ Deno.serve(async (req) => {
       .eq("id", deliveryIds[0])
       .maybeSingle();
     if (alvoErr) {
-      return new Response(JSON.stringify({ error: alvoErr.message }), {
-        status: 500,
-        headers: { ...corsPara(req), "Content-Type": "application/json" },
-      });
+      return respostaDeErro({
+        status: 500, codigo: "consulta_falhou",
+        mensagem: "Não foi possível concluir a operação.",
+        detalheInterno: alvoErr.message, escopo: "webhook-dispatcher",
+      });;
     }
     if (!alvo) {
       return new Response(JSON.stringify({ error: "delivery_not_found" }), {
@@ -122,10 +124,11 @@ Deno.serve(async (req) => {
       _min_role: "admin",
     });
     if (permErr) {
-      return new Response(JSON.stringify({ error: permErr.message }), {
-        status: 500,
-        headers: { ...corsPara(req), "Content-Type": "application/json" },
-      });
+      return respostaDeErro({
+        status: 500, codigo: "consulta_falhou",
+        mensagem: "Não foi possível concluir a operação.",
+        detalheInterno: permErr.message, escopo: "webhook-dispatcher",
+      });;
     }
     if (!podeReenviar) {
       return new Response(JSON.stringify({ error: "forbidden_organization" }), {
@@ -146,10 +149,11 @@ Deno.serve(async (req) => {
 
   const { data: candidates, error: candErr } = await candidatesQ;
   if (candErr) {
-    return new Response(JSON.stringify({ error: candErr.message }), {
-      status: 500,
-      headers: { ...corsPara(req), "Content-Type": "application/json" },
-    });
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: candErr.message, escopo: "webhook-dispatcher",
+    });;
   }
   const candidateIds = (candidates ?? []).map((c) => c.id as string);
 
@@ -167,10 +171,11 @@ Deno.serve(async (req) => {
       .in("status", ["pending", "retrying"])
       .select("*");
     if (claimErr) {
-      return new Response(JSON.stringify({ error: claimErr.message }), {
-        status: 500,
-        headers: { ...corsPara(req), "Content-Type": "application/json" },
-      });
+      return respostaDeErro({
+        status: 500, codigo: "consulta_falhou",
+        mensagem: "Não foi possível concluir a operação.",
+        detalheInterno: claimErr.message, escopo: "webhook-dispatcher",
+      });;
     }
     deliveries = claimed ?? [];
   }

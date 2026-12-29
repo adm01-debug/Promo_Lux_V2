@@ -29,6 +29,7 @@ import {
 } from "../_shared/crm-funil.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { EntradaPushCrm } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 function json(req: Request, corpo: unknown, status = 200): Response {
   return new Response(JSON.stringify(corpo), {
@@ -75,7 +76,11 @@ Deno.serve(async (req) => {
     .in("id", ids)
     .in("organization_id", orgIds)
     .eq("enrichment_status", "enriched");
-  if (selErr) return json(req, { error: "falha_leitura_contatos", detail: selErr.message }, 500);
+  if (selErr) respostaDeErro({
+    status: 500, codigo: "falha_leitura_contatos",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: selErr.message, escopo: "oracle-push-crm",
+  });
 
   const contatos = (candidatos ?? []) as ContactParaCrm[];
   if (contatos.length !== ids.length) {

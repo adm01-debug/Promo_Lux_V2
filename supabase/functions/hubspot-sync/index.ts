@@ -16,6 +16,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { buildContactProps } from "./mapeamento.ts";
 import { CorpoHubspotSync } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -520,7 +521,11 @@ Deno.serve(async (req: Request) => {
     if (companyId || !data || data.length < PAGINA) break;
   }
 
-  if (compErr) return json(req, { error: compErr.message }, 500);
+  if (compErr) respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: compErr.message, escopo: "hubspot-sync",
+  });
 
   const results = { created: 0, updated: 0, failed: 0, errors: [] as string[] };
   // Negocio local -> id da empresa no HubSpot, para ligar os dois la.

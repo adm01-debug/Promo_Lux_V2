@@ -59,7 +59,11 @@ Deno.serve(async (req) => {
     .eq("id", campaignId)
     .is("deleted_at", null)
     .maybeSingle();
-  if (campErr) return json(req, { ok: false, error: campErr.message }, 500);
+  if (campErr) return respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: campErr, escopo: "campaign-enqueue-recipients",
+  });
   if (!campaign) return json(req, { ok: false, error: "campaign_not_found" }, 404);
 
   // Mesmo papel da policy "SDR+ insert recipients" e do botao "Enviar agora".
@@ -68,7 +72,11 @@ Deno.serve(async (req) => {
     _user_id: userData.user.id,
     _min_role: "sdr",
   });
-  if (permErr) return json(req, { ok: false, error: permErr.message }, 500);
+  if (permErr) return respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: permErr, escopo: "campaign-enqueue-recipients",
+  });
   if (!autorizado) return json(req, { ok: false, error: "forbidden_organization" }, 403);
 
   // Paginacao: sem `.range` o PostgREST corta em 1000 e a agenda ficaria
@@ -102,7 +110,11 @@ Deno.serve(async (req) => {
     .select("id, name, deleted_at")
     .eq("organization_id", campaign.organization_id)
     .range(0, 4999);
-  if (empErr) return json(req, { ok: false, error: `companies: ${empErr.message}` }, 500);
+  if (empErr) return respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: empErr, escopo: "campaign-enqueue-recipients",
+  });
   empresas.push(...((empresasData ?? []) as EmpresaElegivel[]));
 
   const { data: supressoes, error: supErr } = await admin
@@ -110,7 +122,11 @@ Deno.serve(async (req) => {
     .select("email")
     .eq("organization_id", campaign.organization_id)
     .range(0, 4999);
-  if (supErr) return json(req, { ok: false, error: `email_suppressions: ${supErr.message}` }, 500);
+  if (supErr) return respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: supErr, escopo: "campaign-enqueue-recipients",
+  });
 
   const montagem = montarDestinatarios(
     contatos,

@@ -26,6 +26,7 @@ import {
   type InstagramTargetType,
 } from "../_shared/instagram-config-hash.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -99,7 +100,11 @@ Deno.serve(async (req) => {
       .eq("user_id", userId)
       .eq("organization_id", requestedOrgId)
       .maybeSingle();
-    if (memErr) return json(500, { error: "membership_check_failed", details: memErr.message }, req);
+    if (memErr) respostaDeErro({
+      status: 500, codigo: "membership_check_failed",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: memErr.message, escopo: "instagram-enqueue",
+    });
     if (!membership) return json(403, { error: "not_a_member" }, req);
     organization_id = membership.organization_id as string;
   } else {
@@ -159,7 +164,11 @@ Deno.serve(async (req) => {
       }
     }
     logErro("instagram-enqueue", "insert_falhou", { motivo: insErr instanceof Error ? insErr.message : String(insErr) });
-    return json(500, { error: "insert_failed", details: insErr.message }, req);
+    return respostaDeErro({
+      status: 500, codigo: "insert_failed",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: insErr.message, escopo: "instagram-enqueue",
+    });
   }
 
   return json(200, { queue_id: inserted.id, trace_id: inserted.trace_id, deduplicated: false }, req);

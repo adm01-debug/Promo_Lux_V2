@@ -28,6 +28,7 @@ import {
 } from "../_shared/email-writer.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { BodySchema } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -214,7 +215,11 @@ Deno.serve(async (req) => {
       .in("id", pedido.recipient_ids)
       .eq("organization_id", organizationId)
       .is("unsubscribed_at", null);
-    if (errEscolhidos) return json(500, { error: errEscolhidos.message });
+    if (errEscolhidos) respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: errEscolhidos.message, escopo: "email-writer-bulk",
+    });
     destinatarios = (escolhidos ?? []) as DestinatarioBruto[];
     if (destinatarios.length === 0) {
       return json(404, { error: "Destinatario nao encontrado" });
@@ -230,7 +235,11 @@ Deno.serve(async (req) => {
       .eq("organization_id", organizationId)
       .is("deleted_at", null)
       .maybeSingle();
-    if (errCampanha) return json(500, { error: errCampanha.message });
+    if (errCampanha) respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: errCampanha.message, escopo: "email-writer-bulk",
+    });
     if (!campanha) return json(404, { error: "Campanha nao encontrada" });
     sequence = (campanha as { sequence: unknown }).sequence;
 
@@ -247,7 +256,11 @@ Deno.serve(async (req) => {
       .is("personalized_at", null)
       .order("created_at", { ascending: true })
       .limit(limite);
-    if (errFila) return json(500, { error: errFila.message });
+    if (errFila) respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: errFila.message, escopo: "email-writer-bulk",
+    });
     destinatarios = (fila ?? []) as DestinatarioBruto[];
   } else {
     // Sem campanha: escreve para os contatos das empresas escolhidas.
@@ -258,7 +271,11 @@ Deno.serve(async (req) => {
       .in("company_id", pedido.company_ids ?? [])
       .is("unsubscribed_at", null)
       .limit(limite);
-    if (errContatos) return json(500, { error: errContatos.message });
+    if (errContatos) respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: errContatos.message, escopo: "email-writer-bulk",
+    });
     destinatarios = (contatos ?? []) as DestinatarioBruto[];
     if (destinatarios.length === 0) {
       return json(422, {
