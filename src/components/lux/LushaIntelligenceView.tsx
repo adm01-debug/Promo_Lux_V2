@@ -162,7 +162,8 @@ export const LushaIntelligenceView = () => {
         )
         .subscribe((status) => {
           if (status !== "SUBSCRIBED" && status !== "CLOSED") {
-            console.warn("[oraculo] realtime channel status:", status);
+            if (import.meta.env.DEV)
+              console.warn("[oraculo] realtime channel status:", status);
           }
         });
       canalAtual = channel;
@@ -400,13 +401,15 @@ export const LushaIntelligenceView = () => {
           });
           if (insertErr) {
             // Loga em dev para diagnosticar RLS / schema drift silenciosos
-            console.warn("[oraculo] falha ao gravar notificação:", insertErr.message);
+            if (import.meta.env.DEV)
+              console.warn("[oraculo] falha ao gravar notificação:", insertErr.message);
           } else {
             queryClient.invalidateQueries({ queryKey: ["notifications"] });
             queryClient.invalidateQueries({ queryKey: ["notifications-count"] });
           }
         } catch (e) {
-          console.warn("[oraculo] exceção ao gravar notificação:", (e as Error).message);
+          if (import.meta.env.DEV)
+            console.warn("[oraculo] exceção ao gravar notificação:", (e as Error).message);
         }
       }
     },
