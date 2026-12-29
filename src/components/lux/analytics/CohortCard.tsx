@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { CalendarRange, Loader2 } from "lucide-react";
-import { useCohort } from "./useCohort";
-import { percentualDaCelula, rotuloDoMes } from "@/lib/cohort";
+import { useCohort, useOrigensDeEmpresa } from "./useCohort";
+import { percentualDaCelula, rotuloDoMes, type EventoConversao } from "@/lib/cohort";
 
 const CORES = [
   "bg-primary/70", "bg-primary/50", "bg-primary/35", "bg-primary/20",
@@ -9,8 +10,16 @@ const CORES = [
 ];
 
 // F4: quanto de cada coorte de entrada virou negocio 0..5 meses depois.
+const EVENTOS: { value: EventoConversao; label: string }[] = [
+  { value: "aberto", label: "Negócio aberto" },
+  { value: "ganho", label: "Negócio ganho" },
+];
+
 export const CohortCard = () => {
-  const { data, isLoading, error } = useCohort();
+  const [evento, setEvento] = useState<EventoConversao>("aberto");
+  const [origem, setOrigem] = useState<string>("");
+  const { data, isLoading, error } = useCohort(evento, origem || null);
+  const { data: origens = [] } = useOrigensDeEmpresa();
   const meses = data?.[0]?.conversoes.length ?? 6;
 
   return (
@@ -24,8 +33,39 @@ export const CohortCard = () => {
         <h3 className="font-semibold text-foreground text-sm">Coortes de entrada</h3>
       </div>
       <p className="text-[11px] text-muted-foreground mb-3">
-        Das empresas criadas em cada mes, quantas tiveram um negocio aberto nos meses seguintes.
+        Das empresas criadas em cada mês, quantas tiveram um negócio{" "}
+        {evento === "ganho" ? "ganho" : "aberto"} nos meses seguintes
+        {origem ? ` — origem: ${origem}` : ""}.
       </p>
+
+      <div className="flex flex-wrap gap-2 mb-3">
+        <div className="flex rounded-md border border-border/50 overflow-hidden" role="group" aria-label="Evento da coorte">
+          {EVENTOS.map((e) => (
+            <button
+              key={e.value}
+              type="button"
+              aria-pressed={evento === e.value}
+              onClick={() => setEvento(e.value)}
+              className={`text-[11px] px-2.5 py-1 transition-colors ${
+                evento === e.value ? "bg-primary/20 text-foreground" : "text-muted-foreground hover:bg-secondary/30"
+              }`}
+            >
+              {e.label}
+            </button>
+          ))}
+        </div>
+        <select
+          aria-label="Origem da empresa"
+          value={origem}
+          onChange={(ev) => setOrigem(ev.target.value)}
+          className="text-[11px] rounded-md border border-border/50 bg-background px-2 py-1 text-foreground"
+        >
+          <option value="">Todas as origens</option>
+          {origens.map((o) => (
+            <option key={o} value={o}>{o}</option>
+          ))}
+        </select>
+      </div>
 
       {isLoading ? (
         <div className="flex items-center gap-2 text-xs text-muted-foreground py-6 justify-center">
