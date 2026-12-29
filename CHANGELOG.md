@@ -25,6 +25,8 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **E197** (I07-11): erro técnico do navegador deixa de vazar em produção. Novo `src/lib/consoleDeErro.ts` (`avisarNoConsole`) escreve no console só em desenvolvimento e, em produção, envia para a edge `error-report` sem dado pessoal. Aplicado em Workflows (6), Lusha (3), limite de tentativas (1), importação de empresas, detalhe de rotina, tratamento de erro da organização, PDF, pesquisa, preferências de notificação, revelação de decisor e modelos de e-mail. `main.tsx` já enviava; `validarEnv.ts` mantém o console porque é a mensagem de configuração que sem ele vira tela branca.
+### Corrigido
 ### Corrigido
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #897.

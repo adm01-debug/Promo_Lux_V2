@@ -35,6 +35,7 @@ import {
 import type { Tables } from "@/integrations/supabase/types";
 import type { LucideIcon } from "lucide-react";
 
+import { avisarNoConsole } from "@/lib/consoleDeErro";
 interface JobDetailsSheetProps {
   jobId: string | null;
   /** ID de um `workflow_run`. Quando fornecido (sem jobId), exibe as etapas da execucao do workflow. */
@@ -238,7 +239,7 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
       if (error) throw error;
       toast({ title: "Sucesso", description: "Etapa reiniciada com sucesso." });
     } catch (error) {
-      console.error("Retry step error:", error);
+      avisarNoConsole('query', "Retry step error:", error);
       toast({ title: "Erro", description: "Falha ao reiniciar etapa.", variant: "destructive" });
     }
   };
