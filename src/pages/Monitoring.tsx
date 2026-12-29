@@ -2,18 +2,14 @@ import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { History, Terminal, CheckCircle2, XCircle, Clock, Search, Filter, ExternalLink, ShieldCheck, Calendar, Building2, RefreshCw, MoreVertical, Download, Bell, Mail, Settings2, Database, AlertTriangle, LogIn } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { History, Clock, Search, Filter, ShieldCheck, Calendar, RefreshCw, Download, Bell, Mail, Settings2, Database, AlertTriangle, LogIn } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { format, subDays, differenceInSeconds } from "date-fns";
-import { ptBR } from "date-fns/locale";
-import { motion } from "framer-motion";
-import { JobDetailsSheet } from "@/components/lux/monitoring/JobDetailsSheet";
-import { ExecucoesTab } from "@/components/lux/monitoring/ExecucoesTab";
 import { PainelComEstado } from "@/components/lux/monitoring/PainelComEstado";
+import { ExecucoesTab } from "@/components/lux/monitoring/ExecucoesTab";
 import { DbHealthDashboard } from "@/components/lux/monitoring/DbHealthDashboard";
 import { ScrapeQueuePanel } from "@/components/lux/monitoring/ScrapeQueuePanel";
 import { ListChecks, Layers, ShieldAlert, FileText, Gauge, Activity } from "lucide-react";
@@ -66,12 +62,6 @@ import { useRealtimeScrapeJobs } from "@/hooks/useRealtimeScrapeJobs";
 import { useAuth } from "@/contexts/auth-context";
 import { useCan, usePermissions } from "@/hooks/usePermissions";
 import { ehAdminDaPlataforma as decidirAdminDaPlataforma } from "@/lib/abaLaboratorio";
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuTrigger 
-} from "@/components/ui/dropdown-menu";
 import { useToast } from "@/hooks/use-toast";
 import {
   Dialog,
@@ -85,11 +75,8 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import type { Tables } from "@/integrations/supabase/types";
 import { downloadCsv } from "@/lib/csv";
-import { baixarRelatorioDoJob } from "@/lib/jobReportCsv";
-import { exigirLinhaGravada } from "@/lib/write-guard";
-import { useConfirm } from "@/hooks/confirm-context";
+import { rotuloDoStatus } from "@/lib/monitoringJobStatus";
 import { VoltarAoApp } from "@/components/lux/VoltarAoApp";
-import { rotuloDoStatus, podeCancelar } from "@/lib/monitoringJobStatus";
 
 type ScrapeJobRow = Tables<"scrape_jobs">;
 
@@ -124,10 +111,7 @@ const AutomationMonitoring = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [periodFilter, setPeriodFilter] = useState<string>("7"); // days
-  const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [exportando, setExportando] = useState(false);
-  const confirmar = useConfirm();
   const { toast } = useToast();
   const { user } = useAuth();
   const { isDemoMode } = useDemo();
@@ -135,10 +119,10 @@ const AutomationMonitoring = () => {
   // Enable realtime updates for scrape jobs
   useRealtimeScrapeJobs();
 
-  const [page, setPage] = useState(1);
+  const [page] = useState(1);
   const pageSize = 12;
 
-  const { data: jobs, isLoading: jobsLoading, error: jobsError, refetch: refetchJobs } = useQuery({
+  const { refetch: refetchJobs } = useQuery({
     queryKey: ["automation-jobs", page, searchTerm, statusFilter, periodFilter, user?.id],
     queryFn: async () => {
       const activeOrgId = getActiveOrgId();
@@ -225,11 +209,6 @@ const AutomationMonitoring = () => {
     onError: (err: Error) => toast({ title: "Erro ao salvar as preferências de alerta", description: err.message, variant: "destructive" }),
   });
 
-  const handleOpenDetails = (jobId: string) => {
-    setSelectedJobId(jobId);
-    setIsDetailsOpen(true);
-  };
-
   const handleManualSync = () => {
     refetchJobs();
     toast({
@@ -308,69 +287,10 @@ const AutomationMonitoring = () => {
    * busca etapas e resultados da execução e baixa o mesmo relatório da aba de
    * detalhes.
    */
-  const handleExportarResultados = async (job: ScrapeJobRow) => {
-    try {
-      const [etapas, resultados] = await Promise.all([
-        db.from("automation_steps").select("*").eq("job_id", job.id).order("created_at", { ascending: true }),
-        db.from("scrape_results").select("*, companies(*)").eq("job_id", job.id).order("created_at", { ascending: false }).limit(1000),
-      ]);
-      if (etapas.error) throw etapas.error;
-      if (resultados.error) throw resultados.error;
-      baixarRelatorioDoJob(
-        job,
-        (etapas.data ?? []) as { name?: string | null; status?: string | null; started_at?: string | null; message?: string | null; error_stack?: string | null }[],
-        (resultados.data ?? []) as { companies?: Record<string, never> | null }[],
-      );
-      toast({ title: "Relatório gerado", description: `Resultados da execução ${job.name ?? job.id.slice(0, 8)}.` });
-    } catch {
-      toast({ title: "Erro ao exportar", description: "Não foi possível ler os resultados desta execução.", variant: "destructive" });
-    }
-  };
-
   /**
    * A-087 + A-093: "Cancelar Execução" não tinha ação. Agora pede confirmação e
    * marca `cancelled` (valor do enum), sem apagar o histórico.
    */
-  const handleCancelarExecucao = async (job: ScrapeJobRow) => {
-    const ok = await confirmar({
-      title: "Cancelar esta execução?",
-      description: `A execução "${job.name ?? job.id.slice(0, 8)}" fica marcada como cancelada. O histórico e os resultados já coletados continuam.`,
-      confirmLabel: "Cancelar execução",
-      variant: "destructive",
-    });
-    if (!ok) return;
-    try {
-      const { data, error } = await db
-        .from("scrape_jobs")
-        .update({ status: "cancelled", error_message: "Cancelado pelo usuário" })
-        .eq("id", job.id)
-        .select("id");
-      if (error) throw error;
-      exigirLinhaGravada(data, "Sem permissão para cancelar esta execução.");
-      refetchJobs();
-      toast({ title: "Execução cancelada", description: job.name ?? job.id.slice(0, 8) });
-    } catch (erro) {
-      toast({
-        title: "Erro ao cancelar",
-        description: erro instanceof Error ? erro.message : "Não foi possível cancelar a execução.",
-        variant: "destructive",
-      });
-    }
-  };
-
-  const jobsData = jobs?.data || [];
-  const totalCount = jobs?.count || 0;
-  const totalPages = Math.ceil(totalCount / pageSize);
-
-  const getStatusBadgeVariant = (status: string): "default" | "destructive" | "outline" | "secondary" => {
-    switch (status) {
-      case 'completed': return 'default';
-      case 'failed': return 'destructive';
-      case 'running':
-      case 'working': return 'secondary';
-      default: return 'outline';
-    }
-  };
 
 
   const isAlertActive = (type: string, method: string) => {
@@ -829,14 +749,9 @@ const AutomationMonitoring = () => {
         </TabsContent>
 
       </Tabs>
-
-      <JobDetailsSheet 
-        jobId={selectedJobId} 
-        open={isDetailsOpen} 
-        onOpenChange={setIsDetailsOpen} 
-      />
     </div>
   );
 };
 
 export default AutomationMonitoring;
+
