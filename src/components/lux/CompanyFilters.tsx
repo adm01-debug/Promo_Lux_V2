@@ -93,12 +93,6 @@ export interface CompanyFiltersState {
    * desta mudanca continue valendo.
    */
   onlyFavorites?: boolean;
-  /**
-   * E101 (onda 4): 85 das 90 empresas de produção não tinham CNPJ em
-   * 2026-12-29 e não havia como achá-las na lista. Opcional para que filtro
-   * salvo antes desta mudança continue valendo.
-   */
-  onlyWithoutCnpj?: boolean;
   selectedSectors: Set<string>;
   selectedLocations: Set<string>;
   selectedSources: Set<string>;

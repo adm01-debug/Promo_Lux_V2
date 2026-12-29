@@ -7,7 +7,6 @@ import {
   calcularAtribuicao,
   calcularAtribuicaoPorCanal,
   canalDaAtividade,
-  canalDaMensagem,
   type ModeloAtribuicao,
   type NegocioFechado,
   type Toque,
