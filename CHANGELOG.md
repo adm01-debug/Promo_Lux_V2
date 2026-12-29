@@ -23,9 +23,12 @@ O CHANGELOG ficou parado em 2026-07-22. O período seguinte está registrado ape
 `npm run changelog:check` (ver `CONTRIBUTING.md`) reprova PR que mexe em `src/`, `supabase/` ou `scripts/`
 sem tocar no CHANGELOG.
 
-## [Unreleased] - 2026-07-22
+## [Unreleased]
 
 ### Corrigido
+- **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
+- **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #897.
+
 - **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
 
 - **E188:** os rotulos de status que ainda citavam o CRM externo passam a falar do funil proprio ("enviando ao funil", "ja estava no funil", "erro no envio"); a tela do Oraculo deixa de consultar e de exibir o campo antigo do CRM.
@@ -45,9 +48,14 @@ sem tocar no CHANGELOG.
 - **Vendas e telas**: transferência de campanhas antes de remover membro, dono da organização travado e telas atualizando ao vivo. PR #860.
 
 ### Adicionado
+- **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
+- **Filtro "Empresas sem CNPJ"**: a lista mostra só as empresas cujo cadastro ainda não tem CNPJ (as que a rotina diária nunca reenfileira), e a ficha avisa que falta o CNPJ. PR #PR101.
+- **Filtro "Empresas sem CNPJ"**: a lista mostra só as empresas cujo cadastro ainda não tem CNPJ (as que a rotina diária nunca reenfileira), e a ficha avisa que falta o CNPJ. PR #897.
 
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #890.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #PR041.
+- **Ficha da empresa sem imagem quebrada**: o logo vinha de um dominio bloqueado pela politica do site e nunca carregava; agora aparecem as iniciais da empresa. PR #893.
+- **Ficha da empresa sem imagem quebrada**: o logo vinha de um dominio bloqueado pela politica do site e nunca carregava; agora aparecem as iniciais da empresa. PR #PR054.
 - **Preferência de aviso do Oráculo na conta**: quem escolhe quando quer ser avisado das buscas longas passa a levar a escolha para qualquer computador, e quem já tinha escolhido no navegador é migrado uma vez. PR #888.
 - **Codigo sem uso removido**: saíram 9 funções e tipos que nenhuma tela ou serviço chamava (sanitizadores de e-mail, listagem de empresa recente, rótulo de reprocessamento da fila e atalhos de papel sem tela). Nada muda para quem usa. PR #885.
 - **Buscar contato no site da empresa**: a ficha da empresa ganha o botao que dispara a descoberta das paginas de contato, equipe e carreiras no site dela, com aviso quando nao ha site cadastrado (E078). A funcao e o gancho existiam sem nenhum botao que os chamasse. PR #888.
@@ -101,7 +109,6 @@ sem tocar no CHANGELOG.
 - **Rodada #20 — Validação exaustiva multi-camada**: 8 camadas (A–H) cobrindo chaos determinístico (χ² em 100k amostras, rate=0/1 absolutos), regressão web (SQL + Monte Carlo 1200 cenários, FPR 0,08% / FNR 0,58% / p95 detecção 2h), auditoria de crons (últimas 24h — todos `succeeded`), RLS multi-tenant (notifications/DLQ snapshots/advisories) e linter (0 ERRORs, 28 WARNs). Novo `scripts/gen-round20-validation.ts` e `chaos.chi2.test.ts`. Relatório em `public/reports/round20-validation.json`. ADR-014.
 - **Rodada #19 — Chaos determinístico + regressão automática (web)**: injetor de chaos determinístico por `task_id` (`_shared/web-scrape/chaos.ts`) com auditoria em `automation_execution_logs`; função `fn_web_scrape_regression_check` agendada a cada hora via `pg_cron` para notificar admins quando a taxa de sucesso 24h cair ≥ 5pp vs 7d; novo card `MultiQueueResilienceCard` unificando DLQ, advisories e sucesso 24h por motor. ADR-013.
 
-## [Unreleased] - 2026-07-21
 
 ### Adicionado
 
