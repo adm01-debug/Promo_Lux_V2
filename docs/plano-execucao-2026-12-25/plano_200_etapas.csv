@@ -37,7 +37,7 @@ E035,"Ligar a transmissão ao vivo de notificações, negócios e automações",
 E036,Igualar as regras da Lusha e o índice manual entre produção e migrations,2,A-036,migration,R3,M,E035,E038 E039 E040 E041,,sim,pendente,,,,
 E037,Parar o alarme falso de rotina parada,2,A-033,migration,R3,P,E001,E038 E039 E040 E041,,sim,pendente,,,,
 E038,Fazer a raspagem cancelada ficar cancelada e o reenvio reenviar,2,A-087 A-093,edge,R2,M,E006,E034 E035 E036 E037,,não,pendente,,,,
-E039,Ligar os botões de cancelar e tentar de novo à busca real,2,A-087,front,R1,P,E038,E034 E035 E036 E037,,não,pendente,,,,
+E039,Ligar os botões de cancelar e tentar de novo à busca real,2,A-087,front,R1,P,E038,E034 E035 E036 E037,,não,concluida,claude,#889,,2026-01-04
 E040,Fazer o motor de automação executar os passos que o editor grava,2,A-066,edge,R2,M,E006,E035 E036 E037 E044,,não,pendente,,,,
 E041,Alinhar os tipos de passo da tela de automações aos do motor,2,A-066,front,R1,P,E040,E034 E035 E036 E037,,não,concluida,claude,#890,,2026-01-04
 E042,Fazer o passo de webhook das automações achar o destino cadastrado,2,R08-21,edge,R2,P,E040,E044 E045 E046 E047,,não,pendente,,,,
