@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 
-
 export const useFeatureFlags = () => {
   const { activeOrgId } = useActiveOrganization();
   return useQuery({

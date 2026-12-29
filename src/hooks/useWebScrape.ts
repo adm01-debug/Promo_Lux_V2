@@ -87,7 +87,6 @@ export function useEnqueueWebScrape() {
   });
 }
 
-
 export interface WebScrapeDescoberta {
   ok: boolean;
   trace_id: string;
