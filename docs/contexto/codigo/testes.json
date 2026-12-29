@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 507,
+ "total": 508,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 484
+  "unit": 485
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 442
+   "arquivos": 443
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3421,7 +3421,7 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
    "tipo": "unit",
-   "linhas": 114,
+   "linhas": 105,
    "testa": [],
    "casos": 5
   },
@@ -4439,6 +4439,13 @@
    "linhas": 57,
    "testa": [],
    "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/hubspot-sync/__tests__/contatos-e-pull.test.ts",

@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (442)",
+   "co-localizado (__tests__) (443)",
    "co-localizado (*.test) (29)",
    "e2e/ (19)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(edge): erro padronizado nas funcoes de IA/CRM e trace correlacionado (E153/E155) (#912)",
    "feat(edge): validar o corpo do qa-ingest-run e guarda de entrada (E150/E151) (#911)",
    "chore(plano): realinhar CSV, remover duplicatas e marcar 13 etapas já entregues (#910)",
    "refactor(edge): cliente unico do CNPJa nas duas funcoes (E088) (#906)",
-   "feat(crm): avisa quantas contas do CRM ficaram sem correspondente (E086) (#907)",
-   "ci(producao): compara produção e main toda semana e avisa quando divergir (#864)"
+   "feat(crm): avisa quantas contas do CRM ficaram sem correspondente (E086) (#907)"
   ]
  },
  "pr_template": null,

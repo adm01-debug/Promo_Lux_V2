@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 901,
- "arestas": 3278,
+ "arestas": 3288,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -105,6 +105,10 @@
    "importado_por": 30
   },
   {
+   "arquivo": "supabase/functions/_shared/erro-resposta.ts",
+   "importado_por": 28
+  },
+  {
    "arquivo": "src/hooks/useSyncedState.ts",
    "importado_por": 27
   },
@@ -133,11 +137,11 @@
    "importado_por": 22
   },
   {
-   "arquivo": "src/lib/mensagensDeErro.ts",
-   "importado_por": 21
+   "arquivo": "supabase/functions/_shared/log-estruturado.ts",
+   "importado_por": 22
   },
   {
-   "arquivo": "supabase/functions/_shared/log-estruturado.ts",
+   "arquivo": "src/lib/mensagensDeErro.ts",
    "importado_por": 21
   },
   {
@@ -146,10 +150,6 @@
   },
   {
    "arquivo": "src/components/lux/monitoring/PainelComEstado.tsx",
-   "importado_por": 19
-  },
-  {
-   "arquivo": "supabase/functions/_shared/erro-resposta.ts",
    "importado_por": 19
   },
   {

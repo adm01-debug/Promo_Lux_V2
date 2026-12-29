@@ -285,7 +285,7 @@
    "nome": "ai-agent",
    "entrada": "supabase/functions/ai-agent/index.ts",
    "arquivos": 2,
-   "linhas": 346,
+   "linhas": 363,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -314,6 +314,7 @@
    "usa_shared": [
     "contrato.ts",
     "cors.ts",
+    "erro-resposta.ts",
     "fetch-timeout.ts",
     "llm-config.ts",
     "org-function-rate-limit.ts"
@@ -747,7 +748,7 @@
    "nome": "conversation-intel",
    "entrada": "supabase/functions/conversation-intel/index.ts",
    "arquivos": 2,
-   "linhas": 259,
+   "linhas": 276,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -771,6 +772,7 @@
     "contrato.ts",
     "conversation-intel-core.ts",
     "cors.ts",
+    "erro-resposta.ts",
     "fetch-timeout.ts",
     "llm-config.ts"
    ],
@@ -1115,7 +1117,7 @@
    "nome": "email-writer-bulk",
    "entrada": "supabase/functions/email-writer-bulk/index.ts",
    "arquivos": 2,
-   "linhas": 397,
+   "linhas": 426,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1141,6 +1143,7 @@
     "contrato.ts",
     "cors.ts",
     "email-writer.ts",
+    "erro-resposta.ts",
     "fetch-timeout.ts",
     "llm-config.ts",
     "org-function-rate-limit.ts"
@@ -1273,7 +1276,7 @@
    "nome": "gmaps-proxy",
    "entrada": "supabase/functions/gmaps-proxy/index.ts",
    "arquivos": 2,
-   "linhas": 1564,
+   "linhas": 1567,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -1315,6 +1318,7 @@
     "csv.ts",
     "fetch-timeout.ts",
     "gmaps-mapper.ts",
+    "log-estruturado.ts",
     "notification-preferences.ts",
     "org-function-rate-limit.ts",
     "org-membership.ts",
@@ -1330,7 +1334,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 6
+   "testes": 7
   },
   {
    "nome": "health",
@@ -1375,7 +1379,7 @@
    "nome": "hubspot-sync",
    "entrada": "supabase/functions/hubspot-sync/index.ts",
    "arquivos": 3,
-   "linhas": 786,
+   "linhas": 812,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1401,6 +1405,7 @@
     "contrato.ts",
     "cors.ts",
     "cron-auth.ts",
+    "erro-resposta.ts",
     "fetch-timeout.ts"
    ],
    "chamada_pelo_front": [
@@ -1607,7 +1612,7 @@
    "nome": "lead-score-ai",
    "entrada": "supabase/functions/lead-score-ai/index.ts",
    "arquivos": 2,
-   "linhas": 216,
+   "linhas": 233,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1632,6 +1637,7 @@
    "usa_shared": [
     "contrato.ts",
     "cors.ts",
+    "erro-resposta.ts",
     "fetch-timeout.ts",
     "lead-score-context.ts",
     "llm-config.ts"
@@ -2091,7 +2097,7 @@
    "nome": "oracle-push-crm",
    "entrada": "supabase/functions/oracle-push-crm/index.ts",
    "arquivos": 2,
-   "linhas": 273,
+   "linhas": 305,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2114,6 +2120,7 @@
     "contrato.ts",
     "cors.ts",
     "crm-funil.ts",
+    "erro-resposta.ts",
     "oracle-logger.ts",
     "org-membership.ts",
     "safe-update.ts"
@@ -2262,7 +2269,7 @@
    "nome": "pipedrive-sync",
    "entrada": "supabase/functions/pipedrive-sync/index.ts",
    "arquivos": 3,
-   "linhas": 465,
+   "linhas": 483,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2287,6 +2294,7 @@
     "cors.ts",
     "crm-empresa.ts",
     "cron-auth.ts",
+    "erro-resposta.ts",
     "fetch-timeout.ts"
    ],
    "chamada_pelo_front": [],
@@ -2639,7 +2647,7 @@
    "nome": "salesforce-sync",
    "entrada": "supabase/functions/salesforce-sync/index.ts",
    "arquivos": 3,
-   "linhas": 534,
+   "linhas": 554,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2662,6 +2670,7 @@
     "cors.ts",
     "crm-empresa.ts",
     "cron-auth.ts",
+    "erro-resposta.ts",
     "fetch-timeout.ts"
    ],
    "chamada_pelo_front": [],
@@ -3332,7 +3341,7 @@
    "nome": "webhook-dispatcher",
    "entrada": "supabase/functions/webhook-dispatcher/index.ts",
    "arquivos": 3,
-   "linhas": 525,
+   "linhas": 557,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3358,6 +3367,7 @@
     "contrato.ts",
     "cors.ts",
     "cron-auth.ts",
+    "erro-resposta.ts",
     "leitura-com-teto.ts",
     "retry-classification.ts",
     "ssrf-guard.ts",

@@ -3879,6 +3879,7 @@
   "supabase/functions/ai-agent/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/llm-config.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts",
@@ -3959,6 +3960,7 @@
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/conversation-intel-core.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/llm-config.ts",
    "supabase/functions/conversation-intel/schema.ts"
@@ -4024,6 +4026,7 @@
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/email-writer.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/llm-config.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts",
@@ -4066,6 +4069,7 @@
    "supabase/functions/_shared/csv.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/gmaps-mapper.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/notification-preferences.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts",
    "supabase/functions/_shared/org-membership.ts",
@@ -4088,6 +4092,7 @@
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/hubspot-sync/mapeamento.ts",
    "supabase/functions/hubspot-sync/schema.ts"
@@ -4126,6 +4131,7 @@
   "supabase/functions/lead-score-ai/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/lead-score-context.ts",
    "supabase/functions/_shared/llm-config.ts",
@@ -4213,6 +4219,7 @@
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/crm-funil.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/oracle-logger.ts",
    "supabase/functions/_shared/org-membership.ts",
    "supabase/functions/_shared/safe-update.ts",
@@ -4253,6 +4260,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/crm-empresa.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/pipedrive-sync/pipedrive.ts",
    "supabase/functions/pipedrive-sync/schema.ts"
   ],
@@ -4328,6 +4336,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/crm-empresa.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/salesforce-sync/salesforce.ts",
    "supabase/functions/salesforce-sync/schema.ts"
   ],
@@ -4458,6 +4467,7 @@
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/leitura-com-teto.ts",
    "supabase/functions/_shared/retry-classification.ts",
    "supabase/functions/_shared/ssrf-guard.ts",

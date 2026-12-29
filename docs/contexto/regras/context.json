@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "db366336d9c32af1e60275de9f11957bf2b98890",
+  "sha": "f231b6e80fee1a50a74a7a23c08095b1c4fd93f8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 17:53 UTC",
-  "files_total": 2273,
-  "code_files": 1959,
-  "code_lines": 278603
+  "generated_at": "2026-12-29 18:22 UTC",
+  "files_total": 2274,
+  "code_files": 1960,
+  "code_lines": 278850
  },
  "version": "1.3.2",
- "facts_hash": "3436a7e26a7f54f3",
+ "facts_hash": "1fc7f0ef32de10b6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,7 +306,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 874,
+   ".ts": 875,
    ".sql": 548,
    ".tsx": 488,
    ".mjs": 36,
@@ -50699,8 +50699,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 392,
-   "lines": 62654,
+   "files": 393,
+   "lines": 62901,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -95272,6 +95272,30 @@
    {
     "file": "supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts",
     "name": "devolve o sync reconciliado, sem inventar empresas criadas"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts",
+    "name": "gmaps-proxy: trace_id correlacionado"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts",
+    "name": "importa o leitor de trace da requisicao"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts",
+    "name": "nao gera trace novo ignorando o recebido"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts",
+    "name": "usa o trace da requisicao e so gera quando falta"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts",
+    "name": "grava o trace em scrape_jobs"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts",
+    "name": "nenhuma outra funcao do proxy sobrescreve o trace"
    },
    {
     "file": "supabase/functions/hubspot-sync/__tests__/contatos-e-pull.test.ts",
@@ -157434,7 +157458,7 @@
   },
   "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts": {
    "path": "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
-   "lines": 114,
+   "lines": 105,
    "is_test": true,
    "doc": "E152 (A-079): função de borda nova responde erro por `respostaDeErro` (error, code, correlation_id). As da lista ainda não migraram; scim, public-api e as páginas para pessoas têm contrato próprio e continuam nela.",
    "tests": [
@@ -159839,7 +159863,7 @@
   },
   "supabase/functions/ai-agent/index.ts": {
    "path": "supabase/functions/ai-agent/index.ts",
-   "lines": 318,
+   "lines": 335,
    "tables": [
     {
      "table": "organization_members",
@@ -161293,7 +161317,7 @@
   },
   "supabase/functions/conversation-intel/index.ts": {
    "path": "supabase/functions/conversation-intel/index.ts",
-   "lines": 205,
+   "lines": 222,
    "tables": [
     {
      "table": "deals",
@@ -162094,7 +162118,7 @@
   },
   "supabase/functions/email-writer-bulk/index.ts": {
    "path": "supabase/functions/email-writer-bulk/index.ts",
-   "lines": 356,
+   "lines": 385,
    "tables": [
     {
      "table": "email_templates",
@@ -162604,7 +162628,7 @@
   },
   "supabase/functions/gmaps-proxy/index.ts": {
    "path": "supabase/functions/gmaps-proxy/index.ts",
-   "lines": 1484,
+   "lines": 1487,
    "tables": [
     {
      "table": "scrape_jobs",
@@ -163077,6 +163101,19 @@
     "devolve o sync reconciliado, sem inventar empresas criadas"
    ]
   },
+  "supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts": {
+   "path": "supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "tests": [
+    "gmaps-proxy: trace_id correlacionado",
+    "importa o leitor de trace da requisicao",
+    "nao gera trace novo ignorando o recebido",
+    "usa o trace da requisicao e so gera quando falta",
+    "grava o trace em scrape_jobs",
+    "nenhuma outra funcao do proxy sobrescreve o trace"
+   ]
+  },
   "supabase/functions/health/index.ts": {
    "path": "supabase/functions/health/index.ts",
    "lines": 164,
@@ -163174,7 +163211,7 @@
   },
   "supabase/functions/hubspot-sync/index.ts": {
    "path": "supabase/functions/hubspot-sync/index.ts",
-   "lines": 698,
+   "lines": 724,
    "tables": [
     {
      "table": "companies",
@@ -163786,7 +163823,7 @@
   },
   "supabase/functions/lead-score-ai/index.ts": {
    "path": "supabase/functions/lead-score-ai/index.ts",
-   "lines": 192,
+   "lines": 209,
    "tables": [
     {
      "table": "stakeholders",
@@ -165288,7 +165325,7 @@
   },
   "supabase/functions/oracle-push-crm/index.ts": {
    "path": "supabase/functions/oracle-push-crm/index.ts",
-   "lines": 235,
+   "lines": 267,
    "tables": [
     {
      "table": "lusha_contacts",
@@ -165950,7 +165987,7 @@
   },
   "supabase/functions/pipedrive-sync/index.ts": {
    "path": "supabase/functions/pipedrive-sync/index.ts",
-   "lines": 243,
+   "lines": 261,
    "tables": [
     {
      "table": "organization_members",
@@ -167486,7 +167523,7 @@
   },
   "supabase/functions/salesforce-sync/index.ts": {
    "path": "supabase/functions/salesforce-sync/index.ts",
-   "lines": 250,
+   "lines": 270,
    "tables": [
     {
      "table": "organization_members",
@@ -169160,7 +169197,7 @@
   },
   "supabase/functions/webhook-dispatcher/index.ts": {
    "path": "supabase/functions/webhook-dispatcher/index.ts",
-   "lines": 341,
+   "lines": 373,
    "tables": [
     {
      "table": "webhook_deliveries",
@@ -173324,10 +173361,31 @@
   }
  },
  "git": {
-  "sha": "db366336d9c32af1e60275de9f11957bf2b98890",
+  "sha": "f231b6e80fee1a50a74a7a23c08095b1c4fd93f8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "f231b6e",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "refactor(edge): erro padronizado nas funcoes de IA/CRM e trace correlacionado (E153/E155) (#912)",
+    "files": [
+     "CHANGELOG.md",
+     "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+     "supabase/functions/ai-agent/index.ts",
+     "supabase/functions/conversation-intel/index.ts",
+     "supabase/functions/email-writer-bulk/index.ts",
+     "supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
+     "supabase/functions/hubspot-sync/index.ts",
+     "supabase/functions/lead-score-ai/index.ts",
+     "supabase/functions/oracle-push-crm/index.ts",
+     "supabase/functions/pipedrive-sync/index.ts",
+     "supabase/functions/salesforce-sync/index.ts",
+     "supabase/functions/webhook-dispatcher/index.ts"
+    ]
+   },
    {
     "sha": "db36633",
     "date": "2026-12-29",
@@ -173835,16 +173893,6 @@
      "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
      "src/components/lux/lusha/oraculo/types.ts"
     ]
-   },
-   {
-    "sha": "ceca924",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(monitoramento): ferramentas de engenharia na aba Laborat?rio (E093 / A-103) (#771)",
-    "files": [
-     "CHANGELOG.md",
-     "src/pages/Monitoring.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -173857,8 +173905,48 @@
     20
    ],
    [
+    "supabase/functions/ai-agent/index.ts",
+    3
+   ],
+   [
     "supabase/functions/lusha-search/index.ts",
     3
+   ],
+   [
+    "supabase/functions/conversation-intel/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/email-writer-bulk/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/gmaps-proxy/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/hubspot-sync/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/lead-score-ai/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/oracle-push-crm/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/pipedrive-sync/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/salesforce-sync/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/webhook-dispatcher/index.ts",
+    2
    ],
    [
     "supabase/functions/qa-ingest-run/index.ts",
@@ -173866,10 +173954,6 @@
    ],
    [
     "supabase/functions/_shared/oracle-logger.ts",
-    2
-   ],
-   [
-    "supabase/functions/ai-agent/index.ts",
     2
    ],
    [
@@ -173890,42 +173974,6 @@
    ],
    [
     "supabase/functions/lusha-reveal/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/oracle-search-decisors/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/org-violation-alerts/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/vault-cookie-health/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/workflow-engine/index.ts",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
-    2
-   ],
-   [
-    "supabase/functions/cnpj-enrich-worker/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/cnpj-enrich/index.ts",
-    2
-   ],
-   [
-    "src/components/lux/CompanyDetailModal.tsx",
-    2
-   ],
-   [
-    "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
     2
    ]
   ]

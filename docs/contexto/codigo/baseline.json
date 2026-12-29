@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "db366336d9c32af1e60275de9f11957bf2b98890",
+  "commit": "f231b6e80fee1a50a74a7a23c08095b1c4fd93f8",
   "branch": "main",
-  "data_commit": "2026-12-29T17:51:57Z",
+  "data_commit": "2026-12-29T18:04:07Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f231b6e",
+    "data": "2026-12-29",
+    "assunto": "refactor(edge): erro padronizado nas funcoes de IA/CRM e trace correlacionado (E153/E155) (#912)"
+   },
    {
     "sha": "db36633",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "de4d2db",
     "data": "2026-12-29",
     "assunto": "feat: recupera 5 entregas de PRs fechadas sem merge (E094, E101, E104, timeline do contato) (#883)"
-   },
-   {
-    "sha": "a46bd78",
-    "data": "2026-12-29",
-    "assunto": "refactor(oraculo): separa os blocos internos em componentes proprios (E111) (#880)"
    }
   ],
-  "arquivos_mudados_7d": 829,
+  "arquivos_mudados_7d": 830,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 283
+    "mudancas": 284
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -184,11 +184,11 @@
     "mudancas": 24
    },
    {
-    "pasta": "src/components/automation",
-    "mudancas": 20
+    "pasta": "supabase/functions/gmaps-proxy",
+    "mudancas": 22
    },
    {
-    "pasta": "supabase/functions/gmaps-proxy",
+    "pasta": "src/components/automation",
     "mudancas": 20
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -250,16 +250,16 @@
     "mudancas": 13
    },
    {
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+    "mudancas": 13
+   },
+   {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
     "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 13
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
    },
    {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
@@ -278,11 +278,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/lux/EditCompanyDialog.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/lux/OrganizationsView.tsx",
     "mudancas": 11
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2248,
-  "arquivos_codigo": 1407,
-  "linhas_codigo": 223714,
+  "arquivos_total": 2249,
+  "arquivos_codigo": 1408,
+  "linhas_codigo": 223961,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 521,
   "cron_jobs": 63,
-  "testes": 507,
+  "testes": 508,
   "workflows": 17,
   "scripts": 97,
   "docs_md": 165
@@ -611,8 +611,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 392,
-   "linhas": 62654
+   "arquivos": 393,
+   "linhas": 62901
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -650,7 +650,7 @@
   },
   {
    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-   "linhas": 1484
+   "linhas": 1487
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -713,12 +713,12 @@
    "linhas": 729
   },
   {
-   "arquivo": "src/components/automation/WorkflowEditor.tsx",
-   "linhas": 720
+   "arquivo": "supabase/functions/hubspot-sync/index.ts",
+   "linhas": 724
   },
   {
-   "arquivo": "supabase/functions/hubspot-sync/index.ts",
-   "linhas": 698
+   "arquivo": "src/components/automation/WorkflowEditor.tsx",
+   "linhas": 720
   },
   {
    "arquivo": "src/components/lux/IntentSignalsView.tsx",
