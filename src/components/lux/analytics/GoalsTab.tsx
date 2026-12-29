@@ -11,7 +11,6 @@ import { Label } from "@/components/ui/label";
 import { Target, Plus, Trash2, Pencil, Users } from "lucide-react";
 import { formatCurrencyTotals, formatMoney, parseCurrencyTotals, type CurrencyTotal } from "@/lib/money";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { useOrgMembers } from "@/hooks/useOrganizations";
 import {
   METRIC_LABEL,
@@ -27,6 +26,7 @@ import {
   type GoalPeriod,
 } from "@/hooks/useSalesGoals";
 import { useCan } from "@/hooks/usePermissions";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { DataError } from "@/components/lux/DataError";
 
 const formatCurrency = (v: number, currency = "BRL") =>
@@ -109,11 +109,11 @@ const GoalCard = ({
               size="sm"
               variant="ghost"
               className="h-7 gap-1 text-xs text-destructive"
-              onClick={() => void confirmarAcao(
+              onClick={() => confirmarAcao(
                 {
                   titulo: "Remover esta meta?",
-                  descricao: "O acompanhamento dessa meta some do painel, sem volta.",
-                  rotulo: "Remover meta",
+                  descricao: "O acompanhamento e o histórico desta meta deixam de aparecer. As vendas já registradas não são afetadas.",
+                  rotulo: "Remover",
                 },
                 () => onDelete(goal.goal_id),
               )}

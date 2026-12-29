@@ -58,7 +58,6 @@ const phaseOptions: { phase: WorkflowPhase; label: string; hint: string }[] = [
 ];
 
 export const WorkflowsView = () => {
-  const confirmarAcao = useConfirmarAcao();
   const { isDemoMode } = useDemo();
   const { activeOrgId } = useActiveOrganization();
   const canCreate = useCan("workflows", "create");
@@ -217,6 +216,7 @@ export const WorkflowsView = () => {
     onError: (err: Error) => toast({ title: "Erro ao ligar ou desligar o fluxo", description: err.message, variant: "destructive" }),
   });
 
+  const confirmarAcao = useConfirmarAcao();
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
@@ -362,11 +362,11 @@ export const WorkflowsView = () => {
               onToggleStatus={(id, status) => toggleMutation.mutate({ id, status })}
               onUpdateSchedule={(id, minutos) => scheduleMutation.mutate({ id, minutos })}
               onUpdateTriggers={(id, gatilhos) => triggersMutation.mutate({ id, gatilhos })}
-              onDelete={(id) => void confirmarAcao(
+              onDelete={(id) => confirmarAcao(
                 {
-                  titulo: "Excluir esta automação?",
-                  descricao: `"${workflows.find((w) => w.id === id)?.name ?? "Automação"}" deixa de rodar e o histórico dela some, sem volta.`,
-                  rotulo: "Excluir automação",
+                  titulo: "Remover esta automação?",
+                  descricao: "As execuções já registradas continuam no histórico, mas a automação para de rodar.",
+                  rotulo: "Remover",
                 },
                 () => deleteMutation.mutate(id),
               )}

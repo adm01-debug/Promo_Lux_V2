@@ -48,7 +48,6 @@ const statusMeta: Record<ScrapeQueueItem["status"], { label: string; className: 
 };
 
 export function ScrapeQueuePanel() {
-  const confirmarAcao = useConfirmarAcao();
   const { data: queue, isLoading, isError: queueError, refetch: refetchQueue } = useScrapeQueue();
   const { data: dlq, isError: dlqError, refetch: refetchDlq } = useDeadLetterQueue();
   // Etapa 269: progresso real (estado + resultados) de cada tarefa visível.
@@ -61,6 +60,7 @@ export function ScrapeQueuePanel() {
   const replay = useReplayDeadLetter();
   const replayBatch = useReplayDeadLetterBatch();
   const purge = usePurgeDeadLetter();
+  const confirmarAcao = useConfirmarAcao();
 
   const counts = useMemo(() => {
     const c = { queued: 0, processing: 0, succeeded: 0, dead: 0 };
@@ -208,14 +208,16 @@ export function ScrapeQueuePanel() {
                 variant="ghost"
                 className="gap-1.5 h-8 text-muted-foreground hover:text-destructive"
                 disabled={purge.isPending}
-                onClick={() => void confirmarAcao(
-                  {
-                    titulo: "Expurgar a fila de falhas agora?",
-                    descricao: `As ${pendingDlq.length} falhas definitivas somem sem serem reprocessadas, sem volta.`,
-                    rotulo: "Expurgar agora",
-                  },
-                  () => purge.mutate(),
-                )}
+                onClick={() =>
+                  void confirmarAcao(
+                    {
+                      titulo: "Expurgar a fila agora?",
+                      descricao: "Todo item com erro nesta fila é apagado de vez. Os que seriam reprocessados não voltam.",
+                      rotulo: "Expurgar fila",
+                    },
+                    () => purge.mutate(),
+                  )
+                }
               >
                 <Trash2 className={cn("h-3.5 w-3.5", purge.isPending && "animate-pulse")} />
                 Expurgar agora

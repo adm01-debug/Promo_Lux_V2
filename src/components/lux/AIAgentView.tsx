@@ -89,7 +89,6 @@ function MessageBubble({ msg }: { msg: AgentMessage }) {
 }
 
 export const AIAgentView = () => {
-  const confirmarAcao = useConfirmarAcao();
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   // O contexto do agente é da organização ativa: sem enviar o id, a function
@@ -184,12 +183,16 @@ export const AIAgentView = () => {
     }
   };
 
+  const confirmarAcao = useConfirmarAcao();
+
   const clearMutation = useMutation({
     mutationFn: async () => {
-      await db
+      const { error } = await db
         .from("agent_chat_messages")
         .delete()
         .neq("id", "00000000-0000-0000-0000-000000000000");
+      // Sem isto a tela dizia "Conversa limpa" mesmo quando o banco recusava.
+      if (error) throw error;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["agent-chat-messages"] });
@@ -230,10 +233,10 @@ export const AIAgentView = () => {
           variant="ghost"
           size="sm"
           className="gap-1.5 text-xs"
-          onClick={() => void confirmarAcao(
+          onClick={() => confirmarAcao(
             {
-              titulo: "Limpar a conversa?",
-              descricao: "Todas as mensagens desta conversa somem, sem volta.",
+              titulo: "Limpar a conversa com o agente?",
+              descricao: "As mensagens desta conversa deixam de aparecer e não podem ser recuperadas.",
               rotulo: "Limpar conversa",
             },
             () => clearMutation.mutate(),

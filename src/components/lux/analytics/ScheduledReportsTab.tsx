@@ -219,14 +219,16 @@ export const ScheduledReportsTab = () => {
                 <Button variant="ghost" size="sm" onClick={() => openEdit(r)}>Editar</Button>
                 <Button
                   variant="ghost" size="icon"
-                  onClick={() => void confirmarAcao(
-                    {
-                      titulo: "Excluir este relatório agendado?",
-                      descricao: `"${r.name ?? "Relatório"}" e o histórico de envios somem, sem volta.`,
-                      rotulo: "Excluir relatório",
-                    },
-                    () => remove.mutate(r.id),
-                  )}
+                  onClick={() =>
+                    void confirmarAcao(
+                      {
+                        titulo: "Excluir este relatório agendado?",
+                        descricao: `O envio automático de "${r.name ?? "este relatório"}" para de acontecer e a programação não volta.`,
+                        rotulo: "Excluir relatório",
+                      },
+                      () => remove.mutate(r.id),
+                    )
+                  }
                   aria-label="Excluir relatório"
                   className="text-muted-foreground hover:text-destructive"
                 >
