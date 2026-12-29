@@ -61,7 +61,7 @@ function log(level: LogLevel, correlationId: string, event: string, fields: Reco
   }));
   if (level === "error") console.error(line);
   else if (level === "warn") console.warn(line);
-  else console.log(line);
+  else console.info(line);
 }
 
 // ── Helpers de normalização defensiva para payload V3 parcial ──

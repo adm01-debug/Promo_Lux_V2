@@ -53,7 +53,7 @@ export function logEstruturado(
     const texto = JSON.stringify(linha);
     if (level === "error") console.error(texto);
     else if (level === "warn") console.warn(texto);
-    else console.log(texto);
+    else console.info(texto);
   } catch {
     // Extras com ciclo nao podem derrubar a requisicao.
     console.error(JSON.stringify({ function: fn, level, msg: limparDadoPessoal(msg) }));

@@ -50,7 +50,7 @@ export class OracleLogger {
       ts: new Date().toISOString(),
     };
     // ADR-006 structured log
-    console.log(JSON.stringify(record));
+    console.info(JSON.stringify(record));
 
     try {
       await this.init.admin.from("automation_execution_logs").insert({

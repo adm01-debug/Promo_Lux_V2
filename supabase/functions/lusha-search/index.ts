@@ -21,7 +21,7 @@ function createLogger(requestId: string) {
   const linha = (level: string, msg: string, d?: Record<string, unknown>) =>
     JSON.stringify(limparDadoPessoalProfundo({ ...base, level, msg, ...d, ts: new Date().toISOString() }));
   return {
-    info:  (msg: string, d?: Record<string, unknown>) => console.log(linha("info", msg, d)),
+    info:  (msg: string, d?: Record<string, unknown>) => console.info(linha("info", msg, d)),
     warn:  (msg: string, d?: Record<string, unknown>) => console.warn(linha("warn", msg, d)),
     error: (msg: string, d?: Record<string, unknown>) => console.error(linha("error", msg, d)),
   };
