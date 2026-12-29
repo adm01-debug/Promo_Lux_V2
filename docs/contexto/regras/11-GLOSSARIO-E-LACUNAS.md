@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a0e618c16` · branch `main` · 2026-12-29 21:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `29399b7233` · branch `main` · 2026-12-29 21:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -39,7 +39,7 @@
 | `circuit_breaker_alert_settings` | A partir de quantas falhas o disjuntor avisa, e a carencia entre avisos. | 7 colunas | migration |
 | `circuit_breaker_snapshots` | Histórico do estado dos disjuntores por serviço externo: fechado, aberto ou meio aberto, quantidade de falhas e limite. Gravado por rotina do servidor e lido no monitoramento pelo administrador da plataforma. | 8 colunas | migration |
 | `circuit_breakers` | Estado do disjuntor de cada servico externo: aberto, fechado ou em teste, com contagem de falhas e quando reabre. | 8 colunas | migration |
-| `client_error_reports` | Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role. | 12 colunas | migration |
+| `client_error_reports` | Erros nao tratados que o navegador e as funcoes do servidor (origem edge) reportam. Agrupados por fingerprint, com rastreio da requisicao. | 15 colunas | migration |
 | `cnpj_enrich_cache` | Cache da consulta por CNPJ por provedor, com validade e contagem de acertos, para nao pagar duas vezes pelo mesmo dado. | 7 colunas | migration |
 | `cnpj_enrich_queue` | Fila de enriquecimento por CNPJ: estado, tentativas, proxima tentativa e o retorno do provedor. | 12 colunas | migration |
 | `cnpj_enrich_rate_state` | Controle de ritmo das chamadas de CNPJ por provedor (janela e quantidade no periodo). | 5 colunas | migration |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8a0e618c16844484adb8dfdd2a96257222f2b368",
+  "sha": "29399b72339fde116a3034d1df82db2d6e42d21e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 21:10 UTC",
-  "files_total": 2274,
-  "code_files": 1960,
-  "code_lines": 279059
+  "generated_at": "2026-12-29 21:51 UTC",
+  "files_total": 2278,
+  "code_files": 1964,
+  "code_lines": 279495
  },
  "version": "1.3.2",
- "facts_hash": "227e37855a42c228",
+ "facts_hash": "ca0d7fc587f7222e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,8 +306,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 875,
-   ".sql": 548,
+   ".ts": 877,
+   ".sql": 550,
    ".tsx": 488,
    ".mjs": 36,
    ".py": 7,
@@ -12456,14 +12456,35 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql"
+     },
+     {
+      "name": "edge_function",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql"
+     },
+     {
+      "name": "trace_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "codigo_http",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
-     "constraint client_error_reports_origem_check CHECK (origem IN ('error', 'unhandledrejection', 'react', 'query'))",
-     "constraint client_error_reports_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE SET NULL NOT VALID"
+     "constraint client_error_reports_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE SET NULL NOT VALID",
+     "constraint client_error_reports_origem_check CHECK (origem IN ('error', 'unhandledrejection', 'react', 'query', 'edge'))"
     ],
     "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql",
-    "comment": "Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role.",
+    "comment": "Erros nao tratados que o navegador e as funcoes do servidor (origem edge) reportam. Agrupados por fingerprint, com rastreio da requisicao.",
     "origin": "migration"
    },
    "company_score_history": {
@@ -31864,6 +31885,7 @@
    "supabase/migrations/20261227134015_descreve_3_tabelas_e_2_visoes_e148.sql",
    "supabase/migrations/20261227134016_realtime_publica_tabelas_da_tela_e035.sql",
    "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql",
+   "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -45353,11 +45375,11 @@
    "column:incidents.is_public": "Divulgar este incidente na pagina publica /status. Default false: incidente e ",
    "table:org_function_rate_limits": "Etapa 232: contador de requisicoes por (funcao, escopo, hora) das edge functions pagas. Escrito e lido so pela service_role.",
    "table:health_checks": "Historico de health check do sistema. Escrita: edge function health (service_role). Leitura: apenas usuario autenticado — o papel anon perdeu SELECT na etapa 285 (issue #402); a pagina publica /status usa get_public_status()/get_public_uptime().",
-   "table:client_error_reports": "Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role.",
+   "table:client_error_reports": "Erros nao tratados que o navegador e as funcoes do servidor (origem edge) reportam. Agrupados por fingerprint, com rastreio da requisicao.",
    "table:company_score_history": "Etapa 098: uma linha por mudanca de ipc_score, para auditar e desfazer recalculo.",
    "column:company_score_history.origem": "recalculo (acao recalculate-scores), workflow (run do motor) ou manual.",
    "column:lusha_search_sessions.enrichment_rate": "Percentual de contatos da sessao com enrichment_status = enriched. Mantido por trigger (trg_lss_calcula_taxa / trg_lc_calcula_taxa).",
-   "column:client_error_reports.origem": "error | unhandledrejection | react (tela) | query (leitura de dados via React Query)",
+   "column:client_error_reports.origem": "error | unhandledrejection | react | query (tela) | edge (funcao do servidor)",
    "column:companies.lifecycle_stage": "Estagio de ciclo de vida derivado (lead/mql/sql/oportunidade/cliente/churn). Mantido por recalcular_ciclo_de_vida_empresa().",
    "column:companies.lifecycle_changed_at": "Ultima vez que o estagio mudou de valor.",
    "table:company_lifecycle_history": "Uma linha por mudanca de estagio de ciclo de vida da empresa. Serve de funil e de trilha de auditoria.",
@@ -45548,7 +45570,10 @@
    "table:organizations_deleted_audit": "R1.7: recorte da auditoria de um workspace excluido por excluir_workspace(). audit_logs e append-only e e expurgada para a FK nao travar o DELETE; este arquivo e a trilha que sobra. Leitura apenas por service_role (governanca).",
    "column:webhooks.contract_version": "Forma do corpo enviado ao integrado: v1 (legado) ou v2. Lida por versaoDoWebhook em _shared/contrato-versao.ts; ver docs/contrato-de-entrada.md.",
    "column:api_keys.interna": "Chave de teste do proprio sistema: fora do consumo mostrado e da cota da organizacao.",
-   "column:api_request_logs.interna": "Chamada feita por chave interna (copiado de api_keys.interna na gravacao)."
+   "column:api_request_logs.interna": "Chamada feita por chave interna (copiado de api_keys.interna na gravacao).",
+   "column:client_error_reports.edge_function": "Nome da funcao do servidor que falhou. Preenchido so quando origem = edge.",
+   "column:client_error_reports.trace_id": "Rastreio da requisicao (traceparent) que chegou na funcao; serve para cruzar com o log estruturado e com api_request_logs.",
+   "column:client_error_reports.codigo_http": "Codigo HTTP devolvido pela funcao quando o erro foi respondido ao navegador."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -46245,7 +46270,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [],
     "env": [
      "SUPABASE_ANON_KEY",
@@ -46435,7 +46460,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "lusha_contacts"
     ],
@@ -47896,7 +47921,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "web_scrape_queue",
      "web_scrape_results"
@@ -49508,8 +49533,8 @@
   },
   {
    "module": "docs",
-   "files": 7,
-   "lines": 604,
+   "files": 8,
+   "lines": 633,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49522,6 +49547,7 @@
     "docs/auditoria-orfaos/2026-12-17/scripts/jsx-scan.mjs",
     "docs/auditoria-orfaos/2026-12-17/scripts/scan.mjs",
     "docs/plano-execucao-2026-12-25/rollback/E149_volta.sql",
+    "docs/plano-execucao-2026-12-25/rollback/E156_volta.sql",
     "docs/resgate-bd-docker/9e7a70f208e9.sql",
     "docs/resgate-bd-docker/b2f33feb8967.sql",
     "docs/resgate-bd-docker/b60d2e10edf9.sql",
@@ -50341,7 +50367,7 @@
   {
    "module": "src/integrations",
    "files": 24,
-   "lines": 12799,
+   "lines": 12808,
    "tables": [
     "changelog_entries",
     "companies",
@@ -50699,8 +50725,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 393,
-   "lines": 63110,
+   "files": 395,
+   "lines": 63464,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -50918,6 +50944,7 @@
     "supabase/functions/_shared/places-fallback.ts",
     "supabase/functions/_shared/places-usage.ts",
     "supabase/functions/_shared/qa-run-key.ts",
+    "supabase/functions/_shared/registrar-erro-da-edge.ts",
     "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts",
     "supabase/functions/_shared/request-ip.ts",
     "supabase/functions/_shared/retry-classification.ts",
@@ -50934,14 +50961,13 @@
     "supabase/functions/_shared/template-campanha.ts",
     "supabase/functions/_shared/tracing.ts",
     "supabase/functions/_shared/tracking-links.ts",
-    "supabase/functions/_shared/tracking-signature.ts",
-    "supabase/functions/_shared/webhook-backoff.ts"
+    "supabase/functions/_shared/tracking-signature.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 521,
-   "lines": 48860,
+   "files": 522,
+   "lines": 48904,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -54298,6 +54324,7 @@
     "e2e/instagram-worker-smoke.spec.ts",
     "supabase/functions/_shared/aviso-por-push.ts",
     "supabase/functions/_shared/cron-auth.ts",
+    "supabase/functions/_shared/registrar-erro-da-edge.ts",
     "supabase/functions/admin-list-companies/index.ts",
     "supabase/functions/ai-agent/index.ts",
     "supabase/functions/audit-stream-runner/index.ts",
@@ -54381,6 +54408,7 @@
     "scripts/ai-context/cenarios.mjs",
     "src/lib/mcp/supabase.ts",
     "supabase/functions/_shared/aviso-por-push.ts",
+    "supabase/functions/_shared/registrar-erro-da-edge.ts",
     "supabase/functions/admin-list-companies/index.ts",
     "supabase/functions/ai-agent/index.ts",
     "supabase/functions/audit-stream-runner/index.ts",
@@ -55871,7 +55899,7 @@
     "file": "supabase/functions/error-report/schema.ts",
     "name": "CorpoErroDeCliente",
     "kind": "object",
-    "body": "{ message: z .string() .trim() .min(1) .transform((v) => v.slice(0, MAX_MESSAGE)), stack: textoOpcional(MAX_STACK), origem: z.enum(ORIGENS).default(\"error\"), url: textoOpcional(MAX_URL), user_agent: textoOpcional(MAX_UA), }",
+    "body": "{ message: z .string() .trim() .min(1) .transform((v) => v.slice(0, MAX_MESSAGE)), stack: textoOpcional(MAX_STACK), origem: z.enum(ORIGENS).default(\"error\"), url: textoOpcional(MAX_URL), user_agent: textoOpcional(MAX_UA), // E156: so a origem 'edge' preenche estes tres; a tela manda sempre nulo. edge_function: textoOpcional(120), trace_id: z .string() .nullish() .transform((v) => typeof v === \"string\" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test( v.trim(), ) ? v.trim() : null, ), codigo_http: z .number() .int() .min(100) .max(599) .nullish() .transform((v) => (typeof v === \"number\" ? v : null)), }",
     "refines": [],
     "chain": []
    },
@@ -57340,7 +57368,7 @@
    {
     "file": "supabase/functions/error-report/schema.ts",
     "name": "ORIGENS",
-    "values": "\"error\", \"unhandledrejection\", \"react\", \"query\","
+    "values": "\"error\", \"unhandledrejection\", \"react\", \"query\", \"edge\","
    },
    {
     "file": "supabase/functions/pipedrive-sync/schema.ts",
@@ -61033,6 +61061,10 @@
    {
     "file": "supabase/functions/_shared/places-fallback.ts",
     "text": "usa isto para alimentar `places_api_usage`. Erro aqui nao pode parar a"
+   },
+   {
+    "file": "supabase/functions/_shared/registrar-erro-da-edge.ts",
+    "text": "`fetchComPrazo` (A-072): o painel lento nao pode segurar a resposta."
    },
    {
     "file": "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts",
@@ -68221,12 +68253,12 @@
    {
     "table": "client_error_reports",
     "column": "(tabela)",
-    "rule": "constraint client_error_reports_origem_check CHECK (origem IN ('error', 'unhandledrejection', 'react', 'query'))"
+    "rule": "constraint client_error_reports_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE SET NULL NOT VALID"
    },
    {
     "table": "client_error_reports",
     "column": "(tabela)",
-    "rule": "constraint client_error_reports_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE SET NULL NOT VALID"
+    "rule": "constraint client_error_reports_origem_check CHECK (origem IN ('error', 'unhandledrejection', 'react', 'query', 'edge'))"
    },
    {
     "table": "company_score_history",
@@ -70304,6 +70336,11 @@
     "file": "supabase/functions/_shared/qa-run-key.ts",
     "name": "LIMITE",
     "value": "200"
+   },
+   {
+    "file": "supabase/functions/_shared/registrar-erro-da-edge.ts",
+    "name": "MAX_MESSAGE",
+    "value": "1000"
    },
    {
     "file": "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts",
@@ -93502,6 +93539,66 @@
     "name": "nao deixa a chave estourar o limite da coluna"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "mensagemDoErro"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "mascara e-mail, CPF e token da mensagem"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "põe o codigo do contrato na frente e trunca"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "objeto sem mensagem vira JSON, nunca vazio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "traceIdUuid"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "trace do cabecalho vira uuid para a coluna do painel"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "fingerprintarEdge"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "agrupa a mesma falha mesmo com ids diferentes"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "separa funcoes diferentes"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "registrarErroDaEdge"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "sem traceparent nao grava nada"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "sem requisicao nao grava nada"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "com traceparent grava 1 linha com origem edge e o rastreio enviado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "falha do coletor nao derruba a requisicao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+    "name": "sem as chaves do projeto nao tenta enviar"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/registro-de-pulo-do-relatorio.test.ts",
     "name": "registrarPuloDoRelatorio (A-062)"
    },
@@ -114433,6 +114530,7 @@
    "supabase/functions/_shared/__tests__/cron-auth.test.ts",
    "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",
    "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+   "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
    "supabase/functions/_shared/__tests__/registro-de-pulo-do-relatorio.test.ts",
    "supabase/functions/_shared/acesso-cron-ou-admin.ts",
    "supabase/functions/_shared/apollo-cache.ts",
@@ -114442,6 +114540,7 @@
    "supabase/functions/_shared/org-credit-budget.ts",
    "supabase/functions/_shared/org-membership.ts",
    "supabase/functions/_shared/permissao-conta-email.ts",
+   "supabase/functions/_shared/registrar-erro-da-edge.ts",
    "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts",
    "supabase/functions/_shared/rlsTableRegistry.ts",
    "supabase/functions/_shared/scrape-results-save.ts",
@@ -114466,6 +114565,7 @@
    "supabase/functions/email-unsubscribe/index.ts",
    "supabase/functions/email-writer-bulk/index.ts",
    "supabase/functions/error-report/index.ts",
+   "supabase/functions/error-report/schema.ts",
    "supabase/functions/export-scrape-job/index.ts",
    "supabase/functions/extension-ingest/index.ts",
    "supabase/functions/gmaps-proxy/index.ts",
@@ -129203,6 +129303,10 @@
     "(v_window + interval '1 hour');"
    ],
    "uses_service_role": true
+  },
+  "docs/plano-execucao-2026-12-25/rollback/E156_volta.sql": {
+   "path": "docs/plano-execucao-2026-12-25/rollback/E156_volta.sql",
+   "lines": 29
   },
   "docs/resgate-bd-docker/9e7a70f208e9.sql": {
    "path": "docs/resgate-bd-docker/9e7a70f208e9.sql",
@@ -148693,7 +148797,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 10138,
+   "lines": 10147,
    "exports": [
     "type Json",
     "type Database",
@@ -155632,7 +155736,7 @@
   },
   "supabase/functions/_shared/erro-resposta.ts": {
    "path": "supabase/functions/_shared/erro-resposta.ts",
-   "lines": 151,
+   "lines": 169,
    "exports": [
     "const CABECALHO_CORRELACAO",
     "interface CorpoErro",
@@ -156477,6 +156581,30 @@
     }
    ],
    "doc": "Chave natural de uma linha de resultado de QA (etapa 166, achado G22-6). `qa-ingest-run` gravava sem chave de idempotencia: uma nova tentativa do CI, ou um reenvio do mesmo passo, criava um segundo registro em `qa_test_runs` e o painel de historico passava a contar a mesma suite duas vezes. A chave …"
+  },
+  "supabase/functions/_shared/registrar-erro-da-edge.ts": {
+   "path": "supabase/functions/_shared/registrar-erro-da-edge.ts",
+   "lines": 141,
+   "exports": [
+    "function traceIdUuid",
+    "function mensagemDoErro",
+    "function fingerprintarEdge",
+    "function registrarErroDaEdge"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "MAX_MESSAGE",
+     "value": "1000"
+    }
+   ],
+   "rule_comments": [
+    "`fetchComPrazo` (A-072): o painel lento nao pode segurar a resposta."
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts": {
    "path": "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts",
@@ -158891,6 +159019,39 @@
     "sem identificador de execucao devolve null (insercao comum, como antes)",
     "nao deixa a chave estourar o limite da coluna"
    ]
+  },
+  "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+   "lines": 163,
+   "is_test": true,
+   "errors": [
+    "rede fora"
+   ],
+   "params": [
+    {
+     "name": "TRACE",
+     "value": "\"4bf92f3577b34da6a3ce929d0e0e4736\""
+    }
+   ],
+   "doc": "E156 (G02-J6): erro da funcao do servidor cai no mesmo painel do erro de tela. Sem dado pessoal no corpo, agrupado por fingerprint, e so grava quando ha rastreio.",
+   "tests": [
+    "mensagemDoErro",
+    "mascara e-mail, CPF e token da mensagem",
+    "põe o codigo do contrato na frente e trunca",
+    "objeto sem mensagem vira JSON, nunca vazio",
+    "traceIdUuid",
+    "trace do cabecalho vira uuid para a coluna do painel",
+    "fingerprintarEdge",
+    "agrupa a mesma falha mesmo com ids diferentes",
+    "separa funcoes diferentes",
+    "registrarErroDaEdge",
+    "sem traceparent nao grava nada",
+    "sem requisicao nao grava nada",
+    "com traceparent grava 1 linha com origem edge e o rastreio enviado",
+    "falha do coletor nao derruba a requisicao",
+    "sem as chaves do projeto nao tenta enviar"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/_shared/__tests__/registro-de-pulo-do-relatorio.test.ts": {
    "path": "supabase/functions/_shared/__tests__/registro-de-pulo-do-relatorio.test.ts",
@@ -162282,7 +162443,7 @@
   },
   "supabase/functions/error-report/index.ts": {
    "path": "supabase/functions/error-report/index.ts",
-   "lines": 133,
+   "lines": 140,
    "tables": [
     {
      "table": "organization_members",
@@ -162331,7 +162492,7 @@
   },
   "supabase/functions/error-report/schema.ts": {
    "path": "supabase/functions/error-report/schema.ts",
-   "lines": 51,
+   "lines": 74,
    "exports": [
     "const MAX_MESSAGE",
     "const MAX_STACK",
@@ -162345,7 +162506,7 @@
     {
      "name": "CorpoErroDeCliente",
      "kind": "object",
-     "body": "{ message: z .string() .trim() .min(1) .transform((v) => v.slice(0, MAX_MESSAGE)), stack: textoOpcional(MAX_STACK), origem: z.enum(ORIGENS).default(\"error\"), url: textoOpcional(MAX_URL), user_agent: textoOpcional(MAX_UA), }",
+     "body": "{ message: z .string() .trim() .min(1) .transform((v) => v.slice(0, MAX_MESSAGE)), stack: textoOpcional(MAX_STACK), origem: z.enum(ORIGENS).default(\"error\"), url: textoOpcional(MAX_URL), user_agent: textoOpcional(MAX_UA), // E156: so a origem 'edge' preenche estes tres; a tela manda sempre nulo. edge_function: textoOpcional(120), trace_id: z .string() .nullish() .transform((v) => typeof v === \"string\" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test( v.trim(), ) ? v.trim() : null, ), codigo_http: z .number() .int() .min(100) .max(599) .nullish() .transform((v) => (typeof v === \"number\" ? v : null)), }",
      "refines": [],
      "chain": []
     }
@@ -162353,7 +162514,7 @@
    "enums": [
     {
      "name": "ORIGENS",
-     "values": "\"error\", \"unhandledrejection\", \"react\", \"query\","
+     "values": "\"error\", \"unhandledrejection\", \"react\", \"query\", \"edge\","
     }
    ],
    "params": [
@@ -162372,7 +162533,8 @@
    ],
    "rule_comments": [
     "* Antes a validação era manual (`texto()` em `index.ts`): só `message` era"
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/export-scrape-job/index.ts": {
    "path": "supabase/functions/export-scrape-job/index.ts",
@@ -164524,7 +164686,7 @@
   },
   "supabase/functions/mcp-query/index.ts": {
    "path": "supabase/functions/mcp-query/index.ts",
-   "lines": 388,
+   "lines": 389,
    "tables": [
     {
      "table": "audit_logs",
@@ -166365,7 +166527,7 @@
   },
   "supabase/functions/public-api/index.ts": {
    "path": "supabase/functions/public-api/index.ts",
-   "lines": 1124,
+   "lines": 1125,
    "tables": [
     {
      "table": "api_keys",
@@ -173351,6 +173513,10 @@
    "path": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql",
    "lines": 34
   },
+  "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql": {
+   "path": "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql",
+   "lines": 44
+  },
   "supabase/tests/status_page_incidente_publico.sql": {
    "path": "supabase/tests/status_page_incidente_publico.sql",
    "lines": 139,
@@ -173361,10 +173527,29 @@
   }
  },
  "git": {
-  "sha": "8a0e618c16844484adb8dfdd2a96257222f2b368",
+  "sha": "29399b72339fde116a3034d1df82db2d6e42d21e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "29399b7",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(edge): erro da funcao do servidor no mesmo painel do erro de tela (E156) (#918)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/plano-execucao-2026-12-25/rollback/E156_volta.sql",
+     "src/integrations/supabase/types.ts",
+     "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+     "supabase/functions/_shared/erro-resposta.ts",
+     "supabase/functions/_shared/registrar-erro-da-edge.ts",
+     "supabase/functions/error-report/index.ts",
+     "supabase/functions/error-report/schema.ts",
+     "supabase/functions/mcp-query/index.ts",
+     "supabase/functions/public-api/index.ts",
+     "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql"
+    ]
+   },
    {
     "sha": "8a0e618",
     "date": "2026-12-29",
@@ -173817,22 +174002,12 @@
      "src/components/lux/lusha/oraculo/types.ts",
      "src/hooks/useRevelarDecisor.ts"
     ]
-   },
-   {
-    "sha": "bdb1725",
-    "date": "2026-12-29",
-    "author": "github-actions[bot]",
-    "subject": "chore: atualiza o grafo do Graphify [auto] (#879)",
-    "files": [
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    23
+    24
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -173845,6 +174020,10 @@
    [
     "supabase/functions/lusha-search/index.ts",
     3
+   ],
+   [
+    "supabase/functions/error-report/index.ts",
+    2
    ],
    [
     "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
@@ -173904,10 +174083,6 @@
    ],
    [
     "supabase/functions/salesforce-sync/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/vault-cookie-health/index.ts",
     2
    ]
   ]

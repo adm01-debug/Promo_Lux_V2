@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a0e618c16` · branch `main` · 2026-12-29 21:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `29399b7233` · branch `main` · 2026-12-29 21:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1592,7 +1592,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PROVEDORES | "gmail", "outlook" | `supabase/functions/email-oauth-connect/schema.ts` |
 | ESCOPOS | "user", "organization" | `supabase/functions/email-oauth-connect/schema.ts` |
 | ESCOPOS | "user", "organization" | `supabase/functions/email-poll-replies/schema.ts` |
-| ORIGENS | "error", "unhandledrejection", "react", "query", | `supabase/functions/error-report/schema.ts` |
+| ORIGENS | "error", "unhandledrejection", "react", "query", "edge", | `supabase/functions/error-report/schema.ts` |
 | ACOES | "push", "pull", "both" | `supabase/functions/pipedrive-sync/schema.ts` |
 | ALLOWED_TABLES | "companies", "deals", "stakeholders" | `supabase/functions/public-api/index-constants.ts` |
 | RELATORIOS | "summary", "funnel", "sectors", "sources", "campaigns", "scrapes", "workflows", | `supabase/functions/public-api/reports.ts` |
@@ -1731,7 +1731,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **CorpoErroDeCliente** (`supabase/functions/error-report/schema.ts`, z.object):
   ```ts
-  { message: z .string() .trim() .min(1) .transform((v) => v.slice(0, MAX_MESSAGE)), stack: textoOpcional(MAX_STACK), origem: z.enum(ORIGENS).default("error"), url: textoOpcional(MAX_URL), user_agent: textoOpcional(MAX_UA), }
+  { message: z .string() .trim() .min(1) .transform((v) => v.slice(0, MAX_MESSAGE)), stack: textoOpcional(MAX_STACK), origem: z.enum(ORIGENS).default("error"), url: textoOpcional(MAX_URL), user_agent: textoOpcional(MAX_UA), // E156: so a origem 'edge' preenche estes tres; a tela manda sempre nulo. edge_function: textoOpcional(120), trace_id: z .string() .nullish() .transform((v) => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test( v.trim(), ) ? v.trim() : null, ), codigo_http: z .number() .int() .min(100) .max(599) .nullish() .transform((v) => (typeof v === "number" ? v : null)), }
   ```
 - **uuidOpcional** (`supabase/functions/export-scrape-job/schema.ts`, z.string, encadeia optional, pipe, transform):
   ```ts
@@ -2736,6 +2736,7 @@ _nenhum item encontrado_
 | `LUSHA_REVEAL_OPERATION` | `"reveal"` | `supabase/functions/_shared/lusha-credit-log.ts` |
 | `LUSHA_REVEAL_API_VERSION` | `"v2"` | `supabase/functions/_shared/lusha-credit-log.ts` |
 | `LIMITE` | `200` | `supabase/functions/_shared/qa-run-key.ts` |
+| `MAX_MESSAGE` | `1000` | `supabase/functions/_shared/registrar-erro-da-edge.ts` |
 | `LIMITE_DO_MOTIVO` | `500` | `supabase/functions/_shared/registro-de-pulo-do-relatorio.ts` |
 | `SCIM_USER_SCHEMA` | `"urn:ietf:params:scim:schemas:core:2.0:User"` | `supabase/functions/_shared/scim-core.ts` |
 | `SCIM_LIST_SCHEMA` | `"urn:ietf:params:scim:api:messages:2.0:ListResponse"` | `supabase/functions/_shared/scim-core.ts` |
@@ -3557,7 +3558,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (4087 testes em 493 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4102 testes em 494 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3623,6 +3624,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/company-validation.test.ts` | 15 | normalizeCnpj · remove pontuacao · tolera valor nulo vindo de payload JSON · isValidCnpj … |
 | `supabase/functions/_shared/__tests__/cron-auth.test.ts` | 15 | timingSafeEqual · compara conteudo, nao referencia · rejeita tamanhos diferentes · requestToken … |
 | `supabase/functions/_shared/__tests__/org-credit-budget.test.ts` | 15 | parseOrgCreditBudgetDecision · lê a linha devolvida pela RPC (array de uma linha) · aceita o objeto solto · recusa (fail-closed) quando a resposta não é uma decisão … |
+| `supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts` | 15 | mensagemDoErro · mascara e-mail, CPF e token da mensagem · põe o codigo do contrato na frente e trunca · objeto sem mensagem vira JSON, nunca vazio … |
 | `supabase/functions/_shared/__tests__/site-email.test.ts` | 15 | extrairEmails · descarta arquivo, dominio de lixo e caixa que nao responde · escolherEmail · prefere o dominio do site e depois o prefixo comercial … |
 | `supabase/functions/_shared/__tests__/tracking-signature.test.ts` | 15 | tracking-signature · round-trips a click URL · round-trips an open pixel (null url) · rejects a tampered url … |
 | `e2e/companies-crud.spec.ts` | 14 | Companies — List & Filters (Demo) · loads company list with header controls · real-time search filters list · filters panel exposes sector and IPC score facets … |
@@ -3860,8 +3862,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/StakeholderCriacao.test.tsx` | 5 | StakeholderEditDialog — criação (item 51) · sem empresa em contexto pede a empresa antes de deixar criar · com empresa em contexto não pede empresa e cria vinculado · criar sem empresa escolhida fica bloqueado no botão … |
 | `src/components/lux/admin/__tests__/MfaDaPlataformaCard.test.tsx` | 5 | MfaDaPlataformaCard — politica global de segundo fator ganha tela · mostra o estado que veio do banco · ligar pede confirmacao e so entao grava · recusa do banco aparece com a mensagem recebida … |
 | `src/components/lux/admin/__tests__/NovidadesAdminCard.test.tsx` | 5 | NovidadesAdminCard (A-112) · publica uma novidade nova pela RPC · editar reescreve pelo mesmo slug e preserva a data de publicacao · apagar pede confirmacao antes de chamar o banco … |
-| `src/components/lux/admin/__tests__/PapeisGlobaisCard.test.tsx` | 5 | PapeisGlobaisCard (A-112) · mostra os papeis vindos do banco · so concede com UUID valido e chama a RPC com o papel escolhido · pede confirmacao antes de revogar e mostra a recusa do banco … |
-| … +193 linhas — lista completa em `context.json` | | |
+| … +194 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4263,4 +4264,4 @@ _nenhum item encontrado_
 | — devolve `"[ciclo]"`, porque log nao pode derrubar a requisicao. | `supabase/functions/_shared/dado-pessoal.ts` |
 | caminho relativo. NÃO adicionar deps externas aqui — deve permanecer puro. | `supabase/functions/_shared/departmentMap.ts` |
 | Business Development | `supabase/functions/_shared/departmentMap.ts` |
-| … +355 linhas — lista completa em `context.json` | |
+| … +356 linhas — lista completa em `context.json` | |

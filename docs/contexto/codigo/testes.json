@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 508,
+ "total": 509,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 485
+  "unit": 486
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 443
+   "arquivos": 444
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4057,6 +4057,15 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
+   "tipo": "unit",
+   "linhas": 163,
+   "testa": [
+    "supabase/functions/_shared/registrar-erro-da-edge.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/registro-de-pulo-do-relatorio.test.ts",
    "tipo": "unit",
    "linhas": 92,
@@ -5103,6 +5112,7 @@
   "supabase/functions/_shared/places-fallback.ts": 1,
   "supabase/functions/_shared/places-usage.ts": 1,
   "supabase/functions/_shared/qa-run-key.ts": 1,
+  "supabase/functions/_shared/registrar-erro-da-edge.ts": 1,
   "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts": 1,
   "supabase/functions/_shared/request-ip.ts": 1,
   "supabase/functions/_shared/retry-classification.ts": 1,

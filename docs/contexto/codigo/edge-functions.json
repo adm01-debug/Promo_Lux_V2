@@ -122,6 +122,7 @@
   "supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts",
   "supabase/functions/_shared/__tests__/preferencia-dos-avisos-do-banco.test.ts",
   "supabase/functions/_shared/__tests__/qa-run-key.test.ts",
+  "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
   "supabase/functions/_shared/__tests__/registro-de-pulo-do-relatorio.test.ts",
   "supabase/functions/_shared/__tests__/relatorio-agendado-nao-pula-calado.test.ts",
   "supabase/functions/_shared/__tests__/relatorio-semanal-respeita-preferencia.test.ts",
@@ -218,6 +219,7 @@
   "supabase/functions/_shared/places-fallback.ts",
   "supabase/functions/_shared/places-usage.ts",
   "supabase/functions/_shared/qa-run-key.ts",
+  "supabase/functions/_shared/registrar-erro-da-edge.ts",
   "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts",
   "supabase/functions/_shared/request-ip.ts",
   "supabase/functions/_shared/retry-classification.ts",
@@ -1171,7 +1173,7 @@
    "nome": "error-report",
    "entrada": "supabase/functions/error-report/index.ts",
    "arquivos": 2,
-   "linhas": 184,
+   "linhas": 214,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1869,7 +1871,7 @@
    "nome": "mcp-query",
    "entrada": "supabase/functions/mcp-query/index.ts",
    "arquivos": 2,
-   "linhas": 433,
+   "linhas": 434,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2393,7 +2395,7 @@
    "nome": "public-api",
    "entrada": "supabase/functions/public-api/index.ts",
    "arquivos": 6,
-   "linhas": 1932,
+   "linhas": 1933,
    "verify_jwt": false,
    "metodos": [
     "DELETE",

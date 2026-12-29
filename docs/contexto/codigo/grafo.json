@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 901,
- "arestas": 3318,
+ "nos": 902,
+ "arestas": 3322,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -113,11 +113,11 @@
    "importado_por": 27
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 26
+   "arquivo": "supabase/functions/_shared/fetch-timeout.ts",
+   "importado_por": 27
   },
   {
-   "arquivo": "supabase/functions/_shared/fetch-timeout.ts",
+   "arquivo": "src/components/ui/scroll-area.tsx",
    "importado_por": 26
   },
   {
@@ -133,11 +133,11 @@
    "importado_por": 25
   },
   {
-   "arquivo": "src/hooks/useNavigationHistory.ts",
-   "importado_por": 22
+   "arquivo": "supabase/functions/_shared/log-estruturado.ts",
+   "importado_por": 23
   },
   {
-   "arquivo": "supabase/functions/_shared/log-estruturado.ts",
+   "arquivo": "src/hooks/useNavigationHistory.ts",
    "importado_por": 22
   },
   {

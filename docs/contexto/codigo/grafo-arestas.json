@@ -3825,6 +3825,9 @@
   "supabase/functions/_shared/email-writer.ts": [
    "supabase/functions/_shared/template-campanha.ts"
   ],
+  "supabase/functions/_shared/erro-resposta.ts": [
+   "supabase/functions/_shared/registrar-erro-da-edge.ts"
+  ],
   "supabase/functions/_shared/hiker-client.ts": [
    "supabase/functions/_shared/apify-fixtures.ts"
   ],
@@ -3853,6 +3856,11 @@
   ],
   "supabase/functions/_shared/places-fallback.ts": [
    "supabase/functions/_shared/gmaps-mapper.ts"
+  ],
+  "supabase/functions/_shared/registrar-erro-da-edge.ts": [
+   "supabase/functions/_shared/dado-pessoal.ts",
+   "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/_shared/safe-update.ts": [
    "supabase/functions/_shared/oracle-logger.ts"

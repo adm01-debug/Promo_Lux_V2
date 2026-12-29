@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a0e618c16` · branch `main` · 2026-12-29 21:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `29399b7233` · branch `main` · 2026-12-29 21:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -183,7 +183,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 393 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 396 arquivo(s)
 
 - `docs/plano-execucao-2026-12-25/rollback/E149_volta.sql`
 - `docs/resgate-bd-docker/9e7a70f208e9.sql`
@@ -212,6 +212,7 @@
 - `supabase/functions/_shared/__tests__/cron-auth.test.ts`
 - `supabase/functions/_shared/__tests__/lusha-credit-log.test.ts`
 - `supabase/functions/_shared/__tests__/org-credit-budget.test.ts`
+- `supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts`
 - `supabase/functions/_shared/__tests__/registro-de-pulo-do-relatorio.test.ts`
 - `supabase/functions/_shared/acesso-cron-ou-admin.ts`
 - `supabase/functions/_shared/apollo-cache.ts`
@@ -221,6 +222,7 @@
 - `supabase/functions/_shared/org-credit-budget.ts`
 - `supabase/functions/_shared/org-membership.ts`
 - `supabase/functions/_shared/permissao-conta-email.ts`
+- `supabase/functions/_shared/registrar-erro-da-edge.ts`
 - `supabase/functions/_shared/registro-de-pulo-do-relatorio.ts`
 - `supabase/functions/_shared/rlsTableRegistry.ts`
 - `supabase/functions/_shared/scrape-results-save.ts`
@@ -245,6 +247,7 @@
 - `supabase/functions/email-unsubscribe/index.ts`
 - `supabase/functions/email-writer-bulk/index.ts`
 - `supabase/functions/error-report/index.ts`
+- `supabase/functions/error-report/schema.ts`
 - `supabase/functions/export-scrape-job/index.ts`
 - `supabase/functions/extension-ingest/index.ts`
 - `supabase/functions/gmaps-proxy/index.ts`
@@ -332,10 +335,7 @@
 - `supabase/migrations/20260712112638_42e21fe1-53f4-4a40-98e2-d60931b3ab61.sql`
 - `supabase/migrations/20260712112725_a7208c18-129a-485e-850f-04d94000de8b.sql`
 - `supabase/migrations/20260712112941_b8b623ce-a575-4757-98d5-1422d1ac9c66.sql`
-- `supabase/migrations/20260712183806_e5a47f1b-5acb-4925-8862-6b201a553e15.sql`
-- `supabase/migrations/20260712184225_7a9e67f2-f6a7-4329-8476-0981fdab6bfb.sql`
-- `supabase/migrations/20260712184705_499e82f4-33c4-443a-82b6-21735caafc4b.sql`
-- … +243 (lista completa em `context.json`)
+- … +246 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

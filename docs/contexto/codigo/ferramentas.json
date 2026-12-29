@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1363)",
-   "SQL (548)",
+   "TypeScript (1365)",
+   "SQL (550)",
    "Markdown (165)",
    "JSON (42)",
    "JavaScript (39)",
@@ -717,7 +717,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 147
+   "linhas": 148
   },
   {
    "arquivo": "CLAUDE.md",
@@ -1159,6 +1159,10 @@
     "arquivos": 5
    },
    {
+    "host": "exemplo.test",
+    "arquivos": 5
+   },
+   {
     "host": "projeto.supabase.co",
     "arquivos": 5
    },
@@ -1172,10 +1176,6 @@
    },
    {
     "host": "empresa.com",
-    "arquivos": 4
-   },
-   {
-    "host": "exemplo.test",
     "arquivos": 4
    },
    {
@@ -1264,6 +1264,10 @@
    },
    {
     "host": "places.googleapis.com",
+    "arquivos": 2
+   },
+   {
+    "host": "projeto.test",
     "arquivos": 2
    },
    {
@@ -1624,10 +1628,6 @@
    },
    {
     "host": "projeto.supabase.co.evil.com",
-    "arquivos": 1
-   },
-   {
-    "host": "projeto.test",
     "arquivos": 1
    },
    {

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8a0e618c16844484adb8dfdd2a96257222f2b368",
+  "commit": "29399b72339fde116a3034d1df82db2d6e42d21e",
   "branch": "main",
-  "data_commit": "2026-12-29T20:18:22Z",
+  "data_commit": "2026-12-29T18:49:51-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "29399b7",
+    "data": "2026-12-29",
+    "assunto": "feat(edge): erro da funcao do servidor no mesmo painel do erro de tela (E156) (#918)"
+   },
    {
     "sha": "8a0e618",
     "data": "2026-12-29",
@@ -126,22 +131,17 @@
     "sha": "05a4847",
     "data": "2026-12-29",
     "assunto": "feat(automacao): alinhar os tipos de passo da tela aos do motor (E041) (#890)"
-   },
-   {
-    "sha": "a245e64",
-    "data": "2026-12-29",
-    "assunto": "feat(lusha): preferência de aviso do Oráculo passa a ficar na conta (E051) (#888)"
    }
   ],
-  "arquivos_mudados_7d": 830,
+  "arquivos_mudados_7d": 835,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1122
+    "mudancas": 1121
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 285
+    "mudancas": 288
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "pasta": "src/lib/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "supabase/functions/public-api",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
@@ -234,16 +234,16 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 14
-   },
-   {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 14
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2249,
-  "arquivos_codigo": 1408,
-  "linhas_codigo": 224170,
+  "arquivos_total": 2253,
+  "arquivos_codigo": 1410,
+  "linhas_codigo": 224533,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -326,9 +326,9 @@
   "hooks": 135,
   "edge_functions": 79,
   "tabelas": 153,
-  "migrations": 521,
+  "migrations": 522,
   "cron_jobs": 63,
-  "testes": 508,
+  "testes": 509,
   "workflows": 17,
   "scripts": 97,
   "docs_md": 165
@@ -588,7 +588,7 @@
   },
   "src/integrations": {
    "arquivos": 24,
-   "linhas": 12799
+   "linhas": 12808
   },
   "src/lib": {
    "arquivos": 173,
@@ -611,8 +611,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 393,
-   "linhas": 63110
+   "arquivos": 395,
+   "linhas": 63464
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -630,7 +630,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 10138
+   "linhas": 10147
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -666,7 +666,7 @@
   },
   {
    "arquivo": "supabase/functions/public-api/index.ts",
-   "linhas": 1124
+   "linhas": 1125
   },
   {
    "arquivo": "supabase/functions/workflow-engine/index.ts",

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 521,
+ "migrations": 522,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -6889,11 +6889,25 @@
      "default": null,
      "ref": null
     },
+    "codigo_http": {
+     "tipo": "smallint",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
+     "ref": null
+    },
+    "edge_function": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "fingerprint": {
@@ -6952,6 +6966,13 @@
      "default": null,
      "ref": null
     },
+    "trace_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "url": {
      "tipo": "text",
      "nn": false,
@@ -6999,7 +7020,9 @@
    "criada_em": "20261203200100_monitoramento_erro_navegador.sql",
    "colunas_types": {
     "actor_id": "string | null",
+    "codigo_http": "number | null",
     "created_at": "string",
+    "edge_function": "string | null",
     "fingerprint": "string | null",
     "id": "string",
     "ip": "string | null",
@@ -7008,6 +7031,7 @@
     "organization_id": "string | null",
     "origem": "string",
     "stack": "string | null",
+    "trace_id": "string | null",
     "url": "string | null",
     "user_agent": "string | null"
    },
