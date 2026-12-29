@@ -27,6 +27,8 @@ sem tocar no CHANGELOG.
 
 ### Corrigido
 
+- **Comentário duplicado**: a explicação de por que a aba Laboratório é restrita ao admin da plataforma aparecia duas vezes no monitoramento. PR #771.
+
 - **Guia de contribuição**: a tabela de testes voltou a ficar legível, e o guarda de encoding deixou de tolerar caractere de controle nesse arquivo.
 - **Falha de leitura não parece mais lista vazia**: auditoria de contas de e-mail e avaliações da empresa mostram erro com nova tentativa e não afirmam que não há nada enquanto carregam.
 - **Acesso ao banco**: membro removido perde o papel na organização; rotinas de servidor e de plataforma fechadas para usuário comum; consulta de diagnóstico sem acesso a cofre, login ou chave de serviço. PR #860.
