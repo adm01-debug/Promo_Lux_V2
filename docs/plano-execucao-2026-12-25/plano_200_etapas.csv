@@ -91,7 +91,7 @@ E089,"Verificar a onda 3 em produção: consumo registrado, teto barrando, relat
 E090,Permitir abrir os cartões pelo teclado e dar nome aos botões de ícone,4,A-092,front,R1,M,E001,E091 E092 E094 E095,,não,concluida,claude,#894,nao_aplicavel,2026-01-04
 E091,Pedir confirmação nas exclusões e oferecer desfazer na tarefa do negócio,4,A-094 G02-Q1,front,R1,M,E001,E090 E093 E094 E095,D28,não,concluido,,#816,nao_aplicavel,2026-12-26
 E090,Permitir abrir os cartões pelo teclado e dar nome aos botões de ícone,4,A-092,front,R1,M,E001,E091 E092 E094 E095,,não,concluido,,#816,nao_aplicavel,2026-12-26
-E091,Pedir confirmação nas exclusões e oferecer desfazer na tarefa do negócio,4,A-094 G02-Q1,front,R1,M,E001,E090 E093 E094 E095,D28,não,concluida,claude,#PR091,nao_aplicavel,2026-01-04
+E091,Pedir confirmação nas exclusões e oferecer desfazer na tarefa do negócio,4,A-094 G02-Q1,front,R1,M,E001,E090 E093 E094 E095,D28,não,concluida,claude,#895,nao_aplicavel,2026-01-04
 E092,Trocar as cores fixas pelos tons do tema e barrar cor nova,4,A-098,front,R1,G,E001,E090 E093 E094 E095,,não,concluida,,#770,,2026-12-26
 E093,Agrupar as ferramentas de engenharia numa aba Laboratório,4,A-103,front,R1,P,E010,E091 E092 E094 E095,D28,não,concluida,claude,#896,,2026-01-04
 E094,Permitir escolher o ponto central do raio no mapa,4,A-107,front,R1,M,E001,E090 E091 E092 E093,,não,concluida,,#882,,2026-12-26
