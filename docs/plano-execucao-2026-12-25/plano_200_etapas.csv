@@ -105,6 +105,7 @@ E102,Permitir arrastar os passos da automação,4,G02-E1,front,R1,P,E041,E096 E0
 >>>>>>> 85ea8f980 (feat(onda4): incorpora as 6 PRs paradas da onda 4 (E099-E104))
 E103,Reordenar etapas do funil e marcar ganho ou perdido na tela,4,G02-F3,front,R1,P,E001,E104 E105 E107 E108,,não,concluida,,#796,,2026-12-26
 E104,"Medir venda por origem e dar crédito também a ligação, reunião e mensagem",4,G02-F4 G02-F5,front,R1,M,E001,E103 E105 E106 E107,,não,concluida,,#802,,2026-12-26
+>>>>>>> d47f27119 (docs(plano): remover 3 linhas duplicadas (E100-E102) trazidas pelo merge)
 E103,Reordenar etapas do funil e marcar ganho ou perdido na tela,4,G02-F3,front,R1,P,E001,E104 E105 E107 E108,,não,concluida,,876,,2026-12-31
 E104,"Medir venda por origem e dar crédito também a ligação, reunião e mensagem",4,G02-F4 G02-F5,front,R1,M,E001,E103 E105 E106 E107,,não,concluida,,876,,2026-12-31
 >>>>>>> 0f29dfd24 (docs(e099-e104): marcar onda 4 como concluida no controle do plano)
