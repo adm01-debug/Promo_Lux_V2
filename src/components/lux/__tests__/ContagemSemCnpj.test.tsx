@@ -39,9 +39,9 @@ const cadeiaQueRegistra = (chamadas: string[]) => {
 describe("E101 — contagem exata de empresas sem CNPJ", () => {
   it("traduz o filtro para nulo ou vazio no servidor", () => {
     const chamadas: string[] = [];
-    aplicaFiltrosServidor(cadeiaQueRegistra(chamadas), vazio({ onlyWithoutCnpj: true }), "");
+    aplicaFiltrosServidor(cadeiaQueRegistra(chamadas), vazio({ onlyMissingCnpj: true }), "");
     expect(chamadas).toHaveLength(1);
-    expect(chamadas[0]).toBe('cnpj.is.null,cnpj.eq.""');
+    expect(chamadas[0]).toBe('cnpj.is.null,cnpj.eq.');
   });
 
   it("sem o filtro ligado nao toca em cnpj", () => {
@@ -68,7 +68,7 @@ describe("E101 — contagem exata de empresas sem CNPJ", () => {
           { sector: "Tech", location: "SP, SP", source: "manual", enriched: false, ipcScore: 20, cnpj: "" },
         ]}
         contagens={{ total: 90, enriquecidas: 40, semCnpj: 85, setores: [], cidades: [], fontes: [], estagios: [], faixas: {} }}
-        onToggleWithoutCnpj={vi.fn()}
+        onToggleMissingCnpj={vi.fn()}
       />,
     );
     const botao = screen.getByRole("button", { name: /Sem CNPJ/i });
@@ -91,7 +91,7 @@ describe("E101 — contagem exata de empresas sem CNPJ", () => {
           { sector: "Tech", location: "SP, SP", source: "manual", enriched: false, ipcScore: 10, cnpj: null },
           { sector: "Tech", location: "SP, SP", source: "manual", enriched: true, ipcScore: 90, cnpj: "12345678000195" },
         ]}
-        onToggleWithoutCnpj={vi.fn()}
+        onToggleMissingCnpj={vi.fn()}
       />,
     );
     expect(screen.getByRole("button", { name: /Sem CNPJ/i })).toHaveTextContent("1");
@@ -100,7 +100,7 @@ describe("E101 — contagem exata de empresas sem CNPJ", () => {
   it("entra no contador de filtros ativos ao ser ligado", () => {
     const { rerender } = render(
       <CompanyFilters
-        filters={vazio({ onlyWithoutCnpj: true })}
+        filters={vazio({ onlyMissingCnpj: true })}
         onSearchChange={vi.fn()}
         onToggleSector={vi.fn()}
         onToggleLocation={vi.fn()}
@@ -108,13 +108,13 @@ describe("E101 — contagem exata de empresas sem CNPJ", () => {
         onToggleStatus={vi.fn()}
         onToggleScore={vi.fn()}
         onClearAll={vi.fn()}
-        onToggleWithoutCnpj={vi.fn()}
+        onToggleMissingCnpj={vi.fn()}
       />,
     );
     expect(screen.getByRole("button", { name: /Sem CNPJ/i })).toHaveAttribute("aria-pressed", "true");
     rerender(
       <CompanyFilters
-        filters={vazio({ onlyWithoutCnpj: true })}
+        filters={vazio({ onlyMissingCnpj: true })}
         onSearchChange={vi.fn()}
         onToggleSector={vi.fn()}
         onToggleLocation={vi.fn()}
@@ -122,7 +122,7 @@ describe("E101 — contagem exata de empresas sem CNPJ", () => {
         onToggleStatus={vi.fn()}
         onToggleScore={vi.fn()}
         onClearAll={vi.fn()}
-        onToggleWithoutCnpj={vi.fn()}
+        onToggleMissingCnpj={vi.fn()}
       />,
     );
   });
