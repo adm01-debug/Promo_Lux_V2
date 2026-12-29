@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "33e8b85742ef5076a337b772cc8daa2cfefb58b6",
+  "sha": "07a83dfada551d0c8f466520c43e90575db38348",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 10:09 UTC",
+  "generated_at": "2026-12-29 11:14 UTC",
   "files_total": 2261,
   "code_files": 1948,
   "code_lines": 277142
@@ -172623,10 +172623,38 @@
   }
  },
  "git": {
-  "sha": "33e8b85742ef5076a337b772cc8daa2cfefb58b6",
+  "sha": "07a83dfada551d0c8f466520c43e90575db38348",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "07a83df",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registrar a E090 (teclado e nomes nos botoes) como concluida (#894)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
+   {
+    "sha": "09ec66d",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registrar a E093 (aba Laboratorio) como concluida (#896)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
+   {
+    "sha": "3c1ef12",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registra a E087 (cliente unico da Lusha) na PR #900 (#901)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
    {
     "sha": "33e8b85",
     "date": "2026-12-29",
@@ -173546,39 +173574,12 @@
      ".env.test",
      "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
     ]
-   },
-   {
-    "sha": "36c2452",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "chore(plano): E045-E049 concluidas (#815)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
-   },
-   {
-    "sha": "3452a7f",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "docs(plano): marcar E099 e E112 como concluidas (#808)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
-   },
-   {
-    "sha": "5e56484",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "docs(plano): marca E092, E095, E096, E103, E104, E105 e E108 como concluidas (#803)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    15
+    16
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
