@@ -198,4 +198,4 @@ E196,Regerar os inventários e completar o manual das funções,9,A-174 A-175 A-
 E197,Remover do navegador as mensagens técnicas em produção,9,I07-11,front,R1,M,E156,E196 E198,,não,concluida,claude,876,,2026-12-31
 E198,Planejar o teste de invasão e o prazo de revisão de código,9,G02-H14 B06-SC21,docs,R3,P,E190,E191 E196 E197,D48,sim,bloqueada_decisao,,834,,
 E199,Conferir de novo só os itens tocados,9,todos,verificação,R0,M,E191–E198,,,não,aguardando_aprovacao,copilot,834,,2026-01-02
-E200,Reconciliar o inventário e entregar o relatório final de cobertura,9,todos,docs,R0,P,E199,,,não,aguardando_aprovacao,,834,,
+E200,Reconciliar o inventário e entregar o relatório final de cobertura,9,todos,docs,R0,P,E199,,,não,concluida,,876,,2026-12-31
