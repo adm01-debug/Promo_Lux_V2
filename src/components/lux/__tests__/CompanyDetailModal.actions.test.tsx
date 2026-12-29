@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { MockInstance } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { act, render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { SupabaseCall } from "@/test/mockSupabaseClient";
 
@@ -36,7 +36,11 @@ vi.mock("@/integrations/supabase/client", async () => {
   return {
     supabase: createSupabaseClientMock({
       calls: chamadas,
-      extra: { functions: { invoke: invokeMock } },
+      extra: {
+        functions: { invoke: invokeMock },
+        // useDescobrirPaginasWebScrape (E078) chama getSession antes do fetch.
+        auth: { getSession: vi.fn(async () => ({ data: { session: { access_token: "t" } }, error: null })) },
+      },
       builderOverrides: { update: updateMock },
     }),
   };
@@ -257,6 +261,32 @@ describe("CompanyDetailModal — acoes do rodape", () => {
         }),
       ),
     );
+  });
+
+  it("E078: Buscar Contato no Site dispara a descoberta ao ser clicado", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    renderModal();
+
+    const btn = screen.getByRole("button", { name: /Buscar Contato no Site/ });
+    expect(btn).toBeEnabled();
+    await act(async () => { fireEvent.click(btn); });
+
+    // A descoberta passa por fetch (useDescobrirPaginasWebScrape) ou cai no
+    // aviso de falha; o que nao pode e o clique nao fazer nada.
+    await waitFor(() => {
+      const chamou = fetchSpy.mock.calls.some((c) => String(c[0]).includes("web-scrape-discover"));
+      const avisou = toastMock.mock.calls.some((c) =>
+        JSON.stringify(c[0] ?? {}).toLowerCase().includes("páginas") ||
+        JSON.stringify(c[0] ?? {}).toLowerCase().includes("descobrir"),
+      );
+      expect(chamou || avisou).toBe(true);
+    });
+    fetchSpy.mockRestore();
+  });
+
+  it("E078: empresa sem site deixa o botao desligado", () => {
+    renderModal({ website: undefined });
+    expect(screen.getByRole("button", { name: /Buscar Contato no Site/ })).toBeDisabled();
   });
 
   it("Enriquecer sem CNPJ avisa e nao chama o provedor", async () => {
