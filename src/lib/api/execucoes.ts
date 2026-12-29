@@ -62,11 +62,12 @@ export async function cancelarExecucao(job: ExecucaoCancelavel): Promise<void> {
 export async function tentarExecucaoDeNovo(
   job: ExecucaoCancelavel,
   usuarioId: string,
+  organizacaoId?: string | null,
 ): Promise<void> {
   if (!podeTentarDeNovo(job)) {
     throw new Error("Esta fonte não permite tentar de novo pela tela.");
   }
-  const orgId = await getActiveOrgId();
+  const orgId = organizacaoId ?? getActiveOrgId();
   if (!orgId)
     throw new Error("Nenhuma organização ativa para reenfileirar a execução.");
 
