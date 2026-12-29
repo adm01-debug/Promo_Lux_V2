@@ -176,6 +176,65 @@ async function lushaCookieHeader(): Promise<string> {
   return normalized;
 }
 
+
+// ────────────────────────────────────────────────────────────────────────────
+// Transporte comum (E087)
+// Uma única definição de URL, cabeçalho e prazo para TODAS as chamadas ao
+// painel da Lusha. `lusha-search` (busca avulsa) e o Oráculo passam por aqui,
+// então correção de cabeçalho ou de prazo vale para os dois de uma vez.
+// ────────────────────────────────────────────────────────────────────────────
+export type OperacaoLusha = "companyName" | "search-agent";
+
+const URL_DA_OPERACAO: Record<OperacaoLusha, string> = {
+  companyName: LUSHA_COMPANY_URL,
+  "search-agent": LUSHA_SEARCH_URL,
+};
+
+const PRAZO_DA_OPERACAO: Record<OperacaoLusha, number> = {
+  companyName: 15_000,
+  "search-agent": 20_000,
+};
+
+export interface OpcoesChamadaLusha {
+  /** corpo JSON; ausente = GET */
+  corpo?: unknown;
+  /** prazo em ms; usa o padrão da operação quando omitido */
+  prazoMs?: number;
+  /** consulta (text=) da operação companyName */
+  texto?: string;
+  /** cookie já resolvido; quando omitido busca no cofre */
+  cookie?: string;
+  /** injetável no teste */
+  buscar?: typeof fetch;
+}
+
+/**
+ * Chama o painel da Lusha e devolve o corpo já lido. Lança `LushaError` em
+ * HTTP != 2xx, resposta não-JSON e erro declarado no corpo (HTTP 200 + erro).
+ * @internal -- use `searchCompanyByName` / `searchDecisors` quando possível.
+ */
+export async function chamarPainelLusha(
+  operacao: OperacaoLusha,
+  opcoes: OpcoesChamadaLusha = {},
+): Promise<unknown> {
+  const cookie = opcoes.cookie ?? (await lushaCookieHeader());
+  const buscar = opcoes.buscar ?? fetch;
+  let url = URL_DA_OPERACAO[operacao];
+  if (operacao === "companyName") {
+    url += `?text=${encodeURIComponent(opcoes.texto ?? "")}`;
+  }
+  const comCorpo = opcoes.corpo !== undefined;
+  const res = await buscar(url, {
+    method: comCorpo ? "POST" : "GET",
+    headers: comCorpo
+      ? { ...COMMON_HEADERS, "Content-Type": "application/json", cookie }
+      : { ...COMMON_HEADERS, cookie },
+    body: comCorpo ? JSON.stringify(opcoes.corpo) : undefined,
+    signal: AbortSignal.timeout(opcoes.prazoMs ?? PRAZO_DA_OPERACAO[operacao]),
+  });
+  return readJson(res, operacao);
+}
+
 // ────────────────────────────────────────────────────────────────────────────
 // 1) Company lookup  —  GET /v2/filters/companyName?text=
 // ────────────────────────────────────────────────────────────────────────────
