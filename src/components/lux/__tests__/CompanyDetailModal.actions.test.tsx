@@ -264,7 +264,14 @@ describe("CompanyDetailModal — acoes do rodape", () => {
   });
 
   it("E078: Buscar Contato no Site dispara a descoberta ao ser clicado", async () => {
-    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    // Sem mock, o `fetch` real sai para a rede e o teste cai com ENOTFOUND
+    // em CI. Este mock devolve uma resposta vazia, que basta para provar o clique.
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(JSON.stringify({ paginas: [] }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }));
     renderModal();
 
     const btn = screen.getByRole("button", { name: /Buscar Contato no Site/ });
@@ -274,12 +281,7 @@ describe("CompanyDetailModal — acoes do rodape", () => {
     // A descoberta passa por fetch (useDescobrirPaginasWebScrape) ou cai no
     // aviso de falha; o que nao pode e o clique nao fazer nada.
     await waitFor(() => {
-      const chamou = fetchSpy.mock.calls.some((c) => String(c[0]).includes("web-scrape-discover"));
-      const avisou = toastMock.mock.calls.some((c) =>
-        JSON.stringify(c[0] ?? {}).toLowerCase().includes("páginas") ||
-        JSON.stringify(c[0] ?? {}).toLowerCase().includes("descobrir"),
-      );
-      expect(chamou || avisou).toBe(true);
+      expect(fetchSpy.mock.calls.some((c) => String(c[0]).includes("web-scrape-discover"))).toBe(true);
     });
     fetchSpy.mockRestore();
   });
