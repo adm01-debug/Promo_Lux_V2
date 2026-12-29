@@ -15,7 +15,7 @@
  * Deduplicação: (organization_id, config_hash) — se já houver tarefa 'queued'/'running'
  * com o mesmo hash, devolve a existente (deduplicated=true).
  */
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoEnfileirarInstagram } from "./schema.ts";

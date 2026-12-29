@@ -9,7 +9,7 @@ import { sanitizeCell } from "../_shared/csv.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoExportarJob } from "./schema.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 
 const MAX_ROWS = 20000;
 const PAGE = 1000;

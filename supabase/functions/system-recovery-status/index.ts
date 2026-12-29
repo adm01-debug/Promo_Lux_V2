@@ -1,7 +1,7 @@
 // system-recovery-status — Rodada #26
 // Retorna panorama consolidado de crons, filas e snapshots para diagnóstico de DR.
 // Admin-only (valida has_role via JWT do usuário).
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { corsPara } from "../_shared/cors.ts";
 

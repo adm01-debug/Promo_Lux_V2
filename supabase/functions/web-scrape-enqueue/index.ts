@@ -4,7 +4,7 @@
 // scraping web nativo. Valida URL, resolve organization_id do usuário e
 // insere em `web_scrape_queue`. Devolve { task_id, trace_id }.
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoScrapeEnqueue } from "./schema.ts";

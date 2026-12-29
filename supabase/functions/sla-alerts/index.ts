@@ -3,7 +3,7 @@
 // (scrape/web/instagram) cuja taxa de estouro de SLA >= breach_pct e cujo
 // tamanho de amostra atinja min_sample, dispara alerta respeitando cooldown
 // por fila. Notificação vai para todos os admins.
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 

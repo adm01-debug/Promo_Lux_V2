@@ -20,7 +20,7 @@
 // originou (note/call/email/meeting, os aceitos pelo banco) e
 // `metadata.kind = "conversation_intel"`, que é como a tela identifica a análise.
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";
 import { corsPara } from "../_shared/cors.ts";
