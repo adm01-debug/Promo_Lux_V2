@@ -27,6 +27,7 @@ sem tocar no CHANGELOG.
 
 ### Corrigido
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
+- **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #897.
 
 - **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
 
