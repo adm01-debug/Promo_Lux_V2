@@ -12,8 +12,8 @@
 // Circuit breakers separados por serviço (email/phone).
 // ============================================================================
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoEnriquecerContato } from "./schema.ts";
 import { getCookie, CookieVaultUnavailable, CookieNotReady } from "../_shared/cookies.ts";

@@ -6,7 +6,7 @@
 // dona daqueles dados antes de ler/escrever — senão o service_role vira um
 // bypass de tenant isolation. Use estas funções nesse ponto de checagem.
 // ============================================================================
-import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 
 /** Retorna o conjunto de organization_id dos quais userId é membro. */
 export async function getUserOrgIds(admin: SupabaseClient, userId: string): Promise<string[]> {

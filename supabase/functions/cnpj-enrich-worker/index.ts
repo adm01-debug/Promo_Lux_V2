@@ -2,7 +2,7 @@
 // Acionado por cron (a cada 2min). Faz claim atômico via RPC, respeita o
 // rate-limit compartilhado e aplica backoff exponencial em falhas transitórias.
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 

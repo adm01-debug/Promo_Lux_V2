@@ -8,7 +8,7 @@
 //  - Cron: header CRON_SERVICE_KEY (isCronAuthorized). Body: { org_id }.
 //  - Admin JWT: Authorization Bearer <user jwt>, body { org_id, company_id? }.
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 import type { EmpresaParaCrm } from "../_shared/crm-empresa.ts";

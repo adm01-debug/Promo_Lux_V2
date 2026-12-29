@@ -17,7 +17,7 @@
  * (A-086). No segundo caso a fila e o dead-letter saem restritos às
  * organizações que a pessoa administra.
  */
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { getMockStats } from "../_shared/apify-gateway.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";

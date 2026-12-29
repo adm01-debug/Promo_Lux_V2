@@ -6,7 +6,7 @@ import {
   assertEquals,
   assert,
 } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { RELATORIOS, gerarRelatorio } from "../reports.ts";
 
 type Dados = Record<string, Record<string, unknown>[]>;

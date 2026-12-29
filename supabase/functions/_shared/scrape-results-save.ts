@@ -13,7 +13,7 @@
 // Por isso a gravacao vive aqui, e os dois caminhos usam exatamente o mesmo
 // codigo.
 // ============================================================================
-import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { mapGmapsRow, type RawGmapsRow } from "./gmaps-mapper.ts";
 import { upsertCompanies, type UpsertStrategy } from "./companies-upsert.ts";
 import {

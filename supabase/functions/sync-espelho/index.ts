@@ -28,7 +28,7 @@
 import {
   createClient,
   type SupabaseClient,
-} from "https://esm.sh/@supabase/supabase-js@2.45.0";
+} from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized, requestToken } from "../_shared/cron-auth.ts";
 import { PRAZO_PADRAO_MS } from "../_shared/fetch-timeout.ts";
 import { corsPara } from "../_shared/cors.ts";

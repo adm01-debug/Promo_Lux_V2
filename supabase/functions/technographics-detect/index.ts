@@ -6,7 +6,7 @@
 // → { detected: TechSignal[], already_known: number }
 
 import { lerTextoComTeto, TETO_HTML_BYTES } from "../_shared/leitura-com-teto.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";

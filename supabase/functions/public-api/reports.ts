@@ -13,7 +13,7 @@
 //   * mesma nomenclatura de coluna do export do app (companies.sector,
 //     campaigns.sent, workflows.leads_processed...), para os dois caminhos
 //     nunca divergirem de significado.
-import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 
 export const RELATORIOS = [
   "summary",

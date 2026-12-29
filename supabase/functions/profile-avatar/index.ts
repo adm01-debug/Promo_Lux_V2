@@ -12,7 +12,7 @@
 //
 // O caminho e fixo (`<uid>/avatar.<ext>`), com limpeza das outras extensoes
 // antes de gravar - assim trocar PNG por JPG nao deixa arquivo orfao no bucket.
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { EntradaAvatar, TIPOS } from "./schema.ts";

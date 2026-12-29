@@ -1,5 +1,5 @@
 // Inicia OAuth flow Gmail/Outlook — retorna URL de autorização
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoOAuthConnect } from "./schema.ts";
