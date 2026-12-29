@@ -17,7 +17,6 @@ import type { TablesUpdate } from "@/integrations/supabase/types";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DESCRICAO_VISIBILIDADE, VISIBILIDADES, normalizarVisibilidade, ROTULO_VISIBILIDADE } from "@/lib/visibility";
 import { geocodeLocation } from "@/components/lux/map/MapMarkerIcons";
-import { supabase } from "@/integrations/supabase/client";
 
 type GeoStatus = "idle" | "checking" | "found" | "not_found";
 
@@ -75,35 +74,6 @@ const CAMPOS_VAZIOS: CamposEmpresa = {
   description: "",
   visibility: "org",
 };
-
-/**
- * Empresa que ainda nao tinha CNPJ e acabou de receber um: volta para a fila
- * de enriquecimento, senao o CNPJ novo nunca traz razao social, CNAE e
- * situacao cadastral. Dedupe igual ao do reenfileiramento diario.
- */
-async function enfileirarEnriquecimento(cnpjLimpo: string): Promise<{ enfileirado: boolean; erro?: string }> {
-  try {
-    const { data, error } = await supabase.auth.getUser();
-    if (!error) {
-      const { data: pendente, error: erroConsulta } = await supabase
-        .from("cnpj_enrich_queue")
-        .select("id")
-        .eq("cnpj", cnpjLimpo)
-        .in("status", ["pending", "processing"])
-        .limit(1)
-        .maybeSingle();
-      if (erroConsulta) return { enfileirado: false, erro: erroConsulta.message };
-      if (pendente) return { enfileirado: true };
-    }
-    const { error: erroInsercao } = await supabase
-      .from("cnpj_enrich_queue")
-      .insert({ cnpj: cnpjLimpo, status: "pending", source: "cadastro-manual", requested_by: data?.user?.id ?? null });
-    if (erroInsercao) return { enfileirado: false, erro: erroInsercao.message };
-    return { enfileirado: true };
-  } catch (e) {
-    return { enfileirado: false, erro: e instanceof Error ? e.message : "Erro desconhecido" };
-  }
-}
 
 export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDialogProps) => {
   const { toast } = useToast();
@@ -351,20 +321,6 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
       }
 
       toast({ title: "Empresa atualizada!", description: `"${name}" foi atualizada com sucesso.` });
-      // CNPJ que a empresa não tinha: enfileira o enriquecimento para o campo
-      // novo não ficar só com o número digitado.
-      const cnpjAnterior = (company.cnpj ?? "").replace(/\D/g, "");
-      const cnpjNovo = (result.data.cnpj ?? "").replace(/\D/g, "");
-      if (cnpjAnterior.length !== 14 && cnpjNovo.length === 14) {
-        const fila = await enfileirarEnriquecimento(cnpjNovo);
-        if (!fila.enfileirado) {
-          toast({
-            title: "Empresa salva, mas não entrou na fila de enriquecimento",
-            description: fila.erro ?? "Tente salvar novamente em instantes.",
-            variant: "destructive",
-          });
-        }
-      }
       queryClient.invalidateQueries({ queryKey: ["companies-list"] });
       queryClient.invalidateQueries({ queryKey: ["companies-map"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });

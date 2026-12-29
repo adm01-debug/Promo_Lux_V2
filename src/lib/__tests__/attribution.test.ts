@@ -1,13 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  calcularAtribuicao,
-  calcularAtribuicaoPorCanal,
-  canalDaAtividade,
-  canalDaMensagem,
-  type NegocioFechado,
-  type Toque,
-  type ToqueDeCampanha,
-} from "../attribution";
+import { calcularAtribuicao, type NegocioFechado, type ToqueDeCampanha } from "../attribution";
 
 const toque = (companyId: string, campaignId: string, em: string, campanha = campaignId): ToqueDeCampanha => ({
   companyId,
@@ -115,89 +107,5 @@ describe("calcularAtribuicao", () => {
     expect(r.campanhas).toEqual([]);
     expect(r.receitaAtribuida).toBe(0);
     expect(r.receitaSemAtribuicao).toBe(700);
-  });
-});
-const toqueDeCanal = (companyId: string, canal: Toque["canal"], em: string): Toque => ({
-  companyId,
-  origemId: `${companyId}-${canal}-${em}`,
-  nome: canal,
-  em,
-  canal,
-});
-
-const negocioDoCanal = (id: string, companyId: string, valor: number, fechadoEm: string): NegocioFechado => ({
-  id,
-  companyId,
-  valor,
-  fechadoEm,
-});
-
-describe("E104 — atribuição por canal", () => {
-  it("credita a reunião mais recente antes do fechamento no modelo ultimo", () => {
-    const r = calcularAtribuicaoPorCanal(
-      [
-        toqueDeCanal("e1", "ligacao", "2026-11-01T10:00:00Z"),
-        toqueDeCanal("e1", "reuniao", "2026-11-20T10:00:00Z"),
-      ],
-      [negocioDoCanal("d1", "e1", 1000, "2026-11-25T00:00:00Z")],
-      "ultimo",
-    );
-    expect(r.canais![0].canal).toBe("reuniao");
-    expect(r.canais![0].receita).toBe(1000);
-    expect(r.receitaSemAtribuicao).toBe(0);
-  });
-
-  it("credita o LinkedIn no modelo primeiro", () => {
-    const r = calcularAtribuicaoPorCanal(
-      [
-        toqueDeCanal("e2", "linkedin", "2026-11-02T10:00:00Z"),
-        toqueDeCanal("e2", "mensagem", "2026-11-10T10:00:00Z"),
-      ],
-      [negocioDoCanal("d2", "e2", 500, "2026-11-15T00:00:00Z")],
-      "primeiro",
-    );
-    expect(r.canais!).toHaveLength(1);
-    expect(r.canais![0].canal).toBe("linkedin");
-  });
-
-  it("divide a receita entre os canais no modelo linear", () => {
-    const r = calcularAtribuicaoPorCanal(
-      [
-        toqueDeCanal("e3", "ligacao", "2026-11-02T10:00:00Z"),
-        toqueDeCanal("e3", "ligacao", "2026-11-03T10:00:00Z"),
-        toqueDeCanal("e3", "reuniao", "2026-11-04T10:00:00Z"),
-      ],
-      [negocioDoCanal("d3", "e3", 900, "2026-11-10T00:00:00Z")],
-      "linear",
-    );
-    expect(r.canais!).toHaveLength(2);
-    const ligacao = r.canais!.find((c) => c.canal === "ligacao")!;
-    expect(ligacao.receita).toBe(450);
-    expect(ligacao.toques).toBe(2);
-  });
-
-  it("ignora toque posterior ao fechamento e mantém receita sem atribuição", () => {
-    const r = calcularAtribuicaoPorCanal(
-      [toqueDeCanal("e4", "reuniao", "2026-12-01T10:00:00Z")],
-      [
-        negocioDoCanal("d4", "e4", 700, "2026-11-20T00:00:00Z"),
-        negocioDoCanal("d5", "e9", 300, "2026-11-20T00:00:00Z"),
-      ],
-      "ultimo",
-    );
-    expect(r.canais!).toHaveLength(0);
-    expect(r.receitaSemAtribuicao).toBe(1000);
-    expect(r.negociosSemAtribuicao).toBe(2);
-  });
-
-  it("mapeia tipo de atividade e canal de mensagem", () => {
-    expect(canalDaAtividade("call")).toBe("ligacao");
-    expect(canalDaAtividade("meeting")).toBe("reuniao");
-    expect(canalDaAtividade("linkedin")).toBe("linkedin");
-    expect(canalDaAtividade("note")).toBeNull();
-    expect(canalDaMensagem("WhatsApp")).toBe("mensagem");
-    expect(canalDaMensagem("sms")).toBe("mensagem");
-    expect(canalDaMensagem("email")).toBe("campanha");
-    expect(canalDaMensagem(null)).toBeNull();
   });
 });

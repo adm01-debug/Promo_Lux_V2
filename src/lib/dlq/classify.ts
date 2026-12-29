@@ -71,3 +71,6 @@ export function dlqCategoryLabel(cat: DlqReasonCategory): string {
   return CATEGORY_META[cat].label;
 }
 
+export function dlqCategoryRetryable(cat: DlqReasonCategory): boolean {
+  return CATEGORY_META[cat].retryable;
+}

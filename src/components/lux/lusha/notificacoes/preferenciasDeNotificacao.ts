@@ -4,11 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { toast } from "@/hooks/use-toast";
 
-// ── Preferências de notificações do Oráculo ──
-// E051 / A-058: a fonte da verdade é `profiles.notification_prefs.lusha_dm`, para a
-// preferência acompanhar o usuário em qualquer computador. O localStorage só
-// permanece como memória do primeiro desenho (sem piscar o padrão) e como origem
-// da migração única de quem tinha o valor gravado antes.
+// ── Preferências de notificações (persistidas em localStorage) ──
 export type NotifPrefs = {
   nativeEnabled: boolean;      // notificação nativa do navegador
   inAppEnabled: boolean;       // grava no centro de notificações do app
@@ -21,8 +17,6 @@ export type NotifPrefs = {
 };
 
 export const NOTIF_PREFS_KEY = "lusha-dm:notif-prefs:v1";
-/** Chave dentro de `profiles.notification_prefs` (a outra tela usa as dela). */
-export const NOTIF_PREFS_CHAVE_CONTA = "lusha_dm";
 
 export const DEFAULT_NOTIF_PREFS: NotifPrefs = {
   nativeEnabled: true,
@@ -44,88 +38,13 @@ export const carregarPreferenciasDeNotificacao = (): NotifPrefs => {
   } catch { return DEFAULT_NOTIF_PREFS; }
 };
 
-/**
- * Lê as preferências do Oráculo da conta. Sem linha, sem coluna ou com valor
- * inválido devolve `null` e quem chamou decide (localStorage ou padrão).
- */
-export const lerPreferenciasDaConta = async (userId: string): Promise<NotifPrefs | null> => {
-  const { data, error } = await supabase
-    .from("profiles")
-    .select("notification_prefs")
-    .eq("id", userId)
-    .maybeSingle();
-  if (error) throw error;
-  const todas = data?.notification_prefs as Record<string, unknown> | null | undefined;
-  const daConta = todas?.[NOTIF_PREFS_CHAVE_CONTA];
-  if (!daConta || typeof daConta !== "object") return null;
-  return { ...DEFAULT_NOTIF_PREFS, ...(daConta as Partial<NotifPrefs>) };
-};
-
-/**
- * Grava só a chave `lusha_dm` da coluna, preservando as preferências que a tela
- * de Configurações guarda no mesmo objeto.
- */
-export const gravarPreferenciasNaConta = async (userId: string, prefs: NotifPrefs): Promise<void> => {
-  const { data: perfil, error: erroLeitura } = await supabase
-    .from("profiles")
-    .select("notification_prefs")
-    .eq("id", userId)
-    .maybeSingle();
-  if (erroLeitura) throw erroLeitura;
-  const todas = (perfil?.notification_prefs as Record<string, unknown> | null) ?? {};
-  const { data, error } = await supabase
-    .from("profiles")
-    .update({ notification_prefs: { ...todas, [NOTIF_PREFS_CHAVE_CONTA]: prefs } as never })
-    .eq("id", userId)
-    .select("id");
-  if (error) throw error;
-  if (!data || data.length === 0) throw new Error("Suas preferências não foram salvas — verifique suas permissões.");
-};
-
 /** Preferências de notificação, permissão do navegador e o aviso de fim de busca. */
 export const useNotificacoesDeBusca = () => {
   const queryClient = useQueryClient();
   const [prefsOpen, setPrefsOpen] = useState(false);
   const [notifPrefs, setNotifPrefs] = useState<NotifPrefs>(carregarPreferenciasDeNotificacao);
-  // false até a leitura da conta terminar: sem isso o primeiro `set` do padrão
-  // sobrescreveria na conta o que o usuário já tinha gravado em outro aparelho.
-  const prefsHidratadasRef = useRef(false);
-
-  useEffect(() => {
-    let cancelado = false;
-    void (async () => {
-      try {
-        const { data } = await supabase.auth.getUser();
-        const uid = data?.user?.id;
-        if (!uid) return;
-        const daConta = await lerPreferenciasDaConta(uid);
-        if (cancelado) return;
-        if (daConta) {
-          setNotifPrefs(daConta);
-        } else {
-          // Migração única: quem já usava o Oráculo tem o valor só no navegador.
-          const doNavegador = carregarPreferenciasDeNotificacao();
-          await gravarPreferenciasNaConta(uid, doNavegador);
-        }
-      } catch { /* sem conta ou sem permissão: segue com o que o navegador tem */ }
-      finally { if (!cancelado) prefsHidratadasRef.current = true; }
-    })();
-    return () => { cancelado = true; };
-  }, []);
-
-  // Espelho local para o primeiro desenho (evita piscar o padrão) e gravação na
-  // conta depois da hidratação. Os avisos 'system' continuam fora do escopo.
   useEffect(() => {
     try { localStorage.setItem(NOTIF_PREFS_KEY, JSON.stringify(notifPrefs)); } catch { /* ignore */ }
-    if (!prefsHidratadasRef.current) return;
-    void (async () => {
-      try {
-        const { data } = await supabase.auth.getUser();
-        const uid = data?.user?.id;
-        if (!uid) return;
-        await gravarPreferenciasNaConta(uid, notifPrefs);
-      } catch { /* erro de rede: o próximo ajuste tenta de novo */ }
-    })();
   }, [notifPrefs]);
 
   const repeatTimersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(new Map());

@@ -10,9 +10,6 @@ import {
 
 export type { CompanyTimelineEntry };
 
-/** Nome antigo mantido para o cartao (`ContactHistorico` da main) compilar. */
-export type HistoricoDoContato = ContatoTimeline;
-
 export interface ContatoTimeline {
   timeline: CompanyTimelineEntry[];
   resumo: ReturnType<typeof resumoDoContato>;

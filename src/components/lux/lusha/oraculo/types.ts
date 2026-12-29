@@ -9,8 +9,7 @@ export interface OracleContact {
   phone_formatted: string | null;
   enrichment_status: string | null;
   last_error: string | null;
-  /** @deprecated legado do CRM externo; a UI usa crm_contact_id. */
-  bitrix_contact_id?: string | null;
+  bitrix_contact_id: string | null;
   crm_contact_id: string | null;
   crm_card_id: string | null;
   card_stage: string | null;

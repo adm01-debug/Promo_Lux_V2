@@ -50,9 +50,6 @@ vi.mock("react-leaflet", () => ({
     <div>{children}</div>
   ),
   TileLayer: () => null,
-  Circle: () => null,
-  useMap: () => ({ getContainer: () => document.createElement("div") }),
-  useMapEvents: () => null,
 }));
 
 import { CompaniesMapView } from "../CompaniesMapView";
