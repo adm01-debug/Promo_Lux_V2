@@ -26,12 +26,11 @@ import { join, relative, sep } from "node:path";
 const RAIZ = process.cwd();
 const DIR_SRC = join(RAIZ, "src");
 
+// E197: depois de converter validarEnv e os dois ErrorBoundary, o auxiliar e o
+// unico ponto que toca o console. A lista so existe para nao reprovar o proprio
+// auxiliar; qualquer excecao nova exige justificativa aqui.
 const EXCECOES = new Set([
   "src/lib/registrarDiagnostico.ts",
-  "src/lib/validarEnv.ts",
-  "src/lib/reportarErro.ts",
-  "src/components/lux/ErrorBoundary.tsx",
-  "src/components/lux/lusha/OracleV2ErrorBoundary.tsx",
 ]);
 
 const IGNORAR_PASTAS = new Set([

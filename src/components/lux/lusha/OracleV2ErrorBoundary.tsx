@@ -1,6 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { registrarDiagnostico } from "@/lib/registrarDiagnostico";
 
 interface Props {
   children: ReactNode;
@@ -23,8 +24,9 @@ export class OracleV2ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    // Log estruturado — quem coletar (Sentry, console) já recebe contexto.
-    console.error("[OracleV2ErrorBoundary]", error, info.componentStack);
+    // E197: em produção o detalhe técnico não vai ao console do cliente; o
+    // coletor (`error-report`) registra a ocorrência.
+    registrarDiagnostico("OracleV2ErrorBoundary", { error, componente: info.componentStack }, "react");
   }
 
   handleReset = () => this.setState({ error: null });

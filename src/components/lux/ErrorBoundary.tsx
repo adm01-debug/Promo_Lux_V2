@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { AlertCircle, RefreshCcw, Home, LifeBuoy } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { reportarErro } from "@/lib/reportarErro";
+import { registrarDiagnostico } from "@/lib/registrarDiagnostico";
 import { HELP_DESTINATIONS } from "@/lib/helpLinks";
 
 interface Props {
@@ -29,7 +30,9 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error("Uncaught error:", error, errorInfo);
+    // E197: em produção o detalhe técnico não vai ao console do cliente; o
+    // coletor (`error-report`) registra a ocorrência.
+    registrarDiagnostico("ErrorBoundary", { error, componente: errorInfo.componentStack }, "react");
     // Etapa 291: erro de renderização não passa pelo listener global de `error`;
     // sem este envio, a tela de erro só existia para o usuário que a viu.
     reportarErro("react", error);
