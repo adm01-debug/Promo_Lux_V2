@@ -26,12 +26,6 @@ sem tocar no CHANGELOG.
 ## [Unreleased] - 2026-07-22
 
 ### Corrigido
-- **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
-
-- **E188:** os rotulos de status que ainda citavam o CRM externo passam a falar do funil proprio ("enviando ao funil", "ja estava no funil", "erro no envio"); a tela do Oraculo deixa de consultar e de exibir o campo antigo do CRM.
-- **E110:** a revelacao de contato sai da tela da Lusha para o hook useRevelarDecisor (tela de 2211 para 2062 linhas).
-
-- **E111:** a tela do Oráculo foi dividida em componentes próprios (banner do cofre, progresso do envio, resumo do envio e botão de copiar); o painel agora só orquestra o estado.
 
 - **Painel do Oráculo dividido**: busca, lista e tipos saíram do arquivo único, e a falha ao carregar os decisores aparece com botão de tentar de novo em vez de parecer lista vazia. PR #810.
 
@@ -46,16 +40,6 @@ sem tocar no CHANGELOG.
 
 ### Adicionado
 
-- **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #890.
-- **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #PR041.
-- **Preferência de aviso do Oráculo na conta**: quem escolhe quando quer ser avisado das buscas longas passa a levar a escolha para qualquer computador, e quem já tinha escolhido no navegador é migrado uma vez. PR #888.
-- **Codigo sem uso removido**: saíram 9 funções e tipos que nenhuma tela ou serviço chamava (sanitizadores de e-mail, listagem de empresa recente, rótulo de reprocessamento da fila e atalhos de papel sem tela). Nada muda para quem usa. PR #885.
-- **Buscar contato no site da empresa**: a ficha da empresa ganha o botao que dispara a descoberta das paginas de contato, equipe e carreiras no site dela, com aviso quando nao ha site cadastrado (E078). A funcao e o gancho existiam sem nenhum botao que os chamasse. PR #888.
-- **Centro do raio no mapa e linha do tempo do contato recuperados**: o ponto central do raio agora pode ser escolhido pelo usuario no mapa (`RaioNoMapa.tsx`) e o cartao do contato mostra a linha do tempo dele no funil. Sao entregas que existiam em PRs fechadas sem merge (#776 e #778) e voltam para a main. PR #882.
-- **Venda por origem e credito por canal**: o painel de atribuicao passa a separar a venda por origem e a dar credito tambem a ligacao, reuniao e mensagem (E104), recuperado da PR fechada #802. PR #882.
-- **CNPJ preenchido na ficha entra na fila**: ao salvar uma empresa que nao tinha CNPJ, ela volta para a fila de enriquecimento e a razao social, CNAE e porte chegam sozinhos (E101), recuperado da PR fechada #824. PR #882.
-- **Arrastar os passos da automação**: a ordem dos passos do fluxo agora se muda arrastando o cartão, sem digitar número. PR #884.
-- **Reordenar as etapas do funil na tela**: a gestão de etapas passou a deixar mudar a ordem e marcar a etapa como ganho ou perdido. PR #884.
 - **Desfazer ao excluir tarefa**: apagar uma tarefa mostra aviso por 8 segundos com botão "Desfazer" e as demais exclusões destrutivas pedem confirmação antes de acontecer. PR #769.
 - **Versao do cliente Supabase fixada no backend**: as 101 importacoes de `@supabase/supabase-js` nas funcoes de borda trocaram a serie flutuante `@2` pela versao 2.49.4, a mais alta ja usada ali. Uma publicacao nova do pacote nao muda mais o comportamento das funcoes sem ninguem tocar nelas. PR #862.
 - **Telas da Lusha e do Monitoramento divididas**: a busca de decisores virou `CardNovaBusca` e `ResultadosDaBuscaTab`, o histórico e as preferências de notificação saíram do painel, e a aba Execuções do Monitoramento ganhou componente próprio com busca, filtros de status e período e exportação em CSV. Nada de tela muda, apenas o mesmo comportamento em arquivos menores.

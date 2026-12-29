@@ -44,16 +44,6 @@ export const TOQUE_LABEL: Record<string, string> = {
 };
 
 /** Status de consentimento e o que ele significa na prática. */
-/** Rotulo da finalidade do consentimento (o que a pessoa autorizou). */
-export const CONSENTIMENTO_LABEL: Record<string, string> = {
-  marketing_email: "E-mail marketing",
-  marketing_whatsapp: "WhatsApp marketing",
-  marketing_sms: "SMS marketing",
-  enriquecimento: "Enriquecimento de dados",
-  analytics: "Analytics",
-  compartilhamento_terceiros: "Compartilhamento com terceiros",
-};
-
 export const STATUS_CONSENTIMENTO: Record<string, { acao: string; tipo: string }> = {
   granted: { acao: "Consentimento concedido", tipo: "consent" },
   concedido: { acao: "Consentimento concedido", tipo: "consent" },
@@ -293,10 +283,3 @@ export const resumoDoContato = (f: FonteTimelineContato): {
     motivoBloqueio,
   };
 };
-
-/** Ultimo toque comercial do contato, para o resumo do cartao. */
-export const ultimoContato = (
-  timeline: CompanyTimelineEntry[],
-): CompanyTimelineEntry | null =>
-  timeline.find((e) => e.type === "outreach" || e.type === "engagement") ??
-  null;

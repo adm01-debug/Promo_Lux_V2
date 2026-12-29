@@ -1,7 +1,13 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Loader2, ShieldAlert, CheckCircle2, Building2, Copy, Check } from "lucide-react";
+import { toast } from "@/lib/aviso";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -12,6 +18,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { cn } from "@/lib/utils";
 import {
   useOraclePreflight,
   useOracleSearchDecisors,
@@ -25,10 +32,6 @@ import { useActiveOrganization } from "@/hooks/useOrganizations";
 import type { OracleContact } from "@/components/lux/lusha/oraculo/types";
 import { BuscaDeDecisoresCard } from "@/components/lux/lusha/oraculo/BuscaDeDecisoresCard";
 import { ResultsList } from "@/components/lux/lusha/oraculo/ResultadosDoOraculoList";
-import { VaultHealthBanner } from "@/components/lux/lusha/oraculo/VaultHealthBanner";
-import { PushProgressBar } from "@/components/lux/lusha/oraculo/PushProgressBar";
-import { PushResultSummary } from "@/components/lux/lusha/oraculo/PushResultSummary";
-import { CopyIdButton } from "@/components/lux/lusha/oraculo/CopyIdButton";
 
 // ============================================================================
 // Oracle v2 Panel — busca decisores + enriquece contatos
@@ -73,7 +76,7 @@ export function OracleV2Panel() {
     queryFn: async (): Promise<OracleContact[]> => {
       const { data, error } = await supabase
         .from("lusha_contacts")
-        .select("id, full_name, job_title, department_en, linkedin_url, email, phone_formatted, enrichment_status, last_error, crm_contact_id, crm_card_id, card_stage")
+        .select("id, full_name, job_title, department_en, linkedin_url, email, phone_formatted, enrichment_status, last_error, bitrix_contact_id, crm_contact_id, crm_card_id, card_stage")
         .eq("session_id", sessionId!)
         .order("created_at", { ascending: true });
       if (error) throw error;
@@ -90,7 +93,7 @@ export function OracleV2Panel() {
   const enrichedIds = useMemo(
     () =>
       contacts
-        .filter((c) => c.enrichment_status === "enriched" && !c.crm_contact_id)
+        .filter((c) => c.enrichment_status === "enriched" && !c.crm_contact_id && !c.bitrix_contact_id)
         .map((c) => c.id),
     [contacts],
   );
@@ -254,5 +257,221 @@ export function OracleV2Panel() {
         </AlertDialogContent>
       </AlertDialog>
     </div>
+  );
+}
+
+
+function VaultHealthBanner({
+  data,
+  isLoading,
+}: {
+  data: ReturnType<typeof useOraclePreflight>["data"];
+  isLoading: boolean;
+}) {
+  if (isLoading) {
+    return (
+      <div aria-live="polite" aria-busy="true">
+        <Skeleton className="h-10 w-full rounded-lg" />
+      </div>
+    );
+  }
+  if (!data) return null;
+
+  const problems = data.services.filter((s) => !s.ready);
+  const allReady = data.all_ready ?? problems.length === 0;
+
+  if (data.ok && allReady) {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex items-center gap-2 rounded-lg border border-success/40 bg-success/10 px-3 py-2 text-xs text-success-text dark:text-success-text"
+      >
+        <CheckCircle2 className="h-4 w-4" />
+        Vault de cookies OK: Lusha, LeadContact e LinkedIn prontos.
+      </div>
+    );
+  }
+
+  // Degradado: serviços bloqueantes prontos, apenas opcionais (LinkedIn) com falha.
+  if (data.ok) {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex items-start gap-3 rounded-lg border border-warning/50 bg-warning/10 px-4 py-3 text-sm text-warning-text dark:text-warning-text"
+      >
+        <ShieldAlert className="h-5 w-5 shrink-0 mt-0.5" />
+        <div className="flex-1 space-y-1">
+          <p className="font-semibold">
+            Vault degradado — automação liberada, serviço opcional indisponível
+          </p>
+          <ul className="text-xs space-y-0.5">
+            {problems.map((p) => (
+              <li key={p.servico}>
+                <strong>{p.servico}</strong>: {p.error ?? p.health_status ?? "unhealthy"}
+                {p.expires_in_minutes !== null && ` (expira em ${p.expires_in_minutes} min)`}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    );
+  }
+
+
+  return (
+    <div
+      role="alert"
+      aria-live="assertive"
+      className="flex items-start gap-3 rounded-lg border border-destructive/50 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+    >
+      <ShieldAlert className="h-5 w-5 shrink-0 mt-0.5" />
+      <div className="flex-1 space-y-1">
+        <p className="font-semibold">Vault com problemas — automação bloqueada</p>
+        <ul className="text-xs space-y-0.5">
+          {problems.map((p) => (
+            <li key={p.servico}>
+              <strong>{p.servico}</strong>: {p.error ?? p.health_status ?? "unhealthy"}
+              {p.expires_in_minutes !== null && ` (expira em ${p.expires_in_minutes} min)`}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+
+function PushProgressBar({
+  batchIds,
+  contacts,
+}: {
+  batchIds: string[];
+  contacts: OracleContact[];
+}) {
+  const total = batchIds.length;
+  const batch = contacts.filter((c) => batchIds.includes(c.id));
+
+  const sent = batch.filter((c) => c.enrichment_status === "sent_to_crm").length;
+  const duplicates = batch.filter((c) => c.enrichment_status === "crm_duplicate").length;
+  const skipped = batch.filter((c) => c.enrichment_status === "not_found").length;
+  const errors = batch.filter((c) => c.enrichment_status === "error_crm").length;
+  const processed = sent + duplicates + skipped + errors;
+  const pending = Math.max(0, total - processed);
+  const pct = total > 0 ? Math.round((processed / total) * 100) : 0;
+
+  const chips: Array<{ label: string; value: number; className: string }> = [
+    { label: "Enviados", value: sent, className: "text-success-text dark:text-success-text" },
+    { label: "Duplicados", value: duplicates, className: "text-muted-foreground" },
+    { label: "Sem dado", value: skipped, className: "text-warning-text dark:text-warning-text" },
+    { label: "Erros", value: errors, className: "text-destructive" },
+    { label: "Restantes", value: pending, className: "text-primary" },
+  ];
+
+  return (
+    <Card role="status" aria-live="polite" aria-busy="true">
+      <CardHeader className="pb-2">
+        <CardTitle className="text-sm flex items-center gap-2">
+          <Loader2 className="h-4 w-4 animate-spin text-primary" />
+          Enviando ao funil? {processed}/{total} ({pct}%)
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="pt-0 space-y-3">
+        <div
+          className="h-2 w-full overflow-hidden rounded-full bg-muted"
+          role="progressbar"
+          aria-valuenow={pct}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
+          <div
+            className="h-full bg-primary transition-all duration-500 ease-out"
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {chips.map((c) => (
+            <div key={c.label} className="rounded-md border px-2 py-1.5 text-center">
+              <p className={cn("text-base font-semibold tabular-nums", c.className)}>{c.value}</p>
+              <p className="text-[10px] text-muted-foreground">{c.label}</p>
+            </div>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function PushResultSummary({
+  result,
+}: {
+  result: { summary: { sent: number; duplicates: number; errors: number; sem_dado: number }; correlation_id: string };
+}) {
+  const { sent, duplicates, errors, sem_dado } = result.summary;
+  const items: Array<{ label: string; value: number; className: string }> = [
+    { label: "No funil", value: sent, className: "text-success-text dark:text-success-text" },
+    { label: "Já existiam", value: duplicates, className: "text-muted-foreground" },
+    { label: "Sem email/telefone", value: sem_dado, className: "text-warning-text dark:text-warning-text" },
+    { label: "Erros", value: errors, className: "text-destructive" },
+  ];
+  return (
+    <Card>
+      <CardHeader className="pb-2">
+        <CardTitle className="text-sm flex items-center gap-2">
+          <Building2 className="h-4 w-4 text-primary" />
+          Resultado do último envio ao funil
+        </CardTitle>
+        <div className="flex items-center gap-2 text-[10px] font-mono text-muted-foreground">
+          <span className="shrink-0">correlation_id:</span>
+          <span className="break-all text-foreground">{result.correlation_id}</span>
+          <CopyIdButton value={result.correlation_id} />
+        </div>
+      </CardHeader>
+      <CardContent className="pt-0">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {items.map((it) => (
+            <div key={it.label} className="rounded-md border px-2 py-1.5 text-center">
+              <p className={cn("text-lg font-semibold tabular-nums", it.className)}>{it.value}</p>
+              <p className="text-[10px] text-muted-foreground">{it.label}</p>
+            </div>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+
+function CopyIdButton({ value }: { value: string }) {
+  const [copied, setCopied] = useState(false);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      toast.success("correlation_id copiado");
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      toast.error("Não foi possível copiar. Copie manualmente.");
+    }
+  };
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="h-6 w-6 shrink-0"
+          onClick={handleCopy}
+          aria-label="Copiar correlation_id"
+        >
+          {copied ? <Check className="h-3 w-3 text-success-text" /> : <Copy className="h-3 w-3" />}
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent side="top" className="text-xs">
+        {copied ? "Copiado!" : "Copiar correlation_id"}
+      </TooltipContent>
+    </Tooltip>
   );
 }

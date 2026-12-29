@@ -3,25 +3,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { useDemo } from "@/contexts/demo-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import {
-  calcularAtribuicao,
-  calcularAtribuicaoPorCanal,
-  canalDaAtividade,
-  type ModeloAtribuicao,
-  type NegocioFechado,
-  type Toque,
-  type ToqueDeCampanha,
-} from "@/lib/attribution";
+import { calcularAtribuicao, type ModeloAtribuicao, type NegocioFechado, type ToqueDeCampanha } from "@/lib/attribution";
 
 /**
  * Atribuicao de receita por campanha a partir do que ja existe no banco:
- * `campaign_recipients` (toques por empresa/campanha), `deal_activities`
- * (ligacao, reuniao, LinkedIn e e-mail), alem
- * dos negocios fechados como ganhos (`deal_stages.type = 'won'`).
- *
- * `message_logs` ainda nao tem `deal_id`/`company_id`, entao mensagem de
- * WhatsApp/SMS nao entra como toque; o canal `mensagem` ja existe na lib e
- * passa a contar assim que a coluna for criada.
+ * `campaign_recipients` (toques por empresa/campanha) e os negocios fechados
+ * como ganhos (`deal_stages.type = 'won'`).
  */
 export function useAtribuicao(modelo: ModeloAtribuicao) {
   const { isDemoMode } = useDemo();
@@ -42,16 +29,7 @@ export function useAtribuicao(modelo: ModeloAtribuicao) {
           { id: "d2", companyId: "e2", valor: 8000, fechadoEm: "2026-12-01T00:00:00Z" },
           { id: "d3", companyId: "e9", valor: 5000, fechadoEm: "2026-11-28T00:00:00Z" },
         ];
-        const resultado = calcularAtribuicao(toques, negocios, modelo);
-        const toquesDeCanal: Toque[] = [
-          { companyId: "e1", origemId: "act1", nome: "Ligação de descoberta", em: "2026-11-10T10:00:00Z", canal: "ligacao" },
-          { companyId: "e1", origemId: "act2", nome: "Reunião de proposta", em: "2026-11-24T10:00:00Z", canal: "reuniao" },
-          { companyId: "e2", origemId: "act3", nome: "Mensagem no LinkedIn", em: "2026-11-18T10:00:00Z", canal: "linkedin" },
-          { companyId: "e3", origemId: "act4", nome: "WhatsApp de follow-up", em: "2026-11-12T10:00:00Z", canal: "mensagem" },
-          { companyId: "e3", origemId: "k1", nome: "Boas-vindas Q4", em: "2026-11-05T10:00:00Z", canal: "campanha" },
-        ];
-        const porCanal = calcularAtribuicaoPorCanal(toquesDeCanal, negocios, modelo);
-        return { ...resultado, canais: porCanal.canais };
+        return calcularAtribuicao(toques, negocios, modelo);
       }
 
       if (!activeOrgId) throw new Error("Organizacao ativa nao definida");
@@ -64,7 +42,7 @@ export function useAtribuicao(modelo: ModeloAtribuicao) {
       if (etapasRes.error) throw etapasRes.error;
       const ganhas = (etapasRes.data ?? []).map((e) => e.id);
 
-      const [dealsRes, recipientesRes, campanhasRes, atividadesRes] = await Promise.all([
+      const [dealsRes, recipientesRes, campanhasRes] = await Promise.all([
         ganhas.length
           ? supabase
               .from("deals")
@@ -81,18 +59,10 @@ export function useAtribuicao(modelo: ModeloAtribuicao) {
           .eq("organization_id", activeOrgId)
           .limit(20000),
         db.from("campaigns").select("id, name").limit(1000),
-        supabase
-          .from("deal_activities")
-          .select("id, deal_id, type, title, created_at")
-          .eq("organization_id", activeOrgId)
-          .in("type", ["call", "meeting", "linkedin", "email"])
-          .limit(20000),
-
       ]);
       if (dealsRes.error) throw dealsRes.error;
       if (recipientesRes.error) throw recipientesRes.error;
       if (campanhasRes.error) throw campanhasRes.error;
-      if (atividadesRes.error) throw atividadesRes.error;
 
       const nomeDaCampanha = new Map<string, string>();
       for (const c of campanhasRes.data ?? []) nomeDaCampanha.set(c.id, c.name);
@@ -116,23 +86,7 @@ export function useAtribuicao(modelo: ModeloAtribuicao) {
         negocios.push({ id: d.id, companyId: d.company_id, valor: Number(d.value ?? 0), fechadoEm: d.closed_at });
       }
 
-      const resultado = calcularAtribuicao(toques, negocios, modelo);
-
-      // E104: toques de canal a partir das atividades e das mensagens.
-      const empresaDoDeal = new Map<string, string>();
-      for (const d of dealsRes.data ?? []) {
-        if (d.company_id) empresaDoDeal.set(d.id, d.company_id);
-      }
-      const toquesDeCanal: Toque[] = [];
-      for (const a of atividadesRes.data ?? []) {
-        const canal = canalDaAtividade(a.type);
-        if (!canal || !a.deal_id || !a.created_at) continue;
-        const companyId = empresaDoDeal.get(a.deal_id);
-        if (!companyId) continue;
-        toquesDeCanal.push({ companyId, origemId: a.id, nome: a.title ?? "", em: a.created_at, canal });
-      }
-
-      return { ...resultado, canais: calcularAtribuicaoPorCanal(toquesDeCanal, negocios, modelo).canais };
+      return calcularAtribuicao(toques, negocios, modelo);
     },
     staleTime: 60_000,
   });

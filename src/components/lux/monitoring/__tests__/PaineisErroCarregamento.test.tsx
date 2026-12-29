@@ -52,6 +52,8 @@ vi.mock("@/hooks/usePermissions", () => ({
     papelConhecido: true,
     isOwner: true,
     isAdmin: true,
+    isSDR: false,
+    isViewer: false,
     can: () => true,
   }),
 }));

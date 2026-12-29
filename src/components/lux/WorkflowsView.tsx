@@ -27,32 +27,33 @@ import { useCan } from "@/hooks/usePermissions";
 import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import type { GatilhoDeWorkflow } from "@/lib/workflows/eventos";
 
-// E041 / A-066: as chaves são os tipos de passo do editor e do motor
-// (`scrape`, `enrich`, `filter`). "source" e "action" não existiam no motor.
 const stepColors: Record<string, string> = {
-  scrape: "bg-info/20 text-info-text border-info/30",
+  source: "bg-info/20 text-info-text border-info/30",
   enrich: "bg-primary/20 text-primary-text border-primary/30",
   filter: "bg-warning/20 text-warning-text border-warning/30",
+  action: "bg-success/20 text-success-text border-success/30",
 };
 
 const stepIcons: Record<string, React.ReactNode> = {
-  scrape: <Globe className="h-3.5 w-3.5" />,
+  source: <Globe className="h-3.5 w-3.5" />,
   enrich: <Database className="h-3.5 w-3.5" />,
   filter: <Filter className="h-3.5 w-3.5" />,
+  action: <Database className="h-3.5 w-3.5" />,
 };
 
 type DefaultStep = {
   id: string;
-  type: "scrape" | "enrich" | "filter";
+  type: "source" | "enrich" | "filter" | "action";
   label: string;
   provider: string;
   phase?: WorkflowPhase;
 };
 
 const defaultSteps: DefaultStep[] = [
-  { id: "s1", type: "scrape", label: "Google Maps Scraper", provider: "gmaps.atomicabr", phase: "scrape" },
+  { id: "s1", type: "source", label: "Google Maps Scraper", provider: "gmaps.atomicabr", phase: "scrape" },
   { id: "s2", type: "enrich", label: "Importar & Enriquecer", provider: "Waterfall", phase: "enrich" },
   { id: "s3", type: "filter", label: "Scoring IPC", provider: "LUX IA", phase: "ipc_score" },
+  { id: "s4", type: "action", label: "Salvar no Banco", provider: "Lovable Cloud" },
 ];
 
 const phaseOptions: { phase: WorkflowPhase; label: string; hint: string }[] = [
@@ -240,7 +241,7 @@ export const WorkflowsView = () => {
     if (!newName.trim()) return;
     if (createMode === "advanced") {
       if (advancedSteps.length === 0) return;
-      createMutation.mutate({ name: newName.trim(), description: newDescription.trim(), steps: advancedSteps, config: {} });
+      createMutation.mutate({ name: newName.trim(), description: newDescription.trim(), steps: advancedSteps as unknown as DefaultStep[], config: {} });
       return;
     }
     if (enabledPhases.length === 0) return;

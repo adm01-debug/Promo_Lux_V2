@@ -1,17 +1,13 @@
 import type { WorkflowStep } from "@/components/automation/WorkflowEditor";
-import type { WorkflowPhase } from "@/lib/api/workflows";
 
 // Modelos prontos de workflow (gap E8 do `02-gaps-enterprise.md`).
 //
 // O motor (`supabase/functions/workflow-engine`) executa as fases
-// `scrape`, `enrich` e `ipc_score` — `_shared/workflow-phases.ts`. Um fluxo sem
-// nenhuma dessas fases não roda: o passo `email`, `wait` e `condition` só fazem
-// sentido **depois** de uma coleta. Por isso todo modelo começa pela coleta e,
-// no `cadencia-pos-coleta`, e-mail, espera e condição vêm depois dela.
-//
-// E041 / A-066: o modelo de cadência existe para o usuário ver a sequência
-// certa (coletar → enriquecer → esperar → escrever → condição) sem criar um
-// fluxo que o motor ignora.
+// `scrape`, `enrich` e `ipc_score` — `_shared/workflow-phases.ts`. Os passos
+// `email`, `wait`, `condition`, `notify`, `webhook` e `tag` existem no editor
+// mas **não são executados** hoje, então nenhum modelo here usa esses tipos:
+// entregar um modelo que não roda seria vender mentira ao usuário. Todos os
+// modelos abaixo rodam de verdade no pipeline.
 
 export interface WorkflowTemplate {
   id: string;
@@ -24,7 +20,7 @@ const passo = (
   id: string,
   type: WorkflowStep["type"],
   label: string,
-  phase: WorkflowPhase,
+  phase: string,
   config: Record<string, unknown>,
 ): WorkflowStep => ({ id, type, label, phase, config });
 
@@ -79,17 +75,4 @@ export const passosDoModelo = (template: WorkflowTemplate): WorkflowStep[] => {
     id: `step-${Date.now()}-${seq}-${i}`,
     config: { ...p.config },
   }));
-};
-
-export const TEMPLATE_CADENCIA: WorkflowTemplate = {
-  id: "cadencia-pos-coleta",
-  nome: "Cadência depois da coleta",
-  descricao: "Coleta os leads e segue uma sequência: enriquecer, esperar, enviar e-mail e checar a resposta.",
-  passos: [
-    passo("t5-coleta", "scrape", "Coletar leads", "scrape", { keywords: "brindes corporativos", limit: "30" }),
-    passo("t5-enriquecer", "enrich", "Enriquecer contatos", "enrich", {}),
-    passo("t5-espera", "wait", "Esperar 2 dias", "enrich", { days: "2" }),
-    passo("t5-email", "email", "Primeiro contato", "enrich", { assunto: "Uma ideia para {empresa}", corpo: "" }),
-    passo("t5-condicao", "condition", "Respondeu?", "enrich", { field: "status", operator: "eq", value: "respondido" }),
-  ],
 };

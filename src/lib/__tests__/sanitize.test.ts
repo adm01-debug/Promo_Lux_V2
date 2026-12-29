@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { escapeHtml, stripTags, sanitizeUrl } from "../sanitize";
+import { escapeHtml, stripTags, sanitizeInput, sanitizeUrl, sanitizeEmail } from "../sanitize";
 
 describe("escapeHtml", () => {
   it("escapes & < > \" ' /", () => {
@@ -51,6 +51,25 @@ describe("stripTags", () => {
   });
 });
 
+describe("sanitizeInput", () => {
+  it("strips tags and trims whitespace", () => {
+    expect(sanitizeInput("  <b>hello</b>  ")).toBe("hello");
+  });
+
+  it("limits length to maxLength", () => {
+    expect(sanitizeInput("a".repeat(2000), 100)).toBe("a".repeat(100));
+  });
+
+  it("uses default maxLength of 1000", () => {
+    const result = sanitizeInput("x".repeat(1500));
+    expect(result.length).toBe(1000);
+  });
+
+  it("handles script injection", () => {
+    expect(sanitizeInput('<script>alert("xss")</script>Hello')).toBe('alert("xss")Hello');
+  });
+});
+
 describe("sanitizeUrl", () => {
   it("allows https urls", () => {
     expect(sanitizeUrl("https://example.com")).toBe("https://example.com");
@@ -78,5 +97,31 @@ describe("sanitizeUrl", () => {
 
   it("trims whitespace", () => {
     expect(sanitizeUrl("  https://example.com  ")).toBe("https://example.com");
+  });
+});
+
+describe("sanitizeEmail", () => {
+  it("accepts valid email", () => {
+    expect(sanitizeEmail("user@example.com")).toBe("user@example.com");
+  });
+
+  it("lowercases email", () => {
+    expect(sanitizeEmail("User@Example.COM")).toBe("user@example.com");
+  });
+
+  it("trims whitespace", () => {
+    expect(sanitizeEmail("  user@example.com  ")).toBe("user@example.com");
+  });
+
+  it("rejects invalid email", () => {
+    expect(sanitizeEmail("not-an-email")).toBe("");
+  });
+
+  it("rejects email without @", () => {
+    expect(sanitizeEmail("userexample.com")).toBe("");
+  });
+
+  it("rejects email without domain", () => {
+    expect(sanitizeEmail("user@")).toBe("");
   });
 });
