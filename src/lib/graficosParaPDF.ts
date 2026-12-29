@@ -1,3 +1,4 @@
+import { avisarDiagnostico } from "@/lib/registrarDiagnostico";
 /**
  * Snapshot dos gráficos para o PDF de Analytics (gap F4).
  *
@@ -85,7 +86,7 @@ export async function capturarGraficos(raiz: ParentNode): Promise<GraficoCaptura
       const png = await desenhaPng(svgParaXml(svg as unknown as SvgLike), width, height);
       capturados.push({ titulo: tituloDoGrafico(svg as unknown as SvgLike, indice), png });
     } catch (erro) {
-      console.warn("capturarGraficos: grafico ignorado", erro);
+      avisarDiagnostico("capturarGraficos: grafico ignorado", erro);
     }
   }
 

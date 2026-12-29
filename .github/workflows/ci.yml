@@ -270,6 +270,12 @@ jobs:
           fi
           echo "✅ Nenhum console.log em produção."
 
+      - name: "Guard: console.warn/console.error só pelo auxiliar (E197 / I07-11)"
+        # ADR-006 manda que o cliente nunca veja detalhe técnico no console de
+        # produção. O modo correto é `@/lib/registrarDiagnostico`, que cala o
+        # console em produção e manda o erro para a edge `error-report`.
+        run: node scripts/ci/check-console-browser.mjs
+
       - name: "Guard: segredo no corpo da resposta (edge functions)"
         # Etapa 004 do docs/qa/04-PLANO.md. O caso real era a migrate-helper,
         # que devolvia a service_role key no JSON; o bloco inline antigo olhava
