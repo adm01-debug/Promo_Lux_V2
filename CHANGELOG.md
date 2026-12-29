@@ -29,6 +29,7 @@ sem tocar no CHANGELOG.
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #897.
 - **Desfazer em vez de so excluir**: a exclusao de tarefa do negocio ganhou a opcao de desfazer. PR #895.
+- **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #899.
 - **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
 
 - **E188:** os rotulos de status que ainda citavam o CRM externo passam a falar do funil proprio ("enviando ao funil", "ja estava no funil", "erro no envio"); a tela do Oraculo deixa de consultar e de exibir o campo antigo do CRM.
@@ -55,6 +56,8 @@ sem tocar no CHANGELOG.
 - **Aviso no CI quando nasce exportação sem uso**: o quality-gate passa a falhar quando um PR deixa `export` novo sem ninguém consumindo, com exceção registrada por arquivo. PR #829.
 - **Cancelar e tentar novamente ligados à busca**: interromper uma coleta do Google Maps agora para a execução no serviço (antes só mudava a tela) e o tentar novamente reenfileira a busca de verdade. PR #889.
 - **Cancelar e tentar novamente ligados à busca**: interromper uma coleta do Google Maps agora para a execução no serviço (antes só mudava a tela) e o tentar novamente reenfileira a busca de verdade. PR #PR039.
+- **Cliente único do CNPJá**: a consulta de CNPJ sob demanda e a fila de enriquecimento passam a usar o mesmo cliente (`_shared/cnpja-client.ts`) para URL, cabeçalho, prazo e tradução de erro -- antes cada função montava a sua chamada e as duas podiam divergir sem ninguém notar. PR #PR088.
+- **Cliente único do CNPJá**: a consulta de CNPJ sob demanda e a fila de enriquecimento passam a usar o mesmo cliente (`_shared/cnpja-client.ts`) para URL, cabeçalho, prazo e tradução de erro -- antes cada função montava a sua chamada e as duas podiam divergir sem ninguém notar. PR #899.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #890.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #PR041.
 - **Ficha da empresa sem imagem quebrada**: o logo vinha de um dominio bloqueado pela politica do site e nunca carregava; agora aparecem as iniciais da empresa. PR #893.
