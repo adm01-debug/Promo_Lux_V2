@@ -1,6 +1,6 @@
 import { History, Loader2, AlertTriangle, Mail, ShieldCheck, ShieldX } from "lucide-react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useContactTimeline } from "@/hooks/useContactTimeline";
+import { useContactTimeline, type ContatoTimeline } from "@/hooks/useContactTimeline";
 import { timelineColors, timelineIcons } from "@/components/lux/company-detail/timeline";
 import { FINALIDADE_CONSENTIMENTO } from "@/lib/contactTimeline";
 import { Badge } from "@/components/ui/badge";
