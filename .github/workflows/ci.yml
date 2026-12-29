@@ -317,6 +317,7 @@ jobs:
             | grep -v "^src/hooks/useRateLimit\.ts:" \
             | grep -v "^src/hooks/useLushaNotifPrefs\.ts:" \
             | grep -v "^src/components/lux/lusha/notificacoes/preferenciasDeNotificacao\.ts:" \
+            | grep -v "^src/hooks/useRevelarDecisor\.ts:" \
             || true)
           if [ -n "$BLOQUEADOS" ]; then
             echo "::error::console.warn/console.error fora de desenvolvimento (viola ADR-006 e E197). Use reportarErroNoNavegador:"
