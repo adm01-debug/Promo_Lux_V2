@@ -5,6 +5,7 @@ import {
   logLushaCreditUsage,
 } from "../_shared/lusha-credit-log.ts";
 import { fetchComPrazo, PRAZOS_MS, TempoLimiteExcedidoError } from "../_shared/fetch-timeout.ts";
+import { limparDadoPessoal, limparDadoPessoalProfundo } from "../_shared/dado-pessoal.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoRevelacao } from "./schema.ts";
 import {
@@ -56,11 +57,12 @@ const REVEAL_RATE_LIMIT_PER_HOUR = 50;
 // foi gasto): só linha de log estruturado, no mesmo formato das demais.
 const logCreditLogError = (msg: string, detail: string) =>
   console.error(
+    // E178: o detail traz a resposta do banco, que pode citar e-mail de decisor.
     JSON.stringify({
       function: "lusha-reveal",
       level: "error",
-      msg,
-      detail,
+      msg: limparDadoPessoal(msg),
+      detail: limparDadoPessoal(detail),
       ts: new Date().toISOString(),
     }),
   );

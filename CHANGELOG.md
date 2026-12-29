@@ -27,11 +27,11 @@ sem tocar no CHANGELOG.
 
 ### Corrigido
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
-- **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #897.
 - **Desfazer em vez de so excluir**: a exclusao de tarefa do negocio ganhou a opcao de desfazer. PR #895.
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #899.
 - **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
-- **E086 — conta do CRM sem correspondente não some mais**: ao sincronizar, o painel de integração avisa quantas contas existem no CRM e não têm correspondente no LUX, e a sincronização manual passou a puxar e enviar na mesma chamada. Avisar não é importar: quem decide o que trazer continua sendo o time. PR #911.
+- **CNPJá também tem um cliente único**: `cnpj-enrich` e `cnpj-enrich-worker` chamavam o CNPJá com URL, cabeçalho e prazo repetidos em duas cópias; agora ambas usam `_shared/cnpja-client.ts`. PR #899.
+- **E178 — dado pessoal fora dos registros técnicos**: e-mail, telefone, documento e token saem mascarados dos logs de `_shared`, `lusha-*`, `oracle-*`, `email-*` e `campaign-*`, então o registro que a equipe lê para dar suporte não expõe o contato do cliente. A trilha de auditoria (tabela `automation_execution_logs`) continua com o texto original. PR #906.
 - **E188:** os rotulos de status que ainda citavam o CRM externo passam a falar do funil proprio ("enviando ao funil", "ja estava no funil", "erro no envio"); a tela do Oraculo deixa de consultar e de exibir o campo antigo do CRM.
 - **E110:** a revelacao de contato sai da tela da Lusha para o hook useRevelarDecisor (tela de 2211 para 2062 linhas).
 

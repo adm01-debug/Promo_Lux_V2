@@ -12,6 +12,7 @@
  * inventar um id novo, para nao fingir correlacao que nao existe.
  */
 import { getTraceparent, parseTraceparent } from "./tracing.ts";
+import { limparDadoPessoal, limparDadoPessoalProfundo } from "./dado-pessoal.ts";
 
 export type LogLevel = "info" | "warn" | "error";
 
@@ -28,6 +29,10 @@ export function traceIdDaRequisicao(
 /**
  * Emite uma linha JSON no stdout/stderr. Nunca lanca: log que derruba a
  * requisicao e pior do que log que falta.
+ *
+ * E178: mensagem e extras passam pelo filtro de dado pessoal antes de sair —
+ * e-mail, telefone, CPF/CNPJ e token nao chegam ao log. A trilha de auditoria
+ * (`audit_logs`) tem base legal propria e nao passa por aqui.
  */
 export function logEstruturado(
   fn: string,
@@ -39,19 +44,19 @@ export function logEstruturado(
   const linha = {
     function: fn,
     level,
-    msg,
+    msg: limparDadoPessoal(msg),
     trace_id: traceIdDaRequisicao(req),
     ts: new Date().toISOString(),
-    ...extras,
+    ...limparDadoPessoalProfundo(extras),
   };
   try {
     const texto = JSON.stringify(linha);
     if (level === "error") console.error(texto);
     else if (level === "warn") console.warn(texto);
-    else console.log(texto);
+    else console.info(texto);
   } catch {
     // Extras com ciclo nao podem derrubar a requisicao.
-    console.error(JSON.stringify({ function: fn, level, msg }));
+    console.error(JSON.stringify({ function: fn, level, msg: limparDadoPessoal(msg) }));
   }
 }
 

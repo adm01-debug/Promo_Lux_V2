@@ -23,6 +23,7 @@ import {
 } from "../_shared/lusha-client.ts";
 import { CookieVaultUnavailable, CookieNotReady, getCookie } from "../_shared/cookies.ts";
 import { OracleLogger } from "../_shared/oracle-logger.ts";
+import { limparDadoPessoal } from "../_shared/dado-pessoal.ts";
 import { checkCircuitBreaker, reportFailure, reportSuccess } from "../_shared/circuit-breaker.ts";
 import { isUserOrgMember } from "../_shared/org-membership.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
@@ -208,7 +209,8 @@ serve(async (req) => {
         level: "warn",
         msg: "credit_budget_check_failed",
         code,
-        detail,
+        // E178: `detail` vem da RPC e pode citar e-mail de quem pediu.
+        detail: limparDadoPessoal(String(detail ?? "")),
         ts: new Date().toISOString(),
       })),
   );
