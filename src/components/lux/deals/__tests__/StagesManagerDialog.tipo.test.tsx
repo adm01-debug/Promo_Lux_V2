@@ -16,7 +16,8 @@ vi.mock("@/hooks/useDeals", () => ({
 }));
 vi.mock("@/hooks/confirm-context", () => ({ useConfirm: () => vi.fn().mockResolvedValue(false) }));
 
-import { StagesManagerDialog, trocaDePosicao } from "../StagesManagerDialog";
+import { StagesManagerDialog } from "../StagesManagerDialog";
+import { trocaDePosicao } from "../trocaDePosicao";
 
 beforeEach(() => { createStage.mockClear(); updateStage.mockClear(); });
 
