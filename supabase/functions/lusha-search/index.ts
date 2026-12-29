@@ -17,7 +17,7 @@ function createLogger(requestId: string) {
   const base = { function: "lusha-search", request_id: requestId };
   return {
     info:  (msg: string, d?: Record<string, unknown>) =>
-      console.log(JSON.stringify({ ...base, level: "info",  msg, ...d, ts: new Date().toISOString() })),
+      console.info(JSON.stringify({ ...base, level: "info",  msg, ...d, ts: new Date().toISOString() })),
     warn:  (msg: string, d?: Record<string, unknown>) =>
       console.warn(JSON.stringify({ ...base, level: "warn",  msg, ...d, ts: new Date().toISOString() })),
     error: (msg: string, d?: Record<string, unknown>) =>
