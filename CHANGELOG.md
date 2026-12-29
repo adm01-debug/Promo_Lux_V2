@@ -25,6 +25,9 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased] - 2026-07-22
 
+### Adicionado
+- **Diagnóstico que não vaza dado do cliente e política de privacidade completa**: mensagem técnica com e-mail, telefone, CPF, CNPJ ou token passa a ser mascarada antes de chegar ao painel de log, e a Cloudflare (verificação antirrobô do login) entrou na lista de operadores da política e do DPA, onde faltava. PR #876.
+
 ### Corrigido
 
 - **Painel do Oráculo dividido**: busca, lista e tipos saíram do arquivo único, e a falha ao carregar os decisores aparece com botão de tentar de novo em vez de parecer lista vazia. PR #810.
