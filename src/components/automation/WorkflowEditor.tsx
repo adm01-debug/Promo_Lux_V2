@@ -687,6 +687,7 @@ export function WorkflowEditor({
                   )}
                 </div>
               )}
+              </div>
             </div>
             </PassoArrastavel>
           );

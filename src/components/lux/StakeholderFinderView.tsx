@@ -41,7 +41,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "@/hooks/use-toast";
 import { AnimatePresence } from "framer-motion";
 import { StakeholderCard } from "./stakeholders/StakeholderCard";
-import { ContactHistorico } from "./stakeholders/ContactHistorico";
+import { ContactHistory } from "./stakeholders/ContactHistory";
 import { StakeholderListRow } from "./stakeholders/StakeholderListRow";
 import { useLeadScores } from "@/hooks/useLeadScores";
 import { useContactTimeline } from "@/hooks/useContactTimeline";
@@ -820,7 +820,13 @@ export const StakeholderFinderView = () => {
                     leadScore={leadScoreById.get(s.id)}
                     onEdit={abrirEdicao}
                     historico={
-                      <ContactHistorico historico={historicoDoContato} isLoading={carregandoHistorico} />
+                      <ContactHistory
+                        stakeholderId={s.id}
+                        email={s.email}
+                        aberto={expandedId === s.id}
+                        dados={historicoDoContato}
+                        carregando={carregandoHistorico}
+                      />
                     }
                   />
                 ))}

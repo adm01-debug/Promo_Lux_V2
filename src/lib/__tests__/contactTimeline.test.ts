@@ -1,10 +1,10 @@
-<<<<<<< HEAD
 import { describe, it, expect } from "vitest";
 import {
   cortaTexto,
   FINALIDADE_CONSENTIMENTO,
   montarTimelineContato,
   resumoDoContato,
+  ultimoContato,
   type FonteTimelineContato,
 } from "../contactTimeline";
 
@@ -205,18 +205,6 @@ describe("E100 — resumo do contato", () => {
 // --- Casos vindos da PR #778 (linha do tempo do contato) ---
 const vazio: FonteTimelineContato = {
   campanhas: [],
-=======
-import { describe, expect, it } from "vitest";
-import {
-  CONSENTIMENTO_LABEL,
-  cortaTexto,
-  montarTimelineDoContato,
-  ultimoContato,
-  type FonteTimelineContato,
-} from "@/lib/contactTimeline";
-
-const vazio: FonteTimelineContato = {
->>>>>>> refs/tmp/pr825
   eventos: [],
   negocios: [],
   atividades: [],
@@ -224,15 +212,9 @@ const vazio: FonteTimelineContato = {
   criadoEm: null,
 };
 
-<<<<<<< HEAD
 describe("montarTimelineContato", () => {
   it("ordena da fonte mais recente para a mais antiga", () => {
     const timeline = montarTimelineContato({
-=======
-describe("montarTimelineDoContato", () => {
-  it("ordena da fonte mais recente para a mais antiga", () => {
-    const timeline = montarTimelineDoContato({
->>>>>>> refs/tmp/pr825
       ...vazio,
       criadoEm: "2025-01-10T10:00:00Z",
       eventos: [
@@ -263,20 +245,12 @@ describe("montarTimelineDoContato", () => {
       "event-e2",
       "event-e1",
       "consent-c1",
-<<<<<<< HEAD
       "created",
-=======
-      "contato-criado",
->>>>>>> refs/tmp/pr825
     ]);
   });
 
   it("rotula evento de campanha e junta nome da campanha ao detalhe", () => {
-<<<<<<< HEAD
     const [evento] = montarTimelineContato({
-=======
-    const [evento] = montarTimelineDoContato({
->>>>>>> refs/tmp/pr825
       ...vazio,
       eventos: [
         {
@@ -295,11 +269,7 @@ describe("montarTimelineDoContato", () => {
   });
 
   it("mantém evento desconhecido de campanha com o nome cru", () => {
-<<<<<<< HEAD
     const [evento] = montarTimelineContato({
-=======
-    const [evento] = montarTimelineDoContato({
->>>>>>> refs/tmp/pr825
       ...vazio,
       eventos: [
         {
@@ -313,19 +283,11 @@ describe("montarTimelineDoContato", () => {
 
     expect(evento.action).toBe("Evento de campanha: spam_report");
     expect(evento.type).toBe("outreach");
-<<<<<<< HEAD
     expect(evento.detail).toBe("Campanha de e-mail");
   });
 
   it("mostra atividade do negócio com o rótulo do toque e o nome do negócio", () => {
     const timeline = montarTimelineContato({
-=======
-    expect(evento.detail).toBe("");
-  });
-
-  it("mostra atividade do negócio com o rótulo do toque e o nome do negócio", () => {
-    const timeline = montarTimelineDoContato({
->>>>>>> refs/tmp/pr825
       ...vazio,
       negocios: [
         {
@@ -341,37 +303,21 @@ describe("montarTimelineDoContato", () => {
           content: "Respondeu no LinkedIn pedindo o catálogo",
           type: "linkedin",
           created_at: "2025-02-05T10:00:00Z",
-<<<<<<< HEAD
   
-=======
-          deal_id: "d1",
->>>>>>> refs/tmp/pr825
         },
       ],
     });
 
     const toque = timeline.find((e) => e.id === "activity-a1");
     expect(toque?.action).toBe("Toque no LinkedIn");
-<<<<<<< HEAD
     expect(toque?.detail).toBe("Respondeu no LinkedIn pedindo o catálogo");
     expect(timeline.find((e) => e.id === "deal-d1")?.action).toBe(
       "Negócio aberto: Kit personalizado",
-=======
-    expect(toque?.detail).toBe(
-      "Kit personalizado · Respondeu no LinkedIn pedindo o catálogo",
-    );
-    expect(timeline.find((e) => e.id === "deal-d1")?.action).toBe(
-      "Negócio aberto",
->>>>>>> refs/tmp/pr825
     );
   });
 
   it("registra o fechamento do negócio separado da abertura", () => {
-<<<<<<< HEAD
     const timeline = montarTimelineContato({
-=======
-    const timeline = montarTimelineDoContato({
->>>>>>> refs/tmp/pr825
       ...vazio,
       negocios: [
         {
@@ -383,21 +329,12 @@ describe("montarTimelineDoContato", () => {
       ],
     });
 
-<<<<<<< HEAD
     expect(timeline.map((e) => e.id)).toEqual(["deal-closed-d1", "deal-d1"]);
     expect(timeline[0].action).toBe("Negócio fechado: Brindes de fim de ano");
   });
 
   it("traduz consentimento concedido e revogado por finalidade", () => {
     const timeline = montarTimelineContato({
-=======
-    expect(timeline.map((e) => e.id)).toEqual(["deal-fechado-d1", "deal-d1"]);
-    expect(timeline[0].action).toBe("Negócio fechado");
-  });
-
-  it("traduz consentimento concedido e revogado por finalidade", () => {
-    const timeline = montarTimelineDoContato({
->>>>>>> refs/tmp/pr825
       ...vazio,
       consentimentos: [
         {
@@ -417,25 +354,15 @@ describe("montarTimelineDoContato", () => {
 
     expect(timeline[0]).toMatchObject({
       action: "Consentimento revogado",
-<<<<<<< HEAD
       type: "consent-gap",
     });
     expect(timeline[0].detail).toBe(FINALIDADE_CONSENTIMENTO.marketing_email);
-=======
-      type: "compliance",
-    });
-    expect(timeline[0].detail).toBe(CONSENTIMENTO_LABEL.marketing_email);
->>>>>>> refs/tmp/pr825
     expect(timeline[1].action).toBe("Consentimento concedido");
     expect(timeline[1].detail).toBe("Enriquecimento de dados");
   });
 
   it("não quebra quando a data é inválida: cai para o fim com traço", () => {
-<<<<<<< HEAD
     const timeline = montarTimelineContato({
-=======
-    const timeline = montarTimelineDoContato({
->>>>>>> refs/tmp/pr825
       ...vazio,
       criadoEm: "2025-01-10T10:00:00Z",
       consentimentos: [
@@ -462,51 +389,11 @@ describe("montarTimelineDoContato", () => {
       url: null,
     }));
 
-<<<<<<< HEAD
     expect(montarTimelineContato({ ...vazio, eventos }, 3)).toHaveLength(3);
   });
 
   it("devolve lista vazia quando o contato não teve nenhum evento", () => {
     expect(montarTimelineContato(vazio)).toEqual([]);
-=======
-    expect(montarTimelineDoContato({ ...vazio, eventos }, 3)).toHaveLength(3);
-  });
-
-  it("devolve lista vazia quando o contato não teve nenhum evento", () => {
-    expect(montarTimelineDoContato(vazio)).toEqual([]);
-  });
-});
-
-describe("ultimoContato", () => {
-  it("devolve o toque mais recente entre outreach e engagement", () => {
-    const timeline = montarTimelineDoContato({
-      ...vazio,
-      eventos: [
-        {
-          id: "e1",
-          event_type: "open",
-          occurred_at: "2025-02-01T10:00:00Z",
-          url: null,
-        },
-        {
-          id: "e2",
-          event_type: "sent",
-          occurred_at: "2025-03-01T10:00:00Z",
-          url: null,
-        },
-      ],
-    });
-
-    expect(ultimoContato(timeline)?.id).toBe("event-e2");
-  });
-
-  it("devolve null quando só houve cadastro", () => {
-    const timeline = montarTimelineDoContato({
-      ...vazio,
-      criadoEm: "2025-01-10T10:00:00Z",
-    });
-    expect(ultimoContato(timeline)).toBeNull();
->>>>>>> refs/tmp/pr825
   });
 });
 
@@ -515,9 +402,33 @@ describe("cortaTexto", () => {
     expect(cortaTexto("  a   b  ", 10)).toBe("a b");
     expect(cortaTexto("abcdefghij", 5)).toBe("abcd…");
     expect(cortaTexto(null)).toBe("");
-<<<<<<< HEAD
     expect(cortaTexto(undefined, 3)).toBe("");
-=======
->>>>>>> refs/tmp/pr825
+  });
+});
+
+// --- Casos mantidos da PR #778 (mesma feature, arquivo unificado) ---
+const vazioCom = (extra: Partial<FonteTimelineContato>): FonteTimelineContato => ({
+  campanhas: [],
+  eventos: [],
+  negocios: [],
+  atividades: [],
+  consentimentos: [],
+  criadoEm: null,
+  ...extra,
+});
+describe("ultimoContato", () => {
+  it("devolve null quando só houve cadastro", () => {
+    const timeline = montarTimelineContato(vazioCom({ criadoEm: "2025-01-10T10:00:00Z" }));
+    expect(ultimoContato(timeline)).toBeNull();
+  });
+
+  it("devolve o toque mais recente entre outreach e engagement", () => {
+    const timeline = montarTimelineContato(vazioCom({
+      eventos: [
+        { id: "e1", event_type: "open", occurred_at: "2025-02-01T10:00:00Z", url: null },
+        { id: "e2", event_type: "sent", occurred_at: "2025-03-01T10:00:00Z", url: null },
+      ],
+    }));
+    expect(ultimoContato(timeline)?.id).toBe("event-e2");
   });
 });

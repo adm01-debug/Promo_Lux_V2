@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { semCnpj } from "@/components/lux/CompaniesView";
+import { semCnpj } from "@/components/lux/companies/companyListFilters";
 
 describe("E101 - empresa sem CNPJ", () => {
   it("conta como sem CNPJ quando nulo, vazio ou incompleto", () => {

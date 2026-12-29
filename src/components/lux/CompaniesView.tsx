@@ -33,7 +33,8 @@ import { useCan } from "@/hooks/usePermissions";
 import { useConfirm } from "@/hooks/confirm-context";
 import { useCnpjEnrich } from "@/hooks/useCnpjEnrich";
 import { camposDoEnriquecimento } from "@/lib/cnpjEnrichPatch";
-import { contagensDeLinhas, lerContagens, soDigitos, type ContagensDeEmpresas } from "@/lib/companyFacets";
+import { contagensDeLinhas, lerContagens, type ContagensDeEmpresas } from "@/lib/companyFacets";
+import { semCnpj } from "@/components/lux/companies/companyListFilters";
 import { registrarDiagnostico } from "@/lib/registrarDiagnostico";
 
 import {
@@ -60,14 +61,9 @@ interface Company {
   visibility?: string | null;
   /** Item 29: estagio derivado pelo banco; nulo so para empresa antiga. */
   lifecycleStage?: LifecycleStage;
-<<<<<<< HEAD
-  /** E101: entra na lista para o filtro "Sem CNPJ" funcionar. */
-  cnpj?: string | null;}
-=======
   /** E101: CNPJ cru (14 digitos) ou nulo quando a empresa ainda nao tem. */
   cnpj?: string | null;
 }
->>>>>>> refs/tmp/pr825
 
 /** Colunas que a tabela realmente exibe (etapa 248) — sem `raw_data`. */
 const COLUNAS_LISTA =
@@ -116,8 +112,6 @@ const mapeiaEmpresa = (c: EmpresaDb): Company => ({
  * migration `20261202060000` já anulou o que sobrava fora do padrão, mas o
  * dado de demonstração vem mascarado (`12.345.678/0001-90`).
  */
-export const semCnpj = (cnpj: string | null | undefined): boolean =>
-  (cnpj ?? "").replace(/\D/g, "").length !== 14;
 
 /** Linha lida para o enriquecimento em massa por CNPJ (A-113). */
 interface EmpresaParaEnriquecer {
@@ -158,12 +152,7 @@ function filtraEmMemoria(
     const etapas = filtros.selectedStages;
     const matchStage = !etapas || etapas.size === 0 || etapas.has(c.lifecycleStage ?? "lead");
     const matchFavorito = !filtros.onlyFavorites || c.starred;
-<<<<<<< HEAD
-    // E101: mesma regra do servidor - 14 digitos contam como CNPJ presente.
-    const matchSemCnpj = !filtros.onlyWithoutCnpj || soDigitos(c.cnpj).length !== 14;
-=======
     const matchSemCnpj = !filtros.onlyWithoutCnpj || semCnpj(c.cnpj);
->>>>>>> refs/tmp/pr825
     return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore && matchStage && matchFavorito && matchSemCnpj;
   });
   resultado.sort((a, b) => {
@@ -183,7 +172,6 @@ const assinaturaFiltros = (filtros: CompanyFiltersState, busca: string) => ({
   locais: Array.from(filtros.selectedLocations).sort(),
   fontes: Array.from(filtros.selectedSources).sort(),
   situacao: Array.from(filtros.selectedStatus).sort(),
-  semCnpj: filtros.onlyWithoutCnpj === true,
   notas: Array.from(filtros.selectedScores).sort(),
   etapas: Array.from(filtros.selectedStages ?? []).sort(),
   somenteFavoritos: filtros.onlyFavorites === true,
@@ -306,8 +294,6 @@ export const CompaniesView = () => {
   if (currentPage > totalPages) setCurrentPage(totalPages);
 
   const totalActiveFilters = filters.selectedSectors.size + filters.selectedLocations.size + filters.selectedSources.size + filters.selectedStatus.size + filters.selectedScores.size + (filters.selectedStages?.size ?? 0) + (filters.onlyFavorites ? 1 : 0) + (filters.onlyWithoutCnpj ? 1 : 0);
-<<<<<<< HEAD
-=======
 
   // E101: no modo demonstração a contagem sai das linhas carregadas; no modo
   // real, `pagina.total` é o total da organização (90 em 2026-12-29) e a tela
@@ -317,7 +303,6 @@ export const CompaniesView = () => {
     if (isDemoMode) return DEMO_COMPANIES_FULL.filter((c) => semCnpj((c as unknown as Company).cnpj)).length;
     return undefined;
   }, [facetas, isDemoMode]);
->>>>>>> refs/tmp/pr825
 
   const handleExport = useCallback(async () => {
     setIsExporting(true);
@@ -651,10 +636,7 @@ export const CompaniesView = () => {
           onToggleStage={(v) => setFilters((f) => ({ ...f, selectedStages: toggleSet(f.selectedStages ?? new Set<string>(), v) }))}
           onToggleFavorites={() => setFilters((f) => ({ ...f, onlyFavorites: !f.onlyFavorites }))}
           onToggleWithoutCnpj={() => setFilters((f) => ({ ...f, onlyWithoutCnpj: !f.onlyWithoutCnpj }))}
-<<<<<<< HEAD
-=======
           totalSemCnpj={totalSemCnpj}
->>>>>>> refs/tmp/pr825
           onClearAll={resetFilters}
           contagens={facetas}
         />

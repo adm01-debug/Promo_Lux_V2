@@ -151,3 +151,10 @@ export function aplicaFiltrosServidor<Q>(
   return q as unknown as Q;
 }
 
+/**
+ * E101: "sem CNPJ" aceita nulo, vazio e o que não tiver 14 dígitos — a
+ * migration `20261202060000` já anulou o que sobrava fora do padrão, mas o
+ * dado de demonstração vem mascarado (`12.345.678/0001-90`).
+ */
+export const semCnpj = (cnpj: string | null | undefined): boolean =>
+  (cnpj ?? "").replace(/\D/g, "").length !== 14;

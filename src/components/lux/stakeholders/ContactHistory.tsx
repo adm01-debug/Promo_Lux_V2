@@ -11,6 +11,13 @@ interface ContactHistoryProps {
   email?: string | null;
   /** Só busca quando a gaveta abre — a lista de contatos pode ter centenas. */
   aberto: boolean;
+  /**
+   * Histórico já carregado pelo chamador. Quando vem, a gaveta não dispara
+   * consulta própria — é o caminho da lista de contatos, que busca uma vez no
+   * topo. Sem ele, a gaveta busca sozinha (cartão usado fora da lista).
+   */
+  dados?: ContatoTimeline;
+  carregando?: boolean;
 }
 
 /**
@@ -23,21 +30,35 @@ interface ContactHistoryProps {
  */
 // O cartão do contato é usado também fora de tela com provider (lista simples,
 // testes); sem este cliente próprio o cartão quebrava ao expandir.
+/** Contagem por tipo de evento, no topo da gaveta (G02-B3). */
+const CONTAGEM: { tipo: string; rotulo: string }[] = [
+  { tipo: "outreach", rotulo: "campanhas" },
+  { tipo: "engagement", rotulo: "engajamentos" },
+  { tipo: "deal", rotulo: "negócios" },
+  { tipo: "acquisition", rotulo: "contatos" },
+];
+
 const clienteDoContato = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: false } },
 });
 
-export const ContactHistory = ({ stakeholderId, email, aberto }: ContactHistoryProps) => {
-  if (!aberto) return null;
+export const ContactHistory = (props: ContactHistoryProps) => {
+  if (!props.aberto) return null;
+  if (props.dados !== undefined || props.carregando !== undefined) {
+    return <GavetaDeHistorico {...props} />;
+  }
   return (
     <QueryClientProvider client={clienteDoContato}>
-      <GavetaDeHistorico stakeholderId={stakeholderId} email={email} aberto={aberto} />
+      <GavetaDeHistorico {...props} />
     </QueryClientProvider>
   );
 };
 
-const GavetaDeHistorico = ({ stakeholderId, email, aberto }: ContactHistoryProps) => {
-  const { data, isLoading, isError } = useContactTimeline({ id: stakeholderId, email }, aberto);
+const GavetaDeHistorico = ({ stakeholderId, email, aberto, dados, carregando }: ContactHistoryProps) => {
+  const consulta = useContactTimeline({ id: stakeholderId, email }, aberto && dados === undefined);
+  const data = dados ?? consulta.data;
+  const isLoading = carregando ?? consulta.isLoading;
+  const isError = dados === undefined && consulta.isError;
 
   if (isLoading) {
     return (
@@ -68,6 +89,18 @@ const GavetaDeHistorico = ({ stakeholderId, email, aberto }: ContactHistoryProps
       <div className="flex items-center gap-2 flex-wrap mb-2">
         <History className="h-3 w-3 text-muted-foreground" aria-hidden />
         <span className="text-[10px] font-medium text-foreground">Histórico</span>
+        {CONTAGEM.map((c) => {
+          const total = timeline.filter((e) => e.type === c.tipo).length;
+          if (total === 0) return null;
+          return (
+            <span
+              key={c.tipo}
+              className="text-[9px] px-1.5 py-0.5 rounded-full bg-secondary/50 text-muted-foreground border border-border/40"
+            >
+              {total} {c.rotulo}
+            </span>
+          );
+        })}
         {resumo && resumo.campanhas > 0 && (
           <Badge variant="outline" className="text-[9px] gap-1 py-0 bg-secondary/40">
             <Mail className="h-2.5 w-2.5" aria-hidden />
