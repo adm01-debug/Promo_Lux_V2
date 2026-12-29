@@ -27,6 +27,11 @@ sem tocar no CHANGELOG.
 
 ### Corrigido
 
+- **E188:** os rotulos de status que ainda citavam o CRM externo passam a falar do funil proprio ("enviando ao funil", "ja estava no funil", "erro no envio"); a tela do Oraculo deixa de consultar e de exibir o campo antigo do CRM.
+- **E110:** a revelacao de contato sai da tela da Lusha para o hook useRevelarDecisor (tela de 2211 para 2062 linhas).
+
+- **E111:** a tela do Oráculo foi dividida em componentes próprios (banner do cofre, progresso do envio, resumo do envio e botão de copiar); o painel agora só orquestra o estado.
+
 - **Painel do Oráculo dividido**: busca, lista e tipos saíram do arquivo único, e a falha ao carregar os decisores aparece com botão de tentar de novo em vez de parecer lista vazia. PR #810.
 
 - **Comentário duplicado**: a explicação de por que a aba Laboratório é restrita ao admin da plataforma aparecia duas vezes no monitoramento. PR #771.
