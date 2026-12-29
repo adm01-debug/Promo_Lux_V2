@@ -33,6 +33,10 @@ sem tocar no CHANGELOG.
 
 ### Corrigido
 
+- **Painel do Oráculo dividido**: busca, lista e tipos saíram do arquivo único, e a falha ao carregar os decisores aparece com botão de tentar de novo em vez de parecer lista vazia. PR #810.
+
+- **Comentário duplicado**: a explicação de por que a aba Laboratório é restrita ao admin da plataforma aparecia duas vezes no monitoramento. PR #771.
+
 - **Guia de contribuição**: a tabela de testes voltou a ficar legível, e o guarda de encoding deixou de tolerar caractere de controle nesse arquivo.
 - **Falha de leitura não parece mais lista vazia**: auditoria de contas de e-mail e avaliações da empresa mostram erro com nova tentativa e não afirmam que não há nada enquanto carregam.
 - **Acesso ao banco**: membro removido perde o papel na organização; rotinas de servidor e de plataforma fechadas para usuário comum; consulta de diagnóstico sem acesso a cofre, login ou chave de serviço. PR #860.
@@ -41,6 +45,8 @@ sem tocar no CHANGELOG.
 - **Vendas e telas**: transferência de campanhas antes de remover membro, dono da organização travado e telas atualizando ao vivo. PR #860.
 
 ### Adicionado
+
+- **Desfazer ao excluir tarefa**: apagar uma tarefa mostra aviso por 8 segundos com botão "Desfazer" e as demais exclusões destrutivas pedem confirmação antes de acontecer. PR #769.
 
 - **Guard do CHANGELOG ligado ao CI**: PR que mexe em `src/`, `supabase/functions/`, `supabase/migrations/` ou `scripts/` sem linha nova em `[Unreleased]` passa a falhar no check `security-scan`. O script `scripts/ci/check-changelog.mjs` existia desde a E193 e o `CONTRIBUTING.md` mandava rodá-lo, mas nenhum workflow o executava; o `doctor --static` do job "Automação local" já acusava esse script órfão. Registrado em `scripts/automation.config.json`, endurecido para não passar em silêncio quando o checkout é raso, e executado só em `pull_request`. PR #834.
 - **Aquecimento de domínio com ritmo por campanha**: o painel de Configurações agora mostra, para cada campanha, o dia da rampa, quantos e-mails saíram hoje e o teto do dia, com barra de progresso (vermelha a partir de 100%). Lê `campaign_warmup_state` por organização; a escrita continua só pelo `consume_warmup_slot`. PR #834.

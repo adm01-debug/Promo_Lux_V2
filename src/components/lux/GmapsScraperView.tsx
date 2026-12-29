@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useAcaoDeAtalho } from "@/lib/acaoDeAtalho";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { validateScrapeJob } from "@/lib/schemas/scrapeJob";
 import { useAuth } from "@/contexts/auth-context";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -36,6 +37,8 @@ const getStatus = (status: string) => statusConfig[status] || statusConfig["pend
 export const GmapsScraperView = () => {
   const queryClient = useQueryClient();
   const { user } = useAuth();
+  // A-094: excluir raspagem não pode acontecer num clique só.
+  const confirmarAcao = useConfirmarAcao();
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
 
   // A-090: "Nova Raspagem Google Maps" na paleta de comandos (Ctrl+K) abre
@@ -468,7 +471,17 @@ export const GmapsScraperView = () => {
                                   size="sm"
                                   variant="ghost"
                                   className="gap-1.5 text-xs text-destructive hover:text-destructive"
-                                  onClick={(e) => { e.stopPropagation(); deleteMutation.mutate(job.id); }}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    void confirmarAcao(
+                                      {
+                                        titulo: "Excluir esta raspagem?",
+                                        descricao: `"${job.name ?? "Raspagem"}" e os resultados dela somem, sem volta.`,
+                                        rotulo: "Excluir raspagem",
+                                      },
+                                      () => deleteMutation.mutate(job.id),
+                                    );
+                                  }}
                                 >
                                   <Trash2 className="h-3.5 w-3.5" /> Deletar
                                 </Button>
