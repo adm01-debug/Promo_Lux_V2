@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { WorkflowEditor, reordenaPassos } from "../WorkflowEditor";
+import { WorkflowEditor } from "../WorkflowEditor";
+import { reordenaPassos } from "../reordenaPassos";
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
