@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
   normalizeLushaCookie,
   inspectLushaToken,
@@ -10,6 +10,7 @@ import {
   parseSearchAgent,
   normalizeSearchContact,
   findRevealedEmail,
+  chamarPainelLusha,
   findPayloadPhone,
   newSessionId,
 } from "../lusha-client.ts";
@@ -398,5 +399,57 @@ describe("resolveDepartments", () => {
 describe("normalizeDepartmentKey", () => {
   it("lower + troca pontuação + colapsa", () => {
     expect(normalizeDepartmentKey("  P.&.D-Teste  ")).toBe("p & d teste");
+  });
+});
+
+// E087 / I05-L7: a busca avulsa (`lusha-search`) e o Oráculo usam o mesmo
+// transporte. Antes cada um montava URL, cabeçalho e prazo por conta própria, e
+// correção feita num não chegava no outro.
+describe("chamarPainelLusha (transporte comum)", () => {
+  it("GET na busca por nome de empresa, com text= codificado", async () => {
+    const buscar = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ companyName: [{ name: "Promo", company_lid: "abc" }] }), { status: 200 }),
+    );
+    const json = await chamarPainelLusha("companyName", { texto: "Promo Brindes & Cia", cookie: "ll=1", buscar });
+    const [url, init] = buscar.mock.calls[0];
+    expect(String(url)).toBe(
+      "https://dashboard-services.lusha.com/v2/filters/companyName?text=Promo%20Brindes%20%26%20Cia",
+    );
+    expect((init as RequestInit).method).toBe("GET");
+    expect((init as { body?: unknown }).body).toBeUndefined();
+    expect(json).toMatchObject({ companyName: [{ company_lid: "abc" }] });
+  });
+
+  it("POST no search-agent, com corpo JSON e cabeçalho de conteúdo", async () => {
+    const buscar = vi.fn().mockResolvedValue(new Response(JSON.stringify({ contacts: { total: 0, results: [] } }), { status: 200 }));
+    await chamarPainelLusha("search-agent", { corpo: { filters: { a: 1 } }, cookie: "ll=1", buscar });
+    const [url, init] = buscar.mock.calls[0];
+    expect(String(url)).toBe("https://dashboard-services.lusha.com/api/v1/prospecting/search-agent");
+    const i = init as RequestInit & { headers: Record<string, string> };
+    expect(i.method).toBe("POST");
+    expect(i.body).toBe(JSON.stringify({ filters: { a: 1 } }));
+    expect(i.headers["Content-Type"]).toBe("application/json");
+    expect(i.headers.cookie).toBe("ll=1");
+  });
+
+  it("manda os cabeçalhos de navegador que a Lusha exige", async () => {
+    const buscar = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
+    await chamarPainelLusha("companyName", { texto: "x", cookie: "ll=1", buscar });
+    const h = (buscar.mock.calls[0][1] as { headers: Record<string, string> }).headers;
+    expect(h.Origin).toBe("https://dashboard.lusha.com");
+    expect(h.Referer).toBe("https://dashboard.lusha.com/");
+    expect(h["User-Agent"]).toContain("Mozilla");
+  });
+
+  it("HTTP de erro vira LushaError, não resposta silenciosa", async () => {
+    const buscar = vi.fn().mockResolvedValue(new Response("fora do ar", { status: 503 }));
+    await expect(chamarPainelLusha("search-agent", { corpo: {}, cookie: "ll=1", buscar })).rejects.toThrow(/HTTP 503/);
+  });
+
+  it("HTTP 200 com erro no corpo também é erro (contrato da Lusha)", async () => {
+    const buscar = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ error: "SEARCH_ENGINE_ERROR", statusCode: 422 }), { status: 200 }),
+    );
+    await expect(chamarPainelLusha("search-agent", { corpo: {}, cookie: "ll=1", buscar })).rejects.toThrow(/SEARCH_ENGINE_ERROR/);
   });
 });

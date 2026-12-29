@@ -97,6 +97,13 @@ jobs:
           git fetch --depth=1 origin main:refs/remotes/origin/main 2>/dev/null || true
           CLAUDE_MD_BASE=origin/main node scripts/ci/check-claude-md-integrity.mjs
 
+      - name: "Aviso: exportação sem uso (etapa E098 · A-110)"
+        # E098 do docs/plano-execucao-2026-12-25. A-110 mediu ~15 exportações órfãs
+        # que acumularam sem ninguém ver. O script imprime a lista no resumo do run e
+        # sai sempre com 0: começa como aviso, não como portão. Promover a falha só
+        # quando a lista atual (380, conferido em 2026-12-26) estiver zerada.
+        run: node scripts/ci/check-exports-sem-uso.mjs
+
   e2e:
     name: E2E (Playwright)
     # ubuntu-latest ja aponta para 26.04, que o Playwright 1.59 ainda nao
