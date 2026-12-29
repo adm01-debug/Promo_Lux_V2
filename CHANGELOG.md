@@ -36,6 +36,8 @@ sem tocar no CHANGELOG.
 
 ### Adicionado
 
+- **Versao do cliente Supabase fixada no backend**: as 101 importacoes de `@supabase/supabase-js` nas funcoes de borda trocaram a serie flutuante `@2` pela versao 2.49.4, a mais alta ja usada ali. Uma publicacao nova do pacote nao muda mais o comportamento das funcoes sem ninguem tocar nelas. PR #862.
+
 - **Guard do CHANGELOG ligado ao CI**: PR que mexe em `src/`, `supabase/functions/`, `supabase/migrations/` ou `scripts/` sem linha nova em `[Unreleased]` passa a falhar no check `security-scan`. O script `scripts/ci/check-changelog.mjs` existia desde a E193 e o `CONTRIBUTING.md` mandava rodá-lo, mas nenhum workflow o executava; o `doctor --static` do job "Automação local" já acusava esse script órfão. Registrado em `scripts/automation.config.json`, endurecido para não passar em silêncio quando o checkout é raso, e executado só em `pull_request`. PR #834.
 - **Aquecimento de domínio com ritmo por campanha**: o painel de Configurações agora mostra, para cada campanha, o dia da rampa, quantos e-mails saíram hoje e o teto do dia, com barra de progresso (vermelha a partir de 100%). Lê `campaign_warmup_state` por organização; a escrita continua só pelo `consume_warmup_slot`. PR #834.
 - **Nome da empresa no diálogo de edição de decisor**: o diálogo já recebia o nome, mas a busca de decisores nunca preenchia — quem editava via só o registro solto, sem saber de que empresa era. Agora a consulta traz `companies(name)` e o nome aparece no cabeçalho. PR #834.
