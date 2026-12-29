@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "59a6009c150ab3669ad5580cc6dcd6654f23dbed",
+  "sha": "c24a0a68ecfd42cd5d0e36226c1b0a94dae25969",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 19:32 UTC",
+  "generated_at": "2026-12-29 20:15 UTC",
   "files_total": 2274,
   "code_files": 1960,
   "code_lines": 279059
@@ -173361,10 +173361,19 @@
   }
  },
  "git": {
-  "sha": "59a6009c150ab3669ad5580cc6dcd6654f23dbed",
+  "sha": "c24a0a68ecfd42cd5d0e36226c1b0a94dae25969",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "c24a0a6",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(plano): marcar E101, E150, E151, E153 e E155 como concluidas (#913)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
    {
     "sha": "59a6009",
     "date": "2026-12-29",
@@ -173829,191 +173838,88 @@
      "src/components/lux/monitoring/__tests__/ExecucoesTab.test.tsx",
      "src/pages/Monitoring.tsx"
     ]
-   },
-   {
-    "sha": "be9bdbe",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(edge): fixa a versao do supabase-js em todas as funcoes (E129/E130) (#862)",
-    "files": [
-     "CHANGELOG.md",
-     "supabase/functions/_shared/__tests__/cors-origem-guarda.test.ts",
-     "supabase/functions/_shared/__tests__/importacoes-de-edge.test.ts",
-     "supabase/functions/_shared/__tests__/reviews-na-gravacao.test.ts",
-     "supabase/functions/_shared/__tests__/scrape-results-save.test.ts",
-     "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",
-     "supabase/functions/_shared/circuit-breaker.ts",
-     "supabase/functions/_shared/companies-upsert.ts",
-     "supabase/functions/_shared/cors.ts",
-     "supabase/functions/_shared/crm-funil.ts",
-     "supabase/functions/_shared/oracle-logger.ts",
-     "supabase/functions/_shared/org-membership.ts",
-     "supabase/functions/_shared/places-usage.ts",
-     "supabase/functions/_shared/safe-update.ts",
-     "supabase/functions/_shared/scrape-results-save.ts",
-     "supabase/functions/admin-list-companies/index.ts",
-     "supabase/functions/ai-agent/index.ts",
-     "supabase/functions/audit-stream-runner/index.ts",
-     "supabase/functions/auth-rate-limit/index.ts",
-     "supabase/functions/bi-embed/index.ts",
-     "supabase/functions/calendar-sync/index.ts",
-     "supabase/functions/campaign-dispatch/index.ts",
-     "supabase/functions/campaign-enqueue-recipients/index.ts",
-     "supabase/functions/circuit-breaker-alerts/index.ts",
-     "supabase/functions/cnpj-enrich-worker/index.ts",
-     "supabase/functions/cnpj-enrich/index.ts",
-     "supabase/functions/cnpj-settings-status/index.ts",
-     "supabase/functions/conversation-intel/index.ts",
-     "supabase/functions/deliverability-check/index.ts",
-     "supabase/functions/dlq-alerts/index.ts",
-     "supabase/functions/email-oauth-callback/index.ts",
-     "supabase/functions/email-oauth-connect/index.ts",
-     "supabase/functions/email-oauth-disconnect/index.ts",
-     "supabase/functions/email-poll-replies/index.ts",
-     "supabase/functions/email-unsubscribe/index.ts",
-     "supabase/functions/email-verify/index.ts",
-     "supabase/functions/email-writer-bulk/index.ts",
-     "supabase/functions/error-report/index.ts",
-     "supabase/functions/export-scrape-job/index.ts",
-     "supabase/functions/extension-ingest/index.ts",
-     "supabase/functions/gmaps-proxy/index.ts",
-     "supabase/functions/health/index.ts",
-     "supabase/functions/hubspot-sync/index.ts",
-     "supabase/functions/instagram-connection-status/index.ts",
-     "supabase/functions/instagram-dlq-replay/index.ts",
-     "supabase/functions/instagram-enqueue/index.ts",
-     "supabase/functions/instagram-worker-health/index.ts",
-     "supabase/functions/instagram-worker/index.ts",
-     "supabase/functions/lead-score-ai/index.ts",
-     "supabase/functions/lusha-cookie-health/index.ts",
-     "supabase/functions/lusha-decision-makers/index.ts",
-     "supabase/functions/lusha-reveal/index.ts",
-     "supabase/functions/lusha-search/index.ts",
-     "supabase/functions/message-send/index.ts",
-     "supabase/functions/news-signals-collect/index.ts",
-     "supabase/functions/oracle-cookies-preflight/index.ts",
-     "supabase/functions/oracle-enrich-contact/index.ts",
-     "supabase/functions/oracle-pull-crm/index.ts",
-     "supabase/functions/oracle-push-crm/index.ts",
-     "supabase/functions/oracle-search-decisors/index.ts",
-     "supabase/functions/org-violation-alerts/index.ts",
-     "supabase/functions/pg-net-watchdog/index.ts",
-     "supabase/functions/pipedrive-sync/index.ts",
-     "supabase/functions/profile-avatar/index.ts",
-     "supabase/functions/prune-job-exports/index.ts",
-     "supabase/functions/public-api/__tests__/reports.test.ts",
-     "supabase/functions/public-api/index.ts",
-     "supabase/functions/public-api/reports.ts",
-     "supabase/functions/purge-soft-deleted/index.ts",
-     "supabase/functions/push-send/index.ts",
-     "supabase/functions/qa-ingest-run/index.ts",
-     "supabase/functions/reaper-alerts/index.ts",
-     "supabase/functions/retry-policy-tuner/index.ts",
-     "supabase/functions/salesforce-sync/index.ts",
-     "supabase/functions/scim/index.ts",
-     "supabase/functions/scrape-queue-worker/index.ts",
-     "supabase/functions/send-scheduled-reports/index.ts",
-     "supabase/functions/sla-alerts/index.ts",
-     "supabase/functions/sla-auto-tune/index.ts",
-     "supabase/functions/sync-espelho/index.ts",
-     "supabase/functions/system-recovery-status/index.ts",
-     "supabase/functions/technographics-detect/index.ts",
-     "supabase/functions/track-click/index.ts",
-     "supabase/functions/track-open/index.ts",
-     "supabase/functions/vault-cookie-health/index.ts",
-     "supabase/functions/web-dlq-replay/index.ts",
-     "supabase/functions/web-scrape-discover/index.ts",
-     "supabase/functions/web-scrape-enqueue/index.ts",
-     "supabase/functions/web-scrape-extract/index.ts",
-     "supabase/functions/web-scrape-status/index.ts",
-     "supabase/functions/web-scrape-worker/index.ts",
-     "supabase/functions/webhook-dispatcher/index.ts",
-     "supabase/functions/workflow-engine/agenda.ts",
-     "supabase/functions/workflow-engine/execucao.ts",
-     "supabase/functions/workflow-engine/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    25
+    24
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    20
+    21
    ],
    [
     "supabase/functions/ai-agent/index.ts",
-    4
+    3
    ],
    [
     "supabase/functions/lusha-search/index.ts",
-    4
+    3
+   ],
+   [
+    "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+    2
    ],
    [
     "supabase/functions/circuit-breaker-alerts/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/cnpj-enrich-worker/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/conversation-intel/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/email-oauth-connect/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/email-oauth-disconnect/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/email-writer-bulk/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/gmaps-proxy/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/hubspot-sync/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/lead-score-ai/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/lusha-reveal/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/oracle-push-crm/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/oracle-search-decisors/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/pipedrive-sync/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/salesforce-sync/index.ts",
-    3
+    2
    ],
    [
     "supabase/functions/vault-cookie-health/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/webhook-dispatcher/index.ts",
-    3
+    2
    ]
   ]
  }
