@@ -620,7 +620,7 @@ export const CompaniesView = () => {
           onToggleScore={(v) => setFilters((f) => ({ ...f, selectedScores: toggleSet(f.selectedScores, v as ScoreRange) }))}
           onToggleStage={(v) => setFilters((f) => ({ ...f, selectedStages: toggleSet(f.selectedStages ?? new Set<string>(), v) }))}
           onToggleFavorites={() => setFilters((f) => ({ ...f, onlyFavorites: !f.onlyFavorites }))}
-          onToggleWithoutCnpj={() => setFilters((f) => ({ ...f, onlyWithoutCnpj: !f.onlyWithoutCnpj }))}
+          onToggleMissingCnpj={() => setFilters((f) => ({ ...f, onlyWithoutCnpj: !f.onlyWithoutCnpj }))}
           onClearAll={resetFilters}
           contagens={facetas}
         />
