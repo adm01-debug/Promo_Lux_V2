@@ -49,7 +49,9 @@ export function useCompanyDetails(
   return useQuery<CompanyDetails>({
     queryKey: ["company-details", companyId, orgId, demoAtivo],
     enabled: !!companyId && enabled && (demoAtivo || !!orgId),
-    ...(demoAtivo ? { queryFn: async () => detalhesDeExemplo(demo?.indice ?? 0) } : {}),
+    // O `queryFn` do modo demonstração tem de ser UM só: duas chaves `queryFn`
+    // no mesmo objeto fazem a última vencer, e a consulta real rodava em demo
+    // (sem organização ativa, `withOrg` lançava MissingOrgContextError).
     queryFn: async () => {
       if (demoAtivo) return detalhesDeExemplo(demo?.indice ?? 0);
       const [contactsRes, signalsRes, companyRes, dealsRes, recipientsRes] = await Promise.all([
