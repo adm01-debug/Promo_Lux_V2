@@ -42,7 +42,7 @@ function log(level: "info" | "warn" | "error", msg: string, fields: Record<strin
     ...fields,
   });
   if (level === "error") console.error(line);
-  else console.log(line);
+  else console.info(line);
 }
 
 async function fetchVault(requestId: string): Promise<
