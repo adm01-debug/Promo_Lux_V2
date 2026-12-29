@@ -12,6 +12,7 @@
  * inventar um id novo, para nao fingir correlacao que nao existe.
  */
 import { getTraceparent, parseTraceparent } from "./tracing.ts";
+import { limparDadoPessoalProfundo } from "./limpar-dado-pessoal.ts";
 
 export type LogLevel = "info" | "warn" | "error";
 
@@ -36,14 +37,16 @@ export function logEstruturado(
   extras: Record<string, unknown> = {},
   req?: Request | null,
 ): void {
-  const linha = {
+  // E178 / F01-AFL11: e-mail, telefone, CPF/CNPJ e token nao podem chegar ao
+  // painel de log. A limpeza vale para a mensagem e para os extras.
+  const linha = limparDadoPessoalProfundo({
     function: fn,
     level,
     msg,
     trace_id: traceIdDaRequisicao(req),
     ts: new Date().toISOString(),
     ...extras,
-  };
+  });
   try {
     const texto = JSON.stringify(linha);
     if (level === "error") console.error(texto);

@@ -47,6 +47,7 @@ import {
 import { resolveCompanyDomain } from "../_shared/company-domain.ts";
 import { buildExistingKeyIndex, dedupeLeads, leadIdentity } from "../_shared/lead-identity.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { limparDadoPessoalProfundo } from "../_shared/limpar-dado-pessoal.ts";
 
 
 const ALLOWED_ORIGINS = [

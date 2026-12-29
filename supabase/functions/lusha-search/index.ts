@@ -7,6 +7,7 @@ import { noteRateLimitSuccess, withinFailOpenTolerance } from "../_shared/api-ra
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { CookieVaultUnavailable, CookieNotReady } from "../_shared/cookies.ts";
+import { limparDadoPessoalProfundo } from "../_shared/limpar-dado-pessoal.ts";
 import {
   searchCompanyByName,
   searchDecisors,
@@ -26,13 +27,15 @@ function getCorsHeaders(req: Request) {
 // ── Structured Logger ──
 function createLogger(requestId: string) {
   const base = { function: "lusha-search", request_id: requestId };
+  // E178: a limpeza de dado pessoal vale para a mensagem e para os extras.
+  const montar = (level: string, msg: string, d?: Record<string, unknown>) =>
+    JSON.stringify(
+      limparDadoPessoalProfundo({ ...base, level, msg, ...d, ts: new Date().toISOString() }),
+    );
   return {
-    info:  (msg: string, d?: Record<string, unknown>) =>
-      console.log(JSON.stringify({ ...base, level: "info",  msg, ...d, ts: new Date().toISOString() })),
-    warn:  (msg: string, d?: Record<string, unknown>) =>
-      console.warn(JSON.stringify({ ...base, level: "warn",  msg, ...d, ts: new Date().toISOString() })),
-    error: (msg: string, d?: Record<string, unknown>) =>
-      console.error(JSON.stringify({ ...base, level: "error", msg, ...d, ts: new Date().toISOString() })),
+    info:  (msg: string, d?: Record<string, unknown>) => console.log(montar("info", msg, d)),
+    warn:  (msg: string, d?: Record<string, unknown>) => console.warn(montar("warn", msg, d)),
+    error: (msg: string, d?: Record<string, unknown>) => console.error(montar("error", msg, d)),
   };
 }
 
