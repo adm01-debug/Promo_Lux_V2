@@ -44,7 +44,7 @@ sem tocar no CHANGELOG.
 - **Vendas e telas**: transferência de campanhas antes de remover membro, dono da organização travado e telas atualizando ao vivo. PR #860.
 
 ### Adicionado
-- **Filtro "Empresas sem CNPJ"**: a lista mostra só as empresas cujo cadastro ainda não tem CNPJ (as que a rotina diária nunca reenfileira), e a ficha avisa que falta o CNPJ. PR #PR101.
+- **Filtro "Empresas sem CNPJ"**: a lista mostra só as empresas cujo cadastro ainda não tem CNPJ (as que a rotina diária nunca reenfileira), e a ficha avisa que falta o CNPJ. PR #897.
 
 - **Preferência de aviso do Oráculo na conta**: quem escolhe quando quer ser avisado das buscas longas passa a levar a escolha para qualquer computador, e quem já tinha escolhido no navegador é migrado uma vez. PR #888.
 - **Codigo sem uso removido**: saíram 9 funções e tipos que nenhuma tela ou serviço chamava (sanitizadores de e-mail, listagem de empresa recente, rótulo de reprocessamento da fila e atalhos de papel sem tela). Nada muda para quem usa. PR #885.
