@@ -27,6 +27,8 @@ sem tocar no CHANGELOG.
 
 ### Corrigido
 
+- **Painel do Oráculo dividido**: busca, lista e tipos saíram do arquivo único, e a falha ao carregar os decisores aparece com botão de tentar de novo em vez de parecer lista vazia. PR #810.
+
 - **Comentário duplicado**: a explicação de por que a aba Laboratório é restrita ao admin da plataforma aparecia duas vezes no monitoramento. PR #771.
 
 - **Guia de contribuição**: a tabela de testes voltou a ficar legível, e o guarda de encoding deixou de tolerar caractere de controle nesse arquivo.
