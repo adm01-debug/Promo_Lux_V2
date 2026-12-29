@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "29399b72339fde116a3034d1df82db2d6e42d21e",
+  "sha": "2817ef4de49d0633d578f8ca070f7703787f16c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 21:51 UTC",
+  "generated_at": "2026-12-29 23:45 UTC",
   "files_total": 2278,
   "code_files": 1964,
   "code_lines": 279495
@@ -173527,10 +173527,19 @@
   }
  },
  "git": {
-  "sha": "29399b72339fde116a3034d1df82db2d6e42d21e",
+  "sha": "2817ef4de49d0633d578f8ca070f7703787f16c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "2817ef4",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "infra(ci): deploy da main nao cancela run que espera aprovacao (E108) (#921)",
+    "files": [
+     ".github/workflows/edge-functions-deploy.yml"
+    ]
+   },
    {
     "sha": "29399b7",
     "date": "2026-12-29",
@@ -173982,36 +173991,16 @@
      "src/lib/cohort.ts",
      "src/lib/contactTimeline.ts"
     ]
-   },
-   {
-    "sha": "a46bd78",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "refactor(oraculo): separa os blocos internos em componentes proprios (E111) (#880)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/lux/LushaIntelligenceView.tsx",
-     "src/components/lux/lusha/OracleV2Panel.tsx",
-     "src/components/lux/lusha/StatusBadge.tsx",
-     "src/components/lux/lusha/oraculo/CopyIdButton.tsx",
-     "src/components/lux/lusha/oraculo/PushProgressBar.tsx",
-     "src/components/lux/lusha/oraculo/PushResultSummary.tsx",
-     "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
-     "src/components/lux/lusha/oraculo/VaultHealthBanner.tsx",
-     "src/components/lux/lusha/oraculo/types.ts",
-     "src/hooks/useRevelarDecisor.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    24
+    23
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    22
+    21
    ],
    [
     "supabase/functions/ai-agent/index.ts",

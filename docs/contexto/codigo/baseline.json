@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "29399b72339fde116a3034d1df82db2d6e42d21e",
+  "commit": "2817ef4de49d0633d578f8ca070f7703787f16c5",
   "branch": "main",
-  "data_commit": "2026-12-29T18:49:51-03:00",
+  "data_commit": "2026-12-29T20:44:56-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "2817ef4",
+    "data": "2026-12-29",
+    "assunto": "infra(ci): deploy da main nao cancela run que espera aprovacao (E108) (#921)"
+   },
    {
     "sha": "29399b7",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "33e8b85",
     "data": "2026-12-29",
     "assunto": "feat(e078): botão buscar contato no site da empresa (#887)"
-   },
-   {
-    "sha": "05a4847",
-    "data": "2026-12-29",
-    "assunto": "feat(automacao): alinhar os tipos de passo da tela aos do motor (E041) (#890)"
    }
   ],
   "arquivos_mudados_7d": 835,
@@ -254,10 +254,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
     "mudancas": 13
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 12
    },
    {

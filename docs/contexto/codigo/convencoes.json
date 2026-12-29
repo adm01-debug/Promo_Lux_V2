@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "infra(ci): deploy da main nao cancela run que espera aprovacao (E108) (#921)",
    "feat(edge): erro da funcao do servidor no mesmo painel do erro de tela (E156) (#918)",
    "chore(plano): marcar E152, E153, E154 e E155 como concluidas (#917)",
    "chore(plano): marcar E101, E150, E151, E153 e E155 como concluidas (#913)",
-   "fix(edge): reaplicar a E154 sobre a main sem desfazer a E153/E155 (#916)",
-   "refactor(edge): erro padronizado nas funcoes de IA/CRM e trace correlacionado (E153/E155) (#912)"
+   "fix(edge): reaplicar a E154 sobre a main sem desfazer a E153/E155 (#916)"
   ]
  },
  "pr_template": null,
