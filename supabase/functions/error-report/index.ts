@@ -68,7 +68,7 @@ serve(async (req) => {
     const validado = validarValor(bruto, CorpoErroDeCliente, opcoesContrato);
     if (!validado.ok) return validado.resposta;
     const body = validado.dados;
-    const { message, origem } = body;
+    const { message, origem, edge_function, trace_id, codigo_http } = body;
 
     const callerIp = getClientIp(req) ?? "unknown";
     const supabaseAdmin = createClient(
@@ -110,6 +110,9 @@ serve(async (req) => {
       message,
       stack: body.stack,
       origem,
+      edge_function,
+      trace_id,
+      codigo_http,
       url: body.url,
       user_agent: (req.headers.get("user-agent") ?? "").trim()
         ? (req.headers.get("user-agent") as string).slice(0, MAX_UA)

@@ -9,7 +9,9 @@
  *
  * Mudança de comportamento declarada: `origem` fora da lista agora é 422
  * (`valor_nao_aceito`) em vez de virar `"error"`. O único chamador é
- * `src/lib/reportarErro.ts`, que manda sempre um dos quatro valores.
+ * `src/lib/reportarErro.ts`, que manda sempre um dos quatro valores de tela. A
+ * quinta origem, `edge`, vem de `_shared/registrar-erro-da-edge.ts` (E156), e o
+ * servidor chama com service_role.
  */
 
 import { z } from "https://esm.sh/zod@3.23.8";
@@ -24,6 +26,7 @@ export const ORIGENS = [
   "unhandledrejection",
   "react",
   "query",
+  "edge",
 ] as const;
 
 /** Texto opcional: ausente, nulo ou em branco viram `null`; o resto é truncado. */
@@ -45,6 +48,23 @@ export const CorpoErroDeCliente = z.object({
   origem: z.enum(ORIGENS).default("error"),
   url: textoOpcional(MAX_URL),
   user_agent: textoOpcional(MAX_UA),
+  // E156: so a origem 'edge' preenche estes tres; a tela manda sempre nulo.
+  edge_function: textoOpcional(120),
+  trace_id: z
+    .string()
+    .nullish()
+    .transform((v) =>
+      typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v.trim())
+        ? v.trim()
+        : null,
+    ),
+  codigo_http: z
+    .number()
+    .int()
+    .min(100)
+    .max(599)
+    .nullish()
+    .transform((v) => (typeof v === "number" ? v : null)),
 });
 
 export type CorpoErroDeCliente = z.infer<typeof CorpoErroDeCliente>;
