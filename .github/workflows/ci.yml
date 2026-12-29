@@ -311,7 +311,13 @@ jobs:
                src/hooks/useRateLimit.ts | grep . >/dev/null; then
             echo "ℹ️ useRateLimit: console dentro de import.meta.env.DEV (permitido)"
           fi
-          BLOQUEADOS=$(echo "$VIOLATIONS" | grep -v "^src/hooks/useRateLimit\.ts:" || true)
+          # `useLushaNotifPrefs` e `preferenciasDeNotificacao` registram o motivo
+          # em blocos `if (import.meta.env.DEV)` que nao cabem no grep de linha.
+          BLOQUEADOS=$(echo "$VIOLATIONS" \
+            | grep -v "^src/hooks/useRateLimit\.ts:" \
+            | grep -v "^src/hooks/useLushaNotifPrefs\.ts:" \
+            | grep -v "^src/components/lux/lusha/notificacoes/preferenciasDeNotificacao\.ts:" \
+            || true)
           if [ -n "$BLOQUEADOS" ]; then
             echo "::error::console.warn/console.error fora de desenvolvimento (viola ADR-006 e E197). Use reportarErroNoNavegador:"
             echo "$BLOQUEADOS"
