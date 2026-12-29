@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useResetOnChange } from "@/hooks/useSyncedState";
 import {
   Building2, MapPin, Tag, Globe, Mail, Phone, Radar, ExternalLink,
@@ -17,6 +17,7 @@ import { toast } from "@/hooks/use-toast";
 import { useCompanyDetails } from "@/hooks/useCompanyDetails";
 import { useDemo } from "@/contexts/demo-context";
 import { useCnpjEnrich } from "@/hooks/useCnpjEnrich";
+import { useDescobrirPaginasWebScrape } from "@/hooks/useWebScrape";
 import { useCompanyLifecycle } from "@/hooks/useCompanyLifecycle";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { sanitizeUrl } from "@/lib/sanitize";
@@ -78,6 +79,8 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
   const { activeOrgId } = useActiveOrganization();
   const { enrich: enrichCnpj } = useCnpjEnrich();
   const [enriching, setEnriching] = useState(false);
+  // E078 / I05-F2: funcao e hook existiam sem nenhum botao que os chamasse.
+  const descobrirPaginas = useDescobrirPaginasWebScrape();
   const [crmSyncing, setCrmSyncing] = useState(false);
   const chaveGmb = `${company?.id ?? ""}|${open}`;
   const [gmbData, setGmbData] = useResetOnChange<{ open_hours: unknown; rating: number | null; review_count: number | null } | null>(
@@ -219,6 +222,23 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
   // mostrava sempre o ícone padrão. Sem contratar serviço de logo, o lugar
   // passa a mostrar as iniciais da empresa.
   const iniciais = getInitials(company.name || "");
+
+  // E078: dispara a descoberta de paginas de contato/equipe/carreiras no site
+  // da empresa. As paginas entram na fila de raspagem; o que virar contato e a
+  // aba Contatos quem mostra. Sem site nao ha o que descobrir.
+  const buscarContatoNoSite = async () => {
+    if (!company?.website) {
+      toast({
+        title: "Empresa sem site",
+        description: "Cadastre o endereço do site para buscar contato por lá.",
+        variant: "destructive",
+      });
+      return;
+    }
+    const alvo = company.website;
+    await descobrirPaginas.mutateAsync({ url: alvo.startsWith("http") ? alvo : `https://${alvo}` });
+    queryClient.invalidateQueries({ queryKey: ["company-details", company.id] });
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -411,6 +431,18 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
           >
             {enriching ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Zap className="h-3.5 w-3.5" />}
             {enriching ? "Enriquecendo..." : "Enriquecer"}
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-1.5 text-xs"
+            onClick={buscarContatoNoSite}
+            disabled={descobrirPaginas.isPending || !company.website}
+            aria-busy={descobrirPaginas.isPending}
+            title={company.website ? "Descobrir páginas de contato, equipe e carreiras no site da empresa" : "Cadastre o site da empresa para buscar contato por lá"}
+          >
+            {descobrirPaginas.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Globe className="h-3.5 w-3.5" />}
+            {descobrirPaginas.isPending ? "Buscando..." : "Buscar Contato no Site"}
           </Button>
           {company.website && (
             <Button size="sm" variant="ghost" className="gap-1.5 text-xs ml-auto" onClick={visitSite}>
