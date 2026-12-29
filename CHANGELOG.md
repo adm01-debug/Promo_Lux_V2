@@ -46,6 +46,7 @@ sem tocar no CHANGELOG.
 
 ### Adicionado
 
+- **Avisos técnicos saem do console do navegador**: em produção, falha de consulta, exportação ou exclusão deixa de imprimir mensagem técnica no console e passa pelo auxiliar que registra o erro sem expor detalhe ao cliente (E197), com guarda na CI contra regressão. PR #881.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #890.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #PR041.
 - **Ficha da empresa sem imagem quebrada**: o logo vinha de um dominio bloqueado pela politica do site e nunca carregava; agora aparecem as iniciais da empresa. PR #893.
