@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7906fb738d32cf8bed51c65886942256fdd6a5cc",
+  "commit": "54594ba0b7b22f4237d58b11ea7f25adcfe71e16",
   "branch": "main",
-  "data_commit": "2026-12-29T13:49:58Z",
+  "data_commit": "2026-12-29T14:23:33Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "54594ba",
+    "data": "2026-12-29",
+    "assunto": "feat(lgpd): politica de privacidade com todos os operadores do codigo (E181) (#892)"
+   },
    {
     "sha": "7906fb7",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "e8f8454",
     "data": "2026-12-29",
     "assunto": "chore: inventario do estado real [auto] (#875)"
-   },
-   {
-    "sha": "65e3768",
-    "data": "2026-12-28",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#871)"
    }
   ],
   "arquivos_mudados_7d": 1021,
@@ -177,11 +177,11 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "pasta": "src/components/automation",
@@ -192,8 +192,8 @@
     "mudancas": 20
    },
    {
-    "pasta": "package-lock.json",
-    "mudancas": 17
+    "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
+    "mudancas": 16
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,15 +207,11 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 22
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 17
+    "mudancas": 23
    },
    {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
@@ -226,8 +222,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "package-lock.json",
     "mudancas": 16
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 15
    },
    {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",

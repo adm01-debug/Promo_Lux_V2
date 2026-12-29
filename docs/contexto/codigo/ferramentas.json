@@ -687,7 +687,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 135
+   "linhas": 137
   },
   {
    "arquivo": "CLAUDE.md",
@@ -767,7 +767,7 @@
   {
    "arquivo": "docs/LGPD-DPA.md",
    "titulo": "DPA — Acordo de Tratamento de Dados com Operadores (LGPD art. 39)",
-   "linhas": 68
+   "linhas": 74
   },
   {
    "arquivo": "docs/LGPD-DPIA.md",

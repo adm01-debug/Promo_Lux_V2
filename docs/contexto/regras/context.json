@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7906fb738d32cf8bed51c65886942256fdd6a5cc",
+  "sha": "54594ba0b7b22f4237d58b11ea7f25adcfe71e16",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 13:52 UTC",
+  "generated_at": "2026-12-29 14:35 UTC",
   "files_total": 2262,
   "code_files": 1949,
   "code_lines": 277378
  },
  "version": "1.3.2",
- "facts_hash": "e0abe02f1dc34114",
+ "facts_hash": "c8682c867e58fc6d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -70012,7 +70012,7 @@
    {
     "file": "src/pages/PrivacyPolicy.tsx",
     "name": "ATUALIZADA_EM",
-    "value": "\"17 de dezembro de 2026\""
+    "value": "\"4 de janeiro de 2027\""
    },
    {
     "file": "supabase/functions/_shared/api-rate-limit.ts",
@@ -153493,7 +153493,7 @@
    "params": [
     {
      "name": "ATUALIZADA_EM",
-     "value": "\"17 de dezembro de 2026\""
+     "value": "\"4 de janeiro de 2027\""
     }
    ]
   },
@@ -172699,10 +172699,22 @@
   }
  },
  "git": {
-  "sha": "7906fb738d32cf8bed51c65886942256fdd6a5cc",
+  "sha": "54594ba0b7b22f4237d58b11ea7f25adcfe71e16",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "54594ba",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(lgpd): politica de privacidade com todos os operadores do codigo (E181) (#892)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/LGPD-DPA.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "src/pages/PrivacyPolicy.tsx"
+    ]
+   },
    {
     "sha": "7906fb7",
     "date": "2026-12-29",
@@ -173621,33 +173633,16 @@
      "supabase/migrations/20261226021500_webhooks_contract_version.sql",
      "vitest.config.ts"
     ]
-   },
-   {
-    "sha": "f8943ef",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(front): acessibilidade e estados de erro de 4 telas da auditoria (#791)",
-    "files": [
-     "src/components/lux/EditCompanyDialog.tsx",
-     "src/components/lux/__tests__/CompanyTableRow.test.tsx",
-     "src/components/lux/__tests__/EditCompanyDialog.rotulos.test.tsx",
-     "src/components/lux/companies/CompanyTableRow.tsx",
-     "src/components/lux/deals/DealDetailDrawer.tsx",
-     "src/components/lux/deals/__tests__/DealDetailDrawer.analise.test.tsx",
-     "src/hooks/useSatisfaction.ts",
-     "src/pages/SurveyResponse.tsx",
-     "src/pages/__tests__/SurveyResponse.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    21
+    22
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    16
+    17
    ],
    [
     ".github/workflows/ci.yml",
@@ -173714,11 +173709,11 @@
     2
    ],
    [
-    "src/components/lux/EditCompanyDialog.tsx",
+    "src/components/lux/StakeholderFinderView.tsx",
     2
    ],
    [
-    "src/components/lux/StakeholderFinderView.tsx",
+    "src/components/lux/LushaIntelligenceView.tsx",
     2
    ]
   ]

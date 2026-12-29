@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(lgpd): politica de privacidade com todos os operadores do codigo (E181) (#892)",
    "ci: avisa no CI quando nasce exportação sem uso (E098) (#829)",
    "feat(empresas): filtro de empresas sem CNPJ e aviso na ficha (E101) (#897)",
    "refactor(lusha): E087 — busca avulsa e Oráculo usam o mesmo cliente HTTP (#900)",
-   "fix(changelog): uma unica secao [Unreleased] para o guarda voltar a funcionar (#904)",
-   "chore(docs): registrar a E012 (matriz de permissoes travada) como concluida (#891)"
+   "fix(changelog): uma unica secao [Unreleased] para o guarda voltar a funcionar (#904)"
   ]
  },
  "pr_template": null,

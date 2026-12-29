@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7906fb738d` · branch `main` · 2026-12-29 13:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `54594ba0b7` · branch `main` · 2026-12-29 14:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2693,7 +2693,7 @@ _nenhum item encontrado_
 | `TODOS_OS_VALORES` | `"todos"` | `src/lib/workflows/eventos.ts` |
 | `LOTE_EXPORTACAO` | `1` | `src/pages/Monitoring.tsx` |
 | `MAX_LOTES_EXPORTACAO` | `50` | `src/pages/Monitoring.tsx` |
-| `ATUALIZADA_EM` | `"17 de dezembro de 2026"` | `src/pages/PrivacyPolicy.tsx` |
+| `ATUALIZADA_EM` | `"4 de janeiro de 2027"` | `src/pages/PrivacyPolicy.tsx` |
 | `FAIL_OPEN_TOLERANCE_MS` | `60` | `supabase/functions/_shared/api-rate-limit.ts` |
 | `APOLLO_CACHE_TTL_HIT_SECONDS` | `7` | `supabase/functions/_shared/apollo-cache.ts` |
 | `APOLLO_CACHE_TTL_EMPTY_SECONDS` | `24` | `supabase/functions/_shared/apollo-cache.ts` |
