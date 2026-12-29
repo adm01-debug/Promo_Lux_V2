@@ -9,7 +9,8 @@
     "scripts/staged-autofix/run.unit.mjs",
     "scripts/ci/lint-ratchet.unit.mjs",
     "scripts/lib/seguranca-processo.unit.mjs",
-    "scripts/inventario/crons.unit.mjs"
+    "scripts/inventario/crons.unit.mjs",
+    "scripts/ci/check-actions-pinned.unit.mjs"
   ],
   "motor": [
     "sh",
@@ -34,6 +35,22 @@
     "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks"
   },
   "registrations": [
+    {
+      "id": "legacy-seed-e2e-local",
+      "kind": "legacy",
+      "files": ["scripts/ci/seed-e2e-local.mjs"],
+      "manual": ["node", "scripts/ci/seed-e2e-local.mjs"],
+      "triggers": ["manual"],
+      "reason": "Semente do Supabase local das suites E2E, chamada por edge-tests-daily.yml; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-view-security-definer",
+      "kind": "legacy",
+      "files": ["scripts/check-view-security-definer.sh"],
+      "manual": ["bash", "scripts/check-view-security-definer.sh"],
+      "triggers": ["manual"],
+      "reason": "Guarda de banco chamada direto pelos workflows do repositorio; o dispatcher nao executa esta operacao."
+    },
     {
       "id": "legacy-mcp-bundle-guard",
       "kind": "legacy",
@@ -80,7 +97,8 @@
         "scripts/staged-autofix/run.unit.mjs",
         "scripts/ci/lint-ratchet.unit.mjs",
         "scripts/lib/seguranca-processo.unit.mjs",
-        "scripts/inventario/crons.unit.mjs"
+        "scripts/inventario/crons.unit.mjs",
+        "scripts/ci/check-actions-pinned.unit.mjs"
       ],
       "manual": [
         "node",
@@ -250,6 +268,14 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/contexto.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-check-actions-pinned",
+      "kind": "legacy",
+      "files": ["scripts/check-actions-pinned.sh"],
+      "manual": ["bash", "scripts/check-actions-pinned.sh"],
+      "triggers": ["manual"],
+      "reason": "E128 (A-150): reprova `uses:` de terceiro sem SHA de 40 caracteres; referência literal: .github/workflows/ci.yml (job Security Scan). O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-916b4966ccf831e0",
@@ -1210,6 +1236,22 @@
         "manual"
       ],
       "reason": "Guarda de concorrencia da fila de raspagem (A-128): chamada por .github/workflows/db-migrations.yml e package.json (test:fila-corrida), com o SQL em scripts/sql/check-fila-sem-duplicata.sql. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-metas-ranking",
+      "kind": "legacy",
+      "files": ["scripts/check-metas-ranking.sh"],
+      "manual": ["bash", "scripts/check-metas-ranking.sh"],
+      "triggers": ["manual"],
+      "reason": "Guarda de comportamento de metas e ranking (A-125) para banco local; na CI o SQL scripts/sql/check-metas-ranking.sql roda pelo \\ir no fim de scripts/sql/check-auth-gates.sql. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-funil",
+      "kind": "legacy",
+      "files": ["scripts/check-funil.sh"],
+      "manual": ["bash", "scripts/check-funil.sh"],
+      "triggers": ["manual"],
+      "reason": "Guarda de comportamento das regras do funil (Q04-J5) para banco local; na CI o SQL scripts/sql/check-funil.sql roda pelo \\ir no fim de scripts/sql/check-auth-gates.sql. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-check-changelog",

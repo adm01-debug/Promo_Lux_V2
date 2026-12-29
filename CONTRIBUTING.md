@@ -20,17 +20,16 @@
 
 O repositório tem **três suítes de teste executadas por pipelines diferentes**. Não misture: cada arquivo vai para o runner certo.
 
-| Suíte                                    | Runner                                              | Arquivos                                    | Como rodar                                               |
-| ---------------------------------------- | --------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------- |
-| **Unit (Node/vitest)**                   |
-| pm run test / un run test (quality-gate) | <nome>.test.ts que importam itest                   | un run test                                 |
-| **Edge Functions (Deno)**                | .github/workflows/edge-tests-daily.yml              | <nome>.test.ts **sem** itest (nativos Deno) | deno test --allow-net --allow-env --allow-read <arquivo> |
-| **RLS/E2E Edge**                         | .github/workflows/edge-tests-daily.yml (job manual) | supabase/functions/rls-tests/               | supabase start + deno test supabase/functions/rls-tests/ |
+| Suíte                     | Runner                                              | Arquivos                                       | Como rodar                                               |
+| ------------------------- | --------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------- |
+| **Unit (Node/vitest)**    | `npm run test` / `bun run test` (quality-gate)      | `<nome>.test.ts` que importam `vitest`         | `bun run test`                                           |
+| **Edge Functions (Deno)** | .github/workflows/edge-tests-daily.yml              | <nome>.test.ts **sem** `vitest` (nativos Deno) | deno test --allow-net --allow-env --allow-read <arquivo> |
+| **RLS/E2E Edge**          | .github/workflows/edge-tests-daily.yml (job manual) | supabase/functions/rls-tests/                  | supabase start + deno test supabase/functions/rls-tests/ |
 
 **Regras práticas:**
 
-- Teste novo que importa itest → suíte Node; **não** será coletado pelo workflow Deno.
-- Teste novo Deno nativo (sem itest) → é descoberto automaticamente pelo job discover do edge-tests-daily.yml.
+- Teste novo que importa `vitest` → suíte Node; **não** será coletado pelo workflow Deno.
+- Teste novo Deno nativo (sem `vitest`) → é descoberto automaticamente pelo job discover do edge-tests-daily.yml.
 - Teste que exige banco/RLS/JWT → vai em supabase/functions/rls-tests/ e roda no job **manual** do workflow (requer supabase start local).
 - Rode localmente no mesmo runner antes do push; a CI confirma, não descobre erro.
 

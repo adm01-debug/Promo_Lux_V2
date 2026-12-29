@@ -92,7 +92,7 @@ Edge functions sobem por `.github/workflows/edge-functions-deploy.yml` (jobs `pl
 `apply`, ambos no Environment `Production`). O que está no ar é sempre o que o repositório
 diz — então voltar = reverter no repositório e deixar o workflow publicar.
 
-1. Identifique o commit que mudou a função: `git log --oneline --supabase/functions/<nome>/`.
+1. Identifique o commit que mudou a função: `git log --oneline -- supabase/functions/<nome>/`.
 2. `git revert <sha>` numa branch nova `fix:` **só daquela função** (não reverta o merge
    inteiro — leva junto o que não tem nada a ver).
 3. Abra a PR, mergeie e **aprove o run no Environment `Production`**.

@@ -5,8 +5,8 @@
  *
  *   1. ENQUEUE
  *      - Insere uma tarefa "boa" (profile) que deve completar com sucesso.
- *      - Insere uma tarefa "envenenada" com _faults.actor_run_failed forçando
- *        falha permanente e max_attempts=1 → vai direto para a DLQ.
+ *      - Insere uma tarefa "envenenada" (params.limit que não converte em
+ *        número) e max_attempts=1 → o worker falha e manda direto para a DLQ.
  *
  *   2. WORKER (HIKER_MOCK_MODE=true)
  *      - Invoca instagram-worker até drenar a fila.
@@ -15,8 +15,8 @@
  *        instagram_scrape_dead_letter.
  *
  *   3. DLQ REPLAY (manual, sem RPC dedicada)
- *      - Copia a tarefa da DLQ de volta para instagram_scrape_queue removendo
- *        o fault injetado (agora deve suceder).
+ *      - Copia a tarefa da DLQ de volta para instagram_scrape_queue com o
+ *        limit corrigido (agora deve suceder).
  *      - Chama o worker de novo e valida sucesso + novos resultados.
  *
  *   4. UI Monitoring → aba Instagram
@@ -24,8 +24,8 @@
  *        senão demo mode) e valida que a aba Instagram do Monitoring
  *        renderiza o painel de conexão e permite testar credenciais.
  *
- * Auto-skippa quando faltam credenciais de backend, mantendo o suite verde em
- * PRs públicos.
+ * Auto-skippa quando faltam credenciais de backend. Quem executa é o job
+ * `rls-tests` (edge-tests-daily.yml), contra o Supabase local.
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
@@ -99,8 +99,10 @@ test.describe("Instagram motor — enqueue → resultados → DLQ replay", () =>
           organization_id: ORG,
           target_type: "hashtag",
           target_value: `poison${runTag}`,
-          // _faults é lido pelo apify-gateway/hiker-client mock para forçar erro permanente.
-          params: { limit: 3, _faults: { actor_run_failed: true } },
+          // O mock do hiker-client não tem injeção de falha (o `_faults` é só do
+          // apify-gateway, que o worker não usa). `Number(limit)` no worker lança
+          // TypeError para este objeto, o que derruba a tarefa de verdade.
+          params: { limit: { toString: null } },
           config_hash: poisonHash,
           max_attempts: 1,
           next_run_at: new Date().toISOString(),
@@ -157,7 +159,7 @@ test.describe("Instagram motor — enqueue → resultados → DLQ replay", () =>
     expect(dlq.last_error, "DLQ sem last_error").toBeTruthy();
 
     // 3) DLQ REPLAY ---------------------------------------------------
-    // Reenfileira sem a injeção de falha — deve completar com sucesso.
+    // Reenfileira com o limit corrigido — deve completar com sucesso.
     const replayHash = `e2e-dlq-replay-${runTag}`;
     const { data: replayed, error: replayErr } = await supa
       .from("instagram_scrape_queue")
@@ -165,8 +167,8 @@ test.describe("Instagram motor — enqueue → resultados → DLQ replay", () =>
         organization_id: ORG,
         target_type: dlq.target_type,
         target_value: dlq.target_value,
-        // limpa _faults; mantém demais parâmetros
-        params: { ...((dlq.params as Record<string, unknown>) ?? {}), _faults: undefined, limit: 3 },
+        // troca o limit envenenado; mantém demais parâmetros
+        params: { ...((dlq.params as Record<string, unknown>) ?? {}), limit: 3 },
         config_hash: replayHash,
         max_attempts: 2,
         next_run_at: new Date().toISOString(),
@@ -211,6 +213,10 @@ test.describe("Monitoring → aba Instagram (UI)", () => {
     !process.env.E2E_TEST_EMAIL || !process.env.E2E_TEST_PASSWORD,
     "aba Instagram exige sessão real (E2E_TEST_EMAIL/E2E_TEST_PASSWORD)",
   );
+
+  // A CSP do index.html só libera https://*.supabase.co; o Supabase local é
+  // http://127.0.0.1, então o navegador deste caso precisa ignorá-la.
+  test.use({ bypassCSP: /^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(URL) });
 
   test("renderiza painel de conexão e expõe ação de testar credenciais", async ({ page }: { page: Page }) => {
     await loginOrDemo(page);

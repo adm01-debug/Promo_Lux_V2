@@ -3,7 +3,8 @@
 # Guarda de comportamento — item morto pelo reaper vai para a fila de erros (A-049)
 # =============================================================================
 # Executa `scripts/sql/check-reaper-dlq.sql` e propaga o código de saída:
-# 0 = as três filas (gmaps, sites, Instagram) gravam na DLQ e fecham o job,
+# 0 = as três filas (gmaps, sites, Instagram) gravam na DLQ e fecham o job, e
+# webhook, CNPJ e contato travados são destravados (E162),
 # != 0 = comportamento mudou (falha o build).
 #
 # Como o guard dos portões de autenticação, este ESCREVE (cria tarefa travada e

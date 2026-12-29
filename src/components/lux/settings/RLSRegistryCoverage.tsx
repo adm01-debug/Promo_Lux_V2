@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { supabase } from "@/integrations/supabase/client";
+import { SoAdminDaPlataforma } from "@/components/lux/permissions/SoAdminDaPlataforma";
 import { RLS_REGISTRY_TABLES, RLS_REGISTRY_EXEMPT } from "@/lib/rlsRegistry";
 
 type Bucket = "covered" | "exempt" | "missing";
@@ -30,7 +31,13 @@ const BUCKET_LABELS: Record<Bucket, string> = {
  * descobertas pelo Postgres (`pg_catalog_rls_tables`). Destaca tabelas
  * sem entrada nem em `RLS_REGISTRY_TABLES` nem em `RLS_REGISTRY_EXEMPT`.
  */
-export const RLSRegistryCoverage = () => {
+export const RLSRegistryCoverage = () => (
+  <SoAdminDaPlataforma area="A cobertura do registry RLS">
+    <CoberturaDoRegistry />
+  </SoAdminDaPlataforma>
+);
+
+const CoberturaDoRegistry = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [dbTables, setDbTables] = useState<string[]>([]);
