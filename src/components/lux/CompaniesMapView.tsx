@@ -143,23 +143,6 @@ export const CompaniesMapView = () => {
   }, [allMappable]);
 
   /**
-<<<<<<< HEAD
-   * Centro do raio. O vendedor escolhe de onde medir: clicando no mapa ou
-   * "usar esta empresa" no balão. Sem escolha, vale a primeira empresa com
-   * coordenada — o mesmo padrão de antes, para quem só quer ver o mapa.
-   * `escolhido` guarda a decisão e sobrevive a mudanças no filtro; se a empresa
-   * de onde se escolheu sumir da lista, o centro escolhido continua valendo
-   * porque é um ponto geográfico, não uma empresa.
-   */
-  const [escolhido, setEscolhido] = useState<{ lat: number; lng: number } | null>(null);
-
-  const center = useMemo(
-    () =>
-      escolhido ??
-      (allMappable.length > 0 ? { lat: allMappable[0].lat, lng: allMappable[0].lng } : null),
-    [escolhido, allMappable],
-  );
-=======
    * Centro do raio: o ponto escolhido pelo usuário ou, sem escolha, a primeira
    * empresa com coordenada. É a mesma referência do recorte e do `MapContainer`,
    * então o que a tela desenha é o que o filtro usa.
@@ -205,7 +188,6 @@ export const CompaniesMapView = () => {
       setBuscandoEndereco(false);
     }
   }, [enderecoCentro, toast]);
->>>>>>> refs/tmp/pr818
 
   const filtered = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
@@ -287,13 +269,8 @@ export const CompaniesMapView = () => {
           </div>
         ) : (
           <MapContainer
-<<<<<<< HEAD
-            key={`map-${filtered.length}-${filtered[0]?.lat ?? 0}-${filtered[0]?.lng ?? 0}-${escolhido?.lat ?? ""}-${escolhido?.lng ?? ""}`}
-            center={filtered.length > 0 ? [filtered[0].lat, filtered[0].lng] : [-14.235, -51.925]}
-=======
             key="mapa-empresas"
             center={center ? [center.lat, center.lng] : [-14.235, -51.925]}
->>>>>>> refs/tmp/pr818
             zoom={4}
             style={{ height: "100%", width: "100%" }}
             className="z-0"
@@ -305,14 +282,9 @@ export const CompaniesMapView = () => {
             <MarkerClusterLayer
               companies={filtered}
               centro={center}
-<<<<<<< HEAD
-              radiusKm={radiusKm}
-              onEscolherCentro={radiusKm > 0 ? setEscolhido : undefined}
-=======
               raioKm={radiusKm}
               onEscolherCentro={escolherCentro}
               onUsarEmpresaComoCentro={(empresa) => escolherCentro({ lat: empresa.lat, lng: empresa.lng })}
->>>>>>> refs/tmp/pr818
             />
           </MapContainer>
         )}

@@ -58,11 +58,7 @@ describe("MapFilters", () => {
 
   it("explica a referência quando há centro no mapa", () => {
     render(<MapFilters {...defaultProps} />);
-<<<<<<< HEAD
-    expect(screen.getByText(/do centro escolhido até cada empresa/i)).toBeInTheDocument();
-=======
     expect(screen.getByText(/centro do mapa até cada empresa/i)).toBeInTheDocument();
->>>>>>> refs/tmp/pr818
   });
 
   it("renderiza a legenda e conta", () => {
