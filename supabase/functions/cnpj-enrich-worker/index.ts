@@ -6,6 +6,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { consultarCnpja } from "../_shared/cnpja-client.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -207,8 +208,10 @@ Deno.serve(async (req) => {
     });
   } catch (err) {
     console.error(JSON.stringify({ level: "error", trace_id: traceId, err: (err as Error).message }));
-    return new Response(JSON.stringify({ ok: false, error: (err as Error).message, trace_id: traceId }), {
-      status: 500, headers: { ...corsPara(req), "Content-Type": "application/json" },
-    });
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (err as Error).message, correlacao: traceId, escopo: "cnpj-enrich-worker",
+    });;
   }
 });

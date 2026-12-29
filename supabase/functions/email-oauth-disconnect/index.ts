@@ -3,8 +3,10 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { limparDadoPessoal } from "../_shared/dado-pessoal.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoOAuthDisconnect } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
@@ -98,7 +100,11 @@ Deno.serve(async (req) => {
 
     // Delete (trigger de audit_logs já registra a remoção via log_audit_event)
     const { error: delErr } = await admin.from("email_accounts").delete().eq("id", account_id);
-    if (delErr) return json(req, { error: delErr.message }, 500);
+    if (delErr) respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: delErr.message, escopo: "email-oauth-disconnect",
+    });
 
     // Auditoria adicional com contexto de revogação (além do trigger genérico)
     await admin.from("audit_logs").insert({
@@ -119,8 +125,12 @@ Deno.serve(async (req) => {
 
     return json(req, { ok: true, revocation });
   } catch (e) {
-    console.error(e);
-    return json(req, { error: e instanceof Error ? e.message : "Unknown" }, 500);
+    console.error(limparDadoPessoal(e instanceof Error ? e.message : String(e)));
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: e instanceof Error ? e.message : "Unknown", escopo: "email-oauth-disconnect",
+    });
   }
 });
 
