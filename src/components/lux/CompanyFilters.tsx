@@ -1,10 +1,6 @@
 import { useState, useMemo, forwardRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
-<<<<<<< HEAD
-import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch, Building } from "lucide-react";
-=======
-import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch, Building2 } from "lucide-react";
->>>>>>> 6b096c625 (feat(empresas): filtro "Sem CNPJ" com contagem exata (E101 / G02-D8))
+import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
 import { getScoreRange, getCity, LIFECYCLE_STAGES, type ScoreRange, type FacetItem } from "./company-filters-utils";
@@ -139,16 +135,8 @@ interface CompanyFiltersProps {
   onToggleStage?: (val: string) => void;
   /** Item 52: ver so os favoritos. */
   onToggleFavorites?: () => void;
-<<<<<<< HEAD
   /** E101: ver so as empresas sem CNPJ (as que a rotina nao reenfileira). */
-=======
-  /** E101: ver so as empresas sem CNPJ. */
-<<<<<<< HEAD
->>>>>>> 6b096c625 (feat(empresas): filtro "Sem CNPJ" com contagem exata (E101 / G02-D8))
   onToggleMissingCnpj?: () => void;
-=======
-  onToggleWithoutCnpj?: () => void;
->>>>>>> 8c94d7d25 (feat(empresas): merge da E101 com a #783 - mantem a contagem exata da RPC)
 }
 
 export const CompanyFilters = ({
@@ -164,7 +152,7 @@ export const CompanyFilters = ({
   contagens,
   onToggleStage,
   onToggleFavorites,
-  onToggleWithoutCnpj,
+  onToggleMissingCnpj,
 }: CompanyFiltersProps) => {
   const isMobile = useIsMobile();
   const [mobileExpanded, setMobileExpanded] = useState(false);
@@ -293,40 +281,23 @@ export const CompanyFilters = ({
             )}
           </button>
         )}
-<<<<<<< HEAD
-=======
         {/* E101: lista de trabalho para completar o CNPJ. Sem este atalho a
             empresa fica fora do rodizio de carteira sem ninguem notar. */}
-<<<<<<< HEAD
->>>>>>> 6b096c625 (feat(empresas): filtro "Sem CNPJ" com contagem exata (E101 / G02-D8))
         {onToggleMissingCnpj && (
-=======
-        {onToggleWithoutCnpj && (
->>>>>>> 8c94d7d25 (feat(empresas): merge da E101 com a #783 - mantem a contagem exata da RPC)
           <button
             type="button"
-            onClick={onToggleWithoutCnpj}
-            aria-pressed={filters.onlyWithoutCnpj === true}
+            onClick={onToggleMissingCnpj}
+            aria-pressed={filters.onlyMissingCnpj === true}
             className={`w-full flex items-center justify-between py-2 text-xs transition-colors ${
-              filters.onlyWithoutCnpj ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              filters.onlyMissingCnpj ? "text-primary" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <span className="flex items-center gap-1.5">
-<<<<<<< HEAD
-              <Building className="h-3 w-3" />
-              Empresas sem CNPJ
-            </span>
-            {filters.onlyMissingCnpj && (
-              <span className="text-[9px] bg-primary/20 text-primary rounded-full px-1.5 py-0.5 font-bold">1</span>
-            )}
-=======
-              <Building2 className="h-3 w-3" />
               Sem CNPJ
             </span>
             <span className="text-[9px] text-muted-foreground">
               {contagens?.semCnpj ?? companies.filter((c) => !c.cnpj).length}
             </span>
->>>>>>> 6b096c625 (feat(empresas): filtro "Sem CNPJ" com contagem exata (E101 / G02-D8))
           </button>
         )}
         <FacetGroup title="Fonte" items={sourceFacets} selected={filters.selectedSources} onToggle={onToggleSource} />
