@@ -1,0 +1,64 @@
+# docs:
+#   gatilho: PR para main e push em main que toquem migrations, types.ts ou a própria guarda; dispatch manual.
+#   prova: types.ts declara as tabelas, views e colunas que as migrations criam, e nada além.
+#   falha: O job falha com a lista das diferenças; nada é escrito, publicado ou implantado.
+#   avisa: O check fica vermelho no GitHub para o autor da PR e mantenedores (não é obrigatório).
+name: Tipos do banco
+
+# Sem segredo e sem banco remoto: o alvo é um Postgres efêmero montado pelas
+# migrations do próprio commit, por isso roda igual em PR de fork.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'supabase/migrations/**'
+      - 'src/integrations/supabase/types.ts'
+      - 'src/integrations/supabase/__tests__/typesCobreBanco.test.ts'
+      - '.github/workflows/tipos-do-banco.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/migrations/**'
+      - 'src/integrations/supabase/types.ts'
+      - 'src/integrations/supabase/__tests__/typesCobreBanco.test.ts'
+      - '.github/workflows/tipos-do-banco.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tipos-do-banco-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  comparar:
+    name: types.ts x banco das migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: v3.1.0
+
+      - name: Instalar dependências
+        run: npm ci --legacy-peer-deps
+
+      - name: Aplicar as migrations num banco efêmero
+        run: |
+          supabase db start
+          supabase migration up --local
+
+      - name: Comparar types.ts com o banco (só leitura)
+        env:
+          TIPOS_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: npx vitest run --project app src/integrations/supabase/__tests__/typesCobreBanco.test.ts

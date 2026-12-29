@@ -43,16 +43,24 @@ graph LR
 - **Escopo — NÃO fazer:** Não publicar função pela máquina local nem usar --prune; Não renomear a chave de limite 'gmaps-places-search' usada pelo gmaps-proxy: zeraria a contagem; Não apagar o nome 'gmaps-places-search' do limitador: gmaps-proxy usa como contador; Não usar deploy com --prune.
 - **Arquivos/objetos esperados:** `.github/workflows/edge-functions-deploy.yml`, `inventario/estado/edges.json`.
 - **Checklist de conclusão:**
-  - [ ] Estado anterior registrado
-  - [ ] Aprovação humana registrada (quem/quando) antes de aplicar
+  - [x] Estado anterior registrado
+  - [x] Aprovação humana registrada (quem/quando) antes de aplicar
   - [ ] `curl` nas 3 funções aposentadas → 404
   - [ ] gh run list --workflow=edge-functions-deploy.yml --status=waiting → vazio
-  - [ ] gh issue view 750 --json state → CLOSED (o vigia fecha sozinho)
-  - [ ] grep -c -- '--oneline -- supabase/functions' docs/agentes/volta-atras.md → 1
+  - [x] gh issue view 750 --json state → CLOSED (o vigia fecha sozinho)
+  - [x] grep -c -- '--oneline -- supabase/functions' docs/agentes/volta-atras.md → 1
   - [ ] Ajuste aplicado e valor lido depois, com data
   - [ ] Comportamento verificado em produção
   - [ ] Inventário atualizado: A-137 → resolvido (E006)
 - **Evidência a anexar:** leitura antes e depois, com data · **Rollback:** voltar ao valor anterior registrado · **Se travar:** registrar aqui e parar (regra 11).
+
+**Registro de 27/12/2026** (só leitura no GitHub; nada foi aprovado, disparado nem publicado):
+
+- **Deploy que levou 23 e 24/12:** run `51834833662` (`a071a2ea`), aprovado pelo dono; job de Production de 26/12 01:03 a 01:05 UTC, `success`, 79 funções na lista de publicadas. Issue #750 fechada pelo vigia em 25/12 19:32, antes dessa aprovação.
+- **Antes (lista do próprio run, 26/12 01:04 UTC):** `UPDATED_AT` de 24/12 17:33:25 na maioria; 24/12 17:08:57 em `email-writer-bulk` e `export-scrape-job`; 25/12 19:14:57 em `gmaps-proxy`. O run não lista versões depois de publicar.
+- **Aposentadas:** run `51635126884`, aprovado pelo dono, 24/12 17:41 UTC: `gmaps-places-search` removida; `oracle-push-bitrix` e `bitrix-pull` já não existiam; 79 publicadas e 79 no repositório. `retired.txt` não mudou depois disso, e o disparo manual do passo 7 não foi feito.
+- **Falta:** o `curl` (o ambiente desta execução não alcança o domínio do projeto) e o run `51897152565` (`3a7d12b8`), em `waiting` desde 26/12 04:31 UTC (issue #800). Em `supabase/functions/` ele difere do já publicado só em arquivos de `__tests__`; aprovar ou cancelar é decisão do dono.
+- **Achado fora de escopo (A-136):** os horários acima indicam que o merge na `main` já publica, sem a aprovação, as funções declaradas em `supabase/config.toml` (integração GitHub do Supabase). `gmaps-proxy` mudou cerca de 30 s depois do push de `a071a2ea`, horas antes da aprovação; `export-scrape-job`, alterada no mesmo merge e fora do `config.toml`, não mudou. Inferência: a configuração da integração não foi lida no painel.
 
 ### E007 — Fechar a consulta administrativa por MCP só para admin da plataforma
 

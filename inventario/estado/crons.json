@@ -1,6 +1,6 @@
 {
   "gerado_por": "scripts/inventario/gerar-crons.mjs",
-  "migrations_lidas": 502,
+  "migrations_lidas": 521,
   "total_ativos": 61,
   "edges_alvo_sem_pasta_no_repo": [],
   "ativos": [

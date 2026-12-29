@@ -1,5 +1,10 @@
 # Reverificação — o que dos docs ainda não está implementado (2026-12-05)
 
+> ⚠️ **Documento superado.** É o retrato de 2026-12-05: vários itens marcados aqui como não implementados já
+> foram entregues (inclusive funções que ainda não estavam no ar). O estado atual está em
+> [`12-auditoria-exaustiva-2026-12-14.md`](12-auditoria-exaustiva-2026-12-14.md) e no
+> [`../ESTADO_ATUAL.md`](../ESTADO_ATUAL.md).
+
 > **Base:** `main` `e16c28a` (PR #441), conferida de novo contra `bea4cfc` (PR #444) — os commits #442–#444
 > não mexem em nenhum item abaixo. **Banco:** snapshot de produção `pttzwlbidamibjssqiqb` gerado em
 > 2026-12-05T02:07Z (`origin/contexto:docs/contexto/supabase/`).

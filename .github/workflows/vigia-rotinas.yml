@@ -1,0 +1,102 @@
+name: Vigia de rotinas
+
+# Etapa E116 (achado Q04-286): rotina noturna, deploy ou migration que falha abre
+# issue (ou comenta na que já está aberta) com título fixo por workflow.
+# Escuta o fim dos outros workflows em vez de um passo de aviso dentro de cada um.
+#
+# Só execução da `main` deste repositório, por agendamento, push ou disparo
+# manual: falha em PR não abre issue. `workflow_run` roda com token de escrita,
+# então este arquivo não faz checkout nem executa nada da execução observada.
+# Só vale depois do merge (workflow_run usa o arquivo da branch default).
+
+on:
+  workflow_run:
+    workflows:
+      - CI Pipeline
+      - Guarda diario de producao
+      - Edge Functions Daily Tests (Deno)
+      - Database Migrations
+      - Edge Functions Deploy
+      - Functions Retirement
+      - Contexto para agentes de IA (10 min)
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  decidir:
+    name: Decidir se avisa
+    # Push do CI Pipeline já avisa pelo próprio ci.yml: aqui só o agendamento.
+    if: >-
+      contains(fromJSON('["failure","timed_out","startup_failure"]'), github.event.workflow_run.conclusion) &&
+      contains(fromJSON('["schedule","push","workflow_dispatch"]'), github.event.workflow_run.event) &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow.name != 'CI Pipeline' || github.event.workflow_run.event == 'schedule')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      issues: read
+    outputs:
+      avisar: ${{ steps.d.outputs.avisar }}
+      titulo: ${{ steps.d.outputs.titulo }}
+    steps:
+      - name: Titulo da issue e regra das 3 falhas do contexto
+        id: d
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          WORKFLOW: ${{ github.event.workflow.name }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          CRIADO_EM: ${{ github.event.workflow_run.created_at }}
+        run: |
+          set -euo pipefail
+          case "$WORKFLOW" in
+            "CI Pipeline") titulo="[ci] CI Pipeline falhou na main" ;;
+            "Guarda diario de producao") titulo="[banco] Guarda diario de producao falhou" ;;
+            "Edge Functions Daily Tests (Deno)") titulo="[testes] Testes diarios das Edge Functions falharam" ;;
+            "Database Migrations") titulo="[banco] Database Migrations falhou na main" ;;
+            "Edge Functions Deploy") titulo="[deploy] Deploy das Edge Functions falhou" ;;
+            "Functions Retirement") titulo="[deploy] Aposentadoria de Edge Functions falhou" ;;
+            "Contexto para agentes de IA (10 min)") titulo="[contexto] Contexto falhou 3 vezes seguidas" ;;
+            *) echo "::error::workflow sem titulo de aviso: $WORKFLOW"; exit 1 ;;
+          esac
+          avisar=true
+          # Roda a cada 10 min: só avisa na 3a falha seguida (cancelada e pulada
+          # não contam) e, com a issue já aberta, não comenta a cada execução.
+          if [ "$WORKFLOW" = "Contexto para agentes de IA (10 min)" ]; then
+            anteriores=$(gh api "repos/$REPO/actions/workflows/$WORKFLOW_ID/runs?branch=main&status=completed&per_page=50")
+            seguidas=$(printf '%s' "$anteriores" | jq --argjson id "$RUN_ID" --arg t "$CRIADO_EM" '
+              [.workflow_runs[]
+               | select(.id != $id and .created_at <= $t)
+               | select(.conclusion != "cancelled" and .conclusion != "skipped")]
+              | sort_by(.created_at) | reverse | .[:2]
+              | length == 2 and all(.[]; .conclusion != "success")')
+            abertas=$(gh issue list --repo "$REPO" --state open --limit 100 --json title \
+              | jq --arg t "$titulo" '[.[] | select(.title == $t)] | length')
+            if [ "$seguidas" != "true" ] || [ "$abertas" != "0" ]; then
+              avisar=false
+            fi
+          fi
+          echo "avisar=$avisar" >> "$GITHUB_OUTPUT"
+          echo "titulo=$titulo" >> "$GITHUB_OUTPUT"
+
+  avisar:
+    name: Avisar falha (etapa 286)
+    needs: decidir
+    if: needs.decidir.outputs.avisar == 'true'
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/avisar-falha.yml
+    with:
+      workflow: ${{ github.event.workflow.name }}
+      titulo: ${{ needs.decidir.outputs.titulo }}
+      run_url: ${{ github.event.workflow_run.html_url }}
+      commit: ${{ github.event.workflow_run.head_sha }}
+      referencia: ${{ github.event.workflow_run.head_branch }}
+      evento: ${{ github.event.workflow_run.event }}

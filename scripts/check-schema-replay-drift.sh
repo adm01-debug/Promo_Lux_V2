@@ -26,8 +26,13 @@
 #                                 versionamento, ex: mcp_exec, v_*_audit).
 #                                 Aviso, nao falha: nao some no rebuild.
 #
+# Publicacao do realtime e replica identity (E036) nao aparecem no `db diff`:
+# sao lidas do catalogo do alvo e do replay, e usam o mesmo baseline.
+#
 # Variaveis:
 #   STRICT (opcional) - "1" (padrao) falha o job; "0" so avisa.
+#   REPLAY_DB_URL (opcional) - banco com o replay das migrations; sem ela o
+#                              script sobe um (`supabase db start`).
 #
 # Encaixe: no job `plan` (PR) roda com STRICT=0 porque o alvo do PR e outro
 # ambiente e pode estar atras de proposito. No job `apply`, depois do push,
@@ -81,6 +86,61 @@ DIFERENTES="$(printf '%s\n' "$SAIDA" | grep -Ei '^[[:space:]]*create[[:space:]]+
 
 # Statements que o banco alvo precisa perder para ficar igual ao replay.
 EXTRA="$(printf '%s\n' "$SAIDA" | grep -Ei '^[[:space:]]*(drop[[:space:]]|alter[[:space:]]+table[^;]*[[:space:]]drop[[:space:]])' | grep -vi '^[[:space:]]*--' || true)"
+
+# ---------------------------------------------------------------------------
+# pg_publication_tables e relreplident (schema public). O que o replay tem e o
+# alvo nao tem entra em FALTA; o contrario e aviso.
+# ---------------------------------------------------------------------------
+SQL_REALTIME="select 'publication ' || pubname || ' ' || schemaname || '.' || tablename
+  from pg_publication_tables where schemaname = 'public'
+union all
+select 'replica identity ' || case c.relreplident when 'f' then 'full' when 'i' then 'index' else 'nothing' end || ' public.' || c.relname
+  from pg_class c join pg_namespace n on n.oid = c.relnamespace
+ where n.nspname = 'public' and c.relkind in ('r', 'p') and c.relreplident <> 'd'"
+
+ler_realtime() {
+  PGCONNECT_TIMEOUT=15 psql -w -X -At -v ON_ERROR_STOP=1 "$1" -c "$SQL_REALTIME" | LC_ALL=C sort
+}
+
+# Mesma origem do `db diff` acima: com token, o projeto linkado (o `supabase
+# link` grava a URL do pooler, sem senha); sem token, SUPABASE_DB_URL.
+ler_realtime_alvo() {
+  if [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; then
+    ler_realtime "${SUPABASE_DB_URL:-}"
+    return
+  fi
+  local url
+  url="$(cat supabase/.temp/pooler-url 2>/dev/null)"
+  # A URL tem de ser do projeto pedido: o arquivo versionado aponta para producao.
+  case "$url" in
+    *"$SUPABASE_PROJECT_REF"*) PGPASSWORD="${SUPABASE_DB_PASSWORD:-}" ler_realtime "$url" ;;
+    *) return 1 ;;
+  esac
+}
+
+ler_realtime_replay() {
+  if [ -n "${REPLAY_DB_URL:-}" ]; then
+    ler_realtime "$REPLAY_DB_URL"
+    return
+  fi
+  { supabase db start && supabase migration up --local; } >&2 || return 1
+  ler_realtime 'postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+}
+
+REALTIME_LIDO=0
+if ALVO_RT="$(ler_realtime_alvo)" && REPLAY_RT="$(ler_realtime_replay)"; then
+  REALTIME_LIDO=1
+  FALTA_RT="$(LC_ALL=C comm -23 <(printf '%s\n' "$REPLAY_RT") <(printf '%s\n' "$ALVO_RT"))"
+  EXTRA_RT="$(LC_ALL=C comm -13 <(printf '%s\n' "$REPLAY_RT") <(printf '%s\n' "$ALVO_RT"))"
+  [ -n "$FALTA_RT" ] && FALTA="${FALTA:+$FALTA$'\n'}$FALTA_RT"
+  if [ -n "$EXTRA_RT" ]; then
+    echo "::warning::O banco alvo publica/replica o que as migrations nao declaram (um banco recriado fica sem):"
+    printf '%s\n' "$EXTRA_RT" | sed 's/^/  /'
+    echo ""
+  fi
+else
+  echo "::warning::check-schema-replay-drift: publicacao e replica identity NAO comparadas (falha ao ler o alvo ou o replay)."
+fi
 
 if [ -n "$EXTRA" ]; then
   echo "::warning::O banco alvo tem objetos que nao existem no repositorio (nao somem no rebuild, apenas aviso):"
@@ -150,6 +210,10 @@ done <<< "$FALTA"
 # Baseline que envelheceu: o objeto deixou de faltar, a linha tem de sair.
 if [ "$TEM_BASELINE" = "1" ]; then
   for chave_base in "${!BASELINE[@]}"; do
+    # Sem a leitura do catalogo, essas linhas nao podem ser julgadas obsoletas.
+    case "$chave_base" in
+      "publication "*|"replica identity "*) [ "$REALTIME_LIDO" = "1" ] || continue ;;
+    esac
     if [ -z "${VISTOS[$chave_base]:-}" ]; then
       echo "::warning::Baseline obsoleto: '$chave_base' nao falta mais no alvo. Remover a linha de $(basename "$BASELINE_ARQUIVO")."
     fi

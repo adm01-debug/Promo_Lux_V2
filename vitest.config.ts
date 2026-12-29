@@ -87,6 +87,22 @@ export default defineConfig({
               find: /^https:\/\/esm\.sh\/zod@3(\.[\d.]+)?$/,
               replacement: "zod/v3",
             },
+            // Os testes que executam o `index.ts` (`_shims/edge.ts`) trocam o
+            // banco e o `serve` por falsos. Vale para qualquer versão fixada.
+            {
+              find: /^(npm:|https:\/\/esm\.sh\/)@supabase\/supabase-js(@[\d.]+)?$/,
+              replacement: path.resolve(
+                __dirname,
+                "./supabase/functions/_shared/__tests__/_shims/supabase-js-falso.ts",
+              ),
+            },
+            {
+              find: /^https:\/\/deno\.land\/std@[\d.]+\/http\/server\.ts$/,
+              replacement: path.resolve(
+                __dirname,
+                "./supabase/functions/_shared/__tests__/_shims/deno-serve.ts",
+              ),
+            },
           ],
         },
         test: {
