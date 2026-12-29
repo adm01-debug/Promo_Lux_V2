@@ -4,6 +4,7 @@
 // e emite JSON no stdout (ADR-006).
 // ============================================================================
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import { limparDadoPessoal } from "./dado-pessoal.ts";
 
 export interface OracleLoggerInit {
   admin: SupabaseClient;
@@ -40,7 +41,10 @@ export class OracleLogger {
       function: this.init.source,
       request_id: this.init.correlationId,
       level,
-      msg: entry.message,
+      // E178: o que sai no stdout e registro tecnico, entao passa pelo filtro.
+      // A linha gravada em automation_execution_logs logo abaixo fica intacta —
+      // e dado de negocio que o operador consulta na tela.
+      msg: limparDadoPessoal(entry.message),
       duration_ms: entry.durationMs,
       step: entry.step,
       ts: new Date().toISOString(),
@@ -75,7 +79,7 @@ export class OracleLogger {
           request_id: this.init.correlationId,
           level: "error",
           msg: "logger_insert_failed",
-          error: (err as Error).message,
+          error: limparDadoPessoal((err as Error).message),
           ts: new Date().toISOString(),
         }),
       );
