@@ -2,17 +2,14 @@ import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { useActiveOrganization } from "@/contexts/active-org-context";
-import { History, Terminal, CheckCircle2, XCircle, Clock, Search, Filter, ExternalLink, ShieldCheck, Calendar, Building2, RefreshCw, MoreVertical, Download, Bell, Mail, Settings2, Database, AlertTriangle, LogIn } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { History, Clock, Search, Filter, ShieldCheck, Calendar, RefreshCw, Download, Bell, Mail, Settings2, Database, AlertTriangle, LogIn } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { format, subDays, differenceInSeconds } from "date-fns";
-import { ptBR } from "date-fns/locale";
-import { motion } from "framer-motion";
-import { JobDetailsSheet } from "@/components/lux/monitoring/JobDetailsSheet";
 import { PainelComEstado } from "@/components/lux/monitoring/PainelComEstado";
+import { ExecucoesTab } from "@/components/lux/monitoring/ExecucoesTab";
 import { DbHealthDashboard } from "@/components/lux/monitoring/DbHealthDashboard";
 import { ScrapeQueuePanel } from "@/components/lux/monitoring/ScrapeQueuePanel";
 import { ListChecks, Layers, ShieldAlert, FileText, Gauge, Activity } from "lucide-react";
@@ -65,12 +62,6 @@ import { useRealtimeScrapeJobs } from "@/hooks/useRealtimeScrapeJobs";
 import { useAuth } from "@/contexts/auth-context";
 import { useCan, usePermissions } from "@/hooks/usePermissions";
 import { ehAdminDaPlataforma as decidirAdminDaPlataforma } from "@/lib/abaLaboratorio";
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuTrigger 
-} from "@/components/ui/dropdown-menu";
 import { useToast } from "@/hooks/use-toast";
 import {
   Dialog,
@@ -84,11 +75,8 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import type { Tables } from "@/integrations/supabase/types";
 import { downloadCsv } from "@/lib/csv";
-import { baixarRelatorioDoJob } from "@/lib/jobReportCsv";
-import { exigirLinhaGravada } from "@/lib/write-guard";
-import { useConfirm } from "@/hooks/confirm-context";
+import { rotuloDoStatus } from "@/lib/monitoringJobStatus";
 import { VoltarAoApp } from "@/components/lux/VoltarAoApp";
-import { rotuloDoStatus, podeCancelar } from "@/lib/monitoringJobStatus";
 
 type ScrapeJobRow = Tables<"scrape_jobs">;
 
@@ -123,10 +111,7 @@ const AutomationMonitoring = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [periodFilter, setPeriodFilter] = useState<string>("7"); // days
-  const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [exportando, setExportando] = useState(false);
-  const confirmar = useConfirm();
   const { toast } = useToast();
   const { user } = useAuth();
   const { isDemoMode } = useDemo();
@@ -134,10 +119,10 @@ const AutomationMonitoring = () => {
   // Enable realtime updates for scrape jobs
   useRealtimeScrapeJobs();
 
-  const [page, setPage] = useState(1);
+  const [page] = useState(1);
   const pageSize = 12;
 
-  const { data: jobs, isLoading: jobsLoading, error: jobsError, refetch: refetchJobs } = useQuery({
+  const { refetch: refetchJobs } = useQuery({
     queryKey: ["automation-jobs", page, searchTerm, statusFilter, periodFilter, user?.id],
     queryFn: async () => {
       const activeOrgId = getActiveOrgId();
@@ -224,11 +209,6 @@ const AutomationMonitoring = () => {
     onError: (err: Error) => toast({ title: "Erro ao salvar as preferências de alerta", description: err.message, variant: "destructive" }),
   });
 
-  const handleOpenDetails = (jobId: string) => {
-    setSelectedJobId(jobId);
-    setIsDetailsOpen(true);
-  };
-
   const handleManualSync = () => {
     refetchJobs();
     toast({
@@ -307,69 +287,10 @@ const AutomationMonitoring = () => {
    * busca etapas e resultados da execução e baixa o mesmo relatório da aba de
    * detalhes.
    */
-  const handleExportarResultados = async (job: ScrapeJobRow) => {
-    try {
-      const [etapas, resultados] = await Promise.all([
-        db.from("automation_steps").select("*").eq("job_id", job.id).order("created_at", { ascending: true }),
-        db.from("scrape_results").select("*, companies(*)").eq("job_id", job.id).order("created_at", { ascending: false }).limit(1000),
-      ]);
-      if (etapas.error) throw etapas.error;
-      if (resultados.error) throw resultados.error;
-      baixarRelatorioDoJob(
-        job,
-        (etapas.data ?? []) as { name?: string | null; status?: string | null; started_at?: string | null; message?: string | null; error_stack?: string | null }[],
-        (resultados.data ?? []) as { companies?: Record<string, never> | null }[],
-      );
-      toast({ title: "Relatório gerado", description: `Resultados da execução ${job.name ?? job.id.slice(0, 8)}.` });
-    } catch {
-      toast({ title: "Erro ao exportar", description: "Não foi possível ler os resultados desta execução.", variant: "destructive" });
-    }
-  };
-
   /**
    * A-087 + A-093: "Cancelar Execução" não tinha ação. Agora pede confirmação e
    * marca `cancelled` (valor do enum), sem apagar o histórico.
    */
-  const handleCancelarExecucao = async (job: ScrapeJobRow) => {
-    const ok = await confirmar({
-      title: "Cancelar esta execução?",
-      description: `A execução "${job.name ?? job.id.slice(0, 8)}" fica marcada como cancelada. O histórico e os resultados já coletados continuam.`,
-      confirmLabel: "Cancelar execução",
-      variant: "destructive",
-    });
-    if (!ok) return;
-    try {
-      const { data, error } = await db
-        .from("scrape_jobs")
-        .update({ status: "cancelled", error_message: "Cancelado pelo usuário" })
-        .eq("id", job.id)
-        .select("id");
-      if (error) throw error;
-      exigirLinhaGravada(data, "Sem permissão para cancelar esta execução.");
-      refetchJobs();
-      toast({ title: "Execução cancelada", description: job.name ?? job.id.slice(0, 8) });
-    } catch (erro) {
-      toast({
-        title: "Erro ao cancelar",
-        description: erro instanceof Error ? erro.message : "Não foi possível cancelar a execução.",
-        variant: "destructive",
-      });
-    }
-  };
-
-  const jobsData = jobs?.data || [];
-  const totalCount = jobs?.count || 0;
-  const totalPages = Math.ceil(totalCount / pageSize);
-
-  const getStatusBadgeVariant = (status: string): "default" | "destructive" | "outline" | "secondary" => {
-    switch (status) {
-      case 'completed': return 'default';
-      case 'failed': return 'destructive';
-      case 'running':
-      case 'working': return 'secondary';
-      default: return 'outline';
-    }
-  };
 
 
   const isAlertActive = (type: string, method: string) => {
@@ -729,132 +650,7 @@ const AutomationMonitoring = () => {
         </TabsContent>
 
         <TabsContent value="runs" className="space-y-4">
-          <PainelComEstado
-            carregando={jobsLoading}
-            falhou={!!jobsError}
-            mensagemErro={jobsError ? `Falha ao carregar as execuções: ${jobsError.message}` : undefined}
-            aoTentarNovamente={() => refetchJobs()}
-            vazio={jobsData.length === 0}
-            mensagemVazio="Nenhuma execução encontrada com os filtros atuais."
-            esqueleto={
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {[1,2,3].map(i => <div key={i} className="h-48 glass rounded-xl animate-pulse" />)}
-              </div>
-            }
-          >
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {jobsData.map((job: ScrapeJobRow) => (
-                <motion.div
-                  key={job.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                >
-                  <Card className="glass group hover:border-primary/30 transition-all cursor-pointer" onClick={() => handleOpenDetails(job.id)}>
-                    <CardHeader className="pb-3">
-                      <div className="flex items-start justify-between">
-                        <div className="space-y-1">
-                          <CardTitle className="text-base flex items-center gap-2">
-                            {job.name || "Tarefa Sem Nome"}
-                            {job.status === 'completed' && <CheckCircle2 className="h-4 w-4 text-primary" />}
-                            {job.status === 'failed' && <XCircle className="h-4 w-4 text-destructive" />}
-                            {job.status === 'cancelled' && <XCircle className="h-4 w-4 text-muted-foreground" />}
-                            {(job.status === 'running' || job.status === 'working') && <Clock className="h-4 w-4 text-primary animate-spin" />}
-                          </CardTitle>
-                          <CardDescription className="text-xs font-mono">
-                            ID: {job.external_id || job.id.slice(0,8)}
-                          </CardDescription>
-                        </div>
-                        <Badge variant={getStatusBadgeVariant(job.status)}>
-                          {rotuloDoStatus(job.status)}
-                        </Badge>
-                      </div>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="flex items-center justify-between text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1.5">
-                          <Building2 className="h-3 w-3" />
-                          {job.results_count || 0} empresas
-                        </span>
-                        <span className="flex items-center gap-1.5">
-                          <Calendar className="h-3 w-3" />
-                          {job.created_at ? format(new Date(job.created_at), "dd MMM, HH:mm", { locale: ptBR }) : '-'}
-                        </span>
-                      </div>
-                      
-                      {job.error_message && (
-                        <div className="p-2 rounded bg-destructive/10 border border-destructive/20 text-[10px] text-destructive font-mono truncate">
-                          {job.error_message}
-                        </div>
-                      )}
-
-                      <div className="flex gap-2">
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          className="w-full text-xs gap-1.5 h-8 hover:bg-primary/10 hover:text-primary transition-colors"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleOpenDetails(job.id);
-                          }}
-                        >
-                          <Terminal className="h-3 w-3" />
-                          Logs & Detalhes
-                        </Button>
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="sm" className="w-8 h-8 p-0" onClick={(e) => e.stopPropagation()}>
-                              <MoreVertical className="h-3 w-3" />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end" className="bg-background/95 backdrop-blur-lg">
-                            <DropdownMenuItem
-                              className="gap-2 text-xs"
-                              onClick={(e) => { e.stopPropagation(); void handleExportarResultados(job); }}
-                            >
-                              <ExternalLink className="h-3 w-3" />
-                              Exportar Resultados
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                              className="gap-2 text-xs text-destructive"
-                              disabled={!podeCancelar(job.status)}
-                              onClick={(e) => { e.stopPropagation(); void handleCancelarExecucao(job); }}
-                            >
-                              <XCircle className="h-3 w-3" />
-                              Cancelar Execução
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-              {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-2 mt-6">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setPage(p => Math.max(1, p - 1))}
-                    disabled={page === 1}
-                  >
-                    Anterior
-                  </Button>
-                  <span className="text-sm text-muted-foreground">
-                    Página {page} de {totalPages}
-                  </span>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-                    disabled={page === totalPages}
-                  >
-                    Próxima
-                  </Button>
-                </div>
-              )}
-            </div>
-          </PainelComEstado>
+          <ExecucoesTab />
         </TabsContent>
 
         <TabsContent value="audit">
@@ -953,14 +749,9 @@ const AutomationMonitoring = () => {
         </TabsContent>
 
       </Tabs>
-
-      <JobDetailsSheet 
-        jobId={selectedJobId} 
-        open={isDetailsOpen} 
-        onOpenChange={setIsDetailsOpen} 
-      />
     </div>
   );
 };
 
 export default AutomationMonitoring;
+
