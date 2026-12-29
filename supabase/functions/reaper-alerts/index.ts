@@ -4,7 +4,7 @@
 //   (b) não houve execução do reaper nas últimas `no_run_hours` horas.
 // Respeita cooldown_hours entre alertas do mesmo motivo.
 // Autorizada por CRON_SERVICE_KEY/CRON_ANON_KEY (ver _shared/cron-auth.ts).
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 

@@ -51,7 +51,7 @@ describe("CORS: origem restrita nas edge functions", () => {
    * Este teste existe porque a versao anterior olhava so o literal `"*"` e
    * deixava passar quem importa o objeto pronto: `corsHeaders` de
    * `_shared/cors.ts` (valor base de `corsPara`) ou de
-   * `npm:@supabase/supabase-js@2/cors` devolvem o mesmo curinga sem aparecer no
+   * `npm:@supabase/supabase-js@2.49.4/cors` devolvem o mesmo curinga sem aparecer no
    * arquivo. Era o caso de `instagram-worker-health`, que ficou fora do radar
    * ate ser migrado para `corsPara(req)`.
    */

@@ -9,7 +9,7 @@
 // a unica forma de parar de receber era alguem da equipe cadastrar a supressao
 // a mao na tela. O link e assinado (`_shared/descadastro.ts`), entao so quem
 // recebeu o e-mail consegue descadastrar o proprio endereco.
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { verifyUnsubscribe } from "../_shared/descadastro.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
 import { corsPara } from "../_shared/cors.ts";

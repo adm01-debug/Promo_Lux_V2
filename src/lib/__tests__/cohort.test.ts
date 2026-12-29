@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  mesDaCoorte, mesesDeDiferenca, montarCoortes, percentualDaCelula, rotuloDoMes,
+  mesDaCoorte, mesesDeDiferenca, montarCoortes, percentualDaCelula, rotuloDoEvento, rotuloDoMes,
 } from "../cohort";
 
 describe("cohort", () => {
@@ -59,5 +59,36 @@ describe("cohort", () => {
     expect(percentualDaCelula({ mes: "2026-01", tamanho: 4, conversoes: [1, 3] }, 1)).toBe(75);
     expect(percentualDaCelula({ mes: "2026-01", tamanho: 4, conversoes: [1] }, 5)).toBeNull();
     expect(rotuloDoMes("2026-03")).toBe("mar/26");
+  });
+});
+
+describe("E104 — evento ganho e filtro por origem", () => {
+  it("filtra as empresas pela origem antes de montar a coorte", () => {
+    const empresas = [
+      { id: "a", created_at: "2026-01-05T00:00:00Z", source: "Google Maps" },
+      { id: "b", created_at: "2026-01-06T00:00:00Z", source: "LinkedIn" },
+    ];
+    const eventos = [
+      { company_id: "a", created_at: "2026-02-01T00:00:00Z" },
+      { company_id: "b", created_at: "2026-02-02T00:00:00Z" },
+    ];
+    const linhas = montarCoortes(empresas, eventos, 3, "LinkedIn");
+    expect(linhas).toHaveLength(1);
+    expect(linhas[0].tamanho).toBe(1);
+    expect(linhas[0].conversoes[1]).toBe(1);
+  });
+
+  it("sem origem informada, conta todas as empresas", () => {
+    const empresas = [
+      { id: "a", created_at: "2026-01-05T00:00:00Z", source: "Google Maps" },
+      { id: "b", created_at: "2026-01-06T00:00:00Z", source: "LinkedIn" },
+    ];
+    const linhas = montarCoortes(empresas, [], 3);
+    expect(linhas[0].tamanho).toBe(2);
+  });
+
+  it("rotulo do evento", () => {
+    expect(rotuloDoEvento("ganho")).toBe("negócio ganho");
+    expect(rotuloDoEvento("aberto")).toBe("negócio aberto");
   });
 });

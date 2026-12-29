@@ -5,7 +5,7 @@
  * exatamente o mesmo caminho do clique do usuario, em vez de uma segunda
  * implementacao que poderia divergir.
  */
-import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
 import {
   executarPassosDeAcao,
