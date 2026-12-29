@@ -98,12 +98,9 @@ E096,Remover o login antigo da Lovable e 7 sobras de tela sem uso,4,A-110 O23-lo
 E097,"Remover 9 funcoes e tipos sem uso dos dados e papeis (feito: staleCronNames; pendente de decisao: sanitizeInput/sanitizeEmail, useRecentCompanies, dlqCategoryRetryable, FeatureFlag, WebScrapePaginaDescoberta, atalhos)",4,O23-staleCronNames O23-useRecentCompanies O23-useMembershipAuditLog O23-dlqCategoryRetryable O23-sanitizeInput O23-sanitizeEmail O23-FeatureFlag O23-WebScrapePaginaDescoberta O23-atalhos-de-papel,front,R0,P,E096,E099 E100 E101 E102,,não,concluida,,876,,2026-12-31
 E098,Avisar no CI quando surgir exportação sem uso,4,A-110,ci,R3,P,E097,E099 E100 E101 E102,,sim,pendente,,,,
 E099,"Ligar 3 recursos prontos: dia do aquecimento, empresa no contato e atalho Avançar",4,O23-WarmupState O23-companyNome O23-atalho-avancar,front,R1,P,E001,E096 E097 E098 E100,,nao,concluida,claude,876,2026-12-26,2026-12-31
-<<<<<<< HEAD
 E100,Mostrar a linha do tempo no cartão do contato,4,G02-B3,front,R1,M,E001,E096 E097 E098 E099,,não,concluida,,876,,2026-12-31
 E101,Filtrar empresas sem CNPJ e reenriquecer quando ele for preenchido,4,G02-D8,front,R1,P,E001,E096 E097 E098 E102,,não,concluida,,876,,2026-12-31
 E102,Permitir arrastar os passos da automação,4,G02-E1,front,R1,P,E041,E096 E097 E098 E101,,não,concluida,copilot,876,,2026-12-31
-=======
->>>>>>> refs/tmp/pr825
 E103,Reordenar etapas do funil e marcar ganho ou perdido na tela,4,G02-F3,front,R1,P,E001,E104 E105 E107 E108,,não,concluida,,876,,2026-12-31
 E104,"Medir venda por origem e dar crédito também a ligação, reunião e mensagem",4,G02-F4 G02-F5,front,R1,M,E001,E103 E105 E106 E107,,não,concluida,,876,,2026-12-31
 E105,Importar planilha do Excel brasileiro e escolher as colunas na tela,4,G02-Q4,front,R1,M,E001,E103 E104 E106 E107,,não,concluida,,#774,,2026-12-26
