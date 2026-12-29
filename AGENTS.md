@@ -1,7 +1,7 @@
 # AGENTS.md — Promo Lux V2 (LUX IA)
 
-Regras do dono para qualquer agente de IA; vencem `docs/` (histórico) e o `README.md` (defasado — ver
-`docs/ESTADO_ATUAL.md`). Detalhe em `docs/agentes/<tema>.md`; divergiu da realidade → corrija no mesmo PR
+Regras do dono para qualquer agente de IA; vencem `docs/` (histórico) e o `README.md` (visão geral — o estado
+está em `docs/ESTADO_ATUAL.md`). Detalhe em `docs/agentes/<tema>.md`; divergiu da realidade → corrija no mesmo PR
 do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`.
 
 ## Onde fica o código nesta máquina (regra do dono)
@@ -50,8 +50,8 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   chamados, tabela com RLS, estados erro/loading/vazio, submit), sem mock, hardcode ou TODO. Pela metade não
   é pronto; não cabe na sessão → entregue o funcional e liste o que falta, em ordem, com arquivos. Nunca
   deixe código morto ou feature "quase" sem dizer.
-- **Armadilha deste repo:** existir tabela, função ou componente não é prova de uso. 61% das tabelas estão
-  vazias e 7 funcionalidades são código morto (`docs/ESTADO_ATUAL.md` §2). Antes de "integrar" algo, confira
+- **Armadilha deste repo:** existir tabela, função ou componente não é prova de uso: várias tabelas seguem
+  vazias (`stats.md` do retrato, branch `contexto`). Antes de "integrar" algo, confira
   em `docs/estado/0X-*.md` se o fio já existe.
 
 ## Comunicação
@@ -82,8 +82,7 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
 - **Há branch protection e há CI**: o ruleset `main - pull request e checks obrigatorios` (`id` 27261319,
   `enforcement: active`) exige PR, histórico linear, não-fast-forward, proibição de deletar a branch e **3
   checks obrigatórios** — `quality-gate`, `Security Scan (console.log + hardcoded secrets)` e
-  `Database Guards (Grants/RLS + Audit Triggers)`. `ci.yml` é YAML legível (376 linhas, zero base64;
-  medido em 2026-12-07).
+  `Database Guards (Grants/RLS + Audit Triggers)`. `ci.yml` é YAML legível.
   Evidência: `gh api repos/:owner/:repo/rulesets/27261319`. Ainda assim, valide antes do push com os gates
   locais do que você tocou — a CI confirma, não descobre. Mergeie sem aprovação (squash, apague a branch)
   PR sua pronta: gates locais verdes, sem conflito, escopo
@@ -107,17 +106,18 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   `e2e/helpers/supabase.ts:18` na etapa 006 e o pacote da função MCP na etapa 046. Se algum arquivo voltar a
   citar esse ref, é regressão: pare e chame o dono. Ao rodar `supabase link`/CLI, passe `--project-ref`
   explícito mesmo assim.
-- **Nesta sessão não há MCP de SQL para `pttzwlbidamibjssqiqb`** (os MCPs Supabase carregados servem
-  `pgxfvjmuubtbowutlide` e `doufsxqlfjyuvxuezpln`, de outros projetos — não escrever neles). Sem MCP:
-  diagnóstico por edge function de leitura, `supabase` CLI linkado ou painel; qualquer afirmação sobre o
-  banco sem isso é "NÃO VERIFICADO".
+- **Acesso SQL ao projeto oficial depende da sessão:** nome de MCP não prova o projeto — confira com
+  `get_project_url` antes de consultar (`pgxfvjmuubtbowutlide` e `doufsxqlfjyuvxuezpln` são de outros
+  projetos: não escrever neles). Sem acesso: retrato da branch `contexto`, edge function de leitura, CLI
+  `supabase` linkado ou painel; qualquer afirmação sobre o banco sem isso é "NÃO VERIFICADO".
 - Diagnóstico = produção só leitura; teste = Postgres descartável (`supabase db start` + `supabase migration
   up --local`). DDL só pelo fluxo de `banco.md` (arquivo → PR → **chame o dono** → merge). Push em `main` só
   valida (lint + replay em banco efêmero; o job `apply` do `db-migrations.yml` é `workflow_dispatch` manual e
   sai `skipped`); **quem aplica é o Supabase Branching**, que promove a migration no merge — medida em
   2026-12-02, `banco.md` §4). Destrutivo, segredos e rotação: só com o dono.
-- **Ledger reconciliado** (2026-11-22): 241 migrations no repo, 0 em base64, ledger e banco alinhados e
-  `20260718140000` (registrada sem efeito) corrigida pela PR #108. Migration nova ainda é DDL: regra 8.
+- **Ledger** (`supabase_migrations.schema_migrations`): compare `ls supabase/migrations/*.sql | wc -l` com
+  `docs/contexto/supabase/migrations.md` (branch `contexto`); `20260718140000` (registrada sem efeito) foi
+  corrigida pela PR #108. Migration nova ainda é DDL: regra 8.
 
 ## Serviços
 - **Vercel** — produção real. `vercel.json` existe (`installCommand`, `buildCommand`, `outputDirectory:
@@ -127,11 +127,11 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   ~mai/2026 que aponta para `cjxkodfpohnugpionkam.supabase.co`, **projeto extinto (NXDOMAIN)**; o bundle não
   tem `/status`, `/survey/:token`, `/monitoring` nem `/admin`. Não é produção: não validar nada lá.
   `VITE_*` vai para o bundle e é público — nunca segredo com esse prefixo.
-- **Integrações externas** — ler `docs/agentes/servicos-externos.md` ao mexer em raspagem, enriquecimento ou
-  push de lead: GMaps Scraper (`gmaps.atomicabr.com.br`), Lusha, Apify/Hiker (Instagram), Bitrix (Oracle),
-  Lovable AI Gateway. Chave de provedor só em secret da edge function, nunca no front.
+- **Integrações externas** — ler `docs/agentes/servicos-externos.md` ao mexer em raspagem, enriquecimento,
+  CRM, mensagem, e-mail ou agenda: GMaps Scraper (`gmaps.atomicabr.com.br`), Lusha, HikerAPI (Instagram),
+  HubSpot/Salesforce/Pipedrive, WhatsApp/Twilio, Google/Microsoft, Lovable AI Gateway. Chave de provedor só em secret da edge function, nunca no front.
 - **GitHub/CI** — ler `docs/agentes/github-ci.md` antes de tocar em `.github/workflows/`, settings ou
-  Environments. São **12** workflows (medido em 2026-12-07) e `ci.yml` executa e conclui com sucesso.
+  Environments. Conte os workflows com `ls .github/workflows` e confira o estado com `gh run list`.
   `Supabase Preview` falha em
   toda PR (413 da conta) e **não** é required. Edge functions sobem por `edge-functions-deploy.yml`, com
   aprovação manual no Environment `Production`.
@@ -139,20 +139,20 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
   (`withOrg`), filas/DLQ, soft delete ou fixtures de E2E.
 
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
-- Vite **8.3.8** + React 19 + TS 5 (`src/`), Tailwind 3 + shadcn/ui, TanStack Query, React Router 6; Supabase
+- Vite 8 + React 19 + TypeScript 6 (`src/`), Tailwind 4 + shadcn/ui, TanStack Query, React Router 7; Supabase
   (`supabase/functions/` Deno, `supabase/migrations/`), Playwright (`e2e/`), Vitest (projetos `app` e `edge`).
   Evidência da versão: `node -p "require('./node_modules/vite/package.json').version"`.
 - **Um gerenciador só**: há apenas `package-lock.json` (`bun.lock`/`bun.lockb` foram removidos; medido em
   2026-12-07). O CI usa
-  `npm install --legacy-peer-deps` (a árvore tem peer ranges de React 17/18 e date-fns 2/3) e o `pre-commit`
+  `npm ci --legacy-peer-deps` (a árvore tem peer ranges de React 17/18 e date-fns 2/3) e o `pre-commit`
   usa `node` (`.husky/pre-commit:1` → `node node_modules/lint-staged/bin/lint-staged.js`). Use
-  `npm install --legacy-peer-deps` para reproduzir o CI.
+  `npm ci --legacy-peer-deps` para reproduzir o CI.
 - `npx vitest run <caminho>`; `npx tsc --noEmit -p tsconfig.app.json`; `npx eslint <arquivos>`; `npm run test:e2e` (Playwright,
   porta 8080); cobertura `npm run test:coverage` (limiar **catraca** em `vitest.config.ts:23-28`:
   lines 58, functions 45, branches 45, statements 55 — não é 70%; subir é decisão do dono).
 - Banco: `npm run db:lint`, `npm run db:start`, `npm run db:reset`, `npm run db:plan` (dry-run), `npm run db:status`.
-- Guardas de banco (exigem `SUPABASE_DB_URL`; **sem a variável saem verdes sem consultar nada** —
-  `docs/agentes/github-ci.md`): `npm run test:grants`, `npm run test:audit-triggers`,
+- Guardas de banco (exigem `SUPABASE_DB_URL`; sem ela **fora do CI saem com 0 sem consultar nada**, no CI
+  falham — `scripts/_db-guard.sh`): `npm run test:grants`, `npm run test:audit-triggers`,
   `bash scripts/check-security-definer.sh`, `bash scripts/check-queue-kind-coverage.sh`.
 - Portões de autenticação (limite de login + segundo fator): `npm run test:auth-gates`. **Este escreve**
   (dentro de transação com `ROLLBACK`) e por isso só aceita `SUPABASE_DB_URL` em `127.0.0.1`/`localhost` —
@@ -166,8 +166,8 @@ do fix. Responda sempre em PT-BR. Suplemento operacional do Hermes: `.hermes.md`
 - Integridade das instruções de agente antes do PR: `node scripts/ci/check-claude-md-integrity.mjs`.
 - Antes de qualquer tarefa: `git show origin/contexto:docs/contexto/00-INDEX.md` (contexto gerado, ver
   seção abaixo), `docs/ESTADO_ATUAL.md` (índice executivo) e o anexo da dimensão em
-  `docs/estado/`. São a fonte de verdade sobre o que está vivo; o `README.md` está defasado (fala de 12
-  tabelas; em produção há **146** (medido 2026-12-17 no snapshot de `origin/contexto`; eram 135 em 2026-12-12), e o `docs/estado/` descreve 95).
+  `docs/estado/`. São a fonte de verdade sobre o que está vivo; o `README.md` é só visão geral.
+  Contagens de hoje (tabelas, rotinas, migrations): `docs/contexto/supabase/README.md` na branch `contexto`.
 
 ## Grafo de código (graphify)
 Grafo em `graphify-out/` (`npm run graph:setup`; ver `scripts/graphify/README.md`). Quando

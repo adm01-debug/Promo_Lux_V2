@@ -11,6 +11,8 @@ import {
   checkOrgCreditBudget,
 } from "../_shared/org-credit-budget.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoDecisores } from "./schema.ts";
 
 const LUSHA_API_KEY = Deno.env.get("LUSHA_API_KEY") ?? "";
 const LUSHA_API_URL = "https://api.lusha.com/v3/contacts/decision-makers";
@@ -297,32 +299,27 @@ serve(async (req) => {
     return errorResponse(correlationId, 403, "no_organization", "Usuário não pertence a nenhuma organização");
   }
 
-  let body: Record<string, unknown> | null;
-  try {
-    try {
-      body = await req.json();
-    } catch (e) {
-      log("warn", correlationId, "invalid_json_body", { detail: (e as Error).message });
-      return errorResponse(correlationId, 400, "invalid_json", "Body inválido: JSON esperado");
-    }
+  const validado = await validarCorpo(req, CorpoDecisores, {
+    escopo: FUNCTION_NAME,
+    headers: cors,
+    correlacao: correlationId,
+  });
+  if (!validado.ok) return validado.resposta;
 
+  try {
     const {
       domains,
       bitrix_card_id,
       cache_ttl_hours,
       force_refresh,
       company_linkedin_url,
-    } = body ?? {};
+    } = validado.dados;
     const companyLinkedinUrl = str(company_linkedin_url);
     const bitrixCardId = str(bitrix_card_id);
-    if (!Array.isArray(domains) || domains.length === 0) {
-      return errorResponse(correlationId, 400, "missing_domains", "Campo 'domains' obrigatório (array não vazio)");
-    }
     const cleanDomains = Array.from(
       new Set(
         domains
-          .filter((d: unknown) => typeof d === "string" && d.trim().length > 0)
-          .map((d: string) =>
+          .map((d) =>
             d
               .toLowerCase()
               .trim()

@@ -1,4 +1,9 @@
-# Fluxo de Migrações — Supabase CLI / CI
+# Fluxo de Migrações — Supabase Branching e CI
+
+> **Merge na `main` = migration em produção.** Quem aplica é o **Supabase Branching** (integração do Supabase
+> com o GitHub), sem passo de aprovação entre o merge e o banco. O job `apply` de
+> `.github/workflows/db-migrations.yml` é só o caminho manual de recuperação (`workflow_dispatch`).
+> Não mergeie contando que alguém vai aprovar depois. Evidência em `docs/agentes/banco.md`, regra 4.
 
 Este documento é a **única** forma suportada de alterar o schema do banco do
 LUX IA. Não existe endpoint HTTP, edge function ou ferramenta MCP que aplique
@@ -11,69 +16,54 @@ sistema.
 ## 1. Visão geral
 
 ```
- dev local                    Pull Request                    main
-─────────────            ──────────────────────         ──────────────────
- supabase migration new   lint  →  shadow DB  →  plano    plano  →  apply
- supabase db diff         (sem   (Postgres    (dry-run    (prod)   (prod,
- supabase db push --local  banco)  efêmero)     staging)            com
-                                                                   aprovação)
+ dev local                   Pull Request                        merge na main
+─────────────          ─────────────────────────          ─────────────────────────
+ supabase migration new  CI: lint → replay efêmero         Supabase Branching aplica
+ supabase db diff            → plan (não lê o banco)       a migration nova no banco
+ npm run db:verify       Supabase Branching: banco de      de produção
+                         prévia com as migrations novas
 ```
 
-O ambiente **nunca** é escolhido por um input livre. Ele é derivado do gatilho:
+| Gatilho de `db-migrations.yml` | O que acontece                                                        |
+| ------------------------------ | --------------------------------------------------------------------- |
+| `pull_request`                 | Lint + replay em banco efêmero + `plan` (não lê o alvo, ver 3.3)      |
+| `push` em `main`               | Só validação (lint + replay); o job `apply` fica pulado               |
+| `schedule`                     | Regera a imagem de replay usada pelos guardas                         |
+| `workflow_dispatch`            | Regera a imagem; com ambiente escolhido, `apply` manual (recuperação) |
 
-| Gatilho                    | Ambiente     | O que acontece                    |
-| -------------------------- | ------------ | --------------------------------- |
-| `pull_request`             | `staging`    | Lint + replay + **dry-run apenas** |
-| `push` em `main`/`master`  | `production` | Dry-run + **apply** (com aprovação) |
-| `workflow_dispatch`        | escolhido    | Dry-run + apply no ambiente pedido |
-
-Workflow: [`.github/workflows/db-migrations.yml`](../.github/workflows/db-migrations.yml)
+Workflow: [`.github/workflows/db-migrations.yml`](../../.github/workflows/db-migrations.yml)
 
 ---
 
-## 2. Configuração inicial (uma vez)
+## 2. O que o `apply` manual exige
 
-### 2.1 GitHub Environments
+O job `apply` usa o GitHub Environment escolhido (`staging` ou `Production`):
 
-Em **Settings → Environments**, crie dois ambientes: `staging` e `production`.
+| Nome                    | Tipo     | Para que serve                                         |
+| ----------------------- | -------- | ------------------------------------------------------ |
+| `SUPABASE_ACCESS_TOKEN` | secret   | Autenticar o CLI                                       |
+| `SUPABASE_DB_PASSWORD`  | secret   | Senha do banco do projeto daquele ambiente             |
+| `SUPABASE_PROJECT_REF`  | variable | Ref do projeto alvo                                    |
+| `EXPECTED_PROJECT_REF`  | variable | Trava: `check-migration-target.sh` aborta se não bater |
 
-Para **cada** ambiente, configure:
-
-**Secrets** (Settings → Environments → *ambiente* → Environment secrets):
-
-| Secret                  | Onde obter                                                        |
-| ----------------------- | ----------------------------------------------------------------- |
-| `SUPABASE_ACCESS_TOKEN` | Conta Supabase → Access Tokens → *Generate new token*             |
-| `SUPABASE_DB_PASSWORD`  | Senha do banco do projeto **daquele** ambiente                    |
-
-**Variables** (Environment variables — não são secretas):
-
-| Variable                | Valor                                                             |
-| ----------------------- | ----------------------------------------------------------------- |
-| `SUPABASE_PROJECT_REF`  | Ref do projeto Supabase daquele ambiente                          |
-| `EXPECTED_PROJECT_REF`  | (recomendado) o mesmo valor — trava dura contra secret trocado    |
-
-> `EXPECTED_PROJECT_REF` é redundante de propósito. Se alguém copiar os secrets
-> de produção para o ambiente `staging`, o `check-migration-target.sh` aborta
-> antes de qualquer conexão com o banco.
-
-### 2.2 Proteção do ambiente de produção
-
-Em **Settings → Environments → production**, ative:
-
-- ✅ **Required reviewers** — pelo menos 1 pessoa. Sem isso, um merge em `main`
-  aplica DDL em produção sem intervenção humana.
-- ✅ **Deployment branches** → `Selected branches` → `main` (e `master`).
-- ⏱️ Opcional: **Wait timer** de alguns minutos, como janela de cancelamento.
-
-### 2.3 Token com o menor escopo possível
-
-Use um access token dedicado ao CI, não o token pessoal do seu dia a dia.
-Rotacione-o se algum job de CI vazar log com credencial.
+Se o Environment `Production` tem revisor obrigatório é **NÃO VERIFICADO** a partir do repositório (conferir
+em **Settings → Environments**). Essa trava, de qualquer forma, não vale para o caminho do Supabase Branching.
 
 ---
 
 ## 3. Rotina do desenvolvedor
+
+### 3.0 As duas listas obrigatórias
+
+Todo PR que cria função ou tabela mexe também em **dois arquivos de lista**, senão o CI reprova:
+
+| Lista                                           | Quando atualizar                                     | O que acontece se esquecer                                                                                          |
+| ----------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `scripts/sql/security-definer-allowlist.txt`    | toda função `SECURITY DEFINER` executável por `anon` | `check-security-definer.sh` falha; e a lista não pode citar função que já não existe (allowlist zumbi também falha) |
+| `scripts/sql/service-role-missing-baseline.txt` | toda tabela nova que fica `service_role`-only        | `check-function-grants.sh` acusa como regressão de grant                                                            |
+
+O exemplo de [`migration-template.md`](migration-template.md) inclui a guarda por papel `has_org_role` — não
+use só `is_org_member` quando a operação exigir administração.
 
 ### 3.1 Criar uma migration
 
@@ -109,15 +99,23 @@ O CI roda automaticamente:
 
 1. **lint** — nomes, timestamps duplicados, GRANT+RLS obrigatórios, statements proibidos.
 2. **shadow** — aplica todas as migrations do zero num Postgres efêmero e checa drift.
-3. **plan** — `db push --dry-run` contra **staging**, imprimindo exatamente o que seria aplicado.
+3. **plan** — hoje **não lê o banco alvo**: o job não declara Environment nem recebe credencial alguma. As
+   guardas saem só com aviso e o passo que listaria o histórico de migrations é sempre pulado
+   (`SUPABASE_DB_URL` não chega ao job). Verde aqui não significa que o histórico foi comparado. Não faz
+   `db push`.
 
-Nenhum banco real é alterado num PR.
+Fora do workflow, o **Supabase Branching** cria um banco de prévia e aplica nele as migrations novas
+(comentário do `supabase[bot]` na PR). O banco de produção não é alterado por uma PR aberta.
+
+Os guardas do job `Database Guards` (`ci.yml`) e o `tipos-do-banco.yml` (`types.ts` x migrations) também rodam.
+PR com migration fica **aberta para o dono** (`AGENTS.md`, Fluxo Git).
 
 ### 3.4 Merge
 
-Ao mergear em `main`, o job `apply` fica **pendente de aprovação** no ambiente
-`production`. Um reviewer aprova, o `db push` roda, e o histórico final é
-impresso com `supabase migration list --linked`.
+Só o dono mergeia PR com migration. No merge, o Supabase Branching aplica em produção os arquivos **novos**
+(editar uma migration já aplicada não refaz nada). Depois, confirme o resultado no banco (catálogo, retrato
+`docs/contexto/supabase/migrations.md` na branch `contexto` ou uma chamada real): o `success` do workflow não
+prova que aplicou, porque ele não aplica.
 
 ---
 
@@ -134,7 +132,7 @@ Ver [`scripts/check-migrations.sh`](../scripts/check-migrations.sh).
    - `GRANT ... ON public.<tabela> TO ...`
    - `ALTER TABLE public.<tabela> ENABLE ROW LEVEL SECURITY`
 
-   Sem o GRANT, o PostgREST devolve *permission denied* mesmo com RLS correta.
+   Sem o GRANT, o PostgREST devolve _permission denied_ mesmo com RLS correta.
    Sem o RLS, a tabela nasce exposta.
 
 Template mínimo para uma tabela nova, na ordem correta:
@@ -154,27 +152,45 @@ GRANT ALL ON public.exemplo TO service_role;
 
 ALTER TABLE public.exemplo ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "exemplo_org_isolation" ON public.exemplo
-  FOR ALL TO authenticated
-  USING (public.is_org_member(organization_id, auth.uid()))
-  WITH CHECK (public.is_org_member(organization_id, auth.uid()));
+-- Uma política por operação, sem FOR ALL: políticas permissivas se somam (OR).
+-- Ler: qualquer membro, inclusive viewer.
+CREATE POLICY "exemplo_select_org" ON public.exemplo
+  FOR SELECT TO authenticated
+  USING (public.is_org_member(organization_id, auth.uid()));
+
+-- Criar e alterar: de sdr para cima (viewer fica de fora).
+CREATE POLICY "exemplo_insert_org" ON public.exemplo
+  FOR INSERT TO authenticated
+  WITH CHECK (public.has_org_role(organization_id, auth.uid(), 'sdr'));
+
+CREATE POLICY "exemplo_update_org" ON public.exemplo
+  FOR UPDATE TO authenticated
+  USING (public.has_org_role(organization_id, auth.uid(), 'sdr'))
+  WITH CHECK (public.has_org_role(organization_id, auth.uid(), 'sdr'));
+
+-- Apagar: só admin.
+CREATE POLICY "exemplo_delete_admin" ON public.exemplo
+  FOR DELETE TO authenticated
+  USING (public.has_org_role(organization_id, auth.uid(), 'admin'));
 ```
+
+O papel mínimo de escrita é decisão de cada tabela; o exemplo completo está em
+[`migration-template.md`](migration-template.md).
 
 ---
 
 ## 5. Runbook de incidentes
 
-### Migration falhou no meio do `db push` em produção
+### Migration não foi aplicada ou falhou em produção
 
-O Postgres roda cada arquivo em transação, então uma migration que falha não
-deixa DDL parcial — mas ela **não** é registrada em
-`supabase_migrations.schema_migrations`. Passos:
+O Postgres roda cada arquivo em transação, então uma migration que falha não deixa DDL parcial — e **não** é
+registrada em `supabase_migrations.schema_migrations`. Passos:
 
-1. Leia o erro no log do job `apply`.
-2. Corrija o SQL **numa nova migration** ou corrigindo o arquivo que falhou
-   (ele ainda não foi registrado, então editá-lo é seguro).
-3. Abra um novo PR. Não rode `db push` manualmente da sua máquina — isso pula
-   as guardas e o registro de aprovação.
+1. Leia o erro no comentário/check do `supabase[bot]` na PR ou nos logs do projeto no painel do Supabase.
+2. Corrija numa nova PR (nova migration; editar o arquivo só é seguro se ele não foi registrado em lugar
+   nenhum, nem no banco de prévia).
+3. Se for preciso reaplicar o que está na `main`, use o `apply` manual (`workflow_dispatch`, ambiente
+   `Production`). Não rode `db push` da sua máquina — isso pula as guardas.
 
 ### Histórico local e remoto divergiram
 
@@ -202,7 +218,5 @@ afetados.
   migrations. O servidor MCP do app tem apenas ferramentas de leitura,
   parametrizadas e sob o token do usuário (RLS por organização).
 - **Não guarda `SUPABASE_SERVICE_ROLE_KEY` nem a URL direta do banco no
-  repositório.** As credenciais de migração vivem só nos GitHub Environments e
-  só o runner de CI as vê.
-- **Não permite aplicar em produção sem revisão humana**, por construção
-  (Required reviewers no Environment).
+  repositório.** Credenciais ficam em secrets do GitHub, nunca em arquivo versionado.
+- **Não tem aprovação entre o merge e o banco.** A revisão acontece antes: a PR com migration é do dono.

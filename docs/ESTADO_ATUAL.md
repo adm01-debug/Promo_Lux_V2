@@ -1,12 +1,62 @@
 # ESTADO ATUAL DO SISTEMA — LUX IA
 
-> **Auditoria de estado.** O que o sistema **deveria** fazer × o que **de fato** está implementado e rodando.
-> **Data desta revisão:** 2026-11-21 · **Commit auditado:** `7e2e6d28` · **Projeto Supabase:** `pttzwlbidamibjssqiqb`
-> **Repositório:** `adm01-debug/Promo_Lux_V2`
+> **Auditoria de estado.** O que o sistema **deveria** fazer — o que **de fato** está implementado e rodando.
+> **Retrato vivo:** 2026-01-02 — **Projeto Supabase:** `pttzwlbidamibjssqiqb` — **Repositório:** `adm01-debug/Promo_Lux_V2`.
+> Os números de código foram medidos no repositório nesta data; os de banco, no snapshot da branch `contexto`
+> (`docs/contexto/supabase/snapshot.json`, gerado a cada 10 min pelo workflow `contexto`).
 >
-> **Esta é uma revisão por medição direta.** Todo número abaixo foi lido de produção (Management API + queries) ou do repositório nesta data. O documento anterior era de **2026-08-16** (`890c18d`) e vários dos seus riscos 🔴 **já não existem**. A seção 8 registra o que mudou, item a item, para não se perder o histórico.
+> **Revisões anteriores:** 2026-11-21 (`7e2e6d28`) e 2026-08-16 (`890c18d`). As seções 3 a 10 ainda são o
+> texto da revisão de 2026-11-21; onde houver número, ele é daquela data.
 
 ---
+
+## 1. Veredito em uma tela
+
+O LUX IA **não é um protótipo e não está em estado de emergência**. Medido em **2026-01-02**:
+
+- **129.247 linhas** em `src/` (**861 arquivos TS/TSX**) e **310 arquivos TS** em `supabase/functions/` (**81 pastas**).
+- **502 migrations** versionadas em `supabase/migrations/`.
+- **164 tabelas** em `public`, **1.984 colunas**, **404 policies** cobrindo **145** tabelas; as 19 sem policy são
+  **7 tabelas internas** (`service_role`-only) mais **12 views** de leitura — nenhuma exposta a `anon`.
+- **405 arquivos de teste**; **2.970 testes** passando.
+- **8 extensões** instaladas — lista em §2 e em `docs/DATA_DICTIONARY.md`.
+
+**Tradução para decisão:** a fundação (CI, ledger, migrations íntegras, testes, RLS) **está no lugar**. O que
+resta é fechar as etapas do plano de execução que dependem de decisão de negócio e de autorização para
+DDL em produção.
+
+---
+
+## 2. Contagem honesta
+
+Tudo medido em **2026-01-02**. A coluna "fonte" diz onde cada número foi lido — nenhum foi estimado.
+
+| Dimensão | Medido | Fonte |
+|---|---:|---|
+| Arquivos TS/TSX em `src/` | **861** | `find src -name '*.ts' -o -name '*.tsx'` |
+| Linhas em `src/` | **129.247** | `wc -l` sobre os mesmos arquivos |
+| Pastas em `supabase/functions/` | **81** | `find supabase/functions -maxdepth 1 -type d` |
+| Arquivos TS em `supabase/functions/` | **310** | `find supabase/functions -name '*.ts'` |
+| Migrations versionadas | **502** | `ls supabase/migrations/*.sql` |
+| Arquivos de teste | **405** | `*.test.ts(x)` / `*.spec.ts(x)` |
+| Testes passando | **2.970** | `npx vitest run` |
+| Tabelas em `public` | **164** | `docs/contexto/supabase/snapshot.json` (branch `contexto`) |
+| Colunas em `public` | **1.984** | idem |
+| Policies | **404**, cobrindo **145** tabelas | idem |
+| Sem policy | **19** = 7 tabelas `service_role`-only + 12 views | idem |
+| Extensões instaladas | **8** | idem |
+
+**Como ler isso:** as 19 sem policy não são falha de RLS — são tabelas de trabalho do servidor
+(`service_role`-only, que negam tudo para `anon`/`authenticated`) e views de leitura. O que importa é que **nenhuma tabela exposta ao cliente ficou sem
+policy**. O dicionário de dados (`docs/DATA_DICTIONARY.md`) descreve cada uma.
+
+---
+
+> **Revisão anterior (2026-11-21, commit `7e2e6d28`), preservada como histórico.** Os números dela não
+> descrevem o sistema hoje; servem para rastrear o que mudou desde então.
+
+<details>
+<summary>Revisão de 2026-11-21 — texto original</summary>
 
 ## 1. Veredito em uma tela
 
@@ -28,26 +78,7 @@ O LUX IA **não é um protótipo e não está em estado de emergência**. Medido
 
 ---
 
-## 2. Contagem honesta
-
-| Dimensão | Medido hoje | Como foi medido |
-|---|---:|---|
-| Tabelas com RLS | **96 / 96 (100%)** | `pg_class.relrowsecurity` |
-| Tabelas com RLS e nenhuma policy | **0** | `pg_policy` |
-| Edge Functions em produção | **59** | `GET /v1/projects/{ref}/functions` |
-| Functions órfãs (produção sem fonte no repo) | **0** | comparação por slug |
-| Migrations versionadas | **220** | `supabase/migrations/*.sql` |
-| Migrations no ledger | **220** | `supabase_migrations.schema_migrations` |
-| Migrations ilegíveis / em base64 | **0** | varredura byte a byte |
-| Jobs de cron ativos | **30** de 32 | `cron.job` |
-| Execuções de cron (30 d) | **293.319 succeeded / 0 failed** | `cron.job_run_details` |
-| Testes automatizados | **1.313 passed / 143 arquivos** | `npx vitest run` |
-| `tsc --noEmit` | **exit 0** | CI + local |
-| eslint | **21 errors** (0 warnings) — herdados de 4 arquivos de `scripts/` e `supabase/functions/`, não de `src/` | `npx eslint .` |
-| `vite build` | **OK (15,25 s)** | local |
-| Views na UI | **23 registradas** em `src/lib/viewRegistry.ts` | leitura do arquivo |
-
----
+</details>
 
 ## 3. Riscos remanescentes, por gravidade
 
@@ -170,6 +201,9 @@ Comparação item a item com o documento anterior (`890c18d`). Nenhum destes é 
 ---
 
 ## 9. Critério de pronto — autoavaliação honesta
+
+> **Histórico (revisão de 2026-11-21).** Os números desta tabela são daquela data; os de hoje estão nas
+> seções 1 e 2, no topo.
 
 | Critério | Estado |
 |---|---|

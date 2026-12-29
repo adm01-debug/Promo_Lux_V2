@@ -21,6 +21,8 @@
 #      A guarda por nome pula a criação quando já existe policy com o mesmo
 #      nome e regra diferente, então o estado final depende do que o banco já
 #      tinha. O padrão correto é `DROP POLICY IF EXISTS` + `CREATE POLICY`.
+#   8. Nenhuma migration nova escreve endereço de projeto Supabase fora de
+#      comentário (A-141): rotina agendada usa public.chamar_edge().
 # ---------------------------------------------------------------------------
 set -uo pipefail
 
@@ -199,6 +201,18 @@ for f in "${FILES[@]}"; do
   FLAT=$(sed 's/--.*$//' "$f" | tr '\n' ' ')
   if echo "$FLAT" | grep -qiE 'IF[[:space:]]+NOT[[:space:]]+EXISTS[^;]{0,200}pg_policies[^;]{0,200}policyname'; then
     fail_if_new "$ts" "$base: guarda por nome de policy (IF NOT EXISTS sobre pg_policies/policyname) — use DROP POLICY IF EXISTS + CREATE POLICY."
+  fi
+done
+
+# --- 8: sem endereco de projeto Supabase escrito na migration ----------------
+# A-141: endereco da producao no comando do cron faz toda copia do banco chamar a
+# producao. Rotina agendada usa public.chamar_edge('<funcao>', corpo), que le o
+# endereco do Vault. As migrations ja aplicadas ate 20261225120000 viram aviso.
+for f in "${FILES[@]}"; do
+  base=$(basename "$f")
+  ts=$(echo "$base" | cut -c1-14)
+  if sed 's/--.*$//' "$f" | grep -qiE 'pttzwlbidamibjssqiqb|[a-z0-9]{20}\.supabase\.(co|in)'; then
+    BASELINE=20261225120001 fail_if_new "$ts" "$base: endereco de projeto Supabase escrito na migration — use public.chamar_edge() (endereco vem do Vault)."
   fi
 done
 

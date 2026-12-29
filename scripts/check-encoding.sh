@@ -14,6 +14,10 @@
 #   UTF-8 C3 82 ("Â") seguido de C2 80..C2 BF  -> idem, tipico de "Â "
 #   UTF-8 E2 80 9x gravado em duplicidade         -> travessao/aspas "â€""
 #
+# E148 (achado A-179): em .md tambem reprova caractere de controle fora de tab e
+# quebra de linha. Nasce de escape interpretado na gravacao (`r, `b, `v do
+# PowerShell) ou de byte trocado, e o padrao de mojibake acima nao o enxerga.
+#
 # Uso: bash scripts/check-encoding.sh
 # Saida: 0 sem achado; 1 com ::error:: listando arquivo:linha.
 set -u
@@ -22,6 +26,9 @@ RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$RAIZ" || exit 1
 
 MOJIBAKE='Ã[\x{0080}-\x{00bf}]|Â[\x{0080}-\x{00bf}]|â€[\x{0093}\x{0094}\x{0099}\x{009c}\x{009d}]'
+
+# CR so vale antes da quebra de linha (arquivo CRLF).
+CONTROLE='[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]|\r(?!$)'
 
 FALHOU=0
 ARQUIVOS_COM_FALHA=0
@@ -52,6 +59,19 @@ while IFS= read -r arquivo; do
     ARQUIVOS_COM_FALHA=$((ARQUIVOS_COM_FALHA + 1))
     FALHOU=1
   fi
+
+  # 3) Caractere de controle em .md.
+  case "$arquivo" in
+    *.md) ;;
+    *) continue ;;
+  esac
+  LINHAS=$(LC_ALL=C grep -naP "$CONTROLE" "$arquivo" | cut -d: -f1)
+  [ -n "$LINHAS" ] || continue
+  for NUM in $LINHAS; do
+    echo "::error file=$arquivo,line=$NUM::caractere de controle no texto (so tab e quebra de linha)"
+  done
+  ARQUIVOS_COM_FALHA=$((ARQUIVOS_COM_FALHA + 1))
+  FALHOU=1
 done <<< "$(git ls-files \
   'src/*.ts' 'src/*.tsx' 'src/*.css' \
   'supabase/*.ts' 'supabase/*.sql' \

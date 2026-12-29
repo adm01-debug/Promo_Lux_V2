@@ -6,7 +6,8 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsPara } from "../_shared/cors.ts";
-import { z } from "https://esm.sh/zod@3.23.8";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoScrapeEnqueue } from "./schema.ts";
 import {
   checkFunctionRateLimit,
   rateLimitResponseBody,
@@ -19,22 +20,6 @@ const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 // Etapa 232: teto por hora e por organizacao. Cada tarefa enfileirada aqui
 // vira raspagem paga no worker. Comecar folgado e apertar com o consumo real.
 const LIMITE_POR_HORA = 300;
-
-const BodySchema = z.object({
-  url: z.string().url().refine((u) => u.startsWith("http://") || u.startsWith("https://"), {
-    message: "URL deve ser http(s)",
-  }),
-  formats: z.array(z.enum(["markdown", "html", "links"])).min(1).max(3).default(["markdown"]),
-  extract_schema: z.record(z.unknown()).optional(),
-  wait_for_ms: z.number().int().min(0).max(15000).default(0),
-  max_bytes: z.number().int().min(1024).max(10 * 1024 * 1024).default(2 * 1024 * 1024),
-  priority: z.number().int().min(0).max(10).default(0),
-  // SLA opcional (segundos). Se omitido é derivado abaixo por heurística.
-  sla_seconds: z.number().int().min(10).max(3600).optional(),
-  // Organizacao ativa na tela. Opcional para nao quebrar clientes antigos: sem
-  // ela o comportamento anterior e mantido (org default do usuario).
-  organization_id: z.string().uuid().optional(),
-});
 
 /**
  * Deriva SLA para uma tarefa de scrape web a partir do payload.
@@ -72,15 +57,12 @@ Deno.serve(async (req) => {
   if (authErr || !userData.user) return json(401, { error: "invalid_token" }, req);
   const user = userData.user;
 
-  let raw: unknown;
-  try {
-    raw = await req.json();
-  } catch {
-    return json(400, { error: "invalid_json" }, req);
-  }
-  const parsed = BodySchema.safeParse(raw);
-  if (!parsed.success) return json(400, { error: "invalid_body", details: parsed.error.flatten() }, req);
-  const body = parsed.data;
+  const validado = await validarCorpo(req, CorpoScrapeEnqueue, {
+    escopo: "web-scrape-enqueue",
+    headers: corsPara(req),
+  });
+  if (!validado.ok) return validado.resposta;
+  const body = validado.dados;
 
   // A organizacao ativa da tela vem no corpo: resolver pela primeira associacao
   // do usuario cobrava a raspagem da conta errada. Sem ela, mantem o default.

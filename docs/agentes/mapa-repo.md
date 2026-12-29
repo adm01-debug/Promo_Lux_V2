@@ -6,34 +6,33 @@ Ler quando precisar saber onde fica algo antes de buscar por texto.
 
 | Precisa de | Leia |
 |---|---|
-| **O que está vivo × o que é fachada — antes de qualquer tarefa** | **`docs/ESTADO_ATUAL.md`** (índice executivo, 156 funcionalidades classificadas com evidência) |
+| **O que está vivo × o que é fachada — antes de qualquer tarefa** | **`docs/ESTADO_ATUAL.md`** (índice executivo, com evidência) |
 | Evidência por dimensão (front, edge, dados, integrações, infra) | `docs/estado/01-frontend.md` · `02-backend-edge-functions.md` · `03-dados-e-runtime.md` · `04-integracoes.md` · `05-infra-ci-testes.md` |
 | Qual banco, migrations, ledger, RLS | `AGENTS.md` + `docs/agentes/banco.md` |
 | Deploy, env vars, domínio | `docs/agentes/lovable-deploy.md` |
 | Estado do CI, workflows, perímetro do GitHub | `docs/agentes/github-ci.md` |
-| Integrações externas (GMaps, Lusha, CNPJá, Apify/Hiker, Bitrix, Apollo, OAuth de e-mail) | `docs/agentes/servicos-externos.md` + `docs/estado/04-integracoes.md` |
+| Integrações externas (GMaps, Lusha, CNPJá, HikerAPI, Apollo, CRMs, WhatsApp/SMS, e-mail e agenda) | `docs/agentes/servicos-externos.md` + `docs/estado/04-integracoes.md` |
 | Regras de negócio que o código não deixa óbvio | `docs/agentes/regras-dominio.md` |
-| Decisões de arquitetura | `docs/adr/` (29 ADRs) |
+| Decisões de arquitetura | `docs/adr/` |
 | Runbooks operacionais | `docs/runbooks/` (`migrations.md`, `migration-template.md`, `disaster-recovery.md`) |
 | Histórico, auditorias e planos antigos | `docs/AUDITORIA_*.md`, `docs/GAPS-ENTERPRISE.md`, `docs/auditoria-backend-2026-07-12.md` — contexto, **não** fonte de verdade |
 
-**O `README.md` está defasado** — anuncia "12 tabelas" e 4 edge functions; a realidade medida é 95 tabelas
-e 59 pastas em `supabase/functions/` (`docs/estado/03-dados-e-runtime.md` §1). Use-o para entender a
-intenção do produto, nunca para afirmar estado.
+**O `README.md` é visão geral** do produto. Use-o para entender a intenção, nunca para afirmar estado:
+contagens de hoje ficam em `docs/contexto/supabase/README.md` (branch `contexto`).
 
 ## Mapa rápido
 
 | Onde | O que tem |
 |---|---|
-| `src/` | front Vite + React 19: `components/lux/` (telas por domínio), `components/ui/` (shadcn), `components/auth/`, `components/automation/`, `hooks/` (73 arquivos), `pages/` (9 rotas), `lib/`, `contexts/AuthContext.tsx` |
+| `src/` | front Vite + React 19: `components/lux/` (telas por domínio), `components/ui/` (shadcn), `components/auth/`, `components/automation/`, `hooks/`, `pages/`, `lib/`, `contexts/AuthContext.tsx` |
 | `src/integrations/supabase/` | `client.ts` e `types.ts` (**gerados — não editar à mão**) e `withOrg.ts`, a camada de isolamento multi-tenant |
-| `supabase/functions/` | 58 edge functions Deno + `_shared/` (clientes de integração, `org-membership.ts`, `ssrf-guard.ts`, `schemas.ts` Zod, `circuit-breaker.ts`, `rlsTableRegistry.ts`) |
+| `supabase/functions/` | Edge functions Deno (contagem: `find supabase/functions -maxdepth 1 -type d | wc -l`) + `_shared/` (clientes de integração, `org-membership.ts`, `ssrf-guard.ts`, `schemas.ts` Zod, `circuit-breaker.ts`, `rlsTableRegistry.ts`) |
 | `supabase/functions/mcp/` | servidor MCP do próprio produto (5 tools de leitura); manifesto em `.lovable/mcp/manifest.json` |
-| `supabase/migrations/` | 212 arquivos `.sql`; **4 corrompidos em base64** e sem ledger no banco (ver `banco.md`) |
-| `supabase/config.toml` | `verify_jwt` por função — e um `project_id` divergente do projeto vivo (ver `banco.md`) |
-| `e2e/` | 20 specs Playwright + `helpers/` (`auth.ts`, `supabase.ts`, `lushaMocks.ts`, `selectors.ts`) e `fixtures/companies.json` |
+| `supabase/migrations/` | Migrations `.sql` (contagem: `ls supabase/migrations/*.sql | wc -l`), **todas em SQL legível**, aplicadas em produção pelo Supabase Branching no merge em `main`, com ledger `supabase_migrations.schema_migrations` (ver `banco.md`) |
+| `supabase/config.toml` | `verify_jwt` por função e o `project_id` do projeto oficial |
+| `e2e/` | specs Playwright + `helpers/` (`auth.ts`, `supabase.ts`, `lushaMocks.ts`, `selectors.ts`) e `fixtures/companies.json` |
 | `scripts/` | guards de banco (`check-*.sh`), SQL dos guards em `scripts/sql/`, geradores de relatório (`gen-*.ts`), `generate-audit-pdf.ts`, `seed_promo_brindes.sql` |
-| `scripts/ci/` | guardas que você pode rodar antes do PR (`check-claude-md-integrity.mjs`) |
+| `scripts/ci/` | guardas que você pode rodar antes do PR (`check-claude-md-integrity.mjs`, `check-changelog.mjs`) |
 | `scripts/graphify/` | setup do grafo de código (ver README da pasta) |
 | `.lovable/` | `plan.md`, `memory/design/tokens.md`, `mcp/manifest.json` — artefatos da plataforma |
 
@@ -46,10 +45,9 @@ bundle). Os scripts já existentes na raiz de `scripts/` são legado — não re
 
 ## Comandos
 
-O repo tem **`package-lock.json`, `bun.lock` e `bun.lockb`** ao mesmo tempo. O CI instala com
-`npm install --legacy-peer-deps` (sem a flag, `ERESOLVE` aborta: a árvore declara peer ranges de React
-17/18 e date-fns 2/3) e o hook `pre-commit` usa `bun`. Para reproduzir o CI, use npm; para reproduzir o
-hook, bun.
+npm é o gerenciador oficial (só há `package-lock.json`). O CI instala com `npm ci --legacy-peer-deps` (sem
+a flag, `ERESOLVE` aborta: a árvore declara peer ranges de React 17/18 e date-fns 2/3); use o mesmo comando
+para reproduzir o CI. Detalhe em `github-ci.md`.
 
 - testes unitários só do que você tocou: `npx vitest run <caminho>` — dois projetos em `vitest.config.ts`:
   `app` (jsdom, `src/**`) e `edge` (node, `supabase/functions/**/__tests__/**`);
@@ -61,11 +59,10 @@ hook, bun.
 - banco local: `npm run db:start`, `npm run db:reset`, `npm run db:lint`, `npm run db:plan` (dry-run),
   `npm run db:status`;
 - guards de banco: `npm run test:grants`, `npm run test:audit-triggers`,
-  `bash scripts/check-security-definer.sh`, `bash scripts/check-queue-kind-coverage.sh` — **todos saem
-  verdes sem `SUPABASE_DB_URL`** (ver `github-ci.md` §armadilhas);
+  `bash scripts/check-security-definer.sh`, `bash scripts/check-queue-kind-coverage.sh` — sem
+  `SUPABASE_DB_URL` **saem com 0 sem consultar fora do CI** e falham no CI (`scripts/_db-guard.sh`);
 - integridade das instruções de agente: `node scripts/ci/check-claude-md-integrity.mjs`;
-- hook do husky: só `pre-commit` (`bun run lint && bunx tsc --noEmit -p tsconfig.app.json && bun run test`). **Não há
-  `commit-msg`** — o `commitlint` instalado não é executado por nada.
+- hooks do husky: `pre-commit` (lint-staged) e `commit-msg` (commitlint, config em `commitlint.config.cjs`).
 
 ## Grafo de código (graphify) — detalhes
 

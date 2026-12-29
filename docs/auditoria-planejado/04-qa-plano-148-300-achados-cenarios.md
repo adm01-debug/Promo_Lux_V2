@@ -9,7 +9,7 @@
 > **Antes de executar qualquer etapa deste plano, leia:**
 > 1. `docs/auditoria-planejado/10-situacao-real-dos-achados-2026-12-12.md` — achados reclassificados com
 >    evidência conferida **em produção**.
-> 2. `docs/qa/05-PROGRESSO.md` — status vivo (hoje: 300 de 300 etapas concluídas).
+> 2. `docs/qa/05-PROGRESSO.md` — status vivo (hoje: 300 de 300 etapas concluídas — leia a [errata](../qa/05-PROGRESSO.md) antes de usar o número).
 >
 > Em caso de divergência, vale o que estiver verificado em produção.
 

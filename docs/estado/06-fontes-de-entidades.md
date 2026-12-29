@@ -170,13 +170,13 @@ Regras que o espelho obedece:
 - **Sync não apaga o que a origem não devolveu por falha.** Se a rotina falhar
   no meio, a última sincronização válida permanece; nunca "zerar e repovoar".
 
-## Como o espelho está implementado (2026-12-07)
+## Como o espelho está implementado (2026-12-07, estado conferido em 2026-01-02)
 
 O desenho acima saiu do papel. O que existe hoje, medido:
 
 | Peça                 | Onde                                                                | Estado                                                                                           |
 | -------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Tabelas do espelho   | `supabase/migrations/20261207260000_espelho_contatos_da_origem.sql` | Escrita e validada em produção com rollback; **não aplicada** (DDL depende da aprovação do dono) |
+| Tabelas do espelho   | `supabase/migrations/20261207260000_espelho_contatos_da_origem.sql` | **Aplicada** em produção (versão `20261207260000` no ledger `supabase_migrations.schema_migrations`, conferida em 2026-01-02; as 5 tabelas `mirror_*` existem em `public`) |
 | Rotina de cópia      | `supabase/functions/sync-espelho/index.ts`                          | Escrita, `deno check` e `eslint` limpos, lint do repo OK, 6 testes verdes                        |
 | Registro da function | `supabase/config.toml` (`[functions.sync-espelho]`)                 | `verify_jwt = false`, com o gate no código (cron key ou admin)                                   |
 
