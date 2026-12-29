@@ -13,6 +13,7 @@ import {
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoDecisores } from "./schema.ts";
+import { limparDadoPessoalProfundo } from "../_shared/limpar-dado-pessoal.ts";
 
 const LUSHA_API_KEY = Deno.env.get("LUSHA_API_KEY") ?? "";
 const LUSHA_API_URL = "https://api.lusha.com/v3/contacts/decision-makers";
@@ -48,14 +49,15 @@ function corsHeadersFor(req: Request) {
 // ── Logger estruturado (JSON em stdout — consumido pelo Edge Function Logs) ──
 type LogLevel = "debug" | "info" | "warn" | "error";
 function log(level: LogLevel, correlationId: string, event: string, fields: Record<string, unknown> = {}) {
-  const line = JSON.stringify({
+  // E178: telefone, e-mail, CPF/CNPJ e token nao podem chegar ao painel de log.
+  const line = JSON.stringify(limparDadoPessoalProfundo({
     ts: new Date().toISOString(),
     level,
     fn: FUNCTION_NAME,
     correlation_id: correlationId,
     event,
     ...fields,
-  });
+  }));
   if (level === "error") console.error(line);
   else if (level === "warn") console.warn(line);
   else console.log(line);

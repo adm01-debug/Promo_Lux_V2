@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
 import { classificarCookie } from "./saude.ts";
+import { limparDadoPessoalProfundo } from "../_shared/limpar-dado-pessoal.ts";
 
 // ── CORS restrito ──
 const ALLOWED_ORIGINS = [
