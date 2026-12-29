@@ -10,7 +10,7 @@ E008,Conciliar as funções que decidem o vínculo do membro,1,A-015,migration,R
 E009,Barrar no CI função de vínculo diferente da versão oficial,1,A-015,ci,R3,M,E008,E006 E012 E013 E015,,sim,pendente,,,,
 E010,Restringir 5 funções de plataforma e esconder as telas de quem não pode,1,A-014,migration,R3,P,E001,E006 E012 E013 E015,,sim,pendente,,,,
 E011,"Exigir segundo fator para as ações de administrador, com aviso na tela",1,A-009,migration,R3,M,E010,E006 E017 E019 E024,,sim,pendente,,,,
-E012,Travar na matriz as linhas que não obedecem à matriz,1,A-008,front,R1,P,E001,E007 E008 E009 E010,D12,não,pendente,,,,
+E012,Travar na matriz as linhas que não obedecem à matriz,1,A-008,front,R1,P,E001,E007 E008 E009 E010,D12,não,concluida,claude,#888(ancora),,2026-01-04
 E013,Fazer as funções do servidor obedecerem à matriz de permissões,1,A-008,edge,R3,M,E012,E007 E008 E009 E010,D12,sim,pendente,,,,
 E014,Aplicar a matriz de permissões nas tabelas de automação e raspagem,1,A-008,migration,R3,M,E013,E017 E019 E024 E027,D12,sim,pendente,,,,
 E015,"Respeitar a empresa ativa em Lusha, mensagens, e-mail em lote, agenda e push",1,A-017,edge,R2,M,E006,E007 E008 E009 E010,,não,pendente,,,,
@@ -52,7 +52,7 @@ E050,Proteger as exportações de planilha contra fórmula embutida,2,A-089,edge
 E051,"Guardar a preferência de aviso do Oráculo na conta, não no navegador",2,A-058,front,R1,P,E001,E048 E049 E050 E052,,não,concluida,claude,#888,,2026-01-04
 E052,Desmarcar empresas enriquecidas sem dado e registrar as consultas de CNPJ,2,A-113,dado,R3,P,E004,E048 E049 E050 E051,D18,sim,pendente,,,,
 E053,Gravar a empresa do usuário no histórico de busca de decisores,2,A-183,migration,R3,P,E001,E054 E055 E056,,sim,concluida,claude,#812,,2026-01-04
-E054,Trocar o logotipo que nunca carrega por iniciais da empresa,2,I05-I15,front,R1,P,E001,E053 E055 E056,,não,pendente,,,,
+E054,Trocar o logotipo que nunca carrega por iniciais da empresa,2,I05-I15,front,R1,P,E001,E053 E055 E056,,não,concluida,claude,#893,,2026-01-04
 E055,Provar a análise de ligação com uma ligação real e decidir o limite,2,G02-I5,verificação,R2,M,E006,E053 E054 E056,,não,pendente,,,,
 E056,Cadastrar a primeira meta e conferir ranking e previsão com venda real,2,A-118,config,R1,P,E001,E053 E054 E055,D17,não,pendente,,,,
 E057,"Verificar a onda 2 em produção: sino, cancelar busca, painel, planilha exportada e lixeira",2,onda 2,verificação,R0,P,E034–E056,,,não,pendente,,,,
@@ -99,7 +99,7 @@ E097,Remover 9 funções e tipos sem uso dos dados e papéis,4,O23-staleCronName
 E098,Avisar no CI quando surgir exportação sem uso,4,A-110,ci,R3,P,E097,E099 E100 E101 E102,,sim,pendente,,,,
 E099,"Ligar 3 recursos prontos: dia do aquecimento, empresa no contato e atalho Avançar",4,O23-WarmupState O23-companyNome O23-atalho-avancar,front,R1,P,E001,E096 E097 E098 E100,,nao,concluida,claude,804,2026-12-26,
 E100,Mostrar a linha do tempo no cartão do contato,4,G02-B3,front,R1,M,E001,E096 E097 E098 E099,,não,pendente,,,,
-E101,Filtrar empresas sem CNPJ e reenriquecer quando ele for preenchido,4,G02-D8,front,R1,P,E001,E096 E097 E098 E102,,não,concluida,,#882,,2026-12-26
+E101,Filtrar empresas sem CNPJ e reenriquecer quando ele for preenchido,4,G02-D8,front,R1,P,E001,E096 E097 E098 E102,,não,concluida,claude,#897,,2026-01-04
 E102,Permitir arrastar os passos da automação,4,G02-E1,front,R1,P,E041,E096 E097 E098 E101,,não,pendente,,,,
 E103,Reordenar etapas do funil e marcar ganho ou perdido na tela,4,G02-F3,front,R1,P,E001,E104 E105 E107 E108,,não,concluida,,#796,,2026-12-26
 E101,Filtrar empresas sem CNPJ e reenriquecer quando ele for preenchido,4,G02-D8,front,R1,P,E001,E096 E097 E098 E102,,não,pendente,,,,
