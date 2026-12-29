@@ -12,7 +12,8 @@ import listDecisionMakersTool from "./tools/list-decision-makers";
  * issuer, RFC 8414 §3.3). `import.meta.env` é inlined pelo Vite em build time,
  * mantendo este módulo import-safe (sem leitura de env em runtime).
  */
-const projectRef = import.meta.env.VITE_SUPABASE_PROJECT_ID ?? "project-ref-unset";
+const projectRef =
+  import.meta.env.VITE_SUPABASE_PROJECT_ID ?? "pttzwlbidamibjssqiqb";
 
 export default defineMcp({
   name: "lux-ia-mcp",
