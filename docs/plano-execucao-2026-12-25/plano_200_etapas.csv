@@ -49,7 +49,7 @@ E047,Traduzir avisos em inglês e corrigir acentos quebrados,2,A-109,front,R1,P,
 E048,Corrigir a leitura da fila no painel do Instagram,2,I05-A3,front,R1,P,E001,E049 E050 E051 E052,,não,concluida,claude,,ja na main antes do plano,2026-12-26
 E049,Abrir o contato e a automação achados pelo Ctrl+K,2,A-090,front,R1,P,E001,E048 E050 E051 E052,,não,concluida,claude,,ja na main antes do plano,2026-12-26
 E050,Proteger as exportações de planilha contra fórmula embutida,2,A-089,edge,R2,P,E001,E048 E049 E051 E052,,não,concluida,,(codigo na main),,
-E051,"Guardar a preferência de aviso do Oráculo na conta, não no navegador",2,A-058,front,R1,P,E001,E048 E049 E050 E052,,não,pendente,,,,
+E051,"Guardar a preferência de aviso do Oráculo na conta, não no navegador",2,A-058,front,R1,P,E001,E048 E049 E050 E052,,não,concluida,claude,#888,,2026-01-04
 E052,Desmarcar empresas enriquecidas sem dado e registrar as consultas de CNPJ,2,A-113,dado,R3,P,E004,E048 E049 E050 E051,D18,sim,pendente,,,,
 E053,Gravar a empresa do usuário no histórico de busca de decisores,2,A-183,migration,R3,P,E001,E054 E055 E056,,sim,concluida,claude,#812,,2026-01-04
 E054,Trocar o logotipo que nunca carrega por iniciais da empresa,2,I05-I15,front,R1,P,E001,E053 E055 E056,,não,pendente,,,,

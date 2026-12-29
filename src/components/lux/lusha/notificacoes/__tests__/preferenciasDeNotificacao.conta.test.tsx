@@ -1,0 +1,88 @@
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { renderHook, waitFor } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  DEFAULT_NOTIF_PREFS,
+  NOTIF_PREFS_CHAVE_CONTA,
+  NOTIF_PREFS_KEY,
+  useNotificacoesDeBusca,
+} from "../preferenciasDeNotificacao";
+
+// E051: a preferência do Oráculo tem de acompanhar a conta, não o navegador.
+const banco = vi.hoisted(() => ({
+  prefs: {} as Record<string, unknown> | null,
+  gravacoes: [] as Record<string, unknown>[],
+}));
+
+vi.mock("@/integrations/supabase/client", () => {
+  const encadeavel = (valor: unknown) => {
+    const p: Record<string, unknown> = {};
+    p.eq = () => p;
+    p.maybeSingle = () => Promise.resolve({ data: valor, error: null });
+    p.select = () => p;
+    p.then = (ok: (v: unknown) => unknown, no: (e: unknown) => unknown) =>
+      Promise.resolve({ data: [{ id: "u1" }], error: null }).then(ok, no);
+    return p;
+  };
+  return {
+    supabase: {
+      auth: { getUser: async () => ({ data: { user: { id: "u1" } } }) },
+      from: () => ({
+        select: () => encadeavel(banco.prefs === null ? null : { notification_prefs: banco.prefs }),
+        update: (valores: { notification_prefs: Record<string, unknown> }) => {
+          banco.gravacoes.push(valores.notification_prefs);
+          banco.prefs = valores.notification_prefs;
+          return encadeavel(null);
+        },
+      }),
+    },
+  };
+});
+vi.mock("@/hooks/use-toast", () => ({
+  toast: vi.fn(),
+  useToast: () => ({ toast: vi.fn() }),
+}));
+
+const envolver =
+  (qc: QueryClient) =>
+  ({ children }: { children: ReactNode }) =>
+    <QueryClientProvider client={qc}>{children}</QueryClientProvider>;
+
+describe("preferências do Oráculo na conta (E051)", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    banco.prefs = null;
+    banco.gravacoes = [];
+  });
+
+  it("migra o valor que estava só no navegador para a conta", async () => {
+    const antigo = { ...DEFAULT_NOTIF_PREFS, notifyOnCancel: false, thresholdMs: 90000 };
+    localStorage.setItem(NOTIF_PREFS_KEY, JSON.stringify({ ...antigo, notifyOnFailure: false }));
+
+    renderHook(() => useNotificacoesDeBusca(), { wrapper: envolver(new QueryClient()) });
+
+    await waitFor(() => expect(banco.gravacoes.length).toBeGreaterThan(0));
+    expect(banco.prefs?.[NOTIF_PREFS_CHAVE_CONTA]).toMatchObject({
+      notifyOnCancel: false,
+      notifyOnFailure: false,
+      thresholdMs: 90000,
+    });
+  });
+
+  it("lê da conta sem sobrescrever o que outra máquina gravou", async () => {
+    localStorage.setItem(NOTIF_PREFS_KEY, JSON.stringify({ ...DEFAULT_NOTIF_PREFS, notifyOnCancel: true }));
+    banco.prefs = {
+      ...{ emailFromSettings: "sim" },
+      [NOTIF_PREFS_CHAVE_CONTA]: { ...DEFAULT_NOTIF_PREFS, notifyOnCancel: false, notifyOnFailure: false },
+    };
+
+    renderHook(() => useNotificacoesDeBusca(), { wrapper: envolver(new QueryClient()) });
+
+    await waitFor(() => expect(banco.gravacoes.length).toBe(0));
+    expect(banco.prefs).toHaveProperty("emailFromSettings", "sim");
+    expect(
+      (banco.prefs?.[NOTIF_PREFS_CHAVE_CONTA] as Record<string, unknown>).notifyOnCancel,
+    ).toBe(false);
+  });
+});

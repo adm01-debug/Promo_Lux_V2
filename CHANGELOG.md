@@ -45,6 +45,7 @@ sem tocar no CHANGELOG.
 
 ### Adicionado
 
+- **Preferência de aviso do Oráculo na conta**: quem escolhe quando quer ser avisado das buscas longas passa a levar a escolha para qualquer computador, e quem já tinha escolhido no navegador é migrado uma vez. PR #888.
 - **Codigo sem uso removido**: saíram 9 funções e tipos que nenhuma tela ou serviço chamava (sanitizadores de e-mail, listagem de empresa recente, rótulo de reprocessamento da fila e atalhos de papel sem tela). Nada muda para quem usa. PR #885.
 - **Centro do raio no mapa e linha do tempo do contato recuperados**: o ponto central do raio agora pode ser escolhido pelo usuario no mapa (`RaioNoMapa.tsx`) e o cartao do contato mostra a linha do tempo dele no funil. Sao entregas que existiam em PRs fechadas sem merge (#776 e #778) e voltam para a main. PR #882.
 - **Venda por origem e credito por canal**: o painel de atribuicao passa a separar a venda por origem e a dar credito tambem a ligacao, reuniao e mensagem (E104), recuperado da PR fechada #802. PR #882.
