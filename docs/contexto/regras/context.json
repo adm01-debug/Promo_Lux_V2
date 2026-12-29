@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f9131641b2919f80c06bf90b16c3ac8328e2f86f",
+  "sha": "7906fb738d32cf8bed51c65886942256fdd6a5cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 13:21 UTC",
-  "files_total": 2261,
-  "code_files": 1948,
-  "code_lines": 277293
+  "generated_at": "2026-12-29 13:52 UTC",
+  "files_total": 2262,
+  "code_files": 1949,
+  "code_lines": 277378
  },
  "version": "1.3.2",
- "facts_hash": "cd6ef0eb0ee216fe",
+ "facts_hash": "e0abe02f1dc34114",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -301,7 +301,7 @@
    ".ts": 868,
    ".sql": 548,
    ".tsx": 486,
-   ".mjs": 33,
+   ".mjs": 34,
    ".py": 7,
    ".js": 5,
    ".cjs": 1
@@ -49604,8 +49604,8 @@
   },
   {
    "module": "scripts",
-   "files": 78,
-   "lines": 22350,
+   "files": 79,
+   "lines": 22437,
    "tables": [],
    "exports": [
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
@@ -49705,6 +49705,7 @@
     "scripts/ci/check-actions-pinned.unit.mjs",
     "scripts/ci/check-changelog.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-exports-sem-uso.mjs",
     "scripts/ci/check-mcp-bundle.mjs",
     "scripts/ci/check-org-wrapper.mjs",
     "scripts/ci/gerar-org-scoped-fixture.mjs",
@@ -49815,7 +49816,7 @@
   {
    "module": "src/components",
    "files": 507,
-   "lines": 82820,
+   "lines": 82818,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -54011,6 +54012,9 @@
    ],
    "GITHUB_BASE_REF": [
     "scripts/ci/check-changelog.mjs"
+   ],
+   "GITHUB_STEP_SUMMARY": [
+    "scripts/ci/check-exports-sem-uso.mjs"
    ],
    "GMAPS_OMKAR_API_KEY": [
     "supabase/functions/scrape-queue-worker/index.ts"
@@ -130380,6 +130384,20 @@
     "// com >= 50% do tamanho de la. CLAUDE.md fica de fora: e so `@AGENTS.md` por design."
    ]
   },
+  "scripts/ci/check-exports-sem-uso.mjs": {
+   "path": "scripts/ci/check-exports-sem-uso.mjs",
+   "lines": 87,
+   "env": [
+    "GITHUB_STEP_SUMMARY"
+   ],
+   "params": [
+    {
+     "name": "RAIZ",
+     "value": "\"src\""
+    }
+   ],
+   "doc": "!/usr/bin/env node Etapa E098 (A-110). Avisa quando nasce exportação sem uso dentro de src/. Modo aviso: sai sempre com código 0 — o portão é a leitura do run, não a falha."
+  },
   "scripts/ci/check-mcp-bundle.mjs": {
    "path": "scripts/ci/check-mcp-bundle.mjs",
    "lines": 36,
@@ -136135,7 +136153,7 @@
   },
   "src/components/lux/command-palette/commandPaletteData.ts": {
    "path": "src/components/lux/command-palette/commandPaletteData.ts",
-   "lines": 99,
+   "lines": 97,
    "exports": [
     "const VIEW_LABELS",
     "const helpItems",
@@ -172681,10 +172699,24 @@
   }
  },
  "git": {
-  "sha": "f9131641b2919f80c06bf90b16c3ac8328e2f86f",
+  "sha": "7906fb738d32cf8bed51c65886942256fdd6a5cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "7906fb7",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "ci: avisa no CI quando nasce exportação sem uso (E098) (#829)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "CHANGELOG.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "scripts/automation.config.json",
+     "scripts/ci/check-exports-sem-uso.mjs",
+     "src/components/lux/command-palette/commandPaletteData.ts"
+    ]
+   },
    {
     "sha": "f913164",
     "date": "2026-12-29",
@@ -173606,25 +173638,24 @@
      "src/pages/SurveyResponse.tsx",
      "src/pages/__tests__/SurveyResponse.test.tsx"
     ]
-   },
-   {
-    "sha": "b6aaa04",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "test(a11y): guard de acessibilidade dos blocos clicaveis que faltava na main (#839)",
-    "files": [
-     "src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    20
+    21
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    15
+    16
+   ],
+   [
+    ".github/workflows/ci.yml",
+    3
+   ],
+   [
+    "scripts/automation.config.json",
+    3
    ],
    [
     "supabase/functions/lusha-search/index.ts",
@@ -173641,6 +173672,10 @@
    [
     "src/pages/Monitoring.tsx",
     3
+   ],
+   [
+    "src/components/lux/command-palette/commandPaletteData.ts",
+    2
    ],
    [
     "src/components/lux/CompanyDetailModal.tsx",
@@ -173684,18 +173719,6 @@
    ],
    [
     "src/components/lux/StakeholderFinderView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
-    2
-   ],
-   [
-    "src/components/lux/lusha/oraculo/types.ts",
     2
    ]
   ]

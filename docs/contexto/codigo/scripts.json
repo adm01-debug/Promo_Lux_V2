@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 95,
+ "total": 96,
  "scripts": [
   {
    "arquivo": "scripts/_db-guard.sh",
@@ -343,6 +343,19 @@
    "linhas": 135,
    "env": [
     "CLAUDE_MD_BASE"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-exports-sem-uso.mjs",
+   "descricao": "Etapa E098 (A-110). Avisa quando nasce exportação sem uso dentro de src/. Modo aviso: sai sempre com código 0 — o portão é a leitura do run, não a falha.",
+   "linhas": 87,
+   "env": [
+    "GITHUB_STEP_SUMMARY"
    ],
    "npm_scripts": [],
    "workflows": [

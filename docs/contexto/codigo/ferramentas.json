@@ -7,7 +7,7 @@
    "SQL (548)",
    "Markdown (165)",
    "JSON (42)",
-   "JavaScript (36)",
+   "JavaScript (37)",
    "Shell (32)",
    "YAML (19)",
    "Python (7)"
@@ -243,6 +243,7 @@
     "scripts/check-view-security-definer.sh",
     "scripts/ci/check-changelog.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-exports-sem-uso.mjs",
     "scripts/ci/check-mcp-bundle.mjs",
     "scripts/ci/check-org-wrapper.mjs",
     "scripts/ci/lint-ratchet.mjs"
@@ -686,7 +687,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 134
+   "linhas": 135
   },
   {
    "arquivo": "CLAUDE.md",

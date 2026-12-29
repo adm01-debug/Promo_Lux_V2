@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f9131641b2919f80c06bf90b16c3ac8328e2f86f",
+  "commit": "7906fb738d32cf8bed51c65886942256fdd6a5cc",
   "branch": "main",
-  "data_commit": "2026-12-29T13:14:53Z",
+  "data_commit": "2026-12-29T13:49:58Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "7906fb7",
+    "data": "2026-12-29",
+    "assunto": "ci: avisa no CI quando nasce exportação sem uso (E098) (#829)"
+   },
    {
     "sha": "f913164",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "65e3768",
     "data": "2026-12-28",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#871)"
-   },
-   {
-    "sha": "71aea2f",
-    "data": "2026-12-27",
-    "assunto": "feat(plano): telas que dizem a verdade, testes e documentos do plano (leva A) (#865)"
    }
   ],
-  "arquivos_mudados_7d": 1020,
+  "arquivos_mudados_7d": 1021,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1118
+    "mudancas": 1119
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -177,11 +177,11 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "pasta": "src/components/automation",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "package-lock.json",
@@ -250,6 +250,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 13
    },
@@ -260,10 +264,6 @@
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
     "mudancas": 13
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
    },
    {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2236,
-  "arquivos_codigo": 1396,
-  "linhas_codigo": 222404,
+  "arquivos_total": 2237,
+  "arquivos_codigo": 1397,
+  "linhas_codigo": 222489,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -330,7 +330,7 @@
   "cron_jobs": 63,
   "testes": 500,
   "workflows": 16,
-  "scripts": 95,
+  "scripts": 96,
   "docs_md": 165
  },
  "por_pasta": {
@@ -443,8 +443,8 @@
    "linhas": 698
   },
   "scripts/ci": {
-   "arquivos": 9,
-   "linhas": 2087
+   "arquivos": 10,
+   "linhas": 2174
   },
   "scripts/closed-at-levantamento.py": {
    "arquivos": 1,
@@ -576,7 +576,7 @@
   },
   "src/components": {
    "arquivos": 507,
-   "linhas": 82820
+   "linhas": 82818
   },
   "src/contexts": {
    "arquivos": 10,
