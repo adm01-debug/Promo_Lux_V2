@@ -1,8 +1,27 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, createContext, useContext } from "react";
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  arrayMove,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { reordenaPassos } from "./reordenaPassos";
 import {
   Trash2,
   ChevronUp,
   ChevronDown,
+  GripVertical,
   Mail,
   Clock,
   GitBranch,
@@ -408,6 +427,59 @@ function defaultConfig(type: StepType): Record<string, unknown> {
   }
 }
 
+/**
+ * E102: um passo do editor que pode ser arrastado na vertical. O alça é o
+ * único ponto que inicia o arraste — o resto do cartão continua respondendo
+ * ao toque para expandir e editar.
+ */
+const AlcancaPasso = createContext<{
+  refAlca: (no: HTMLElement | null) => void;
+  listeners: Record<string, unknown> | undefined;
+}>({ refAlca: () => {}, listeners: undefined });
+
+function PassoOrdenavel({
+  id,
+  readOnly,
+  children,
+}: {
+  id: string;
+  readOnly: boolean;
+  children: React.ReactNode;
+}) {
+  const { attributes, setNodeRef, setActivatorNodeRef, transform, transition, isDragging, listeners } =
+    useSortable({ id, disabled: readOnly });
+  return (
+    <div
+      ref={setNodeRef}
+      style={{ transform: CSS.Transform.toString(transform), transition }}
+      className={cn("rounded-md border bg-opacity-10 p-2.5", isDragging && "z-10 shadow-lg opacity-90")}
+      data-passo-id={id}
+      {...attributes}
+    >
+      <AlcancaPasso.Provider value={{ refAlca: setActivatorNodeRef, listeners }}>
+        {children}
+      </AlcancaPasso.Provider>
+    </div>
+  );
+}
+
+function PassoAlca({ indice, readOnly }: { indice: number; readOnly: boolean }) {
+  const { refAlca, listeners } = useContext(AlcancaPasso);
+  if (readOnly) return null;
+  return (
+    <span
+      ref={refAlca}
+      {...listeners}
+      role="button"
+      tabIndex={0}
+      aria-label={`Mover o passo ${indice}`}
+      className="shrink-0 cursor-grab text-muted-foreground active:cursor-grabbing"
+    >
+      <GripVertical className="h-4 w-4" />
+    </span>
+  );
+}
+
 export function WorkflowEditor({
   initialSteps = [],
   onSave,
@@ -456,10 +528,21 @@ export function WorkflowEditor({
       if (idx < 0) return prev;
       const next = idx + dir;
       if (next < 0 || next >= prev.length) return prev;
-      const arr = [...prev];
-      [arr[idx], arr[next]] = [arr[next], arr[idx]];
-      return arr;
+      return arrayMove(prev, idx, next);
     });
+  }, []);
+
+  // E102: arrastar para reordenar, com o teclado do dnd-kit e os botões
+  // subir/descer mantidos para quem preferir tecla.
+  const sensores = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
+
+  const aoSoltar = useCallback((evento: DragEndEvent) => {
+    const { active, over } = evento;
+    if (!over) return;
+    setSteps((prev) => reordenaPassos(prev, String(active.id), String(over.id)));
   }, []);
 
 
@@ -496,20 +579,16 @@ export function WorkflowEditor({
         </div>
       )}
 
+      <DndContext sensors={sensores} collisionDetection={closestCenter} onDragEnd={aoSoltar}>
+      <SortableContext items={steps.map((s) => s.id)} strategy={verticalListSortingStrategy}>
       <div className="space-y-2">
         {steps.map((step, idx) => {
           const meta = STEP_META[step.type];
           const isExpanded = expandedId === step.id;
           return (
-            <div
-              key={step.id}
-              className={cn(
-                "rounded-md border p-2.5",
-                meta.color,
-                "bg-opacity-10",
-              )}
-            >
+            <PassoOrdenavel key={step.id} id={step.id} readOnly={readOnly}>
               <div className="flex items-center gap-2">
+                <PassoAlca indice={idx + 1} readOnly={readOnly} />
                 <span
                   className={cn(
                     "rounded px-1.5 py-0.5 text-[10px] font-medium border flex items-center gap-1 shrink-0",
@@ -587,10 +666,12 @@ export function WorkflowEditor({
                   )}
                 </div>
               )}
-            </div>
+            </PassoOrdenavel>
           );
         })}
       </div>
+      </SortableContext>
+      </DndContext>
 
       {!readOnly && (
         <div className="space-y-2">
