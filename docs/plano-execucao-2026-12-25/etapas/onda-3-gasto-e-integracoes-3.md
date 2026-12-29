@@ -122,6 +122,32 @@ Objetivo da onda: nenhum serviço pago gasta sem limite, e campanha, relatório 
   - [ ] Inventário atualizado: I05-O1 → resolvido (E083)
 - **Evidência a anexar:** leitura antes e depois, com data · **Rollback:** voltar ao valor anterior registrado · **Se travar:** registrar aqui e parar (regra 11).
 
+#### Diagnóstico (2026-12-28) — bloqueada no dono
+
+Lido em produção (`vault_cookie_snapshots`, ordem decrescente):
+
+| servico | is_healthy | days_until_expiry | checked_at | erro |
+| --- | --- | --- | --- | --- |
+| lusha | null | null | 2026-12-28T09:00:03Z | `EXTERNAL_VAULT_ANON_KEY ausente` |
+| leadcontact | null | null | 2026-12-28T09:00:03Z | `EXTERNAL_VAULT_ANON_KEY ausente` |
+| linkedin | null | null | 2026-12-28T09:00:03Z | `EXTERNAL_VAULT_ANON_KEY ausente` |
+
+- A automação **roda** (foto nova todos os dias às 09:00 UTC), então o cron está vivo.
+- Mas `EXTERNAL_VAULT_ANON_KEY` **não existe** na lista de secrets do projeto
+  (`GET /v1/projects/pttzwlbidamibjssqiqb/secrets`): não há nem `EXTERNAL_VAULT_ANON_KEY`
+  nem `SUPABASE_EXTERNAL_ANON_KEY`. Com isso `fetchVault()`
+  (`supabase/functions/vault-cookie-health/index.ts:55-59`) desiste antes de consultar o
+  cofre `https://supabase.atomicabr.com.br`, e os 3 serviços ficam com saúde desconhecida.
+- **Checklist não atendido:** `is_healthy = true` nos 3 serviços. Não é código errado —
+  é credencial faltando.
+
+**O que falta (só o dono tem):** a chave anon do Supabase self-hosted
+`supabase.atomicabr.com.br`, obtida no dashboard desse cofre. Registrada como secret
+`SUPABASE_EXTERNAL_ANON_KEY` do projeto `pttzwlbidamibjssqiqb`, a foto seguinte já sai
+com `is_healthy` preenchido.
+
+**Nenhum conteúdo de acesso foi copiado** para log, PR ou documento.
+
 ### E084 — Tornar opcional o telefone que depende da sessão do LinkedIn
 
 - **Rastreio:** I05-P6
