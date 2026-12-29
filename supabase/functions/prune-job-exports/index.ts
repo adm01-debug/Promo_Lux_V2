@@ -3,6 +3,7 @@ import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { selecionarOrfaos, type Arquivo } from "./regras.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { EntradaPrune } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 /**
  * Expurgo do bucket `job-exports` (retencao dos CSVs de exportacao de leads).
@@ -89,7 +90,11 @@ Deno.serve(async (req) => {
   } catch (e) {
     const mensagem = e instanceof Error ? e.message : String(e);
     console.error(JSON.stringify({ etapa: "geral", erro: mensagem }));
-    return json(500, { ok: false, error: mensagem });
+    return respostaDeErro({
+      status: 500, codigo: "expurgo_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: e, escopo: "prune-job-exports",
+    });
   }
 });
 
