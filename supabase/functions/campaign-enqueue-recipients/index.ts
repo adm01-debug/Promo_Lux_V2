@@ -10,7 +10,7 @@
 // campanha, leitura sempre filtrada por organization_id e insert idempotente
 // pelo indice unico (campaign_id, stakeholder_id) — reenviar a montagem nao
 // duplica e nao recoloca no fluxo quem ja recebeu.
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { montarDestinatarios, type ContatoElegivel, type EmpresaElegivel } from "../_shared/lista-destinatarios.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { corsPara } from "../_shared/cors.ts";

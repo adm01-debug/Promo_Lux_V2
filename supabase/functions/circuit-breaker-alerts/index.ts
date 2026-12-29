@@ -12,7 +12,7 @@
  * Toda a lógica de autorização vive nas RPCs SECURITY DEFINER; esta função
  * apenas orquestra e retorna contadores agregados (sem PII).
  */
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 

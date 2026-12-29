@@ -5,7 +5,7 @@
 // o lote dos outros clientes.
 
 import { lerTextoComTeto, TETO_RESPOSTA_BYTES } from "../_shared/leitura-com-teto.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { assertSafeOutboundUrl, fetchSemSairParaRedeInterna } from "../_shared/ssrf-guard.ts";
 import { adaptarPayload, type PayloadDoEvento } from "./payload-do-destino.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";

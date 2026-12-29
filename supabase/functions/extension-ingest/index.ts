@@ -12,7 +12,7 @@
 //   3) acha ou cria o stakeholder pelo `linkedin_url` dentro da empresa;
 //   4) devolve ids + se cada um foi criado agora.
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 import { novaCorrelacao } from "../_shared/erro-resposta.ts";

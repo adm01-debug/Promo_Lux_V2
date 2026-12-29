@@ -2,7 +2,7 @@
 // achado G23-4).
 //
 // Problema que este módulo resolve: 16 funções importavam `corsHeaders` de
-// `npm:@supabase/supabase-js@2/cors` — um subcaminho **não essencial** da
+// `npm:@supabase/supabase-js@2.49.4/cors` — um subcaminho **não essencial** da
 // biblioteca, preso só na linha principal (`@2`). Qualquer publicação futura
 // que remova esse subcaminho derruba as 16 ao mesmo tempo, e a falha só aparece
 // no momento de iniciar a função: não há typecheck que pegue.
@@ -52,7 +52,7 @@ const METODOS_SDK = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"].join(",
 export type CorsHeaders = Record<string, string>;
 
 /**
- * Mesmos valores que `npm:@supabase/supabase-js@2/cors` devolvia, sem a
+ * Mesmos valores que `npm:@supabase/supabase-js@2.49.4/cors` devolvia, sem a
  * dependência de versão flutuante.
  *
  * ATENÇÃO (item 17 do mapa, 2026-12-06): este objeto devolve origem `*` e
