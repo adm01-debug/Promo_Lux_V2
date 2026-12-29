@@ -8,7 +8,9 @@ export type WorkflowPhase = "scrape" | "enrich" | "ipc_score";
 
 export interface WorkflowStep {
   id: string;
-  type: "source" | "enrich" | "filter" | "action";
+  // E041 / A-066: os tipos do motor são scrape/enrich/filter; email, wait,
+  // condition, notify, webhook e tag são passos de ação que rodam depois da coleta.
+  type: "scrape" | "enrich" | "filter" | "email" | "wait" | "condition" | "notify" | "webhook" | "tag";
   label: string;
   provider?: string;
   /** Fase do engine que este step liga. Ausente em workflows legados = todas rodam. */
