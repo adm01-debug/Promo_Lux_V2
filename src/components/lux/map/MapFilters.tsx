@@ -1,8 +1,9 @@
 import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Search } from "lucide-react";
+import { Crosshair, Loader2, MapPin, Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 /** Raio em km. `0` significa "sem limite" (filtro desligado). */
 const RAIOS_KM = [0, 50, 100, 250, 500, 1000];
@@ -20,12 +21,24 @@ interface MapFiltersProps {
   onRadiusChange: (km: number) => void;
   /** Centro do raio; `null` quando nenhuma empresa está desenhada no mapa. */
   center: { lat: number; lng: number } | null;
+  /** De onde veio o centro: nome da empresa ou "Ponto escolhido no mapa". */
+  centerLabel?: string | null;
+  /** `true` quando o usuário escolheu o ponto (e não o padrão). */
+  centerEscolhido?: boolean;
+  /** Endereço digitado para virar centro (E094). */
+  enderecoCentro?: string;
+  onEnderecoCentroChange?: (v: string) => void;
+  onBuscarEndereco?: () => void;
+  buscandoEndereco?: boolean;
+  onLimparCentro?: () => void;
 }
 
 export const MapFilters = ({
   searchQuery, onSearchChange, minScore, onMinScoreChange,
   selectedSector, onSectorChange, sectors, filteredCount,
   radiusKm, onRadiusChange, center,
+  centerLabel, centerEscolhido = false, enderecoCentro = "", onEnderecoCentroChange, onBuscarEndereco,
+  buscandoEndereco = false, onLimparCentro,
 }: MapFiltersProps) => (
   <div className="glass rounded-lg p-4 space-y-4">
     <div className="relative">
@@ -64,7 +77,7 @@ export const MapFilters = ({
     </div>
     <div className="space-y-2">
       <Label className="text-xs text-muted-foreground">
-        Raio a partir do centro do mapa
+        Raio a partir do centro
         {radiusKm > 0 && <span className="text-primary font-mono font-bold"> · {radiusKm} km</span>}
       </Label>
       <Select
@@ -83,9 +96,52 @@ export const MapFilters = ({
           ))}
         </SelectContent>
       </Select>
+      <div className="flex items-center justify-between gap-2 rounded-md border border-border/40 px-2 py-1.5">
+        <span className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted-foreground">
+          <Crosshair className="h-3 w-3 shrink-0 text-primary" />
+          {center ? (
+            <span className="truncate">
+              Centro: <span className="text-foreground" data-testid="nome-centro">{centerLabel ?? "primeira empresa do mapa"}</span>
+            </span>
+          ) : (
+            <span>Clique no mapa para escolher o centro</span>
+          )}
+        </span>
+        {onLimparCentro && (
+          <Button
+            variant="ghost" size="sm" className="h-6 gap-1 px-1.5 text-[10px]"
+            onClick={onLimparCentro} aria-label="Voltar ao centro padrão"
+          >
+            <X className="h-3 w-3" /> Padrão
+          </Button>
+        )}
+      </div>
+      {onEnderecoCentroChange && onBuscarEndereco && (
+        <form
+          className="flex gap-2"
+          onSubmit={(e) => { e.preventDefault(); onBuscarEndereco(); }}
+        >
+          <div className="relative flex-1">
+            <MapPin className="absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              value={enderecoCentro}
+              onChange={(e) => onEnderecoCentroChange(e.target.value)}
+              placeholder="Centralizar num endereço (ex.: Curitiba, PR)"
+              aria-label="Endereço do centro do raio"
+              className="h-8 pl-8 text-xs"
+            />
+          </div>
+          <Button type="submit" size="sm" className="h-8 gap-1 text-xs" disabled={buscandoEndereco || !enderecoCentro.trim()}>
+            {buscandoEndereco ? <Loader2 className="h-3 w-3 animate-spin" /> : <Crosshair className="h-3 w-3" />}
+            Centralizar
+          </Button>
+        </form>
+      )}
       <p className="text-[10px] text-muted-foreground">
         {center
-          ? "A distância é medida do centro escolhido até cada empresa. Escolha o centro clicando no mapa ou usando \"usar esta empresa como centro\" no balão."
+          ? centerEscolhido
+            ? "A distância é medida do centro escolhido até cada empresa. Clique no mapa, busque um endereço ou use o balão de uma empresa."
+            : "A distância é medida do centro do mapa até cada empresa. Clique no mapa, busque um endereço ou use o balão de uma empresa."
           : "Sem empresa com coordenada no mapa: o raio fica indisponível."}
       </p>
     </div>

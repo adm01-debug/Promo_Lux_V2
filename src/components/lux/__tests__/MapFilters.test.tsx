@@ -46,7 +46,7 @@ describe("MapFilters", () => {
 
   it("oferece o filtro de raio com o valor atual", () => {
     render(<MapFilters {...defaultProps} radiusKm={250} />);
-    expect(screen.getByText(/Raio a partir do centro do mapa/)).toBeInTheDocument();
+    expect(screen.getByText(/Raio a partir do centro/)).toBeInTheDocument();
     // O valor aparece no rótulo e na opção selecionada do select.
     expect(screen.getAllByText(/250 km/).length).toBeGreaterThanOrEqual(1);
   });
@@ -58,7 +58,7 @@ describe("MapFilters", () => {
 
   it("explica a referência quando há centro no mapa", () => {
     render(<MapFilters {...defaultProps} />);
-    expect(screen.getByText(/do centro escolhido até cada empresa/i)).toBeInTheDocument();
+    expect(screen.getByText(/centro do mapa até cada empresa/i)).toBeInTheDocument();
   });
 
   it("renderiza a legenda e conta", () => {
