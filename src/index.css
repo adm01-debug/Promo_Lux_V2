@@ -6,6 +6,14 @@
 @layer base {
   :root {
     --radius: 0.75rem;
+    /* E049: uma amostra de cada pele, lida pelo seletor de pele do topo.
+       Fica fora dos temas de proposito: a bolinha mostra a pele, nao o tema. */
+    --skin-gold: 45 100% 55%;
+    --skin-blue: 210 100% 58%;
+    --skin-green: 155 85% 50%;
+    --skin-red: 0 85% 58%;
+    --skin-purple: 270 85% 60%;
+    --skin-orange: 25 95% 55%;
   }
 
   /* E046/E048 — papel TEXTO das cores semanticas. --primary/--destructive sao usadas
@@ -57,6 +65,12 @@
     --sidebar-border: 225 20% 20%;
     --sidebar-ring: 45 100% 55%;
     --destructive-text: 0 85% 56%;
+    --categoria-1: 205 85% 62%;
+    --categoria-2: 265 80% 68%;
+    --categoria-3: 145 65% 52%;
+    --categoria-4: 30 95% 60%;
+    --categoria-5: 330 80% 65%;
+    --categoria-6: 185 80% 55%;
   }
 
   .light[data-skin="gold"], .light:not([data-skin]) {
@@ -96,6 +110,12 @@
     --sidebar-ring: 40 90% 38%;
     --primary-text: 40 90% 31.3%;
     --destructive-text: 0 72% 43%;
+    --categoria-1: 205 85% 38%;
+    --categoria-2: 265 70% 45%;
+    --categoria-3: 145 60% 30%;
+    --categoria-4: 30 90% 35%;
+    --categoria-5: 330 70% 42%;
+    --categoria-6: 185 80% 28%;
     --success-text: 142 68% 30.3%;
     --warning-text: 38 88% 30%;
     --info-text: 210 82% 38%;
@@ -138,6 +158,12 @@
     --sidebar-border: 222 20% 20%;
     --sidebar-ring: 210 100% 58%;
     --destructive-text: 0 85% 56%;
+    --categoria-1: 205 85% 62%;
+    --categoria-2: 265 80% 68%;
+    --categoria-3: 145 65% 52%;
+    --categoria-4: 30 95% 60%;
+    --categoria-5: 330 80% 65%;
+    --categoria-6: 185 80% 55%;
   }
 
   .light[data-skin="blue"] {
@@ -177,6 +203,12 @@
     --sidebar-ring: 210 90% 40%;
     --primary-text: 210 90% 32%;
     --destructive-text: 0 75% 40%;
+    --categoria-1: 205 85% 38%;
+    --categoria-2: 265 70% 45%;
+    --categoria-3: 145 60% 30%;
+    --categoria-4: 30 90% 35%;
+    --categoria-5: 330 70% 42%;
+    --categoria-6: 185 80% 28%;
     --success-text: 142 72% 28%;
     --warning-text: 38 92% 30%;
     --info-text: 210 82% 38%;
@@ -219,6 +251,12 @@
     --sidebar-border: 160 20% 20%;
     --sidebar-ring: 155 85% 50%;
     --destructive-text: 0 85% 57.7%;
+    --categoria-1: 205 85% 62%;
+    --categoria-2: 265 80% 68%;
+    --categoria-3: 145 65% 52%;
+    --categoria-4: 30 95% 60%;
+    --categoria-5: 330 80% 65%;
+    --categoria-6: 185 80% 55%;
   }
 
   .light[data-skin="green"] {
@@ -258,6 +296,12 @@
     --sidebar-ring: 155 80% 30%;
     --primary-text: 155 80% 26%;
     --destructive-text: 0 75% 40%;
+    --categoria-1: 205 85% 38%;
+    --categoria-2: 265 70% 45%;
+    --categoria-3: 145 60% 30%;
+    --categoria-4: 30 90% 35%;
+    --categoria-5: 330 70% 42%;
+    --categoria-6: 185 80% 28%;
     --success-text: 142 72% 28%;
     --warning-text: 38 92% 30%;
     --info-text: 210 82% 38%;
@@ -301,6 +345,12 @@
     --sidebar-ring: 0 85% 58%;
     --primary-text: 0 85% 56%;
     --destructive-text: 30 85% 56%;
+    --categoria-1: 205 85% 62%;
+    --categoria-2: 265 80% 68%;
+    --categoria-3: 145 65% 52%;
+    --categoria-4: 30 95% 60%;
+    --categoria-5: 330 80% 65%;
+    --categoria-6: 185 80% 55%;
   }
 
   .light[data-skin="red"] {
@@ -340,6 +390,12 @@
     --sidebar-ring: 0 78% 40%;
     --primary-text: 0 78% 34%;
     --destructive-text: 30 75% 32%;
+    --categoria-1: 205 85% 38%;
+    --categoria-2: 265 70% 45%;
+    --categoria-3: 145 60% 30%;
+    --categoria-4: 30 90% 35%;
+    --categoria-5: 330 70% 42%;
+    --categoria-6: 185 80% 28%;
     --success-text: 142 72% 28%;
     --warning-text: 38 92% 30%;
     --info-text: 210 82% 38%;
@@ -383,6 +439,12 @@
     --sidebar-ring: 270 85% 60%;
     --primary-text: 270 85% 64%;
     --destructive-text: 0 85% 56%;
+    --categoria-1: 205 85% 62%;
+    --categoria-2: 265 80% 68%;
+    --categoria-3: 145 65% 52%;
+    --categoria-4: 30 95% 60%;
+    --categoria-5: 330 80% 65%;
+    --categoria-6: 185 80% 55%;
   }
 
   .light[data-skin="purple"] {
@@ -422,6 +484,12 @@
     --sidebar-ring: 270 75% 45%;
     --primary-text: 270 75% 38%;
     --destructive-text: 0 75% 40%;
+    --categoria-1: 205 85% 38%;
+    --categoria-2: 265 70% 45%;
+    --categoria-3: 145 60% 30%;
+    --categoria-4: 30 90% 35%;
+    --categoria-5: 330 70% 42%;
+    --categoria-6: 185 80% 28%;
     --success-text: 142 72% 28%;
     --warning-text: 38 92% 30%;
     --info-text: 210 82% 38%;
@@ -464,6 +532,12 @@
     --sidebar-border: 20 20% 20%;
     --sidebar-ring: 25 95% 55%;
     --destructive-text: 0 85% 56%;
+    --categoria-1: 205 85% 62%;
+    --categoria-2: 265 80% 68%;
+    --categoria-3: 145 65% 52%;
+    --categoria-4: 30 95% 60%;
+    --categoria-5: 330 80% 65%;
+    --categoria-6: 185 80% 55%;
   }
 
   .light[data-skin="orange"] {
@@ -503,6 +577,12 @@
     --sidebar-ring: 25 90% 40%;
     --primary-text: 25 90% 32%;
     --destructive-text: 0 75% 40%;
+    --categoria-1: 205 85% 38%;
+    --categoria-2: 265 70% 45%;
+    --categoria-3: 145 60% 30%;
+    --categoria-4: 30 90% 35%;
+    --categoria-5: 330 70% 42%;
+    --categoria-6: 185 80% 28%;
     --success-text: 142 72% 28%;
     --warning-text: 45 92% 27%;
     --info-text: 210 82% 38%;

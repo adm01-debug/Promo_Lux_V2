@@ -159,7 +159,7 @@ export function EnvProfilesPanel({ onApply, currentUri }: EnvProfilesPanelProps)
                   <code className="block text-[10px] font-mono text-muted-foreground truncate mt-0.5" title={p.redirect_uri}>
                     {p.redirect_uri}
                   </code>
-                  {p.notes && <p className="text-[10px] text-muted-foreground/80 truncate">{p.notes}</p>}
+                  {p.notes && <p className="text-[10px] text-muted-foreground truncate">{p.notes}</p>}
                 </div>
               </div>
               <div className="flex gap-1">

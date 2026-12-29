@@ -78,7 +78,6 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@hookform/resolvers": "^7.0.24",
-    "@lovable.dev/cloud-auth-js": "^1.3.0",
     "@lovable.dev/mcp-js": "^3.7.2",
     "@radix-ui/react-accordion": "^1.3.6",
     "@radix-ui/react-alert-dialog": "^1.2.6",

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SoAdminDaPlataforma } from "@/components/lux/permissions/SoAdminDaPlataforma";
 import {
   Card,
   CardHeader,
@@ -56,7 +57,7 @@ function LinhaDeRotina({ rotina }: { rotina: ResumoDeRotina }) {
           )}
           {falhas > 0 && rotina.ultimo_erro && (
             <p
-              className="truncate text-xs text-muted-foreground/80"
+              className="truncate text-xs text-muted-foreground"
               title={rotina.ultimo_erro}
             >
               Último erro: {rotina.ultimo_erro}
@@ -126,6 +127,14 @@ function LinhaDeTrabalhador({
  * da raspagem continua rodando.
  */
 export function RotinasHttpPanel() {
+  return (
+    <SoAdminDaPlataforma area="O acompanhamento das rotinas HTTP">
+      <RotinasHttp />
+    </SoAdminDaPlataforma>
+  );
+}
+
+function RotinasHttp() {
   const [horas, setHoras] = useState<number>(JANELAS_DE_ROTINA[0].horas);
   const rotinas = useRotinasHttp(horas);
   const trabalhadores = useTrabalhadoresDaRaspagem();

@@ -23,6 +23,8 @@ import { isCronAuthorized, timingSafeEqual } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS, TempoLimiteExcedidoError } from "../_shared/fetch-timeout.ts";
 import { novaCorrelacao, registrarErroInterno, respostaDeErro } from "../_shared/erro-resposta.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoConsultaMcp } from "./schema.ts";
 
 const SECRET = Deno.env.get("MCP_SECRET");
 
@@ -131,8 +133,10 @@ function isReadOnly(sql: string): boolean {
   // Palavra-chave dentro de string literal e dado, nao comando.
   const semStrings = limpo.replace(/'(?:[^']|'')*'/g, "''");
   if (WRITE_KEYWORD.test(semStrings)) return false;
-  // ponto e virgula so pode aparecer no final
-  const semFinal = limpo.replace(/;\s*$/, "");
+  // ponto e virgula so pode aparecer no final. Olha o texto ORIGINAL, o que vai
+  // para o banco: `stripComments` toma o `--` de `"--"` ou `$$--$$` por
+  // comentario e apagaria o `;` que vem depois.
+  const semFinal = sql.trim().replace(/;\s*$/, "");
   if (semFinal.includes(";")) return false;
   return true;
 }
@@ -240,9 +244,9 @@ Deno.serve(async (req) => {
     return json({ error: "server_misconfigured" }, 500, CORS);
   }
 
-  let body: { sql?: string; sql_b64?: string; limit?: number; allow_all_rows?: boolean; admin?: { path: string; method?: string; body?: unknown } };
-  try { body = await req.json(); }
-  catch { return json({ error: "invalid json" }, 400, CORS); }
+  const validado = await validarCorpo(req, CorpoConsultaMcp, { escopo: ESCOPO, headers: CORS });
+  if (!validado.ok) return validado.resposta;
+  const body = validado.dados;
 
   const url = Deno.env.get("SUPABASE_URL")!;
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -261,7 +265,6 @@ Deno.serve(async (req) => {
   if (body.admin) {
     const { path, method = "GET", body: adminBody } = body.admin;
     const verb = method.toUpperCase();
-    if (!path) return json({ error: "admin.path obrigatorio" }, 400, CORS);
 
     const permitida = ADMIN_ROUTES.find((r) => r.method === verb && r.re.test(path));
     if (!permitida) {

@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "@/hooks/use-toast";
+import { sanitizeCell } from "@/lib/exportCSV";
 
 export interface AuditLogRow {
   id: string;
@@ -116,7 +117,7 @@ export function useAuditLogExport() {
           content = JSON.stringify(rows, null, 2);
         } else {
           const cols = ["id", "created_at", "action", "table_name", "record_id", "actor_id"];
-          const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+          const esc = (v: unknown) => `"${sanitizeCell(v ?? "").replace(/"/g, '""')}"`;
           content =
             cols.join(",") +
             "\n" +

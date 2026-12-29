@@ -58,13 +58,70 @@ export function getTenantCreds(): { a: TestUserCreds | null; b: TestUserCreds | 
 }
 
 /** Cria um client autenticado como o usuário indicado. Lança se o login falhar. */
+/**
+ * Cria um client autenticado como o usuario indicado. Lanca se o login falhar.
+ *
+ * Usa a credencial de servidor quando ela existe (ver acima): assim a prova
+ * continua passando depois que o CAPTCHA for ligado.
+ */
 export async function authedClient(creds: TestUserCreds): Promise<SupabaseClient> {
   const client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
+  const sessao = await sessaoPorCredencialDeServidor(creds);
+  if (sessao) {
+    const { error } = await client.auth.setSession(sessao);
+    if (error) throw new Error(`Sessao E2E nao aplicada para ${creds.email}: ${error.message}`);
+    return client;
+  }
   const { error } = await client.auth.signInWithPassword(creds);
   if (error) throw new Error(`Login E2E falhou para ${creds.email}: ${error.message}`);
   return client;
+}
+
+
+/**
+ * A-021 (etapa 28): login das provas com a verificacao antirrobo ligada.
+ *
+ * Quando o CAPTCHA do Supabase Auth estiver ativo, `signInWithPassword` com a
+ * chave publica e recusado sem o comprovante da tela, e todo teste que entra
+ * como usuario cai. A saida oficial do Supabase e a mesma do
+ * `supabase/functions/rls-tests/_fixtures.ts`: um cliente com a chave de
+ * servidor obtem a sessao e ela e entregue ao cliente do usuario, que continua
+ * sujeito a RLS.
+ *
+ * Sem `E2E_SUPABASE_SERVICE_ROLE_KEY` nada muda: o login segue pela chave
+ * publica e o comportamento atual e preservado.
+ */
+function chaveDeServidor(): string | null {
+  const value = process.env.E2E_SUPABASE_SERVICE_ROLE_KEY?.trim();
+  return value && value.length > 0 ? value : null;
+}
+
+/**
+ * Obtem a sessao do usuario sem passar pela verificacao antirrobo.
+ *
+ * Devolve `null` quando nao ha chave de servidor configurada - nesse caso o
+ * chamador usa o login normal, que e o que o navegador faz.
+ */
+export async function sessaoPorCredencialDeServidor(
+  creds: TestUserCreds,
+): Promise<{ access_token: string; refresh_token: string } | null> {
+  const serviceKey = chaveDeServidor();
+  if (!serviceKey) return null;
+  const servidor = createClient(SUPABASE_URL, serviceKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data, error } = await servidor.auth.signInWithPassword(creds);
+  if (error || !data.session) {
+    throw new Error(
+      `Login E2E por credencial de servidor falhou para ${creds.email}: ${error?.message ?? "sem sessao"}`,
+    );
+  }
+  return {
+    access_token: data.session.access_token,
+    refresh_token: data.session.refresh_token,
+  };
 }
 
 /** Códigos que significam "a Data API recusou o acesso", não "backend fora do ar". */

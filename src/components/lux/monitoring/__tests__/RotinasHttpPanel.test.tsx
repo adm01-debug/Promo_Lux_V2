@@ -21,6 +21,9 @@ vi.mock("@/integrations/supabase/client", () => {
   return {
     supabase: {
       rpc: (nome: string, args: unknown) => {
+        // Portão do administrador da plataforma (E010): aqui ele sempre libera.
+        if (nome === "has_role")
+          return Promise.resolve({ data: true, error: null });
         estado.chamadasRpc.push({ nome, args });
         return Promise.resolve(estado.rotinas);
       },
@@ -28,6 +31,10 @@ vi.mock("@/integrations/supabase/client", () => {
     },
   };
 });
+
+vi.mock("@/contexts/auth-context", () => ({
+  useAuth: () => ({ user: { id: "u1" } }),
+}));
 
 import { RotinasHttpPanel } from "../RotinasHttpPanel";
 
@@ -96,7 +103,7 @@ describe("RotinasHttpPanel — rotinas HTTP do cron ganham tela", () => {
       args: { p_horas: 24 },
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "7 dias" }));
+    fireEvent.click(await screen.findByRole("button", { name: "7 dias" }));
 
     await waitFor(() => {
       expect(

@@ -8,14 +8,15 @@ import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { motion } from "framer-motion";
 import { GradientAvatar } from "@/components/lux/GradientAvatar";
+import { tecladoComoBotao } from "@/lib/tecladoDeBotao";
 
 const iconMap: Record<string, { icon: React.ReactNode; bg: string; ring: string }> = {
   success: { icon: <CheckCircle2 className="h-3.5 w-3.5 text-success" />, bg: "bg-success/10", ring: "ring-success/30" },
   error: { icon: <AlertCircle className="h-3.5 w-3.5 text-destructive" />, bg: "bg-destructive/10", ring: "ring-destructive/30" },
   system: { icon: <Zap className="h-3.5 w-3.5 text-primary" />, bg: "bg-primary/10", ring: "ring-primary/30" },
   enrichment: { icon: <Database className="h-3.5 w-3.5 text-accent-foreground" />, bg: "bg-accent/10", ring: "ring-accent/30" },
-  signal: { icon: <Bell className="h-3.5 w-3.5 text-amber-500" />, bg: "bg-amber-500/10", ring: "ring-amber-500/30" },
-  deal: { icon: <TrendingUp className="h-3.5 w-3.5 text-blue-500" />, bg: "bg-blue-500/10", ring: "ring-blue-500/30" },
+  signal: { icon: <Bell className="h-3.5 w-3.5 text-warning-text" />, bg: "bg-warning/10", ring: "ring-warning/30" },
+  deal: { icon: <TrendingUp className="h-3.5 w-3.5 text-info-text" />, bg: "bg-info/10", ring: "ring-info/30" },
 };
 
 export const ActivityFeed = memo(({ onNavigate }: { onNavigate?: (view: string) => void }) => {
@@ -103,6 +104,14 @@ export const ActivityFeed = memo(({ onNavigate }: { onNavigate?: (view: string) 
                     if (a.type === "deal") onNavigate?.("deals");
                     if (a.type === "enrichment") onNavigate?.("companies");
                   }}
+                  role={(a.type === "deal" || a.type === "enrichment") ? "button" : undefined}
+                  tabIndex={(a.type === "deal" || a.type === "enrichment") ? 0 : undefined}
+                  aria-label={(a.type === "deal" || a.type === "enrichment")
+                    ? `Ver ${a.type === "deal" ? "negócios" : "empresas"}: ${a.title}`
+                    : undefined}
+                  onKeyDown={(a.type === "deal" || a.type === "enrichment")
+                    ? tecladoComoBotao(() => onNavigate?.(a.type === "deal" ? "deals" : "companies"))
+                    : undefined}
                   className={cn(
                     "relative flex items-start gap-3 px-4 py-3 transition-colors group cursor-default",
                     (a.type === "deal" || a.type === "enrichment") ? "hover:bg-primary/10 cursor-pointer" : "hover:bg-secondary/15"

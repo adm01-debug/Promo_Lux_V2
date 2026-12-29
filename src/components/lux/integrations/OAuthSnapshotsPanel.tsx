@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { toast } from "@/hooks/use-toast";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import {
   useOAuthSandboxSnapshots,
   useSaveOAuthSnapshot,
@@ -16,6 +17,7 @@ import {
 } from "@/hooks/useOAuthSandboxSnapshots";
 import { usePermissions } from "@/hooks/usePermissions";
 import { Trash2, Save, GitCompare, Clock, AlertCircle, CheckCircle2, ArrowRight } from "lucide-react";
+import { DataError } from "@/components/lux/DataError";
 
 interface OAuthSnapshotsPanelProps {
   /** Resultado atual do dry-run — habilita o botão "Salvar snapshot". */
@@ -27,8 +29,9 @@ interface OAuthSnapshotsPanelProps {
  * resultados lado a lado para destacar diferenças (provider, redirect URI, scopes).
  */
 export function OAuthSnapshotsPanel({ pending }: OAuthSnapshotsPanelProps) {
+  const confirmarAcao = useConfirmarAcao();
   const { isAdmin } = usePermissions();
-  const { data: snapshots = [], isLoading } = useOAuthSandboxSnapshots();
+  const { data: snapshots = [], isLoading, isError, error, refetch } = useOAuthSandboxSnapshots();
   const save = useSaveOAuthSnapshot();
   const remove = useDeleteOAuthSnapshot();
 
@@ -61,6 +64,10 @@ export function OAuthSnapshotsPanel({ pending }: OAuthSnapshotsPanelProps) {
       },
     );
   };
+
+  if (isError) {
+    return <DataError message={error instanceof Error ? error.message : undefined} onRetry={() => refetch()} />;
+  }
 
   return (
     <div className="glass rounded-lg p-4 space-y-4">
@@ -141,7 +148,14 @@ export function OAuthSnapshotsPanel({ pending }: OAuthSnapshotsPanelProps) {
             key={s.id}
             snap={s}
             isAdmin={isAdmin}
-            onDelete={() => remove.mutate(s.id)}
+            onDelete={() => void confirmarAcao(
+              {
+                titulo: "Excluir este snapshot?",
+                descricao: `O snapshot "${s.label}" deixa de estar disponível para comparação, sem volta.`,
+                rotulo: "Excluir snapshot",
+              },
+              () => remove.mutate(s.id),
+            )}
             onSelectLeft={() => {
               setLeftId(s.id);
               if (rightId && rightId !== s.id) setCompareOpen(true);
@@ -231,7 +245,7 @@ function SnapshotRow({
         <p className="text-[10px] text-muted-foreground mt-0.5 truncate font-mono" title={snap.redirect_uri_normalized}>
           {snap.redirect_uri_normalized}
         </p>
-        <p className="text-[10px] text-muted-foreground/70 mt-0.5">
+        <p className="text-[10px] text-muted-foreground mt-0.5">
           {new Date(snap.created_at).toLocaleString("pt-BR")} · {snap.scopes.length} scopes
           {snap.notes && <span className="ml-1 italic">· {snap.notes}</span>}
         </p>

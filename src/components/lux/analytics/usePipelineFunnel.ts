@@ -17,11 +17,11 @@ export function usePipelineFunnel() {
     queryFn: async () => {
       if (isDemoMode) {
         const etapas: EtapaParaFunil[] = [
-          { id: "d1", name: "Lead", position: 0, color: "hsl(210, 80%, 60%)", probability: 10 },
-          { id: "d2", name: "Qualificado", position: 1, color: "hsl(280, 70%, 55%)", probability: 30 },
-          { id: "d3", name: "Proposta", position: 2, color: "hsl(45, 100%, 58%)", probability: 55 },
-          { id: "d4", name: "Negociação", position: 3, color: "hsl(142, 71%, 45%)", probability: 80 },
-          { id: "d5", name: "Ganho", position: 4, color: "hsl(142, 71%, 35%)", probability: 100, type: "won" },
+          { id: "d1", name: "Lead", position: 0, color: "hsl(var(--info))", probability: 10 },
+          { id: "d2", name: "Qualificado", position: 1, color: "hsl(var(--categoria-2))", probability: 30 },
+          { id: "d3", name: "Proposta", position: 2, color: "hsl(var(--primary))", probability: 55 },
+          { id: "d4", name: "Negociação", position: 3, color: "hsl(var(--success))", probability: 80 },
+          { id: "d5", name: "Ganho", position: 4, color: "hsl(var(--success-text))", probability: 100, type: "won" },
         ];
         const negocios: NegocioParaFunil[] = [
           ...Array.from({ length: 24 }, () => ({ stage_id: "d1", value: 1800 })),

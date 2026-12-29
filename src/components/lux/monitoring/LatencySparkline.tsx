@@ -71,7 +71,7 @@ export function LatencySparkline({
     geometry.severity === "critical"
       ? "hsl(var(--destructive))"
       : geometry.severity === "warning"
-        ? "hsl(38 92% 50%)"
+        ? "hsl(var(--warning))"
         : "hsl(var(--primary))";
 
   return (

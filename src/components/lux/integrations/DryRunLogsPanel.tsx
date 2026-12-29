@@ -189,7 +189,7 @@ export function DryRunLogsPanel() {
           <div className="space-y-2">
             {filtered.length === 0 ? (
               <div className="rounded-md border border-border/40 bg-background/40 p-6 text-center">
-                <History className="h-6 w-6 mx-auto mb-2 text-muted-foreground/40" />
+                <History className="h-6 w-6 mx-auto mb-2 text-muted-foreground" />
                 <p className="text-xs text-muted-foreground">
                   {logs.length === 0
                     ? "Nenhum dry-run executado ainda."

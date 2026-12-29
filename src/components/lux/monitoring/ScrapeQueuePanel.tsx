@@ -4,6 +4,8 @@ import { useScrapeQueueJobs } from "@/hooks/useScrapeQueueJobs";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { DataError } from "@/components/lux/DataError";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -46,8 +48,9 @@ const statusMeta: Record<ScrapeQueueItem["status"], { label: string; className: 
 };
 
 export function ScrapeQueuePanel() {
-  const { data: queue, isLoading } = useScrapeQueue();
-  const { data: dlq } = useDeadLetterQueue();
+  const confirmarAcao = useConfirmarAcao();
+  const { data: queue, isLoading, isError: queueError, refetch: refetchQueue } = useScrapeQueue();
+  const { data: dlq, isError: dlqError, refetch: refetchDlq } = useDeadLetterQueue();
   // Etapa 269: progresso real (estado + resultados) de cada tarefa visível.
   const visible = useMemo(() => (queue ?? []).slice(0, VISIBLE_LIMIT), [queue]);
   const jobIds = useMemo(
@@ -94,7 +97,14 @@ export function ScrapeQueuePanel() {
         </CardHeader>
         <CardContent className="space-y-2">
           {isLoading && <p className="text-sm text-muted-foreground py-4 text-center">Carregando…</p>}
-          {!isLoading && (queue ?? []).length === 0 && (
+          {/* A consulta lança no erro, então sem este ramo `queue` fica indefinida e a tela diria "fila vazia" com o banco fora do ar. */}
+          {queueError && (
+            <DataError
+              message="Falha ao carregar a fila de scraping."
+              onRetry={() => refetchQueue()}
+            />
+          )}
+          {!isLoading && !queueError && (queue ?? []).length === 0 && (
             <p className="text-sm text-muted-foreground py-6 text-center">Nenhuma tarefa na fila.</p>
           )}
           {!isLoading && (queue ?? []).length > VISIBLE_LIMIT && (
@@ -198,7 +208,14 @@ export function ScrapeQueuePanel() {
                 variant="ghost"
                 className="gap-1.5 h-8 text-muted-foreground hover:text-destructive"
                 disabled={purge.isPending}
-                onClick={() => purge.mutate()}
+                onClick={() => void confirmarAcao(
+                  {
+                    titulo: "Expurgar a fila de falhas agora?",
+                    descricao: `As ${pendingDlq.length} falhas definitivas somem sem serem reprocessadas, sem volta.`,
+                    rotulo: "Expurgar agora",
+                  },
+                  () => purge.mutate(),
+                )}
               >
                 <Trash2 className={cn("h-3.5 w-3.5", purge.isPending && "animate-pulse")} />
                 Expurgar agora
@@ -208,7 +225,13 @@ export function ScrapeQueuePanel() {
         </CardHeader>
 
         <CardContent className="space-y-2">
-          {(dlq ?? []).length === 0 && (
+          {dlqError && (
+            <DataError
+              message="Falha ao carregar a dead-letter queue."
+              onRetry={() => refetchDlq()}
+            />
+          )}
+          {!dlqError && (dlq ?? []).length === 0 && (
             <p className="text-sm text-muted-foreground py-6 text-center">Nenhuma falha definitiva. 🎉</p>
           )}
           {(dlq ?? []).slice(0, 50).map((d) => (

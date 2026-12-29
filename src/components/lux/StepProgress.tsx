@@ -64,31 +64,3 @@ export const StepProgress = ({ steps, currentStep, className = "" }: StepProgres
     </div>
   );
 };
-
-interface ActionFeedbackProps {
-  message: string;
-  type?: "success" | "info" | "warning";
-  visible: boolean;
-}
-
-export const ActionFeedback = ({ message, type = "success", visible }: ActionFeedbackProps) => {
-  if (!visible) return null;
-
-  const colors = {
-    success: "bg-success/20 text-success border-success/30",
-    info: "bg-primary/20 text-primary border-primary/30",
-    warning: "bg-warning/20 text-warning border-warning/30",
-  };
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 20, scale: 0.95 }}
-      className={`fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-lg border text-sm font-medium shadow-lg ${colors[type]}`}
-    >
-      {type === "success" && <Check className="h-4 w-4 inline mr-2" />}
-      {message}
-    </motion.div>
-  );
-};

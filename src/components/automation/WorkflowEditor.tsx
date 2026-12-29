@@ -65,50 +65,50 @@ const STEP_META: Record<
   scrape: {
     icon: <Globe className="h-3.5 w-3.5" />,
     label: "Coletar",
-    color: "bg-blue-500/20 text-blue-400 border-blue-500/30",
+    color: "bg-info/20 text-info-text border-info/30",
     phase: "scrape",
   },
   enrich: {
     icon: <Database className="h-3.5 w-3.5" />,
     label: "Enriquecer",
-    color: "bg-purple-500/20 text-purple-400 border-purple-500/30",
+    color: "bg-primary/20 text-primary-text border-primary/30",
     phase: "enrich",
   },
   filter: {
     icon: <Filter className="h-3.5 w-3.5" />,
     label: "Filtrar",
-    color: "bg-amber-500/20 text-amber-400 border-amber-500/30",
+    color: "bg-warning/20 text-warning-text border-warning/30",
     phase: "ipc_score",
   },
   email: {
     icon: <Mail className="h-3.5 w-3.5" />,
     label: "Enviar Email",
-    color: "bg-green-500/20 text-green-400 border-green-500/30",
+    color: "bg-success/20 text-success-text border-success/30",
   },
   wait: {
     icon: <Clock className="h-3.5 w-3.5" />,
     label: "Aguardar",
-    color: "bg-slate-500/20 text-slate-400 border-slate-500/30",
+    color: "bg-muted-foreground/20 text-muted-foreground border-muted-foreground/30",
   },
   condition: {
     icon: <GitBranch className="h-3.5 w-3.5" />,
     label: "Condição",
-    color: "bg-orange-500/20 text-orange-400 border-orange-500/30",
+    color: "bg-warning/20 text-warning-text border-warning/30",
   },
   notify: {
     icon: <Bell className="h-3.5 w-3.5" />,
     label: "Notificar",
-    color: "bg-pink-500/20 text-pink-400 border-pink-500/30",
+    color: "bg-primary/20 text-primary-text border-primary/30",
   },
   webhook: {
     icon: <Webhook className="h-3.5 w-3.5" />,
     label: "Webhook",
-    color: "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+    color: "bg-info/20 text-info-text border-info/30",
   },
   tag: {
     icon: <Tag className="h-3.5 w-3.5" />,
     label: "Adicionar Tag",
-    color: "bg-lime-500/20 text-lime-400 border-lime-500/30",
+    color: "bg-success/20 text-success-text border-success/30",
   },
 };
 

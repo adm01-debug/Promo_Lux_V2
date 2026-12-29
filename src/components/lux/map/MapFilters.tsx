@@ -91,7 +91,7 @@ export const MapFilters = ({
     </div>
     <div className="flex items-center gap-4 text-[10px] text-muted-foreground pt-1 border-t border-border/30">
       <span className="flex items-center gap-1">
-        <span className="w-2.5 h-2.5 rounded-full bg-green-500" /> IPC ≥ 70
+        <span className="w-2.5 h-2.5 rounded-full bg-success" /> IPC ≥ 70
       </span>
       <span className="flex items-center gap-1">
         <span className="w-2.5 h-2.5 rounded-full bg-primary" /> IPC 40–69

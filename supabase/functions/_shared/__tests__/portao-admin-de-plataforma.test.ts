@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 /**
@@ -51,6 +52,20 @@ describe("portão de admin de plataforma (A-001, A-002)", () => {
     expect(src).not.toMatch(/getAuthClient\([^,]+,\s*"TestPass123!"\)/);
     expect(fixtures).not.toMatch(/password[:=]\s*"TestPass123!"/);
     expect(src).toMatch(/crypto\.randomUUID\(\)/);
+  });
+
+  it("mcp-query recusa segunda instrução escondida em aspas ou $$", () => {
+    // `isReadOnly` não é exportada (index.ts chama Deno.serve): transpila só o trecho.
+    const src = fonte("mcp-query");
+    const trecho = src.slice(src.indexOf("const IS_READ_ONLY"), src.indexOf("type Caller"));
+    const isReadOnly = new Function(`${ts.transpile(trecho)}; return isReadOnly;`)() as (
+      sql: string,
+    ) => boolean;
+
+    expect(isReadOnly("select 1;")).toBe(true);
+    expect(isReadOnly(`select 1 as "--'"; select 2`)).toBe(false);
+    expect(isReadOnly("select $$--$$; select 2")).toBe(false);
+    expect(isReadOnly(`select 1 as "/*"; select 2 as "*/"`)).toBe(false);
   });
 
   it("a consulta de leitura recusa cofre, auth e catálogo de credenciais", () => {

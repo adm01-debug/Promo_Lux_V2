@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Trophy, Medal, Award, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { DataError } from "@/components/lux/DataError";
 import {
   formatCurrencyTotals,
   formatMoney,
@@ -33,9 +34,9 @@ const formatValue = (
 };
 
 const medal = (idx: number) => {
-  if (idx === 0) return { Icon: Trophy, className: "text-amber-500" };
-  if (idx === 1) return { Icon: Medal, className: "text-slate-400" };
-  if (idx === 2) return { Icon: Award, className: "text-amber-700" };
+  if (idx === 0) return { Icon: Trophy, className: "text-warning-text" };
+  if (idx === 1) return { Icon: Medal, className: "text-muted-foreground" };
+  if (idx === 2) return { Icon: Award, className: "text-warning-text" };
   return null;
 };
 
@@ -50,7 +51,7 @@ const initials = (name: string | null) =>
 export const LeaderboardTab = () => {
   const [metric, setMetric] = useState<LeaderboardMetric>("won_value");
   const [months, setMonths] = useState(1);
-  const { data, isLoading } = useLeaderboard(months);
+  const { data, isLoading, isError, error, refetch } = useLeaderboard(months);
 
   const ranked = useMemo(() => rankBy(data ?? [], metric), [data, metric]);
   const top = ranked[0];
@@ -73,6 +74,10 @@ export const LeaderboardTab = () => {
     if (total <= 0) return null;
     return (value / total) * 100;
   };
+
+  if (isError) {
+    return <DataError message={error instanceof Error ? error.message : undefined} onRetry={() => refetch()} />;
+  }
 
   return (
     <div className="space-y-5">
@@ -123,9 +128,9 @@ export const LeaderboardTab = () => {
       ) : (
         <>
           {top && Number(top[metric]) > 0 && (
-            <Card className="border-amber-500/30 bg-amber-500/5">
+            <Card className="border-warning/30 bg-warning/5">
               <CardContent className="py-4 flex items-center gap-3">
-                <Trophy className="h-6 w-6 text-amber-500 shrink-0" />
+                <Trophy className="h-6 w-6 text-warning-text shrink-0" />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold truncate">
                     {top.full_name ?? "Membro"} lidera em {METRIC_LABEL[metric].toLowerCase()}
@@ -144,7 +149,7 @@ export const LeaderboardTab = () => {
             {ranked.map((row, idx) => {
               const m = medal(idx);
               return (
-                <Card key={row.user_id} className={cn(idx === 0 && "border-amber-500/30")}>
+                <Card key={row.user_id} className={cn(idx === 0 && "border-warning/30")}>
                   <CardContent className="py-3 flex items-center gap-3">
                     <div className="w-7 shrink-0 text-center">
                       {m ? (

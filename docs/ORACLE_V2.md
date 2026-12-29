@@ -110,7 +110,7 @@ de falhar. Se todas falharem, o circuit breaker `cookie_vault` abre por 30s.
   devem ser removidos do Vault (nenhuma edge os lê).
 - Estágio de destino: a **primeira etapa aberta** do funil da organização do
   usuário. O núcleo do funil (dedup, empresa por domínio, card + atividade) vive
-  em `_shared/crm-funil.ts` (testes em `_shared/crm-funil.test.ts`).
+  em `_shared/crm-funil.ts` (testes em `_shared/__tests__/crm-funil.test.ts`).
 - Colunas de retorno em `lusha_contacts`: `crm_contact_id`, `crm_card_id`,
   `card_stage` (migration `20261221210000_crm_proprio_no_lugar_do_bitrix.sql`).
   As colunas `bitrix_contact_id` / `bitrix_card_id` ficam apenas como histórico

@@ -31,7 +31,7 @@ export function PasswordInput({
         {label}
       </Label>
       <div className="relative">
-        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/50 group-focus-within:text-primary/70 transition-colors duration-200" />
+        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary/70 transition-colors duration-200" />
         <Input
           id={id}
           type={showPassword ? "text" : "password"}
@@ -48,7 +48,7 @@ export function PasswordInput({
           onClick={() => setShowPassword(!showPassword)}
           className={cn(
             "absolute right-3 top-1/2 -translate-y-1/2 transition-all duration-200 rounded-sm p-0.5",
-            "text-muted-foreground/50 hover:text-foreground focus-visible:text-foreground",
+            "text-muted-foreground hover:text-foreground focus-visible:text-foreground",
             "hover:bg-secondary/50"
           )}
           aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}

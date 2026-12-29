@@ -5,7 +5,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Button } from "@/components/ui/button";
 import { Gauge, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { SlaRecommendationRowItem } from "./SlaRecommendationRowItem";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 

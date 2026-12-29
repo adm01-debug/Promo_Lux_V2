@@ -1,7 +1,11 @@
 import { useState } from "react";
-import { Check, X, Shield, RotateCcw, Loader2 } from "lucide-react";
+import { Check, X, Shield, RotateCcw, Loader2, Lock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import {
   ACTIONS, ACTION_LABEL, ENTITIES, ENTITY_LABEL, ROLES, ROLE_DESCRIPTION, ROLE_LABEL,
   PERMISSION_MATRIX, type Action, type AppRole, type Entity,
@@ -22,6 +26,20 @@ const ROLE_COLOR: Record<AppRole, string> = {
   viewer: "bg-muted/30 text-muted-foreground border-border/40",
 };
 
+/**
+ * A-008 (etapa 12): a matriz deixa editar qualquer entidade, mas o banco so
+ * aplica `has_permission` as tabelas de negocio. Integracoes, membros e
+ * convites continuam presos ao administrador pelas politicas de
+ * `organization_members` / `api_keys` / `invitations`. Editar essas linhas aqui
+ * prometia uma permissao que o sistema nao entregava ? por isso ficam travadas
+ * e explicadas, em vez de sumirem da tela.
+ */
+const MOTIVO_TRAVADA: Partial<Record<Entity, string>> = {
+  integrations: "Só o administrador libera integrações e chaves de API.",
+  members: "Só o administrador adiciona ou altera membros.",
+  invites: "Só o administrador envia e revoga convites.",
+};
+
 const FLAG: Record<Action, PermissionFlag> = {
   view: "can_view",
   create: "can_create",
@@ -33,6 +51,12 @@ const FLAG: Record<Action, PermissionFlag> = {
 export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
   const { byKey, toggle, resetToDefault, isLoading } = useRolePermissions();
   const [selectedRole, setSelectedRole] = useState<AppRole>(currentRole ?? "sdr");
+  /**
+   * Restaurar o padrao reescreve a matriz inteira da organizacao (todos os
+   * papeis, nao so o selecionado) e nao tem desfazer, entao o clique abre a
+   * confirmacao em vez de disparar a mutacao.
+   */
+  const [confirmandoReset, setConfirmandoReset] = useState(false);
 
   /** Valor efetivo da célula: banco quando existe, senão o padrão do TS. */
   const valueFor = (entity: Entity, action: Action, role: AppRole): boolean => {
@@ -85,7 +109,7 @@ export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
             size="sm"
             variant="ghost"
             className="h-7 text-xs gap-1.5 text-muted-foreground"
-            onClick={() => resetToDefault.mutate()}
+            onClick={() => setConfirmandoReset(true)}
             disabled={resetToDefault.isPending || isLoading}
           >
             {resetToDefault.isPending
@@ -93,6 +117,29 @@ export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
               : <RotateCcw className="h-3.5 w-3.5" />}
             Restaurar padrão
           </Button>
+
+          <AlertDialog open={confirmandoReset} onOpenChange={setConfirmandoReset}>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Restaurar as permissões padrão?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Todos os ajustes de permissão desta organização serão apagados e
+                  substituídos pelo padrão do sistema — de <span className="font-semibold">todos
+                  os papéis</span>, não só do papel que você está editando. Não é possível
+                  desfazer: quem quiser as regras de antes precisa remontá-las uma a uma.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={() => resetToDefault.mutate()}
+                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                >
+                  Restaurar padrão
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       )}
 
@@ -130,11 +177,21 @@ export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
               </tr>
             </thead>
             <tbody className="divide-y divide-border/20">
-              {ENTITIES.map((e) => (
+              {ENTITIES.map((e) => {
+                const trave = MOTIVO_TRAVADA[e];
+                return (
                 <tr key={e} className="hover:bg-secondary/20 transition-colors">
-                  <td className="px-3 py-2 font-medium text-foreground text-xs">{ENTITY_LABEL[e]}</td>
+                  <td className="px-3 py-2 font-medium text-foreground text-xs">
+                    {ENTITY_LABEL[e]}
+                    {trave == null ? null : (
+                      <Lock
+                        className="inline h-3 w-3 ml-1.5 text-muted-foreground"
+                        aria-label={`${ENTITY_LABEL[e]}: ${trave}`}
+                      />
+                    )}
+                  </td>
                   {ACTIONS.map((a) => {
-                    if (editable) {
+                    if (editable && trave == null) {
                       const active = valueFor(e, a, selectedRole);
                       return (
                         <td key={a} className="px-3 py-2 text-center">
@@ -148,7 +205,7 @@ export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
                             className={`h-6 w-6 mx-auto rounded flex items-center justify-center transition-colors ${
                               active
                                 ? "bg-success/15 text-success hover:bg-success/25"
-                                : "bg-muted/30 text-muted-foreground/50 hover:bg-muted/50"
+                                : "bg-muted/30 text-muted-foreground hover:bg-muted/50"
                             }`}
                           >
                             {active ? <Check className="h-3.5 w-3.5" /> : <X className="h-3.5 w-3.5" />}
@@ -173,7 +230,7 @@ export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
                                       : "bg-success/15 text-success"
                                     : isMe
                                       ? "bg-destructive/15 text-destructive ring-1 ring-destructive/30"
-                                      : "bg-muted/30 text-muted-foreground/50"
+                                      : "bg-muted/30 text-muted-foreground"
                                 }`}
                               >
                                 {ok ? <Check className="h-3 w-3" /> : <X className="h-3 w-3" />}
@@ -185,7 +242,8 @@ export const PermissionsMatrix = ({ currentRole, editable = false }: Props) => {
                     );
                   })}
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

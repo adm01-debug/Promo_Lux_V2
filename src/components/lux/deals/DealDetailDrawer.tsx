@@ -15,7 +15,7 @@ import { useDemo } from "@/contexts/demo-context";
 import { useLostReasons } from "@/hooks/useLostReasons";
 import { useConfirm } from "@/hooks/confirm-context";
 import { checkStageTransition } from "@/lib/deal-stages";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { DealTasksPanel } from "./DealTasksPanel";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -107,6 +107,12 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
       setIntelResult(data.analysis);
       // A análise vira uma atividade no histórico: recarrega a lista.
       qc.invalidateQueries({ queryKey: ["deal_activities", deal?.id] });
+    },
+    // Sem isto a falha ficava só no console: o usuário clicava e nada acontecia.
+    onError: (e: Error) => {
+      toast.error("Não foi possível analisar a conversa", {
+        description: e.message || "Tente novamente em instantes.",
+      });
     },
   });
 
@@ -313,7 +319,7 @@ export function DealDetailDrawer({ deal, open, onOpenChange }: Props) {
                 </div>
                 {!!intelResult.summary && <p className="text-muted-foreground">{intelResult.summary as string}</p>}
                 {Array.isArray(intelResult.buying_signals) && intelResult.buying_signals.length > 0 && (
-                  <div><span className="font-medium text-green-600">Sinais:</span> {(intelResult.buying_signals as string[]).join("; ")}</div>
+                  <div><span className="font-medium text-success-text">Sinais:</span> {(intelResult.buying_signals as string[]).join("; ")}</div>
                 )}
                 {Array.isArray(intelResult.action_items) && intelResult.action_items.length > 0 && (
                   <div><span className="font-medium">Ações:</span> {(intelResult.action_items as string[]).join("; ")}</div>

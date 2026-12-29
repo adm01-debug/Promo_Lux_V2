@@ -13,15 +13,22 @@ describe("StakeholderCard utilities", () => {
     expect(getInitials("Ana")).toBe("AN");
   });
 
+  // E054: empresa sem nome (ou com espaços) não pode quebrar a ficha.
+  it("getInitials devolve vazio para nome ausente", () => {
+    expect(getInitials("")).toBe("");
+    expect(getInitials("   ")).toBe("");
+    expect(getInitials("  Maria   Souza Lima  ")).toBe("ML");
+  });
+
   it("getSeniority returns correct config", () => {
     expect(getSeniority("c-level").label).toBe("C-Level");
     expect(getSeniority(null).label).toBe("Outro");
   });
 
   it("getScoreGradient returns gradient classes", () => {
-    expect(getScoreGradient(90)).toContain("emerald");
-    expect(getScoreGradient(50)).toContain("amber");
-    expect(getScoreGradient(30)).toContain("red");
+    expect(getScoreGradient(90)).toContain("success");
+    expect(getScoreGradient(50)).toContain("warning");
+    expect(getScoreGradient(30)).toContain("destructive");
   });
 });
 

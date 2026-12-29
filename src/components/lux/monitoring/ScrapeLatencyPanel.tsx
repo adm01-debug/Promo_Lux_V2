@@ -55,7 +55,7 @@ export const ScrapeLatencyPanel = () => {
                 const color = sev === "critical"
                   ? "bg-destructive/15 text-destructive border-destructive/30"
                   : sev === "warning"
-                    ? "bg-amber-500/15 text-amber-500 border-amber-500/30"
+                    ? "bg-warning/15 text-warning-text border-warning/30"
                     : "bg-success/15 text-success border-success/30";
                 return (
                   <div key={s.path} className="rounded-md border border-border/40 p-3">

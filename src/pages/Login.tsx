@@ -86,7 +86,7 @@ export default function LoginPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 0.8 }}
-          className="absolute bottom-4 text-[10px] text-muted-foreground/40 tracking-widest uppercase select-none"
+          className="absolute bottom-4 text-[10px] text-muted-foreground tracking-widest uppercase select-none"
         >
           Powered by LUX IA
         </motion.p>

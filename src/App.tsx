@@ -138,7 +138,7 @@ function PageLoader() {
             transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
           />
         </div>
-        <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
+        <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
           Iniciando Inteligência
         </span>
       </div>

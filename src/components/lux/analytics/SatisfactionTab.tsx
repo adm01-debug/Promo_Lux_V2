@@ -10,6 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { MessageSquareHeart, Plus, Trash2, Link2, ThumbsUp, ThumbsDown, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { DataError } from "@/components/lux/DataError";
+import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import {
   KIND_LABEL,
   useCreateSurvey,
@@ -42,12 +44,12 @@ const Breakdown = ({ survey }: { survey: SurveyStats }) => {
   const rows =
     survey.kind === "nps"
       ? [
-          { label: "Promotores", n: Number(survey.promoters), Icon: ThumbsUp, cls: "text-emerald-500" },
-          { label: "Neutros", n: Number(survey.passives), Icon: Minus, cls: "text-slate-400" },
+          { label: "Promotores", n: Number(survey.promoters), Icon: ThumbsUp, cls: "text-success-text" },
+          { label: "Neutros", n: Number(survey.passives), Icon: Minus, cls: "text-muted-foreground" },
           { label: "Detratores", n: Number(survey.detractors), Icon: ThumbsDown, cls: "text-destructive" },
         ]
       : [
-          { label: "Positivos (4-5)", n: Number(survey.promoters) + Number(survey.passives), Icon: ThumbsUp, cls: "text-emerald-500" },
+          { label: "Positivos (4-5)", n: Number(survey.promoters) + Number(survey.passives), Icon: ThumbsUp, cls: "text-success-text" },
           { label: "Críticos (0-3)", n: Number(survey.detractors), Icon: ThumbsDown, cls: "text-destructive" },
         ];
   return (
@@ -65,7 +67,8 @@ const Breakdown = ({ survey }: { survey: SurveyStats }) => {
 };
 
 export const SatisfactionTab = () => {
-  const { data: surveys, isLoading } = useSurveys();
+  const confirmarAcao = useConfirmarAcao();
+  const { data: surveys, isLoading, isError, error, refetch } = useSurveys();
   const createSurvey = useCreateSurvey();
   const toggleSurvey = useToggleSurvey();
   const deleteSurvey = useDeleteSurvey();
@@ -82,6 +85,10 @@ export const SatisfactionTab = () => {
     if (!form.name.trim() || !form.question.trim()) return;
     createSurvey.mutate(form, { onSuccess: () => { setOpen(false); setForm((f) => ({ ...f, name: "" })); } });
   };
+
+  if (isError) {
+    return <DataError message={error instanceof Error ? error.message : undefined} onRetry={() => refetch()} />;
+  }
 
   return (
     <div className="space-y-5">
@@ -215,7 +222,14 @@ export const SatisfactionTab = () => {
                     size="sm"
                     variant="ghost"
                     className="h-7 gap-1 text-xs text-destructive"
-                    onClick={() => deleteSurvey.mutate(s.survey_id)}
+                    onClick={() => void confirmarAcao(
+                      {
+                        titulo: "Excluir esta pesquisa?",
+                        descricao: `"${s.name ?? "Pesquisa"}" deixa de ser enviada e as respostas dela somem, sem volta.`,
+                        rotulo: "Excluir pesquisa",
+                      },
+                      () => deleteSurvey.mutate(s.survey_id),
+                    )}
                   >
                     <Trash2 className="h-3 w-3" /> Remover
                   </Button>

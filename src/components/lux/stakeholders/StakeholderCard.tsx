@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { getSeniority, getScoreGradient, getInitials } from "./stakeholder-utils";
 import { Flame, Snowflake, ThermometerSun } from "lucide-react";
+import { tecladoComoBotao } from "@/lib/tecladoDeBotao";
 
 interface Stakeholder {
   id: string;
@@ -52,6 +53,7 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
   return (
     <motion.div
       layout
+      data-stakeholder-id={s.id}
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
@@ -62,6 +64,10 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
       )}
       onClick={onToggleExpand}
       aria-expanded={isExpanded}
+      role="button"
+      tabIndex={0}
+      aria-label={`${isExpanded ? "Recolher" : "Expandir"} contato ${s.full_name}`}
+      onKeyDown={tecladoComoBotao(onToggleExpand)}
     >
       {/* Score bar at top */}
       <div className="absolute top-0 left-0 right-0 h-0.5">
@@ -116,10 +122,10 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
             </button>
           )}
           <div className={`h-10 w-10 rounded-full border-2 flex items-center justify-center font-mono text-xs font-bold ${
-            score >= 85 ? "border-emerald-500/50 text-emerald-400" :
+            score >= 85 ? "border-success/50 text-success-text" :
             score >= 70 ? "border-primary/50 text-primary" :
-            score >= 50 ? "border-amber-500/50 text-amber-400" :
-            "border-red-500/50 text-red-400"
+            score >= 50 ? "border-warning/50 text-warning-text" :
+            "border-destructive/50 text-destructive-text"
           }`}>
             {score}
           </div>
@@ -143,13 +149,13 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
         )}
         {s.linkedin_url && (
           <a href={s.linkedin_url} target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()}
-            className="flex items-center gap-1 text-[10px] text-blue-400 hover:text-blue-300 transition-colors ml-auto">
+            className="flex items-center gap-1 text-[10px] text-info-text hover:text-info-text transition-colors ml-auto">
             <Linkedin className="h-3 w-3" /> LinkedIn
             <ExternalLink className="h-2.5 w-2.5" />
           </a>
         )}
         {!s.email && !s.linkedin_url && (
-          <span className="text-[10px] text-muted-foreground/50 italic">Sem dados de contato</span>
+          <span className="text-[10px] text-muted-foreground italic">Sem dados de contato</span>
         )}
       </div>
 

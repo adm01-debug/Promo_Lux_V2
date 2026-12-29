@@ -7,7 +7,7 @@ import { Skull, Clock, TrendingUp, RotateCcw, Inbox, Activity, Download, ArrowUp
 import { Area, AreaChart, ReferenceLine, ReferenceDot, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useActiveOrganization } from "@/hooks/useOrganizations";
 import { useDlqAlertSettings, useDlqAlertHistory } from "@/hooks/useDlqAlertSettings";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { downloadCsv } from "@/lib/csv";
 import { usePersistedFilters } from "@/hooks/usePersistedFilters";
 import { computePeriodDelta, computeAlertDots, correlateSpikesWithLogs } from "@/lib/dlq/aggregations";
@@ -279,7 +279,7 @@ export function DlqHealthCard() {
             icon={<RotateCcw className="h-3.5 w-3.5" />}
             label="Reprocessados (24h)"
             value={isLoading ? "…" : String(data?.replayed_last_24h ?? 0)}
-            tone="text-emerald-500"
+            tone="text-success-text"
           />
         </div>
 
@@ -298,7 +298,7 @@ export function DlqHealthCard() {
                       periodDelta.diff > 0
                         ? "text-destructive"
                         : periodDelta.diff < 0
-                        ? "text-emerald-500"
+                        ? "text-success-text"
                         : "text-muted-foreground"
                     )}
                     title={`Média atual ${periodDelta.curAvg.toFixed(1)} vs. período anterior ${periodDelta.prevAvg.toFixed(1)}`}

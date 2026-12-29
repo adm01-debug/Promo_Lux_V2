@@ -4,10 +4,10 @@ import { Badge } from "@/components/ui/badge";
 // Fonte única de verdade para a semantização visual dos estados de enrichment/push.
 export function StatusBadge({ status }: { status: string | null }) {
   const map: Record<string, { label: string; className: string }> = {
-    pending: { label: "Pendente", className: "bg-amber-500/15 text-amber-400 border-amber-500/30" },
-    pending_enrichment: { label: "Pendente", className: "bg-amber-500/15 text-amber-400 border-amber-500/30" },
-    enriching: { label: "Enriquecendo…", className: "bg-amber-500/15 text-amber-400 border-amber-500/30" },
-    enriched: { label: "Enriquecido", className: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" },
+    pending: { label: "Pendente", className: "bg-warning/15 text-warning-text border-warning/30" },
+    pending_enrichment: { label: "Pendente", className: "bg-warning/15 text-warning-text border-warning/30" },
+    enriching: { label: "Enriquecendo…", className: "bg-warning/15 text-warning-text border-warning/30" },
+    enriched: { label: "Enriquecido", className: "bg-success/15 text-success-text border-success/30" },
     pushing_bitrix: { label: "Enviando ao Bitrix…", className: "bg-primary/15 text-primary border-primary/30" },
     sent_to_bitrix: { label: "Enviado ao Bitrix", className: "bg-primary/15 text-primary border-primary/30" },
     bitrix_duplicate: { label: "Já existia no Bitrix", className: "bg-muted text-muted-foreground border-border/50" },

@@ -28,6 +28,7 @@ interface LoginCardProps {
   resetEmail: string;
   setResetEmail: (v: string) => void;
   googleLoading: boolean;
+  googleHabilitado: boolean;
   locked: { locked: boolean; remainingSec: number };
   rateLimitMsg: string | null;
   shakeError: boolean;
@@ -61,7 +62,7 @@ export function LoginCard(props: LoginCardProps) {
     email, setEmail, password, setPassword,
     isSubmitting, authTab, setAuthTab,
     showForgotPassword, setShowForgotPassword,
-    resetEmail, setResetEmail, googleLoading,
+    resetEmail, setResetEmail, googleLoading, googleHabilitado,
     locked, rateLimitMsg, shakeError,
     handleGoogleLogin, handleEmailLogin, handleEmailSignup, handleForgotPassword,
   } = props;
@@ -108,16 +109,20 @@ export function LoginCard(props: LoginCardProps) {
         )}
       </AnimatePresence>
 
-      <motion.div variants={fadeUp}>
-        <GoogleLoginButton onClick={handleGoogleLogin} disabled={locked.locked || googleLoading} loading={googleLoading} />
-      </motion.div>
+      {googleHabilitado && (
+        <>
+          <motion.div variants={fadeUp}>
+            <GoogleLoginButton onClick={handleGoogleLogin} disabled={locked.locked || googleLoading} loading={googleLoading} />
+          </motion.div>
 
-      <motion.div variants={fadeUp} className="relative">
-        <Separator className="bg-border/30" />
-        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-3 text-[10px] uppercase tracking-widest text-muted-foreground select-none">
-          ou
-        </span>
-      </motion.div>
+          <motion.div variants={fadeUp} className="relative">
+            <Separator className="bg-border/30" />
+            <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-card px-3 text-[10px] uppercase tracking-widest text-muted-foreground select-none">
+              ou
+            </span>
+          </motion.div>
+        </>
+      )}
 
       <motion.div variants={fadeUp}>
         <Tabs value={authTab} onValueChange={(v) => setAuthTab(v as "login" | "signup")} className="w-full">
@@ -177,7 +182,7 @@ export function LoginCard(props: LoginCardProps) {
 
       {/* Etapa 068: a pagina publica de status passa a ter porta de entrada.
           Abre em outra aba para nao descartar o que o usuario ja digitou. */}
-      <motion.p variants={fadeUp} className="text-[11px] text-muted-foreground/70 text-center">
+      <motion.p variants={fadeUp} className="text-[11px] text-muted-foreground text-center">
         <a
           href="/status"
           target="_blank"
@@ -189,7 +194,7 @@ export function LoginCard(props: LoginCardProps) {
         </a>
       </motion.p>
 
-      <motion.p variants={fadeUp} className="text-[11px] text-muted-foreground/70 text-center leading-relaxed">
+      <motion.p variants={fadeUp} className="text-[11px] text-muted-foreground text-center leading-relaxed">
         {/* A-155: a frase pedia concordância com "termos de uso" que não existem
             (era um <button> sem ação e não há rota). Enquanto o dono não publicar
             os termos, o aviso cita só o documento que existe e tem página. */}

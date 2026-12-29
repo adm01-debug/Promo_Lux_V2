@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { DataError } from "@/components/lux/DataError";
 import { Trash2, RotateCcw, Building2, Kanban, Mail, Workflow, KeyRound, Webhook, AtSign, ShieldBan, Loader2, FileText, CalendarClock, UserRound, MessageSquare } from "lucide-react";
 import { db, type SoftDeleteTable } from "@/integrations/supabase/withOrg";
 import { Button } from "@/components/ui/button";
@@ -40,7 +41,7 @@ function TrashList({ table }: { table: SoftDeleteTable }) {
   const queryClient = useQueryClient();
   const [purgeTarget, setPurgeTarget] = useState<TrashItem | null>(null);
 
-  const { data, isLoading } = useQuery<TrashItem[]>({
+  const { data, isLoading, isError, error, refetch } = useQuery<TrashItem[]>({
     queryKey: ["trash", table],
     queryFn: async () => {
       // Etapa 130: a leitura da lixeira passa por função de administrador no
@@ -81,6 +82,10 @@ function TrashList({ table }: { table: SoftDeleteTable }) {
 
   if (isLoading) {
     return <div className="flex items-center justify-center py-12"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
+  }
+
+  if (isError) {
+    return <DataError message={error instanceof Error ? error.message : undefined} onRetry={() => refetch()} />;
   }
 
   if (!data?.length) {

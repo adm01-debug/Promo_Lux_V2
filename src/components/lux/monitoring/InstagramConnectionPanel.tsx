@@ -61,7 +61,7 @@ function StatusBadge({ p }: { p: ProviderStatus }) {
   }
   if (p.mock_mode && !p.configured) {
     return (
-      <Badge variant="outline" className="gap-1 border-yellow-500/40 text-yellow-500">
+      <Badge variant="outline" className="gap-1 border-warning/40 text-warning-text">
         <Info className="h-3 w-3" /> Mock mode
       </Badge>
     );
@@ -197,7 +197,7 @@ export function InstagramConnectionPanel() {
                 <div className="space-y-1.5 pt-2 border-t border-border/40">
                   <div className="text-muted-foreground font-medium">Como configurar</div>
                   <p className="text-foreground/80">{docs.where}</p>
-                  <p className="text-muted-foreground/80">{p.hint}</p>
+                  <p className="text-muted-foreground">{p.hint}</p>
                   <a
                     href={docs.url}
                     target="_blank"

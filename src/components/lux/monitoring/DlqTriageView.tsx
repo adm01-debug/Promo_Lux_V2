@@ -5,10 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Loader2, RefreshCw, ShieldAlert } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { EmptyState } from "@/components/lux/EmptyState";
+import { DataError } from "@/components/lux/DataError";
 import { useDlqItems, useReplayDlqBatch } from "@/hooks/useDlqItems";
 import {
   DLQ_CATEGORIES,
@@ -17,17 +18,17 @@ import {
 } from "@/lib/dlq/classify";
 
 const CATEGORY_COLOR: Record<DlqReasonCategory, string> = {
-  network: "bg-blue-500/15 text-blue-500 border-blue-500/30",
-  rate_limit: "bg-amber-500/15 text-amber-500 border-amber-500/30",
+  network: "bg-info/15 text-info-text border-info/30",
+  rate_limit: "bg-warning/15 text-warning-text border-warning/30",
   auth: "bg-destructive/15 text-destructive border-destructive/30",
   not_found: "bg-muted/50 text-muted-foreground border-border/40",
-  server: "bg-orange-500/15 text-orange-500 border-orange-500/30",
-  validation: "bg-purple-500/15 text-purple-500 border-purple-500/30",
+  server: "bg-warning/15 text-warning-text border-warning/30",
+  validation: "bg-primary/15 text-primary-text border-primary/30",
   unknown: "bg-muted/50 text-muted-foreground border-border/40",
 };
 
 export const DlqTriageView = () => {
-  const { data: items = [], isLoading, refetch, isFetching } = useDlqItems(300);
+  const { data: items = [], isLoading, error, refetch, isFetching } = useDlqItems(300);
   const replay = useReplayDlqBatch();
   const [filter, setFilter] = useState<DlqReasonCategory | "all">("all");
 
@@ -104,6 +105,11 @@ export const DlqTriageView = () => {
           <div className="flex items-center justify-center py-12 text-muted-foreground text-sm gap-2">
             <Loader2 className="h-4 w-4 animate-spin" /> Carregando...
           </div>
+        ) : error ? (
+          <DataError
+            message={`Falha ao carregar a triagem da DLQ: ${(error as Error).message}`}
+            onRetry={() => refetch()}
+          />
         ) : filtered.length === 0 ? (
           <EmptyState
             icon={ShieldAlert}

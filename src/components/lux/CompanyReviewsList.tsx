@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useCompanyReviews, useCompanyReviewMutations, type CompanyReview } from "@/hooks/useCompanyReviews";
+import { DataError } from "@/components/lux/DataError";
 import { usePermissions } from "@/hooks/usePermissions";
 import { useConfirm } from "@/hooks/confirm-context";
 import { cn } from "@/lib/utils";
@@ -43,7 +44,7 @@ const Stars = ({ value }: { value: number | null }) => {
         <Star
           key={n}
           className={`h-3 w-3 ${
-            n <= rating ? "fill-warning text-warning" : "text-muted-foreground/30"
+            n <= rating ? "fill-warning text-warning" : "text-muted-foreground"
           }`}
         />
       ))}
@@ -55,7 +56,7 @@ const Stars = ({ value }: { value: number | null }) => {
 };
 
 export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
-  const { data: reviews = [], isLoading } = useCompanyReviews(companyId, 10);
+  const { data: reviews = [], isLoading, isError, refetch } = useCompanyReviews(companyId, 10);
   const { criar, atualizar, excluir } = useCompanyReviewMutations(companyId);
   const { can } = usePermissions();
   const confirmar = useConfirm();
@@ -148,7 +149,7 @@ export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
                   <Star
                     className={cn(
                       "h-5 w-5 transition-colors",
-                      n <= nota ? "fill-warning text-warning" : "text-muted-foreground/30",
+                      n <= nota ? "fill-warning text-warning" : "text-muted-foreground",
                     )}
                   />
                 </button>
@@ -191,10 +192,19 @@ export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
     );
   }
 
+  if (isError) {
+    return (
+      <DataError
+        message="Não foi possível carregar as avaliações desta empresa."
+        onRetry={() => void refetch()}
+      />
+    );
+  }
+
   if (reviews.length === 0) {
     return (
       <div className="py-6 text-center space-y-3">
-        <MessageSquare className="h-8 w-8 text-muted-foreground/40 mx-auto" />
+        <MessageSquare className="h-8 w-8 text-muted-foreground mx-auto" />
         <p className="text-xs text-muted-foreground">
           Nenhuma avaliação registrada para esta empresa.
         </p>

@@ -111,13 +111,19 @@ curl -X POST -H "Authorization: Bearer $SERVICE_ROLE" \
 
 ## 5. Checklist RPO/RTO
 
-- [ ] Backups automáticos ativos com janela ≤ 15 min (validado no preflight R26 — 300/300 cenários OK)
+- [ ] Backups automáticos ativos com janela ≤ 15 min (**conferir no painel do Supabase** — o número
+  “300/300 do preflight R26” é **simulação**, não medição de backup real; ver §6)
 - [ ] Crons críticos executaram nas últimas 24h
 - [ ] DLQs abaixo de 500 itens (senão drenar antes de aceitar novo tráfego)
 - [ ] `pg_net_health_snapshots` com snapshot ≤ 45 min de idade
 - [ ] `db_health_snapshots` com snapshot ≤ 6 h de idade
 
-## 6. Cenários testados (preflight R26)
+## 6. Cenários testados (preflight R26) — **SIMULAÇÃO**
+
+> ⚠️ **Nada nesta seção foi medido em produção.** Os números vêm de `scripts/gen-round26-preflight.ts`, que
+> gera cenários sintéticos e não toca em backup, WAL ou cron de verdade. Servem para comparar políticas de
+> retry/RPO no papel, **não** como prova de que o RPO de 15 min é cumprido. Prova de RPO/RTO é o teste de
+> restauração real no §0; enquanto ele não for feito, trate este checklist como não verificado.
 
 | Cenário | Amostras | Resultado |
 |---|---|---|

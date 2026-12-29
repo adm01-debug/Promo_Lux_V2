@@ -111,17 +111,17 @@ export const AttributionTab = () => {
                 <div className="h-[260px]">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={data.campanhas.slice(0, 8)} layout="vertical" barSize={18}>
-                      <XAxis type="number" tick={{ fontSize: 11, fill: "hsl(215, 12%, 50%)" }} axisLine={false} tickLine={false} />
+                      <XAxis type="number" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} axisLine={false} tickLine={false} />
                       <YAxis
                         dataKey="campanha"
                         type="category"
-                        tick={{ fontSize: 11, fill: "hsl(215, 12%, 50%)" }}
+                        tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }}
                         axisLine={false}
                         tickLine={false}
                         width={150}
                       />
                       <Tooltip content={<CustomTooltip />} />
-                      <Bar dataKey="receita" fill="hsl(142, 71%, 45%)" radius={[0, 4, 4, 0]} name="Receita" />
+                      <Bar dataKey="receita" fill="hsl(var(--success))" radius={[0, 4, 4, 0]} name="Receita" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

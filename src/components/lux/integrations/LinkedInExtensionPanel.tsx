@@ -17,7 +17,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { useApiKeys } from "@/hooks/useApiKeys";
 
 const SUPABASE_URL =
@@ -186,7 +186,7 @@ export function LinkedInExtensionPanel() {
                     className="flex items-center justify-between rounded-md border px-3 py-2 text-xs"
                   >
                     <span className="flex items-center gap-2">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-success-text" />
                       {chave.name}
                       <span className="font-mono text-muted-foreground">
                         {chave.prefix}…

@@ -95,7 +95,7 @@ export function SlaRecommendationRowItem({
       <td className="py-2 pr-3 text-muted-foreground">
         <span className="block">{fmtSeconds(currentDefault)}</span>
         {provenance && (
-          <span className="block text-xs text-muted-foreground/70">{provenance}</span>
+          <span className="block text-xs text-muted-foreground">{provenance}</span>
         )}
       </td>
       <td className="py-2 pr-3 font-mono text-foreground">

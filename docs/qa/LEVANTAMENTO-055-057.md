@@ -15,6 +15,12 @@ psql "$SUPABASE_DB_URL" -f scripts/sql/levantamento-057-entregas-webhook.sql
 
 ---
 
+> **Atualização de 2026-12-27:** o agendamento citado na etapa 057 já existe (rotina `webhook-dispatcher-1min`,
+> ativa no retrato `docs/contexto/supabase/cron.md` da branch `contexto`), então a pergunta "antes de ligar"
+> ficou para trás. As tabelas abaixo continuam sem valor: exigem leitura em produção, não feita.
+
+---
+
 ## Etapa 055 — jobs importados indevidamente (achado G16-3)
 
 **Consulta:** `scripts/sql/levantamento-055-jobs-importados.sql`
@@ -110,3 +116,28 @@ visível.
 | Entregas com `delivered_at` preenchido | _a medir_ |
 
 **Nenhuma escrita.**
+
+---
+
+## Estado da execucao em 2026-01-02
+
+As duas tabelas acima continuam sem valor preenchido, e a razao e operacional, nao
+descuido. Registrado aqui para que a proxima sessao nao repita a tentativa do
+mesmo jeito.
+
+**O que foi tentado:** rodar as consultas de leitura pela conexao do
+repositorio. O workflow dedicado
+`.levantamento/055-057.sql` (executado por `psql` fora do repositorio, em
+branch descartavel) foi disparado no run
+`51992849137` e ficou `queued` sem nenhum runner assumir o job durante mais de
+20 minutos, igual aos demais runs da conta no mesmo periodo.
+
+**Por que a medicao nao roda localmente:** a credencial de banco nao esta
+disponivel em disco. A pasta `Promo_Lux_V2 - Supabase/` guarda somente hashes
+SHA-256 em `secrets.json`; nao existe `.pgpass`, `DATABASE_URL` nem
+`SUPABASE_DB_URL` em nenhum `.env` do repositorio. O valor real vive apenas no
+secret do Actions, que exige runner para ser usado.
+
+**Consequencia:** as 11 metricas seguem sem valor, e nenhuma decisao sobre 055
+ou 057 deve ser tomada por estimativa. Enquanto a fila do Actions nao voltar,
+estas etapas ficam bloqueadas por infraestrutura, nao por codigo.

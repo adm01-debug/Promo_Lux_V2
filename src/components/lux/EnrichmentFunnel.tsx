@@ -85,10 +85,10 @@ export const EnrichmentFunnel = () => {
   const base = Math.max(d.total, 1);
 
   const stages = [
-    { label: "Raspadas", value: d.total, icon: <Database className="h-4 w-4" />, color: "text-blue-400", bg: "bg-blue-500/10", bar: "from-blue-600 to-blue-400", pct: 100 },
-    { label: "Enriquecidas", value: d.enriched, icon: <Database className="h-4 w-4" />, color: "text-purple-400", bg: "bg-purple-500/10", bar: "from-purple-600 to-purple-400", pct: Math.round((d.enriched / base) * 100) },
+    { label: "Raspadas", value: d.total, icon: <Database className="h-4 w-4" />, color: "text-info-text", bg: "bg-info/10", bar: "from-info to-info", pct: 100 },
+    { label: "Enriquecidas", value: d.enriched, icon: <Database className="h-4 w-4" />, color: "text-primary-text", bg: "bg-primary/10", bar: "from-primary to-primary", pct: Math.round((d.enriched / base) * 100) },
     { label: "Filtradas IPC", value: d.highScore, icon: <Filter className="h-4 w-4" />, color: "text-primary", bg: "bg-primary/10", bar: "from-primary to-accent", pct: Math.round((d.highScore / base) * 100) },
-    { label: "Qualificadas", value: d.qualified, icon: <CheckCircle2 className="h-4 w-4" />, color: "text-success", bg: "bg-success/10", bar: "from-emerald-600 to-emerald-400", pct: Math.round((d.qualified / base) * 100) },
+    { label: "Qualificadas", value: d.qualified, icon: <CheckCircle2 className="h-4 w-4" />, color: "text-success", bg: "bg-success/10", bar: "from-success to-success", pct: Math.round((d.qualified / base) * 100) },
   ];
 
   return (
@@ -147,7 +147,7 @@ export const EnrichmentFunnel = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 + i * 0.15 }}
                 >
-                  <ArrowDown className="h-3 w-3 text-muted-foreground/40" />
+                  <ArrowDown className="h-3 w-3 text-muted-foreground" />
                 </motion.div>
               </div>
             )}

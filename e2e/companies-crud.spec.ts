@@ -1,5 +1,9 @@
 import { test, expect } from "../playwright-fixture";
 import { enterDemoMode, loginOrDemo, navigateToView } from "./helpers/auth";
+import { E2E_ORG_ID, mockSessaoLogada } from "./helpers/lushaMocks";
+import { loadEnv } from "vite";
+
+const SUPABASE_URL = loadEnv("development", process.cwd(), "VITE_").VITE_SUPABASE_URL;
 
 const companies = {
   valid: {
@@ -105,5 +109,51 @@ test.describe("Companies — Create Flow (requires real credentials)", () => {
     await expect(page.getByPlaceholder("Nome da empresa")).toBeVisible();
     await page.locator("[role='dialog'] button:has(svg.lucide-x)").first().click();
     await expect(page.getByPlaceholder("Nome da empresa")).not.toBeVisible({ timeout: 3000 });
+  });
+});
+
+// E090: sessão de mentira (com organização), porque a ficha da empresa consulta o banco.
+test.describe("Companies — keyboard", () => {
+  test("opens the first company row with Tab + Enter", async ({ page }) => {
+    await mockSessaoLogada(page, SUPABASE_URL);
+    const empresa = {
+      id: "00000000-0000-4000-8000-0000000000c1",
+      organization_id: E2E_ORG_ID,
+      name: "Empresa Teclado",
+      sector: "Tecnologia",
+      location: "São Paulo, SP",
+      ipc_score: 80,
+      enriched: false,
+      starred: false,
+      version: 1,
+      created_at: "2026-12-01T00:00:00.000Z",
+    };
+    await page.route(`${SUPABASE_URL}/rest/v1/companies*`, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: { "content-range": "0-0/1", "access-control-expose-headers": "content-range" },
+        body: JSON.stringify(
+          route.request().headers()["accept"]?.includes("vnd.pgrst.object") ? empresa : [empresa],
+        ),
+      }),
+    );
+    await page.goto("/?view=companies");
+    const linha = page.locator("tbody tr").first();
+    await expect(linha).toHaveAttribute("aria-label", "Abrir Empresa Teclado");
+
+    // Só teclado: parte da busca e avança com Tab até o foco cair na linha.
+    await page.getByPlaceholder("Buscar empresas...").focus();
+    let naLinha = false;
+    for (let i = 0; i < 100 && !naLinha; i++) {
+      await page.keyboard.press("Tab");
+      naLinha = await linha.evaluate((el) => el === document.activeElement);
+    }
+    expect(naLinha, "Tab não chegou à primeira linha").toBe(true);
+
+    await page.keyboard.press("Enter");
+    await expect(
+      page.getByRole("dialog").getByRole("heading", { name: "Empresa Teclado" }),
+    ).toBeVisible();
   });
 });

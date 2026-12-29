@@ -8,7 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Loader2, RefreshCw, RotateCcw, ShieldAlert, Camera, Globe } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { EmptyState } from "@/components/lux/EmptyState";
@@ -39,7 +39,7 @@ function KpiCard({
     tone === "critical"
       ? "border-destructive/40 text-destructive"
       : tone === "warn"
-        ? "border-amber-500/40 text-amber-500"
+        ? "border-warning/40 text-warning-text"
         : "border-border text-foreground";
   return (
     <div className={`rounded-md border ${toneCls} bg-card/40 px-3 py-2`}>

@@ -28,9 +28,30 @@ interface EnqueueResponse {
   error?: string;
 }
 
-interface WorkerHealth {
-  queue?: Record<string, number>;
+/**
+ * Forma real devolvida pela `instagram-worker-health` (I05-A3). Antes o painel
+ * tratava `queue` como a lista de status e mostrava "window_hours: 24" na tela
+ * como se 24 fosse uma situacao da fila.
+ */
+interface WorkerHealthQueue {
+  window_hours?: number;
+  by_status?: Record<string, number>;
+  total?: number;
 }
+
+interface WorkerHealth {
+  queue?: WorkerHealthQueue;
+}
+
+/** Rotulo do status da fila para quem nao e dev. */
+const ROTULO_STATUS: Record<string, string> = {
+  queued: "na fila",
+  running: "rodando",
+  succeeded: "concluidas",
+  failed: "falharam",
+  dead: "dead-letter",
+  skipped: "ignoradas",
+};
 
 function extractError(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
@@ -87,9 +108,12 @@ export function InstagramEnqueuePanel() {
     onError: (err) => setFeedback({ kind: "err", text: extractError(err) }),
   });
 
-  const queue = health.data?.queue ?? {};
-  const queueEntries = Object.entries(queue).filter(([, v]) => Number(v) > 0);
-  const dlqCount = Number(queue.dead ?? 0);
+  const queue = health.data?.queue;
+  const byStatus = queue?.by_status ?? {};
+  const queueEntries = Object.entries(byStatus).filter(([, v]) => Number(v) > 0);
+  const dlqCount = Number(byStatus.dead ?? 0);
+  const janela = queue?.window_hours;
+  const total = queue?.total ?? 0;
 
   return (
     <Card>
@@ -175,10 +199,13 @@ export function InstagramEnqueuePanel() {
             <div className="flex flex-wrap gap-2">
               {queueEntries.map(([status, count]) => (
                 <Badge key={status} variant={status === "dead" ? "destructive" : "secondary"}>
-                  {status}: {count}
+                  {ROTULO_STATUS[status] ?? status}: {count}
                 </Badge>
               ))}
             </div>
+            <p className="text-xs text-muted-foreground">
+              {total} tarefa(s){janela ? ` nas ultimas ${janela}h` : ""}.
+            </p>
             {dlqCount > 0 && (
               <p className="text-xs text-destructive">
                 {dlqCount} tarefa(s) na dead-letter - verifique a aba DLQ.

@@ -98,8 +98,8 @@ export const ConversionTab = ({ funnelData, roiData, allCampaigns, totalProspect
               <FunnelChart>
                 <Tooltip content={<CustomTooltip />} />
                 <Funnel dataKey="value" data={funnelData} isAnimationActive>
-                  <LabelList position="right" fill="hsl(48, 20%, 96%)" fontSize={11} fontFamily="JetBrains Mono, monospace" formatter={(v) => Number(v).toLocaleString("pt-BR")} />
-                  <LabelList position="center" fill="hsl(225, 30%, 3%)" fontSize={10} fontWeight={600} dataKey="name" />
+                  <LabelList position="right" fill="hsl(var(--foreground))" fontSize={11} fontFamily="JetBrains Mono, monospace" formatter={(v) => Number(v).toLocaleString("pt-BR")} />
+                  <LabelList position="center" fill="hsl(var(--background))" fontSize={10} fontWeight={600} dataKey="name" />
                 </Funnel>
               </FunnelChart>
             </ResponsiveContainer>
@@ -122,12 +122,12 @@ export const ConversionTab = ({ funnelData, roiData, allCampaigns, totalProspect
           {roiData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={roiData} barGap={2} layout="vertical">
-                <XAxis type="number" tick={{ fontSize: 10, fill: "hsl(215, 12%, 50%)" }} axisLine={false} tickLine={false} unit="%" />
-                <YAxis dataKey="name" type="category" tick={{ fontSize: 9, fill: "hsl(215, 12%, 50%)" }} axisLine={false} tickLine={false} width={100} />
+                <XAxis type="number" tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }} axisLine={false} tickLine={false} unit="%" />
+                <YAxis dataKey="name" type="category" tick={{ fontSize: 9, fill: "hsl(var(--muted-foreground))" }} axisLine={false} tickLine={false} width={100} />
                 <Tooltip content={<CustomTooltip />} />
-                <Bar dataKey="abertura" fill="hsl(210, 80%, 60%)" radius={[0, 4, 4, 0]} name="Abertura %" barSize={8} />
-                <Bar dataKey="resposta" fill="hsl(142, 71%, 45%)" radius={[0, 4, 4, 0]} name="Resposta %" barSize={8} />
-                <Bar dataKey="roi" fill="hsl(45, 100%, 58%)" radius={[0, 4, 4, 0]} name="Conv. Reunião %" barSize={8} />
+                <Bar dataKey="abertura" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} name="Abertura %" barSize={8} />
+                <Bar dataKey="resposta" fill="hsl(var(--success))" radius={[0, 4, 4, 0]} name="Resposta %" barSize={8} />
+                <Bar dataKey="roi" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} name="Conv. Reunião %" barSize={8} />
               </BarChart>
             </ResponsiveContainer>
           ) : (
@@ -178,7 +178,7 @@ export const ConversionTab = ({ funnelData, roiData, allCampaigns, totalProspect
                     <td className="p-3 text-right font-mono">{openRate}%</td>
                     <td className="p-3 text-right font-mono">{replyRate}%</td>
                     <td className="p-3 text-right font-mono font-bold text-primary">{c.meetings}</td>
-                    <td className="p-3 text-right font-mono font-bold" style={{ color: Number(convRate) > 5 ? "hsl(142, 71%, 45%)" : "hsl(215, 12%, 50%)" }}>
+                    <td className="p-3 text-right font-mono font-bold" style={{ color: Number(convRate) > 5 ? "hsl(var(--success))" : "hsl(var(--muted-foreground))" }}>
                       {convRate}%
                     </td>
                   </tr>

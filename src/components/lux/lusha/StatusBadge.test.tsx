@@ -2,13 +2,13 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { StatusBadge } from "./StatusBadge";
 
-type Family = "amber" | "emerald" | "primary" | "muted" | "destructive";
+type Family = "warning" | "success" | "primary" | "muted" | "destructive";
 
 const CASES: Array<{ status: string; label: string; family: Family }> = [
-  { status: "pending", label: "Pendente", family: "amber" },
-  { status: "pending_enrichment", label: "Pendente", family: "amber" },
-  { status: "enriching", label: "Enriquecendo…", family: "amber" },
-  { status: "enriched", label: "Enriquecido", family: "emerald" },
+  { status: "pending", label: "Pendente", family: "warning" },
+  { status: "pending_enrichment", label: "Pendente", family: "warning" },
+  { status: "enriching", label: "Enriquecendo…", family: "warning" },
+  { status: "enriched", label: "Enriquecido", family: "success" },
   { status: "not_found", label: "Sem dados", family: "muted" },
   { status: "error", label: "Erro", family: "destructive" },
   { status: "error_auth", label: "Erro", family: "destructive" },

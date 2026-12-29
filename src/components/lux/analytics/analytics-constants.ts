@@ -1,8 +1,10 @@
+// E049: cores de serie dos graficos. Antes eram 6 hsl() fixos, iguais no tema
+// claro e no escuro; agora acompanham a pele escolhida.
 export const COLORS = [
-  "hsl(45, 100%, 58%)",
-  "hsl(142, 71%, 45%)",
-  "hsl(210, 80%, 60%)",
-  "hsl(280, 70%, 55%)",
-  "hsl(340, 70%, 55%)",
-  "hsl(215, 12%, 50%)",
+  "hsl(var(--primary))",
+  "hsl(var(--success))",
+  "hsl(var(--info))",
+  "hsl(var(--categoria-2))",
+  "hsl(var(--categoria-5))",
+  "hsl(var(--muted-foreground))",
 ];

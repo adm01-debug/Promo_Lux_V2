@@ -37,7 +37,7 @@ export interface EstagioDoFunil {
 }
 
 const SEM_ETAPA = "sem-etapa";
-const COR_PADRAO = "hsl(215, 12%, 50%)";
+const COR_PADRAO = "hsl(var(--muted-foreground))";
 
 const chaveDoGrupo = (e: EtapaParaFunil) =>
   `${e.position}::${e.name.trim().toLowerCase()}`;

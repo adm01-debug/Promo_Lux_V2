@@ -24,7 +24,7 @@ const METRICS: MetricConfig[] = [
 const deltaTone = (value: number | null, lowerIsBetter?: boolean): string => {
   if (value === null || value === 0) return "text-muted-foreground";
   const positive = lowerIsBetter ? value < 0 : value > 0;
-  return positive ? "text-emerald-500" : "text-destructive";
+  return positive ? "text-success-text" : "text-destructive";
 };
 
 /** Cartões de topo com o consolidado por fonte e o ganho do fallback. */

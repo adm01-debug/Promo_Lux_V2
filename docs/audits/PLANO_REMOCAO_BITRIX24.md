@@ -6,6 +6,9 @@ Regra do dono: **nenhuma integração com o Bitrix24 é desligada antes de o sub
 
 ## 1. Mapa exaustivo do que ainda depende do Bitrix24
 
+> **Histórico (retrato de 2026-12-21).** As edges `oracle-push-bitrix` e `bitrix-pull` saíram do repositório
+> depois desta tabela (ver `supabase/functions/retired.txt`); ela não descreve o sistema de hoje.
+
 ### 1.1 Edge functions
 
 | Edge | Papel | Situação |

@@ -79,7 +79,7 @@ export function RetryAutoTunerCard() {
                       variant="outline"
                       className={cn(
                         "gap-1 text-[10px]",
-                        improved ? "text-emerald-500 border-emerald-500/40" : "text-muted-foreground",
+                        improved ? "text-success-text border-success/40" : "text-muted-foreground",
                       )}
                     >
                       <TrendingUp className="h-3 w-3" />
@@ -105,7 +105,7 @@ export function RetryAutoTunerCard() {
                   <div className="grid grid-cols-3 gap-1 text-center text-[10px]">
                     <div>
                       <p className="text-muted-foreground">sucesso</p>
-                      <p className="font-mono text-emerald-500">{pct(rec.best.successRate)}</p>
+                      <p className="font-mono text-success-text">{pct(rec.best.successRate)}</p>
                     </div>
                     <div>
                       <p className="text-muted-foreground">DLQ</p>
@@ -113,7 +113,7 @@ export function RetryAutoTunerCard() {
                     </div>
                     <div>
                       <p className="text-muted-foreground">SLA</p>
-                      <p className="font-mono text-amber-500">{pct(rec.best.slaBreachRate)}</p>
+                      <p className="font-mono text-warning-text">{pct(rec.best.slaBreachRate)}</p>
                     </div>
                   </div>
 

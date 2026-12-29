@@ -11,11 +11,12 @@ const agora = Date.now();
 const emDias = (dias: number) => new Date(agora + dias * 86_400_000).toISOString();
 
 export const DEMO_DEAL_STAGES: DealStage[] = [
-  { id: "ds-novo", name: "Novo lead", color: "#94a3b8", position: 0, probability: 10, type: "open" },
-  { id: "ds-qualif", name: "Qualificado", color: "#38bdf8", position: 1, probability: 30, type: "open" },
-  { id: "ds-prop", name: "Proposta enviada", color: "#a78bfa", position: 2, probability: 60, type: "open" },
-  { id: "ds-ganho", name: "Ganho", color: "#22c55e", position: 3, probability: 100, type: "won" },
-  { id: "ds-perdido", name: "Perdido", color: "#ef4444", position: 4, probability: 0, type: "lost" },
+  // Demo: cores por token para o mesmo dado servir no tema claro e no escuro.
+  { id: "ds-novo", name: "Novo lead", color: "hsl(var(--muted-foreground))", position: 0, probability: 10, type: "open" },
+  { id: "ds-qualif", name: "Qualificado", color: "hsl(var(--info))", position: 1, probability: 30, type: "open" },
+  { id: "ds-prop", name: "Proposta enviada", color: "hsl(var(--categoria-2))", position: 2, probability: 60, type: "open" },
+  { id: "ds-ganho", name: "Ganho", color: "hsl(var(--success))", position: 3, probability: 100, type: "won" },
+  { id: "ds-perdido", name: "Perdido", color: "hsl(var(--destructive))", position: 4, probability: 0, type: "lost" },
 ];
 
 const titulo = (empresa: string, assunto: string) => `${empresa} — ${assunto}`;

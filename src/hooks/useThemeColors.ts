@@ -45,26 +45,33 @@ function readColors() {
     background: hslToString(s.getPropertyValue("--background")),
     border: hslToString(s.getPropertyValue("--border")),
     card: hslToString(s.getPropertyValue("--card")),
+    // E049: as 6 cores de categoria vem do tema, nunca do componente.
+    categorias: [1, 2, 3, 4, 5, 6].map((n) =>
+      hslToString(s.getPropertyValue(`--categoria-${n}`)),
+    ),
   };
 }
 
 function hslToString(raw: string): string {
   const v = raw.trim();
-  if (!v) return "hsl(0 0% 50%)";
+  // Sem valor no CSS nao ha cor: devolve vazio e deixa o CSS resolver.
+  if (!v) return "";
   if (v.startsWith("hsl")) return v;
   return `hsl(${v})`;
 }
 
+// Fallback por token: o navegador resolve var(--token) ao computar o estilo.
 const fallback = {
-  primary: "hsl(45 100% 55%)",
-  primaryFg: "hsl(225 30% 3%)",
-  success: "hsl(142 80% 50%)",
-  destructive: "hsl(0 85% 58%)",
-  warning: "hsl(38 100% 55%)",
-  muted: "hsl(225 20% 10%)",
-  mutedFg: "hsl(220 15% 60%)",
-  foreground: "hsl(48 20% 96%)",
-  background: "hsl(225 30% 3%)",
-  border: "hsl(225 20% 20%)",
-  card: "hsl(225 26% 7%)",
+  primary: "hsl(var(--primary))",
+  primaryFg: "hsl(var(--primary-foreground))",
+  success: "hsl(var(--success))",
+  destructive: "hsl(var(--destructive))",
+  warning: "hsl(var(--warning))",
+  muted: "hsl(var(--muted))",
+  mutedFg: "hsl(var(--muted-foreground))",
+  foreground: "hsl(var(--foreground))",
+  background: "hsl(var(--background))",
+  border: "hsl(var(--border))",
+  card: "hsl(var(--card))",
+  categorias: [1, 2, 3, 4, 5, 6].map((n) => `hsl(var(--categoria-${n}))`),
 };

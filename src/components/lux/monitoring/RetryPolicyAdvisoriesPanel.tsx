@@ -164,7 +164,7 @@ export function RetryPolicyAdvisoriesPanel() {
             vazio={!isLoading && pending.length === 0}
             conteudoVazio={
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <ShieldCheck className="h-4 w-4 text-emerald-500" />
+                <ShieldCheck className="h-4 w-4 text-success-text" />
                 Nenhuma recomendação pendente — a política atual está bem calibrada.
               </div>
             }
@@ -183,7 +183,7 @@ export function RetryPolicyAdvisoriesPanel() {
                   <p className="text-xs text-muted-foreground mt-1">
                     Criada {formatDistanceToNow(new Date(a.created_at), { locale: ptBR, addSuffix: true })}
                     {a.organization_id === null && (
-                      <span className="ml-2 inline-flex items-center gap-1 text-amber-500">
+                      <span className="ml-2 inline-flex items-center gap-1 text-warning-text">
                         <Globe className="h-3 w-3" /> escopo global
                       </span>
                     )}
@@ -250,7 +250,7 @@ export function RetryPolicyAdvisoriesPanel() {
         <Card className="glass-card">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Aplicadas (reversíveis)
+              <CheckCircle2 className="h-4 w-4 text-success-text" /> Aplicadas (reversíveis)
             </CardTitle>
             <CardDescription>Políticas ativas com rollback disponível para a política anterior.</CardDescription>
           </CardHeader>
@@ -308,7 +308,7 @@ export function RetryPolicyAdvisoriesPanel() {
           <CardContent className="space-y-2">
             {history.map((a) => {
               const status = a.rolled_back_at
-                ? { label: "revertida", cls: "bg-amber-500/15 text-amber-500 border-amber-500/30" }
+                ? { label: "revertida", cls: "bg-warning/15 text-warning-text border-warning/30" }
                 : a.dismissed_at
                 ? { label: "dispensada", cls: "bg-muted text-muted-foreground border-border/40" }
                 : { label: "aplicada (global)", cls: "bg-primary/15 text-primary border-primary/30" };

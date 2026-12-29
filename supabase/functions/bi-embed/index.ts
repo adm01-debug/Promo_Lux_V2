@@ -1,11 +1,9 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsPara, type CorsHeaders } from "../_shared/cors.ts";
 import { logEstruturado } from "../_shared/log-estruturado.ts";
-import {
-  RELATORIOS,
-  gerarRelatorio,
-  type Relatorio,
-} from "../public-api/reports.ts";
+import { gerarRelatorio } from "../public-api/reports.ts";
+import { validarValor } from "../_shared/contrato.ts";
+import { CorpoBiEmbed } from "./schema.ts";
 
 /**
  * F8 - BI embutido.
@@ -30,13 +28,6 @@ const admin = createClient(SUPABASE_URL, SERVICE_ROLE, {
 interface Corpo {
   token?: unknown;
   relatorio?: unknown;
-}
-
-function ehRelatorio(valor: unknown): valor is Relatorio {
-  return (
-    typeof valor === "string" &&
-    (RELATORIOS as readonly string[]).includes(valor)
-  );
 }
 
 function json(body: unknown, status: number, cors: CorsHeaders) {
@@ -66,19 +57,19 @@ Deno.serve(async (req) => {
     return json({ error: "method_not_allowed" }, 405, cors);
 
   const tokenBruto = corpo.token ?? url.searchParams.get("t");
-  const relatorioBruto =
-    corpo.relatorio ?? url.searchParams.get("r") ?? "summary";
 
   if (typeof tokenBruto !== "string" || tokenBruto.trim().length < 20) {
     return json({ error: "token_invalido" }, 401, cors);
   }
-  if (!ehRelatorio(relatorioBruto)) {
-    return json(
-      { error: "relatorio_invalido", aceitos: RELATORIOS },
-      400,
-      cors,
-    );
-  }
+  // O corpo ja foi lido acima (ele tem precedencia sobre a query), entao a
+  // validacao recebe o valor em vez da Request.
+  const validado = validarValor(
+    { relatorio: corpo.relatorio ?? url.searchParams.get("r") ?? undefined },
+    CorpoBiEmbed,
+    { escopo: "bi-embed", headers: cors },
+  );
+  if (!validado.ok) return validado.resposta;
+  const relatorioBruto = validado.dados.relatorio;
 
   const { data: resolvido, error: erroToken } = await admin.rpc(
     "resolve_bi_embed_token",

@@ -30,11 +30,11 @@ export const DataEnrichmentTab = ({ sourceData, scoreData, sectorData, totalComp
       <div className="h-[220px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={sourceData} barGap={4}>
-            <XAxis dataKey="name" tick={{ fontSize: 10, fill: "hsl(215, 12%, 50%)" }} axisLine={false} tickLine={false} />
-            <YAxis tick={{ fontSize: 11, fill: "hsl(215, 12%, 50%)" }} axisLine={false} tickLine={false} />
+            <XAxis dataKey="name" tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }} axisLine={false} tickLine={false} />
+            <YAxis tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} axisLine={false} tickLine={false} />
             <Tooltip content={<CustomTooltip />} />
-            <Bar dataKey="empresas" fill="hsl(220, 14%, 20%)" radius={[4, 4, 0, 0]} name="Total" />
-            <Bar dataKey="enriquecidas" fill="hsl(45, 100%, 58%)" radius={[4, 4, 0, 0]} name="Enriquecidas" />
+            <Bar dataKey="empresas" fill="hsl(var(--muted))" radius={[4, 4, 0, 0]} name="Total" />
+            <Bar dataKey="enriquecidas" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} name="Enriquecidas" />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -47,10 +47,10 @@ export const DataEnrichmentTab = ({ sourceData, scoreData, sectorData, totalComp
       <div className="h-[220px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={scoreData} layout="vertical" barSize={20}>
-            <XAxis type="number" tick={{ fontSize: 11, fill: "hsl(215, 12%, 50%)" }} axisLine={false} tickLine={false} />
-            <YAxis dataKey="range" type="category" tick={{ fontSize: 11, fill: "hsl(215, 12%, 50%)" }} axisLine={false} tickLine={false} width={60} />
+            <XAxis type="number" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} axisLine={false} tickLine={false} />
+            <YAxis dataKey="range" type="category" tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} axisLine={false} tickLine={false} width={60} />
             <Tooltip content={<CustomTooltip />} />
-            <Bar dataKey="count" fill="hsl(45, 100%, 58%)" radius={[0, 4, 4, 0]} name="Empresas" />
+            <Bar dataKey="count" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} name="Empresas" />
           </BarChart>
         </ResponsiveContainer>
       </div>
@@ -97,7 +97,7 @@ export const DataEnrichmentTab = ({ sourceData, scoreData, sectorData, totalComp
             <BarChart data={growthData} barGap={4}>
               <XAxis
                 dataKey="month"
-                tick={{ fontSize: 10, fill: "hsl(215, 12%, 50%)" }}
+                tick={{ fontSize: 10, fill: "hsl(var(--muted-foreground))" }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={(v: string) => {
@@ -105,10 +105,10 @@ export const DataEnrichmentTab = ({ sourceData, scoreData, sectorData, totalComp
                   return `${m}/${(y ?? "").slice(2)}`;
                 }}
               />
-              <YAxis tick={{ fontSize: 11, fill: "hsl(215, 12%, 50%)" }} axisLine={false} tickLine={false} allowDecimals={false} />
+              <YAxis tick={{ fontSize: 11, fill: "hsl(var(--muted-foreground))" }} axisLine={false} tickLine={false} allowDecimals={false} />
               <Tooltip content={<CustomTooltip />} />
-              <Bar dataKey="novas" fill="hsl(210, 80%, 60%)" radius={[4, 4, 0, 0]} name="Novas" />
-              <Bar dataKey="enriquecidas" fill="hsl(45, 100%, 58%)" radius={[4, 4, 0, 0]} name="Enriquecidas" />
+              <Bar dataKey="novas" fill="hsl(var(--info))" radius={[4, 4, 0, 0]} name="Novas" />
+              <Bar dataKey="enriquecidas" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} name="Enriquecidas" />
             </BarChart>
           </ResponsiveContainer>
         </div>
