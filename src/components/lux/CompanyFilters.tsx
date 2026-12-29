@@ -1,6 +1,6 @@
 import { useState, useMemo, forwardRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch } from "lucide-react";
+import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch, Building } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
 import { getScoreRange, getCity, LIFECYCLE_STAGES, type ScoreRange, type FacetItem } from "./company-filters-utils";
@@ -93,6 +93,12 @@ export interface CompanyFiltersState {
    * desta mudanca continue valendo.
    */
   onlyFavorites?: boolean;
+  /**
+   * E101 / G02-D8: empresa sem CNPJ não entra na rotina de reenriquecimento
+   * (ela exige 14 dígitos). Sem esta lista, essas empresas ficavam esquecidas
+   * porque ninguém via quais eram.
+   */
+  onlyMissingCnpj?: boolean;
   selectedSectors: Set<string>;
   selectedLocations: Set<string>;
   selectedSources: Set<string>;
@@ -121,6 +127,8 @@ interface CompanyFiltersProps {
   onToggleStage?: (val: string) => void;
   /** Item 52: ver so os favoritos. */
   onToggleFavorites?: () => void;
+  /** E101: ver so as empresas sem CNPJ (as que a rotina nao reenfileira). */
+  onToggleMissingCnpj?: () => void;
 }
 
 export const CompanyFilters = ({
@@ -136,6 +144,7 @@ export const CompanyFilters = ({
   contagens,
   onToggleStage,
   onToggleFavorites,
+  onToggleMissingCnpj,
 }: CompanyFiltersProps) => {
   const isMobile = useIsMobile();
   const [mobileExpanded, setMobileExpanded] = useState(false);
@@ -259,6 +268,24 @@ export const CompanyFilters = ({
               Somente favoritos
             </span>
             {filters.onlyFavorites && (
+              <span className="text-[9px] bg-primary/20 text-primary rounded-full px-1.5 py-0.5 font-bold">1</span>
+            )}
+          </button>
+        )}
+        {onToggleMissingCnpj && (
+          <button
+            type="button"
+            onClick={onToggleMissingCnpj}
+            aria-pressed={filters.onlyMissingCnpj === true}
+            className={`w-full flex items-center justify-between py-2 text-xs transition-colors ${
+              filters.onlyMissingCnpj ? "text-primary" : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <span className="flex items-center gap-1.5">
+              <Building className="h-3 w-3" />
+              Empresas sem CNPJ
+            </span>
+            {filters.onlyMissingCnpj && (
               <span className="text-[9px] bg-primary/20 text-primary rounded-full px-1.5 py-0.5 font-bold">1</span>
             )}
           </button>
