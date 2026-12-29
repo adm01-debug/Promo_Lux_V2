@@ -31,7 +31,7 @@ sem tocar no CHANGELOG.
 - **Desfazer em vez de so excluir**: a exclusao de tarefa do negocio ganhou a opcao de desfazer. PR #895.
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #899.
 - **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
-
+- **E086 — conta do CRM sem correspondente não some mais**: ao sincronizar, o painel de integração avisa quantas contas existem no CRM e não têm correspondente no LUX, e a sincronização manual passou a puxar e enviar na mesma chamada. Avisar não é importar: quem decide o que trazer continua sendo o time. PR #911.
 - **E188:** os rotulos de status que ainda citavam o CRM externo passam a falar do funil proprio ("enviando ao funil", "ja estava no funil", "erro no envio"); a tela do Oraculo deixa de consultar e de exibir o campo antigo do CRM.
 - **E110:** a revelacao de contato sai da tela da Lusha para o hook useRevelarDecisor (tela de 2211 para 2062 linhas).
 
