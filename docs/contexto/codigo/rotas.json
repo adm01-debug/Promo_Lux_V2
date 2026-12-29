@@ -1901,6 +1901,7 @@
     "transferir_propriedade"
    ],
    "edges": [
+    "gmaps-proxy",
     "instagram-connection-status",
     "instagram-enqueue",
     "instagram-worker-health",
@@ -1921,7 +1922,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 154
+   "arquivos_puxados": 155
   },
   {
    "protegida": false,

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 898,
- "arestas": 3266,
+ "arestas": 3267,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -137,15 +137,15 @@
    "importado_por": 21
   },
   {
+   "arquivo": "src/hooks/useConfirm.tsx",
+   "importado_por": 20
+  },
+  {
    "arquivo": "supabase/functions/_shared/log-estruturado.ts",
    "importado_por": 20
   },
   {
    "arquivo": "src/components/lux/monitoring/PainelComEstado.tsx",
-   "importado_por": 19
-  },
-  {
-   "arquivo": "src/hooks/useConfirm.tsx",
    "importado_por": 19
   },
   {

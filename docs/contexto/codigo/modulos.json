@@ -163,8 +163,8 @@
   {
    "modulo": "components/lux",
    "arquivos": 319,
-   "testes": 146,
-   "linhas": 64720,
+   "testes": 147,
+   "linhas": 64745,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -840,6 +840,7 @@
      "queue_sla_history",
      "retry_policy_advisories",
      "scrape_jobs",
+     "scrape_queue",
      "scrape_results",
      "sla_alert_history",
      "sla_alert_settings",

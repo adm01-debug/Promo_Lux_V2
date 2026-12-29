@@ -1146,7 +1146,7 @@
    "usado_por_arquivos": [
     "src/App.tsx"
    ],
-   "coberto_por_testes": 18
+   "coberto_por_testes": 19
   },
   {
    "arquivo": "src/hooks/useConfirmarAcao.ts",

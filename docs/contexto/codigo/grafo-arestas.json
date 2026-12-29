@@ -2053,6 +2053,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/api/gmaps.ts",
    "src/lib/jobReportCsv.ts",
    "src/lib/utils.ts",
    "src/lib/write-guard.ts"

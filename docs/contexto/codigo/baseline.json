@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "54594ba0b7b22f4237d58b11ea7f25adcfe71e16",
+  "commit": "4eb3a68efe72900f2d58f64b622a395b3cf7c49e",
   "branch": "main",
-  "data_commit": "2026-12-29T14:23:33Z",
+  "data_commit": "2026-12-29T14:50:11Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "4eb3a68",
+    "data": "2026-12-29",
+    "assunto": "feat(monitoring): cancelar e tentar novamente chegam à busca real (E039) (#889)"
+   },
+   {
+    "sha": "500b8fd",
+    "data": "2026-12-29",
+    "assunto": "chore(docs): registrar a E091 (confirmacao e desfazer) como concluida (#895)"
+   },
    {
     "sha": "54594ba",
     "data": "2026-12-29",
@@ -121,23 +131,13 @@
     "sha": "41e7055",
     "data": "2026-12-29",
     "assunto": "feat(ux): desfazer ao excluir tarefa e confirmacao antes de apagar (E091 / A-094) (#769)"
-   },
-   {
-    "sha": "3032387",
-    "data": "2026-12-29",
-    "assunto": "chore(plano): E090 e E091 concluídas (#817)"
-   },
-   {
-    "sha": "e8f8454",
-    "data": "2026-12-29",
-    "assunto": "chore: inventario do estado real [auto] (#875)"
    }
   ],
-  "arquivos_mudados_7d": 1021,
+  "arquivos_mudados_7d": 1022,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1119
+    "mudancas": 1121
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -172,16 +172,16 @@
     "mudancas": 27
    },
    {
-    "pasta": "docs/plano-execucao-2026-12-25/etapas",
-    "mudancas": 24
-   },
-   {
     "pasta": "CHANGELOG.md",
-    "mudancas": 23
+    "mudancas": 25
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 23
+    "mudancas": 25
+   },
+   {
+    "pasta": "docs/plano-execucao-2026-12-25/etapas",
+    "mudancas": 24
    },
    {
     "pasta": "src/components/automation",
@@ -202,16 +202,16 @@
     "mudancas": 42
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 24
-   },
-   {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 23
+    "mudancas": 25
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 23
+    "mudancas": 25
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 24
    },
    {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
@@ -223,10 +223,6 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 15
    },
    {
@@ -235,6 +231,10 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 14
    },
    {
@@ -250,10 +250,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 13
    },
@@ -264,6 +260,10 @@
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
     "mudancas": 13
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
    },
    {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 285
    },
    {
     "autor": "github-actions[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 6
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2237,
-  "arquivos_codigo": 1397,
-  "linhas_codigo": 222489,
+  "arquivos_total": 2238,
+  "arquivos_codigo": 1398,
+  "linhas_codigo": 222639,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 521,
   "cron_jobs": 63,
-  "testes": 500,
+  "testes": 501,
   "workflows": 16,
   "scripts": 96,
   "docs_md": 165
@@ -575,8 +575,8 @@
    "linhas": 332
   },
   "src/components": {
-   "arquivos": 507,
-   "linhas": 82818
+   "arquivos": 508,
+   "linhas": 82968
   },
   "src/contexts": {
    "arquivos": 10,
@@ -709,12 +709,12 @@
    "linhas": 735
   },
   {
-   "arquivo": "src/components/automation/WorkflowEditor.tsx",
-   "linhas": 720
+   "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
+   "linhas": 729
   },
   {
-   "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
-   "linhas": 704
+   "arquivo": "src/components/automation/WorkflowEditor.tsx",
+   "linhas": 720
   },
   {
    "arquivo": "supabase/functions/hubspot-sync/index.ts",
