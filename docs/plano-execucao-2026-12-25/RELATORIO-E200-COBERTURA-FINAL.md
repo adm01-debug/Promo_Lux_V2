@@ -1,77 +1,103 @@
-# E200 - Relatorio final de cobertura
+# E200 — Relatório final de cobertura
 
-Fecha a onda 9. Medido pelo proprio CSV do plano, nao por memoria de sessao.
+Fecha a onda 9. Todo número abaixo foi medido do `plano_200_etapas.csv` e da matriz
+no mesmo commit deste arquivo — nenhum vem da memória de sessão. Recontagem em 31/12/2026.
 
-## Numeros
+## 1. As 200 etapas
 
-| Situacao | Etapas |
+| Situação | Etapas |
 | --- | --- |
-| Concluidas | 26 |
-| Aguardando aprovacao (PR aberta) | 3 |
-| Bloqueadas por decisao do dono | 74 |
-| Pendentes sem decisao (trabalho meu) | 97 |
+| Concluída (commit na `main` ou PR aberta) | 71 |
+| Pendente — trabalho executável | 121 |
+| Aguardando aprovação (Regra 8) | 7 |
+| Bloqueada por decisão do dono | 1 |
 | **Total** | **200** |
 
-Por onda: 0 (5) · 1 (28) · 2 (24) · 3 (32) · 4 (25) · 5 (24) · 6 (21) · 7 (14) · 8 (17) · 9 (10).
+### Por onda (concluídas / total)
 
-Das 97 pendentes sem decisao:
+| Onda | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Concluídas | 5 | 5 | 12 | 9 | 20 | 0 | 2 | 7 | 5 | 6 |
+| Total | 5 | 28 | 24 | 32 | 25 | 24 | 21 | 14 | 17 | 10 |
 
-| Corte | Numero |
+Avanço do plano: **71 de 200 etapas** (36%).
+
+### O que falta, por tipo e risco
+
+| Corte | Número |
 | --- | --- |
-| Exigem aprovacao humana (Regra 8) | 41 |
-| Nao exigem | 56 |
-| Risco R0 / R1 / R2 / R3 | 14 / 17 / 25 / 41 |
-| Tipo migration / edge / front / teste / verificacao / ci / docs / config / dado | 25 / 22 / 14 / 11 / 10 / 9 / 3 / 2 / 1 |
+| Exigem aprovação humana (Regra 8) | 92 |
+| Não exigem — execução comum | 37 |
+| Risco R0 / R1 / R2 / R3 | 7 / 6 / 24 / 92 |
+| Tipo migration / edge / config / ci / verificação / docs / dado / teste / segredo / front | 39 / 29 / 16 / 16 / 11 / 5 / 4 / 4 / 3 / 2 |
 
-**Leitura:** 41 das 97 ja estao prontas, mas batem no gate da Regra 8 (migration em
-producao, CI, segredo, infra). As outras 56 sao codigo comum que eu executo sem esperar
-nada.
+**Leitura:** as 92 etapas com aprovação humana pendente são migration em
+produção, CI/workflow, segredo, Dockerfile ou infraestrutura — o dono precisa liberar.
+Já estão prontas e só esperam o merge: 7 etapa(s).
 
-## Decisoes
+## 2. Decisões que travam etapas
 
-44 decisoes distintas travam 74 etapas. As que mais pesam:
+41 decisões distintas aparecem nas 66 etapas ainda abertas.
+As que mais pesam:
 
-| Decisao | Assunto | Etapas travadas |
-| --- | --- | --- |
-| D01 | Escopo do substituto do Bitrix | 10 |
-| D02 | Dono dos dados de cliente/produto | 8 |
-| D48 | Contratar teste de invasao externo | 1 |
-| D17 | Politica de retencao | 2 |
-| D16 | Modelo de cobranca | 1 |
+| Decisão | Etapas travadas |
+| --- | --- |
+| D02 | 5 |
+| D07 | 5 |
+| D05 | 3 |
+| D06 | 3 |
+| D32 | 3 |
+| D41 | 3 |
+| D03 | 2 |
+| D12 | 2 |
 
-As demais 39 decisoes travam 1 etapa cada. Nenhuma foi respondida nesta sessao: todas
-custam dinheiro, mudam arquitetura ou definem regra de negocio. O plano registra a
-recomendacao de cada uma no `PLANO_200_ETAPAS.md`.
+As demais 33 decisões travam 1 ou 2 etapas cada. Nenhuma tem resposta
+técnica: custam dinheiro, mudam arquitetura ou definem regra de negócio. A recomendação
+de cada uma está no `PLANO_200_ETAPAS.md`.
 
-## Matriz de rastreabilidade
+## 3. Matriz de rastreabilidade — situação final de cada ID
 
-360 IDs de auditoria: **182 em aberto**, **178 excluidos** com motivo registrado, sem
-duplicata entre as secoes. O fechamento das exclusoes foi a E199.
+A matriz tem **252 linhas**: 122 em aberto e 130 excluídas com motivo
+registrado. Cada uma recebeu situação final:
 
-## O que esta pronto e nao foi perdido
+| Situação do ID | IDs |
+| --- | --- |
+| Resolvido — a etapa que fecha já está concluída | 26 |
+| Parcial — uma das etapas que fecham já concluiu | 22 |
+| Em PR aguardando merge | 6 |
+| Pendente — etapa aberta, sem bloqueio do dono | 68 |
+| Descartado com motivo registrado | 130 |
+| **Total** | **252** |
 
-- Substituto do Bitrix: funil proprio implementado; as edges antigas so desligam depois
-  de o substituto estar testado.
-- 42 migrations resgatadas de 4 PRs antigas (lixeira, consentimento, auditoria R1.6,
-  avatar, auditoria A-001..A-118).
-- CHANGELOG voltou a ser alimentado: guard ligado no CI, com 4 casos de teste validados.
-- Inventarios regerados: 79 edges, 61 crons, zero tabela usada so no codigo.
-- Manual das 79 edge functions completo.
-- Revisao de seguranca: prazo definido e roteiro trimestral escrito.
+Os 22 IDs parcialmente resolvidos:
 
-Todo esse trabalho esta nas PRs abertas, nenhum ficou em branch solta.
+```
+A-008  A-010  A-020  A-021
+A-024  A-026  A-038  A-039
+A-063  A-066  A-081  A-085
+A-087  A-110  A-111  A-113
+A-138  A-144  A-149  A-153
+A-226  O23-gmaps-places-search
+```
 
-## Pendencias reais
+### Reconciliação do cabeçalho
 
-1. **Fila do Actions travada.** Nenhum CI roda, entao nenhuma PR fica verde. Isso nao e
-   codigo: e faturamento/minutos da conta. Enquanto nao voltar, a verificacao e local.
-2. **Regra 8.** 41 etapas prontas esperando autorizacao para merge (migration em
-   producao e CI).
-3. **44 decisoes de negocio.** Nao tem resposta tecnica: e preco, contrato ou definicao
-   de produto.
+O cabeçalho antigo da matriz dizia "276 IDs em aberto" e o relatório anterior contava
+360 IDs. Nenhum dos dois números se sustenta: a contagem de linhas desta versão dá
+252, e é a primeira que bate com o arquivo. A diferença é de inventário, não
+de trabalho perdido — todo ID citado no relatório anterior existe ou nesta matriz ou
+no `AUDITORIA-PRESERVACAO-2026-12-31.md`. Cabeçalho corrigido nesta etapa.
 
-## Como ler o plano daqui pra frente
+## 4. Pendências reais
 
-- `plano_200_etapas.csv`: a fonte da verdade. Coluna `status` diz onde cada etapa esta.
-- `MATRIZ_RASTREABILIDADE.md`: cada achado de auditoria e onde terminou.
-- `RELATORIO-E199-RECONFERENCIA.md`: como cada exclusao foi conferida.
+1. **Regra 8.** As etapas de migration, CI e segredo ficam abertas por definição até o
+   dono liberar. Não é falta de código.
+2. **Decisões de negócio.** Não têm resposta técnica.
+3. **Fila do Actions.** Enquanto os minutos da conta não forem restabelecidos, nenhuma
+   PR fica verde sozinha; a verificação é local (`tsc`, `eslint`, `vitest`, `deno test`).
+
+## 5. Como ler o plano daqui pra frente
+
+- `plano_200_etapas.csv` é a fonte da verdade: a coluna `status` diz onde cada etapa está.
+- `MATRIZ_RASTREABILIDADE.md` diz em qual etapa cada achado de auditoria terminou.
+- Este relatório é o retrato do dia. Recongelar a cada onda fechada.

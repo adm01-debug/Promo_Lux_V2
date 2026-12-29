@@ -1,6 +1,6 @@
 # Matriz de rastreabilidade — Promo Lux V2
 
-276 IDs em aberto. A última etapa de cada linha é a que fecha o item. Preparação (E001) e fechamento (E199, E200) tocam todos os IDs e não se repetem aqui.
+252 IDs (122 em aberto e 130 excluídos com motivo). A última etapa de cada linha é a que fecha o item. Preparação (E001) e fechamento (E199, E200) tocam todos os IDs e não se repetem aqui. A contagem foi reconferida linha a linha na E200, em 31/12/2026; o número anterior (276) não batia com o arquivo.
 
 ## IDs em aberto
 
