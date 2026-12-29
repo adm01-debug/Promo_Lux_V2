@@ -198,7 +198,7 @@ E193,"Corrigir guias de migration, automação local e registro de mudanças",9,
 E194,Corrigir ADRs e marcar relatórios superados ou simulados,9,A-177 I07-23 A-169 A-171 D12-S81-A023 A-172 A-180 A-181 A-182 A-162 A-163 F01-AFL12,docs,R0,M,E190,E191 E192 E193 E195,,não,concluida,,834,,2026-01-02
 E195,Refazer a matriz de maturidade e registrar o que ficou para depois,9,G02-A5 R08-56 D00-56 I05-I14 G02-H1 G02-H6 G02-H9 G02-H12 G02-J8 G02-G5 G02-G1 G02-I9 A-025 F01-AF14 I05-I18 DPEN-S0 G02-E8 G02-F1 G02-G8 G02-J4 G02-C6 G02-R2.5 G02-G10 I05-P7 G02-D1 G02-I7 A-076 D00-40 R08-40 G02-P3 I05-F3 I05-F8 G02-DOC A-167,docs,R0,M,E190,E191 E192 E193 E194,D45 D46 D47 D27,não,concluida,,834,,2026-01-02
 E196,Regerar os inventários e completar o manual das funções,9,A-174 A-175 A-084 A-176 A-184 B06-O1,docs,R3,M,E190,E192 E197 E198,,sim,aguardando_aprovacao,copilot,834,,
-E197,Remover do navegador as mensagens técnicas em produção,9,I07-11,front,R1,M,E156,E196 E198,,não,aguardando_aprovacao,claude,836,,
+E197,Remover do navegador as mensagens técnicas em produção,9,I07-11,front,R1,M,E156,E196 E198,,não,concluida,claude,#882,,2026-01-04
 E198,Planejar o teste de invasão e o prazo de revisão de código,9,G02-H14 B06-SC21,docs,R3,P,E190,E191 E196 E197,D48,sim,bloqueada_decisao,,834,,
 E199,Conferir de novo só os itens tocados,9,todos,verificação,R0,M,E191–E198,,,não,aguardando_aprovacao,copilot,834,,2026-01-02
 E200,Reconciliar o inventário e entregar o relatório final de cobertura,9,todos,docs,R0,P,E199,,,não,aguardando_aprovacao,,834,,

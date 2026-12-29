@@ -120,10 +120,12 @@ export function useLushaNotifPrefs() {
     naFila(() => sincronizar(userId, {}))
       .then((lidas) => aplicar({ ...lidas, ...mexidas.current }))
       .catch((e: { message?: string }) => {
-        console.warn(
-          "[oraculo] falha ao ler preferências de aviso:",
-          e.message,
-        );
+        if (import.meta.env.DEV) {
+          console.warn(
+            "[oraculo] falha ao ler preferências de aviso:",
+            e.message,
+          );
+        }
         aplicar({
           ...DEFAULT_LUSHA_NOTIF_PREFS,
           ...lerDoNavegador(),
