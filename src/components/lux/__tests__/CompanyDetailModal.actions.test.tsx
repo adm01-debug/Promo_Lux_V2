@@ -144,6 +144,27 @@ function renderModal(overrides: Record<string, unknown> = {}) {
   return { ...utils, invalidateSpy };
 }
 
+describe("CompanyDetailModal — identidade da empresa (E054 / I05-I15)", () => {
+  beforeEach(() => setActiveOrgId(ORG));
+  afterEach(() => setActiveOrgId(null));
+
+  // O logo vinha de logo.clearbit.com, que a CSP bloqueia: a ficha mostrava
+  // icone padrao para sempre. Agora sao as iniciais da propria empresa.
+  it("mostra as iniciais da empresa no lugar do logo externo", () => {
+    renderModal();
+    expect(screen.getByText("AL")).toBeInTheDocument();
+    const html = document.body.innerHTML;
+    expect(html).not.toContain("clearbit");
+    expect(html).not.toMatch(/logo\.(clearbit|google|favicon)/i);
+  });
+
+  it("empresa sem nome cai no icone padrao, sem quebrar", () => {
+    renderModal({ name: "" });
+    // Nao deve aparecer texto de iniciais vazio nem erro de renderizacao.
+    expect(screen.queryByText("AL")).toBeNull();
+  });
+});
+
 describe("CompanyDetailModal — acoes do rodape", () => {
   beforeEach(() => {
     invokeMock.mockReset();
