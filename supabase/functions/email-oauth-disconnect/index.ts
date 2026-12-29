@@ -5,6 +5,7 @@ import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoOAuthDisconnect } from "./schema.ts";
+import { limparDadoPessoalProfundo } from "../_shared/limpar-dado-pessoal.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });

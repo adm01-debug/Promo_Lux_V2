@@ -18,6 +18,7 @@ import {
   checkOrgCreditBudget,
 } from "../_shared/org-credit-budget.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { limparDadoPessoalProfundo } from "../_shared/limpar-dado-pessoal.ts";
 
 const LUSHA_API_KEY = Deno.env.get("LUSHA_API_KEY") ?? "";
 const LUSHA_REVEAL_URL = "https://api.lusha.com/v2/person";
@@ -56,13 +57,14 @@ const REVEAL_RATE_LIMIT_PER_HOUR = 50;
 // foi gasto): só linha de log estruturado, no mesmo formato das demais.
 const logCreditLogError = (msg: string, detail: string) =>
   console.error(
-    JSON.stringify({
+    // E178: o detalhe costuma trazer o contato; limpa antes de gravar.
+    JSON.stringify(limparDadoPessoalProfundo({
       function: "lusha-reveal",
       level: "error",
       msg,
       detail,
       ts: new Date().toISOString(),
-    }),
+    })),
   );
 
 /**
