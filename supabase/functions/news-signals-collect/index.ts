@@ -30,6 +30,7 @@ import {
   type ConsultaNoticia,
   type SinalNoticia,
 } from "../_shared/news-signals.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -276,7 +277,14 @@ Deno.serve(async (req) => {
   if (body.company_id) consulta = consulta.eq("id", body.company_id);
 
   const { data: empresas, error: erroEmpresas } = await consulta;
-  if (erroEmpresas) return json(500, { error: erroEmpresas.message });
+  if (erroEmpresas)
+    respostaDeErro({
+      status: 500,
+      codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: erroEmpresas.message,
+      escopo: "news-signals-collect",
+    });
 
   const resultados: ResultadoEmpresa[] = [];
   for (const empresa of (empresas ?? []) as Empresa[]) {

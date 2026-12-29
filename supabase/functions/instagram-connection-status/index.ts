@@ -3,6 +3,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 interface ProviderStatus {
   provider: "hikerapi" | "brightdata" | "apify";
@@ -148,9 +149,10 @@ Deno.serve(async (req) => {
       { headers: { ...corsPara(req), "Content-Type": "application/json" } },
     );
   } catch (e) {
-    return new Response(
-      JSON.stringify({ error: (e as Error).message }),
-      { status: 500, headers: { ...corsPara(req), "Content-Type": "application/json" } },
-    );
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (e as Error).message, escopo: "instagram-connection-status",
+    });;
   }
 });

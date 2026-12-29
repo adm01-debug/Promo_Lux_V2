@@ -22,6 +22,7 @@ import type { EmpresaParaCrm } from "../_shared/crm-empresa.ts";
 import { contasAlteradas, gravarConta, obterToken } from "./salesforce.ts";
 import type { ConfigSalesforce } from "./salesforce.ts";
 import { CorpoSalesforceSync } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -118,9 +119,9 @@ Deno.serve(async (req: Request) => {
     return respostaDeErro({
       status: 400,
       codigo: "requisicao_invalida",
-      mensagem: "Requisicao invalida para sincronizar.",
+      mensagem: "Não foi possível concluir a operação.",
       headers: corsPara(req),
-      detalheInterno: err,
+      detalheInterno: err.message,
       escopo: "salesforce-sync",
     });
   }
@@ -207,9 +208,9 @@ Deno.serve(async (req: Request) => {
   if (erroConsulta) return respostaDeErro({
     status: 500,
     codigo: "consulta_falhou",
-    mensagem: "Falha ao consultar as empresas.",
+    mensagem: "Não foi possível concluir a operação.",
     headers: corsPara(req),
-    detalheInterno: erroConsulta,
+    detalheInterno: erroConsulta.message,
     escopo: "salesforce-sync",
   });
 
