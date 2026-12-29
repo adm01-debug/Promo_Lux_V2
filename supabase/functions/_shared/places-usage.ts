@@ -13,7 +13,7 @@
 
 export type TierPlaces = "essentials" | "pro" | "enterprise";
 
-import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 
 export interface ParametrosUsoPlaces {
   organizationId: string | null | undefined;

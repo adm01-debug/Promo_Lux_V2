@@ -13,7 +13,7 @@
 // As chaves VAPID vem de secrets (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`,
 // `VAPID_SUBJECT`). Sem elas a funcao responde 503 explicando o que falta — ela
 // nao finge sucesso.
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import webpush from "npm:web-push@3.6.7";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { corsPara } from "../_shared/cors.ts";

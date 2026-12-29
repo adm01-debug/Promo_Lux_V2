@@ -8,7 +8,7 @@ import path from "node:path";
  * Duas coisas diferentes:
  *
  *  1. SUBCAMINHO EM VERSÃO FLUTUANTE — o achado original era
- *     `npm:@supabase/supabase-js@2/cors`: um subcaminho que o pacote não
+ *     `npm:@supabase/supabase-js@2.49.4/cors`: um subcaminho que o pacote não
  *     publica. Some numa release qualquer e a function para de subir. Já não
  *     existe no repo; esta guarda impede que volte.
  *

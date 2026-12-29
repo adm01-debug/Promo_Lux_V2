@@ -1,6 +1,6 @@
 // Desconecta uma caixa de email: revoga tokens no provedor (best-effort),
 // remove a linha em email_accounts e registra auditoria detalhada.
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";

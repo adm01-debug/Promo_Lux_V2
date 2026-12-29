@@ -18,7 +18,7 @@
 //
 // Acionamento: cron (sem body) processa todas as campanhas ativas; POST com
 // { campaign_id } processa apenas aquela campanha (trigger manual).
-import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient, SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { applyEmailTracking } from "../_shared/tracking-links.ts";
 import { dentroDaJanela, janelaDaCampanha, proximaJanela, fusoValido } from "../_shared/send-window.ts";
 import { comRodapeDeDescadastro, listUnsubscribeHeaders, unsubscribeUrl } from "../_shared/descadastro.ts";

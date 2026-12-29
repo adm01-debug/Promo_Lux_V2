@@ -2,7 +2,7 @@
 // Retorna se a API key privada está configurada, qual endpoint está ativo,
 // limite/minuto vigente e métricas resumidas de cache/fila.
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;

@@ -13,7 +13,7 @@
 // NUNCA gasta crédito pago da Lusha (só endpoints dashboard).
 // ============================================================================
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { resolveDepartments } from "../_shared/lusha-departments.ts";
 import { publicIdFromLinkedInUrl } from "../_shared/linkedin-url.ts";
 import {

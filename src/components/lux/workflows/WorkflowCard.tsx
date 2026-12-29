@@ -77,11 +77,11 @@ interface WorkflowCardProps {
   canEdit?: boolean;
 }
 
+// E041 / A-066: mesmos tipos do editor e do motor (`scrape`, `enrich`, `filter`).
 const defaultSteps = [
-  { id: "s1", type: "source" as const, label: "Google Maps Scraper", provider: "gmaps.atomicabr" },
+  { id: "s1", type: "scrape" as const, label: "Google Maps Scraper", provider: "gmaps.atomicabr" },
   { id: "s2", type: "enrich" as const, label: "Importar & Enriquecer", provider: "Waterfall" },
   { id: "s3", type: "filter" as const, label: "Scoring IPC", provider: "LUX IA" },
-  { id: "s4", type: "action" as const, label: "Salvar no Banco", provider: "Lovable Cloud" },
 ];
 
 export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onToggleExpand, onRun, onToggleStatus, onUpdateSchedule, onUpdateTriggers, onDelete, onViewRun, canDelete = true, canEdit = true }: WorkflowCardProps) => {

@@ -17,7 +17,7 @@
 // Funcoes puras (dominio, telefone, chave do LinkedIn) ficam exportadas para
 // teste sem banco.
 // ============================================================================
-import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 
 export type CrmStatus = "sent_to_crm" | "crm_duplicate" | "error_crm";
 
