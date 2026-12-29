@@ -24,6 +24,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useRealtimeJobDetails } from "@/hooks/useRealtimeJobDetails";
+import { gmapsApi } from "@/lib/api/gmaps";
 import { 
   Dialog, 
   DialogContent, 
@@ -160,22 +161,36 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
     });
   };
 
+  // Só a coleta do Google Maps tem cancelamento no servidor; as outras fontes
+  // são interrompidas pelo próprio worker ao ver `cancelled` no banco.
+  const podeCancelarNoServico = job?.source === 'gmaps' && !!job?.external_id;
+
   const handleAction = async (action: 'cancel' | 'retry' | 'delete') => {
     if (!jobId) return;
     try {
       const mensagem = `Sem permissão para ${action === 'delete' ? 'excluir' : 'alterar'} esta execução.`;
       if (action === 'cancel') {
-        const { data, error } = await db
-          .from("scrape_jobs")
-          // A-093: cancelar marca `cancelled` (valor do enum `scrape_job_status`).
-          // Antes gravava `failed`, o que contava cancelamento como falha nos
-          // indicadores de erro do painel.
-          .update({ status: 'cancelled', error_message: 'Cancelado pelo usuário' })
-          .eq("id", jobId)
-          .select("id");
-        if (error) throw error;
-        exigirLinhaGravada(data, mensagem);
+        if (podeCancelarNoServico) {
+          // E039/A-087: interromper precisa chegar ao serviço. Só gravar o status
+          // na tela deixava a coleta rodando e gastando crédito. Quem devolve
+          // `cancelled` é o serviço; gravar aqui daria um estado falso se a
+          // chamada falhasse depois.
+          await gmapsApi.cancelJob(jobId);
+        } else {
+          const { data, error } = await db
+            .from("scrape_jobs")
+            // A-093: cancelar marca `cancelled` (valor do enum `scrape_job_status`).
+            // Antes gravava `failed`, o que contava cancelamento como falha nos
+            // indicadores de erro do painel.
+            .update({ status: 'cancelled', error_message: 'Cancelado pelo usuário' })
+            .eq("id", jobId)
+            .select("id");
+          if (error) throw error;
+          exigirLinhaGravada(data, mensagem);
+        }
       } else if (action === 'retry') {
+        // E039/A-087: devolver o job para "pendente" não o fazia rodar de novo.
+        // Agora ele volta para a fila que o motor consome.
         const { data, error } = await db
           .from("scrape_jobs")
           .update({ status: 'pending', error_message: null, started_at: null, completed_at: null })
@@ -183,6 +198,16 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
           .select("id");
         if (error) throw error;
         exigirLinhaGravada(data, mensagem);
+        const { error: filaError } = await db
+          .from("scrape_queue")
+          .insert({
+            scrape_job_id: jobId,
+            organization_id: job!.organization_id,
+            user_id: (await supabase.auth.getUser()).data.user?.id ?? "",
+            source: job?.source ?? undefined,
+            status: 'queued',
+          });
+        if (filaError) throw filaError;
       } else if (action === 'delete') {
         const { data, error } = await db.from("scrape_jobs").delete().eq("id", jobId).select("id");
         if (error) throw error;
@@ -523,7 +548,7 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
                       <Play className="h-4 w-4" /> Tentar Novamente (Geral)
                     </Button>
                   )}
-                  {(job?.status === 'running' || job?.status === 'working' || job?.status === 'pending') && (
+                  {podeCancelarNoServico && (job?.status === 'running' || job?.status === 'working' || job?.status === 'pending') && (
                     <Button variant="outline" className="flex-1 h-12 rounded-2xl gap-2 border-destructive/30 text-destructive hover:bg-destructive/10 hover:border-destructive/50" onClick={() => handleAction('cancel')}>
                       <Pause className="h-4 w-4" /> Interromper
                     </Button>

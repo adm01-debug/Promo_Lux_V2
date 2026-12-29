@@ -28,7 +28,8 @@ sem tocar no CHANGELOG.
 ### Corrigido
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #897.
-
+- **Desfazer em vez de so excluir**: a exclusao de tarefa do negocio ganhou a opcao de desfazer. PR #895.
+- **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #899.
 - **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
 
 - **E188:** os rotulos de status que ainda citavam o CRM externo passam a falar do funil proprio ("enviando ao funil", "ja estava no funil", "erro no envio"); a tela do Oraculo deixa de consultar e de exibir o campo antigo do CRM.
@@ -53,10 +54,17 @@ sem tocar no CHANGELOG.
 - **Filtro "Empresas sem CNPJ"**: a lista mostra só as empresas cujo cadastro ainda não tem CNPJ (as que a rotina diária nunca reenfileira), e a ficha avisa que falta o CNPJ. PR #PR101.
 - **Filtro "Empresas sem CNPJ"**: a lista mostra só as empresas cujo cadastro ainda não tem CNPJ (as que a rotina diária nunca reenfileira), e a ficha avisa que falta o CNPJ. PR #897.
 
+- **Aviso no CI quando nasce exportação sem uso**: o quality-gate passa a falhar quando um PR deixa `export` novo sem ninguém consumindo, com exceção registrada por arquivo. PR #829.
+- **Cancelar e tentar novamente ligados à busca**: interromper uma coleta do Google Maps agora para a execução no serviço (antes só mudava a tela) e o tentar novamente reenfileira a busca de verdade. PR #889.
+- **Cancelar e tentar novamente ligados à busca**: interromper uma coleta do Google Maps agora para a execução no serviço (antes só mudava a tela) e o tentar novamente reenfileira a busca de verdade. PR #PR039.
+- **Cliente único do CNPJá**: a consulta de CNPJ sob demanda e a fila de enriquecimento passam a usar o mesmo cliente (`_shared/cnpja-client.ts`) para URL, cabeçalho, prazo e tradução de erro -- antes cada função montava a sua chamada e as duas podiam divergir sem ninguém notar. PR #PR088.
+- **Cliente único do CNPJá**: a consulta de CNPJ sob demanda e a fila de enriquecimento passam a usar o mesmo cliente (`_shared/cnpja-client.ts`) para URL, cabeçalho, prazo e tradução de erro -- antes cada função montava a sua chamada e as duas podiam divergir sem ninguém notar. PR #899.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #890.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #PR041.
 - **Ficha da empresa sem imagem quebrada**: o logo vinha de um dominio bloqueado pela politica do site e nunca carregava; agora aparecem as iniciais da empresa. PR #893.
 - **Ficha da empresa sem imagem quebrada**: o logo vinha de um dominio bloqueado pela politica do site e nunca carregava; agora aparecem as iniciais da empresa. PR #PR054.
+- **Politica de privacidade com a lista real de operadores**: entram Salesforce, Pipedrive, Twilio, WhatsApp Cloud API, Cloudflare e OpenStreetMap, cada um com o dado exato que recebe no DPA; a contagem fixa "dez destinos" sai do documento. PR #892.
+- **Politica de privacidade com a lista real de operadores**: entram Salesforce, Pipedrive, Twilio, WhatsApp Cloud API, Cloudflare e OpenStreetMap, cada um com o dado exato que recebe no DPA; a contagem fixa "dez destinos" sai do documento. PR #PR181.
 - **Preferência de aviso do Oráculo na conta**: quem escolhe quando quer ser avisado das buscas longas passa a levar a escolha para qualquer computador, e quem já tinha escolhido no navegador é migrado uma vez. PR #888.
 - **Codigo sem uso removido**: saíram 9 funções e tipos que nenhuma tela ou serviço chamava (sanitizadores de e-mail, listagem de empresa recente, rótulo de reprocessamento da fila e atalhos de papel sem tela). Nada muda para quem usa. PR #885.
 - **Buscar contato no site da empresa**: a ficha da empresa ganha o botao que dispara a descoberta das paginas de contato, equipe e carreiras no site dela, com aviso quando nao ha site cadastrado (E078). A funcao e o gancho existiam sem nenhum botao que os chamasse. PR #888.
