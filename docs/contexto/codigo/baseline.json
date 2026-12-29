@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "09cb54fe3a04b84b117d3882ea7f6ce695a2b2d4",
+  "commit": "73bb276211718ead82ac3e0d8840985dfbdd2677",
   "branch": "main",
-  "data_commit": "2026-12-29T12:15:43Z",
+  "data_commit": "2026-12-29T12:53:24Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "73bb276",
+    "data": "2026-12-29",
+    "assunto": "refactor(lusha): E087 — busca avulsa e Oráculo usam o mesmo cliente HTTP (#900)"
+   },
+   {
+    "sha": "141fde8",
+    "data": "2026-12-29",
+    "assunto": "fix(changelog): uma unica secao [Unreleased] para o guarda voltar a funcionar (#904)"
+   },
    {
     "sha": "09cb54f",
     "data": "2026-12-29",
@@ -121,19 +131,9 @@
     "sha": "8010146",
     "data": "2026-12-27",
     "assunto": "chore(integracao): leva à main as entregas do plano de execução (#860)"
-   },
-   {
-    "sha": "feb1a76",
-    "data": "2026-12-27",
-    "assunto": "docs(e191-e193): retrato real do estado, instrucoes dos agentes e guias de migration/automacao/CHANGELOG (#834)"
-   },
-   {
-    "sha": "e84b52f",
-    "data": "2026-12-27",
-    "assunto": "chore(integracao): junta as ondas 5, Lusha e 6 sobre a main sem apagar o que entrou depois (#856)"
    }
   ],
-  "arquivos_mudados_7d": 1017,
+  "arquivos_mudados_7d": 1019,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 272
+    "mudancas": 274
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -176,6 +176,10 @@
     "mudancas": 24
    },
    {
+    "pasta": "CHANGELOG.md",
+    "mudancas": 20
+   },
+   {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     "mudancas": 20
    },
@@ -188,12 +192,8 @@
     "mudancas": 20
    },
    {
-    "pasta": "CHANGELOG.md",
-    "mudancas": 19
-   },
-   {
     "pasta": "package-lock.json",
-    "mudancas": 18
+    "mudancas": 17
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -206,19 +206,15 @@
     "mudancas": 24
    },
    {
+    "arquivo": "CHANGELOG.md",
+    "mudancas": 20
+   },
+   {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     "mudancas": 20
    },
    {
-    "arquivo": "CHANGELOG.md",
-    "mudancas": 19
-   },
-   {
     "arquivo": "package-lock.json",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 17
    },
    {
@@ -226,12 +222,16 @@
     "mudancas": 16
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "arquivo": "package.json",
     "mudancas": 16
    },
    {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 16
+   },
+   {
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 15
    },
    {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2236,
   "arquivos_codigo": 1396,
-  "linhas_codigo": 222274,
+  "linhas_codigo": 222339,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -612,7 +612,7 @@
   },
   "supabase/functions": {
    "arquivos": 386,
-   "linhas": 61968
+   "linhas": 62033
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -846,8 +846,8 @@
   ],
   "ciclos_de_import": 9,
   "possiveis_segredos_no_codigo": [
-   "supabase/functions/_shared/__tests__/lusha-client.test.ts:33",
-   "supabase/functions/_shared/__tests__/lusha-client.test.ts:36"
+   "supabase/functions/_shared/__tests__/lusha-client.test.ts:34",
+   "supabase/functions/_shared/__tests__/lusha-client.test.ts:37"
   ]
  },
  "erros_do_gerador": []

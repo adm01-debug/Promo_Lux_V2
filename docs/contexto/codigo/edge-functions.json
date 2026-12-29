@@ -1760,7 +1760,7 @@
    "nome": "lusha-search",
    "entrada": "supabase/functions/lusha-search/index.ts",
    "arquivos": 2,
-   "linhas": 668,
+   "linhas": 621,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1786,9 +1786,6 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "dashboard-services.lusha.com",
-    "dashboard.lusha.com",
-    "promo-lux-v2.vercel.app",
     "supabase.atomicabr.com.br"
    ],
    "usa_shared": [
@@ -1796,6 +1793,7 @@
     "contrato.ts",
     "cors.ts",
     "departmentMap.ts",
+    "lusha-client.ts",
     "notification-preferences.ts"
    ],
    "chamada_pelo_front": [

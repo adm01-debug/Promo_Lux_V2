@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `09cb54fe3a` · branch `main` · 2026-12-29 12:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `73bb276211` · branch `main` · 2026-12-29 12:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1568,6 +1568,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | HikerErrorClass | rate_limit \| server \| network \| client \| not_found \| auth \| timeout | `supabase/functions/_shared/hiker-client.ts` |
 | InstagramTargetType | profile \| posts \| hashtag \| comments | `supabase/functions/_shared/instagram-config-hash.ts` |
 | LogLevel | info \| warn \| error | `supabase/functions/_shared/log-estruturado.ts` |
+| OperacaoLusha | companyName \| search-agent | `supabase/functions/_shared/lusha-client.ts` |
 | TipoSinalNoticia | news \| hiring \| funding \| layoffs \| exec_change | `supabase/functions/_shared/news-signals.ts` |
 | NotificationPrefKey | email_notifs \| signal_notifs \| scrape_notifs \| weekly_report \| enrichment_notifs \| task_notifs | `supabase/functions/_shared/notification-preferences.ts` |
 | OmkarReviewsSort | newest \| most_relevant \| highest_rating \| lowest_rating | `supabase/functions/_shared/omkar-gmaps-config.ts` |
@@ -4254,4 +4255,4 @@ _nenhum item encontrado_
 | Vai **somente** para o log, junto da correlação. Nunca para o corpo. | `supabase/functions/_shared/erro-resposta.ts` |
 | Tempo-limite para chamadas a serviços externos (etapas 181–190 de | `supabase/functions/_shared/fetch-timeout.ts` |
 | limite da plataforma, o ciclo seguinte do cron se sobrepõe e a fila para. | `supabase/functions/_shared/fetch-timeout.ts` |
-| … +337 linhas — lista completa em `context.json` | |
+| … +342 linhas — lista completa em `context.json` | |

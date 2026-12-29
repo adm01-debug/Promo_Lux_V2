@@ -3869,12 +3869,12 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/lusha-client.test.ts",
    "tipo": "unit",
-   "linhas": 403,
+   "linhas": 456,
    "testa": [
     "supabase/functions/_shared/lusha-client.ts",
     "supabase/functions/_shared/lusha-departments.ts"
    ],
-   "casos": 79
+   "casos": 84
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/lusha-credit-log.test.ts",

@@ -4147,6 +4147,7 @@
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/departmentMap.ts",
+   "supabase/functions/_shared/lusha-client.ts",
    "supabase/functions/_shared/notification-preferences.ts",
    "supabase/functions/lusha-search/schema.ts"
   ],

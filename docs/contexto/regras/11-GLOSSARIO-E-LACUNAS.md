@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `09cb54fe3a` · branch `main` · 2026-12-29 12:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `73bb276211` · branch `main` · 2026-12-29 12:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -290,6 +290,7 @@
 | `HikerErrorClass` (TS) | rate_limit \| server \| network \| client \| not_found \| auth \| timeout |  | `supabase/functions/_shared/hiker-client.ts` |
 | `InstagramTargetType` (TS) | profile \| posts \| hashtag \| comments |  | `supabase/functions/_shared/instagram-config-hash.ts` |
 | `LogLevel` (TS) | info \| warn \| error |  | `supabase/functions/_shared/log-estruturado.ts` |
+| `OperacaoLusha` (TS) | companyName \| search-agent |  | `supabase/functions/_shared/lusha-client.ts` |
 | `TipoSinalNoticia` (TS) | news \| hiring \| funding \| layoffs \| exec_change |  | `supabase/functions/_shared/news-signals.ts` |
 | `NotificationPrefKey` (TS) | email_notifs \| signal_notifs \| scrape_notifs \| weekly_report \| enrichment_notifs \| task_notifs |  | `supabase/functions/_shared/notification-preferences.ts` |
 | `OmkarReviewsSort` (TS) | newest \| most_relevant \| highest_rating \| lowest_rating |  | `supabase/functions/_shared/omkar-gmaps-config.ts` |
@@ -306,8 +307,7 @@
 | `RAMOS_DE_PASSO` (TS) | "herdar", "sempre", "se_verdadeiro", "se_falso" |  | `supabase/functions/_shared/workflow-steps.ts` |
 | `ScrapeJobStatus` (TS) | pending \| running \| working \| completed \| failed \| cancelled |  | `supabase/functions/_shared/domain/scrape-job-machine.ts` |
 | `CriterioId` (TS) | sector \| location \| employees \| revenue \| online_presence |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
-| `NivelPresencaOnline` (TS) | strong \| medium \| any |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
-| … +17 linhas — lista completa em `context.json` | | | |
+| … +18 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
