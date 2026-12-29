@@ -16,10 +16,10 @@
  */
 
 import { limparDadoPessoal } from "./dado-pessoal.ts";
+import { fetchComPrazo } from "./fetch-timeout.ts";
 import { traceIdDaRequisicao } from "./log-estruturado.ts";
 
 const MAX_MESSAGE = 1000;
-const URL_DO_COLETOR = "error-report";
 
 interface OpcoesRegistro {
   /** Nome da funcao, o mesmo que vai no log estruturado. */
@@ -34,9 +34,22 @@ interface OpcoesRegistro {
   codigo?: string;
 }
 
+/** Trace id da requisicao no formato uuid (a coluna do painel e `uuid`). */
+export function traceIdUuid(req: Request | null | undefined): string | null {
+  const hex = traceIdDaRequisicao(req);
+  if (!hex || hex.length !== 32) return null;
+  return [
+    hex.slice(0, 8),
+    hex.slice(8, 12),
+    hex.slice(12, 16),
+    hex.slice(16, 20),
+    hex.slice(20),
+  ].join("-");
+}
+
 /** Mensagem tecnica do erro, sem dado pessoal, truncada. */
 export function mensagemDoErro(erro: unknown, codigo?: string): string {
-  let bruta = "";
+  let bruta: string;
   if (erro instanceof Error) bruta = erro.message || erro.name || "Error";
   else if (typeof erro === "string") bruta = erro;
   else if (erro && typeof erro === "object") {
@@ -56,9 +69,15 @@ export function mensagemDoErro(erro: unknown, codigo?: string): string {
 }
 
 /** Mesma normalizacao da edge `error-report`, para agrupar os dois no painel. */
-export async function fingerprintarEdge(funcao: string, mensagem: string): Promise<string> {
+export async function fingerprintarEdge(
+  funcao: string,
+  mensagem: string,
+): Promise<string> {
   const normalizada = mensagem
-    .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, "<uuid>")
+    .replace(
+      /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi,
+      "<uuid>",
+    )
     .replace(/\d+/g, "<n>")
     .slice(0, 200);
   const bytes = new TextEncoder().encode(`edge|${funcao}|${normalizada}`);
@@ -75,9 +94,11 @@ export async function fingerprintarEdge(funcao: string, mensagem: string): Promi
  * Chamar e esperar (`await`) quando a resposta ainda vai sair; chamar sem esperar
  * no caminho de erro fatal, onde a funcao pode ser encerrada antes.
  */
-export async function registrarErroDaEdge(opcoes: OpcoesRegistro): Promise<boolean> {
+export async function registrarErroDaEdge(
+  opcoes: OpcoesRegistro,
+): Promise<boolean> {
   try {
-    const traceId = traceIdDaRequisicao(opcoes.req);
+    const traceId = traceIdUuid(opcoes.req);
     if (!traceId) return false;
 
     const base = Deno.env.get("SUPABASE_URL") ?? "";
@@ -85,20 +106,33 @@ export async function registrarErroDaEdge(opcoes: OpcoesRegistro): Promise<boole
     if (!base || !chave) return false;
 
     const mensagem = mensagemDoErro(opcoes.erro, opcoes.codigo);
-    const resposta = await fetch(`${base}/functions/v1/${URL_DO_COLETOR}/edge`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${chave}` },
-      body: JSON.stringify({
-        message: mensagem,
-        origem: "edge",
-        edge_function: opcoes.funcao,
-        trace_id: traceId,
-        codigo_http: opcoes.codigoHttp ?? 500,
-        url: opcoes.req ? `${opcoes.funcao} ${new URL(opcoes.req.url).pathname}`.slice(0, 500) : opcoes.funcao,
-        user_agent: opcoes.req?.headers.get("user-agent") ?? null,
-        fingerprint: await fingerprintarEdge(opcoes.funcao, mensagem),
-      }),
-    });
+    // `fetchComPrazo` (A-072): o painel lento nao pode segurar a resposta.
+    const resposta = await fetchComPrazo(
+      `${base}/functions/v1/error-report`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${chave}`,
+        },
+        body: JSON.stringify({
+          message: mensagem,
+          origem: "edge",
+          edge_function: opcoes.funcao,
+          trace_id: traceId,
+          codigo_http: opcoes.codigoHttp ?? 500,
+          url: opcoes.req
+            ? `${opcoes.funcao} ${new URL(opcoes.req.url).pathname}`.slice(
+                0,
+                500,
+              )
+            : opcoes.funcao,
+          user_agent: opcoes.req?.headers.get("user-agent") ?? null,
+          fingerprint: await fingerprintarEdge(opcoes.funcao, mensagem),
+        }),
+      },
+      { prazoMs: 3000, rotulo: "painel-de-erro" },
+    );
     return resposta.ok || resposta.status === 204;
   } catch {
     return false;

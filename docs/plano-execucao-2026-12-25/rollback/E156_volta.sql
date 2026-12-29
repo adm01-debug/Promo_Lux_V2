@@ -11,6 +11,13 @@
 ALTER TABLE public.client_error_reports
   DROP CONSTRAINT IF EXISTS client_error_reports_origem_check;
 
+-- Linhas 'edge' ja gravadas voltam a ser erro de tela: nada e apagado, so a
+-- origem e convertida, porque a constraint antiga nao tem essa opcao. O nome da
+-- funcao e o rastreio ficam nas colunas da E156, que continuam na tabela.
+UPDATE public.client_error_reports
+   SET origem = 'error'
+ WHERE origem = 'edge';
+
 ALTER TABLE public.client_error_reports
   ADD CONSTRAINT client_error_reports_origem_check
   CHECK (origem IN ('error', 'unhandledrejection', 'react', 'query'));

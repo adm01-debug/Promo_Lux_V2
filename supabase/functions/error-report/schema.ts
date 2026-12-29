@@ -54,7 +54,10 @@ export const CorpoErroDeCliente = z.object({
     .string()
     .nullish()
     .transform((v) =>
-      typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v.trim())
+      typeof v === "string" &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        v.trim(),
+      )
         ? v.trim()
         : null,
     ),

@@ -89,10 +89,14 @@ serve(async (req) => {
     }
 
     // Sessao e opcional: no erro fatal de carregamento ainda nao ha usuario.
+    // E156: quando quem chama e outra funcao do servidor (origem 'edge', com
+    // service_role), nao ha usuario a procurar — seguir ali so geraria erro.
     let actorId: string | null = null;
     let organizationId: string | null = null;
     const auth = req.headers.get("Authorization") ?? "";
-    if (auth.startsWith("Bearer ")) {
+    const chaveDeServico = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+    const chamadaDoServidor = origem === "edge" || (chaveDeServico && auth === `Bearer ${chaveDeServico}`);
+    if (!chamadaDoServidor && auth.startsWith("Bearer ")) {
       const { data: usuario } = await supabaseAdmin.auth.getUser(auth.slice(7));
       actorId = usuario?.user?.id ?? null;
       if (actorId) {

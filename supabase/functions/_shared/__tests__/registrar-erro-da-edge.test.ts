@@ -5,6 +5,7 @@ import {
   fingerprintarEdge,
   mensagemDoErro,
   registrarErroDaEdge,
+  traceIdUuid,
 } from "../registrar-erro-da-edge.ts";
 
 const TRACE = "4bf92f3577b34da6a3ce929d0e0e4736";
@@ -23,9 +24,11 @@ function requisicao(comTrace = true): Request {
 }
 
 describe("mensagemDoErro", () => {
-  it("tira e-mail, CPF e token da mensagem", () => {
+  it("mascara e-mail, CPF e token da mensagem", () => {
     const msg = mensagemDoErro(
-      new Error("falhou para joao@empresa.com cpf 123.456.789-00 bearer abc123token"),
+      new Error(
+        "falhou para joao@empresa.com cpf 123.456.789-00 bearer abc123token",
+      ),
     );
     expect(msg).not.toContain("joao@empresa.com");
     expect(msg).not.toContain("123.456.789-00");
@@ -34,14 +37,24 @@ describe("mensagemDoErro", () => {
   });
 
   it("põe o codigo do contrato na frente e trunca", () => {
-    expect(mensagemDoErro("estourou", "interno").startsWith("[interno] estourou")).toBe(true);
+    expect(
+      mensagemDoErro("estourou", "interno").startsWith("[interno] estourou"),
+    ).toBe(true);
     const longa = mensagemDoErro("x".repeat(5000));
     expect(longa.length).toBe(1000);
   });
 
-  it("nao deixa mensagem vazia", () => {
+  it("objeto sem mensagem vira JSON, nunca vazio", () => {
     expect(mensagemDoErro(undefined)).toBe("erro sem mensagem");
-    expect(mensagemDoErro({})).toBe("erro sem mensagem");
+    expect(mensagemDoErro({})).toBe("{}");
+  });
+});
+
+describe("traceIdUuid", () => {
+  it("trace do cabecalho vira uuid para a coluna do painel", () => {
+    expect(traceIdUuid(requisicao())).toBe(TRACE_UUID);
+    expect(traceIdUuid(requisicao(false))).toBeNull();
+    expect(traceIdUuid(null)).toBeNull();
   });
 });
 
@@ -87,7 +100,10 @@ describe("registrarErroDaEdge", () => {
   });
 
   it("sem requisicao nao grava nada", async () => {
-    const ok = await registrarErroDaEdge({ funcao: "mcp-query", erro: new Error("falhou") });
+    const ok = await registrarErroDaEdge({
+      funcao: "mcp-query",
+      erro: new Error("falhou"),
+    });
     expect(ok).toBe(false);
     expect(envio).not.toHaveBeenCalled();
   });
@@ -104,8 +120,10 @@ describe("registrarErroDaEdge", () => {
     expect(ok).toBe(true);
     expect(envio).toHaveBeenCalledTimes(1);
     const [url, init] = envio.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe("https://projeto.test/functions/v1/error-report/edge");
-    expect((init.headers as Record<string, string>).Authorization).toBe("Bearer chave-de-servico");
+    expect(url).toBe("https://projeto.test/functions/v1/error-report");
+    expect((init.headers as Record<string, string>).Authorization).toBe(
+      "Bearer chave-de-servico",
+    );
 
     const corpo = JSON.parse(String(init.body));
     expect(corpo.origem).toBe("edge");
@@ -123,7 +141,11 @@ describe("registrarErroDaEdge", () => {
       throw new Error("rede fora");
     });
     await expect(
-      registrarErroDaEdge({ funcao: "mcp-query", erro: new Error("falhou"), req: requisicao() }),
+      registrarErroDaEdge({
+        funcao: "mcp-query",
+        erro: new Error("falhou"),
+        req: requisicao(),
+      }),
     ).resolves.toBe(false);
   });
 
