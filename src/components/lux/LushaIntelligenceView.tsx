@@ -6,6 +6,7 @@ import { Switch } from "@/components/ui/switch";
 import { AlertTriangle, Bell, Building2, CheckCircle2, Clock, Coins, Copy, Download, ExternalLink, Globe, History, Keyboard, Link2, Loader2, RotateCw, Search, Settings2, Sparkles, Trash2, Users2, X, XCircle } from "lucide-react";
 import { downloadCSV } from "@/lib/exportCSV";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { avisarNoConsole } from "@/lib/consoleDeErro";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 import { filterHistory, formatDurationMs, findRecentDuplicate, buildHistoryCsvRows, type DMHistoryEntry as DMHistoryEntryShared } from "@/components/lux/lusha/historyUtils";
 import { consultarHistoricoLusha, type HistoryQueryBuilder } from "@/components/lux/lusha/historyQuery";
@@ -162,7 +163,7 @@ export const LushaIntelligenceView = () => {
         )
         .subscribe((status) => {
           if (status !== "SUBSCRIBED" && status !== "CLOSED") {
-            console.warn("[oraculo] realtime channel status:", status);
+            avisarNoConsole("query", "[oraculo] realtime channel status:", status);
           }
         });
       canalAtual = channel;
@@ -400,13 +401,13 @@ export const LushaIntelligenceView = () => {
           });
           if (insertErr) {
             // Loga em dev para diagnosticar RLS / schema drift silenciosos
-            console.warn("[oraculo] falha ao gravar notificação:", insertErr.message);
+            avisarNoConsole("query", "[oraculo] falha ao gravar notificação:", insertErr.message);
           } else {
             queryClient.invalidateQueries({ queryKey: ["notifications"] });
             queryClient.invalidateQueries({ queryKey: ["notifications-count"] });
           }
         } catch (e) {
-          console.warn("[oraculo] exceção ao gravar notificação:", (e as Error).message);
+          avisarNoConsole("query", "[oraculo] exceção ao gravar notificação:", (e as Error).message);
         }
       }
     },

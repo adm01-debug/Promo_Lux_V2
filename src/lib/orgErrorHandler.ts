@@ -16,6 +16,7 @@ import { OrgMismatchError, MissingOrgContextError } from "@/integrations/supabas
 import { supabase } from "@/integrations/supabase/client";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
+import { avisarNoConsole } from "@/lib/consoleDeErro";
 let qcRef: QueryClient | null = null;
 
 /** Registra o QueryClient para a ação "Recarregar dados". */
@@ -577,7 +578,7 @@ export function handleOrgError(err: unknown): boolean {
 
   // Log estruturado (útil em produção/sentry).
   if (typeof console !== "undefined") {
-    console.warn("[orgErrorHandler]", err.name, {
+    avisarNoConsole('query', "[orgErrorHandler]", err.name, {
       table: (err as OrgMismatchError).table,
       op: (err as OrgMismatchError).op,
     });
