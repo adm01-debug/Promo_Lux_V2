@@ -45,6 +45,7 @@ sem tocar no CHANGELOG.
 
 ### Adicionado
 
+- **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #PR041.
 - **Preferência de aviso do Oráculo na conta**: quem escolhe quando quer ser avisado das buscas longas passa a levar a escolha para qualquer computador, e quem já tinha escolhido no navegador é migrado uma vez. PR #888.
 - **Codigo sem uso removido**: saíram 9 funções e tipos que nenhuma tela ou serviço chamava (sanitizadores de e-mail, listagem de empresa recente, rótulo de reprocessamento da fila e atalhos de papel sem tela). Nada muda para quem usa. PR #885.
 - **Centro do raio no mapa e linha do tempo do contato recuperados**: o ponto central do raio agora pode ser escolhido pelo usuario no mapa (`RaioNoMapa.tsx`) e o cartao do contato mostra a linha do tempo dele no funil. Sao entregas que existiam em PRs fechadas sem merge (#776 e #778) e voltam para a main. PR #882.
