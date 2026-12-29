@@ -100,6 +100,12 @@ export function aplicaFiltrosServidor<Q>(
     q = q.eq("starred", true);
   }
 
+  // E101 / G02-D8: empresa sem CNPJ. `cnpj` vazia e a string "" contam igual,
+  // porque o preenchimento antigo gravava string vazia em vez de nulo.
+  if (filtros.onlyMissingCnpj) {
+    q = q.or("cnpj.is.null,cnpj.eq.");
+  }
+
 
   // Situação: as duas marcadas (ou nenhuma) equivalem a não filtrar.
   if (filtros.selectedStatus.size === 1) {

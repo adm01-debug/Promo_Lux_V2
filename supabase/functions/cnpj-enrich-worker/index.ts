@@ -4,6 +4,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
+import { consultarCnpja } from "../_shared/cnpja-client.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -69,19 +70,10 @@ function normalize(raw: any, cnpjClean: string) {
 }
 
 async function callProvider(cnpjClean: string, useAuth: boolean): Promise<Response> {
-  const url = useAuth
-    ? `https://api.cnpja.com/office/${cnpjClean}`
-    : `https://open.cnpja.com/office/${cnpjClean}`;
-  const ctrl = new AbortController();
-  const to = setTimeout(() => ctrl.abort(), 15_000);
-  try {
-    return await fetch(url, {
-      headers: useAuth
-        ? { Authorization: CNPJA_API_KEY!, Accept: "application/json" }
-        : { Accept: "application/json" },
-      signal: ctrl.signal,
-    });
-  } finally { clearTimeout(to); }
+  // E088: mesma definição de URL, cabeçalho e prazo de `cnpj-enrich`.
+  const r = await consultarCnpja(cnpjClean, { chave: useAuth ? CNPJA_API_KEY : null });
+  if (!r.respondeu) throw new Error(r.erro ?? "network_error");
+  return new Response(r.corpo, { status: r.status });
 }
 
 function backoffSeconds(attempts: number): number {

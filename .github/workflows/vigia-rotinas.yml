@@ -14,6 +14,7 @@ on:
     workflows:
       - CI Pipeline
       - Guarda diario de producao
+      - Producao x main (semanal)
       - Edge Functions Daily Tests (Deno)
       - Database Migrations
       - Edge Functions Deploy
@@ -58,6 +59,7 @@ jobs:
           case "$WORKFLOW" in
             "CI Pipeline") titulo="[ci] CI Pipeline falhou na main" ;;
             "Guarda diario de producao") titulo="[banco] Guarda diario de producao falhou" ;;
+            "Producao x main (semanal)") titulo="[producao] Producao diferente da main" ;;
             "Edge Functions Daily Tests (Deno)") titulo="[testes] Testes diarios das Edge Functions falharam" ;;
             "Database Migrations") titulo="[banco] Database Migrations falhou na main" ;;
             "Edge Functions Deploy") titulo="[deploy] Deploy das Edge Functions falhou" ;;

@@ -1,7 +1,5 @@
 import {
-  LayoutDashboard, Target, Workflow, Building2, BarChart3, Radar,
-  Mail, Bot, MapPin, Globe, Users, Search, Settings, Database, Users2, Kanban, Webhook, ShieldAlert, ShieldCheck, Activity, Trash2, ShieldOff,
-  HelpCircle, Keyboard, LifeBuoy, FileText, Radio, Truck,
+  Activity, BarChart3, Bot, Building2, Database, FileText, Globe, HelpCircle, Kanban, Keyboard, LayoutDashboard, LifeBuoy, Mail, MapPin, Radar, Radio, Search, Settings, ShieldAlert, ShieldCheck, ShieldOff, Target, Trash2, Truck, Users, Users2, Webhook, Workflow,
 } from "lucide-react";
 import type { View } from "@/hooks/useNavigationHistory";
 import { HELP_DESTINATIONS } from "@/lib/helpLinks";

@@ -118,6 +118,22 @@ describe("aplicaFiltrosServidor", () => {
     expect(chamadas).toEqual([]);
   });
 
+  it("empresa sem CNPJ vira filtro de nulo ou string vazia (E101)", () => {
+    const filtros = filtrosVazios();
+    filtros.onlyMissingCnpj = true;
+    const { cadeia, chamadas } = cadeiaFalsa();
+    aplicaFiltrosServidor(cadeia, filtros, "");
+    expect(chamadas).toEqual([
+      { metodo: "or", args: ["cnpj.is.null,cnpj.eq."] },
+    ]);
+  });
+
+  it("sem o filtro de CNPJ ligado, a consulta nao menciona cnpj", () => {
+    const { cadeia, chamadas } = cadeiaFalsa();
+    aplicaFiltrosServidor(cadeia, filtrosVazios(), "");
+    expect(JSON.stringify(chamadas)).not.toContain("cnpj");
+  });
+
   it("faixas de nota viram intervalos; a faixa mais baixa inclui nota nula", () => {
     const filtros = filtrosVazios();
     filtros.selectedScores = new Set<ScoreRange>(["90+", "60-74", "<60"]);
