@@ -1,5 +1,4 @@
 import type { CompanyTimelineEntry } from "@/lib/companyTimeline";
-import { montarTimelineDoContato } from "@/lib/contactTimeline";
 import {
   timelineColors,
   timelineIcons,

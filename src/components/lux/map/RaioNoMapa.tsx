@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { Circle, useMap, useMapEvents } from "react-leaflet";
-import L from "leaflet";
 
 /** Ponto do centro do raio, em graus decimais. */
 export type PontoRaio = { lat: number; lng: number };

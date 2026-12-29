@@ -9,7 +9,6 @@ import { escapeHtml, sanitizeUrl } from "@/lib/sanitize";
  */
 export function popupDaEmpresa(
   company: CompanyWithCoords,
-  aoUsarComoCentro?: () => void,
 ): string {
   const nome = escapeHtml(company.name ?? "");
   const setor = company.sector ? `<p style="color:#888;margin:2px 0">${escapeHtml(company.sector)}</p>` : "";
