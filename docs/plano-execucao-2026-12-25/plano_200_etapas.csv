@@ -89,7 +89,7 @@ E087,Usar um cliente único da Lusha nas duas buscas,3,I05-L7,edge,R2,M,E015 E05
 E088,Usar um cliente único do CNPJá nas duas funções,3,I05-S1,edge,R2,P,E006,E084 E087,,não,pendente,,,,
 E089,"Verificar a onda 3 em produção: consumo registrado, teto barrando, relatório recebido e campanha interna",3,onda 3,verificação,R0,P,E058–E088,,,não,pendente,,,,
 E090,Permitir abrir os cartões pelo teclado e dar nome aos botões de ícone,4,A-092,front,R1,M,E001,E091 E092 E094 E095,,não,concluido,,#816,nao_aplicavel,2026-12-26
-E091,Pedir confirmação nas exclusões e oferecer desfazer na tarefa do negócio,4,A-094 G02-Q1,front,R1,M,E001,E090 E093 E094 E095,D28,não,concluido,,#816,nao_aplicavel,2026-12-26
+E091,Pedir confirmação nas exclusões e oferecer desfazer na tarefa do negócio,4,A-094 G02-Q1,front,R1,M,E001,E090 E093 E094 E095,D28,não,concluida,claude,#PR091,nao_aplicavel,2026-01-04
 E092,Trocar as cores fixas pelos tons do tema e barrar cor nova,4,A-098,front,R1,G,E001,E090 E093 E094 E095,,não,concluida,,#770,,2026-12-26
 E093,Agrupar as ferramentas de engenharia numa aba Laboratório,4,A-103,front,R1,P,E010,E091 E092 E094 E095,D28,não,pendente,,,,
 E094,Permitir escolher o ponto central do raio no mapa,4,A-107,front,R1,M,E001,E090 E091 E092 E093,,não,concluida,,#882,,2026-12-26
