@@ -96,11 +96,6 @@ const AutomationMonitoring = () => {
   // Laboratório, que só o admin da plataforma -- o dono do escopo pessoal, sem
   // organização -- enxerga. O admin de uma organização usa o console para
   // operar o dia a dia, não para derrubar componentes de propósito.
-  // A-103 / E093: as ferramentas de engenharia (Chaos, Monte Carlo, Auto-Tuner,
-  // Histórico QA, Simulador de Falhas, Relatório de Resiliência) ficam na aba
-  // Laboratório, que só o admin da plataforma -- o dono do escopo pessoal, sem
-  // organização -- enxerga. O admin de uma organização usa o console para
-  // operar o dia a dia, não para derrubar componentes de propósito.
   const { role, papelConhecido } = usePermissions();
   const { activeOrgId } = useActiveOrganization();
   const ehAdminDaPlataforma = decidirAdminDaPlataforma({
