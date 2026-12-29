@@ -143,6 +143,7 @@
   "supabase/functions/_shared/__tests__/toda-chamada-externa-com-prazo.test.ts",
   "supabase/functions/_shared/__tests__/tracking-links.test.ts",
   "supabase/functions/_shared/__tests__/tracking-signature.test.ts",
+  "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts",
   "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",
   "supabase/functions/_shared/__tests__/web-scrape.test.ts",
   "supabase/functions/_shared/__tests__/webhook-backoff.test.ts",
@@ -2484,7 +2485,7 @@
    "nome": "qa-ingest-run",
    "entrada": "supabase/functions/qa-ingest-run/index.ts",
    "arquivos": 2,
-   "linhas": 316,
+   "linhas": 343,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2507,6 +2508,7 @@
    "usa_shared": [
     "contrato-compat.ts",
     "contrato-versao.ts",
+    "contrato.ts",
     "cors.ts",
     "cron-auth.ts",
     "log-estruturado.ts",

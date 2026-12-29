@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e27af16560` · branch `main` · 2026-12-29 17:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db366336d9` · branch `main` · 2026-12-29 17:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1896,6 +1896,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { kind: z.enum(TIPOS_DE_SUITE), tests_total: contagem, tests_passed: contagem, tests_failed: contagem, duration_ms: contagem, tests_skipped: z.number().finite().nonnegative().optional(), coverage_pct: z.number().finite().min(0).max(100).nullish(), round: z.number().finite().nullish(), suite: z.string().nullish(), commit_sha: z.string().nullish(), branch: z.string().nullish(), metadata: z.record(z.unknown()).optional(), run_key: z.string().nullish(), }
   ```
+- **CorpoRevogarToken** (`supabase/functions/qa-ingest-run/schema.ts`, z.object):
+  ```ts
+  { id: z.string().uuid().optional(), }
+  ```
 - **CorpoSalesforceSync** (`supabase/functions/salesforce-sync/schema.ts`, z.object):
   ```ts
   { org_id: z.string().trim().min(1), company_id: z.string().trim().min(1).optional(), action: z.enum(ACOES).default("push"), }
@@ -3553,7 +3557,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (4075 testes em 491 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4081 testes em 492 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3832,6 +3836,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/registro-de-pulo-do-relatorio.test.ts` | 6 | registrarPuloDoRelatorio (A-062) · grava a execucao pulada com o motivo, para a aba mostrar por que nada saiu · nao repete a linha quando o periodo ja esta registrado (cron roda a cada 15 min) · nao derruba o lote quando a gravacao falha — so avisa … |
 | `supabase/functions/_shared/__tests__/retry-classification.test.ts` | 6 | rede ou timeout sem status continua sendo tentado · erro do servidor do destino (5xx) continua sendo tentado · 4xx de requisicao errada nao e tentado de novo · 408, 425 e 429 sao transitorios … |
 | `supabase/functions/_shared/__tests__/template-campanha.test.ts` | 6 | personalizarModelo · troca todas as variaveis oferecidas pela tela de modelos · mantem {{nome}} como primeiro nome e aceita espacos e maiusculas · variavel sem dado vira vazio, nunca o texto cru … |
+| `supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts` | 6 | validacao de entrada das edge functions · encontra as edge functions · nenhuma funcao critica le o corpo sem validacao · as funcoes criticas existem … |
 | `supabase/functions/_shared/__tests__/webhook-sem-pular-para-rede-interna.test.ts` | 6 | A-007: webhook nao sai para a rede interna nem depois de redirecionar · usa o envelope que revalida cada salto · nao chama fetch cru para a URL do webhook · continua checando a URL cadastrada antes de gastar tentativa … |
 | `supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts` | 6 | qa-ingest-run: idempotencia da ingestao · grava com a chave natural da execucao · usa upsert com conflito em run_key em vez de insert cego · deduplica chaves repetidas no mesmo corpo … |
 | `supabase/functions/workflow-engine/__tests__/eventos.test.ts` | 6 | normalizarGatilhos devolve vazio sem triggers no config · normalizarGatilhos descarta evento desconhecido e filtro malformado vira {} · normalizarGatilhos deduplica e respeita o teto · gatilhoCasa: filtro vazio casa, filtro com chave exige valor igual … |
@@ -3856,8 +3861,7 @@ _nenhum item encontrado_
 | `src/components/lux/admin/__tests__/NovidadesAdminCard.test.tsx` | 5 | NovidadesAdminCard (A-112) · publica uma novidade nova pela RPC · editar reescreve pelo mesmo slug e preserva a data de publicacao · apagar pede confirmacao antes de chamar o banco … |
 | `src/components/lux/admin/__tests__/PapeisGlobaisCard.test.tsx` | 5 | PapeisGlobaisCard (A-112) · mostra os papeis vindos do banco · so concede com UUID valido e chama a RPC com o papel escolhido · pede confirmacao antes de revogar e mostra a recusa do banco … |
 | `src/components/lux/companies/__tests__/ImportCompaniesDialog.test.tsx` | 5 | ImportCompaniesDialog — conferir colunas · mostra o campo sugerido e marca coluna desconhecida como  · só importa depois que o usuário aponta a coluna do nome, respeitando o que ignorou · um campo escolhido em outra coluna sai da anterior … |
-| `src/components/lux/companies/__tests__/lifecycle-funnel-utils.test.ts` | 5 | contarPorEstagio · conta estagio nulo como lead · devolve os seis estagios na ordem do funil, com zero quando vazio · soma o total de linhas recebidas … |
-| … +191 linhas — lista completa em `context.json` | | |
+| … +192 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

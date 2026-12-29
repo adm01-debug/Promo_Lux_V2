@@ -4302,6 +4302,7 @@
   "supabase/functions/qa-ingest-run/index.ts": [
    "supabase/functions/_shared/contrato-compat.ts",
    "supabase/functions/_shared/contrato-versao.ts",
+   "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/log-estruturado.ts",

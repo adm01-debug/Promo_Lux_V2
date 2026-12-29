@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 506,
+ "total": 507,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 483
+  "unit": 484
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 441
+   "arquivos": 442
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4236,6 +4236,13 @@
     "supabase/functions/_shared/tracking-signature.ts"
    ],
    "casos": 15
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts",
+   "tipo": "unit",
+   "linhas": 105,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",

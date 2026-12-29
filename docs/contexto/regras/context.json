@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e27af1656000d9b1e3de7532499008930974f0be",
+  "sha": "db366336d9c32af1e60275de9f11957bf2b98890",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 17:33 UTC",
-  "files_total": 2272,
-  "code_files": 1958,
-  "code_lines": 278471
+  "generated_at": "2026-12-29 17:53 UTC",
+  "files_total": 2273,
+  "code_files": 1959,
+  "code_lines": 278603
  },
  "version": "1.3.2",
- "facts_hash": "0e6b7c651cb8ff96",
+ "facts_hash": "3436a7e26a7f54f3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,7 +306,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 873,
+   ".ts": 874,
    ".sql": 548,
    ".tsx": 488,
    ".mjs": 36,
@@ -50699,8 +50699,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 391,
-   "lines": 62522,
+   "files": 392,
+   "lines": 62654,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -56212,6 +56212,14 @@
     "name": "ExecucaoDeSuite",
     "kind": "object",
     "body": "{ kind: z.enum(TIPOS_DE_SUITE), tests_total: contagem, tests_passed: contagem, tests_failed: contagem, duration_ms: contagem, tests_skipped: z.number().finite().nonnegative().optional(), coverage_pct: z.number().finite().min(0).max(100).nullish(), round: z.number().finite().nullish(), suite: z.string().nullish(), commit_sha: z.string().nullish(), branch: z.string().nullish(), metadata: z.record(z.unknown()).optional(), run_key: z.string().nullish(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/qa-ingest-run/schema.ts",
+    "name": "CorpoRevogarToken",
+    "kind": "object",
+    "body": "{ id: z.string().uuid().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -94312,6 +94320,30 @@
    {
     "file": "supabase/functions/_shared/__tests__/tracking-signature.test.ts",
     "name": "janela de transicao: link antigo (sem data) continua aceito"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts",
+    "name": "validacao de entrada das edge functions"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts",
+    "name": "encontra as edge functions"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts",
+    "name": "nenhuma funcao critica le o corpo sem validacao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts",
+    "name": "as funcoes criticas existem"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts",
+    "name": "a lista de passivo so pode diminuir"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts",
+    "name": "o leitor unico esta disponivel e reexportado"
    },
    {
     "file": "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",
@@ -159251,6 +159283,22 @@
     "janela de transicao: link antigo (sem data) continua aceito"
    ]
   },
+  "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts",
+   "lines": 105,
+   "is_test": true,
+   "rule_comments": [
+    "* O plano prometia validacao com Zod em toda funcao (F01-F36/A-023). O criterio"
+   ],
+   "tests": [
+    "validacao de entrada das edge functions",
+    "encontra as edge functions",
+    "nenhuma funcao critica le o corpo sem validacao",
+    "as funcoes criticas existem",
+    "a lista de passivo so pode diminuir",
+    "o leitor unico esta disponivel e reexportado"
+   ]
+  },
   "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts": {
    "path": "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",
    "lines": 49,
@@ -166861,7 +166909,7 @@
   },
   "supabase/functions/qa-ingest-run/index.ts": {
    "path": "supabase/functions/qa-ingest-run/index.ts",
-   "lines": 266,
+   "lines": 279,
    "tables": [
     {
      "table": "qa_ingest_tokens",
@@ -166935,12 +166983,14 @@
   },
   "supabase/functions/qa-ingest-run/schema.ts": {
    "path": "supabase/functions/qa-ingest-run/schema.ts",
-   "lines": 50,
+   "lines": 64,
    "exports": [
     "const TIPOS_DE_SUITE",
     "const ExecucaoDeSuite",
     "const CorpoQaIngest",
-    "type ExecucaoDeSuite"
+    "type ExecucaoDeSuite",
+    "const CorpoRevogarToken",
+    "type CorpoRevogarToken"
    ],
    "zod": [
     {
@@ -166954,6 +167004,13 @@
      "name": "ExecucaoDeSuite",
      "kind": "object",
      "body": "{ kind: z.enum(TIPOS_DE_SUITE), tests_total: contagem, tests_passed: contagem, tests_failed: contagem, duration_ms: contagem, tests_skipped: z.number().finite().nonnegative().optional(), coverage_pct: z.number().finite().min(0).max(100).nullish(), round: z.number().finite().nullish(), suite: z.string().nullish(), commit_sha: z.string().nullish(), branch: z.string().nullish(), metadata: z.record(z.unknown()).optional(), run_key: z.string().nullish(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "CorpoRevogarToken",
+     "kind": "object",
+     "body": "{ id: z.string().uuid().optional(), }",
      "refines": [],
      "chain": []
     }
@@ -173267,10 +173324,31 @@
   }
  },
  "git": {
-  "sha": "e27af1656000d9b1e3de7532499008930974f0be",
+  "sha": "db366336d9c32af1e60275de9f11957bf2b98890",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "db36633",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(edge): validar o corpo do qa-ingest-run e guarda de entrada (E150/E151) (#911)",
+    "files": [
+     "CHANGELOG.md",
+     "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts",
+     "supabase/functions/qa-ingest-run/index.ts",
+     "supabase/functions/qa-ingest-run/schema.ts"
+    ]
+   },
+   {
+    "sha": "98497e4",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(plano): realinhar CSV, remover duplicatas e marcar 13 etapas já entregues (#910)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
    {
     "sha": "e27af16",
     "date": "2026-12-29",
@@ -173767,48 +173845,6 @@
      "CHANGELOG.md",
      "src/pages/Monitoring.tsx"
     ]
-   },
-   {
-    "sha": "41e7055",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(ux): desfazer ao excluir tarefa e confirmacao antes de apagar (E091 / A-094) (#769)",
-    "files": [
-     "CHANGELOG.md",
-     "src/components/lux/AIAgentView.tsx",
-     "src/components/lux/GmapsScraperView.tsx",
-     "src/components/lux/WorkflowsView.tsx",
-     "src/components/lux/__tests__/ConfirmacaoTelasRestantes.test.tsx",
-     "src/components/lux/__tests__/MutationsErroAviso.test.tsx",
-     "src/components/lux/__tests__/ScheduledReportsTab.destinatarios.test.tsx",
-     "src/components/lux/__tests__/WorkflowsView.test.tsx",
-     "src/components/lux/__tests__/a11y.destrutivo.test.ts",
-     "src/components/lux/analytics/GoalsTab.tsx",
-     "src/components/lux/analytics/SatisfactionTab.tsx",
-     "src/components/lux/analytics/ScheduledReportsTab.tsx",
-     "src/components/lux/campaigns/EmailTemplatesTab.tsx",
-     "src/components/lux/integrations/BiEmbedPanel.tsx",
-     "src/components/lux/integrations/OAuthSnapshotsPanel.tsx",
-     "src/components/lux/lusha/OrgCreditBudgetCard.tsx",
-     "src/components/lux/monitoring/ScrapeQueuePanel.tsx",
-     "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
-     "src/components/lux/organizations/TeamsSection.tsx",
-     "src/components/lux/settings/RestosDeEmpresaApagadaCard.tsx",
-     "src/components/lux/settings/__tests__/RestosDeEmpresaApagadaCard.test.tsx",
-     "src/hooks/__tests__/desfazerTarefa.test.ts",
-     "src/hooks/__tests__/desfazerTarefaHook.test.tsx",
-     "src/hooks/useDeals.ts",
-     "src/test/confirmarAceitando.tsx"
-    ]
-   },
-   {
-    "sha": "3032387",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(plano): E090 e E091 concluídas (#817)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -173823,6 +173859,10 @@
    [
     "supabase/functions/lusha-search/index.ts",
     3
+   ],
+   [
+    "supabase/functions/qa-ingest-run/index.ts",
+    2
    ],
    [
     "supabase/functions/_shared/oracle-logger.ts",
@@ -173886,10 +173926,6 @@
    ],
    [
     "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
-    2
-   ],
-   [
-    "src/components/automation/WorkflowEditor.tsx",
     2
    ]
   ]
