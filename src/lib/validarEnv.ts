@@ -11,6 +11,8 @@
  * de exemplo em .env.test.
  */
 
+import { registrarDiagnostico } from "@/lib/registrarDiagnostico";
+
 export interface EnvLike {
   readonly VITE_SUPABASE_URL?: string;
   readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string;
@@ -67,7 +69,8 @@ export function validarEnvNaInicializacao(env: EnvLike): VariavelObrigatoria[] {
   if (ausentes.length === 0) return ausentes;
 
   const mensagem = mensagemConfiguracaoAusente(ausentes);
-  console.error("[Configuracao] " + mensagem);
+  // E197: em produção a mensagem de configuração não vai ao console do cliente.
+  registrarDiagnostico("Configuracao", mensagem, "error", { reportar: false });
 
   const raiz =
     typeof document !== "undefined" ? document.getElementById("root") : null;

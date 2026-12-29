@@ -63,9 +63,6 @@ function classify(
   return isVoluntary ? "left" : "removed";
 }
 
-/**
- * Backward-compatible single-page fetch (used by callers that pass a flat limit).
- */
 export function useMembershipAuditLogPaged(
   orgId: string | null,
   page: number,
