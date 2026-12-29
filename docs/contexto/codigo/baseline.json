@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3ef32160081f684b018c3b428caff50d193650fb",
+  "commit": "a245e64d4970fd7880d8dfc0d7f82c23d6bb744f",
   "branch": "main",
-  "data_commit": "2026-12-29T05:30:21-03:00",
+  "data_commit": "2026-12-29T06:09:39-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a245e64",
+    "data": "2026-12-29",
+    "assunto": "feat(lusha): preferência de aviso do Oráculo passa a ficar na conta (E051) (#888)"
+   },
    {
     "sha": "3ef3216",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "1ddfa8b",
     "data": "2026-12-26",
     "assunto": "chore(e028, e030): registra verificacao antirrobo e o botao do Google (#832)"
-   },
-   {
-    "sha": "36c2452",
-    "data": "2026-12-26",
-    "assunto": "chore(plano): E045-E049 concluidas (#815)"
    }
   ],
-  "arquivos_mudados_7d": 1012,
+  "arquivos_mudados_7d": 1013,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1105
+    "mudancas": 1107
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -226,6 +226,10 @@
     "mudancas": 15
    },
    {
+    "arquivo": "CHANGELOG.md",
+    "mudancas": 14
+   },
+   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 14
    },
@@ -242,11 +246,7 @@
     "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "CHANGELOG.md",
+    "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     "mudancas": 13
    },
    {
@@ -262,11 +262,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
    {
-    "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
     "mudancas": 12
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2235,
-  "arquivos_codigo": 1395,
-  "linhas_codigo": 221989,
+  "arquivos_total": 2236,
+  "arquivos_codigo": 1396,
+  "linhas_codigo": 222159,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 521,
   "cron_jobs": 63,
-  "testes": 499,
+  "testes": 500,
   "workflows": 16,
   "scripts": 95,
   "docs_md": 165
@@ -575,8 +575,8 @@
    "linhas": 332
   },
   "src/components": {
-   "arquivos": 506,
-   "linhas": 82482
+   "arquivos": 507,
+   "linhas": 82652
   },
   "src/contexts": {
    "arquivos": 10,

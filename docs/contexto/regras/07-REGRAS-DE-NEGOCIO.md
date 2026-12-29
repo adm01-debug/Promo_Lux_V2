@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ef3216008` · branch `main` · 2026-12-29 08:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a245e64d49` · branch `main` · 2026-12-29 09:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2607,6 +2607,7 @@ _nenhum item encontrado_
 | `MAX_BADGE` | `9` | `src/components/lux/layout/Sidebar.tsx` |
 | `PAGE_SIZE` | `10` | `src/components/lux/lusha/SessionsPanel.tsx` |
 | `DUPLICATE_WINDOW_MS` | `24` | `src/components/lux/lusha/historyUtils.ts` |
+| `NOTIF_PREFS_CHAVE_CONTA` | `"lusha_dm"` | `src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts` |
 | `REFETCH_MS` | `15` | `src/components/lux/monitoring/AutomationStatusPanel.tsx` |
 | `WINDOW_HOURS` | `24` | `src/components/lux/monitoring/AutomationStatusPanel.tsx` |
 | `LIMITE_DE_LINHAS` | `1000` | `src/components/lux/monitoring/CircuitBreakerHistoryCard.tsx` |
@@ -3401,6 +3402,7 @@ _nenhum item encontrado_
 | Falha ao copiar | `src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx` |
 | Falha ao remover | `src/components/lux/lusha/historico/useHistoricoDeBuscas.ts` |
 | Notificações indisponíveis | `src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts` |
+| Suas preferências não foram salvas — verifique suas permissões. | `src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts` |
 | Não foi possível copiar. Copie manualmente. | `src/components/lux/lusha/oraculo/CopyIdButton.tsx` |
 |        aria-live= | `src/components/lux/lusha/oraculo/VaultHealthBanner.tsx` |
 | Erro ao ligar ou desligar o chaos | `src/components/lux/monitoring/ChaosEngineeringPanel.tsx` |
@@ -3502,8 +3504,7 @@ _nenhum item encontrado_
 | Informe um e-mail válido. | `src/hooks/useEmailSuppressions.ts` |
 | Não foi possível duplicar o modelo | `src/hooks/useEmailTemplates.ts` |
 | Não foi possível excluir o modelo | `src/hooks/useEmailTemplates.ts` |
-| Não foi possível salvar o modelo | `src/hooks/useEmailTemplates.ts` |
-| … +220 linhas — lista completa em `context.json` | |
+| … +221 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3547,7 +3548,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (4010 testes em 484 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4013 testes em 485 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3851,7 +3852,7 @@ _nenhum item encontrado_
 | `src/components/lux/deals/__tests__/DealDetailDrawer.analise.test.tsx` | 5 | análise de conversa no histórico do negócio · mostra título, conteúdo e selos da análise gravada como ligação · nota comum sem análise não ganha selo de sentimento · falha ao analisar a conversa com IA … |
 | `src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts` | 5 | resumirMotivo · mantem motivo curto intacto · corta motivo longo e sinaliza com reticencias · nao vaza quebras de linha nem espacos repetidos … |
 | `src/components/lux/layout/__tests__/menuSemDuplicata.test.ts` | 5 | menu sem duplicata (A-102) · nenhum rótulo aparece duas vezes · nenhum destino (view ou rota) aparece duas vezes · o console técnico não repete a tela de automações em tempo real … |
-| … +184 linhas — lista completa em `context.json` | | |
+| … +185 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4017,6 +4018,7 @@ _nenhum item encontrado_
 | * Requisito de permissão de um item de menu, ou `null` se não há. */ | `src/components/lux/layout/nav-items.ts` |
 | ── Tempo médio por domínio (apenas buscas concluídas com sucesso) ── | `src/components/lux/lusha/historico/useHistoricoDeBuscas.ts` |
 | * Preferências de notificação, permissão do navegador e o aviso de fim de busca. */ | `src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts` |
+| sem conta ou sem permissão: segue com o que o navegador tem */ } | `src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts` |
 | lista vazia: a query repete a cada 5s e uma falha de um poll nao pode apagar | `src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx` |
 | Degradado: serviços bloqueantes prontos, apenas opcionais (LinkedIn) com falha. | `src/components/lux/lusha/oraculo/VaultHealthBanner.tsx` |
 | * Raio em km. `0` significa "sem limite" (filtro desligado). */ | `src/components/lux/map/MapFilters.tsx` |
@@ -4252,5 +4254,4 @@ _nenhum item encontrado_
 | Vai **somente** para o log, junto da correlação. Nunca para o corpo. | `supabase/functions/_shared/erro-resposta.ts` |
 | Tempo-limite para chamadas a serviços externos (etapas 181–190 de | `supabase/functions/_shared/fetch-timeout.ts` |
 | limite da plataforma, o ciclo seguinte do cron se sobrepõe e a fila para. | `supabase/functions/_shared/fetch-timeout.ts` |
-| // O prazo é implementado com `AbortSignal.timeout`, que é o padrão já usado | `supabase/functions/_shared/fetch-timeout.ts` |
-| … +336 linhas — lista completa em `context.json` | |
+| … +337 linhas — lista completa em `context.json` | |

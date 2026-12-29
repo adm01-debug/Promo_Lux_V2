@@ -146,10 +146,11 @@
    "hooks_exportados": [
     "useNotificacoesDeBusca"
    ],
-   "linhas": 196,
+   "linhas": 277,
    "dominio": "components/lux",
    "tabelas": [
-    "notifications"
+    "notifications",
+    "profiles"
    ],
    "rpcs": [],
    "edges": [],
@@ -157,6 +158,7 @@
     "useCallback",
     "useEffect",
     "useQueryClient",
+    "useRef",
     "useState"
    ],
    "canais_realtime": [],
@@ -164,7 +166,7 @@
    "usado_por_arquivos": [
     "src/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/contexts/active-org-context.ts",
