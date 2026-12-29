@@ -47,6 +47,10 @@ type Props = {
   onExcluirEntrada: (id: string) => void;
   onRetomar: (h: DMHistoryEntry) => void;
   onReprocessar: () => void;
+  setDomain: (v: string) => void;
+  setLinkedinCompanyUrl: (v: string) => void;
+  setDomainError: (v: string | null) => void;
+  setLinkedinError: (v: string | null) => void;
   buscaEmAndamento: boolean;
   rateLimitCountdown: number | null;
   highlightedHistoryId: string | null;
@@ -82,6 +86,10 @@ export function HistoricoDeBuscasCard({
   onExcluirEntrada,
   onRetomar,
   onReprocessar,
+  setDomain,
+  setLinkedinCompanyUrl,
+  setDomainError,
+  setLinkedinError,
   buscaEmAndamento,
   rateLimitCountdown,
   highlightedHistoryId,
