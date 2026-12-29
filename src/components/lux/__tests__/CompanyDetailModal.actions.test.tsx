@@ -268,7 +268,7 @@ describe("CompanyDetailModal — acoes do rodape", () => {
     // em CI. Este mock devolve uma resposta vazia, que basta para provar o clique.
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")
-      .mockResolvedValue(new Response(JSON.stringify({ paginas: [] }), {
+      .mockResolvedValue(new Response(JSON.stringify({ encontradas: 0, enfileiradas: [], falhas: [], paginas: [] }), {
         status: 200,
         headers: { "Content-Type": "application/json" },
       }));
