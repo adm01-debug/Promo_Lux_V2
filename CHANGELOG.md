@@ -26,6 +26,7 @@ sem tocar no CHANGELOG.
 ## [Unreleased]
 
 ### Corrigido
+- **Entrada de edge function validada**: `qa-ingest-run` recusava em silencio um `id` de token fora do formato e revogava TODOS os tokens ativos. Agora sai 422 com o campo. Teste-guarda novo reprova funcao critica que leia o corpo sem o leitor unico (E150/E151).
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
 - **Desfazer em vez de so excluir**: a exclusao de tarefa do negocio ganhou a opcao de desfazer. PR #895.
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #899.
