@@ -18,8 +18,10 @@ const empresa: CompanyWithCoords = {
 
 describe("popup da empresa — centro do raio (E094)", () => {
   it("oferece o botão de usar a empresa como centro", () => {
-    const html = popupDaEmpresa(empresa);
-    expect(html).toContain("data-usar-como-centro");
+    const html = popupDaEmpresa(empresa, {
+      rotuloUsarComoCentro: "Usar como centro do raio",
+    });
+    expect(html).toContain('data-acao="usar-como-centro"');
     expect(html).toContain("Usar como centro do raio");
   });
 

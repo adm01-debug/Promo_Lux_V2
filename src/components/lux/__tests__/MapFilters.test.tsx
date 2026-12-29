@@ -57,7 +57,7 @@ describe("MapFilters", () => {
   });
 
   it("explica a referência quando há centro no mapa", () => {
-    render(<MapFilters {...defaultProps} />);
+    render(<MapFilters {...defaultProps} centerEscolhido />);
     expect(screen.getByText(/do centro escolhido até cada empresa/i)).toBeInTheDocument();
   });
 
