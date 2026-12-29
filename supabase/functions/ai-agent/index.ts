@@ -43,7 +43,7 @@ function createLogger(requestId: string) {
   const base = { function: "ai-agent", request_id: requestId };
   return {
     info: (msg: string, data?: Record<string, unknown>) =>
-      console.log(JSON.stringify({ ...base, level: "info", msg, ...data, ts: new Date().toISOString() })),
+      console.info(JSON.stringify({ ...base, level: "info", msg, ...data, ts: new Date().toISOString() })),
     warn: (msg: string, data?: Record<string, unknown>) =>
       console.warn(JSON.stringify({ ...base, level: "warn", msg, ...data, ts: new Date().toISOString() })),
     error: (msg: string, data?: Record<string, unknown>) =>

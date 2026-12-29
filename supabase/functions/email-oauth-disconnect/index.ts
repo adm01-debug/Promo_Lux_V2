@@ -3,6 +3,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { limparDadoPessoal } from "../_shared/dado-pessoal.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoOAuthDisconnect } from "./schema.ts";
 
@@ -119,7 +120,7 @@ Deno.serve(async (req) => {
 
     return json(req, { ok: true, revocation });
   } catch (e) {
-    console.error(e);
+    console.error(limparDadoPessoal(e instanceof Error ? e.message : String(e)));
     return json(req, { error: e instanceof Error ? e.message : "Unknown" }, 500);
   }
 });

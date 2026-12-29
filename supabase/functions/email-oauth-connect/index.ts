@@ -1,6 +1,7 @@
 // Inicia OAuth flow Gmail/Outlook — retorna URL de autorização
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
+import { limparDadoPessoal } from "../_shared/dado-pessoal.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoOAuthConnect } from "./schema.ts";
 
@@ -156,13 +157,14 @@ Deno.serve(async (req) => {
       organization_id: orgId,
     });
     if (nonceErr) {
-      console.error("email-oauth-connect: falha ao guardar nonce", nonceErr);
+      // E178: o erro do banco pode citar o e-mail da caixa conectada.
+      console.error("email-oauth-connect: falha ao guardar nonce", limparDadoPessoal(String((nonceErr as Error)?.message ?? nonceErr)));
       return json(req, { error: "Não foi possível iniciar a conexão. Tente novamente." }, 500);
     }
 
     return json(req, { url: authUrl, state });
   } catch (e) {
-    console.error(e);
+    console.error(limparDadoPessoal(e instanceof Error ? e.message : String(e)));
     return json(req, { error: e instanceof Error ? e.message : "Unknown error" }, 500);
   }
 });
