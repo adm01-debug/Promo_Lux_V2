@@ -1,5 +1,6 @@
 import { db } from "@/integrations/supabase/withOrg";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { avisarNoConsole } from "@/lib/consoleDeErro";
 import { useState } from "react";
 import { useAcaoDeAtalho } from "@/lib/acaoDeAtalho";
 import { ViewSkeleton } from "@/components/lux/ViewSkeleton";
@@ -105,7 +106,7 @@ export const WorkflowsView = () => {
       ? () => DEMO_WORKFLOWS as unknown as Workflow[]
       : async () => {
           try { return await workflowApi.list(); } catch (err) {
-            console.warn("[WorkflowsView] list via engine falhou, usando fallback direto:", err);
+            avisarNoConsole("query", "[WorkflowsView] list via engine falhou, usando fallback direto:", err);
                 const { data, error } = await db.from("workflows").select("*, workflow_runs(id, status, started_at, completed_at, waiting_until, results)").order("created_at", { ascending: false });
             if (error) throw error;
             return (data ?? []) as unknown as Workflow[];
@@ -124,7 +125,7 @@ export const WorkflowsView = () => {
         // Fallback direto no banco (RLS injeta org/user_id). Mantido para que
         // uma indisponibilidade do engine não impeça criar o workflow — mas
         // nunca em silêncio: o motivo fica no console.
-        console.warn("[WorkflowsView] create via engine falhou, usando fallback direto:", err);
+        avisarNoConsole("query", "[WorkflowsView] create via engine falhou, usando fallback direto:", err);
         const { data: row, error } = await db.from("workflows").insert({ name: data.name, description: data.description, status: "active", steps: data.steps as unknown as Json, config: data.config as unknown as Json }).select().single();
         if (error) throw error;
         return row as unknown as Workflow;
@@ -137,7 +138,7 @@ export const WorkflowsView = () => {
   const scheduleMutation = useMutation({
     mutationFn: async ({ id, minutos }: { id: string; minutos: number | null }) => {
       try { await workflowApi.updateSchedule(id, minutos); } catch (err) {
-        console.warn("[WorkflowsView] agenda via engine falhou, gravando direto na config:", err);
+        avisarNoConsole("query", "[WorkflowsView] agenda via engine falhou, gravando direto na config:", err);
         const atual = workflows.find((w) => w.id === id)?.config ?? {};
         const config = { ...(atual as Record<string, unknown>) };
         if (minutos === null) delete config.schedule_minutes; else config.schedule_minutes = minutos;
@@ -172,7 +173,7 @@ export const WorkflowsView = () => {
       } catch (err) {
         // Mesmo motivo do fallback da agenda: indisponibilidade do engine não
         // pode impedir de salvar um gatilho já configurado pelo usuário.
-        console.warn("[WorkflowsView] gatilhos via engine falhou, gravando direto na config:", err);
+        avisarNoConsole("query", "[WorkflowsView] gatilhos via engine falhou, gravando direto na config:", err);
         const atual = workflows.find((w) => w.id === id)?.config ?? {};
         const config = { ...(atual as Record<string, unknown>) };
         if (gatilhos.length === 0) delete config.triggers;
@@ -207,7 +208,7 @@ export const WorkflowsView = () => {
   const toggleMutation = useMutation({
     mutationFn: async ({ id, status }: { id: string; status: string }) => {
       try { await workflowApi.toggleStatus(id, status); } catch (err) {
-        console.warn("[WorkflowsView] toggle via engine falhou, usando fallback direto:", err);
+        avisarNoConsole("query", "[WorkflowsView] toggle via engine falhou, usando fallback direto:", err);
         const { data, error } = await db
           .from("workflows")
           .update({ status: status as Tables<"workflows">["status"] })
@@ -224,7 +225,7 @@ export const WorkflowsView = () => {
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
       try { await workflowApi.delete(id); } catch (err) {
-        console.warn("[WorkflowsView] delete via engine falhou, usando fallback direto:", err);
+        avisarNoConsole("query", "[WorkflowsView] delete via engine falhou, usando fallback direto:", err);
         const { data, error } = await db.from("workflows").delete().eq("id", id).select("id");
         if (error) throw error;
         exigirLinhaGravada(data, "Você não tem permissão para remover este workflow.");
