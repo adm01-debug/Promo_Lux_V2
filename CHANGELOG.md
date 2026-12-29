@@ -53,6 +53,7 @@ sem tocar no CHANGELOG.
 - **Filtro "Empresas sem CNPJ"**: a lista mostra só as empresas cujo cadastro ainda não tem CNPJ (as que a rotina diária nunca reenfileira), e a ficha avisa que falta o CNPJ. PR #897.
 
 - **Aviso no CI quando nasce exportação sem uso**: o quality-gate passa a falhar quando um PR deixa `export` novo sem ninguém consumindo, com exceção registrada por arquivo. PR #829.
+- **Cancelar e tentar novamente ligados à busca**: interromper uma coleta do Google Maps agora para a execução no serviço (antes só mudava a tela) e o tentar novamente reenfileira a busca de verdade. PR #889.
 - **Cancelar e tentar novamente ligados à busca**: interromper uma coleta do Google Maps agora para a execução no serviço (antes só mudava a tela) e o tentar novamente reenfileira a busca de verdade. PR #PR039.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #890.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #PR041.
