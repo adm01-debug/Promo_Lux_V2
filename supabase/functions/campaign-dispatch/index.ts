@@ -30,6 +30,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 import { validarValor } from "../_shared/contrato.ts";
 import { CorpoConviteOrg } from "./schema.ts";
+import { decidirPortaoDeDisparo } from "./portao.ts";
 
 const BATCH_PER_CAMPAIGN = 25; // limite defensivo por ciclo para respeitar rate limits do provedor
 

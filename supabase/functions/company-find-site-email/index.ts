@@ -20,11 +20,32 @@ import { validarCorpo } from "../_shared/contrato.ts";
 import { z } from "https://esm.sh/zod@3.23.8";
 import { getUserOrgIds } from "../_shared/org-membership.ts";
 import { emailDoSite, hostDoSite } from "../_shared/site-email.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logInfo } from "../_shared/log-estruturado.ts";
+
+const ESCOPO = "company-find-site-email";
 
 function json(req: Request, corpo: unknown, status = 200): Response {
   return new Response(JSON.stringify(corpo), {
     status,
     headers: { ...corsPara(req), "Content-Type": "application/json" },
+  });
+}
+
+function erro(
+  req: Request,
+  status: number,
+  codigo: string,
+  mensagem: string,
+  detalheInterno?: unknown,
+): Response {
+  return respostaDeErro({
+    status,
+    codigo,
+    mensagem,
+    headers: corsPara(req),
+    detalheInterno,
+    escopo: ESCOPO,
   });
 }
 
@@ -35,10 +56,14 @@ const CorpoBusca = z.object({
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsPara(req) });
-  if (req.method !== "POST") return json(req, { error: "method_not_allowed" }, 405);
+  if (req.method !== "POST") {
+    return erro(req, 405, "metodo_nao_permitido", "Use POST para buscar o contato.");
+  }
 
   const authHeader = req.headers.get("Authorization") ?? "";
-  if (!authHeader) return json(req, { error: "unauthorized" }, 401);
+  if (!authHeader) {
+    return erro(req, 401, "nao_autenticado", "Entre na sua conta para buscar contatos.");
+  }
 
   const validado = await validarCorpo(req, CorpoBusca, {
     escopo: "company-find-site-email",
@@ -56,11 +81,15 @@ Deno.serve(async (req) => {
     global: { headers: { Authorization: authHeader } },
   });
   const { data: auth, error: authErr } = await userClient.auth.getUser();
-  if (authErr || !auth?.user) return json(req, { error: "unauthorized" }, 401);
+  if (authErr || !auth?.user) {
+    return erro(req, 401, "nao_autenticado", "Entre na sua conta para buscar contatos.", authErr);
+  }
 
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
   const orgIds = await getUserOrgIds(admin, auth.user.id);
-  if (orgIds.length === 0) return json(req, { error: "sem_organizacao" }, 403);
+  if (orgIds.length === 0) {
+    return erro(req, 403, "sem_organizacao", "Sua conta ainda nao pertence a uma empresa.");
+  }
 
   const { data: empresa, error: selErr } = await admin
     .from("companies")
@@ -68,8 +97,12 @@ Deno.serve(async (req) => {
     .eq("id", companyId)
     .in("organization_id", orgIds)
     .maybeSingle();
-  if (selErr) return json(req, { error: "falha_leitura_empresa", detail: selErr.message }, 500);
-  if (!empresa) return json(req, { error: "empresa_nao_encontrada" }, 404);
+  if (selErr) {
+    return erro(req, 500, "leitura_falhou", "Nao foi possivel ler a empresa agora.", selErr);
+  }
+  if (!empresa) {
+    return erro(req, 404, "empresa_nao_encontrada", "Empresa nao encontrada.");
+  }
 
   const site = (empresa.website ?? "").trim();
   if (!hostDoSite(site)) {
@@ -81,7 +114,14 @@ Deno.serve(async (req) => {
     return json(req, { encontrado: null, gravado: false, motivo: "campo_ja_preenchido" });
   }
 
+  logInfo(ESCOPO, "busca_iniciada", { company_id: companyId, dry_run: dryRun }, req);
+
   const encontrado = await emailDoSite(site, { timeoutMs: 6000, maxPaginas: 3 });
+  logInfo(ESCOPO, encontrado ? "email_encontrado" : "email_nao_encontrado", {
+    company_id: companyId,
+    dry_run: dryRun,
+    gravado: Boolean(encontrado) && !dryRun,
+  }, req);
   if (!encontrado) return json(req, { encontrado: null, gravado: false, motivo: "nao_encontrado" });
   if (dryRun) return json(req, { encontrado, gravado: false, motivo: "dry_run" });
 
@@ -90,7 +130,9 @@ Deno.serve(async (req) => {
     .update({ email: encontrado })
     .eq("id", companyId)
     .eq("organization_id", empresa.organization_id);
-  if (updErr) return json(req, { error: "falha_gravar_email", detail: updErr.message }, 500);
+  if (updErr) {
+    return erro(req, 500, "gravar_falhou", "O e-mail foi achado, mas nao pode ser salvo agora.", updErr);
+  }
 
   return json(req, { encontrado, gravado: true });
 });

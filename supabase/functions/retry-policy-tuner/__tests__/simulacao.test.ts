@@ -5,6 +5,16 @@ import {
   carregarEdge,
   pedidoDoCron,
 } from "../../_shared/__tests__/_shims/edge";
+import {
+  AMOSTRA_MINIMA,
+  GANHO_MINIMO_PP,
+  bootstrapPValue,
+  candidatesFor,
+  decidirRecomendacao,
+  mulberry32,
+  simulate,
+  type Policy,
+} from '../simulacao.ts';
 
 /** `falhas` registros com erro num total de `total`, na fila `scrape`. */
 async function rodar(total: number, falhas: number) {
