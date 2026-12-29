@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { db } from "@/integrations/supabase/withOrg";
+import { db, getActiveOrgId } from "@/integrations/supabase/withOrg";
 
 export interface LifecycleTransition {
   id: string;
@@ -22,10 +22,13 @@ export interface CompanyLifecycle {
  */
 export const useCompanyLifecycle = (companyId: string | null | undefined, enabled = true) =>
   useQuery<CompanyLifecycle>({
-    queryKey: ["company-lifecycle", companyId],
-    enabled: enabled && !!companyId,
+    queryKey: ["company-lifecycle", companyId, getActiveOrgId()],
+    // Sem organização ativa (modo demonstração) o `withOrg` lançaria
+    // MissingOrgContextError e derrubava a tela de Empresas no ErrorBoundary.
+    enabled: enabled && !!companyId && !!getActiveOrgId(),
     staleTime: 30_000,
     queryFn: async () => {
+      if (!getActiveOrgId()) return { stage: null, changedAt: null, transitions: [] };
       const [empresa, historico] = await Promise.all([
         db.from("companies").select("lifecycle_stage, lifecycle_changed_at").eq("id", companyId!).maybeSingle(),
         db
