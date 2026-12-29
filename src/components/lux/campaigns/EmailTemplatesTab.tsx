@@ -7,7 +7,6 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
@@ -53,7 +52,6 @@ export function EmailTemplatesTab() {
   const { data: stats } = useEmailTemplateStats();
   const save = useSaveEmailTemplate();
   const remove = useDeleteEmailTemplate();
-  const confirmarAcao = useConfirmarAcao();
   const duplicate = useDuplicateEmailTemplate();
 
   const [open, setOpen] = useState(false);

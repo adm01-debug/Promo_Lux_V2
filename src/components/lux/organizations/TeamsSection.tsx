@@ -9,7 +9,6 @@ import { db } from "@/integrations/supabase/withOrg";
 import { useAuth } from "@/contexts/auth-context";
 import { useToast } from "@/hooks/use-toast";
 import { exigirLinhaGravada } from "@/lib/write-guard";
-import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 interface TeamsSectionProps {
   orgId: string | null;

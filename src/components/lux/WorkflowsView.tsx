@@ -25,7 +25,6 @@ import { toast } from "@/hooks/use-toast";
 import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { WorkflowCard } from "./workflows/WorkflowCard";
 import { useCan } from "@/hooks/usePermissions";
-import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import type { GatilhoDeWorkflow } from "@/lib/workflows/eventos";
 import { avisarDiagnostico } from "@/lib/registrarDiagnostico";
 
@@ -218,7 +217,6 @@ export const WorkflowsView = () => {
     onError: (err: Error) => toast({ title: "Erro ao ligar ou desligar o fluxo", description: err.message, variant: "destructive" }),
   });
 
-  const confirmarAcao = useConfirmarAcao();
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {

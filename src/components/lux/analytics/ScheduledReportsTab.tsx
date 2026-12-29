@@ -15,7 +15,6 @@ import {
 } from "@/components/ui/dialog";
 import { DataError } from "@/components/lux/DataError";
 import { useScheduledReports, type ReportMetric, type ReportFrequency } from "@/hooks/useScheduledReports";
-import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 
 const METRIC_LABEL: Record<ReportMetric, string> = {
   conversion: "Conversão & ROI",

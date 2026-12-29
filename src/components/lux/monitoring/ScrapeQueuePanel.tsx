@@ -6,7 +6,6 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DataError } from "@/components/lux/DataError";
-import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -62,7 +61,6 @@ export function ScrapeQueuePanel() {
   const replay = useReplayDeadLetter();
   const replayBatch = useReplayDeadLetterBatch();
   const purge = usePurgeDeadLetter();
-  const confirmarAcao = useConfirmarAcao();
 
   const counts = useMemo(() => {
     const c = { queued: 0, processing: 0, succeeded: 0, dead: 0 };

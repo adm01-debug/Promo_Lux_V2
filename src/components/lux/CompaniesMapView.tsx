@@ -9,11 +9,11 @@ import { Badge } from "@/components/ui/badge";
 import { MapPin, Filter, X, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { extractCoords, geocodeLocation, type CompanyWithCoords } from "./map/MapMarkerIcons";
+import { extractCoords, CompanyWithCoords } from "./map/MapMarkerIcons";
 import { gmapsApi } from "@/lib/api/gmaps";
 import { MarkerClusterLayer } from "./map/MarkerClusterLayer";
 import { MapFilters } from "./map/MapFilters";
-import { dentroDoRaio, type Ponto } from "@/lib/geo";
+import { dentroDoRaio } from "@/lib/geo";
 
 /**
  * Teto de empresas desenhadas no mapa. Sem ele a consulta trazia a base
@@ -43,11 +43,6 @@ export const CompaniesMapView = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [radiusKm, setRadiusKm] = useState(0);
   const [showFilters, setShowFilters] = useState(true);
-  // Centro escolhido pelo usuário (clique no mapa, balão da empresa ou endereço).
-  // `null` mantém o padrão: a primeira empresa com coordenada.
-  const [centroEscolhido, setCentroEscolhido] = useState<Ponto | null>(null);
-  const [enderecoCentro, setEnderecoCentro] = useState("");
-  const [buscandoEndereco, setBuscandoEndereco] = useState(false);
   const [geocodingCount, setGeocodingCount] = useState(0);
   const [isGeocoding, setIsGeocoding] = useState(false);
   // Empresas já enviadas ao geocoder nesta montagem: evita reenviar em laço
@@ -143,20 +138,13 @@ export const CompaniesMapView = () => {
   }, [allMappable]);
 
   /**
-   * Centro do raio. O vendedor escolhe de onde medir: clicando no mapa ou
-   * "usar esta empresa" no balão. Sem escolha, vale a primeira empresa com
-   * coordenada — o mesmo padrão de antes, para quem só quer ver o mapa.
-   * `escolhido` guarda a decisão e sobrevive a mudanças no filtro; se a empresa
-   * de onde se escolheu sumir da lista, o centro escolhido continua valendo
-   * porque é um ponto geográfico, não uma empresa.
+   * Centro do raio: a primeira empresa com coordenada. É a mesma referência que
+   * o `MapContainer` usa em `center`, então o recorte corresponde ao que a tela
+   * mostra — sem um pino extra que o usuário teria de arrastar.
    */
-  const [escolhido, setEscolhido] = useState<{ lat: number; lng: number } | null>(null);
-
   const center = useMemo(
-    () =>
-      escolhido ??
-      (allMappable.length > 0 ? { lat: allMappable[0].lat, lng: allMappable[0].lng } : null),
-    [escolhido, allMappable],
+    () => (allMappable.length > 0 ? { lat: allMappable[0].lat, lng: allMappable[0].lng } : null),
+    [allMappable],
   );
 
   const filtered = useMemo(() => {
@@ -173,16 +161,13 @@ export const CompaniesMapView = () => {
   const totalCompanies = companies?.length ?? 0;
   const unmappable = totalCompanies - allMappable.length;
   const hasActiveFilters =
-    minScore > 0 || selectedSector !== "all" || searchQuery.trim() !== "" || radiusKm > 0 ||
-    centroEscolhido !== null;
+    minScore > 0 || selectedSector !== "all" || searchQuery.trim() !== "" || radiusKm > 0;
 
   const clearFilters = () => {
     setMinScore(0);
     setSelectedSector("all");
     setSearchQuery("");
     setRadiusKm(0);
-    setCentroEscolhido(null);
-    setEnderecoCentro("");
   };
 
   return (
@@ -223,23 +208,17 @@ export const CompaniesMapView = () => {
           selectedSector={selectedSector} onSectorChange={setSelectedSector}
           sectors={sectors} filteredCount={filtered.length}
           radiusKm={radiusKm} onRadiusChange={setRadiusKm} center={center}
-          centerLabel={nomeDoCentro}
-          centerEscolhido={centroEscolhido !== null}
-          enderecoCentro={enderecoCentro} onEnderecoCentroChange={setEnderecoCentro}
-          onBuscarEndereco={buscarEndereco} buscandoEndereco={buscandoEndereco}
-          onLimparCentro={() => { setCentroEscolhido(null); setEnderecoCentro(""); }}
         />
       )}
 
       <div className="glass rounded-lg overflow-hidden" style={{ height: "clamp(350px, 60vh, 600px)" }}>
-        {/* O clique em qualquer ponto do mapa vira o centro do raio (E094). */}
         {isLoading ? (
           <div className="h-full flex items-center justify-center">
             <p className="text-sm text-muted-foreground animate-pulse">Carregando mapa...</p>
           </div>
         ) : (
           <MapContainer
-            key={`map-${filtered.length}-${filtered[0]?.lat ?? 0}-${filtered[0]?.lng ?? 0}-${escolhido?.lat ?? ""}-${escolhido?.lng ?? ""}`}
+            key={`map-${filtered.length}-${filtered[0]?.lat ?? 0}-${filtered[0]?.lng ?? 0}`}
             center={filtered.length > 0 ? [filtered[0].lat, filtered[0].lng] : [-14.235, -51.925]}
             zoom={4}
             style={{ height: "100%", width: "100%" }}
@@ -249,12 +228,7 @@ export const CompaniesMapView = () => {
               attribution='&copy; <a href="https://carto.com/">CARTO</a>'
               url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
             />
-            <MarkerClusterLayer
-              companies={filtered}
-              centro={center}
-              radiusKm={radiusKm}
-              onEscolherCentro={radiusKm > 0 ? setEscolhido : undefined}
-            />
+            <MarkerClusterLayer companies={filtered} />
           </MapContainer>
         )}
       </div>
