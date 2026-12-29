@@ -254,6 +254,18 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
                   {company.cnpj && (
                     <Badge variant="outline" className="text-[10px] bg-secondary/50 font-mono">CNPJ: {company.cnpj}</Badge>
                   )}
+                  {/* E101 / G02-D8: a rotina de reenriquecimento só pega CNPJ
+                      com 14 dígitos, então a empresa sem CNPJ ficava invisível
+                      na fila. O aviso lembra de completar o cadastro; o filtro
+                      "Empresas sem CNPJ" na lista mostra quais são. */}
+                  {!company.cnpj?.trim() && (
+                    <span
+                      role="note"
+                      className="text-[10px] rounded-full border border-warning/40 bg-warning/10 px-2 py-0.5 text-warning"
+                    >
+                      Sem CNPJ — cadastre para entrar na fila de enriquecimento
+                    </span>
+                  )}
                   {company.enriched ? (
                     <Badge variant="outline" className="text-[10px] bg-success/10 text-success border-success/30">Enriquecido</Badge>
                   ) : (
