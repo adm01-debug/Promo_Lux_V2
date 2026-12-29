@@ -89,7 +89,7 @@ E087,Usar um cliente único da Lusha nas duas buscas,3,I05-L7,edge,R2,M,E015 E05
 E088,Usar um cliente único do CNPJá nas duas funções,3,I05-S1,edge,R2,P,E006,E084 E087,,não,concluida,claude,#PR088,,2026-01-04
 >>>>>>> parent of e7ba8c9d5 (refactor(edge): cliente unico do CNPJa nas duas funcoes (E088))
 E087,Usar um cliente único da Lusha nas duas buscas,3,I05-L7,edge,R2,M,E015 E059,E084 E085 E086 E088,,não,pendente,,,,
-E088,Usar um cliente único do CNPJá nas duas funções,3,I05-S1,edge,R2,P,E006,E084 E087,,não,concluida,claude,#PR088,,2026-01-04
+E088,Usar um cliente único do CNPJá nas duas funções,3,I05-S1,edge,R2,P,E006,E084 E087,,não,concluida,claude,#899,,2026-01-04
 E089,"Verificar a onda 3 em produção: consumo registrado, teto barrando, relatório recebido e campanha interna",3,onda 3,verificação,R0,P,E058–E088,,,não,pendente,,,,
 E090,Permitir abrir os cartões pelo teclado e dar nome aos botões de ícone,4,A-092,front,R1,M,E001,E091 E092 E094 E095,,não,concluida,claude,#894,nao_aplicavel,2026-01-04
 E091,Pedir confirmação nas exclusões e oferecer desfazer na tarefa do negócio,4,A-094 G02-Q1,front,R1,M,E001,E090 E093 E094 E095,D28,não,concluido,,#816,nao_aplicavel,2026-12-26
