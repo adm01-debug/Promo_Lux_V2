@@ -7,6 +7,13 @@ import {
   pedido,
   pedidoDoCron,
 } from "../../_shared/__tests__/_shims/edge";
+import {
+  CONSECUTIVAS_PADRAO,
+  COOLDOWN_HORAS_PADRAO,
+  LIMITE_CRITICO_PADRAO,
+  decidirAlerta,
+  type CapturaSaude,
+} from '../decisao.ts';
 
 const ORG = "11111111-1111-4111-8111-111111111111";
 const HORA = 3_600_000;
@@ -126,8 +133,6 @@ describe("dlq-alerts: decisão de alerta", () => {
   });
 });
 
-// helpers recuperados do commit original (E162)
-import { describe, expect, it } from 'vitest';
 const AGORA = Date.parse('2026-12-28T12:00:00Z');
 
 const CONFIG = { pending_critical: 100, consecutive: 3, cooldown_hours: 6 };
@@ -142,22 +147,8 @@ function capturas(...pendentes: number[]): CapturaSaude[] {
 const HA_7H = new Date(AGORA - 7 * 3600_000).toISOString();
 
 const HA_1H = new Date(AGORA - 1 * 3600_000).toISOString();
-
 
 // ---- testes do plano de execucao (E162) ----
-const AGORA = Date.parse('2026-12-28T12:00:00Z');
-const CONFIG = { pending_critical: 100, consecutive: 3, cooldown_hours: 6 };
-
-function capturas(...pendentes: number[]): CapturaSaude[] {
-  return pendentes.map((p, i) => ({
-    pending_items: p,
-    captured_at: new Date(AGORA - i * 15 * 60_000).toISOString(),
-  }));
-}
-
-const HA_7H = new Date(AGORA - 7 * 3600_000).toISOString();
-const HA_1H = new Date(AGORA - 1 * 3600_000).toISOString();
-
 describe('dlq-alerts: limite critico', () => {
   it('alerta quando todas as capturas estao em ou acima do limite', () => {
     const d = decidirAlerta(CONFIG, capturas(150, 120, 100), null, AGORA);

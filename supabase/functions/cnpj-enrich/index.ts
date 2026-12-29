@@ -13,6 +13,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoCnpjEnrich } from "./schema.ts";
 import { CnpjaClient } from "../_shared/cnpja-client.ts";
+import { decidirProvedor } from "./decisao.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;

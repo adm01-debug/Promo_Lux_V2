@@ -8,6 +8,16 @@ import {
   type BancoFalso,
   type Consulta,
 } from "../../_shared/__tests__/_shims/edge";
+import {
+  CUSTO_POR_ITEM,
+  SLA_BASE_SEGUNDOS,
+  SLA_MAXIMO_SEGUNDOS,
+  SLA_MINIMO_SEGUNDOS,
+  ehPedidoRepetido,
+  respostaEnfileiramento,
+  slaDerivado,
+  slaDoPedido,
+} from '../entrada.ts';
 import type { InstagramTargetType } from '../../_shared/instagram-config-hash.ts';
 import { CorpoEnfileirarInstagram } from '../schema.ts';
 
@@ -136,9 +146,6 @@ describe("instagram-enqueue: entrada", () => {
     expect(inseridos(banco)).toHaveLength(0);
   });
 });
-
-// helpers recuperados do commit original (E162)
-import { describe, expect, it } from 'vitest';
 
 // ---- testes do plano de execucao (E162) ----
 describe('instagram-enqueue: SLA derivado', () => {

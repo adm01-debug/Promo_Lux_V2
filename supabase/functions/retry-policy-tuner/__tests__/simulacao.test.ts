@@ -5,6 +5,16 @@ import {
   carregarEdge,
   pedidoDoCron,
 } from "../../_shared/__tests__/_shims/edge";
+import {
+  AMOSTRA_MINIMA,
+  GANHO_MINIMO_PP,
+  bootstrapPValue,
+  candidatesFor,
+  decidirRecomendacao,
+  mulberry32,
+  simulate,
+  type Policy,
+} from '../simulacao.ts';
 
 /** `falhas` registros com erro num total de `total`, na fila `scrape`. */
 async function rodar(total: number, falhas: number) {
@@ -77,11 +87,6 @@ describe("retry-policy-tuner: simulação", () => {
     expect(dados.confidence).toBeGreaterThan(0.95);
   });
 });
-
-// helpers recuperados do commit original (E162)
-import { describe, expect, it } from 'vitest';
-const ATUAL: Policy = { maxAttempts: 6, baseDelaySecs: 5, maxDelaySecs: 300, jitterPct: 0.2 };
-
 
 // ---- testes do plano de execucao (E162) ----
 const ATUAL: Policy = { maxAttempts: 6, baseDelaySecs: 5, maxDelaySecs: 300, jitterPct: 0.2 };

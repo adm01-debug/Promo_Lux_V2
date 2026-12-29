@@ -141,7 +141,7 @@ describe("cnpj-enrich: cache, consulta e fila", () => {
 
   it.each([
     [429, "provider_rate_limited"],
-    [503, "provider_error"],
+    [503, "provedor_instavel"],
   ])("fornecedor com %i vai para a fila", async (status, reason) => {
     const r = await consultar({
       fornecedor: () => new Response("x", { status }),
