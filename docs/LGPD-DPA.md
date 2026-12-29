@@ -25,6 +25,7 @@ e é isso que está tabelado abaixo, com `arquivo:linha`.
 | **Salesforce**                     | Espelho de conta no CRM do cliente       | nome, telefone, setor e cidade da conta — `supabase/functions/salesforce-sync/index.ts:141-142` (`instance_url` + Connected App configurados pelo admin) |
 | **Pipedrive**                      | Espelho de empresa no CRM do cliente     | nome, domínio e telefone da empresa — `supabase/functions/pipedrive-sync/pipedrive.ts:16` |
 | **OpenStreetMap**                  | Desenho de mapa e contorno de região     | texto da busca e o retângulo de coordenadas — `supabase/functions/gmaps-proxy/index.ts:186,220` (Nominatim); os ladrilhos do mapa saem para `*.tile.openstreetmap.org` |
+| **Cloudflare Turnstile**           | Verificação antirrobô no login           | o comprovante (token) gerado pelo widget e o IP de origem — `src/lib/turnstile.ts:12` (`challenges.cloudflare.com`); só existe quando `VITE_TURNSTILE_SITE_KEY` está configurada |
 | **Twilio**                         | Envio de SMS do cliente                  | número de destino (`to`), corpo da mensagem e o `account_ref` do canal — `supabase/functions/message-send/index.ts:120` |
 | **Meta (WhatsApp Cloud API)**      | Envio de WhatsApp do cliente             | número de destino, corpo da mensagem e o `account_ref` do canal — `supabase/functions/message-send/index.ts:86,94` |
 | **Gateway de IA (Lovable) → Gemini** | Análise por IA: pontuação de lead, análise de conversa, redação de e-mail e extração de página | texto do prompt: nome, cargo, senioridade, departamento e empresa do contato; conteúdo (e áudio) da conversa de atendimento; rascunho de e-mail; trecho da página raspada | `supabase/functions/_shared/llm-config.ts:17`; chamadas em `lead-score-ai/index.ts:144`, `conversation-intel/index.ts:119`, `email-writer-bulk`, `ai-agent`, `web-scrape-extract`; contexto montado em `_shared/lead-score-context.ts:56-67` | `ai.gateway.lovable.dev` → modelo `google/gemini-2.5-flash` | **NÃO VERIFICADO**. A cláusula de não treinar modelo com o dado enviado é a mais importante desta linha |
@@ -37,7 +38,7 @@ tinha 10 destinos e o sistema enviava para 11.
 
 **Dezesseis destinos (E180, 2026-12-27).** Twilio e Meta entraram quando se mediu a operação 13 do ROPA:
 o `message-send` envia SMS por `api.twilio.com` e WhatsApp por `graph.facebook.com`. Somados aos 11 medidos em
-2026-12-17, a ficha passa a descrever **13** destinos. Salesforce, Pipedrive e OpenStreetMap, medidos no mesmo dia nas edges `salesforce-sync`, `pipedrive-sync` e `gmaps-proxy`, fecham em **16**. `Calendars.ReadWrite` e `calendar.events` **ficam**:
+2026-12-17, a ficha passa a descrever **13** destinos. Salesforce, Pipedrive e OpenStreetMap, medidos no mesmo dia nas edges `salesforce-sync`, `pipedrive-sync` e `gmaps-proxy`, fecham em **17**. `Calendars.ReadWrite` e `calendar.events` **ficam**:
 o `calendar-sync` realmente cria e altera evento de tarefa (`supabase/functions/calendar-sync/index.ts:47,241`),
 sem acesso a agenda de terceiro.
 
@@ -98,7 +99,7 @@ a coluna abaixo registra **o que se sabe**, com data da leitura, e o que falta f
 | Vercel (plano `pro`, time `promo-brindes-2027`) | DPA padrão do plano; **data não recuperável por API** | time `promo-brindes-2027` verificado em 2026-12-27; data do aceite **não recuperável** | dono, no painel |
 | Google (Gmail API) | Termo do Cloud/Workspace; **data não verificada** | — | dono |
 | Microsoft (Graph) | Termo do Entra/Azure; **data não verificada** | — | dono |
-| Lusha, LeadContact, HikerAPI, Bright Data, Apify, CNPJá, Google Places, HubSpot, Salesforce, Pipedrive, Twilio, WhatsApp, OpenStreetMap/Nominatim | **não verificados** | — | dono ou jurídico |
+| Lusha, LeadContact, HikerAPI, Bright Data, Apify, CNPJá, Google Places, HubSpot, Salesforce, Pipedrive, Twilio, WhatsApp, OpenStreetMap/Nominatim, Cloudflare Turnstile | **não verificados** | — | dono ou jurídico |
 | Gateway de IA (Lovable → Gemini) | **não verificado**; a cláusula que importa é a de não treinar modelo com o dado enviado | — | dono |
 
 O levantamento acima fecha o que é **possível** fechar por código. O que sobra é leitura de painel
