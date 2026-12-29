@@ -133,8 +133,7 @@ describe("CompaniesView — falha ao excluir empresa (etapas 204/205)", () => {
     expect(aviso.description).toBe("Sem permissão para excluir esta empresa.");
     expect(aviso.variant).toBe("destructive");
     expect(consoleError).toHaveBeenCalledWith(
-      "Falha ao excluir empresa",
-      "c1",
+      "[lush]Falha ao excluir empresa c1",
       expect.objectContaining({ message: expect.stringContaining("row-level security") }),
     );
     consoleError.mockRestore();

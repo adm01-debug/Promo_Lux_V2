@@ -9,6 +9,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { avisarDiagnostico } from "@/lib/registrarDiagnostico";
 
 export type LushaNotifPrefs = {
   nativeEnabled: boolean; // notificação nativa do navegador
@@ -120,8 +121,7 @@ export function useLushaNotifPrefs() {
     naFila(() => sincronizar(userId, {}))
       .then((lidas) => aplicar({ ...lidas, ...mexidas.current }))
       .catch((e: { message?: string }) => {
-        console.warn(
-          "[oraculo] falha ao ler preferências de aviso:",
+        avisarDiagnostico("[oraculo] falha ao ler preferências de aviso:",
           e.message,
         );
         aplicar({

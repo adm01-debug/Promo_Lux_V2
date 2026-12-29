@@ -1,5 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { avisarDiagnostico } from "@/lib/registrarDiagnostico";
+import { registrarDiagnostico } from "@/lib/registrarDiagnostico";
 
 interface RateLimitConfig {
   maxAttempts: number;
@@ -55,31 +57,28 @@ export function useRateLimit(configOrKey: string | RateLimitConfig, maybeConfig?
   // Detecta configurações silenciosamente inválidas que levam a comportamentos inesperados.
   if (import.meta.env.DEV) {
     if (!(config.maxAttempts > 0)) {
-      console.warn(`[useRateLimit:${key}] maxAttempts deve ser > 0 (recebido: ${config.maxAttempts})`);
+      avisarDiagnostico(`[useRateLimit:${key}] maxAttempts deve ser > 0 (recebido: ${config.maxAttempts})`);
     }
     if (!(config.windowMs > 0)) {
-      console.warn(`[useRateLimit:${key}] windowMs deve ser > 0 (recebido: ${config.windowMs})`);
+      avisarDiagnostico(`[useRateLimit:${key}] windowMs deve ser > 0 (recebido: ${config.windowMs})`);
     }
     // FIX-2: windowMs > 0 é true para Infinity, mas Infinity causa acumulação ilimitada.
     if (!Number.isFinite(config.windowMs)) {
-      console.warn(
-        `[useRateLimit:${key}] windowMs (${config.windowMs}) não é um número finito. ` +
+      avisarDiagnostico(`[useRateLimit:${key}] windowMs (${config.windowMs}) não é um número finito. ` +
         "Timestamps de tentativas acumularão indefinidamente no localStorage, sem limite de expiração. " +
         "Use um valor inteiro positivo em milissegundos (ex: 60000 para 1 minuto)."
       );
     }
     // FIX-2: lockoutMs não-finito é detectado aqui. FIX-3 garante que o valor seja sanitizado.
     if (!Number.isFinite(lockoutMs)) {
-      console.warn(
-        `[useRateLimit:${key}] lockoutMs (${lockoutMs}) não é um número finito. ` +
+      avisarDiagnostico(`[useRateLimit:${key}] lockoutMs (${lockoutMs}) não é um número finito. ` +
         `Será substituído por Number.MAX_SAFE_INTEGER (≈285 anos) para garantir persistência. ` +
         "Use Number.MAX_SAFE_INTEGER explicitamente para deixar a intenção clara."
       );
     }
     // Check original: apenas quando ambos são finitos (evita falso positivo com Infinity)
     if (Number.isFinite(lockoutMs) && Number.isFinite(config.windowMs) && lockoutMs < config.windowMs) {
-      console.warn(
-        `[useRateLimit:${key}] lockoutMs (${lockoutMs}ms) < windowMs (${config.windowMs}ms). ` +
+      avisarDiagnostico(`[useRateLimit:${key}] lockoutMs (${lockoutMs}ms) < windowMs (${config.windowMs}ms). ` +
         "Após o lockout expirar, as tentativas anteriores ainda estarão dentro da janela → " +
         "o usuário será re-bloqueado imediatamente na próxima tentativa. " +
         "Configure lockoutMs ≥ windowMs para evitar este efeito."
@@ -120,7 +119,7 @@ export function useRateLimit(configOrKey: string | RateLimitConfig, maybeConfig?
       }
       return false;
     } catch (err) {
-      console.error("[useRateLimit] Server check failed:", err);
+      registrarDiagnostico("[useRateLimit] Server check failed:", err);
       return false; // Fail open no client para não bloquear legítimos se a function cair
     }
   }, []);
