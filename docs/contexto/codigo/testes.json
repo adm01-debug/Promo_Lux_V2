@@ -514,12 +514,12 @@
   {
    "arquivo": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
    "tipo": "unit",
-   "linhas": 361,
+   "linhas": 382,
    "testa": [
     "src/components/lux/CompanyDetailModal.tsx",
     "src/integrations/supabase/withOrg.ts"
    ],
-   "casos": 11
+   "casos": 13
   },
   {
    "arquivo": "src/components/lux/__tests__/CompanyFilters.test.tsx",

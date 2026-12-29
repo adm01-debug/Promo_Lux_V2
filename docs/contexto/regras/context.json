@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "07a83dfada551d0c8f466520c43e90575db38348",
+  "sha": "fb47d7d4d321db2f51a52857f931d4a8db21a9e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 11:14 UTC",
+  "generated_at": "2026-12-29 12:03 UTC",
   "files_total": 2261,
   "code_files": 1948,
-  "code_lines": 277142
+  "code_lines": 277163
  },
  "version": "1.3.2",
- "facts_hash": "6701e0cff4a790d1",
+ "facts_hash": "4ccbd794c4a10cbb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -49817,7 +49817,7 @@
   {
    "module": "src/components",
    "files": 507,
-   "lines": 82734,
+   "lines": 82755,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -81505,6 +81505,18 @@
    {
     "file": "src/components/lux/__tests__/CompaniesViewEnrich.test.tsx",
     "name": "nao marca como enriquecida quando o provedor nao devolve dado"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
+    "name": "CompanyDetailModal — identidade da empresa (E054 / I05-I15)"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
+    "name": "mostra as iniciais da empresa no lugar do logo externo"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
+    "name": "empresa sem nome cai no icone padrao, sem quebrar"
    },
    {
     "file": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
@@ -134176,7 +134188,7 @@
   },
   "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx": {
    "path": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
-   "lines": 361,
+   "lines": 382,
    "is_test": true,
    "params": [
     {
@@ -134189,9 +134201,13 @@
     }
    ],
    "rule_comments": [
+    "Nao deve aparecer texto de iniciais vazio nem erro de renderizacao.",
     "aviso de falha; o que nao pode e o clique nao fazer nada."
    ],
    "tests": [
+    "CompanyDetailModal — identidade da empresa (E054 / I05-I15)",
+    "mostra as iniciais da empresa no lugar do logo externo",
+    "empresa sem nome cai no icone padrao, sem quebrar",
     "CompanyDetailModal — acoes do rodape",
     "le os dados do Google Meu Negocio escopados pela organizacao ativa",
     "nao exibe mais o botao Iniciar Sequencia (sem motor de sequencias)",
@@ -172623,10 +172639,21 @@
   }
  },
  "git": {
-  "sha": "07a83dfada551d0c8f466520c43e90575db38348",
+  "sha": "fb47d7d4d321db2f51a52857f931d4a8db21a9e1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "fb47d7d",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "test(e054): provar as iniciais no lugar do logo que nunca carrega (#893)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx"
+    ]
+   },
    {
     "sha": "07a83df",
     "date": "2026-12-29",
@@ -173564,22 +173591,12 @@
      ".github/workflows/contexto.yml",
      ".github/workflows/dependency-review.yml"
     ]
-   },
-   {
-    "sha": "1ddfa8b",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "chore(e028, e030): registra verificacao antirrobo e o botao do Google (#832)",
-    "files": [
-     ".env.test",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    16
+    17
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -173612,6 +173629,10 @@
    [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
+    2
    ],
    [
     "src/components/automation/WorkflowEditor.tsx",
@@ -173651,10 +173672,6 @@
    ],
    [
     "src/components/lux/stakeholders/StakeholderCard.tsx",
-    2
-   ],
-   [
-    "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
     2
    ]
   ]

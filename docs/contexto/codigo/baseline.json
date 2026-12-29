@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "07a83dfada551d0c8f466520c43e90575db38348",
+  "commit": "fb47d7d4d321db2f51a52857f931d4a8db21a9e1",
   "branch": "main",
-  "data_commit": "2026-12-29T10:42:54Z",
+  "data_commit": "2026-12-29T11:44:51Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "fb47d7d",
+    "data": "2026-12-29",
+    "assunto": "test(e054): provar as iniciais no lugar do logo que nunca carrega (#893)"
+   },
    {
     "sha": "07a83df",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "f8943ef",
     "data": "2026-12-27",
     "assunto": "fix(front): acessibilidade e estados de erro de 4 telas da auditoria (#791)"
-   },
-   {
-    "sha": "b6aaa04",
-    "data": "2026-12-27",
-    "assunto": "test(a11y): guard de acessibilidade dos blocos clicaveis que faltava na main (#839)"
    }
   ],
   "arquivos_mudados_7d": 1017,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1112
+    "mudancas": 1113
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -185,10 +185,10 @@
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
+    "pasta": "CHANGELOG.md",
     "mudancas": 18
    },
    {
@@ -207,10 +207,10 @@
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "arquivo": "CHANGELOG.md",
     "mudancas": 18
    },
    {
@@ -218,7 +218,7 @@
     "mudancas": 18
    },
    {
-    "arquivo": "CHANGELOG.md",
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 17
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2236,
   "arquivos_codigo": 1396,
-  "linhas_codigo": 222253,
+  "linhas_codigo": 222274,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -576,7 +576,7 @@
   },
   "src/components": {
    "arquivos": 507,
-   "linhas": 82734
+   "linhas": 82755
   },
   "src/contexts": {
    "arquivos": 10,

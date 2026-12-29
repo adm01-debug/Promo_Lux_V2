@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(e054): provar as iniciais no lugar do logo que nunca carrega (#893)",
    "chore(docs): registrar a E090 (teclado e nomes nos botoes) como concluida (#894)",
    "chore(docs): registrar a E093 (aba Laboratorio) como concluida (#896)",
    "chore(docs): registra a E087 (cliente unico da Lusha) na PR #900 (#901)",
-   "feat(e078): botão buscar contato no site da empresa (#887)",
-   "feat(automacao): alinhar os tipos de passo da tela aos do motor (E041) (#890)"
+   "feat(e078): botão buscar contato no site da empresa (#887)"
   ]
  },
  "pr_template": null,
