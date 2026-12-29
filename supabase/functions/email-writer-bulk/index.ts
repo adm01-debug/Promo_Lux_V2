@@ -8,6 +8,7 @@
 // POST { campaign_id?, company_ids?, recipient_ids?, template_id?, tone?, instructions?, limit?, dry_run? }
 // -> { gerados: n, falhas: [{recipient_id, motivo}], itens: [{recipient_id, email, subject, body}] }
 
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";
@@ -143,16 +144,28 @@ async function gerarUm(
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsPara(req) });
-  if (req.method !== "POST") return json(405, { error: "metodo nao permitido" });
+  if (req.method !== "POST") return respostaDeErro({
+    status: 405,
+    codigo: "metodo_nao_permitido",
+    mensagem: "metodo nao permitido",
+  });
 
   const authHeader = req.headers.get("authorization");
-  if (!authHeader) return json(401, { error: "Unauthorized" });
+  if (!authHeader) return respostaDeErro({
+    status: 401,
+    codigo: "unauthorized",
+    mensagem: "Unauthorized",
+  });
 
   const anonClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     global: { headers: { authorization: authHeader } },
   });
   const { data: { user }, error: authErr } = await anonClient.auth.getUser();
-  if (authErr || !user) return json(401, { error: "Unauthorized" });
+  if (authErr || !user) return respostaDeErro({
+    status: 401,
+    codigo: "unauthorized",
+    mensagem: "Unauthorized",
+  });
 
   const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
@@ -162,7 +175,11 @@ Deno.serve(async (req) => {
     .eq("user_id", user.id)
     .limit(1)
     .maybeSingle();
-  if (!member) return json(403, { error: "Sem org ativa" });
+  if (!member) return respostaDeErro({
+    status: 403,
+    codigo: "org_ausente",
+    mensagem: "Sem org ativa",
+  });
   const organizationId = (member as { organization_id: string }).organization_id;
 
   const validado = await validarCorpo(req, BodySchema, {
@@ -172,7 +189,11 @@ Deno.serve(async (req) => {
   if (!validado.ok) return validado.resposta;
   const pedido = validado.dados;
   if (!pedido.campaign_id && !pedido.company_ids?.length && !pedido.recipient_ids?.length) {
-    return json(400, { error: "Informe campaign_id, company_ids ou recipient_ids" });
+    return respostaDeErro({
+    status: 400,
+    codigo: "destinatarios_ausentes",
+    mensagem: "Informe campaign_id, company_ids ou recipient_ids",
+  });
   }
 
   const recusa = await checkFunctionRateLimit(admin, {
@@ -217,7 +238,11 @@ Deno.serve(async (req) => {
     if (errEscolhidos) return json(500, { error: errEscolhidos.message });
     destinatarios = (escolhidos ?? []) as DestinatarioBruto[];
     if (destinatarios.length === 0) {
-      return json(404, { error: "Destinatario nao encontrado" });
+      return respostaDeErro({
+    status: 404,
+    codigo: "destinatario_nao_encontrado",
+    mensagem: "Destinatario nao encontrado",
+  });
     }
     const campanhaDoAlvo =
       pedido.campaign_id ?? (destinatarios[0] as { campaign_id?: string | null }).campaign_id ?? null;
@@ -231,7 +256,11 @@ Deno.serve(async (req) => {
       .is("deleted_at", null)
       .maybeSingle();
     if (errCampanha) return json(500, { error: errCampanha.message });
-    if (!campanha) return json(404, { error: "Campanha nao encontrada" });
+    if (!campanha) return respostaDeErro({
+    status: 404,
+    codigo: "campanha_nao_encontrada",
+    mensagem: "Campanha nao encontrada",
+  });
     sequence = (campanha as { sequence: unknown }).sequence;
 
     // Publico: quem ainda esta na sequencia, nao descadastrou, nao deu bounce e
