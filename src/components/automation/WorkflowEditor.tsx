@@ -16,6 +16,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { reordenaPassos } from "./reordenaPassos";
 import {
   Trash2,
   ChevronUp,
@@ -477,18 +478,6 @@ function PassoAlca({ indice, readOnly }: { indice: number; readOnly: boolean }) 
       <GripVertical className="h-4 w-4" />
     </span>
   );
-}
-
-/**
- * E102: nova ordem depois de soltar o passo `origem` sobre `destino`. Id
- * desconhecido ou igual devolve a mesma lista, para não mexer no que não mudou.
- */
-export function reordenaPassos<T extends { id: string }>(passos: T[], origem: string, destino: string): T[] {
-  if (origem === destino) return passos;
-  const de = passos.findIndex((p) => p.id === origem);
-  const para = passos.findIndex((p) => p.id === destino);
-  if (de < 0 || para < 0) return passos;
-  return arrayMove(passos, de, para);
 }
 
 export function WorkflowEditor({
