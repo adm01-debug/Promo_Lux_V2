@@ -37,7 +37,6 @@ const SurveyResponse = () => {
         // nao pode mostrar nome de tabela nem de coluna.
         // Tela de cliente externo: o detalhe tecnico nao aparece para ele, mas
         // precisa chegar a quem pode consertar (tabela `client_error_reports`).
-        console.error("[SurveyResponse] falha ao carregar a pesquisa:", r.detalhe);
         reportarErro("query", new Error(`SurveyResponse: ${r.detalhe}`));
         setFalhaAoCarregar(true);
       } else if (r.status === "nao_encontrado") {
@@ -66,12 +65,10 @@ const SurveyResponse = () => {
       } else if (r.status === "nota_invalida") {
         setError("Escolha uma nota da escala antes de enviar.");
       } else {
-        console.error("[SurveyResponse] falha ao enviar a resposta:", r.detalhe);
         reportarErro("query", new Error(`SurveyResponse envio: ${r.detalhe}`));
         setError("Não foi possível enviar sua resposta agora. Tente de novo em instantes.");
       }
     } catch (e) {
-      console.error("[SurveyResponse] falha inesperada ao enviar a resposta:", e);
       reportarErro("query", e);
       setError("Não foi possível enviar sua resposta agora. Tente de novo em instantes.");
     } finally {
