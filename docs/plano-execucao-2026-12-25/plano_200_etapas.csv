@@ -1,4 +1,4 @@
-etapa,titulo,onda,ids_auditoria,tipo,risco,esforco,depende_de,paralelizavel_com,decisao,aprovacao_humana,status,agente,pr,deploy,data_conclusao
+﻿etapa,titulo,onda,ids_auditoria,tipo,risco,esforco,depende_de,paralelizavel_com,decisao,aprovacao_humana,status,agente,pr,deploy,data_conclusao
 E001,Reconferir o HEAD da main e marcar os itens que outra pessoa já resolveu,0,todos,verificação,R0,P,,,,não,concluida,copilot,,,2026-12-25
 E002,"Confirmar acessos: conector do GitHub, banco, painel do Supabase e Vercel",0,A-010 A-026 A-138 A-149 A-160 G02-G11,verificação,R0,P,E001,,,não,concluida,copilot,,,2026-12-25
 E003,"Ler no painel a configuração de login, tempo real e servidor MCP",0,A-010 A-026 B06-AU4 F01-F33 A-081 A-226,verificação,R0,P,E002,,,não,concluida,copilot,,,2026-12-25
@@ -99,7 +99,7 @@ E097,Remover 9 funções e tipos sem uso dos dados e papéis,4,O23-staleCronName
 E098,Avisar no CI quando surgir exportação sem uso,4,A-110,ci,R3,P,E097,E099 E100 E101 E102,,sim,pendente,,,,
 E099,"Ligar 3 recursos prontos: dia do aquecimento, empresa no contato e atalho Avançar",4,O23-WarmupState O23-companyNome O23-atalho-avancar,front,R1,P,E001,E096 E097 E098 E100,,nao,concluida,claude,804,2026-12-26,
 E100,Mostrar a linha do tempo no cartão do contato,4,G02-B3,front,R1,M,E001,E096 E097 E098 E099,,não,concluida,claude,(ja na main),nao_aplicavel,2026-01-04
-E101,Filtrar empresas sem CNPJ e reenriquecer quando ele for preenchido,4,G02-D8,front,R1,P,E001,E096 E097 E098 E102,,não,concluida,claude,#897,,2026-01-04
+E101,Filtrar empresas sem CNPJ e reenriquecer quando ele for preenchido,4,G02-D8,front,R1,P,E001,E096 E097 E098 E102,,não,concluída,claude,#897,,2026-01-04
 E102,Permitir arrastar os passos da automação,4,G02-E1,front,R1,P,E041,E096 E097 E098 E101,,não,concluida,claude,(ja na main),nao_aplicavel,2026-01-04
 E103,Reordenar etapas do funil e marcar ganho ou perdido na tela,4,G02-F3,front,R1,P,E001,E104 E105 E107 E108,,não,concluida,,#796,,2026-12-26
 E104,"Medir venda por origem e dar crédito também a ligação, reunião e mensagem",4,G02-F4 G02-F5,front,R1,M,E001,E103 E105 E106 E107,,não,concluida,,#802,,2026-12-26
@@ -148,12 +148,12 @@ E146,Reescrever as regras de acesso das demais tabelas,6,A-042,migration,R3,M,E1
 E147,Atualizar os tipos do banco no código e comparar no CI,6,A-035,ci,R3,P,E142 E143,E140 E144 E145 E146,,sim,pendente,,,,
 E148,Descrever 3 tabelas e corrigir comentários com letras quebradas,6,A-170 A-179,migration,R3,P,E001,E153 E154 E155 E156,,sim,pendente,,,,
 E149,Separar o tráfego de teste do uso real da API,6,A-057,migration,R3,P,E020,E155 E156 E157,,sim,pendente,,,,
-E150,Criar o leitor único de dados recebidos e aplicar na entrada externa,6,A-023 F01-F36,edge,R2,M,E130,E140 E141 E142 E143,,não,pendente,,,,
-E151,"Validar os dados das funções pagas, de IA, campanha e agenda e barrar novas sem isso",6,A-023 F01-F36,edge,R2,M,E150,E140 E141 E142 E143,,não,pendente,,,,
+E150,Criar o leitor único de dados recebidos e aplicar na entrada externa,6,A-023 F01-F36,edge,R2,M,E130,E140 E141 E142 E143,,não,concluída,,,,2026-01-04
+E151,"Validar os dados das funções pagas, de IA, campanha e agenda e barrar novas sem isso",6,A-023 F01-F36,edge,R2,M,E150,E140 E141 E142 E143,,não,concluída,,,,2026-01-04
 E152,Padronizar o erro das funções pagas chamadas pela tela,6,A-079 A-056,edge,R2,M,E151,E140 E141 E142 E143,,não,pendente,,,,
-E153,Padronizar o erro das funções de IA e de CRM,6,A-079,edge,R2,M,E152,E144 E145 E146 E148,,não,pendente,,,,
+E153,Padronizar o erro das funções de IA e de CRM,6,A-079,edge,R2,M,E152,E144 E145 E146 E148,,não,concluída,,,,2026-01-04
 E154,Padronizar o erro das demais funções e barrar mensagem interna,6,A-079 A-056,edge,R2,G,E153,E144 E145 E146 E148,,não,pendente,,,,
-E155,Seguir o mesmo pedido do começo ao fim nas funções principais,6,A-052,edge,R2,M,E152,E145 E146 E148 E149,,não,pendente,,,,
+E155,Seguir o mesmo pedido do começo ao fim nas funções principais,6,A-052,edge,R2,M,E152,E145 E146 E148 E149,,não,concluída,,,,2026-01-04
 E156,Levar o registro estruturado às rotinas e guardar o erro no mesmo painel,6,A-052 G02-J6,edge,R2,M,E154 E155,E148 E149 E157,D32,não,pendente,,,,
 E157,Limitar o tamanho das 2 leituras de sites de terceiros,6,A-029,edge,R2,P,E006,E149 E156 E158,,não,concluida,,(codigo na main),,
 E158,Medir a velocidade real sentida pelo usuário,6,B06-SC12 A-041,migration,R3,M,E132,E157,D38,sim,pendente,,,,

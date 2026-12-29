@@ -323,12 +323,10 @@ Se o usuário pedir algo que requer ação (criar workflow, raspar, etc.), descr
     const duration = Math.round(performance.now() - start);
     log.error("request_failed", { error: (err as Error).message, duration_ms: duration });
     return respostaDeErro({
-  status: 500,
-  codigo: "erro_inesperado",
-  mensagem: "Falha ao processar a solicitacao.",
-  headers: corsHeaders,
-  escopo: "ai-agent",
-  detalheInterno: (err as Error),
-});
+      status: 500, codigo: "erro_inesperado",
+      mensagem: "Não foi possível concluir a operação.",
+      headers: corsHeaders, escopo: "ai-agent",
+      detalheInterno: (err as Error).message,
+    });
   }
 });

@@ -18,6 +18,7 @@ import { resolverConfigLlm } from "../_shared/llm-config.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoLeadScore } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -188,7 +189,11 @@ Deno.serve(async (req) => {
     const cleaned = rawContent.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/i, "").trim();
     result = JSON.parse(cleaned);
   } catch (err) {
-    return json(502, { error: `Falha no scoring: ${(err as Error).message}` });
+    return respostaDeErro({
+      status: 502, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: err, escopo: "lead-score-ai",
+    });
   }
 
   // Upsert em lead_scores
@@ -203,7 +208,11 @@ Deno.serve(async (req) => {
       computed_at: new Date().toISOString(),
     }, { onConflict: "stakeholder_id" });
 
-  if (upsertErr) return json(500, { error: upsertErr.message });
+  if (upsertErr) return respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: upsertErr, escopo: "lead-score-ai",
+  });
 
   return json(200, result);
 });

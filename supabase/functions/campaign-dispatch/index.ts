@@ -30,6 +30,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 import { validarValor } from "../_shared/contrato.ts";
 import { CorpoConviteOrg } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const BATCH_PER_CAMPAIGN = 25; // limite defensivo por ciclo para respeitar rate limits do provedor
 
@@ -206,14 +207,22 @@ Deno.serve(async (req) => {
       .select("organization_id")
       .eq("id", campaignFilter)
       .maybeSingle();
-    if (alvoErr) return json(req, { error: alvoErr.message }, 500);
+    if (alvoErr) respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: alvoErr.message, escopo: "campaign-dispatch",
+    });
     if (!alvo) return json(req, { ok: false, error: "campaign_not_found" }, 404);
     const { data: autorizado, error: permErr } = await admin.rpc("has_org_role", {
       _org_id: (alvo as { organization_id: string }).organization_id,
       _user_id: authedUserId!,
       _min_role: "sdr",
     });
-    if (permErr) return json(req, { error: permErr.message }, 500);
+    if (permErr) respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: permErr.message, escopo: "campaign-dispatch",
+    });
     if (!autorizado) return json(req, { ok: false, error: "forbidden_organization" }, 403);
   }
 
@@ -228,7 +237,11 @@ Deno.serve(async (req) => {
   if (campaignFilter) cq = cq.eq("id", campaignFilter);
 
   const { data: campaigns, error: campErr } = await cq;
-  if (campErr) return json(req, { error: campErr.message }, 500);
+  if (campErr) respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: campErr.message, escopo: "campaign-dispatch",
+  });
 
   const results: Record<string, unknown>[] = [];
 
@@ -284,7 +297,11 @@ async function enviarConvitePorEmail(
     .select("id, organization_id, role, expires_at, revoked, accepted_at")
     .eq("token", token)
     .maybeSingle();
-  if (conviteErr) return json(req, { error: conviteErr.message }, 500);
+  if (conviteErr) respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: conviteErr.message, escopo: "campaign-dispatch",
+  });
   if (!convite) return json(req, { ok: false, error: "invite_not_found" }, 404);
 
   const inv = convite as {
@@ -306,7 +323,11 @@ async function enviarConvitePorEmail(
     _user_id: authedUserId,
     _min_role: "admin",
   });
-  if (permErr) return json(req, { error: permErr.message }, 500);
+  if (permErr) respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: permErr.message, escopo: "campaign-dispatch",
+  });
   if (!autorizado) return json(req, { ok: false, error: "forbidden_organization" }, 403);
 
   const { data: org } = await admin
@@ -323,7 +344,11 @@ async function enviarConvitePorEmail(
     .eq("active", true)
     .is("deleted_at", null)
     .order("created_at", { ascending: false });
-  if (contasErr) return json(req, { error: contasErr.message }, 500);
+  if (contasErr) respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: contasErr.message, escopo: "campaign-dispatch",
+  });
   const conta = ((contas ?? []) as EmailAccount[])
     .find((c) => !c.reconnect_required && (c.access_token || c.refresh_token)) ?? null;
   if (!conta) {

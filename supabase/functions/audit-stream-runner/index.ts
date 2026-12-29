@@ -32,6 +32,7 @@ import {
   type EventoAuditoria,
   type FormatoStream,
 } from "../_shared/audit-stream-format.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const LOTE = 500;
 const PRAZO_ENVIO_MS = 20_000;
@@ -209,7 +210,11 @@ Deno.serve(async (req) => {
         .eq("is_active", true)
         .order("last_delivered_at", { ascending: true, nullsFirst: true })
         .limit(MAX_STREAMS_POR_CICLO);
-      if (error) return json({ error: `list: ${error.message}` }, 500, req);
+      if (error) return respostaDeErro({
+        status: 500, codigo: "consulta_falhou",
+        mensagem: "Não foi possível concluir a operação.",
+        detalheInterno: error, escopo: "audit-stream-runner",
+      });
       alvoIds = (ativos ?? []).map((r: { id: string }) => r.id);
     }
   } else {
@@ -241,7 +246,11 @@ Deno.serve(async (req) => {
     .from("audit_log_streams")
     .select("id, organization_id, name, endpoint_url, format, auth_header_name, auth_hint, filters_actions, filters_tables")
     .in("id", alvoIds);
-  if (erroStreams) return json({ error: `streams: ${erroStreams.message}` }, 500, req);
+  if (erroStreams) return respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: erroStreams, escopo: "audit-stream-runner",
+  });
 
   const resultados: Resultado[] = [];
   for (const stream of (streams ?? []) as Stream[]) {

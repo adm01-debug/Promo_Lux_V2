@@ -132,10 +132,11 @@ serve(async (req) => {
       .select("id, name")
       .in("id", orgIds);
     if (orgsErr) {
-      return new Response(JSON.stringify({ error: orgsErr.message }), {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return respostaDeErro({
+        status: 500, codigo: "consulta_falhou",
+        mensagem: "Não foi possível concluir a operação.",
+        detalheInterno: orgsErr.message, escopo: "admin-list-companies",
+      });;
     }
     organizations = (orgs ?? []) as { id: string; name: string }[];
   }

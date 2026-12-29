@@ -16,6 +16,7 @@ import type { EmpresaParaCrm } from "../_shared/crm-empresa.ts";
 import { gravarOrganizacao, organizacoesAlteradas } from "./pipedrive.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { EntradaPipedriveSync } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -198,9 +199,9 @@ Deno.serve(async (req: Request) => {
   if (erroConsulta) return respostaDeErro({
     status: 500,
     codigo: "consulta_falhou",
-    mensagem: "Falha ao consultar as empresas.",
+    mensagem: "Não foi possível concluir a operação.",
     headers: corsPara(req),
-    detalheInterno: erroConsulta,
+    detalheInterno: erroConsulta.message,
     escopo: "pipedrive-sync",
   });
 

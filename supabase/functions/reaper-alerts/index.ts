@@ -7,6 +7,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 type ReaperRun = {
   ran_at: string;
@@ -200,6 +201,10 @@ Deno.serve(async (req) => {
       last_run_at: lastRunAt,
     });
   } catch (e) {
-    return json(500, { ok: false, error: (e as Error).message ?? "internal_error" });
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (e as Error).message ?? "internal_error", escopo: "reaper-alerts",
+    });
   }
 });

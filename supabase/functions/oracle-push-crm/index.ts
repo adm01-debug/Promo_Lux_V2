@@ -30,6 +30,7 @@ import {
 } from "../_shared/crm-funil.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { EntradaPushCrm } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 function json(req: Request, corpo: unknown, status = 200): Response {
   return new Response(JSON.stringify(corpo), {
@@ -103,9 +104,9 @@ Deno.serve(async (req) => {
   if (selErr) return respostaDeErro({
     status: 500,
     codigo: "falha_leitura_contatos",
-    mensagem: "Falha ao ler os contatos para enviar.",
+    mensagem: "Não foi possível concluir a operação.",
     headers: corsPara(req),
-    detalheInterno: selErr,
+    detalheInterno: selErr.message,
     escopo: "oracle-push-crm",
   });
 
