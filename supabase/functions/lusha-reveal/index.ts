@@ -19,6 +19,7 @@ import {
   checkOrgCreditBudget,
 } from "../_shared/org-credit-budget.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const LUSHA_API_KEY = Deno.env.get("LUSHA_API_KEY") ?? "";
 const LUSHA_REVEAL_URL = "https://api.lusha.com/v2/person";
@@ -271,10 +272,11 @@ serve(async (req) => {
         }),
         logCreditLogError,
       );
-      return new Response(
-        JSON.stringify({ error: "Lusha API timeout", detail: err.message }),
-        { status: 504, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
+      return respostaDeErro({
+        status: 504, codigo: "consulta_falhou",
+        mensagem: "Não foi possível concluir a operação.",
+        detalheInterno: err.message, escopo: "lusha-reveal",
+      });;
     }
 
     if (!lushaResp.ok) {
@@ -346,9 +348,10 @@ serve(async (req) => {
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (err) {
-    return new Response(
-      JSON.stringify({ error: "Internal error", detail: (err as Error).message }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (err as Error).message, escopo: "lusha-reveal",
+    });;
   }
 });

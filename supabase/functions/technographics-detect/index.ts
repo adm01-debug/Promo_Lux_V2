@@ -11,6 +11,7 @@ import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoTechnographics } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -200,7 +201,11 @@ Deno.serve(async (req) => {
       html = (await lerTextoComTeto(resp, TETO_HTML_BYTES)).texto;
     }
   } catch (err) {
-    return json(502, { error: `Falha ao acessar ${siteUrl}: ${(err as Error).message}` });
+    return respostaDeErro({
+      status: 502, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: err, escopo: "technographics-detect",
+    });
   }
 
   const detected = detectTechnologies(html);
@@ -239,7 +244,11 @@ Deno.serve(async (req) => {
   }));
 
   const { error: insertErr } = await adminClient.from("intent_signals").insert(rows);
-  if (insertErr) return json(500, { error: insertErr.message });
+  if (insertErr) return respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: insertErr, escopo: "technographics-detect",
+  });
 
   return json(200, {
     detected: newDetections.map(d => ({ name: d.name, category: d.category, strength: d.strength })),

@@ -17,6 +17,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { buildContactProps } from "./mapeamento.ts";
 import { CorpoHubspotSync } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -542,9 +543,9 @@ Deno.serve(async (req: Request) => {
   if (compErr) return respostaDeErro({
     status: 500,
     codigo: "consulta_falhou",
-    mensagem: "Falha ao consultar as empresas.",
+    mensagem: "Não foi possível concluir a operação.",
     headers: corsPara(req),
-    detalheInterno: compErr,
+    detalheInterno: compErr.message,
     escopo: "hubspot-sync",
   });
 

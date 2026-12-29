@@ -10,61 +10,31 @@ const PADRAO = /respostaDeErro/;
 
 // Só pode diminuir: ao migrar uma função, apague o nome daqui.
 const SEM_FORMATO_UNICO = [
-  "audit-stream-runner",
-  "auth-rate-limit",
   "bi-embed",
   "calendar-sync",
-  "campaign-dispatch",
-  "circuit-breaker-alerts",
   "cnpj-enrich",
-  "cnpj-enrich-worker",
-  "cnpj-settings-status",
   "deliverability-check",
-  "dlq-alerts",
-  "email-oauth-callback",
-  "email-oauth-connect",
-  "email-oauth-disconnect",
   "email-unsubscribe",
   "email-verify",
-  "error-report",
   "extension-ingest",
-  "gmaps-proxy",
   "health",
-  "instagram-connection-status",
-  "instagram-enqueue",
-  "instagram-worker",
   "instagram-worker-health",
   "lusha-cookie-health",
   "lusha-decision-makers",
-  "lusha-reveal",
-  "lusha-search",
   "mcp",
-  "message-send",
-  "news-signals-collect",
   "oracle-cookies-preflight",
-  "oracle-enrich-contact",
-  "oracle-pull-crm",
-  "oracle-search-decisors",
   "profile-avatar",
   "prune-job-exports",
   "public-api",
-  "push-send",
   "qa-ingest-run",
-  "reaper-alerts",
   "retry-policy-tuner",
   "rls-tests",
   "scim",
-  "scrape-queue-worker",
-  "send-scheduled-reports",
-  "sla-alerts",
   "sla-auto-tune",
   "sync-espelho",
-  "technographics-detect",
   "track-click",
   "track-open",
-  "vault-cookie-health",
   "web-scrape-discover",
-  "web-scrape-enqueue",
   "web-scrape-extract",
 ];
 
@@ -99,6 +69,6 @@ describe("catraca do formato único de erro", () => {
   });
 
   it("a lista de exceções não cresce", () => {
-    expect(SEM_FORMATO_UNICO.length).toBeLessThanOrEqual(56);
+    expect(SEM_FORMATO_UNICO.length).toBeLessThanOrEqual(26);
   });
 });

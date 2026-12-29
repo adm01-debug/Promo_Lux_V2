@@ -18,6 +18,7 @@ import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { HikerClient, HikerError, computeBackoff } from "../_shared/hiker-client.ts";
 import type { NormalizedInstagramItem } from "../_shared/apify-fixtures.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -71,7 +72,11 @@ Deno.serve(async (req) => {
   });
   if (claimErr) {
     logErro("instagram-worker", "claim_falhou", { motivo: claimErr instanceof Error ? claimErr.message : String(claimErr) });
-    return json(500, { error: "claim_failed", details: claimErr.message }, req);
+    return respostaDeErro({
+      status: 500, codigo: "claim_failed",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: claimErr.message, escopo: "instagram-worker",
+    });
   }
   const claimed = (jobs ?? []) as Job[];
   if (!claimed.length) return json(200, { worker_id: workerId, processed: 0 }, req);
