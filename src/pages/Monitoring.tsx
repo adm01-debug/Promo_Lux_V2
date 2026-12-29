@@ -12,6 +12,7 @@ import { format, subDays, differenceInSeconds } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { motion } from "framer-motion";
 import { JobDetailsSheet } from "@/components/lux/monitoring/JobDetailsSheet";
+import { ExecucoesTab } from "@/components/lux/monitoring/ExecucoesTab";
 import { PainelComEstado } from "@/components/lux/monitoring/PainelComEstado";
 import { DbHealthDashboard } from "@/components/lux/monitoring/DbHealthDashboard";
 import { ScrapeQueuePanel } from "@/components/lux/monitoring/ScrapeQueuePanel";
@@ -729,132 +730,7 @@ const AutomationMonitoring = () => {
         </TabsContent>
 
         <TabsContent value="runs" className="space-y-4">
-          <PainelComEstado
-            carregando={jobsLoading}
-            falhou={!!jobsError}
-            mensagemErro={jobsError ? `Falha ao carregar as execuções: ${jobsError.message}` : undefined}
-            aoTentarNovamente={() => refetchJobs()}
-            vazio={jobsData.length === 0}
-            mensagemVazio="Nenhuma execução encontrada com os filtros atuais."
-            esqueleto={
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {[1,2,3].map(i => <div key={i} className="h-48 glass rounded-xl animate-pulse" />)}
-              </div>
-            }
-          >
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {jobsData.map((job: ScrapeJobRow) => (
-                <motion.div
-                  key={job.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                >
-                  <Card className="glass group hover:border-primary/30 transition-all cursor-pointer" onClick={() => handleOpenDetails(job.id)}>
-                    <CardHeader className="pb-3">
-                      <div className="flex items-start justify-between">
-                        <div className="space-y-1">
-                          <CardTitle className="text-base flex items-center gap-2">
-                            {job.name || "Tarefa Sem Nome"}
-                            {job.status === 'completed' && <CheckCircle2 className="h-4 w-4 text-primary" />}
-                            {job.status === 'failed' && <XCircle className="h-4 w-4 text-destructive" />}
-                            {job.status === 'cancelled' && <XCircle className="h-4 w-4 text-muted-foreground" />}
-                            {(job.status === 'running' || job.status === 'working') && <Clock className="h-4 w-4 text-primary animate-spin" />}
-                          </CardTitle>
-                          <CardDescription className="text-xs font-mono">
-                            ID: {job.external_id || job.id.slice(0,8)}
-                          </CardDescription>
-                        </div>
-                        <Badge variant={getStatusBadgeVariant(job.status)}>
-                          {rotuloDoStatus(job.status)}
-                        </Badge>
-                      </div>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="flex items-center justify-between text-xs text-muted-foreground">
-                        <span className="flex items-center gap-1.5">
-                          <Building2 className="h-3 w-3" />
-                          {job.results_count || 0} empresas
-                        </span>
-                        <span className="flex items-center gap-1.5">
-                          <Calendar className="h-3 w-3" />
-                          {job.created_at ? format(new Date(job.created_at), "dd MMM, HH:mm", { locale: ptBR }) : '-'}
-                        </span>
-                      </div>
-                      
-                      {job.error_message && (
-                        <div className="p-2 rounded bg-destructive/10 border border-destructive/20 text-[10px] text-destructive font-mono truncate">
-                          {job.error_message}
-                        </div>
-                      )}
-
-                      <div className="flex gap-2">
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          className="w-full text-xs gap-1.5 h-8 hover:bg-primary/10 hover:text-primary transition-colors"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleOpenDetails(job.id);
-                          }}
-                        >
-                          <Terminal className="h-3 w-3" />
-                          Logs & Detalhes
-                        </Button>
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="sm" className="w-8 h-8 p-0" onClick={(e) => e.stopPropagation()}>
-                              <MoreVertical className="h-3 w-3" />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end" className="bg-background/95 backdrop-blur-lg">
-                            <DropdownMenuItem
-                              className="gap-2 text-xs"
-                              onClick={(e) => { e.stopPropagation(); void handleExportarResultados(job); }}
-                            >
-                              <ExternalLink className="h-3 w-3" />
-                              Exportar Resultados
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                              className="gap-2 text-xs text-destructive"
-                              disabled={!podeCancelar(job.status)}
-                              onClick={(e) => { e.stopPropagation(); void handleCancelarExecucao(job); }}
-                            >
-                              <XCircle className="h-3 w-3" />
-                              Cancelar Execução
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-              {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-2 mt-6">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setPage(p => Math.max(1, p - 1))}
-                    disabled={page === 1}
-                  >
-                    Anterior
-                  </Button>
-                  <span className="text-sm text-muted-foreground">
-                    Página {page} de {totalPages}
-                  </span>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-                    disabled={page === totalPages}
-                  >
-                    Próxima
-                  </Button>
-                </div>
-              )}
-            </div>
-          </PainelComEstado>
+          <ExecucoesTab />
         </TabsContent>
 
         <TabsContent value="audit">
