@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 328,
+ "total": 332,
  "orfaos": 3,
  "nomes_duplicados": {
   "StatusBadge": [
@@ -2302,7 +2302,7 @@
     "OracleV2Panel"
    ],
    "export_default": null,
-   "linhas": 478,
+   "linhas": 259,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -2335,6 +2335,48 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lux/lusha/oraculo/CopyIdButton.tsx",
+   "exports": [
+    "CopyIdButton"
+   ],
+   "export_default": null,
+   "linhas": 47,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/lusha/oraculo/PushProgressBar.tsx",
+   "exports": [
+    "PushProgressBar"
+   ],
+   "export_default": null,
+   "linhas": 95,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/lusha/oraculo/PushResultSummary.tsx",
+   "exports": [
+    "PushResultSummary"
+   ],
+   "export_default": null,
+   "linhas": 76,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
    "exports": [
     "ContactRow",
@@ -2343,7 +2385,21 @@
     "StatusBadge"
    ],
    "export_default": null,
-   "linhas": 383,
+   "linhas": 382,
+   "dominio": "components/lux",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/lux/lusha/oraculo/VaultHealthBanner.tsx",
+   "exports": [
+    "VaultHealthBanner"
+   ],
+   "export_default": null,
+   "linhas": 90,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -2427,13 +2483,14 @@
     "LushaIntelligenceView"
    ],
    "export_default": "LushaIntelligenceView",
-   "linhas": 2212,
+   "linhas": 2062,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
     "useFeatureFlag",
     "useLushaNotifPrefs",
-    "usePermissions"
+    "usePermissions",
+    "useRevelarDecisor"
    ],
    "tabelas": [
     "lusha_contacts",
@@ -4830,7 +4887,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 79,
+   "usado_por": 80,
    "orfao": false
   },
   {

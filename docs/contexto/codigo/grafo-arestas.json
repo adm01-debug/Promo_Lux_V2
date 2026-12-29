@@ -608,6 +608,7 @@
    "src/hooks/useFeatureFlags.ts",
    "src/hooks/useLushaNotifPrefs.ts",
    "src/hooks/usePermissions.ts",
+   "src/hooks/useRevelarDecisor.ts",
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
@@ -1644,19 +1645,17 @@
   ],
   "src/components/lux/lusha/OracleV2Panel.tsx": [
    "src/components/lux/lusha/oraculo/BuscaDeDecisoresCard.tsx",
+   "src/components/lux/lusha/oraculo/CopyIdButton.tsx",
+   "src/components/lux/lusha/oraculo/PushProgressBar.tsx",
+   "src/components/lux/lusha/oraculo/PushResultSummary.tsx",
    "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
+   "src/components/lux/lusha/oraculo/VaultHealthBanner.tsx",
    "src/components/lux/lusha/oraculo/types.ts",
    "src/components/ui/alert-dialog.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/components/ui/tooltip.tsx",
    "src/contexts/auth-context.ts",
    "src/hooks/useOracleV2.ts",
    "src/hooks/useOrganizations.ts",
-   "src/integrations/supabase/client.ts",
-   "src/lib/aviso.ts",
-   "src/lib/utils.ts"
+   "src/integrations/supabase/client.ts"
   ],
   "src/components/lux/lusha/OrgCreditBudgetCard.tsx": [
    "src/components/lux/monitoring/PainelComEstado.tsx",
@@ -1738,6 +1737,21 @@
    "src/lib/lusha/departmentMap.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/lux/lusha/oraculo/CopyIdButton.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/tooltip.tsx",
+   "src/lib/aviso.ts"
+  ],
+  "src/components/lux/lusha/oraculo/PushProgressBar.tsx": [
+   "src/components/lux/lusha/oraculo/types.ts",
+   "src/components/ui/card.tsx",
+   "src/lib/utils.ts"
+  ],
+  "src/components/lux/lusha/oraculo/PushResultSummary.tsx": [
+   "src/components/lux/lusha/oraculo/CopyIdButton.tsx",
+   "src/components/ui/card.tsx",
+   "src/lib/utils.ts"
+  ],
   "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx": [
    "src/components/lux/DataError.tsx",
    "src/components/lux/lusha/EmailVerifyBadge.tsx",
@@ -1749,6 +1763,10 @@
    "src/components/ui/tooltip.tsx",
    "src/hooks/useOracleV2.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/lux/lusha/oraculo/VaultHealthBanner.tsx": [
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useOracleV2.ts"
   ],
   "src/components/lux/map/MapFilters.tsx": [
    "src/components/ui/input.tsx",
@@ -3285,6 +3303,12 @@
    "src/lib/resilience/report.ts",
    "src/lib/resilience/scenarios.ts",
    "src/lib/resilience/simulator.ts"
+  ],
+  "src/hooks/useRevelarDecisor.ts": [
+   "src/components/lux/lusha/types.ts",
+   "src/hooks/use-toast.ts",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/hooks/useRolePermissions.ts": [
    "src/hooks/useOrganizations.ts",

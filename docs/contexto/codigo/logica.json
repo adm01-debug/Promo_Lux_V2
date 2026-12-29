@@ -398,7 +398,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 159,
+   "usado_por": 160,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -434,7 +434,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "usado_por_modulos": [
     "components/lux",
     "hooks",
@@ -3049,7 +3049,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 99,
+   "usado_por": 100,
    "usado_por_modulos": [
     "components/automation",
     "components/lux",

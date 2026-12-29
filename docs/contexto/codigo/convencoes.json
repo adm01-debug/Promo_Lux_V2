@@ -7,12 +7,12 @@
    "src/pages (15)"
   ],
   "componentes": [
-   "src/components (307)",
+   "src/components (311)",
    "src/pages (15)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (123)",
+   "src/hooks (124)",
    "src/components (6)",
    "src/contexts (3)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (328)"
+  ".tsx (332)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(oraculo): separa os blocos internos em componentes proprios (E111) (#880)",
    "chore: atualiza o grafo do Graphify [auto] (#879)",
    "feat(lusha): finaliza a divisão de telas da Lusha e das Execuções de Monitoring (#877)",
    "chore(edge): fixa a versao do supabase-js em todas as funcoes (E129/E130) (#862)",
-   "refactor(oraculo): divide o painel e mantem o aviso de falha ao carregar (E047) (#810)",
-   "feat(monitoramento): ferramentas de engenharia na aba Laborat?rio (E093 / A-103) (#771)"
+   "refactor(oraculo): divide o painel e mantem o aviso de falha ao carregar (E047) (#810)"
   ]
  },
  "pr_template": null,

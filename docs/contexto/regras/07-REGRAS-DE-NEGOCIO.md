@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bdb17255e7` · branch `main` · 2026-12-29 07:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a46bd78cbf` · branch `main` · 2026-12-29 07:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1368,16 +1368,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `viewer` | compara, escreve | `src/hooks/usePermissions.ts`<br>`supabase/functions/scim/index.ts` |
 | `last_status` | `failed` | compara | `src/components/lux/monitoring/SystemRecoveryPanel.tsx` |
 | `last_status` | `ok` | compara, escreve | `src/components/lux/EspelhoView.tsx`<br>`src/hooks/useEspelhoEntidades.ts` |
-| `enrichment_status` | `crm_duplicate` | compara, escreve | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-push-crm/index.ts` |
-| `enrichment_status` | `enriched` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/OracleV2Panel.tsx`<br>`src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx`<br>`supabase/functions/oracle-push-crm/index.ts`<br>`supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql` |
-| `enrichment_status` | `enriching` | compara, escreve, filtra | `src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
-| `enrichment_status` | `error_crm` | compara, escreve | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-push-crm/index.ts` |
-| `enrichment_status` | `error_other` | escreve | `supabase/functions/oracle-enrich-contact/index.ts` |
-| `enrichment_status` | `not_found` | compara, escreve | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
-| `enrichment_status` | `pending` | escreve | `supabase/functions/lusha-search/index.ts` |
-| `enrichment_status` | `pending_enrichment` | compara, escreve | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/lusha-decision-makers/index.ts`<br>`supabase/functions/oracle-search-decisors/index.ts` |
-| `enrichment_status` | `pushing_crm` | escreve | `supabase/functions/oracle-push-crm/index.ts` |
-| `enrichment_status` | `sent_to_crm` | compara, escreve | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/oracle-push-crm/index.ts` |
 | `stage` | `ds-ganho` | compara | `src/lib/demoDeals.ts` |
 | `stage` | `ds-perdido` | compara | `src/lib/demoDeals.ts` |
 | `stage` | `enrichment` | compara | `src/components/lux/automations/AutomationStageBadge.tsx` |
@@ -1387,6 +1377,16 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `delivery_status` | `needs_review` | filtra | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
 | `delivery_status` | `sending` | escreve, filtra | `supabase/functions/campaign-dispatch/index.ts` |
 | `delivery_status` | `sent` | escreve | `supabase/functions/campaign-dispatch/index.ts` |
+| `enrichment_status` | `crm_duplicate` | compara, escreve | `src/components/lux/lusha/oraculo/PushProgressBar.tsx`<br>`supabase/functions/oracle-push-crm/index.ts` |
+| `enrichment_status` | `enriched` | compara, escreve, filtra | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx`<br>`src/hooks/useRevelarDecisor.ts`<br>`supabase/functions/oracle-push-crm/index.ts`<br>`supabase/migrations/20261126260000_reaper_filas_webhook_cnpj_bitrix.sql` |
+| `enrichment_status` | `enriching` | compara, escreve, filtra | `src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
+| `enrichment_status` | `error_crm` | compara, escreve | `src/components/lux/lusha/oraculo/PushProgressBar.tsx`<br>`supabase/functions/oracle-push-crm/index.ts` |
+| `enrichment_status` | `error_other` | escreve | `supabase/functions/oracle-enrich-contact/index.ts` |
+| `enrichment_status` | `not_found` | compara, escreve | `src/components/lux/lusha/oraculo/PushProgressBar.tsx`<br>`supabase/functions/oracle-enrich-contact/index.ts` |
+| `enrichment_status` | `pending` | escreve | `supabase/functions/lusha-search/index.ts` |
+| `enrichment_status` | `pending_enrichment` | compara, escreve | `src/components/lux/lusha/OracleV2Panel.tsx`<br>`supabase/functions/lusha-decision-makers/index.ts`<br>`supabase/functions/oracle-search-decisors/index.ts` |
+| `enrichment_status` | `pushing_crm` | escreve | `supabase/functions/oracle-push-crm/index.ts` |
+| `enrichment_status` | `sent_to_crm` | compara, escreve | `src/components/lux/lusha/oraculo/PushProgressBar.tsx`<br>`supabase/functions/oracle-push-crm/index.ts` |
 | `state` | `closed` | compara, escreve | `src/components/lux/monitoring/CircuitBreakerPanel.tsx`<br>`src/components/lux/monitoring/circuitBreakerHistory.ts`<br>`supabase/functions/_shared/circuit-breaker.ts` |
 | `state` | `degraded` | compara | `src/components/lux/monitoring/MonitoringView.tsx` |
 | `state` | `half-open` | compara, escreve, filtra | `supabase/functions/_shared/circuit-breaker.ts` |
@@ -2582,7 +2582,6 @@ _nenhum item encontrado_
 | `PAGINA_DE_SINAIS` | `50` | `src/components/lux/IntentSignalsView.tsx` |
 | `EXAMPLE_DOMAIN` | `"natura.com.br"` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `EXAMPLE_LINKEDIN` | `"linkedin.com/company/natura"` | `src/components/lux/LushaIntelligenceView.tsx` |
-| `MAX_ATTEMPTS` | `3` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `COLUNAS_RESUMO` | `"department, seniority, email, linkedin_url, confidence_score"` | `src/components/lux/StakeholderFinderView.tsx` |
 | `ITENS_POR_PAGINA` | `24` | `src/components/lux/StakeholderFinderView.tsx` |
 | `TETO_AMOSTRA_RESUMO` | `5` | `src/components/lux/StakeholderFinderView.tsx` |
@@ -2644,6 +2643,7 @@ _nenhum item encontrado_
 | `GOOGLE_MONTHLY_CREDIT_USD` | `200` | `src/hooks/usePlacesApiUsage.ts` |
 | `CHAVE_MFA_DA_PLATAFORMA` | `"politica-mfa-plataforma"` | `src/hooks/usePoliticaMfaDaPlataforma.ts` |
 | `MAX_RECENT` | `5` | `src/hooks/useRecentViews.ts` |
+| `MAX_ATTEMPTS` | `3` | `src/hooks/useRevelarDecisor.ts` |
 | `CHAVE_ROTINAS_HTTP` | `"cron-http-resumo"` | `src/hooks/useRotinasHttp.ts` |
 | `CHAVE_TRABALHADORES` | `"scrape-worker-state"` | `src/hooks/useRotinasHttp.ts` |
 | `LIMITE_DE_EVENTOS` | `200` | `src/hooks/useWorkflowRunEvents.ts` |
@@ -2889,8 +2889,8 @@ _nenhum item encontrado_
 | `setTimeout(() => setCopied(false), 1500);` | `src/components/lux/integrations/ApiKeysPanel.tsx` |
 | `.gte("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString())` | `src/components/lux/layout/Sidebar.tsx` |
 | `setTimeout(() => setCopiedLinkedin(false), 1500);` | `src/components/lux/lusha/CardNovaBusca.tsx` |
-| `setTimeout(() => setCopied(false), 1500);` | `src/components/lux/lusha/OracleV2Panel.tsx` |
 | `const DUPLICATE_WINDOW_MS = 24 * 60 * 60 * 1000;` | `src/components/lux/lusha/historyUtils.ts` |
+| `setTimeout(() => setCopied(false), 1500);` | `src/components/lux/lusha/oraculo/CopyIdButton.tsx` |
 | `const since = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();` | `src/components/lux/monitoring/SlaTrendChart.tsx` |
 | `const start = new Date(end.getTime() - Number(days) * 24 * 60 * 60 * 1000);` | `src/components/lux/monitoring/SourceComparisonReport.tsx` |
 | `const timer = setTimeout(() => setParticles([]), 3000);` | `src/components/lux/onboarding/ConfettiEffect.tsx` |
@@ -3285,10 +3285,7 @@ _nenhum item encontrado_
 | Falha ao copiar | `src/components/lux/LushaIntelligenceView.tsx` |
 | Falha ao remover | `src/components/lux/LushaIntelligenceView.tsx` |
 | Notificações indisponíveis | `src/components/lux/LushaIntelligenceView.tsx` |
-| O contato foi revelado na tela, mas falhou ao gravar no banco: ${motivo} | `src/components/lux/LushaIntelligenceView.tsx` |
-| Sessão de busca não encontrada | `src/components/lux/LushaIntelligenceView.tsx` |
 | Sessão expirada. Faça login novamente. | `src/components/lux/LushaIntelligenceView.tsx` |
-| no_data_returned | `src/components/lux/LushaIntelligenceView.tsx` |
 | Não foi possível apagar as notificações | `src/components/lux/NotificationsPanel.tsx` |
 | Não foi possível remover a notificação | `src/components/lux/NotificationsPanel.tsx` |
 |              aria-live= | `src/components/lux/OrgErrorBanner.tsx` |
@@ -3379,13 +3376,13 @@ _nenhum item encontrado_
 | Falha ao copiar | `src/components/lux/lusha/CardNovaBusca.tsx` |
 | Falha na permutação: ${e.message} | `src/components/lux/lusha/EmailVerifyBadge.tsx` |
 |          aria-live= | `src/components/lux/lusha/OracleV2ErrorBoundary.tsx` |
-|        aria-live= | `src/components/lux/lusha/OracleV2Panel.tsx` |
-| Não foi possível copiar. Copie manualmente. | `src/components/lux/lusha/OracleV2Panel.tsx` |
 |                className= | `src/components/lux/lusha/SessionsPanel.tsx` |
 | ${session.company_name}: ${msg} | `src/components/lux/lusha/SessionsPanel.tsx` |
 | Falha ao copiar | `src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx` |
 | Falha ao remover | `src/components/lux/lusha/historico/useHistoricoDeBuscas.ts` |
 | Notificações indisponíveis | `src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts` |
+| Não foi possível copiar. Copie manualmente. | `src/components/lux/lusha/oraculo/CopyIdButton.tsx` |
+|        aria-live= | `src/components/lux/lusha/oraculo/VaultHealthBanner.tsx` |
 | Erro ao ligar ou desligar o chaos | `src/components/lux/monitoring/ChaosEngineeringPanel.tsx` |
 | Falha no replay: ${err instanceof Error ? err.message : String(err)} | `src/components/lux/monitoring/DLQReplayPanel.tsx` |
 | Selecione uma organização ativa. | `src/components/lux/monitoring/DLQReplayPanel.tsx` |
@@ -3486,6 +3483,9 @@ _nenhum item encontrado_
 | Não foi possível duplicar o modelo | `src/hooks/useEmailTemplates.ts` |
 | Não foi possível excluir o modelo | `src/hooks/useEmailTemplates.ts` |
 | Não foi possível salvar o modelo | `src/hooks/useEmailTemplates.ts` |
+| Erro ao ativar | `src/hooks/useICPConfig.ts` |
+| Erro ao remover | `src/hooks/useICPConfig.ts` |
+| Erro ao salvar | `src/hooks/useICPConfig.ts` |
 | … +217 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
@@ -3998,10 +3998,10 @@ _nenhum item encontrado_
 | * Só entra nesta lista a view que **já** recusa quem não tem a permissão, para | `src/components/lux/layout/nav-items.ts` |
 | o portão real é a regra do banco (etapa 138). | `src/components/lux/layout/nav-items.ts` |
 | * Requisito de permissão de um item de menu, ou `null` se não há. */ | `src/components/lux/layout/nav-items.ts` |
-| Degradado: serviços bloqueantes prontos, apenas opcionais (LinkedIn) com falha. | `src/components/lux/lusha/OracleV2Panel.tsx` |
 | ── Tempo médio por domínio (apenas buscas concluídas com sucesso) ── | `src/components/lux/lusha/historico/useHistoricoDeBuscas.ts` |
 | * Preferências de notificação, permissão do navegador e o aviso de fim de busca. */ | `src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts` |
 | lista vazia: a query repete a cada 5s e uma falha de um poll nao pode apagar | `src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx` |
+| Degradado: serviços bloqueantes prontos, apenas opcionais (LinkedIn) com falha. | `src/components/lux/lusha/oraculo/VaultHealthBanner.tsx` |
 | * Raio em km. `0` significa "sem limite" (filtro desligado). */ | `src/components/lux/map/MapFilters.tsx` |
 | Verde = lead qualificado. O limite vem da fonte unica do front (etapa 099), | `src/components/lux/map/MapMarkerIcons.tsx` |
 | terceiro e o rate limit era controlado por `setTimeout` no cliente. O cache | `src/components/lux/map/MapMarkerIcons.tsx` |

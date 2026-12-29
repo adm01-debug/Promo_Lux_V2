@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 133,
+ "total": 134,
  "hooks": [
   {
    "arquivo": "src/components/lux/analytics/useAnalyticsData.ts",
@@ -404,7 +404,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 75,
+   "usado_por": 76,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -2379,10 +2379,11 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/lux/lusha/OracleV2Panel.tsx",
-    "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx"
+    "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
+    "src/components/lux/lusha/oraculo/VaultHealthBanner.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -3054,6 +3055,28 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/lux/monitoring/ResilienceSimulatorPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useRevelarDecisor.ts",
+   "hooks_exportados": [
+    "useRevelarDecisor"
+   ],
+   "linhas": 226,
+   "dominio": "hooks",
+   "tabelas": [
+    "lusha_contacts"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/LushaIntelligenceView.tsx"
    ],
    "coberto_por_testes": 0
   },

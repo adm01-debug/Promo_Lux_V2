@@ -5136,6 +5136,7 @@
    "src/hooks/useRecommendedContent.ts",
    "src/hooks/useResilienceComparison.ts",
    "src/hooks/useResilienceSimulator.ts",
+   "src/hooks/useRevelarDecisor.ts",
    "src/hooks/useRotinasHttp.ts",
    "src/hooks/useSatisfaction.ts",
    "src/hooks/useSkin.ts",
