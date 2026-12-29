@@ -60,6 +60,7 @@
   "supabase/functions/_shared/__tests__/chaos.chi2.test.ts",
   "supabase/functions/_shared/__tests__/chaos.stress.test.ts",
   "supabase/functions/_shared/__tests__/chaos.test.ts",
+  "supabase/functions/_shared/__tests__/cnpja-client.test.ts",
   "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
   "supabase/functions/_shared/__tests__/company-validation.test.ts",
   "supabase/functions/_shared/__tests__/contrato-compat.test.ts",
@@ -156,6 +157,7 @@
   "supabase/functions/_shared/audit-stream-format.ts",
   "supabase/functions/_shared/aviso-por-push.ts",
   "supabase/functions/_shared/circuit-breaker.ts",
+  "supabase/functions/_shared/cnpja-client.ts",
   "supabase/functions/_shared/companies-upsert.ts",
   "supabase/functions/_shared/company-domain.ts",
   "supabase/functions/_shared/company-validation.ts",
@@ -625,7 +627,7 @@
    "nome": "cnpj-enrich",
    "entrada": "supabase/functions/cnpj-enrich/index.ts",
    "arquivos": 2,
-   "linhas": 275,
+   "linhas": 268,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -647,11 +649,9 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "api.cnpja.com",
-    "open.cnpja.com"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "cnpja-client.ts",
     "contrato.ts",
     "cors.ts"
    ],
@@ -667,7 +667,7 @@
    "nome": "cnpj-enrich-worker",
    "entrada": "supabase/functions/cnpj-enrich-worker/index.ts",
    "arquivos": 1,
-   "linhas": 223,
+   "linhas": 215,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -690,11 +690,9 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "api.cnpja.com",
-    "open.cnpja.com"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "cnpja-client.ts",
     "cors.ts",
     "cron-auth.ts"
    ],

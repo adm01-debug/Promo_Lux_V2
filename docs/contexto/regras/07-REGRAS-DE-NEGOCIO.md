@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4eb3a68efe` · branch `main` · 2026-12-29 14:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9a830dbffe` · branch `main` · 2026-12-29 15:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2701,6 +2701,9 @@ _nenhum item encontrado_
 | `APOLLO_COOLDOWN_RATE_LIMIT_SECONDS` | `15` | `supabase/functions/_shared/apollo-cache.ts` |
 | `DEFAULT_TIMEOUT_MS` | `15` | `supabase/functions/_shared/apollo-client.ts` |
 | `CLOSED_CACHE_TTL_MS` | `3000` | `supabase/functions/_shared/circuit-breaker.ts` |
+| `BASE_AUTENTICADA` | `"https://api.cnpja.com/office"` | `supabase/functions/_shared/cnpja-client.ts` |
+| `BASE_ABERTA` | `"https://open.cnpja.com/office"` | `supabase/functions/_shared/cnpja-client.ts` |
+| `PRAZO_PADRAO_MS` | `15` | `supabase/functions/_shared/cnpja-client.ts` |
 | `CABECALHO_VERSAO` | `"x-contract-version"` | `supabase/functions/_shared/contrato-versao.ts` |
 | `PARAM_VERSAO` | `"contract_version"` | `supabase/functions/_shared/contrato-versao.ts` |
 | `CABECALHO_DEPRECIACAO` | `"deprecation"` | `supabase/functions/_shared/contrato-versao.ts` |
@@ -3549,7 +3552,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (4025 testes em 486 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4033 testes em 487 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3723,6 +3726,7 @@ _nenhum item encontrado_
 | `src/lib/resilience/autotune.test.ts` | 8 | autotune - score · recompensa sucesso e penaliza DLQ/SLA · autotune - enumeração · descarta políticas com cap menor que base … |
 | `src/pages/__tests__/PrivacyPolicy.test.tsx` | 8 | página pública de privacidade · publica nome e contato do encarregado (art. 41, §1) · tem todas as seções que o titular precisa ler · nomeia todos os operadores que recebem dado, não só a infraestrutura … |
 | `supabase/functions/_shared/__tests__/acesso-cron-ou-admin.test.ts` | 8 | autorizarCronOuUsuario (A-086) · libera o agendador sem resolver JWT nenhum · libera a pessoa autenticada · recusa com 401 quem nao tem sessao … |
+| `supabase/functions/_shared/__tests__/cnpja-client.test.ts` | 8 | cnpja-client · usa a base aberta sem chave e a autenticada com chave · só manda Authorization quando há chave · devolve o status e o corpo do CNPJá … |
 | `supabase/functions/_shared/__tests__/crm-funil.test.ts` | 8 | dominioDoEmail: dominio da empresa · dominioDoEmail: provedor gratuito nao identifica empresa · dominioDoEmail: entrada invalida · digitosTelefone: sobrevive a formatacao … |
 | `supabase/functions/_shared/__tests__/fetch-timeout.test.ts` | 8 | fetchComPrazo · desiste no prazo com erro nomeado em vez de esperar para sempre · devolve a resposta e repassa método, cabeçalhos e corpo quando o destino responde · não engole erro de rede como tempo-limite … |
 | `supabase/functions/_shared/__tests__/instagram-config-hash.test.ts` | 8 | normalizeTarget: trim, lowercase, remove @ e # · clampLimit: default, floor, ceil e truncamento · computeConfigHash: mesma tupla ⇒ mesmo hash (estabilidade) · computeConfigHash: invariante a variações de forma do target … |
@@ -3852,8 +3856,7 @@ _nenhum item encontrado_
 | `src/components/lux/deals/__tests__/AcoesDoDiaPanel.test.tsx` | 5 | AcoesDoDiaPanel · mostra a contagem de sugestoes fechado · usa singular para uma sugestao · abre o painel ao clicar … |
 | `src/components/lux/deals/__tests__/DealDetailDrawer.analise.test.tsx` | 5 | análise de conversa no histórico do negócio · mostra título, conteúdo e selos da análise gravada como ligação · nota comum sem análise não ganha selo de sentimento · falha ao analisar a conversa com IA … |
 | `src/components/lux/integrations/__tests__/webhook-resumo-motivo.test.ts` | 5 | resumirMotivo · mantem motivo curto intacto · corta motivo longo e sinaliza com reticencias · nao vaza quebras de linha nem espacos repetidos … |
-| `src/components/lux/layout/__tests__/menuSemDuplicata.test.ts` | 5 | menu sem duplicata (A-102) · nenhum rótulo aparece duas vezes · nenhum destino (view ou rota) aparece duas vezes · o console técnico não repete a tela de automações em tempo real … |
-| … +186 linhas — lista completa em `context.json` | | |
+| … +187 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4220,6 +4223,14 @@ _nenhum item encontrado_
 | runner nao envia corpo vazio, apenas registra "sem novidade"). | `supabase/functions/_shared/audit-stream-format.ts` |
 | Cache local por-isolate SOMENTE do fast-path (state === "closed"). | `supabase/functions/_shared/circuit-breaker.ts` |
 | Invalidar cache imediatamente: qualquer falha deve forçar próxima | `supabase/functions/_shared/circuit-breaker.ts` |
+| cada uma a sua chamada ao CNPJá, com o mesmo prazo e o mesmo cabeçalho -- e, | `supabase/functions/_shared/cnpja-client.ts` |
+| • prazo, com aborto explícito; | `supabase/functions/_shared/cnpja-client.ts` |
+| • Sem chave, a base é a aberta (open.cnpja.com) -- mesmo limite, menos dados. | `supabase/functions/_shared/cnpja-client.ts` |
+| • Prazo estourado vira `transient: true`: a fila tenta de novo. | `supabase/functions/_shared/cnpja-client.ts` |
+| * Códigos que valem nova tentativa: limite de uso ou falha do lado do CNPJá. */ | `supabase/functions/_shared/cnpja-client.ts` |
+| * false quando nem chegamos a falar com o CNPJá (prazo/rede). */ | `supabase/functions/_shared/cnpja-client.ts` |
+| * true quando o chamador deve enfileirar/retentar em vez de desistir. */ | `supabase/functions/_shared/cnpja-client.ts` |
+| * Consulta um CNPJ. Nunca lança: prazo e falha de rede viram | `supabase/functions/_shared/cnpja-client.ts` |
 | * Etapas 118 e 119 (G20-1): validacao de empresa no lado do servidor. | `supabase/functions/_shared/company-validation.ts` |
 | function roda em Deno e nao importa de `src/`. Se a regra mudar, mude nos dois. | `supabase/functions/_shared/company-validation.ts` |
 | * contrato-compat.ts — erro de validação em dois contratos ao mesmo tempo. | `supabase/functions/_shared/contrato-compat.ts` |
@@ -4247,12 +4258,4 @@ _nenhum item encontrado_
 | Business Development | `supabase/functions/_shared/departmentMap.ts` |
 | assinando o destinatario em lugar da URL, com `t` e prazo. Assim a rota nao | `supabase/functions/_shared/descadastro.ts` |
 | * true quando o domínio NÃO pode ser consultado (interno, reservado ou IP literal). */ | `supabase/functions/_shared/dns-guard.ts` |
-| * Cliente minimo: so o que este modulo usa de `supabase-js`. */ | `supabase/functions/_shared/email-da-organizacao.ts` |
-| Corta na ultima palavra inteira antes do limite: nao entrega palavra pela metade. | `supabase/functions/_shared/email-writer.ts` |
-| * Texto final que o disparo vai enviar. Personalizado vale apenas para o passo | `supabase/functions/_shared/email-writer.ts` |
-| vive a REGRA -- em que ordem tentar, quando parar, o que gravar de resultado | `supabase/functions/_shared/enrichment-waterfall.ts` |
-| e quanto custou. Assim a regra e testavel sem rede e o orquestrador de edge | `supabase/functions/_shared/enrichment-waterfall.ts` |
-| Vai **somente** para o log, junto da correlação. Nunca para o corpo. | `supabase/functions/_shared/erro-resposta.ts` |
-| Tempo-limite para chamadas a serviços externos (etapas 181–190 de | `supabase/functions/_shared/fetch-timeout.ts` |
-| limite da plataforma, o ciclo seguinte do cron se sobrepõe e a fila para. | `supabase/functions/_shared/fetch-timeout.ts` |
-| … +342 linhas — lista completa em `context.json` | |
+| … +352 linhas — lista completa em `context.json` | |

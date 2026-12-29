@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 501,
+ "total": 502,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 478
+  "unit": 479
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 437
+   "arquivos": 438
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3435,6 +3435,15 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/cnpja-client.test.ts",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "supabase/functions/_shared/cnpja-client.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
    "tipo": "unit",
    "linhas": 139,
@@ -4989,6 +4998,7 @@
   "supabase/functions/_shared/apollo-departments.ts": 1,
   "supabase/functions/_shared/audit-stream-format.ts": 1,
   "supabase/functions/_shared/aviso-por-push.ts": 1,
+  "supabase/functions/_shared/cnpja-client.ts": 1,
   "supabase/functions/_shared/companies-upsert.ts": 1,
   "supabase/functions/_shared/company-domain.ts": 1,
   "supabase/functions/_shared/company-validation.ts": 1,

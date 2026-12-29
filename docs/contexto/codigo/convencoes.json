@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (437)",
+   "co-localizado (__tests__) (438)",
    "co-localizado (*.test) (29)",
    "e2e/ (19)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(edge): cliente único do CNPJá nas duas funções (E088) (#899)",
    "feat(monitoring): cancelar e tentar novamente chegam à busca real (E039) (#889)",
    "chore(docs): registrar a E091 (confirmacao e desfazer) como concluida (#895)",
    "feat(lgpd): politica de privacidade com todos os operadores do codigo (E181) (#892)",
-   "ci: avisa no CI quando nasce exportação sem uso (E098) (#829)",
-   "feat(empresas): filtro de empresas sem CNPJ e aviso na ficha (E101) (#897)"
+   "ci: avisa no CI quando nasce exportação sem uso (E098) (#829)"
   ]
  },
  "pr_template": null,

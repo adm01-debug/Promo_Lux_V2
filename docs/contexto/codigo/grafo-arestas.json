@@ -3938,10 +3938,12 @@
    "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/cnpj-enrich-worker/index.ts": [
+   "supabase/functions/_shared/cnpja-client.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts"
   ],
   "supabase/functions/cnpj-enrich/index.ts": [
+   "supabase/functions/_shared/cnpja-client.ts",
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/cnpj-enrich/schema.ts"

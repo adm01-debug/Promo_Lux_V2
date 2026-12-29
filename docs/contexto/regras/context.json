@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4eb3a68efe72900f2d58f64b622a395b3cf7c49e",
+  "sha": "9a830dbffe0bce39aeeb0767221f5819240c2302",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 14:54 UTC",
-  "files_total": 2263,
-  "code_files": 1950,
-  "code_lines": 277528
+  "generated_at": "2026-12-29 15:46 UTC",
+  "files_total": 2265,
+  "code_files": 1952,
+  "code_lines": 277674
  },
  "version": "1.3.2",
- "facts_hash": "c01acfd4f5a470ea",
+ "facts_hash": "ccb9e7afa12e6785",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -298,7 +298,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 868,
+   ".ts": 870,
    ".sql": 548,
    ".tsx": 487,
    ".mjs": 34,
@@ -50684,8 +50684,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 386,
-   "lines": 62033,
+   "files": 388,
+   "lines": 62179,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -50784,6 +50784,7 @@
     "audit-stream-format.ts: EventoAuditoria, FormatoStream, FORMATOS_STREAM, ehFormatoStream, mimeDoFormato, formatarEventos",
     "aviso-por-push.ts: ResultadoDoPush, avisarPorWebPush",
     "circuit-breaker.ts: checkCircuitBreaker, reportSuccess, reportFailure",
+    "cnpja-client.ts: PRAZO_PADRAO_MS, valeRepetir, ehNaoEncontrado, urlDoCnpja, cabecalhosDoCnpja, ResultadoCnpja",
     "companies-upsert.ts: UpsertStrategy, UpsertCompaniesResult, upsertCompanies",
     "company-domain.ts: normalizeDomain, DomainCandidates, ResolvedDomain, resolveCompanyDomain",
     "company-validation.ts: normalizeCnpj, isValidCnpj, validateCompanyPayload",
@@ -50812,8 +50813,7 @@
     "instagram-config-hash.ts: InstagramTargetType, ConfigHashInput, normalizeTarget, clampLimit, canonicalizeConfig, computeConfigHash",
     "lead-identity.ts: normalizePersonName, normalizeJobTitle, LeadIdentityInput, LeadIdentity, leadIdentity, DedupeResult",
     "lead-score-context.ts: LinhaDeContato, ContextoDeLead, montarContextoDeLead",
-    "leadcontact-client.ts: LeadContactError, assertLeadContactOk, FoundEmail, findEmailAll, FoundPhone, findPhone",
-    "leitura-com-teto.ts: TETO_HTML_BYTES, TETO_RESPOSTA_BYTES, LeituraComTeto, lerTextoComTeto"
+    "leadcontact-client.ts: LeadContactError, assertLeadContactOk, FoundEmail, findEmailAll, FoundPhone, findPhone"
    ],
    "docs": [
     "acesso-cron-ou-admin.ts: Gate de rotas operacionais que o agendador E uma pessoa precisam abrir. Problema que este módulo resolve (A-086): rotas como `instagram-worker-health` e `email-poll-replies` só aceitavam `isCronAuthorized`. Os painéis do produto chamam as mesmas rotas com o JWT de quem clicou, então o botão existia …",
@@ -50851,6 +50851,7 @@
     "supabase/functions/_shared/audit-stream-format.ts",
     "supabase/functions/_shared/aviso-por-push.ts",
     "supabase/functions/_shared/circuit-breaker.ts",
+    "supabase/functions/_shared/cnpja-client.ts",
     "supabase/functions/_shared/companies-upsert.ts",
     "supabase/functions/_shared/company-domain.ts",
     "supabase/functions/_shared/company-validation.ts",
@@ -50919,8 +50920,7 @@
     "supabase/functions/_shared/tracking-links.ts",
     "supabase/functions/_shared/tracking-signature.ts",
     "supabase/functions/_shared/webhook-backoff.ts",
-    "supabase/functions/_shared/workflow-phases.ts",
-    "supabase/functions/_shared/workflow-steps.ts"
+    "supabase/functions/_shared/workflow-phases.ts"
    ]
   },
   {
@@ -60662,6 +60662,38 @@
     "text": "Invalidar cache imediatamente: qualquer falha deve forçar próxima"
    },
    {
+    "file": "supabase/functions/_shared/cnpja-client.ts",
+    "text": "cada uma a sua chamada ao CNPJá, com o mesmo prazo e o mesmo cabeçalho -- e,"
+   },
+   {
+    "file": "supabase/functions/_shared/cnpja-client.ts",
+    "text": "• prazo, com aborto explícito;"
+   },
+   {
+    "file": "supabase/functions/_shared/cnpja-client.ts",
+    "text": "• Sem chave, a base é a aberta (open.cnpja.com) -- mesmo limite, menos dados."
+   },
+   {
+    "file": "supabase/functions/_shared/cnpja-client.ts",
+    "text": "• Prazo estourado vira `transient: true`: a fila tenta de novo."
+   },
+   {
+    "file": "supabase/functions/_shared/cnpja-client.ts",
+    "text": "* Códigos que valem nova tentativa: limite de uso ou falha do lado do CNPJá. */"
+   },
+   {
+    "file": "supabase/functions/_shared/cnpja-client.ts",
+    "text": "* false quando nem chegamos a falar com o CNPJá (prazo/rede). */"
+   },
+   {
+    "file": "supabase/functions/_shared/cnpja-client.ts",
+    "text": "* true quando o chamador deve enfileirar/retentar em vez de desistir. */"
+   },
+   {
+    "file": "supabase/functions/_shared/cnpja-client.ts",
+    "text": "* Consulta um CNPJ. Nunca lança: prazo e falha de rede viram"
+   },
+   {
     "file": "supabase/functions/_shared/company-validation.ts",
     "text": "* Etapas 118 e 119 (G20-1): validacao de empresa no lado do servidor."
    },
@@ -61271,11 +61303,19 @@
    },
    {
     "file": "supabase/functions/cnpj-enrich/index.ts",
+    "text": "E088: URL, cabeçalho, prazo e tradução de erro ficam em"
+   },
+   {
+    "file": "supabase/functions/cnpj-enrich/index.ts",
     "text": "2. Rate-limit reserve"
    },
    {
     "file": "supabase/functions/cnpj-enrich-worker/index.ts",
     "text": "rate-limit compartilhado e aplica backoff exponencial em falhas transitórias."
+   },
+   {
+    "file": "supabase/functions/cnpj-enrich-worker/index.ts",
+    "text": "E088: mesma definição de URL, cabeçalho e prazo de `cnpj-enrich`."
    },
    {
     "file": "supabase/functions/cnpj-enrich-worker/index.ts",
@@ -70052,6 +70092,21 @@
     "file": "supabase/functions/_shared/circuit-breaker.ts",
     "name": "CLOSED_CACHE_TTL_MS",
     "value": "3000"
+   },
+   {
+    "file": "supabase/functions/_shared/cnpja-client.ts",
+    "name": "BASE_AUTENTICADA",
+    "value": "\"https://api.cnpja.com/office\""
+   },
+   {
+    "file": "supabase/functions/_shared/cnpja-client.ts",
+    "name": "BASE_ABERTA",
+    "value": "\"https://open.cnpja.com/office\""
+   },
+   {
+    "file": "supabase/functions/_shared/cnpja-client.ts",
+    "name": "PRAZO_PADRAO_MS",
+    "value": "15"
    },
    {
     "file": "supabase/functions/_shared/contrato-versao.ts",
@@ -90327,6 +90382,38 @@
    {
     "file": "supabase/functions/_shared/__tests__/chaos.test.ts",
     "name": "rejeita task_id vazio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cnpja-client.test.ts",
+    "name": "cnpja-client"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cnpja-client.test.ts",
+    "name": "usa a base aberta sem chave e a autenticada com chave"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cnpja-client.test.ts",
+    "name": "só manda Authorization quando há chave"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cnpja-client.test.ts",
+    "name": "devolve o status e o corpo do CNPJá"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cnpja-client.test.ts",
+    "name": "marca 404 como não encontrado e sem repetição"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cnpja-client.test.ts",
+    "name": "marca 429 e 5xx como repetíveis"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cnpja-client.test.ts",
+    "name": "prazo estourado não lança: vira falha repetível"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/cnpja-client.test.ts",
+    "name": "falha de rede também não lança"
    },
    {
     "file": "supabase/functions/_shared/__tests__/companies-upsert.test.ts",
@@ -154374,6 +154461,44 @@
     "// aceita sem consultar o banco. Reduz load em ~80% em cenário de carga"
    ]
   },
+  "supabase/functions/_shared/cnpja-client.ts": {
+   "path": "supabase/functions/_shared/cnpja-client.ts",
+   "lines": 94,
+   "exports": [
+    "const PRAZO_PADRAO_MS",
+    "function valeRepetir",
+    "function ehNaoEncontrado",
+    "function urlDoCnpja",
+    "function cabecalhosDoCnpja",
+    "interface ResultadoCnpja",
+    "function consultarCnpja"
+   ],
+   "params": [
+    {
+     "name": "BASE_AUTENTICADA",
+     "value": "\"https://api.cnpja.com/office\""
+    },
+    {
+     "name": "BASE_ABERTA",
+     "value": "\"https://open.cnpja.com/office\""
+    },
+    {
+     "name": "PRAZO_PADRAO_MS",
+     "value": "15"
+    }
+   ],
+   "rule_comments": [
+    "cada uma a sua chamada ao CNPJá, com o mesmo prazo e o mesmo cabeçalho -- e,",
+    "• prazo, com aborto explícito;",
+    "• Sem chave, a base é a aberta (open.cnpja.com) -- mesmo limite, menos dados.",
+    "• Prazo estourado vira `transient: true`: a fila tenta de novo.",
+    "* Códigos que valem nova tentativa: limite de uso ou falha do lado do CNPJá. */",
+    "* false quando nem chegamos a falar com o CNPJá (prazo/rede). */",
+    "* true quando o chamador deve enfileirar/retentar em vez de desistir. */",
+    "* Consulta um CNPJ. Nunca lança: prazo e falha de rede viram"
+   ],
+   "doc": "============================================================================ _shared/cnpja-client.ts Cliente único do CNPJá (E088 / I05-S1). `cnpj-enrich` (chamada sob demanda) e `cnpj-enrich-worker` (fila) montavam cada uma a sua chamada ao CNPJá, com o mesmo prazo e o mesmo cabeçalho -- e, portant …"
+  },
   "supabase/functions/_shared/companies-upsert.ts": {
    "path": "supabase/functions/_shared/companies-upsert.ts",
    "lines": 158,
@@ -157001,6 +157126,25 @@
     "respeita rate=1 (sempre injeta)",
     "distribui aproximadamente próximo do rate esperado em N=5000",
     "rejeita task_id vazio"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/cnpja-client.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/cnpja-client.test.ts",
+   "lines": 67,
+   "is_test": true,
+   "rule_comments": [
+    "comChave sem valor não pode gerar cabeçalho vazio"
+   ],
+   "doc": "E088 / I05-S1: as duas funções (sob demanda e fila) precisam falar com o CNPJá do mesmo jeito. Estes casos fixam o contrato do cliente único.",
+   "tests": [
+    "cnpja-client",
+    "usa a base aberta sem chave e a autenticada com chave",
+    "só manda Authorization quando há chave",
+    "devolve o status e o corpo do CNPJá",
+    "marca 404 como não encontrado e sem repetição",
+    "marca 429 e 5xx como repetíveis",
+    "prazo estourado não lança: vira falha repetível",
+    "falha de rede também não lança"
    ]
   },
   "supabase/functions/_shared/__tests__/companies-upsert.test.ts": {
@@ -160355,7 +160499,7 @@
   },
   "supabase/functions/cnpj-enrich/index.ts": {
    "path": "supabase/functions/cnpj-enrich/index.ts",
-   "lines": 245,
+   "lines": 238,
    "exports": [
     "function fetchCnpjaProvider"
    ],
@@ -160437,6 +160581,7 @@
    ],
    "rule_comments": [
     "3. Reserva slot no rate-limit atômico (`cnpj_reserve_rate_slot`).",
+    "E088: URL, cabeçalho, prazo e tradução de erro ficam em",
     "2. Rate-limit reserve"
    ],
    "doc": "Enriquecimento de empresa via CNPJá. Fluxo: 1. Valida JWT + CNPJ (algoritmo dos dígitos verificadores). 2. Consulta cache (`cnpj_enrich_cache`) — hit vivo retorna imediatamente. 3. Reserva slot no rate-limit atômico (`cnpj_reserve_rate_slot`). Sem slot → enfileira em `cnpj_enrich_queue` e retorna 20 …",
@@ -160516,7 +160661,7 @@
   },
   "supabase/functions/cnpj-enrich-worker/index.ts": {
    "path": "supabase/functions/cnpj-enrich-worker/index.ts",
-   "lines": 223,
+   "lines": 215,
    "tables": [
     {
      "table": "cnpj_enrich_queue",
@@ -160640,6 +160785,7 @@
    ],
    "rule_comments": [
     "rate-limit compartilhado e aplica backoff exponencial em falhas transitórias.",
+    "E088: mesma definição de URL, cabeçalho e prazo de `cnpj-enrich`.",
     "Rate-limit por chamada — se estourar, retorna para pending"
    ],
    "doc": "Worker de reprocessamento da fila `cnpj_enrich_queue`. Acionado por cron (a cada 2min). Faz claim atômico via RPC, respeita o rate-limit compartilhado e aplica backoff exponencial em falhas transitórias.",
@@ -172749,10 +172895,24 @@
   }
  },
  "git": {
-  "sha": "4eb3a68efe72900f2d58f64b622a395b3cf7c49e",
+  "sha": "9a830dbffe0bce39aeeb0767221f5819240c2302",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "9a830db",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "refactor(edge): cliente único do CNPJá nas duas funções (E088) (#899)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "supabase/functions/_shared/__tests__/cnpja-client.test.ts",
+     "supabase/functions/_shared/cnpja-client.ts",
+     "supabase/functions/cnpj-enrich-worker/index.ts",
+     "supabase/functions/cnpj-enrich/index.ts"
+    ]
+   },
    {
     "sha": "4eb3a68",
     "date": "2026-12-29",
@@ -173302,113 +173462,6 @@
      "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts",
      "vitest.config.ts"
     ]
-   },
-   {
-    "sha": "8010146",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore(integracao): leva à main as entregas do plano de execução (#860)",
-    "files": [
-     ".github/workflows/avisar-falha.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/db-migrations.yml",
-     ".github/workflows/edge-tests-daily.yml",
-     ".github/workflows/functions-retirement.yml",
-     ".github/workflows/guarda-producao.yml",
-     ".github/workflows/tipos-do-banco.yml",
-     ".github/workflows/vigia-rotinas.yml",
-     "CHANGELOG.md",
-     "SECURITY.md",
-     "docs/adr/004-private-realtime-channels.md",
-     "docs/agentes/github-ci.md",
-     "docs/agentes/volta-atras.md",
-     "docs/auditoria-planejado/00-RESUMO.md",
-     "docs/auditoria-planejado/02-gaps-enterprise.md",
-     "docs/auth.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-1-acesso-e-publicacao-1.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-3-gasto-e-integracoes-1.md",
-     "docs/plano-execucao-2026-12-25/rollback/E149_volta.sql",
-     "docs/prod-readiness.md",
-     "docs/runbooks/drift-reconciliacao-2026-11-13.md",
-     "docs/webhooks.md",
-     "e2e/dlq-web-smoke.spec.ts",
-     "e2e/helpers/lushaMocks.ts",
-     "e2e/instagram-dlq-replay.spec.ts",
-     "e2e/lusha-flows.spec.ts",
-     "e2e/oracle-decisor-flow.spec.ts",
-     "e2e/oracle-v2.spec.ts",
-     "inventario/estado/crons.json",
-     "scripts/automation.config.json",
-     "scripts/check-actions-pinned.sh",
-     "scripts/check-auth-gates.sh",
-     "scripts/check-encoding.sh",
-     "scripts/check-function-grants.sh",
-     "scripts/check-funil.sh",
-     "scripts/check-metas-ranking.sh",
-     "scripts/check-migrations.sh",
-     "scripts/check-schema-replay-drift.sh",
-     "scripts/check-view-security-definer.sh",
-     "scripts/ci/check-actions-pinned.unit.mjs",
-     "scripts/ci/seed-e2e-local.mjs",
-     "scripts/schema-drift-baseline.txt",
-     "scripts/sql/check-auth-gates.sql",
-     "scripts/sql/check-dsar-erasure.sql",
-     "scripts/sql/check-funil.sql",
-     "scripts/sql/check-metas-ranking.sql",
-     "scripts/sql/check-view-security-definer.sql",
-     "scripts/sql/service-role-missing-baseline.txt",
-     "scripts/sql/view-security-definer-allowlist.txt",
-     "scripts/supabase_snapshot/snapshot.py",
-     "scripts/supabase_snapshot/test_snapshot.py",
-     "src/components/lux/OrganizationsView.tsx",
-     "src/components/lux/__tests__/LushaIntelligenceView.historico.test.tsx",
-     "src/components/lux/__tests__/OrganizationsView.remover-membro.test.tsx",
-     "src/components/lux/monitoring/ApiLatencyPanel.tsx",
-     "src/components/lux/monitoring/MonitoringView.tsx",
-     "src/components/lux/monitoring/PartitionAdvisoryPanel.tsx",
-     "src/components/lux/monitoring/RotinasHttpPanel.tsx",
-     "src/components/lux/monitoring/__tests__/ApiLatencyPanel.test.tsx",
-     "src/components/lux/monitoring/__tests__/MonitoringView.test.tsx",
-     "src/components/lux/monitoring/__tests__/RotinasHttpPanel.test.tsx",
-     "src/components/lux/organizations/TransferRecordsDialog.tsx",
-     "src/components/lux/permissions/SoAdminDaPlataforma.tsx",
-     "src/components/lux/permissions/__tests__/SoAdminDaPlataforma.test.tsx",
-     "src/components/lux/settings/RLSDiscoveryView.tsx",
-     "src/components/lux/settings/RLSRegistryCoverage.tsx",
-     "src/hooks/useApiLatency.ts",
-     "src/hooks/useLeaderboard.ts",
-     "src/hooks/useOrganizations.ts",
-     "src/integrations/supabase/__tests__/driftRealtime.test.ts",
-     "src/integrations/supabase/__tests__/realtimePublicacao.test.ts",
-     "src/integrations/supabase/__tests__/typesCobreBanco.test.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/__tests__/ranking.test.ts",
-     "src/lib/ranking.ts",
-     "src/test/e2e-specs-com-executor.test.ts",
-     "supabase/functions/_shared/__tests__/portao-admin-de-plataforma.test.ts",
-     "supabase/functions/mcp-query/index.ts",
-     "supabase/functions/rls-tests/_fixtures.ts",
-     "supabase/functions/rls-tests/index.test.ts",
-     "supabase/functions/rls-tests/index.ts",
-     "supabase/migrations/20261227134000_revoga_funcoes_so_de_servidor_e016.sql",
-     "supabase/migrations/20261227134001_visoes_de_diagnostico_com_invoker_e023.sql",
-     "supabase/migrations/20261227134002_ip_in_cidr_compara_ipv6_como_endereco_a020.sql",
-     "supabase/migrations/20261227134003_has_org_role_concilia_vinculo_morto_e_gerente_a015.sql",
-     "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql",
-     "supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql",
-     "supabase/migrations/20261227134006_historico_decisores_empresa_das_linhas_antigas_e053.sql",
-     "supabase/migrations/20261227134007_valida_moeda_dos_negocios_a038.sql",
-     "supabase/migrations/20261227134008_indices_repetidos_e_chaves_estrangeiras_a040.sql",
-     "supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql",
-     "supabase/migrations/20261227134010_webhook_dispara_para_qualquer_membro_e074.sql",
-     "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
-     "supabase/migrations/20261227134012_chamar_edge_endereco_no_vault_a141.sql",
-     "supabase/migrations/20261227134013_rotinas_http_usam_chamar_edge_a141.sql",
-     "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
-     "supabase/migrations/20261227134015_descreve_3_tabelas_e_2_visoes_e148.sql",
-     "supabase/migrations/20261227134016_realtime_publica_tabelas_da_tela_e035.sql",
-     "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -173418,14 +173471,14 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    18
+    19
    ],
    [
-    ".github/workflows/ci.yml",
+    "supabase/functions/cnpj-enrich-worker/index.ts",
     2
    ],
    [
-    "scripts/automation.config.json",
+    "supabase/functions/cnpj-enrich/index.ts",
     2
    ],
    [
@@ -173485,11 +173538,11 @@
     2
    ],
    [
-    "scripts/check-encoding.sh",
-    2
+    "supabase/functions/_shared/__tests__/cnpja-client.test.ts",
+    1
    ],
    [
-    "src/components/lux/monitoring/JobDetailsSheet.tsx",
+    "supabase/functions/_shared/cnpja-client.ts",
     1
    ]
   ]

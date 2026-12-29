@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4eb3a68efe72900f2d58f64b622a395b3cf7c49e",
+  "commit": "9a830dbffe0bce39aeeb0767221f5819240c2302",
   "branch": "main",
-  "data_commit": "2026-12-29T14:50:11Z",
+  "data_commit": "2026-12-29T15:35:43Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "9a830db",
+    "data": "2026-12-29",
+    "assunto": "refactor(edge): cliente único do CNPJá nas duas funções (E088) (#899)"
+   },
    {
     "sha": "4eb3a68",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "ceca924",
     "data": "2026-12-29",
     "assunto": "feat(monitoramento): ferramentas de engenharia na aba Laborat?rio (E093 / A-103) (#771)"
-   },
-   {
-    "sha": "41e7055",
-    "data": "2026-12-29",
-    "assunto": "feat(ux): desfazer ao excluir tarefa e confirmacao antes de apagar (E091 / A-094) (#769)"
    }
   ],
-  "arquivos_mudados_7d": 1022,
+  "arquivos_mudados_7d": 1024,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 274
+    "mudancas": 276
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -173,11 +173,11 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2238,
-  "arquivos_codigo": 1398,
-  "linhas_codigo": 222639,
+  "arquivos_total": 2240,
+  "arquivos_codigo": 1400,
+  "linhas_codigo": 222785,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 521,
   "cron_jobs": 63,
-  "testes": 501,
+  "testes": 502,
   "workflows": 16,
   "scripts": 96,
   "docs_md": 165
@@ -611,8 +611,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 386,
-   "linhas": 62033
+   "arquivos": 388,
+   "linhas": 62179
   },
   "tailwind.config.ts": {
    "arquivos": 1,
