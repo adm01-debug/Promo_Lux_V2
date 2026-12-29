@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a245e64d49` · branch `main` · 2026-12-29 09:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05a4847968` · branch `main` · 2026-12-29 09:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1212,7 +1212,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `UPDATE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `User` | escreve | `supabase/functions/_shared/scim-core.ts` |
 | `type` | `Video` | escreve | `supabase/functions/_shared/apify-fixtures.ts` |
-| `type` | `action` | escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts` |
+| `type` | `action` | escreve | `src/lib/demoData.ts` |
 | `type` | `apiKey` | escreve | `supabase/functions/public-api/openapi.ts` |
 | `type` | `array` | escreve | `supabase/functions/public-api/openapi.ts` |
 | `type` | `automation` | escreve | `supabase/functions/workflow-engine/execucao.ts`<br>`supabase/functions/workflow-engine/index.ts` |
@@ -1253,12 +1253,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `outreach` | compara | `src/lib/contactTimeline.ts` |
 | `type` | `qualification` | escreve | `src/lib/companyTimeline.ts` |
 | `type` | `range` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
-| `type` | `scrape` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/hooks/useRealtimeScrapeJobs.ts`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/gmaps-proxy/index.ts` |
+| `type` | `scrape` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/hooks/useRealtimeScrapeJobs.ts`<br>`src/lib/api/workflows.ts`<br>… +3 |
 | `type` | `section` | escreve | `supabase/functions/webhook-dispatcher/payload-do-destino.ts` |
 | `type` | `select` | compara, escreve | `src/components/lux/ICPConfigView.tsx`<br>`src/hooks/useICPConfig.ts` |
 | `type` | `signal` | escreve | `src/lib/companyTimeline.ts`<br>`src/lib/demoData.ts`<br>`supabase/functions/lusha-search/index.ts`<br>`supabase/functions/org-violation-alerts/index.ts` |
 | `type` | `social_engagement` | escreve | `src/lib/demoData.ts` |
-| `type` | `source` | escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/api/workflows.ts`<br>`src/lib/demoData.ts` |
+| `type` | `source` | escreve | `src/lib/demoData.ts` |
 | `type` | `spring` | escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/components/lux/AnalyticsView.tsx`<br>`src/components/lux/AppBreadcrumbs.tsx`<br>`src/components/lux/CompanyTable.tsx`<br>`src/components/lux/ConnectionStatus.tsx`<br>… +10 |
 | `type` | `stage_change` | compara | `src/lib/contactTimeline.ts` |
 | `type` | `string` | compara, escreve | `supabase/functions/_shared/hiker-client.ts`<br>`supabase/functions/_shared/leadcontact-client.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/email-writer-bulk/index.ts`<br>`supabase/functions/public-api/openapi.ts` |
@@ -3548,7 +3548,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (4013 testes em 485 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4014 testes em 485 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3692,6 +3692,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/qa-run-key.test.ts` | 9 | qa-run-key (etapa 166) · usa a chave pronta quando o CI manda run_key · monta a chave a partir do run_id do metadata · aceita run_id numerico … |
 | `supabase/functions/_shared/__tests__/send-window.test.ts` | 9 | janela de envio (C6) · libera sempre quando a campanha nao tem janela configurada · bloqueia fora do horario comercial e reagenda para a abertura do proximo dia util · reagenda para a manha seguinte quando o expediente do dia ja fechou … |
 | `supabase/functions/_shared/__tests__/webhook-backoff.test.ts` | 9 | webhookRetryDelayMs · segue exatamente 1min / 5min / 15min / 1h / 6h · nunca devolve undefined fora da faixa · e monotonicamente crescente … |
+| `supabase/functions/_shared/__tests__/workflow-phases.test.ts` | 9 | declaredPhases · devolve vazio para steps ausente, nulo ou nao-array · ignora entradas sem phase ou com phase nao-string · coleta as fases declaradas … |
 | `supabase/functions/calendar-sync/__tests__/decisao.test.ts` | 9 | sem mudanca dos dois lados nao empurra nem aceita · tarefa alterada vai para o provedor · evento alterado volta para a tarefa · os dois mudaram: vence o lado alterado por ultimo … |
 | `supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts` | 9 | corpo do lusha-reveal · valida por esquema, pela camada de contrato · corpo que nao e JSON vira resposta de erro, e nao 500 · recusa antes de chamar a Lusha (nao gasta credito com corpo invalido) … |
 | `supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts` | 9 | public-api: erro de banco nao vaza para o cliente · nenhuma resposta devolve error.message no corpo · usa o helper que troca o detalhe por texto seguro · o corpo do cliente vem do formato unico de erro … |
@@ -3726,7 +3727,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/instagram-config-hash.test.ts` | 8 | normalizeTarget: trim, lowercase, remove @ e # · clampLimit: default, floor, ceil e truncamento · computeConfigHash: mesma tupla ⇒ mesmo hash (estabilidade) · computeConfigHash: invariante a variações de forma do target … |
 | `supabase/functions/_shared/__tests__/leitura-com-teto.test.ts` | 8 | lerTextoComTeto (A-029) · lê o corpo inteiro quando cabe no teto · corta no teto e avisa que truncou · para de ler um fluxo sem fim em vez de encher a memória … |
 | `supabase/functions/_shared/__tests__/scrape-results-save.test.ts` | 8 | saveScrapeResults: grava empresas e resultados com org e job do chamador · saveScrapeResults: linha recusada nao vira resultado nem some do log · saveScrapeResults: sem job grava a empresa e nao tenta scrape_results · saveScrapeResults: lote vazio devolve zero sem tocar no banco … |
-| `supabase/functions/_shared/__tests__/workflow-phases.test.ts` | 8 | declaredPhases · devolve vazio para steps ausente, nulo ou nao-array · ignora entradas sem phase ou com phase nao-string · coleta as fases declaradas … |
 | `supabase/functions/instagram-enqueue/__tests__/entrada.test.ts` | 8 | instagram-enqueue: entrada · prazo (SLA) de %s com 100 itens é %i s · sla_seconds informado vence o calculado, e sem limit vale 200 itens · limit fora da faixa é recusado sem gravar nada … |
 | `supabase/functions/public-api/__tests__/publicApiSpec.test.ts` | 8 | spec lista um caminho de busca e um por id para cada recurso de escrita · stakeholders e somente leitura na spec · rotas de identidade e polling existem · relatorios agregados estao na spec com os nomes reais … |
 | `supabase/functions/send-scheduled-reports/__tests__/escopo-e-disparo-manual.test.ts` | 8 | send-scheduled-reports: numeros isolados por organizacao · toda consulta de metrica filtra por organization_id · agendamento sem organizacao nao envia · a conta remetente continua presa a organizacao do agendamento … |
@@ -3863,7 +3863,6 @@ _nenhum item encontrado_
 | Chamada | Arquivo |
 |---|---|
 | `notify` | `src/components/automation/WorkflowEditor.tsx` |
-| `notify` | `src/components/automation/workflow-templates.ts` |
 | `invoke(` | `src/components/lux/CampaignsView.tsx` |
 | `sendEmail` | `src/components/lux/CompanyDetailModal.tsx` |
 | `invoke(` | `src/components/lux/IntentSignalsView.tsx` |
@@ -3904,6 +3903,7 @@ _nenhum item encontrado_
 | `notify` | `src/hooks/useRealtimeScrapeJobs.ts` |
 | `invoke(` | `src/hooks/useScheduledReports.ts` |
 | `invoke(` | `src/hooks/useWebhooks.ts` |
+| `notify` | `src/lib/api/workflows.ts` |
 | `invoke(` | `src/pages/AdminCompanies.tsx` |
 | `invoke(` | `src/pages/EmbedBI.tsx` |
 | `sendMail` | `supabase/functions/_shared/email-da-organizacao.ts` |

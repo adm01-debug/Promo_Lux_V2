@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a245e64d4970fd7880d8dfc0d7f82c23d6bb744f",
+  "commit": "05a4847968d159cf5295187e7083b8b7a8f35b5a",
   "branch": "main",
-  "data_commit": "2026-12-29T06:09:39-03:00",
+  "data_commit": "2026-12-29T09:33:27Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "05a4847",
+    "data": "2026-12-29",
+    "assunto": "feat(automacao): alinhar os tipos de passo da tela aos do motor (E041) (#890)"
+   },
    {
     "sha": "a245e64",
     "data": "2026-12-29",
@@ -126,22 +131,17 @@
     "sha": "f78f98c",
     "data": "2026-12-26",
     "assunto": "ci: não repete o E2E de PR que só recebeu a main e pula o que não se aplica (#835)"
-   },
-   {
-    "sha": "1ddfa8b",
-    "data": "2026-12-26",
-    "assunto": "chore(e028, e030): registra verificacao antirrobo e o botao do Google (#832)"
    }
   ],
-  "arquivos_mudados_7d": 1013,
+  "arquivos_mudados_7d": 1016,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1107
+    "mudancas": 1110
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 271
+    "mudancas": 272
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -180,15 +180,15 @@
     "mudancas": 20
    },
    {
+    "pasta": "src/components/automation",
+    "mudancas": 20
+   },
+   {
     "pasta": "supabase/functions/gmaps-proxy",
     "mudancas": 20
    },
    {
     "pasta": "package-lock.json",
-    "mudancas": 18
-   },
-   {
-    "pasta": "src/components/automation",
     "mudancas": 18
    },
    {
@@ -222,15 +222,19 @@
     "mudancas": 16
    },
    {
+    "arquivo": "CHANGELOG.md",
+    "mudancas": 15
+   },
+   {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "CHANGELOG.md",
+    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 14
    },
    {
-    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     "mudancas": 14
    },
    {
@@ -244,10 +248,6 @@
    {
     "arquivo": "supabase/config.toml",
     "mudancas": 14
-   },
-   {
-    "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 13
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
@@ -290,11 +290,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/lux/EditCompanyDialog.tsx",
+    "arquivo": "src/components/automation/WorkflowEditor.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/lux/OrganizationsView.tsx",
+    "arquivo": "src/components/lux/EditCompanyDialog.tsx",
     "mudancas": 11
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2236,
   "arquivos_codigo": 1396,
-  "linhas_codigo": 222159,
+  "linhas_codigo": 222189,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -576,7 +576,7 @@
   },
   "src/components": {
    "arquivos": 507,
-   "linhas": 82652
+   "linhas": 82670
   },
   "src/contexts": {
    "arquivos": 10,
@@ -592,7 +592,7 @@
   },
   "src/lib": {
    "arquivos": 173,
-   "linhas": 16885
+   "linhas": 16887
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -612,7 +612,7 @@
   },
   "supabase/functions": {
    "arquivos": 386,
-   "linhas": 61958
+   "linhas": 61968
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -710,7 +710,7 @@
   },
   {
    "arquivo": "src/components/automation/WorkflowEditor.tsx",
-   "linhas": 718
+   "linhas": 720
   },
   {
    "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",

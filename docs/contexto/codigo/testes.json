@@ -4218,11 +4218,11 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 57,
    "testa": [
     "supabase/functions/_shared/workflow-phases.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",

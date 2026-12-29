@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(automacao): alinhar os tipos de passo da tela aos do motor (E041) (#890)",
    "feat(lusha): preferência de aviso do Oráculo passa a ficar na conta (E051) (#888)",
    "feat: recupera E102 (arrastar passos) e E103 (reordenar etapas do funil) de PRs fechadas sem merge (#886)",
    "chore: recupera E096/E097 (código sem uso) de PRs fechadas, preservando a regra de validação do DLQ (#885)",
-   "feat: recupera 5 entregas de PRs fechadas sem merge (E094, E101, E104, timeline do contato) (#883)",
-   "refactor(oraculo): separa os blocos internos em componentes proprios (E111) (#880)"
+   "feat: recupera 5 entregas de PRs fechadas sem merge (E094, E101, E104, timeline do contato) (#883)"
   ]
  },
  "pr_template": null,

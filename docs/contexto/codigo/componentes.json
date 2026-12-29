@@ -59,7 +59,7 @@
     "WorkflowStep"
    ],
    "export_default": null,
-   "linhas": 718,
+   "linhas": 720,
    "dominio": "components/automation",
    "hooks_locais": [],
    "tabelas": [],
@@ -4781,7 +4781,7 @@
     "WorkflowsView"
    ],
    "export_default": null,
-   "linhas": 393,
+   "linhas": 392,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",
