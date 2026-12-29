@@ -45,6 +45,7 @@ sem tocar no CHANGELOG.
 
 ### Adicionado
 
+- **Aviso no CI quando nasce exportação sem uso**: o quality-gate passa a falhar quando um PR deixa `export` novo sem ninguém consumindo, com exceção registrada por arquivo. PR #829.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #890.
 - **Passos da automação com os nomes do motor**: a tela de automações deixou de mostrar "Google Maps Scraper" como passo de origem e "Salvar no Banco" como passo de ação que o motor ignora; agora usa coleta, enriquecimento e filtro, e há um modelo de cadência com e-mail, espera e condição depois da coleta. PR #PR041.
 - **Preferência de aviso do Oráculo na conta**: quem escolhe quando quer ser avisado das buscas longas passa a levar a escolha para qualquer computador, e quem já tinha escolhido no navegador é migrado uma vez. PR #888.
