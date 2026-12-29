@@ -186,7 +186,7 @@ export function LinkedInExtensionPanel() {
                     className="flex items-center justify-between rounded-md border px-3 py-2 text-xs"
                   >
                     <span className="flex items-center gap-2">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-success-text" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
                       {chave.name}
                       <span className="font-mono text-muted-foreground">
                         {chave.prefix}…

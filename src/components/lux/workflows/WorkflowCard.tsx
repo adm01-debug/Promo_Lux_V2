@@ -46,17 +46,17 @@ const stepIcons: Record<string, React.ReactNode> = {
 };
 
 const stepColors: Record<string, string> = {
-  source:    "bg-info/20 text-info-text border-info/30",
-  scrape:    "bg-info/20 text-info-text border-info/30",
-  enrich:    "bg-primary/20 text-primary-text border-primary/30",
-  filter:    "bg-warning/20 text-warning-text border-warning/30",
-  action:    "bg-success/20 text-success-text border-success/30",
-  email:     "bg-success/20 text-success-text border-success/30",
-  wait:      "bg-muted-foreground/20 text-muted-foreground border-muted-foreground/30",
-  condition: "bg-warning/20 text-warning-text border-warning/30",
-  notify:    "bg-primary/20 text-primary-text border-primary/30",
-  webhook:   "bg-info/20 text-info-text border-info/30",
-  tag:       "bg-success/20 text-success-text border-success/30",
+  source:    "bg-blue-500/20 text-blue-400 border-blue-500/30",
+  scrape:    "bg-blue-500/20 text-blue-400 border-blue-500/30",
+  enrich:    "bg-purple-500/20 text-purple-400 border-purple-500/30",
+  filter:    "bg-amber-500/20 text-amber-400 border-amber-500/30",
+  action:    "bg-green-500/20 text-green-400 border-green-500/30",
+  email:     "bg-green-500/20 text-green-400 border-green-500/30",
+  wait:      "bg-slate-500/20 text-slate-400 border-slate-500/30",
+  condition: "bg-orange-500/20 text-orange-400 border-orange-500/30",
+  notify:    "bg-pink-500/20 text-pink-400 border-pink-500/30",
+  webhook:   "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+  tag:       "bg-lime-500/20 text-lime-400 border-lime-500/30",
 };
 
 interface WorkflowCardProps {
@@ -119,7 +119,7 @@ export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onTog
                 <div className={cn("h-7 w-7 rounded-md flex items-center justify-center border", stepColors[step.type])}>
                   {stepIcons[step.type] || <Globe className="h-3.5 w-3.5" />}
                 </div>
-                {si < steps.length - 1 && <ArrowRight className="h-3 w-3 text-muted-foreground" />}
+                {si < steps.length - 1 && <ArrowRight className="h-3 w-3 text-muted-foreground/50" />}
               </div>
             ))}
           </div>
@@ -157,7 +157,7 @@ export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onTog
                       </div>
                       {step.provider && <p className="text-[10px] opacity-70">{step.provider}</p>}
                     </div>
-                    {si < steps.length - 1 && <ArrowRight className="h-4 w-4 text-muted-foreground flex-shrink-0" />}
+                    {si < steps.length - 1 && <ArrowRight className="h-4 w-4 text-muted-foreground/40 flex-shrink-0" />}
                   </motion.div>
                 ))}
               </div>

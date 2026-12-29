@@ -17,12 +17,12 @@ import {
 } from "@/lib/dlq/classify";
 
 const CATEGORY_COLOR: Record<DlqReasonCategory, string> = {
-  network: "bg-info/15 text-info-text border-info/30",
-  rate_limit: "bg-warning/15 text-warning-text border-warning/30",
+  network: "bg-blue-500/15 text-blue-500 border-blue-500/30",
+  rate_limit: "bg-amber-500/15 text-amber-500 border-amber-500/30",
   auth: "bg-destructive/15 text-destructive border-destructive/30",
   not_found: "bg-muted/50 text-muted-foreground border-border/40",
-  server: "bg-warning/15 text-warning-text border-warning/30",
-  validation: "bg-primary/15 text-primary-text border-primary/30",
+  server: "bg-orange-500/15 text-orange-500 border-orange-500/30",
+  validation: "bg-purple-500/15 text-purple-500 border-purple-500/30",
   unknown: "bg-muted/50 text-muted-foreground border-border/40",
 };
 

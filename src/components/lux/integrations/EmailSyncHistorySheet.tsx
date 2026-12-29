@@ -174,7 +174,7 @@ export function EmailSyncHistorySheet({ account, open, onOpenChange }: Props) {
                                   → {info.actionHint}
                                 </p>
                                 <p
-                                  className="text-[10px] text-muted-foreground break-words font-mono"
+                                  className="text-[10px] text-muted-foreground/70 break-words font-mono"
                                   title="Mensagem original do provedor"
                                 >
                                   {info.raw}

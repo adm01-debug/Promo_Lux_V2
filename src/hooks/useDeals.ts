@@ -103,7 +103,7 @@ export function useDealStages() {
         .from("deal_stages")
         .insert({
           name: input.name,
-          color: input.color ?? "hsl(var(--primary))",
+          color: input.color ?? "#D4A520",
           position: input.position ?? proximaPosicao,
           probability: input.probability ?? 0,
           type: input.type ?? "open",

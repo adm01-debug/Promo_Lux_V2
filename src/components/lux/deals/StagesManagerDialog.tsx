@@ -13,6 +13,7 @@ export function StagesManagerDialog({ open, onOpenChange }: Props) {
   const confirm = useConfirm();
   const [newName, setNewName] = useState("");
   const [newColor, setNewColor] = useState("#D4A520");
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="glass max-w-lg">

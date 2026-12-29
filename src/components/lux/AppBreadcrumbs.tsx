@@ -144,7 +144,7 @@ export const AppBreadcrumbs = forwardRef<HTMLDivElement, AppBreadcrumbsProps>(
                       <motion.span 
                         initial={{ opacity: 0 }} 
                         animate={{ opacity: 1 }}
-                        className="text-muted-foreground"
+                        className="text-muted-foreground/30"
                       >/</motion.span>
                     </BreadcrumbSeparator>
                   )}
@@ -169,11 +169,11 @@ export const AppBreadcrumbs = forwardRef<HTMLDivElement, AppBreadcrumbsProps>(
                         )}
                         onClick={() => onNavigate(crumb.view!)}
                       >
-                        {icon && <span className="text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0">{icon}</span>}
+                        {icon && <span className="text-muted-foreground/60 group-hover:text-primary transition-colors flex-shrink-0">{icon}</span>}
                         <span className="truncate group-hover:translate-x-0.5 transition-transform">{crumb.label}</span>
                       </BreadcrumbLink>
                     ) : (
-                      <span className="text-xs text-muted-foreground flex items-center gap-1.5 truncate max-w-[100px] italic">
+                      <span className="text-xs text-muted-foreground/80 flex items-center gap-1.5 truncate max-w-[100px] italic">
                         <span className="truncate">{crumb.label}</span>
                       </span>
                     )}

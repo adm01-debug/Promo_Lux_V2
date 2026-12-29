@@ -22,8 +22,8 @@ const WINDOWS: { label: string; hours: number }[] = [
 
 const SEVERITY_STYLES: Record<LatencySeverity, string> = {
   critical: "text-destructive border-destructive/30 bg-destructive/10",
-  warning: "text-warning-text border-warning/30 bg-warning/10",
-  ok: "text-success-text border-success/30 bg-success/10",
+  warning: "text-amber-500 border-amber-500/30 bg-amber-500/10",
+  ok: "text-emerald-500 border-emerald-500/30 bg-emerald-500/10",
 };
 
 function fmtMs(ms: number): string {
@@ -68,7 +68,7 @@ function LatencyRow({ stat }: LatencyRowProps) {
                 label === "p95" &&
                   value >= LATENCY_THRESHOLDS.p95WarnMs &&
                   value < LATENCY_THRESHOLDS.p95CriticalMs &&
-                  "text-warning-text",
+                  "text-amber-500",
               )}
             >
               {fmtMs(value)}
@@ -198,7 +198,7 @@ export function ApiLatencyPanel() {
 
         {!isLoading && !isError && stats.length === 0 && (
           <div className="flex flex-col items-center gap-2 py-8 text-center text-sm text-muted-foreground">
-            <CheckCircle2 className="h-6 w-6 text-success-text" />
+            <CheckCircle2 className="h-6 w-6 text-emerald-500" />
             Nenhuma requisição de API registrada nesta janela.
           </div>
         )}

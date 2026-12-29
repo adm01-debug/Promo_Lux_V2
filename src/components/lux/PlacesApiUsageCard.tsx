@@ -23,7 +23,7 @@ export const PlacesApiUsageCard = () => {
     severity === "danger"
       ? "bg-destructive/15 text-destructive border-destructive/30"
       : severity === "warn"
-        ? "bg-warning/15 text-warning-text border-warning/30"
+        ? "bg-amber-500/15 text-amber-500 border-amber-500/30"
         : "bg-success/15 text-success border-success/30";
 
   return (

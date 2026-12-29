@@ -226,12 +226,12 @@ export const AddCompanyDialog = () => {
             <Label className="flex items-center gap-1.5">
               Localização
               {geoStatus === "checking" && <Loader2 className="h-3 w-3 animate-spin text-muted-foreground" />}
-              {geoStatus === "found" && <CheckCircle2 className="h-3 w-3 text-success-text" />}
+              {geoStatus === "found" && <CheckCircle2 className="h-3 w-3 text-green-500" />}
               {geoStatus === "not_found" && <XCircle className="h-3 w-3 text-destructive" />}
             </Label>
             <Input placeholder="Ex: São Paulo - SP" value={location} onChange={(e) => handleLocationChange(e.target.value)} className={`mt-1 ${fieldErrors.location ? "border-destructive" : ""}`} />
             {geoStatus === "found" && geoCoords && (
-              <p className="text-[10px] text-success-text mt-1 flex items-center gap-1 font-mono">
+              <p className="text-[10px] text-green-500 mt-1 flex items-center gap-1 font-mono">
                 <MapPin className="h-2.5 w-2.5" />
                 {geoCoords.lat.toFixed(4)}, {geoCoords.lng.toFixed(4)}
               </p>
@@ -309,7 +309,7 @@ export const AddCompanyDialog = () => {
                         </li>
                       ))}
                       {sideActivities.length > 4 && (
-                        <li className="text-[10px] text-muted-foreground">+{sideActivities.length - 4} atividades secundárias</li>
+                        <li className="text-[10px] text-muted-foreground/70">+{sideActivities.length - 4} atividades secundárias</li>
                       )}
                     </ul>
                   )}
@@ -330,7 +330,7 @@ export const AddCompanyDialog = () => {
                       </li>
                     ))}
                     {members.length > 5 && (
-                      <li className="text-[10px] text-muted-foreground">+{members.length - 5} outros sócios</li>
+                      <li className="text-[10px] text-muted-foreground/70">+{members.length - 5} outros sócios</li>
                     )}
                   </ul>
                 </div>

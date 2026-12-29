@@ -7,14 +7,12 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils";
 
 const skins: { id: Skin; label: string; color: string }[] = [
-  // A bolinha de cada pele tem de mostrar a pele, nao o tema atual: por isso o
-  // seletor de pele e o unico ponto que escreve a cor de cada pele aqui.
-  { id: "gold", label: "Ouro", color: "bg-[hsl(var(--skin-gold))]" },
-  { id: "blue", label: "Azul Neon", color: "bg-[hsl(var(--skin-blue))]" },
-  { id: "green", label: "Esmeralda", color: "bg-[hsl(var(--skin-green))]" },
-  { id: "red", label: "Rubi", color: "bg-[hsl(var(--skin-red))]" },
-  { id: "purple", label: "Roxo", color: "bg-[hsl(var(--skin-purple))]" },
-  { id: "orange", label: "Laranja", color: "bg-[hsl(var(--skin-orange))]" },
+  { id: "gold", label: "Ouro", color: "bg-[hsl(45,100%,55%)]" },
+  { id: "blue", label: "Azul Neon", color: "bg-[hsl(210,100%,58%)]" },
+  { id: "green", label: "Esmeralda", color: "bg-[hsl(155,85%,50%)]" },
+  { id: "red", label: "Rubi", color: "bg-[hsl(0,85%,58%)]" },
+  { id: "purple", label: "Roxo", color: "bg-[hsl(270,85%,60%)]" },
+  { id: "orange", label: "Laranja", color: "bg-[hsl(25,95%,55%)]" },
 ];
 
 export function ThemeToggle({ ref, ...props }: React.HTMLAttributes<HTMLDivElement> & { ref?: React.Ref<HTMLDivElement> }) {
