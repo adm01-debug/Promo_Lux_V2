@@ -33,7 +33,7 @@ function log(level: "info" | "warn" | "error", msg: string, fields: LogFields = 
     ...fields,
   });
   if (level === "error") console.error(line);
-  else console.log(line);
+  else console.info(line);
 }
 
 interface EvaluationRow {

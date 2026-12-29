@@ -23,7 +23,7 @@ let logs: string[] = [];
 
 beforeEach(() => {
   logs = [];
-  for (const nivel of ["log", "warn", "error"] as const) {
+  for (const nivel of ["info", "warn", "error"] as const) {
     vi.spyOn(console, nivel).mockImplementation((linha: unknown) => {
       logs.push(String(linha));
     });

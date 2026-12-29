@@ -3,7 +3,7 @@ import { logEstruturado } from "../log-estruturado.ts";
 import { OracleLogger } from "../oracle-logger.ts";
 
 /** Captura a linha JSON que o registrador escreveu no console. */
-function capturar(level: "log" | "warn" | "error" = "log") {
+function capturar(level: "info" | "warn" | "error" = "info") {
   const spy = vi.spyOn(console, level).mockImplementation(() => {});
   return {
     spy,
