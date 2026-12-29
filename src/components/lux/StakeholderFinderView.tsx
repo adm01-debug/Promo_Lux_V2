@@ -41,8 +41,10 @@ import { Input } from "@/components/ui/input";
 import { toast } from "@/hooks/use-toast";
 import { AnimatePresence } from "framer-motion";
 import { StakeholderCard } from "./stakeholders/StakeholderCard";
+import { ContactHistory } from "./stakeholders/ContactHistory";
 import { StakeholderListRow } from "./stakeholders/StakeholderListRow";
 import { useLeadScores } from "@/hooks/useLeadScores";
+import { useContactTimeline } from "@/hooks/useContactTimeline";
 import { useAcaoDeAtalho } from "@/lib/acaoDeAtalho";
 import {
   StakeholderEditDialog,
@@ -424,6 +426,13 @@ export const StakeholderFinderView = () => {
   });
 
   const filtered = useMemo(() => pagina?.linhas ?? [], [pagina]);
+
+  // Histórico do decisor (G02-B3): só consulta quando um cartão está aberto.
+  const contatoExpandido = useMemo(
+    () => (expandedId ? (filtered.find((s) => s.id === expandedId) ?? null) : null),
+    [expandedId, filtered],
+  );
+  const { data: historicoDoContato, isLoading: carregandoHistorico } = useContactTimeline(contatoExpandido, !!expandedId);
   const totalFiltrado = pagina?.total ?? 0;
   const totalPaginas = Math.max(1, Math.ceil(totalFiltrado / ITENS_POR_PAGINA));
   const paginaSegura = Math.min(currentPage, totalPaginas);
@@ -810,6 +819,15 @@ export const StakeholderFinderView = () => {
                     onCopyEmail={copyEmail}
                     leadScore={leadScoreById.get(s.id)}
                     onEdit={abrirEdicao}
+                    historico={
+                      <ContactHistory
+                        stakeholderId={s.id}
+                        email={s.email}
+                        aberto={expandedId === s.id}
+                        dados={historicoDoContato}
+                        carregando={carregandoHistorico}
+                      />
+                    }
                   />
                 ))}
               </AnimatePresence>

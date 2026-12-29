@@ -283,3 +283,13 @@ export const resumoDoContato = (f: FonteTimelineContato): {
     motivoBloqueio,
   };
 };
+/**
+ * Último toque comercial do contato (E100, vindo da PR #778). A timeline já vem
+ * da mais recente para a mais antiga, então basta o primeiro evento de campanha
+ * ou engajamento — negócio e consentimento não contam como contato.
+ */
+export const ultimoContato = (timeline: CompanyTimelineEntry[]): CompanyTimelineEntry | null =>
+  timeline.find((e) => e.type === "outreach" || e.type === "engagement") ?? null;
+
+/** Nome da finalidade de consentimento para quem lê a tela (PR #778). */
+export const CONSENTIMENTO_LABEL = FINALIDADE_CONSENTIMENTO;
