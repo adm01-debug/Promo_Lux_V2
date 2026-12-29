@@ -10,7 +10,6 @@ const PADRAO = /respostaDeErro/;
 
 // Só pode diminuir: ao migrar uma função, apague o nome daqui.
 const SEM_FORMATO_UNICO = [
-  "ai-agent",
   "audit-stream-runner",
   "auth-rate-limit",
   "bi-embed",
@@ -20,7 +19,6 @@ const SEM_FORMATO_UNICO = [
   "cnpj-enrich",
   "cnpj-enrich-worker",
   "cnpj-settings-status",
-  "conversation-intel",
   "deliverability-check",
   "dlq-alerts",
   "email-oauth-callback",
@@ -28,17 +26,14 @@ const SEM_FORMATO_UNICO = [
   "email-oauth-disconnect",
   "email-unsubscribe",
   "email-verify",
-  "email-writer-bulk",
   "error-report",
   "extension-ingest",
   "gmaps-proxy",
   "health",
-  "hubspot-sync",
   "instagram-connection-status",
   "instagram-enqueue",
   "instagram-worker",
   "instagram-worker-health",
-  "lead-score-ai",
   "lusha-cookie-health",
   "lusha-decision-makers",
   "lusha-reveal",
@@ -51,7 +46,6 @@ const SEM_FORMATO_UNICO = [
   "oracle-pull-crm",
   "oracle-push-crm",
   "oracle-search-decisors",
-  "pipedrive-sync",
   "profile-avatar",
   "prune-job-exports",
   "public-api",
@@ -60,7 +54,6 @@ const SEM_FORMATO_UNICO = [
   "reaper-alerts",
   "retry-policy-tuner",
   "rls-tests",
-  "salesforce-sync",
   "scim",
   "scrape-queue-worker",
   "send-scheduled-reports",
@@ -108,6 +101,6 @@ describe("catraca do formato único de erro", () => {
   });
 
   it("a lista de exceções não cresce", () => {
-    expect(SEM_FORMATO_UNICO.length).toBeLessThanOrEqual(65);
+    expect(SEM_FORMATO_UNICO.length).toBeLessThanOrEqual(58);
   });
 });

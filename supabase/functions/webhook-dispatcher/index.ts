@@ -4,6 +4,7 @@
 // (etapa 174): host com falha repetida fica de quarentena e para de consumir
 // o lote dos outros clientes.
 
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { lerTextoComTeto, TETO_RESPOSTA_BYTES } from "../_shared/leitura-com-teto.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { assertSafeOutboundUrl, fetchSemSairParaRedeInterna } from "../_shared/ssrf-guard.ts";
