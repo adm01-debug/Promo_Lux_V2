@@ -8,6 +8,7 @@ import { resolveDepartments, findPtLabelForEn } from "../_shared/departmentMap.t
 import { noteRateLimitSuccess, withinFailOpenTolerance } from "../_shared/api-rate-limit.ts";
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 // ── Quota diária por usuário (server-side) ──
 const DAILY_SEARCH_QUOTA = Number(Deno.env.get("LUSHA_DAILY_QUOTA") ?? "50");
@@ -581,9 +582,10 @@ serve(async (req) => {
       duration_ms: duration,
     });
 
-    return new Response(
-      JSON.stringify({ error: (err as Error).message, session_id: sessionId }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (err as Error).message, escopo: "lusha-search",
+    });;
   }
 });

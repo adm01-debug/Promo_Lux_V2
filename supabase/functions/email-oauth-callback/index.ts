@@ -5,6 +5,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoCallbackOAuth } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
@@ -162,11 +163,19 @@ Deno.serve(async (req) => {
       ? await admin.from("email_accounts").update(payload).eq("id", existing.id).select().single()
       : await admin.from("email_accounts").insert(payload).select().single();
 
-    if (error) return json(req, { error: error.message }, 500);
+    if (error) respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: error.message, escopo: "email-oauth-callback",
+    });
     return json(req, { account: { id: data.id, email: data.email, provider: data.provider, scope_type: data.scope_type } });
   } catch (e) {
     logErro("email-oauth-callback", "callback_falhou", { motivo: e instanceof Error ? e.message : String(e) });
-    return json(req, { error: e instanceof Error ? e.message : "Unknown error" }, 500);
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: e instanceof Error ? e.message : "Unknown error", escopo: "email-oauth-callback",
+    });
   }
 });
 

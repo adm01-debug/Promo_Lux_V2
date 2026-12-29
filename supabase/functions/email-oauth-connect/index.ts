@@ -4,6 +4,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { limparDadoPessoal } from "../_shared/dado-pessoal.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoOAuthConnect } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const GMAIL_SCOPES = [
   "https://www.googleapis.com/auth/gmail.send",
@@ -165,7 +166,11 @@ Deno.serve(async (req) => {
     return json(req, { url: authUrl, state });
   } catch (e) {
     console.error(limparDadoPessoal(e instanceof Error ? e.message : String(e)));
-    return json(req, { error: e instanceof Error ? e.message : "Unknown error" }, 500);
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: e instanceof Error ? e.message : "Unknown error", escopo: "email-oauth-connect",
+    });
   }
 });
 
