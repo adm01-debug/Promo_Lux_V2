@@ -1284,6 +1284,21 @@
         "manual"
       ],
       "reason": "Guarda do registro de mudanca exigido pelo CONTRIBUTING: executado pelo job security-scan de .github/workflows/ci.yml em toda PR. Roda fora do dispatcher, como os demais scripts chamados direto por workflow. O script so tem efeito dentro de PR (compara com origin/main), por isso nao entra em push de main nem no agendamento."
+    },
+    {
+      "id": "legacy-check-exports-sem-uso",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/check-exports-sem-uso.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/check-exports-sem-uso.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guarda da E098 (A-110): executado pelo job quality-gate de .github/workflows/ci.yml em toda PR. Roda fora do dispatcher, como os demais scripts chamados direto por workflow. O script so tem efeito dentro de PR (compara com origin/main), por isso nao entra em push de main nem no agendamento."
     }
   ],
   "ci": [
