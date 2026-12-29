@@ -1,7 +1,8 @@
 # Lusha Intelligence — Integração LUX
 
 > **Criado:** 14/07/2026 | **Atualizado por:** Claude (via MCP)  
-> **Status:** ✅ Implementado (aguardando renovação de cookie Lusha)
+> **Status:** ✅ Implementado, com contatos gravados em `lusha_contacts`. O estado atual está na tabela de
+> `docs/agentes/servicos-externos.md`; contagens, no retrato da branch `contexto`.
 
 ---
 
@@ -49,19 +50,19 @@ O módulo **Lusha Intelligence** permite que o time comercial da Promo Brindes b
 
 ## 🔧 Configuração
 
-### Variáveis de Ambiente (Lovable Supabase)
+### Segredos (projeto Supabase)
 
 | Variável | Descrição | Status |
 |---------|-----------|--------|
-| `SUPABASE_URL` | URL do Supabase LUX (auto-configurado pelo Lovable) | ✅ |
+| `SUPABASE_URL` | URL do Supabase LUX (injetado pelo runtime do Supabase) | ✅ |
 | `SUPABASE_SERVICE_ROLE_KEY` | Service role key (auto-configurado) | ✅ |
 | `SUPABASE_ANON_KEY` | Anon key (auto-configurado) | ✅ |
 | `SUPABASE_EXTERNAL_URL` | URL do Supabase self-hosted | ✅ fallback hardcoded |
-| `SUPABASE_EXTERNAL_ANON_KEY` | Anon key do self-hosted | ⚠️ **CONFIGURAR via Lovable Settings → Secrets** |
+| `SUPABASE_EXTERNAL_ANON_KEY` | Anon key do self-hosted | ⚠️ **configurar como secret do projeto Supabase** (`supabase secrets set SUPABASE_EXTERNAL_ANON_KEY=...`) |
 
-**SUPABASE_EXTERNAL_ANON_KEY** (obter no dashboard do Supabase self-hosted, armazenar via `Settings → Secrets` no Lovable):
+**SUPABASE_EXTERNAL_ANON_KEY** (obter no dashboard do Supabase self-hosted e registrar como secret do projeto Supabase):
 ```
-<REDACTED — armazenado em Lovable Settings → Secrets como SUPABASE_EXTERNAL_ANON_KEY>
+<REDACTED — armazenado como secret `SUPABASE_EXTERNAL_ANON_KEY` do projeto Supabase>
 ```
 
 ### Cookie Vault (Supabase Self-hosted)
@@ -115,14 +116,14 @@ WHERE servico = 'lusha';
 | `id` | UUID | PK |
 | `session_id` | UUID | FK → lusha_search_sessions |
 | `full_name` | TEXT | Nome completo |
-| `first_name` | TEXT | Primeiro nome (GENERATED) |
+| `first_name` | TEXT | Primeiro nome. Coluna comum (não é calculada); `lusha-search` grava só `full_name` |
 | `job_title` | TEXT | Cargo |
 | `department_pt` | TEXT | Departamento em PT |
 | `department_en` | TEXT | Departamento em EN (Lusha enum) |
 | `linkedin_url` | TEXT | URL do LinkedIn |
 | `email` | TEXT | Email |
 | `phone_formatted` | TEXT | Telefone formatado BR |
-| `enrichment_status` | TEXT | pending/found/not_found |
+| `enrichment_status` | TEXT | `pending` ao entrar pela busca; `pending_enrichment`, `enriching`, `enriched`, `not_found`, `error*`, `pushing_crm`, `sent_to_crm` etc. Lista completa: constraint `lusha_contacts_enrichment_status_chk` |
 | `raw_lusha_payload` | JSONB | Payload completo da Lusha |
 
 ---

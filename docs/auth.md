@@ -65,6 +65,6 @@ const { data: verified } = await supabase.auth.mfa.verify({
 | Sign-up anônimo off | ✅ Padrão |
 | OTP expiry ≤ 1h | ✅ 3600s |
 | Rate limiting server-side | ✅ auth-rate-limit EF |
-| TOTPgIsponível | ✅ Supabase nativo |
+| TOTP disponível | ✅ Supabase nativo |
 | MFA obrigatório por org | ⧉ I41 pendente |
 | SSO/SAML | ⧉ I42 pendente |

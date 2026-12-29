@@ -1,6 +1,8 @@
 import { test, expect } from "@playwright/test";
-import { enterDemoMode } from "./helpers/auth";
+import { loadEnv } from "vite";
 import {
+  E2E_ORG_ID,
+  mockSessaoLogada,
   mockLushaCookieHealth,
   mockLushaSearchOk,
   mockLushaSearchError,
@@ -14,34 +16,40 @@ import {
 /**
  * R33 — Suite ampliada de E2E do módulo Lusha.
  *
- * Estratégia: os cenários adversos (lento, 4xx, 5xx, timeout) são exercitados
- * disparando os edges via `page.evaluate(fetch)` a partir do contexto autenticado
- * da SPA. Isso valida:
- *   1. Que os mocks de `page.route()` interceptam corretamente as URLs reais
- *      que o cliente Supabase compila (`${VITE_SUPABASE_URL}/functions/v1/...`).
- *   2. Que os shapes de resposta batem com os contratos consumidos pela view
- *      (`SearchResponse`, `DMResponse`, resposta de reveal).
- *
- * Cliques de UI ficam para uma rodada futura quando o modo demo tiver o wiring
- * completo dos botões de busca/reveal — hoje, exercitar via fetch é o pacto
- * mais estável e reprodutível. Os helpers criados aqui são reusáveis por
- * qualquer suite subsequente que queira testar o mesmo caminho via UI.
+ * Buscar, revelar e o erro 429 (casos 1, 3 e 6) são exercitados com clique real
+ * na tela. Os demais cenários adversos (lento, 5xx, 403, retry, timeout) chamam
+ * as edges via `page.evaluate(fetch)`, validando que os mocks interceptam as
+ * URLs reais e que os shapes batem com os contratos consumidos pela view.
+ * Nada chega à Lusha nem ao Supabase: `mockSessaoLogada` intercepta o projeto
+ * inteiro.
  */
+
+// A mesma URL que o dev server injeta no app (variável de ambiente ou `.env*`).
+const SUPABASE_URL = loadEnv(
+  "development",
+  process.cwd(),
+  "VITE_",
+).VITE_SUPABASE_URL;
 
 test.describe("Lusha Intelligence — fluxos ampliados (R33)", () => {
   test.setTimeout(30_000);
 
   test.beforeEach(async ({ page }) => {
+    await mockSessaoLogada(page, SUPABASE_URL);
     mockLushaCookieHealth(page, true);
-    await enterDemoMode(page);
     await page.goto("/lusha", { waitUntil: "domcontentloaded" });
   });
 
+  /** Preenche "Nova busca" e clica no Buscar que gasta crédito (lusha-search). */
+  async function buscarPorEmpresa(page: import("@playwright/test").Page) {
+    await page.getByLabel("Nome da empresa").fill("ACME");
+    await page.getByRole("checkbox", { name: "Vendas" }).click();
+    // Há dois "Buscar Decisores": o de cima é a busca gratuita por domínio.
+    await page.getByRole("button", { name: "Buscar Decisores" }).last().click();
+  }
+
   async function callSearch(page: import("@playwright/test").Page) {
-    return page.evaluate(async () => {
-      const base = (window as unknown as { __SUPABASE_URL__?: string }).__SUPABASE_URL__
-        ?? (import.meta as unknown as { env: { VITE_SUPABASE_URL: string } }).env.VITE_SUPABASE_URL
-        ?? "";
+    return page.evaluate(async (base) => {
       const url = `${base}/functions/v1/lusha-search`;
       const started = Date.now();
       try {
@@ -55,12 +63,11 @@ test.describe("Lusha Intelligence — fluxos ampliados (R33)", () => {
       } catch (err) {
         return { ok: false, status: -1, elapsed: Date.now() - started, text: String(err) };
       }
-    });
+    }, SUPABASE_URL);
   }
 
   async function callReveal(page: import("@playwright/test").Page, contactId: string) {
-    return page.evaluate(async (cid) => {
-      const base = (import.meta as unknown as { env: { VITE_SUPABASE_URL: string } }).env.VITE_SUPABASE_URL;
+    return page.evaluate(async ([base, cid]) => {
       const res = await fetch(`${base}/functions/v1/lusha-reveal`, {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -68,21 +75,25 @@ test.describe("Lusha Intelligence — fluxos ampliados (R33)", () => {
       });
       const body = await res.json().catch(() => ({}));
       return { status: res.status, body };
-    }, contactId);
+    }, [SUPABASE_URL, contactId] as const);
   }
 
   // ─── Grupo A — Busca ───────────────────────────────────────────────────
   test.describe("A · Busca", () => {
-    test("1) sucesso rápido devolve SearchResponse mínimo", async ({ page }) => {
+    test("1) clicar em Buscar mostra o resultado da empresa", async ({ page }) => {
       const search = mockLushaSearchOk(page, { total_found: 2 });
-      const res = await callSearch(page);
-      expect(res.ok).toBe(true);
-      expect(res.status).toBe(200);
-      const parsed = JSON.parse(res.text);
-      expect(parsed.total_found).toBe(2);
-      expect(Array.isArray(parsed.contacts)).toBe(true);
-      expect(parsed.contacts.length).toBe(2);
-      assertMockHit(search, "lusha-search");
+      const pedido = page.waitForRequest("**/functions/v1/lusha-search");
+      await buscarPorEmpresa(page);
+      expect((await pedido).postDataJSON()).toMatchObject({
+        company_name: "ACME",
+        departments: ["Vendas"],
+        organization_id: E2E_ORG_ID,
+      });
+      await expect(page.getByText("Decisores de ACME S.A.")).toBeVisible();
+      await expect(
+        page.getByText("2 decisor(es) encontrado(s) em 2 departamento(s).").first(),
+      ).toBeVisible();
+      expect(search.count()).toBe(1);
     });
 
     test("2) resposta lenta (2s) resolve sem erro", async ({ page }) => {
@@ -93,12 +104,16 @@ test.describe("Lusha Intelligence — fluxos ampliados (R33)", () => {
       assertMockHit(search, "lusha-search-slow");
     });
 
-    test("3) erro 429 propaga status rate-limit", async ({ page }) => {
+    test("3) erro 429 no clique avisa e devolve o botão", async ({ page }) => {
       const search = mockLushaSearchError(page, { status: 429, error: "rate_limit_exceeded" });
-      const res = await callSearch(page);
-      expect(res.status).toBe(429);
-      expect(res.text).toContain("rate_limit_exceeded");
-      assertMockHit(search, "lusha-search-429");
+      await buscarPorEmpresa(page);
+      await expect(page.getByText("Erro na busca", { exact: true }).first()).toBeVisible();
+      await expect(page.getByText("Nenhuma busca ainda")).toBeVisible();
+      await expect(page.getByRole("button", { name: "Buscar Decisores" }).last()).toBeEnabled();
+      // Hoje o app reenvia a busca paga 1 vez sozinho (`mutations.retry: 1` em
+      // src/App.tsx). O teto impede piorar; ao corrigir, trocar por `toBe(1)`.
+      assertMockHit(search, "lusha-search-429-clique");
+      expect(search.count()).toBeLessThanOrEqual(2);
     });
 
     test("4) erro 500 propaga como falha", async ({ page }) => {
@@ -119,13 +134,28 @@ test.describe("Lusha Intelligence — fluxos ampliados (R33)", () => {
 
   // ─── Grupo B — Reveal ──────────────────────────────────────────────────
   test.describe("B · Reveal", () => {
-    test("6) reveal com sucesso lento (1.5s) devolve email + telefone", async ({ page }) => {
+    test("6) clicar em Revelar mostra email + telefone e cobra uma vez", async ({ page }) => {
+      const dm = mockLushaDMOk(page);
       const reveal = mockLushaReveal(page, { status: 200, delayMs: 1500 });
-      const res = await callReveal(page, "dm-1");
-      expect(res.status).toBe(200);
-      expect(res.body?.revealed?.[0]?.emailAddresses?.[0]?.email).toBe("dm-1@acme.com");
-      expect(res.body?.revealed?.[0]?.phoneNumbers?.[0]?.number).toBe("+5511999998888");
-      assertMockHit(reveal, "lusha-reveal-ok");
+
+      await page.getByLabel(/Domínio da empresa/).fill("acme.com");
+      await page.getByRole("button", { name: "Buscar Decisores" }).first().click();
+      const linha = page.getByRole("row", { name: /Carla Diretora/ });
+
+      const pedido = page.waitForRequest("**/functions/v1/lusha-reveal");
+      await linha.getByRole("button", { name: "Revelar" }).click();
+      await expect(linha.getByRole("button", { name: /Revelando/ })).toBeDisabled();
+      expect((await pedido).postDataJSON()).toEqual({
+        requestId: "req-mock-1",
+        contactIds: ["dm-1"],
+        revealEmails: true,
+        revealPhones: true,
+      });
+      await expect(linha.getByRole("link", { name: "dm-1@acme.com" })).toBeVisible();
+      await expect(linha.getByRole("link", { name: "+5511999998888" })).toBeVisible();
+      await expect(linha.getByRole("button", { name: "Revelado" })).toBeDisabled();
+      assertMockHit(dm, "lusha-decision-makers");
+      expect(reveal.count()).toBe(1);
     });
 
     test("7) reveal 403 devolve erro sem quebrar a suite", async ({ page }) => {
@@ -151,15 +181,14 @@ test.describe("Lusha Intelligence — fluxos ampliados (R33)", () => {
   test.describe("C · Sessions & Oracle DM", () => {
     test("9) decision-makers OK devolve estrutura DMResponse", async ({ page }) => {
       const dm = mockLushaDMOk(page);
-      const res = await page.evaluate(async () => {
-        const base = (import.meta as unknown as { env: { VITE_SUPABASE_URL: string } }).env.VITE_SUPABASE_URL;
+      const res = await page.evaluate(async (base) => {
         const r = await fetch(`${base}/functions/v1/lusha-decision-makers`, {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ domains: ["acme.com"] }),
         });
         return { status: r.status, body: await r.json() };
-      });
+      }, SUPABASE_URL);
       expect(res.status).toBe(200);
       expect(res.body?.results?.[0]?.decisionMakers?.length).toBe(2);
       expect(res.body?.results?.[0]?.decisionMakers?.[0]?.fullName).toBe("Carla Diretora");
@@ -180,13 +209,12 @@ test.describe("Lusha Intelligence — fluxos ampliados (R33)", () => {
       const mock = mockLushaSessions(page, sessions);
 
       // dispara a query REST direta que o hook usa
-      const res = await page.evaluate(async () => {
-        const base = (import.meta as unknown as { env: { VITE_SUPABASE_URL: string } }).env.VITE_SUPABASE_URL;
+      const res = await page.evaluate(async (base) => {
         const r = await fetch(
           `${base}/rest/v1/lusha_search_sessions?select=id,company_name,status,created_at&order=created_at.desc&limit=10`,
         );
         return { status: r.status, body: await r.json() };
-      });
+      }, SUPABASE_URL);
       expect(res.status).toBe(200);
       expect(Array.isArray(res.body)).toBe(true);
       expect(res.body.length).toBe(8);
@@ -195,11 +223,10 @@ test.describe("Lusha Intelligence — fluxos ampliados (R33)", () => {
 
     test("11) empty state — 0 sessões", async ({ page }) => {
       const mock = mockLushaSessions(page, []);
-      const res = await page.evaluate(async () => {
-        const base = (import.meta as unknown as { env: { VITE_SUPABASE_URL: string } }).env.VITE_SUPABASE_URL;
+      const res = await page.evaluate(async (base) => {
         const r = await fetch(`${base}/rest/v1/lusha_search_sessions?select=*&limit=10`);
         return { status: r.status, body: await r.json() };
-      });
+      }, SUPABASE_URL);
       expect(res.status).toBe(200);
       expect(res.body).toEqual([]);
       assertMockHit(mock, "lusha-sessions-empty");

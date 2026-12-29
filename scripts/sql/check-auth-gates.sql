@@ -1138,6 +1138,129 @@ BEGIN
 END;
 $$;
 
+-- ---------------------------------------------------------------------------
+-- 40) E031 / A7: a carteira inteira muda de maos (inclusive campanhas, registro
+--     privado e de quem ja saiu) e o dono da organizacao so' muda pela rotina
+--     Fica fora da ordem numerica: no fim do arquivo conflita com as secoes
+--     que outras branches acrescentam ali.
+-- ---------------------------------------------------------------------------
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _admin uuid := gen_random_uuid();
+  _sai uuid := gen_random_uuid();
+  _fica uuid := gen_random_uuid();
+  _empresa uuid;
+  _campanha uuid;
+  _r jsonb;
+  _ator uuid;
+BEGIN
+  INSERT INTO auth.users (id, email) VALUES
+    (_dono, 'e031-dono@exemplo.com'), (_admin, 'e031-admin@exemplo.com'),
+    (_sai, 'e031-sai@exemplo.com'), (_fica, 'e031-fica@exemplo.com');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'E031', 'e031-' || _org, _dono);
+  INSERT INTO public.organization_members (organization_id, user_id, role) VALUES
+    (_org, _dono, 'admin'), (_org, _admin, 'admin'),
+    (_org, _sai, 'sdr'), (_org, _fica, 'sdr')
+  ON CONFLICT (organization_id, user_id) DO UPDATE SET role = EXCLUDED.role;
+
+  INSERT INTO public.companies (name, organization_id, user_id, visibility)
+  VALUES ('E031 privada', _org, _sai, 'private') RETURNING id INTO _empresa;
+  INSERT INTO public.campaigns (name, organization_id, user_id, visibility)
+  VALUES ('E031 campanha', _org, _sai, 'private') RETURNING id INTO _campanha;
+
+  -- quem nao e admin nao conta nem transfere
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _fica, 'role', 'authenticated')::text, true);
+  PERFORM set_config('request.jwt.claim.sub', _fica::text, true);
+  SET LOCAL ROLE authenticated;
+  BEGIN
+    PERFORM public.contar_registros_do_membro(_org, _sai);
+    RAISE EXCEPTION 'FALHOU 40a: sdr contou os registros de um colega';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  BEGIN
+    PERFORM public.reatribuir_registros(_org, _sai, _fica);
+    RAISE EXCEPTION 'FALHOU 40b: sdr transferiu a carteira de um colega';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  RESET ROLE;
+
+  -- a pessoa saiu antes de alguem transferir
+  DELETE FROM public.organization_members WHERE organization_id = _org AND user_id = _sai;
+
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _admin, 'role', 'authenticated')::text, true);
+  PERFORM set_config('request.jwt.claim.sub', _admin::text, true);
+  SET LOCAL ROLE authenticated;
+
+  _r := public.contar_registros_do_membro(_org, _sai);
+  IF (_r ->> 'empresas')::int <> 1 OR (_r ->> 'campanhas')::int <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 40c: contagem nao enxergou os registros privados: %', _r;
+  END IF;
+
+  _r := public.reatribuir_registros(_org, _sai, _fica);
+  IF (_r ->> 'empresas')::int <> 1 OR (_r ->> 'campanhas')::int <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 40d: transferencia de ex-membro devolveu %', _r;
+  END IF;
+
+  BEGIN
+    PERFORM public.reatribuir_registros(_org, gen_random_uuid(), _fica);
+    RAISE EXCEPTION 'FALHOU 40e: aceitou origem sem vinculo e sem registro';
+  EXCEPTION WHEN invalid_parameter_value THEN NULL;
+  END;
+
+  -- fora da rotina o user_id continua travado, mesmo na mesma transacao
+  BEGIN
+    UPDATE public.companies SET user_id = _admin WHERE id = _empresa;
+    IF FOUND THEN RAISE EXCEPTION 'FALHOU 40f: trocou o user_id da empresa fora da rotina'; END IF;
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM <> 'Changing user_id is not allowed' THEN RAISE; END IF;
+  END;
+  RESET ROLE;
+  BEGIN
+    UPDATE public.campaigns SET user_id = _admin WHERE id = _campanha;
+    RAISE EXCEPTION 'FALHOU 40g: trocou o user_id da campanha fora da rotina';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM <> 'Changing user_id is not allowed' THEN RAISE; END IF;
+  END;
+
+  IF (SELECT user_id FROM public.companies WHERE id = _empresa) <> _fica
+     OR (SELECT user_id FROM public.campaigns WHERE id = _campanha) <> _fica THEN
+    RAISE EXCEPTION 'FALHOU 40h: empresa ou campanha nao ficou com o destino';
+  END IF;
+
+  -- dono: nem outro admin nem o proprio dono gravam direto
+  FOREACH _ator IN ARRAY ARRAY[_admin, _dono] LOOP
+    -- aal2: secoes anteriores deixam a exigencia de MFA ligada na transacao
+    PERFORM set_config('request.jwt.claims', json_build_object('sub', _ator, 'role', 'authenticated', 'aal', 'aal2')::text, true);
+    PERFORM set_config('request.jwt.claim.sub', _ator::text, true);
+    SET LOCAL ROLE authenticated;
+    BEGIN
+      UPDATE public.organizations SET owner_id = _admin WHERE id = _org AND owner_id <> _admin;
+      IF FOUND THEN RAISE EXCEPTION 'FALHOU 40i: dono trocado fora da rotina'; END IF;
+      IF _ator = _admin THEN RAISE EXCEPTION 'FALHOU 40i: a escrita do admin nem chegou a linha'; END IF;
+    EXCEPTION WHEN insufficient_privilege THEN NULL;
+    END;
+    RESET ROLE;
+  END LOOP;
+
+  -- o resto da organizacao continua editavel, e a rotina continua trocando o dono
+  SET LOCAL ROLE authenticated;
+  UPDATE public.organizations SET name = 'E031 renomeada' WHERE id = _org;
+  IF NOT FOUND THEN RAISE EXCEPTION 'FALHOU 40j: admin deixou de renomear a organizacao'; END IF;
+  PERFORM public.transferir_propriedade(_org, _admin);
+  RESET ROLE;
+  IF (SELECT owner_id FROM public.organizations WHERE id = _org) <> _admin THEN
+    RAISE EXCEPTION 'FALHOU 40k: transferir_propriedade nao trocou o dono';
+  END IF;
+
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  RAISE NOTICE 'OK: carteira transferida por inteiro e dono so pela rotina';
+END;
+$$;
+
 -- =============================================================================
 -- 24) A-045: toda funcao de `public` fixa o caminho de busca
 -- -----------------------------------------------------------------------------
@@ -1333,4 +1456,773 @@ BEGIN
 END;
 $$;
 
+-- =============================================================================
+-- 31) E010 / A-014: rotina de plataforma nao aceita admin de organizacao
+-- -----------------------------------------------------------------------------
+-- `assert_service_or_admin()` aceita 'admin' de qualquer empresa; ficou so no
+-- reprocessamento e na LGPD, onde o escopo ja e por organizacao. Checagem de
+-- codigo pelo mesmo motivo do bloco 18 (o guard roda como `postgres`).
+-- =============================================================================
+DO $$
+DECLARE
+  _nome text;
+  _total integer;
+  _sem_trava text;
+  _frouxas text;
+BEGIN
+  FOREACH _nome IN ARRAY ARRAY[
+    'cron_http_resumo', 'evaluate_partition_policies', 'pg_catalog_rls_tables',
+    'pg_columns_for_insert', 'pg_net_health'
+  ] LOOP
+    SELECT count(*), string_agg(p.oid::regprocedure::text, ', ')
+             FILTER (WHERE p.prosrc !~* 'PERFORM\s+public\.assert_service_or_platform_admin\(\)')
+      INTO _total, _sem_trava
+      FROM pg_proc p
+     WHERE p.pronamespace = 'public'::regnamespace
+       AND p.proname = _nome;
+
+    IF _total = 0 THEN
+      RAISE EXCEPTION 'FALHOU 31: funcao % sumiu -- a trava da E010 foi junto', _nome;
+    END IF;
+
+    IF _sem_trava IS NOT NULL THEN
+      RAISE EXCEPTION 'FALHOU 31b: % sem a trava de admin da plataforma', _sem_trava;
+    END IF;
+  END LOOP;
+
+  SELECT string_agg(p.proname, ', ' ORDER BY p.proname) INTO _frouxas
+    FROM pg_proc p
+   WHERE p.pronamespace = 'public'::regnamespace
+     AND p.prosrc ~* 'PERFORM\s+(public\.)?assert_service_or_admin\s*\('
+     AND p.proname NOT IN (
+       'replay_dead_letter_batch', 'replay_instagram_dead_letter_batch',
+       'replay_web_dead_letter_batch', 'erase_subject_data',
+       'process_due_account_deletions');
+  IF _frouxas IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 31c: trava que aceita admin de organizacao fora de reprocessamento/LGPD: %', _frouxas;
+  END IF;
+
+  RAISE NOTICE 'OK: rotinas de plataforma exigem admin da plataforma';
+END;
+$$;
+
+-- 37) E037 / A-033: job de cron com hora fixa tem intervalo cadastrado. Sem a
+-- linha, verificar_crons_parados() nao avalia o job e a parada passa em branco.
+DO $$
+DECLARE
+  _faltam text;
+BEGIN
+  SELECT string_agg(j.jobname || ' (' || j.schedule || ')', ', ' ORDER BY j.jobname)
+    INTO _faltam
+    FROM cron.job j
+    LEFT JOIN public.cron_job_esperado e USING (jobname)
+   WHERE split_part(j.schedule, ' ', 2) <> '*'
+     AND j.schedule NOT LIKE '%second%'
+     AND e.jobname IS NULL;
+  IF _faltam IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 37: job de hora fixa sem linha em cron_job_esperado: %', _faltam;
+  END IF;
+  RAISE NOTICE 'OK: todo job de hora fixa tem intervalo cadastrado';
+END;
+$$;
+
+-- ---------------------------------------------------------------------
+-- 32. A-141: rotina agendada so chega a edge function por chamar_edge
+-- ---------------------------------------------------------------------
+DO $$
+BEGIN
+  IF has_function_privilege('anon', 'public.chamar_edge(text,jsonb,jsonb,integer,text)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.chamar_edge(text,jsonb,jsonb,integer,text)', 'EXECUTE')
+     OR has_function_privilege('service_role', 'public.chamar_edge(text,jsonb,jsonb,integer,text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FALHOU 32a: papel da API executa chamar_edge, que manda a chave de servico';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM vault.decrypted_secrets WHERE name = 'SUPABASE_URL')
+     AND public.chamar_edge('health', '{}') IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 32b: chamar_edge chamou sem o endereco no Vault';
+  END IF;
+  IF EXISTS (SELECT 1 FROM cron.job WHERE command ~* '\.supabase\.co/functions/v1/') THEN
+    RAISE EXCEPTION 'FALHOU 32c: rotina com endereco de projeto escrito no comando';
+  END IF;
+
+  RAISE NOTICE 'OK: rotinas sem endereco fixo e chamar_edge fora do alcance da API';
+END;
+$$;
+
+-- 35) E035 (A-034, A-036): a publicacao do Realtime e' exatamente o que a tela assina
+--
+-- Tabela assinada fora da publicacao nao da erro: a tela so' para de se atualizar.
+-- Tabela a mais publicada entrega linha que ninguem pediu. A lista abaixo e'
+-- conferida contra o codigo do front por `realtimePublicacao.test.ts`.
+DO $$
+DECLARE
+  _esperadas text[] := ARRAY[
+    'automation_execution_logs','automation_steps','companies','deals',
+    'lusha_dm_search_history','notifications','scrape_dead_letter','scrape_jobs',
+    'scrape_queue','scrape_results','workflows'];
+  _full text[] := ARRAY[
+    'automation_execution_logs','companies','scrape_dead_letter','scrape_jobs','scrape_queue'];
+  _txt text;
+BEGIN
+  SELECT string_agg(format('%s.%s', schemaname, tablename), ',' ORDER BY schemaname, tablename COLLATE "C")
+    INTO _txt FROM pg_publication_tables WHERE pubname = 'supabase_realtime';
+  IF _txt IS DISTINCT FROM 'public.' || array_to_string(_esperadas, ',public.') THEN
+    RAISE EXCEPTION 'FALHOU 35a: publicacao supabase_realtime diferente do esperado: %', _txt;
+  END IF;
+
+  SELECT string_agg(c.relname, ',' ORDER BY c.relname COLLATE "C") INTO _txt
+    FROM pg_class c
+   WHERE c.relnamespace = 'public'::regnamespace
+     AND c.relname = ANY (_esperadas) AND c.relreplident = 'f';
+  IF _txt IS DISTINCT FROM array_to_string(_full, ',') THEN
+    RAISE EXCEPTION 'FALHOU 35b: REPLICA IDENTITY FULL diferente do esperado: %', _txt;
+  END IF;
+
+  -- o Realtime so' filtra por usuario quando a tabela tem RLS e regra de leitura
+  SELECT string_agg(t, ',') INTO _txt
+    FROM unnest(_esperadas) t
+   WHERE NOT (SELECT relrowsecurity FROM pg_class WHERE oid = ('public.' || t)::regclass)
+      OR NOT EXISTS (SELECT 1 FROM pg_policies p
+                      WHERE p.schemaname = 'public' AND p.tablename = t AND p.cmd IN ('SELECT','ALL')
+                        AND p.roles && ARRAY['authenticated','public']::name[])
+      OR EXISTS (SELECT 1 FROM pg_policies p
+                  WHERE p.schemaname = 'public' AND p.tablename = t AND p.cmd IN ('SELECT','ALL')
+                    AND p.roles && ARRAY['authenticated','public']::name[] AND p.qual = 'true');
+  IF _txt IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 35c: tabela publicada sem RLS de leitura restrita: %', _txt;
+  END IF;
+
+  RAISE NOTICE 'OK: Realtime publica so o que a tela assina, com RLS de leitura';
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 36) E036 / A-036: busca de contatos (Lusha) e de quem buscou ou do admin
+-- ---------------------------------------------------------------------------
+-- UPDATE e DELETE sem WHERE de proposito: com WHERE o Postgres aplica tambem a
+-- policy de SELECT, que esconderia uma policy de escrita aberta.
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _autor uuid := gen_random_uuid();
+  _colega uuid := gen_random_uuid();
+  _sessao uuid := gen_random_uuid();
+  _n integer;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'dono-a036@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_autor, 'autor-a036@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_colega, 'colega-a036@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard A-036', 'guard-a036-' || substr(_org::text, 1, 8), _dono);
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _autor, 'sdr'), (_org, _colega, 'manager');
+  -- a organizacao do teste tem de ser a padrao do colega (regra antiga)
+  UPDATE public.organization_members SET created_at = now() - interval '1 year'
+   WHERE organization_id = _org;
+  INSERT INTO public.lusha_search_sessions (id, user_id, organization_id, company_name)
+  VALUES (_sessao, _autor, _org, 'Guard A-036');
+
+  PERFORM set_config('request.jwt.claim.sub', _colega::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _colega::text, 'role', 'authenticated')::text, true);
+  IF public.default_org_for_current_user() IS DISTINCT FROM _org THEN
+    RAISE EXCEPTION 'FALHOU 36: preparo invalido, a organizacao padrao do colega nao e a do teste';
+  END IF;
+  SET LOCAL ROLE authenticated;
+  SELECT count(*) INTO _n FROM public.lusha_search_sessions WHERE id = _sessao;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 36a: colega sem papel de admin le a busca de outra pessoa (lss_select)';
+  END IF;
+  UPDATE public.lusha_search_sessions SET error_message = 'colega';
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 36b: colega altera a busca de outra pessoa (lss_update)';
+  END IF;
+  DELETE FROM public.lusha_search_sessions;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU 36c: colega apaga a busca de outra pessoa (lss_delete)';
+  END IF;
+  RESET ROLE;
+
+  PERFORM set_config('request.jwt.claim.sub', _autor::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _autor::text, 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  UPDATE public.lusha_search_sessions SET error_message = 'autor' WHERE id = _sessao;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 36d: quem fez a busca nao consegue mais ler e alterar a propria';
+  END IF;
+  RESET ROLE;
+
+  PERFORM set_config('request.jwt.claim.sub', _dono::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _dono::text, 'role', 'authenticated')::text, true);
+  SET LOCAL ROLE authenticated;
+  UPDATE public.lusha_search_sessions SET error_message = 'admin' WHERE id = _sessao;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 36e: admin da organizacao nao consegue ler e alterar a busca da equipe';
+  END IF;
+  DELETE FROM public.lusha_search_sessions WHERE id = _sessao;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 36f: admin da organizacao nao consegue apagar a busca da equipe';
+  END IF;
+  RESET ROLE;
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+
+  RAISE NOTICE 'OK: busca de contatos so para quem buscou e para o admin';
+END;
+$$;
+
+-- ---------------------------------------------------------------------
+-- 44) E144 / A-040: toda chave estrangeira de `public` tem indice. Sem ele,
+--     apagar ou trocar a chave na tabela pai varre a tabela filha inteira.
+--     Mesma regra do lint fk_without_index do retrato do banco: as primeiras
+--     colunas de algum indice (valido) sao as colunas da chave, na ordem.
+-- ---------------------------------------------------------------------
+DO $$
+DECLARE
+  _faltando text;
+BEGIN
+  SELECT string_agg(format('%s (%s)', con.conrelid::regclass, con.conname), ', ' ORDER BY con.conname)
+    INTO _faltando
+    FROM pg_constraint con
+    JOIN pg_namespace n ON n.oid = con.connamespace
+   WHERE con.contype = 'f'
+     AND n.nspname = 'public'
+     AND NOT EXISTS (
+       SELECT 1 FROM pg_index ix
+        WHERE ix.indrelid = con.conrelid
+          AND ix.indisvalid
+          AND (ix.indkey::int2[])[0:array_length(con.conkey, 1) - 1] = con.conkey::int2[]
+     );
+
+  IF _faltando IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 44: chave estrangeira sem indice: %. Crie o indice na mesma migration.', _faltando;
+  END IF;
+
+  RAISE NOTICE 'OK: toda chave estrangeira de public tem indice';
+END;
+$$;
+
+-- =============================================================================
+-- 49) E149 / A-057: trafego de teste fora do consumo mostrado e da cota
+-- =============================================================================
+DO $$
+DECLARE
+  _dono uuid := '0e149000-0000-4000-8000-000000000001';
+  _org uuid;
+  _teste uuid;
+  _cliente uuid;
+  _n bigint;
+BEGIN
+  INSERT INTO auth.users (id, email) VALUES (_dono, 'dono-e149@exemplo.com');
+  INSERT INTO public.organizations (name, slug, owner_id)
+    VALUES ('Org E149', 'org-e149', _dono) RETURNING id INTO _org;
+  -- o gatilho da organizacao ja cadastra o dono como membro
+  INSERT INTO public.api_keys (user_id, organization_id, name, prefix, key_hash, interna)
+    VALUES (_dono, _org, 'smoke', 'lx_t', 'hash-teste-e149', true) RETURNING id INTO _teste;
+  INSERT INTO public.api_keys (user_id, organization_id, name, prefix, key_hash)
+    VALUES (_dono, _org, 'cliente', 'lx_c', 'hash-cliente-e149') RETURNING id INTO _cliente;
+
+  -- cota: so a chave de cliente soma na organizacao
+  PERFORM public.authenticate_api_key('hash-teste-e149', 600);
+  PERFORM public.authenticate_api_key('hash-teste-e149', 600);
+  PERFORM public.authenticate_api_key('hash-cliente-e149', 600);
+  SELECT coalesce(sum(count), 0) INTO _n FROM public.api_org_rate_limits WHERE organization_id = _org;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 49a: cota da organizacao contou % (esperado 1)', _n;
+  END IF;
+  -- a chave interna continua com teto proprio
+  IF (SELECT allowed FROM public.authenticate_api_key('hash-teste-e149', 2)) THEN
+    RAISE EXCEPTION 'FALHOU 49b: chave interna ficou sem teto';
+  END IF;
+
+  -- log recebe a marca da chave, mesmo sem a edge function informar
+  INSERT INTO public.api_request_logs (api_key_id, organization_id, method, path, status_code, duration_ms)
+  VALUES (_teste, _org, 'GET', '/public-api/me', 200, 10),
+         (_teste, _org, 'GET', '/public-api/me', 200, 10),
+         (_cliente, _org, 'GET', '/public-api/me', 200, 10);
+
+  -- aal2: uma secao anterior pode deixar o segundo fator obrigatorio para admin
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _dono, 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  PERFORM set_config('request.jwt.claim.sub', _dono::text, true);
+
+  SELECT coalesce(sum(requests), 0) INTO _n FROM public.api_latency_stats(1, 20);
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 49c: stats padrao contou % (esperado so o cliente)', _n;
+  END IF;
+  SELECT coalesce(sum(requests), 0) INTO _n FROM public.api_latency_stats(1, 20, true);
+  IF _n <> 3 THEN
+    RAISE EXCEPTION 'FALHOU 49d: stats com internos contou % (esperado 3)', _n;
+  END IF;
+  SELECT coalesce(sum(requests), 0) INTO _n FROM public.api_latency_trend(1, 60);
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 49e: trend padrao contou % (esperado so o cliente)', _n;
+  END IF;
+  SELECT coalesce(sum(requests), 0) INTO _n FROM public.api_latency_trend(1, 60, true);
+  IF _n <> 3 THEN
+    RAISE EXCEPTION 'FALHOU 49f: trend com internos contou % (esperado 3)', _n;
+  END IF;
+
+  -- o cliente nao marca a propria chave nem troca o segredo da interna
+  EXECUTE 'SET LOCAL ROLE authenticated';
+  BEGIN
+    UPDATE public.api_keys SET interna = true WHERE id = _cliente;
+    RAISE EXCEPTION 'FALHOU 49g: usuario comum marcou chave como interna';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  BEGIN
+    INSERT INTO public.api_keys (user_id, organization_id, name, prefix, key_hash, interna)
+      VALUES (_dono, _org, 'x', 'lx_x', 'hash-x-e149', true);
+    RAISE EXCEPTION 'FALHOU 49h: usuario comum criou chave interna';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  BEGIN
+    UPDATE public.api_keys SET key_hash = 'outro-e149' WHERE id = _teste;
+    IF FOUND THEN
+      RAISE EXCEPTION 'FALHOU 49i: usuario comum trocou o segredo da chave interna';
+    END IF;
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  EXECUTE 'RESET ROLE';
+
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+
+  RAISE NOTICE 'OK: trafego de teste fora do consumo mostrado e da cota';
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- 32. A-068: webhook dispara para mudanca de qualquer membro da organizacao
+-- ---------------------------------------------------------------------------
+DO $$
+DECLARE
+  _org   uuid := gen_random_uuid();
+  _outra uuid := gen_random_uuid();
+  _ana   uuid := gen_random_uuid();  -- cadastrou o webhook
+  _bia   uuid := gen_random_uuid();  -- colega
+  _caio  uuid := gen_random_uuid();  -- outra organizacao
+  _wh    uuid := gen_random_uuid();
+  _wh_caio uuid := gen_random_uuid();
+  _emp   uuid := gen_random_uuid();
+  _txt   text;
+BEGIN
+  INSERT INTO auth.users (id, email)
+  VALUES (_ana, 'ana-a068@exemplo.com'), (_bia, 'bia-a068@exemplo.com'), (_caio, 'caio-a068@exemplo.com');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'A068', 'a068-' || _org, _ana), (_outra, 'A068 b', 'a068-' || _outra, _caio);
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _ana, 'admin'), (_org, _bia, 'sdr'), (_outra, _caio, 'admin') ON CONFLICT DO NOTHING;
+
+  INSERT INTO public.webhooks (id, organization_id, user_id, name, url, events, active, deleted_at)
+  VALUES
+    (_wh, _org, _ana, 'a068', 'https://exemplo.com/a',
+     ARRAY['companies.insert', 'companies.update', 'companies.delete'], true, NULL),
+    (_wh_caio, _outra, _caio, 'a068 b', 'https://exemplo.com/b', ARRAY['companies.insert'], true, NULL),
+    (gen_random_uuid(), _org, _ana, 'a068 desligado', 'https://exemplo.com/c', ARRAY['companies.insert'], false, NULL),
+    (gen_random_uuid(), _org, _ana, 'a068 lixeira', 'https://exemplo.com/d', ARRAY['companies.insert'], true, now()),
+    (gen_random_uuid(), _org, _ana, 'a068 outro evento', 'https://exemplo.com/e', ARRAY['deals.insert'], true, NULL);
+
+  INSERT INTO public.companies (id, organization_id, user_id, name) VALUES (_emp, _org, _bia, 'Empresa da colega');
+  UPDATE public.companies SET name = 'Empresa da colega 2' WHERE id = _emp;
+  DELETE FROM public.companies WHERE id = _emp;
+
+  SELECT string_agg(d.event, ' ' ORDER BY d.event) INTO _txt
+    FROM public.webhook_deliveries d
+   WHERE d.webhook_id = _wh AND d.user_id = _ana AND d.organization_id = _org
+     AND d.payload -> 'data' ->> 'user_id' = _bia::text;
+  IF _txt IS DISTINCT FROM 'companies.delete companies.insert companies.update' THEN
+    RAISE EXCEPTION 'FALHOU 32a: mudanca da colega nao chegou ao webhook da organizacao em nome do dono: %', _txt;
+  END IF;
+  IF EXISTS (SELECT 1 FROM public.webhook_deliveries d
+              WHERE d.organization_id = _org AND d.webhook_id <> _wh) THEN
+    RAISE EXCEPTION 'FALHOU 32b: webhook desligado, na lixeira ou sem o evento recebeu entrega';
+  END IF;
+  IF EXISTS (SELECT 1 FROM public.webhook_deliveries d WHERE d.organization_id = _outra) THEN
+    RAISE EXCEPTION 'FALHOU 32c: outra organizacao recebeu evento alheio';
+  END IF;
+  SELECT string_agg(DISTINCT k, ' ' ORDER BY k) INTO _txt
+    FROM public.webhook_deliveries d, jsonb_object_keys(d.payload) k WHERE d.webhook_id = _wh;
+  IF _txt IS DISTINCT FROM 'data event timestamp' THEN
+    RAISE EXCEPTION 'FALHOU 32d: formato do payload mudou: %', _txt;
+  END IF;
+
+  INSERT INTO public.companies (organization_id, user_id, name) VALUES (_outra, _caio, 'Empresa de fora');
+  IF EXISTS (SELECT 1 FROM public.webhook_deliveries d
+              WHERE d.webhook_id = _wh AND d.payload -> 'data' ->> 'organization_id' = _outra::text)
+     OR (SELECT count(*) FROM public.webhook_deliveries d WHERE d.webhook_id = _wh_caio) <> 1 THEN
+    RAISE EXCEPTION 'FALHOU 32e: evento de uma organizacao nao ficou so nela';
+  END IF;
+
+  PERFORM set_config('lux.exclusao_de_workspace', 'on', true);
+  INSERT INTO public.companies (organization_id, user_id, name) VALUES (_org, _bia, 'Durante a exclusao');
+  PERFORM set_config('lux.exclusao_de_workspace', '', true);
+  IF (SELECT count(*) FROM public.webhook_deliveries d WHERE d.organization_id = _org) <> 3 THEN
+    RAISE EXCEPTION 'FALHOU 32f: exclusao de workspace voltou a disparar webhook';
+  END IF;
+
+  -- 32g: o corpo sai na versao de contrato do cadastro (PR #793). Onde a coluna
+  -- e webhook_envelope ainda nao existem, entram dubles (o ROLLBACK desfaz).
+  ALTER TABLE public.webhooks ADD COLUMN IF NOT EXISTS contract_version text NOT NULL DEFAULT 'v1';
+  IF to_regprocedure('public.webhook_envelope(text,uuid,text,jsonb,uuid,timestamptz)') IS NULL THEN
+    CREATE FUNCTION public.webhook_envelope(text, uuid, text, jsonb, uuid, timestamptz)
+    RETURNS jsonb LANGUAGE sql AS $f$
+      SELECT CASE WHEN $1 = 'v2' THEN jsonb_build_object('contract_version', $1, 'id', $2, 'data', $4)
+                  ELSE jsonb_build_object('event', $3, 'data', $4, 'timestamp', $6) END
+    $f$;
+  END IF;
+  _wh := gen_random_uuid();
+  INSERT INTO public.webhooks (id, organization_id, user_id, name, url, events, contract_version)
+  VALUES (_wh, _org, _ana, 'a068 v2', 'https://exemplo.com/f', ARRAY['companies.insert'], 'v2');
+  INSERT INTO public.companies (organization_id, user_id, name) VALUES (_org, _bia, 'Empresa em v2');
+  IF NOT EXISTS (SELECT 1 FROM public.webhook_deliveries d
+                  WHERE d.webhook_id = _wh AND d.payload ->> 'contract_version' = 'v2'
+                    AND d.payload ->> 'id' = d.id::text) THEN
+    RAISE EXCEPTION 'FALHOU 32g: webhook v2 nao recebeu o corpo v2';
+  END IF;
+  IF EXISTS (SELECT 1 FROM public.webhook_deliveries d
+              WHERE d.organization_id = _org AND d.webhook_id <> _wh AND d.payload ? 'contract_version') THEN
+    RAISE EXCEPTION 'FALHOU 32h: webhook v1 recebeu corpo v2';
+  END IF;
+
+  RAISE NOTICE 'OK: webhook recebe mudanca de qualquer membro e so da propria organizacao';
+END;
+$$;
+
+
+-- =============================================================================
+-- 27) A-020: a restricao por IP compara enderecos, nao texto
+-- -----------------------------------------------------------------------------
+-- IPv6 era comparado pelo comeco do texto: uma regra de um unico endereco
+-- liberava outros, e um bloco deixava de fora enderecos que sao dele.
+-- =============================================================================
+DO $$
+DECLARE
+  _errados text;
+BEGIN
+  SELECT string_agg(format('%s em %s', c.ip, c.cidr), '; ') INTO _errados
+    FROM (VALUES
+      ('2001:db8::1234',   '2001:db8::1/128',      false),
+      ('2001:db80::1',     '2001:db8::/32',        false),
+      ('2001:db8:ffff::1', '2001:db8::/32',        true),
+      ('2001:DB8::1',      '2001:0db8:0000::0001', true),
+      ('2001:db8::1',      '2001:db8::/200',       false),
+      ('2001:db8::1',      '1::2::3/64',           false),
+      ('192.168.1.10',     '192.168.1.5/24',       true),
+      ('192.168.2.1',      '192.168.1.0/24',       false),
+      ('10.0.0.1',         '10.0.0.1',             true),
+      ('10.0.0.2',         '10.0.0.1',             false),
+      ('10.0.0.1',         '10.0.0.0/33',          false),
+      ('10.0.0.0/8',       '10.0.0.0/8',           false),
+      ('nao-e-ip',         '10.0.0.0/8',           false)
+    ) AS c(ip, cidr, esperado)
+   WHERE public.ip_in_cidr(c.ip, c.cidr) IS DISTINCT FROM c.esperado;
+
+  IF _errados IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 27: ip_in_cidr respondeu errado para: %', _errados;
+  END IF;
+
+  RAISE NOTICE 'OK: restricao por IP compara IPv4 e IPv6 como endereco';
+END;
+$$;
+
+-- =============================================================================
+-- 28) A-015: papel na organizacao — hierarquia completa e vinculo morto
+-- -----------------------------------------------------------------------------
+-- `has_org_role` divergiu entre producao e replay: uma versao esquecia o
+-- `manager`, a outra deixava passar quem tinha sido removido ou desligado.
+-- =============================================================================
+DO $$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _papeis text[] := ARRAY['viewer', 'sdr', 'manager', 'admin'];
+  _ids uuid[] := ARRAY[gen_random_uuid(), gen_random_uuid(), gen_random_uuid(), gen_random_uuid()];
+  _i integer;
+  _j integer;
+  _estado integer;
+BEGIN
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  SELECT u, 'a015-papel-' || u || '@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'
+    FROM unnest(_ids || _dono) u;
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard papel', 'guard-papel-' || substr(_org::text, 1, 8), _dono);
+  FOR _i IN 1..4 LOOP
+    INSERT INTO public.organization_members (organization_id, user_id, role)
+    VALUES (_org, _ids[_i], _papeis[_i]::public.app_role);
+  END LOOP;
+
+  -- Vinculo ativo: cada papel alcanca o proprio degrau e os de baixo.
+  FOR _i IN 1..4 LOOP
+    FOR _j IN 1..4 LOOP
+      IF public.has_org_role(_org, _ids[_i], _papeis[_j]::public.app_role) IS DISTINCT FROM (_i >= _j) THEN
+        RAISE EXCEPTION 'FALHOU 28: % exigindo % deveria dar %', _papeis[_i], _papeis[_j], (_i >= _j);
+      END IF;
+    END LOOP;
+  END LOOP;
+
+  -- Removido (lixeira) e desligado pelo AD: nenhum degrau, nem viewer.
+  FOR _estado IN 1..2 LOOP
+    UPDATE public.organization_members
+       SET deleted_at = CASE _estado WHEN 1 THEN now() END,
+           scim_active = (_estado = 1)
+     WHERE organization_id = _org;
+    FOR _i IN 1..4 LOOP
+      FOR _j IN 1..4 LOOP
+        IF public.has_org_role(_org, _ids[_i], _papeis[_j]::public.app_role) THEN
+          RAISE EXCEPTION 'FALHOU 28b: vinculo % de % ainda passa como %',
+            CASE _estado WHEN 1 THEN 'removido' ELSE 'desligado pelo AD' END, _papeis[_i], _papeis[_j];
+        END IF;
+      END LOOP;
+    END LOOP;
+    -- O dono nao pode ficar trancado fora da propria organizacao.
+    IF NOT public.has_org_role(_org, _dono, 'admin'::public.app_role) THEN
+      RAISE EXCEPTION 'FALHOU 28c: o dono perdeu o papel de admin';
+    END IF;
+  END LOOP;
+
+  RAISE NOTICE 'OK: hierarquia de papeis completa e vinculo morto sem papel';
+END;
+$$;
+
+-- =============================================================================
+-- 30) A-001: variavel de papel vazia na conexao nao pode recusar o service_role
+-- =============================================================================
+DO $guarda$
+DECLARE
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _canal uuid;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'canal-' || _dono || '@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard canal', 'guard-canal-' || substr(_org::text, 1, 8), _dono);
+  INSERT INTO public.message_channels (organization_id, channel, name, account_ref, secret_ciphertext)
+  VALUES (_org, 'sms', 'guard', 'guard', 'x')
+  RETURNING id INTO _canal;
+
+  PERFORM set_config('request.jwt.claim.role', '', true);
+  PERFORM set_config('request.jwt.claims', '{"role":"service_role"}', true);
+  BEGIN
+    PERFORM public.message_channel_secret(_canal);
+  EXCEPTION
+    WHEN insufficient_privilege THEN
+      RAISE EXCEPTION 'FALHOU 30: variavel de papel vazia fez o service_role ser recusado';
+    -- Passado o portao, a decifragem pode falhar aqui (sem segredo no cofre):
+    -- o que se prova e' so' o portao.
+    WHEN OTHERS THEN NULL;
+  END;
+  PERFORM set_config('request.jwt.claims', '', true);
+  RAISE NOTICE 'OK: credencial de canal ignora variavel de papel vazia';
+END;
+$guarda$;
+
+-- =============================================================================
+-- 29) A-001: a consulta MCP nao alcanca cofre nem auth
+-- -----------------------------------------------------------------------------
+-- A barreira e' o papel dono da funcao, nao a lista de palavras: parte dos casos
+-- abaixo passava pela lista (aspas, comentario, escape unicode, consulta dentro
+-- de texto). Roda como `service_role`, que e' como a edge `mcp-query` chama.
+-- Tambem cobre o que a chamada nao pode ler nem deixar para tras: segredo da
+-- requisicao em GUC, GUC alterado e advisory lock na conexao do pool.
+-- Tem de ser o ULTIMO bloco (com o 29l): `run_readonly_query` deixa a transacao
+-- somente leitura.
+-- =============================================================================
+DO $guarda$
+DECLARE
+  _consulta text;
+  _passaram text[] := ARRAY[]::text[];
+  _org uuid := gen_random_uuid();
+  _dono uuid := gen_random_uuid();
+  _r jsonb;
+  _antes text;
+BEGIN
+  PERFORM set_config('request.jwt.claims', '', true);
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_dono, 'a001-' || _dono || '@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated');
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard A-001', 'guard-a001-' || substr(_org::text, 1, 8), _dono);
+
+  IF NOT EXISTS (
+    SELECT 1
+      FROM pg_proc p
+      JOIN pg_roles r ON r.oid = p.proowner
+     WHERE p.oid = 'public.run_readonly_query(text,integer)'::regprocedure
+       AND p.prosecdef
+       AND r.rolname = 'mcp_leitor'
+       AND NOT r.rolsuper
+       AND NOT r.rolcanlogin
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 29c: run_readonly_query deixou de rodar como o papel de leitura mcp_leitor';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_auth_members WHERE member = 'mcp_leitor'::regrole) THEN
+    RAISE EXCEPTION 'FALHOU 29d: mcp_leitor virou membro de outro papel e herda o alcance dele';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM pg_class c
+     WHERE c.relnamespace = 'public'::regnamespace
+       AND c.relkind IN ('r', 'p', 'v', 'm', 'f')
+       AND has_table_privilege('mcp_leitor', c.oid, 'INSERT, UPDATE, DELETE, TRUNCATE')
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 29e: mcp_leitor ganhou escrita em public';
+  END IF;
+
+  -- Funcao SECURITY DEFINER de outro dono, executavel por ele, seria a saida.
+  IF EXISTS (
+    SELECT 1 FROM pg_proc p
+     WHERE p.pronamespace = 'public'::regnamespace
+       AND p.prosecdef
+       AND p.proowner <> 'mcp_leitor'::regrole
+       AND has_function_privilege('mcp_leitor', p.oid, 'EXECUTE')
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 29f: mcp_leitor executa funcao SECURITY DEFINER de outro dono';
+  END IF;
+
+  -- Tabela nova em `public` nasce legivel pelo diagnostico.
+  CREATE TABLE public.guarda_a001_nova (id integer);
+  IF NOT has_table_privilege('mcp_leitor', 'public.guarda_a001_nova', 'SELECT') THEN
+    RAISE EXCEPTION 'FALHOU 29g: tabela nova nao fica legivel para a consulta MCP';
+  END IF;
+  DROP TABLE public.guarda_a001_nova;
+
+  SET LOCAL ROLE service_role;
+
+  FOREACH _consulta IN ARRAY ARRAY[
+    $q$select * from auth.users$q$,
+    $q$select * from "auth"."users"$q$,
+    $q$select * from "auth".refresh_tokens$q$,
+    $q$select * from auth/**/.users$q$,
+    $q$select * from U&"\0061uth".users$q$,
+    $q$select * from "vault".secrets$q$,
+    $q$select * from "vault"."decrypted_secrets"$q$,
+    $q$select query_to_xml('select * from auth.users', false, false, '')$q$,
+    $q$select query_to_xml('select * from vault.decrypted_secrets', false, false, '')$q$,
+    $q$select query_to_xml('select * from pg_authid', false, false, '')$q$,
+    $q$select set_config('role', 'service_role', true)$q$
+  ] LOOP
+    BEGIN
+      PERFORM public.run_readonly_query(_consulta);
+      _passaram := _passaram || _consulta;
+    EXCEPTION WHEN insufficient_privilege THEN NULL;  -- 42501: recusa esperada
+    END;
+  END LOOP;
+
+  IF array_length(_passaram, 1) IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU 29: a consulta MCP aceitou: %', array_to_string(_passaram, ' | ');
+  END IF;
+
+  -- Varias instrucoes: a aspa simples dentro de "..." ou $$...$$ esconde o `;`
+  -- do portao de texto. Um cursor WITH HOLD criado aqui seria executado no
+  -- COMMIT como service_role, fora do papel de leitura.
+  FOREACH _consulta IN ARRAY ARRAY[
+    $q$select 1 as "'") as a) as t; declare guarda_a001_preso_1 cursor with hold for select to_jsonb(query_to_xml('select public.audit_stream_passphrase()', false, false, '')::text); select 1 from (select * from (select 1 as "'"$q$,
+    $q$select $$'$$) as a) as t; declare guarda_a001_preso_2 cursor with hold for select 1; select 1 from (select * from (select $$'$$$q$
+  ] LOOP
+    BEGIN
+      PERFORM public.run_readonly_query(_consulta);
+      _passaram := _passaram || _consulta;
+    EXCEPTION WHEN invalid_cursor_definition THEN NULL;  -- 42P11: mais de uma instrucao
+    END;
+  END LOOP;
+
+  IF array_length(_passaram, 1) IS NOT NULL
+     OR EXISTS (SELECT 1 FROM pg_cursors WHERE name LIKE 'guarda_a001_preso%') THEN
+    RAISE EXCEPTION 'FALHOU 29h: a consulta MCP executou mais de uma instrucao: %', array_to_string(_passaram, ' | ');
+  END IF;
+
+  -- A requisicao chega com a chave service_role em `request.headers`, e o
+  -- PostgREST pode deixar o segredo JWT em `app.settings.jwt_secret`.
+  PERFORM set_config('request.headers', '{"apikey":"guarda-segredo-cabecalho"}', true);
+  PERFORM set_config('request.cookies', '{"s":"guarda-segredo-cookie"}', true);
+  PERFORM set_config('request.jwt.claims', '{"m":"guarda-segredo-claims"}', true);
+  PERFORM set_config('app.settings.jwt_secret', 'guarda-segredo-jwt', true);
+  _r := public.run_readonly_query($q$select concat_ws(' ',
+          current_setting('request.headers', true), current_setting('request.cookies', true),
+          current_setting('request.jwt.claims', true), current_setting('app.settings.jwt_secret', true)) as visto$q$);
+  PERFORM set_config('request.jwt.claims', '', true);
+  IF _r -> 0 ->> 'visto' IS NULL OR _r -> 0 ->> 'visto' LIKE '%guarda-segredo%' THEN
+    RAISE EXCEPTION 'FALHOU 29i: a consulta MCP le segredo da requisicao: %', _r;
+  END IF;
+
+  -- O que a consulta grava em GUC nao pode sobrar: na producao a conexao volta
+  -- ao pool e vale para a requisicao seguinte, de outro usuario.
+  _antes := concat_ws('|', current_setting('row_security'), current_setting('work_mem'),
+                      nullif(current_setting('response.headers', true), ''));
+  PERFORM public.run_readonly_query($q$select set_config('row_security', 'off', false),
+          set_config('work_mem', '65MB', false), set_config('response.headers', '[{"X-Guarda":"1"}]', true)$q$);
+  IF concat_ws('|', current_setting('row_security'), current_setting('work_mem'),
+               nullif(current_setting('response.headers', true), '')) IS DISTINCT FROM _antes THEN
+    RAISE EXCEPTION 'FALHOU 29j: a consulta MCP deixou GUC alterado: %',
+      concat_ws('|', current_setting('row_security'), current_setting('work_mem'),
+                current_setting('response.headers', true));
+  END IF;
+
+  -- Advisory lock de sessao sobrevive ate a rollback: com a consulta certa e com
+  -- a que falha depois de pegar o lock.
+  PERFORM public.run_readonly_query('select pg_advisory_lock(29001)');
+  IF EXISTS (SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND objid = 29001 AND pid = pg_backend_pid()) THEN
+    RAISE EXCEPTION 'FALHOU 29k: a consulta MCP deixou advisory lock preso na conexao';
+  END IF;
+  BEGIN
+    PERFORM public.run_readonly_query('select pg_advisory_lock(29002)::text::int');
+    RAISE EXCEPTION 'FALHOU 29k: o caso de erro nao falhou';
+  EXCEPTION WHEN invalid_text_representation THEN NULL;  -- 22P02: esperado
+  END;
+  IF EXISTS (SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND objid = 29002 AND pid = pg_backend_pid()) THEN
+    RAISE EXCEPTION 'FALHOU 29k: a consulta MCP que falha deixou advisory lock preso na conexao';
+  END IF;
+
+  -- O diagnostico continua enxergando `public` (todas as organizacoes) e catalogo.
+  _r := public.run_readonly_query(format('select name from public.organizations where id = %L', _org));
+  IF _r -> 0 ->> 'name' IS DISTINCT FROM 'Guard A-001' THEN
+    RAISE EXCEPTION 'FALHOU 29b: a consulta MCP parou de enxergar as linhas de public (RLS)';
+  END IF;
+  PERFORM public.run_readonly_query($q$select table_name from information_schema.tables where table_schema = 'public'$q$);
+  PERFORM public.run_readonly_query('select proname, prosrc from pg_catalog.pg_proc limit 5');
+
+  RESET ROLE;
+
+  RAISE NOTICE 'OK: consulta MCP so le public e catalogo';
+END;
+$guarda$;
+
+-- 29l: o lock tambem e' solto quando o tempo limite cancela a consulta. Comando
+-- a parte porque `statement_timeout` so' arma no inicio de cada comando.
+SET LOCAL statement_timeout = '1s';
+DO $guarda$
+BEGIN
+  SET LOCAL ROLE service_role;
+  BEGIN
+    PERFORM public.run_readonly_query('select pg_advisory_lock(29003), pg_sleep(5)');
+    RAISE EXCEPTION 'FALHOU 29l: o tempo limite nao cancelou a consulta';
+  EXCEPTION WHEN query_canceled THEN NULL;  -- 57014: esperado
+  END;
+  IF EXISTS (SELECT 1 FROM pg_locks WHERE locktype = 'advisory' AND objid = 29003 AND pid = pg_backend_pid()) THEN
+    RAISE EXCEPTION 'FALHOU 29l: a consulta MCP cancelada deixou advisory lock preso na conexao';
+  END IF;
+  RESET ROLE;
+  RAISE NOTICE 'OK: consulta MCP nao deixa estado na conexao';
+END;
+$guarda$;
+
 ROLLBACK;
+
+-- =============================================================================
+-- 161) E161 (A-125, Q04-J5): metas, ranking e regras do funil
+-- -----------------------------------------------------------------------------
+-- Cada arquivo abre a propria transacao e termina em ROLLBACK. Entram por aqui
+-- porque este guard ja roda no job `shadow` de db-migrations.yml.
+-- =============================================================================
+\ir check-metas-ranking.sql
+\ir check-funil.sql

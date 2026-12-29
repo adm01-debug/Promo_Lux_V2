@@ -243,10 +243,50 @@ graph LR
 - **Escopo — NÃO fazer:** Não mudar escopo de conta já conectada sem avisar quem conectou.
 - **Arquivos/objetos esperados:** `supabase/functions/email-poll-replies/index.ts`, `supabase/functions/email-oauth-connect/index.ts`, `docs/LGPD-DPA.md`, `docs/LGPD-DPIA.md`.
 - **Checklist de conclusão:**
-  - [ ] Lista de chamadas da função e do escopo que cada uma exige anexada
-  - [ ] Resultado registrado no plano + decisão de fluxo (seguir / fechar item)
+  - [x] Lista de chamadas da função e do escopo que cada uma exige anexada
+  - [x] Resultado registrado no plano + decisão de fluxo (seguir / fechar item)
   - [ ] Matriz atualizada: parte desta etapa feita em DLG-DPA-S4-3
 - **Evidência a anexar:** saída das leituras, com data · **Rollback:** não se aplica: só leitura · **Se travar:** registrar aqui e parar (regra 11).
+
+#### Resultado (2026-12-27)
+
+**Decisão de fluxo: seguir para a E067** (depende da D19). Nenhuma chamada pede o corpo inteiro da mensagem.
+Medido por leitura do código; nenhuma chamada real foi feita ao Google ou à Microsoft.
+
+| Chamada (arquivo:linha) | Lê conteúdo? | Escopo pedido hoje | O que a chamada exige |
+| --- | --- | --- | --- |
+| Gmail: listar mensagens com `q=` (`email-poll-replies/index.ts:345`) | não (só ids) | `gmail.readonly` | `gmail.readonly`: `q` é recusado com `gmail.metadata` |
+| Gmail: ler mensagem com `format=metadata` (`email-poll-replies/index.ts:354`) | cabeçalhos e `snippet` (trecho do texto) | `gmail.readonly` | `gmail.metadata` atende |
+| Outlook: listar a caixa de entrada (`email-poll-replies/index.ts:389`) | cabeçalhos e `bodyPreview` (trecho do texto) | `Mail.Read` | `Mail.Read`, porque pede `bodyPreview` |
+| Gmail e Outlook: enviar (`campaign-dispatch`, `_shared/email-da-organizacao.ts`) | não | `gmail.send` / `Mail.Send` | os mesmos |
+| Google: perfil ao conectar (`email-oauth-callback/index.ts:102`) | não | `userinfo.email`, `openid` | os mesmos |
+| Microsoft: perfil ao conectar, `/me` (`email-oauth-callback/index.ts:119`) | não | `User.Read` **não é pedido** | `User.Read` (NÃO VERIFICADO: pode vir do registro do app no Azure) |
+| Google Agenda: criar, alterar e ler evento na agenda principal (`calendar-sync/index.ts:417,445,471`) | evento | `calendar.events` | `calendar.events.owned` atende (menor) |
+| Outlook Agenda: as mesmas três (`calendar-sync/index.ts:418,446,472`) | evento | `Calendars.ReadWrite` | o mesmo |
+
+A renovação de token não pede escopo novo. As duas leituras gravam `_body: null`.
+
+Para a E067:
+
+- Gmail só troca para `gmail.metadata` **junto com código**: tirar o `q=`, listar por `labelIds=INBOX` e filtrar a
+  data na função (ou usar `history.list`). Com o escopo trocado e o código como está, a leitura falha.
+- Com `gmail.metadata` o `snippet` pode não vir (NÃO VERIFICADO); a tela já esconde o trecho vazio.
+- Outlook: `Mail.ReadBasic` só serve sem o `bodyPreview`, e falta provar que `internetMessageHeaders` continua
+  vindo (NÃO VERIFICADO).
+- Acredita-se que `gmail.metadata` também seja escopo "restrito" no Google, com a mesma verificação do
+  `gmail.readonly` (NÃO VERIFICADO).
+- Produção: `email_accounts` com 0 linhas no retrato de 2026-12-27; não há conta conectada a avisar.
+
+Fontes: escopos do Google nos arquivos `gmail.v1.json` (revisão 20261201) e `calendar.v3.json` (20261030) do
+pacote `google-api-python-client` 2.204.1. Microsoft: NÃO VERIFICADO na documentação (`learn.microsoft.com`
+bloqueado pela rede da sessão).
+
+Achados fora do escopo, que afetam o teste "respostas continuam sendo achadas" da E067:
+
+- O envio grava o `Message-ID` com `<>` (`campaign-dispatch/index.ts:1064`) e a leitura procura sem
+  (`normalizeMsgId`): o casamento por cabeçalho nunca acontece; no Gmail só resta o `thread_id`.
+- O envio pelo Outlook não grava identificador nenhum (`sendOutlook` devolve tudo nulo): nenhuma resposta do
+  Outlook é reconhecida hoje.
 
 ### E067 — Separar a agenda e reduzir a permissão pedida ao conectar e-mail
 

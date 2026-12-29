@@ -1,9 +1,12 @@
 # Template de Migration (sem credenciais)
 
-Este fluxo **não usa** `SERVICE_ROLE_KEY` nem `DB_URL`. A migration é gerada como
-arquivo SQL versionado e aplicada pelo canal interno do Lovable Cloud (ou pelo
-`supabase db push` no CI, que autentica via `SUPABASE_ACCESS_TOKEN` + `PROJECT_REF`
-guardados em GitHub Environments — nunca em código).
+> **Merge na `main` = migration em produção.** Quem aplica é o **Supabase Branching** (integração do
+> Supabase com o GitHub) no próprio merge; o job `apply` do `db-migrations.yml` é só recuperação manual. Não
+> existe "depois eu aplico": o merge é a aplicação, por isso a PR com migration é do dono. Fluxo em
+> [`migrations.md`](migrations.md).
+
+Este fluxo **não usa** `SERVICE_ROLE_KEY` nem `DB_URL` para aplicar. A migration é um arquivo SQL versionado
+em `supabase/migrations/`, criado com `npm run db:new -- <slug>`.
 
 ## Como pedir
 
@@ -44,10 +47,23 @@ CREATE POLICY "<tabela>_select_org" ON public.<tabela>
   FOR SELECT TO authenticated
   USING (public.is_org_member(organization_id, auth.uid()));
 
-CREATE POLICY "<tabela>_write_org" ON public.<tabela>
-  FOR ALL TO authenticated
+-- escrita que exige só ser membro (inclui viewer; se ele não pode escrever, use
+-- has_org_role(..., 'sdr')). Não use FOR ALL aqui: políticas permissivas
+-- se somam (OR), e um FOR ALL de membro liberaria também o DELETE.
+CREATE POLICY "<tabela>_insert_org" ON public.<tabela>
+  FOR INSERT TO authenticated
+  WITH CHECK (public.is_org_member(organization_id, auth.uid()));
+
+CREATE POLICY "<tabela>_update_org" ON public.<tabela>
+  FOR UPDATE TO authenticated
   USING (public.is_org_member(organization_id, auth.uid()))
   WITH CHECK (public.is_org_member(organization_id, auth.uid()));
+
+-- exclusão que exige papel de admin: (organization_id, auth.uid(), papel mínimo)
+
+CREATE POLICY "<tabela>_admin_org" ON public.<tabela>
+  FOR DELETE TO authenticated
+  USING (public.has_org_role(organization_id, auth.uid(), 'admin'));
 
 CREATE TRIGGER trg_<tabela>_updated_at
   BEFORE UPDATE ON public.<tabela>
@@ -68,6 +84,7 @@ ALTER TABLE public.<tabela> ALTER COLUMN <coluna> SET NOT NULL;
 ```
 
 Regras:
+
 - Regras que dependem de tempo (`expire_at > now()`) vão em **trigger**, nunca em `CHECK`.
 - `DROP COLUMN` exige verificar antes se alguma Edge Function ou hook lê a coluna.
 - Colunas `GENERATED ALWAYS` nunca entram em `INSERT`/`UPDATE` do código.
@@ -89,6 +106,16 @@ REVOKE ALL ON FUNCTION public.<fn>(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.<fn>(uuid) TO authenticated;
 ```
 
+## As duas listas obrigatórias
+
+| Lista                                           | Quando atualizar                                |
+| ----------------------------------------------- | ----------------------------------------------- |
+| `scripts/sql/security-definer-allowlist.txt`    | função `SECURITY DEFINER` executável por `anon` |
+| `scripts/sql/service-role-missing-baseline.txt` | tabela nova que fica `service_role`-only        |
+
+`security-definer-allowlist.txt` não pode citar função que já não é exposta — `check-security-definer.sh`
+falha nos dois sentidos (exposta sem estar na lista e listada sem estar exposta).
+
 ## Verificação local antes do push
 
 ```bash
@@ -99,10 +126,10 @@ npm run db:plan      # dry-run contra o alvo linkado
 
 ## O que nunca aparece aqui
 
-| Item | Onde vive |
-|---|---|
-| `SERVICE_ROLE_KEY` | Apenas em Edge Functions, via `Deno.env.get`. Inacessível ao agente e ao repo. |
-| `DB_URL` / senha do Postgres | Não utilizada neste fluxo. |
-| `SUPABASE_ACCESS_TOKEN` | GitHub Environment secret, consumido só pelo job de CI. |
+| Item                         | Onde vive                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------ |
+| `SERVICE_ROLE_KEY`           | Apenas em Edge Functions, via `Deno.env.get`. Inacessível ao agente e ao repo. |
+| `DB_URL` / senha do Postgres | Não utilizada neste fluxo.                                                     |
+| `SUPABASE_ACCESS_TOKEN`      | Secret do GitHub, consumido só pelo CI.                                        |
 
 Nenhum desses valores é impresso em log, commitado ou exposto em endpoint.

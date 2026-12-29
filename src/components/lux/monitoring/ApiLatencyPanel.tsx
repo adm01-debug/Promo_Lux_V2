@@ -88,7 +88,8 @@ function LatencyRow({ stat }: LatencyRowProps) {
 export function ApiLatencyPanel() {
   const [hours, setHours] = useState(24);
   const { data, isLoading, isError, refetch, isFetching } = useApiLatency(hours);
-  const { data: trend } = useApiLatencyTrend(hours);
+  const { data: trend, refetch: refetchTrend } = useApiLatencyTrend(hours);
+  const { data: trendComTeste, refetch: refetchComTeste } = useApiLatencyTrend(hours, 60, true);
   const trendPoints = trend ?? [];
 
   const stats = data ?? [];
@@ -96,6 +97,11 @@ export function ApiLatencyPanel() {
   const totalReq = stats.reduce((s, r) => s + r.requests, 0);
   const totalErr = stats.reduce((s, r) => s + r.errors, 0);
   const overallErrRate = totalReq > 0 ? ((100 * totalErr) / totalReq).toFixed(2) : "0.00";
+  // Totais pela série temporal, que não corta rotas como o `_limit` das estatísticas.
+  const somaReq = (pontos: { requests: number }[]) => pontos.reduce((s, p) => s + p.requests, 0);
+  const reqClientes = trend ? somaReq(trend) : null;
+  const reqTeste =
+    trendComTeste && reqClientes !== null ? Math.max(somaReq(trendComTeste) - reqClientes, 0) : null;
 
   return (
     <Card className="glass">
@@ -107,7 +113,7 @@ export function ApiLatencyPanel() {
               Latência das APIs (p95)
             </CardTitle>
             <CardDescription className="text-xs">
-              Percentis de tempo de resposta e taxa de erro por rota
+              Percentis de tempo de resposta e taxa de erro por rota, só de clientes
             </CardDescription>
           </div>
           <div className="flex items-center gap-2">
@@ -132,7 +138,11 @@ export function ApiLatencyPanel() {
               variant="ghost"
               size="icon"
               className="h-8 w-8"
-              onClick={() => refetch()}
+              onClick={() => {
+                refetch();
+                refetchTrend();
+                refetchComTeste();
+              }}
               disabled={isFetching}
               aria-label="Atualizar latência"
             >
@@ -142,7 +152,7 @@ export function ApiLatencyPanel() {
         </div>
       </CardHeader>
       <CardContent className="space-y-3">
-        {!isLoading && !isError && stats.length > 0 && (
+        {!isLoading && !isError && (stats.length > 0 || reqTeste !== null) && (
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-lg border border-border/50 bg-card/40 p-3">
               <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Pior p95</p>
@@ -150,8 +160,17 @@ export function ApiLatencyPanel() {
               <p className="truncate text-[10px] text-muted-foreground">{worst?.path}</p>
             </div>
             <div className="rounded-lg border border-border/50 bg-card/40 p-3">
-              <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Requisições</p>
-              <p className="mt-1 font-mono text-lg tabular-nums">{totalReq.toLocaleString("pt-BR")}</p>
+              <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                Requisições de clientes
+              </p>
+              <p className="mt-1 font-mono text-lg tabular-nums">
+                {reqClientes === null ? "—" : reqClientes.toLocaleString("pt-BR")}
+              </p>
+              {reqTeste !== null && (
+                <p className="text-[10px] text-muted-foreground">
+                  Teste automático: {reqTeste.toLocaleString("pt-BR")}
+                </p>
+              )}
             </div>
             <div className="rounded-lg border border-border/50 bg-card/40 p-3">
               <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Taxa de erro</p>
@@ -161,7 +180,7 @@ export function ApiLatencyPanel() {
                   Number(overallErrRate) >= LATENCY_THRESHOLDS.errorRateCritical && "text-destructive",
                 )}
               >
-                {overallErrRate}%
+                {totalReq > 0 ? `${overallErrRate}%` : "—"}
               </p>
             </div>
           </div>
@@ -199,7 +218,7 @@ export function ApiLatencyPanel() {
         {!isLoading && !isError && stats.length === 0 && (
           <div className="flex flex-col items-center gap-2 py-8 text-center text-sm text-muted-foreground">
             <CheckCircle2 className="h-6 w-6 text-success-text" />
-            Nenhuma requisição de API registrada nesta janela.
+            Nenhuma requisição de cliente nesta janela.
           </div>
         )}
 

@@ -1,0 +1,11 @@
+# Visoes de public SEM security_invoker (rodam como o dono) aceitas pelo guard
+# scripts/check-view-security-definer.sh. Comparacao nos DOIS sentidos: visao
+# nova fora daqui falha, e linha que o banco ja nao confirma tambem.
+# Formato: nome  # motivo. Visao nova so entra depois de revisada a mao.
+# `~nome` = em transicao (vale presente ou ausente): a migration que muda o
+# estado ainda nao esta no banco consultado. Depois do merge, apague a linha.
+org_leaderboard              # precisa de profiles para o nome do colega; filtra por is_org_member
+sales_goal_progress          # precisa de profiles para o nome do colega; filtra por is_org_member
+sales_goals_detailed         # nome do responsavel vem de profiles; linhas saem de sales_goal_progress, que filtra por is_org_member
+~v_extensions_audit          # diagnostico de catalogo, sem SELECT para anon/authenticated; a E023 passa para security_invoker
+~v_sec_definer_anon_grants   # diagnostico de catalogo, sem SELECT para anon/authenticated; a E023 passa para security_invoker

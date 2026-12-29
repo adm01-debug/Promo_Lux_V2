@@ -5,7 +5,8 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsPara } from "../_shared/cors.ts";
-import { z } from "https://esm.sh/zod@3.23.8";
+import { validarCorpo } from "../_shared/contrato.ts";
+import { CorpoScrapeExtract } from "./schema.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";
 import {
@@ -21,12 +22,6 @@ const LLM = resolverConfigLlm();
 // Etapa 232: teto por hora e por organizacao. Cada chamada paga uma extracao
 // no Gateway de IA. Comecar folgado e apertar com o consumo real.
 const LIMITE_POR_HORA = 120;
-
-const BodySchema = z.object({
-  task_id: z.string().uuid(),
-  schema: z.record(z.unknown()),
-  instruction: z.string().min(1).max(1000).default("Extraia os campos do schema a partir do markdown."),
-});
 
 function json(status: number, body: unknown, req?: Request) {
   return new Response(JSON.stringify(body), {
@@ -58,9 +53,12 @@ Deno.serve(async (req) => {
   const { data: userData, error: authErr } = await supabase.auth.getUser();
   if (authErr || !userData.user) return json(401, { error: "invalid_token" }, req);
 
-  const parsed = BodySchema.safeParse(await req.json().catch(() => null));
-  if (!parsed.success) return json(400, { error: "invalid_body", details: parsed.error.flatten() }, req);
-  const { task_id, schema, instruction } = parsed.data;
+  const validado = await validarCorpo(req, CorpoScrapeExtract, {
+    escopo: "web-scrape-extract",
+    headers: corsPara(req),
+  });
+  if (!validado.ok) return validado.resposta;
+  const { task_id, schema, instruction } = validado.dados;
 
   const { data: task } = await supabase
     .from("web_scrape_queue")

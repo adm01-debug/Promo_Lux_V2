@@ -1,6 +1,6 @@
 # Webhooks — Guia de Integração
 
-Cada webhook configurado recebe entregas HTTP `POST` quando os eventos selecionados ocorrem. Toda entrega vai assinada com HMAC-SHA256 do corpo da requisição usando o `secret` do webhook (visível no painel **Integrações → Webhooks**).
+Cada webhook configurado recebe entregas HTTP `POST` quando os eventos selecionados ocorrem. Os eventos valem para registros de qualquer membro da organização do webhook, não só de quem o cadastrou. Toda entrega vai assinada com HMAC-SHA256 do corpo da requisição usando o `secret` do webhook (visível no painel **Integrações → Webhooks**).
 
 ## Headers enviados
 

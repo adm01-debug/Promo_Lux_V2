@@ -6,7 +6,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { getActiveOrgId } from "@/integrations/supabase/withOrg";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { normalizarLargura, LARGURA_PADRAO, type DashboardLargura } from "@/lib/dashboard-layout";
-import { toast } from "sonner";
+import { toast } from "@/lib/aviso";
 
 const LAYOUT_KEY = "lux-dashboard-widget-order";
 const DASHBOARD_KEY = "default";

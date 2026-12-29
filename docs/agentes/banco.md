@@ -7,7 +7,7 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe. Errar o banco aqui é o 
 
 | Situação | Banco | Como |
 |---|---|---|
-| Diagnóstico | **produção, só leitura** | edge function de leitura, `supabase` CLI linkado no ref correto, ou painel. **Nesta sessão não há MCP de SQL para o projeto vivo** — sem um desses, a afirmação é `NÃO VERIFICADO` |
+| Diagnóstico | **produção, só leitura** | retrato da branch `contexto`, edge function de leitura, `supabase` CLI linkado no ref correto, ou painel. Acesso SQL por MCP depende da sessão (confira `get_project_url`) — sem um desses, a afirmação é `NÃO VERIFICADO` |
 | Migration nova | arquivo em `supabase/migrations/` | `supabase migration new <slug>` → `npm run db:lint` → replay local → PR → **chame o dono** |
 | Teste de comportamento de banco | **Postgres descartável** | `npm run db:start` + `supabase migration up --local` (ou `npm run db:reset`); nunca no projeto vivo |
 | Migration destrutiva, segredos, rotação de chaves | **só com o dono do projeto** | — |
@@ -21,7 +21,7 @@ Resumo das regras no `AGENTS.md`; aqui está o detalhe. Errar o banco aqui é o 
 | Dashboard | https://supabase.com/dashboard/project/pttzwlbidamibjssqiqb |
 | Provisionamento | Lovable Cloud / organização `vercel_icfg_ljrwZ7dvf5ItsrP0HGRAyo48` |
 | Evidência | `supabase/.temp/linked-project.json` · `.env` (`VITE_SUPABASE_PROJECT_ID`) · `.lovable/mcp/manifest.json` (issuer) · `supabase/functions/mcp/index.ts:220` · `docs/estado/03-dados-e-runtime.md` |
-| Ledger de migrations | **não existe** (`supabase_migrations.schema_migrations` ausente) |
+| Ledger de migrations | `supabase_migrations.schema_migrations` — lista em `docs/contexto/supabase/migrations.md` (branch `contexto`) |
 
 ### `pesfxhlbsjfmlysdkzhr` — ref divergente: **já removido do código**
 
@@ -45,13 +45,13 @@ pare e chame o dono. Ao rodar `supabase link`/`db push`, passe `--project-ref` e
   **confira `get_project_url` antes de qualquer query**: nome de MCP não prova qual projeto respondeu.
 - `tnnnlkbymytvtqngbbqh` — Zapp Web V2. Nada deste repo entra lá.
 
-## Panorama medido do banco vivo
+## Panorama do banco vivo
 
-`docs/estado/03-dados-e-runtime.md` (leitura direta, 2026-08-16): 181 MB · **95 tabelas** em `public` ·
-149 views · **107 funções `SECURITY DEFINER`** · 79 triggers · **255 policies RLS** · **30 cron jobs**.
-RLS está ligado em **95 de 95** tabelas. Mas: **58 das 95 tabelas estão vazias**, apenas **8 tabelas
-(8,4%)** têm trigger `log_audit_event` — a auditoria anterior que afirmava "100% auditado" é falsa — e
-`idempotency_keys` tem 3 linhas (mecanismo existe, uso marginal).
+Contagens (tabelas, funções, políticas, rotinas, migrations) e linhas por tabela não são copiadas aqui,
+porque envelhecem: leia `docs/contexto/supabase/README.md` e `stats.md` na branch `contexto`, gerados do
+projeto oficial. O retrato datado de 2026-08-16 está em `docs/estado/03-dados-e-runtime.md` (histórico).
+Tabela existir não é prova de uso, e não assuma trilha de auditoria completa: confira o trigger
+`log_audit_event` da tabela.
 
 ## Medir tamanho e crescimento das tabelas (etapa 250)
 
@@ -91,7 +91,7 @@ seções 2 e 3 juntas: relação grande, com `SO CRESCE` e sem função de limpe
    produção — e saiba que não é o `db-migrations.yml` que aplica.** Dois fatos medidos em 2026-12-02 que
    não batem com o que estava escrito aqui:
    - o job `apply` do `db-migrations.yml` tem `if: github.event_name == 'workflow_dispatch'`
-     (`.github/workflows/db-migrations.yml:176`); no run 46910099581 (push em `main` com migration nova)
+     (`.github/workflows/db-migrations.yml`, job `apply`); no run 46910099581 (push em `main` com migration nova)
      ele saiu **skipped** e o run terminou `success`. Push e PR só validam (lint + replay em banco
      efêmero; o `plan` só roda em PR);
    - mesmo assim a migration **chegou ao banco de produção** poucos minutos depois do merge, sem ninguém
@@ -114,11 +114,12 @@ seções 2 e 3 juntas: relação grande, com `SO CRESCE` e sem função de limpe
    ausente, mal formado ou diferente de `EXPECTED_PROJECT_REF`, com aprovação no Environment `Production`.
    Nunca `supabase db push` à mão.
 5. **`REVOKE`, `DROP`, rename ou mudança de contrato de função usada pelo front/edges: nunca antes do deploy
-   do código correspondente.** Com deploy automático pela Lovable no merge, o intervalo é curto, mas não é zero.
-6. **Não existe ledger.** `supabase_migrations.schema_migrations` não existe no projeto vivo — não há como
-   saber pelo banco o que já foi aplicado. Em consequência: o ambiente **não é reconstruível a partir do
-   repositório**, e `db push` pode tentar reaplicar tudo. Trate qualquer migration como alto risco e confirme
-   o estado real por catálogo (`pg_get_functiondef`, `pg_policies`, `pg_indexes`, `information_schema`).
+   do código correspondente.** Com deploy automático pela Vercel no merge, o intervalo é curto, mas não é zero.
+6. **O ledger existe e está alinhado.** `supabase_migrations.schema_migrations` existe no projeto vivo e
+   registra as mesmas migrations que estão em `supabase/migrations/` (conferido em 2026-11-22 e mantido pelo
+   workflow `db-migrations.yml`). Ainda assim, **confirme por catálogo** antes de mexer
+   (`pg_get_functiondef`, `pg_policies`, `pg_indexes`, `information_schema`): ledger e banco podem divergir,
+   e uma migration marcada como aplicada nem sempre é a que está em vigor.
 7. **6 migrations chegaram corrompidas em base64 e foram reconstruídas.** Os arquivos no repositório hoje
    estão em SQL legível (`C13 (reconstrucao)`, `D18 (reconstrucao)`) e **5 dos 6 objetos existem em produção**
    (medido em 2026-12-07): `assert_service_or_admin()`, `v_extensions_audit`, `warmup_profiles`,
@@ -144,7 +145,8 @@ seções 2 e 3 juntas: relação grande, com `SO CRESCE` e sem função de limpe
    `.txt` correspondente **na mesma migration**.
 9. Runbooks: `docs/runbooks/migrations.md`, `docs/runbooks/migration-template.md`,
    `docs/runbooks/disaster-recovery.md`. ERD e tabelas principais: `docs/erd.md`,
-   `docs/schema-tabelas-principais.md`.
+   `docs/schema-tabelas-principais.md` (indice; o schema completo esta em
+   `docs/contexto/supabase/`, na branch `contexto`).
 
 Sessões paralelas commitam no mesmo repo e miram o mesmo banco: re-sync antes de editar e confira o maior
 timestamp em `supabase/migrations/` **e** as PRs abertas tocando a pasta antes de criar arquivo.
