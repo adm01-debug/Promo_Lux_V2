@@ -351,12 +351,16 @@ DECLARE
   _cmd    "char";
   _acao   text;
   _alvo   text;
+  _recurso text;
   _faltando text[] := ARRAY[]::text[];
 BEGIN
-  FOREACH _tabela IN ARRAY ARRAY[
-    'companies', 'stakeholders', 'deals', 'campaigns', 'workflows', 'scrape_jobs'
-  ] LOOP
-    _alvo := '%has_permission(organization_id, auth.uid(), ' || quote_literal(_tabela) || '%';
+  -- E014: passos de automacao e fila do Instagram seguem o recurso do pai.
+  FOR _tabela, _recurso IN SELECT * FROM (VALUES
+    ('companies', 'companies'), ('stakeholders', 'stakeholders'), ('deals', 'deals'),
+    ('campaigns', 'campaigns'), ('workflows', 'workflows'), ('scrape_jobs', 'scrape_jobs'),
+    ('automation_steps', 'workflows'), ('instagram_scrape_queue', 'scrape_jobs')
+  ) AS t(tabela, recurso) LOOP
+    _alvo := '%has_permission(organization_id, auth.uid(), ' || quote_literal(_recurso) || '%';
     FOR _cmd, _acao IN SELECT * FROM (VALUES ('a'::"char", 'create'), ('w', 'update'), ('d', 'delete')) AS v(c, a) LOOP
       IF NOT EXISTS (
         SELECT 1
@@ -387,7 +391,76 @@ BEGIN
     RAISE EXCEPTION 'FALHOU 11b: gatilho da lixeira voltou a ignorar a matriz de permissoes';
   END IF;
 
-  RAISE NOTICE 'OK: matriz de permissoes decide as escritas das 6 tabelas de negocio';
+  -- Nestas duas, nenhuma outra politica permissiva pode deixar a escrita passar
+  -- so' por ser membro.
+  IF EXISTS (
+    SELECT 1 FROM pg_policy p
+     WHERE p.polrelid IN ('public.automation_steps'::regclass, 'public.instagram_scrape_queue'::regclass)
+       AND p.polcmd <> 'r'
+       AND p.polpermissive
+       AND p.polroles <> ARRAY[(SELECT oid FROM pg_roles WHERE rolname = 'service_role')]
+       AND coalesce(pg_get_expr(p.polqual, p.polrelid), '')
+           || coalesce(pg_get_expr(p.polwithcheck, p.polrelid), '') NOT LIKE '%has_permission(%'
+  ) THEN
+    RAISE EXCEPTION 'FALHOU 11c: automation_steps ou instagram_scrape_queue aceita escrita sem a matriz';
+  END IF;
+
+  RAISE NOTICE 'OK: matriz de permissoes decide as escritas das 8 tabelas';
+END;
+$$;
+
+-- 11d. O que a E014 muda na pratica: leitura nao grava, operacao grava.
+DO $$
+DECLARE
+  _org    uuid := 'e0140000-0000-4000-8000-000000000001';
+  _dono   uuid := 'e0140000-0000-4000-8000-000000000002';
+  _viewer uuid := 'e0140000-0000-4000-8000-000000000003';
+  _sdr    uuid := 'e0140000-0000-4000-8000-000000000004';
+  _ator   uuid;
+  _linhas integer;
+BEGIN
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  SELECT u, 'e014-' || u || '@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'
+    FROM unnest(ARRAY[_dono, _viewer, _sdr]) AS u
+  ON CONFLICT (id) DO NOTHING;
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard E014', 'guard-e014', _dono);
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _viewer, 'viewer'), (_org, _sdr, 'sdr') ON CONFLICT DO NOTHING;
+
+  FOREACH _ator IN ARRAY ARRAY[_viewer, _sdr] LOOP
+    PERFORM set_config('request.jwt.claim.sub', _ator::text, true);
+    PERFORM set_config('request.jwt.claims',
+      json_build_object('sub', _ator, 'role', 'authenticated')::text, true);
+    SET LOCAL ROLE authenticated;
+    IF _ator = _viewer THEN
+      BEGIN
+        INSERT INTO public.automation_steps (organization_id, name) VALUES (_org, 'e014');
+        RAISE EXCEPTION 'FALHOU 11d: perfil de leitura gravou passo de automacao';
+      EXCEPTION WHEN insufficient_privilege THEN NULL;  -- 42501: esperado
+      END;
+      BEGIN
+        INSERT INTO public.instagram_scrape_queue (organization_id, target_type, target_value, config_hash)
+        VALUES (_org, 'profile', 'e014', 'e014');
+        RAISE EXCEPTION 'FALHOU 11d: perfil de leitura enfileirou coleta';
+      EXCEPTION WHEN insufficient_privilege THEN NULL;
+      END;
+    ELSE
+      INSERT INTO public.automation_steps (organization_id, name) VALUES (_org, 'e014');
+      INSERT INTO public.instagram_scrape_queue (organization_id, target_type, target_value, config_hash)
+      VALUES (_org, 'profile', 'e014', 'e014');
+      DELETE FROM public.automation_steps WHERE organization_id = _org;
+      GET DIAGNOSTICS _linhas = ROW_COUNT;
+      IF _linhas <> 0 THEN
+        RAISE EXCEPTION 'FALHOU 11d: sdr apagou passo de automacao sem permissao';
+      END IF;
+    END IF;
+    RESET ROLE;
+  END LOOP;
+
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  PERFORM set_config('request.jwt.claims', '', true);
+  RAISE NOTICE 'OK: perfil de leitura nao grava automacao nem raspagem';
 END;
 $$;
 
@@ -1190,7 +1263,7 @@ BEGIN
   -- a pessoa saiu antes de alguem transferir
   DELETE FROM public.organization_members WHERE organization_id = _org AND user_id = _sai;
 
-  PERFORM set_config('request.jwt.claims', json_build_object('sub', _admin, 'role', 'authenticated')::text, true);
+  PERFORM set_config('request.jwt.claims', json_build_object('sub', _admin, 'role', 'authenticated', 'aal', 'aal2')::text, true);
   PERFORM set_config('request.jwt.claim.sub', _admin::text, true);
   SET LOCAL ROLE authenticated;
 
@@ -2213,6 +2286,187 @@ BEGIN
   END IF;
   RESET ROLE;
   RAISE NOTICE 'OK: consulta MCP nao deixa estado na conexao';
+END;
+$guarda$;
+
+ROLLBACK;
+
+BEGIN;
+
+-- =============================================================================
+-- E011: segundo fator nas demais escritas e funcoes de administracao
+-- -----------------------------------------------------------------------------
+-- Completa a A-009 (bloco 10): webhooks, integracoes, matriz de papeis, tokens de
+-- BI e as funcoes SECURITY DEFINER de administracao. Uma funcao redefinida por
+-- migration posterior sem a chamada falha aqui. Transacao propria: os blocos do
+-- MCP deixam a anterior em somente leitura.
+-- =============================================================================
+DO $guarda$
+DECLARE
+  _admin uuid := 'e0110000-0000-4000-8000-000000000001';
+  _sdr   uuid := 'e0110000-0000-4000-8000-000000000002';
+  _org   uuid := 'e0110000-0000-4000-8000-000000000003';
+  _aal1  text;
+  _aal2  text;
+  _funcoes text[] := ARRAY[
+    'admin_apagar_novidade', 'admin_conceder_papel_global', 'admin_revogar_papel_global',
+    'admin_salvar_novidade', 'apply_retry_advisory', 'apply_sla_recommendation',
+    'audit_stream_delete', 'audit_stream_save', 'create_dsar_request', 'dismiss_retry_advisory',
+    'evaluate_partition_policies', 'excluir_workspace', 'export_audit_logs', 'export_subject_data',
+    'fulfill_dsar_request', 'generate_scim_token', 'limpar_restos_de_empresa_apagada',
+    'lixeira_excluir_definitivo', 'lixeira_restaurar', 'message_channel_save',
+    'reatribuir_registros',
+    'replay_web_dead_letter_batch', 'reset_circuit_breaker', 'rollback_retry_advisory',
+    'set_org_cnpj_auto_enrich', 'set_org_credit_budget', 'set_org_mfa_required', 'set_pii_rule',
+    'set_places_api_new_flag', 'set_require_admin_mfa_flag', 'transferir_propriedade',
+    'treinar_lead_score_modelo'];
+  _nome text;
+  _args text;
+  _faltando text;
+  _sql text;
+  _n integer;
+BEGIN
+  -- a) tabela em que so administrador/gestor grava cobra o segundo fator em toda
+  --    escrita: na propria politica ou numa politica restritiva do mesmo comando.
+  WITH escrita AS (
+    SELECT p.polrelid, c.cmd,
+           coalesce(pg_get_expr(p.polqual, p.polrelid), '') || ' '
+             || coalesce(pg_get_expr(p.polwithcheck, p.polrelid), '') AS regra
+      FROM pg_policy p
+      JOIN pg_class t ON t.oid = p.polrelid AND t.relnamespace = 'public'::regnamespace
+      CROSS JOIN LATERAL unnest(
+        CASE p.polcmd WHEN '*' THEN ARRAY['a','w','d'] ELSE ARRAY[p.polcmd::text] END) AS c(cmd)
+     WHERE p.polpermissive AND p.polcmd <> 'r'
+       AND p.polroles <> ARRAY[(SELECT oid FROM pg_roles WHERE rolname = 'service_role')]
+  ), restrita AS (
+    SELECT polrelid FROM escrita GROUP BY polrelid
+    HAVING bool_and(regra ~ '''(admin|manager)''::app_role'
+                    AND regra !~ '''(sdr|viewer)''::app_role')
+  )
+  SELECT string_agg(DISTINCT e.polrelid::regclass::text || ' [' || e.cmd || ']', ', ')
+    INTO _faltando
+    FROM escrita e
+    JOIN restrita USING (polrelid)
+   WHERE e.regra NOT LIKE '%aal2%'
+     AND NOT EXISTS (
+       SELECT 1 FROM pg_policy r
+        WHERE r.polrelid = e.polrelid AND NOT r.polpermissive
+          AND r.polcmd::text IN (e.cmd, '*')
+          AND coalesce(pg_get_expr(r.polqual, r.polrelid), '')
+              || coalesce(pg_get_expr(r.polwithcheck, r.polrelid), '') LIKE '%aal2%');
+  IF _faltando IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU E011a: escrita de administrador sem segundo fator em %', _faltando;
+  END IF;
+
+  IF has_function_privilege('authenticated', 'public.exigir_aal2_admin()', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.exigir_aal2_admin()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'FALHOU E011b: exigir_aal2_admin exposta pela API';
+  END IF;
+
+  DELETE FROM public.feature_flags WHERE flag_key = 'require_admin_mfa';
+  INSERT INTO public.feature_flags (flag_key, is_enabled, organization_id)
+  VALUES ('require_admin_mfa', true, NULL);
+
+  INSERT INTO auth.users (id, email, instance_id, aud, role)
+  VALUES (_admin, 'e011-admin@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'),
+         (_sdr, 'e011-sdr@guard.local', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated')
+  ON CONFLICT (id) DO NOTHING;
+  INSERT INTO public.organizations (id, name, slug, owner_id)
+  VALUES (_org, 'Guard E011', 'guard-e011', _admin);
+  INSERT INTO public.organization_members (organization_id, user_id, role)
+  VALUES (_org, _sdr, 'sdr') ON CONFLICT DO NOTHING;
+  INSERT INTO public.org_integrations (organization_id, provider) VALUES (_org, 'hubspot');
+  INSERT INTO public.pii_redaction_rules (organization_id, category) VALUES (_org, 'email');
+
+  _aal1 := json_build_object('sub', _admin, 'aal', 'aal1', 'role', 'authenticated')::text;
+  _aal2 := json_build_object('sub', _admin, 'aal', 'aal2', 'role', 'authenticated')::text;
+
+  SET LOCAL ROLE authenticated;
+  PERFORM set_config('request.jwt.claim.sub', _admin::text, true);
+  PERFORM set_config('request.jwt.claims', _aal1, true);
+
+  -- b) admin sem segundo fator nao grava nas tabelas
+  FOREACH _sql IN ARRAY ARRAY[
+    format('INSERT INTO public.webhooks (organization_id, name, url) VALUES (%L, ''e011'', ''https://exemplo.com/e011'')', _org),
+    format('INSERT INTO public.org_integrations (organization_id, provider) VALUES (%L, ''pipedrive'')', _org),
+    format('INSERT INTO public.role_permissions (organization_id, role, resource) VALUES (%L, ''sdr'', ''deals'')', _org),
+    format('INSERT INTO public.bi_embed_tokens (organization_id, name, token_prefix, token_hash, created_by) VALUES (%L, ''e011'', ''e011'', ''e011-hash'', %L)', _org, _admin),
+    format('INSERT INTO public.pii_redaction_rules (organization_id, category) VALUES (%L, ''cpf'')', _org),
+    format('INSERT INTO public.teams (organization_id, name) VALUES (%L, ''e011-admin'')', _org),
+    format('INSERT INTO public.email_accounts (scope_type, organization_id, provider, email) VALUES (''organization'', %L, ''gmail'', ''e011@guard.local'')', _org)
+  ] LOOP
+    BEGIN
+      EXECUTE _sql;
+      RAISE EXCEPTION 'FALHOU E011c: admin sem segundo fator gravou: %', _sql;
+    EXCEPTION WHEN insufficient_privilege THEN NULL;  -- 42501: esperado
+    END;
+  END LOOP;
+
+  UPDATE public.org_integrations SET provider = provider WHERE organization_id = _org;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU E011d: admin sem segundo fator alterou integracao';
+  END IF;
+  SELECT count(*) INTO _n FROM public.org_integrations WHERE organization_id = _org;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU E011e: a leitura de integracoes passou a exigir segundo fator';
+  END IF;
+  UPDATE public.pii_redaction_rules SET enabled = false WHERE organization_id = _org;
+  GET DIAGNOSTICS _n = ROW_COUNT;
+  IF _n <> 0 THEN
+    RAISE EXCEPTION 'FALHOU E011d: admin sem segundo fator alterou regra de dados pessoais';
+  END IF;
+  SELECT count(*) INTO _n FROM public.pii_redaction_rules WHERE organization_id = _org;
+  IF _n <> 1 THEN
+    RAISE EXCEPTION 'FALHOU E011e: a leitura das regras passou a exigir segundo fator';
+  END IF;
+
+  -- c) nem chama as funcoes de administracao (a trava vem antes dos argumentos)
+  FOREACH _nome IN ARRAY _funcoes LOOP
+    SELECT coalesce(string_agg('NULL::' || t.tipo::regtype::text, ', ' ORDER BY t.pos), '')
+      INTO _args
+      FROM pg_proc p
+      LEFT JOIN LATERAL unnest(p.proargtypes::oid[]) WITH ORDINALITY AS t(tipo, pos) ON true
+     WHERE p.pronamespace = 'public'::regnamespace AND p.proname = _nome
+       AND t.tipo IS NOT NULL;
+    BEGIN
+      EXECUTE format('SELECT * FROM public.%I(%s)', _nome, _args);
+      RAISE EXCEPTION 'FALHOU E011f: % aceitou administrador sem segundo fator', _nome;
+    EXCEPTION WHEN insufficient_privilege THEN
+      IF SQLERRM <> 'segundo fator obrigatorio para administradores' THEN
+        RAISE EXCEPTION 'FALHOU E011f: % sem a trava de segundo fator (%)', _nome, SQLERRM;
+      END IF;
+    END;
+  END LOOP;
+
+  -- d) com segundo fator o admin grava e chama
+  PERFORM set_config('request.jwt.claims', _aal2, true);
+  INSERT INTO public.webhooks (organization_id, name, url)
+  VALUES (_org, 'e011', 'https://exemplo.com/e011');
+  PERFORM public.audit_stream_delete(gen_random_uuid());
+
+  -- e) quem nao e' administrador nao passa a precisar de segundo fator
+  PERFORM set_config('request.jwt.claim.sub', _sdr::text, true);
+  PERFORM set_config('request.jwt.claims',
+    json_build_object('sub', _sdr, 'aal', 'aal1', 'role', 'authenticated')::text, true);
+  PERFORM public.audit_stream_delete(gen_random_uuid());
+  -- gestor (nao administrador) segue criando equipe so com senha
+  RESET ROLE;
+  UPDATE public.organization_members SET role = 'manager'
+   WHERE organization_id = _org AND user_id = _sdr;
+  SET LOCAL ROLE authenticated;
+  INSERT INTO public.teams (organization_id, name) VALUES (_org, 'e011-gestor');
+
+  -- f) interruptor desligado: admin volta a entrar so' com senha
+  RESET ROLE;
+  UPDATE public.feature_flags SET is_enabled = false WHERE flag_key = 'require_admin_mfa';
+  SET LOCAL ROLE authenticated;
+  PERFORM set_config('request.jwt.claim.sub', _admin::text, true);
+  PERFORM set_config('request.jwt.claims', _aal1, true);
+  PERFORM public.audit_stream_delete(gen_random_uuid());
+  RESET ROLE;
+
+  RAISE NOTICE 'OK: segundo fator nas escritas e funcoes de administracao';
 END;
 $guarda$;
 

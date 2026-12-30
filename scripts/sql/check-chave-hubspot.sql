@@ -30,12 +30,12 @@ DECLARE
   _key      text;
   _code     text;
 BEGIN
-  -- 1) Grants: anon nao executa; authenticated e service_role executam.
+  -- 1) Grants: so o service_role executa (E018: nenhuma tela chama a funcao).
   IF has_function_privilege('anon', 'public.get_hubspot_api_key(uuid)', 'EXECUTE') THEN
     RAISE EXCEPTION 'anon ainda pode executar get_hubspot_api_key';
   END IF;
-  IF NOT has_function_privilege('authenticated', 'public.get_hubspot_api_key(uuid)', 'EXECUTE') THEN
-    RAISE EXCEPTION 'authenticated perdeu o EXECUTE (a leitura admin pela UI depende dele)';
+  IF has_function_privilege('authenticated', 'public.get_hubspot_api_key(uuid)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'authenticated voltou a executar get_hubspot_api_key';
   END IF;
   IF NOT has_function_privilege('service_role', 'public.get_hubspot_api_key(uuid)', 'EXECUTE') THEN
     RAISE EXCEPTION 'service_role perdeu o EXECUTE (as edge functions dependem dele)';

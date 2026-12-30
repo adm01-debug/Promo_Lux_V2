@@ -1,37 +1,54 @@
-# RPCs do frontend que DEVEM continuar executaveis pelo papel 'authenticated'
+# Funcoes que 'authenticated' DEVE poder executar: as RPCs que o frontend chama
+# e toda funcao SECURITY DEFINER que fica aberta (tela, funcao do servidor com o
+# JWT do usuario, politica de acesso ou padrao de coluna). O motivo de cada uma
+# das SECURITY DEFINER esta em security-definer-authenticated-baseline.txt.
 #
-# Cada nome abaixo e chamado por supabase.rpc('...') em src/ (lista conferida em
-# 2026-12-03 contra pg_proc; os 58 nomes existem como funcao em public).
-#
-# Contrato do guard scripts/check-function-grants.sh: falha se alguma destas
-# deixar de ser executavel por 'authenticated' (quebraria a UI em producao).
-# O guard NAO exige exclusividade: o projeto herda o default do PostgreSQL e
-# quase todas as funcoes public sao executaveis por authenticated; exigir a
-# lista completa transformaria o guard em ruido. Exposicao indevida a
-# authenticated e tratada dentro de cada funcao (has_role/has_org_role) e pela
-# allowlist de SECURITY DEFINER exposta a anon.
+# Contrato do guard scripts/check-function-grants.sh, nos dois sentidos:
+#   - falha se algum nome daqui deixar de ser executavel por 'authenticated'
+#     (quebraria a UI em producao);
+#   - falha se uma SECURITY DEFINER (nao-gatilho) aberta a 'authenticated' nao
+#     estiver aqui: funcao nova nao nasce aberta sem revisao.
+# Funcoes sem SECURITY DEFINER rodam com o papel de quem chama e nao precisam
+# estar na lista.
 #
 # Ao adicionar um supabase.rpc novo no front, adicione o nome aqui.
 
+aal2_quando_mfa_obrigatorio
+aal2_se_administrador
 accept_org_invite
+admin_apagar_novidade
+admin_conceder_papel_global
+admin_listar_papeis_globais
+admin_mfa_policy
+admin_revogar_papel_global
+admin_salvar_novidade
 api_latency_stats
 api_latency_trend
 apply_retry_advisory
 apply_sla_recommendation
 audit_log_facets
+audit_stream_delete
+audit_stream_save
 campaign_ab_stats
 campaign_step_stats
+cancel_account_deletion
 company_analytics_summary
 company_growth_trend
 company_ipc_distribution
 company_sector_distribution
 company_source_distribution
+consentimento_permite
+contar_registros_do_membro
 count_audit_logs
 create_default_deal_stages
 create_dsar_request
+cron_http_resumo
+dashboard_sparklines
 default_org_for_current_user
 default_role_permissions
+default_sla_seconds
 dismiss_next_best_action
+dismiss_retry_advisory
 dlq_health_metrics
 dlq_health_trend
 dsar_sla_alerts
@@ -41,6 +58,7 @@ evaluate_partition_policies
 excluir_workspace
 export_audit_logs
 export_subject_data
+exposicao_de_visitante
 fulfill_dsar_request
 generate_scim_token
 get_dashboard_stats
@@ -48,30 +66,64 @@ get_my_ip_status
 get_public_status
 get_public_uptime
 get_survey_by_token
+has_org_role
+has_permission
+has_role
+is_org_member
+lead_score_modelo_ativo
+limpar_restos_de_empresa_apagada
 list_dsar_requests
 list_my_sessions
 list_next_best_actions
 list_pii_rules
+lixeira_excluir_definitivo
+lixeira_listar
+lixeira_restaurar
 mark_email_template_used
+message_channel_save
+message_channel_secret
+minha_quota_api
+my_account_deletion_request
+my_deletion_dsar_status
+org_cnpj_auto_enrich
+org_credit_budget_status
 org_member_last_ips
+org_mfa_policy
 pg_catalog_rls_tables
 pg_columns_for_insert
 pii_redact_text
 pii_scan
+pode_ver_registro
 purge_dead_letter
+read_audit_logs_safe
+read_client_error_summary
 read_login_attempts
+reatribuir_registros
+record_org_violation
 refresh_next_best_actions
 refresh_org_scores
 replay_dead_letter
 replay_dead_letter_batch
+replay_web_dead_letter_batch
+request_account_deletion
 reset_circuit_breaker
+restos_de_empresa_apagada
 revoke_my_session
 revoke_other_sessions
 rollback_retry_advisory
+set_org_cnpj_auto_enrich
+set_org_credit_budget
+set_org_mfa_required
 set_pii_rule
+set_places_api_new_flag
+set_require_admin_mfa_flag
+sistema_saude_atual
 sla_autotune_blocked_streaks
 sla_compliance_stats
 sla_recommendations
 source_quality_report
 submit_survey_response
 touch_last_known_ip
+transferir_propriedade
+treinar_lead_score_modelo
+web_dlq_health_metrics

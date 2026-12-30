@@ -44,6 +44,7 @@ const typeLabels: Record<string, string> = {
   enrichment: "Enriquecimento",
   system: "Sistema",
   task_due: "Tarefa",
+  automation: "Automação",
 };
 
 function timeAgo(dateStr: string) {
