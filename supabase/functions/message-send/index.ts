@@ -6,6 +6,7 @@ import { logEstruturado, type LogLevel } from "../_shared/log-estruturado.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoSchema, LIMITE_TEXTO_WHATSAPP } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 /**
  * G9 - envio multicanal (WhatsApp Cloud API + Twilio SMS).
@@ -237,7 +238,11 @@ serve(async (req) => {
       .eq("status", "queued")
       .order("created_at", { ascending: true })
       .limit(CRON_LOTE);
-    if (error) return json({ error: error.message }, 500);
+    if (error) respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: error.message, escopo: "message-send",
+    });
 
     let enviados = 0;
     let falhas = 0;
@@ -347,7 +352,11 @@ serve(async (req) => {
       return json({ ok: true, deduplicado: true, log: existente }, 200);
     }
     logEvento("error", "falha ao registrar envio", { code: erroInsert.code, message: erroInsert.message }, req);
-    return json({ error: erroInsert.message }, 500);
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: erroInsert.message, escopo: "message-send",
+    });
   }
 
   const logId = (criado as { id: string }).id;

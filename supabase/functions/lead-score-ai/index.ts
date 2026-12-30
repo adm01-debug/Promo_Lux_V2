@@ -10,6 +10,7 @@
 //
 // Atualiza lead_scores com o resultado (upsert).
 
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { montarContextoDeLead } from "../_shared/lead-score-context.ts";
@@ -59,13 +60,21 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsPara(req) });
 
   const authHeader = req.headers.get("authorization");
-  if (!authHeader) return json(401, { error: "Unauthorized" });
+  if (!authHeader) return respostaDeErro({
+    status: 401,
+    codigo: "unauthorized",
+    mensagem: "Unauthorized",
+  });
 
   const anonClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     global: { headers: { authorization: authHeader } },
   });
   const { data: { user }, error: authErr } = await anonClient.auth.getUser();
-  if (authErr || !user) return json(401, { error: "Unauthorized" });
+  if (authErr || !user) return respostaDeErro({
+    status: 401,
+    codigo: "unauthorized",
+    mensagem: "Unauthorized",
+  });
 
   const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
@@ -85,7 +94,11 @@ Deno.serve(async (req) => {
     .eq("id", stakeholder_id)
     .is("deleted_at", null)
     .maybeSingle();
-  if (!shRow) return json(404, { error: "Stakeholder nao encontrado" });
+  if (!shRow) return respostaDeErro({
+    status: 404,
+    codigo: "stakeholder_nao_encontrado",
+    mensagem: "Stakeholder nao encontrado",
+  });
   const sh = shRow as Record<string, unknown>;
   const orgId = sh.organization_id as string;
 
@@ -95,7 +108,11 @@ Deno.serve(async (req) => {
     .eq("user_id", user.id)
     .eq("organization_id", orgId)
     .maybeSingle();
-  if (!member) return json(403, { error: "Contato de outra organizacao" });
+  if (!member) return respostaDeErro({
+    status: 403,
+    codigo: "org_divergente",
+    mensagem: "Contato de outra organizacao",
+  });
 
   const desde30d = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
 
@@ -171,7 +188,11 @@ Deno.serve(async (req) => {
     const cleaned = rawContent.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/i, "").trim();
     result = JSON.parse(cleaned);
   } catch (err) {
-    return json(502, { error: `Falha no scoring: ${(err as Error).message}` });
+    return respostaDeErro({
+      status: 502, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: err, escopo: "lead-score-ai",
+    });
   }
 
   // Upsert em lead_scores
@@ -186,7 +207,11 @@ Deno.serve(async (req) => {
       computed_at: new Date().toISOString(),
     }, { onConflict: "stakeholder_id" });
 
-  if (upsertErr) return json(500, { error: upsertErr.message });
+  if (upsertErr) return respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: upsertErr, escopo: "lead-score-ai",
+  });
 
   return json(200, result);
 });
