@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e7aef6ac01b927197d6c558b3962b41a7af3eb77` (2026-12-30T15:32:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ab73369fdf6784e868514f2debdda6f51731b703` (2026-12-30T18:10:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1370), SQL (553), Markdown (166), JSON (42), JavaScript (40), Shell (32), YAML (20), Python (7)
+- linguagens: TypeScript (1370), SQL (554), Markdown (166), JSON (42), JavaScript (40), Shell (32), YAML (20), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2263 |
+| arquivos_total | 2264 |
 | arquivos_codigo | 1416 |
 | linhas_codigo | 225111 |
 | rotas | 17 |
@@ -302,7 +302,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:34, supabase/functions/_shared/__tests__/lusha-client.test.ts:37
 
 ## Grafo de código (graphify)
-- 13756 nós · 30351 arestas · 1197 comunidades · grafo do commit `e7aef6ac`
+- 13758 nós · 30351 arestas · 1199 comunidades · grafo do commit `ab73369f`
 - comunidades maiores: react (237), @tanstack/react-query (212), lucide-react (204), corsPara (161), ref_node_fs (125), framer-motion (121), Index.tsx (121), useAuth (117), useActiveOrganization (116), public-api/index.ts (106), OrgViolationsView.tsx (104), mockFramerMotion.ts (100)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -446,6 +446,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-30 `ab73369` fix(banco): desfazer da E156 no lugar que a CI confere (#952)
 - 2026-12-30 `e7aef6a` fix(e197): erro tecnico fora da tela do cliente + guarda do console no CI (resgate sobre a main atual) (#947)
 - 2026-12-30 `983f495` feat(e124): teste da matriz de permissoes por papel no guard de autenticacao (#944)
 - 2026-12-30 `98ba859` fix(e109): canal de tempo real privado de verdade e antirrobo visivel no login (#943)
@@ -460,7 +461,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `29399b7` feat(edge): erro da funcao do servidor no mesmo painel do erro de tela (E156) (#918)
 - 2026-12-29 `8a0e618` chore(plano): marcar E152, E153, E154 e E155 como concluidas (#917)
 - 2026-12-29 `c24a0a6` chore(plano): marcar E101, E150, E151, E153 e E155 como concluidas (#913)
-- 2026-12-29 `59a6009` fix(edge): reaplicar a E154 sobre a main sem desfazer a E153/E155 (#916)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

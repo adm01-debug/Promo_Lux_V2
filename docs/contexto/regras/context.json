@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e7aef6ac01b927197d6c558b3962b41a7af3eb77",
+  "sha": "ab73369fdf6784e868514f2debdda6f51731b703",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-30 18:38 UTC",
-  "files_total": 2288,
-  "code_files": 1973,
-  "code_lines": 280456
+  "generated_at": "2026-12-30 21:10 UTC",
+  "files_total": 2289,
+  "code_files": 1974,
+  "code_lines": 280485
  },
  "version": "1.3.2",
- "facts_hash": "7e537e236a59ded4",
+ "facts_hash": "1f0a830c29e274b9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -307,7 +307,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 880,
-   ".sql": 553,
+   ".sql": 554,
    ".tsx": 490,
    ".mjs": 37,
    ".py": 7,
@@ -12481,7 +12481,7 @@
     ],
     "constraints": [
      "constraint client_error_reports_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON DELETE SET NULL NOT VALID",
-     "constraint client_error_reports_origem_check CHECK (origem IN ('error', 'unhandledrejection', 'react', 'query', 'edge'))"
+     "constraint client_error_reports_origem_check CHECK (origem IN ('error', 'unhandledrejection', 'react', 'query'))"
     ],
     "src": "supabase/migrations/20261203200100_monitoramento_erro_navegador.sql",
     "comment": "Erros nao tratados que o navegador e as funcoes do servidor (origem edge) reportam. Agrupados por fingerprint, com rastreio da requisicao.",
@@ -31901,6 +31901,7 @@
    "supabase/tests/e124_matriz_por_papel.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql",
+   "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -45425,7 +45426,7 @@
    "table:company_score_history": "Etapa 098: uma linha por mudanca de ipc_score, para auditar e desfazer recalculo.",
    "column:company_score_history.origem": "recalculo (acao recalculate-scores), workflow (run do motor) ou manual.",
    "column:lusha_search_sessions.enrichment_rate": "Percentual de contatos da sessao com enrichment_status = enriched. Mantido por trigger (trg_lss_calcula_taxa / trg_lc_calcula_taxa).",
-   "column:client_error_reports.origem": "error | unhandledrejection | react | query (tela) | edge (funcao do servidor)",
+   "column:client_error_reports.origem": "error | unhandledrejection | react (tela) | query (leitura de dados via React Query)",
    "column:companies.lifecycle_stage": "Estagio de ciclo de vida derivado (lead/mql/sql/oportunidade/cliente/churn). Mantido por recalcular_ciclo_de_vida_empresa().",
    "column:companies.lifecycle_changed_at": "Ultima vez que o estagio mudou de valor.",
    "table:company_lifecycle_history": "Uma linha por mudanca de estagio de ciclo de vida da empresa. Serve de funil e de trilha de auditoria.",
@@ -51122,15 +51123,16 @@
   },
   {
    "module": "supabase/volta",
-   "files": 1,
-   "lines": 22,
+   "files": 2,
+   "lines": 51,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
-    "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql"
+    "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql",
+    "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql"
    ]
   }
  ],
@@ -68365,7 +68367,7 @@
    {
     "table": "client_error_reports",
     "column": "(tabela)",
-    "rule": "constraint client_error_reports_origem_check CHECK (origem IN ('error', 'unhandledrejection', 'react', 'query', 'edge'))"
+    "rule": "constraint client_error_reports_origem_check CHECK (origem IN ('error', 'unhandledrejection', 'react', 'query'))"
    },
    {
     "table": "company_score_history",
@@ -173962,13 +173964,26 @@
   "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql": {
    "path": "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql",
    "lines": 22
+  },
+  "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql": {
+   "path": "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql",
+   "lines": 29
   }
  },
  "git": {
-  "sha": "e7aef6ac01b927197d6c558b3962b41a7af3eb77",
+  "sha": "ab73369fdf6784e868514f2debdda6f51731b703",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "ab73369",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(banco): desfazer da E156 no lugar que a CI confere (#952)",
+    "files": [
+     "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql"
+    ]
+   },
    {
     "sha": "e7aef6a",
     "date": "2026-12-30",
@@ -174441,26 +174456,16 @@
     "author": "adm01-debug",
     "subject": "fix(changelog): uma unica secao [Unreleased] para o guarda voltar a funcionar (#904)",
     "files": []
-   },
-   {
-    "sha": "09cb54f",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registrar a E012 (matriz de permissoes travada) como concluida (#891)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    23
+    22
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    13
+    12
    ],
    [
     "src/components/lux/monitoring/JobDetailsSheet.tsx",
