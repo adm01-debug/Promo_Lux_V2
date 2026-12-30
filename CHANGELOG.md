@@ -25,6 +25,7 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **Clique no e-mail vira sinal de interesse**: o clique de um destinatario passa a marcar a campanha como interesse dele, sem contar a mesma abertura duas vezes; a mudanca vem com arquivo de volta. (E107 / D29). PR #943.
 - **Quatro worktrees de agentes recuperadas**: o desfazer de tarefa voltou a devolver a promessa, o motor de automacao passou a executar os passos do editor, a conferencia semanal de producao ganhou workflow e inventario proprios, e o painel do Oraculo foi dividido em componentes (busca, lista e tipos). Nenhum trabalho de agente ficou perdido. PR #940.
 
 ### Corrigido
