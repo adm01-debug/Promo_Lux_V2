@@ -117,7 +117,7 @@ export function useHistoricoDeBuscas(activeOrgId: string | null | undefined) {
         )
         .subscribe((status) => {
           if (status !== "SUBSCRIBED" && status !== "CLOSED") {
-            console.warn("[oraculo] realtime channel status:", status);
+            if (import.meta.env.DEV) console.warn("[oraculo] realtime channel status:", status);
           }
         });
       canalAtual = channel;
