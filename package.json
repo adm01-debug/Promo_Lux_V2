@@ -118,6 +118,7 @@
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^15.0.3",
     "input-otp": "^1.5.0",
+    "js-yaml": "^4.3.3",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
     "leaflet": "^1.9.4",
@@ -136,6 +137,7 @@
     "tailwind-merge": "^3.7.3",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "1",
+    "ws": "^8.23.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -172,6 +174,9 @@
   },
   "overrides": {
     "minimatch": "11.0.10",
+    "gray-matter": {
+      "js-yaml": "3.15.3"
+    },
     "postcss-selector-parser": "6.1.5",
     "@lovable.dev/mcp-js": {
       "esbuild": "0.28.1"
