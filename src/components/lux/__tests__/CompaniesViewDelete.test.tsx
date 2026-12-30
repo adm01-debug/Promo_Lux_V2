@@ -13,6 +13,10 @@ const state = vi.hoisted(() => ({
 }));
 
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast }) }));
+const reportarErroNoNavegador = vi.fn();
+vi.mock("@/lib/reportarErroNoNavegador", () => ({
+  reportarErroNoNavegador: (...args: unknown[]) => reportarErroNoNavegador(...args),
+}));
 vi.mock("@/contexts/demo-context", () => ({ useDemo: () => ({ isDemoMode: false }) }));
 vi.mock("@/contexts/active-org-context", () => ({
   useActiveOrganization: () => ({ activeOrgId: "org-1" }),
@@ -120,7 +124,7 @@ beforeEach(() => {
 
 describe("CompaniesView — falha ao excluir empresa (etapas 204/205)", () => {
   it("mostra um resumo e registra o detalhe quando a exclusão individual falha por permissão", async () => {
-    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    reportarErroNoNavegador.mockClear();
     state.writeError = { message: 'new row violates row-level security policy for table "companies"' };
     render(<CompaniesView />, { wrapper });
 
@@ -132,12 +136,13 @@ describe("CompaniesView — falha ao excluir empresa (etapas 204/205)", () => {
     const aviso = toast.mock.calls.at(-1)?.[0] as { description?: string; variant?: string };
     expect(aviso.description).toBe("Sem permissão para excluir esta empresa.");
     expect(aviso.variant).toBe("destructive");
-    expect(consoleError).toHaveBeenCalledWith(
-      "Falha ao excluir empresa",
-      "c1",
-      expect.objectContaining({ message: expect.stringContaining("row-level security") }),
+    expect(reportarErroNoNavegador).toHaveBeenCalledWith(
+      "excluir empresa",
+      {
+        empresa_id: "c1",
+        erro: expect.objectContaining({ message: expect.stringContaining("row-level security") }),
+      },
     );
-    consoleError.mockRestore();
   });
 
   it("não promete motivo técnico: falha genérica vira resumo neutro", async () => {
