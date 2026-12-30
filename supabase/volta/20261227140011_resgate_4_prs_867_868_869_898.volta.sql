@@ -1888,17 +1888,17 @@ CREATE OR REPLACE VIEW v_extensions_audit AS  SELECT e.extname AS extension_name
     n.nspname AS "current_schema",
     e.extversion AS version,
         CASE n.nspname
-            WHEN 'public'::name THEN '??  Em public - candidata � migra��o para extensions'::text
-            WHEN 'extensions'::name THEN '?  J� no schema correto'::text
-            ELSE '??  Outro schema - OK'::text
+            WHEN 'public'::name THEN 'EM PUBLIC: candidata a migracao para extensions'::text
+            WHEN 'extensions'::name THEN 'OK: ja no schema correto'::text
+            ELSE 'OK: outro schema'::text
         END AS status,
         CASE e.extname
-            WHEN 'uuid-ossp'::name THEN '?? CR�TICO: n�o mover sem atualizar SET search_path em todas as fun��es SECURITY DEFINER'::text
-            WHEN 'pg_trgm'::name THEN '?? Mov�vel: verificar �ndices GIN/GIST existentes antes'::text
-            WHEN 'unaccent'::name THEN '?? Mov�vel: sem efeitos colaterais esperados'::text
-            WHEN 'pgcrypto'::name THEN '?? Mov�vel: verificar chamadas a crypt(), digest()'::text
-            WHEN 'pg_cron'::name THEN '?? CR�TICO: n�o mover - cron roda como postgres superuser'::text
-            ELSE '?? Avaliar individualmente'::text
+            WHEN 'uuid-ossp'::name THEN 'CRITICO: nao mover sem atualizar SET search_path em todas as funcoes SECURITY DEFINER'::text
+            WHEN 'pg_trgm'::name THEN 'MOVIVEL: verificar indices GIN/GIST existentes antes'::text
+            WHEN 'unaccent'::name THEN 'MOVIVEL: sem efeitos colaterais esperados'::text
+            WHEN 'pgcrypto'::name THEN 'MOVIVEL: verificar chamadas a crypt(), digest()'::text
+            WHEN 'pg_cron'::name THEN 'CRITICO: nao mover - cron roda como postgres superuser'::text
+            ELSE 'AVALIAR individualmente'::text
         END AS migration_risk
    FROM (pg_extension e
      JOIN pg_namespace n ON ((e.extnamespace = n.oid)))
@@ -1913,9 +1913,9 @@ CREATE OR REPLACE VIEW v_sec_definer_anon_grants AS  SELECT n.nspname AS schema_
     r.rolname AS grantee_role,
     'EXECUTE'::text AS privilege_type,
         CASE
-            WHEN (r.rolname = 'anon'::name) THEN '?? CR�TICO'::text
-            WHEN ((r.rolname = 'authenticated'::name) AND p.prosecdef) THEN '?? REVISAR'::text
-            ELSE '?? OK'::text
+            WHEN (r.rolname = 'anon'::name) THEN 'CRITICO'::text
+            WHEN ((r.rolname = 'authenticated'::name) AND p.prosecdef) THEN 'REVISAR'::text
+            ELSE 'OK'::text
         END AS risk_level,
     now() AS checked_at
    FROM (((pg_proc p
@@ -1927,9 +1927,9 @@ CREATE OR REPLACE VIEW v_sec_definer_anon_grants AS  SELECT n.nspname AS schema_
   WHERE ((p.prosecdef = true) AND (n.nspname = 'public'::name) AND has_function_privilege('anon'::name, p.oid, 'execute'::text))
   ORDER BY
         CASE
-            WHEN (r.rolname = 'anon'::name) THEN '?? CR�TICO'::text
-            WHEN ((r.rolname = 'authenticated'::name) AND p.prosecdef) THEN '?? REVISAR'::text
-            ELSE '?? OK'::text
+            WHEN (r.rolname = 'anon'::name) THEN 'CRITICO'::text
+            WHEN ((r.rolname = 'authenticated'::name) AND p.prosecdef) THEN 'REVISAR'::text
+            ELSE 'OK'::text
         END, n.nspname, p.proname;
 DROP FUNCTION IF EXISTS aal2_se_administrador();
 DROP FUNCTION IF EXISTS exige_empresa();
