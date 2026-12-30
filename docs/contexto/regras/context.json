@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "666080311ce8cb642f1666f61002e33b11b688cc",
+  "sha": "bd96289b5b336c5b2a15a40c9cb37fa6c4fccc27",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-30 03:20 UTC",
-  "files_total": 2281,
-  "code_files": 1966,
-  "code_lines": 279804
+  "generated_at": "2026-12-30 04:27 UTC",
+  "files_total": 2282,
+  "code_files": 1967,
+  "code_lines": 279864
  },
  "version": "1.3.2",
- "facts_hash": "5a436499e7b95adb",
+ "facts_hash": "c3c989537072bd5e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -309,7 +309,7 @@
    ".ts": 877,
    ".sql": 552,
    ".tsx": 488,
-   ".mjs": 36,
+   ".mjs": 37,
    ".py": 7,
    ".js": 5,
    ".cjs": 1
@@ -49680,8 +49680,8 @@
   },
   {
    "module": "scripts",
-   "files": 81,
-   "lines": 22731,
+   "files": 82,
+   "lines": 22798,
    "tables": [],
    "exports": [
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
@@ -49770,6 +49770,7 @@
     "scripts/generate-audit-pdf.ts",
     "scripts/graphify-local.mjs",
     "scripts/graphify-local.unit.mjs",
+    "scripts/import-repetido.mjs",
     "scripts/mc-r35-preflight.ts",
     "scripts/mc-r40-preflight.ts",
     "scripts/patch-mcp-plugin.mjs",
@@ -49827,8 +49828,7 @@
     "scripts/sql/medir-limpeza-cron.sql",
     "scripts/sql/medir-tamanho-relacoes.sql",
     "scripts/staged-autofix/run.mjs",
-    "scripts/staged-autofix/run.unit.mjs",
-    "scripts/supabase_snapshot/snapshot.py"
+    "scripts/staged-autofix/run.unit.mjs"
    ]
   },
   {
@@ -50763,7 +50763,7 @@
   {
    "module": "supabase/functions",
    "files": 395,
-   "lines": 63628,
+   "lines": 63621,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -130564,6 +130564,11 @@
     "política de recursos usa amostra determinística e bloqueia memória/carga insuficientes"
    ]
   },
+  "scripts/import-repetido.mjs": {
+   "path": "scripts/import-repetido.mjs",
+   "lines": 67,
+   "doc": "!/usr/bin/env node Guarda do lint: import de VALOR repetido do mesmo modulo local quebra o boot da function (TS2300 Duplicate identifier) e ela responde 503 BOOT_ERROR. `import type` do mesmo modulo e legal — type-only do mesmo arquivo ja e permitido pelo tsc, entao nao conta como duplicata."
+  },
   "scripts/mc-r35-preflight.ts": {
    "path": "scripts/mc-r35-preflight.ts",
    "lines": 15,
@@ -162482,7 +162487,7 @@
   },
   "supabase/functions/email-writer-bulk/index.ts": {
    "path": "supabase/functions/email-writer-bulk/index.ts",
-   "lines": 402,
+   "lines": 401,
    "tables": [
     {
      "table": "email_templates",
@@ -163576,7 +163581,7 @@
   },
   "supabase/functions/hubspot-sync/index.ts": {
    "path": "supabase/functions/hubspot-sync/index.ts",
-   "lines": 725,
+   "lines": 724,
    "tables": [
     {
      "table": "companies",
@@ -164188,7 +164193,7 @@
   },
   "supabase/functions/lead-score-ai/index.ts": {
    "path": "supabase/functions/lead-score-ai/index.ts",
-   "lines": 218,
+   "lines": 217,
    "tables": [
     {
      "table": "stakeholders",
@@ -165690,7 +165695,7 @@
   },
   "supabase/functions/oracle-push-crm/index.ts": {
    "path": "supabase/functions/oracle-push-crm/index.ts",
-   "lines": 268,
+   "lines": 267,
    "tables": [
     {
      "table": "lusha_contacts",
@@ -166352,7 +166357,7 @@
   },
   "supabase/functions/pipedrive-sync/index.ts": {
    "path": "supabase/functions/pipedrive-sync/index.ts",
-   "lines": 262,
+   "lines": 261,
    "tables": [
     {
      "table": "organization_members",
@@ -167947,7 +167952,7 @@
   },
   "supabase/functions/salesforce-sync/index.ts": {
    "path": "supabase/functions/salesforce-sync/index.ts",
-   "lines": 271,
+   "lines": 270,
    "tables": [
     {
      "table": "organization_members",
@@ -169621,7 +169626,7 @@
   },
   "supabase/functions/webhook-dispatcher/index.ts": {
    "path": "supabase/functions/webhook-dispatcher/index.ts",
-   "lines": 374,
+   "lines": 373,
    "tables": [
     {
      "table": "webhook_deliveries",
@@ -173798,10 +173803,29 @@
   }
  },
  "git": {
-  "sha": "666080311ce8cb642f1666f61002e33b11b688cc",
+  "sha": "bd96289b5b336c5b2a15a40c9cb37fa6c4fccc27",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "bd96289",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(edge): import repetido derrubava o boot de sete funcoes (#929)",
+    "files": [
+     "CHANGELOG.md",
+     "scripts/automation.config.json",
+     "scripts/check-functions-lint.sh",
+     "scripts/import-repetido.mjs",
+     "supabase/functions/email-writer-bulk/index.ts",
+     "supabase/functions/hubspot-sync/index.ts",
+     "supabase/functions/lead-score-ai/index.ts",
+     "supabase/functions/oracle-push-crm/index.ts",
+     "supabase/functions/pipedrive-sync/index.ts",
+     "supabase/functions/salesforce-sync/index.ts",
+     "supabase/functions/webhook-dispatcher/index.ts"
+    ]
+   },
    {
     "sha": "6660803",
     "date": "2026-12-30",
@@ -174210,22 +174234,6 @@
      "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx",
      "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts"
     ]
-   },
-   {
-    "sha": "3ef3216",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: recupera E102 (arrastar passos) e E103 (reordenar etapas do funil) de PRs fechadas sem merge (#886)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/automation/WorkflowEditor.tsx",
-     "src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx",
-     "src/components/automation/reordenaPassos.ts",
-     "src/components/lux/deals/StagesManagerDialog.tsx",
-     "src/components/lux/deals/__tests__/StagesManagerDialog.tipo.test.tsx",
-     "src/components/lux/deals/trocaDePosicao.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -174235,7 +174243,39 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    20
+    19
+   ],
+   [
+    "scripts/automation.config.json",
+    3
+   ],
+   [
+    "supabase/functions/email-writer-bulk/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/hubspot-sync/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/lead-score-ai/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/oracle-push-crm/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/pipedrive-sync/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/salesforce-sync/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/webhook-dispatcher/index.ts",
+    3
    ],
    [
     "supabase/functions/ai-agent/index.ts",
@@ -174275,38 +174315,6 @@
    ],
    [
     "supabase/functions/email-oauth-disconnect/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/email-writer-bulk/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/gmaps-proxy/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/hubspot-sync/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/lead-score-ai/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/lusha-reveal/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/oracle-push-crm/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/oracle-search-decisors/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/pipedrive-sync/index.ts",
     2
    ]
   ]

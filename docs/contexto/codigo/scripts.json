@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 97,
+ "total": 98,
  "scripts": [
   {
    "arquivo": "scripts/_db-guard.sh",
@@ -157,7 +157,7 @@
   {
    "arquivo": "scripts/check-functions-lint.sh",
    "descricao": "--------------------------------------------------------------------------- check-functions-lint.sh",
-   "linhas": 65,
+   "linhas": 80,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -596,6 +596,15 @@
    "npm_scripts": [
     "graph:setup"
    ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/import-repetido.mjs",
+   "descricao": "Guarda do lint: import de VALOR repetido do mesmo modulo local quebra o boot da function (TS2300 Duplicate identifier) e ela responde 503 BOOT_ERROR.",
+   "linhas": 67,
+   "env": [],
+   "npm_scripts": [],
    "workflows": [],
    "orfao": false
   },

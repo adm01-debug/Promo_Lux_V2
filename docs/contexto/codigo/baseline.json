@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "666080311ce8cb642f1666f61002e33b11b688cc",
+  "commit": "bd96289b5b336c5b2a15a40c9cb37fa6c4fccc27",
   "branch": "main",
-  "data_commit": "2026-12-30T00:05:36-03:00",
+  "data_commit": "2026-12-30T01:16:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "bd96289",
+    "data": "2026-12-30",
+    "assunto": "fix(edge): import repetido derrubava o boot de sete funcoes (#929)"
+   },
    {
     "sha": "6660803",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "07a83df",
     "data": "2026-12-29",
     "assunto": "chore(docs): registrar a E090 (teclado e nomes nos botoes) como concluida (#894)"
-   },
-   {
-    "sha": "09ec66d",
-    "data": "2026-12-29",
-    "assunto": "chore(docs): registrar a E093 (aba Laboratorio) como concluida (#896)"
    }
   ],
-  "arquivos_mudados_7d": 840,
+  "arquivos_mudados_7d": 842,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -160,12 +160,12 @@
     "mudancas": 42
    },
    {
-    "pasta": "src/components/ui",
+    "pasta": "CHANGELOG.md",
     "mudancas": 36
    },
    {
-    "pasta": "CHANGELOG.md",
-    "mudancas": 35
+    "pasta": "src/components/ui",
+    "mudancas": 36
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2256,
-  "arquivos_codigo": 1410,
-  "linhas_codigo": 224697,
+  "arquivos_total": 2257,
+  "arquivos_codigo": 1411,
+  "linhas_codigo": 224757,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -330,7 +330,7 @@
   "cron_jobs": 63,
   "testes": 509,
   "workflows": 17,
-  "scripts": 97,
+  "scripts": 98,
   "docs_md": 166
  },
  "por_pasta": {
@@ -522,6 +522,10 @@
    "arquivos": 1,
    "linhas": 577
   },
+  "scripts/import-repetido.mjs": {
+   "arquivos": 1,
+   "linhas": 67
+  },
   "scripts/inventario": {
    "arquivos": 8,
    "linhas": 782
@@ -612,7 +616,7 @@
   },
   "supabase/functions": {
    "arquivos": 395,
-   "linhas": 63628
+   "linhas": 63621
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -714,7 +718,7 @@
   },
   {
    "arquivo": "supabase/functions/hubspot-sync/index.ts",
-   "linhas": 725
+   "linhas": 724
   },
   {
    "arquivo": "src/components/automation/WorkflowEditor.tsx",
@@ -731,7 +735,7 @@
  ],
  "qualidade": {
   "any": 10,
-  "console_log": 97,
+  "console_log": 98,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 9,

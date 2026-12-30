@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): import repetido derrubava o boot de sete funcoes (#929)",
    "fix(visibilidade): negocio herda visibilidade por registro (E106) (#924)",
    "fix(motor): fase do workflow resolve a ordem dos passos (#922)",
    "infra(ci): deploy da main nao cancela run que espera aprovacao (E108) (#921)",
-   "feat(edge): erro da funcao do servidor no mesmo painel do erro de tela (E156) (#918)",
-   "chore(plano): marcar E152, E153, E154 e E155 como concluidas (#917)"
+   "feat(edge): erro da funcao do servidor no mesmo painel do erro de tela (E156) (#918)"
   ]
  },
  "pr_template": null,
