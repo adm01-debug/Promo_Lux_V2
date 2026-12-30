@@ -67,6 +67,7 @@ sem tocar no CHANGELOG.
 - **Aviso de rotina com erro**: aponta a rotina que falhou, cobre recusa, falha de conexão e rotina de banco com erro, e chega ao administrador da plataforma quando nenhuma empresa ligou o alerta.
 - **Empresa obrigatória**: registro novo de alerta, importação, previsão, exportação, nota de contato, busca de decisores e relatório agendado exige a empresa.
 - **Registros sem empresa**: linhas antigas de nota de contato, previsão, exportação, importação, layout, alerta e relatório agendado ganham a empresa quando há vínculo sem ambiguidade; relatório que ganhar empresa fica pausado.
+- **Inventário de rotinas agendadas**: separa as pausadas das ativas e bate com a produção (46 ativas, 13 pausadas), em vez de listar 61 como ativas (E196).
 - **Acesso ao banco**: membro removido perde o papel na organização; rotinas de servidor e de plataforma fechadas para usuário comum; consulta de diagnóstico sem acesso a cofre, login ou chave de serviço. PR #860.
 - **Automações e integrações**: webhook dispara para mudança de qualquer membro e a entrega sai; leitura de sites de terceiros com limite de tamanho; rotina parada deixa de dar alarme falso. PR #860.
 - **Dados**: moeda dos negócios antigos conferida, empresa preenchida no histórico de busca de decisores e tráfego de teste fora do consumo da API. PR #860.
@@ -102,6 +103,9 @@ sem tocar no CHANGELOG.
 
 
 - **Produção conferida toda semana**: rotina de leitura compara migrations, funções e última publicação com a `main` e abre issue quando divergir. PR #864.
+- **Teste de isolamento em PR de banco**: roda quando a mudança toca migrations ou o próprio teste; o teste de ponta a ponta entre duas empresas agora exige ao menos uma empresa de cada lado (E125).
+- **Funções publicadas x repositório**: o fim do deploy lista o que está no ar, com a data da última publicação, e aponta as que estão fora do repositório, sem apagar nada e sem derrubar a publicação (E122).
+- **Guarda das regras de acesso**: o CI testa as demais funções de papel e vínculo, e a conferência diária de produção falha quando uma função de segurança difere da versão do repositório (E009).
 - **Guard do CHANGELOG ligado ao CI**: PR que mexe em `src/`, `supabase/functions/`, `supabase/migrations/` ou `scripts/` sem linha nova em `[Unreleased]` passa a falhar no check `security-scan`. O script `scripts/ci/check-changelog.mjs` existia desde a E193 e o `CONTRIBUTING.md` mandava rodá-lo, mas nenhum workflow o executava; o `doctor --static` do job "Automação local" já acusava esse script órfão. Registrado em `scripts/automation.config.json`, endurecido para não passar em silêncio quando o checkout é raso, e executado só em `pull_request`. PR #834.
 - **Aquecimento de domínio com ritmo por campanha**: o painel de Configurações agora mostra, para cada campanha, o dia da rampa, quantos e-mails saíram hoje e o teto do dia, com barra de progresso (vermelha a partir de 100%). Lê `campaign_warmup_state` por organização; a escrita continua só pelo `consume_warmup_slot`. PR #834.
 - **Nome da empresa no diálogo de edição de decisor**: o diálogo já recebia o nome, mas a busca de decisores nunca preenchia — quem editava via só o registro solto, sem saber de que empresa era. Agora a consulta traz `companies(name)` e o nome aparece no cabeçalho. PR #834.
