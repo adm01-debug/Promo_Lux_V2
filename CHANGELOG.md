@@ -20,12 +20,15 @@ O CHANGELOG ficou parado em 2026-07-22. O período seguinte está registrado ape
 | **Agentes**           | `AGENTS.md` + `docs/agentes/`, retrato vivo do banco na branch `contexto` (a cada 10 min) e do código em `inventario-estado-semanal`.                                                           |
 
 **Regra daqui para frente:** cada PR escreve sua linha no `## [Unreleased]` (seção que combina). O script
+
+- **Um unico auxiliar de erro no navegador**: `reportarErroNoNavegador` centraliza o aviso ao cliente, o CI passa a reprovar `console.` solto fora de `import.meta.env.DEV` na mesma linha, e `CompaniesView`, `AvatarUploader` e o historico de buscas passam a usar o auxiliar. (E197). PR #941.
 `npm run changelog:check` (ver `CONTRIBUTING.md`) reprova PR que mexe em `src/`, `supabase/` ou `scripts/`
 sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
-- **Um unico auxiliar de erro no navegador**: `reportarErroNoNavegador` centraliza o aviso ao cliente, o CI passa a reprovar `console.` solto fora de `import.meta.env.DEV` na mesma linha, e `CompaniesView`, `AvatarUploader` e o historico de buscas passam a usar o auxiliar. (E197). PR #941.
+- **E109**: tempo real passa a ser privado de verdade (`config.private: true`) nos 8 canais — 5 de usuário e 3 de organização; a verificação antirrobô do login agora aparece dentro do formulário, não atrás do cartão em 3D.
+
 - **Quatro worktrees de agentes recuperadas**: o desfazer de tarefa voltou a devolver a promessa, o motor de automacao passou a executar os passos do editor, a conferencia semanal de producao ganhou workflow e inventario proprios, e o painel do Oraculo foi dividido em componentes (busca, lista e tipos). Nenhum trabalho de agente ficou perdido. PR #940.
 - **E197** (I07-11): erro técnico do navegador deixa de vazar em produção. Novo `src/lib/consoleDeErro.ts` (`avisarNoConsole`) escreve no console só em desenvolvimento e, em produção, envia para a edge `error-report` sem dado pessoal. Aplicado em Workflows (6), Lusha (3), limite de tentativas (1), importação de empresas, detalhe de rotina, tratamento de erro da organização, PDF, pesquisa, preferências de notificação, revelação de decisor e modelos de e-mail. `main.tsx` já enviava; `validarEnv.ts` mantém o console porque é a mensagem de configuração que sem ele vira tela branca.
 ### Corrigido

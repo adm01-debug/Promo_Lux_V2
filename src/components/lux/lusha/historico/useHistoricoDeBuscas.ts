@@ -104,7 +104,7 @@ export function useHistoricoDeBuscas(activeOrgId: string | null | undefined) {
       const uid = data?.user?.id;
       if (cancelado || !uid) return;
       const channel = supabase
-        .channel(`private:${uid}:lusha-dm-history`)
+        .channel(`private:${uid}:lusha-dm-history`, { config: { private: true } })
         .on(
           "postgres_changes",
           {

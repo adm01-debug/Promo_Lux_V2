@@ -112,7 +112,7 @@ export function ActiveOrgProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!activeIdResolvido) return;
-    const canal = supabase.channel(`org:${activeIdResolvido}:realtime-health`);
+    const canal = supabase.channel(`org:${activeIdResolvido}:realtime-health`, { config: { private: true } });
     canal.subscribe((status) => {
       if (status === "SUBSCRIBED") setRealtimeStatusCanal("conectado");
       else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {

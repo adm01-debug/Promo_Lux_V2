@@ -35,6 +35,8 @@ interface LoginCardProps {
   handleGoogleLogin: () => void;
   handleEmailLogin: (e: React.FormEvent) => void;
   handleEmailSignup: (e: React.FormEvent) => void;
+  /** E109: a verificação antirrobô precisa ficar dentro do cartão, não atrás dele. */
+  antirrobo?: React.ReactNode;
   handleForgotPassword: (e: React.FormEvent) => void;
 }
 
@@ -65,6 +67,7 @@ export function LoginCard(props: LoginCardProps) {
     resetEmail, setResetEmail, googleLoading, googleHabilitado,
     locked, rateLimitMsg, shakeError,
     handleGoogleLogin, handleEmailLogin, handleEmailSignup, handleForgotPassword,
+    antirrobo,
   } = props;
   const { mfaRequired, setMfaRequired } = useAuth();
 
@@ -151,6 +154,7 @@ export function LoginCard(props: LoginCardProps) {
                     >
                       Esqueceu a senha?
                     </button>
+                    {antirrobo}
                   </form>
                 </motion.div>
               ) : (
@@ -166,6 +170,7 @@ export function LoginCard(props: LoginCardProps) {
                       minLength={8}
                     />
                     <PasswordStrengthMeter password={password} />
+                    {antirrobo}
                     <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
                       <Button type="submit" disabled={locked.locked || isSubmitting} className="w-full gap-2 h-11 shadow-[0_4px_20px_hsl(var(--primary)/0.25)] hover:shadow-[0_6px_28px_hsl(var(--primary)/0.35)] transition-shadow" size="lg">
                         {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
