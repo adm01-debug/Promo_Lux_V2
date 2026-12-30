@@ -3,8 +3,11 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "
 import { useQuery } from "@tanstack/react-query";
 import { db } from "@/integrations/supabase/withOrg";
 import { exigirLinhaGravada } from "@/lib/write-guard";
+import { cancelarExecucao, podeTentarDeNovo, tentarExecucaoDeNovo } from "@/lib/api/execucoes";
+
 import { baixarRelatorioDoJob } from "@/lib/jobReportCsv";
 import { useActiveOrganization } from "@/contexts/active-org-context";
+import { useAuth } from "@/contexts/auth-context";
 import { supabase } from "@/integrations/supabase/client";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
@@ -24,7 +27,6 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useRealtimeJobDetails } from "@/hooks/useRealtimeJobDetails";
-import { gmapsApi } from "@/lib/api/gmaps";
 import { 
   Dialog, 
   DialogContent, 
@@ -63,6 +65,7 @@ type JobStage = {
 export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetailsSheetProps) => {
   const { toast } = useToast();
   const { activeOrgId } = useActiveOrganization();
+  const { user } = useAuth();
   const [confirmandoExclusao, setConfirmandoExclusao] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
@@ -171,44 +174,11 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
     try {
       const mensagem = `Sem permissão para ${action === 'delete' ? 'excluir' : 'alterar'} esta execução.`;
       if (action === 'cancel') {
-        if (podeCancelarNoServico) {
-          // E039/A-087: interromper precisa chegar ao serviço. Só gravar o status
-          // na tela deixava a coleta rodando e gastando crédito. Quem devolve
-          // `cancelled` é o serviço; gravar aqui daria um estado falso se a
-          // chamada falhasse depois.
-          await gmapsApi.cancelJob(jobId);
-        } else {
-          const { data, error } = await db
-            .from("scrape_jobs")
-            // A-093: cancelar marca `cancelled` (valor do enum `scrape_job_status`).
-            // Antes gravava `failed`, o que contava cancelamento como falha nos
-            // indicadores de erro do painel.
-            .update({ status: 'cancelled', error_message: 'Cancelado pelo usuário' })
-            .eq("id", jobId)
-            .select("id");
-          if (error) throw error;
-          exigirLinhaGravada(data, mensagem);
-        }
+        await cancelarExecucao(job ?? { id: jobId });
       } else if (action === 'retry') {
-        // E039/A-087: devolver o job para "pendente" não o fazia rodar de novo.
-        // Agora ele volta para a fila que o motor consome.
-        const { data, error } = await db
-          .from("scrape_jobs")
-          .update({ status: 'pending', error_message: null, started_at: null, completed_at: null })
-          .eq("id", jobId)
-          .select("id");
-        if (error) throw error;
-        exigirLinhaGravada(data, mensagem);
-        const { error: filaError } = await db
-          .from("scrape_queue")
-          .insert({
-            scrape_job_id: jobId,
-            organization_id: job!.organization_id,
-            user_id: (await supabase.auth.getUser()).data.user?.id ?? "",
-            source: job?.source ?? undefined,
-            status: 'queued',
-          });
-        if (filaError) throw filaError;
+        // E039: reenfileira em `scrape_queue` (o worker so le essa fila).
+        if (!user?.id) throw new Error("E preciso estar identificado para reenfileirar a execucao.");
+        await tentarExecucaoDeNovo(job ?? { id: jobId }, user.id, activeOrgId);
       } else if (action === 'delete') {
         const { data, error } = await db.from("scrape_jobs").delete().eq("id", jobId).select("id");
         if (error) throw error;
@@ -544,7 +514,8 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
 
                 {/* Bottom Actions */}
                 <div className="flex gap-3 pt-4">
-                  {job?.status === 'failed' && (
+                  {/* E039: fonte sem apoio do worker não ganha botão que não faz nada. */}
+                  {job?.status === 'failed' && podeTentarDeNovo(job) && (
                     <Button className="flex-1 h-12 rounded-2xl gap-2 shadow-lg shadow-primary/20" onClick={() => handleAction('retry')}>
                       <Play className="h-4 w-4" /> Tentar Novamente (Geral)
                     </Button>

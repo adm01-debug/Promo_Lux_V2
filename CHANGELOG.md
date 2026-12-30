@@ -39,6 +39,7 @@ sem tocar no CHANGELOG.
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
 - **Desfazer em vez de so excluir**: a exclusao de tarefa do negocio ganhou a opcao de desfazer. PR #895.
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #899.
+- **Empresas sem CNPJ e contagem por operador**: a contagem de empresas sem CNPJ passou a agrupar por operador e o historico do contato ganhou a gaveta nova. PR #863.
 - **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
 - **CNPJá também tem um cliente único**: `cnpj-enrich` e `cnpj-enrich-worker` chamavam o CNPJá com URL, cabeçalho e prazo repetidos em duas cópias; agora ambas usam `_shared/cnpja-client.ts`. PR #899.
 - **E178 — dado pessoal fora dos registros técnicos**: e-mail, telefone, documento e token saem mascarados dos logs de `_shared`, `lusha-*`, `oracle-*`, `email-*` e `campaign-*`, então o registro que a equipe lê para dar suporte não expõe o contato do cliente. A trilha de auditoria (tabela `automation_execution_logs`) continua com o texto original. PR #906.
@@ -60,6 +61,7 @@ sem tocar no CHANGELOG.
 - **Vendas e telas**: transferência de campanhas antes de remover membro, dono da organização travado e telas atualizando ao vivo. PR #860.
 
 ### Adicionado
+- **Empresas sem CNPJ, LGPD e contrato Singu**: filtro "Empresas sem CNPJ" na lista (a ficha avisa que falta), aviso de dados pessoais e ropa de operadores, contrato de sincronizacao com o Singu e as rotinas de acompanhamento (E101, E182, E184, E180, E181, E097). PR #863.
 - **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
 - **Filtro "Empresas sem CNPJ"**: a lista mostra só as empresas cujo cadastro ainda não tem CNPJ (as que a rotina diária nunca reenfileira), e a ficha avisa que falta o CNPJ. PR #PR101.
 - **Filtro "Empresas sem CNPJ"**: a lista mostra só as empresas cujo cadastro ainda não tem CNPJ (as que a rotina diária nunca reenfileira), e a ficha avisa que falta o CNPJ. PR #897.

@@ -2,7 +2,9 @@
 
 **Controlador:** LUX IA (ou a organização contratante, no modelo multi-tenant).
 **Encarregado (DPO):** Abner — `ti@promobrindes.com.br`.
-**Base do documento:** inventário medido no banco de produção `pttzwlbidamibjssqiqb` em 2026-12-07
+**Base do documento:** inventário medido no banco de produção `pttzwlbidamibjssqiqb` em 2026-12-07 e
+**remarido em 2026-12-27** (E180): 152 tabelas base em `public`, 71 com coluna de dado pessoal; operações
+12, 13 e 14 acrescentadas a partir dessa medição
 (`pg_class` + `information_schema.columns` de `public`, filtrado pelas colunas que guardam dado pessoal) e
 no código das edge functions em `supabase/functions/`.
 **Regra:** operação sem coluna e sem arquivo que a comprove não entra. O que não pôde ser medido está marcado
@@ -25,6 +27,9 @@ no código das edge functions em `supabase/functions/`.
 | 9   | Direitos do titular (DSAR, exclusão, portabilidade) | Qualquer titular                               | e-mail, `@` social, URLs raspadas                    | Atender art. 18                                                             | Obrigação legal (art. 7º, II)                                       | Pedido do titular ou do administrador             | `data_subject_requests`, `account_deletion_requests` + **todas** as tabelas acima que guardam o identificador (o apagamento cobre campanha, Instagram e raspagem web) | Pedido e sua prova mantidos; dado do titular pseudonimizado                                                                                                                                                                                                                                       | Supabase                                                   |
 | 10  | Satisfação (NPS)                                    | Clientes do cliente                            | e-mail de contato, nota, comentário                  | Medir satisfação                                                            | Execução de contrato                                                | Pesquisa enviada pelo cliente                     | `satisfaction_surveys`, `satisfaction_responses` (token)                                                                                                              | Enquanto a conta ativa                                                                                                                                                                                                                                                                            | Supabase                                                   |
 | 11  | Integrações de produtividade do cliente             | Funcionários e contatos do cliente             | mesma base do CRM                                    | Espelhar empresa no CRM do cliente                                          | Execução de contrato                                                | Configuração do cliente                           | `webhooks` (segredo), `api_keys` (nome), `organizations.scim_token_hash`                                                                                              | Até o cliente revogar                                                                                                                                                                                                                                                                             | HubSpot (`api.hubapi.com`) — ver DPA                       |
+| 12  | Espelho de cadastro vindo do ecossistema (empregados, contatos, fornecedores, transportadoras) | Funcionários, contatos profissionais, fornecedores e transportadoras | nome, e-mail, telefone, cargo, departamento, CNPJ, `raw_data` completo da origem | Manter as telas do Lux iguais ao cadastro oficial do ecossistema sem digitação dupla | Execução de contrato (art. 7º, V) quando é empregado ou fornecedor do cliente; legítimo interesse (art. 7º, IX) quando é contato profissional | Rotina de sincronização do ecossistema (chave `origin_key` + `external_id`) | `mirror_employees`, `mirror_contacts`, `mirror_suppliers`, `mirror_carriers`, `mirror_origins` | Enquanto a origem mantiver o registro; registro removido na origem recebe `removed_at` e sai da listagem, o histórico fica para prova | Supabase |
+| 13  | Mensageria multicanal e canais do cliente | Destinatários das mensagens (clientes do cliente) | número de telefone de destino, corpo da mensagem, identificador no provedor, erro de entrega | Enviar e acompanhar mensagem por SMS e WhatsApp sob comando do cliente | Legítimo interesse B2B; consentimento quando o cliente o exige no próprio canal | O cliente cadastra o canal e dispara a mensagem | `message_logs`, `message_channels`, `push_subscriptions` | `message_logs` enquanto a conta do cliente existir; a assinatura de notificação (`push_subscriptions`) sai quando o navegador cancela ou na exclusão da conta | Supabase, Twilio (SMS), Meta/WhatsApp Cloud API |
+| 14  | Segurança de login e consentimento do titular | Qualquer titular com acesso ao sistema | e-mail, IP, agente de navegador, método, resultado, contagem de repetição; e-mail do titular, finalidade e prova do consentimento | Barrar tentativa de acesso indevida, provar consentimento dado e permitir revogação | Obrigação de segurança (art. 46) e obrigação legal de provar consentimento (art. 8º, §1º) | Própria tentativa de login; aceite na tela | `login_attempts`, `consent_records`, `consentimento_atual`, `organization_invites` | `login_attempts` sob a rotina de retenção da segurança; `consent_records` enquanto o consentimento valer e por 5 anos após a revogação, como prova | Supabase |
 
 **Processamento por IA (acrescentado em 2026-12-17, A-153).** As operações 4, 8 e 11 enviam parte do dado
 para um provedor de IA: nome, cargo, senioridade, departamento e empresa do contato na pontuação de lead
@@ -41,23 +46,40 @@ infraestrutura (`cron_http_archive`, `db_health_snapshots`, `circuit_breaker_sna
 
 ## 2. O que o inventário mostrou de concreto
 
-- **27 tabelas** de `public` guardam alguma coluna de dado pessoal. As de maior volume são de segurança
-  (`api_request_logs` 9.068 linhas, `audit_logs` 8.249), não de prospecção (`companies` 5, `stakeholders` 8,
-  `lusha_contacts` 12) — o banco de produção ainda é pequeno em dado de titular.
+- **71 tabelas** de `public` guardam alguma coluna de dado pessoal (de 152 tabelas base), medida refeita em
+  **2026-12-27** por `information_schema.columns` filtrando nome de coluna com `email|phone|telefone|celular|
+  nome|name|cpf|cnpj|endereco|address|linkedin|whatsapp|ip|document|birth|nascimento`. A medição de 2026-12-07
+  dizia 27: o número cresceu porque o espelho do ecossistema e a mensageria entraram no banco (operações 12 e 13).
+- As de maior volume hoje são de segurança e de espelho, não de prospecção: `audit_logs` 98.713 linhas,
+  `api_request_logs` 42.891, `mirror_suppliers` 1.944, `mirror_contacts` 1.883, `mirror_carriers` 388,
+  `companies` 90, `mirror_employees` 16, `login_attempts` 14, `stakeholders` 8, `lusha_contacts` 12.
+  Zero linhas em `message_logs`, `consent_records`, `push_subscriptions`, `organization_invites`,
+  `campaign_recipients` e `data_subject_requests`: as tabelas existem e estão prontas, o uso é que ainda é
+  zero — por isso a operação entra no registro mesmo sem volumetria.
 - **`profiles` e `organizations` não têm `organization_id`** e por isso ficam fora do registry de escopo por
-  organização; a regra de acesso delas é própria (4 políticas cada). É a exceção conhecida e deliberada.
-- 6 tabelas de `public` estão com RLS ligada e **zero** política (`cnpj_enrich_cache`, `cnpj_enrich_rate_state`,
+  organização; a regra de acesso delas é própria. É a exceção conhecida e deliberada.
+- Tabelas de `public` com RLS ligada e **zero** política (`cnpj_enrich_cache`, `cnpj_enrich_rate_state`,
   `cron_http_archive`, `cron_job_esperado`, `health_checks`, `qa_ingest_tokens`): fechadas para `anon` e
   `authenticated`, acessíveis só pelo serviço interno. Isso é intencional, não lacuna: são tabelas de
   infraestrutura e cache sem dado pessoal direto.
-- Credenciais de terceiro ficam em coluna de negócio só em `email_accounts.access_token`/`refresh_token`
-  (OAuth do cliente; os demais segredos de integração ficam em secret do Supabase, não em tabela).
+- Credenciais de terceiro ficam em coluna de negócio em `email_accounts.access_token`/`refresh_token`
+  (OAuth do cliente), `message_channels.secret_ciphertext` (segredo do canal de mensagem, cifrado) e
+  `webhooks`/`api_keys`; os demais segredos de integração ficam em secret do Supabase, não em tabela.
 
 ## 3. Transferência internacional
 
-Supabase, Vercel, Google, Microsoft, Lusha, LeadContact, Apify, Bright Data e o **gateway de IA**
+Supabase, Vercel, Google, Microsoft, Lusha, LeadContact, Apify, Bright Data, **Twilio** (SMS da operação 13) e a
+**Meta / WhatsApp Cloud API** (mensagem de WhatsApp da operação 13) e o **gateway de IA**
 (`ai.gateway.lovable.dev`, modelo `google/gemini-2.5-flash`) processam fora do Brasil. A base
 de transferência é a decisão jurídica do controlador (art. 33) — **não verificável no repositório**.
+Twilio e Meta entram na lista porque o código os chama em `supabase/functions/message-send/index.ts:120`
+(Twilio) e no canal WhatsApp; até 2026-12-27 a ficha do DPA não os citava (A-153, corrigido na E181).
+
+**Região medida em 2026-12-27** (E182): o único destino que o repositório não conseguia provar
+passou a ser provável pela API de gestão. O banco do Supabase está em **`us-east-2`** (Ohio, EUA),
+lido de `GET /v1/projects/pttzwlbidamibjssqiqb`; a organização está no plano **`pro`**. A hospedagem do front na **Vercel** roda em **`iad1`** (Washington, EUA), lido de `/v13/deployments/{id}` na mesma data, no plano `pro` do time `promo-brindes-2027`. As bases do
+art. 33 continuam pendentes de decisão jurídica, mas a nota "região **NÃO VERIFICADO**" que existia
+no DPA estava errada e foi corrigida na E182.
 
 ## 4. Pendências deste ROPA
 
@@ -65,4 +87,7 @@ de transferência é a decisão jurídica do controlador (art. 33) — **não ve
 | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Categorias de dado sensível (art. 5º, II) | nenhuma coluna do inventário indica saúde, biometria, religião, opinião política — conferido por nome de coluna; categorização por conteúdo dos campos livres (`notes`, `description`) **NÃO VERIFICADO**                                                                                                                                                                                                                                                                                           |
 | Retenção das janelas de limite            | **resolvido e aplicado em produção** (migration `20261207120000`): medido em 2026-12-07, `prune_auth_rate_limits()` existia desde 13/05 e **nenhum `cron.job` a chamava** (tentativa de login presa desde 01/08) e `api_rate_limits`, `api_org_rate_limits` e `oracle_rate_limits` não tinham expurgo algum. A nova `prune_rate_limit_windows(7)` cobre as quatro tabelas e o job `daily-rate-limit-retention` roda às 03:33. Reconferido em 2026-12-13 na produção: `prune_rate_limit_windows` existe e o job `daily-rate-limit-retention` está em `cron.job` |
-| Volumetria de cada operação               | contagem medida em 2026-12-07 é de ambiente de produção com pouco uso real; não serve de estimativa de escala                                                                                                                                                                                                                                                                                                                                                                                       |
+| Volumetria de cada operação               | contagem medida em **2026-12-27** (E180) — `audit_logs` 98.713, `api_request_logs` 42.891, `mirror_suppliers` 1.944, `mirror_contacts` 1.883, `mirror_carriers` 388, `companies` 90, `mirror_employees` 16, `login_attempts` 14, `lusha_contacts` 12, `stakeholders` 8; zero em `message_logs`, `consent_records`, `push_subscriptions`, `organization_invites`, `campaign_recipients` e `data_subject_requests`. É produção com pouco uso real; não serve de estimativa de escala |
+| Remoção do espelho (operação 12)         | `removed_at` marca o registro que saiu da origem, mas **não há rotina de expurgo**: o histórico fica para sempre. Decisão de negócio pendente — definir prazo (sugestão: 24 meses) e rotina |
+
+**Última atualização:** 2026-12-27 (E180 — operações 12, 13 e 14 e números remedidos).

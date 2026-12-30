@@ -106,7 +106,6 @@ export function aplicaFiltrosServidor<Q>(
     q = q.or("cnpj.is.null,cnpj.eq.");
   }
 
-
   // Situação: as duas marcadas (ou nenhuma) equivalem a não filtrar.
   if (filtros.selectedStatus.size === 1) {
     q = filtros.selectedStatus.has("enriched")
