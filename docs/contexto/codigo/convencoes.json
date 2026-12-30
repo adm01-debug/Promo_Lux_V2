@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): arquivos de desfazer das entregas 936, 937 e 938 (#951)",
    "fix(banco): desfazer da E156 no lugar que a CI confere (#952)",
    "fix(e197): erro tecnico fora da tela do cliente + guarda do console no CI (resgate sobre a main atual) (#947)",
    "feat(e124): teste da matriz de permissoes por papel no guard de autenticacao (#944)",
-   "fix(e109): canal de tempo real privado de verdade e antirrobo visivel no login (#943)",
-   "fix(oraculo): card de envio ao CRM volta a aparecer apos a migracao do funil (#940)"
+   "fix(e109): canal de tempo real privado de verdade e antirrobo visivel no login (#943)"
   ]
  },
  "pr_template": null,

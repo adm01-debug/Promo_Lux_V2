@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab73369fdf` · branch `main` · 2026-12-30 21:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f36ea418b7` · branch `main` · 2026-12-30 21:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -19,10 +19,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `workflows` | Service can manage workflows | ALL | service_role | permissive | `true` | `true` |
 | `workflow_runs` | Service can manage workflow_runs | ALL | service_role | permissive | `true` | `true` |
 | `campaigns` | Service can manage campaigns | ALL | service_role | permissive | `true` | `true` |
-| `notifications` | Users can view own notifications | SELECT | authenticated | permissive | `user_id = auth.uid()` |  |
-| `notifications` | Users can insert own notifications | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
-| `notifications` | Users can update own notifications | UPDATE | authenticated | permissive | `user_id = auth.uid()` |  |
-| `notifications` | Users can delete own notifications | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
 | `notifications` | Service can manage notifications | ALL | service_role | permissive | `true` | `true` |
 | `stakeholders` | Service can manage stakeholders | ALL | service_role | permissive | `true` | `true` |
 | `scrape_results` | Service can manage scrape_results | ALL | service_role | permissive | `true` | `true` |
@@ -54,10 +50,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `workflow_runs` | SDR+ update workflow_runs | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'sdr')` | `public.has_org_role(organization_id, auth.uid(), 'sdr')` |
 | `workflow_runs` | Admins delete workflow_runs | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
 | `scrape_jobs` | Members view scrape_jobs | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
-| `scrape_results` | Members view scrape_results | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
-| `scrape_results` | Members insert scrape_results | INSERT | authenticated | permissive |  | `public.is_org_member(organization_id, auth.uid())` |
-| `scrape_results` | SDR+ update scrape_results | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'sdr')` | `public.has_org_role(organization_id, auth.uid(), 'sdr')` |
-| `scrape_results` | Admins delete scrape_results | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
 | `intent_signals` | Members view intent_signals | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `intent_signals` | SDR+ insert intent_signals | INSERT | authenticated | permissive |  | `public.has_org_role(organization_id, auth.uid(), 'sdr')` |
 | `intent_signals` | SDR+ update intent_signals | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'sdr')` | `public.has_org_role(organization_id, auth.uid(), 'sdr')` |
@@ -66,9 +58,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `ipc_config` | Admins manage ipc_config insert | INSERT | authenticated | permissive |  | `public.has_org_role(organization_id, auth.uid(), 'admin')` |
 | `ipc_config` | Admins manage ipc_config update | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` | `public.has_org_role(organization_id, auth.uid(), 'admin')` |
 | `ipc_config` | Admins delete ipc_config | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
-| `webhooks` | Admins insert webhooks | INSERT | authenticated | permissive |  | `public.has_org_role(organization_id, auth.uid(), 'admin')` |
-| `webhooks` | Admins update webhooks | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` | `public.has_org_role(organization_id, auth.uid(), 'admin')` |
-| `webhooks` | Admins delete webhooks | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
 | `webhook_deliveries` | Admins view deliveries | SELECT | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
 | `campaign_recipients` | Org members view recipients | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `campaign_recipients` | SDR+ insert recipients | INSERT | authenticated | permissive |  | `public.has_org_role(organization_id, auth.uid(), 'sdr')` |
@@ -118,8 +107,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `oauth_sandbox_snapshots` | Users can view org oauth_snapshots | SELECT | public | permissive | `organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() )` |  |
 | `oauth_sandbox_snapshots` | Users can manage org oauth_snapshots | ALL | public | permissive | `organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() AND role = 'admin' )` | `organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() AND role = 'admin' )` |
 | `automation_alerts` | Users can manage their own alerts | ALL | public | permissive | `auth.uid() = user_id` |  |
-| `automation_steps` | Users can insert automation steps for their organization | INSERT | public | permissive |  | `organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() )` |
-| `automation_steps` | Users can update automation steps for their organization | UPDATE | public | permissive | `organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() )` |  |
 | `automation_steps` | Users can view their organization's automation steps | SELECT | public | permissive | `organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() )` | `organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() )` |
 | `email_suppressions` | Membros podem adicionar supressões manualmente | INSERT | authenticated | permissive |  | `public.is_org_member(organization_id, auth.uid())` |
 | `email_suppressions` | Membros podem atualizar supressões da sua organização | UPDATE | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` | `public.is_org_member(organization_id, auth.uid())` |
@@ -180,10 +167,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `web_scrape_dead_letter` | web_scrape_dl_org_select | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `robots_cache` | robots_cache_read_all | SELECT | authenticated | permissive | `true` |  |
 | `pg_net_health_snapshots` | admins read pg_net snapshots | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
-| `instagram_scrape_queue` | org members read ig queue | SELECT | authenticated | permissive | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |  |
-| `instagram_scrape_queue` | org members write ig queue | INSERT | authenticated | permissive |  | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |
-| `instagram_scrape_queue` | org members update ig queue | UPDATE | authenticated | permissive | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |  |
-| `instagram_scrape_queue` | org members delete ig queue | DELETE | authenticated | permissive | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |  |
 | `instagram_scrape_results` | org members read ig results | SELECT | authenticated | permissive | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |  |
 | `instagram_scrape_dead_letter` | org members read ig dlq | SELECT | authenticated | permissive | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |  |
 | `qa_test_runs` | qa_runs_read_authenticated | SELECT | authenticated | permissive | `true` |  |
@@ -233,9 +216,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `bulk_imports` | Users insert own bulk_imports | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
 | `bulk_imports` | Service manage bulk_imports | ALL | service_role | permissive | `true` | `true` |
 | `role_permissions` | Members view role_permissions | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
-| `role_permissions` | Admins insert role_permissions | INSERT | authenticated | permissive |  | `public.has_org_role(organization_id, auth.uid(), 'admin')` |
-| `role_permissions` | Admins update role_permissions | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` | `public.has_org_role(organization_id, auth.uid(), 'admin')` |
-| `role_permissions` | Admins delete role_permissions | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
 | `role_permissions` | Service manage role_permissions | ALL | service_role | permissive | `true` | `true` |
 | `dashboard_layouts` | Users insert own dashboard_layouts | INSERT | authenticated | permissive |  | `user_id = auth.uid() and (organization_id is null or public.is_org_member(organization_id, auth.uid()))` |
 | `dashboard_layouts` | Users update own dashboard_layouts | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid() and (organization_id is null or public.is_org_member(organization_id, auth.uid()))` |
@@ -283,18 +263,14 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `campaign_warmup_state` | Service manage campaign_warmup_state | ALL | service_role | permissive | `true` | `true` |
 | `workflow_run_events` | Members view workflow_run_events | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `workflow_run_events` | Service manage workflow_run_events | ALL | service_role | permissive | `true` | `true` |
-| `org_integrations` | admins can manage integrations | ALL | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` | `public.has_org_role(organization_id, auth.uid(), 'admin')` |
-| `automation_steps` | Users can delete automation steps for their organization | DELETE | public | permissive | `(organization_id IN ( SELECT organization_members.organization_id FROM organization_members WHERE (organization_members.user_id = auth.uid())))` |  |
 | `feature_flags` | Users can view their org feature flags | SELECT | public | permissive | `(auth.uid() IN ( SELECT organization_members.user_id FROM organization_members WHERE (organization_members.organization_id = feature_flags.organization_id)))` |  |
 | `org_violation_alert_settings` | Admins can delete settings | DELETE | authenticated | permissive | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | `queue_sla_defaults` | queue_sla_defaults_admin_delete | DELETE | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `sla_alert_settings` | sla_alert_settings_admin_delete | DELETE | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `ipc_config` | Users can delete own ipc_config | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
-| `scrape_results` | Users can delete own scrape_results | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
 | `workflow_runs` | Users can delete own workflow_runs | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
 | `webhook_deliveries` | Admins replay deliveries | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND status = 'pending' AND attempts = 0` |
 | `feature_flags` | Authenticated users view global feature flags | SELECT | authenticated | permissive | `organization_id IS NULL` |  |
-| `audit_logs` | Actor view own orgless audit logs | SELECT | authenticated | permissive | `organization_id IS NULL AND actor_id = auth.uid()` |  |
 | `automation_execution_logs` | Admins removem logs de automação | DELETE | authenticated | permissive | `(organization_id IS NULL AND public.has_role(auth.uid(), 'admin'::public.app_role)) OR ( organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) )` |  |
 | `org_retry_policies` | Org members view active policy | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `lusha_contacts` | lc_insert | INSERT | authenticated | permissive |  | `user_id = auth.uid() AND public.has_org_role(organization_id, auth.uid(), 'viewer'::public.app_role)` |
@@ -308,9 +284,33 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `email_accounts` | View own or shared email accounts | SELECT | authenticated | permissive | `(((scope_type = 'user'::text) AND (user_id = auth.uid())) OR ((scope_type = 'organization'::text) AND is_org_member(organization_id, auth.uid()))) AND deleted_at IS NULL` |  |
 | `email_suppressions` | Membros veem supressões da sua organização | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
 | `organization_members` | Members can view co-members | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
-| `stakeholders` | Members view stakeholders | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
 | `org_credit_budgets` | org_credit_budgets_select_admin | SELECT | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
 | `org_credit_budgets` | org_credit_budgets_service_role | ALL | service_role | permissive | `true` | `true` |
+| `account_deletion_requests` | adr_select_own | SELECT | authenticated | permissive | `user_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
+| `account_deletion_requests` | adr_service_role | ALL | service_role | permissive | `true` | `true` |
+| `org_function_rate_limits` | service_role_full_org_function_rate_limits | ALL | service_role | permissive | `true` | `true` |
+| `client_error_reports` | Servico interno apenas | ALL | service_role | permissive | `true` | `true` |
+| `auth_rate_limits` | Servico interno apenas | ALL | public | permissive | `false` | `false` |
+| `api_request_logs` | Admins view org api_request_logs | SELECT | public | permissive | `organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND public.has_permission(organization_id, auth.uid(), 'integrations', 'view')` |  |
+| `company_score_history` | Membros veem historico de nota da propria org | SELECT | authenticated | permissive | `organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'viewer')` |  |
+| `company_score_history` | Service role grava historico de nota | INSERT | service_role | permissive |  | `true` |
+| `feature_flags` | Admins insert feature flags | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin'::public.app_role) AND COALESCE((auth.jwt() ->> 'aal') = 'aal2', false)` |
+| `feature_flags` | Admins update feature flags | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) AND COALESCE((auth.jwt() ->> 'aal') = 'aal2', false)` | `public.has_role(auth.uid(), 'admin'::public.app_role) AND COALESCE((auth.jwt() ->> 'aal') = 'aal2', false)` |
+| `company_lifecycle_history` | Membros leem historico de ciclo de vida | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
+| `campaign_meetings` | Membros leem reunioes de campanha | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
+| `mirror_origins` | mirror_origins_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
+| `circuit_breaker_snapshots` | circuit_breaker_snapshots_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
+| `qa_reaper_runs` | qa_reaper_runs_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
+| `qa_test_runs` | qa_test_runs_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
+| `reaper_alert_history` | reaper_alert_history_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
+| `robots_cache` | robots_cache_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
+| `scrape_worker_state` | scrape_worker_state_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
+| `sla_snapshots` | sla_snapshots_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
+| `vault_cookie_alert_history` | vault_cookie_alert_history_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
+| `vault_cookie_snapshots` | vault_cookie_snapshots_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
+| `mirror_suppliers` | mirror_suppliers_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
+| `mirror_carriers` | mirror_carriers_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
+| `mirror_contacts` | mirror_contacts_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | … +130 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
@@ -408,7 +408,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `notifications` | `created_at` | default now() |
 | `notifications` | `user_id` | default auth.uid(); FK → users.id ON DELETE CASCADE |
 | `notifications` | `organization_id` | default public.default_org_for_current_user() |
-| `notifications` | `(tabela)` | constraint notifications_type_check check (type = any (array['system','signal','scrape','enrichment','discovery','task_due']::text[])) |
+| `notifications` | `(tabela)` | constraint notifications_type_check CHECK (type = ANY (ARRAY['system','signal','scrape','enrichment','discovery']::text[])) |
 | `intent_signals` | `id` | PK; default gen_random_uuid() |
 | `intent_signals` | `company_id` | FK → companies.id ON DELETE CASCADE |
 | `intent_signals` | `company_name` | obrigatório |
@@ -829,10 +829,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `claim_scrape_tasks` | Somente o worker do sistema pode reservar tarefas | `supabase/migrations/20260726154832_c0dc9709-892f-472b-ad37-30beedd48605.sql` |
 | `claim_web_scrape_tasks` | Somente o worker do sistema pode reservar tarefas | `supabase/migrations/20260726154832_c0dc9709-892f-472b-ad37-30beedd48605.sql` |
 | `claim_instagram_tasks` | Somente o worker do sistema pode reservar tarefas do Instagram | `supabase/migrations/20260726154832_c0dc9709-892f-472b-ad37-30beedd48605.sql` |
-| `apply_sla_recommendation` | forbidden: admin role required | `supabase/migrations/20260726155237_a262859f-a87b-4824-ab59-51e0702db5ee.sql` |
-| `apply_sla_recommendation` | invalid queue_kind: % | `supabase/migrations/20260726155237_a262859f-a87b-4824-ab59-51e0702db5ee.sql` |
-| `apply_sla_recommendation` | no recommendation available for queue % | `supabase/migrations/20260726155237_a262859f-a87b-4824-ab59-51e0702db5ee.sql` |
-| `apply_sla_recommendation` | insufficient sample for queue % | `supabase/migrations/20260726155237_a262859f-a87b-4824-ab59-51e0702db5ee.sql` |
 | `sla_autotune_blocked_streaks` | forbidden | `supabase/migrations/20260726160244_761f8ad7-97f4-42a1-a5b2-56668e573d89.sql` |
 | `check_api_key_rate_limit` | api_key_id é obrigatório | `supabase/migrations/20261121120000_api_key_rate_limit.sql` |
 | `refresh_deal_prediction` | deal % nao encontrado | `supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql` |
@@ -855,8 +851,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `pii_scan` | apenas admin da organizacao pode varrer PII | `supabase/migrations/20261122260000_dlp_pii_masking.sql` |
 | `list_pii_rules` | nao autenticado | `supabase/migrations/20261122260000_dlp_pii_masking.sql` |
 | `list_pii_rules` | apenas admin da organizacao pode listar regras de PII | `supabase/migrations/20261122260000_dlp_pii_masking.sql` |
-| `set_pii_rule` | nao autenticado | `supabase/migrations/20261122260000_dlp_pii_masking.sql` |
-| `set_pii_rule` | apenas admin da organizacao pode alterar regras de PII | `supabase/migrations/20261122260000_dlp_pii_masking.sql` |
 | `refresh_next_best_actions` | nao autenticado | `supabase/migrations/20261122270000_next_best_action.sql` |
 | `refresh_next_best_actions` | usuario nao pertence a organizacao | `supabase/migrations/20261122270000_next_best_action.sql` |
 | `list_next_best_actions` | nao autenticado | `supabase/migrations/20261122270000_next_best_action.sql` |
@@ -880,13 +874,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `complete_workflow_step` | run % nao existe | `supabase/migrations/20261124030000_d18_durable_workflow_execution.sql` |
 | `fail_workflow_step` | run % nao existe | `supabase/migrations/20261124030000_d18_durable_workflow_execution.sql` |
 | `finish_workflow_run` | run % nao existe | `supabase/migrations/20261124030000_d18_durable_workflow_execution.sql` |
-| `generate_scim_token` | permission_denied | `supabase/migrations/20261124040000_scim_provisioning.sql` |
 | `fn_lux_save_enriched_contact` | organization_id é obrigatório | `supabase/migrations/20261124070000_baseline_drift_schema_logico.sql` |
 | `fn_lux_save_enriched_contact` | linkedin_url não pode ser vazia | `supabase/migrations/20261124070000_baseline_drift_schema_logico.sql` |
 | `fn_lux_save_enriched_contact` | full_name é obrigatório | `supabase/migrations/20261124070000_baseline_drift_schema_logico.sql` |
 | `check_auth_rate_limit` | identifier obrigatorio | `supabase/migrations/20261126050000_contagem_atomica_de_login.sql` |
-| `export_audit_logs` | nao autenticado | `supabase/migrations/20261126220000_export_audit_logs_mascarado.sql` |
-| `export_audit_logs` | apenas admin da organizacao pode exportar audit log | `supabase/migrations/20261126220000_export_audit_logs_mascarado.sql` |
 | `count_audit_logs` | nao autenticado | `supabase/migrations/20261126230000_auditoria_leitores_actor_id_e_trilha.sql` |
 | `count_audit_logs` | apenas admin da organizacao pode contar audit log | `supabase/migrations/20261126230000_auditoria_leitores_actor_id_e_trilha.sql` |
 | `audit_log_facets` | nao autenticado | `supabase/migrations/20261126230000_auditoria_leitores_actor_id_e_trilha.sql` |
@@ -900,27 +891,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `require_lost_reason_on_loss` | escolha o motivo da perda para mover o negocio para uma etapa de perda | `supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql` |
 | `require_lost_reason_on_loss` | motivo da perda % nao pertence a organizacao do negocio | `supabase/migrations/20261128230000_deals_motivo_perda_obrigatorio.sql` |
 | `record_org_violation` | violacao de organizacao so pode ser registrada por usuario autenticado | `supabase/migrations/20261130003000_record_org_violation.sql` |
-| `apply_retry_advisory` | not authenticated | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `apply_retry_advisory` | advisory not found | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `apply_retry_advisory` | advisory already applied | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `apply_retry_advisory` | advisory dismissed | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `apply_retry_advisory` | forbidden | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `apply_retry_advisory` | forbidden | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `rollback_retry_advisory` | not authenticated | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `rollback_retry_advisory` | advisory not found | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `rollback_retry_advisory` | advisory not applied | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `rollback_retry_advisory` | advisory already rolled back | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `rollback_retry_advisory` | only org-scoped advisories can be rolled back | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `rollback_retry_advisory` | forbidden | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `rollback_retry_advisory` | no previous policy stored | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `dismiss_retry_advisory` | not authenticated | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `dismiss_retry_advisory` | advisory not found | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `dismiss_retry_advisory` | advisory already dismissed | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `dismiss_retry_advisory` | advisory already applied | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `dismiss_retry_advisory` | forbidden | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `dismiss_retry_advisory` | forbidden | `supabase/migrations/20261130030000_retry_advisory_has_org_role_e_dismiss.sql` |
-| `set_places_api_new_flag` | not authenticated | `supabase/migrations/20261130040000_places_api_new_flag_rpc.sql` |
-| `set_places_api_new_flag` | forbidden | `supabase/migrations/20261130040000_places_api_new_flag_rpc.sql` |
 | `submit_survey_response` | token_invalido | `supabase/migrations/20261202052000_survey_token_validade_tentativas.sql` |
 | `submit_survey_response` | token_expirado | `supabase/migrations/20261202052000_survey_token_validade_tentativas.sql` |
 | `submit_survey_response` | token_esgotado | `supabase/migrations/20261202052000_survey_token_validade_tentativas.sql` |
@@ -935,20 +905,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `check_org_credit_budget` | organizacao obrigatoria para verificar teto de credito | `supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql` |
 | `org_credit_budget_status` | nao autenticado | `supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql` |
 | `org_credit_budget_status` | apenas admin da organizacao pode consultar teto de credito | `supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql` |
-| `set_org_credit_budget` | nao autenticado | `supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql` |
-| `set_org_credit_budget` | apenas admin da organizacao pode definir teto de credito | `supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql` |
-| `set_org_credit_budget` | provedor sem teto suportado: % | `supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql` |
-| `set_org_credit_budget` | teto de credito nao pode ser negativo | `supabase/migrations/20261202080000_teto_gasto_credito_por_organizacao.sql` |
 | `request_account_deletion` | nao autenticado | `supabase/migrations/20261202084000_direito_eliminacao_conta.sql` |
 | `request_account_deletion` | confirmacao invalida: digite exatamente EXCLUIR MINHA CONTA | `supabase/migrations/20261202084000_direito_eliminacao_conta.sql` |
 | `request_account_deletion` | conta sem e-mail valido: fale com o encarregado de dados | `supabase/migrations/20261202084000_direito_eliminacao_conta.sql` |
 | `request_account_deletion` | ja existe um pedido de eliminacao em andamento para esta conta | `supabase/migrations/20261202084000_direito_eliminacao_conta.sql` |
 | `cancel_account_deletion` | nao autenticado | `supabase/migrations/20261202084000_direito_eliminacao_conta.sql` |
 | `my_account_deletion_request` | nao autenticado | `supabase/migrations/20261202084000_direito_eliminacao_conta.sql` |
-| `set_require_admin_mfa_flag` | nao autenticado | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
-| `set_require_admin_mfa_flag` | apenas administrador da plataforma pode mudar a politica de MFA | `supabase/migrations/20261202085000_mfa_obrigatorio_administradores.sql` |
 | `enforce_incident_public_admin` | Apenas admin da organizacao pode divulgar um incidente na pagina publica de status | `supabase/migrations/20261202090000_status_page_incidente_publico.sql` |
-| `public_api_list` | recurso nao permitido na API publica: % | `supabase/migrations/20261202132000_api_publica_escopo_por_organizacao.sql` |
 | `check_org_function_rate_limit` | check_org_function_rate_limit: argumentos obrigatorios ausentes | `supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql` |
 | `check_org_function_rate_limit` | check_org_function_rate_limit: scope_kind invalido: % | `supabase/migrations/20261202132100_limite_requisicoes_funcoes_pagas.sql` |
 | `prune_db_health_snapshots` | Acesso negado: requer papel de administrador | `supabase/migrations/20261203150100_retencao_snapshots_saude_e_circuit_breaker.sql` |
@@ -959,21 +922,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `read_client_error_summary` | apenas admin da organizacao pode ler os erros do cliente | `supabase/migrations/20261205170000_leitor_erros_cliente.sql` |
 | `my_deletion_dsar_status` | sem sessao | `supabase/migrations/20261205171000_titular_ve_andamento_dsar.sql` |
 | `campaigns_status_transicao_valida` | transicao_invalida: campanha em % nao pode ir para %. Para disparar de novo, duplique a campanha. | `supabase/migrations/20261205180500_campaigns_transicao_status.sql` |
-| `export_subject_data` | nao autenticado | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
-| `export_subject_data` | apenas admin da organizacao pode exportar dados de titular | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
-| `export_subject_data` | email do titular invalido | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
-| `fulfill_dsar_request` | nao autenticado | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
-| `fulfill_dsar_request` | apenas admin da organizacao pode atender pedido de titular | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
-| `fulfill_dsar_request` | pedido nao encontrado nesta organizacao | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
-| `create_dsar_request` | nao autenticado | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
-| `create_dsar_request` | apenas admin da organizacao pode registrar pedido de titular | `supabase/migrations/20261206230000_dsar_campanha_e_scraping.sql` |
 | `sistema_saude_atual` | Acesso negado | `supabase/migrations/20261207140000_leitura_de_saude_do_sistema.sql` |
 | `sistema_saude_atual` | Acesso negado | `supabase/migrations/20261207140000_leitura_de_saude_do_sistema.sql` |
-| `transferir_propriedade` | sem sessao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
-| `transferir_propriedade` | organizacao nao encontrada | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
-| `transferir_propriedade` | somente o dono atual pode transferir a propriedade | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
-| `transferir_propriedade` | o destino ja e o dono | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
-| `transferir_propriedade` | o novo dono precisa ser membro da organizacao | `supabase/migrations/20261210130000_transferencia_e_reatribuicao.sql` |
 | `purge_dead_letter` | Proibido: purge_dead_letter requer vinculo com organizacao ou service_role | `supabase/migrations/20261212010000_purge_dead_letter_escopo_org.sql` |
 | `assert_service_or_admin` | Proibido: requer service_role ou papel admin (login=%, jwt.role=%, uid=%) | `supabase/migrations/20261212050000_guard_service_or_admin_efetivo.sql` |
 | `create_default_deal_stages` | Acesso negado: só é permitido criar etapas para o próprio usuário | `supabase/migrations/20261212100000_etapas_do_funil_sem_duplicata.sql` |
@@ -983,36 +933,15 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `refresh_org_scores` | Proibido: refresh_org_scores exige vinculo com a organizacao ou service_role | `supabase/migrations/20261212200000_refresh_org_scores_no_alcance_da_ui.sql` |
 | `audit_logs_append_only` | audit_logs e append-only: % nao e permitido (acao=%, id=%) | `supabase/migrations/20261213140000_audit_logs_append_only.sql` |
 | `org_mfa_policy` | nao autenticado | `supabase/migrations/20261213180000_org_mfa_obrigatorio_h3.sql` |
-| `set_org_mfa_required` | nao autenticado | `supabase/migrations/20261213180000_org_mfa_obrigatorio_h3.sql` |
-| `set_org_mfa_required` | somente administrador da organizacao | `supabase/migrations/20261213180000_org_mfa_obrigatorio_h3.sql` |
 | `lead_score_features` | Proibido: lead_score_features exige vinculo com a organizacao | `supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql` |
 | `lead_score_amostra` | Proibido: lead_score_amostra exige vinculo com a organizacao | `supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql` |
-| `treinar_lead_score_modelo` | Proibido: treinar_lead_score_modelo exige admin da organizacao ou service_role | `supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql` |
-| `treinar_lead_score_modelo` | Amostra insuficiente para treinar: % ganho(s) e % perdido(s); minimo de 5 de cada | `supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql` |
-| `treinar_lead_score_modelo` | Sinais sem variancia na amostra: modelo nao treinado | `supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql` |
 | `lead_score_modelo_ativo` | Proibido: lead_score_modelo_ativo exige vinculo com a organizacao | `supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql` |
 | `lead_score_com_modelo` | Proibido: lead_score_com_modelo exige vinculo com a organizacao | `supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql` |
 | `refresh_lead_score` | stakeholder % nao encontrado | `supabase/migrations/20261213200000_lead_score_modelo_treinado_i2.sql` |
 | `message_channel_passphrase` | secret MESSAGE_SECRET_KEY ausente ou curto no vault | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
-| `message_channel_save` | canal invalido: % | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
-| `message_channel_save` | nome e identificador da conta sao obrigatorios | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
-| `message_channel_save` | usuario sem organizacao | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
-| `message_channel_save` | apenas manager/admin cadastra canal | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
-| `message_channel_save` | token do provedor e obrigatorio na criacao | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
-| `message_channel_save` | canal inexistente | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
-| `message_channel_save` | apenas manager/admin altera canal | `supabase/migrations/20261214210000_mensageria_multicanal_g9.sql` |
 | `audit_stream_passphrase` | nenhum secret de cifra disponivel no vault (AUDIT_STREAM_SECRET_KEY / SUPABASE_SERVICE_ROLE_KEY) | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
-| `audit_stream_save` | nome do stream e obrigatorio | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
-| `audit_stream_save` | endpoint precisa ser uma URL http(s) | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
-| `audit_stream_save` | endpoint precisa usar https (http apenas para localhost) | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
-| `audit_stream_save` | formato invalido: % | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
-| `audit_stream_save` | usuario sem organizacao | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
-| `audit_stream_save` | apenas admin cria stream de auditoria | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
-| `audit_stream_save` | stream inexistente | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
-| `audit_stream_save` | apenas admin altera stream de auditoria | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
 | `audit_stream_set_active` | stream inexistente | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
 | `audit_stream_set_active` | apenas admin altera stream de auditoria | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
-| `audit_stream_delete` | apenas admin remove stream de auditoria | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
 | `audit_stream_fetch` | stream de auditoria e exclusivo de service_role | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
 | `audit_stream_fetch` | stream inexistente | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
 | `audit_stream_commit` | stream de auditoria e exclusivo de service_role | `supabase/migrations/20261214230000_audit_log_siem_stream.sql` |
@@ -1023,29 +952,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `anexar_auditoria` | anexar_auditoria: public.% nao tem coluna id uuid; audit_logs.record_id e uuid NOT NULL | `supabase/migrations/20261216030000_auditoria_tabelas_negocio_r16.sql` |
 | `org_cnpj_auto_enrich` | nao autenticado | `supabase/migrations/20261217010000_org_cnpj_auto_enrich_a114.sql` |
 | `org_cnpj_auto_enrich` | sem acesso a esta organizacao | `supabase/migrations/20261217010000_org_cnpj_auto_enrich_a114.sql` |
-| `set_org_cnpj_auto_enrich` | nao autenticado | `supabase/migrations/20261217010000_org_cnpj_auto_enrich_a114.sql` |
-| `set_org_cnpj_auto_enrich` | somente administrador da organizacao | `supabase/migrations/20261217010000_org_cnpj_auto_enrich_a114.sql` |
-| `set_org_cnpj_auto_enrich` | organizacao inexistente | `supabase/migrations/20261217010000_org_cnpj_auto_enrich_a114.sql` |
 | `admin_listar_papeis_globais` | nao autenticado | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
 | `admin_listar_papeis_globais` | somente administrador da plataforma | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
-| `admin_conceder_papel_global` | nao autenticado | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
-| `admin_conceder_papel_global` | somente administrador da plataforma | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
-| `admin_conceder_papel_global` | usuario inexistente | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
-| `admin_revogar_papel_global` | nao autenticado | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
-| `admin_revogar_papel_global` | somente administrador da plataforma | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
-| `admin_revogar_papel_global` | nao e possivel revogar o proprio papel de administrador | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
-| `admin_revogar_papel_global` | a plataforma ficaria sem administrador | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
-| `admin_salvar_novidade` | nao autenticado | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
-| `admin_salvar_novidade` | somente administrador da plataforma | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
-| `admin_salvar_novidade` | slug e titulo sao obrigatorios | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
-| `admin_apagar_novidade` | nao autenticado | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
-| `admin_apagar_novidade` | somente administrador da plataforma | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
-| `admin_apagar_novidade` | novidade inexistente | `supabase/migrations/20261217020000_papeis_globais_e_novidades_a112.sql` |
 | `dashboard_sparklines` | nao autenticado | `supabase/migrations/20261217030000_serie_real_do_painel_a088.sql` |
 | `dashboard_sparklines` | sem acesso a esta organizacao | `supabase/migrations/20261217030000_serie_real_do_painel_a088.sql` |
 | `get_sector_summary` | Acesso negado à organização | `supabase/migrations/20261217080000_get_sector_summary_por_organizacao_em_producao.sql` |
 | `replay_dead_letter_batch` | Acesso negado à organização | `supabase/migrations/20261217180000_drenar_fila_de_erros_no_desastre_a161.sql` |
-| `replay_web_dead_letter_batch` | Somente administradores da organização podem reprocessar a fila morta | `supabase/migrations/20261217180000_drenar_fila_de_erros_no_desastre_a161.sql` |
 | `replay_instagram_dead_letter_batch` | Somente administradores da organização podem reprocessar a fila morta | `supabase/migrations/20261217180000_drenar_fila_de_erros_no_desastre_a161.sql` |
 | `erase_subject_data` | apenas admin da organizacao pode apagar dados de titular | `supabase/migrations/20261217190000_eliminacao_de_conta_executa_no_vencimento_a157.sql` |
 | `erase_subject_data` | email do titular invalido | `supabase/migrations/20261217190000_eliminacao_de_conta_executa_no_vencimento_a157.sql` |
@@ -1061,18 +973,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `exposicao_de_visitante` | Somente administrador da plataforma pode ver a exposicao de visitante | `supabase/migrations/20261217230500_visitante_sem_leitura_em_public_a016.sql` |
 | `admin_mfa_policy` | nao autenticado | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `assert_service_or_platform_admin` | Proibido: requer service_role ou administrador da plataforma (login=%, uid=%) | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
-| `reset_circuit_breaker` | service_name é obrigatório | `supabase/migrations/20261217230800_trava_central_sem_fail_open_a014.sql` |
-| `reset_circuit_breaker` | Circuit breaker não encontrado: % | `supabase/migrations/20261217230800_trava_central_sem_fail_open_a014.sql` |
 | `log_automation_event` | organization_id é obrigatório | `supabase/migrations/20261217230800_trava_central_sem_fail_open_a014.sql` |
 | `log_automation_event` | Acesso negado à organização | `supabase/migrations/20261217230800_trava_central_sem_fail_open_a014.sql` |
 | `prevent_workflow_run_events_update` | workflow_run_events e append-only: UPDATE nao permitido (run %) | `supabase/migrations/20261217231300_search_path_fixo_em_toda_funcao_a045.sql` |
 | `registrar_tentativa_login` | email obrigatorio | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
-| `read_login_attempts` | sem sessao | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
-| `read_login_attempts` | apenas admin da organizacao pode ler tentativas de login | `supabase/migrations/20261223190000_registro_de_tentativas_de_login.sql` |
-| `excluir_workspace` | sem sessao | `supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql` |
-| `excluir_workspace` | workspace nao encontrado | `supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql` |
-| `excluir_workspace` | somente o dono do workspace pode excluir | `supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql` |
-| `excluir_workspace` | para excluir, digite o nome exato do workspace | `supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql` |
 | `run_readonly_query` | run_readonly_query: consulta vazia | `supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql` |
 | `run_readonly_query` | run_readonly_query: apenas SELECT e WITH sao aceitos | `supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql` |
 | `run_readonly_query` | run_readonly_query: comando de escrita ou DDL nao permitido | `supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql` |
@@ -1082,14 +986,110 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `guard_api_key_interna` | chave interna so pode ser marcada pelo servidor | `supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql` |
 | `guard_api_key_interna` | chave interna so pode ser alterada pelo servidor | `supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql` |
 | `prevent_user_id_change` | Changing user_id is not allowed | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
-| `reatribuir_registros` | sem sessao | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
-| `reatribuir_registros` | somente admin da organizacao pode reatribuir registros | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
-| `reatribuir_registros` | origem e destino sao o mesmo usuario | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
-| `reatribuir_registros` | o destino precisa ser membro da organizacao | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
-| `reatribuir_registros` | a origem nao e membro nem tem registros na organizacao | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
 | `contar_registros_do_membro` | sem sessao | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
 | `contar_registros_do_membro` | somente admin da organizacao pode contar registros de um membro | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
 | `guard_dono_da_organizacao` | o dono da organizacao so muda pela rotina transferir_propriedade | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
+| `read_login_attempts` | sem sessao | `supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql` |
+| `read_login_attempts` | apenas admin da organizacao pode ler tentativas de login | `supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql` |
+| `admin_apagar_novidade` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `admin_apagar_novidade` | somente administrador da plataforma | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `admin_apagar_novidade` | novidade inexistente | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `admin_conceder_papel_global` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `admin_conceder_papel_global` | somente administrador da plataforma | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `admin_conceder_papel_global` | usuario inexistente | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `admin_revogar_papel_global` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `admin_revogar_papel_global` | somente administrador da plataforma | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `admin_revogar_papel_global` | nao e possivel revogar o proprio papel de administrador | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `admin_revogar_papel_global` | a plataforma ficaria sem administrador | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `admin_salvar_novidade` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `admin_salvar_novidade` | somente administrador da plataforma | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `admin_salvar_novidade` | slug e titulo sao obrigatorios | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `apply_retry_advisory` | not authenticated | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `apply_retry_advisory` | advisory not found | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `apply_retry_advisory` | advisory already applied | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `apply_retry_advisory` | advisory dismissed | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `apply_retry_advisory` | forbidden | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `apply_retry_advisory` | forbidden | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `apply_sla_recommendation` | forbidden: admin role required | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `apply_sla_recommendation` | invalid queue_kind: % | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `apply_sla_recommendation` | no recommendation available for queue % | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `apply_sla_recommendation` | insufficient sample for queue % | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `audit_stream_delete` | apenas admin remove stream de auditoria | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `audit_stream_save` | nome do stream e obrigatorio | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `audit_stream_save` | endpoint precisa ser uma URL http(s) | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `audit_stream_save` | endpoint precisa usar https (http apenas para localhost) | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `audit_stream_save` | formato invalido: % | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `audit_stream_save` | usuario sem organizacao | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `audit_stream_save` | apenas admin cria stream de auditoria | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `audit_stream_save` | stream inexistente | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `audit_stream_save` | apenas admin altera stream de auditoria | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `create_dsar_request` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `create_dsar_request` | apenas admin da organizacao pode registrar pedido de titular | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `dismiss_retry_advisory` | not authenticated | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `dismiss_retry_advisory` | advisory not found | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `dismiss_retry_advisory` | advisory already dismissed | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `dismiss_retry_advisory` | advisory already applied | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `dismiss_retry_advisory` | forbidden | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `dismiss_retry_advisory` | forbidden | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `excluir_workspace` | sem sessao | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `excluir_workspace` | workspace nao encontrado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `excluir_workspace` | somente o dono do workspace pode excluir | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `excluir_workspace` | para excluir, digite o nome exato do workspace | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `export_audit_logs` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `export_audit_logs` | apenas admin da organizacao pode exportar audit log | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `export_subject_data` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `export_subject_data` | apenas admin da organizacao pode exportar dados de titular | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `export_subject_data` | email do titular invalido | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `fulfill_dsar_request` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `fulfill_dsar_request` | apenas admin da organizacao pode atender pedido de titular | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `fulfill_dsar_request` | pedido nao encontrado nesta organizacao | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `generate_scim_token` | permission_denied | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `message_channel_save` | canal invalido: % | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `message_channel_save` | nome e identificador da conta sao obrigatorios | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `message_channel_save` | usuario sem organizacao | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `message_channel_save` | apenas manager/admin cadastra canal | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `message_channel_save` | token do provedor e obrigatorio na criacao | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `message_channel_save` | canal inexistente | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `message_channel_save` | apenas manager/admin altera canal | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `public_api_list` | recurso nao permitido na API publica: % | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `reatribuir_registros` | sem sessao | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `reatribuir_registros` | somente admin da organizacao pode reatribuir registros | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `reatribuir_registros` | origem e destino sao o mesmo usuario | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `reatribuir_registros` | o destino precisa ser membro da organizacao | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `reatribuir_registros` | a origem nao e membro nem tem registros na organizacao | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `replay_web_dead_letter_batch` | Somente administradores da organização podem reprocessar a fila morta | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `reset_circuit_breaker` | service_name é obrigatório | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `reset_circuit_breaker` | Circuit breaker não encontrado: % | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `rollback_retry_advisory` | not authenticated | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `rollback_retry_advisory` | advisory not found | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `rollback_retry_advisory` | advisory not applied | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `rollback_retry_advisory` | advisory already rolled back | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `rollback_retry_advisory` | only org-scoped advisories can be rolled back | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `rollback_retry_advisory` | forbidden | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `rollback_retry_advisory` | no previous policy stored | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_org_cnpj_auto_enrich` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_org_cnpj_auto_enrich` | somente administrador da organizacao | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_org_cnpj_auto_enrich` | organizacao inexistente | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_org_credit_budget` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_org_credit_budget` | apenas admin da organizacao pode definir teto de credito | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_org_credit_budget` | provedor sem teto suportado: % | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_org_credit_budget` | teto de credito nao pode ser negativo | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_org_mfa_required` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_org_mfa_required` | somente administrador da organizacao | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_pii_rule` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_pii_rule` | apenas admin da organizacao pode alterar regras de PII | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_places_api_new_flag` | not authenticated | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_places_api_new_flag` | forbidden | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_require_admin_mfa_flag` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `set_require_admin_mfa_flag` | apenas administrador da plataforma pode mudar a politica de MFA | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `transferir_propriedade` | sem sessao | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `transferir_propriedade` | organizacao nao encontrada | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `transferir_propriedade` | somente o dono atual pode transferir a propriedade | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `transferir_propriedade` | o destino ja e o dono | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `transferir_propriedade` | o novo dono precisa ser membro da organizacao | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `treinar_lead_score_modelo` | Proibido: treinar_lead_score_modelo exige admin da organizacao ou service_role | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `treinar_lead_score_modelo` | Amostra insuficiente para treinar: % ganho(s) e % perdido(s); minimo de 5 de cada | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `treinar_lead_score_modelo` | Sinais sem variancia na amostra: modelo nao treinado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2063,8 +2063,8 @@ _nenhum item encontrado_
 | View | SELECT |
 |---|---|
 | `oracle_v2_health` | `SELECT organization_id, source, count(*) FILTER (WHERE created_at >= now() - interval '24 hours') AS events_24h, count(*) FILTER (WHERE status = 'error' AND created_at >= now() - interval '24 hours') AS errors_24h, count(*) FILTER (WHERE status = 'success' AND created_at >= now() - interval '24 hour …` |
-| `v_sec_definer_anon_grants` | `SELECT n.nspname AS schema_name, p.proname AS function_name, pg_get_function_identity_arguments(p.oid) AS function_args, r.rolname AS grantee_role, 'EXECUTE' AS privilege_type, CASE WHEN r.rolname = 'anon' THEN '🔴 CRÍTICO' WHEN r.rolname = 'authenticated' AND p.prosecdef THEN '🟡 REVISAR' ELSE '🟢 OK' …` |
-| `v_extensions_audit` | `SELECT e.extname AS extension_name, n.nspname AS current_schema, e.extversion AS version, CASE n.nspname WHEN 'public' THEN '⚠️ Em public — candidata à migração para extensions' WHEN 'extensions' THEN '✅ Já no schema correto' ELSE '🔵 Outro schema — OK' END AS status, CASE e.extname WHEN 'uuid-ossp' …` |
+| `v_sec_definer_anon_grants` | `SELECT n.nspname AS schema_name, p.proname AS function_name, pg_get_function_identity_arguments(p.oid) AS function_args, r.rolname AS grantee_role, 'EXECUTE'::text AS privilege_type, CASE WHEN (r.rolname = 'anon'::name) THEN 'CRITICO'::text WHEN ((r.rolname = 'authenticated'::name) AND p.prosecdef) …` |
+| `v_extensions_audit` | `SELECT e.extname AS extension_name, n.nspname AS "current_schema", e.extversion AS version, CASE n.nspname WHEN 'public'::name THEN 'EM PUBLIC: candidata a migracao para extensions'::text WHEN 'extensions'::name THEN 'OK: ja no schema correto'::text ELSE 'OK: outro schema'::text END AS status, CASE …` |
 | `deal_lost_reason_stats` | `SELECT d.organization_id, r.id AS lost_reason_id, r.label, r.category, COUNT(*)::int AS deal_count, COALESCE(SUM(d.value), 0) AS total_value FROM public.deals d JOIN public.deal_lost_reasons r ON r.id = d.lost_reason_id JOIN public.deal_stages s ON s.id = d.stage_id AND s.type = 'lost' GROUP BY d.or …` |
 | `sales_goal_progress` | `SELECT q.* FROM ( SELECT g.id AS goal_id, g.organization_id, g.owner_id, g.period, g.period_start, g.metric, g.target, CASE g.metric WHEN 'won_value'::text THEN COALESCE(w.total_value, (0)::numeric) WHEN 'won_deals'::text THEN COALESCE(w.deal_count, (0)::numeric) WHEN 'activities'::text THEN COALESC …` |
 | `sales_goals_detailed` | `SELECT p.goal_id, p.organization_id, p.owner_id, p.period, p.period_start, p.metric, p.target, p.achieved, p.pct, pr.full_name AS owner_name, g.created_at, g.updated_at, p.achieved_by_currency FROM ((sales_goal_progress p JOIN sales_goals g ON ((g.id = p.goal_id))) LEFT JOIN profiles pr ON ((pr.id = …` |
@@ -3090,6 +3090,14 @@ _nenhum item encontrado_
 | `(v_window + interval '1 hour');` | `supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql` |
 | `and n.created_at > now() - interval '12 hours'` | `supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql` |
 | `(v_window + interval '1 hour');` | `supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql` |
+| `_subject_user_id, _legal_basis, _notes, now() + interval '30 days',` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `and n.created_at > now() - interval '1 hour'` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `max(created) + interval '2 seconds' as ate` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `select min(created) - interval '10 seconds' as de,` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `where a.response_created > now() - interval '15 minutes'` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `where r.created > now() - interval '60 minutes'` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `where response_created < now() - interval '7 days';` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `where x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
 ### H.3 Limites de paginação
 
@@ -3560,6 +3568,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230600_vinculo_desprovisionado_nao_conta_a015.sql` |
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
+| `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
 ## K. Testes como especificação (4118 testes em 497 arquivos — nomes completos em `context.json`)
 

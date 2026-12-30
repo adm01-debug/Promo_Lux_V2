@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ab73369fdf6784e868514f2debdda6f51731b703",
+  "commit": "f36ea418b7c1fb9109b1b2d9c1efc8a42dd2f9f3",
   "branch": "main",
-  "data_commit": "2026-12-30T18:10:18-03:00",
+  "data_commit": "2026-12-30T21:41:38Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "f36ea41",
+    "data": "2026-12-30",
+    "assunto": "fix(banco): arquivos de desfazer das entregas 936, 937 e 938 (#951)"
+   },
    {
     "sha": "ab73369",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "4eb3a68",
     "data": "2026-12-29",
     "assunto": "feat(monitoring): cancelar e tentar novamente chegam à busca real (E039) (#889)"
-   },
-   {
-    "sha": "500b8fd",
-    "data": "2026-12-29",
-    "assunto": "chore(docs): registrar a E091 (confirmacao e desfazer) como concluida (#895)"
    }
   ],
-  "arquivos_mudados_7d": 848,
+  "arquivos_mudados_7d": 851,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -156,12 +156,12 @@
     "mudancas": 69
    },
    {
-    "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "pasta": "CHANGELOG.md",
     "mudancas": 42
    },
    {
-    "pasta": "CHANGELOG.md",
-    "mudancas": 41
+    "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "mudancas": 42
    },
    {
     "pasta": "src/components/ui",
@@ -198,12 +198,12 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "arquivo": "CHANGELOG.md",
     "mudancas": 42
    },
    {
-    "arquivo": "CHANGELOG.md",
-    "mudancas": 41
+    "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
+    "mudancas": 42
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2264,
+  "arquivos_total": 2267,
   "arquivos_codigo": 1416,
   "linhas_codigo": 225111,
   "rotas": 17,
