@@ -26,7 +26,9 @@ sem tocar no CHANGELOG.
 ## [Unreleased]
 
 ### Corrigido
+- **Visibilidade por registro volta atras sem dor**: o arquivo de desfazer da mudanca de visibilidade permite reverter em um comando. PR #924.
 - **Motor de automacao executa na ordem certa**: a fase do workflow passa a resolver corretamente a ordem dos passos em vez de pular etapas. Correcao do motor de automacao (E040). PR #922.
+- **Visibilidade de negocio volta atras sem dor**: o arquivo de desfazer da visibilidade por registro permite reverter em um comando. PR #924.
 - **Erro da funcao do servidor aparece no painel de erro**: a edge passou a registrar a falha com origem `edge`, a funcao e o codigo HTTP, usando o trace id da requisicao; o painel deixa de depender do rastro solto no log e o coletor nao dispara a si mesmo. PR #918.
 - **Fim do vazamento de texto interno nas respostas de erro (A-056/A-079)**: 49 funcoes pararam de devolver ao navegador o texto cru do banco (`err.message`, `detail: erro.message`). O cliente recebe `error`, `code` e `correlation_id`; o detalhe vai para o log com a mesma correlacao. Catraca 65 -> 26 (E154).
 - **Erro padronizado nas funcoes de IA e CRM**: `ai-agent`, `conversation-intel`, `lead-score-ai`, `email-writer-bulk`, `hubspot-sync`, `salesforce-sync`, `pipedrive-sync`, `webhook-dispatcher` e `oracle-push-crm` passam a responder no formato unico (`error`, `code`, `correlation_id`) e param de devolver texto do banco ao cliente. Catraca 65 -> 56 (E153).
