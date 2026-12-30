@@ -52,11 +52,7 @@ sem tocar no CHANGELOG.
 
 - **Guia de contribuição**: a tabela de testes voltou a ficar legível, e o guarda de encoding deixou de tolerar caractere de controle nesse arquivo.
 - **Falha de leitura não parece mais lista vazia**: auditoria de contas de e-mail e avaliações da empresa mostram erro com nova tentativa e não afirmam que não há nada enquanto carregam.
-<<<<<<< HEAD
 - **Automações**: fluxo feito só de ações (e-mail, espera, condição, aviso, webhook, tag) não dispara mais coleta, enriquecimento nem pontuação; o filtro "Mantém quem tem e-mail ou telefone" passa a filtrar de verdade; fluxos antigos não mostram mais "Tipo de passo desconhecido" na coleta e no salvamento.
-=======
-- **Registros sem empresa**: linhas antigas de nota de contato, previsão, exportação, importação, layout, alerta e relatório agendado ganham a empresa quando há vínculo sem ambiguidade; relatório que ganhar empresa fica pausado.
->>>>>>> 3f3fd70ee (fix(banco): preenche a empresa dos registros antigos sem dono (E021))
 - **Acesso ao banco**: membro removido perde o papel na organização; rotinas de servidor e de plataforma fechadas para usuário comum; consulta de diagnóstico sem acesso a cofre, login ou chave de serviço. PR #860.
 - **Automações e integrações**: webhook dispara para mudança de qualquer membro e a entrega sai; leitura de sites de terceiros com limite de tamanho; rotina parada deixa de dar alarme falso. PR #860.
 - **Dados**: moeda dos negócios antigos conferida, empresa preenchida no histórico de busca de decisores e tráfego de teste fora do consumo da API. PR #860.
@@ -89,9 +85,13 @@ sem tocar no CHANGELOG.
 - **Desfazer ao excluir tarefa**: apagar uma tarefa mostra aviso por 8 segundos com botão "Desfazer" e as demais exclusões destrutivas pedem confirmação antes de acontecer. PR #769.
 - **Versao do cliente Supabase fixada no backend**: as 101 importacoes de `@supabase/supabase-js` nas funcoes de borda trocaram a serie flutuante `@2` pela versao 2.49.4, a mais alta ja usada ali. Uma publicacao nova do pacote nao muda mais o comportamento das funcoes sem ninguem tocar nelas. PR #862.
 - **Telas da Lusha e do Monitoramento divididas**: a busca de decisores virou `CardNovaBusca` e `ResultadosDaBuscaTab`, o histórico e as preferências de notificação saíram do painel, e a aba Execuções do Monitoramento ganhou componente próprio com busca, filtros de status e período e exportação em CSV. Nada de tela muda, apenas o mesmo comportamento em arquivos menores.
+<<<<<<< HEAD
 
 
 - **Produção conferida toda semana**: rotina de leitura compara migrations, funções e última publicação com a `main` e abre issue quando divergir. PR #864.
+=======
+- **Guarda das regras de acesso**: o CI testa as demais funções de papel e vínculo, e a conferência diária de produção falha quando uma função de segurança difere da versão do repositório (E009).
+>>>>>>> a7db63082 (ci(banco): testa funcoes de vinculo e barra divergencia das funcoes de seguranca)
 - **Guard do CHANGELOG ligado ao CI**: PR que mexe em `src/`, `supabase/functions/`, `supabase/migrations/` ou `scripts/` sem linha nova em `[Unreleased]` passa a falhar no check `security-scan`. O script `scripts/ci/check-changelog.mjs` existia desde a E193 e o `CONTRIBUTING.md` mandava rodá-lo, mas nenhum workflow o executava; o `doctor --static` do job "Automação local" já acusava esse script órfão. Registrado em `scripts/automation.config.json`, endurecido para não passar em silêncio quando o checkout é raso, e executado só em `pull_request`. PR #834.
 - **Aquecimento de domínio com ritmo por campanha**: o painel de Configurações agora mostra, para cada campanha, o dia da rampa, quantos e-mails saíram hoje e o teto do dia, com barra de progresso (vermelha a partir de 100%). Lê `campaign_warmup_state` por organização; a escrita continua só pelo `consume_warmup_slot`. PR #834.
 - **Nome da empresa no diálogo de edição de decisor**: o diálogo já recebia o nome, mas a busca de decisores nunca preenchia — quem editava via só o registro solto, sem saber de que empresa era. Agora a consulta traz `companies(name)` e o nome aparece no cabeçalho. PR #834.
