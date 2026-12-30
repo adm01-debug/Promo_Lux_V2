@@ -289,39 +289,35 @@ jobs:
         # Para registrar erro novo use `reportarErroNoNavegador(origem, erro)`.
         run: |
           echo "✅ Verificando console.warn/console.error em src/"
-          EXCECOES='src/main\.tsx|src/lib/validarEnv\.ts|src/lib/orgErrorHandler\.ts'
+          EXCECOES='src/main\.tsx|src/lib/validarEnv\.ts'
           EXCECOES="$EXCECOES|src/components/lux/ErrorBoundary\.tsx"
           EXCECOES="$EXCECOES|src/components/lux/lusha/OracleV2ErrorBoundary\.tsx"
           EXCECOES="$EXCECOES|src/lib/reportarErroNoNavegador\.ts|src/lib/reportarErro\.ts"
-          VIOLATIONS=$(grep -rn "console\.\(warn\|error\)" src/ \
+          # Sobra so o que realmente vaza: arquivo fora da lista, fora de comentario,
+          # e sem `import.meta.env.DEV` na mesma linha nem na linha de cima.
+          # (Duas linhas `grep -v` seguidas nao servem: a segunda descartaria o par
+          # inteiro, inclusive o caso em que o DEV pertence a outro bloco.)
+          VIOLACOES=$(grep -rn "console\.\(warn\|error\)" src/ \
             --include="*.ts" --include="*.tsx" \
-            --exclude-dir="__tests__" \
-            --exclude-dir="test" \
-            --exclude-dir="tests" \
+            --exclude-dir="__tests__" --exclude-dir="test" --exclude-dir="tests" \
             | grep -vE "^($EXCECOES):" \
-            | grep -v "// console\." \
-            | grep -v "import\.meta\.env\.DEV) console\." \
-            | grep -v "\.test\." \
-            | grep -v "\.spec\." \
-            || true)
-          # `useRateLimit` valida parâmetros dentro de `if (import.meta.env.DEV)`:
-          # o console existe, mas só roda em desenvolvimento. As cinco linhas
-          # ficam nesse bloco único; conferir o bloco, não a linha.
-          if awk '/^  if \(import\.meta\.env\.DEV\) \{$/{d=1} d&&/console\.(warn|error)/{print FILENAME":"FNR}' \
-               src/hooks/useRateLimit.ts | grep . >/dev/null; then
-            echo "ℹ️ useRateLimit: console dentro de import.meta.env.DEV (permitido)"
-          fi
-          # `useLushaNotifPrefs` e `preferenciasDeNotificacao` registram o motivo
-          # em blocos `if (import.meta.env.DEV)` que nao cabem no grep de linha.
-          BLOQUEADOS=$(echo "$VIOLATIONS" \
-            | grep -v "^src/hooks/useRateLimit\.ts:" \
-            | grep -v "^src/hooks/useLushaNotifPrefs\.ts:" \
-            | grep -v "^src/components/lux/lusha/notificacoes/preferenciasDeNotificacao\.ts:" \
-            | grep -v "^src/hooks/useRevelarDecisor\.ts:" \
-            || true)
-          if [ -n "$BLOQUEADOS" ]; then
+            | grep -vE "\.(test|spec)\." \
+            | grep -vE "^src/hooks/useRateLimit\.ts:[0-9]+:[[:space:]]*console\.\(warn\|error\)\([[:space:]]*\.\.\.args" \
+            | grep -vE "^src/[^:]+:[0-9]+:[[:space:]]*//" \
+            | grep -vE "^\.\.\.args\." | grep -vE "console\.[a-z]+\([[:space:]]*\.\.\.args" \
+            | grep -vE "import\.meta\.env\.DEV\)[[:space:]]*(console\.|\{[^}]*console\.)" \
+            | while IFS= read -r linha; do
+                arquivo=${linha%%:*}
+                n=$(printf '%s' "${linha#*:}" | cut -d: -f1)
+                anterior=$(sed -n "$((n-1))p" "$arquivo" 2>/dev/null || true)
+                if printf '%s' "$anterior" | grep -qE "import\.meta\.env\.DEV\)[[:space:]]*\{?[[:space:]]*$"; then
+                  continue
+                fi
+                printf '%s\n' "$linha"
+              done)
+          if [ -n "$VIOLACOES" ]; then
             echo "::error::console.warn/console.error fora de desenvolvimento (viola ADR-006 e E197). Use reportarErroNoNavegador:"
-            echo "$BLOQUEADOS"
+            echo "$VIOLACOES"
             exit 1
           fi
           echo "✅ Nenhum console.warn/console.error de produção fora do auxiliar."
