@@ -73,7 +73,21 @@ concurrency:
   # grupo de deploy. Push em `main` e dispatch continuam serializando por
   # ambiente, que é o que protege as functions de `_shared`.
   group: edge-fn-deploy-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || (inputs.environment || 'Production') }}
-  cancel-in-progress: true
+  # cancel-in-progress: so em pull request.
+  #
+  # Em push na main ficou FALSE. O motivo: o job `apply` passa minutos em
+  # `waiting` esperando o reviewer do Environment `Production`. Com `true`, o
+  # push seguinte cancelava esse run esperando e aprovacao nenhuma acontecia
+  # sobre ele -- cada push matava o deploy pendente do anterior e a producao
+  # nunca alcancava a main (visto em 2026-12-29: f231b6e8 e 59a6009c CANCELLED,
+  # 29399b72 waiting, producao congelada desde 28/12 19:52).
+  #
+  # Com `false` em main, o run esperando sobrevive ao push seguinte e pode ser
+  # aprovado. O grupo continua serializado (dois deploys simultaneos nao
+  # acontecem), entao o risco de versoes intercaladas de `_shared` segue
+  # coberto. PR mantem `true` porque PR so faz lint e plano read-only e nao
+  # precisa disputar o grupo.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # -------------------------------------------------------------------------
