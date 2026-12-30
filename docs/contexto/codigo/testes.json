@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 511,
+ "total": 512,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
@@ -4736,6 +4736,7 @@
   }
  ],
  "sql": [
+  "supabase/tests/e124_matriz_por_papel.sql",
   "supabase/tests/status_page_incidente_publico.sql"
  ],
  "cobertura_por_arquivo": {

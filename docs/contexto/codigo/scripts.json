@@ -84,7 +84,7 @@
   {
    "arquivo": "scripts/check-auth-gates.sh",
    "descricao": "============================================================================= Guarda de comportamento — portões de autenticação (A-131)",
-   "linhas": 51,
+   "linhas": 56,
    "env": [],
    "npm_scripts": [
     "test:auth-gates"

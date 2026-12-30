@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "98ba859cd0651da0e991afb2a41d42ab44193451",
+  "commit": "983f4955db9c18a6dd7a7b7fbcacab4a4cea70d0",
   "branch": "main",
-  "data_commit": "2026-12-30T13:27:59-03:00",
+  "data_commit": "2026-12-30T14:59:00-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "983f495",
+    "data": "2026-12-30",
+    "assunto": "feat(e124): teste da matriz de permissoes por papel no guard de autenticacao (#944)"
+   },
    {
     "sha": "98ba859",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "7906fb7",
     "data": "2026-12-29",
     "assunto": "ci: avisa no CI quando nasce exportação sem uso (E098) (#829)"
-   },
-   {
-    "sha": "f913164",
-    "data": "2026-12-29",
-    "assunto": "feat(empresas): filtro de empresas sem CNPJ e aviso na ficha (E101) (#897)"
    }
   ],
-  "arquivos_mudados_7d": 854,
+  "arquivos_mudados_7d": 855,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "pasta": "src/components/ui",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2259,
+  "arquivos_total": 2260,
   "arquivos_codigo": 1413,
   "linhas_codigo": 224954,
   "rotas": 17,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 523,
   "cron_jobs": 63,
-  "testes": 511,
+  "testes": 512,
   "workflows": 17,
   "scripts": 98,
   "docs_md": 166
