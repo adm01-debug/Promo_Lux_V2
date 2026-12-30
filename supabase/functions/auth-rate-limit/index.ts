@@ -4,6 +4,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoRateLimit } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const MAX_ATTEMPTS = 5;
 const WINDOW_MINUTES = 15;
@@ -129,9 +130,10 @@ serve(async (req) => {
     );
 
   } catch (error) {
-    return new Response(JSON.stringify({ error: (error as Error).message }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (error as Error).message, escopo: "auth-rate-limit",
+    });;
   }
 });

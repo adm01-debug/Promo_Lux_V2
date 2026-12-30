@@ -15,6 +15,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 interface LogFields {
   [k: string]: unknown;
@@ -29,7 +30,7 @@ function log(level: "info" | "warn" | "error", msg: string, fields: LogFields = 
     ...fields,
   });
   if (level === "error") console.error(line);
-  else console.log(line);
+  else console.info(line);
 }
 
 Deno.serve(async (req) => {
@@ -68,10 +69,11 @@ Deno.serve(async (req) => {
     );
     if (capErr) {
       log("error", "capture_failed", { request_id: requestId, error: capErr.message });
-      return new Response(JSON.stringify({ error: capErr.message }), {
-        status: 500,
-        headers: { ...corsPara(req), "Content-Type": "application/json" },
-      });
+      return respostaDeErro({
+        status: 500, codigo: "consulta_falhou",
+        mensagem: "Não foi possível concluir a operação.",
+        detalheInterno: capErr.message, escopo: "circuit-breaker-alerts",
+      });;
     }
 
     const { data: alerts, error: evalErr } = await admin.rpc(
@@ -79,10 +81,11 @@ Deno.serve(async (req) => {
     );
     if (evalErr) {
       log("error", "evaluate_failed", { request_id: requestId, error: evalErr.message });
-      return new Response(JSON.stringify({ error: evalErr.message }), {
-        status: 500,
-        headers: { ...corsPara(req), "Content-Type": "application/json" },
-      });
+      return respostaDeErro({
+        status: 500, codigo: "consulta_falhou",
+        mensagem: "Não foi possível concluir a operação.",
+        detalheInterno: evalErr.message, escopo: "circuit-breaker-alerts",
+      });;
     }
 
     log("info", "done", {

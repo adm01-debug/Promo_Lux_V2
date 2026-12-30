@@ -2,26 +2,29 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { chamarPainelLusha } from "../_shared/lusha-client.ts";
+import { limparDadoPessoal, limparDadoPessoalProfundo } from "../_shared/dado-pessoal.ts";
 import { CorpoBusca } from "./schema.ts";
 import { resolveDepartments, findPtLabelForEn } from "../_shared/departmentMap.ts";
 import { noteRateLimitSuccess, withinFailOpenTolerance } from "../_shared/api-rate-limit.ts";
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 // ── Quota diária por usuário (server-side) ──
 const DAILY_SEARCH_QUOTA = Number(Deno.env.get("LUSHA_DAILY_QUOTA") ?? "50");
 
 // ── CORS ──
 // ── Structured Logger ──
+// E178: a busca carrega nome/e-mail do decisor no payload; o que sai no log
+// passa pelo filtro para nao identificar a pessoa.
 function createLogger(requestId: string) {
   const base = { function: "lusha-search", request_id: requestId };
+  const linha = (level: string, msg: string, d?: Record<string, unknown>) =>
+    JSON.stringify(limparDadoPessoalProfundo({ ...base, level, msg, ...d, ts: new Date().toISOString() }));
   return {
-    info:  (msg: string, d?: Record<string, unknown>) =>
-      console.log(JSON.stringify({ ...base, level: "info",  msg, ...d, ts: new Date().toISOString() })),
-    warn:  (msg: string, d?: Record<string, unknown>) =>
-      console.warn(JSON.stringify({ ...base, level: "warn",  msg, ...d, ts: new Date().toISOString() })),
-    error: (msg: string, d?: Record<string, unknown>) =>
-      console.error(JSON.stringify({ ...base, level: "error", msg, ...d, ts: new Date().toISOString() })),
+    info:  (msg: string, d?: Record<string, unknown>) => console.info(linha("info", msg, d)),
+    warn:  (msg: string, d?: Record<string, unknown>) => console.warn(linha("warn", msg, d)),
+    error: (msg: string, d?: Record<string, unknown>) => console.error(linha("error", msg, d)),
   };
 }
 
@@ -579,9 +582,10 @@ serve(async (req) => {
       duration_ms: duration,
     });
 
-    return new Response(
-      JSON.stringify({ error: (err as Error).message, session_id: sessionId }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (err as Error).message, escopo: "lusha-search",
+    });;
   }
 });

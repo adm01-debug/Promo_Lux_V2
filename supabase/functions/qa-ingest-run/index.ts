@@ -7,11 +7,12 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpoCompat } from "../_shared/contrato-compat.ts";
+import { validarValor } from "../_shared/contrato.ts";
 import {
   resolverVersao,
   type PoliticaDeVersao,
 } from "../_shared/contrato-versao.ts";
-import { CorpoQaIngest } from "./schema.ts";
+import { CorpoQaIngest, CorpoRevogarToken } from "./schema.ts";
 import { timingSafeEqual } from "../_shared/cron-auth.ts";
 import { qaRunKey } from "../_shared/qa-run-key.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
@@ -147,12 +148,24 @@ async function handleTokenAdmin(action: string, req: Request, supabase: SbClient
     return jsonResponse(req, { ok: true, token });
   }
 
-  const payload = (await req.json().catch(() => ({}))) as { id?: string };
+  let brutoRevogar: unknown = {};
+  try {
+    const cru = await req.text();
+    if (cru.trim() !== "") brutoRevogar = JSON.parse(cru);
+  } catch {
+    return jsonResponse(req, { error: "invalid json", details: null }, 400);
+  }
+  const revogacao = validarValor(brutoRevogar, CorpoRevogarToken, {
+    escopo: "qa-ingest-run",
+    headers: corsPara(req),
+  });
+  if (!revogacao.ok) return revogacao.resposta;
+  const payload = revogacao.dados;
   let query = supabase
     .from("qa_ingest_tokens")
     .update({ revoked_at: new Date().toISOString() })
     .is("revoked_at", null);
-  if (typeof payload.id === "string" && payload.id) query = query.eq("id", payload.id);
+  if (payload.id) query = query.eq("id", payload.id);
   const { data, error } = await query.select("id");
   if (error) return jsonResponse(req, { error: "revoke_failed", details: error.message }, 500);
   return jsonResponse(req, { ok: true, revoked: data?.length ?? 0 });
