@@ -55,8 +55,8 @@ sem tocar no CHANGELOG.
 <<<<<<< HEAD
 - **Automações**: fluxo feito só de ações (e-mail, espera, condição, aviso, webhook, tag) não dispara mais coleta, enriquecimento nem pontuação; o filtro "Mantém quem tem e-mail ou telefone" passa a filtrar de verdade; fluxos antigos não mostram mais "Tipo de passo desconhecido" na coleta e no salvamento.
 =======
-- **Segundo fator**: com a exigência ligada, administrador sem o código do autenticador também não grava webhooks, integrações, matriz de papéis e tokens de BI, nem roda as rotinas de administração.
->>>>>>> 243550296 (fix(banco): exige segundo fator nas demais escritas e funções de administrador (e011))
+- **Registros sem empresa**: linhas antigas de nota de contato, previsão, exportação, importação, layout, alerta e relatório agendado ganham a empresa quando há vínculo sem ambiguidade; relatório que ganhar empresa fica pausado.
+>>>>>>> 3f3fd70ee (fix(banco): preenche a empresa dos registros antigos sem dono (E021))
 - **Acesso ao banco**: membro removido perde o papel na organização; rotinas de servidor e de plataforma fechadas para usuário comum; consulta de diagnóstico sem acesso a cofre, login ou chave de serviço. PR #860.
 - **Automações e integrações**: webhook dispara para mudança de qualquer membro e a entrega sai; leitura de sites de terceiros com limite de tamanho; rotina parada deixa de dar alarme falso. PR #860.
 - **Dados**: moeda dos negócios antigos conferida, empresa preenchida no histórico de busca de decisores e tráfego de teste fora do consumo da API. PR #860.
