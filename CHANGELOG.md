@@ -26,6 +26,7 @@ sem tocar no CHANGELOG.
 ## [Unreleased]
 
 ### Corrigido
+- **Comparacao semanal entre o publicado e a main (E108)**: `scripts/compare-funcoes-no-ar.mjs` compara as funcoes publicadas no Supabase com as da main pela data do ultimo commit da funcao e de tudo que ela importa; roda toda segunda no workflow `Producao x main (semanal)` e reprova funcao fora do ar ou atrasada. O `deploy-watchdog` so ve execucao presa, nao ve codigo publicado velho.
 - **Motor de automacao executa na ordem certa**: a fase do workflow passa a resolver corretamente a ordem dos passos em vez de pular etapas. Correcao do motor de automacao (E040). PR #922.
 - **Erro da funcao do servidor aparece no painel de erro**: a edge passou a registrar a falha com origem `edge`, a funcao e o codigo HTTP, usando o trace id da requisicao; o painel deixa de depender do rastro solto no log e o coletor nao dispara a si mesmo. PR #918.
 - **Fim do vazamento de texto interno nas respostas de erro (A-056/A-079)**: 49 funcoes pararam de devolver ao navegador o texto cru do banco (`err.message`, `detail: erro.message`). O cliente recebe `error`, `code` e `correlation_id`; o detalhe vai para o log com a mesma correlacao. Catraca 65 -> 26 (E154).
