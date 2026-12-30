@@ -27,6 +27,7 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **Arquivos de desfazer das entregas 936/937/938**: toda entrega de banco passa a ter o seu `supabase/volta/<migration>.volta.sql`, que devolve o estado anterior. E101 devolve `company_facet_counts` (corpo idêntico, conferido por `md5(pg_get_functiondef)`), E193 devolve `read_login_attempts` de 4 argumentos com o `EXECUTE` de `anon` (idem), e o resgate 867/868/869/898 devolve as 11 migrations (E011, E014, E018, E034, E021, E022, E132, E145, E148, E169, E177): as 5 colunas `organization_id` voltam a aceitar nulo, `notifications_type_check` volta com a lista original e as 37 policies removidas voltam com o texto de origem.
 - **E124**: o guard de autenticação passa a provar a matriz de permissões por papel na prática (7 casos, C1–C7) — cada papel só escreve o que a matriz manda, e o teste reprova quando a policy quebra a regra.
 - **E109**: tempo real passa a ser privado de verdade (`config.private: true`) nos 8 canais — 5 de usuário e 3 de organização; a verificação antirrobô do login agora aparece dentro do formulário, não atrás do cartão em 3D.
 
