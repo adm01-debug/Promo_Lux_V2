@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 03:29 UTC
+
+- **functions** alterado (2): `public.is_org_member(_org_id uuid, _user_id uuid)`, `public.pode_ver_registro(_visibility text, _owner_id uuid, _org_id uuid)`
+
 ## 2026-12-27 19:16 UTC
 
 - **functions** alterado (3): `public.get_dashboard_stats(p_org_id uuid)`, `public.ipc_qualified_threshold()`, `public.record_campaign_event(_recipient_id uuid, _event_type text, _url text, _ip text, _ua text)`

@@ -44400,7 +44400,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 81,
+          "code_total_files": 82,
           "cron": [],
           "db": [
             "public.api_latency_stats",
@@ -46735,9 +46735,13 @@
             {
               "file": "supabase/migrations/20261214200000_visibilidade_por_registro_a4.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
