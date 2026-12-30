@@ -21,6 +21,7 @@ O CHANGELOG ficou parado em 2026-07-22. O período seguinte está registrado ape
 
 **Regra daqui para frente:** cada PR escreve sua linha no `## [Unreleased]` (seção que combina). O script
 
+- **Clique no e-mail vira sinal de interesse**: o clique de um destinatario passa a marcar a campanha como interesse dele, sem contar a mesma abertura duas vezes; a mudanca vem com arquivo de volta. (E107 / D29). PR #942.
 `npm run changelog:check` (ver `CONTRIBUTING.md`) reprova PR que mexe em `src/`, `supabase/` ou `scripts/`
 sem tocar no CHANGELOG.
 
