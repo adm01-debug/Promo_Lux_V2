@@ -450,6 +450,48 @@ Nenhum ramo foi apagado. Veredito por ramo:
 **Resumo F2:** 149 ramos = A 19 (conteudo identico a main) / B 30 (so docs ou workflow) / C 99 (conteudo proprio a recuperar) / D 1 (sem base comum).
 As 1822 refs historicas (`origin-arquivo/*`, `pr/*`, `autosave/*`) apontam para commits ja citados em F1/F2; nenhuma fica sem veredito porque nenhuma e o unico ponteiro para conteudo fora da main (conferido por `git branch -r --contains`). Cada uma tem tag `arquivo/...` enviada ao GitHub.
 
+## F4 - trabalho no codigo que nao esta ligado a nada
+
+Fontes varridas, uma por uma, no HEAD de `origin/main` (`e7aef6ac0`):
+
+| Varredura | Comando | Achado |
+|---|---|---|
+| marca de pendencia em comentario | `grep -rnE "(//\|/\*\|\-\-)\s*(TODO\|FIXME\|WIP\|XXX\|HACK)" src supabase` | 2, ambos texto GERADO para o operador em `RLSDiscoveryView.tsx` (sugestao de payload que a tela copia) - nao e trabalho pendente |
+| teste desligado | `grep -rnE "\.(skip\|todo)\(\|xit\(\|xdescribe\(" src --include=*.test.*` | 0 |
+| arquivo de conflito/backup | `find . -name "*.orig" -o -name "*.rej" -o -name "*.bak"` | 0 |
+| tela sem rota | `src/lib/viewRegistry.ts` x `commandPaletteData.ts` | toda view do registry tem entrada na paleta e rota |
+| arquivo sem import (orfao) | caminhada de imports a partir de `main.tsx`/`App.tsx` em 932 arquivos `.ts/.tsx` | 597 alcancaveis, 15 sem import: 9 de teste/infra (`src/test/*`, `DecisionMakersGrid.test-d.ts`) e 5 de servidor MCP (`src/lib/mcp/*`, carregados pelo plugin do Vite, nao por import) - nenhum item |
+
+O orfao real estava dentro da UI e foi **corrigido nesta entrega**:
+
+| Item | Arquivo | Situacao antes | Prova de que estava morto | Correcao |
+|---|---|---|---|---|
+| F4-1 | `src/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog.tsx` (161 linhas, criado na #877 `0b34380f1`) | zero import; a tela `LushaIntelligenceView.tsx` mantinha o MESMO dialogo inline em 134 linhas | `grep -rn PreferenciasDeNotificacoesDialog src` so achava o proprio arquivo | a tela passou a usar o componente extraido e o bloco inline foi removido (136 linhas a menos); 2 testes novos falham sem o fix e passam com ele |
+
+Obsoletos com prova (**nao ligar** - a tela tem o mesmo conteudo ou mais, inline):
+
+| Item | Arquivo | Prova de que nao ha nada a mais | Decisao |
+|---|---|---|---|
+| F4-2 | `src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx` (355 linhas) | card e so apresentacao; a tela tem `historyQ/historyStatus/historyFrom/historyTo`, `avgDurationByDomain`, `exportHistoryCsv`, `clearHistory`, autoretentativa e "Data inicial/final" inline (linhas 417-530 e 1470-1600 de `LushaIntelligenceView.tsx`) | obsoleto; ja registrado como nao adotado na #877 |
+| F4-3 | `src/components/lux/lusha/historico/useHistoricoDeBuscas.ts` (315 linhas) | mesmo estado da tela, com a mesma chave de `localStorage` (`oraculo:historyFilters:v1`), duplicada inline na linha 417 | obsoleto; ja registrado como nao adotado na #877 |
+| F4-4 | `src/components/lux/lusha/CardNovaBusca.tsx` (774 linhas, do E112/A-111 `59f31f709`) | so repassa 60+ props; a tela tem o mesmo formulario, progresso, resultados e historico; a extracao do E112 ficou atras da main | obsoleto; extrator puro, sem regra propria |
+
+Nenhum arquivo e apagado por este inventario: os 3 obsoletos ficam no repositorio, sob a tag do garimpo, ate decisao do dono.
+
+## F5 - producao x codigo
+
+Projeto `pttzwlbidamibjssqiqb` (Promo_Lux_V2), medido pelo catalogo, em modo leitura (`/database/query` com `read_only`):
+
+| Medida | Numero | Leitura |
+|---|---|---|
+| migrations aplicadas em producao | 521 | |
+| migrations no codigo (`origin/main`) | 523 | |
+| no codigo e NAO aplicadas | 2 | `20261226120000` (#924) e `20261229190000` (#948) |
+| aplicadas SEM arquivo no codigo | 0 | producao nao tem objeto que o repositorio desconhece |
+
+Conclusao: a divergencia entre producao e codigo e de **2 migrations**, ambas ja na main e ambas com entrega aberta esperando marca. Nada de codigo esta orfao de banco.
+
+
 ## F3 — arquivos apagados da árvore (73)
 
 | Item | Fonte | Origem | O que faz | Veredito | Evidência | Destino |
@@ -498,3 +540,168 @@ As 1822 refs historicas (`origin-arquivo/*`, `pr/*`, `autosave/*`) apontam para 
 | G042 | F3 | `supabase/functions/migrate-helper/index.ts` | arquivo apagado da árvore | E | removida por vazar `service_role`; migrations vão pelo CLI/CI · apagado em `a0f07094e` (2026-11-26): fix(security): remove migrate-helper e o vazamento da chave mestra (et | nada a fazer |
 | G043 | F3 | `supabase/functions/oracle-push-bitrix/index.ts` | arquivo apagado da árvore | E | função Bitrix retirada · apagado em `f3749ef3d` (2026-12-22): fix: consolida great-gates (A-016) e o substituto do Bitrix numa branc | nada a fazer |
 | G044 | F3 | `supabase/migrations/20261207180000_gatilhos_duplicados_e_telemetria_restrita.sql` | arquivo apagado da árvore | B | apagada de propósito em `1d6c35723` (#462): repetia 3 `CREATE POLICY` (SQLSTATE 42710 no replay), apagava `trg_workflow_runs_notify` e não pegava o gatilho real `validate_company_rating_trg`; racional em `supabase/migrations/20261205162000_telemetria_leitura_restrita.sql:28-38` · apagado em `1d6c35723` (2026-12-08): fix(banco): gatilhos duplicados sem perder funcao unica + 4 migrations | nada a fazer |
+
+## F6 - o que o plano em `docs/` mandou fazer e nao aparece na main
+
+Fonte: `docs/plano-execucao-2026-12-25/etapas/*.md` (10 arquivos, 200 etapas E001..E200).
+Metodo: etapa marcada como feita SO quando o assunto do commit/PR na main cita o numero. 44 das 200 atendem. As 156 restantes estao abaixo, com o titulo do proprio plano.
+Veredito C = planejado e nao feito: trabalho a iniciar, nao trabalho perdido.
+
+| Item | Etapa do plano | Veredito | Evidencia |
+|---|---|---|---|
+| E001 | Reconferir o HEAD da main e marcar os itens que outra pessoa já resolveu | C | sem commit citando E001 na main |
+| E002 | Confirmar acessos: conector do GitHub, banco, painel do Supabase e Vercel | C | sem commit citando E002 na main |
+| E003 | Ler no painel a configuração de login, tempo real e servidor MCP | C | sem commit citando E003 na main |
+| E004 | Medir no banco os números que decidem as etapas condicionais | C | sem commit citando E004 na main |
+| E005 | Conferir segredos só pelo nome, a chave de push da Vercel e o site antigo | C | sem commit citando E005 na main |
+| E006 | Aprovar a publicação parada das funções e tirar do ar as aposentadas | C | sem commit citando E006 na main |
+| E007 | Fechar a consulta administrativa por MCP só para admin da plataforma | C | sem commit citando E007 na main |
+| E008 | Conciliar as funções que decidem o vínculo do membro | C | sem commit citando E008 na main |
+| E009 | Barrar no CI função de vínculo diferente da versão oficial | C | sem commit citando E009 na main |
+| E010 | Restringir 5 funções de plataforma e esconder as telas de quem não pode | C | sem commit citando E010 na main |
+| E011 | Exigir segundo fator para as ações de administrador, com aviso na tela | C | sem commit citando E011 na main |
+| E013 | Fazer as funções do servidor obedecerem à matriz de permissões | C | sem commit citando E013 na main |
+| E014 | Aplicar a matriz de permissões nas tabelas de automação e raspagem | C | sem commit citando E014 na main |
+| E015 | Respeitar a empresa ativa em Lusha, mensagens, e-mail em lote, agenda e push | C | sem commit citando E015 na main |
+| E016 | Listar e revogar as funções privilegiadas que só o servidor usa | C | sem commit citando E016 na main |
+| E017 | Criar a lista oficial de funções abertas e reprovar o que fugir dela | C | sem commit citando E017 na main |
+| E018 | Revogar as funções que a revisão marcar como sem chamador | C | sem commit citando E018 na main |
+| E019 | Retirar o caminho antigo de autenticação da API pública | C | sem commit citando E019 na main |
+| E020 | Apagar do banco a função antiga de chave de API | C | sem commit citando E020 na main |
+| E021 | Preencher a empresa dona nos registros recuperáveis | C | sem commit citando E021 na main |
+| E022 | Proibir registro novo sem empresa dona, com exceções documentadas | C | sem commit citando E022 na main |
+| E023 | Converter visões de diagnóstico para o privilégio de quem consulta | C | sem commit citando E023 na main |
+| E024 | Permitir tempo real só em canais privados | C | sem commit citando E024 na main |
+| E025 | Corrigir a restrição por IP para endereços IPv6 | C | sem commit citando E025 na main |
+| E026 | Aplicar a restrição por IP por empresa e em todas as regras | C | sem commit citando E026 na main |
+| E027 | Fechar o cadastro livre e manter a entrada por convite | C | sem commit citando E027 na main |
+| E029 | Ligar a verificação antirrobô e o bloqueio de senha vazada | C | sem commit citando E029 na main |
+| E030 | Ligar de verdade ou esconder o botão de login com Google | C | sem commit citando E030 na main |
+| E031 | Transferir campanhas junto com a carteira e avisar antes de remover um membro | C | sem commit citando E031 na main |
+| E032 | Aplicar a decisão sobre deixar o repositório privado | C | sem commit citando E032 na main |
+| E033 | Verificar a onda 1 em produção: login por convite, transferência de carteira, 1  | C | sem commit citando E033 na main |
+| E034 | Voltar a entregar no sino os avisos criados pelas automações | C | sem commit citando E034 na main |
+| E035 | Ligar a transmissão ao vivo de notificações, negócios e automações | C | sem commit citando E035 na main |
+| E036 | Igualar as regras da Lusha e o índice manual entre produção e migrations | C | sem commit citando E036 na main |
+| E037 | Parar o alarme falso de rotina parada | C | sem commit citando E037 na main |
+| E038 | Fazer a raspagem cancelada ficar cancelada e o reenvio reenviar | C | sem commit citando E038 na main |
+| E040 | Fazer o motor de automação executar os passos que o editor grava | C | sem commit citando E040 na main |
+| E042 | Fazer o passo de webhook das automações achar o destino cadastrado | C | sem commit citando E042 na main |
+| E043 | Parar de enviar coordenada 0,0 nas buscas de automação | C | sem commit citando E043 na main |
+| E044 | Tirar da contagem do assistente de IA as automações na lixeira | C | sem commit citando E044 na main |
+| E050 | Proteger as exportações de planilha contra fórmula embutida | C | sem commit citando E050 na main |
+| E052 | Desmarcar empresas enriquecidas sem dado e registrar as consultas de CNPJ | C | sem commit citando E052 na main |
+| E053 | Gravar a empresa do usuário no histórico de busca de decisores | C | sem commit citando E053 na main |
+| E055 | Provar a análise de ligação com uma ligação real e decidir o limite | C | sem commit citando E055 na main |
+| E056 | Cadastrar a primeira meta e conferir ranking e previsão com venda real | C | sem commit citando E056 na main |
+| E057 | Verificar a onda 2 em produção: sino, cancelar busca, painel, planilha exportada | C | sem commit citando E057 na main |
+| E058 | Registrar o consumo da busca comum da Lusha | C | sem commit citando E058 na main |
+| E059 | Aplicar o teto de crédito na busca comum da Lusha | C | sem commit citando E059 na main |
+| E060 | Estender o teto de crédito ao LeadContact | C | sem commit citando E060 na main |
+| E061 | Cadastrar o teto mensal e o preço por consulta de cada fornecedor | C | sem commit citando E061 na main |
+| E062 | Contar por consulta, e não por raspagem, o limite do Google Maps | C | sem commit citando E062 na main |
+| E063 | Aplicar um teto único do Google Maps em todos os caminhos pagos | C | sem commit citando E063 na main |
+| E064 | Decidir a chave do Google Maps novo com o teto já em vigor | C | sem commit citando E064 na main |
+| E065 | Reenviar e-mail recusado sem travar a fila nem duplicar envio | C | sem commit citando E065 na main |
+| E066 | Medir o que a leitura da caixa de e-mail realmente exige | C | sem commit citando E066 na main |
+| E067 | Separar a agenda e reduzir a permissão pedida ao conectar e-mail | C | sem commit citando E067 na main |
+| E068 | Conectar a caixa corporativa que envia relatórios e campanhas | C | sem commit citando E068 na main |
+| E069 | Provar o relatório agendado e desligar os agendamentos de teste | C | sem commit citando E069 na main |
+| E070 | Registrar se funil e campanhas ficam no Lux ou em outro sistema | C | sem commit citando E070 na main |
+| E071 | Enviar a primeira campanha para um grupo interno pequeno | C | sem commit citando E071 na main |
+| E072 | Provar em produção a sondagem de caixa de e-mail e fechar o caminho | C | sem commit citando E072 na main |
+| E073 | Checar o e-mail enriquecido e tirar contato inexistente da campanha | C | sem commit citando E073 na main |
+| E074 | Disparar webhook para mudança feita por qualquer membro | C | sem commit citando E074 na main |
+| E075 | Aplicar a decisão sobre webhooks de saída com uma entrega provada | C | sem commit citando E075 na main |
+| E076 | Descartar da resposta da IA o que não foi pedido na extração de sites | C | sem commit citando E076 na main |
+| E077 | Rodar o piloto de raspagem de sites e provar Instagram e avaliações | C | sem commit citando E077 na main |
+| E078 | Ligar ou remover o botão de buscar contato no site da empresa | C | sem commit citando E078 na main |
+| E079 | Retirar Bright Data, Apify e o simulador antigo da tela de conexões | C | sem commit citando E079 na main |
+| E080 | Remover o simulador de produção se a conferência achar algum | C | sem commit citando E080 na main |
+| E081 | Trocar o provedor de IA padrão e testar as 5 funções | C | sem commit citando E081 na main |
+| E082 | Despublicar o site antigo da Lovable | C | sem commit citando E082 na main |
+| E083 | Renovar os acessos vencidos de Lusha, LeadContact e LinkedIn | C | sem commit citando E083 na main |
+| E084 | Tornar opcional o telefone que depende da sessão do LinkedIn | C | sem commit citando E084 na main |
+| E085 | Provar ou remover a tela de consentimento para assistentes | C | sem commit citando E085 na main |
+| E089 | Verificar a onda 3 em produção: consumo registrado, teto barrando, relatório rec | C | sem commit citando E089 na main |
+| E100 | Mostrar a linha do tempo no cartão do contato | C | sem commit citando E100 na main |
+| E107 | Transformar clique em campanha em sinal de interesse | C | sem commit citando E107 na main |
+| E109 | Separar da tela da Lusha o histórico de buscas | C | sem commit citando E109 na main |
+| E110 | Separar da tela da Lusha a fila automática, a revelação e a busca | C | sem commit citando E110 na main |
+| E113 | Escrever as regras de negócio do dono | C | sem commit citando E113 na main |
+| E114 | Verificar a onda 4 em produção: teclado, confirmação, importação de planilha, fu | C | sem commit citando E114 na main |
+| E115 | Consertar a rotina diária que testa o isolamento entre clientes | C | sem commit citando E115 na main |
+| E116 | Fazer o guarda diário olhar a produção e avisar quando rotina ou deploy falhar | C | sem commit citando E116 na main |
+| E117 | Corrigir as rotinas agendadas que falham ou são canceladas | C | sem commit citando E117 na main |
+| E118 | Criar o usuário de banco só de leitura para o CI | C | sem commit citando E118 na main |
+| E119 | Restringir a credencial do banco à main e trocar os workflows | C | sem commit citando E119 na main |
+| E120 | Apagar o segredo antigo, trocar a senha e corrigir os runbooks | C | sem commit citando E120 na main |
+| E121 | Incluir no retrato as funções publicadas e a configuração de login | C | sem commit citando E121 na main |
+| E122 | Comparar toda semana as funções publicadas com o repositório | C | sem commit citando E122 na main |
+| E123 | Versionar a análise automática de vulnerabilidade | C | sem commit citando E123 na main |
+| E124 | Reprovar permissão pública indevida e visão insegura na própria PR | C | sem commit citando E124 na main |
+| E125 | Rodar o teste de isolamento em toda PR de banco | C | sem commit citando E125 na main |
+| E126 | Tornar o teste de ponta a ponta obrigatório para o merge | C | sem commit citando E126 na main |
+| E127 | Exigir a aprovação escolhida pelo dono para banco, CI e publicação | C | sem commit citando E127 na main |
+| E128 | Travar a versão da automação de terceiro e desligar o workflow de teste | C | sem commit citando E128 na main |
+| E131 | Tirar o endereço de produção das rotinas agendadas | C | sem commit citando E131 na main |
+| E132 | Atribuir cada falha à rotina certa e avisar em todos os casos | C | sem commit citando E132 na main |
+| E133 | Chamar as funções de fila só quando houver trabalho | C | sem commit citando E133 na main |
+| E134 | Agendar o monitor de saúde sem consulta paga | C | sem commit citando E134 na main |
+| E135 | Enviar alerta de operação pelo celular do administrador | C | sem commit citando E135 na main |
+| E136 | Colocar um monitor externo olhando o site e a função de saúde | C | sem commit citando E136 na main |
+| E137 | Ensaiar a recuperação do banco e escrever como remontar o ambiente | C | sem commit citando E137 na main |
+| E138 | Verificar a onda 5 em produção: PR de teste barrada, rotina com falha avisada e  | C | sem commit citando E138 na main |
+| E139 | Copiar os restos de empresas apagadas e registrar a prévia | C | sem commit citando E139 na main |
+| E140 | Executar a limpeza dos restos de empresas apagadas | C | sem commit citando E140 na main |
+| E141 | Agendar a limpeza dos registros técnicos que crescem sem prazo | C | sem commit citando E141 na main |
+| E142 | Apagar funções e visões do banco sem uso | C | sem commit citando E142 na main |
+| E143 | Validar a moeda dos negócios e fechar a lista de origens e categorias | C | sem commit citando E143 na main |
+| E144 | Retirar índices repetidos e criar os que faltam | C | sem commit citando E144 na main |
+| E145 | Reescrever as regras de acesso das 6 tabelas mais lidas e barrar o padrão lento | C | sem commit citando E145 na main |
+| E146 | Reescrever as regras de acesso das demais tabelas | C | sem commit citando E146 na main |
+| E147 | Atualizar os tipos do banco no código e comparar no CI | C | sem commit citando E147 na main |
+| E148 | Descrever 3 tabelas e corrigir comentários com letras quebradas | C | sem commit citando E148 na main |
+| E149 | Separar o tráfego de teste do uso real da API | C | sem commit citando E149 na main |
+| E157 | Limitar o tamanho das 2 leituras de sites de terceiros | C | sem commit citando E157 na main |
+| E158 | Medir a velocidade real sentida pelo usuário | C | sem commit citando E158 na main |
+| E159 | Verificar a onda 6 em produção: corpo inválido, erro padronizado, limpeza agenda | C | sem commit citando E159 na main |
+| E160 | Provar no banco a exclusão e a exportação LGPD | C | sem commit citando E160 na main |
+| E161 | Testar ranking, metas e regras do funil no banco | C | sem commit citando E161 na main |
+| E162 | Testar enfileiramento de Instagram e raspagem, alertas da fila e retentativa | C | sem commit citando E162 na main |
+| E163 | Testar busca e revelação da Lusha com clique real | C | sem commit citando E163 na main |
+| E165 | Religar 5 suítes de ponta a ponta paradas | C | sem commit citando E165 na main |
+| E166 | Testar os fluxos principais com usuário logado | C | sem commit citando E166 na main |
+| E167 | Testar enriquecimento de CNPJ, cookie da Lusha e perfil ideal | C | sem commit citando E167 na main |
+| E168 | Testar rastreio de abertura, disparo de campanha e entrega de webhook | C | sem commit citando E168 na main |
+| E169 | Testar API pública, lixeira e consulta administrativa | C | sem commit citando E169 na main |
+| E170 | Rodar o isolamento com duas empresas reais de teste | C | sem commit citando E170 na main |
+| E171 | Automatizar os 20 cenários de maior risco do plano de QA | C | sem commit citando E171 na main |
+| E172 | Subir o piso de cobertura para o valor medido | C | sem commit citando E172 na main |
+| E173 | Verificar a onda 7 em produção: todas as suítes novas no CI da main | C | sem commit citando E173 na main |
+| E174 | Definir o que sai e o que fica na eliminação e cobrir as tabelas novas | C | sem commit citando E174 na main |
+| E175 | Encerrar o login de quem teve a conta eliminada | C | sem commit citando E175 na main |
+| E176 | Criar o canal público para pedido de acesso ou exclusão | C | sem commit citando E176 na main |
+| E177 | Registrar cada exportação de planilha com dado pessoal | C | sem commit citando E177 na main |
+| E178 | Limpar dado pessoal dos registros técnicos | C | sem commit citando E178 na main |
+| E179 | Descartar tentativas de login no prazo escolhido | C | sem commit citando E179 na main |
+| E180 | Atualizar registro de operações, impacto e fichas de operadores | C | sem commit citando E180 na main |
+| E182 | Registrar contratos de dados e a retenção do backup | C | sem commit citando E182 na main |
+| E183 | Publicar os termos de uso se o dono decidir abrir a terceiros | C | sem commit citando E183 na main |
+| E184 | Desenhar o contrato de envio de empresas ao Singu | C | sem commit citando E184 na main |
+| E185 | Criar no Singu a entrada autenticada de empresas do Lux | C | sem commit citando E185 na main |
+| E186 | Preparar no Lux o envio em lote e a tela de conferência | C | sem commit citando E186 na main |
+| E187 | Provar o envio ao Singu com 5 empresas escolhidas pelo dono | C | sem commit citando E187 na main |
+| E188 | Tirar rótulos do Bitrix das telas e campos das funções | C | sem commit citando E188 na main |
+| E189 | Apagar as colunas vazias do Bitrix | C | sem commit citando E189 na main |
+| E190 | Verificar a onda 8 em produção: pedido de exclusão, exportação registrada e envi | C | sem commit citando E190 na main |
+| E191 | Corrigir as instruções dos agentes e o guia de serviços externos | C | sem commit citando E191 na main |
+| E192 | Corrigir README, estado atual e dicionário de dados | C | sem commit citando E192 na main |
+| E193 | Corrigir guias de migration, automação local e registro de mudanças | C | sem commit citando E193 na main |
+| E194 | Corrigir ADRs e marcar relatórios superados ou simulados | C | sem commit citando E194 na main |
+| E195 | Refazer a matriz de maturidade e registrar o que ficou para depois | C | sem commit citando E195 na main |
+| E196 | Regerar os inventários e completar o manual das funções | C | sem commit citando E196 na main |
+| E197 | Remover do navegador as mensagens técnicas em produção | C | sem commit citando E197 na main |
+| E198 | Planejar o teste de invasão e o prazo de revisão de código | C | sem commit citando E198 na main |
+| E199 | Conferir de novo só os itens tocados | C | sem commit citando E199 na main |
+| E200 | Reconciliar o inventário e entregar o relatório final de cobertura | C | sem commit citando E200 na main |
