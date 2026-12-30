@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { reportarErroNoNavegador } from "@/lib/reportarErroNoNavegador";
 
 interface RateLimitConfig {
   maxAttempts: number;
@@ -120,7 +121,7 @@ export function useRateLimit(configOrKey: string | RateLimitConfig, maybeConfig?
       }
       return false;
     } catch (err) {
-      console.error("[useRateLimit] Server check failed:", err);
+      reportarErroNoNavegador("useRateLimit: checagem no servidor falhou", err);
       return false; // Fail open no client para não bloquear legítimos se a function cair
     }
   }, []);
