@@ -93,7 +93,7 @@ export const NotificationsPanel = ({ open, onClose }: NotificationsPanelProps) =
   useEffect(() => {
     if (!user?.id) return;
     const channel = supabase
-      .channel(`private:${user.id}:notifications`)
+      .channel(`private:${user.id}:notifications`, { config: { private: true } })
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "notifications", filter: `user_id=eq.${user.id}` },

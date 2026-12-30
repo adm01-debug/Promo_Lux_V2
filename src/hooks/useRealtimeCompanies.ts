@@ -25,7 +25,7 @@ export function useRealtimeCompanies() {
     if (!user?.id || !activeOrgId) return;
 
     const channel = supabase
-      .channel(`org:${activeOrgId}:companies`)
+      .channel(`org:${activeOrgId}:companies`, { config: { private: true } })
       .on(
         "postgres_changes",
         { 

@@ -67,7 +67,7 @@ export const GmapsScraperView = () => {
   useEffect(() => {
     if (!user?.id) return;
     const channel = supabase
-      .channel(`private:${user.id}:gmaps-jobs`)
+      .channel(`private:${user.id}:gmaps-jobs`, { config: { private: true } })
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "scrape_jobs", filter: `user_id=eq.${user.id}` },
