@@ -6,6 +6,7 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/com
 import { DataError } from "@/components/lux/DataError";
 import { Badge } from "@/components/ui/badge";
 import { Layers, Globe, Gauge, AlertTriangle, CheckCircle2 } from "lucide-react";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 type QueueKind = "scrape" | "web";
 
@@ -162,7 +163,7 @@ export function MultiQueueResilienceCard() {
           <div className="text-sm text-muted-foreground">Carregando snapshots…</div>
         ) : error ? (
           <DataError
-            message={`Falha ao carregar a resiliência das filas: ${(error as Error).message}`}
+            message={`Falha ao carregar a resiliência das filas: ${traduzirErroTecnico((error as Error).message)}`}
             onRetry={() => refetch()}
           />
         ) : !data ? (

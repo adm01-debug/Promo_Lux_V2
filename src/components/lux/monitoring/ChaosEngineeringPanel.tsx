@@ -10,6 +10,7 @@ import { DataError } from "@/components/lux/DataError";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
 import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 interface FeatureFlag {
   id: string;
@@ -133,7 +134,7 @@ export function ChaosEngineeringPanel() {
         <CardContent className="space-y-4">
           {flagError ? (
             <DataError
-              message={`Falha ao carregar o estado do chaos: ${(flagError as Error).message}`}
+              message={`Falha ao carregar o estado do chaos: ${traduzirErroTecnico((flagError as Error).message)}`}
               onRetry={() => refetchFlag()}
             />
           ) : (
@@ -181,7 +182,7 @@ export function ChaosEngineeringPanel() {
             </p>
             {recentError ? (
               <DataError
-                message={`Falha ao carregar as injeções recentes: ${(recentError as Error).message}`}
+                message={`Falha ao carregar as injeções recentes: ${traduzirErroTecnico((recentError as Error).message)}`}
                 onRetry={() => refetchRecent()}
               />
             ) : (recent?.length ?? 0) === 0 ? (

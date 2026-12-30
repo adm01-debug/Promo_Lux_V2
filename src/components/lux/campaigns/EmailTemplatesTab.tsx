@@ -15,6 +15,7 @@ import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
 import { DataError } from "@/components/lux/DataError";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 import {
   TEMPLATE_CATEGORIES,
   TEMPLATE_VARIABLES,
@@ -90,7 +91,7 @@ export function EmailTemplatesTab() {
 
   const insertVariable = (v: string) => patch({ body: `${form.body ?? ""}${v}` });
 
-  if (error) return <DataError message={(error as Error).message} onRetry={() => refetch()} />;
+  if (error) return <DataError message={traduzirErroTecnico((error as Error).message)} onRetry={() => refetch()} />;
   if (isLoading) {
     return (
       <div className="space-y-3">

@@ -21,6 +21,7 @@ import {
 } from "@/lib/sourceQualityReport";
 import { SourceComparisonSummary } from "./SourceComparisonSummary";
 import { SourceComparisonTable } from "./SourceComparisonTable";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 type Bucket = "day" | "week" | "month";
 
@@ -153,7 +154,7 @@ export function SourceComparisonReport() {
       <CardContent className="space-y-4">
         {error ? (
           <p className="py-6 text-center text-sm text-destructive">
-            Falha ao carregar o relatório: {(error as Error).message}
+            Falha ao carregar o relatório: {traduzirErroTecnico((error as Error).message)}
           </p>
         ) : isLoading ? (
           <div className="flex items-center justify-center py-10 text-muted-foreground">

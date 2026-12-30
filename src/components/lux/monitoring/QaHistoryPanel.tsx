@@ -22,6 +22,7 @@ import {
 } from "recharts";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 type QaKind = "all" | "unit" | "edge" | "e2e" | "integration" | "lint" | "typecheck";
 
@@ -206,7 +207,7 @@ export const QaHistoryPanel = memo(() => {
               <Skeleton className="h-full w-full" />
             ) : error ? (
               <DataError
-                message={`Falha ao carregar o histórico de QA: ${(error as Error).message}`}
+                message={`Falha ao carregar o histórico de QA: ${traduzirErroTecnico((error as Error).message)}`}
                 onRetry={() => refetch()}
               />
             ) : chartData.length === 0 ? (
@@ -241,7 +242,7 @@ export const QaHistoryPanel = memo(() => {
               <Skeleton className="h-full w-full" />
             ) : error ? (
               <DataError
-                message={`Falha ao carregar o histórico de QA: ${(error as Error).message}`}
+                message={`Falha ao carregar o histórico de QA: ${traduzirErroTecnico((error as Error).message)}`}
                 onRetry={() => refetch()}
               />
             ) : byKind.length === 0 ? (
@@ -272,7 +273,7 @@ export const QaHistoryPanel = memo(() => {
             <Skeleton className="h-40 w-full" />
           ) : error ? (
             <DataError
-              message={`Falha ao carregar as rodadas de QA: ${(error as Error).message}`}
+              message={`Falha ao carregar as rodadas de QA: ${traduzirErroTecnico((error as Error).message)}`}
               onRetry={() => refetch()}
             />
           ) : runs.length === 0 ? (

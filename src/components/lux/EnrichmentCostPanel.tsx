@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { DataError } from "@/components/lux/DataError";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { usePermissions } from "@/hooks/usePermissions";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 import {
   buscarPrecosDeProvider,
   buscarResumoDeCusto,
@@ -71,7 +72,7 @@ export const EnrichmentCostPanel = () => {
     return (
       <div className="glass rounded-lg p-5">
         <DataError
-          message={`Não foi possível carregar o custo de enriquecimento: ${(error as Error).message}`}
+          message={`Não foi possível carregar o custo de enriquecimento: ${traduzirErroTecnico((error as Error).message)}`}
           onRetry={() => refetch()}
         />
       </div>

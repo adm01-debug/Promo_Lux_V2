@@ -21,6 +21,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { PII_ACTION_LABEL, PII_CATEGORY_LABEL, usePiiPreview, usePiiRules, usePiiScan, PiiAction } from "@/hooks/usePiiRules";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 export function PiiMaskingPanel() {
   const { data: rules, isLoading, error, setRule } = usePiiRules();
@@ -40,7 +41,7 @@ export function PiiMaskingPanel() {
   if (error) {
     return (
       <div className="rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm">
-        Nao foi possivel carregar as regras: {(error as Error).message}
+        Nao foi possivel carregar as regras: {traduzirErroTecnico((error as Error).message)}
       </div>
     );
   }

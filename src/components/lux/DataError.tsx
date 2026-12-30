@@ -1,6 +1,7 @@
 import { AlertCircle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 interface DataErrorProps {
   message?: string;
@@ -11,6 +12,8 @@ export const DataError = ({
   message = "Não foi possível carregar os dados.",
   onRetry,
 }: DataErrorProps) => (
+  // E047: os chamadores passam `error.message` cru do banco/API. A tradução fica
+  // aqui, na porta única desta tela de erro, e não em cada chamador.
   <motion.div
     initial={{ opacity: 0, y: 8 }}
     animate={{ opacity: 1, y: 0 }}
@@ -22,7 +25,7 @@ export const DataError = ({
     <h3 className="text-sm font-semibold text-foreground mb-1">
       Erro ao carregar
     </h3>
-    <p className="text-xs text-muted-foreground max-w-xs">{message}</p>
+    <p className="text-xs text-muted-foreground max-w-xs">{traduzirErroTecnico(message)}</p>
     {onRetry && (
       <Button
         onClick={onRetry}

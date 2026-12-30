@@ -34,6 +34,7 @@ import {
 } from "@/components/ui/dialog";
 import type { Tables } from "@/integrations/supabase/types";
 import type { LucideIcon } from "lucide-react";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 interface JobDetailsSheetProps {
   jobId: string | null;
@@ -527,7 +528,7 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
 
                     {stepsError && (
                       <DataError
-                        message={`Falha ao carregar as etapas: ${(stepsError as Error).message}`}
+                        message={`Falha ao carregar as etapas: ${traduzirErroTecnico((stepsError as Error).message)}`}
                         onRetry={() => refetchSteps()}
                       />
                     )}
@@ -568,7 +569,7 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
                 <div className="space-y-3">
                   {resultsError ? (
                     <DataError
-                      message={`Falha ao carregar os leads: ${(resultsError as Error).message}`}
+                      message={`Falha ao carregar os leads: ${traduzirErroTecnico((resultsError as Error).message)}`}
                       onRetry={() => refetchResults()}
                     />
                   ) : resultsLoading ? (

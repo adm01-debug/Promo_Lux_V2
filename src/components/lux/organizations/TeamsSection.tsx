@@ -9,6 +9,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { useToast } from "@/hooks/use-toast";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 interface TeamsSectionProps {
   orgId: string | null;
@@ -215,7 +216,7 @@ export const TeamsSection = ({ orgId, membros, canManage }: TeamsSectionProps) =
 
         {timesQuery.isError && (
           <p className="text-xs text-destructive flex items-center gap-2">
-            Não foi possível carregar os times: {(timesQuery.error as Error).message}
+            Não foi possível carregar os times: {traduzirErroTecnico((timesQuery.error as Error).message)}
             <button type="button" className="underline" onClick={() => timesQuery.refetch()}>
               tentar de novo
             </button>

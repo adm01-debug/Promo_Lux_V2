@@ -4,6 +4,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Skeleton } from "@/components/ui/skeleton";
 import { DataError } from "@/components/lux/DataError";
 import { TrendingUp } from "lucide-react";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 import {
   LineChart,
   Line,
@@ -79,7 +80,7 @@ export function SlaTrendChart() {
           <Skeleton className="h-72 w-full" />
         ) : error ? (
           <DataError
-            message={`Falha ao carregar a tendência de SLA: ${(error as Error).message}`}
+            message={`Falha ao carregar a tendência de SLA: ${traduzirErroTecnico((error as Error).message)}`}
             onRetry={() => refetch()}
           />
         ) : chartData.length === 0 ? (

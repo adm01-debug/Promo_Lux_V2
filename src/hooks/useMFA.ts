@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 // ── Tipos ─────────────────────────────────────────────────────────────────────────────
 export interface MFAFactor {
@@ -43,7 +44,7 @@ export function useMFA() {
       setFactors(list);
       return list;
     } catch (e) {
-      setError((e as Error).message);
+      setError(traduzirErroTecnico((e as Error).message));
       return [];
     } finally {
       setLoading(false);
@@ -61,7 +62,7 @@ export function useMFA() {
       if (err) throw err;
       return data as unknown as MFAEnrollData;
     } catch (e) {
-      setError((e as Error).message);
+      setError(traduzirErroTecnico((e as Error).message));
       return null;
     } finally {
       setLoading(false);
@@ -87,7 +88,7 @@ export function useMFA() {
       setError(
         msg.includes("invalid") || msg.includes("Invalid")
           ? "Código inválido. Verifique se o horário do dispositivo está sincronizado."
-          : msg
+          : traduzirErroTecnico(msg)
       );
       return false;
     } finally {
@@ -104,7 +105,7 @@ export function useMFA() {
       await listFactors();
       return true;
     } catch (e) {
-      setError((e as Error).message);
+      setError(traduzirErroTecnico((e as Error).message));
       return false;
     } finally {
       setLoading(false);
