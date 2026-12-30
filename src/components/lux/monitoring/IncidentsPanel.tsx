@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import { DataError } from "@/components/lux/DataError";
 import { usePermissions } from "@/hooks/usePermissions";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 import {
   IMPACT_LABEL,
   INCIDENT_STATUS_LABEL,
@@ -79,7 +80,7 @@ export function IncidentsPanel() {
   const toggleComponent = (c: string) =>
     setComponents((prev) => (prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]));
 
-  if (error) return <DataError message={(error as Error).message} onRetry={() => refetch()} />;
+  if (error) return <DataError message={traduzirErroTecnico((error as Error).message)} onRetry={() => refetch()} />;
 
   return (
     <div className="space-y-4">

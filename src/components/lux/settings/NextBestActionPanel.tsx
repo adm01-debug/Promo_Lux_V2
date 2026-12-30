@@ -3,6 +3,7 @@ import { Sparkles, Loader2, RefreshCw, X, Mail, Phone, UserPlus, ExternalLink, M
 import { Button } from "@/components/ui/button";
 import { MessageComposerDialog } from "@/components/lux/MessageComposerDialog";
 import { Badge } from "@/components/ui/badge";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 import {
   Table,
   TableBody,
@@ -122,7 +123,7 @@ export function NextBestActionPanel() {
 
       {isError && (
         <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
-          Falha ao carregar sugestões: {(error as Error).message}
+          Falha ao carregar sugestões: {traduzirErroTecnico((error as Error).message)}
           <Button size="sm" variant="link" onClick={() => refetch()}>
             Tentar novamente
           </Button>

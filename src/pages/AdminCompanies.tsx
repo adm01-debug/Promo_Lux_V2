@@ -9,6 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { DemoNotice } from "@/components/lux/DemoNotice";
 import { useDemo } from "@/contexts/demo-context";
 import { VoltarAoApp } from "@/components/lux/VoltarAoApp";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 interface AdminCompany {
   id: string;
@@ -144,7 +145,7 @@ export default function AdminCompaniesView() {
           )}
           {isError && (
             <div className="rounded-md border border-destructive/40 bg-destructive/10 p-4 text-sm">
-              <strong>Erro:</strong> {(error as Error).message}
+              <strong>Erro:</strong> {traduzirErroTecnico((error as Error).message)}
             </div>
           )}
           {data && data.companies.length > 0 && (

@@ -25,6 +25,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { evaluateCronFreshness, type CronFreshness } from "./cronFreshness";
 import { useNow } from "@/hooks/useSyncedState";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 interface RecoveryCron {
   jobname: string;
@@ -249,7 +250,7 @@ export function SystemRecoveryPanel() {
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
           <AlertTitle>Não foi possível carregar o panorama</AlertTitle>
-          <AlertDescription>{(error as Error).message}</AlertDescription>
+          <AlertDescription>{traduzirErroTecnico((error as Error).message)}</AlertDescription>
         </Alert>
       )}
 
