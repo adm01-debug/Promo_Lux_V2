@@ -15,6 +15,7 @@ import {
 import { DataError } from "@/components/lux/DataError";
 import { useScheduledReports, type ReportMetric, type ReportFrequency } from "@/hooks/useScheduledReports";
 import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 const METRIC_LABEL: Record<ReportMetric, string> = {
   conversion: "Conversão & ROI",
@@ -149,7 +150,7 @@ export const ScheduledReportsTab = () => {
     );
   }
 
-  if (error) return <DataError message={(error as Error).message} onRetry={() => refetch()} />;
+  if (error) return <DataError message={traduzirErroTecnico((error as Error).message)} onRetry={() => refetch()} />;
 
   const reports = data ?? [];
 

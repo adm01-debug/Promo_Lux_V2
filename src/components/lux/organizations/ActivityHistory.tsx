@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { History, UserCog, X, RefreshCw, Activity, UserCheck, Loader2, Plus } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DataError } from "@/components/lux/DataError";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 import {
   useWorkspaceActivity,
   type AcaoDoWorkspace,
@@ -71,7 +72,7 @@ export const ActivityHistory = ({ orgId }: { orgId: string | null }) => {
       {error ? (
         <div className="p-4">
           <DataError
-            message={`Não foi possível carregar a atividade: ${(error as Error).message}`}
+            message={`Não foi possível carregar a atividade: ${traduzirErroTecnico((error as Error).message)}`}
             onRetry={() => refetch()}
           />
         </div>

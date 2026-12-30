@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 interface ProviderStatus {
   provider: "hikerapi" | "brightdata" | "apify";
@@ -130,7 +131,7 @@ export function InstagramConnectionPanel() {
         <Alert variant="destructive">
           <AlertTriangle className="h-4 w-4" />
           <AlertTitle>Erro ao consultar status</AlertTitle>
-          <AlertDescription>{(error as Error).message}</AlertDescription>
+          <AlertDescription>{traduzirErroTecnico((error as Error).message)}</AlertDescription>
         </Alert>
       )}
 

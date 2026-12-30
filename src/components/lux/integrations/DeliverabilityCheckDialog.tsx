@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Loader2, ShieldCheck, AlertCircle } from "lucide-react";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 interface CheckResult {
   found: boolean;
@@ -126,7 +127,7 @@ export function DeliverabilityCheckDialog({
             <Alert variant="destructive">
               <AlertCircle className="h-4 w-4" />
               <AlertTitle>Falha na verificação</AlertTitle>
-              <AlertDescription>{(check.error as Error).message}</AlertDescription>
+              <AlertDescription>{traduzirErroTecnico((check.error as Error).message)}</AlertDescription>
             </Alert>
           )}
 

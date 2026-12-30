@@ -11,6 +11,7 @@ import { ptBR } from "date-fns/locale";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { DataError } from "@/components/lux/DataError";
 import { useDlqItems, useReplayDlqBatch } from "@/hooks/useDlqItems";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 import {
   DLQ_CATEGORIES,
   dlqCategoryLabel,
@@ -107,7 +108,7 @@ export const DlqTriageView = () => {
           </div>
         ) : error ? (
           <DataError
-            message={`Falha ao carregar a triagem da DLQ: ${(error as Error).message}`}
+            message={`Falha ao carregar a triagem da DLQ: ${traduzirErroTecnico((error as Error).message)}`}
             onRetry={() => refetch()}
           />
         ) : filtered.length === 0 ? (

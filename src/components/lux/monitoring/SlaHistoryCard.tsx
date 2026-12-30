@@ -347,7 +347,7 @@ export function SlaHistoryCard() {
           </div>
         ) : error ? (
           <p className="text-sm text-destructive">
-            Falha ao carregar histórico: {(error as Error).message}
+            Falha ao carregar histórico: {traduzirErroTecnico((error as Error).message)}
           </p>
         ) : !data || data.length === 0 ? (
           <p className="text-sm text-muted-foreground">Nenhuma alteração registrada ainda.</p>

@@ -114,11 +114,13 @@ describe("MfaDaPlataformaCard — politica global de segundo fator ganha tela", 
 
     renderCard();
 
+    // E047: o erro técnico do banco não chega cru à tela; o DataError traduz.
     expect(
-      await screen.findByText(
-        "permission denied for function admin_mfa_policy",
-      ),
+      await screen.findByText("Seu perfil não tem permissão para esta ação."),
     ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/permission denied for function/),
+    ).not.toBeInTheDocument();
     expect(screen.queryByRole("switch")).not.toBeInTheDocument();
   });
 });
