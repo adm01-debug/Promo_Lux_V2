@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bc2197174e` · branch `main` · 2026-12-30 01:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `666080311c` · branch `main` · 2026-12-30 03:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -43,11 +43,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `deal_stages` | Admins manage deal_stages insert | INSERT | authenticated | permissive |  | `public.has_org_role(organization_id, auth.uid(), 'admin')` |
 | `deal_stages` | Admins manage deal_stages update | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` | `public.has_org_role(organization_id, auth.uid(), 'admin')` |
 | `deal_stages` | Admins delete deal_stages | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
-| `deal_activities` | Members view deal_activities | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `deal_activities` | SDR+ insert deal_activities | INSERT | authenticated | permissive |  | `public.has_org_role(organization_id, auth.uid(), 'sdr')` |
 | `deal_activities` | SDR+ update deal_activities | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'sdr')` | `public.has_org_role(organization_id, auth.uid(), 'sdr')` |
 | `deal_activities` | Admins delete deal_activities | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
-| `deal_tasks` | Members view deal_tasks | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `deal_tasks` | SDR+ insert deal_tasks | INSERT | authenticated | permissive |  | `public.has_org_role(organization_id, auth.uid(), 'sdr')` |
 | `deal_tasks` | SDR+ update deal_tasks | UPDATE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'sdr')` | `public.has_org_role(organization_id, auth.uid(), 'sdr')` |
 | `deal_tasks` | Admins delete deal_tasks | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
@@ -221,7 +219,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `dashboard_layouts` | Users view own dashboard_layouts | SELECT | authenticated | permissive | `user_id = auth.uid()` |  |
 | `dashboard_layouts` | Users delete own dashboard_layouts | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
 | `dashboard_layouts` | Service manage dashboard_layouts | ALL | service_role | permissive | `true` | `true` |
-| `deal_predictions` | Members view deal_predictions | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `deal_predictions` | Members upsert deal_predictions | INSERT | authenticated | permissive |  | `public.is_org_member(organization_id, auth.uid())` |
 | `deal_predictions` | Members update deal_predictions | UPDATE | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` | `public.is_org_member(organization_id, auth.uid())` |
 | `deal_predictions` | Admins delete deal_predictions | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` |  |
@@ -305,12 +302,15 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `org_scrape_rate_limits` | Org admins manage rate limits | ALL | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin')` | `public.has_org_role(organization_id, auth.uid(), 'admin')` |
 | `retry_policy_advisories` | Advisories select scoped | SELECT | authenticated | permissive | `(organization_id IS NULL AND public.has_role(auth.uid(), 'admin'::app_role)) OR (organization_id IS NOT NULL AND public.has_org_role(organization_id, auth.uid(), 'admin'))` |  |
 | `automation_execution_logs` | Admins removem logs de automacao escopado por organizacao | DELETE | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
-| `deals` | Members view deals | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
 | `workflows` | Members view workflows | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
 | `api_keys` | Admins view api_keys | SELECT | authenticated | permissive | `has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND deleted_at IS NULL` |  |
 | `webhooks` | Admins view webhooks | SELECT | authenticated | permissive | `has_org_role(organization_id, auth.uid(), 'admin'::public.app_role) AND deleted_at IS NULL` |  |
 | `email_accounts` | View own or shared email accounts | SELECT | authenticated | permissive | `(((scope_type = 'user'::text) AND (user_id = auth.uid())) OR ((scope_type = 'organization'::text) AND is_org_member(organization_id, auth.uid()))) AND deleted_at IS NULL` |  |
 | `email_suppressions` | Membros veem supressões da sua organização | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
+| `organization_members` | Members can view co-members | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
+| `stakeholders` | Members view stakeholders | SELECT | authenticated | permissive | `is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL` |  |
+| `org_credit_budgets` | org_credit_budgets_select_admin | SELECT | authenticated | permissive | `public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)` |  |
+| `org_credit_budgets` | org_credit_budgets_service_role | ALL | service_role | permissive | `true` | `true` |
 | … +130 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
@@ -1369,6 +1369,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `admin` | compara, escreve, filtra | `src/components/lux/OrganizationsView.tsx`<br>`src/components/lux/company-detail/tabs/ConsentTab.tsx`<br>`src/components/lux/monitoring/ApiLatencyAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx`<br>`src/components/lux/monitoring/DlqAlertSettingsCard.tsx`<br>… +19 |
 | `role` | `agent` | compara, escreve | `src/components/lux/AIAgentView.tsx` |
 | `role` | `manager` | compara | `src/components/lux/company-detail/tabs/ConsentTab.tsx`<br>`src/hooks/usePermissions.ts` |
+| `role` | `sdr` | escreve | `supabase/functions/rls-tests/index.ts` |
 | `role` | `system` | escreve | `supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/email-writer-bulk/index.ts`<br>`supabase/functions/lead-score-ai/index.ts`<br>`supabase/functions/web-scrape-extract/index.ts` |
 | `role` | `user` | compara, escreve | `src/components/lux/AIAgentView.tsx`<br>`supabase/functions/_shared/rlsTableRegistry.ts`<br>`supabase/functions/ai-agent/index.ts`<br>`supabase/functions/conversation-intel/index.ts`<br>`supabase/functions/email-writer-bulk/index.ts`<br>… +2 |
 | `role` | `viewer` | escreve | `supabase/functions/scim/index.ts` |
@@ -4265,4 +4266,4 @@ _nenhum item encontrado_
 | — devolve `"[ciclo]"`, porque log nao pode derrubar a requisicao. | `supabase/functions/_shared/dado-pessoal.ts` |
 | caminho relativo. NÃO adicionar deps externas aqui — deve permanecer puro. | `supabase/functions/_shared/departmentMap.ts` |
 | Business Development | `supabase/functions/_shared/departmentMap.ts` |
-| … +356 linhas — lista completa em `context.json` | |
+| … +358 linhas — lista completa em `context.json` | |

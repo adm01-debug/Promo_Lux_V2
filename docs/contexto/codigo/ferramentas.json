@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (1365)",
-   "SQL (550)",
-   "Markdown (165)",
+   "SQL (552)",
+   "Markdown (166)",
    "JSON (42)",
    "JavaScript (39)",
    "Shell (32)",
@@ -717,7 +717,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 150
+   "linhas": 152
   },
   {
    "arquivo": "CLAUDE.md",
@@ -893,7 +893,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/adr",
-   "arquivos_md": 30
+   "arquivos_md": 31
   },
   {
    "pasta": "docs/plano-execucao-2026-12-25",
@@ -1848,15 +1848,15 @@
     "ocorrencias": 5
    },
    {
+    "papel": "sdr",
+    "ocorrencias": 5
+   },
+   {
     "papel": "system",
     "ocorrencias": 5
    },
    {
     "papel": "group",
-    "ocorrencias": 4
-   },
-   {
-    "papel": "sdr",
     "ocorrencias": 4
    },
    {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bc2197174eb0fa31453130964e65ada91db95e4c",
+  "sha": "666080311ce8cb642f1666f61002e33b11b688cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-30 01:10 UTC",
-  "files_total": 2278,
-  "code_files": 1964,
-  "code_lines": 279604
+  "generated_at": "2026-12-30 03:20 UTC",
+  "files_total": 2281,
+  "code_files": 1966,
+  "code_lines": 279804
  },
  "version": "1.3.2",
- "facts_hash": "e8487029629d254a",
+ "facts_hash": "5a436499e7b95adb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -307,7 +307,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 877,
-   ".sql": 550,
+   ".sql": 552,
    ".tsx": 488,
    ".mjs": 36,
    ".py": 7,
@@ -16117,16 +16117,6 @@
     "src": "supabase/migrations/20260422204526_286c913d-1700-481d-81e7-69451cae177c.sql"
    },
    {
-    "name": "Members view deal_activities",
-    "table": "deal_activities",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_org_member(organization_id, auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20260422204526_286c913d-1700-481d-81e7-69451cae177c.sql"
-   },
-   {
     "name": "SDR+ insert deal_activities",
     "table": "deal_activities",
     "cmd": "INSERT",
@@ -16153,16 +16143,6 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "public.has_org_role(organization_id, auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260422204526_286c913d-1700-481d-81e7-69451cae177c.sql"
-   },
-   {
-    "name": "Members view deal_tasks",
-    "table": "deal_tasks",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_org_member(organization_id, auth.uid())",
     "check": "",
     "src": "supabase/migrations/20260422204526_286c913d-1700-481d-81e7-69451cae177c.sql"
    },
@@ -17897,16 +17877,6 @@
     "src": "supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql"
    },
    {
-    "name": "Members view deal_predictions",
-    "table": "deal_predictions",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_org_member(organization_id, auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql"
-   },
-   {
     "name": "Members upsert deal_predictions",
     "table": "deal_predictions",
     "cmd": "INSERT",
@@ -18735,16 +18705,6 @@
     "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
     "check": "",
     "src": "supabase/migrations/20261130070000_automation_logs_delete_escopo_organizacao.sql"
-   },
-   {
-    "name": "Members view deals",
-    "table": "deals",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL",
-    "check": "",
-    "src": "supabase/migrations/20261202061100_rls_soft_delete_deals.sql"
    },
    {
     "name": "Members view workflows",
@@ -20095,6 +20055,46 @@
     "using": "user_id = auth.uid() OR public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
     "check": "",
     "src": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql"
+   },
+   {
+    "name": "Members view deal_activities",
+    "table": "deal_activities",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql"
+   },
+   {
+    "name": "Members view deal_predictions",
+    "table": "deal_predictions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql"
+   },
+   {
+    "name": "Members view deal_tasks",
+    "table": "deal_tasks",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql"
+   },
+   {
+    "name": "Members view deals",
+    "table": "deals",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))",
+    "check": "",
+    "src": "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql"
    }
   ],
   "triggers": [
@@ -31867,6 +31867,7 @@
    "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
    "supabase/migrations/20261225120000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20261226021500_webhooks_contract_version.sql",
+   "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql",
    "supabase/migrations/20261227134000_revoga_funcoes_so_de_servidor_e016.sql",
    "supabase/migrations/20261227134001_visoes_de_diagnostico_com_invoker_e023.sql",
    "supabase/migrations/20261227134002_ip_in_cidr_compara_ipv6_como_endereco_a020.sql",
@@ -31887,6 +31888,7 @@
    "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql",
    "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql",
    "supabase/tests/status_page_incidente_publico.sql",
+   "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -43737,6 +43739,38 @@
     "src": "supabase/migrations/20261226021500_webhooks_contract_version.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "deal_visivel",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "deal_visivel",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "deal_visivel",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "deal_visivel",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "public",
@@ -47474,6 +47508,9 @@
     "tables": [
      "audit_logs",
      "companies",
+     "deal_stages",
+     "deals",
+     "org_members",
      "organization_members",
      "organizations",
      "profiles",
@@ -50726,7 +50763,7 @@
   {
    "module": "supabase/functions",
    "files": 395,
-   "lines": 63573,
+   "lines": 63628,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -50782,6 +50819,7 @@
     "notifications",
     "oauth_state_nonces",
     "org_integrations",
+    "org_members",
     "org_proxies",
     "org_violation_alerts",
     "organization_invites",
@@ -50966,8 +51004,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 522,
-   "lines": 48904,
+   "files": 523,
+   "lines": 49027,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51067,6 +51105,19 @@
    "imports_modules": [],
    "file_list": [
     "supabase/tests/status_page_incidente_publico.sql"
+   ]
+  },
+  {
+   "module": "supabase/volta",
+   "files": 1,
+   "lines": 22,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql"
    ]
   }
  ],
@@ -51561,7 +51612,8 @@
      "src/components/lux/analytics/usePipelineFunnel.ts",
      "src/hooks/useDeals.ts",
      "supabase/functions/_shared/crm-funil.ts",
-     "supabase/functions/oracle-pull-crm/index.ts"
+     "supabase/functions/oracle-pull-crm/index.ts",
+     "supabase/functions/rls-tests/index.ts"
     ],
     "ref": [
      "src/hooks/useDeals.ts"
@@ -51570,7 +51622,11 @@
      "src/hooks/useDeals.ts"
     ],
     "delete": [
-     "src/hooks/useDeals.ts"
+     "src/hooks/useDeals.ts",
+     "supabase/functions/rls-tests/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/rls-tests/index.ts"
     ]
    },
    "deal_task_calendar_links": {
@@ -51621,11 +51677,13 @@
      "supabase/functions/conversation-intel/index.ts",
      "supabase/functions/hubspot-sync/index.ts",
      "supabase/functions/lead-score-ai/index.ts",
+     "supabase/functions/rls-tests/index.ts",
      "supabase/functions/send-scheduled-reports/index.ts"
     ],
     "insert": [
      "src/hooks/useDeals.ts",
-     "supabase/functions/_shared/crm-funil.ts"
+     "supabase/functions/_shared/crm-funil.ts",
+     "supabase/functions/rls-tests/index.ts"
     ],
     "update": [
      "src/hooks/useDeals.ts",
@@ -51633,7 +51691,8 @@
      "supabase/functions/hubspot-sync/index.ts"
     ],
     "delete": [
-     "src/hooks/useDeals.ts"
+     "src/hooks/useDeals.ts",
+     "supabase/functions/rls-tests/index.ts"
     ]
    },
    "dlq_alert_history": {
@@ -52097,6 +52156,14 @@
    "org_leaderboard": {
     "select": [
      "src/hooks/useLeaderboard.ts"
+    ]
+   },
+   "org_members": {
+    "insert": [
+     "supabase/functions/rls-tests/index.ts"
+    ],
+    "delete": [
+     "supabase/functions/rls-tests/index.ts"
     ]
    },
    "org_proxies": {
@@ -53513,6 +53580,10 @@
    ],
    "org_leaderboard": [
     "organization_id"
+   ],
+   "org_members": [
+    "organization_id",
+    "user_id"
    ],
    "org_proxies": [
     "id",
@@ -55606,7 +55677,9 @@
     "deal_task_calendar_links"
    ]
   },
-  "tables_only_in_code": [],
+  "tables_only_in_code": [
+   "org_members"
+  ],
   "tables_only_in_schema": [
    "account_deletion_requests",
    "api_latency_snapshots",
@@ -62001,6 +62074,14 @@
    {
     "file": "supabase/functions/rls-tests/_fixtures.ts",
     "text": "ignore — cleanup deve ser idempotente */ }"
+   },
+   {
+    "file": "supabase/functions/rls-tests/index.ts",
+    "text": "10h. E106 (G02-A4): o negocio herda a visibilidade da empresa vinculada."
+   },
+   {
+    "file": "supabase/functions/rls-tests/index.ts",
+    "text": "Uma empresa privada do userA com um negocio nela. O userB e membro da orgA"
    },
    {
     "file": "supabase/functions/salesforce-sync/index.ts",
@@ -77659,6 +77740,12 @@
     "field": "role",
     "value": "admin",
     "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/rls-tests/index.ts",
+    "field": "role",
+    "value": "sdr",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/rls-tests/index.ts",
@@ -97104,16 +97191,6 @@
     "src": "supabase/migrations/20260422204526_286c913d-1700-481d-81e7-69451cae177c.sql"
    },
    {
-    "name": "Members view deal_activities",
-    "table": "deal_activities",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_org_member(organization_id, auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20260422204526_286c913d-1700-481d-81e7-69451cae177c.sql"
-   },
-   {
     "name": "SDR+ insert deal_activities",
     "table": "deal_activities",
     "cmd": "INSERT",
@@ -97140,16 +97217,6 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "public.has_org_role(organization_id, auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20260422204526_286c913d-1700-481d-81e7-69451cae177c.sql"
-   },
-   {
-    "name": "Members view deal_tasks",
-    "table": "deal_tasks",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_org_member(organization_id, auth.uid())",
     "check": "",
     "src": "supabase/migrations/20260422204526_286c913d-1700-481d-81e7-69451cae177c.sql"
    },
@@ -98884,16 +98951,6 @@
     "src": "supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql"
    },
    {
-    "name": "Members view deal_predictions",
-    "table": "deal_predictions",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_org_member(organization_id, auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql"
-   },
-   {
     "name": "Members upsert deal_predictions",
     "table": "deal_predictions",
     "cmd": "INSERT",
@@ -99722,16 +99779,6 @@
     "using": "public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
     "check": "",
     "src": "supabase/migrations/20261130070000_automation_logs_delete_escopo_organizacao.sql"
-   },
-   {
-    "name": "Members view deals",
-    "table": "deals",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL",
-    "check": "",
-    "src": "supabase/migrations/20261202061100_rls_soft_delete_deals.sql"
    },
    {
     "name": "Members view workflows",
@@ -101082,6 +101129,46 @@
     "using": "user_id = auth.uid() OR public.has_org_role(organization_id, auth.uid(), 'admin'::public.app_role)",
     "check": "",
     "src": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql"
+   },
+   {
+    "name": "Members view deal_activities",
+    "table": "deal_activities",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql"
+   },
+   {
+    "name": "Members view deal_predictions",
+    "table": "deal_predictions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql"
+   },
+   {
+    "name": "Members view deal_tasks",
+    "table": "deal_tasks",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "is_org_member(organization_id, auth.uid())",
+    "check": "",
+    "src": "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql"
+   },
+   {
+    "name": "Members view deals",
+    "table": "deals",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))",
+    "check": "",
+    "src": "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql"
    }
   ],
   "db_triggers": [
@@ -111880,6 +111967,9 @@
       "escreve:supabase/functions/lead-score-ai/index.ts",
       "escreve:supabase/functions/web-scrape-extract/index.ts"
      ],
+     "sdr": [
+      "escreve:supabase/functions/rls-tests/index.ts"
+     ],
      "viewer": [
       "escreve:supabase/functions/scim/index.ts"
      ]
@@ -112853,7 +112943,7 @@
    "deal_activities": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.is_org_member(organization_id, auth.uid())"
+     "authenticated: is_org_member(organization_id, auth.uid())"
     ],
     "INSERT": [
      "authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr')"
@@ -112890,8 +112980,8 @@
    "deal_predictions": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.is_org_member(organization_id, auth.uid())",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: is_org_member(organization_id, auth.uid())"
     ],
     "INSERT": [
      "authenticated: public.is_org_member(organization_id, auth.uid())",
@@ -112943,7 +113033,7 @@
    "deal_tasks": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.is_org_member(organization_id, auth.uid())"
+     "authenticated: is_org_member(organization_id, auth.uid())"
     ],
     "INSERT": [
      "authenticated: public.has_org_role(organization_id, auth.uid(), 'sdr')"
@@ -112959,8 +113049,8 @@
     "rls": "enabled",
     "SELECT": [
      "service_role: true",
-     "authenticated: is_org_member(organization_id, auth.uid()) AND deleted_at IS NULL",
-     "authenticated: deleted_at IS NOT NULL AND ( public.has_permission(organization_id, auth.uid(), 'deals', 'delete') OR public.has_org_role(org"
+     "authenticated: deleted_at IS NOT NULL AND ( public.has_permission(organization_id, auth.uid(), 'deals', 'delete') OR public.has_org_role(org",
+     "authenticated: (is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))"
     ],
     "INSERT": [
      "service_role: true",
@@ -114935,6 +115025,7 @@
    "supabase/migrations/20261224090000_policy_service_role_nas_3_tabelas_sem_cobertura.sql",
    "supabase/migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql",
    "supabase/migrations/20261226021500_webhooks_contract_version.sql",
+   "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql",
    "supabase/migrations/20261227134000_revoga_funcoes_so_de_servidor_e016.sql",
    "supabase/migrations/20261227134001_visoes_de_diagnostico_com_invoker_e023.sql",
    "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql",
@@ -126969,6 +127060,38 @@
     "src": "supabase/migrations/20261226021500_webhooks_contract_version.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "deal_visivel",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "deal_visivel",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "deal_visivel",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "deal_visivel",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "public",
@@ -128699,6 +128822,13 @@
     "where": []
    },
    {
+    "kind": "tabela",
+    "msg": "tabela `org_members` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "supabase/functions/rls-tests/index.ts"
+    ]
+   },
+   {
     "kind": "rls",
     "msg": "`audit_log_streams`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
     "where": [
@@ -129248,7 +129378,8 @@
    "`consentimento_atual.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_extensions_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "12/164 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`"
+   "12/164 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`",
+   "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
  "manual": [],
@@ -167599,7 +167730,7 @@
   },
   "supabase/functions/rls-tests/index.ts": {
    "path": "supabase/functions/rls-tests/index.ts",
-   "lines": 507,
+   "lines": 562,
    "tables": [
     {
      "table": "audit_logs",
@@ -167691,6 +167822,46 @@
     },
     {
      "table": "companies",
+     "op": "insert,select"
+    },
+    {
+     "table": "deal_stages",
+     "op": "insert,select"
+    },
+    {
+     "table": "deals",
+     "op": "insert,select"
+    },
+    {
+     "table": "org_members",
+     "op": "insert"
+    },
+    {
+     "table": "deals",
+     "op": "select"
+    },
+    {
+     "table": "deals",
+     "op": "select"
+    },
+    {
+     "table": "org_members",
+     "op": "delete"
+    },
+    {
+     "table": "deals",
+     "op": "delete"
+    },
+    {
+     "table": "deal_stages",
+     "op": "delete"
+    },
+    {
+     "table": "companies",
+     "op": "delete"
+    },
+    {
+     "table": "companies",
      "op": "delete"
     },
     {
@@ -167723,6 +167894,16 @@
     ],
     "profiles": [
      "id"
+    ],
+    "deal_stages": [
+     "id"
+    ],
+    "deals": [
+     "id"
+    ],
+    "org_members": [
+     "organization_id",
+     "user_id"
     ]
    },
    "dyn_from": 5,
@@ -167746,9 +167927,18 @@
    "status_values": [
     {
      "field": "role",
+     "value": "sdr",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
      "value": "admin",
      "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "10h. E106 (G02-A4): o negocio herda a visibilidade da empresa vinculada.",
+    "Uma empresa privada do userA com um negocio nela. O userB e membro da orgA"
    ],
    "pagination": [
     "1"
@@ -173485,6 +173675,11 @@
    "lines": 209,
    "uses_service_role": true
   },
+  "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql": {
+   "path": "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql",
+   "lines": 123,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261227134000_revoga_funcoes_so_de_servidor_e016.sql": {
    "path": "supabase/migrations/20261227134000_revoga_funcoes_so_de_servidor_e016.sql",
    "lines": 85,
@@ -173596,13 +173791,32 @@
    "temporal": [
     "'Texto interno da organizacao B.', 'major', 'investigating', now() - interval '1 day');"
    ]
+  },
+  "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql": {
+   "path": "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql",
+   "lines": 22
   }
  },
  "git": {
-  "sha": "bc2197174eb0fa31453130964e65ada91db95e4c",
+  "sha": "666080311ce8cb642f1666f61002e33b11b688cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "6660803",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(visibilidade): negocio herda visibilidade por registro (E106) (#924)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/adr/055-negocio-herda-visibilidade-da-empresa.md",
+     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "supabase/functions/rls-tests/index.ts",
+     "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql",
+     "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql"
+    ]
+   },
    {
     "sha": "bc21971",
     "date": "2026-12-29",
@@ -174011,36 +174225,6 @@
      "src/components/lux/deals/StagesManagerDialog.tsx",
      "src/components/lux/deals/__tests__/StagesManagerDialog.tipo.test.tsx",
      "src/components/lux/deals/trocaDePosicao.ts"
-    ]
-   },
-   {
-    "sha": "7a1fea3",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore: recupera E096/E097 (código sem uso) de PRs fechadas, preservando a regra de validação do DLQ (#885)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/lux/__tests__/DashboardView.test.tsx",
-     "src/components/lux/__tests__/SidebarFooter.test.tsx",
-     "src/components/lux/layout/__tests__/Sidebar.test.tsx",
-     "src/components/lux/monitoring/__tests__/ChaosEngineeringPanel.test.tsx",
-     "src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx",
-     "src/components/lux/monitoring/__tests__/PainelComEstado.test.tsx",
-     "src/components/lux/monitoring/__tests__/PortoesAdmin.test.tsx",
-     "src/components/lux/monitoring/__tests__/cronFreshness.test.ts",
-     "src/components/lux/monitoring/cronFreshness.ts",
-     "src/hooks/__tests__/orgCacheKeys.test.ts",
-     "src/hooks/__tests__/orgGateQueries.test.ts",
-     "src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts",
-     "src/hooks/useDashboardData.ts",
-     "src/hooks/useFeatureFlags.ts",
-     "src/hooks/useMembershipAuditLog.ts",
-     "src/hooks/usePermissions.ts",
-     "src/hooks/useWebScrape.ts",
-     "src/lib/__tests__/sanitize.test.ts",
-     "src/lib/dlq/classify.ts",
-     "src/lib/sanitize.ts"
     ]
    }
   ],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bc2197174eb0fa31453130964e65ada91db95e4c",
+  "commit": "666080311ce8cb642f1666f61002e33b11b688cc",
   "branch": "main",
-  "data_commit": "2026-12-29T22:01:59-03:00",
+  "data_commit": "2026-12-30T00:05:36-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "6660803",
+    "data": "2026-12-30",
+    "assunto": "fix(visibilidade): negocio herda visibilidade por registro (E106) (#924)"
+   },
    {
     "sha": "bc21971",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "09ec66d",
     "data": "2026-12-29",
     "assunto": "chore(docs): registrar a E093 (aba Laboratorio) como concluida (#896)"
-   },
-   {
-    "sha": "3c1ef12",
-    "data": "2026-12-29",
-    "assunto": "chore(docs): registra a E087 (cliente unico da Lusha) na PR #900 (#901)"
    }
   ],
-  "arquivos_mudados_7d": 837,
+  "arquivos_mudados_7d": 840,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "pasta": "supabase/functions/workflow-engine",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -278,10 +278,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/components/automation/WorkflowEditor.tsx",
     "mudancas": 11
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/lux/OrganizationsView.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/lux/WorkflowsView.tsx",
     "mudancas": 11
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2253,
+  "arquivos_total": 2256,
   "arquivos_codigo": 1410,
-  "linhas_codigo": 224642,
+  "linhas_codigo": 224697,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -326,12 +326,12 @@
   "hooks": 135,
   "edge_functions": 79,
   "tabelas": 153,
-  "migrations": 522,
+  "migrations": 523,
   "cron_jobs": 63,
   "testes": 509,
   "workflows": 17,
   "scripts": 97,
-  "docs_md": 165
+  "docs_md": 166
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -612,7 +612,7 @@
   },
   "supabase/functions": {
    "arquivos": 395,
-   "linhas": 63573
+   "linhas": 63628
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -809,7 +809,9 @@
   ],
   "edges_chamadas_sem_pasta": [],
   "tabelas_sem_rls": [],
-  "tabelas_usadas_sem_definicao": [],
+  "tabelas_usadas_sem_definicao": [
+   "org_members"
+  ],
   "tabelas_com_drift_migration_vs_types": [
    "audit_logs",
    "idempotency_keys",

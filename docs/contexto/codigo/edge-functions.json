@@ -2626,7 +2626,7 @@
    "nome": "rls-tests",
    "entrada": "supabase/functions/rls-tests/index.ts",
    "arquivos": 2,
-   "linhas": 759,
+   "linhas": 814,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2634,6 +2634,9 @@
    "tabelas": [
     "audit_logs",
     "companies",
+    "deal_stages",
+    "deals",
+    "org_members",
     "organization_members",
     "organizations",
     "profiles",

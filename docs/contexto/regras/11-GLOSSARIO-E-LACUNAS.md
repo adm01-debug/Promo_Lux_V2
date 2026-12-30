@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bc2197174e` · branch `main` · 2026-12-30 01:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `666080311c` · branch `main` · 2026-12-30 03:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -381,6 +381,7 @@ _nenhum item encontrado_
 | status | valor `storage` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/index.ts`<br>`escreve:supabase/functions/prune-job-exports/index.ts` |
 | status | valor `save` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/workflow-engine/execucao.ts` |
 | coluna | coluna `phone` usada no código não existe no schema de `profiles` |  |
+| tabela | tabela `org_members` usada no código não existe nas migrations/types do repo | `supabase/functions/rls-tests/index.ts` |
 | rls | `audit_log_streams`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useAuditLogStreams.ts` |
 | rls | `cnpj_enrich_cache`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `cnpj_enrich_rate_state`: RLS ligado sem nenhuma política → só service_role acessa |  |
@@ -497,6 +498,7 @@ _nenhum item encontrado_
 - `v_extensions_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - 12/164 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`
+- Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes
 

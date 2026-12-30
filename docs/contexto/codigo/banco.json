@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 522,
+ "migrations": 523,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -188,6 +188,7 @@
   "cron_http_resumo",
   "current_request_ip",
   "dashboard_sparklines",
+  "deal_visivel",
   "decide_ab_winner",
   "default_org_for_current_user",
   "default_role_permissions",
@@ -9821,7 +9822,8 @@
    "usada_no_front": 3,
    "usada_em_edges": [
     "_shared",
-    "oracle-pull-crm"
+    "oracle-pull-crm",
+    "rls-tests"
    ],
    "triggers": [
     "trg_deal_stages_updated"
@@ -10496,6 +10498,7 @@
     "conversation-intel",
     "hubspot-sync",
     "lead-score-ai",
+    "rls-tests",
     "send-scheduled-reports"
    ],
    "triggers": [
@@ -25854,7 +25857,9 @@
    "nao_usada": false
   }
  },
- "tabelas_usadas_no_codigo_sem_definicao": [],
+ "tabelas_usadas_no_codigo_sem_definicao": [
+  "org_members"
+ ],
  "rpcs_usadas_no_codigo": [
   {
    "nome": "accept_org_invite",
