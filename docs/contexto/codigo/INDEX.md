@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bd96289b5b336c5b2a15a40c9cb37fa6c4fccc27` (2026-12-30T01:16:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7c98d29e335668f61730e0eb5d10a64d2071d714` (2026-12-30T06:12:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -302,7 +302,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:34, supabase/functions/_shared/__tests__/lusha-client.test.ts:37
 
 ## Grafo de código (graphify)
-- 13737 nós · 30183 arestas · 1187 comunidades · grafo do commit `bd96289b`
+- 13737 nós · 30183 arestas · 1187 comunidades · grafo do commit `7c98d29e`
 - comunidades maiores: Monitoring.tsx (259), client.ts (236), react (213), ref_https (195), badge.tsx (175), useActiveOrganization (161), @tanstack/react-query (145), contrato.ts (135), cn (132), ref_node_fs (126), VaultCookiesPanel.tsx (115), web-scrape-worker/index.ts (114)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -446,6 +446,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-30 `7c98d29` chore: atualiza o grafo do Graphify [auto] (#930)
 - 2026-12-30 `bd96289` fix(edge): import repetido derrubava o boot de sete funcoes (#929)
 - 2026-12-30 `6660803` fix(visibilidade): negocio herda visibilidade por registro (E106) (#924)
 - 2026-12-29 `bc21971` fix(motor): fase do workflow resolve a ordem dos passos (#922)
@@ -460,7 +461,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `e27af16` refactor(edge): cliente unico do CNPJa nas duas funcoes (E088) (#906)
 - 2026-12-29 `909ad1d` feat(crm): avisa quantas contas do CRM ficaram sem correspondente (E086) (#907)
 - 2026-12-29 `dea2e20` ci(producao): compara produção e main toda semana e avisa quando divergir (#864)
-- 2026-12-29 `9a830db` refactor(edge): cliente único do CNPJá nas duas funções (E088) (#899)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

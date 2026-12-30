@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "bd96289b5b336c5b2a15a40c9cb37fa6c4fccc27",
+  "sha": "7c98d29e335668f61730e0eb5d10a64d2071d714",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-30 04:27 UTC",
+  "generated_at": "2026-12-30 10:16 UTC",
   "files_total": 2282,
   "code_files": 1967,
   "code_lines": 279864
@@ -173803,10 +173803,20 @@
   }
  },
  "git": {
-  "sha": "bd96289b5b336c5b2a15a40c9cb37fa6c4fccc27",
+  "sha": "7c98d29e335668f61730e0eb5d10a64d2071d714",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "7c98d29",
+    "date": "2026-12-30",
+    "author": "github-actions[bot]",
+    "subject": "chore: atualiza o grafo do Graphify [auto] (#930)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "bd96289",
     "date": "2026-12-30",
@@ -174222,28 +174232,16 @@
      "src/lib/api/workflows.ts",
      "supabase/functions/_shared/__tests__/workflow-phases.test.ts"
     ]
-   },
-   {
-    "sha": "a245e64",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(lusha): preferência de aviso do Oráculo passa a ficar na conta (E051) (#888)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx",
-     "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    23
+    22
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    19
+    18
    ],
    [
     "scripts/automation.config.json",

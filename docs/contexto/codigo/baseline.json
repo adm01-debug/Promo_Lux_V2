@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bd96289b5b336c5b2a15a40c9cb37fa6c4fccc27",
+  "commit": "7c98d29e335668f61730e0eb5d10a64d2071d714",
   "branch": "main",
-  "data_commit": "2026-12-30T01:16:22-03:00",
+  "data_commit": "2026-12-30T06:12:28-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "7c98d29",
+    "data": "2026-12-30",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#930)"
+   },
    {
     "sha": "bd96289",
     "data": "2026-12-30",
@@ -126,11 +131,6 @@
     "sha": "fb47d7d",
     "data": "2026-12-29",
     "assunto": "test(e054): provar as iniciais no lugar do logo que nunca carrega (#893)"
-   },
-   {
-    "sha": "07a83df",
-    "data": "2026-12-29",
-    "assunto": "chore(docs): registrar a E090 (teclado e nomes nos botoes) como concluida (#894)"
    }
   ],
   "arquivos_mudados_7d": 842,
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 286
+    "commits": 285
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 9
+    "commits": 10
    },
    {
     "autor": "dependabot[bot]",
