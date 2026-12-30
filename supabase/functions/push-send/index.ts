@@ -19,6 +19,7 @@ import { validarCorpo } from "../_shared/contrato.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { CorpoEnvioPush } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 interface Assinatura {
   id: string;
@@ -116,7 +117,14 @@ Deno.serve(async (req) => {
   if (userIds && userIds.length > 0) consulta = consulta.in("user_id", userIds);
 
   const { data: assinaturas, error: erroLeitura } = await consulta;
-  if (erroLeitura) return json(500, { error: erroLeitura.message }, req);
+  if (erroLeitura)
+    respostaDeErro({
+      status: 500,
+      codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: erroLeitura.message,
+      escopo: "push-send",
+    });
 
   const lista = (assinaturas ?? []) as Assinatura[];
   const payload = JSON.stringify({
