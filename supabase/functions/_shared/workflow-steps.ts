@@ -25,7 +25,8 @@
 //               (status pendente, tentativa contada, circuito aberto respeitado);
 //   notify    — grava na caixa de notificações do dono do fluxo;
 //   filter    — limita os passos seguintes às empresas que passam no teste;
-//   scrape/enrich — fase do pipeline, executada pelo motor.
+//   scrape/enrich — fase do pipeline, executada pelo motor;
+//   source/action — formato antigo: coleta e "Salvar no Banco", também do motor.
 
 export const TIPOS_DE_PASSO_DE_ACAO = [
   "email",
@@ -197,7 +198,14 @@ export function avaliarCondicao(
   if (bruto === undefined || bruto === null || String(bruto).trim() === "")
     return true;
 
-  const atual = empresa ? empresa[campo] : undefined;
+  // `has_contact` não é coluna: vale e-mail ou telefone preenchido.
+  const atual = !empresa
+    ? undefined
+    : campo === "has_contact"
+      ? [empresa.email, empresa.phone].some(
+          (v) => String(v ?? "").trim() !== "",
+        )
+      : empresa[campo];
   const operador =
     typeof config.operator === "string" ? config.operator : "gte";
   const alvoNumerico = numero(bruto);
@@ -278,11 +286,25 @@ export async function executarPassosDeAcao(
       label: passo.label ?? passo.type,
     };
 
-    if (passo.type === "scrape" || passo.type === "enrich") {
+    if (
+      passo.type === "scrape" ||
+      passo.type === "enrich" ||
+      passo.type === "source"
+    ) {
       resultados.push({
         ...base,
         status: "skipped",
         message: "Etapa do pipeline, executada pelo motor",
+      });
+      continue;
+    }
+
+    // "Salvar no Banco" do formato antigo: a gravação já é feita pelo motor.
+    if (passo.type === "action") {
+      resultados.push({
+        ...base,
+        status: "skipped",
+        message: "Etapa interna do motor",
       });
       continue;
     }
