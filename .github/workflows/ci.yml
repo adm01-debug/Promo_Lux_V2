@@ -277,6 +277,54 @@ jobs:
           fi
           echo "✅ Nenhum console.log em produção."
 
+      - name: Check for console.warn / console.error in production code
+        # Etapa E197 (I07-11). O ADR-006 manda registrar erro no console só em
+        # desenvolvimento. Até aqui o CI só olhava `console.log`, então
+        # `console.warn`/`console.error` fora de `import.meta.env.DEV` passavam
+        # e o cliente via detalhe técnico no console do navegador.
+        #
+        # Regra: em `src/`, `console.warn`/`console.error` só pode aparecer
+        #   - dentro do auxiliar que isola o ambiente (reportarErroNoNavegador)
+        #   - ou num arquivo desta lista, cada um com o motivo ao lado.
+        # Para registrar erro novo use `reportarErroNoNavegador(origem, erro)`.
+        run: |
+          echo "✅ Verificando console.warn/console.error em src/"
+          EXCECOES='src/main\.tsx|src/lib/validarEnv\.ts'
+          EXCECOES="$EXCECOES|src/components/lux/ErrorBoundary\.tsx"
+          EXCECOES="$EXCECOES|src/components/lux/lusha/OracleV2ErrorBoundary\.tsx"
+          EXCECOES="$EXCECOES|src/lib/reportarErroNoNavegador\.ts|src/lib/reportarErro\.ts"
+          EXCECOES="$EXCECOES|src/lib/consoleDeErro\.ts"
+          # Sobra so o que realmente vaza: arquivo fora da lista, fora de comentario,
+          # e sem `import.meta.env.DEV` na mesma linha nem na linha de cima.
+          # (Duas linhas `grep -v` seguidas nao servem: a segunda descartaria o par
+          # inteiro, inclusive o caso em que o DEV pertence a outro bloco.)
+          VIOLACOES=$(grep -rn "console\.\(warn\|error\)" src/ \
+            --include="*.ts" --include="*.tsx" \
+            --exclude-dir="__tests__" --exclude-dir="test" --exclude-dir="tests" \
+            | grep -vE "^($EXCECOES):" \
+            | grep -vE "\.(test|spec)\." \
+            | grep -vE "^src/hooks/useRateLimit\.ts:[0-9]+:[[:space:]]*console\.\(warn\|error\)\([[:space:]]*\.\.\.args" \
+            | grep -vE "^src/[^:]+:[0-9]+:[[:space:]]*//" \
+            | grep -vE "^\.\.\.args\." | grep -vE "console\.[a-z]+\([[:space:]]*\.\.\.args" \
+            | grep -vE "import\.meta\.env\.DEV\)[[:space:]]*(console\.|\{[^}]*console\.)" \
+            | while IFS= read -r linha; do
+                arquivo=${linha%%:*}
+                n=$(printf '%s' "${linha#*:}" | cut -d: -f1)
+                if sed -n "1,$((n-1))p" "$arquivo" 2>/dev/null \
+                  | awk '/import\.meta\.env\.DEV\)[[:space:]]*\{?[[:space:]]*$/ {profundidade=1; dentro=1; next}
+                         dentro==1 { abre=gsub(/\{/,"{"); fecha=gsub(/\}/,"}"); profundidade+=abre-fecha; if (profundidade<=0) dentro=0 }
+                         END {exit !dentro}'; then
+                  continue
+                fi
+                printf '%s\n' "$linha"
+              done)
+          if [ -n "$VIOLACOES" ]; then
+            echo "::error::console.warn/console.error fora de desenvolvimento (viola ADR-006 e E197). Use reportarErroNoNavegador:"
+            echo "$VIOLACOES"
+            exit 1
+          fi
+          echo "✅ Nenhum console.warn/console.error de produção fora do auxiliar."
+
       - name: "Guard: segredo no corpo da resposta (edge functions)"
         # Etapa 004 do docs/qa/04-PLANO.md. O caso real era a migrate-helper,
         # que devolvia a service_role key no JSON; o bloco inline antigo olhava

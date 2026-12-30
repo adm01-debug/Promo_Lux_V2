@@ -104,7 +104,7 @@ export function useHistoricoDeBuscas(activeOrgId: string | null | undefined) {
       const uid = data?.user?.id;
       if (cancelado || !uid) return;
       const channel = supabase
-        .channel(`private:${uid}:lusha-dm-history`)
+        .channel(`private:${uid}:lusha-dm-history`, { config: { private: true } })
         .on(
           "postgres_changes",
           {
@@ -117,7 +117,7 @@ export function useHistoricoDeBuscas(activeOrgId: string | null | undefined) {
         )
         .subscribe((status) => {
           if (status !== "SUBSCRIBED" && status !== "CLOSED") {
-            console.warn("[oraculo] realtime channel status:", status);
+            if (import.meta.env.DEV) console.warn("[oraculo] realtime channel status:", status);
           }
         });
       canalAtual = channel;

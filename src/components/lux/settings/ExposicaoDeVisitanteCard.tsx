@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, CheckCircle2, EyeOff, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 /**
  * A-016 — "Visitante sem login" em números.
@@ -59,7 +60,7 @@ export function ExposicaoDeVisitanteCard() {
         <p className="text-xs text-muted-foreground">
           {(error as Error).message.includes("administrador da plataforma")
             ? "Só o administrador da plataforma vê este cartão. Peça ao dono da conta."
-            : `Não foi possível consultar agora: ${(error as Error).message}`}
+            : `Não foi possível consultar agora: ${traduzirErroTecnico((error as Error).message)}`}
         </p>
       )}
 

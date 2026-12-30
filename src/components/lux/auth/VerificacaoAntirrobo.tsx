@@ -8,7 +8,12 @@ interface VerificacaoAntirroboProps {
   onToken: (token: string | null) => void;
 }
 
-/** Fica invisível; só aparece quando a Cloudflare precisa de um clique da pessoa. */
+/**
+ * Fica invisível; só aparece quando a Cloudflare precisa de um clique da pessoa.
+ * E109: precisa ser renderizado DENTRO do formulário. Com o cartão de login em 3D a
+ * 200px, montado ao lado ele ficava atrás do cartão (ou fora da tela) e a pessoa
+ * não tinha como completar a verificação.
+ */
 export function VerificacaoAntirrobo({ siteKey, rodada, onToken }: VerificacaoAntirroboProps) {
   const alvo = useRef<HTMLDivElement>(null);
   const widget = useRef<{ api: TurnstileApi; id: string } | null>(null);

@@ -11,6 +11,7 @@ import { EmptyState } from "@/components/lux/EmptyState";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { MembershipAuditDetailSheet } from "@/components/lux/organizations/MembershipAuditDetailSheet";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 const ROLE_LABEL: Record<AppRole, string> = { admin: "Admin", manager: "Gerente", sdr: "SDR", viewer: "Viewer" };
 
@@ -181,7 +182,7 @@ export const MembershipAuditLog = memo(({ orgId, currentUserId }: Props) => {
       ) : error ? (
         <div className="p-6 text-center">
           <p className="text-xs text-destructive">
-            Não foi possível carregar o histórico. {(error as Error).message}
+            Não foi possível carregar o histórico. {traduzirErroTecnico((error as Error).message)}
           </p>
           <p className="text-[11px] text-muted-foreground mt-1">
             Apenas administradores da organização têm acesso a este registro.

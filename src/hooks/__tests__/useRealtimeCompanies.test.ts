@@ -9,6 +9,7 @@ const { mockInvalidateQueries, mockToast, mockInsert, mockRemoveChannel } = vi.h
 type RealtimePayload = { eventType: string; new: Record<string, unknown>; old?: Record<string, unknown> };
 let subscribeCb: ((payload: RealtimePayload) => void | Promise<void>) | null = null;
 let capturedChannelName: string | null = null;
+let capturedPrivate: boolean | null = null;
 let capturedOnConfig: Record<string, unknown> | null = null;
 
 vi.mock("@tanstack/react-query", () => ({
@@ -28,8 +29,9 @@ vi.mock("@/contexts/auth-context", () => ({
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
-    channel: (name: string) => {
+    channel: (name: string, opts?: { config?: { private?: boolean } }) => {
       capturedChannelName = name;
+      capturedPrivate = opts?.config?.private === true;
       return {
         on: (_event: string, config: Record<string, unknown>, cb: (payload: RealtimePayload) => void | Promise<void>) => {
           capturedOnConfig = config;
@@ -65,6 +67,7 @@ describe("useRealtimeCompanies", () => {
     vi.clearAllMocks();
     subscribeCb = null;
     capturedChannelName = null;
+    capturedPrivate = null;
     capturedOnConfig = null;
     currentUser = mockUser;
   });
@@ -74,6 +77,13 @@ describe("useRealtimeCompanies", () => {
   it("uses private channel name scoped to org id", () => {
     renderHook(() => useRealtimeCompanies());
     expect(capturedChannelName).toBe("org:test-org-id:companies");
+  });
+
+  // E109: o nome "org:" nao torna o canal privado. Sem config.private o Supabase
+  // trata a assinatura como publica e outro usuario logado pode entrar nela.
+  it("declara o canal como privado de verdade (config.private)", () => {
+    renderHook(() => useRealtimeCompanies());
+    expect(capturedPrivate).toBe(true);
   });
 
   it("applies organization_id filter in subscription config", () => {

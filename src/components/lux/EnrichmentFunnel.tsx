@@ -8,6 +8,7 @@ import { DataError } from "@/components/lux/DataError";
 import { useDemo } from "@/contexts/demo-context";
 import { DEMO_FUNNEL } from "@/lib/demoData";
 import { useEffect, useRef } from "react";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 /* Animated number counter */
 const FunnelCounter = ({ value }: { value: number }) => {
@@ -55,7 +56,7 @@ export const EnrichmentFunnel = () => {
     return (
       <div className="glass rounded-lg p-5">
         <DataError
-          message={`Não foi possível carregar o funil de enriquecimento: ${(error as Error).message}`}
+          message={`Não foi possível carregar o funil de enriquecimento: ${traduzirErroTecnico((error as Error).message)}`}
           onRetry={() => refetch()}
         />
       </div>

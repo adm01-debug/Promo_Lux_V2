@@ -17,6 +17,7 @@ import { DataError } from "@/components/lux/DataError";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
 import type { TablesInsert } from "@/integrations/supabase/types";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 type RawData = Record<string, unknown>;
 interface ScrapeResultRow {
@@ -99,7 +100,7 @@ export const ScrapeResultsView = () => {
   useEffect(() => {
     if (!user?.id) return;
     const channel = supabase
-      .channel(`private:${user.id}:scrape-results`)
+      .channel(`private:${user.id}:scrape-results`, { config: { private: true } })
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "scrape_results", filter: `user_id=eq.${user.id}` },
@@ -418,7 +419,7 @@ export const ScrapeResultsView = () => {
         </div>
 
         {error ? (
-          <div className="p-4"><DataError message={(error as Error).message} onRetry={() => refetch()} /></div>
+          <div className="p-4"><DataError message={traduzirErroTecnico((error as Error).message)} onRetry={() => refetch()} /></div>
         ) : isLoading ? (
           <div className="p-8 text-center">
             <Loader2 className="h-6 w-6 animate-spin text-primary mx-auto" />
