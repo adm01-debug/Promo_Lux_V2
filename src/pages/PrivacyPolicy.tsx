@@ -39,7 +39,7 @@ const SECOES: { titulo: string; texto: string }[] = [
   {
     titulo: "Por quanto tempo guardamos",
     texto:
-      "Os dados de cadastro são mantidos enquanto a conta existir. Os registros de acesso ficam 90 dias, os eventos de campanha 365 dias e a trilha de auditoria 5 anos, conforme as regras de retenção legal, com expurgo automático diário. Pedidos de eliminação são atendidos por pseudonimização irreversível, preservando o histórico exigido por lei.",
+      "Os dados de cadastro são mantidos enquanto a conta existir. O histórico de tentativas de login é mantido por prazo indeterminado, para segurança e auditoria de acesso, sem expurgo automático. Os eventos de campanha ficam 365 dias, os registros técnicos de acesso (endereço de log) 90 dias e a trilha de auditoria 5 anos, conforme as regras de retenção legal, com expurgo automático diário. Pedidos de eliminação são atendidos por pseudonimização irreversível, preservando o histórico exigido por lei.",
   },
   {
     titulo: "Seus direitos",

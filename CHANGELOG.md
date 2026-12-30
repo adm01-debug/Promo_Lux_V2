@@ -26,6 +26,7 @@ sem tocar no CHANGELOG.
 ## [Unreleased]
 
 ### Corrigido
+- **Histórico de login guardado para sempre não trava a tela**: a decisão do dono é manter todas as tentativas de login, sem expurgo, mas a tela lia só as 200 últimas do período e o resto ficava invisível. Agora ela pagina de 50 em 50, com Anterior/Próxima, "1–50 de N" e os totais do período sempre presentes. A política de privacidade prometia 90 dias para "registros de acesso" e passou a dizer a verdade: o histórico de login fica por prazo indeterminado, para segurança e auditoria. Tarefa #193.
 - **Sete funcoes de integracao voltam a subir**: `webhook-dispatcher`, `hubspot-sync`, `lead-score-ai`, `email-writer-bulk`, `oracle-push-crm`, `salesforce-sync` e `pipedrive-sync` tinham o mesmo import declarado duas vezes, o que derrubava o boot (`503 BOOT_ERROR`) e deixava o envio de webhooks parado com o cron rodando a cada minuto. O lint de functions passa a reprovar import de valor repetido. PR #925.
 - **Visibilidade por registro volta atras sem dor**: o arquivo de desfazer da mudanca de visibilidade permite reverter em um comando. PR #924.
 - **Motor de automacao executa na ordem certa**: a fase do workflow passa a resolver corretamente a ordem dos passos em vez de pular etapas. Correcao do motor de automacao (E040). PR #922.

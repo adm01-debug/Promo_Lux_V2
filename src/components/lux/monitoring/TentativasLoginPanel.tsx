@@ -16,6 +16,7 @@ import { EmptyState } from "@/components/lux/EmptyState";
 import { DataError } from "@/components/lux/DataError";
 import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
 import {
+  TAMANHO_PAGINA,
   useTentativasLogin,
   type FiltroResultado,
   type ResultadoLogin,
@@ -44,12 +45,22 @@ const METODO: Record<string, string> = {
 export function TentativasLoginPanel() {
   const [horas, setHoras] = useState("168");
   const [resultado, setResultado] = useState<FiltroResultado>("todos");
+  const [pagina, setPagina] = useState(0);
   const { data, isLoading, isError, error, isFetching, refetch } = useTentativasLogin(
     Number(horas),
     resultado,
+    pagina,
   );
   const linhas = data ?? [];
   const totais = linhas[0];
+  const total = totais?.total_linhas ?? 0;
+  const ultimaPagina = Math.max(Math.ceil(total / TAMANHO_PAGINA) - 1, 0);
+  // Trocar de período filtro ou atualizar o resultado volta para a primeira página:
+  // senão a pessoa cai numa página vazia sem entender por quê.
+  const trocarFiltro = <T,>(set: (v: T) => void) => (v: T) => {
+    set(v);
+    setPagina(0);
+  };
 
   return (
     <PermissionGate
@@ -77,7 +88,10 @@ export function TentativasLoginPanel() {
             </CardDescription>
           </div>
           <div className="flex items-center gap-2">
-            <Select value={resultado} onValueChange={(v) => setResultado(v as FiltroResultado)}>
+            <Select
+              value={resultado}
+              onValueChange={trocarFiltro((v: string) => setResultado(v as FiltroResultado))}
+            >
               <SelectTrigger className="w-[140px]" aria-label="Resultado">
                 <SelectValue />
               </SelectTrigger>
@@ -88,7 +102,7 @@ export function TentativasLoginPanel() {
                 <SelectItem value="bloqueado">Bloqueado</SelectItem>
               </SelectContent>
             </Select>
-            <Select value={horas} onValueChange={setHoras}>
+            <Select value={horas} onValueChange={trocarFiltro(setHoras)}>
               <SelectTrigger className="w-[150px]" aria-label="Período">
                 <SelectValue />
               </SelectTrigger>
@@ -151,6 +165,32 @@ export function TentativasLoginPanel() {
                   ) : null}
                 </li>
               ))}
+              {total > TAMANHO_PAGINA ? (
+                <li className="flex flex-wrap items-center justify-between gap-3 border-t-0 pt-3">
+                  <p className="text-xs text-muted-foreground" aria-live="polite">
+                    {pagina * TAMANHO_PAGINA + 1}–{Math.min((pagina + 1) * TAMANHO_PAGINA, total)} de{" "}
+                    {total} registro(s)
+                  </p>
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setPagina((p) => Math.max(p - 1, 0))}
+                      disabled={pagina === 0 || isFetching}
+                    >
+                      Anterior
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setPagina((p) => Math.min(p + 1, ultimaPagina))}
+                      disabled={pagina >= ultimaPagina || isFetching}
+                    >
+                      Próxima
+                    </Button>
+                  </div>
+                </li>
+              ) : null}
             </ul>
           )}
         </CardContent>
