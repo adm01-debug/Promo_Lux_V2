@@ -26,8 +26,12 @@ sem tocar no CHANGELOG.
 ## [Unreleased]
 
 ### Corrigido
+<<<<<<< HEAD
 - **Sete funcoes de integracao voltam a subir**: `webhook-dispatcher`, `hubspot-sync`, `lead-score-ai`, `email-writer-bulk`, `oracle-push-crm`, `salesforce-sync` e `pipedrive-sync` tinham o mesmo import declarado duas vezes, o que derrubava o boot (`503 BOOT_ERROR`) e deixava o envio de webhooks parado com o cron rodando a cada minuto. O lint de functions passa a reprovar import de valor repetido. PR #925.
 - **Visibilidade por registro volta atras sem dor**: o arquivo de desfazer da mudanca de visibilidade permite reverter em um comando. PR #924.
+=======
+- **Histórico de tentativas de login completo**: a lista do monitoramento passa a paginar em vez de cortar as tentativas mais antigas, e o registro deixa de ter prazo de limpeza. PR #902.
+>>>>>>> 242276f98 (docs(changelog): registra o historico de login paginado (E193))
 - **Motor de automacao executa na ordem certa**: a fase do workflow passa a resolver corretamente a ordem dos passos em vez de pular etapas. Correcao do motor de automacao (E040). PR #922.
 - **Visibilidade de negocio volta atras sem dor**: o arquivo de desfazer da visibilidade por registro permite reverter em um comando. PR #924.
 - **Erro da funcao do servidor aparece no painel de erro**: a edge passou a registrar a falha com origem `edge`, a funcao e o codigo HTTP, usando o trace id da requisicao; o painel deixa de depender do rastro solto no log e o coletor nao dispara a si mesmo. PR #918.
