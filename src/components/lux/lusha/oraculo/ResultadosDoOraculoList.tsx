@@ -177,8 +177,7 @@ export function ContactRow({
           </Button>
         )}
         {contact.enrichment_status === "enriched" &&
-          !contact.crm_contact_id && (
-            <Tooltip>
+          !contact.crm_contact_id && (            <Tooltip>
               <TooltipTrigger asChild>
                 <span tabIndex={crmPronto ? -1 : 0}>
                   <Button
@@ -353,8 +352,7 @@ const STATUS_INFO: Record<
     label: "erro no envio (registro antigo)",
     variant: "destructive",
     explanation:
-      "O cadastro foi rejeitado em um envio anterior. Reenvie pelo funil proprio.",
-  },
+      "O cadastro foi rejeitado em um envio anterior. Reenvie pelo funil proprio.",  },
   pushing_crm: {
     label: "enviando ao funil?",
     variant: "secondary",
