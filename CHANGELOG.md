@@ -25,6 +25,8 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **Quatro worktrees de agentes recuperadas**: o desfazer de tarefa voltou a devolver a promessa, o motor de automacao passou a executar os passos do editor, a conferencia semanal de producao ganhou workflow e inventario proprios, e o painel do Oraculo foi dividido em componentes (busca, lista e tipos). Nenhum trabalho de agente ficou perdido. PR #940.
+
 ### Corrigido
 - **Erro tecnico do banco nao chega cru a tela**: o painel de erro de dados e mais 29 telas passam a mostrar a mensagem em portugues no lugar do texto tecnico (`permission denied for table ...`, `Forbidden`, `Failed to fetch`); texto sem traducao conhecida continua aparecendo como veio (E047). PR #935.
 - **Sete funcoes de integracao voltam a subir**: `webhook-dispatcher`, `hubspot-sync`, `lead-score-ai`, `email-writer-bulk`, `oracle-push-crm`, `salesforce-sync` e `pipedrive-sync` tinham o mesmo import declarado duas vezes, o que derrubava o boot (`503 BOOT_ERROR`) e deixava o envio de webhooks parado com o cron rodando a cada minuto. O lint de functions passa a reprovar import de valor repetido. PR #925.
@@ -46,8 +48,6 @@ sem tocar no CHANGELOG.
 - **E110:** a revelacao de contato sai da tela da Lusha para o hook useRevelarDecisor (tela de 2211 para 2062 linhas).
 
 - **E111:** a tela do Oráculo foi dividida em componentes próprios (banner do cofre, progresso do envio, resumo do envio e botão de copiar); o painel agora só orquestra o estado.
-
-- **Painel do Oráculo dividido**: busca, lista e tipos saíram do arquivo único, e a falha ao carregar os decisores aparece com botão de tentar de novo em vez de parecer lista vazia. PR #810.
 
 - **Painel do Oráculo dividido**: busca, lista e tipos saíram do arquivo único, e a falha ao carregar os decisores aparece com botão de tentar de novo em vez de parecer lista vazia. PR #810.
 
@@ -88,6 +88,7 @@ sem tocar no CHANGELOG.
 - **Desfazer ao excluir tarefa**: apagar uma tarefa mostra aviso por 8 segundos com botão "Desfazer" e as demais exclusões destrutivas pedem confirmação antes de acontecer. PR #769.
 - **Versao do cliente Supabase fixada no backend**: as 101 importacoes de `@supabase/supabase-js` nas funcoes de borda trocaram a serie flutuante `@2` pela versao 2.49.4, a mais alta ja usada ali. Uma publicacao nova do pacote nao muda mais o comportamento das funcoes sem ninguem tocar nelas. PR #862.
 - **Telas da Lusha e do Monitoramento divididas**: a busca de decisores virou `CardNovaBusca` e `ResultadosDaBuscaTab`, o histórico e as preferências de notificação saíram do painel, e a aba Execuções do Monitoramento ganhou componente próprio com busca, filtros de status e período e exportação em CSV. Nada de tela muda, apenas o mesmo comportamento em arquivos menores.
+
 
 - **Produção conferida toda semana**: rotina de leitura compara migrations, funções e última publicação com a `main` e abre issue quando divergir. PR #864.
 - **Guard do CHANGELOG ligado ao CI**: PR que mexe em `src/`, `supabase/functions/`, `supabase/migrations/` ou `scripts/` sem linha nova em `[Unreleased]` passa a falhar no check `security-scan`. O script `scripts/ci/check-changelog.mjs` existia desde a E193 e o `CONTRIBUTING.md` mandava rodá-lo, mas nenhum workflow o executava; o `doctor --static` do job "Automação local" já acusava esse script órfão. Registrado em `scripts/automation.config.json`, endurecido para não passar em silêncio quando o checkout é raso, e executado só em `pull_request`. PR #834.
