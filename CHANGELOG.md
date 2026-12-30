@@ -25,6 +25,8 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **Quatro worktrees de agentes recuperadas**: o desfazer de tarefa voltou a devolver a promessa, o motor de automacao passou a executar os passos do editor, a conferencia semanal de producao ganhou workflow e inventario proprios, e o painel do Oraculo foi dividido em componentes (busca, lista e tipos). Nenhum trabalho de agente ficou perdido. PR #940.
+
 ### Corrigido
 - **Erro tecnico do banco nao chega cru a tela**: o painel de erro de dados e mais 29 telas passam a mostrar a mensagem em portugues no lugar do texto tecnico (`permission denied for table ...`, `Forbidden`, `Failed to fetch`); texto sem traducao conhecida continua aparecendo como veio (E047). PR #935.
 - **Sete funcoes de integracao voltam a subir**: `webhook-dispatcher`, `hubspot-sync`, `lead-score-ai`, `email-writer-bulk`, `oracle-push-crm`, `salesforce-sync` e `pipedrive-sync` tinham o mesmo import declarado duas vezes, o que derrubava o boot (`503 BOOT_ERROR`) e deixava o envio de webhooks parado com o cron rodando a cada minuto. O lint de functions passa a reprovar import de valor repetido. PR #925.
