@@ -86,3 +86,40 @@ describe("preferências do Oráculo na conta (E051)", () => {
     ).toBe(false);
   });
 });
+
+describe("diálogo de preferências ligado na tela do Oráculo (#877)", () => {
+  it("renderiza o diálogo extraído com os 7 controles", async () => {
+    const { PreferenciasDeNotificacoesDialog } = await import(
+      "../PreferenciasDeNotificacoesDialog"
+    );
+    const { render, screen } = await import("@testing-library/react");
+    const { useState } = await import("react");
+    const Tela = () => {
+      const [aberto, setAberto] = useState(true);
+      const [notifPrefs, setNotifPrefs] = useState(DEFAULT_NOTIF_PREFS);
+      return (
+        <PreferenciasDeNotificacoesDialog
+          open={aberto}
+          onOpenChange={setAberto}
+          notifPrefs={notifPrefs}
+          setNotifPrefs={setNotifPrefs}
+          browserNotifPermission="granted"
+          requestBrowserNotifPermission={() => {}}
+        />
+      );
+    };
+    render(<Tela />);
+    expect(screen.getByText("Preferências de notificações")).toBeTruthy();
+    expect(screen.getAllByRole("switch")).toHaveLength(6);
+    expect(screen.getByText("Restaurar padrões")).toBeTruthy();
+  });
+
+  it("a tela do Oráculo importa o diálogo em vez de copiar o bloco", async () => {
+    const fs = await import("node:fs");
+    const fonte = fs.readFileSync("src/components/lux/LushaIntelligenceView.tsx", "utf8");
+    expect(fonte).toContain(
+      'from "@/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog"',
+    );
+    expect(fonte).not.toContain("Controle como voc\u00ea \u00e9 avisado");
+  });
+});
