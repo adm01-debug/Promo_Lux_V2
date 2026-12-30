@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d24012a914e66623fb03a74e1849cb8ed8726187",
+  "commit": "d5ed5f7e68fbb104ab62458439ce77cfa5b175d2",
   "branch": "main",
-  "data_commit": "2026-12-30T09:22:10-03:00",
+  "data_commit": "2026-12-30T12:15:37-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "d5ed5f7",
+    "data": "2026-12-30",
+    "assunto": "fix(oraculo): card de envio ao CRM volta a aparecer apos a migracao do funil (#940)"
+   },
    {
     "sha": "d24012a",
     "data": "2026-12-30",
@@ -126,18 +131,13 @@
     "sha": "73bb276",
     "data": "2026-12-29",
     "assunto": "refactor(lusha): E087 — busca avulsa e Oráculo usam o mesmo cliente HTTP (#900)"
-   },
-   {
-    "sha": "141fde8",
-    "data": "2026-12-29",
-    "assunto": "fix(changelog): uma unica secao [Unreleased] para o guarda voltar a funcionar (#904)"
    }
   ],
-  "arquivos_mudados_7d": 856,
+  "arquivos_mudados_7d": 849,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1151
+    "mudancas": 1152
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 71
+    "mudancas": 70
    },
    {
     "pasta": "src/lib/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "src/components/ui",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2258,
   "arquivos_codigo": 1412,
-  "linhas_codigo": 224885,
+  "linhas_codigo": 224883,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -580,7 +580,7 @@
   },
   "src/components": {
    "arquivos": 510,
-   "linhas": 83254
+   "linhas": 83252
   },
   "src/contexts": {
    "arquivos": 10,

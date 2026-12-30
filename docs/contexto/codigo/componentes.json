@@ -2388,7 +2388,7 @@
     "StatusBadge"
    ],
    "export_default": null,
-   "linhas": 382,
+   "linhas": 380,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],

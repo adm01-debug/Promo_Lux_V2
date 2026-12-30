@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(oraculo): card de envio ao CRM volta a aparecer apos a migracao do funil (#940)",
    "fix(e047): erro técnico do banco não chega cru à tela (#935)",
    "test(e091): resgata prova de que a exclusão de tarefa pergunta antes (#934)",
    "chore: atualiza o grafo do Graphify [auto] (#930)",
-   "fix(edge): import repetido derrubava o boot de sete funcoes (#929)",
-   "fix(visibilidade): negocio herda visibilidade por registro (E106) (#924)"
+   "fix(edge): import repetido derrubava o boot de sete funcoes (#929)"
   ]
  },
  "pr_template": null,

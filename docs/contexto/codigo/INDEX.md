@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d24012a914e66623fb03a74e1849cb8ed8726187` (2026-12-30T09:22:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d5ed5f7e68fbb104ab62458439ce77cfa5b175d2` (2026-12-30T12:15:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2258 |
 | arquivos_codigo | 1412 |
-| linhas_codigo | 224885 |
+| linhas_codigo | 224883 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -302,16 +302,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:34, supabase/functions/_shared/__tests__/lusha-client.test.ts:37
 
 ## Grafo de código (graphify)
-- 13741 nós · 30280 arestas · 1185 comunidades · grafo do commit `d24012a9`
+- 13741 nós · 30280 arestas · 1185 comunidades · grafo do commit `d5ed5f7e`
 - comunidades maiores: button.tsx (284), badge.tsx (238), cn (206), vitest (167), ref_node_fs (165), corsPara (144), react (140), contrato.ts (126), LushaIntelligenceView.tsx (113), DlqAlertSettingsCard.tsx (109), tooltip.tsx (105), public-api/index.ts (103)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditoria-planejado/02-gaps-enterprise.md (42)
-- CHANGELOG.md (37)
+- CHANGELOG.md (38)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (31)
-- src/integrations/supabase/types.ts (24)
+- src/integrations/supabase/types.ts (23)
 - src/components/lux/CompanyDetailModal.tsx (17)
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (16)
 - docs/auditoria-planejado/08-reverificacao-2026-12-05.md (14)
@@ -407,7 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Documentos (raiz e docs/)
 - `AGENTS.md` — AGENTS.md — Promo Lux V2 (LUX IA) (207 linhas)
-- `CHANGELOG.md` — Changelog (154 linhas)
+- `CHANGELOG.md` — Changelog (156 linhas)
 - `CLAUDE.md` (2 linhas)
 - `CONTRIBUTING.md` — 📐 Guia de Contribuição — LUX IA (72 linhas)
 - `README.md` — LUX IA — Sistema de Prospecção B2B Inteligente (285 linhas)
@@ -446,6 +446,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-30 `d5ed5f7` fix(oraculo): card de envio ao CRM volta a aparecer apos a migracao do funil (#940)
 - 2026-12-30 `d24012a` fix(e047): erro técnico do banco não chega cru à tela (#935)
 - 2026-12-30 `1213710` test(e091): resgata prova de que a exclusão de tarefa pergunta antes (#934)
 - 2026-12-30 `7c98d29` chore: atualiza o grafo do Graphify [auto] (#930)
@@ -460,7 +461,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `f231b6e` refactor(edge): erro padronizado nas funcoes de IA/CRM e trace correlacionado (E153/E155) (#912)
 - 2026-12-29 `db36633` feat(edge): validar o corpo do qa-ingest-run e guarda de entrada (E150/E151) (#911)
 - 2026-12-29 `98497e4` chore(plano): realinhar CSV, remover duplicatas e marcar 13 etapas já entregues (#910)
-- 2026-12-29 `e27af16` refactor(edge): cliente unico do CNPJa nas duas funcoes (E088) (#906)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

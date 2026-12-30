@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d24012a914e66623fb03a74e1849cb8ed8726187",
+  "sha": "d5ed5f7e68fbb104ab62458439ce77cfa5b175d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-30 12:26 UTC",
+  "generated_at": "2026-12-30 15:16 UTC",
   "files_total": 2283,
   "code_files": 1968,
-  "code_lines": 279992
+  "code_lines": 279990
  },
  "version": "1.3.2",
- "facts_hash": "00eecbbfc4cbfa40",
+ "facts_hash": "f3b4294cc915447b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -49894,7 +49894,7 @@
   {
    "module": "src/components",
    "files": 510,
-   "lines": 83254,
+   "lines": 83252,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -139020,7 +139020,7 @@
   },
   "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx": {
    "path": "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
-   "lines": 382,
+   "lines": 380,
    "exports": [
     "function ResultsList",
     "function ContactRow",
@@ -173828,10 +173828,20 @@
   }
  },
  "git": {
-  "sha": "d24012a914e66623fb03a74e1849cb8ed8726187",
+  "sha": "d5ed5f7e68fbb104ab62458439ce77cfa5b175d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "d5ed5f7",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(oraculo): card de envio ao CRM volta a aparecer apos a migracao do funil (#940)",
+    "files": [
+     "CHANGELOG.md",
+     "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx"
+    ]
+   },
    {
     "sha": "d24012a",
     "date": "2026-12-30",
@@ -174269,16 +174279,6 @@
     "files": [
      "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
     ]
-   },
-   {
-    "sha": "3c1ef12",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registra a E087 (cliente unico da Lusha) na PR #900 (#901)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -174288,7 +174288,7 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    16
+    15
    ],
    [
     "scripts/automation.config.json",
