@@ -1,49 +1,30 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { validarCorpo } from "../_shared/contrato.ts";
+import { chamarPainelLusha } from "../_shared/lusha-client.ts";
+import { limparDadoPessoal, limparDadoPessoalProfundo } from "../_shared/dado-pessoal.ts";
 import { CorpoBusca } from "./schema.ts";
 import { resolveDepartments, findPtLabelForEn } from "../_shared/departmentMap.ts";
 import { noteRateLimitSuccess, withinFailOpenTolerance } from "../_shared/api-rate-limit.ts";
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
-import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { corsPara } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 // ── Quota diária por usuário (server-side) ──
 const DAILY_SEARCH_QUOTA = Number(Deno.env.get("LUSHA_DAILY_QUOTA") ?? "50");
 
 // ── CORS ──
-const ALLOWED_ORIGINS = [
-  "https://promo-lux-v2.vercel.app",
-  "http://localhost:8080",
-  "http://localhost:8081",
-  "http://localhost:8082",
-  "http://localhost:5173",
-  "http://127.0.0.1:8080",
-  "http://127.0.0.1:8081",
-  "http://127.0.0.1:8082",
-  "http://127.0.0.1:5173",
-];
-
-function getCorsHeaders(req: Request) {
-  const origin = req.headers.get("Origin") ?? "";
-  const allowed = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
-  return {
-    "Access-Control-Allow-Origin": allowed,
-    "Access-Control-Allow-Headers": CABECALHOS_SDK,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Vary": "Origin",
-  };
-}
-
 // ── Structured Logger ──
+// E178: a busca carrega nome/e-mail do decisor no payload; o que sai no log
+// passa pelo filtro para nao identificar a pessoa.
 function createLogger(requestId: string) {
   const base = { function: "lusha-search", request_id: requestId };
+  const linha = (level: string, msg: string, d?: Record<string, unknown>) =>
+    JSON.stringify(limparDadoPessoalProfundo({ ...base, level, msg, ...d, ts: new Date().toISOString() }));
   return {
-    info:  (msg: string, d?: Record<string, unknown>) =>
-      console.log(JSON.stringify({ ...base, level: "info",  msg, ...d, ts: new Date().toISOString() })),
-    warn:  (msg: string, d?: Record<string, unknown>) =>
-      console.warn(JSON.stringify({ ...base, level: "warn",  msg, ...d, ts: new Date().toISOString() })),
-    error: (msg: string, d?: Record<string, unknown>) =>
-      console.error(JSON.stringify({ ...base, level: "error", msg, ...d, ts: new Date().toISOString() })),
+    info:  (msg: string, d?: Record<string, unknown>) => console.info(linha("info", msg, d)),
+    warn:  (msg: string, d?: Record<string, unknown>) => console.warn(linha("warn", msg, d)),
+    error: (msg: string, d?: Record<string, unknown>) => console.error(linha("error", msg, d)),
   };
 }
 
@@ -94,26 +75,15 @@ async function resolveCompanyLid(
   cookie: string,
   log: ReturnType<typeof createLogger>
 ): Promise<{ name: string; company_lid: string } | null> {
-  const url = `https://dashboard-services.lusha.com/v2/filters/companyName?text=${encodeURIComponent(companyName)}`;
-
+  // E087: transporte (URL, cabeçalho, prazo e leitura) vem de _shared/lusha-client.ts.
   try {
-    const res = await fetch(url, {
-      headers: {
-        "cookie": cookie,
-        "Origin": "https://dashboard.lusha.com",
-        "Referer": "https://dashboard.lusha.com/",
-        "Accept": "application/json",
-      },
-      signal: AbortSignal.timeout(8000),
-    });
-
-    if (!res.ok) {
-      log.error("lusha_company_resolve_error", { status: res.status, company: companyName });
-      return null;
-    }
-
-    const data = await res.json();
-    const companies: Array<{ name: string; company_lid: string }> = data?.companyName ?? data ?? [];
+    const data = (await chamarPainelLusha("companyName", { texto: companyName, cookie })) as
+      | { companyName?: Array<{ name: string; company_lid: string }> }
+      | Array<{ name: string; company_lid: string }>;
+    const companies: Array<{ name: string; company_lid: string }> =
+      (data as { companyName?: Array<{ name: string; company_lid: string }> })?.companyName ??
+      (data as Array<{ name: string; company_lid: string }>) ??
+      [];
     return Array.isArray(companies) && companies.length > 0 ? companies[0] : null;
   } catch (err) {
     log.error("lusha_company_resolve_exception", { error: (err as Error).message });
@@ -177,25 +147,11 @@ async function searchContacts(
   };
 
   try {
-    const res = await fetch("https://dashboard-services.lusha.com/api/v1/prospecting/search-agent", {
-      method: "POST",
-      headers: {
-        "cookie": cookie,
-        "Origin": "https://dashboard.lusha.com",
-        "Referer": "https://dashboard.lusha.com/",
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-      },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(15000),
-    });
-
-    if (!res.ok) {
-      log.error("lusha_search_error", { status: res.status, dept: departmentEn });
-      return [];
-    }
-
-    const data = await res.json();
+    // E087: mesmo transporte do Oráculo (prazo 20s, igual ao searchDecisors).
+    const data = (await chamarPainelLusha("search-agent", { corpo: body, cookie })) as {
+      contacts?: { total?: number; results?: Array<Record<string, unknown>> };
+      results?: Array<Record<string, unknown>>;
+    };
     const results = data?.contacts?.results ?? data?.results ?? [];
     log.info("lusha_search_result", {
       dept: departmentEn,
@@ -212,7 +168,7 @@ async function searchContacts(
 serve(async (req) => {
   const requestId = crypto.randomUUID();
   const log = createLogger(requestId);
-  const corsHeaders = getCorsHeaders(req);
+  const corsHeaders = corsPara(req);
 
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -626,9 +582,10 @@ serve(async (req) => {
       duration_ms: duration,
     });
 
-    return new Response(
-      JSON.stringify({ error: (err as Error).message, session_id: sessionId }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (err as Error).message, escopo: "lusha-search",
+    });;
   }
 });

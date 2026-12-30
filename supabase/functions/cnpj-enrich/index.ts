@@ -10,6 +10,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
+import { consultarCnpja } from "../_shared/cnpja-client.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoCnpjEnrich } from "./schema.ts";
 
@@ -114,22 +115,14 @@ function normalize(raw: CnpjaResponse, cnpjClean: string) {
 // ------ shared with worker ------
 
 export async function fetchCnpjaProvider(cnpjClean: string, useAuth: boolean, timeoutMs = 15_000) {
-  const url = useAuth
-    ? `https://api.cnpja.com/office/${cnpjClean}`
-    : `https://open.cnpja.com/office/${cnpjClean}`;
-  const controller = new AbortController();
-  const to = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      headers: useAuth
-        ? { Authorization: CNPJA_API_KEY!, Accept: "application/json" }
-        : { Accept: "application/json" },
-      signal: controller.signal,
-    });
-    return res;
-  } finally {
-    clearTimeout(to);
-  }
+  // E088: URL, cabeçalho, prazo e tradução de erro ficam em
+  // _shared/cnpja-client.ts para a chamada sob demanda e a fila não divergirem.
+  const r = await consultarCnpja(cnpjClean, {
+    chave: useAuth ? CNPJA_API_KEY : null,
+    prazoMs: timeoutMs,
+  });
+  if (!r.respondeu) throw new Error(r.erro ?? "network_error");
+  return new Response(r.corpo, { status: r.status });
 }
 
 Deno.serve(async (req) => {

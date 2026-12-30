@@ -294,6 +294,52 @@ describe("executarPassosDeAcao", () => {
     ).toHaveLength(1);
   });
 
+  it("source e action do formato antigo nao viram tipo desconhecido", async () => {
+    const r = await executarPassosDeAcao(
+      [
+        { id: "s1", type: "source" },
+        { id: "s4", type: "action" },
+      ],
+      ctx(),
+      executorEspiao(),
+    );
+    expect(r.map((p) => [p.status, p.message])).toEqual([
+      ["skipped", "Etapa do pipeline, executada pelo motor"],
+      ["skipped", "Etapa interna do motor"],
+    ]);
+  });
+
+  it("filtro do modelo t2 mantem so quem tem e-mail ou telefone", async () => {
+    const c = {
+      ...ctx(),
+      empresas: [
+        { id: "email", email: "a@b.com", phone: null },
+        { id: "fone", email: "", phone: "1133334444" },
+        { id: "nenhum", email: "  ", phone: null },
+      ],
+    };
+    const r = await executarPassosDeAcao(
+      [
+        {
+          id: "t2-filtro",
+          type: "filter",
+          config: { field: "has_contact", operator: "eq", value: "true" },
+        },
+        { id: "t", type: "tag", config: { tag: "com-contato" } },
+      ],
+      c,
+      {
+        ...executorEspiao(),
+        marcarTag: vi.fn(async (_acao, empresas) => {
+          expect(empresas.map((e) => e.id)).toEqual(["email", "fone"]);
+          return empresas.length;
+        }),
+      },
+    );
+    expect(r[0].detail).toEqual({ mantidas: 2, descartadas: 1 });
+    expect(r[1].status).toBe("completed");
+  });
+
   it("tipo desconhecido e registrado como ignorado, nao quebra", async () => {
     const exec = executorEspiao();
     const r = await executarPassosDeAcao(

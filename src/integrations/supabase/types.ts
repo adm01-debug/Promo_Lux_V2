@@ -1671,6 +1671,9 @@ export type Database = {
           fingerprint: string | null
           ocorrido_em: string
           created_at: string
+          edge_function: string | null
+          trace_id: string | null
+          codigo_http: number | null
         }
         Insert: {
           id?: string
@@ -1685,6 +1688,9 @@ export type Database = {
           fingerprint?: string | null
           ocorrido_em?: string
           created_at?: string
+          edge_function?: string | null
+          trace_id?: string | null
+          codigo_http?: number | null
         }
         Update: {
           id?: string
@@ -1699,6 +1705,9 @@ export type Database = {
           fingerprint?: string | null
           ocorrido_em?: string
           created_at?: string
+          edge_function?: string | null
+          trace_id?: string | null
+          codigo_http?: number | null
         }
         Relationships: []
       }

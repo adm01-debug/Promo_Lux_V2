@@ -13,6 +13,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { autorizarCronOuAdmin } from "../_shared/acesso-cron-ou-admin.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 type Servico = "lusha" | "leadcontact" | "linkedin";
 const SERVICES: Servico[] = ["lusha", "leadcontact", "linkedin"];
@@ -42,7 +43,7 @@ function log(level: "info" | "warn" | "error", msg: string, fields: Record<strin
     ...fields,
   });
   if (level === "error") console.error(line);
-  else console.log(line);
+  else console.info(line);
 }
 
 async function fetchVault(requestId: string): Promise<
@@ -198,10 +199,11 @@ Deno.serve(async (req) => {
   );
   if (recErr) {
     log("error", "record_failed", { request_id: requestId, error: recErr.message });
-    return new Response(
-      JSON.stringify({ error: "record_snapshots_failed", details: recErr.message }),
-      { status: 500, headers: { ...corsPara(req), "Content-Type": "application/json" } },
-    );
+    return respostaDeErro({
+      status: 500, codigo: "record_snapshots_failed",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: recErr.message, escopo: "vault-cookie-health",
+    });;
   }
 
   // 4. Avaliar e disparar alertas
@@ -210,10 +212,11 @@ Deno.serve(async (req) => {
   );
   if (evalErr) {
     log("error", "evaluate_failed", { request_id: requestId, error: evalErr.message });
-    return new Response(
-      JSON.stringify({ error: "evaluate_alerts_failed", details: evalErr.message }),
-      { status: 500, headers: { ...corsPara(req), "Content-Type": "application/json" } },
-    );
+    return respostaDeErro({
+      status: 500, codigo: "evaluate_alerts_failed",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: evalErr.message, escopo: "vault-cookie-health",
+    });;
   }
 
   const durationMs = Date.now() - startedAt;

@@ -364,6 +364,7 @@ Deno.serve(async (req) => {
     const correlacao = novaCorrelacao();
     registrarErroInterno({
       escopo: ESCOPO,
+      req,
       correlacao,
       codigo: "consulta_falhou",
       detalheInterno: data ?? { http: res.status },

@@ -109,6 +109,8 @@ escrevia no resumo da execução, que só aparece para quem abre a página do Ac
   O job que chama precisa conceder `issues: write`.
 - Quem chama hoje: `ci.yml` (`[ci] CI Pipeline falhou na main`, só em **push na `main`** — em PR a falha já
   aparece no PR) e `production-smoke.yml` (`[producao] Smoke test de producao falhou`).
+- `producao-x-main.yml` (segunda, 10:41 UTC, só leitura) compara migrations (número e nome), funções e a
+  última publicação com a `main`; divergência abre `[producao] Producao diferente da main`, pelo `vigia-rotinas.yml`.
 - Idempotente: enquanto a issue de título fixo estiver aberta, a falha seguinte entra como **comentário**.
   **Fechar é manual** — de propósito: fechar sozinho esconderia uma falha que voltou. Mesmo padrão de
   `deploy-watchdog.yml`, que por ser vigia de estado fecha sozinho.
