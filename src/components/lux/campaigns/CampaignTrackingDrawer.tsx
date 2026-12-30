@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { DataError } from "@/components/lux/DataError";
 import { Mail, MousePointerClick, Eye, AlertCircle, Reply, UserMinus, Clock, XCircle, RefreshCw } from "lucide-react";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 interface Recipient {
   id: string;
@@ -337,7 +338,7 @@ export const CampaignTrackingDrawer = ({
           </h3>
           {errPassos ? (
             <DataError
-              message={`Não foi possível carregar a conversão por passo: ${(errPassos as Error).message}`}
+              message={`Não foi possível carregar a conversão por passo: ${traduzirErroTecnico((errPassos as Error).message)}`}
               onRetry={() => refetchPassos()}
             />
           ) : passos.length === 0 ? (
@@ -469,7 +470,7 @@ export const CampaignTrackingDrawer = ({
           <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-2">Destinatários ({recipients.length})</h3>
           {errR ? (
             <DataError
-              message={`Não foi possível carregar os destinatários: ${(errR as Error).message}`}
+              message={`Não foi possível carregar os destinatários: ${traduzirErroTecnico((errR as Error).message)}`}
               onRetry={() => refetchR()}
             />
           ) : loadingR ? (
@@ -499,7 +500,7 @@ export const CampaignTrackingDrawer = ({
           <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-2">Timeline de eventos</h3>
           {errE ? (
             <DataError
-              message={`Não foi possível carregar a timeline de eventos: ${(errE as Error).message}`}
+              message={`Não foi possível carregar a timeline de eventos: ${traduzirErroTecnico((errE as Error).message)}`}
               onRetry={() => refetchE()}
             />
           ) : loadingE ? (
@@ -530,7 +531,7 @@ export const CampaignTrackingDrawer = ({
           <h3 className="text-xs uppercase tracking-widest text-muted-foreground mb-2">Respostas ({replies.length})</h3>
           {errReplies ? (
             <DataError
-              message={`Não foi possível carregar as respostas: ${(errReplies as Error).message}`}
+              message={`Não foi possível carregar as respostas: ${traduzirErroTecnico((errReplies as Error).message)}`}
               onRetry={() => refetchReplies()}
             />
           ) : replies.length === 0 ? (

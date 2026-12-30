@@ -8,6 +8,7 @@ import { Timer, RefreshCw, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { DataError } from "@/components/lux/DataError";
 import { SlaAlertSettingsCard } from "./SlaAlertSettingsCard";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 type Row = {
   queue_kind: "scrape" | "web" | "instagram";
@@ -106,7 +107,7 @@ export function SlaCompliancePanel() {
           </div>
         ) : error ? (
           <DataError
-            message={`Falha ao carregar a conformidade de SLA: ${(error as Error).message}`}
+            message={`Falha ao carregar a conformidade de SLA: ${traduzirErroTecnico((error as Error).message)}`}
             onRetry={() => refetch()}
           />
         ) : !data || data.length === 0 ? (

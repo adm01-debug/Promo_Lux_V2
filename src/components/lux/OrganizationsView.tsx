@@ -35,6 +35,7 @@ import { WorkspaceSelector } from "./organizations/WorkspaceSelector";
 import { InviteSection } from "./organizations/InviteSection";
 import { ActivityHistory } from "./organizations/ActivityHistory";
 import { TeamsSection } from "./organizations/TeamsSection";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 const ROLE_LABEL: Record<AppRole, string> = { admin: "Admin", manager: "Gerente", sdr: "SDR", viewer: "Viewer" };
 
@@ -263,7 +264,7 @@ export const OrganizationsView = () => {
       toast({
         title: "Nao foi possivel enviar por e-mail",
         description: url
-          ? `${(e as Error).message} — o link do convite foi copiado para voce enviar manualmente.`
+          ? `${traduzirErroTecnico((e as Error).message)} — o link do convite foi copiado para voce enviar manualmente.`
           : (e as Error).message,
         variant: "destructive",
       });
@@ -422,7 +423,7 @@ export const OrganizationsView = () => {
   };
 
   if (error) {
-    return <DataError message={(error as Error).message} onRetry={() => refetch()} />;
+    return <DataError message={traduzirErroTecnico((error as Error).message)} onRetry={() => refetch()} />;
   }
 
   return (

@@ -5,6 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { Loader2, ShieldCheck, ShieldX, ShieldAlert, Wand2 } from "lucide-react";
 import { toast } from "@/lib/aviso";
 import { cn } from "@/lib/utils";
+import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
 
 interface VerifyResult {
   email: string;
@@ -146,7 +147,7 @@ export function EmailVerifyBadge({
         </TooltipTrigger>
         <TooltipContent side="bottom" className="max-w-xs">
           {permutar.isError ? (
-            <p className="text-xs">Falha: {(permutar.error as Error).message}</p>
+            <p className="text-xs">Falha: {traduzirErroTecnico((permutar.error as Error).message)}</p>
           ) : permutar.data ? (
             <div className="space-y-0.5">
               <p className="text-xs font-medium">
@@ -200,7 +201,7 @@ export function EmailVerifyBadge({
       </TooltipTrigger>
       <TooltipContent side="bottom" className="max-w-xs">
         {verify.isError ? (
-          <p className="text-xs">Falha na verificação: {(verify.error as Error).message}</p>
+          <p className="text-xs">Falha na verificação: {traduzirErroTecnico((verify.error as Error).message)}</p>
         ) : result ? (
           <div className="space-y-1">
             <p className="text-xs font-medium">

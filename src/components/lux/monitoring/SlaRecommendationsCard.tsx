@@ -175,7 +175,7 @@ export function SlaRecommendationsCard() {
           </div>
         ) : error ? (
           <p className="text-sm text-destructive">
-            Falha ao carregar recomendações: {(error as Error).message}
+            Falha ao carregar recomendações: {traduzirErroTecnico((error as Error).message)}
           </p>
         ) : !data || data.length === 0 ? (
           <p className="text-sm text-muted-foreground">
