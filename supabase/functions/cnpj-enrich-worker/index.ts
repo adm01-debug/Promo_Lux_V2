@@ -4,7 +4,9 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
+import { consultarCnpja } from "../_shared/cnpja-client.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -69,19 +71,10 @@ function normalize(raw: any, cnpjClean: string) {
 }
 
 async function callProvider(cnpjClean: string, useAuth: boolean): Promise<Response> {
-  const url = useAuth
-    ? `https://api.cnpja.com/office/${cnpjClean}`
-    : `https://open.cnpja.com/office/${cnpjClean}`;
-  const ctrl = new AbortController();
-  const to = setTimeout(() => ctrl.abort(), 15_000);
-  try {
-    return await fetch(url, {
-      headers: useAuth
-        ? { Authorization: CNPJA_API_KEY!, Accept: "application/json" }
-        : { Accept: "application/json" },
-      signal: ctrl.signal,
-    });
-  } finally { clearTimeout(to); }
+  // E088: mesma definição de URL, cabeçalho e prazo de `cnpj-enrich`.
+  const r = await consultarCnpja(cnpjClean, { chave: useAuth ? CNPJA_API_KEY : null });
+  if (!r.respondeu) throw new Error(r.erro ?? "network_error");
+  return new Response(r.corpo, { status: r.status });
 }
 
 function backoffSeconds(attempts: number): number {
@@ -215,8 +208,10 @@ Deno.serve(async (req) => {
     });
   } catch (err) {
     console.error(JSON.stringify({ level: "error", trace_id: traceId, err: (err as Error).message }));
-    return new Response(JSON.stringify({ ok: false, error: (err as Error).message, trace_id: traceId }), {
-      status: 500, headers: { ...corsPara(req), "Content-Type": "application/json" },
-    });
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (err as Error).message, correlacao: traceId, escopo: "cnpj-enrich-worker",
+    });;
   }
 });

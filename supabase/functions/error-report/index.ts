@@ -4,6 +4,7 @@ import { getClientIp } from "../_shared/request-ip.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { respostaJsonInvalido, validarValor } from "../_shared/contrato.ts";
 import { CorpoErroDeCliente, MAX_UA } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 /**
  * error-report — coletor de erro do navegador (etapa 291).
@@ -67,7 +68,7 @@ serve(async (req) => {
     const validado = validarValor(bruto, CorpoErroDeCliente, opcoesContrato);
     if (!validado.ok) return validado.resposta;
     const body = validado.dados;
-    const { message, origem } = body;
+    const { message, origem, edge_function, trace_id, codigo_http } = body;
 
     const callerIp = getClientIp(req) ?? "unknown";
     const supabaseAdmin = createClient(
@@ -88,10 +89,14 @@ serve(async (req) => {
     }
 
     // Sessao e opcional: no erro fatal de carregamento ainda nao ha usuario.
+    // E156: quando quem chama e outra funcao do servidor (origem 'edge', com
+    // service_role), nao ha usuario a procurar — seguir ali so geraria erro.
     let actorId: string | null = null;
     let organizationId: string | null = null;
     const auth = req.headers.get("Authorization") ?? "";
-    if (auth.startsWith("Bearer ")) {
+    const chaveDeServico = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+    const chamadaDoServidor = origem === "edge" || (chaveDeServico && auth === `Bearer ${chaveDeServico}`);
+    if (!chamadaDoServidor && auth.startsWith("Bearer ")) {
       const { data: usuario } = await supabaseAdmin.auth.getUser(auth.slice(7));
       actorId = usuario?.user?.id ?? null;
       if (actorId) {
@@ -109,6 +114,9 @@ serve(async (req) => {
       message,
       stack: body.stack,
       origem,
+      edge_function,
+      trace_id,
+      codigo_http,
       url: body.url,
       user_agent: (req.headers.get("user-agent") ?? "").trim()
         ? (req.headers.get("user-agent") as string).slice(0, MAX_UA)
@@ -123,6 +131,10 @@ serve(async (req) => {
     // 204: nada para o cliente fazer com a resposta.
     return new Response(null, { status: 204, headers: corsPara(req) });
   } catch (err) {
-    return json({ error: (err as Error).message }, 500);
+    return respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (err as Error).message, escopo: "error-report",
+    });
   }
 });

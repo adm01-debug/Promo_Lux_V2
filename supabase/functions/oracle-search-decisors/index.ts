@@ -23,6 +23,7 @@ import {
 } from "../_shared/lusha-client.ts";
 import { CookieVaultUnavailable, CookieNotReady, getCookie } from "../_shared/cookies.ts";
 import { OracleLogger } from "../_shared/oracle-logger.ts";
+import { limparDadoPessoal } from "../_shared/dado-pessoal.ts";
 import { checkCircuitBreaker, reportFailure, reportSuccess } from "../_shared/circuit-breaker.ts";
 import { isUserOrgMember } from "../_shared/org-membership.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
@@ -47,6 +48,7 @@ import {
 import { resolveCompanyDomain } from "../_shared/company-domain.ts";
 import { buildExistingKeyIndex, dedupeLeads, leadIdentity } from "../_shared/lead-identity.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 
 const ALLOWED_ORIGINS = [
@@ -169,10 +171,11 @@ serve(async (req) => {
       errorDetail: (err as Error).message,
       transient: isUnavailable,
     });
-    return new Response(
-      JSON.stringify({ error: isNotReady ? "cookie_not_ready" : "vault_unavailable", detail: (err as Error).message }),
-      { status: 503, headers: { ...cors, "Content-Type": "application/json" } },
-    );
+    return respostaDeErro({
+      status: 503, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: (err as Error).message, escopo: "oracle-search-decisors",
+    });;
   }
 
   // Rate limit por organização (30 buscas/hora)
@@ -208,7 +211,8 @@ serve(async (req) => {
         level: "warn",
         msg: "credit_budget_check_failed",
         code,
-        detail,
+        // E178: `detail` vem da RPC e pode citar e-mail de quem pediu.
+        detail: limparDadoPessoal(String(detail ?? "")),
         ts: new Date().toISOString(),
       })),
   );
@@ -306,9 +310,11 @@ serve(async (req) => {
         .single();
       if (sErr || !created) {
         await logger.log({ step: "session_create", status: "error", level: "error", message: "falha ao criar sessão", errorDetail: sErr?.message });
-        return new Response(JSON.stringify({ error: "session_create_failed", detail: sErr?.message }), {
-          status: 500, headers: { ...cors, "Content-Type": "application/json" },
-        });
+        return respostaDeErro({
+          status: 500, codigo: "session_create_failed",
+          mensagem: "Não foi possível concluir a operação.",
+          detalheInterno: sErr?.message, escopo: "oracle-search-decisors",
+        });;
       }
       sessionId = (created as { id: string }).id;
     }
@@ -335,9 +341,10 @@ serve(async (req) => {
     await reportFailure(admin, "lusha_company");
     const status = (err as { status?: number }).status;
     await logger.log({ step: "company_search", status: "error", level: "error", message: "falha na busca de empresa", errorDetail: (err as Error).message, httpStatus: status });
-    return new Response(JSON.stringify({ error: "lusha_company_failed", detail: (err as Error).message }), {
-      status: status === 401 || status === 403 ? 503 : 502,
-      headers: { ...cors, "Content-Type": "application/json" },
+    return respostaDeErro({
+      status: status === 401 || status === 403 ? 503 : 502, codigo: "lusha_company_failed",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: err, escopo: "oracle-search-decisors", headers: cors,
     });
   }
 

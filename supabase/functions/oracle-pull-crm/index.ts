@@ -20,6 +20,7 @@ import { getUserOrgIds } from "../_shared/org-membership.ts";
 import { lerCardLocal, lerStakeholderLocal } from "../_shared/crm-funil.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { EntradaPullCrm, LIMITE } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 function json(req: Request, corpo: unknown, status = 200): Response {
   return new Response(JSON.stringify(corpo), {
@@ -79,7 +80,11 @@ Deno.serve(async (req) => {
   }
 
   const { data: contatos, error: selErr } = await consulta;
-  if (selErr) return json(req, { error: "falha_leitura_contatos", detail: selErr.message }, 500);
+  if (selErr) respostaDeErro({
+    status: 500, codigo: "falha_leitura_contatos",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: selErr.message, escopo: "oracle-pull-crm",
+  });
 
   const resultados: ItemResultado[] = [];
   let updated = 0, unchanged = 0, missing = 0, notLinked = 0, errors = 0;

@@ -140,7 +140,8 @@ function filtraEmMemoria(
     const etapas = filtros.selectedStages;
     const matchStage = !etapas || etapas.size === 0 || etapas.has(c.lifecycleStage ?? "lead");
     const matchFavorito = !filtros.onlyFavorites || c.starred;
-    return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore && matchStage && matchFavorito;
+    const matchCnpj = !filtros.onlyMissingCnpj || !((c as Company & { cnpj?: string | null }).cnpj ?? "").trim();
+    return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore && matchStage && matchFavorito && matchCnpj;
   });
   resultado.sort((a, b) => {
     let cmp = 0;
@@ -162,6 +163,7 @@ const assinaturaFiltros = (filtros: CompanyFiltersState, busca: string) => ({
   notas: Array.from(filtros.selectedScores).sort(),
   etapas: Array.from(filtros.selectedStages ?? []).sort(),
   somenteFavoritos: filtros.onlyFavorites === true,
+  somenteSemCnpj: filtros.onlyMissingCnpj === true,
 });
 
 export const CompaniesView = () => {
@@ -174,6 +176,7 @@ export const CompaniesView = () => {
     search: "", selectedSectors: new Set(), selectedLocations: new Set(),
     selectedSources: new Set(),     selectedStatus: new Set(), selectedScores: new Set(), selectedStages: new Set(),
     onlyFavorites: false,
+    onlyMissingCnpj: false,
   });
   const [selectedCompany, setSelectedCompany] = useState<Company | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -278,7 +281,7 @@ export const CompaniesView = () => {
   // Depois de filtrar, a pagina atual pode nao existir mais.
   if (currentPage > totalPages) setCurrentPage(totalPages);
 
-  const totalActiveFilters = filters.selectedSectors.size + filters.selectedLocations.size + filters.selectedSources.size + filters.selectedStatus.size + filters.selectedScores.size + (filters.selectedStages?.size ?? 0) + (filters.onlyFavorites ? 1 : 0);
+  const totalActiveFilters = filters.selectedSectors.size + filters.selectedLocations.size + filters.selectedSources.size + filters.selectedStatus.size + filters.selectedScores.size + (filters.selectedStages?.size ?? 0) + (filters.onlyFavorites ? 1 : 0) + (filters.onlyMissingCnpj ? 1 : 0);
 
   const handleExport = useCallback(async () => {
     setIsExporting(true);
@@ -610,6 +613,7 @@ export const CompaniesView = () => {
           onToggleScore={(v) => setFilters((f) => ({ ...f, selectedScores: toggleSet(f.selectedScores, v as ScoreRange) }))}
           onToggleStage={(v) => setFilters((f) => ({ ...f, selectedStages: toggleSet(f.selectedStages ?? new Set<string>(), v) }))}
           onToggleFavorites={() => setFilters((f) => ({ ...f, onlyFavorites: !f.onlyFavorites }))}
+          onToggleMissingCnpj={() => setFilters((f) => ({ ...f, onlyMissingCnpj: !f.onlyMissingCnpj }))}
           onClearAll={resetFilters}
           contagens={facetas}
         />
