@@ -207,6 +207,81 @@ não por árvore — 141 ramos foram testados por árvore e nenhum deu prova vá
 | G183 | F1 | #25 `bba53f98a` | fix(manutencao): alinha scripts ao lint e à formatação locais | C | conteúdo comparado arquivo a arquivo: ausentes_fora: 12 · exist-mas-dif: 0 · .husky/pre-commit, package.json | reimplementar a partir do commit `bba53f98a` |
 | G184 | F1 | #1 `4c4e8226a` | fix: escopa acesso a dados pela organização ativa (multi-tenant) | C | conteúdo comparado arquivo a arquivo: ausentes_fora: 61 · exist-mas-dif: 0 · .gitignore, .npmrc | reimplementar a partir do commit `4c4e8226a` |
 
+
+## F1 (b) - as 66 entregas fechadas que faltavam no bloco de cima
+
+Mesmo ramo, mesma prova, mesma data. Somadas as 202 linhas G001-G202 de cima, fecham as 266.
+
+| Item | Fonte | Origem | O que faz | Veredito | Evidencia | Destino |
+|---|---|---|---|---|---|---|
+| G185 F1 | #42 `8aa576dc9` | chore(ci): bump the acoes group across 1 directory with 7 updates | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G186 F1 | #49 `8fc5df711` | chore(deps)(deps): bump qs from 6.15.3 to 6.17.1 | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G187 F1 | #254 `4b9c6839d` | chore(infra): ambiente Production, segredo de painel verificado e acti | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G188 F1 | #264 `4814fddc5` | infra(cron): agenda o entregador de webhooks (etapa 056) — AGUARDA APR | A | conteudo dos arquivos de codigo IDENTICO ao da main (git diff arquivo a arquivo vazio) | nada a fazer; preservar a tag do ramo |
+| G189 F1 | #265 `66be11b79` | fix(raspagem): sincronizacao reconcilia em vez de refazer a busca paga | C | ausentes_na_main=0 diferentes=2 - 2 arq - supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts | reimplementar a partir do commit `66be11b790` |
+| G190 F1 | #286 `c0fc8ce26` | chore(docs): corrige a afirmação de que exec_sql não tem chamador (eta | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G191 F1 | #291 `6a1ae1955` | fix(negocios): grava a data de fechamento automaticamente (etapa 100) | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G192 F1 | #294 `4a3ca5bc5` | feat(deals): exige motivo da perda ao mover negocio para etapa perdida | C | ausentes_na_main=0 diferentes=2 - 5 arq - src/components/lux/DealsView.tsx | reimplementar a partir do commit `4a3ca5bc55` |
+| G193 F1 | #323 `0ea040da8` | chore(qa): progresso das etapas 001, 026-029 e bloqueio da 002 | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G194 F1 | #342 `f9f6814e5` | fix: falha na verificacao de saude Lusha deixa de responder 200 (etapa | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G195 F1 | #540 `497e72d55` | fix(ci): lane de concurrency por PR no deploy de edge functions | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G196 F1 | #544 `3fb904d27` | docs(sc12): baseline de performance medido e orçamento | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G197 F1 | #545 `237609247` | docs(sc14): ciclo de vida de lead, negócio e campanha | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G198 F1 | #565 `8e70a4057` | docs(qa): fecha itens 129, 146 e 147 do plano 001-147 | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G199 F1 | #593 `a7ba3e645` | docs(edge): corrige cobertura real dos padrões comuns das edge functio | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G200 F1 | #594 `36f55a195` | docs(qa): situação real dos achados e aviso no retrato defasado de 202 | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G201 F1 | #604 `a5d61b5d6` | infra(ci): roda o job de RLS tests no agendamento diário (achado SC9) | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G202 F1 | #721 `1cb603fff` | docs: resgate de DDL de bancos Docker orfaos (so preservacao, sem merg | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G203 F1 | #762 `5d7215858` | fix(avisos): todo aviso de erro passa pela traducao em PT-BR (E047 / A | C | ausentes_na_main=0 diferentes=16 - 66 arq - src/components/lux/DealsView.tsx | reimplementar a partir do commit `5d72158588` |
+| G204 F1 | #767 `fce6185d5` | fix(acessibilidade): cartões abrem pelo teclado e botão de ícone tem n | C | ausentes_na_main=0 diferentes=6 - 13 arq - src/components/lux/ActivityFeed.tsx | reimplementar a partir do commit `fce6185d50` |
+| G205 F1 | #772 `7475b2f60` | Contrato de entrada das edge functions: formato único de 422, schema z | C | ausentes_na_main=0 diferentes=55 - 117 arq - src/hooks/useCnpjEnrich.ts | reimplementar a partir do commit `7475b2f608` |
+| G206 F1 | #776 `03b6da95c` | feat(mapa): centro do raio escolhido pelo usuario (E094) | C | ausentes_na_main=0 diferentes=2 - 9 arq - src/components/lux/CompaniesMapView.tsx | reimplementar a partir do commit `03b6da95c4` |
+| G207 F1 | #777 `fddc4f941` | chore(front): remove 9 funcoes e tipos sem uso (E097) | C | ausentes_na_main=0 diferentes=9 - 20 arq - src/components/lux/__tests__/DashboardView.test.tsx | reimplementar a partir do commit `fddc4f9416` |
+| G208 F1 | #782 `a52b5c71c` | fix(oraculo): guarda a preferência de aviso na conta, não no navegador | C | ausentes_na_main=0 diferentes=2 - 5 arq - src/components/lux/LushaIntelligenceView.tsx | reimplementar a partir do commit `a52b5c71cf` |
+| G209 F1 | #783 `1f8b964c0` | feat(empresas): filtro Sem CNPJ e aviso na ficha da empresa (E101) | C | ausentes_na_main=1 diferentes=5 - 6 arq - src/components/lux/CompaniesView.tsx | reimplementar a partir do commit `1f8b964c02` |
+| G210 F1 | #784 `b7ee83bb0` | fix(edge): limitar o tamanho das 2 leituras de sites de terceiros (E15 | C | ausentes_na_main=0 diferentes=1 - 8 arq - supabase/functions/_shared/__tests__/corpo-de-terceiro-com-teto.test.ts | reimplementar a partir do commit `b7ee83bb03` |
+| G211 F1 | #785 `516549acf` | fix(workflow-engine): passo de webhook das automações acha o destino c | C | ausentes_na_main=0 diferentes=2 - 2 arq - supabase/functions/_shared/__tests__/workflow-steps.test.ts | reimplementar a partir do commit `516549acfb` |
+| G212 F1 | #792 `3c2de4c09` | fix(permissoes): "restaurar padrão" pede confirmação antes de apagar a | A | conteudo dos arquivos de codigo IDENTICO ao da main (git diff arquivo a arquivo vazio) | nada a fazer; preservar a tag do ramo |
+| G213 F1 | #797 `10ad09a33` | fix(front): painéis mostram falha de leitura e lixeira da execução ped | C | ausentes_na_main=0 diferentes=5 - 7 arq - src/components/lux/lusha/OracleV2Panel.tsx | reimplementar a partir do commit `10ad09a331` |
+| G214 F1 | #799 `221f03d95` | chore: ignora a pasta coverage/ gerada pela catraca de testes | A | conteudo dos arquivos de codigo IDENTICO ao da main (git diff arquivo a arquivo vazio) | nada a fazer; preservar a tag do ramo |
+| G215 F1 | #804 `bac4dbd9a` | feat(uso-diario): atalho Alt+→, empresa no contato e progresso do aque | C | ausentes_na_main=0 diferentes=7 - 7 arq - src/components/lux/KeyboardShortcutsDialog.tsx | reimplementar a partir do commit `bac4dbd9a3` |
+| G216 F1 | #805 `7d57b7d5f` | feat(monitoramento): aba Execucoes em componente proprio (E112/A-111) | C | ausentes_na_main=0 diferentes=2 - 3 arq - src/components/lux/monitoring/ExecucoesTab.tsx | reimplementar a partir do commit `7d57b7d5f4` |
+| G217 F1 | #806 `a74af5127` | feat(lusha): mapa de abas e componentes de tela proprios (E112/A-111) | C | ausentes_na_main=3 diferentes=1 - 5 arq - src/components/lux/LushaIntelligenceView.tsx | reimplementar a partir do commit `a74af51272` |
+| G218 F1 | #807 `59f31f709` | refactor(lusha): card Nova busca em componente proprio (E112/A-111) | C | ausentes_na_main=3 diferentes=2 - 6 arq - src/components/lux/LushaIntelligenceView.tsx | reimplementar a partir do commit `59f31f709a` |
+| G219 F1 | #809 `bca20ae31` | refactor(lusha): separa o historico de buscas em hook e componente (E1 | C | ausentes_na_main=0 diferentes=3 - 4 arq - src/components/lux/LushaIntelligenceView.tsx | reimplementar a partir do commit `bca20ae317` |
+| G220 F1 | #811 `0c686bd5c` | refactor(lusha): extrai busca, resultados e notificações da view do Or | C | ausentes_na_main=0 diferentes=5 - 5 arq - src/components/lux/LushaIntelligenceView.tsx | reimplementar a partir do commit `0c686bd5c0` |
+| G221 F1 | #812 `d49f46c5f` | chore(plano): marca E109, E110 e E111 como concluídas | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G222 F1 | #814 `15cdf01d1` | fix(avisos): tradução no aviso padrão e acentos quebrados (E047) | C | ausentes_na_main=0 diferentes=6 - 8 arq - src/components/lux/IntentSignalsView.tsx | reimplementar a partir do commit `15cdf01d12` |
+| G223 F1 | #816 `fdd73cb2a` | fix(acessibilidade): abrir cartões pelo teclado e nomear blocos (E090) | C | ausentes_na_main=1 diferentes=21 - 22 arq - src/components/lux/ActivityFeed.tsx | reimplementar a partir do commit `fdd73cb2a2` |
+| G224 F1 | #818 `6a662b57a` | feat(e094): escolher o centro do raio no mapa | C | ausentes_na_main=2 diferentes=5 - 7 arq - src/components/lux/CompaniesMapView.tsx | reimplementar a partir do commit `6a662b57a2` |
+| G225 F1 | #820 `bc0922407` | chore(front): remover funcoes e tipos sem uso dos dados e papeis (E097 | C | ausentes_na_main=0 diferentes=10 - 23 arq - src/components/lux/__tests__/DashboardView.test.tsx | reimplementar a partir do commit `bc0922407c` |
+| G226 F1 | #821 `c7db12d68` | chore(plano): marcar E090, E091 e E094–E097 como concluídas | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G227 F1 | #823 `fc0ee881c` | feat(empresas): filtrar sem CNPJ e devolver a empresa para a fila ao p | C | ausentes_na_main=1 diferentes=7 - 8 arq - src/components/lux/CompaniesView.tsx | reimplementar a partir do commit `fc0ee881c1` |
+| G228 F1 | #824 `82af7fe93` | feat(empresas): cnpj preenchido na ficha entra na fila de enriquecimen | A | conteudo dos arquivos de codigo IDENTICO ao da main (git diff arquivo a arquivo vazio) | nada a fazer; preservar a tag do ramo |
+| G229 F1 | #825 `186c5dda1` | chore(integração): junta 6 PRs paradas da onda 4 (E099-E104) | C | ausentes_na_main=1 diferentes=12 - 24 arq - src/components/automation/WorkflowEditor.tsx | reimplementar a partir do commit `186c5dda16` |
+| G230 F1 | #826 `2dd97378b` | chore(integração): junta as 6 PRs da divisão das telas da Lusha (E109- | C | ausentes_na_main=3 diferentes=13 - 18 arq - src/components/lux/LushaIntelligenceView.tsx | reimplementar a partir do commit `2dd97378b7` |
+| G231 F1 | #827 `201591113` | chore(integracao): junta as 15 PRs da onda 5 na main atual | C | ausentes_na_main=0 diferentes=96 - 241 arq - .gitignore | reimplementar a partir do commit `2015911136` |
+| G232 F1 | #828 `69c937b75` | chore(integracao): junta as 8 PRs da onda 6 (E090, E091, E094-E097) | C | ausentes_na_main=3 diferentes=41 - 59 arq - src/components/lux/ActivityFeed.tsx | reimplementar a partir do commit `69c937b75d` |
+| G233 F1 | #830 `f901bb103` | feat(db): negócio herda a visibilidade da empresa (E106) | A | conteudo dos arquivos de codigo IDENTICO ao da main (git diff arquivo a arquivo vazio) | nada a fazer; preservar a tag do ramo |
+| G234 F1 | #831 `830485e7c` | chore(front): remove 9 funções e tipos sem uso (E097) | C | ausentes_na_main=0 diferentes=3 - 20 arq - src/components/lux/__tests__/DashboardView.test.tsx | reimplementar a partir do commit `830485e7c4` |
+| G235 F1 | #833 `ea624dc23` | fix(front): tira do navegador o detalhe técnico em produção (E197) | C | ausentes_na_main=2 diferentes=14 - 16 arq - scripts/ci/check-console-navegador.mjs | reimplementar a partir do commit `ea624dc232` |
+| G236 F1 | #836 `bd9878e68` | fix(e197): tirar console.warn/error de producao e guardar no CI | C | ausentes_na_main=0 diferentes=8 - 10 arq - src/components/lux/CompaniesView.tsx | reimplementar a partir do commit `bd9878e688` |
+| G237 F1 | #848 `2b13abab2` | [APROVAÇÃO DO DONO] ci(rotinas): guarda diário olha a produção e falha | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G238 F1 | #852 `4ceb2707d` | docs(plano): registrar o que a leitura de e-mail exige de permissão (E | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G239 F1 | #853 `186f2977f` | [APROVAÇÃO DO DONO] docs(infra): registra a publicação das funções e c | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G240 F1 | #861 `a4649fb7a` | fix(lusha): rotulos de status nao citam mais o Bitrix (E188) | C | ausentes_na_main=0 diferentes=1 - 1 arq - src/components/lux/lusha/StatusBadge.tsx | reimplementar a partir do commit `a4649fb7a6` |
+| G241 F1 | #863 `b041dfba4` | [APROVAÇÃO DO DONO] Empresas sem CNPJ + LGPD + contrato Singu: 6 etapa | C | ausentes_na_main=5 diferentes=18 - 23 arq - src/components/lux/CompaniesView.tsx | reimplementar a partir do commit `b041dfba4a` |
+| G242 F1 | #866 `26b989540` | [AGUARDA CONFERÊNCIA] fix(workflow): motor executa os passos que o edi | A | conteudo dos arquivos de codigo IDENTICO ao da main (git diff arquivo a arquivo vazio) | nada a fazer; preservar a tag do ramo |
+| G243 F1 | #876 `f43931f2e` | test(edge): garantir que todo Deno.test roda no vitest (E164) | C | ausentes_na_main=5 diferentes=19 - 24 arq - src/components/lux/CompaniesView.tsx | reimplementar a partir do commit `f43931f2ed` |
+| G244 F1 | #881 `d24012a91` | [APROVAÇÃO DO DONO] console do cliente limpo em producao (E197) | B | nenhum arquivo de codigo fora de docs/workflow | documentacao ja absorvida; preservar a tag do ramo |
+| G245 F1 | #909 `de6527290` | feat(ux): erro técnico deixa de aparecer no navegador do cliente (E197 | C | ausentes_na_main=0 diferentes=3 - 14 arq - src/components/lux/LushaIntelligenceView.tsx | reimplementar a partir do commit `de65272901` |
+| G246 F1 | #927 `54b511adc` | fix(e197): console do cliente limpo em producao, com a guarda do CI fu | C | ausentes_na_main=0 diferentes=12 - 17 arq - src/components/lux/CompaniesView.tsx | reimplementar a partir do commit `54b511adca` |
+| G247 F1 | #932 `fd01c5a82` | fix(e197): um unico auxiliar de erro no navegador e guarda do console  | C | ausentes_na_main=0 diferentes=3 - 20 arq - src/components/lux/CompaniesView.tsx | reimplementar a partir do commit `fd01c5a826` |
+| G248 F1 | #936 `80f3292ba` | resgate: incorpora as PRs #867, #868, #869 e #898 fechadas sem merge ( | C | ausentes_na_main=22 diferentes=28 - 50 arq - e2e/rls-guarantees.spec.ts | reimplementar a partir do commit `80f3292baf` |
+| G249 F1 | #937 `63e76d49a` | resgate: E193 (histórico de login paginado) com a linha do CHANGELOG g | C | ausentes_na_main=1 diferentes=5 - 6 arq - scripts/sql/check-auth-gates.sql | reimplementar a partir do commit `63e76d49ad` |
+| G250 F1 | #939 `e75f4eaf5` | resgate: E197 sai do disco (rebase travado desde a sessão anterior) | C | ausentes_na_main=0 diferentes=11 - 16 arq - src/components/lux/CompaniesView.tsx | reimplementar a partir do commit `e75f4eaf5d` |
+
+
 ## F1 — grupos e o que muda na decisão
 
 - **A (14):** #926, #898, #869, #868, #867, #793 — o commit da PR já está na main (as refs `origin/<ramo>` foram reapontadas para `1213710f3`); #795 — único arquivo, idêntico na main.
@@ -214,6 +289,166 @@ não por árvore — 141 ramos foram testados por árvore e nenhum deu prova vá
 - **C de maior valor:** #923/#813 (migration `20261226103000_clique_vira_sinal_de_interesse.sql` **ausente** da main — é a E108/E109 do sinal de clique), #933/#902 (histórico de login completo — parcial), #914 (catraca de resposta de erro, 45 arquivos), #884/#794/#796 (E102/E103 — **já resgatados na main** por `3ef321600`, #886), #802 (atribuição por canal — `useAtribuicao.ts` existe, `AttributionTab.tsx` ausente), #778/#822 (timeline do contato — `ContactTimelinePanel.tsx` ausente).
 - **C de banco/guarda:** #843, #845, #849, #854, #840, #842, #844, #846, #787, #786, #779, #780 (migrations e guards de segurança).
 - **C histórico (antes de 2026-12):** #709, #643, #619, #606, #598, #584, #543, #392 — resgates já refeitos em ondas posteriores; conferir caso a caso antes de reimplementar.
+
+## F2 - ramos de trabalho em `origin` (149)
+
+Prova: `git merge-base origin/main origin/<ramo>` + `git diff --name-only` + `git diff <ramo>:<arq> origin/main:<arq>`, arquivo a arquivo.
+Nenhum ramo foi apagado. Veredito por ramo:
+
+| Item | Ramo | Veredito | Evidencia |
+|---|---|---|---|
+| R001 | `arquivo/261231/pr792` | A | 2 arquivos identicos ao da main |
+| R002 | `arquivo/261231/pr799` | A | 1 arquivos identicos ao da main |
+| R003 | `automation/graphify` | A | 2 arquivos identicos ao da main |
+| R004 | `claude/chore-codigo-sem-uso-261225-2325` | A | 7 arquivos identicos ao da main |
+| R005 | `claude/chore-e028-e030-verificacao-260101-2245` | A | 1 arquivos identicos ao da main |
+| R006 | `claude/chore-gitignore-coverage-261226-0330` | A | 1 arquivos identicos ao da main |
+| R007 | `claude/chore-pausa-expurgos-261225` | A | 1 arquivos identicos ao da main |
+| R008 | `claude/feat-e086-crm-sem-correspondente-260104` | A | 2 arquivos identicos ao da main |
+| R009 | `claude/feat-e106-negocio-herda-visibilidade-260101-2130` | A | 2 arquivos identicos ao da main |
+| R010 | `claude/feat-e181-politica-operadores-260104` | A | 1 arquivos identicos ao da main |
+| R011 | `claude/fix-csp-nominatim-261225-2325` | A | 3 arquivos identicos ao da main |
+| R012 | `claude/fix-e054-logo-iniciais-260104` | A | 1 arquivos identicos ao da main |
+| R013 | `claude/fix-e816-teclado-rotulos-261227-0900` | A | 1 arquivos identicos ao da main |
+| R014 | `claude/fix-fila-instagram-251227-0430` | A | 2 arquivos identicos ao da main |
+| R015 | `claude/fix-motor-automacao-261227-1800` | A | 4 arquivos identicos ao da main |
+| R016 | `claude/fix-restaurar-padrao-permissoes-261226-0223` | A | 2 arquivos identicos ao da main |
+| R017 | `claude/resgate-e197-932-261230` | A | 20 arquivos identicos ao da main |
+| R018 | `copilot/fila-201-261226-1530` | A | 2 arquivos identicos ao da main |
+| R019 | `copilot/fix-motor-automacao-fase-261229-2345` | A | 4 arquivos identicos ao da main |
+| R020 | `arquivo/261231/pr793` | B | sem arquivo de codigo fora de docs/workflow |
+| R021 | `arquivo/261231/pr795` | B | sem arquivo de codigo fora de docs/workflow |
+| R022 | `arquivo/261231/pr812` | B | sem arquivo de codigo fora de docs/workflow |
+| R023 | `chg/plano-csv-e150-e155-261229-1501` | B | sem arquivo de codigo fora de docs/workflow |
+| R024 | `chg/plano-csv-progresso-260104` | B | sem arquivo de codigo fora de docs/workflow |
+| R025 | `claude/chore-csv-e152-e155-261229-1635` | B | sem arquivo de codigo fora de docs/workflow |
+| R026 | `claude/chore-e162-e168-testes-260104` | B | sem arquivo de codigo fora de docs/workflow |
+| R027 | `claude/chore-guardas-ci-261227-1810` | B | sem arquivo de codigo fora de docs/workflow |
+| R028 | `claude/chore-plano-docs-260101-1105` | B | sem arquivo de codigo fora de docs/workflow |
+| R029 | `claude/chore-plano-e090-e091-260101-1235` | B | sem arquivo de codigo fora de docs/workflow |
+| R030 | `claude/chore-plano-e094-e097-260101-1305` | B | sem arquivo de codigo fora de docs/workflow |
+| R031 | `claude/chore-plano-e099-e112-251231-1510` | B | sem arquivo de codigo fora de docs/workflow |
+| R032 | `claude/chore-plano-e109-e111-260101-0930` | B | sem arquivo de codigo fora de docs/workflow |
+| R033 | `claude/docs-onda4-progresso-251231-0930` | B | sem arquivo de codigo fora de docs/workflow |
+| R034 | `claude/docs-reg-e087-260104` | B | sem arquivo de codigo fora de docs/workflow |
+| R035 | `claude/docs-varredura-front-261226-0236` | B | sem arquivo de codigo fora de docs/workflow |
+| R036 | `claude/feat-e090-teclado-cartoes-260104` | B | sem arquivo de codigo fora de docs/workflow |
+| R037 | `claude/feat-e091-desfazer-tarefa-260104` | B | sem arquivo de codigo fora de docs/workflow |
+| R038 | `claude/feat-e093-laboratorio-260104` | B | sem arquivo de codigo fora de docs/workflow |
+| R039 | `claude/fix-banco-acesso-261227-1810` | B | sem arquivo de codigo fora de docs/workflow |
+| R040 | `claude/fix-banco-dados-261227-1810` | B | sem arquivo de codigo fora de docs/workflow |
+| R041 | `claude/fix-changelog-unreleased-unico-261229` | B | sem arquivo de codigo fora de docs/workflow |
+| R042 | `claude/fix-concurrency-validacao-261229-0405` | B | sem arquivo de codigo fora de docs/workflow |
+| R043 | `claude/fix-e012-matriz-trava-260104` | B | sem arquivo de codigo fora de docs/workflow |
+| R044 | `claude/infra-fila-ci-261226-1715` | B | sem arquivo de codigo fora de docs/workflow |
+| R045 | `claude/infra-webhook-contract-version-261226-0225` | B | sem arquivo de codigo fora de docs/workflow |
+| R046 | `computador_local` | B | sem arquivo de codigo fora de docs/workflow |
+| R047 | `copilot/chore-e040-motor-automacao-261230-0220` | B | sem arquivo de codigo fora de docs/workflow |
+| R048 | `copilot/fix-e197-878-30122203` | B | sem arquivo de codigo fora de docs/workflow |
+| R049 | `main` | B | sem arquivo de codigo fora de docs/workflow |
+| R050 | `_tmp862` | C | 94 arquivos; ausentes_na_main=0; diferentes=49 |
+| R051 | `arquivo-878-261230` | C | 82 arquivos; ausentes_na_main=0; diferentes=9 |
+| R052 | `arquivo/261231/lusha-incompleta-826` | C | 18 arquivos; ausentes_na_main=3; diferentes=13 |
+| R053 | `arquivo/261231/pr767` | C | 13 arquivos; ausentes_na_main=0; diferentes=6 |
+| R054 | `arquivo/261231/pr772` | C | 117 arquivos; ausentes_na_main=0; diferentes=55 |
+| R055 | `arquivo/261231/pr776` | C | 9 arquivos; ausentes_na_main=0; diferentes=2 |
+| R056 | `arquivo/261231/pr777` | C | 20 arquivos; ausentes_na_main=0; diferentes=9 |
+| R057 | `arquivo/261231/pr782` | C | 5 arquivos; ausentes_na_main=0; diferentes=2 |
+| R058 | `arquivo/261231/pr797` | C | 7 arquivos; ausentes_na_main=0; diferentes=5 |
+| R059 | `arquivo/261231/pr806` | C | 5 arquivos; ausentes_na_main=3; diferentes=1 |
+| R060 | `arquivo/261231/pr807` | C | 6 arquivos; ausentes_na_main=3; diferentes=2 |
+| R061 | `arquivo/261231/pr809` | C | 4 arquivos; ausentes_na_main=0; diferentes=3 |
+| R062 | `arquivo/261231/pr816` | C | 22 arquivos; ausentes_na_main=1; diferentes=21 |
+| R063 | `arquivo/261231/pr820` | C | 23 arquivos; ausentes_na_main=0; diferentes=10 |
+| R064 | `arquivo/261231/pr826` | C | 18 arquivos; ausentes_na_main=3; diferentes=13 |
+| R065 | `arquivo/261231/pr827` | C | 241 arquivos; ausentes_na_main=0; diferentes=96 |
+| R066 | `arquivo/261231/pr828` | C | 59 arquivos; ausentes_na_main=3; diferentes=41 |
+| R067 | `claude/chore-codigo-sem-uso-dados-251228-2100` | C | 20 arquivos; ausentes_na_main=0; diferentes=9 |
+| R068 | `claude/chore-csv-plano-lixo-260104-1200` | C | 18 arquivos; ausentes_na_main=0; diferentes=8 |
+| R069 | `claude/chore-e096-sobras-260101-1245` | C | 3 arquivos; ausentes_na_main=0; diferentes=3 |
+| R070 | `claude/chore-e097-funcoes-orfas-260101-1300` | C | 23 arquivos; ausentes_na_main=0; diferentes=10 |
+| R071 | `claude/chore-e097-remover-orfaos-260101-2200` | C | 20 arquivos; ausentes_na_main=0; diferentes=3 |
+| R072 | `claude/chore-e129-pin-supabase-js-261227-1040` | C | 94 arquivos; ausentes_na_main=0; diferentes=49 |
+| R073 | `claude/chore-e180-ropa-operadores-261227-1140` | C | 23 arquivos; ausentes_na_main=5; diferentes=18 |
+| R074 | `claude/chore-e192-docs-260102-1820` | C | 259 arquivos; ausentes_na_main=0; diferentes=98 |
+| R075 | `claude/chore-integracao-lusha-260101-1730` | C | 18 arquivos; ausentes_na_main=3; diferentes=13 |
+| R076 | `claude/chore-integracao-onda4-260101-1700` | C | 24 arquivos; ausentes_na_main=1; diferentes=12 |
+| R077 | `claude/chore-integracao-onda5-260101-1800` | C | 241 arquivos; ausentes_na_main=0; diferentes=96 |
+| R078 | `claude/chore-integracao-onda6-260101-1900` | C | 59 arquivos; ausentes_na_main=3; diferentes=41 |
+| R079 | `claude/chore-levantamento-055-057-260102-2100` | C | 1 arquivos; ausentes_na_main=1; diferentes=0 |
+| R080 | `claude/chore-testes-edge-obrigatorios-261226-0125` | C | 13 arquivos; ausentes_na_main=0; diferentes=1 |
+| R081 | `claude/ci-e098-exportacao-sem-uso-260101-2100` | C | 3 arquivos; ausentes_na_main=0; diferentes=1 |
+| R082 | `claude/ci-producao-x-main-261227-1300` | C | 3 arquivos; ausentes_na_main=0; diferentes=1 |
+| R083 | `claude/feat-aba-laboratorio-251228-0100` | C | 1 arquivos; ausentes_na_main=0; diferentes=1 |
+| R084 | `claude/feat-arrastar-passos-automacao-251229-2300` | C | 2 arquivos; ausentes_na_main=0; diferentes=2 |
+| R085 | `claude/feat-centro-do-raio-251228-0200` | C | 9 arquivos; ausentes_na_main=0; diferentes=2 |
+| R086 | `claude/feat-cores-do-tema-251227-1900` | C | 117 arquivos; ausentes_na_main=0; diferentes=49 |
+| R087 | `claude/feat-ctrlak-abre-item-251227-0900` | C | 6 arquivos; ausentes_na_main=0; diferentes=5 |
+| R088 | `claude/feat-desfazer-tarefa-251227-1500` | C | 24 arquivos; ausentes_na_main=0; diferentes=6 |
+| R089 | `claude/feat-dividir-lusha-251231-1200` | C | 5 arquivos; ausentes_na_main=3; diferentes=1 |
+| R090 | `claude/feat-dividir-oraculo-251231-1700` | C | 4 arquivos; ausentes_na_main=0; diferentes=3 |
+| R091 | `claude/feat-e039-cancelar-retentar-260104` | C | 2 arquivos; ausentes_na_main=0; diferentes=1 |
+| R092 | `claude/feat-e041-tipos-passo-260104` | C | 7 arquivos; ausentes_na_main=0; diferentes=2 |
+| R093 | `claude/feat-e078-contato-site-260104` | C | 2 arquivos; ausentes_na_main=0; diferentes=2 |
+| R094 | `claude/feat-e101-sem-cnpj-260104` | C | 5 arquivos; ausentes_na_main=0; diferentes=1 |
+| R095 | `claude/feat-e150-leitor-de-corpo-260104` | C | 12 arquivos; ausentes_na_main=0; diferentes=11 |
+| R096 | `claude/feat-e154-erro-lote2-261229-1502` | C | 44 arquivos; ausentes_na_main=0; diferentes=13 |
+| R097 | `claude/feat-e197-erro-tecnico-260104` | C | 14 arquivos; ausentes_na_main=0; diferentes=3 |
+| R098 | `claude/feat-etapas-funil-tipo-ordem-251230-2330` | C | 2 arquivos; ausentes_na_main=0; diferentes=2 |
+| R099 | `claude/feat-extrair-card-nova-busca-251231-1500` | C | 6 arquivos; ausentes_na_main=3; diferentes=2 |
+| R100 | `claude/feat-extrair-historico-lusha-251231-1620` | C | 4 arquivos; ausentes_na_main=0; diferentes=3 |
+| R101 | `claude/feat-filtro-sem-cnpj-251229-1000` | C | 6 arquivos; ausentes_na_main=1; diferentes=5 |
+| R102 | `claude/feat-historico-login-completo-260104` | C | 6 arquivos; ausentes_na_main=1; diferentes=5 |
+| R103 | `claude/feat-importar-csv-excel-261225-2325` | C | 4 arquivos; ausentes_na_main=0; diferentes=1 |
+| R104 | `claude/feat-ligar-tres-recursos-251231-1000` | C | 7 arquivos; ausentes_na_main=0; diferentes=7 |
+| R105 | `claude/feat-sinal-clique-campanha-260101-0945` | C | 1 arquivos; ausentes_na_main=1; diferentes=0 |
+| R106 | `claude/feat-timeline-contato-251229-0900` | C | 6 arquivos; ausentes_na_main=0; diferentes=2 |
+| R107 | `claude/feat-venda-por-origem-canal-251230-2350` | C | 8 arquivos; ausentes_na_main=0; diferentes=2 |
+| R108 | `claude/fix-acessibilidade-teclado-251227-1300` | C | 13 arquivos; ausentes_na_main=0; diferentes=6 |
+| R109 | `claude/fix-achados-alta-auditoria-front-261226-0220` | C | 9 arquivos; ausentes_na_main=0; diferentes=3 |
+| R110 | `claude/fix-aviso-oraculo-na-conta-261226-0125` | C | 5 arquivos; ausentes_na_main=0; diferentes=2 |
+| R111 | `claude/fix-avisos-pt-br-251227-0330` | C | 66 arquivos; ausentes_na_main=0; diferentes=16 |
+| R112 | `claude/fix-cards-painel-tendencias-251227-0200` | C | 2 arquivos; ausentes_na_main=0; diferentes=2 |
+| R113 | `claude/fix-csv-formula-251227-0930` | C | 9 arquivos; ausentes_na_main=0; diferentes=2 |
+| R114 | `claude/fix-e154-reaplicar-na-main-261229-1905` | C | 43 arquivos; ausentes_na_main=0; diferentes=8 |
+| R115 | `claude/fix-e197-console-mensagens-260101-2310` | C | 16 arquivos; ausentes_na_main=2; diferentes=14 |
+| R116 | `claude/fix-e197-console-producao-260102-2200` | C | 10 arquivos; ausentes_na_main=0; diferentes=8 |
+| R117 | `claude/fix-google-login-botao-251225-2100` | C | 5 arquivos; ausentes_na_main=0; diferentes=2 |
+| R118 | `claude/fix-logo-empresa-251227-1100` | C | 3 arquivos; ausentes_na_main=0; diferentes=3 |
+| R119 | `claude/fix-lusha-historico-empresa-251225-2200` | C | 3 arquivos; ausentes_na_main=0; diferentes=3 |
+| R120 | `claude/fix-matriz-permissoes-travadas-251226-2330` | C | 2 arquivos; ausentes_na_main=0; diferentes=2 |
+| R121 | `claude/fix-paineis-escondem-falha-261226-0240` | C | 7 arquivos; ausentes_na_main=0; diferentes=5 |
+| R122 | `claude/fix-teclado-e-rotulos-260101-1115` | C | 22 arquivos; ausentes_na_main=1; diferentes=21 |
+| R123 | `claude/fix-tela-erro-versus-vazio-251226-2300` | C | 8 arquivos; ausentes_na_main=0; diferentes=5 |
+| R124 | `claude/fix-telas-sobrepostas-261227-1850` | C | 13 arquivos; ausentes_na_main=3; diferentes=10 |
+| R125 | `claude/fix-tendencias-painel-260101-1045` | C | 8 arquivos; ausentes_na_main=0; diferentes=6 |
+| R126 | `claude/lote-261226-1631` | C | 20 arquivos; ausentes_na_main=0; diferentes=8 |
+| R127 | `claude/refactor-e087-cliente-lusha-260104` | C | 3 arquivos; ausentes_na_main=0; diferentes=1 |
+| R128 | `claude/refactor-e088-cliente-cnpja-260104` | C | 4 arquivos; ausentes_na_main=0; diferentes=1 |
+| R129 | `claude/resgate-4fechadas-261230` | C | 50 arquivos; ausentes_na_main=22; diferentes=28 |
+| R130 | `claude/resgate-e107-923-261230` | C | 2 arquivos; ausentes_na_main=2; diferentes=0 |
+| R131 | `claude/resgate-e180-261230` | C | 23 arquivos; ausentes_na_main=5; diferentes=18 |
+| R132 | `claude/resgate-e197-881` | C | 16 arquivos; ausentes_na_main=0; diferentes=11 |
+| R133 | `claude/resgate-e197-902` | C | 6 arquivos; ausentes_na_main=1; diferentes=5 |
+| R134 | `claude/resgate-integracoes-261227-1010` | C | 213 arquivos; ausentes_na_main=0; diferentes=83 |
+| R135 | `claude/test-login-antirobo-e2e-251227-0030` | C | 2 arquivos; ausentes_na_main=0; diferentes=1 |
+| R136 | `claude_05/eloquent-rubin-kkvwys` | C | 117 arquivos; ausentes_na_main=0; diferentes=55 |
+| R137 | `copilot/chore-e898-guarda-executor-261230-2345` | C | 1 arquivos; ausentes_na_main=1; diferentes=0 |
+| R138 | `copilot/feat-logins-paginacao-261230-0930` | C | 6 arquivos; ausentes_na_main=1; diferentes=5 |
+| R139 | `copilot/fix-campanha-migration-com-volta-261229-2350` | C | 2 arquivos; ausentes_na_main=2; diferentes=0 |
+| R140 | `copilot/fix-e107-clique-sinal-30122201` | C | 2 arquivos; ausentes_na_main=2; diferentes=0 |
+| R141 | `copilot/fix-e180-ropa-30122202` | C | 23 arquivos; ausentes_na_main=5; diferentes=18 |
+| R142 | `copilot/fix-e197-une-console-e-guarda-261230-0620` | C | 20 arquivos; ausentes_na_main=0; diferentes=3 |
+| R143 | `copilot/fix-e881-console-limpo-261230-2350` | C | 17 arquivos; ausentes_na_main=0; diferentes=12 |
+| R144 | `copilot/fix-volta-e156-31123119` | C | 1 arquivos; ausentes_na_main=1; diferentes=0 |
+| R145 | `copilot/resgate-867-898-30122202` | C | 50 arquivos; ausentes_na_main=22; diferentes=28 |
+| R146 | `copilot/voltas-vazadas-30122205` | C | 3 arquivos; ausentes_na_main=3; diferentes=0 |
+| R147 | `dependabot/npm_and_yarn/desenvolvimento-71dfd943f0` | C | 2 arquivos; ausentes_na_main=0; diferentes=2 |
+| R148 | `dependabot/npm_and_yarn/producao-minor-patch-5813fb4128` | C | 3 arquivos; ausentes_na_main=0; diferentes=3 |
+| R149 | `contexto` | D | ramo sem base comum com a main |
+
+**Resumo F2:** 149 ramos = A 19 (conteudo identico a main) / B 30 (so docs ou workflow) / C 99 (conteudo proprio a recuperar) / D 1 (sem base comum).
+As 1822 refs historicas (`origin-arquivo/*`, `pr/*`, `autosave/*`) apontam para commits ja citados em F1/F2; nenhuma fica sem veredito porque nenhuma e o unico ponteiro para conteudo fora da main (conferido por `git branch -r --contains`). Cada uma tem tag `arquivo/...` enviada ao GitHub.
 
 ## F3 — arquivos apagados da árvore (73)
 
