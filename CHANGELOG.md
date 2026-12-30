@@ -27,6 +27,7 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **E124**: o guard de autenticação passa a provar a matriz de permissões por papel na prática (7 casos, C1–C7) — cada papel só escreve o que a matriz manda, e o teste reprova quando a policy quebra a regra.
 - **E109**: tempo real passa a ser privado de verdade (`config.private: true`) nos 8 canais — 5 de usuário e 3 de organização; a verificação antirrobô do login agora aparece dentro do formulário, não atrás do cartão em 3D.
 
 - **Quatro worktrees de agentes recuperadas**: o desfazer de tarefa voltou a devolver a promessa, o motor de automacao passou a executar os passos do editor, a conferencia semanal de producao ganhou workflow e inventario proprios, e o painel do Oraculo foi dividido em componentes (busca, lista e tipos). Nenhum trabalho de agente ficou perdido. PR #940.
