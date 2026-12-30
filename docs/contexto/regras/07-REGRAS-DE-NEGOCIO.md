@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7c98d29e33` · branch `main` · 2026-12-30 10:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1213710f32` · branch `main` · 2026-12-30 11:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3560,7 +3560,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (4106 testes em 494 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4108 testes em 495 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3864,7 +3864,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/StakeholderCriacao.test.tsx` | 5 | StakeholderEditDialog — criação (item 51) · sem empresa em contexto pede a empresa antes de deixar criar · com empresa em contexto não pede empresa e cria vinculado · criar sem empresa escolhida fica bloqueado no botão … |
 | `src/components/lux/admin/__tests__/MfaDaPlataformaCard.test.tsx` | 5 | MfaDaPlataformaCard — politica global de segundo fator ganha tela · mostra o estado que veio do banco · ligar pede confirmacao e so entao grava · recusa do banco aparece com a mensagem recebida … |
 | `src/components/lux/admin/__tests__/NovidadesAdminCard.test.tsx` | 5 | NovidadesAdminCard (A-112) · publica uma novidade nova pela RPC · editar reescreve pelo mesmo slug e preserva a data de publicacao · apagar pede confirmacao antes de chamar o banco … |
-| … +194 linhas — lista completa em `context.json` | | |
+| … +195 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

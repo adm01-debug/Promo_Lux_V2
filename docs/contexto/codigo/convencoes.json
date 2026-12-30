@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (444)",
+   "co-localizado (__tests__) (445)",
    "co-localizado (*.test) (29)",
    "e2e/ (19)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(e091): resgata prova de que a exclusão de tarefa pergunta antes (#934)",
    "chore: atualiza o grafo do Graphify [auto] (#930)",
    "fix(edge): import repetido derrubava o boot de sete funcoes (#929)",
    "fix(visibilidade): negocio herda visibilidade por registro (E106) (#924)",
-   "fix(motor): fase do workflow resolve a ordem dos passos (#922)",
-   "infra(ci): deploy da main nao cancela run que espera aprovacao (E108) (#921)"
+   "fix(motor): fase do workflow resolve a ordem dos passos (#922)"
   ]
  },
  "pr_template": null,

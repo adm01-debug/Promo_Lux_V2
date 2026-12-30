@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7c98d29e335668f61730e0eb5d10a64d2071d714",
+  "commit": "1213710f32f2106c191880fd03bdf132b43af079",
   "branch": "main",
-  "data_commit": "2026-12-30T06:12:28-03:00",
+  "data_commit": "2026-12-30T08:31:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "1213710",
+    "data": "2026-12-30",
+    "assunto": "test(e091): resgata prova de que a exclusão de tarefa pergunta antes (#934)"
+   },
    {
     "sha": "7c98d29",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "09cb54f",
     "data": "2026-12-29",
     "assunto": "chore(docs): registrar a E012 (matriz de permissoes travada) como concluida (#891)"
-   },
-   {
-    "sha": "fb47d7d",
-    "data": "2026-12-29",
-    "assunto": "test(e054): provar as iniciais no lugar do logo que nunca carrega (#893)"
    }
   ],
-  "arquivos_mudados_7d": 842,
+  "arquivos_mudados_7d": 843,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2257,
-  "arquivos_codigo": 1411,
-  "linhas_codigo": 224757,
+  "arquivos_total": 2258,
+  "arquivos_codigo": 1412,
+  "linhas_codigo": 224840,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 523,
   "cron_jobs": 63,
-  "testes": 509,
+  "testes": 510,
   "workflows": 17,
   "scripts": 98,
   "docs_md": 166
@@ -579,8 +579,8 @@
    "linhas": 332
   },
   "src/components": {
-   "arquivos": 509,
-   "linhas": 83128
+   "arquivos": 510,
+   "linhas": 83211
   },
   "src/contexts": {
    "arquivos": 10,
