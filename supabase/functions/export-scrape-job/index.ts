@@ -76,7 +76,11 @@ Deno.serve(async (req) => {
       .select("id, job_id, file_url")
       .eq("id", exportId)
       .maybeSingle();
-    if (expErr) return json(500, { error: expErr.message, trace_id }, req);
+    if (expErr) respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: expErr.message, escopo: "export-scrape-job",
+    });
     if (!exp) return json(404, { error: "Exportacao nao encontrada", trace_id }, req);
     const path = typeof exp.file_url === "string" ? exp.file_url : "";
     if (!path) return json(409, { error: "Exportacao sem arquivo guardado - gere o CSV de novo", trace_id }, req);
@@ -97,7 +101,11 @@ Deno.serve(async (req) => {
     const { data: file, error: dlErr } = service
       ? await service.storage.from(BUCKET).download(caminhoCanonico)
       : { data: null, error: { message: "SUPABASE_SERVICE_ROLE_KEY ausente no ambiente" } };
-    if (dlErr || !file) return json(500, { error: dlErr?.message ?? "Falha ao ler o arquivo", trace_id }, req);
+    if (dlErr || !file) respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: dlErr?.message ?? "Falha ao ler o arquivo", escopo: "export-scrape-job",
+    });
     const { data: jobRow } = await supabase.from("scrape_jobs").select("name").eq("id", exp.job_id).maybeSingle();
     const name = `leads-${slug(String(jobRow?.name ?? "job"))}-${new Date().toISOString().slice(0, 10)}.csv`;
     return new Response(file, {
@@ -122,7 +130,11 @@ Deno.serve(async (req) => {
     .select("id, name, organization_id")
     .eq("id", jobId)
     .maybeSingle();
-  if (jobErr) return json(500, { error: jobErr.message, trace_id }, req);
+  if (jobErr) respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: jobErr.message, escopo: "export-scrape-job",
+  });
   if (!job) return json(404, { error: "Job nao encontrado", trace_id }, req);
 
   const rows: Record<string, unknown>[] = [];

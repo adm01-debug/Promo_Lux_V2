@@ -26,12 +26,18 @@ sem tocar no CHANGELOG.
 ## [Unreleased]
 
 ### Corrigido
+- **Motor de automacao executa na ordem certa**: a fase do workflow passa a resolver corretamente a ordem dos passos em vez de pular etapas. Correcao do motor de automacao (E040). PR #922.
+- **Erro da funcao do servidor aparece no painel de erro**: a edge passou a registrar a falha com origem `edge`, a funcao e o codigo HTTP, usando o trace id da requisicao; o painel deixa de depender do rastro solto no log e o coletor nao dispara a si mesmo. PR #918.
+- **Fim do vazamento de texto interno nas respostas de erro (A-056/A-079)**: 49 funcoes pararam de devolver ao navegador o texto cru do banco (`err.message`, `detail: erro.message`). O cliente recebe `error`, `code` e `correlation_id`; o detalhe vai para o log com a mesma correlacao. Catraca 65 -> 26 (E154).
+- **Erro padronizado nas funcoes de IA e CRM**: `ai-agent`, `conversation-intel`, `lead-score-ai`, `email-writer-bulk`, `hubspot-sync`, `salesforce-sync`, `pipedrive-sync`, `webhook-dispatcher` e `oracle-push-crm` passam a responder no formato unico (`error`, `code`, `correlation_id`) e param de devolver texto do banco ao cliente. Catraca 65 -> 56 (E153).
+- **Busca rastreavel ponta a ponta**: o `gmaps-proxy` reusava o trace da requisicao em vez de gerar um novo, entao o log do proxy e o do worker saiam com ids diferentes (E155).
+- **Entrada de edge function validada**: `qa-ingest-run` recusava em silencio um `id` de token fora do formato e revogava TODOS os tokens ativos. Agora sai 422 com o campo. Teste-guarda novo reprova funcao critica que leia o corpo sem o leitor unico (E150/E151).
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
-- **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #897.
 - **Desfazer em vez de so excluir**: a exclusao de tarefa do negocio ganhou a opcao de desfazer. PR #895.
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #899.
 - **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
-
+- **CNPJá também tem um cliente único**: `cnpj-enrich` e `cnpj-enrich-worker` chamavam o CNPJá com URL, cabeçalho e prazo repetidos em duas cópias; agora ambas usam `_shared/cnpja-client.ts`. PR #899.
+- **E178 — dado pessoal fora dos registros técnicos**: e-mail, telefone, documento e token saem mascarados dos logs de `_shared`, `lusha-*`, `oracle-*`, `email-*` e `campaign-*`, então o registro que a equipe lê para dar suporte não expõe o contato do cliente. A trilha de auditoria (tabela `automation_execution_logs`) continua com o texto original. PR #906.
 - **E188:** os rotulos de status que ainda citavam o CRM externo passam a falar do funil proprio ("enviando ao funil", "ja estava no funil", "erro no envio"); a tela do Oraculo deixa de consultar e de exibir o campo antigo do CRM.
 - **E110:** a revelacao de contato sai da tela da Lusha para o hook useRevelarDecisor (tela de 2211 para 2062 linhas).
 

@@ -11,6 +11,7 @@ import {
   checkOrgCreditBudget,
 } from "../_shared/org-credit-budget.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { limparDadoPessoal, limparDadoPessoalProfundo } from "../_shared/dado-pessoal.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoDecisores } from "./schema.ts";
 
@@ -48,17 +49,19 @@ function corsHeadersFor(req: Request) {
 // ── Logger estruturado (JSON em stdout — consumido pelo Edge Function Logs) ──
 type LogLevel = "debug" | "info" | "warn" | "error";
 function log(level: LogLevel, correlationId: string, event: string, fields: Record<string, unknown> = {}) {
-  const line = JSON.stringify({
+  // E178: o payload da Lusha traz nome/e-mail do decisor; o log tecnico passa
+  // pelo filtro antes de sair.
+  const line = JSON.stringify(limparDadoPessoalProfundo({
     ts: new Date().toISOString(),
     level,
     fn: FUNCTION_NAME,
     correlation_id: correlationId,
     event,
     ...fields,
-  });
+  }));
   if (level === "error") console.error(line);
   else if (level === "warn") console.warn(line);
-  else console.log(line);
+  else console.info(line);
 }
 
 // ── Helpers de normalização defensiva para payload V3 parcial ──

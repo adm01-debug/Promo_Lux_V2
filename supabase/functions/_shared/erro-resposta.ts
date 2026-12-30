@@ -27,6 +27,8 @@
 // A separação é estrutural, não uma convenção: `detalheInterno` só existe no
 // caminho do log. Não há como vazá-lo pelo corpo usando este módulo.
 
+import { registrarErroDaEdge } from "./registrar-erro-da-edge.ts";
+
 /** Cabeçalho em que a correlação também viaja, para rastrear sem ler o corpo. */
 export const CABECALHO_CORRELACAO = "x-correlation-id";
 
@@ -90,8 +92,24 @@ export function registrarErroInterno(opcoes: {
   correlacao: string;
   codigo: string;
   detalheInterno?: unknown;
+  /**
+   * E156: requisicao que falhou. Quando vem, o erro tambem cai no painel
+   * (`client_error_reports`, origem 'edge'), amarrado pelo `traceparent`.
+   * Sem ela, so o log e escrito — nada muda para quem nao passa a requisicao.
+   */
+  req?: Request | null;
 }): void {
   const detalhe = detalheParaLog(opcoes.detalheInterno);
+  if (opcoes.req) {
+    // Sem `await`: o log e a resposta nao podem esperar o painel.
+    void registrarErroDaEdge({
+      funcao: opcoes.escopo ?? "edge",
+      erro: opcoes.detalheInterno ?? opcoes.codigo,
+      req: opcoes.req,
+      codigo: opcoes.codigo,
+      codigoHttp: 500,
+    });
+  }
   console.error(JSON.stringify({
     level: "error",
     scope: opcoes.escopo ?? "edge",

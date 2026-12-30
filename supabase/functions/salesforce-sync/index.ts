@@ -13,6 +13,7 @@
 // client_secret, refresh_token) OU um access_token colado, em
 // org_integrations (provider='salesforce').
 
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
@@ -21,6 +22,7 @@ import type { EmpresaParaCrm } from "../_shared/crm-empresa.ts";
 import { contasAlteradas, gravarConta, obterToken } from "./salesforce.ts";
 import type { ConfigSalesforce } from "./salesforce.ts";
 import { CorpoSalesforceSync } from "./schema.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -53,7 +55,12 @@ Deno.serve(async (req: Request) => {
       data: { user },
       error,
     } = await supabase.auth.getUser(token);
-    if (error || !user) return json(req, { error: "unauthorized" }, 401);
+    if (error || !user) return respostaDeErro({
+    status: 401,
+    codigo: "unauthorized",
+    mensagem: "unauthorized",
+    headers: corsPara(req),
+  });
 
     const r = await validarCorpo(req, CorpoSalesforceSync, {
       escopo: "salesforce-sync",
@@ -109,7 +116,14 @@ Deno.serve(async (req: Request) => {
   try {
     tokens = await obterToken(config);
   } catch (err) {
-    return json(req, { error: (err as Error).message }, 400);
+    return respostaDeErro({
+      status: 400,
+      codigo: "requisicao_invalida",
+      mensagem: "Não foi possível concluir a operação.",
+      headers: corsPara(req),
+      detalheInterno: err.message,
+      escopo: "salesforce-sync",
+    });
   }
 
   // Refresh pode devolver token novo: gravar para a próxima execução usar.
@@ -191,7 +205,14 @@ Deno.serve(async (req: Request) => {
   if (companyId) consulta = consulta.eq("id", companyId);
 
   const { data: empresas, error: erroConsulta } = await consulta;
-  if (erroConsulta) return json(req, { error: erroConsulta.message }, 500);
+  if (erroConsulta) return respostaDeErro({
+    status: 500,
+    codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    headers: corsPara(req),
+    detalheInterno: erroConsulta.message,
+    escopo: "salesforce-sync",
+  });
 
   const resultado = {
     criadas: 0,
