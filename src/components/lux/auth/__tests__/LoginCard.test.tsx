@@ -17,7 +17,7 @@ const props = {
   showForgotPassword: false, setShowForgotPassword: vi.fn(),
   resetEmail: "", setResetEmail: vi.fn(),
   googleLoading: false, googleHabilitado: false,
-  locked: { locked: false }, rateLimitMsg: null, shakeError: false,
+  locked: { locked: false, remainingSec: 0 }, rateLimitMsg: null, shakeError: false,
   handleGoogleLogin: vi.fn(), handleEmailLogin: vi.fn(),
   handleEmailSignup: vi.fn(), handleForgotPassword: vi.fn(),
 };
