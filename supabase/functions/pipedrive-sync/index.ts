@@ -16,7 +16,6 @@ import type { EmpresaParaCrm } from "../_shared/crm-empresa.ts";
 import { gravarOrganizacao, organizacoesAlteradas } from "./pipedrive.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { EntradaPipedriveSync } from "./schema.ts";
-import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {

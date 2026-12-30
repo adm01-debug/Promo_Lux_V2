@@ -196,6 +196,26 @@
       ]
     },
     {
+      "id": "helper-import-repetido",
+      "kind": "helper",
+      "files": [
+        "scripts/import-repetido.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/import-repetido.mjs",
+        "supabase/functions"
+      ],
+      "triggers": [
+        "manual",
+        "PR",
+        "pushmain"
+      ],
+      "callers": [
+        "scripts/check-functions-lint.sh"
+      ]
+    },
+    {
       "id": "legacy-status-levantamento-109",
       "kind": "legacy",
       "files": [

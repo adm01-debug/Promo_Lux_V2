@@ -22,7 +22,6 @@ import type { EmpresaParaCrm } from "../_shared/crm-empresa.ts";
 import { contasAlteradas, gravarConta, obterToken } from "./salesforce.ts";
 import type { ConfigSalesforce } from "./salesforce.ts";
 import { CorpoSalesforceSync } from "./schema.ts";
-import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 const json = (req: Request, body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {

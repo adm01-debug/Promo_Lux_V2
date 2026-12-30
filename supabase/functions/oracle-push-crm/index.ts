@@ -30,7 +30,6 @@ import {
 } from "../_shared/crm-funil.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { EntradaPushCrm } from "./schema.ts";
-import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 function json(req: Request, corpo: unknown, status = 200): Response {
   return new Response(JSON.stringify(corpo), {
