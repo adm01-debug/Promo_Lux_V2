@@ -15,6 +15,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import { OrgMismatchError, MissingOrgContextError } from "@/integrations/supabase/withOrg";
 import { supabase } from "@/integrations/supabase/client";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
+import { reportarErroNoNavegador } from "@/lib/reportarErroNoNavegador";
 
 let qcRef: QueryClient | null = null;
 
@@ -452,9 +453,7 @@ function recordOrgViolation(err: OrgMismatchError | MissingOrgContextError) {
   // do usuário. Tratamos retorno `{error}`, rejeição da promise e
   // exceções síncronas do builder do supabase-js.
   const safeLog = (msg: string, detail: unknown) => {
-    if (typeof console !== "undefined") {
-      console.debug(`[orgErrorHandler] ${msg}`, detail);
-    }
+    reportarErroNoNavegador(`orgErrorHandler: ${msg}`, detail);
   };
   let getUserPromise: Promise<{ data: { user: { id: string } | null } }>;
   try {
@@ -575,13 +574,12 @@ export function handleOrgError(err: unknown): boolean {
     toast.error(title, { description, action });
   }
 
-  // Log estruturado (útil em produção/sentry).
-  if (typeof console !== "undefined") {
-    console.warn("[orgErrorHandler]", err.name, {
-      table: (err as OrgMismatchError).table,
-      op: (err as OrgMismatchError).op,
-    });
-  }
+  // Log estruturado (útil em produção/sentry). E197: em produção o
+  // detalhe vai para o coletor, não para o console do navegador.
+  reportarErroNoNavegador(
+    `orgErrorHandler: ${err.name} ${traduzirErroTecnico(err)}`,
+    { table: (err as OrgMismatchError).table, op: (err as OrgMismatchError).op },
+  );
 
   return true;
 }
