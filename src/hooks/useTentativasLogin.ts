@@ -19,25 +19,39 @@ export interface TentativaLogin {
   total_sucesso: number;
   total_falha: number;
   total_bloqueado: number;
+  /** Total de linhas do filtro no periodo: e o que diz se ha proxima pagina. */
+  total_linhas: number;
 }
+
+export const TAMANHO_PAGINA = 50;
 
 /**
  * AU13: tentativas de login das pessoas da organização. A RPC
- * `read_login_attempts` confere no servidor que quem pede é administrador e
- * decide quais e-mails ele pode ver.
+ * `read_login_attempts_pagina` confere no servidor que quem pede é administrador
+ * e decide quais e-mails ele pode ver.
+ *
+ * D193: o histórico é guardado para sempre, então a tela lê uma página por vez —
+ * sem isso o que passasse das 200 primeiras linhas ficava invisível.
  */
-export function useTentativasLogin(horas: number, resultado: FiltroResultado) {
+export function useTentativasLogin(
+  horas: number,
+  resultado: FiltroResultado,
+  pagina: number,
+  tamanho: number = TAMANHO_PAGINA,
+) {
   const { activeOrgId } = useActiveOrganization();
   return useQuery({
-    queryKey: ["login-attempts", activeOrgId, horas, resultado],
+    queryKey: ["login-attempts", activeOrgId, horas, resultado, pagina, tamanho],
     enabled: !!activeOrgId,
     staleTime: 60_000,
+    placeholderData: (anterior) => anterior,
     queryFn: async (): Promise<TentativaLogin[]> => {
-      const { data, error } = await supabase.rpc("read_login_attempts", {
+      const { data, error } = await supabase.rpc("read_login_attempts_pagina", {
         _org_id: activeOrgId ?? "",
         _horas: horas,
         _resultado: resultado === "todos" ? undefined : resultado,
-        _limite: 200,
+        _limite: tamanho,
+        _deslocamento: pagina * tamanho,
       });
       if (error) throw error;
       return (data ?? []) as TentativaLogin[];

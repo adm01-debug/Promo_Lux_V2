@@ -8381,6 +8381,31 @@ export type Database = {
           user_agent: string
         }[]
       }
+      read_login_attempts_pagina: {
+        Args: {
+          _deslocamento?: number
+          _horas?: number
+          _limite?: number
+          _org_id: string
+          _resultado?: string
+        }
+        Returns: {
+          conta_existe: boolean
+          criado_em: string
+          email: string
+          id: string
+          ip: string
+          metodo: string
+          repeticoes: number
+          resultado: string
+          total_bloqueado: number
+          total_falha: number
+          total_linhas: number
+          total_sucesso: number
+          ultima_em: string
+          user_agent: string
+        }[]
+      }
       lixeira_listar: {
         Args: {
           _coluna_rotulo: string

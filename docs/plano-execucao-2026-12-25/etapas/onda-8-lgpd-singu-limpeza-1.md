@@ -154,7 +154,7 @@ graph LR
 - **Onda / ordem:** onda 8 · depois de E141 · paralelizável com E175, E184, E185, E187
 - **Objetivo de negócio:** o sistema cumpre o prazo que a política promete.
 - **Tipo:** migration · **Risco:** R3 · **Esforço:** P · **Aprovação humana:** sim
-- **Decisão pendente:** D35
+- **Decisão pendente:** D35 — **respondida em 26/12/2026 pelo dono: guardar para sempre, sem expurgo.** O escopo abaixo (prune de 90 dias) está **anulado**; vale a tarefa #193 do Promo_Ecossistema.
 - **Contexto mínimo:** DLG-ROPA-S1-2 (`docs/LGPD*`): A tabela login_attempts nasceu em 23/12 sem expurgo, de propósito, à espera do dono. A política pública diz que registro de acesso fica 90 dias.
 - **Escopo — fazer:**
   1. Com o sim, migration com prune_login_attempts(90) e inclusão no job daily-log-retention.
@@ -168,7 +168,7 @@ graph LR
   - [ ] CI verde e PR mergeada na `main`
   - [ ] Migration aplicada em produção (id do run)
   - [ ] Comportamento verificado em produção
-  - [ ] Inventário atualizado: DLG-ROPA-S1-2 → resolvido (E179)
+  - [x] Inventário atualizado: DLG-ROPA-S1-2 → **resolvido sem expurgo** (decisão do dono, 26/12/2026; tarefa #193, PR com `read_login_attempts_pagina` e política corrigida). `grep -c prune_login_attempts docs/contexto/supabase/cron.md` fica em 0 de propósito: o dono decidiu guardar tudo.
 - **Evidência a anexar:** PR, run e saída dos comandos · **Rollback:** migration de volta escrita na PR antes da aprovação · **Se travar:** registrar aqui e parar (regra 11).
 
 ### E180 — Atualizar registro de operações, impacto e fichas de operadores
