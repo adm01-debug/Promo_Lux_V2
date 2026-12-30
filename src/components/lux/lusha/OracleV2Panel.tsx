@@ -29,6 +29,7 @@ import { VaultHealthBanner } from "@/components/lux/lusha/oraculo/VaultHealthBan
 import { PushProgressBar } from "@/components/lux/lusha/oraculo/PushProgressBar";
 import { PushResultSummary } from "@/components/lux/lusha/oraculo/PushResultSummary";
 import { CopyIdButton } from "@/components/lux/lusha/oraculo/CopyIdButton";
+
 // ============================================================================
 // Oracle v2 Panel — busca decisores + enriquece contatos
 // Sem crédito Lusha pago. Cookies vêm do vault self-hosted.
@@ -255,4 +256,3 @@ export function OracleV2Panel() {
     </div>
   );
 }
-
