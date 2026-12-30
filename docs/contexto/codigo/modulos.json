@@ -163,8 +163,8 @@
   {
    "modulo": "components/lux",
    "arquivos": 319,
-   "testes": 149,
-   "linhas": 64801,
+   "testes": 150,
+   "linhas": 64811,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -2896,7 +2896,7 @@
    "modulo": "pages",
    "arquivos": 15,
    "testes": 1,
-   "linhas": 3128,
+   "linhas": 3132,
    "itens_menu": [
     "Central de Ajuda",
     "Empresas (Admin)",

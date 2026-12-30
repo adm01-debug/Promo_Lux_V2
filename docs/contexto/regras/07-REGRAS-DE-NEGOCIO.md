@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5ed5f7e68` · branch `main` · 2026-12-30 15:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `98ba859cd0` · branch `main` · 2026-12-30 16:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3560,7 +3560,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (4109 testes em 495 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4113 testes em 496 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3650,13 +3650,13 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/enrichment-waterfall.test.ts` | 13 | precoPorChamada · usa o preco exato da capacidade quando existe · cai no preco  · sem preco cadastrado, custo e zero (nao inventa valor) … |
 | `supabase/functions/_shared/__tests__/leadcontact-client.test.ts` | 13 | assertLeadContactOk · deixa passar resposta sem code · deixa passar code 0 · deixa passar code 200 … |
 | `src/hooks/__tests__/useAuditTrail.test.ts` | 12 | fetchAuditTrail · lê pelo leitor mascarado com a organização ativa · pagina via _limit/_offset a partir de page/pageSize (1-indexada) · envia o período como timestamps ISO inclusivos … |
+| `src/hooks/__tests__/useRealtimeCompanies.test.ts` | 12 | useRealtimeCompanies · uses private channel name scoped to org id · declara o canal como privado de verdade (config.private) · applies organization_id filter in subscription config … |
 | `src/lib/__tests__/exportCSV.test.ts` | 12 | sanitizeCell · prefixes formula injection with a quote · does not corrupt legitimate negative numbers · still blocks a non-numeric string that merely starts with - … |
 | `supabase/functions/workflow-engine/__tests__/agenda.test.ts` | 12 | janela do workflow · sem schedule_minutes no config usa 6 horas · schedule_minutes 0 e manual · respeita o valor configurado e descarta valores invalidos … |
 | `e2e/auth.spec.ts` | 11 | Auth — Login Page · renders login card with brand and core elements · renders both Entrar and Criar Conta tabs · toggles password visibility … |
 | `e2e/rls-guarantees.spec.ts` | 11 | RLS — leitura anônima bloqueada em tabelas multi-tenant · anon não lê linhas de  · RLS — leitura anônima bloqueada em tabelas isentas sensíveis · anon não lê linhas de  … |
 | `src/components/lux/__tests__/MapFilters.test.tsx` | 11 | MapFilters · renders search input and filter count · displays IPC score label with current value · calls onSearchChange when typing … |
 | `src/hooks/__tests__/useOrgCreditBudget.test.ts` | 11 | parseOrgCreditBudget · lê a linha da RPC (array de uma linha) · organização sem teto: consumo continua visível, teto não · resposta vazia ou inválida vira  … |
-| `src/hooks/__tests__/useRealtimeCompanies.test.ts` | 11 | useRealtimeCompanies · uses private channel name scoped to org id · applies organization_id filter in subscription config · does not subscribe when user is null … |
 | `src/lib/__tests__/contentRecommendation.test.ts` | 11 | faixaDaEtapa · usa o estado terminal da etapa antes da probabilidade · fatia o funil aberto pela probabilidade · trata probabilidade ausente como abertura … |
 | `src/lib/__tests__/edgeFunctionError.test.ts` | 11 | motivoDaFalhaDaEdge · lê o motivo do corpo da resposta · não consome o corpo original (usa clone) · devolve null quando o corpo não é JSON … |
 | `src/lib/__tests__/geo.test.ts` | 11 | distanciaKm · é zero para o mesmo ponto · acerta São Paulo ↔ Rio de Janeiro (~357 km) · acerta São Paulo ↔ Brasília (~870 km) … |
@@ -3864,7 +3864,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/StakeholderCriacao.test.tsx` | 5 | StakeholderEditDialog — criação (item 51) · sem empresa em contexto pede a empresa antes de deixar criar · com empresa em contexto não pede empresa e cria vinculado · criar sem empresa escolhida fica bloqueado no botão … |
 | `src/components/lux/admin/__tests__/MfaDaPlataformaCard.test.tsx` | 5 | MfaDaPlataformaCard — politica global de segundo fator ganha tela · mostra o estado que veio do banco · ligar pede confirmacao e so entao grava · recusa do banco aparece com a mensagem recebida … |
 | `src/components/lux/admin/__tests__/NovidadesAdminCard.test.tsx` | 5 | NovidadesAdminCard (A-112) · publica uma novidade nova pela RPC · editar reescreve pelo mesmo slug e preserva a data de publicacao · apagar pede confirmacao antes de chamar o banco … |
-| … +195 linhas — lista completa em `context.json` | | |
+| … +196 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

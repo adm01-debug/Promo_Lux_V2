@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (445)",
+   "co-localizado (__tests__) (446)",
    "co-localizado (*.test) (29)",
    "e2e/ (19)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e109): canal de tempo real privado de verdade e antirrobo visivel no login (#943)",
    "fix(oraculo): card de envio ao CRM volta a aparecer apos a migracao do funil (#940)",
    "fix(e047): erro técnico do banco não chega cru à tela (#935)",
    "test(e091): resgata prova de que a exclusão de tarefa pergunta antes (#934)",
-   "chore: atualiza o grafo do Graphify [auto] (#930)",
-   "fix(edge): import repetido derrubava o boot de sete funcoes (#929)"
+   "chore: atualiza o grafo do Graphify [auto] (#930)"
   ]
  },
  "pr_template": null,

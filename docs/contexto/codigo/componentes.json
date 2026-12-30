@@ -507,7 +507,7 @@
     "LoginCard"
    ],
    "export_default": null,
-   "linhas": 222,
+   "linhas": 227,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth"
@@ -581,7 +581,7 @@
     "VerificacaoAntirrobo"
    ],
    "export_default": null,
-   "linhas": 63,
+   "linhas": 68,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -5527,7 +5527,7 @@
     "LoginPage"
    ],
    "export_default": "LoginPage",
-   "linhas": 97,
+   "linhas": 101,
    "dominio": "pages",
    "hooks_locais": [
     "useDemo",
