@@ -400,7 +400,8 @@
    "src/lib/utils.ts"
   ],
   "src/components/lux/DataError.tsx": [
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/DealsView.tsx": [
    "src/components/lux/DataError.tsx",
@@ -473,14 +474,16 @@
    "src/contexts/active-org-context.ts",
    "src/hooks/usePermissions.ts",
    "src/lib/api/enrichmentCost.ts",
-   "src/lib/aviso.ts"
+   "src/lib/aviso.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/EnrichmentFunnel.tsx": [
    "src/components/lux/DataError.tsx",
    "src/components/ui/skeleton.tsx",
    "src/contexts/demo-context.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/demoData.ts"
+   "src/lib/demoData.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/ErrorBoundary.tsx": [
    "src/components/ui/button.tsx",
@@ -716,7 +719,8 @@
    "src/hooks/useOrganizations.ts",
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/exportCSV.ts"
+   "src/lib/exportCSV.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/PageTransition.tsx": [
    "src/components/lux/motion-variants.ts"
@@ -776,6 +780,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/write-guard.ts"
   ],
   "src/components/lux/SeloVisibilidade.tsx": [
@@ -1019,7 +1024,8 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useConfirmarAcao.ts",
-   "src/hooks/useScheduledReports.ts"
+   "src/hooks/useScheduledReports.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/analytics/useAnalyticsData.ts": [
    "src/components/lux/analytics/analytics-constants.ts",
@@ -1183,7 +1189,8 @@
    "src/components/ui/sheet.tsx",
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/withOrg.ts"
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/campaigns/EmailTemplatePicker.tsx": [
    "src/components/lux/campaigns/CampaignFormFields.tsx",
@@ -1203,7 +1210,8 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useConfirmarAcao.ts",
-   "src/hooks/useEmailTemplates.ts"
+   "src/hooks/useEmailTemplates.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/command-palette/commandPaletteData.ts": [
    "src/hooks/useNavigationHistory.ts",
@@ -1436,7 +1444,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/integrations/DisconnectAccountDialog.tsx": [
    "src/components/ui/badge.tsx",
@@ -1638,6 +1647,7 @@
    "src/components/ui/tooltip.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/aviso.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/utils.ts"
   ],
   "src/components/lux/lusha/LushaCookieHealthBanner.tsx": [
@@ -1864,7 +1874,8 @@
    "src/components/ui/switch.tsx",
    "src/hooks/use-toast.ts",
    "src/hooks/useConfirmarAcao.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/monitoring/CircuitBreakerAlertSettingsCard.tsx": [
    "src/components/lux/monitoring/PainelComEstado.tsx",
@@ -1959,7 +1970,8 @@
    "src/components/ui/table.tsx",
    "src/hooks/useDlqItems.ts",
    "src/lib/aviso.ts",
-   "src/lib/dlq/classify.ts"
+   "src/lib/dlq/classify.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/monitoring/ErrosClientePanel.tsx": [
    "src/components/lux/DataError.tsx",
@@ -2002,14 +2014,16 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/usePermissions.ts",
-   "src/hooks/useStatusPage.ts"
+   "src/hooks/useStatusPage.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/monitoring/InstagramConnectionPanel.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/monitoring/InstagramEnqueuePanel.tsx": [
    "src/components/lux/monitoring/PainelComEstado.tsx",
@@ -2055,6 +2069,7 @@
    "src/integrations/supabase/withOrg.ts",
    "src/lib/api/gmaps.ts",
    "src/lib/jobReportCsv.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/utils.ts",
    "src/lib/write-guard.ts"
   ],
@@ -2083,7 +2098,8 @@
    "src/components/lux/DataError.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/monitoring/OrgRateLimitsView.tsx": [
    "src/components/ui/button.tsx",
@@ -2116,7 +2132,8 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/monitoring/ReaperAlertSettingsCard.tsx": [
    "src/components/lux/monitoring/PainelComEstado.tsx",
@@ -2228,6 +2245,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/utils.ts"
   ],
   "src/components/lux/monitoring/SlaHistoryCard.tsx": [
@@ -2265,7 +2283,8 @@
    "src/components/lux/DataError.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/monitoring/SourceComparisonReport.tsx": [
    "src/components/lux/monitoring/SourceComparisonSummary.tsx",
@@ -2275,6 +2294,7 @@
    "src/components/ui/select.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/aviso.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/sourceQualityReport.ts"
   ],
   "src/components/lux/monitoring/SourceComparisonSummary.tsx": [
@@ -2295,7 +2315,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/table.tsx",
    "src/hooks/useSyncedState.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/monitoring/TentativasLoginPanel.tsx": [
    "src/components/lux/DataError.tsx",
@@ -2370,7 +2391,8 @@
   "src/components/lux/organizations/ActivityHistory.tsx": [
    "src/components/lux/DataError.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/hooks/useWorkspaceActivity.ts"
+   "src/hooks/useWorkspaceActivity.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/organizations/InviteSection.tsx": [
    "src/components/ui/badge.tsx",
@@ -2406,7 +2428,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/hooks/useMembershipAuditLog.ts"
+   "src/hooks/useMembershipAuditLog.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/organizations/TeamsSection.tsx": [
    "src/components/ui/button.tsx",
@@ -2416,6 +2439,7 @@
    "src/hooks/use-toast.ts",
    "src/hooks/useConfirmarAcao.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/mensagensDeErro.ts",
    "src/lib/write-guard.ts"
   ],
   "src/components/lux/organizations/TransferRecordsDialog.tsx": [
@@ -2527,7 +2551,8 @@
   ],
   "src/components/lux/settings/ExposicaoDeVisitanteCard.tsx": [
    "src/components/ui/badge.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/settings/IpAllowlistPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -2571,7 +2596,8 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/table.tsx",
-   "src/hooks/useNextBestActions.ts"
+   "src/hooks/useNextBestActions.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/settings/OrgMfaPolicyPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -2590,7 +2616,8 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/table.tsx",
-   "src/hooks/usePiiRules.ts"
+   "src/hooks/usePiiRules.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/components/lux/settings/PushNotificationsPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -3176,7 +3203,8 @@
    "src/lib/write-guard.ts"
   ],
   "src/hooks/useMFA.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/hooks/useMembershipAuditLog.ts": [
    "src/integrations/supabase/types.ts",
@@ -3611,7 +3639,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
    "src/contexts/demo-context.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/mensagensDeErro.ts"
   ],
   "src/pages/AdminPlatform.tsx": [
    "src/components/lux/DemoNotice.tsx",

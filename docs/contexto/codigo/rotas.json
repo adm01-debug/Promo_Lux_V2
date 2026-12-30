@@ -743,7 +743,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -2524,7 +2524,7 @@
    ],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "id": "campaigns",
@@ -5747,7 +5747,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 20
   },
   {
    "id": "org-violations",

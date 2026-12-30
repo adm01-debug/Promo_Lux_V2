@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1213710f32` · branch `main` · 2026-12-30 11:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d24012a914` · branch `main` · 2026-12-30 12:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3560,7 +3560,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (4108 testes em 495 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4109 testes em 495 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3800,6 +3800,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx` | 6 | AppBreadcrumbs - avançar (F30) · sem histórico para frente não mostra o botão Avançar · com histórico para frente mostra o botão e dispara onGoForward · Alt+ArrowRight dispara onGoForward quando há histórico para frente … |
 | `src/components/lux/__tests__/CampaignsView.test.tsx` | 6 | CampaignsView · renders heading · renders create button · shows campaign card when data loads … |
 | `src/components/lux/__tests__/CommandPalette.busca.test.tsx` | 6 | CommandPalette — busca no servidor (A-090) · abre com o texto do cabeçalho e manda o termo ao servidor · escolher a empresa pede a abertura dela, não só a troca de tela · ações rápidas pedem o formulário da tela de destino … |
+| `src/components/lux/__tests__/DataError.test.tsx` | 6 | DataError · renders default error message · renders custom error message · renders retry button when onRetry provided … |
 | `src/components/lux/__tests__/DemoRouteBanner.test.tsx` | 6 | DemoRouteBanner · aparece nas rotas de página própria sem dados de exemplo · ignora barra final na comparação da rota · não aparece fora da demonstração nem em rotas cobertas por dados de exemplo … |
 | `src/components/lux/__tests__/EmptyState.test.tsx` | 6 | EmptyState · renders title and description · renders action button when actionLabel and onAction provided · renders multiple action buttons … |
 | `src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx` | 6 | A-096 — $nome · com a consulta rejeitada oferece nova tentativa e não afirma que está vazio · enquanto carrega não afirma que está vazio · com resposta vazia mostra o texto de vazio, sem erro … |
@@ -3857,7 +3858,6 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/ConfirmacaoDestrutiva.test.tsx` | 5 | confirmação em ação destrutiva (A-094) · revogar chave: cancelar não revoga, confirmar revoga · excluir chave: pergunta antes e nomeia a chave · encerrar sessão: cancelar mantém a sessão viva … |
 | `src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx` | 5 | ConnectionStatus - tempo real (F29) · avisa quando o realtime caiu mesmo com internet · fica silencioso sem organiza\u00e7\u00e3o ativa (n\u00e3o h\u00e1 canal para cair) · fica silencioso na demonstra\u00e7\u00e3o … |
 | `src/components/lux/__tests__/ContagensDeFiltros.test.tsx` | 5 | A-106 — contagens dos filtros vêm do banco · lerContagens converte o jsonb da RPC e tolera chave faltando · painel de filtros mostra a contagem do banco, sem depender das linhas carregadas · funil usa a contagem por estágio do banco … |
-| `src/components/lux/__tests__/DataError.test.tsx` | 5 | DataError · renders default error message · renders custom error message · renders retry button when onRetry provided … |
 | `src/components/lux/__tests__/LeadScoreModelPanel.test.tsx` | 5 | LeadScoreModelPanel · explica o minimo de amostra quando nao existe modelo treinado · mostra versao, acuracia e pesos aprendidos do modelo ativo · dispara o treino e o recalculo pelos hooks … |
 | `src/components/lux/__tests__/LimiteQualificado.test.tsx` | 5 | limite de lead qualificado: fonte única · a fonte vale 60, o mesmo número conferido no banco por scripts/sql/check-perfil-ideal.sql · o marcador e o balão do mapa seguem a fonte · a tabela de automações segue a fonte … |
 | `src/components/lux/__tests__/SeloVisibilidade.test.tsx` | 5 | SeloVisibilidade · nao renderiza nada quando a visibilidade e da organizacao · nao renderiza nada quando a visibilidade vem nula ou desconhecida · mostra  … |

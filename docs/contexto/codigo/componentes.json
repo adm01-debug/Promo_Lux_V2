@@ -362,7 +362,7 @@
     "ScheduledReportsTab"
    ],
    "export_default": null,
-   "linhas": 392,
+   "linhas": 393,
    "dominio": "components/lux",
    "hooks_locais": [
     "useConfirmarAcao",
@@ -785,7 +785,7 @@
     "CampaignTrackingDrawer"
    ],
    "export_default": null,
-   "linhas": 564,
+   "linhas": 565,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
@@ -821,7 +821,7 @@
     "EmailTemplatesTab"
    ],
    "export_default": null,
-   "linhas": 311,
+   "linhas": 312,
    "dominio": "components/lux",
    "hooks_locais": [
     "useConfirmarAcao",
@@ -1354,7 +1354,7 @@
     "DataError"
    ],
    "export_default": null,
-   "linhas": 39,
+   "linhas": 42,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -1628,7 +1628,7 @@
     "EnrichmentCostPanel"
    ],
    "export_default": null,
-   "linhas": 248,
+   "linhas": 249,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -1645,7 +1645,7 @@
     "EnrichmentFunnel"
    ],
    "export_default": null,
-   "linhas": 160,
+   "linhas": 161,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDemo"
@@ -1853,7 +1853,7 @@
     "DeliverabilityCheckDialog"
    ],
    "export_default": null,
-   "linhas": 194,
+   "linhas": 195,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -2215,7 +2215,7 @@
     "EmailVerifyBadge"
    ],
    "export_default": null,
-   "linhas": 245,
+   "linhas": 246,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -2673,7 +2673,7 @@
     "ChaosEngineeringPanel"
    ],
    "export_default": null,
-   "linhas": 209,
+   "linhas": 210,
    "dominio": "components/lux",
    "hooks_locais": [
     "useConfirmarAcao",
@@ -2823,7 +2823,7 @@
     "DlqTriageView"
    ],
    "export_default": null,
-   "linhas": 167,
+   "linhas": 168,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDlqItems",
@@ -2879,7 +2879,7 @@
     "IncidentsPanel"
    ],
    "export_default": null,
-   "linhas": 248,
+   "linhas": 249,
    "dominio": "components/lux",
    "hooks_locais": [
     "useIncidents",
@@ -2899,7 +2899,7 @@
     "InstagramConnectionPanel"
    ],
    "export_default": null,
-   "linhas": 241,
+   "linhas": 242,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -2951,7 +2951,7 @@
     "JobDetailsSheet"
    ],
    "export_default": null,
-   "linhas": 729,
+   "linhas": 730,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -3027,7 +3027,7 @@
     "MultiQueueResilienceCard"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 181,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
@@ -3096,7 +3096,7 @@
     "QaHistoryPanel"
    ],
    "export_default": null,
-   "linhas": 543,
+   "linhas": 544,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
@@ -3299,7 +3299,7 @@
     "SlaCompliancePanel"
    ],
    "export_default": null,
-   "linhas": 234,
+   "linhas": 235,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
@@ -3380,7 +3380,7 @@
     "SlaTrendChart"
    ],
    "export_default": null,
-   "linhas": 141,
+   "linhas": 142,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
@@ -3396,7 +3396,7 @@
     "SourceComparisonReport"
    ],
    "export_default": null,
-   "linhas": 172,
+   "linhas": 173,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -3440,7 +3440,7 @@
     "SystemRecoveryPanel"
    ],
    "export_default": "SystemRecoveryPanel",
-   "linhas": 407,
+   "linhas": 408,
    "dominio": "components/lux",
    "hooks_locais": [
     "useNow"
@@ -3646,7 +3646,7 @@
     "ActivityHistory"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 126,
    "dominio": "components/lux",
    "hooks_locais": [
     "useWorkspaceActivity"
@@ -3709,7 +3709,7 @@
     "MembershipAuditLog"
    ],
    "export_default": null,
-   "linhas": 300,
+   "linhas": 301,
    "dominio": "components/lux",
    "hooks_locais": [
     "useMembershipAuditLogPaged"
@@ -3725,7 +3725,7 @@
     "TeamsSection"
    ],
    "export_default": null,
-   "linhas": 372,
+   "linhas": 373,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -3795,7 +3795,7 @@
     "OrganizationsView"
    ],
    "export_default": null,
-   "linhas": 786,
+   "linhas": 787,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -4017,7 +4017,7 @@
     "ScrapeResultsView"
    ],
    "export_default": null,
-   "linhas": 583,
+   "linhas": 584,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -4198,7 +4198,7 @@
     "ExposicaoDeVisitanteCard"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 116,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4279,7 +4279,7 @@
     "NextBestActionPanel"
    ],
    "export_default": null,
-   "linhas": 220,
+   "linhas": 221,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDismissNextBestAction",
@@ -4316,7 +4316,7 @@
     "PiiMaskingPanel"
    ],
    "export_default": null,
-   "linhas": 249,
+   "linhas": 250,
    "dominio": "components/lux",
    "hooks_locais": [
     "usePiiPreview",
@@ -5418,7 +5418,7 @@
     "AdminCompaniesView"
    ],
    "export_default": "AdminCompaniesView",
-   "linhas": 195,
+   "linhas": 196,
    "dominio": "pages",
    "hooks_locais": [
     "useDemo"

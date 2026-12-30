@@ -677,11 +677,11 @@
   {
    "arquivo": "src/components/lux/__tests__/DataError.test.tsx",
    "tipo": "unit",
-   "linhas": 29,
+   "linhas": 41,
    "testa": [
     "src/components/lux/DataError.tsx"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/components/lux/__tests__/DealsView.currency.test.tsx",
@@ -1093,7 +1093,7 @@
   {
    "arquivo": "src/components/lux/admin/__tests__/MfaDaPlataformaCard.test.tsx",
    "tipo": "unit",
-   "linhas": 125,
+   "linhas": 127,
    "testa": [
     "src/components/lux/admin/MfaDaPlataformaCard.tsx",
     "src/hooks/useConfirm.tsx"

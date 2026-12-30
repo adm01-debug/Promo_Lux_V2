@@ -2185,7 +2185,7 @@
    "hooks_exportados": [
     "useMFA"
    ],
-   "linhas": 142,
+   "linhas": 143,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
