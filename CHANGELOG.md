@@ -20,10 +20,13 @@ O CHANGELOG ficou parado em 2026-07-22. O período seguinte está registrado ape
 | **Agentes**           | `AGENTS.md` + `docs/agentes/`, retrato vivo do banco na branch `contexto` (a cada 10 min) e do código em `inventario-estado-semanal`.                                                           |
 
 **Regra daqui para frente:** cada PR escreve sua linha no `## [Unreleased]` (seção que combina). O script
+
 `npm run changelog:check` (ver `CONTRIBUTING.md`) reprova PR que mexe em `src/`, `supabase/` ou `scripts/`
 sem tocar no CHANGELOG.
 
 ## [Unreleased]
+
+- **E109**: tempo real passa a ser privado de verdade (`config.private: true`) nos 8 canais — 5 de usuário e 3 de organização; a verificação antirrobô do login agora aparece dentro do formulário, não atrás do cartão em 3D.
 
 - **Quatro worktrees de agentes recuperadas**: o desfazer de tarefa voltou a devolver a promessa, o motor de automacao passou a executar os passos do editor, a conferencia semanal de producao ganhou workflow e inventario proprios, e o painel do Oraculo foi dividido em componentes (busca, lista e tipos). Nenhum trabalho de agente ficou perdido. PR #940.
 

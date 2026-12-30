@@ -51,14 +51,18 @@ export default function LoginPage() {
         <FloatingParticles />
 
         <div className="relative z-10 flex flex-col items-center gap-4 w-full max-w-md">
-          <LoginCard {...form} />
-          {form.captchaSiteKey && (
-            <VerificacaoAntirrobo
-              siteKey={form.captchaSiteKey}
-              rodada={form.captchaRodada}
-              onToken={form.setCaptchaToken}
-            />
-          )}
+          <LoginCard
+            {...form}
+            antirrobo={
+              form.captchaSiteKey ? (
+                <VerificacaoAntirrobo
+                  siteKey={form.captchaSiteKey}
+                  rodada={form.captchaRodada}
+                  onToken={form.setCaptchaToken}
+                />
+              ) : null
+            }
+          />
 
           {/* Demo mode button */}
           <motion.div

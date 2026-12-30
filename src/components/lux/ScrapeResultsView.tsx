@@ -100,7 +100,7 @@ export const ScrapeResultsView = () => {
   useEffect(() => {
     if (!user?.id) return;
     const channel = supabase
-      .channel(`private:${user.id}:scrape-results`)
+      .channel(`private:${user.id}:scrape-results`, { config: { private: true } })
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "scrape_results", filter: `user_id=eq.${user.id}` },

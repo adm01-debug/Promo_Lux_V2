@@ -21,7 +21,7 @@ export function useRealtimeScrapeJobs() {
     if (!user?.id || !activeOrgId) return;
 
     const channel = supabase
-      .channel(`org:${activeOrgId}:scrape-jobs`)
+      .channel(`org:${activeOrgId}:scrape-jobs`, { config: { private: true } })
       .on(
         "postgres_changes",
         { 
