@@ -60,6 +60,13 @@ sem tocar no CHANGELOG.
 - **Trava de funções**: função privilegiada nova aberta a usuário logado sem estar na lista revisada passa a ser acusada no CI.
 - **Funções sem uso fechadas**: 9 funções privilegiadas que nada no sistema chama deixaram de responder a usuário logado.
 - **Sino**: avisos de automação (concluída, falhou e passo de notificação) passam a ser gravados e aparecem como "Automação".
+- **Exportações registradas**: cada planilha baixada pela tela grava quem baixou, quando, de qual tela e quantas linhas (sem o conteúdo).
+- **API pública**: a listagem de contatos deixa fora o que está na lixeira; testes da lixeira, da exclusão reversível, da sonda de saúde e da consulta administrativa.
+- **Diagnóstico do banco**: as visões de extensões e de funções abertas a visitante voltam a mostrar o texto com acentos.
+- **Listas mais leves**: regras de acesso de empresas, contatos, resultados de raspagem, auditoria e avisos identificam o usuário uma vez por consulta; migration nova fora desse padrão reprova.
+- **Aviso de rotina com erro**: aponta a rotina que falhou, cobre recusa, falha de conexão e rotina de banco com erro, e chega ao administrador da plataforma quando nenhuma empresa ligou o alerta.
+- **Empresa obrigatória**: registro novo de alerta, importação, previsão, exportação, nota de contato, busca de decisores e relatório agendado exige a empresa.
+- **Registros sem empresa**: linhas antigas de nota de contato, previsão, exportação, importação, layout, alerta e relatório agendado ganham a empresa quando há vínculo sem ambiguidade; relatório que ganhar empresa fica pausado.
 - **Acesso ao banco**: membro removido perde o papel na organização; rotinas de servidor e de plataforma fechadas para usuário comum; consulta de diagnóstico sem acesso a cofre, login ou chave de serviço. PR #860.
 - **Automações e integrações**: webhook dispara para mudança de qualquer membro e a entrega sai; leitura de sites de terceiros com limite de tamanho; rotina parada deixa de dar alarme falso. PR #860.
 - **Dados**: moeda dos negócios antigos conferida, empresa preenchida no histórico de busca de decisores e tráfego de teste fora do consumo da API. PR #860.

@@ -23,6 +23,8 @@
 #      tinha. O padrão correto é `DROP POLICY IF EXISTS` + `CREATE POLICY`.
 #   8. Nenhuma migration nova escreve endereço de projeto Supabase fora de
 #      comentário (A-141): rotina agendada usa public.chamar_edge().
+#   9. Nenhuma migration nova cria ou altera policy com auth.uid()/auth.role()
+#      fora de (select ...) (A-042): a chamada solta roda uma vez por linha.
 # ---------------------------------------------------------------------------
 set -uo pipefail
 
@@ -213,6 +215,26 @@ for f in "${FILES[@]}"; do
   ts=$(echo "$base" | cut -c1-14)
   if sed 's/--.*$//' "$f" | grep -qiE 'pttzwlbidamibjssqiqb|[a-z0-9]{20}\.supabase\.(co|in)'; then
     BASELINE=20261225120001 fail_if_new "$ts" "$base: endereco de projeto Supabase escrito na migration — use public.chamar_edge() (endereco vem do Vault)."
+  fi
+done
+
+# --- 9: policy com auth.uid()/auth.role() sempre dentro de (select ...) -------
+# A-042: chamada solta e avaliada a cada linha lida; dentro de (select ...) o
+# Postgres avalia uma vez por consulta. Vale de 20261227140000 em diante.
+for f in "${FILES[@]}"; do
+  base=$(basename "$f")
+  ts=$(echo "$base" | cut -c1-14)
+  [ "$ts" \< "20261227140000" ] && continue
+  if ! sed 's/--.*$//' "$f" | tr '\n' ' ' | awk '
+    BEGIN { RS = ";"; erro = 0 }
+    {
+      s = tolower($0)
+      if (s !~ /(create|alter)[[:space:]]+policy[[:space:]]/) next
+      gsub(/select[[:space:]]+auth\.(uid|role)[[:space:]]*\(\)/, "", s)
+      if (s ~ /auth\.(uid|role)[[:space:]]*\(\)/) erro = 1
+    }
+    END { exit erro }'; then
+    fail "$base: policy com auth.uid()/auth.role() fora de (select ...) — escreva (select auth.uid())."
   fi
 done
 

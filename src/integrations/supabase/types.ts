@@ -931,7 +931,7 @@ export type Database = {
           id: string
           inserted_count: number
           invalid_count: number
-          organization_id: string | null
+          organization_id: string
           skipped_count: number
           total_rows: number
           user_id: string
@@ -944,7 +944,7 @@ export type Database = {
           id?: string
           inserted_count?: number
           invalid_count?: number
-          organization_id?: string | null
+          organization_id: string
           skipped_count?: number
           total_rows?: number
           user_id?: string
@@ -957,7 +957,7 @@ export type Database = {
           id?: string
           inserted_count?: number
           invalid_count?: number
-          organization_id?: string | null
+          organization_id?: string
           skipped_count?: number
           total_rows?: number
           user_id?: string
@@ -2272,6 +2272,27 @@ export type Database = {
         }
         Relationships: []
       }
+      cron_http_pedidos: {
+        Row: {
+          request_id: number
+          jobid: number | null
+          jobname: string
+          created_at: string
+        }
+        Insert: {
+          request_id: number
+          jobid?: number | null
+          jobname: string
+          created_at?: string
+        }
+        Update: {
+          request_id?: number
+          jobid?: number | null
+          jobname?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
       cron_job_esperado: {
         Row: {
           jobname: string
@@ -3071,7 +3092,7 @@ export type Database = {
           drivers: Json
           id: string
           model_version: string
-          organization_id: string | null
+          organization_id: string
           predicted_close_date: string | null
           updated_at: string
           user_id: string
@@ -3085,7 +3106,7 @@ export type Database = {
           drivers?: Json
           id?: string
           model_version?: string
-          organization_id?: string | null
+          organization_id: string
           predicted_close_date?: string | null
           updated_at?: string
           user_id?: string
@@ -3099,7 +3120,7 @@ export type Database = {
           drivers?: Json
           id?: string
           model_version?: string
-          organization_id?: string | null
+          organization_id?: string
           predicted_close_date?: string | null
           updated_at?: string
           user_id?: string
@@ -4326,7 +4347,7 @@ export type Database = {
           format: string
           id: string
           job_id: string
-          organization_id: string | null
+          organization_id: string
           status: string | null
           user_id: string
         }
@@ -4336,7 +4357,7 @@ export type Database = {
           format: string
           id?: string
           job_id: string
-          organization_id?: string | null
+          organization_id: string
           status?: string | null
           user_id: string
         }
@@ -4346,7 +4367,7 @@ export type Database = {
           format?: string
           id?: string
           job_id?: string
-          organization_id?: string | null
+          organization_id?: string
           status?: string | null
           user_id?: string
         }
@@ -4429,7 +4450,7 @@ export type Database = {
           created_at: string
           id: string
           model_version: string
-          organization_id: string | null
+          organization_id: string
           score: number
           signals: Json
           stakeholder_id: string
@@ -4442,7 +4463,7 @@ export type Database = {
           created_at?: string
           id?: string
           model_version?: string
-          organization_id?: string | null
+          organization_id: string
           score?: number
           signals?: Json
           stakeholder_id: string
@@ -4455,7 +4476,7 @@ export type Database = {
           created_at?: string
           id?: string
           model_version?: string
-          organization_id?: string | null
+          organization_id?: string
           score?: number
           signals?: Json
           stakeholder_id?: string
@@ -6716,7 +6737,7 @@ export type Database = {
           last_sent_at: string | null
           metric: string
           name: string
-          organization_id: string | null
+          organization_id: string
           recipients: string[]
           updated_at: string
           user_id: string
@@ -6734,7 +6755,7 @@ export type Database = {
           last_sent_at?: string | null
           metric: string
           name: string
-          organization_id?: string | null
+          organization_id: string
           recipients?: string[]
           updated_at?: string
           user_id?: string
@@ -6752,7 +6773,7 @@ export type Database = {
           last_sent_at?: string | null
           metric?: string
           name?: string
-          organization_id?: string | null
+          organization_id?: string
           recipients?: string[]
           updated_at?: string
           user_id?: string
@@ -8405,6 +8426,10 @@ export type Database = {
       reatribuir_registros: {
         Args: { p_de: string; p_org: string; p_para: string }
         Returns: Json
+      }
+      registrar_exportacao: {
+        Args: { _linhas?: number; _org_id: string; _tela: string }
+        Returns: undefined
       }
       registrar_tentativa_login: {
         Args: {

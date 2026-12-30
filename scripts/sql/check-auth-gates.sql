@@ -370,9 +370,10 @@ BEGIN
          WHERE n.nspname = 'public'
            AND c.relname = _tabela
            AND p.polcmd = _cmd
+           -- E145: `(select auth.uid())` conta como `auth.uid()`.
            AND (
-             coalesce(pg_get_expr(p.polqual, p.polrelid), '') LIKE _alvo
-             OR coalesce(pg_get_expr(p.polwithcheck, p.polrelid), '') LIKE _alvo
+             replace(coalesce(pg_get_expr(p.polqual, p.polrelid), ''), '( SELECT auth.uid() AS uid)', 'auth.uid()') LIKE _alvo
+             OR replace(coalesce(pg_get_expr(p.polwithcheck, p.polrelid), ''), '( SELECT auth.uid() AS uid)', 'auth.uid()') LIKE _alvo
            )
       ) THEN
         _faltando := _faltando || (_tabela || '/' || _acao);
@@ -2480,3 +2481,7 @@ ROLLBACK;
 -- =============================================================================
 \ir check-metas-ranking.sql
 \ir check-funil.sql
+\ir check-empresa-obrigatoria.sql
+\ir check-aviso-rotina.sql
+\ir check-api-publica-lixeira.sql
+\ir check-registro-de-exportacao.sql
