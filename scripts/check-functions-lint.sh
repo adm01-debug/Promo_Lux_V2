@@ -16,6 +16,11 @@
 #      `npm:/home/...`). O bundler do @lovable.dev/mcp-js no Windows emite
 #      `npm:<caminho absoluto>` para o proprio entry, e o deploy falha com
 #      "npm package '...' does not exist". Ver issue de 2026-11-22.
+#   5. Nenhum arquivo pode importar o MESMO modulo local duas vezes trazendo
+#      valor. O `tsc` aceita e a revisao passa, mas o boot da function morre
+#      com "TS2300 Duplicate identifier" e ela responde 503 BOOT_ERROR
+#      (webhook-dispatcher, #916 de 2026-12-30). `import type` do mesmo
+#      modulo depois do `import { ... }` continua valendo.
 # ---------------------------------------------------------------------------
 set -uo pipefail
 
@@ -55,6 +60,16 @@ if [ -n "$ABS_IMPORTS" ]; then
   while IFS= read -r line; do
     fail "Import com caminho absoluto (quebra o deploy): $line"
   done <<< "$ABS_IMPORTS"
+fi
+
+# 5. Import repetido de VALOR do mesmo modulo local quebra o boot (TS2300).
+GUARDA="$(cd "$(dirname "$0")" && pwd)/import-repetido.mjs"
+DUP_IMPORTS=$(node "$GUARDA" "$DIR" 2>/dev/null || true)
+if [ -n "$DUP_IMPORTS" ]; then
+  while IFS= read -r line; do
+    [ -z "$line" ] && continue
+    fail "Import repetido do mesmo modulo (quebra o boot da function): $line"
+  done <<< "$DUP_IMPORTS"
 fi
 
 if [ "$ERRORS" -gt 0 ]; then

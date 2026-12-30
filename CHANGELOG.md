@@ -26,6 +26,7 @@ sem tocar no CHANGELOG.
 ## [Unreleased]
 
 ### Corrigido
+- **Sete funcoes de integracao voltam a subir**: `webhook-dispatcher`, `hubspot-sync`, `lead-score-ai`, `email-writer-bulk`, `oracle-push-crm`, `salesforce-sync` e `pipedrive-sync` tinham o mesmo import declarado duas vezes, o que derrubava o boot (`503 BOOT_ERROR`) e deixava o envio de webhooks parado com o cron rodando a cada minuto. O lint de functions passa a reprovar import de valor repetido. PR #925.
 - **Visibilidade por registro volta atras sem dor**: o arquivo de desfazer da mudanca de visibilidade permite reverter em um comando. PR #924.
 - **Motor de automacao executa na ordem certa**: a fase do workflow passa a resolver corretamente a ordem dos passos em vez de pular etapas. Correcao do motor de automacao (E040). PR #922.
 - **Visibilidade de negocio volta atras sem dor**: o arquivo de desfazer da visibilidade por registro permite reverter em um comando. PR #924.
