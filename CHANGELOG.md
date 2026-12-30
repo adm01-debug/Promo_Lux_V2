@@ -26,6 +26,7 @@ sem tocar no CHANGELOG.
 ## [Unreleased]
 
 ### Corrigido
+- **Resgate de quatro entregas fechadas sem merge**: as PRs #867 (permissões e segundo fator), #868 (registros sem empresa, avisos de rotina e exportações), #869 (guardas de banco e inventário de rotinas) e #898 (guarda de executor nas specs E2E) foram fechadas em 30/12 sem entrar na main; o conteúdo delas (26 commits, 19 migrations) foi incorporado aqui, sem perda. PR #936.
 - **Erro tecnico do banco nao chega cru a tela**: o painel de erro de dados e mais 29 telas passam a mostrar a mensagem em portugues no lugar do texto tecnico (`permission denied for table ...`, `Forbidden`, `Failed to fetch`); texto sem traducao conhecida continua aparecendo como veio (E047). PR #935.
 - **Sete funcoes de integracao voltam a subir**: `webhook-dispatcher`, `hubspot-sync`, `lead-score-ai`, `email-writer-bulk`, `oracle-push-crm`, `salesforce-sync` e `pipedrive-sync` tinham o mesmo import declarado duas vezes, o que derrubava o boot (`503 BOOT_ERROR`) e deixava o envio de webhooks parado com o cron rodando a cada minuto. O lint de functions passa a reprovar import de valor repetido. PR #925.
 - **Visibilidade por registro volta atras sem dor**: o arquivo de desfazer da mudanca de visibilidade permite reverter em um comando. PR #924.
