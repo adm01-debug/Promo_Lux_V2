@@ -311,6 +311,13 @@ jobs:
         # CSV exportado -- por isso a falha tem que ser aqui.
         run: bash scripts/check-encoding.sh
 
+      - name: "Guard: toda spec de e2e tem executor ou motivo (E165)"
+        # I07-37. Spec que nenhum workflow roda fica meses quebrada em silencio
+        # (foi o caso das suites de fila, Instagram e Oraculo). Spec sem
+        # executor precisa constar da lista de excecoes do proprio script,
+        # com o motivo escrito.
+        run: bash scripts/check-e2e-specs-com-executor.sh
+
       - name: Check for hardcoded secrets patterns
         # Etapa 005. Amplia o padrao inline antigo (so AKIA e sk_live, so em
         # src/ e supabase/functions/) para 7 regras e escopo src supabase e2e
