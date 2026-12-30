@@ -578,7 +578,11 @@ export function handleOrgError(err: unknown): boolean {
 
   // Log estruturado (útil em produção/sentry).
   if (typeof console !== "undefined") {
+<<<<<<< HEAD
     avisarNoConsole('query', `[orgErrorHandler] ${err.name}`, {
+=======
+    avisarNoConsole('query', "[orgErrorHandler]", err.name, {
+>>>>>>> b4402d969 (feat(ux): erro técnico deixa de aparecer no navegador do cliente (E197))
       table: (err as OrgMismatchError).table,
       op: (err as OrgMismatchError).op,
     });
