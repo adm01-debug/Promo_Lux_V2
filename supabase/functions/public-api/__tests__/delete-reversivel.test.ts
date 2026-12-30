@@ -5,7 +5,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 type Passo = [string, unknown[]];
 const consultas: { tabela: string; passos: Passo[] }[] = [];
 
-vi.mock("https://esm.sh/@supabase/supabase-js@2.45.0", () => ({
+vi.mock("https://esm.sh/@supabase/supabase-js@2.49.4", () => ({
   createClient: () => ({
     rpc: async (nome: string) =>
       nome === "authenticate_api_key"
