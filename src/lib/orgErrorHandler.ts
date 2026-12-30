@@ -578,7 +578,7 @@ export function handleOrgError(err: unknown): boolean {
 
   // Log estruturado (útil em produção/sentry).
   if (typeof console !== "undefined") {
-    avisarNoConsole('query', "[orgErrorHandler]", err.name, {
+    avisarNoConsole('query', "[orgErrorHandler] " + err.name, {
       table: (err as OrgMismatchError).table,
       op: (err as OrgMismatchError).op,
     });
