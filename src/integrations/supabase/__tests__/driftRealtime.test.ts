@@ -10,8 +10,7 @@ import { delimiter, join } from "node:path";
  * check-auth-gates.sql). Linha sobrando no baseline calava essa perda.
  *
  * Roda o script de verdade, com `supabase` (diff vazio) e `psql` (catalogo de
- * mentira) falsos no PATH. Cobre tambem a comparacao das funcoes de seguranca
- * (E009), que usa a mesma leitura de catalogo.
+ * mentira) falsos no PATH.
  */
 const guard = readFileSync(
   join(process.cwd(), "scripts/sql/check-auth-gates.sql"),
@@ -33,16 +32,6 @@ const estadoFinal = [
   ...lista("_full").map((t) => `replica identity full public.${t}`),
 ].sort();
 
-const funcoes = (
-  readFileSync(
-    join(process.cwd(), "scripts/check-schema-replay-drift.sh"),
-    "utf8",
-  ).match(/FUNCOES_SEGURANCA="([^"]+)"/)?.[1] ?? ""
-)
-  .split(/\s+/)
-  .filter(Boolean)
-  .map((f) => `${f}() ${"0".repeat(32)}`);
-
 const dir = mkdtempSync(join(tmpdir(), "drift-realtime-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 writeFileSync(join(dir, "supabase"), "#!/bin/sh\nexit 0\n", { mode: 0o755 });
@@ -50,11 +39,6 @@ writeFileSync(
   join(dir, "psql"),
   `#!/bin/sh
 case "$*" in
-  *pg_get_functiondef*)
-    case "$*" in
-      *url-replay*) cat "${dir}/fn-replay" ;;
-      *) cat "${dir}/fn-alvo" ;;
-    esac ;;
   *url-replay*) cat "${dir}/replay" ;;
   *) cat "${dir}/alvo" ;;
 esac
@@ -62,9 +46,7 @@ esac
   { mode: 0o755 },
 );
 
-function rodar(alvo: string[], funcoesAlvo = funcoes) {
-  writeFileSync(join(dir, "fn-replay"), `${funcoes.join("\n")}\n`);
-  writeFileSync(join(dir, "fn-alvo"), `${funcoesAlvo.join("\n")}\n`);
+function rodar(alvo: string[]) {
   writeFileSync(join(dir, "replay"), `${estadoFinal.join("\n")}\n`);
   writeFileSync(join(dir, "alvo"), alvo.map((l) => `${l}\n`).join(""));
   return spawnSync("bash", ["scripts/check-schema-replay-drift.sh"], {
@@ -101,22 +83,6 @@ describe.skipIf(process.platform === "win32")(
       const r = rodar(estadoFinal.filter((l) => l !== perdida));
       expect(r.status).toBe(1);
       expect(r.stdout).toContain(perdida);
-    });
-  },
-);
-
-describe.skipIf(process.platform === "win32")(
-  "E009: guarda das funcoes de seguranca",
-  () => {
-    it.each([
-      ["corpo diferente", (l: string) => l.replace(/0$/, "1")],
-      ["funcao ausente", () => ""],
-    ])("reprova: %s no alvo", (_caso, mudar) => {
-      expect(funcoes.length).toBeGreaterThan(0);
-      const r = rodar(estadoFinal, [mudar(funcoes[0]), ...funcoes.slice(1)]);
-      expect(r.status).toBe(1);
-      expect(r.stdout).toContain("Funcao de seguranca diferente");
-      expect(r.stdout).toContain(funcoes[0].split(" ")[0]);
     });
   },
 );

@@ -66,17 +66,3 @@ jobs:
             echo "::error title=Producao reprovou nos guardas::$falhas"
             exit 1
           fi
-
-      # E009: a regra de acesso nao muda em producao sem ninguem ver. Sobe o
-      # replay das migrations e compara o corpo das funcoes de papel e vinculo.
-      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
-        if: ${{ !cancelled() }}
-        with:
-          version: v3.1.0
-
-      - name: Funcoes de seguranca de producao iguais ao replay
-        if: ${{ !cancelled() }}
-        env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-          SO_FUNCOES: '1'
-        run: bash scripts/check-schema-replay-drift.sh

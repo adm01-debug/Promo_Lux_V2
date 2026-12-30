@@ -159,10 +159,17 @@ E157,Limitar o tamanho das 2 leituras de sites de terceiros,6,A-029,edge,R2,P,E0
 E158,Medir a velocidade real sentida pelo usuário,6,B06-SC12 A-041,migration,R3,M,E132,E157,D38,sim,pendente,,,,
 E159,"Verificar a onda 6 em produção: corpo inválido, erro padronizado, limpeza agendada e listagem de empresas",6,onda 6,verificação,R0,P,E139–E158,,,não,pendente,,,,
 E160,Provar no banco a exclusão e a exportação LGPD,7,A-124,teste,R3,M,E124,E162 E163 E164 E165,,sim,pendente,,,,
+<<<<<<< HEAD
 E161,"Testar ranking, metas e regras do funil no banco",7,A-125 Q04-J5,teste,R3,M,E124,E162 E163 E164 E165,,sim,concluida,claude,(ja na main),nao_aplicavel,2026-01-04
 E162,"Testar enfileiramento de Instagram e raspagem, alertas da fila e retentativa",7,A-126 Q04-J2 A-127,teste,R2,M,E078 E151 E154,E160 E161 E163 E164,,não,concluida,claude,(ja na main),nao_aplicavel,2026-01-04
 E163,Testar busca e revelação da Lusha com clique real,7,A-129,teste,R1,P,E110,E160 E161 E162 E164,,não,concluida,claude,(ja na main),nao_aplicavel,2026-01-04
 E164,Levar 10 testes de funções para a verificação obrigatória,7,A-133,teste,R1,P,E151,E160 E161 E162 E163,,não,concluida,claude,(ja na main),nao_aplicavel,2026-01-04
+=======
+E161,"Testar ranking, metas e regras do funil no banco",7,A-125 Q04-J5,teste,R3,M,E124,E162 E163 E164 E165,,sim,pendente,,,,
+E162,"Testar enfileiramento de Instagram e raspagem, alertas da fila e retentativa",7,A-126 Q04-J2 A-127,teste,R2,M,E078 E151 E154,E160 E161 E163 E164,,não,concluida,claude,#PRTES,,2026-01-04
+E163,Testar busca e revelação da Lusha com clique real,7,A-129,teste,R1,P,E110,E160 E161 E162 E164,,não,concluida,claude,#PRTES,,2026-01-04
+E164,Levar 10 testes de funções para a verificação obrigatória,7,A-133,teste,R1,P,E151,E160 E161 E162 E163,,não,concluida,claude,#PRTES,,2026-01-04
+>>>>>>> ddd7b02e5 (chore(docs): registrar E162, E163 e E164 como concluidas (testes de funcoes e Lusha))
 E165,Religar 5 suítes de ponta a ponta paradas,7,I07-37,teste,R1,M,E126 E162,E160 E161 E167 E168,,não,concluida,claude,#812,,2026-01-04
 E166,Testar os fluxos principais com usuário logado,7,Q04-284,teste,R3,M,E165,E167 E168 E169,,sim,pendente,,,,
 E167,"Testar enriquecimento de CNPJ, cookie da Lusha e perfil ideal",7,Q04-J3 Q04-J4,teste,R1,M,E088,E165 E166 E168 E169,,não,concluida,claude,(ja na main),nao_aplicavel,2026-01-04
