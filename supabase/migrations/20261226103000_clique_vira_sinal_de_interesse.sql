@@ -38,7 +38,12 @@ BEGIN
         first_opened_at = COALESCE(first_opened_at, now()),
         last_opened_at = now()
     WHERE id = _recipient_id;
-    UPDATE public.campaigns SET opened = opened + 1 WHERE id = v_recipient.campaign_id;
+    -- Abertura unica: so a PRIMEIRA abertura deste destinatario entra no
+    -- contador da campanha. Sem esta guarda, cada abertura somaria de novo
+    -- (a funcao de producao ja tinha a condicao; ela nao pode ser perdida).
+    IF v_recipient.first_opened_at IS NULL THEN
+      UPDATE public.campaigns SET opened = opened + 1 WHERE id = v_recipient.campaign_id;
+    END IF;
 
   ELSIF _event_type = 'click' THEN
     UPDATE public.campaign_recipients

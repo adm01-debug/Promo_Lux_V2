@@ -26,9 +26,10 @@ sem tocar no CHANGELOG.
 ## [Unreleased]
 
 ### Corrigido
+- **Clique em campanha volta atras sem dor**: o arquivo de desfazer da mudanca do sinal de interesse permite reverter em um comando. PR #923.
+- **Motor de automacao executa na ordem certa**: a fase do workflow passa a resolver corretamente a ordem dos passos em vez de pular etapas. Correcao do motor de automacao (E040). PR #922.
 - **Sete funcoes de integracao voltam a subir**: `webhook-dispatcher`, `hubspot-sync`, `lead-score-ai`, `email-writer-bulk`, `oracle-push-crm`, `salesforce-sync` e `pipedrive-sync` tinham o mesmo import declarado duas vezes, o que derrubava o boot (`503 BOOT_ERROR`) e deixava o envio de webhooks parado com o cron rodando a cada minuto. O lint de functions passa a reprovar import de valor repetido. PR #925.
 - **Visibilidade por registro volta atras sem dor**: o arquivo de desfazer da mudanca de visibilidade permite reverter em um comando. PR #924.
-- **Motor de automacao executa na ordem certa**: a fase do workflow passa a resolver corretamente a ordem dos passos em vez de pular etapas. Correcao do motor de automacao (E040). PR #922.
 - **Visibilidade de negocio volta atras sem dor**: o arquivo de desfazer da visibilidade por registro permite reverter em um comando. PR #924.
 - **Erro da funcao do servidor aparece no painel de erro**: a edge passou a registrar a falha com origem `edge`, a funcao e o codigo HTTP, usando o trace id da requisicao; o painel deixa de depender do rastro solto no log e o coletor nao dispara a si mesmo. PR #918.
 - **Fim do vazamento de texto interno nas respostas de erro (A-056/A-079)**: 49 funcoes pararam de devolver ao navegador o texto cru do banco (`err.message`, `detail: erro.message`). O cliente recebe `error`, `code` e `correlation_id`; o detalhe vai para o log com a mesma correlacao. Catraca 65 -> 26 (E154).
