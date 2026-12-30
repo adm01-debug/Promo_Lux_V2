@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/auth-context";
 import { toast } from "@/hooks/use-toast";
+import { reportarErroNoNavegador } from "@/lib/reportarErroNoNavegador";
 
 /**
  * F25: bucket em supabase/migrations/20261216040000_avatar_perfil_f25.sql e
@@ -70,7 +71,7 @@ export function AvatarUploader({ nome }: { nome?: string }) {
     // Header/Index.tsx leem `user_metadata.avatar_url`; falha aqui nao invalida
     // o upload, o avatar de Configuracoes ja esta gravado.
     const { error } = await supabase.auth.updateUser({ data: { avatar_url: avatarUrl } });
-    if (error) console.warn("avatar_metadata_falhou:", error.message);
+    if (error) reportarErroNoNavegador("avatar: metadados falharam", error);
   }, []);
 
   const enviar = useCallback(

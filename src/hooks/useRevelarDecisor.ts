@@ -4,6 +4,7 @@ import type { TablesUpdate } from "@/integrations/supabase/types";
 import { toast } from "@/hooks/use-toast";
 import type { DecisionMaker } from "@/components/lux/lusha/types";
 
+import { avisarNoConsole } from "@/lib/consoleDeErro";
 /** Traduz os códigos de erro conhecidos do Oráculo para PT-BR. */
 export function traduzirErroDeRevelacao(raw: string | undefined): string {
   if (!raw) return "Falha desconhecida ao revelar.";
@@ -84,7 +85,7 @@ export async function persistirRevelado(
     const motivo =
       error?.message ??
       "o banco não confirmou a gravação (sem permissão para este contato)";
-    console.warn("[lusha-reveal] falha ao persistir contato", motivo);
+    avisarNoConsole('query', "[lusha-reveal] falha ao persistir contato", motivo);
     toast({
       title: "Dados revelados, mas não salvos",
       description: `O contato foi revelado na tela, mas falhou ao gravar no banco: ${motivo}`,
