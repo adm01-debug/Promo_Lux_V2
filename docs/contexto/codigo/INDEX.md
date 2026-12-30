@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2817ef4de49d0633d578f8ca070f7703787f16c5` (2026-12-29T20:44:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bc2197174eb0fa31453130964e65ada91db95e4c` (2026-12-29T22:01:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2253 |
 | arquivos_codigo | 1410 |
-| linhas_codigo | 224533 |
+| linhas_codigo | 224642 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -302,14 +302,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:34, supabase/functions/_shared/__tests__/lusha-client.test.ts:37
 
 ## Grafo de código (graphify)
-- 13721 nós · 30165 arestas · 1198 comunidades · grafo do commit `2817ef4d`
-- comunidades maiores: react (292), utils.ts (203), @tanstack/react-query (183), useActiveOrganization (169), corsPara (146), CampaignsView.tsx (141), useAuth (130), ref_node_fs (128), ref_https (116), cn (105), mockFramerMotion.ts (95), webhook-dispatcher/index.ts (91)
+- 13723 nós · 30170 arestas · 1177 comunidades · grafo do commit `bc219717`
+- comunidades maiores: button.tsx (307), lucide-react (295), useActiveOrganization (223), @tanstack/react-query (181), vitest (176), ref_node_fs (164), ref_https (140), react (137), LushaIntelligenceView.tsx (121), execucao.ts (116), cn (102), RLSDiscoveryView.tsx (98)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/auditoria-planejado/02-gaps-enterprise.md (42)
-- CHANGELOG.md (33)
+- CHANGELOG.md (34)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (30)
 - src/integrations/supabase/types.ts (25)
 - src/components/lux/CompanyDetailModal.tsx (17)
@@ -320,9 +320,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/lux/LushaIntelligenceView.tsx (14)
 - supabase/functions/gmaps-proxy/index.ts (14)
 - src/App.tsx (13)
-- src/components/lux/CampaignsView.tsx (13)
-- supabase/config.toml (13)
 - supabase/functions/workflow-engine/execucao.ts (13)
+- supabase/functions/workflow-engine/index.ts (13)
+- docs/auditoria-planejado/06-backend-banco.md (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -407,7 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Documentos (raiz e docs/)
 - `AGENTS.md` — AGENTS.md — Promo Lux V2 (LUX IA) (207 linhas)
-- `CHANGELOG.md` — Changelog (148 linhas)
+- `CHANGELOG.md` — Changelog (150 linhas)
 - `CLAUDE.md` (2 linhas)
 - `CONTRIBUTING.md` — 📐 Guia de Contribuição — LUX IA (72 linhas)
 - `README.md` — LUX IA — Sistema de Prospecção B2B Inteligente (285 linhas)
@@ -446,6 +446,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-29 `bc21971` fix(motor): fase do workflow resolve a ordem dos passos (#922)
 - 2026-12-29 `2817ef4` infra(ci): deploy da main nao cancela run que espera aprovacao (E108) (#921)
 - 2026-12-29 `29399b7` feat(edge): erro da funcao do servidor no mesmo painel do erro de tela (E156) (#918)
 - 2026-12-29 `8a0e618` chore(plano): marcar E152, E153, E154 e E155 como concluidas (#917)
@@ -460,7 +461,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `9a830db` refactor(edge): cliente único do CNPJá nas duas funções (E088) (#899)
 - 2026-12-29 `4eb3a68` feat(monitoring): cancelar e tentar novamente chegam à busca real (E039) (#889)
 - 2026-12-29 `500b8fd` chore(docs): registrar a E091 (confirmacao e desfazer) como concluida (#895)
-- 2026-12-29 `54594ba` feat(lgpd): politica de privacidade com todos os operadores do codigo (E181) (#892)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

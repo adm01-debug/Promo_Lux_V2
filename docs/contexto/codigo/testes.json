@@ -4290,21 +4290,21 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
    "tipo": "unit",
-   "linhas": 57,
+   "linhas": 82,
    "testa": [
     "supabase/functions/_shared/workflow-phases.ts"
    ],
-   "casos": 7
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
    "tipo": "unit",
-   "linhas": 552,
+   "linhas": 598,
    "testa": [
     "supabase/functions/_shared/workflow-steps.ts",
     "supabase/functions/workflow-engine/execucao.ts"
    ],
-   "casos": 34
+   "casos": 36
   },
   {
    "arquivo": "supabase/functions/_shared/domain/ipc/__tests__/normalizarCriterios.test.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2817ef4de49d0633d578f8ca070f7703787f16c5",
+  "commit": "bc2197174eb0fa31453130964e65ada91db95e4c",
   "branch": "main",
-  "data_commit": "2026-12-29T20:44:56-03:00",
+  "data_commit": "2026-12-29T22:01:59-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "bc21971",
+    "data": "2026-12-29",
+    "assunto": "fix(motor): fase do workflow resolve a ordem dos passos (#922)"
+   },
    {
     "sha": "2817ef4",
     "data": "2026-12-29",
@@ -126,22 +131,17 @@
     "sha": "3c1ef12",
     "data": "2026-12-29",
     "assunto": "chore(docs): registra a E087 (cliente unico da Lusha) na PR #900 (#901)"
-   },
-   {
-    "sha": "33e8b85",
-    "data": "2026-12-29",
-    "assunto": "feat(e078): botão buscar contato no site da empresa (#887)"
    }
   ],
-  "arquivos_mudados_7d": 835,
+  "arquivos_mudados_7d": 837,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1121
+    "mudancas": 1120
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 288
+    "mudancas": 292
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -164,12 +164,12 @@
     "mudancas": 36
    },
    {
-    "pasta": "supabase/functions/workflow-engine",
+    "pasta": "CHANGELOG.md",
     "mudancas": 34
    },
    {
-    "pasta": "CHANGELOG.md",
-    "mudancas": 33
+    "pasta": "supabase/functions/workflow-engine",
+    "mudancas": 34
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -246,14 +246,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 13
-   },
-   {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
     "mudancas": 13
    },
@@ -266,11 +258,19 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/components/lux/SettingsView.tsx",
     "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/withOrg.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 12
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2253,
   "arquivos_codigo": 1410,
-  "linhas_codigo": 224533,
+  "linhas_codigo": 224642,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -612,7 +612,7 @@
   },
   "supabase/functions": {
    "arquivos": 395,
-   "linhas": 63464
+   "linhas": 63573
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -735,7 +735,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 9,
-  "arquivos_acima_500_linhas": 46
+  "arquivos_acima_500_linhas": 47
  },
  "todos": [
   {

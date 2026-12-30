@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2817ef4de49d0633d578f8ca070f7703787f16c5",
+  "sha": "bc2197174eb0fa31453130964e65ada91db95e4c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-29 23:45 UTC",
+  "generated_at": "2026-12-30 01:10 UTC",
   "files_total": 2278,
   "code_files": 1964,
-  "code_lines": 279495
+  "code_lines": 279604
  },
  "version": "1.3.2",
- "facts_hash": "ca0d7fc587f7222e",
+ "facts_hash": "e8487029629d254a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -50726,7 +50726,7 @@
   {
    "module": "supabase/functions",
    "files": 395,
-   "lines": 63464,
+   "lines": 63573,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -75465,6 +75465,12 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/workflow-phases.ts",
+    "field": "tipo",
+    "value": "filter",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/_shared/workflow-steps.ts",
     "field": "status",
     "value": "completed",
@@ -75516,6 +75522,12 @@
     "file": "supabase/functions/_shared/workflow-steps.ts",
     "field": "tipo",
     "value": "tag",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-steps.ts",
+    "field": "status",
+    "value": "skipped",
     "kind": "escreve"
    },
    {
@@ -75636,6 +75648,18 @@
     "file": "supabase/functions/_shared/workflow-steps.ts",
     "field": "type",
     "value": "enrich",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-steps.ts",
+    "field": "type",
+    "value": "source",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-steps.ts",
+    "field": "type",
+    "value": "action",
     "kind": "compara"
    },
    {
@@ -94632,6 +94656,14 @@
    },
    {
     "file": "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
+    "name": "fluxo so com acoes nao roda fase nenhuma"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
+    "name": "formatos ja gravados sem phase continuam rodando todas as fases"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
     "name": "passo de acao nao declara fase e nao liga a coleta"
    },
    {
@@ -94745,6 +94777,14 @@
    {
     "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
     "name": "filtro reduz a lista usada pelos passos seguintes"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    "name": "source e action do formato antigo nao viram tipo desconhecido"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    "name": "filtro do modelo t2 mantem so quem tem e-mail ou telefone"
    },
    {
     "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
@@ -110894,6 +110934,9 @@
       "compara:supabase/functions/_shared/news-signals.ts",
       "escreve:supabase/functions/_shared/news-signals.ts"
      ],
+     "filter": [
+      "compara:supabase/functions/_shared/workflow-phases.ts"
+     ],
      "notify": [
       "escreve:supabase/functions/_shared/workflow-steps.ts"
      ],
@@ -111124,9 +111167,11 @@
       "escreve:src/lib/demoData.ts"
      ],
      "source": [
+      "compara:supabase/functions/_shared/workflow-steps.ts",
       "escreve:src/lib/demoData.ts"
      ],
      "action": [
+      "compara:supabase/functions/_shared/workflow-steps.ts",
       "escreve:src/lib/demoData.ts"
      ],
      "website_visit": [
@@ -157150,7 +157195,7 @@
   },
   "supabase/functions/_shared/workflow-phases.ts": {
    "path": "supabase/functions/_shared/workflow-phases.ts",
-   "lines": 24,
+   "lines": 40,
    "exports": [
     "const WORKFLOW_PHASES",
     "type WorkflowPhase",
@@ -157168,13 +157213,18 @@
      "field": "phase",
      "value": "scrape",
      "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "filter",
+     "kind": "compara"
     }
    ],
    "doc": "Fases executaveis de um workflow. O campo `workflows.steps` (jsonb) declara quais fases do pipeline rodam. Cada step pode trazer `{ phase: \"scrape\" | \"enrich\" | \"ipc_score\" }`. Workflows legados tem `steps` vazio ou sem `phase` — nesse caso todas as fases rodam, exatamente como antes deste campo pas …"
   },
   "supabase/functions/_shared/workflow-steps.ts": {
    "path": "supabase/functions/_shared/workflow-steps.ts",
-   "lines": 493,
+   "lines": 515,
    "exports": [
     "const TIPOS_DE_PASSO_DE_ACAO",
     "const TIPOS_DE_FASE",
@@ -157286,6 +157336,11 @@
     },
     {
      "field": "status",
+     "value": "skipped",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
      "value": "completed",
      "kind": "escreve"
     },
@@ -157367,6 +157422,16 @@
     {
      "field": "type",
      "value": "enrich",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "source",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "action",
      "kind": "compara"
     },
     {
@@ -159569,7 +159634,7 @@
   },
   "supabase/functions/_shared/__tests__/workflow-phases.test.ts": {
    "path": "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
-   "lines": 57,
+   "lines": 82,
    "is_test": true,
    "tests": [
     "declaredPhases",
@@ -159580,12 +159645,17 @@
     "workflow legado (steps vazio) roda todas as fases",
     "steps declarados habilitam apenas as fases listadas",
     "declarar so enrich mantem scrape e ipc_score desligados",
+    "fluxo so com acoes nao roda fase nenhuma",
+    "formatos ja gravados sem phase continuam rodando todas as fases",
     "passo de acao nao declara fase e nao liga a coleta"
+   ],
+   "side_effects": [
+    "notify"
    ]
   },
   "supabase/functions/_shared/__tests__/workflow-steps.test.ts": {
    "path": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-   "lines": 552,
+   "lines": 598,
    "is_test": true,
    "params": [
     {
@@ -159622,6 +159692,8 @@
     "email sem destinatario nenhum falha com motivo claro",
     "email sem assunto ou corpo configurado falha antes de montar o envio",
     "filtro reduz a lista usada pelos passos seguintes",
+    "source e action do formato antigo nao viram tipo desconhecido",
+    "filtro do modelo t2 mantem so quem tem e-mail ou telefone",
     "tipo desconhecido e registrado como ignorado, nao quebra",
     "E5 — espera real entre passos",
     "pausa o run no passo wait e deixa o resto para a retomada",
@@ -173527,10 +173599,23 @@
   }
  },
  "git": {
-  "sha": "2817ef4de49d0633d578f8ca070f7703787f16c5",
+  "sha": "bc2197174eb0fa31453130964e65ada91db95e4c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "bc21971",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(motor): fase do workflow resolve a ordem dos passos (#922)",
+    "files": [
+     "CHANGELOG.md",
+     "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
+     "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+     "supabase/functions/_shared/workflow-phases.ts",
+     "supabase/functions/_shared/workflow-steps.ts"
+    ]
+   },
    {
     "sha": "2817ef4",
     "date": "2026-12-29",
@@ -173957,40 +174042,6 @@
      "src/lib/dlq/classify.ts",
      "src/lib/sanitize.ts"
     ]
-   },
-   {
-    "sha": "de4d2db",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: recupera 5 entregas de PRs fechadas sem merge (E094, E101, E104, timeline do contato) (#883)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/lux/CompaniesMapView.tsx",
-     "src/components/lux/EditCompanyDialog.tsx",
-     "src/components/lux/StakeholderFinderView.tsx",
-     "src/components/lux/__tests__/CompaniesMapView.conflito.test.tsx",
-     "src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx",
-     "src/components/lux/__tests__/MapFilters.test.tsx",
-     "src/components/lux/analytics/AttributionTab.tsx",
-     "src/components/lux/analytics/CohortCard.tsx",
-     "src/components/lux/analytics/useAtribuicao.ts",
-     "src/components/lux/analytics/useCohort.ts",
-     "src/components/lux/map/MapFilters.tsx",
-     "src/components/lux/map/MarkerClusterLayer.tsx",
-     "src/components/lux/map/RaioNoMapa.tsx",
-     "src/components/lux/map/__tests__/centroDoRaio.test.ts",
-     "src/components/lux/map/popupEmpresa.ts",
-     "src/components/lux/stakeholders/ContactHistorico.tsx",
-     "src/components/lux/stakeholders/StakeholderCard.tsx",
-     "src/hooks/useContactTimeline.ts",
-     "src/lib/__tests__/attribution.test.ts",
-     "src/lib/__tests__/cohort.test.ts",
-     "src/lib/__tests__/contactTimeline.test.ts",
-     "src/lib/attribution.ts",
-     "src/lib/cohort.ts",
-     "src/lib/contactTimeline.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -174000,7 +174051,7 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    21
+    20
    ],
    [
     "supabase/functions/ai-agent/index.ts",
@@ -174009,6 +174060,10 @@
    [
     "supabase/functions/lusha-search/index.ts",
     3
+   ],
+   [
+    "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
+    2
    ],
    [
     "supabase/functions/error-report/index.ts",
@@ -174068,10 +174123,6 @@
    ],
    [
     "supabase/functions/pipedrive-sync/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/salesforce-sync/index.ts",
     2
    ]
   ]

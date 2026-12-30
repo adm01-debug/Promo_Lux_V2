@@ -3880,6 +3880,9 @@
    "supabase/functions/_shared/web-scrape/html-to-markdown.ts",
    "supabase/functions/_shared/web-scrape/robots.ts"
   ],
+  "supabase/functions/_shared/workflow-phases.ts": [
+   "supabase/functions/_shared/workflow-steps.ts"
+  ],
   "supabase/functions/admin-list-companies/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/erro-resposta.ts"
