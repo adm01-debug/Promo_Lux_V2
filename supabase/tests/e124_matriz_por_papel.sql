@@ -1,4 +1,4 @@
-﻿-- Prova da etapa E124: servidor e banco obedecem a matriz de permissoes.
+-- Prova da etapa E124: servidor e banco obedecem a matriz de permissoes.
 --
 -- "Testes por papel recusam o que a matriz proibe." Roda em Postgres
 -- DESCARTAVEL (banco de ensaio), nunca em producao:
@@ -6,7 +6,7 @@
 --   psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/e124_matriz_por_papel.sql
 --
 -- Tudo roda numa transacao com ROLLBACK no fim: nao deixa residuo.
--- Cada assercao falsa aborta, e o psql sai com cÃ³digo != 0.
+-- Cada assercao falsa aborta, e o psql sai com código != 0.
 --
 -- Por que aqui e nao no vitest: o vitest testa a matriz em TypeScript
 -- (src/lib/permissions.ts). Ele nao ve o banco. O que protege o dado e a RLS,
@@ -214,8 +214,8 @@ begin
 end $$;
 
 -- =========================================================================
--- C7. Empresa ativa: o default de organization_id Ã© a organizaÃ§Ã£o do usuÃ¡rio.
---     Se o default cair em outra organizaÃ§Ã£o, o dado nascido na tela de um
+-- C7. Empresa ativa: o default de organization_id é a organizacao do usuario.
+--     Se o default cair em outra organizacao, o dado nascido na tela de um
 --     cliente aparece na tela de outro.
 -- =========================================================================
 do $$
