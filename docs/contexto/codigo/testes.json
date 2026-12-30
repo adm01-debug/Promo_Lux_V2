@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 512,
+ "total": 513,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 488
+  "unit": 489
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 446
+   "arquivos": 447
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -492,7 +492,7 @@
   {
    "arquivo": "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
    "tipo": "unit",
-   "linhas": 174,
+   "linhas": 179,
    "testa": [
     "src/components/lux/CompaniesView.tsx",
     "src/components/ui/tooltip.tsx",
@@ -2635,6 +2635,16 @@
     "src/lib/companyTimeline.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/lib/__tests__/consoleDeErro.test.ts",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/lib/consoleDeErro.ts",
+    "src/lib/reportarErro.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/__tests__/contactTimeline.test.ts",
@@ -5002,6 +5012,7 @@
   "src/lib/cohort.ts": 1,
   "src/lib/companyFacets.ts": 1,
   "src/lib/companyTimeline.ts": 1,
+  "src/lib/consoleDeErro.ts": 1,
   "src/lib/contactTimeline.ts": 1,
   "src/lib/contentRecommendation.ts": 1,
   "src/lib/csv-import.ts": 1,
@@ -5041,7 +5052,7 @@
   "src/lib/pipeline-funnel.ts": 1,
   "src/lib/push-notifications.ts": 1,
   "src/lib/ranking.ts": 1,
-  "src/lib/reportarErro.ts": 1,
+  "src/lib/reportarErro.ts": 2,
   "src/lib/resilience/autotune.ts": 1,
   "src/lib/resilience/compareReport.ts": 1,
   "src/lib/resilience/report.ts": 1,

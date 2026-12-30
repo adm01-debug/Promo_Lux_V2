@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `983f4955db` · branch `main` · 2026-12-30 17:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e7aef6ac01` · branch `main` · 2026-12-30 18:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1542,6 +1542,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Action | view \| create \| edit \| delete \| manage | `src/lib/permissions.ts` |
 | Entity | companies \| stakeholders \| deals \| campaigns \| workflows \| scrape_jobs \| integrations \| members \| invites \| audit_logs | `src/lib/permissions.ts` |
 | CheckSeverity | ok \| warning \| error | `src/lib/redirectUriChecklist.ts` |
+| Origem | error \| unhandledrejection \| react \| query | `src/lib/reportarErro.ts` |
 | Sentimento | positivo \| neutro \| negativo | `src/lib/social-signals.ts` |
 | TipoMidia | imagem \| video \| carrossel | `src/lib/social-signals.ts` |
 | ContactSource | lusha \| apollo | `src/lib/sourceQualityReport.ts` |
@@ -3560,7 +3561,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261217230700_funcao_privilegiada_revalida_organizacao_a011.sql` |
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 
-## K. Testes como especificação (4113 testes em 496 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4118 testes em 497 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3864,7 +3865,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/StakeholderCriacao.test.tsx` | 5 | StakeholderEditDialog — criação (item 51) · sem empresa em contexto pede a empresa antes de deixar criar · com empresa em contexto não pede empresa e cria vinculado · criar sem empresa escolhida fica bloqueado no botão … |
 | `src/components/lux/admin/__tests__/MfaDaPlataformaCard.test.tsx` | 5 | MfaDaPlataformaCard — politica global de segundo fator ganha tela · mostra o estado que veio do banco · ligar pede confirmacao e so entao grava · recusa do banco aparece com a mensagem recebida … |
 | `src/components/lux/admin/__tests__/NovidadesAdminCard.test.tsx` | 5 | NovidadesAdminCard (A-112) · publica uma novidade nova pela RPC · editar reescreve pelo mesmo slug e preserva a data de publicacao · apagar pede confirmacao antes de chamar o banco … |
-| … +196 linhas — lista completa em `context.json` | | |
+| … +197 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4141,6 +4142,7 @@ _nenhum item encontrado_
 | empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos | `src/lib/cohort.ts` |
 | * Junta as fontes numa timeline única, cortada em `limite` eventos. Datas | `src/lib/companyTimeline.ts` |
 | Negocio fechado: so entra quando o negocio foi ganho ou perdido de fato. Sem | `src/lib/companyTimeline.ts` |
+| * O ADR-006 manda registrar erro no console apenas em desenvolvimento. Antes | `src/lib/consoleDeErro.ts` |
 | * Não existe tabela nova: os toques de LinkedIn são atividades do negócio | `src/lib/contactTimeline.ts` |
 | Recomendação de conteúdo por negócio (I8 da matriz enterprise). | `src/lib/contentRecommendation.ts` |
 | negócio agora — e por quê. Nada é inventado: toda recomendação aponta para | `src/lib/contentRecommendation.ts` |
@@ -4265,5 +4267,4 @@ _nenhum item encontrado_
 | // Regra: mascara o valor mas deixa o formato reconhecivel, porque quem le o log | `supabase/functions/_shared/dado-pessoal.ts` |
 | — devolve `"[ciclo]"`, porque log nao pode derrubar a requisicao. | `supabase/functions/_shared/dado-pessoal.ts` |
 | caminho relativo. NÃO adicionar deps externas aqui — deve permanecer puro. | `supabase/functions/_shared/departmentMap.ts` |
-| Business Development | `supabase/functions/_shared/departmentMap.ts` |
-| … +358 linhas — lista completa em `context.json` | |
+| … +359 linhas — lista completa em `context.json` | |

@@ -921,7 +921,7 @@
     "ImportCompaniesDialog"
    ],
    "export_default": null,
-   "linhas": 334,
+   "linhas": 335,
    "dominio": "components/lux",
    "hooks_locais": [
     "useToast"
@@ -972,7 +972,7 @@
     "CompaniesView"
    ],
    "export_default": null,
-   "linhas": 735,
+   "linhas": 736,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",
@@ -2486,7 +2486,7 @@
     "LushaIntelligenceView"
    ],
    "export_default": "LushaIntelligenceView",
-   "linhas": 2062,
+   "linhas": 2063,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -2951,7 +2951,7 @@
     "JobDetailsSheet"
    ],
    "export_default": null,
-   "linhas": 730,
+   "linhas": 731,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -4144,7 +4144,7 @@
     "AvatarUploader"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 184,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth"
@@ -4783,7 +4783,7 @@
     "WorkflowsView"
    ],
    "export_default": null,
-   "linhas": 392,
+   "linhas": 393,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",
@@ -5643,7 +5643,7 @@
     "SurveyResponse"
    ],
    "export_default": "SurveyResponse",
-   "linhas": 218,
+   "linhas": 219,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

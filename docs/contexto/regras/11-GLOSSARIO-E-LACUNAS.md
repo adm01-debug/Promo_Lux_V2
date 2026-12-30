@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `983f4955db` · branch `main` · 2026-12-30 17:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e7aef6ac01` · branch `main` · 2026-12-30 18:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -262,6 +262,7 @@
 | `Action` (TS) | view \| create \| edit \| delete \| manage |  | `src/lib/permissions.ts` |
 | `Entity` (TS) | companies \| stakeholders \| deals \| campaigns \| workflows \| scrape_jobs \| integrations \| members \| invites \| audit_logs |  | `src/lib/permissions.ts` |
 | `CheckSeverity` (TS) | ok \| warning \| error |  | `src/lib/redirectUriChecklist.ts` |
+| `Origem` (TS) | error \| unhandledrejection \| react \| query |  | `src/lib/reportarErro.ts` |
 | `Sentimento` (TS) | positivo \| neutro \| negativo |  | `src/lib/social-signals.ts` |
 | `TipoMidia` (TS) | imagem \| video \| carrossel |  | `src/lib/social-signals.ts` |
 | `ContactSource` (TS) | lusha \| apollo |  | `src/lib/sourceQualityReport.ts` |
@@ -306,8 +307,7 @@
 | `TIPOS_DE_FASE` (TS) | "scrape", "enrich" |  | `supabase/functions/_shared/workflow-steps.ts` |
 | `RAMOS_DE_PASSO` (TS) | "herdar", "sempre", "se_verdadeiro", "se_falso" |  | `supabase/functions/_shared/workflow-steps.ts` |
 | `ScrapeJobStatus` (TS) | pending \| running \| working \| completed \| failed \| cancelled |  | `supabase/functions/_shared/domain/scrape-job-machine.ts` |
-| `CriterioId` (TS) | sector \| location \| employees \| revenue \| online_presence |  | `supabase/functions/_shared/domain/ipc/scoring.ts` |
-| … +18 linhas — lista completa em `context.json` | | | |
+| … +19 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

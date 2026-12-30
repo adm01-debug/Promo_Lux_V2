@@ -146,7 +146,7 @@
    "hooks_exportados": [
     "useNotificacoesDeBusca"
    ],
-   "linhas": 277,
+   "linhas": 281,
    "dominio": "components/lux",
    "tabelas": [
     "notifications",
@@ -1664,7 +1664,7 @@
     "useEmailTemplates",
     "useSaveEmailTemplate"
    ],
-   "linhas": 185,
+   "linhas": 186,
    "dominio": "hooks",
    "tabelas": [
     "email_template_stats",
@@ -2104,7 +2104,7 @@
    "hooks_exportados": [
     "useLushaNotifPrefs"
    ],
-   "linhas": 168,
+   "linhas": 169,
    "dominio": "hooks",
    "tabelas": [
     "profiles"
@@ -2835,7 +2835,7 @@
    "hooks_exportados": [
     "useRateLimit"
    ],
-   "linhas": 283,
+   "linhas": 284,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3092,7 +3092,7 @@
    "hooks_exportados": [
     "useRevelarDecisor"
    ],
-   "linhas": 226,
+   "linhas": 227,
    "dominio": "hooks",
    "tabelas": [
     "lusha_contacts"

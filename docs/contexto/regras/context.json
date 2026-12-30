@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "983f4955db9c18a6dd7a7b7fbcacab4a4cea70d0",
+  "sha": "e7aef6ac01b927197d6c558b3962b41a7af3eb77",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-30 17:59 UTC",
-  "files_total": 2285,
-  "code_files": 1970,
-  "code_lines": 280299
+  "generated_at": "2026-12-30 18:38 UTC",
+  "files_total": 2288,
+  "code_files": 1973,
+  "code_lines": 280456
  },
  "version": "1.3.2",
- "facts_hash": "4bf6b4b81c96e26e",
+ "facts_hash": "7e537e236a59ded4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,7 +306,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 877,
+   ".ts": 880,
    ".sql": 553,
    ".tsx": 490,
    ".mjs": 37,
@@ -45845,7 +45845,7 @@
      "source_quality_report",
      "transferir_propriedade"
     ],
-    "deps_count": 155
+    "deps_count": 157
    },
    {
     "path": "",
@@ -45918,7 +45918,7 @@
      "auth-rate-limit"
     ],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 38
    },
    {
     "path": "/survey/:token",
@@ -45945,7 +45945,7 @@
      "submit_survey_response",
      "transferir_propriedade"
     ],
-    "deps_count": 17
+    "deps_count": 18
    }
   ],
   "edge_functions": [
@@ -49906,7 +49906,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 83309,
+   "lines": 83324,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50168,7 +50168,7 @@
   {
    "module": "src/hooks",
    "files": 176,
-   "lines": 21784,
+   "lines": 21788,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -50479,8 +50479,8 @@
   },
   {
    "module": "src/lib",
-   "files": 173,
-   "lines": 16887,
+   "files": 176,
+   "lines": 17024,
    "tables": [
     "campaigns",
     "companies",
@@ -50503,6 +50503,7 @@
     "cohort.ts: EmpresaDaCoorte, EventoDaCoorte, EventoConversao, LinhaDeCoorte, mesDaCoorte, mesesDeDiferenca",
     "companyFacets.ts: ContagemDeValor, ContagensDeEmpresas, LinhaDeEmpresa, lerContagens, contagensDeLinhas, comoFacetas",
     "companyTimeline.ts: CompanyTimelineEntry, FonteTimeline, EVENTO_CAMPANHA, montarTimeline",
+    "consoleDeErro.ts: avisarNoConsole",
     "contactTimeline.ts: TOQUE_LABEL, CONSENTIMENTO_LABEL, FonteTimelineContato, cortaTexto, montarTimelineDoContato, ultimoContato",
     "contentRecommendation.ts: DealStageKind, ContentCandidate, ContentTarget, ContentRecommendation, CATEGORIAS_POR_ETAPA, faixaDaEtapa",
     "csv-import.ts: COMPANY_IMPORT_FIELDS, CompanyImportField, normalizeHeader, suggestMapping, decodeCsv, CsvDelimiter",
@@ -50528,8 +50529,7 @@
     "exportRLSReport.ts: exportReportCSV, exportHistoryCSV, exportReportPDF, exportHistoryEntryPDF",
     "geo.ts: Ponto, distanciaKm, dentroDoRaio",
     "google-auth.ts: loginGoogleHabilitado",
-    "graficosParaPDF.ts: GraficoCapturado, tituloDoGrafico, svgParaXml, capturarGraficos",
-    "helpContent.ts: HelpCategoryId, HelpCategory, HelpArticle, HELP_CATEGORIES, HELP_ARTICLES, normalizarTermo"
+    "graficosParaPDF.ts: GraficoCapturado, tituloDoGrafico, svgParaXml, capturarGraficos"
    ],
    "docs": [
     "abaLaboratorio.ts: Abas do console tecnico que so o admin da PLATAFORMA enxerga (E093 / A-103). Sao as ferramentas que derrubam componente de proposito: Chaos, Monte Carlo, Auto-Tuner, Historico QA, Simulador de Falhas e Relatorio de Resiliencia. O admin de uma organizacao opera o dia a dia -- nao precisa de botao par …",
@@ -50578,6 +50578,7 @@
     "src/lib/cohort.ts",
     "src/lib/companyFacets.ts",
     "src/lib/companyTimeline.ts",
+    "src/lib/consoleDeErro.ts",
     "src/lib/contactTimeline.ts",
     "src/lib/contentRecommendation.ts",
     "src/lib/csv-import.ts",
@@ -50625,6 +50626,7 @@
     "src/lib/ranking.ts",
     "src/lib/redirectUriChecklist.ts",
     "src/lib/reportarErro.ts",
+    "src/lib/reportarErroNoNavegador.ts",
     "src/lib/rlsRegistry.ts",
     "src/lib/safe-next-path.ts",
     "src/lib/sanitize.ts",
@@ -50641,15 +50643,13 @@
     "src/lib/turnstile.ts",
     "src/lib/utils.ts",
     "src/lib/validarEnv.ts",
-    "src/lib/viewRegistry.ts",
-    "src/lib/visibility.ts",
-    "src/lib/workflowRunEvents.ts"
+    "src/lib/viewRegistry.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 20,
-   "lines": 3554,
+   "lines": 3555,
    "tables": [
     "automation_alerts",
     "email_accounts",
@@ -54085,7 +54085,11 @@
     "scripts/ai-context/gerar.unit.mjs"
    ],
    "DEV": [
-    "src/hooks/useRateLimit.ts"
+    "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+    "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
+    "src/hooks/useRateLimit.ts",
+    "src/lib/consoleDeErro.ts",
+    "src/lib/reportarErroNoNavegador.ts"
    ],
    "DP_SECRET_KEY": [
     "supabase/functions/sync-espelho/index.ts"
@@ -57190,6 +57194,11 @@
     "file": "src/lib/redirectUriChecklist.ts",
     "name": "CheckSeverity",
     "values": "ok | warning | error"
+   },
+   {
+    "file": "src/lib/reportarErro.ts",
+    "name": "Origem",
+    "values": "error | unhandledrejection | react | query"
    },
    {
     "file": "src/lib/social-signals.ts",
@@ -60459,6 +60468,10 @@
    {
     "file": "src/lib/companyTimeline.ts",
     "text": "Negocio fechado: so entra quando o negocio foi ganho ou perdido de fato. Sem"
+   },
+   {
+    "file": "src/lib/consoleDeErro.ts",
+    "text": "* O ADR-006 manda registrar erro no console apenas em desenvolvimento. Antes"
    },
    {
     "file": "src/lib/contactTimeline.ts",
@@ -88121,6 +88134,26 @@
    {
     "file": "src/lib/__tests__/companyTimeline.test.ts",
     "name": "diz de qual campanha veio o evento"
+   },
+   {
+    "file": "src/lib/__tests__/consoleDeErro.test.ts",
+    "name": "avisarNoConsole: erro tecnico nao chega ao cliente"
+   },
+   {
+    "file": "src/lib/__tests__/consoleDeErro.test.ts",
+    "name": "em desenvolvimento escreve no console e nao envia"
+   },
+   {
+    "file": "src/lib/__tests__/consoleDeErro.test.ts",
+    "name": "em producao nao escreve no console e envia so o motivo"
+   },
+   {
+    "file": "src/lib/__tests__/consoleDeErro.test.ts",
+    "name": "detalhe desconhecido nao vira texto solto"
+   },
+   {
+    "file": "src/lib/__tests__/consoleDeErro.test.ts",
+    "name": "sem detalhe, o rotulo vai sozinho"
    },
    {
     "file": "src/lib/__tests__/contactTimeline.test.ts",
@@ -132952,7 +132985,7 @@
   },
   "src/components/lux/CompaniesView.tsx": {
    "path": "src/components/lux/CompaniesView.tsx",
-   "lines": 735,
+   "lines": 736,
    "exports": [
     "const CompaniesView"
    ],
@@ -133664,7 +133697,7 @@
   },
   "src/components/lux/LushaIntelligenceView.tsx": {
    "path": "src/components/lux/LushaIntelligenceView.tsx",
-   "lines": 2062,
+   "lines": 2063,
    "exports": [
     "const LushaIntelligenceView"
    ],
@@ -134620,7 +134653,7 @@
   },
   "src/components/lux/WorkflowsView.tsx": {
    "path": "src/components/lux/WorkflowsView.tsx",
-   "lines": 392,
+   "lines": 393,
    "exports": [
     "const WorkflowsView"
    ],
@@ -134995,7 +135028,7 @@
   },
   "src/components/lux/__tests__/CompaniesViewDelete.test.tsx": {
    "path": "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
-   "lines": 174,
+   "lines": 179,
    "is_test": true,
    "calc_fns": [
     {
@@ -136982,7 +137015,7 @@
   },
   "src/components/lux/companies/ImportCompaniesDialog.tsx": {
    "path": "src/components/lux/companies/ImportCompaniesDialog.tsx",
-   "lines": 334,
+   "lines": 335,
    "exports": [
     "const ImportCompaniesDialog"
    ],
@@ -138828,6 +138861,9 @@
    "channels": [
     "private:${uid}:lusha-dm-history"
    ],
+   "env": [
+    "DEV"
+   ],
    "errors": [
     "Falha ao remover"
    ],
@@ -138895,7 +138931,7 @@
   },
   "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts": {
    "path": "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
-   "lines": 277,
+   "lines": 281,
    "exports": [
     "type NotifPrefs",
     "const NOTIF_PREFS_KEY",
@@ -138930,6 +138966,9 @@
      "notification_prefs"
     ]
    },
+   "env": [
+    "DEV"
+   ],
    "errors": [
     "Notificações indisponíveis",
     "Suas preferências não foram salvas — verifique suas permissões."
@@ -139757,7 +139796,7 @@
   },
   "src/components/lux/monitoring/JobDetailsSheet.tsx": {
    "path": "src/components/lux/monitoring/JobDetailsSheet.tsx",
-   "lines": 730,
+   "lines": 731,
    "exports": [
     "const JobDetailsSheet"
    ],
@@ -141619,7 +141658,7 @@
   },
   "src/components/lux/settings/AvatarUploader.tsx": {
    "path": "src/components/lux/settings/AvatarUploader.tsx",
-   "lines": 183,
+   "lines": 184,
    "exports": [
     "function AvatarUploader"
    ],
@@ -144934,7 +144973,7 @@
   },
   "src/hooks/useEmailTemplates.ts": {
    "path": "src/hooks/useEmailTemplates.ts",
-   "lines": 185,
+   "lines": 186,
    "exports": [
     "type EmailTemplate",
     "type EmailTemplateInput",
@@ -145627,7 +145666,7 @@
   },
   "src/hooks/useLushaNotifPrefs.ts": {
    "path": "src/hooks/useLushaNotifPrefs.ts",
-   "lines": 168,
+   "lines": 169,
    "exports": [
     "type LushaNotifPrefs",
     "const DEFAULT_LUSHA_NOTIF_PREFS",
@@ -146681,7 +146720,7 @@
   },
   "src/hooks/useRateLimit.ts": {
    "path": "src/hooks/useRateLimit.ts",
-   "lines": 283,
+   "lines": 284,
    "exports": [
     "function useRateLimit"
    ],
@@ -146965,7 +147004,7 @@
   },
   "src/hooks/useRevelarDecisor.ts": {
    "path": "src/hooks/useRevelarDecisor.ts",
-   "lines": 226,
+   "lines": 227,
    "exports": [
     "function traduzirErroDeRevelacao",
     "function persistirRevelado",
@@ -150254,6 +150293,19 @@
    ],
    "doc": "Timeline unificada da empresa (B3 do `docs/auditoria-planejado/02-gaps-enterprise.md`). Antes a aba \"Timeline\" do modal só mostrava a criação da empresa, o enriquecimento e os sinais de intenção — negócios, atividades do CRM, tarefas e o que aconteceu nas campanhas (enviado/aberto/clicado/respondido …"
   },
+  "src/lib/consoleDeErro.ts": {
+   "path": "src/lib/consoleDeErro.ts",
+   "lines": 45,
+   "exports": [
+    "function avisarNoConsole"
+   ],
+   "env": [
+    "DEV"
+   ],
+   "rule_comments": [
+    "* O ADR-006 manda registrar erro no console apenas em desenvolvimento. Antes"
+   ]
+  },
   "src/lib/contactTimeline.ts": {
    "path": "src/lib/contactTimeline.ts",
    "lines": 185,
@@ -151281,7 +151333,7 @@
   },
   "src/lib/graficosParaPDF.ts": {
    "path": "src/lib/graficosParaPDF.ts",
-   "lines": 94,
+   "lines": 95,
    "exports": [
     "interface GraficoCapturado",
     "function tituloDoGrafico",
@@ -151300,8 +151352,7 @@
      "name": "ESCALA",
      "value": "2"
     }
-   ],
-   "doc": "Snapshot dos gráficos para o PDF de Analytics (gap F4). Os gráficos da tela são SVG do Recharts. Para entrar no PDF eles precisam virar PNG: serializa-se o `<svg>`, desenha-se num canvas e exporta-se como data URL. O Recharts escreve `fill`/`stroke` como atributos de apresentação, então o desenho so …"
+   ]
   },
   "src/lib/helpContent.test.ts": {
    "path": "src/lib/helpContent.test.ts",
@@ -151516,7 +151567,7 @@
   },
   "src/lib/orgErrorHandler.ts": {
    "path": "src/lib/orgErrorHandler.ts",
-   "lines": 603,
+   "lines": 604,
    "exports": [
     "function registerQueryClient",
     "function viewForTable",
@@ -151715,6 +151766,7 @@
    "path": "src/lib/reportarErro.ts",
    "lines": 103,
    "exports": [
+    "type Origem",
     "function descreverErro",
     "interface ReportarErroOptions",
     "function reportarErro",
@@ -151724,6 +151776,12 @@
     "PROD",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
+   ],
+   "enums": [
+    {
+     "name": "Origem",
+     "values": "error | unhandledrejection | react | query"
+    }
    ],
    "params": [
     {
@@ -151739,6 +151797,16 @@
     "- no maximo 5 envios por carregamento e 1 por segundo, para erro em laco;"
    ],
    "uses_service_role": true
+  },
+  "src/lib/reportarErroNoNavegador.ts": {
+   "path": "src/lib/reportarErroNoNavegador.ts",
+   "lines": 34,
+   "exports": [
+    "function reportarErroNoNavegador"
+   ],
+   "env": [
+    "DEV"
+   ]
   },
   "src/lib/rlsRegistry.ts": {
    "path": "src/lib/rlsRegistry.ts",
@@ -152348,6 +152416,19 @@
     "montarTimeline ? desfecho e origem",
     "mostra o negocio fechado quando existe closed_at",
     "diz de qual campanha veio o evento"
+   ]
+  },
+  "src/lib/__tests__/consoleDeErro.test.ts": {
+   "path": "src/lib/__tests__/consoleDeErro.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "doc": "E197 (I07-11): o cliente nao ve mais detalhe tecnico no navegador. Em producao o erro vai para o coletor; em desenvolvimento continua no console.",
+   "tests": [
+    "avisarNoConsole: erro tecnico nao chega ao cliente",
+    "em desenvolvimento escreve no console e nao envia",
+    "em producao nao escreve no console e envia so o motivo",
+    "detalhe desconhecido nao vira texto solto",
+    "sem detalhe, o rotulo vai sozinho"
    ]
   },
   "src/lib/__tests__/contactTimeline.test.ts": {
@@ -154384,7 +154465,7 @@
   },
   "src/pages/SurveyResponse.tsx": {
    "path": "src/pages/SurveyResponse.tsx",
-   "lines": 218,
+   "lines": 219,
    "exports": [
     "default SurveyResponse"
    ],
@@ -173884,10 +173965,41 @@
   }
  },
  "git": {
-  "sha": "983f4955db9c18a6dd7a7b7fbcacab4a4cea70d0",
+  "sha": "e7aef6ac01b927197d6c558b3962b41a7af3eb77",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e7aef6a",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(e197): erro tecnico fora da tela do cliente + guarda do console no CI (resgate sobre a main atual) (#947)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "CHANGELOG.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "src/components/lux/CompaniesView.tsx",
+     "src/components/lux/LushaIntelligenceView.tsx",
+     "src/components/lux/WorkflowsView.tsx",
+     "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
+     "src/components/lux/companies/ImportCompaniesDialog.tsx",
+     "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+     "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
+     "src/components/lux/monitoring/JobDetailsSheet.tsx",
+     "src/components/lux/settings/AvatarUploader.tsx",
+     "src/hooks/useEmailTemplates.ts",
+     "src/hooks/useLushaNotifPrefs.ts",
+     "src/hooks/useRateLimit.ts",
+     "src/hooks/useRevelarDecisor.ts",
+     "src/lib/__tests__/consoleDeErro.test.ts",
+     "src/lib/consoleDeErro.ts",
+     "src/lib/graficosParaPDF.ts",
+     "src/lib/orgErrorHandler.ts",
+     "src/lib/reportarErro.ts",
+     "src/lib/reportarErroNoNavegador.ts",
+     "src/pages/SurveyResponse.tsx"
+    ]
+   },
    {
     "sha": "983f495",
     "date": "2026-12-30",
@@ -174339,17 +174451,6 @@
      "CHANGELOG.md",
      "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
     ]
-   },
-   {
-    "sha": "fb47d7d",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "test(e054): provar as iniciais no lugar do logo que nunca carrega (#893)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -174360,6 +174461,10 @@
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     13
+   ],
+   [
+    "src/components/lux/monitoring/JobDetailsSheet.tsx",
+    3
    ],
    [
     "scripts/automation.config.json",
@@ -174402,11 +174507,23 @@
     3
    ],
    [
-    "src/components/lux/ScrapeResultsView.tsx",
+    ".github/workflows/ci.yml",
     2
    ],
    [
-    "src/components/lux/monitoring/JobDetailsSheet.tsx",
+    "src/components/lux/CompaniesView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/LushaIntelligenceView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+    2
+   ],
+   [
+    "src/components/lux/ScrapeResultsView.tsx",
     2
    ],
    [
@@ -174415,22 +174532,6 @@
    ],
    [
     "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/circuit-breaker-alerts/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/cnpj-enrich-worker/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/conversation-intel/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/email-oauth-connect/index.ts",
     2
    ]
   ]

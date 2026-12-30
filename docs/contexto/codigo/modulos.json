@@ -107,6 +107,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "error-report",
     "workflow-engine"
    ],
    "tabelas": [
@@ -131,6 +132,8 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "DEV",
+    "PROD",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -164,7 +167,7 @@
    "modulo": "components/lux",
    "arquivos": 319,
    "testes": 150,
-   "linhas": 64811,
+   "linhas": 64821,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -734,6 +737,7 @@
     "private:${user.id}:scrape-results"
    ],
    "env": [
+    "DEV",
     "PROD",
     "VITE_APP_URL",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -1105,7 +1109,7 @@
    "modulo": "hooks",
    "arquivos": 125,
    "testes": 0,
-   "linhas": 15207,
+   "linhas": 15211,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1567,6 +1571,7 @@
     "email-poll-replies",
     "email-verify",
     "email-writer-bulk",
+    "error-report",
     "export-scrape-job",
     "gmaps-proxy",
     "hubspot-sync",
@@ -1815,6 +1820,7 @@
    ],
    "env": [
     "DEV",
+    "PROD",
     "VITE_APP_URL",
     "VITE_GOOGLE_LOGIN_ENABLED",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -2137,9 +2143,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 74,
+   "arquivos": 76,
    "testes": 9,
-   "linhas": 8010,
+   "linhas": 8091,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2531,6 +2537,7 @@
     "private:${user.id}:scrape-results"
    ],
    "env": [
+    "DEV",
     "PROD",
     "VITE_APP_URL",
     "VITE_GOOGLE_LOGIN_ENABLED",
@@ -2603,7 +2610,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 56,
+   "testes": 57,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -2896,7 +2903,7 @@
    "modulo": "pages",
    "arquivos": 15,
    "testes": 1,
-   "linhas": 3132,
+   "linhas": 3133,
    "itens_menu": [
     "Central de Ajuda",
     "Empresas (Admin)",
