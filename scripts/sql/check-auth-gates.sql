@@ -1446,7 +1446,7 @@ BEGIN
   IF has_function_privilege('anon', 'public.registrar_tentativa_login(text,text,text,boolean,boolean)', 'EXECUTE')
      OR has_function_privilege('authenticated', 'public.registrar_tentativa_login(text,text,text,boolean,boolean)', 'EXECUTE')
      OR has_function_privilege('authenticated', 'public.conciliar_tentativas_login()', 'EXECUTE')
-     OR has_function_privilege('anon', 'public.read_login_attempts(uuid,integer,text,integer)', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.read_login_attempts(uuid,integer,text,integer,integer)', 'EXECUTE')
      OR has_table_privilege('anon', 'public.login_attempts', 'SELECT')
      OR has_table_privilege('authenticated', 'public.login_attempts', 'SELECT') THEN
     RAISE EXCEPTION 'FALHOU 26i: visitante ou usuario comum alcanca o registro de login direto';

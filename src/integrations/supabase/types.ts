@@ -8360,6 +8360,7 @@ export type Database = {
       }
       read_login_attempts: {
         Args: {
+          _deslocamento?: number
           _horas?: number
           _limite?: number
           _org_id: string
