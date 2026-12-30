@@ -106,7 +106,7 @@
    "test:reaper-dlq": "bash scripts/check-reaper-dlq.sh",
    "test:watch": "vitest"
   },
-  "dependencias": 63,
+  "dependencias": 65,
   "dev_dependencias": 30,
   "principais": {
    "@supabase/supabase-js": "^2.120.1",

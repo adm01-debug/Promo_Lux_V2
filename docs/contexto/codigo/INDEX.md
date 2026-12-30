@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f36ea418b7c1fb9109b1b2d9c1efc8a42dd2f9f3` (2026-12-30T21:41:38Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fcfa400c72857e2a5ad9959fa660d9b606684924` (2026-12-30T20:49:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -302,8 +302,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:34, supabase/functions/_shared/__tests__/lusha-client.test.ts:37
 
 ## Grafo de código (graphify)
-- 13808 nós · 30389 arestas · 1206 comunidades · grafo do commit `f36ea418`
-- comunidades maiores: react (257), badge.tsx (239), ref_https (208), ref_node_fs (156), cn (130), vitest (124), oracle-search-decisors/index.ts (119), withOrg.ts (118), fetchComPrazo (110), use-toast.ts (105), LushaIntelligenceView.tsx (99), framer-motion (98)
+- 13814 nós · 30395 arestas · 1216 comunidades · grafo do commit `fcfa400c`
+- comunidades maiores: useActiveOrganization (381), lucide-react (349), react (321), LushaIntelligenceView.tsx (171), ref_node_fs (158), vitest (144), cn (143), ref_https (140), tooltip.tsx (112), fetchComPrazo (107), DataError (105), erro-resposta.ts (104)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -315,9 +315,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (16)
 - src/components/lux/CompanyDetailModal.tsx (16)
 - src/components/lux/LushaIntelligenceView.tsx (16)
+- package-lock.json (15)
+- package.json (15)
 - docs/auditoria-planejado/08-reverificacao-2026-12-05.md (14)
-- package-lock.json (14)
-- package.json (14)
 - supabase/functions/gmaps-proxy/index.ts (14)
 - supabase/functions/workflow-engine/execucao.ts (13)
 - supabase/functions/workflow-engine/index.ts (13)
@@ -446,6 +446,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-30 `fcfa400` fix(deps): sobe ws e js-yaml que quebram o portao de auditoria (#954)
 - 2026-12-30 `f36ea41` fix(banco): arquivos de desfazer das entregas 936, 937 e 938 (#951)
 - 2026-12-30 `ab73369` fix(banco): desfazer da E156 no lugar que a CI confere (#952)
 - 2026-12-30 `e7aef6a` fix(e197): erro tecnico fora da tela do cliente + guarda do console no CI (resgate sobre a main atual) (#947)
@@ -460,7 +461,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `bc21971` fix(motor): fase do workflow resolve a ordem dos passos (#922)
 - 2026-12-29 `2817ef4` infra(ci): deploy da main nao cancela run que espera aprovacao (E108) (#921)
 - 2026-12-29 `29399b7` feat(edge): erro da funcao do servidor no mesmo painel do erro de tela (E156) (#918)
-- 2026-12-29 `8a0e618` chore(plano): marcar E152, E153, E154 e E155 como concluidas (#917)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

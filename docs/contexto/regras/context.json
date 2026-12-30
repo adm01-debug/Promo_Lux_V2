@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "f36ea418b7c1fb9109b1b2d9c1efc8a42dd2f9f3",
+  "sha": "fcfa400c72857e2a5ad9959fa660d9b606684924",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-30 21:50 UTC",
+  "generated_at": "2026-12-30 23:50 UTC",
   "files_total": 2292,
   "code_files": 1977,
   "code_lines": 282595
@@ -174247,10 +174247,20 @@
   }
  },
  "git": {
-  "sha": "f36ea418b7c1fb9109b1b2d9c1efc8a42dd2f9f3",
+  "sha": "fcfa400c72857e2a5ad9959fa660d9b606684924",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "fcfa400",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(deps): sobe ws e js-yaml que quebram o portao de auditoria (#954)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "f36ea41",
     "date": "2026-12-30",
@@ -174725,24 +174735,12 @@
      "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
      "src/components/lux/companies/companyListFilters.ts"
     ]
-   },
-   {
-    "sha": "73bb276",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "refactor(lusha): E087 — busca avulsa e Oráculo usam o mesmo cliente HTTP (#900)",
-    "files": [
-     "CHANGELOG.md",
-     "supabase/functions/_shared/__tests__/lusha-client.test.ts",
-     "supabase/functions/_shared/lusha-client.ts",
-     "supabase/functions/lusha-search/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    23
+    22
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -174789,10 +174787,6 @@
     3
    ],
    [
-    "supabase/functions/lusha-search/index.ts",
-    3
-   ],
-   [
     ".github/workflows/ci.yml",
     2
    ],
@@ -174818,6 +174812,10 @@
    ],
    [
     "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/circuit-breaker-alerts/index.ts",
     2
    ]
   ]

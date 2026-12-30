@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f36ea418b7c1fb9109b1b2d9c1efc8a42dd2f9f3",
+  "commit": "fcfa400c72857e2a5ad9959fa660d9b606684924",
   "branch": "main",
-  "data_commit": "2026-12-30T21:41:38Z",
+  "data_commit": "2026-12-30T20:49:31-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "fcfa400",
+    "data": "2026-12-30",
+    "assunto": "fix(deps): sobe ws e js-yaml que quebram o portao de auditoria (#954)"
+   },
    {
     "sha": "f36ea41",
     "data": "2026-12-30",
@@ -126,18 +131,13 @@
     "sha": "9a830db",
     "data": "2026-12-29",
     "assunto": "refactor(edge): cliente único do CNPJá nas duas funções (E088) (#899)"
-   },
-   {
-    "sha": "4eb3a68",
-    "data": "2026-12-29",
-    "assunto": "feat(monitoring): cancelar e tentar novamente chegam à busca real (E039) (#889)"
    }
   ],
   "arquivos_mudados_7d": 851,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1165
+    "mudancas": 1164
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -226,15 +226,15 @@
     "mudancas": 16
    },
    {
-    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    "mudancas": 14
-   },
-   {
     "arquivo": "package-lock.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "package.json",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 14
    },
    {
