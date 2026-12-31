@@ -59,7 +59,7 @@
 | A-061 | Busca comum da Lusha não registra consumo | E058 | – |
 | A-062 | Relatório agendado ainda não sai por falta de conta de (…) | E068, E069 | D03 |
 | A-063 | Teto de crédito não cobre a busca comum nem o LeadContact | E059, E060, E061 | D02 |
-| A-066 | Editor e motor de automação ainda desalinhados | E040, E041 | – |
+| A-066 | Editor e motor de automação ainda desalinhados | E040, E041 | resolvido: `workflow-phases.ts` so roda todas as fases com `steps` vazio ou formato antigo e nao roda nenhuma em fluxo so de acao/search/segment; `workflow-steps.ts` trata `source`/`search`/`segment` como etapa interna e `action` como passo interno, e `avaliarCondicao` resolve `has_contact` (e-mail ou telefone preenchido); testes `workflow-phases.test.ts` 11 + `workflow-steps.test.ts` 45 = 56 verdes (inclui modelo t2); PR #994 |
 | A-067 | Campanhas nunca enviaram: falta conta de e-mail e texto | E068, E071 | D03, D04 |
 | A-068 | Webhook só dispara para mudanças feitas pelo próprio criador | E074 | – |
 | A-070 | Sondagem de caixa de e-mail nunca comprovada em produção | E072 | D20 |
