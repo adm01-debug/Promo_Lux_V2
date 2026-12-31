@@ -31,6 +31,7 @@ sem tocar no CHANGELOG.
 - **Funil proprio: aviso corrigido e coberto por teste**: o texto de confirmacao de envio ao CRM voltou a acento correto (`já`) e o `useCrmPull`/`useOraclePushCrm` passam a ter testes proprios (8 casos). PR #975.
 
 - **Rastro de exportacao de planilha (E177/E090)**: todo download de CSV (Execucoes, DLQ, Resiliencia, Monitoramento) e o Excel multi-aba do Analytics passam a gravar em `audit_logs` quem exportou, de qual tela e quantas linhas, pela funcao `registrar_exportacao` que existia sem chamador. Falha de auditoria nao impede o download. PR #965.
+- **Testes resgatados das branches excluídas**: o centro do raio no mapa e a recusa da exclusão de tarefa voltam a ter cobertura; `docs/auditoria-branches-261231.md` ganhou a revisão das exclusões.
 - **Buscar avaliações pela ficha da empresa**: na aba Google, a empresa sem avaliações ganhou um botão que abre a raspagem do Google Maps já preenchida com ela e com "Reviews individuais" ligado. O botão existia no código, mas nunca aparecia.
 - **"Receita por canal" conta campanhas de e-mail e mensagens de WhatsApp/SMS**: antes só ligação, reunião e e-mail registrados no negócio entravam. A mensagem chega à empresa pelo telefone dela ou de um contato; número repetido em duas empresas fica de fora (E104).
 - **Tela da Lusha usa de fato as peças separadas**: o cartão de busca por domínio, o histórico e os avisos de fim de busca tinham sido extraídos e testados, mas a tela seguia com cópias próprias. Agora existe uma versão só de cada, sem mudança para quem usa (E109/E110).

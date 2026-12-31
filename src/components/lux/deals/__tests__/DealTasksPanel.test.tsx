@@ -7,6 +7,8 @@ const estado = vi.hoisted(() => ({
   baixarIcs: vi.fn(),
   invoke: vi.fn(),
   toast: vi.fn(),
+  deleteTask: vi.fn(),
+  confirmar: vi.fn(async () => false),
 }));
 
 vi.mock("@/lib/ical", () => ({ baixarIcs: estado.baixarIcs }));
@@ -20,7 +22,7 @@ vi.mock("@/hooks/useDeals", () => ({
     data: estado.tarefas,
     createTask: { mutateAsync: vi.fn(), isPending: false },
     toggleTask: { mutate: vi.fn() },
-    deleteTask: { mutate: vi.fn() },
+    deleteTask: { mutate: estado.deleteTask },
     snoozeTask: { mutate: vi.fn() },
   }),
 }));
@@ -30,7 +32,7 @@ vi.mock("@/contexts/active-org-context", () => ({
   useActiveOrganization: () => ({ activeOrgId: "org-1" }),
 }));
 vi.mock("@/contexts/auth-context", () => ({ useAuth: () => ({ user: { id: "user-1" } }) }));
-vi.mock("@/hooks/confirm-context", () => ({ useConfirm: () => vi.fn().mockResolvedValue(false) }));
+vi.mock("@/hooks/confirm-context", () => ({ useConfirm: () => estado.confirmar }));
 
 const tarefaBase = {
   id: "task-1",
@@ -48,10 +50,21 @@ beforeEach(() => {
   estado.baixarIcs.mockClear();
   estado.invoke.mockReset();
   estado.toast.mockClear();
+  estado.deleteTask.mockClear();
+  estado.confirmar.mockClear();
   estado.tarefas = [];
 });
 
 describe("DealTasksPanel", () => {
+  it("recusar a confirmacao nao apaga a tarefa", async () => {
+    estado.tarefas = [tarefaBase];
+    render(<DealTasksPanel dealId="deal-1" />);
+    fireEvent.click(screen.getByLabelText(/^Excluir tarefa/));
+    await waitFor(() => expect(estado.confirmar).toHaveBeenCalled());
+    await Promise.resolve();
+    expect(estado.deleteTask).not.toHaveBeenCalled();
+  });
+
   it("oferece adicionar ao calendario a tarefa com vencimento", () => {
     estado.tarefas = [tarefaBase];
     render(<DealTasksPanel dealId="deal-1" />);
