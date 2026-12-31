@@ -1,12 +1,15 @@
 -- Desfazer de BASE do resgate das PRs 867/868/869/898: as policies e os corpos de funcao que
 -- voltam ao estado anterior. As 11 migrations da E936 (E011, E014, E018, E034, E021, E022, E132,
 -- E145, E148, E169 e E177) tiveram o desfazer dividido por assunto; os demais moram ao lado:
+--   20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql (E014)
 --   20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql        (E018)
 --   20261227140034_notificacao_de_automacao_cabe_no_sino_e034.volta.sql (E034)
+--   20261227140500_preenche_empresa_dos_registros_sem_dono_e021.volta.sql (E021)
 --   20261227140520_empresa_obrigatoria_nos_registros_novos_e022.volta.sql (E022)
 --   20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.volta.sql (E132)
 --   20261227140600_auth_uid_uma_vez_por_consulta_e145.volta.sql      (E145)
 --   20261227140620_visoes_de_diagnostico_com_acento_correto_e148.volta.sql (E148)
+--   20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql (E169)
 --   20261227140700_registra_quem_exportou_planilha_e177.volta.sql    (E177)
 --
 -- Este arquivo nao apaga nada: nao tem DROP TABLE, DROP COLUMN nem DELETE. As policies sao
@@ -240,17 +243,15 @@ BEGIN
   RETURN v_row;
 END;
 $function$;
-CREATE OR REPLACE FUNCTION public.archive_cron_http_results()
- RETURNS integer
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public', 'pg_temp'
-AS $function$
+create or replace function public.archive_cron_http_results()
+returns integer
+language plpgsql
+security definer
+set search_path to 'public', 'pg_temp'
+as $function$
 declare
   v_linhas integer := 0;
   v_falha  record;
-  v_org    uuid;
-  v_admin  uuid;
 begin
   if to_regclass('net._http_response') is null then
     raise notice 'pg_net ausente: nada a arquivar';
@@ -276,22 +277,26 @@ begin
     join cron.job j on j.jobid = x.jobid
     cross join janela w
     where x.start_time between w.de and w.ate
+      -- E132: por horario so quem chama net.http_* sem passar por chamar_edge.
+      and j.command ~* 'net\.http_'
   )
   insert into public.cron_http_archive
     (response_id, jobid, jobname, status_code, timed_out, error_msg, response_created)
   select
     r.id,
-    d.jobid,
-    d.jobname,
+    case when p.request_id is null then d.jobid else p.jobid end,
+    coalesce(p.jobname, d.jobname),
     r.status_code,
     coalesce(r.timed_out, false),
     r.error_msg,
     r.created
   from net._http_response r
+  left join public.cron_http_pedidos p on p.request_id = r.id
   left join lateral (
     select x.jobid, x.jobname
     from runs x
-    where x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'
+    where p.request_id is null
+      and x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'
     order by abs(extract(epoch from (x.start_time - r.created)))
     limit 1
   ) d on true
@@ -302,56 +307,92 @@ begin
 
   delete from public.cron_http_archive
   where response_created < now() - interval '7 days';
+  delete from public.cron_http_pedidos
+  where created_at < now() - interval '7 days';
 
   for v_falha in
-    select a.jobname,
-           count(*)              as chamadas,
-           max(a.status_code)    as pior_status,
-           bool_or(a.timed_out)  as teve_timeout
-    from public.cron_http_archive a
-    where a.response_created > now() - interval '15 minutes'
-      and (a.status_code >= 500 or a.timed_out)
-    group by a.jobname
+    -- Recusa ou erro de HTTP, tempo esgotado e falha de conexao (sem status).
+    select 'cron_http_error'::text as kind,
+           a.jobname,
+           null::bigint as runid,
+           interval '1 hour' as silencio,
+           'Edge function agendada falhando'::text as titulo,
+           format(
+             '%s: %s chamada(s) com %s nos ultimos 15 min.',
+             coalesce(a.jobname, 'chamada sem rotina identificada'),
+             count(*),
+             case
+               when bool_or(a.timed_out) then 'timeout'
+               when max(a.status_code) is null then 'falha de conexao'
+               else 'HTTP ' || max(a.status_code)::text
+             end
+           ) as mensagem,
+           jsonb_build_object(
+             'status_code', max(a.status_code),
+             'timed_out', bool_or(a.timed_out),
+             'calls', count(*)
+           ) as extra
+      from public.cron_http_archive a
+     where a.response_created > now() - interval '15 minutes'
+       and (a.status_code is null or a.status_code >= 400 or a.timed_out)
+     group by a.jobname
+    union all
+    -- Rotina ativa cuja ultima execucao terminada falhou.
+    select 'cron_run_failed',
+           j.jobname,
+           u.falhou,
+           interval '12 hours',
+           'Rotina agendada com erro',
+           format('%s: a ultima execucao terminou com erro no banco.',
+                  coalesce(j.jobname, 'job ' || j.jobid)),
+           jsonb_build_object('jobid', j.jobid, 'runid', u.falhou)
+      from (
+        select d.jobid,
+               max(d.runid) filter (where d.status = 'failed')    as falhou,
+               max(d.runid) filter (where d.status = 'succeeded') as ok
+          from cron.job_run_details d
+         group by d.jobid
+      ) u
+      join cron.job j on j.jobid = u.jobid and j.active
+     where u.falhou > coalesce(u.ok, 0)
   loop
     if exists (
       select 1
       from public.notifications n
-      where n.metadata->>'kind' = 'cron_http_error'
+      where n.metadata->>'kind' = v_falha.kind
         and coalesce(n.metadata->>'jobname', '') = coalesce(v_falha.jobname, '')
-        and n.created_at > now() - interval '1 hour'
+        and (n.created_at > now() - v_falha.silencio
+             or n.metadata->>'runid' = v_falha.runid::text)
     ) then
       continue;
     end if;
 
-    for v_org in
-      select organization_id from public.api_latency_alert_settings where enabled
-    loop
-      for v_admin in
-        select user_id from public.organization_members
-        where organization_id = v_org and role = 'admin'
-      loop
-        insert into public.notifications (user_id, organization_id, type, title, message, metadata)
-        values (
-          v_admin,
-          v_org,
-          'system',
-          'Edge function agendada falhando',
-          format(
-            '%s: %s chamada(s) com %s nos ultimos 15 min.',
-            coalesce(v_falha.jobname, 'job sem correlacao de horario'),
-            v_falha.chamadas,
-            case when v_falha.teve_timeout then 'timeout' else 'HTTP ' || coalesce(v_falha.pior_status::text, '?') end
-          ),
-          jsonb_build_object(
-            'kind', 'cron_http_error',
-            'jobname', v_falha.jobname,
-            'status_code', v_falha.pior_status,
-            'timed_out', v_falha.teve_timeout,
-            'calls', v_falha.chamadas
-          )
-        );
-      end loop;
-    end loop;
+    insert into public.notifications (user_id, organization_id, type, title, message, metadata)
+    select d.user_id,
+           d.organization_id,
+           'system',
+           v_falha.titulo,
+           v_falha.mensagem,
+           v_falha.extra || jsonb_build_object('kind', v_falha.kind, 'jobname', v_falha.jobname)
+    from (
+      select m.user_id, m.organization_id
+        from public.api_latency_alert_settings s
+        join public.organization_members m
+          on m.organization_id = s.organization_id and m.role = 'admin'
+       where s.enabled
+      union all
+      select ur.user_id, v.organization_id
+        from public.user_roles ur
+       cross join lateral (
+         select m.organization_id
+           from public.organization_members m
+          where m.user_id = ur.user_id and m.deleted_at is null and m.scim_active
+          order by m.created_at
+          limit 1
+       ) v
+       where ur.role = 'admin'
+         and not exists (select 1 from public.api_latency_alert_settings where enabled)
+    ) d;
   end loop;
 
   return v_linhas;
@@ -1840,54 +1881,91 @@ begin
   return v_row;
 end;
 $function$;
+DROP POLICY IF EXISTS "Actor view own orgless audit logs" ON public.audit_logs;
 CREATE POLICY "Actor view own orgless audit logs" ON public.audit_logs AS PERMISSIVE FOR SELECT TO authenticated USING (((organization_id IS NULL) AND (actor_id = auth.uid())));
+DROP POLICY IF EXISTS "Admins view audit logs" ON public.audit_logs;
 CREATE POLICY "Admins view audit logs" ON public.audit_logs AS PERMISSIVE FOR SELECT TO public USING (((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text)));
+DROP POLICY IF EXISTS "Admins view org audit logs" ON public.audit_logs;
 CREATE POLICY "Admins view org audit logs" ON public.audit_logs AS PERMISSIVE FOR SELECT TO public USING (((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text)));
+DROP POLICY IF EXISTS "Users can delete automation steps for their organization" ON public.automation_steps;
 CREATE POLICY "Users can delete automation steps for their organization" ON public.automation_steps AS PERMISSIVE FOR DELETE TO public USING ((organization_id IN ( SELECT organization_members.organization_id
    FROM organization_members
   WHERE (organization_members.user_id = auth.uid()))));
+DROP POLICY IF EXISTS "Users can insert automation steps for their organization" ON public.automation_steps;
 CREATE POLICY "Users can insert automation steps for their organization" ON public.automation_steps AS PERMISSIVE FOR INSERT TO public WITH CHECK ((organization_id IN ( SELECT organization_members.organization_id
    FROM organization_members
   WHERE (organization_members.user_id = auth.uid()))));
+DROP POLICY IF EXISTS "Users can update automation steps for their organization" ON public.automation_steps;
 CREATE POLICY "Users can update automation steps for their organization" ON public.automation_steps AS PERMISSIVE FOR UPDATE TO public USING ((organization_id IN ( SELECT organization_members.organization_id
    FROM organization_members
   WHERE (organization_members.user_id = auth.uid()))));
+DROP POLICY IF EXISTS bi_embed_tokens_admin_delete ON public.bi_embed_tokens;
 CREATE POLICY bi_embed_tokens_admin_delete ON public.bi_embed_tokens AS PERMISSIVE FOR DELETE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS bi_embed_tokens_admin_insert ON public.bi_embed_tokens;
 CREATE POLICY bi_embed_tokens_admin_insert ON public.bi_embed_tokens AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK ((has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (created_by = auth.uid())));
+DROP POLICY IF EXISTS bi_embed_tokens_admin_update ON public.bi_embed_tokens;
 CREATE POLICY bi_embed_tokens_admin_update ON public.bi_embed_tokens AS PERMISSIVE FOR UPDATE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role)) WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Matriz permite apagar companies" ON public.companies;
 CREATE POLICY "Matriz permite apagar companies" ON public.companies AS PERMISSIVE FOR DELETE TO authenticated USING (has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text));
+DROP POLICY IF EXISTS "Matriz permite atualizar companies" ON public.companies;
 CREATE POLICY "Matriz permite atualizar companies" ON public.companies AS PERMISSIVE FOR UPDATE TO authenticated USING (has_permission(organization_id, auth.uid(), 'companies'::text, 'update'::text)) WITH CHECK ((has_permission(organization_id, auth.uid(), 'companies'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text))));
+DROP POLICY IF EXISTS "Matriz permite inserir companies" ON public.companies;
 CREATE POLICY "Matriz permite inserir companies" ON public.companies AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (has_permission(organization_id, auth.uid(), 'companies'::text, 'create'::text));
+DROP POLICY IF EXISTS "Members view companies" ON public.companies;
 CREATE POLICY "Members view companies" ON public.companies AS PERMISSIVE FOR SELECT TO authenticated USING (((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND pode_ver_registro(visibility, user_id, organization_id)));
+DROP POLICY IF EXISTS "Quem pode excluir enxerga a lixeira de companies" ON public.companies;
 CREATE POLICY "Quem pode excluir enxerga a lixeira de companies" ON public.companies AS PERMISSIVE FOR SELECT TO authenticated USING (((deleted_at IS NOT NULL) AND (has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role))));
+DROP POLICY IF EXISTS "org members delete ig queue" ON public.instagram_scrape_queue;
 CREATE POLICY "org members delete ig queue" ON public.instagram_scrape_queue AS PERMISSIVE FOR DELETE TO authenticated USING ((organization_id IN ( SELECT organization_members.organization_id
    FROM organization_members
   WHERE (organization_members.user_id = auth.uid()))));
+DROP POLICY IF EXISTS "org members update ig queue" ON public.instagram_scrape_queue;
 CREATE POLICY "org members update ig queue" ON public.instagram_scrape_queue AS PERMISSIVE FOR UPDATE TO authenticated USING ((organization_id IN ( SELECT organization_members.organization_id
    FROM organization_members
   WHERE (organization_members.user_id = auth.uid()))));
+DROP POLICY IF EXISTS "org members write ig queue" ON public.instagram_scrape_queue;
 CREATE POLICY "org members write ig queue" ON public.instagram_scrape_queue AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK ((organization_id IN ( SELECT organization_members.organization_id
    FROM organization_members
   WHERE (organization_members.user_id = auth.uid()))));
+DROP POLICY IF EXISTS "Users can delete own notifications" ON public.notifications;
 CREATE POLICY "Users can delete own notifications" ON public.notifications AS PERMISSIVE FOR DELETE TO authenticated USING ((user_id = auth.uid()));
+DROP POLICY IF EXISTS "Users can insert own notifications" ON public.notifications;
 CREATE POLICY "Users can insert own notifications" ON public.notifications AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK ((user_id = auth.uid()));
+DROP POLICY IF EXISTS "Users can update own notifications" ON public.notifications;
 CREATE POLICY "Users can update own notifications" ON public.notifications AS PERMISSIVE FOR UPDATE TO authenticated USING ((user_id = auth.uid())) WITH CHECK ((user_id = auth.uid()));
+DROP POLICY IF EXISTS "Users can view own notifications" ON public.notifications;
 CREATE POLICY "Users can view own notifications" ON public.notifications AS PERMISSIVE FOR SELECT TO authenticated USING ((user_id = auth.uid()));
+DROP POLICY IF EXISTS "admins can manage integrations" ON public.org_integrations;
 CREATE POLICY "admins can manage integrations" ON public.org_integrations AS PERMISSIVE FOR ALL TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role)) WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Admins delete role_permissions" ON public.role_permissions;
 CREATE POLICY "Admins delete role_permissions" ON public.role_permissions AS PERMISSIVE FOR DELETE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Admins insert role_permissions" ON public.role_permissions;
 CREATE POLICY "Admins insert role_permissions" ON public.role_permissions AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Admins update role_permissions" ON public.role_permissions;
 CREATE POLICY "Admins update role_permissions" ON public.role_permissions AS PERMISSIVE FOR UPDATE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role)) WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Admins delete scrape_results" ON public.scrape_results;
 CREATE POLICY "Admins delete scrape_results" ON public.scrape_results AS PERMISSIVE FOR DELETE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Members insert scrape_results" ON public.scrape_results;
 CREATE POLICY "Members insert scrape_results" ON public.scrape_results AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (is_org_member(organization_id, auth.uid()));
+DROP POLICY IF EXISTS "Members view scrape_results" ON public.scrape_results;
 CREATE POLICY "Members view scrape_results" ON public.scrape_results AS PERMISSIVE FOR SELECT TO authenticated USING (is_org_member(organization_id, auth.uid()));
+DROP POLICY IF EXISTS "SDR+ update scrape_results" ON public.scrape_results;
 CREATE POLICY "SDR+ update scrape_results" ON public.scrape_results AS PERMISSIVE FOR UPDATE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'sdr'::app_role)) WITH CHECK (has_org_role(organization_id, auth.uid(), 'sdr'::app_role));
+DROP POLICY IF EXISTS "Users can delete own scrape_results" ON public.scrape_results;
 CREATE POLICY "Users can delete own scrape_results" ON public.scrape_results AS PERMISSIVE FOR DELETE TO authenticated USING ((user_id = auth.uid()));
+DROP POLICY IF EXISTS "Matriz permite apagar stakeholders" ON public.stakeholders;
 CREATE POLICY "Matriz permite apagar stakeholders" ON public.stakeholders AS PERMISSIVE FOR DELETE TO authenticated USING (has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'delete'::text));
+DROP POLICY IF EXISTS "Matriz permite atualizar stakeholders" ON public.stakeholders;
 CREATE POLICY "Matriz permite atualizar stakeholders" ON public.stakeholders AS PERMISSIVE FOR UPDATE TO authenticated USING (has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'update'::text)) WITH CHECK ((has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'delete'::text))));
+DROP POLICY IF EXISTS "Matriz permite inserir stakeholders" ON public.stakeholders;
 CREATE POLICY "Matriz permite inserir stakeholders" ON public.stakeholders AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'create'::text));
+DROP POLICY IF EXISTS "Members view stakeholders" ON public.stakeholders;
 CREATE POLICY "Members view stakeholders" ON public.stakeholders AS PERMISSIVE FOR SELECT TO authenticated USING ((is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL)));
+DROP POLICY IF EXISTS "Admins delete webhooks" ON public.webhooks;
 CREATE POLICY "Admins delete webhooks" ON public.webhooks AS PERMISSIVE FOR DELETE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Admins insert webhooks" ON public.webhooks;
 CREATE POLICY "Admins insert webhooks" ON public.webhooks AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Admins update webhooks" ON public.webhooks;
 CREATE POLICY "Admins update webhooks" ON public.webhooks AS PERMISSIVE FOR UPDATE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role)) WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
 -- 1) as 5 colunas da E022 voltam a aceitar nulo
 ALTER TABLE IF EXISTS public.bulk_imports       ALTER COLUMN organization_id DROP NOT NULL;
@@ -1907,44 +1985,11 @@ ALTER TABLE IF EXISTS public.scheduled_reports  DROP CONSTRAINT IF EXISTS schedu
 -- 3) as duas visoes recriadas no corpo acima; nada a fazer aqui.
 
 
--- 4) as 6 policies que a E014 retirou voltam com o texto original das migrations que as criaram.
-DROP POLICY IF EXISTS "Users can insert automation steps for their organization" ON public.automation_steps;
-CREATE POLICY "Users can insert automation steps for their organization" ON public.automation_steps
-  FOR INSERT TO public
-  WITH CHECK (organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid()));
-DROP POLICY IF EXISTS "Users can update automation steps for their organization" ON public.automation_steps;
-CREATE POLICY "Users can update automation steps for their organization" ON public.automation_steps
-  FOR UPDATE TO public
-  USING (organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid()));
-DROP POLICY IF EXISTS "Users can delete automation steps for their organization" ON public.automation_steps;
-CREATE POLICY "Users can delete automation steps for their organization" ON public.automation_steps
-  FOR DELETE TO public
-  USING (organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid()));
-DROP POLICY IF EXISTS "org members read ig queue" ON public.instagram_scrape_queue;
-CREATE POLICY "org members read ig queue" ON public.instagram_scrape_queue
-  FOR SELECT TO authenticated
-  USING (organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid()));
-DROP POLICY IF EXISTS "org members write ig queue" ON public.instagram_scrape_queue;
-CREATE POLICY "org members write ig queue" ON public.instagram_scrape_queue
-  FOR INSERT TO authenticated
-  WITH CHECK (organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid()));
-DROP POLICY IF EXISTS "org members update ig queue" ON public.instagram_scrape_queue;
-CREATE POLICY "org members update ig queue" ON public.instagram_scrape_queue
-  FOR UPDATE TO authenticated
-  USING (organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid()));
-DROP POLICY IF EXISTS "org members delete ig queue" ON public.instagram_scrape_queue;
-CREATE POLICY "org members delete ig queue" ON public.instagram_scrape_queue
-  FOR DELETE TO authenticated
-  USING (organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid()));
+-- 4) as policies que a E014 retirou moram no arquivo proprio:
+--    20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql
+--    (recriar aqui tambem fazia o segundo teste ver mudanca de novo a cada volta)
 
--- 5) as 3 policies da automation_steps que a E014 tambem retirou, e a policy unica de
---    org_integrations: a recriacao literal delas ja vem no corpo acima (rascunho).
-
--- 6) a funcao company_facet_counts nao pertence a este pacote; os 4 ajudantes de
---    novidades e papeis voltam com o corpo literal da migration que os criou (acima).
-
--- 5) as 3 policies da automation_steps que a E014 tambem retirou, e a policy unica de
---    org_integrations: a recriacao literal delas ja vem no corpo acima (rascunho).
+-- 5) as 5 colunas e as 5 restricoes da E022 voltam acima, no item 1.
 
 -- 6) a funcao company_facet_counts nao pertence a este pacote; os 4 ajudantes de
 --    novidades e papeis voltam com o corpo literal da migration que os criou (acima).

@@ -11,5 +11,6 @@ BEGIN
   END IF;
 END $g$;
 ALTER TABLE public.notifications DROP CONSTRAINT IF EXISTS notifications_type_check;
-  ADD CONSTRAINT notifications_type_check
+ALTER TABLE public.notifications ADD CONSTRAINT notifications_type_check
+  CHECK (type IN ('system', 'signal', 'scrape', 'enrichment', 'discovery', 'task_due'));
 COMMIT;
