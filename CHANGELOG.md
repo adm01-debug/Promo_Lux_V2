@@ -27,6 +27,7 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 - **Histórico do contato volta completo**: ao abrir um contato, a tela mostra o aviso "Não contatar" (descadastro, consentimento revogado ou e-mail devolvido), o erro de leitura, os totais de campanhas e negócios, o último toque e o nome do negócio em cada atividade. A versão completa existia no código e a tela usava uma mais simples (E100).
+- **Raspagem e CNPJa nao mostram mais dado falso (E427)**: job cujo provedor externo concluia era marcado `completed` sem reconciliar `results_count` — o painel dizia "0 resultados" com 3.245 resultados ja gravados em 168 jobs. Agora o contador e reconciliado ao concluir. E o robo da fila de CNPJ consultava com mascara (`11.222.333/0001-81`) e o CNPJa recusava 100% dos itens (`taxId must obey cnpj`); passa a consultar com 14 digitos e item invalido e encerrado como `cnpj_invalido` sem gastar chamada.
 - **Frescor do apply em CI**: o `check-run-freshness.sh` passa a comparar apenas `supabase/migrations` (commit de documento ou de tela nao derruba mais a aplicacao) e o run superado termina vermelho em vez de verde em silencio. PR #975.
 - **Funil proprio: aviso corrigido e coberto por teste**: o texto de confirmacao de envio ao CRM voltou a acento correto (`já`) e o `useCrmPull`/`useOraclePushCrm` passam a ter testes proprios (8 casos). PR #975.
 

@@ -24,6 +24,10 @@ interface QueueRow {
 }
 
 const formatCnpj = (c: string) => c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5");
+// E427: itens antigos da fila guardavam o CNPJ COM mascara e o CNPJá recusa
+// (`taxId must be a string that obeys cnpj`): 21 itens falharam 100% assim.
+// A fila so aceita 14 digitos para consultar, gravar cache e chavear.
+const onlyDigits = (c: string | null | undefined) => (c ?? "").replace(/\D/g, "");
 function formatCnaeCode(id?: number): string | null {
   if (!id) return null;
   const s = String(id).padStart(7, "0");
@@ -128,11 +132,21 @@ Deno.serve(async (req) => {
       }
 
       try {
-        const res = await callProvider(job.cnpj, useAuth);
+        const cnpjDigits = onlyDigits(job.cnpj);
+        if (cnpjDigits.length !== 14) {
+          await admin.from("cnpj_enrich_queue").update({
+            status: "failed",
+            last_error: "cnpj_invalido",
+            source,
+          }).eq("id", job.id);
+          summary.failed++;
+          continue;
+        }
+        const res = await callProvider(cnpjDigits, useAuth);
 
         if (res.status === 404) {
           await admin.from("cnpj_enrich_cache").upsert({
-            cnpj: job.cnpj, source, status: "not_found", payload: null,
+            cnpj: cnpjDigits, source, status: "not_found", payload: null,
             expires_at: new Date(Date.now() + TTL_NOT_FOUND_MS).toISOString(),
           });
           await admin.from("cnpj_enrich_queue").update({
@@ -175,9 +189,9 @@ Deno.serve(async (req) => {
         }
 
         const raw = await res.json();
-        const data = normalize(raw, job.cnpj);
+        const data = normalize(raw, cnpjDigits);
         await admin.from("cnpj_enrich_cache").upsert({
-          cnpj: job.cnpj, source, status: "success", payload: data,
+          cnpj: cnpjDigits, source, status: "success", payload: data,
           expires_at: new Date(Date.now() + TTL_SUCCESS_MS).toISOString(),
         });
         await admin.from("cnpj_enrich_queue").update({
