@@ -65,7 +65,7 @@ E061,Cadastrar o teto mensal e o preço por consulta de cada fornecedor,3,A-063 
 E062,"Contar por consulta, e não por raspagem, o limite do Google Maps",3,O23-teto-places-unidade,migration,R3,P,E006,E058 E059 E061 E066,D02,sim,pendente,,,,
 E063,Aplicar um teto único do Google Maps em todos os caminhos pagos,3,O23-teto-places,edge,R2,M,E062,E058 E059 E060 E061,D02,não,concluida,copilot,#994,LOCAL,2026-12-31
 E064,Decidir a chave do Google Maps novo com o teto já em vigor,3,O23-use_places_api_new,config,R3,P,E063,E058 E059 E060 E061,D02,sim,pendente,,,,
-E065,Reenviar e-mail recusado sem travar a fila nem duplicar envio,3,Q03-061 A-132,edge,R2,M,E006,E058 E059 E060 E061,,não,pendente,,,,
+E065,Reenviar e-mail recusado sem travar a fila nem duplicar envio,3,Q03-061 A-132,edge,R2,M,E006,E058 E059 E060 E061,,não,concluida,copilot,#994,LOCAL,2026-12-31
 E066,Medir o que a leitura da caixa de e-mail realmente exige,3,DLG-DPA-S4-3,verificação,R0,P,E002,E060 E062 E070 E072,,não,pendente,,,,
 E067,Separar a agenda e reduzir a permissão pedida ao conectar e-mail,3,DLG-DPA-S4-3,edge,R3,M,E066,E070 E072 E073 E074,D19,sim,pendente,,,,
 E068,Conectar a caixa corporativa que envia relatórios e campanhas,3,A-062 A-067,config,R3,P,E067,E070 E072 E074 E075,D03,sim,pendente,,,,
