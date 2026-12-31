@@ -105,6 +105,10 @@ isolationDescribe("RLS — isolamento multi-tenant entre dois usuários", () => 
     const idsA = new Set((rowsA ?? []).map((r) => (r as { id: string }).id));
     const idsB = new Set((rowsB ?? []).map((r) => (r as { id: string }).id));
 
+    // Sem linha dos dois lados a comparação abaixo passaria sem provar nada (E125).
+    expect(idsA.size, "tenant A precisa de ao menos 1 empresa").toBeGreaterThan(0);
+    expect(idsB.size, "tenant B precisa de ao menos 1 empresa").toBeGreaterThan(0);
+
     for (const id of idsB) {
       expect(idsA.has(id), `Empresa ${id} do tenant B vazou para o tenant A`).toBe(false);
     }

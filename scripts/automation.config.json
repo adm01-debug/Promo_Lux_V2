@@ -37,6 +37,14 @@
   },
   "registrations": [
     {
+      "id": "legacy-check-e2e-specs-com-executor",
+      "kind": "legacy",
+      "files": ["scripts/check-e2e-specs-com-executor.sh"],
+      "manual": ["bash", "scripts/check-e2e-specs-com-executor.sh"],
+      "triggers": ["manual"],
+      "reason": "Guarda E165/I07-37: toda spec de e2e precisa de executor. Chamado por .github/workflows/ci.yml (linha 319); o dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-seed-e2e-local",
       "kind": "legacy",
       "files": [

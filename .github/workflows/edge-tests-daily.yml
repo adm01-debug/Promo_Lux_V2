@@ -2,7 +2,8 @@ name: Edge Functions Daily Tests (Deno)
 
 # Executa diariamente a bateria de testes Deno das Edge Functions para detectar
 # regressões cedo (equivalente CI ao supabase--test_edge_functions da Lovable).
-# Também é disparável manualmente e roda em PRs que tocam em supabase/functions/**.
+# Também é disparável manualmente e roda em PRs que tocam em supabase/functions/**
+# ou supabase/migrations/** (o teste de isolamento entra quando há migration).
 
 on:
   schedule:
@@ -17,6 +18,7 @@ on:
   pull_request:
     paths:
       - "supabase/functions/**"
+      - "supabase/migrations/**"
       - ".github/workflows/edge-tests-daily.yml"
 
 concurrency:
@@ -104,15 +106,35 @@ jobs:
             echo "- Rode localmente com: \`deno test --allow-net --allow-env --allow-read supabase/functions/\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
+  # E125: em PR, o teste de isolamento só roda quando a mudança pode mexer em
+  # permissão. Fora de PR roda sempre.
+  escopo-rls:
+    name: Escopo do RLS tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      rodar: ${{ steps.escopo.outputs.rodar }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2 # o escopo compara a PR com a main
+
+      - name: Ver se a PR mexe em permissão
+        id: escopo
+        uses: ./.github/actions/escopo
+        with:
+          exige: '^supabase/(migrations|functions/rls-tests)/|^supabase/functions/_shared/rlsTableRegistry\.ts$|^\.github/workflows/edge-tests-daily\.yml$'
+
   rls-tests:
     name: RLS tests (supabase local)
+    needs: escopo-rls
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # Achado SC9: este job rodava apenas em dispatch manual, entao as migrations
     # nunca eram aplicadas em banco limpo no ciclo automatico — uma migration que
     # quebra o `supabase start` so aparecia quando alguem lembrava de disparar.
     # Passa a rodar tambem no agendamento diario do workflow.
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: needs.escopo-rls.outputs.rodar == 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -183,8 +205,10 @@ jobs:
       # Etapa E165 (I07-37): as suítes E2E de fila, Instagram e Oráculo não tinham
       # executor. Rodam aqui, contra o stack local, sem nenhum segredo.
       # `!cancelled()`: um vermelho na suíte Deno acima não as esconde.
+      # Em PR roda so o isolamento: estas suites ficam no agendamento e no
+      # disparo manual (sem elas os dois passos seguintes tambem sao pulados).
       - name: Setup Node (E2E)
-        if: ${{ !cancelled() && steps.supa-env.outcome == 'success' }}
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && steps.supa-env.outcome == 'success' }}
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
@@ -192,7 +216,7 @@ jobs:
 
       - name: Instala dependências e navegador (E2E)
         id: e2e-deps
-        if: ${{ !cancelled() && steps.supa-env.outcome == 'success' }}
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && steps.supa-env.outcome == 'success' }}
         run: |
           npm ci --legacy-peer-deps
           npx playwright install --with-deps chromium

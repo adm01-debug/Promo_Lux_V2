@@ -11,6 +11,8 @@
  * (o relato técnico continua indo para `reportarErro`/console).
  */
 
+import { AVISO_MFA_ADMIN } from "@/lib/mfa-policy";
+
 interface Regra {
   /** Casa com a mensagem crua (case-insensitive quando regex tem flag i). */
   casa: RegExp;
@@ -55,6 +57,11 @@ const REGRAS: Regra[] = [
   },
 
   // ---- banco: acesso ----
+  {
+    // Recusa de `public.exigir_aal2_admin()` (E011).
+    casa: /segundo fator obrigatorio para administradores/i,
+    texto: AVISO_MFA_ADMIN,
+  },
   {
     casa: /new row violates row-level security policy/i,
     texto:
