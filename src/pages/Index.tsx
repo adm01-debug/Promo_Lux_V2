@@ -283,8 +283,8 @@ const Index = () => {
                     Modo Demonstração
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Dados fictícios para exploração. Crie uma conta para dados
-                    reais.
+                    Dados fictícios para exploração. Entre com sua conta para
+                    ver dados reais.
                   </p>
                 </div>
               </div>
@@ -294,7 +294,7 @@ const Index = () => {
                 onClick={handleExitDemo}
               >
                 <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
-                Criar conta
+                Entrar
               </Button>
             </motion.div>
           )}
