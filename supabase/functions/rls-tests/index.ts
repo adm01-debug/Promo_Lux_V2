@@ -77,7 +77,13 @@ Deno.serve(async (req) => {
 
   // ── Helper: persiste motivo de bloqueio em audit_logs (best-effort) ──
   async function recordDenial(
-    reason: "missing_bearer" | "invalid_jwt" | "admin_role_required",
+    reason:
+      | "missing_bearer"
+      | "missing_bearer_token"
+      | "invalid_jwt"
+      | "admin_role_required"
+      | "platform_admin_required"
+      | "platform_admin_check_failed",
     extra: Record<string, unknown> = {},
   ) {
     try {
