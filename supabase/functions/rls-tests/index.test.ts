@@ -217,3 +217,37 @@ Deno.test("rls-tests: retorna relatório estruturado quando admin chama", async 
     await fx.cleanup();
   }
 });
+
+/**
+ * A trilha de auditoria do bloqueio é escrita por `recordDenial`, cujo parâmetro
+ * de motivo é um tipo fechado. Um motivo gravado que não estivesse nesse tipo
+ * compila como erro e, pior, o `try/catch` best-effort engoliria o insert — a
+ * auditoria de quem tentou rodar a rota ficaria vazia sem ninguém perceber.
+ * Este teste fixa o contrato: todo motivo que a rota devolve precisa ser aceito
+ * por `recordDenial`.
+ */
+Deno.test("rls-tests: todo motivo devolvido é aceito pela trilha de auditoria", async () => {
+  const fonte = await Deno.readTextFile(
+    new URL("./index.ts", import.meta.url),
+  );
+  const assinatura = fonte.match(/async function recordDenial\(\s*reason:\s*([^,]+),/);
+  assert(assinatura, "assinatura de recordDenial não encontrada");
+  const aceitos = [...assinatura[1].matchAll(/"([a-z_]+)"/g)].map((m) => m[1]);
+
+  // Motivos que a rota pode devolver em `reason` (campo da resposta HTTP).
+  const devolvidos = [
+    ...fonte.matchAll(/reason:\s*"([a-z_]+)"/g),
+    ...fonte.matchAll(/motivo\s*=\s*papelErr\s*\?\s*"([a-z_]+)"\s*:\s*"([a-z_]+)"/g),
+  ].flatMap((m) => m.slice(1).filter(Boolean));
+  const esperados = new Set([
+    "missing_bearer",
+    "missing_bearer_token",
+    "invalid_jwt",
+    "admin_role_required",
+    "platform_admin_required",
+    "platform_admin_check_failed",
+    ...devolvidos,
+  ]);
+  const faltando = [...esperados].filter((m) => !aceitos.includes(m));
+  assertEquals(faltando, [], `motivos fora do tipo de recordDenial: ${faltando.join(", ")}`);
+});

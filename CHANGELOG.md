@@ -30,6 +30,7 @@ sem tocar no CHANGELOG.
 - **Histórico do contato volta completo**: ao abrir um contato, a tela mostra o aviso "Não contatar" (descadastro, consentimento revogado ou e-mail devolvido), o erro de leitura, os totais de campanhas e negócios, o último toque e o nome do negócio em cada atividade. A versão completa existia no código e a tela usava uma mais simples (E100).
 - **Raspagem e CNPJa nao mostram mais dado falso (E427)**: job cujo provedor externo concluia era marcado `completed` sem reconciliar `results_count` — o painel dizia "0 resultados" com 3.245 resultados ja gravados em 168 jobs. Agora o contador e reconciliado ao concluir. E o robo da fila de CNPJ consultava com mascara (`11.222.333/0001-81`) e o CNPJa recusava 100% dos itens (`taxId must obey cnpj`); passa a consultar com 14 digitos e item invalido e encerrado como `cnpj_invalido` sem gastar chamada.
 - **E429** — consentimento: botão "Não quero contato" no contato revoga todas as finalidades de marketing de uma vez (LGPD art. 18), com evento append-only e evidência.
+- **Trilha de auditoria do teste de isolamento (E171)**: a rota `rls-tests` devolvia e a trilha gravava motivos (`platform_admin_required`, `platform_admin_check_failed`, `missing_bearer_token`) que o tipo de `recordDenial` não aceitava; como a gravação é best-effort, a auditoria de quem tentou rodar a rota ficava vazia calada. O tipo passa a cobrir todos os motivos e um teste fixa o contrato.
 - **Frescor do apply em CI**: o `check-run-freshness.sh` passa a comparar apenas `supabase/migrations` (commit de documento ou de tela nao derruba mais a aplicacao) e o run superado termina vermelho em vez de verde em silencio. PR #975.
 - **Funil proprio: aviso corrigido e coberto por teste**: o texto de confirmacao de envio ao CRM voltou a acento correto (`já`) e o `useCrmPull`/`useOraclePushCrm` passam a ter testes proprios (8 casos). PR #975.
 
@@ -140,7 +141,6 @@ sem tocar no CHANGELOG.
 - **Versao do cliente Supabase fixada no backend**: as 101 importacoes de `@supabase/supabase-js` nas funcoes de borda trocaram a serie flutuante `@2` pela versao 2.49.4, a mais alta ja usada ali. Uma publicacao nova do pacote nao muda mais o comportamento das funcoes sem ninguem tocar nelas. PR #862.
 - **Telas da Lusha e do Monitoramento divididas**: a busca de decisores virou `CardNovaBusca` e `ResultadosDaBuscaTab`, o histórico e as preferências de notificação saíram do painel, e a aba Execuções do Monitoramento ganhou componente próprio com busca, filtros de status e período e exportação em CSV. Nada de tela muda, apenas o mesmo comportamento em arquivos menores.
 
-
 - **Produção conferida toda semana**: rotina de leitura compara migrations, funções e última publicação com a `main` e abre issue quando divergir. PR #864.
 - **Teste de isolamento em PR de banco**: roda quando a mudança toca migrations ou o próprio teste; o teste de ponta a ponta entre duas empresas agora exige ao menos uma empresa de cada lado (E125).
 - **Funções publicadas x repositório**: o fim do deploy lista o que está no ar, com a data da última publicação, e aponta as que estão fora do repositório, sem apagar nada e sem derrubar a publicação (E122).
@@ -183,7 +183,6 @@ sem tocar no CHANGELOG.
 - **Rodada #21 — Concorrência + hardening final**: preflight Monte Carlo de 500 cenários de claim concorrente (2–9 workers × 20–500 tasks) — 0 duplicatas, 0 tasks perdidas, fairness 24,3%. Verificado que `scrape_queue`/`web_scrape_queue`/`fn_web_scrape_regression_check` rejeitam UPDATE não autorizado (`permission denied`). Migration revogou `EXECUTE` de `anon`/`PUBLIC` nas 4 funções `fn_lux_*` SECURITY DEFINER — linter passou de **28 → 24 WARNs** (4 alertas de lint 0028 eliminados, 0 ERRORs). ADR-015.
 - **Rodada #20 — Validação exaustiva multi-camada**: 8 camadas (A–H) cobrindo chaos determinístico (χ² em 100k amostras, rate=0/1 absolutos), regressão web (SQL + Monte Carlo 1200 cenários, FPR 0,08% / FNR 0,58% / p95 detecção 2h), auditoria de crons (últimas 24h — todos `succeeded`), RLS multi-tenant (notifications/DLQ snapshots/advisories) e linter (0 ERRORs, 28 WARNs). Novo `scripts/gen-round20-validation.ts` e `chaos.chi2.test.ts`. Relatório em `public/reports/round20-validation.json`. ADR-014.
 - **Rodada #19 — Chaos determinístico + regressão automática (web)**: injetor de chaos determinístico por `task_id` (`_shared/web-scrape/chaos.ts`) com auditoria em `automation_execution_logs`; função `fn_web_scrape_regression_check` agendada a cada hora via `pg_cron` para notificar admins quando a taxa de sucesso 24h cair ≥ 5pp vs 7d; novo card `MultiQueueResilienceCard` unificando DLQ, advisories e sucesso 24h por motor. ADR-013.
-
 
 ### Adicionado
 
