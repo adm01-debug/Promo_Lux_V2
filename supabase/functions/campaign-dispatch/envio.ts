@@ -60,9 +60,9 @@ export interface ResultadoEnvio {
 
 /** Forma minima de um cliente Supabase (o de service_role, em producao). */
 export interface BancoDeEnvio {
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- builder encadeavel do supabase-js
   from: (tabela: string) => any;
-  // deno-lint-ignore no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- chamada rpc do supabase-js
   rpc: (nome: string, args: Record<string, unknown>) => any;
 }
 
@@ -149,7 +149,7 @@ export async function enviarEtapa(
     .select("id")
     .maybeSingle();
 
-  let reservaId: string | null = null;
+  let reservaId: string | null;
   let tentativas = 1;
 
   if (reservaErr) {

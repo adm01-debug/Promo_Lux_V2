@@ -31,7 +31,7 @@ import { logErro } from "../_shared/log-estruturado.ts";
 import { validarValor } from "../_shared/contrato.ts";
 import { CorpoConviteOrg } from "./schema.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
-import { enviarEtapa, type BancoDeEnvio, type SendMeta as MetaDoProvedor } from "./envio.ts";
+import { enviarEtapa, type BancoDeEnvio, type MetaEnvio as MetaDoProvedor } from "./envio.ts";
 
 const BATCH_PER_CAMPAIGN = 25; // limite defensivo por ciclo para respeitar rate limits do provedor
 
@@ -189,6 +189,14 @@ Deno.serve(async (req) => {
   if (req.method === "POST" && corpoDaRequisicao.action === "invite-org") {
     if (isServiceRole) return json(req, { ok: false, error: "user_token_required" }, 400);
     return await enviarConvitePorEmail(admin, authedUserId!, corpoDaRequisicao, req);
+  }
+
+  // Etapa 065 (Q03-061): revisao humana de um envio preso. O reaper manda a
+  // reserva travada em 'sending' para 'needs_review' e nunca reenvia sozinho —
+  // quem decide e o dono, pela tela de tracking.
+  if (req.method === "POST" && corpoDaRequisicao.action === "resolver-revisao") {
+    if (isServiceRole) return json(req, { ok: false, error: "user_token_required" }, 400);
+    return await resolverRevisaoDeEnvio(admin, authedUserId!, corpoDaRequisicao, req);
   }
 
   // Etapa 031 (G12-1): o gate acima so provava que existe JWT. O client de
@@ -391,6 +399,141 @@ async function enviarConvitePorEmail(
     logErro("campaign-dispatch", "falha ao enviar convite por e-mail", { invite_id: inv.id, error: msg }, req);
     return json(req, { ok: false, error: "send_failed", detail: msg.slice(0, 300) }, 502);
   }
+}
+
+/**
+ * Etapa 065 (Q03-061) — revisao humana de um envio preso em 'sending'.
+ *
+ * O reaper marca a reserva como 'needs_review' porque nao ha como saber se o
+ * e-mail saiu. A decisao e sempre de quem opera:
+ *  - `reenviar`: o e-mail NAO saiu. A reserva volta para 'failed' e o
+ *    destinatario volta ao topo da fila; o motor envia no proximo ciclo
+ *    (nao enviamos aqui para nao ter dois caminhos de envio).
+ *  - `marcar_enviado`: o e-mail saiu. A reserva vira 'sent' e a etapa avanca,
+ *    sem nova mensagem.
+ * Qualquer outra coisa e recusada: nada de "reenviar automaticamente".
+ */
+async function resolverRevisaoDeEnvio(
+  admin: SupabaseClient,
+  authedUserId: string,
+  body: Record<string, unknown>,
+  req: Request,
+): Promise<Response> {
+  const messageId = typeof body.message_id === "string" ? body.message_id : "";
+  const acao = typeof body.acao === "string" ? body.acao : "";
+  if (!/^[0-9a-f-]{36}$/i.test(messageId)) {
+    return json(req, { ok: false, error: "message_id_invalido" }, 400);
+  }
+  if (acao !== "reenviar" && acao !== "marcar_enviado") {
+    return json(req, { ok: false, error: "acao_invalida" }, 400);
+  }
+
+  const { data: mensagem, error: msgErr } = await admin
+    .from("campaign_messages")
+    .select("id, campaign_id, recipient_id, step_index, delivery_status, send_error")
+    .eq("id", messageId)
+    .maybeSingle();
+  if (msgErr) respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: msgErr.message, escopo: "campaign-dispatch",
+  });
+  if (!mensagem) return json(req, { ok: false, error: "message_not_found" }, 404);
+
+  // A linha crua do banco traz send_error, que o select explicito nao declara no tipo gerado.
+  const msg = mensagem as unknown as {
+    id: string;
+    campaign_id: string;
+    recipient_id: string;
+    step_index: number;
+    delivery_status: string | null;
+    send_error: string | null;
+  };
+  // So o estado que o reaper criou pode ser resolvido. 'sending' ainda pode
+  // estar em andamento e 'sent'/'failed' ja tiveram definicao.
+  if (msg.delivery_status !== "needs_review") {
+    return json(req, { ok: false, error: "message_not_in_review", delivery_status: msg.delivery_status }, 409);
+  }
+
+  const { data: campanha, error: campErr } = await admin
+    .from("campaigns")
+    .select("organization_id")
+    .eq("id", msg.campaign_id)
+    .maybeSingle();
+  if (campErr) respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: campErr.message, escopo: "campaign-dispatch",
+  });
+  if (!campanha) return json(req, { ok: false, error: "campaign_not_found" }, 404);
+
+  const { data: autorizado, error: permErr } = await admin.rpc("has_org_role", {
+    _org_id: (campanha as { organization_id: string }).organization_id,
+    _user_id: authedUserId,
+    _min_role: "sdr",
+  });
+  if (permErr) respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: permErr.message, escopo: "campaign-dispatch",
+  });
+  if (!autorizado) return json(req, { ok: false, error: "forbidden_organization" }, 403);
+
+  // As duas escritas sao condicionais ao estado 'needs_review': duas pessoas
+  // clicando ao mesmo tempo resolvem uma vez so.
+  if (acao === "marcar_enviado") {
+    const { data: confirmadas, error: updErr } = await admin.from("campaign_messages")
+      .update({
+        delivery_status: "sent",
+        send_error: `${(msg.send_error ?? "").slice(0, 400)} | [manual] confirmado como enviado`.trim(),
+      })
+      .eq("id", msg.id)
+      .eq("delivery_status", "needs_review");
+    if (updErr) respostaDeErro({
+      status: 500, codigo: "consulta_falhou",
+      mensagem: "Não foi possível concluir a operação.",
+      detalheInterno: updErr.message, escopo: "campaign-dispatch",
+    });
+    const confirmadasLista = (confirmadas as unknown[] | null) ?? [];
+    if (confirmadasLista.length === 0) {
+      return json(req, { ok: false, error: "conflito_de_estado" }, 409);
+    }
+    await admin.rpc("advance_recipient_step", {
+      _recipient_id: msg.recipient_id,
+      _next_step: msg.step_index + 1,
+      _next_action_at: new Date().toISOString(),
+      _completed: false,
+      _error: null,
+    });
+    return json(req, { ok: true, acao, delivery_status: "sent" });
+  }
+
+  const { data: liberadas, error: libErr } = await admin.from("campaign_messages")
+    .update({
+      delivery_status: "failed",
+      send_error: `${(msg.send_error ?? "").slice(0, 400)} | [manual] liberado para reenvio, o e-mail nao saiu`.trim(),
+    })
+    .eq("id", msg.id)
+    .eq("delivery_status", "needs_review");
+  if (libErr) respostaDeErro({
+    status: 500, codigo: "consulta_falhou",
+    mensagem: "Não foi possível concluir a operação.",
+    detalheInterno: libErr.message, escopo: "campaign-dispatch",
+  });
+  const liberadasLista = (liberadas as unknown[] | null) ?? [];
+  if (liberadasLista.length === 0) {
+    return json(req, { ok: false, error: "conflito_de_estado" }, 409);
+  }
+  // Volta ao topo da fila: o motor reenvia no proximo ciclo pela reserva
+  // 'failed', que e o unico estado que ele retoma.
+  await admin.rpc("advance_recipient_step", {
+    _recipient_id: msg.recipient_id,
+    _next_step: msg.step_index,
+    _next_action_at: new Date().toISOString(),
+    _completed: false,
+    _error: null,
+  });
+  return json(req, { ok: true, acao, delivery_status: "failed", agendado: true });
 }
 
 function checkCampaignCanRun(campaign: Campaign): { ok: true } | { ok: false; reason: string } {
