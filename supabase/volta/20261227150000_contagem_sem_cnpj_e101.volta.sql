@@ -38,7 +38,6 @@ AS $function$
       SELECT jsonb_agg(jsonb_build_object('valor', estagio, 'total', n) ORDER BY n DESC, estagio)
       FROM (SELECT estagio, count(*) AS n FROM base GROUP BY estagio) s
     ), '[]'::jsonb),
-    -- Mesmas faixas de `getScoreRange` no front.
     'faixas', jsonb_build_object(
       '90+', (SELECT count(*) FROM base WHERE nota >= 90),
       '75-89', (SELECT count(*) FROM base WHERE nota >= 75 AND nota < 90),
