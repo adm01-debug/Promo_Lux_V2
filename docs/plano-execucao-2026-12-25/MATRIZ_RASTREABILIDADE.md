@@ -84,7 +84,7 @@
 | I05-I15 | Logotipo da empresa nunca carrega | E054 | – |
 | I05-L7 | Busca comum usa um cliente próprio da Lusha | E087 | – |
 | I05-O1 | Validade dos acessos de Lusha, LeadContact e LinkedIn não (…) | E004, E083 | – |
-| I05-P2 | E-mail enriquecido não é verificado sozinho nem bloqueia (…) | E073 | – |
+| I05-P2 | E-mail enriquecido não é verificado sozinho nem bloqueia (…) | E073 | resolvido: `oracle-enrich-contact` grava `email_validation_status`/`email_validated_at` ao salvar o e-mail (formato+MX sem custo, D20-A); `campaign-enqueue-recipients` exclui `invalido`/`inexistente` de `lusha_contacts` e informa `emailRecusado`; status nulo segue incluído; testes `validacao-email.test.ts` e `lista-destinatarios.test.ts` verdes (285 na suíte shared); PR #994 |
 | I05-P6 | Telefone depende de sessão automatizada do LinkedIn | E084 | D25 |
 | I05-S1 | Chamada ao CNPJá duplicada em duas funções | E088 | – |
 | I05-S6 | Não se sabe se há simulador ligado em produção | E005, E080 | – |
@@ -113,7 +113,7 @@
 | A-127 | Alertas da fila de erros e ajuste de retentativa sem teste | E162 | – |
 | A-129 | Fluxos de busca e revelação Lusha fora do CI e sem clique (…) | E163 | – |
 | A-130 | Guarda de permissão pública em tabelas só avisa na PR | E124 | D07 |
-| A-132 | Disparo de campanha sem teste de duplicidade | E065 | – |
+| A-132 | Disparo de campanha sem teste de duplicidade | E065 | resolvido: `enviarEtapa` reserva antes de enviar, confirmado por mutação (5 testes vermelhos) e 12/12 verdes; PR #994 |
 | A-133 | Dez testes de funções do servidor ainda só rodam na rotina (…) | E164 | – |
 | A-135 | Senha do banco de produção segue disponível para qualquer (…) | E118, E119, E120 | D06 |
 | A-136 | Merge na main publica site, funções e banco sem revisão de (…) | E127 | D08 |
@@ -135,7 +135,7 @@
 | I07-11 | Navegador do cliente ainda recebe mensagens técnicas em (…) | E197 | – |
 | I07-37 | Cinco suítes E2E de fila, Instagram e Oráculo nunca rodam (…) | E165 | – |
 | I07-82 | O guarda diário do banco de produção nunca roda | E116 | – |
-| Q03-061 | E-mail recusado pelo provedor nunca é reenviado e trava a (…) | E065 | – |
+| Q03-061 | E-mail recusado pelo provedor nunca é reenviado e trava a (…) | E065 | resolvido: reserva `failed` é retomada (limite 3 tentativas/etapa, espera 1 h), `sending`/`sent`/`needs_review` nunca reenviam; tela Reenviar/Dar como enviado via `resolver-revisao`; PR #994 |
 | Q04-283 | Cobertura mínima de testes parada no piso de 2/12 | E172 | D40 |
 | Q04-284 | Fluxos com usuário logado nunca são testados de ponta a (…) | E166 | – |
 | Q04-286 | Falha de rotina noturna, deploy ou migration não avisa (…) | E116 | – |

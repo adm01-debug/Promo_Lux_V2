@@ -109,7 +109,7 @@ async function retomarReserva(
     .eq("step_index", reserva.step_index)
     .eq("delivery_status", "failed");
   if (error) throw new Error(`retomar reserva: ${error.message}`);
-  const linhas = Array.isArray(data) ? data : (data ? [data] : []);
+  const linhas = Array.isArray(data) ? data : data ? [data] : [];
   return linhas.length > 0 ? String((linhas[0] as { id: string }).id) : null;
 }
 
@@ -154,17 +154,29 @@ export async function enviarEtapa(
 
   if (reservaErr) {
     if (!ehViolacaoDeUnicidade(reservaErr)) {
-      throw new Error(`reserva de ${reserva.recipient_id}: ${reservaErr.message}`);
+      throw new Error(
+        `reserva de ${reserva.recipient_id}: ${reservaErr.message}`,
+      );
     }
-    tentativas = await tentativasDaEtapa(banco, reserva.recipient_id, reserva.step_index);
-    reservaId = await retomarReserva(banco, reserva, reserva.sending_started_at);
+    tentativas = await tentativasDaEtapa(
+      banco,
+      reserva.recipient_id,
+      reserva.step_index,
+    );
+    reservaId = await retomarReserva(
+      banco,
+      reserva,
+      reserva.sending_started_at,
+    );
     if (!reservaId) {
       // Ja existe reserva em sending/sent/needs_review: nao envia. Sai do topo
       // da fila para nao ocupar o lote a cada ciclo.
       await banco.rpc("advance_recipient_step", {
         _recipient_id: reserva.recipient_id,
         _next_step: reserva.step_index,
-        _next_action_at: new Date(Date.now() + ESPERA_NOVA_TENTATIVA_MS).toISOString(),
+        _next_action_at: new Date(
+          Date.now() + ESPERA_NOVA_TENTATIVA_MS,
+        ).toISOString(),
         _completed: false,
         _error: null,
       });
@@ -177,7 +189,8 @@ export async function enviarEtapa(
   try {
     const meta = await enviar();
     if (reservaId) {
-      await banco.from("campaign_messages")
+      await banco
+        .from("campaign_messages")
         .update({
           delivery_status: "sent",
           provider: reserva.provider,
@@ -193,7 +206,8 @@ export async function enviarEtapa(
     const msg = e instanceof Error ? e.message : String(e);
     // Provedor recusou com certeza: a reserva pode ser retomada sem duplicar.
     if (reservaId) {
-      await banco.from("campaign_messages")
+      await banco
+        .from("campaign_messages")
         .update({ delivery_status: "failed", send_error: msg.slice(0, 500) })
         .eq("id", reservaId)
         .eq("delivery_status", "sending");
@@ -207,7 +221,8 @@ export async function enviarEtapa(
       _error: msg.slice(0, 500),
     });
     if (proxima.esgotado) {
-      await banco.from("campaign_recipients")
+      await banco
+        .from("campaign_recipients")
         .update({ status: "failed" })
         .eq("id", reserva.recipient_id);
     }

@@ -52,9 +52,9 @@ function bancoFalso(
         col === "id"
           ? linha.id === valor
           : col === "delivery_status"
-          ? linha.delivery_status === valor
-          : true
-      )
+            ? linha.delivery_status === valor
+            : true,
+      ),
     );
 
   const banco = {
@@ -68,9 +68,16 @@ function bancoFalso(
       };
       const alvo: Record<string, unknown> = {};
       const devolver = () => alvo;
-      for (
-        const metodo of ["insert", "update", "eq", "in", "is", "order", "limit"]
-      ) alvo[metodo] = devolver;
+      for (const metodo of [
+        "insert",
+        "update",
+        "eq",
+        "in",
+        "is",
+        "order",
+        "limit",
+      ])
+        alvo[metodo] = devolver;
       alvo.select = (colunas: unknown, opcoesSelect?: { head?: boolean }) => {
         estado.colunas = colunas;
         estado.head = Boolean(opcoesSelect?.head);
@@ -79,7 +86,10 @@ function bancoFalso(
       alvo.maybeSingle = async () => {
         if (tabela !== "campaign_messages") return { data: null, error: null };
         if (linhas.size > 0) {
-          return { data: null, error: { code: "23505", message: "duplicate key value" } };
+          return {
+            data: null,
+            error: { code: "23505", message: "duplicate key value" },
+          };
         }
         const id = `msg-${linhas.size + 1}`;
         linhas.set(id, { id, delivery_status: "sending" });
@@ -116,7 +126,9 @@ function bancoFalso(
       };
       alvo.update = (dados: { delivery_status?: string }) => {
         estado.status = dados.delivery_status;
-        chamadas.push(`update:campaign_messages:${dados.delivery_status ?? ""}`);
+        chamadas.push(
+          `update:campaign_messages:${dados.delivery_status ?? ""}`,
+        );
         return alvo;
       };
       alvo.eq = (coluna: string, valor: unknown) => {
@@ -152,7 +164,11 @@ describe("enviarEtapa — reserva antes do envio (A-132)", () => {
     // Mutacao: enviar antes de reservar deixaria o insert sem resposta e a
     // confirmacao sem id — o resultado viria com message_id nulo.
     const { banco, linhas } = bancoFalso();
-    const r = await enviarEtapa(banco, RESERVA, vi.fn(async () => META));
+    const r = await enviarEtapa(
+      banco,
+      RESERVA,
+      vi.fn(async () => META),
+    );
     expect(r.message_id).not.toBeNull();
     expect(linhas.get(r.message_id!)?.delivery_status).toBe("sent");
   });
@@ -161,7 +177,8 @@ describe("enviarEtapa — reserva antes do envio (A-132)", () => {
 describe("enviarEtapa — provedor recusa e nova tentativa (Q03-061)", () => {
   it("provedor recusa uma vez e aceita depois: 1 mensagem sent e etapa avancada", async () => {
     const { banco, chamadas, linhas } = bancoFalso();
-    const enviar = vi.fn()
+    const enviar = vi
+      .fn()
       .mockRejectedValueOnce(new Error("535 auth"))
       .mockResolvedValueOnce(META);
 
@@ -226,7 +243,9 @@ describe("limite de tentativas por etapa (Q03-061)", () => {
   it("agenda nova tentativa enquanto nao esgotou", () => {
     const p = proximaTentativa(1, 1_000_000);
     expect(p.esgotado).toBe(false);
-    expect(new Date(p.next_action_at).getTime()).toBe(1_000_000 + ESPERA_NOVA_TENTATIVA_MS);
+    expect(new Date(p.next_action_at).getTime()).toBe(
+      1_000_000 + ESPERA_NOVA_TENTATIVA_MS,
+    );
   });
 
   it("esgotado no limite: destinatario marcado como falho e fora da fila", async () => {

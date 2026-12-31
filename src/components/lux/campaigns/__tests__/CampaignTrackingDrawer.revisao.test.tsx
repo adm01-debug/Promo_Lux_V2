@@ -17,10 +17,18 @@ const estado = vi.hoisted(() => ({
 const { convidados, invalidadas, invoke } = estado;
 
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { from: () => cadeia(), rpc: async () => ({ data: [], error: null }), functions: { invoke: estado.invoke } },
+  supabase: {
+    from: () => cadeia(),
+    rpc: async () => ({ data: [], error: null }),
+    functions: { invoke: estado.invoke },
+  },
 }));
-vi.mock("@/integrations/supabase/withOrg", () => ({ db: { from: () => cadeia() } }));
-vi.mock("@/hooks/use-toast", () => ({ toast: (t: unknown) => estado.convidados.push(JSON.stringify(t)) }));
+vi.mock("@/integrations/supabase/withOrg", () => ({
+  db: { from: () => cadeia() },
+}));
+vi.mock("@/hooks/use-toast", () => ({
+  toast: (t: unknown) => estado.convidados.push(JSON.stringify(t)),
+}));
 
 function cadeia() {
   const alvo: Record<string, unknown> = {};
@@ -51,15 +59,24 @@ const REVISAO = {
 import { CampaignTrackingDrawer } from "../CampaignTrackingDrawer";
 
 function renderDrawer() {
-  const cliente = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const cliente = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
   const invalidar = cliente.invalidateQueries.bind(cliente);
-  cliente.invalidateQueries = ((...args: Parameters<typeof estado.invalidadas.push>) => {
+  cliente.invalidateQueries = ((
+    ...args: Parameters<typeof estado.invalidadas.push>
+  ) => {
     estado.invalidadas.push(args);
     return invalidar(...(args as []));
   }) as typeof cliente.invalidateQueries;
   return render(
     <QueryClientProvider client={cliente}>
-      <CampaignTrackingDrawer campaignId="c1" campaignName="Q4" open onOpenChange={() => {}} />
+      <CampaignTrackingDrawer
+        campaignId="c1"
+        campaignName="Q4"
+        open
+        onOpenChange={() => {}}
+      />
     </QueryClientProvider>,
   );
 }
@@ -82,7 +99,11 @@ describe("CampaignTrackingDrawer — revisão de envio preso (E065)", () => {
     await userEvent.click(await screen.findByText("Reenviar"));
     await waitFor(() => expect(invoke).toHaveBeenCalledTimes(1));
     expect(invoke).toHaveBeenCalledWith("campaign-dispatch", {
-      body: { action: "resolver-revisao", message_id: "msg-preso-1", acao: "reenviar" },
+      body: {
+        action: "resolver-revisao",
+        message_id: "msg-preso-1",
+        acao: "reenviar",
+      },
     });
     expect(invalidadas.length).toBeGreaterThan(0);
     expect(convidados.join(" ")).toContain("Liberado para reenvio");
@@ -93,15 +114,26 @@ describe("CampaignTrackingDrawer — revisão de envio preso (E065)", () => {
     await userEvent.click(await screen.findByText("Dar como enviado"));
     await waitFor(() => expect(invoke).toHaveBeenCalledTimes(1));
     expect(invoke).toHaveBeenCalledWith("campaign-dispatch", {
-      body: { action: "resolver-revisao", message_id: "msg-preso-1", acao: "marcar_enviado" },
+      body: {
+        action: "resolver-revisao",
+        message_id: "msg-preso-1",
+        acao: "marcar_enviado",
+      },
     });
     expect(convidados.join(" ")).toContain("Marcado como enviado");
   });
 
   it("falha da função vira aviso de erro, nunca sucesso silencioso", async () => {
-    invoke.mockResolvedValueOnce({ data: { ok: false, error: "conflito_de_estado" }, error: null });
+    invoke.mockResolvedValueOnce({
+      data: { ok: false, error: "conflito_de_estado" },
+      error: null,
+    });
     renderDrawer();
     await userEvent.click(await screen.findByText("Reenviar"));
-    await waitFor(() => expect(convidados.join(" ")).toContain("Não foi possível resolver a revisão"));
+    await waitFor(() =>
+      expect(convidados.join(" ")).toContain(
+        "Não foi possível resolver a revisão",
+      ),
+    );
   });
 });
