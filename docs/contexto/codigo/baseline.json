@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a6c3cac5181c4b6698f84b880d725e24bf702e0d",
+  "commit": "b6cfeb792f65d1bf8758c6bff86ae2484980952c",
   "branch": "main",
-  "data_commit": "2026-12-31T11:37:11-03:00",
+  "data_commit": "2026-12-31T12:20:08-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "b6cfeb7",
+    "data": "2026-12-31",
+    "assunto": "fix(ci): frescor compara so migrations e run superado termina vermelho (#975)"
+   },
    {
     "sha": "a6c3cac",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "98ba859",
     "data": "2026-12-30",
     "assunto": "fix(e109): canal de tempo real privado de verdade e antirrobo visivel no login (#943)"
-   },
-   {
-    "sha": "d5ed5f7",
-    "data": "2026-12-30",
-    "assunto": "fix(oraculo): card de envio ao CRM volta a aparecer apos a migracao do funil (#940)"
    }
   ],
-  "arquivos_mudados_7d": 884,
+  "arquivos_mudados_7d": 886,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 79
+    "mudancas": 80
    },
    {
     "pasta": "src/lib/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -230,19 +230,19 @@
     "mudancas": 15
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 13
-   },
-   {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 13
    },
    {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 12
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2327,
-  "arquivos_codigo": 1433,
-  "linhas_codigo": 227443,
+  "arquivos_total": 2328,
+  "arquivos_codigo": 1434,
+  "linhas_codigo": 227641,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 526,
+  "testes": 527,
   "workflows": 17,
   "scripts": 107,
   "docs_md": 171
@@ -587,8 +587,8 @@
    "linhas": 715
   },
   "src/hooks": {
-   "arquivos": 176,
-   "linhas": 21804
+   "arquivos": 177,
+   "linhas": 22002
   },
   "src/integrations": {
    "arquivos": 24,

@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 526,
+ "total": 527,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 502
+  "unit": 503
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 459
+   "arquivos": 460
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2240,6 +2240,15 @@
     "src/hooks/useOnboardingState.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useOracleV2.crm.test.tsx",
+   "tipo": "unit",
+   "linhas": 198,
+   "testa": [
+    "src/hooks/useOracleV2.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useOrganizations.deleteOrg.test.ts",
@@ -5088,7 +5097,7 @@
   "src/hooks/useNovidadesAdmin.ts": 1,
   "src/hooks/useOAuthSandboxSnapshots.ts": 1,
   "src/hooks/useOnboardingState.ts": 1,
-  "src/hooks/useOracleV2.ts": 1,
+  "src/hooks/useOracleV2.ts": 2,
   "src/hooks/useOrgCreditBudget.ts": 1,
   "src/hooks/useOrganizations.ts": 2,
   "src/hooks/usePapeisGlobais.ts": 1,

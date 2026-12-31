@@ -332,7 +332,7 @@
   {
    "arquivo": "scripts/check-run-freshness.sh",
    "descricao": "--------------------------------------------------------------------------- check-run-freshness.sh",
-   "linhas": 54,
+   "linhas": 76,
    "env": [],
    "npm_scripts": [],
    "workflows": [

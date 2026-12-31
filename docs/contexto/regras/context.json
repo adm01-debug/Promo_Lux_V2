@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a6c3cac5181c4b6698f84b880d725e24bf702e0d",
+  "sha": "b6cfeb792f65d1bf8758c6bff86ae2484980952c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 14:49 UTC",
-  "files_total": 2352,
-  "code_files": 2025,
-  "code_lines": 287508
+  "generated_at": "2026-12-31 15:24 UTC",
+  "files_total": 2353,
+  "code_files": 2026,
+  "code_lines": 287706
  },
  "version": "1.3.2",
- "facts_hash": "c6bbd5865ef3b476",
+ "facts_hash": "4fa9a7ca2dc88a24",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -308,7 +308,7 @@
   "languages": {
    ".ts": 893,
    ".sql": 588,
-   ".tsx": 494,
+   ".tsx": 495,
    ".mjs": 37,
    ".py": 7,
    ".js": 5,
@@ -50544,8 +50544,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 176,
-   "lines": 21804,
+   "files": 177,
+   "lines": 22002,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -86739,6 +86739,46 @@
    {
     "file": "src/hooks/__tests__/useOnboardingState.test.tsx",
     "name": "nao mostra e grava o cache local quando ja foi concluido"
+   },
+   {
+    "file": "src/hooks/__tests__/useOracleV2.crm.test.tsx",
+    "name": "useCrmPull — conferência do funil próprio (E107/substituto do Bitrix)"
+   },
+   {
+    "file": "src/hooks/__tests__/useOracleV2.crm.test.tsx",
+    "name": "chama a edge oracle-pull-crm com os contatos escolhidos"
+   },
+   {
+    "file": "src/hooks/__tests__/useOracleV2.crm.test.tsx",
+    "name": "resume mudanças aplicadas sem alarmar"
+   },
+   {
+    "file": "src/hooks/__tests__/useOracleV2.crm.test.tsx",
+    "name": "avisa quando o card sumiu do funil, sem apagar nada no app"
+   },
+   {
+    "file": "src/hooks/__tests__/useOracleV2.crm.test.tsx",
+    "name": "grita erro quando nada foi atualizado e houve falha"
+   },
+   {
+    "file": "src/hooks/__tests__/useOracleV2.crm.test.tsx",
+    "name": "falha da edge vira aviso de erro, não sucesso silencioso"
+   },
+   {
+    "file": "src/hooks/__tests__/useOracleV2.crm.test.tsx",
+    "name": "useOraclePushCrm — envio ao funil próprio"
+   },
+   {
+    "file": "src/hooks/__tests__/useOracleV2.crm.test.tsx",
+    "name": "resume o que foi para o funil, o que já existia e o que faltou dado"
+   },
+   {
+    "file": "src/hooks/__tests__/useOracleV2.crm.test.tsx",
+    "name": "explica a conta sem organização em vez de mostrar o erro cru"
+   },
+   {
+    "file": "src/hooks/__tests__/useOracleV2.crm.test.tsx",
+    "name": "manda recarregar quando o contato já não serve para envio"
    },
    {
     "file": "src/hooks/__tests__/useOrgCreditBudget.test.ts",
@@ -150057,6 +150097,23 @@
     "nao mostra e grava o cache local quando ja foi concluido"
    ]
   },
+  "src/hooks/__tests__/useOracleV2.crm.test.tsx": {
+   "path": "src/hooks/__tests__/useOracleV2.crm.test.tsx",
+   "lines": 198,
+   "is_test": true,
+   "tests": [
+    "useCrmPull — conferência do funil próprio (E107/substituto do Bitrix)",
+    "chama a edge oracle-pull-crm com os contatos escolhidos",
+    "resume mudanças aplicadas sem alarmar",
+    "avisa quando o card sumiu do funil, sem apagar nada no app",
+    "grita erro quando nada foi atualizado e houve falha",
+    "falha da edge vira aviso de erro, não sucesso silencioso",
+    "useOraclePushCrm — envio ao funil próprio",
+    "resume o que foi para o funil, o que já existia e o que faltou dado",
+    "explica a conta sem organização em vez de mostrar o erro cru",
+    "manda recarregar quando o contato já não serve para envio"
+   ]
+  },
   "src/hooks/__tests__/useOrgCreditBudget.test.ts": {
    "path": "src/hooks/__tests__/useOrgCreditBudget.test.ts",
    "lines": 94,
@@ -175840,10 +175897,22 @@
   }
  },
  "git": {
-  "sha": "a6c3cac5181c4b6698f84b880d725e24bf702e0d",
+  "sha": "b6cfeb792f65d1bf8758c6bff86ae2484980952c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "b6cfeb7",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(ci): frescor compara so migrations e run superado termina vermelho (#975)",
+    "files": [
+     "CHANGELOG.md",
+     "scripts/check-run-freshness.sh",
+     "src/hooks/__tests__/useOracleV2.crm.test.tsx",
+     "src/hooks/useOracleV2.ts"
+    ]
+   },
    {
     "sha": "a6c3cac",
     "date": "2026-12-31",
@@ -176360,21 +176429,6 @@
      "supabase/functions/salesforce-sync/index.ts",
      "supabase/functions/webhook-dispatcher/index.ts"
     ]
-   },
-   {
-    "sha": "6660803",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(visibilidade): negocio herda visibilidade por registro (E106) (#924)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/adr/055-negocio-herda-visibilidade-da-empresa.md",
-     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "supabase/functions/rls-tests/index.ts",
-     "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql",
-     "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -176400,10 +176454,6 @@
    ],
    [
     "package.json",
-    3
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     3
    ],
    [
@@ -176456,6 +176506,10 @@
    ],
    [
     ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    "src/components/lux/NotificationsPanel.tsx",
     2
    ]
   ]
