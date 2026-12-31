@@ -1881,54 +1881,91 @@ begin
   return v_row;
 end;
 $function$;
+DROP POLICY IF EXISTS "Actor view own orgless audit logs" ON public.audit_logs;
 CREATE POLICY "Actor view own orgless audit logs" ON public.audit_logs AS PERMISSIVE FOR SELECT TO authenticated USING (((organization_id IS NULL) AND (actor_id = auth.uid())));
+DROP POLICY IF EXISTS "Admins view audit logs" ON public.audit_logs;
 CREATE POLICY "Admins view audit logs" ON public.audit_logs AS PERMISSIVE FOR SELECT TO public USING (((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text)));
+DROP POLICY IF EXISTS "Admins view org audit logs" ON public.audit_logs;
 CREATE POLICY "Admins view org audit logs" ON public.audit_logs AS PERMISSIVE FOR SELECT TO public USING (((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text)));
+DROP POLICY IF EXISTS "Users can delete automation steps for their organization" ON public.automation_steps;
 CREATE POLICY "Users can delete automation steps for their organization" ON public.automation_steps AS PERMISSIVE FOR DELETE TO public USING ((organization_id IN ( SELECT organization_members.organization_id
    FROM organization_members
   WHERE (organization_members.user_id = auth.uid()))));
+DROP POLICY IF EXISTS "Users can insert automation steps for their organization" ON public.automation_steps;
 CREATE POLICY "Users can insert automation steps for their organization" ON public.automation_steps AS PERMISSIVE FOR INSERT TO public WITH CHECK ((organization_id IN ( SELECT organization_members.organization_id
    FROM organization_members
   WHERE (organization_members.user_id = auth.uid()))));
+DROP POLICY IF EXISTS "Users can update automation steps for their organization" ON public.automation_steps;
 CREATE POLICY "Users can update automation steps for their organization" ON public.automation_steps AS PERMISSIVE FOR UPDATE TO public USING ((organization_id IN ( SELECT organization_members.organization_id
    FROM organization_members
   WHERE (organization_members.user_id = auth.uid()))));
+DROP POLICY IF EXISTS bi_embed_tokens_admin_delete ON public.bi_embed_tokens;
 CREATE POLICY bi_embed_tokens_admin_delete ON public.bi_embed_tokens AS PERMISSIVE FOR DELETE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS bi_embed_tokens_admin_insert ON public.bi_embed_tokens;
 CREATE POLICY bi_embed_tokens_admin_insert ON public.bi_embed_tokens AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK ((has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (created_by = auth.uid())));
+DROP POLICY IF EXISTS bi_embed_tokens_admin_update ON public.bi_embed_tokens;
 CREATE POLICY bi_embed_tokens_admin_update ON public.bi_embed_tokens AS PERMISSIVE FOR UPDATE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role)) WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Matriz permite apagar companies" ON public.companies;
 CREATE POLICY "Matriz permite apagar companies" ON public.companies AS PERMISSIVE FOR DELETE TO authenticated USING (has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text));
+DROP POLICY IF EXISTS "Matriz permite atualizar companies" ON public.companies;
 CREATE POLICY "Matriz permite atualizar companies" ON public.companies AS PERMISSIVE FOR UPDATE TO authenticated USING (has_permission(organization_id, auth.uid(), 'companies'::text, 'update'::text)) WITH CHECK ((has_permission(organization_id, auth.uid(), 'companies'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text))));
+DROP POLICY IF EXISTS "Matriz permite inserir companies" ON public.companies;
 CREATE POLICY "Matriz permite inserir companies" ON public.companies AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (has_permission(organization_id, auth.uid(), 'companies'::text, 'create'::text));
+DROP POLICY IF EXISTS "Members view companies" ON public.companies;
 CREATE POLICY "Members view companies" ON public.companies AS PERMISSIVE FOR SELECT TO authenticated USING (((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND pode_ver_registro(visibility, user_id, organization_id)));
+DROP POLICY IF EXISTS "Quem pode excluir enxerga a lixeira de companies" ON public.companies;
 CREATE POLICY "Quem pode excluir enxerga a lixeira de companies" ON public.companies AS PERMISSIVE FOR SELECT TO authenticated USING (((deleted_at IS NOT NULL) AND (has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role))));
+DROP POLICY IF EXISTS "org members delete ig queue" ON public.instagram_scrape_queue;
 CREATE POLICY "org members delete ig queue" ON public.instagram_scrape_queue AS PERMISSIVE FOR DELETE TO authenticated USING ((organization_id IN ( SELECT organization_members.organization_id
    FROM organization_members
   WHERE (organization_members.user_id = auth.uid()))));
+DROP POLICY IF EXISTS "org members update ig queue" ON public.instagram_scrape_queue;
 CREATE POLICY "org members update ig queue" ON public.instagram_scrape_queue AS PERMISSIVE FOR UPDATE TO authenticated USING ((organization_id IN ( SELECT organization_members.organization_id
    FROM organization_members
   WHERE (organization_members.user_id = auth.uid()))));
+DROP POLICY IF EXISTS "org members write ig queue" ON public.instagram_scrape_queue;
 CREATE POLICY "org members write ig queue" ON public.instagram_scrape_queue AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK ((organization_id IN ( SELECT organization_members.organization_id
    FROM organization_members
   WHERE (organization_members.user_id = auth.uid()))));
+DROP POLICY IF EXISTS "Users can delete own notifications" ON public.notifications;
 CREATE POLICY "Users can delete own notifications" ON public.notifications AS PERMISSIVE FOR DELETE TO authenticated USING ((user_id = auth.uid()));
+DROP POLICY IF EXISTS "Users can insert own notifications" ON public.notifications;
 CREATE POLICY "Users can insert own notifications" ON public.notifications AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK ((user_id = auth.uid()));
+DROP POLICY IF EXISTS "Users can update own notifications" ON public.notifications;
 CREATE POLICY "Users can update own notifications" ON public.notifications AS PERMISSIVE FOR UPDATE TO authenticated USING ((user_id = auth.uid())) WITH CHECK ((user_id = auth.uid()));
+DROP POLICY IF EXISTS "Users can view own notifications" ON public.notifications;
 CREATE POLICY "Users can view own notifications" ON public.notifications AS PERMISSIVE FOR SELECT TO authenticated USING ((user_id = auth.uid()));
+DROP POLICY IF EXISTS "admins can manage integrations" ON public.org_integrations;
 CREATE POLICY "admins can manage integrations" ON public.org_integrations AS PERMISSIVE FOR ALL TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role)) WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Admins delete role_permissions" ON public.role_permissions;
 CREATE POLICY "Admins delete role_permissions" ON public.role_permissions AS PERMISSIVE FOR DELETE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Admins insert role_permissions" ON public.role_permissions;
 CREATE POLICY "Admins insert role_permissions" ON public.role_permissions AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Admins update role_permissions" ON public.role_permissions;
 CREATE POLICY "Admins update role_permissions" ON public.role_permissions AS PERMISSIVE FOR UPDATE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role)) WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Admins delete scrape_results" ON public.scrape_results;
 CREATE POLICY "Admins delete scrape_results" ON public.scrape_results AS PERMISSIVE FOR DELETE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Members insert scrape_results" ON public.scrape_results;
 CREATE POLICY "Members insert scrape_results" ON public.scrape_results AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (is_org_member(organization_id, auth.uid()));
+DROP POLICY IF EXISTS "Members view scrape_results" ON public.scrape_results;
 CREATE POLICY "Members view scrape_results" ON public.scrape_results AS PERMISSIVE FOR SELECT TO authenticated USING (is_org_member(organization_id, auth.uid()));
+DROP POLICY IF EXISTS "SDR+ update scrape_results" ON public.scrape_results;
 CREATE POLICY "SDR+ update scrape_results" ON public.scrape_results AS PERMISSIVE FOR UPDATE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'sdr'::app_role)) WITH CHECK (has_org_role(organization_id, auth.uid(), 'sdr'::app_role));
+DROP POLICY IF EXISTS "Users can delete own scrape_results" ON public.scrape_results;
 CREATE POLICY "Users can delete own scrape_results" ON public.scrape_results AS PERMISSIVE FOR DELETE TO authenticated USING ((user_id = auth.uid()));
+DROP POLICY IF EXISTS "Matriz permite apagar stakeholders" ON public.stakeholders;
 CREATE POLICY "Matriz permite apagar stakeholders" ON public.stakeholders AS PERMISSIVE FOR DELETE TO authenticated USING (has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'delete'::text));
+DROP POLICY IF EXISTS "Matriz permite atualizar stakeholders" ON public.stakeholders;
 CREATE POLICY "Matriz permite atualizar stakeholders" ON public.stakeholders AS PERMISSIVE FOR UPDATE TO authenticated USING (has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'update'::text)) WITH CHECK ((has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'delete'::text))));
+DROP POLICY IF EXISTS "Matriz permite inserir stakeholders" ON public.stakeholders;
 CREATE POLICY "Matriz permite inserir stakeholders" ON public.stakeholders AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'create'::text));
+DROP POLICY IF EXISTS "Members view stakeholders" ON public.stakeholders;
 CREATE POLICY "Members view stakeholders" ON public.stakeholders AS PERMISSIVE FOR SELECT TO authenticated USING ((is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL)));
+DROP POLICY IF EXISTS "Admins delete webhooks" ON public.webhooks;
 CREATE POLICY "Admins delete webhooks" ON public.webhooks AS PERMISSIVE FOR DELETE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Admins insert webhooks" ON public.webhooks;
 CREATE POLICY "Admins insert webhooks" ON public.webhooks AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+DROP POLICY IF EXISTS "Admins update webhooks" ON public.webhooks;
 CREATE POLICY "Admins update webhooks" ON public.webhooks AS PERMISSIVE FOR UPDATE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role)) WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
 -- 1) as 5 colunas da E022 voltam a aceitar nulo
 ALTER TABLE IF EXISTS public.bulk_imports       ALTER COLUMN organization_id DROP NOT NULL;
