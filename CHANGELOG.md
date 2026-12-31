@@ -26,6 +26,8 @@ O CHANGELOG ficou parado em 2026-07-22. O período seguinte está registrado ape
 sem tocar no CHANGELOG.
 
 ## [Unreleased]
+- **Frescor do apply em CI**: o `check-run-freshness.sh` passa a comparar apenas `supabase/migrations` (commit de documento ou de tela nao derruba mais a aplicacao) e o run superado termina vermelho em vez de verde em silencio. PR #975.
+- **Funil proprio: aviso corrigido e coberto por teste**: o texto de confirmacao de envio ao CRM voltou a acento correto (`já`) e o `useCrmPull`/`useOraclePushCrm` passam a ter testes proprios (8 casos). PR #975.
 
 - **Rastro de exportacao de planilha (E177/E090)**: todo download de CSV (Execucoes, DLQ, Resiliencia, Monitoramento) e o Excel multi-aba do Analytics passam a gravar em `audit_logs` quem exportou, de qual tela e quantas linhas, pela funcao `registrar_exportacao` que existia sem chamador. Falha de auditoria nao impede o download. PR #965.
 - **E022 — empresa dona obrigatoria**: `organization_id` passa a ser `NOT NULL` em 8 tabelas que aceitavam registro sem empresa (e por isso escapavam da RLS por organizacao); `retry_policy_advisories` fica de fora de proposito, porque nulo ali significa aviso GLOBAL do sistema e a leitura, o `dismiss` e o rollback ramificam por `IS NULL`. Para a escrita que nao manda a coluna: `DEFAULT default_org_for_current_user()` nas 8 tabelas e um gatilho que puxa a empresa da linha-pai (`deal` -> `deal_predictions`, `stakeholder` -> `lead_scores`, `scrape_job` -> `job_exports`), que e o caso do cron. Sem empresa e sem pai, a gravacao reprova em voz alta (`23502`), nunca calada. Guard `scripts/check-orgless-tables.sh` no job `db-guards` e volta em `supabase/voltas/`. PR #960.
