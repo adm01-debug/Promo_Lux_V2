@@ -83,8 +83,12 @@ $function$;
 COMMENT ON FUNCTION public.lux_preenche_organizacao_da_linha_pai() IS
   'E022/A-024: preenche organization_id pela empresa do usuario ou pela linha-pai quando a escrita nao manda a coluna. Deixa nulo para a trava NOT NULL reprovar em voz alta.';
 
--- Ninguem chama esta funcao direto: ela so roda como gatilho.
-REVOKE ALL ON FUNCTION public.lux_preenche_organizacao_da_linha_pai() FROM PUBLIC, anon, authenticated;
+-- Ninguem chama esta funcao direto: ela so roda como gatilho. O Supabase
+-- devolve EXECUTE a anon e authenticated por padrao, dai o revoke explicito
+-- nos dois depois de publicar a funcao.
+REVOKE ALL ON FUNCTION public.lux_preenche_organizacao_da_linha_pai() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.lux_preenche_organizacao_da_linha_pai() FROM anon;
+REVOKE ALL ON FUNCTION public.lux_preenche_organizacao_da_linha_pai() FROM authenticated;
 
 DROP TRIGGER IF EXISTS trg_org_do_pai ON public.deal_predictions;
 CREATE TRIGGER trg_org_do_pai BEFORE INSERT ON public.deal_predictions
