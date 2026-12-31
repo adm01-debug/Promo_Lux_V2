@@ -1,17 +1,22 @@
--- Desfazer das 11 migrations da E936 (resgate das PRs 867/868/869/898): E011, E014, E018, E034,
--- E021, E022, E132, E145, E148, E169 e E177.
+-- Desfazer de BASE do resgate das PRs 867/868/869/898: as policies e os corpos de funcao que
+-- voltam ao estado anterior. As 11 migrations da E936 (E011, E014, E018, E034, E021, E022, E132,
+-- E145, E148, E169 e E177) tiveram o desfazer dividido por assunto; os demais moram ao lado:
+--   20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql        (E018)
+--   20261227140034_notificacao_de_automacao_cabe_no_sino_e034.volta.sql (E034)
+--   20261227140520_empresa_obrigatoria_nos_registros_novos_e022.volta.sql (E022)
+--   20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.volta.sql (E132)
+--   20261227140600_auth_uid_uma_vez_por_consulta_e145.volta.sql      (E145)
+--   20261227140620_visoes_de_diagnostico_com_acento_correto_e148.volta.sql (E148)
+--   20261227140700_registra_quem_exportou_planilha_e177.volta.sql    (E177)
 --
--- Baseado no rascunho automatico do conferir-entrega.py. O laudo apontou 3 pontos que o rascunho nao
--- devolvia, completados aqui:
---   1. as 5 colunas organization_id que a E022 fixou como NOT NULL (bulk_imports, deal_predictions,
---      job_exports, lead_scores, scheduled_reports) voltam a aceitar nulo;
---   2. a restricao notifications_type_check volta com a lista original de tipos;
---   3. as 2 visoes que o rascunho marcou como "conferir" ja vem recriadas no corpo (v_extensions_audit,
---      v_sec_definer_anon_grants).
+-- Este arquivo nao apaga nada: nao tem DROP TABLE, DROP COLUMN nem DELETE. As policies sao
+-- recriadas com DROP POLICY IF EXISTS antes de cada CREATE, porque em producao varias delas ja
+-- existem com o mesmo nome (medido em 2026-12-31).
 --
--- As 5 colunas: as tabelas ja tinham organization_id antes da E022 (a E021 so preencheu); a E022 so
--- trocou a coluna para NOT NULL. O desfazer devolve o estado anterior, que e nulo permitido.
+-- Volta atras de verdade: reaplicar as migrations correspondentes em supabase/migrations/.
+
 \set ON_ERROR_STOP on
+BEGIN;
 BEGIN;
 CREATE OR REPLACE FUNCTION public.admin_apagar_novidade(p_id uuid)
 RETURNS jsonb
@@ -1896,11 +1901,8 @@ ALTER TABLE IF EXISTS public.job_exports        DROP CONSTRAINT IF EXISTS job_ex
 ALTER TABLE IF EXISTS public.lead_scores        DROP CONSTRAINT IF EXISTS lead_scores_empresa_obrigatoria;
 ALTER TABLE IF EXISTS public.scheduled_reports  DROP CONSTRAINT IF EXISTS scheduled_reports_empresa_obrigatoria;
 
--- 2) a restricao de tipos de notificacao volta com a lista original (a E034 acrescentou 'task_due')
-ALTER TABLE IF EXISTS public.notifications DROP CONSTRAINT IF EXISTS notifications_type_check;
-ALTER TABLE IF EXISTS public.notifications
-  ADD CONSTRAINT notifications_type_check
-  CHECK (type = ANY (ARRAY['system','signal','scrape','enrichment','discovery']::text[]));
+-- 2) a restricao de tipos de notificacao (E034) tem arquivo proprio:
+--    20261227140034_notificacao_de_automacao_cabe_no_sino_e034.volta.sql
 
 -- 3) as duas visoes recriadas no corpo acima; nada a fazer aqui.
 
@@ -1940,4 +1942,9 @@ CREATE POLICY "org members delete ig queue" ON public.instagram_scrape_queue
 
 -- 6) a funcao company_facet_counts nao pertence a este pacote; os 4 ajudantes de
 --    novidades e papeis voltam com o corpo literal da migration que os criou (acima).
-COMMIT;
+
+-- 5) as 3 policies da automation_steps que a E014 tambem retirou, e a policy unica de
+--    org_integrations: a recriacao literal delas ja vem no corpo acima (rascunho).
+
+-- 6) a funcao company_facet_counts nao pertence a este pacote; os 4 ajudantes de
+--    novidades e papeis voltam com o corpo literal da migration que os criou (acima).
