@@ -1,4 +1,6 @@
--- Desfazer da 20261227134018_pagina_do_historico_de_login (E193). Alem de recriar read_login_attempts original, devolve o EXECUTE de anon na versao de 4 argumentos que o laudo apontou faltar.
+-- Desfazer da 20261227134018_pagina_do_historico_de_login (E193): recria read_login_attempts
+-- original, de 4 argumentos, com o corpo e os acessos que a producao tem hoje
+-- (anon NAO executa; authenticated e service_role executam).
 \set ON_ERROR_STOP on
 BEGIN;
 CREATE OR REPLACE FUNCTION public.read_login_attempts(_org_id uuid, _horas integer DEFAULT 168, _resultado text DEFAULT NULL::text, _limite integer DEFAULT 200)
@@ -44,5 +46,6 @@ BEGIN
 END;
 $function$;
 DROP FUNCTION IF EXISTS read_login_attempts(uuid,integer,text,integer,integer);
-GRANT EXECUTE ON FUNCTION public.read_login_attempts(uuid,integer,text,integer) TO anon;
+REVOKE ALL ON FUNCTION public.read_login_attempts(uuid,integer,text,integer) FROM public, anon;
+GRANT EXECUTE ON FUNCTION public.read_login_attempts(uuid,integer,text,integer) TO authenticated, service_role;
 COMMIT;
