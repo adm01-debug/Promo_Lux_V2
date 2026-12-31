@@ -44,16 +44,6 @@ export const TOQUE_LABEL: Record<string, string> = {
 };
 
 /** Status de consentimento e o que ele significa na prática. */
-/** Rotulo da finalidade do consentimento (o que a pessoa autorizou). */
-export const CONSENTIMENTO_LABEL: Record<string, string> = {
-  marketing_email: "E-mail marketing",
-  marketing_whatsapp: "WhatsApp marketing",
-  marketing_sms: "SMS marketing",
-  enriquecimento: "Enriquecimento de dados",
-  analytics: "Analytics",
-  compartilhamento_terceiros: "Compartilhamento com terceiros",
-};
-
 export const STATUS_CONSENTIMENTO: Record<string, { acao: string; tipo: string }> = {
   granted: { acao: "Consentimento concedido", tipo: "consent" },
   concedido: { acao: "Consentimento concedido", tipo: "consent" },
@@ -89,7 +79,15 @@ export interface FonteTimelineContato {
     moeda?: string | null;
   }[];
   /** Atividades desses negócios (`deal_activities`). */
-  atividades: { id: string; title: string | null; content: string | null; type: string | null; created_at: string }[];
+  atividades: {
+    id: string;
+    title: string | null;
+    content: string | null;
+    type: string | null;
+    created_at: string;
+    /** Diz de qual negócio é a atividade quando a pessoa participa de vários. */
+    deal_id?: string | null;
+  }[];
   /** Registros de `consent_records` do contato. */
   consentimentos: {
     id: string;
@@ -190,13 +188,15 @@ export const montarTimelineContato = (f: FonteTimelineContato, limite = 60): Com
 
   // Tipo conhecido vira o rótulo comercial ("Toque no LinkedIn"); tipo novo ou
   // nulo cai no título que a pessoa escreveu, e nunca numa linha "Atividade".
+  const tituloDoNegocio = new Map(f.negocios.map((n) => [n.id, n.title] as const));
   for (const a of f.atividades) {
     const toque = a.type ? TOQUE_LABEL[a.type] : undefined;
+    const negocio = a.deal_id ? tituloDoNegocio.get(a.deal_id) : null;
     push(a.created_at, {
       id: `activity-${a.id}`,
       action: toque ?? a.title ?? "Atividade no negócio",
       type: a.type === "stage_change" ? "workflow" : "qualification",
-      detail: cortaTexto([toque ? a.title : null, a.content].filter(Boolean).join(" · ")) || a.type || "",
+      detail: cortaTexto([toque ? a.title : null, negocio, a.content].filter(Boolean).join(" · ")) || a.type || "",
     });
   }
 
@@ -294,7 +294,7 @@ export const resumoDoContato = (f: FonteTimelineContato): {
   };
 };
 
-/** Ultimo toque comercial do contato, para o resumo do cartao. */
+/** Último toque comercial do contato, para o resumo da gaveta. */
 export const ultimoContato = (
   timeline: CompanyTimelineEntry[],
 ): CompanyTimelineEntry | null =>
