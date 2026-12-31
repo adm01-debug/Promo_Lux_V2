@@ -142,3 +142,37 @@ describe("contador de resultados da busca", () => {
     expect(fechamento?.dados.results_count).toBe(3);
   });
 });
+
+describe("o que a busca procura", () => {
+  it("usa as palavras-chave e a cidade gravadas no passo pelo editor", async () => {
+    await executar({
+      steps: [
+        {
+          ...COLETA,
+          config: { keywords: "padarias, bares", location: "Curitiba, PR" },
+        },
+      ],
+    });
+    expect(buscas).toEqual(["padarias Curitiba, PR", "bares Curitiba, PR"]);
+  });
+
+  it("continua aceitando a configuracao geral da tela de criacao", async () => {
+    await executar({
+      config: { keywords: ["oficinas"] },
+      steps: [{ phase: "scrape", label: "Coletar no Google Maps" }],
+    });
+    expect(buscas).toEqual(["oficinas"]);
+  });
+
+  it("sem palavra-chave nao faz busca paga nem cria job", async () => {
+    const { resultado, escritas } = await executar({
+      steps: [{ id: "1", type: "filter", label: "Selecionar frios" }],
+    });
+    expect(buscas).toEqual([]);
+    expect(escritas.some((e) => e.tabela === "scrape_jobs")).toBe(false);
+    expect(resultado.results.scrape).toEqual({
+      status: "skipped",
+      reason: "sem_palavras_chave",
+    });
+  });
+});
