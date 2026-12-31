@@ -4143,6 +4143,7 @@
   "supabase/functions/error-report/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/dado-pessoal.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/request-ip.ts",
    "supabase/functions/error-report/schema.ts"

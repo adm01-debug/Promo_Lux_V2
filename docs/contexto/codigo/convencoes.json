@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (468)",
+   "co-localizado (__tests__) (469)",
    "co-localizado (*.test) (31)",
    "e2e/ (19)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: coletor de erro mascara dado pessoal antes de gravar (E325) (#988)",
    "feat(e429): botão 'Não quero contato' revoga todas as finalidades de marketing (#986)",
    "fix: raspagem e CNPJa param de mostrar zero (E427) (#976)",
    "feat(automacao): cadência completa, da coleta à insistência com quem não respondeu (#985)",
-   "test: resgata cobertura das branches excluídas e registra a revisão (#983)",
-   "feat(empresas): busca avaliações do Google a partir da ficha da empresa (#982)"
+   "test: resgata cobertura das branches excluídas e registra a revisão (#983)"
   ]
  },
  "pr_template": null,

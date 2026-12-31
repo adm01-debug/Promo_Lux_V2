@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bb20783b0b98df5d78dc9b21f372367f22c4b25f",
+  "commit": "cbd9ce4a5bc9e2aab03d1f7720b9284fa8cc6b5a",
   "branch": "main",
-  "data_commit": "2026-12-31T16:35:12-03:00",
+  "data_commit": "2026-12-31T17:25:20-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "cbd9ce4",
+    "data": "2026-12-31",
+    "assunto": "fix: coletor de erro mascara dado pessoal antes de gravar (E325) (#988)"
+   },
    {
     "sha": "bb20783",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "e8560a9",
     "data": "2026-12-30",
     "assunto": "chore(deps): supabase-js 2.121.0, lucide-react 1.97.0 e mcp-js 3.7.3 fixo (#956)"
-   },
-   {
-    "sha": "6a59518",
-    "data": "2026-12-30",
-    "assunto": "resgate: E180 (ROPA/LGPD) e E101 sobre a main atual, sem perder o plano (#948)"
    }
   ],
-  "arquivos_mudados_7d": 897,
+  "arquivos_mudados_7d": 898,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2337,
-  "arquivos_codigo": 1443,
-  "linhas_codigo": 228143,
+  "arquivos_total": 2338,
+  "arquivos_codigo": 1444,
+  "linhas_codigo": 228176,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 536,
+  "testes": 537,
   "workflows": 17,
   "scripts": 107,
   "docs_md": 171
@@ -615,8 +615,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 400,
-   "linhas": 64594
+   "arquivos": 401,
+   "linhas": 64627
   },
   "tailwind.config.ts": {
    "arquivos": 1,

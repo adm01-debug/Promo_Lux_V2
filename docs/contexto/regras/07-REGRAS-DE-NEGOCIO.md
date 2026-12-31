@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bb20783b0b` · branch `main` · 2026-12-31 19:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cbd9ce4a5b` · branch `main` · 2026-12-31 20:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3589,7 +3589,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4269 testes em 520 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4273 testes em 521 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3893,7 +3893,7 @@ _nenhum item encontrado_
 | `src/__tests__/aviso-alteracoes-nao-salvas.test.tsx` | 5 | aviso de alteracoes nao salvas · fica dentro do UnsavedChangesProvider em src/App.tsx · abre o aviso quando ha alteracao pendente e so entao executa a navegacao · nao abre o aviso quando nao ha alteracao pendente … |
 | `src/components/lux/__tests__/AIAgentView.stream.test.ts` | 5 | lerRespostaEmStream · usa o evento done como texto final · monta o texto pelos deltas quando nao ha done · aceita resposta JSON do formato antigo … |
 | `src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts` | 5 | blocos clicaveis abrem pelo teclado · %s declara role, tabIndex e onKeyDown · helper de teclado · abre com Enter e com Espaco, e ignora outras teclas … |
-| … +220 linhas — lista completa em `context.json` | | |
+| … +221 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

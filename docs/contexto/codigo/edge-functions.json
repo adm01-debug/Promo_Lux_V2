@@ -1173,7 +1173,7 @@
    "nome": "error-report",
    "entrada": "supabase/functions/error-report/index.ts",
    "arquivos": 2,
-   "linhas": 214,
+   "linhas": 219,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1196,6 +1196,7 @@
    "usa_shared": [
     "contrato.ts",
     "cors.ts",
+    "dado-pessoal.ts",
     "erro-resposta.ts",
     "request-ip.ts"
    ],
@@ -1205,7 +1206,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "export-scrape-job",

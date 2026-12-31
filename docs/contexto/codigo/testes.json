@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 536,
+ "total": 537,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 512
+  "unit": 513
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 468
+   "arquivos": 469
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4604,6 +4604,13 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/error-report/__tests__/index.test.ts",
+   "tipo": "unit",
+   "linhas": 28,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/extension-ingest/__tests__/normalize.test.ts",
    "tipo": "unit",
    "linhas": 103,
@@ -5560,7 +5567,6 @@
    "email-unsubscribe",
    "email-verify",
    "email-writer-bulk",
-   "error-report",
    "export-scrape-job",
    "instagram-connection-status",
    "instagram-worker",
