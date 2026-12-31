@@ -43,7 +43,7 @@
 | A-046 | Visões de diagnóstico sem tela | E142 | D36 |
 | A-050 | Assistente de IA conta automações da lixeira | E044 | – |
 | A-051 | Coletor de erros do navegador sem limpeza automática e sem (…) | E141 | – |
-| A-052 | Rastreio e log estruturado em 24 das 79 funções | E155, E156 | – |
+| A-052 | Rastreio e log estruturado em 24 das 79 funções | E155, E156 | `resolvido`: 79 de 80 funções com log estruturado; `mcp` é auto-gerada e fica de exceção na catraca |
 | A-053 | Alertas de operação só dentro do sistema | E135 | D32 |
 | A-054 | Avaliações de empresa ainda sem nenhum registro | E077 | D22 |
 | A-055 | Raspagem de sites e Instagram nunca produziu resultado | E077 | D22 |
@@ -183,7 +183,7 @@
 | G02-H10 | Envio da trilha de auditoria para sistema externo pronto e (…) | E133 | D31 |
 | G02-H14 | Teste de invasão externo nunca contratado | E198 | D48 |
 | G02-I5 | Análise de ligação limitada a áudio de 15 MB e nunca (…) | E055 | – |
-| G02-J6 | Erro das funções do servidor não vai para ferramenta de (…) | E156 | D32 |
+| G02-J6 | Erro das funções do servidor não vai para ferramenta de (…) | E156 | D32 · `resolvido`: `registrar-erro-da-edge.ts` grava `origem='edge'` em `client_error_reports`, com função e `trace_id` |
 | G02-Q1 | Tarefa de negócio excluída não tem lixeira | E091 | D28 |
 | G02-R2.5 | Sequência de campanha não ramifica por abertura, clique ou (…) | E195 | D46 |
 | O23-FeatureFlag | Tipo FeatureFlag exportado e sem uso | E097 | – |

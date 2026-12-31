@@ -157,7 +157,7 @@ E152,Padronizar o erro das funções pagas chamadas pela tela,6,A-079 A-056,edge
 E153,Padronizar o erro das funções de IA e de CRM,6,A-079,edge,R2,M,E152,E144 E145 E146 E148,,não,concluida,copilot,#912,f231b6e80,2026-12-29
 E154,Padronizar o erro das demais funções e barrar mensagem interna,6,A-079 A-056,edge,R2,G,E153,E144 E145 E146 E148,,não,concluida,copilot,#916,59a6009c1,2026-12-29
 E155,Seguir o mesmo pedido do começo ao fim nas funções principais,6,A-052,edge,R2,M,E152,E145 E146 E148 E149,,não,concluida,copilot,#912,f231b6e80,2026-12-29
-E156,Levar o registro estruturado às rotinas e guardar o erro no mesmo painel,6,A-052 G02-J6,edge,R2,M,E154 E155,E148 E149 E157,D32,não,pendente,,,,
+E156,Levar o registro estruturado às rotinas e guardar o erro no mesmo painel,6,A-052 G02-J6,edge,R2,M,E154 E155,E148 E149 E157,D32,não,concluida,copilot,#994,429ed11c7,2026-12-31
 E157,Limitar o tamanho das 2 leituras de sites de terceiros,6,A-029,edge,R2,P,E006,E149 E156 E158,,não,concluida,,(codigo na main),,
 E158,Medir a velocidade real sentida pelo usuário,6,B06-SC12 A-041,migration,R3,M,E132,E157,D38,sim,pendente,,,,
 E159,"Verificar a onda 6 em produção: corpo inválido, erro padronizado, limpeza agendada e listagem de empresas",6,onda 6,verificação,R0,P,E139–E158,,,não,concluida,,#863,,2026-12-27
