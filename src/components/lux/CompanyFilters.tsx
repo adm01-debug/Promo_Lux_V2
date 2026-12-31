@@ -1,6 +1,6 @@
 import { useState, useMemo, forwardRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch, Building } from "lucide-react";
+import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
 import { getScoreRange, getCity, LIFECYCLE_STAGES, type ScoreRange, type FacetItem } from "./company-filters-utils";
@@ -106,6 +106,14 @@ export interface CompanyFiltersState {
   selectedScores: Set<ScoreRange>;
   /** Item 29: estagio do ciclo de vida (lead, mql, sql…). */
   selectedStages?: Set<string>;
+  /**
+   * E101 (G02-D8): empresa sem CNPJ de 14 digitos nao entra na rodizio de
+   * carteira nem no enriquecimento do CNPJ. Este filtro existe para a lista
+   * dessas empresas ser encontrável - sem ele, "sem CNPJ" só se descobre
+   * abrindo ficha por ficha. Opcional para que filtro salvo antes continue
+   * valendo.
+   */
+  onlyWithoutCnpj?: boolean;
 }
 
 interface CompanyFiltersProps {
@@ -117,7 +125,7 @@ interface CompanyFiltersProps {
   onToggleStatus: (val: string) => void;
   onToggleScore: (val: string) => void;
   onClearAll: () => void;
-  companies?: { sector: string; location: string; source: string; enriched: boolean; ipcScore: number; lifecycleStage?: string | null }[];
+  companies?: { sector: string; location: string; source: string; enriched: boolean; ipcScore: number; lifecycleStage?: string | null; cnpj?: string | null }[];
   /**
    * A-106: contagens exatas vindas do banco. Quando vêm, mandam nelas; sem elas
    * (modo demonstração e testes) as contagens saem das linhas de `companies`.
@@ -154,7 +162,8 @@ export const CompanyFilters = ({
     filters.selectedSources.size +
     filters.selectedStatus.size +
     filters.selectedScores.size +
-    (filters.selectedStages?.size ?? 0);
+    (filters.selectedStages?.size ?? 0) +
+    (filters.onlyWithoutCnpj ? 1 : 0);
 
   const sectorFacets: FacetItem[] = useMemo(() => {
     if (contagens) return comoFacetas(contagens.setores);
@@ -272,6 +281,8 @@ export const CompanyFilters = ({
             )}
           </button>
         )}
+        {/* E101: lista de trabalho para completar o CNPJ. Sem este atalho a
+            empresa fica fora do rodizio de carteira sem ninguem notar. */}
         {onToggleMissingCnpj && (
           <button
             type="button"
@@ -282,12 +293,11 @@ export const CompanyFilters = ({
             }`}
           >
             <span className="flex items-center gap-1.5">
-              <Building className="h-3 w-3" />
-              Empresas sem CNPJ
+              Sem CNPJ
             </span>
-            {filters.onlyMissingCnpj && (
-              <span className="text-[9px] bg-primary/20 text-primary rounded-full px-1.5 py-0.5 font-bold">1</span>
-            )}
+            <span className="text-[9px] text-muted-foreground">
+              {contagens?.semCnpj ?? companies.filter((c) => !c.cnpj).length}
+            </span>
           </button>
         )}
         <FacetGroup title="Fonte" items={sourceFacets} selected={filters.selectedSources} onToggle={onToggleSource} />

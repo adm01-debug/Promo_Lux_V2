@@ -20,6 +20,12 @@ export interface ContagemDeValor {
 export interface ContagensDeEmpresas {
   total: number;
   enriquecidas: number;
+  /**
+   * E101: quantas empresas do recorte nao tem CNPJ de 14 digitos. E o tamanho
+   * da lista de trabalho de quem preenche cadastro, e o que explica por que
+   * uma empresa nao entra no rodizio de carteira.
+   */
+  semCnpj?: number;
   setores: ContagemDeValor[];
   cidades: ContagemDeValor[];
   fontes: ContagemDeValor[];
@@ -29,6 +35,8 @@ export interface ContagensDeEmpresas {
 
 /** Linha mínima que o modo demonstração tem em memória. */
 export interface LinhaDeEmpresa {
+  /** E101: nulo ou vazio conta como "sem CNPJ". */
+  cnpj?: string | null;
   sector: string;
   location: string;
   source: string;
@@ -36,6 +44,13 @@ export interface LinhaDeEmpresa {
   ipcScore: number;
   lifecycleStage?: string | null;
 }
+
+/**
+ * E101: a regra de "tem CNPJ" e a mesma da rotina de reenfileiramento — 14
+ * digitos. `12.345.678/0001-95` conta como CNPJ; `123` nao conta.
+ */
+export const soDigitos = (valor: string | null | undefined): string =>
+  (valor ?? "").replace(/\D/g, "");
 
 const lista = (bruto: unknown): ContagemDeValor[] =>
   Array.isArray(bruto)
@@ -61,6 +76,9 @@ export const lerContagens = (bruto: unknown): ContagensDeEmpresas => {
   return {
     total: Number(obj.total ?? 0),
     enriquecidas: Number(obj.enriquecidas ?? 0),
+    // Ausente enquanto a RPC antiga (sem a chave) estiver em producao: fica
+    // indefinido, e a tela cai na contagem das linhas em vez de mostrar 0.
+    semCnpj: obj.semCnpj == null ? undefined : Number(obj.semCnpj),
     setores: lista(obj.setores),
     cidades: lista(obj.cidades),
     fontes: lista(obj.fontes),
@@ -93,6 +111,7 @@ export const contagensDeLinhas = (
 ): ContagensDeEmpresas => ({
   total: linhas.length,
   enriquecidas: linhas.filter((l) => l.enriched).length,
+  semCnpj: linhas.filter((l) => soDigitos(l.cnpj).length !== 14).length,
   setores: contar(linhas, (l) => l.sector || "—"),
   cidades: contar(linhas, (l) => getCity(l.location || "") || "—"),
   fontes: contar(linhas, (l) => l.source || "manual"),

@@ -25,7 +25,7 @@ interface EditCompanyDialogProps {
   company: {
     id: string;
     name: string;
-    cnpj?: string;
+    cnpj?: string | null;
     sector: string;
     location: string;
     email?: string;

@@ -82,7 +82,7 @@ A plataforma LUX IA atende os titulares assim:
      que ainda não atendeu, fecha os pedidos espelhados e marca o pedido como concluído; titular sem
      organização tem o perfil global pseudonimizado pela mesma rodada. O recibo em `audit_logs` traz
      `executed_automatically: true` — `supabase/migrations/20261217190000_eliminacao_de_conta_executa_no_vencimento_a157.sql`
-     (A-157, aguardando merge);
+     (A-157, **aplicada em produção** — `process_due_account_deletions(integer)` existe no banco, conferido na E180 em 2026-12-27);
    - **enquanto estiver pendente, o próprio titular cancela** e a conta continua ativa;
    - o atendimento substitui nome, e-mail, telefone, URLs e payloads crus por tokens irreversíveis
      derivados de SHA-256, preservando o histórico de negócio e a prova de auditoria que a lei exige
@@ -128,8 +128,8 @@ A plataforma LUX IA atende os titulares assim:
   `organizations` chamam `public.aal2_quando_mfa_obrigatorio()`, então convidar gente, trocar papel de
   membro, criar chave de API, mexer na lista de IPs ou renomear/apagar a organização pela API direta exige
   sessão que passou pelo segundo fator — antes bastava a senha
-  (`supabase/migrations/20261217200000_mfa_obrigatorio_nas_escritas_privilegiadas_a009.sql`, aguardando
-  merge). Sair da própria organização e criar a própria organização continuam sem a exigência, de
+  (`supabase/migrations/20261217200000_mfa_obrigatorio_nas_escritas_privilegiadas_a009.sql`, **aplicada em
+  produção** — `aal2_quando_mfa_obrigatorio()` existe no banco, conferido na E180 em 2026-12-27). Sair da própria organização e criar a própria organização continuam sem a exigência, de
   propósito. No aplicativo o efeito já era coberto: `src/contexts/AuthContext.tsx:24` bloqueia a sessão em
   aal1 de quem tem fator verificado até o código ser digitado.
 - **Trilha de auditoria**: registro automático de criação, alteração e exclusão nas tabelas de negócio e
@@ -175,7 +175,7 @@ Lusha › Consumo de créditos.
 | MFA obrigatória para administradores | **verdadeira desde 2026-12-04; no servidor desde a A-009** | etapa 153 implementou o mecanismo (antes: `AuthContext` só exigia código de quem já tinha fator); a flag `require_admin_mfa` foi ligada em produção em 2026-12-04 e a RPC responde `enrollment_required: true` para o admin sem fator verificado |
 | "Audit logs de todas as ações sensíveis" | **exagerada — texto corrigido para a lista real** | gatilhos por tabela; topologia verificada em `scripts/sql/check-audit-triggers.sql` |
 | Retenção de auditoria por 5 anos | **verdadeira no código e em produção** | `20261125150000_auditoria_retencao_5_anos.sql:57-59`; `cron.job` `daily-log-retention`, schedule `15 3 * * *`, `active = true` — lido em `pttzwlbidamibjssqiqb` em 2026-12-04 |
-| Backup pós-exclusão por 90 dias | **NÃO VERIFICADO** | política de backup do provedor |
+| Backup pós-exclusão por 90 dias | **falsa na configuração atual — medido em 2026-12-27** | A API de gestão devolve **8 backups físicos diários (`COMPLETED`), de 2026-12-20 a 2026-12-27, `walg_enabled: true`, `pitr_enabled: false`**. Isto é: a retenção real é de **7 dias** e não há ponto-no-tempo (PITR). Um dado excluído continua existindo em backup por até 7 dias, não 90. A promessa de 90 dias só passa a ser verdadeira se o dono contratar retenção estendida ou PITR (decisão de custo, ver D42) |
 
 Resolvido em 2026-12-04: o encarregado **Abner** (`ti@promobrindes.com.br`) foi publicado na página
 `/privacidade` e o link morto do aviso de aceite no login passou a apontar para ela — art. 41, §1 fechado.
