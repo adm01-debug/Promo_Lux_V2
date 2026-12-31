@@ -1,17 +1,22 @@
--- Desfazer das 11 migrations da E936 (resgate das PRs 867/868/869/898): E011, E014, E018, E034,
--- E021, E022, E132, E145, E148, E169 e E177.
+-- Desfazer de BASE do resgate das PRs 867/868/869/898: as policies e os corpos de funcao que
+-- voltam ao estado anterior. As 11 migrations da E936 (E011, E014, E018, E034, E021, E022, E132,
+-- E145, E148, E169 e E177) tiveram o desfazer dividido por assunto; os demais moram ao lado:
+--   20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql        (E018)
+--   20261227140034_notificacao_de_automacao_cabe_no_sino_e034.volta.sql (E034)
+--   20261227140520_empresa_obrigatoria_nos_registros_novos_e022.volta.sql (E022)
+--   20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.volta.sql (E132)
+--   20261227140600_auth_uid_uma_vez_por_consulta_e145.volta.sql      (E145)
+--   20261227140620_visoes_de_diagnostico_com_acento_correto_e148.volta.sql (E148)
+--   20261227140700_registra_quem_exportou_planilha_e177.volta.sql    (E177)
 --
--- Baseado no rascunho automatico do conferir-entrega.py. O laudo apontou 3 pontos que o rascunho nao
--- devolvia, completados aqui:
---   1. as 5 colunas organization_id que a E022 fixou como NOT NULL (bulk_imports, deal_predictions,
---      job_exports, lead_scores, scheduled_reports) voltam a aceitar nulo;
---   2. a restricao notifications_type_check volta com a lista original de tipos;
---   3. as 2 visoes que o rascunho marcou como "conferir" ja vem recriadas no corpo (v_extensions_audit,
---      v_sec_definer_anon_grants).
+-- Este arquivo nao apaga nada: nao tem DROP TABLE, DROP COLUMN nem DELETE. As policies sao
+-- recriadas com DROP POLICY IF EXISTS antes de cada CREATE, porque em producao varias delas ja
+-- existem com o mesmo nome (medido em 2026-12-31).
 --
--- As 5 colunas: as tabelas ja tinham organization_id antes da E022 (a E021 so preencheu); a E022 so
--- trocou a coluna para NOT NULL. O desfazer devolve o estado anterior, que e nulo permitido.
+-- Volta atras de verdade: reaplicar as migrations correspondentes em supabase/migrations/.
+
 \set ON_ERROR_STOP on
+BEGIN;
 BEGIN;
 CREATE OR REPLACE FUNCTION public.admin_apagar_novidade(p_id uuid)
 RETURNS jsonb
@@ -1884,72 +1889,6 @@ CREATE POLICY "Members view stakeholders" ON public.stakeholders AS PERMISSIVE F
 CREATE POLICY "Admins delete webhooks" ON public.webhooks AS PERMISSIVE FOR DELETE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
 CREATE POLICY "Admins insert webhooks" ON public.webhooks AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
 CREATE POLICY "Admins update webhooks" ON public.webhooks AS PERMISSIVE FOR UPDATE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role)) WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
-CREATE OR REPLACE VIEW v_extensions_audit AS  SELECT e.extname AS extension_name,
-    n.nspname AS "current_schema",
-    e.extversion AS version,
-        CASE n.nspname
-            WHEN 'public'::name THEN 'EM PUBLIC: candidata a migracao para extensions'::text
-            WHEN 'extensions'::name THEN 'OK: ja no schema correto'::text
-            ELSE 'OK: outro schema'::text
-        END AS status,
-        CASE e.extname
-            WHEN 'uuid-ossp'::name THEN 'CRITICO: nao mover sem atualizar SET search_path em todas as funcoes SECURITY DEFINER'::text
-            WHEN 'pg_trgm'::name THEN 'MOVIVEL: verificar indices GIN/GIST existentes antes'::text
-            WHEN 'unaccent'::name THEN 'MOVIVEL: sem efeitos colaterais esperados'::text
-            WHEN 'pgcrypto'::name THEN 'MOVIVEL: verificar chamadas a crypt(), digest()'::text
-            WHEN 'pg_cron'::name THEN 'CRITICO: nao mover - cron roda como postgres superuser'::text
-            ELSE 'AVALIAR individualmente'::text
-        END AS migration_risk
-   FROM (pg_extension e
-     JOIN pg_namespace n ON ((e.extnamespace = n.oid)))
-  ORDER BY
-        CASE n.nspname
-            WHEN 'public'::name THEN 0
-            ELSE 1
-        END, e.extname;
-CREATE OR REPLACE VIEW v_sec_definer_anon_grants AS  SELECT n.nspname AS schema_name,
-    p.proname AS function_name,
-    pg_get_function_identity_arguments(p.oid) AS function_args,
-    r.rolname AS grantee_role,
-    'EXECUTE'::text AS privilege_type,
-        CASE
-            WHEN (r.rolname = 'anon'::name) THEN 'CRITICO'::text
-            WHEN ((r.rolname = 'authenticated'::name) AND p.prosecdef) THEN 'REVISAR'::text
-            ELSE 'OK'::text
-        END AS risk_level,
-    now() AS checked_at
-   FROM (((pg_proc p
-     JOIN pg_namespace n ON ((p.pronamespace = n.oid)))
-     JOIN pg_auth_members am ON ((am.roleid = ( SELECT pg_roles.oid
-           FROM pg_roles
-          WHERE (pg_roles.rolname = 'anon'::name)))))
-     JOIN pg_roles r ON ((r.oid = am.roleid)))
-  WHERE ((p.prosecdef = true) AND (n.nspname = 'public'::name) AND has_function_privilege('anon'::name, p.oid, 'execute'::text))
-  ORDER BY
-        CASE
-            WHEN (r.rolname = 'anon'::name) THEN 'CRITICO'::text
-            WHEN ((r.rolname = 'authenticated'::name) AND p.prosecdef) THEN 'REVISAR'::text
-            ELSE 'OK'::text
-        END, n.nspname, p.proname;
-DROP FUNCTION IF EXISTS aal2_se_administrador();
-DROP FUNCTION IF EXISTS exige_empresa();
-DROP FUNCTION IF EXISTS exigir_aal2_admin();
-DROP FUNCTION IF EXISTS registrar_exportacao(uuid,text,integer);
-DO $g$ BEGIN IF to_regclass('cron_http_pedidos') IS NOT NULL THEN IF EXISTS (SELECT 1 FROM cron_http_pedidos) THEN RAISE EXCEPTION 'desfazer recusado: cron_http_pedidos tem dado'; END IF; DROP TABLE cron_http_pedidos; END IF; END $g$;
-ALTER TABLE IF EXISTS automation_alerts DROP CONSTRAINT IF EXISTS "automation_alerts_empresa_obrigatoria";
-ALTER TABLE IF EXISTS cron_http_pedidos DROP CONSTRAINT IF EXISTS "cron_http_pedidos_pkey";
-ALTER TABLE IF EXISTS lusha_dm_search_history DROP CONSTRAINT IF EXISTS "lusha_dm_search_history_empresa_obrigatoria";
-DROP INDEX IF EXISTS public."cron_http_pedidos_pkey";
-GRANT EXECUTE ON FUNCTION api_latency_percentiles(text,integer) TO authenticated;
-GRANT EXECUTE ON FUNCTION audit_stream_set_active(uuid,boolean) TO authenticated;
-GRANT EXECUTE ON FUNCTION can_access(uuid,uuid,text,text) TO authenticated;
-GRANT EXECUTE ON FUNCTION dlq_top_reasons(integer) TO authenticated;
-GRANT EXECUTE ON FUNCTION enqueue_scrape_task(uuid,text,jsonb,integer,integer) TO authenticated;
-GRANT EXECUTE ON FUNCTION get_hubspot_api_key(uuid) TO authenticated;
-GRANT EXECUTE ON FUNCTION is_service_role() TO authenticated;
-GRANT EXECUTE ON FUNCTION seed_default_lost_reasons(uuid) TO authenticated;
-GRANT EXECUTE ON FUNCTION workflow_run_aguardando(uuid) TO authenticated;
-
 -- 1) as 5 colunas da E022 voltam a aceitar nulo
 ALTER TABLE IF EXISTS public.bulk_imports       ALTER COLUMN organization_id DROP NOT NULL;
 ALTER TABLE IF EXISTS public.deal_predictions   ALTER COLUMN organization_id DROP NOT NULL;
@@ -1962,11 +1901,8 @@ ALTER TABLE IF EXISTS public.job_exports        DROP CONSTRAINT IF EXISTS job_ex
 ALTER TABLE IF EXISTS public.lead_scores        DROP CONSTRAINT IF EXISTS lead_scores_empresa_obrigatoria;
 ALTER TABLE IF EXISTS public.scheduled_reports  DROP CONSTRAINT IF EXISTS scheduled_reports_empresa_obrigatoria;
 
--- 2) a restricao de tipos de notificacao volta com a lista original (a E034 acrescentou 'task_due')
-ALTER TABLE IF EXISTS public.notifications DROP CONSTRAINT IF EXISTS notifications_type_check;
-ALTER TABLE IF EXISTS public.notifications
-  ADD CONSTRAINT notifications_type_check
-  CHECK (type = ANY (ARRAY['system','signal','scrape','enrichment','discovery']::text[]));
+-- 2) a restricao de tipos de notificacao (E034) tem arquivo proprio:
+--    20261227140034_notificacao_de_automacao_cabe_no_sino_e034.volta.sql
 
 -- 3) as duas visoes recriadas no corpo acima; nada a fazer aqui.
 
@@ -2006,4 +1942,9 @@ CREATE POLICY "org members delete ig queue" ON public.instagram_scrape_queue
 
 -- 6) a funcao company_facet_counts nao pertence a este pacote; os 4 ajudantes de
 --    novidades e papeis voltam com o corpo literal da migration que os criou (acima).
-COMMIT;
+
+-- 5) as 3 policies da automation_steps que a E014 tambem retirou, e a policy unica de
+--    org_integrations: a recriacao literal delas ja vem no corpo acima (rascunho).
+
+-- 6) a funcao company_facet_counts nao pertence a este pacote; os 4 ajudantes de
+--    novidades e papeis voltam com o corpo literal da migration que os criou (acima).
