@@ -16,6 +16,12 @@ vi.mock("@/integrations/supabase/client", () => ({
 vi.mock("@/integrations/supabase/withOrg", () => ({
   getActiveOrgId: () => empresa,
 }));
+// E197/E177: a falha do registro vai pelo auxiliar (console em desenvolvimento,
+// error-report em producao), nunca por console.warn solto.
+const avisar = vi.hoisted(() => vi.fn());
+vi.mock("../reportarErroNoNavegador", () => ({
+  reportarErroNoNavegador: (...args: unknown[]) => avisar(...args),
+}));
 
 import { gmapsApi } from "../api/gmaps";
 import { downloadCSV } from "../exportCSV";
@@ -81,12 +87,11 @@ describe("registro de exportação", () => {
     "%s: o download acontece e a falha vira aviso",
     async (_caso, preparar) => {
       preparar();
-      const aviso = vi.spyOn(console, "warn").mockImplementation(() => {});
+      avisar.mockClear();
 
       expect(() => downloadCSV([{ a: 1 }], "x.csv")).not.toThrow();
 
-      await vi.waitFor(() => expect(aviso).toHaveBeenCalled());
-      aviso.mockRestore();
+      await vi.waitFor(() => expect(avisar).toHaveBeenCalled());
     },
   );
 });
