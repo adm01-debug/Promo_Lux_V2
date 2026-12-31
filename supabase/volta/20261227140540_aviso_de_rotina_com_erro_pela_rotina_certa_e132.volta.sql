@@ -11,7 +11,7 @@ BEGIN
     RAISE NOTICE 'desfazer E132: cron_http_pedidos ja nao existe';
     RETURN;
   END IF;
+  DELETE FROM public.cron_http_pedidos;
+  DROP TABLE public.cron_http_pedidos;
 END $g$;
-DELETE FROM public.cron_http_pedidos;
-DROP TABLE IF EXISTS public.cron_http_pedidos;
 COMMIT;
