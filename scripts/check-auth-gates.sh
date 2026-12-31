@@ -13,8 +13,9 @@
 # de leitura de produção usada pelo job "Database Guards".
 #
 # Pelo mesmo motivo (escrevem e desfazem), rodam aqui também as provas de LGPD
-# (`scripts/sql/check-dsar-erasure.sql`, A-124) e da página pública /status
-# (`supabase/tests/status_page_incidente_publico.sql`).
+# (`scripts/sql/check-dsar-erasure.sql`, A-124), da página pública /status
+# (`supabase/tests/status_page_incidente_publico.sql`) e da matriz de permissões
+# por papel (`supabase/tests/e124_matriz_por_papel.sql`, E124).
 #
 # Uso:
 #   supabase db start
@@ -48,3 +49,7 @@ echo "✅ Exportação e exclusão LGPD conforme o esperado."
 echo "▶ Verificando que incidente interno não vaza na página pública /status…"
 psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$SCRIPT_DIR/../supabase/tests/status_page_incidente_publico.sql"
 echo "✅ Página pública /status conforme o esperado."
+
+echo "▶ Verificando que o banco obedece à matriz de permissões por papel (E124)…"
+psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$SCRIPT_DIR/../supabase/tests/e124_matriz_por_papel.sql"
+echo "✅ Servidor e banco obedecem à matriz de permissões."
