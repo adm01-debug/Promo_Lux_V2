@@ -412,7 +412,12 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0,
 
             {/* Google (GMB) Tab */}
             <TabsContent value="gmb" className="p-5 space-y-4 mt-0">
-              <GoogleTab gmbData={gmbData} companyId={company.id} />
+              <GoogleTab
+                gmbData={gmbData}
+                companyId={company.id}
+                companyName={company.name}
+                companyLocation={company.location}
+              />
             </TabsContent>
 
             {/* Ciclo de vida Tab — item 29 */}
