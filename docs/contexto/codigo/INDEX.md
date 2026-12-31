@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cf5acb8b93e0be442323516dc35cf8cc0122c55e` (2026-12-31T13:53:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4d4162575c7d24538db47ec83983c9d3fbe8a1bc` (2026-12-31T14:05:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1391), SQL (588), Markdown (171), JSON (42), JavaScript (40), Shell (37), YAML (20), Python (7)
+- linguagens: TypeScript (1392), SQL (588), Markdown (171), JSON (42), JavaScript (40), Shell (37), YAML (20), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2331 |
-| arquivos_codigo | 1437 |
-| linhas_codigo | 226833 |
+| arquivos_total | 2332 |
+| arquivos_codigo | 1438 |
+| linhas_codigo | 226991 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 155 |
 | migrations | 538 |
 | cron_jobs | 63 |
-| testes | 531 |
+| testes | 532 |
 | workflows | 17 |
 | scripts | 107 |
 | docs_md | 171 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (313), src/pages (15), src/contexts (3)
 - hooks: src/hooks (125), src/components (6), src/contexts (3)
 - servicos_logica: src/lib (104), src/contexts (3), src/integrations (3)
-- testes: co-localizado (__tests__) (463), co-localizado (*.test) (31), e2e/ (19)
+- testes: co-localizado (__tests__) (464), co-localizado (*.test) (31), e2e/ (19)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (24), scripts/ci (8), scripts/inventario (5)
@@ -279,7 +279,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): APIFY_API_KEY, APIFY_TOKEN, APOLLO_API_KEY, BRIGHTDATA_API_TOKEN, CNPJA_API_KEY, DP_SECRET_KEY, GMAPS_OMKAR_API_KEY, GOOGLE_MAPS_API_KEY, GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, HIKER_API_KEY, LOVABLE_API_KEY, LUSHA_API_KEY, MCP_SECRET, MS_OAUTH_CLIENT_ID, MS_OAUTH_CLIENT_SECRET, QA_INGEST_TOKEN, SINGU_SECRET_KEY, TRACKING_SIGNING_SECRET, VITE_GOOGLE_LOGIN_ENABLED
 
 ## Permissões / papéis
-- papéis no código: admin (34), alert (18), status (17), button (12), user (7), viewer (7), dialog (5), manager (5), sdr (5), system (5), group (4), main (3), presentation (3), CEO (2), CTO (2), Compradora (2), img (2), menu (2), owner (2), progressbar (2), CFO (1), Compras (1), Diretora (1), agent (1), alertdialog (1), authenticated (1), combobox (1), link (1), log (1), member (1), navigation (1), note (1), region (1), separator (1)
+- papéis no código: admin (34), alert (18), status (17), button (12), user (7), viewer (7), dialog (5), manager (5), sdr (5), system (5), group (4), main (3), presentation (3), CEO (2), CTO (2), Compradora (2), img (2), menu (2), owner (2), progressbar (2), CFO (1), Compras (1), Diretora (1), agent (1), alertdialog (1), authenticated (1), combobox (1), link (1), log (1), member (1), navigation (1), note (1), region (1), separator (1), switch (1)
 - enums de papel: app_role: admin|sdr|viewer|manager
 - guards: nenhum · rotas protegidas: 6 · públicas: /*, /ajuda, /embed/bi, /invite/:token, /login, /privacidade, /reset-password, /status, /survey/:token
 - feature flags: FEATURE_LABEL, oracle_v2
@@ -302,19 +302,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:34, supabase/functions/_shared/__tests__/lusha-client.test.ts:37
 
 ## Grafo de código (graphify)
-- 14070 nós · 30745 arestas · 1281 comunidades · grafo do commit `cf5acb8b`
-- comunidades maiores: @tanstack/react-query (297), react (289), cn (185), badge.tsx (179), useActiveOrganization (170), ref_node_fs (147), VaultCookiesPanel.tsx (125), erro-resposta.ts (123), exigirLinhaGravada (120), CompaniesView.tsx (114), fetchComPrazo (112), NotificationsPanel.tsx (111)
+- 14079 nós · 30772 arestas · 1270 comunidades · grafo do commit `4d416257`
+- comunidades maiores: lucide-react (228), react (222), corsPara (198), ref_node_fs (182), @tanstack/react-query (158), vitest (149), contrato.ts (138), cn (126), framer-motion (125), DataError (124), useDemo (123), DlqAlertSettingsCard.tsx (114)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), getActiveOrgId() (src/integrations/supabase/withOrg.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (58)
+- CHANGELOG.md (59)
 - docs/auditoria-planejado/02-gaps-enterprise.md (40)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (33)
 - src/integrations/supabase/types.ts (22)
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (16)
+- src/components/lux/CompanyDetailModal.tsx (16)
 - src/components/lux/LushaIntelligenceView.tsx (16)
-- src/components/lux/CompanyDetailModal.tsx (15)
 - supabase/functions/workflow-engine/execucao.ts (15)
 - docs/auditoria-planejado/08-reverificacao-2026-12-05.md (12)
 - scripts/automation.config.json (12)
@@ -407,7 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Documentos (raiz e docs/)
 - `AGENTS.md` — AGENTS.md — Promo Lux V2 (LUX IA) (207 linhas)
-- `CHANGELOG.md` — Changelog (202 linhas)
+- `CHANGELOG.md` — Changelog (203 linhas)
 - `CLAUDE.md` (2 linhas)
 - `CONTRIBUTING.md` — 📐 Guia de Contribuição — LUX IA (72 linhas)
 - `README.md` — LUX IA — Sistema de Prospecção B2B Inteligente (285 linhas)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-31 `4d41625` feat(empresas): busca avaliações do Google a partir da ficha da empresa (#982)
 - 2026-12-31 `cf5acb8` feat(analytics): conta WhatsApp, SMS e campanhas na receita por canal (#981)
 - 2026-12-31 `dc60e06` refactor(lusha): liga na tela o cartão, o histórico e os avisos já extraídos (#978)
 - 2026-12-31 `815578c` fix(contatos): liga a gaveta completa de histórico do contato (#977)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `4e5de31` feat(exportacao): todo download de planilha deixa rastro de quem baixou (E177/E090) (#965)
 - 2026-12-31 `898e3d3` fix(volta): desfazer do pacote #949 devolve o original de fato (banco antes x depois) (#961)
 - 2026-12-31 `ce73b7a` fix(e2e): teste de tela com login nao passa mais medindo a tela de login (#963)
-- 2026-12-31 `c350336` docs(garimpo): recontagem do F6 por artefato - 101 das 156 etapas ja estao feitas (#958)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

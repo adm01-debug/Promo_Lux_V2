@@ -1090,9 +1090,11 @@
     "GoogleTab"
    ],
    "export_default": null,
-   "linhas": 38,
+   "linhas": 69,
    "dominio": "components/lux",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "usePermissions"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -1177,7 +1179,7 @@
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 476,
+   "linhas": 481,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -1719,7 +1721,7 @@
     "GmapsScraperView"
    ],
    "export_default": null,
-   "linhas": 510,
+   "linhas": 521,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",

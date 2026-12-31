@@ -1150,7 +1150,7 @@
    "usado_por_arquivos": [
     "src/App.tsx"
    ],
-   "coberto_por_testes": 20
+   "coberto_por_testes": 21
   },
   {
    "arquivo": "src/hooks/useConfirmarAcao.ts",
@@ -2674,7 +2674,7 @@
     "useRolePermissions"
    ],
    "canais_realtime": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/AutomationsList.tsx",
@@ -2688,6 +2688,7 @@
     "src/components/lux/SettingsView.tsx",
     "src/components/lux/WorkflowsView.tsx",
     "src/components/lux/analytics/GoalsTab.tsx",
+    "src/components/lux/company-detail/tabs/GoogleTab.tsx",
     "src/components/lux/deals/LostReasonsDialog.tsx",
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
     "src/components/lux/integrations/OAuthSandboxPanel.tsx",
@@ -3772,16 +3773,17 @@
     "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/lux/CampaignsView.tsx",
     "src/components/lux/CommandPalette.tsx",
     "src/components/lux/CompaniesView.tsx",
     "src/components/lux/GmapsScraperView.tsx",
     "src/components/lux/StakeholderFinderView.tsx",
-    "src/components/lux/WorkflowsView.tsx"
+    "src/components/lux/WorkflowsView.tsx",
+    "src/components/lux/company-detail/tabs/GoogleTab.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   }
  ]
 }

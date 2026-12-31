@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 908,
- "arestas": 3384,
+ "arestas": 3386,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -121,11 +121,11 @@
    "importado_por": 27
   },
   {
-   "arquivo": "src/hooks/useConfirmarAcao.ts",
-   "importado_por": 25
+   "arquivo": "src/hooks/usePermissions.ts",
+   "importado_por": 26
   },
   {
-   "arquivo": "src/hooks/usePermissions.ts",
+   "arquivo": "src/hooks/useConfirmarAcao.ts",
    "importado_por": 25
   },
   {
@@ -141,12 +141,12 @@
    "importado_por": 23
   },
   {
-   "arquivo": "src/hooks/useNavigationHistory.ts",
+   "arquivo": "src/hooks/useConfirm.tsx",
    "importado_por": 22
   },
   {
-   "arquivo": "src/hooks/useConfirm.tsx",
-   "importado_por": 21
+   "arquivo": "src/hooks/useNavigationHistory.ts",
+   "importado_por": 22
   },
   {
    "arquivo": "src/components/lux/monitoring/PainelComEstado.tsx",
@@ -169,15 +169,17 @@
   "total": 9,
   "maiores": [
    {
-    "tamanho": 10,
+    "tamanho": 12,
     "arquivos": [
      "src/components/lux/CampaignsView.tsx",
      "src/components/lux/CompaniesView.tsx",
+     "src/components/lux/CompanyDetailModal.tsx",
      "src/components/lux/DashboardView.tsx",
      "src/components/lux/GmapsScraperView.tsx",
      "src/components/lux/QuickActions.tsx",
      "src/components/lux/StakeholderFinderView.tsx",
      "src/components/lux/WorkflowsView.tsx",
+     "src/components/lux/company-detail/tabs/GoogleTab.tsx",
      "src/hooks/useNavigationHistory.ts",
      "src/lib/acaoDeAtalho.ts",
      "src/lib/viewRegistry.ts"

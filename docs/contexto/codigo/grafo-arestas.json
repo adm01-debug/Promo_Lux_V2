@@ -1279,7 +1279,9 @@
   ],
   "src/components/lux/company-detail/tabs/GoogleTab.tsx": [
    "src/components/lux/CompanyOpenHours.tsx",
-   "src/components/lux/CompanyReviewsList.tsx"
+   "src/components/lux/CompanyReviewsList.tsx",
+   "src/hooks/usePermissions.ts",
+   "src/lib/acaoDeAtalho.ts"
   ],
   "src/components/lux/company-detail/tabs/LifecycleTab.tsx": [
    "src/components/lux/company-detail/LifecycleSection.tsx",

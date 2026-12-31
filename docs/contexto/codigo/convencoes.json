@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (463)",
+   "co-localizado (__tests__) (464)",
    "co-localizado (*.test) (31)",
    "e2e/ (19)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(empresas): busca avaliações do Google a partir da ficha da empresa (#982)",
    "feat(analytics): conta WhatsApp, SMS e campanhas na receita por canal (#981)",
    "refactor(lusha): liga na tela o cartão, o histórico e os avisos já extraídos (#978)",
    "fix(contatos): liga a gaveta completa de histórico do contato (#977)",
-   "fix(ci): frescor compara so migrations e run superado termina vermelho (#975)",
-   "fix(edge): automação busca o segmento e a cidade escolhidos no editor (#974)"
+   "fix(ci): frescor compara so migrations e run superado termina vermelho (#975)"
   ]
  },
  "pr_template": null,

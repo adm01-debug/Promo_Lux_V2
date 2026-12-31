@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cf5acb8b93e0be442323516dc35cf8cc0122c55e",
+  "commit": "4d4162575c7d24538db47ec83983c9d3fbe8a1bc",
   "branch": "main",
-  "data_commit": "2026-12-31T13:53:51-03:00",
+  "data_commit": "2026-12-31T14:05:59-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "4d41625",
+    "data": "2026-12-31",
+    "assunto": "feat(empresas): busca avaliações do Google a partir da ficha da empresa (#982)"
+   },
    {
     "sha": "cf5acb8",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "f36ea41",
     "data": "2026-12-30",
     "assunto": "fix(banco): arquivos de desfazer das entregas 936, 937 e 938 (#951)"
-   },
-   {
-    "sha": "ab73369",
-    "data": "2026-12-30",
-    "assunto": "fix(banco): desfazer da E156 no lugar que a CI confere (#952)"
    }
   ],
-  "arquivos_mudados_7d": 890,
+  "arquivos_mudados_7d": 892,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1131
+    "mudancas": 1136
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -218,12 +218,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-    "mudancas": 15
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2331,
-  "arquivos_codigo": 1437,
-  "linhas_codigo": 226833,
+  "arquivos_total": 2332,
+  "arquivos_codigo": 1438,
+  "linhas_codigo": 226991,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 531,
+  "testes": 532,
   "workflows": 17,
   "scripts": 107,
   "docs_md": 171
@@ -579,8 +579,8 @@
    "linhas": 396
   },
   "src/components": {
-   "arquivos": 519,
-   "linhas": 83282
+   "arquivos": 520,
+   "linhas": 83440
   },
   "src/contexts": {
    "arquivos": 10,
