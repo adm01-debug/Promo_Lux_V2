@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c350336a9c` · branch `main` · 2026-12-31 10:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce73b7a3d9` · branch `main` · 2026-12-31 10:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3232,6 +3232,7 @@ _nenhum item encontrado_
 
 | Mensagem | Arquivo |
 |---|---|
+| sessao nao foi aceita: a pagina ficou em ${url.pathname}${url.search}.  | `e2e/helpers/auth.ts` |
 | [lushaMocks] mock  | `e2e/helpers/lushaMocks.ts` |
 | Login E2E falhou para ${creds.email}: ${error.message} | `e2e/helpers/supabase.ts` |
 | Login E2E por credencial de servidor falhou para ${creds.email}: ${error?.message ??  | `e2e/helpers/supabase.ts` |
@@ -3531,8 +3532,7 @@ _nenhum item encontrado_
 | Não foi possível criar as etapas padrão do funil | `src/hooks/useDeals.ts` |
 | Não foi possível desfazer | `src/hooks/useDeals.ts` |
 | Não foi possível remover | `src/hooks/useDeals.ts` |
-| Não foi possível remover a tarefa | `src/hooks/useDeals.ts` |
-| … +231 linhas — lista completa em `context.json` | |
+| … +232 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3577,7 +3577,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4152 testes em 499 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4155 testes em 501 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3881,7 +3881,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/ContagensDeFiltros.test.tsx` | 5 | A-106 — contagens dos filtros vêm do banco · lerContagens converte o jsonb da RPC e tolera chave faltando · painel de filtros mostra a contagem do banco, sem depender das linhas carregadas · funil usa a contagem por estágio do banco … |
 | `src/components/lux/__tests__/LeadScoreModelPanel.test.tsx` | 5 | LeadScoreModelPanel · explica o minimo de amostra quando nao existe modelo treinado · mostra versao, acuracia e pesos aprendidos do modelo ativo · dispara o treino e o recalculo pelos hooks … |
 | `src/components/lux/__tests__/LimiteQualificado.test.tsx` | 5 | limite de lead qualificado: fonte única · a fonte vale 60, o mesmo número conferido no banco por scripts/sql/check-perfil-ideal.sql · o marcador e o balão do mapa seguem a fonte · a tabela de automações segue a fonte … |
-| … +199 linhas — lista completa em `context.json` | | |
+| … +201 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 515,
+ "total": 517,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 491
+  "unit": 493
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 449
+   "arquivos": 451
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -67,9 +67,9 @@
   {
    "arquivo": "e2e/helpers/auth.ts",
    "tipo": "e2e",
-   "linhas": 36,
+   "linhas": 57,
    "testa": [],
-   "casos": 0
+   "casos": 1
   },
   {
    "arquivo": "e2e/helpers/lushaMocks.ts",
@@ -307,6 +307,20 @@
    "linhas": 93,
    "testa": [],
    "casos": 9
+  },
+  {
+   "arquivo": "src/__tests__/guardiao-login-chamado.test.ts",
+   "tipo": "unit",
+   "linhas": 21,
+   "testa": [],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/__tests__/guardiao-login.test.ts",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/components/automation/__tests__/workflow-templates.test.ts",

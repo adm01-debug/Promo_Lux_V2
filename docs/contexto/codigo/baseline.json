@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c350336a9c5dd5cc69fe14687d36a5ef32fd6698",
+  "commit": "ce73b7a3d97f5215ca3fb112cd89fa6177de4706",
   "branch": "main",
-  "data_commit": "2026-12-31T09:40:56Z",
+  "data_commit": "2026-12-31T07:41:55-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "ce73b7a",
+    "data": "2026-12-31",
+    "assunto": "fix(e2e): teste de tela com login nao passa mais medindo a tela de login (#963)"
+   },
    {
     "sha": "c350336",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "8a0e618",
     "data": "2026-12-29",
     "assunto": "chore(plano): marcar E152, E153, E154 e E155 como concluidas (#917)"
-   },
-   {
-    "sha": "c24a0a6",
-    "data": "2026-12-29",
-    "assunto": "chore(plano): marcar E101, E150, E151, E153 e E155 como concluidas (#913)"
    }
   ],
-  "arquivos_mudados_7d": 817,
+  "arquivos_mudados_7d": 820,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1178
+    "mudancas": 1168
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -148,12 +148,12 @@
     "mudancas": 78
    },
    {
-    "pasta": "src/integrations/supabase",
-    "mudancas": 70
+    "pasta": "src/lib/__tests__",
+    "mudancas": 69
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 70
+    "pasta": "src/integrations/supabase",
+    "mudancas": 68
    },
    {
     "pasta": "CHANGELOG.md",
@@ -161,18 +161,18 @@
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 36
    },
    {
-    "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 34
+    "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    "mudancas": 33
    },
    {
-    "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    "pasta": "supabase/functions/workflow-engine",
     "mudancas": 33
    },
    {
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 23
+    "mudancas": 21
    },
    {
     "pasta": "src/components/automation",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -211,11 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 23
-   },
-   {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-    "mudancas": 17
+    "mudancas": 22
    },
    {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
@@ -234,15 +230,15 @@
     "mudancas": 16
    },
    {
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+    "mudancas": 16
+   },
+   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
     "mudancas": 13
    },
    {
@@ -250,19 +246,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/lux/CompaniesView.tsx",
     "mudancas": 12
    },
    {
@@ -282,11 +270,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 12
    },
    {
@@ -294,7 +282,19 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 11
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2282,
-  "arquivos_codigo": 1420,
-  "linhas_codigo": 225973,
+  "arquivos_total": 2284,
+  "arquivos_codigo": 1422,
+  "linhas_codigo": 226058,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 526,
   "cron_jobs": 63,
-  "testes": 515,
+  "testes": 517,
   "workflows": 17,
   "scripts": 99,
   "docs_md": 170
@@ -360,7 +360,7 @@
   },
   "e2e/helpers": {
    "arquivos": 4,
-   "linhas": 582
+   "linhas": 603
   },
   "e2e/instagram-dlq-replay.spec.ts": {
    "arquivos": 1,
@@ -575,8 +575,8 @@
    "linhas": 427
   },
   "src/__tests__": {
-   "arquivos": 3,
-   "linhas": 332
+   "arquivos": 5,
+   "linhas": 396
   },
   "src/components": {
    "arquivos": 514,

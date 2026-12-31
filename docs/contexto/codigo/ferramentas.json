@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1374)",
+   "TypeScript (1376)",
    "SQL (562)",
    "Markdown (170)",
    "JSON (42)",
@@ -1349,6 +1349,10 @@
    },
    {
     "host": "app.exemplo",
+    "arquivos": 1
+   },
+   {
+    "host": "app.exemplo.com",
     "arquivos": 1
    },
    {
