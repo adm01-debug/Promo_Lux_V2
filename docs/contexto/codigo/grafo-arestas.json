@@ -881,9 +881,11 @@
    "src/components/ui/slider.tsx",
    "src/components/ui/switch.tsx",
    "src/contexts/active-org-context.ts",
+   "src/contexts/auth-context.ts",
    "src/contexts/demo-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/useConfirmarAcao.ts",
+   "src/hooks/useContaDeEnvio.ts",
    "src/hooks/usePermissions.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
@@ -3024,6 +3026,10 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/write-guard.ts"
+  ],
+  "src/hooks/useContaDeEnvio.ts": [
+   "src/contexts/auth-context.ts",
+   "src/integrations/supabase/withOrg.ts"
   ],
   "src/hooks/useContactTimeline.ts": [
    "src/integrations/supabase/withOrg.ts",

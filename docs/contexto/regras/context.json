@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4d4162575c7d24538db47ec83983c9d3fbe8a1bc",
+  "sha": "3cc17b4c0ea61609c008a0c7e55ba8c3ca11a398",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 17:07 UTC",
-  "files_total": 2357,
-  "code_files": 2030,
-  "code_lines": 287056
+  "generated_at": "2026-12-31 17:47 UTC",
+  "files_total": 2361,
+  "code_files": 2034,
+  "code_lines": 288063
  },
  "version": "1.3.2",
- "facts_hash": "03ab2ebba173e77e",
+ "facts_hash": "dd1efb5bee475aac",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,9 +306,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 893,
+   ".ts": 895,
    ".sql": 588,
-   ".tsx": 499,
+   ".tsx": 501,
    ".mjs": 37,
    ".py": 7,
    ".js": 5,
@@ -48943,7 +48943,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 520,
+  "components_count": 521,
   "hooks": [
    {
     "name": "useContacts",
@@ -49168,6 +49168,10 @@
    {
     "name": "useRegistrarConsentimento",
     "file": "src/hooks/useConsentimento.ts"
+   },
+   {
+    "name": "useContaDeEnvio",
+    "file": "src/hooks/useContaDeEnvio.ts"
    },
    {
     "name": "useContactTimeline",
@@ -50283,8 +50287,8 @@
   },
   {
    "module": "src/components",
-   "files": 520,
-   "lines": 83440,
+   "files": 521,
+   "lines": 83875,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50340,7 +50344,7 @@
     "WorkflowEditor.tsx: StepType, WorkflowStep, WorkflowEditorProps, WorkflowEditor",
     "email-step-template.ts: configDoPassoDeEmail",
     "reordenaPassos.ts: reordenaPassos",
-    "workflow-templates.ts: WorkflowTemplate, WORKFLOW_TEMPLATES, passosDoModelo, TEMPLATE_CADENCIA",
+    "workflow-templates.ts: WorkflowTemplate, WORKFLOW_TEMPLATES, passosDoModelo",
     "AIAgentView.tsx: AIAgentView",
     "ActivityFeed.tsx: ActivityFeed",
     "AddCompanyDialog.tsx: AddCompanyDialog",
@@ -50545,8 +50549,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 177,
-   "lines": 22001,
+   "files": 179,
+   "lines": 22082,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -50585,6 +50589,7 @@
     "deals",
     "dlq_alert_history",
     "dlq_alert_settings",
+    "email_accounts",
     "email_suppressions",
     "email_sync_log",
     "email_template_stats",
@@ -50675,14 +50680,14 @@
     "useConfirm.tsx: ConfirmProvider",
     "useConfirmarAcao.ts: useConfirmarAcao",
     "useConsentimento.ts: FINALIDADES, Finalidade, StatusConsentimento, FINALIDADE_LABEL, BASE_LEGAL_LABEL, ORIGEM_LABEL",
+    "useContaDeEnvio.ts: useContaDeEnvio",
     "useContactTimeline.ts: ContatoTimeline, useContactTimeline",
     "useDashboardData.ts: DashboardStats, useDashboardStats, RecentCompany, ActivityItem, useRecentActivity",
     "useDashboardLayout.ts: DashboardWidget, useDashboardLayout",
     "useDashboardSparklines.ts: SeriesDoPainel, CHAVE_SERIES_DO_PAINEL, DIAS_DA_SERIE, useDashboardSparklines",
     "useDbHealth.ts: DbHealthSnapshot, AlertSeverity, HealthAlert, computeAlerts, useDbHealth",
     "useDealPredictions.ts: DealPrediction, useDealPredictions",
-    "useDeals.ts: DealStage, Deal, useDealStages, useDeals, DealActivity, useDealActivities",
-    "useDlqAlertSettings.ts: DlqQueueKind, DlqAlertSettings, DLQ_ALERT_DEFAULTS, useDlqAlertSettings, useSaveDlqAlertSettings, DlqAlertHistoryItem"
+    "useDeals.ts: DealStage, Deal, useDealStages, useDeals, DealActivity, useDealActivities"
    ],
    "docs": [
     "contagemTotalListas.test.ts: eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados dentro de `renderHook`; o lint nao reconhece o callback como componente",
@@ -50741,6 +50746,7 @@
     "src/hooks/useConfirm.tsx",
     "src/hooks/useConfirmarAcao.ts",
     "src/hooks/useConsentimento.ts",
+    "src/hooks/useContaDeEnvio.ts",
     "src/hooks/useContactTimeline.ts",
     "src/hooks/useDashboardData.ts",
     "src/hooks/useDashboardLayout.ts",
@@ -50787,8 +50793,7 @@
     "src/hooks/useOracleV2.ts",
     "src/hooks/useOrgCreditBudget.ts",
     "src/hooks/useOrgMfaPolicy.ts",
-    "src/hooks/useOrgProxies.ts",
-    "src/hooks/useOrgRateLimit.ts"
+    "src/hooks/useOrgProxies.ts"
    ]
   },
   {
@@ -50858,7 +50863,7 @@
   {
    "module": "src/lib",
    "files": 182,
-   "lines": 17877,
+   "lines": 17879,
    "tables": [
     "campaigns",
     "companies",
@@ -51158,8 +51163,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 398,
-   "lines": 64006,
+   "files": 399,
+   "lines": 64495,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -51725,7 +51730,8 @@
      "supabase/functions/campaign-dispatch/index.ts",
      "supabase/functions/campaign-enqueue-recipients/index.ts",
      "supabase/functions/email-unsubscribe/index.ts",
-     "supabase/functions/email-writer-bulk/index.ts"
+     "supabase/functions/email-writer-bulk/index.ts",
+     "supabase/functions/workflow-engine/execucao.ts"
     ],
     "update": [
      "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
@@ -51736,7 +51742,7 @@
     "upsert": [
      "supabase/functions/campaign-enqueue-recipients/index.ts"
     ],
-    "insert": [
+    "ref": [
      "supabase/functions/workflow-engine/execucao.ts"
     ]
    },
@@ -52148,6 +52154,7 @@
    "email_accounts": {
     "select": [
      "src/components/lux/integrations/EmailAccountsPanel.tsx",
+     "src/hooks/useContaDeEnvio.ts",
      "src/pages/Monitoring.tsx",
      "supabase/functions/_shared/email-da-organizacao.ts",
      "supabase/functions/calendar-sync/index.ts",
@@ -53401,6 +53408,7 @@
     "bounced_at",
     "campaign_id",
     "company_id",
+    "created_at",
     "current_step",
     "email",
     "first_clicked_at",
@@ -58108,6 +58116,10 @@
     "msg": ";\nimport { ShieldCheck, AlertCircle, RefreshCw } from "
    },
    {
+    "file": "src/components/automation/WorkflowEditor.tsx",
+    "msg": "\n          className="
+   },
+   {
     "file": "src/components/lux/AIAgentView.tsx",
     "msg": "Erro ao limpar"
    },
@@ -59681,6 +59693,10 @@
    },
    {
     "file": "supabase/functions/_shared/workflow-steps.ts",
+    "msg": "Nenhuma empresa do fluxo tem e-mail"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-steps.ts",
     "msg": "Nome da tag não preenchido"
    },
    {
@@ -60030,6 +60046,14 @@
    {
     "file": "supabase/functions/workflow-engine/execucao.ts",
     "msg": ", {\n      type: "
+   },
+   {
+    "file": "supabase/functions/workflow-engine/execucao.ts",
+    "msg": "Falha ao conferir envios anteriores: ${error.message}"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/execucao.ts",
+    "msg": "Falha ao ler respostas: ${error.message}"
    },
    {
     "file": "supabase/functions/workflow-engine/execucao.ts",
@@ -60630,6 +60654,10 @@
    {
     "file": "src/hooks/useConfirmarAcao.ts",
     "text": "configuração de IPC, regra de IP, aparelho ou sessão disparavam a mutação"
+   },
+   {
+    "file": "src/hooks/useContaDeEnvio.ts",
+    "text": "* Diz se a pessoa tem conta de e-mail pronta para a automação usar. A regra é a"
    },
    {
     "file": "src/hooks/useContactTimeline.ts",
@@ -62726,6 +62754,10 @@
    {
     "file": "supabase/functions/workflow-engine/execucao.ts",
     "text": "perder o run inteiro nao pode."
+   },
+   {
+    "file": "supabase/functions/workflow-engine/execucao.ts",
+    "text": "* Quem recebeu e-mail da mesma automação neste prazo não recebe de novo. */"
    },
    {
     "file": "supabase/functions/workflow-engine/execucao.ts",
@@ -70980,6 +71012,11 @@
    },
    {
     "file": "supabase/functions/_shared/workflow-steps.ts",
+    "name": "MAX_DESTINATARIOS_POR_PASSO",
+    "value": "200"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-steps.ts",
     "name": "MAX_PASSOS",
     "value": "50"
    },
@@ -71649,6 +71686,16 @@
     "value": "60"
    },
    {
+    "file": "supabase/functions/workflow-engine/execucao.ts",
+    "name": "DIAS_SEM_REPETIR_EMAIL",
+    "value": "30"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/execucao.ts",
+    "name": "LOTE_DE_CONSULTA",
+    "value": "100"
+   },
+   {
     "file": "supabase/functions/workflow-engine/index.ts",
     "name": "GMAPS_API_BASE",
     "value": "\"https://gmaps.atomicabr.com.br/api/v1\""
@@ -71813,6 +71860,12 @@
     "file": "src/components/automation/WorkflowEditor.tsx",
     "field": "type",
     "value": "tag",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/automation/WorkflowEditor.tsx",
+    "field": "type",
+    "value": "email",
     "kind": "compara"
    },
    {
@@ -73848,6 +73901,12 @@
     "field": "type",
     "value": "filter",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/lux/workflows/WorkflowCard.tsx",
+    "field": "type",
+    "value": "email",
+    "kind": "compara"
    },
    {
     "file": "src/components/lux/workflows/WorkflowCard.tsx",
@@ -75928,6 +75987,12 @@
    {
     "file": "supabase/functions/_shared/workflow-steps.ts",
     "field": "tipo",
+    "value": "email",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-steps.ts",
+    "field": "tipo",
     "value": "notify",
     "kind": "escreve"
    },
@@ -76019,6 +76084,18 @@
     "file": "supabase/functions/_shared/workflow-steps.ts",
     "field": "tipo",
     "value": "tag",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-steps.ts",
+    "field": "status",
+    "value": "completed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-steps.ts",
+    "field": "tipo",
+    "value": "email",
     "kind": "escreve"
    },
    {
@@ -76139,6 +76216,12 @@
     "file": "supabase/functions/_shared/workflow-steps.ts",
     "field": "type",
     "value": "tag",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-steps.ts",
+    "field": "type",
+    "value": "email",
     "kind": "compara"
    },
    {
@@ -81906,6 +81989,18 @@
     "name": "guarda no passo filter o valor digitado"
    },
    {
+    "file": "src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx",
+    "name": "filtro por resposta troca operador e valor por uma escolha simples"
+   },
+   {
+    "file": "src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx",
+    "name": "passo de e-mail comeca so na primeira empresa e permite todas"
+   },
+   {
+    "file": "src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx",
+    "name": "avisa que falta conta de e-mail so quando ha passo de e-mail"
+   },
+   {
     "file": "src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx",
     "name": "WorkflowEditor — reordenar passos (E102)"
    },
@@ -81955,11 +82050,23 @@
    },
    {
     "file": "src/components/automation/__tests__/workflow-templates.test.ts",
-    "name": "todo passo de modelo tem fase que o motor executa"
+    "name": "todo modelo declara fase, e so passo de acao fica sem"
    },
    {
     "file": "src/components/automation/__tests__/workflow-templates.test.ts",
     "name": "clonar troca os ids e nao compartilha o config"
+   },
+   {
+    "file": "src/components/automation/__tests__/workflow-templates.test.ts",
+    "name": "cadencia escreve para todas e insiste so com quem nao respondeu"
+   },
+   {
+    "file": "src/components/automation/__tests__/workflow-templates.test.ts",
+    "name": "se todas responderam, ninguem recebe insistencia"
+   },
+   {
+    "file": "src/components/automation/__tests__/workflow-templates.test.ts",
+    "name": "sem nenhum e-mail a cadencia termina sem escrever nem esperar"
    },
    {
     "file": "src/components/lux/SafeHTML.test.tsx",
@@ -82124,6 +82231,22 @@
    {
     "file": "src/components/lux/__tests__/CommandPalette.busca.test.tsx",
     "name": "escolher um workflow pede a abertura do cartão, não só a troca de tela"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesMapView.centro.test.tsx",
+    "name": "CompaniesMapView: centro do raio escolhido (E094)"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesMapView.centro.test.tsx",
+    "name": "sem escolha, mede da primeira empresa do mapa"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesMapView.centro.test.tsx",
+    "name": "com o endereço buscado, mede dele e volta ao automático"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompaniesMapView.centro.test.tsx",
+    "name": "endereço não encontrado avisa e mantém o centro"
    },
    {
     "file": "src/components/lux/__tests__/CompaniesMapView.conflito.test.tsx",
@@ -83758,6 +83881,10 @@
     "name": "não mostra o bloco de leitura quando não há gatilhos"
    },
    {
+    "file": "src/components/lux/__tests__/WorkflowCard.test.tsx",
+    "name": "avisa que o e-mail vai falhar só com passo de e-mail e sem conta"
+   },
+   {
     "file": "src/components/lux/__tests__/WorkflowsView.test.tsx",
     "name": "WorkflowsView"
    },
@@ -83772,6 +83899,10 @@
    {
     "file": "src/components/lux/__tests__/WorkflowsView.test.tsx",
     "name": "shows workflow cards when data loads"
+   },
+   {
+    "file": "src/components/lux/__tests__/WorkflowsView.test.tsx",
+    "name": "avisa da conta de e-mail só na automação da própria pessoa"
    },
    {
     "file": "src/components/lux/__tests__/a11y.botoes.test.ts",
@@ -84180,6 +84311,10 @@
    {
     "file": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
     "name": "DealTasksPanel"
+   },
+   {
+    "file": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
+    "name": "recusar a confirmacao nao apaga a tarefa"
    },
    {
     "file": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
@@ -86028,6 +86163,18 @@
    {
     "file": "src/hooks/__tests__/useConsentimento.test.ts",
     "name": "escrita barrada pela RLS (zero linhas) vira erro, não sucesso silencioso"
+   },
+   {
+    "file": "src/hooks/__tests__/useContaDeEnvio.test.tsx",
+    "name": "useContaDeEnvio"
+   },
+   {
+    "file": "src/hooks/__tests__/useContaDeEnvio.test.tsx",
+    "name": "usa a mesma regra do motor e responde se ha conta"
+   },
+   {
+    "file": "src/hooks/__tests__/useContaDeEnvio.test.tsx",
+    "name": "desligado nao consulta nem afirma nada"
    },
    {
     "file": "src/hooks/__tests__/useDashboardSparklines.test.tsx",
@@ -95783,6 +95930,30 @@
    },
    {
     "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    "name": "alcance todas escreve para cada empresa com e-mail, sem repetir endereco"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    "name": "sem alcance o passo segue escrevendo so para a primeira"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    "name": "alcance todas nunca cai na propria conta e respeita o teto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    "name": "respondeu so e verdadeiro para quem a retomada marcou"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    "name": "filtro antes da espera continua valendo na retomada"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    "name": "run pausado antes de em_curso existir volta com todas; filtro que zerou volta vazio"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
     "name": "wait no ultimo passo nao pausa o run (nada a retomar)"
    },
    {
@@ -97402,6 +97573,38 @@
     "name": "sem palavra-chave nao faz busca paga nem cria job"
    },
    {
+    "file": "supabase/functions/workflow-engine/__tests__/email-para-todas.test.ts",
+    "name": "e-mail para todas as empresas do fluxo"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/email-para-todas.test.ts",
+    "name": "cria um envio so, com o texto de cada empresa"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/email-para-todas.test.ts",
+    "name": "pula quem recebeu da mesma automacao em outro run, mas nao no mesmo"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/email-para-todas.test.ts",
+    "name": "todas ja abordadas: nao cria envio vazio"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/email-para-todas.test.ts",
+    "name": "sem conta conectada ou sem conseguir conferir, nao envia"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/email-para-todas.test.ts",
+    "name": "quem respondeu ao e-mail do run"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/email-para-todas.test.ts",
+    "name": "marca so resposta a envio deste run"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/email-para-todas.test.ts",
+    "name": "falha na leitura interrompe em vez de insistir com quem respondeu"
+   },
+   {
     "file": "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
     "name": "normalizarGatilhos devolve vazio sem triggers no config"
    },
@@ -97458,6 +97661,10 @@
   "side_effects": [
    {
     "file": "src/components/automation/WorkflowEditor.tsx",
+    "call": "notify"
+   },
+   {
+    "file": "src/components/automation/workflow-templates.ts",
     "call": "notify"
    },
    {
@@ -110980,6 +111187,10 @@
     "limit": "50"
    },
    {
+    "file": "src/hooks/useContaDeEnvio.ts",
+    "limit": "1"
+   },
+   {
     "file": "src/hooks/useContactTimeline.ts",
     "limit": "120"
    },
@@ -112057,6 +112268,7 @@
      "email": [
       "compara:src/components/automation/WorkflowEditor.tsx",
       "compara:src/components/lux/campaigns/CampaignFormFields.tsx",
+      "compara:src/components/lux/workflows/WorkflowCard.tsx",
       "compara:supabase/functions/_shared/workflow-steps.ts",
       "escreve:src/components/lux/CampaignsView.tsx",
       "escreve:src/components/lux/campaigns/CampaignFormFields.tsx",
@@ -133499,12 +133711,15 @@
   },
   "src/components/automation/WorkflowEditor.tsx": {
    "path": "src/components/automation/WorkflowEditor.tsx",
-   "lines": 720,
+   "lines": 786,
    "exports": [
     "type StepType",
     "interface WorkflowStep",
     "interface WorkflowEditorProps",
     "function WorkflowEditor"
+   ],
+   "errors": [
+    "\n          className="
    ],
    "enums": [
     {
@@ -133570,6 +133785,11 @@
     },
     {
      "field": "type",
+     "value": "email",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
      "value": "scrape",
      "kind": "compara"
     },
@@ -133629,12 +133849,14 @@
   },
   "src/components/automation/workflow-templates.ts": {
    "path": "src/components/automation/workflow-templates.ts",
-   "lines": 96,
+   "lines": 110,
    "exports": [
     "interface WorkflowTemplate",
     "const WORKFLOW_TEMPLATES",
-    "const passosDoModelo",
-    "const TEMPLATE_CADENCIA"
+    "const passosDoModelo"
+   ],
+   "side_effects": [
+    "notify"
    ]
   },
   "src/components/automation/__tests__/WorkflowEditor.acessibilidade.test.tsx": {
@@ -133649,12 +133871,18 @@
   },
   "src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx": {
    "path": "src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx",
-   "lines": 50,
+   "lines": 106,
    "is_test": true,
+   "errors": [
+    ")).toBeNull();\n    semPasso.unmount();\n    render(<WorkflowEditor initialSteps={[email]} />);\n    expect(screen.queryByRole("
+   ],
    "tests": [
     "WorkflowEditor — configuracao do passo de filtro",
     "mostra campo, operador e valor para o passo filter",
-    "guarda no passo filter o valor digitado"
+    "guarda no passo filter o valor digitado",
+    "filtro por resposta troca operador e valor por uma escolha simples",
+    "passo de e-mail comeca so na primeira empresa e permite todas",
+    "avisa que falta conta de e-mail so quando ha passo de e-mail"
    ]
   },
   "src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx": {
@@ -133683,13 +133911,19 @@
   },
   "src/components/automation/__tests__/workflow-templates.test.ts": {
    "path": "src/components/automation/__tests__/workflow-templates.test.ts",
-   "lines": 33,
+   "lines": 106,
    "is_test": true,
+   "errors": [
+    "a cadencia escreve para todas"
+   ],
    "tests": [
     "modelos de workflow",
     "todo modelo tem passos e nome proprio",
-    "todo passo de modelo tem fase que o motor executa",
-    "clonar troca os ids e nao compartilha o config"
+    "todo modelo declara fase, e so passo de acao fica sem",
+    "clonar troca os ids e nao compartilha o config",
+    "cadencia escreve para todas e insiste so com quem nao respondeu",
+    "se todas responderam, ninguem recebe insistencia",
+    "sem nenhum e-mail a cadencia termina sem escrever nem esperar"
    ]
   },
   "src/components/lux/AIAgentView.tsx": {
@@ -135694,7 +135928,7 @@
   },
   "src/components/lux/WorkflowsView.tsx": {
    "path": "src/components/lux/WorkflowsView.tsx",
-   "lines": 393,
+   "lines": 401,
    "exports": [
     "const WorkflowsView"
    ],
@@ -135977,6 +136211,17 @@
     "ações rápidas pedem o formulário da tela de destino",
     "escolher um stakeholder pede a abertura dele, não só a troca de tela",
     "escolher um workflow pede a abertura do cartão, não só a troca de tela"
+   ]
+  },
+  "src/components/lux/__tests__/CompaniesMapView.centro.test.tsx": {
+   "path": "src/components/lux/__tests__/CompaniesMapView.centro.test.tsx",
+   "lines": 158,
+   "is_test": true,
+   "tests": [
+    "CompaniesMapView: centro do raio escolhido (E094)",
+    "sem escolha, mede da primeira empresa do mapa",
+    "com o endereço buscado, mede dele e volta ao automático",
+    "endereço não encontrado avisa e mantém o centro"
    ]
   },
   "src/components/lux/__tests__/CompaniesMapView.conflito.test.tsx": {
@@ -136959,7 +137204,7 @@
   },
   "src/components/lux/__tests__/WorkflowCard.test.tsx": {
    "path": "src/components/lux/__tests__/WorkflowCard.test.tsx",
-   "lines": 170,
+   "lines": 186,
    "is_test": true,
    "transition_maps": [
     {
@@ -136980,18 +137225,20 @@
     "entrega a nova periodicidade ao salvar pelo seletor",
     "mostra os gatilhos em leitura para quem não pode editar",
     "mostra dois gatilhos do mesmo evento com filtros diferentes",
-    "não mostra o bloco de leitura quando não há gatilhos"
+    "não mostra o bloco de leitura quando não há gatilhos",
+    "avisa que o e-mail vai falhar só com passo de e-mail e sem conta"
    ]
   },
   "src/components/lux/__tests__/WorkflowsView.test.tsx": {
    "path": "src/components/lux/__tests__/WorkflowsView.test.tsx",
-   "lines": 109,
+   "lines": 130,
    "is_test": true,
    "tests": [
     "WorkflowsView",
     "renders heading",
     "renders create button",
-    "shows workflow cards when data loads"
+    "shows workflow cards when data loads",
+    "avisa da conta de e-mail só na automação da própria pessoa"
    ]
   },
   "src/components/lux/__tests__/a11y.botoes.test.ts": {
@@ -138734,10 +138981,11 @@
   },
   "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx": {
    "path": "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx",
-   "lines": 123,
+   "lines": 136,
    "is_test": true,
    "tests": [
     "DealTasksPanel",
+    "recusar a confirmacao nao apaga a tarefa",
     "oferece adicionar ao calendario a tarefa com vencimento",
     "nao oferece calendario para tarefa concluida",
     "nao oferece calendario para tarefa sem vencimento",
@@ -143463,7 +143711,7 @@
   },
   "src/components/lux/workflows/WorkflowCard.tsx": {
    "path": "src/components/lux/workflows/WorkflowCard.tsx",
-   "lines": 344,
+   "lines": 354,
    "exports": [
     "const WorkflowCard"
    ],
@@ -143482,6 +143730,11 @@
      "field": "type",
      "value": "filter",
      "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "email",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -145256,6 +145509,36 @@
    ],
    "pagination": [
     "50"
+   ]
+  },
+  "src/hooks/useContaDeEnvio.ts": {
+   "path": "src/hooks/useContaDeEnvio.ts",
+   "lines": 28,
+   "exports": [
+    "function useContaDeEnvio"
+   ],
+   "tables": [
+    {
+     "table": "email_accounts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "email_accounts": [
+     "active",
+     "id",
+     "reconnect_required",
+     "user_id"
+    ]
+   },
+   "rule_comments": [
+    "* Diz se a pessoa tem conta de e-mail pronta para a automação usar. A regra é a"
+   ],
+   "hooks": [
+    "useContaDeEnvio"
+   ],
+   "pagination": [
+    "1"
    ]
   },
   "src/hooks/useContactTimeline.ts": {
@@ -149437,6 +149720,16 @@
     "useRegistrarConsentimento",
     "grava evento canônico: e-mail normalizado, origem manual e autor",
     "escrita barrada pela RLS (zero linhas) vira erro, não sucesso silencioso"
+   ]
+  },
+  "src/hooks/__tests__/useContaDeEnvio.test.tsx": {
+   "path": "src/hooks/__tests__/useContaDeEnvio.test.tsx",
+   "lines": 53,
+   "is_test": true,
+   "tests": [
+    "useContaDeEnvio",
+    "usa a mesma regra do motor e responde se ha conta",
+    "desligado nao consulta nem afirma nada"
    ]
   },
   "src/hooks/__tests__/useDashboardSparklines.test.tsx": {
@@ -154629,7 +154922,7 @@
   },
   "src/lib/api/workflows.ts": {
    "path": "src/lib/api/workflows.ts",
-   "lines": 162,
+   "lines": 164,
    "exports": [
     "type WorkflowPhase",
     "interface WorkflowStep",
@@ -158872,16 +159165,20 @@
   },
   "supabase/functions/_shared/workflow-steps.ts": {
    "path": "supabase/functions/_shared/workflow-steps.ts",
-   "lines": 538,
+   "lines": 624,
    "exports": [
     "const TIPOS_DE_PASSO_DE_ACAO",
     "const TIPOS_DE_FASE",
+    "const MAX_DESTINATARIOS_POR_PASSO",
     "const MAX_PASSOS",
     "interface PassoWorkflow",
     "type EmpresaDoPasso",
     "interface ResultadoPasso",
     "interface ContextoExecucao",
     "interface PausaDePasso",
+    "function idsEmCurso",
+    "function empresasDaRetomada",
+    "function perguntaQuemRespondeu",
     "const RAMOS_DE_PASSO",
     "type RamoDePasso",
     "function passoDoRamo",
@@ -158893,10 +159190,12 @@
     "function avaliarCondicao",
     "function duracaoEmMs",
     "type AcaoDePasso",
+    "interface EnvioParaEmpresa",
     "interface ExecutorDePassos",
     "function executarPassosDeAcao"
    ],
    "errors": [
+    "Nenhuma empresa do fluxo tem e-mail",
     "Nome da tag não preenchido",
     "Passo de e-mail sem assunto ou corpo configurado",
     "Passo de e-mail sem destinatário e a empresa não tem e-mail",
@@ -158917,6 +159216,10 @@
     }
    ],
    "params": [
+    {
+     "name": "MAX_DESTINATARIOS_POR_PASSO",
+     "value": "200"
+    },
     {
      "name": "MAX_PASSOS",
      "value": "50"
@@ -158955,6 +159258,11 @@
     },
     {
      "field": "tipo",
+     "value": "email",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
      "value": "notify",
      "kind": "escreve"
     },
@@ -159031,6 +159339,16 @@
     {
      "field": "tipo",
      "value": "tag",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "email",
      "kind": "escreve"
     },
     {
@@ -159131,6 +159449,11 @@
     {
      "field": "type",
      "value": "tag",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "email",
      "kind": "compara"
     },
     {
@@ -161314,7 +161637,7 @@
   },
   "supabase/functions/_shared/__tests__/workflow-steps.test.ts": {
    "path": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-   "lines": 598,
+   "lines": 698,
    "is_test": true,
    "params": [
     {
@@ -161357,6 +161680,12 @@
     "E5 — espera real entre passos",
     "pausa o run no passo wait e deixa o resto para a retomada",
     "o indice da pausa aponta para o passo wait na lista de passos",
+    "alcance todas escreve para cada empresa com e-mail, sem repetir endereco",
+    "sem alcance o passo segue escrevendo so para a primeira",
+    "alcance todas nunca cai na propria conta e respeita o teto",
+    "respondeu so e verdadeiro para quem a retomada marcou",
+    "filtro antes da espera continua valendo na retomada",
+    "run pausado antes de em_curso existir volta com todas; filtro que zerou volta vazio",
     "wait no ultimo passo nao pausa o run (nada a retomar)",
     "duracao invalida cai em 1 dia em vez de pausar zero",
     "E4 — ramos (if / else) nos passos",
@@ -171593,12 +171922,13 @@
   },
   "supabase/functions/workflow-engine/execucao.ts": {
    "path": "supabase/functions/workflow-engine/execucao.ts",
-   "lines": 1870,
+   "lines": 2002,
    "exports": [
     "type ResultadoDaExecucao",
     "type DependenciasDoMotor",
     "function limiarQualificadoDoBanco",
     "type ContextoDeExecucao",
+    "function marcarQuemRespondeu",
     "type DepsDoExecutorDeAcoes",
     "function montarExecutorDeAcoes",
     "function executarWorkflow",
@@ -171611,12 +171941,20 @@
      "op": "update"
     },
     {
+     "table": "campaign_recipients",
+     "op": "select"
+    },
+    {
+     "table": "campaign_recipients",
+     "op": "select"
+    },
+    {
      "table": "campaigns",
      "op": "insert,select"
     },
     {
      "table": "campaign_recipients",
-     "op": "insert"
+     "op": "ref"
     },
     {
      "table": "notifications",
@@ -171840,6 +172178,13 @@
      "raw_data",
      "website"
     ],
+    "campaign_recipients": [
+     "company_id",
+     "created_at",
+     "email",
+     "organization_id",
+     "replied_at"
+    ],
     "campaigns": [
      "id"
     ],
@@ -171907,6 +172252,8 @@
    ],
    "errors": [
     ", {\n      type: ",
+    "Falha ao conferir envios anteriores: ${error.message}",
+    "Falha ao ler respostas: ${error.message}",
     "Nenhuma conta de e-mail conectada para enviar",
     "URL de destino bloqueada (${destino.reason})",
     "URL não cadastrada em Webhooks desta organização"
@@ -171919,6 +172266,14 @@
     {
      "name": "LIMIAR_QUALIFICADO_PADRAO",
      "value": "60"
+    },
+    {
+     "name": "DIAS_SEM_REPETIR_EMAIL",
+     "value": "30"
+    },
+    {
+     "name": "LOTE_DE_CONSULTA",
+     "value": "100"
     }
    ],
    "status_values": [
@@ -172090,6 +172445,7 @@
    ],
    "rule_comments": [
     "perder o run inteiro nao pode.",
+    "* Quem recebeu e-mail da mesma automação neste prazo não recebe de novo. */",
     "nao pode executar scrape/enrich/score duas vezes. O run e criado em"
    ],
    "doc": "Executa um workflow: cria o run, reivindica o lease e roda as fases e os passos de acao. Extraido da action \"run\" para que o agendador (`action: \"run-scheduled\"`, chamado pelo cron com service_role) use exatamente o mesmo caminho do clique do usuario, em vez de uma segunda implementacao que poderia …",
@@ -172488,6 +172844,27 @@
     "usa as palavras-chave e a cidade gravadas no passo pelo editor",
     "continua aceitando a configuracao geral da tela de criacao",
     "sem palavra-chave nao faz busca paga nem cria job"
+   ]
+  },
+  "supabase/functions/workflow-engine/__tests__/email-para-todas.test.ts": {
+   "path": "supabase/functions/workflow-engine/__tests__/email-para-todas.test.ts",
+   "lines": 171,
+   "is_test": true,
+   "params": [
+    {
+     "name": "RUN",
+     "value": "\"abcdef12-0000-0000-0000-000000000000\""
+    }
+   ],
+   "tests": [
+    "e-mail para todas as empresas do fluxo",
+    "cria um envio so, com o texto de cada empresa",
+    "pula quem recebeu da mesma automacao em outro run, mas nao no mesmo",
+    "todas ja abordadas: nao cria envio vazio",
+    "sem conta conectada ou sem conseguir conferir, nao envia",
+    "quem respondeu ao e-mail do run",
+    "marca so resposta a envio deste run",
+    "falha na leitura interrompe em vez de insistir com quem respondeu"
    ]
   },
   "supabase/functions/workflow-engine/__tests__/eventos.test.ts": {
@@ -175539,10 +175916,46 @@
   }
  },
  "git": {
-  "sha": "4d4162575c7d24538db47ec83983c9d3fbe8a1bc",
+  "sha": "3cc17b4c0ea61609c008a0c7e55ba8c3ca11a398",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "3cc17b4",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(automacao): cadência completa, da coleta à insistência com quem não respondeu (#985)",
+    "files": [
+     "CHANGELOG.md",
+     "src/components/automation/WorkflowEditor.tsx",
+     "src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx",
+     "src/components/automation/__tests__/workflow-templates.test.ts",
+     "src/components/automation/workflow-templates.ts",
+     "src/components/lux/WorkflowsView.tsx",
+     "src/components/lux/__tests__/WorkflowCard.test.tsx",
+     "src/components/lux/__tests__/WorkflowsView.test.tsx",
+     "src/components/lux/workflows/WorkflowCard.tsx",
+     "src/hooks/__tests__/useContaDeEnvio.test.tsx",
+     "src/hooks/useContaDeEnvio.ts",
+     "src/lib/api/workflows.ts",
+     "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+     "supabase/functions/_shared/workflow-steps.ts",
+     "supabase/functions/workflow-engine/__tests__/email-para-todas.test.ts",
+     "supabase/functions/workflow-engine/execucao.ts"
+    ]
+   },
+   {
+    "sha": "7d538a4",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "test: resgata cobertura das branches excluídas e registra a revisão (#983)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/auditoria-branches-261231.md",
+     "src/components/lux/__tests__/CompaniesMapView.centro.test.tsx",
+     "src/components/lux/deals/__tests__/DealTasksPanel.test.tsx"
+    ]
+   },
    {
     "sha": "4d41625",
     "date": "2026-12-31",
@@ -176022,38 +176435,6 @@
      "scripts/check-auth-gates.sh",
      "supabase/tests/e124_matriz_por_papel.sql"
     ]
-   },
-   {
-    "sha": "98ba859",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(e109): canal de tempo real privado de verdade e antirrobo visivel no login (#943)",
-    "files": [
-     "CHANGELOG.md",
-     "src/components/lux/GmapsScraperView.tsx",
-     "src/components/lux/LushaIntelligenceView.tsx",
-     "src/components/lux/NotificationsPanel.tsx",
-     "src/components/lux/ScrapeResultsView.tsx",
-     "src/components/lux/auth/LoginCard.tsx",
-     "src/components/lux/auth/VerificacaoAntirrobo.tsx",
-     "src/components/lux/auth/__tests__/LoginCard.test.tsx",
-     "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
-     "src/contexts/ActiveOrgContext.tsx",
-     "src/hooks/__tests__/useRealtimeCompanies.test.ts",
-     "src/hooks/useRealtimeCompanies.ts",
-     "src/hooks/useRealtimeScrapeJobs.ts",
-     "src/pages/Login.tsx"
-    ]
-   },
-   {
-    "sha": "d5ed5f7",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(oraculo): card de envio ao CRM volta a aparecer apos a migracao do funil (#940)",
-    "files": [
-     "CHANGELOG.md",
-     "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -176062,19 +176443,23 @@
     22
    ],
    [
-    "src/components/lux/LushaIntelligenceView.tsx",
+    "scripts/automation.config.json",
     4
    ],
    [
-    "scripts/automation.config.json",
-    4
+    "supabase/functions/workflow-engine/execucao.ts",
+    3
+   ],
+   [
+    "docs/auditoria-branches-261231.md",
+    3
    ],
    [
     "src/components/lux/CompanyDetailModal.tsx",
     3
    ],
    [
-    "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+    "src/components/lux/LushaIntelligenceView.tsx",
     3
    ],
    [
@@ -176090,7 +176475,15 @@
     3
    ],
    [
-    "src/components/lux/GmapsScraperView.tsx",
+    "src/components/lux/WorkflowsView.tsx",
+    2
+   ],
+   [
+    "supabase/functions/_shared/workflow-steps.ts",
+    2
+   ],
+   [
+    "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
     2
    ],
    [
@@ -176123,18 +176516,6 @@
    ],
    [
     "src/lib/contactTimeline.ts",
-    2
-   ],
-   [
-    "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/workflow-engine/execucao.ts",
-    2
-   ],
-   [
-    ".github/workflows/edge-functions-deploy.yml",
     2
    ]
   ]

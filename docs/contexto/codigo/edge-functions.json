@@ -3423,7 +3423,7 @@
    "nome": "workflow-engine",
    "entrada": "supabase/functions/workflow-engine/index.ts",
    "arquivos": 5,
-   "linhas": 3250,
+   "linhas": 3382,
    "verify_jwt": true,
    "metodos": [
     "DELETE",
@@ -3498,7 +3498,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 5
+   "testes": 6
   }
  ],
  "chamadas_sem_pasta": []

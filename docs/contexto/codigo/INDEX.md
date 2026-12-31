@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4d4162575c7d24538db47ec83983c9d3fbe8a1bc` (2026-12-31T14:05:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3cc17b4c0ea61609c008a0c7e55ba8c3ca11a398` (2026-12-31T14:44:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1392), SQL (588), Markdown (171), JSON (42), JavaScript (40), Shell (37), YAML (20), Python (7)
+- linguagens: TypeScript (1396), SQL (588), Markdown (171), JSON (42), JavaScript (40), Shell (37), YAML (20), Python (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2332 |
-| arquivos_codigo | 1438 |
-| linhas_codigo | 226991 |
+| arquivos_total | 2336 |
+| arquivos_codigo | 1442 |
+| linhas_codigo | 227998 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
 | itens_menu | 32 |
 | modulos | 23 |
 | componentes | 334 |
-| hooks | 135 |
+| hooks | 136 |
 | edge_functions | 79 |
 | tabelas | 155 |
 | migrations | 538 |
 | cron_jobs | 63 |
-| testes | 532 |
+| testes | 535 |
 | workflows | 17 |
 | scripts | 107 |
 | docs_md | 171 |
@@ -56,9 +56,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Onde ficam as coisas
 - telas: src/components (24), src/pages (15)
 - componentes: src/components (313), src/pages (15), src/contexts (3)
-- hooks: src/hooks (125), src/components (6), src/contexts (3)
+- hooks: src/hooks (126), src/components (6), src/contexts (3)
 - servicos_logica: src/lib (104), src/contexts (3), src/integrations (3)
-- testes: co-localizado (__tests__) (464), co-localizado (*.test) (31), e2e/ (19)
+- testes: co-localizado (__tests__) (467), co-localizado (*.test) (31), e2e/ (19)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/sql (24), scripts/ci (8), scripts/inventario (5)
@@ -69,14 +69,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components/lux | 27 | 24 | 319 | 217 | 44 | 121 |
+| components/lux | 27 | 24 | 319 | 218 | 44 | 121 |
 | components/ui | 0 | 0 | 32 | 1 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 15 | 0 | 4 |
-| hooks | 0 | 0 | 125 | 221 | 40 | 111 |
-| lib | 0 | 0 | 78 | 160 | 39 | 91 |
+| hooks | 0 | 0 | 126 | 222 | 40 | 111 |
+| lib | 0 | 0 | 78 | 161 | 39 | 91 |
 | lib/mcp | 0 | 0 | 7 | 0 | 0 | 3 |
 | lib/resilience | 0 | 0 | 5 | 0 | 0 | 0 |
-| pages | 5 | 15 | 15 | 226 | 47 | 122 |
+| pages | 5 | 15 | 15 | 227 | 47 | 122 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx (protegida)
@@ -279,7 +279,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): APIFY_API_KEY, APIFY_TOKEN, APOLLO_API_KEY, BRIGHTDATA_API_TOKEN, CNPJA_API_KEY, DP_SECRET_KEY, GMAPS_OMKAR_API_KEY, GOOGLE_MAPS_API_KEY, GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, HIKER_API_KEY, LOVABLE_API_KEY, LUSHA_API_KEY, MCP_SECRET, MS_OAUTH_CLIENT_ID, MS_OAUTH_CLIENT_SECRET, QA_INGEST_TOKEN, SINGU_SECRET_KEY, TRACKING_SIGNING_SECRET, VITE_GOOGLE_LOGIN_ENABLED
 
 ## Permissões / papéis
-- papéis no código: admin (34), alert (18), status (17), button (12), user (7), viewer (7), dialog (5), manager (5), sdr (5), system (5), group (4), main (3), presentation (3), CEO (2), CTO (2), Compradora (2), img (2), menu (2), owner (2), progressbar (2), CFO (1), Compras (1), Diretora (1), agent (1), alertdialog (1), authenticated (1), combobox (1), link (1), log (1), member (1), navigation (1), note (1), region (1), separator (1), switch (1)
+- papéis no código: admin (34), alert (19), status (17), button (12), user (7), viewer (7), dialog (5), manager (5), sdr (5), system (5), group (4), main (3), presentation (3), CEO (2), CTO (2), Compradora (2), img (2), menu (2), owner (2), progressbar (2), CFO (1), Compras (1), Diretora (1), agent (1), alertdialog (1), authenticated (1), combobox (1), link (1), log (1), member (1), navigation (1), note (1), region (1), separator (1), switch (1)
 - enums de papel: app_role: admin|sdr|viewer|manager
 - guards: nenhum · rotas protegidas: 6 · públicas: /*, /ajuda, /embed/bi, /invite/:token, /login, /privacidade, /reset-password, /status, /survey/:token
 - feature flags: FEATURE_LABEL, oracle_v2
@@ -302,25 +302,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:34, supabase/functions/_shared/__tests__/lusha-client.test.ts:37
 
 ## Grafo de código (graphify)
-- 14079 nós · 30772 arestas · 1270 comunidades · grafo do commit `4d416257`
-- comunidades maiores: lucide-react (228), react (222), corsPara (198), ref_node_fs (182), @tanstack/react-query (158), vitest (149), contrato.ts (138), cn (126), framer-motion (125), DataError (124), useDemo (123), DlqAlertSettingsCard.tsx (114)
+- 14111 nós · 30867 arestas · 1278 comunidades · grafo do commit `3cc17b4c`
+- comunidades maiores: react (301), lucide-react (269), @tanstack/react-query (225), ref_https (222), ref_node_fs (177), vitest (170), tooltip.tsx (134), utils.ts (130), gmaps-proxy/index.ts (123), oracle-search-decisors/index.ts (121), cn (120), lusha-decision-makers/index.ts (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), getActiveOrgId() (src/integrations/supabase/withOrg.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (59)
+- CHANGELOG.md (61)
 - docs/auditoria-planejado/02-gaps-enterprise.md (40)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (33)
 - src/integrations/supabase/types.ts (22)
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (16)
 - src/components/lux/CompanyDetailModal.tsx (16)
 - src/components/lux/LushaIntelligenceView.tsx (16)
-- supabase/functions/workflow-engine/execucao.ts (15)
-- docs/auditoria-planejado/08-reverificacao-2026-12-05.md (12)
+- supabase/functions/workflow-engine/execucao.ts (16)
 - scripts/automation.config.json (12)
 - src/components/lux/WorkflowsView.tsx (12)
 - supabase/functions/gmaps-proxy/index.ts (12)
 - .github/workflows/ci.yml (11)
+- src/components/automation/WorkflowEditor.tsx (11)
 - src/components/lux/CampaignsView.tsx (11)
 - src/components/lux/CompaniesView.tsx (11)
 
@@ -407,7 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Documentos (raiz e docs/)
 - `AGENTS.md` — AGENTS.md — Promo Lux V2 (LUX IA) (207 linhas)
-- `CHANGELOG.md` — Changelog (203 linhas)
+- `CHANGELOG.md` — Changelog (207 linhas)
 - `CLAUDE.md` (2 linhas)
 - `CONTRIBUTING.md` — 📐 Guia de Contribuição — LUX IA (72 linhas)
 - `README.md` — LUX IA — Sistema de Prospecção B2B Inteligente (285 linhas)
@@ -432,7 +432,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/ORACLE_V2.md` — Oracle v2 — Runbook (139 linhas)
 - `docs/apify-mock-mode.md` — Apify Mock Mode (Dev / E2E) (51 linhas)
 - `docs/auditoria-backend-2026-07-12.md` — Auditoria Profunda de Back-End — LUX IA (106 linhas)
-- `docs/auditoria-branches-261231.md` — Auditoria de branches — 31/12/2026 (217 linhas)
+- `docs/auditoria-branches-261231.md` — Auditoria de branches — 31/12/2026 (238 linhas)
 - `docs/auth.md` — Estratégia de Autenticação — LUX IA (81 linhas)
 - `docs/contrato-de-entrada.md` — Contrato de entrada das edge functions (260 linhas)
 - `docs/edge-functions.md` — Edge Functions — Documentação (436 linhas)
@@ -448,6 +448,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-31 `3cc17b4` feat(automacao): cadência completa, da coleta à insistência com quem não respondeu (#985)
+- 2026-12-31 `7d538a4` test: resgata cobertura das branches excluídas e registra a revisão (#983)
 - 2026-12-31 `4d41625` feat(empresas): busca avaliações do Google a partir da ficha da empresa (#982)
 - 2026-12-31 `cf5acb8` feat(analytics): conta WhatsApp, SMS e campanhas na receita por canal (#981)
 - 2026-12-31 `dc60e06` refactor(lusha): liga na tela o cartão, o histórico e os avisos já extraídos (#978)
@@ -461,8 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `e08b66f` fix(edge): expurgo de exportações não devolve mais o erro do banco (#968)
 - 2026-12-31 `9ded574` fix(front): recupera correções de tela que ficaram fora da main (#967)
 - 2026-12-31 `4e5de31` feat(exportacao): todo download de planilha deixa rastro de quem baixou (E177/E090) (#965)
-- 2026-12-31 `898e3d3` fix(volta): desfazer do pacote #949 devolve o original de fato (banco antes x depois) (#961)
-- 2026-12-31 `ce73b7a` fix(e2e): teste de tela com login nao passa mais medindo a tela de login (#963)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

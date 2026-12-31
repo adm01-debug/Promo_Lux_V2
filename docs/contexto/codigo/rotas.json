@@ -62,6 +62,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useContext",
     "useCreateGoal",
@@ -262,6 +263,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useCreateGoal",
     "useCreateInvite",
@@ -658,7 +660,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 446
+   "arquivos_puxados": 447
   },
   {
    "protegida": true,
@@ -951,6 +953,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useContext",
     "useCreateGoal",
@@ -1138,6 +1141,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useCreateGoal",
     "useCreateInvite",
@@ -1514,7 +1518,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 405
+   "arquivos_puxados": 406
   },
   {
    "protegida": false,
@@ -2586,6 +2590,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useContext",
     "useCreateGoal",
@@ -2772,6 +2777,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useCreateGoal",
     "useCreateInvite",
@@ -3147,7 +3153,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 403
+   "arquivos_puxados": 404
   },
   {
    "id": "companies",
@@ -3189,6 +3195,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useContext",
     "useCreateGoal",
@@ -3375,6 +3382,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useCreateGoal",
     "useCreateInvite",
@@ -3750,7 +3758,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 403
+   "arquivos_puxados": 404
   },
   {
    "id": "dashboard",
@@ -3792,6 +3800,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useContext",
     "useCreateGoal",
@@ -3978,6 +3987,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useCreateGoal",
     "useCreateInvite",
@@ -4353,7 +4363,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 403
+   "arquivos_puxados": 404
   },
   {
    "id": "deals",
@@ -4646,6 +4656,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useContext",
     "useCreateGoal",
@@ -4832,6 +4843,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useCreateGoal",
     "useCreateInvite",
@@ -5207,7 +5219,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 403
+   "arquivos_puxados": 404
   },
   {
    "id": "icp",
@@ -6449,6 +6461,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useContext",
     "useCreateGoal",
@@ -6635,6 +6648,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useCreateGoal",
     "useCreateInvite",
@@ -7010,7 +7024,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 403
+   "arquivos_puxados": 404
   },
   {
    "id": "suppressions",
@@ -7121,6 +7135,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useContext",
     "useCreateGoal",
@@ -7307,6 +7322,7 @@
     "useConfirm",
     "useConfirmarAcao",
     "useConsentimentoEmpresa",
+    "useContaDeEnvio",
     "useContactTimeline",
     "useCreateGoal",
     "useCreateInvite",
@@ -7682,7 +7698,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 403
+   "arquivos_puxados": 404
   }
  ],
  "menu": [

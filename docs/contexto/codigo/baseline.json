@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4d4162575c7d24538db47ec83983c9d3fbe8a1bc",
+  "commit": "3cc17b4c0ea61609c008a0c7e55ba8c3ca11a398",
   "branch": "main",
-  "data_commit": "2026-12-31T14:05:59-03:00",
+  "data_commit": "2026-12-31T14:44:52-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3cc17b4",
+    "data": "2026-12-31",
+    "assunto": "feat(automacao): cadência completa, da coleta à insistência com quem não respondeu (#985)"
+   },
+   {
+    "sha": "7d538a4",
+    "data": "2026-12-31",
+    "assunto": "test: resgata cobertura das branches excluídas e registra a revisão (#983)"
+   },
    {
     "sha": "4d41625",
     "data": "2026-12-31",
@@ -121,31 +131,21 @@
     "sha": "9dc46bf",
     "data": "2026-12-30",
     "assunto": "docs(garimpo): inventario da onda 1 nas 6 fontes + religa o dialogo de preferencias orfao (#953)"
-   },
-   {
-    "sha": "fcfa400",
-    "data": "2026-12-30",
-    "assunto": "fix(deps): sobe ws e js-yaml que quebram o portao de auditoria (#954)"
-   },
-   {
-    "sha": "f36ea41",
-    "data": "2026-12-30",
-    "assunto": "fix(banco): arquivos de desfazer das entregas 936, 937 e 938 (#951)"
    }
   ],
-  "arquivos_mudados_7d": 892,
+  "arquivos_mudados_7d": 896,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1136
+    "mudancas": 1138
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 288
+    "mudancas": 290
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 80
+    "mudancas": 81
    },
    {
     "pasta": "src/lib/__tests__",
@@ -157,18 +157,18 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 59
+    "mudancas": 61
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
     "mudancas": 40
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 36
+    "pasta": "supabase/functions/workflow-engine",
+    "mudancas": 37
    },
    {
-    "pasta": "supabase/functions/workflow-engine",
+    "pasta": "src/components/ui",
     "mudancas": 36
    },
    {
@@ -184,12 +184,12 @@
     "mudancas": 24
    },
    {
-    "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 20
+    "pasta": "src/components/automation",
+    "mudancas": 23
    },
    {
-    "pasta": "src/components/automation",
-    "mudancas": 19
+    "pasta": "supabase/functions/gmaps-proxy",
+    "mudancas": 20
    },
    {
     "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 59
+    "mudancas": 61
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -227,11 +227,7 @@
    },
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    "mudancas": 12
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -247,6 +243,10 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/automation/WorkflowEditor.tsx",
     "mudancas": 11
    },
    {
@@ -270,11 +270,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "supabase/functions/workflow-engine/index.ts",
-    "mudancas": 11
+    "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
+    "mudancas": 10
    },
    {
-    "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
+    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 10
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/automation/WorkflowEditor.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "src/components/lux/workflows/WorkflowCard.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/hooks/useDeals.ts",
     "mudancas": 10
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2332,
-  "arquivos_codigo": 1438,
-  "linhas_codigo": 226991,
+  "arquivos_total": 2336,
+  "arquivos_codigo": 1442,
+  "linhas_codigo": 227998,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 32,
   "modulos": 23,
   "componentes": 334,
-  "hooks": 135,
+  "hooks": 136,
   "edge_functions": 79,
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 532,
+  "testes": 535,
   "workflows": 17,
   "scripts": 107,
   "docs_md": 171
@@ -579,16 +579,16 @@
    "linhas": 396
   },
   "src/components": {
-   "arquivos": 520,
-   "linhas": 83440
+   "arquivos": 521,
+   "linhas": 83875
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 715
   },
   "src/hooks": {
-   "arquivos": 177,
-   "linhas": 22001
+   "arquivos": 179,
+   "linhas": 22082
   },
   "src/integrations": {
    "arquivos": 24,
@@ -596,7 +596,7 @@
   },
   "src/lib": {
    "arquivos": 182,
-   "linhas": 17877
+   "linhas": 17879
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -615,8 +615,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 398,
-   "linhas": 64006
+   "arquivos": 399,
+   "linhas": 64495
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -642,7 +642,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 1870
+   "linhas": 2002
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
@@ -701,6 +701,10 @@
    "linhas": 787
   },
   {
+   "arquivo": "src/components/automation/WorkflowEditor.tsx",
+   "linhas": 786
+  },
+  {
    "arquivo": "src/pages/Monitoring.tsx",
    "linhas": 753
   },
@@ -711,10 +715,6 @@
   {
    "arquivo": "supabase/functions/hubspot-sync/index.ts",
    "linhas": 724
-  },
-  {
-   "arquivo": "src/components/automation/WorkflowEditor.tsx",
-   "linhas": 720
   },
   {
    "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",

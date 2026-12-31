@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 908,
- "arestas": 3386,
+ "nos": 909,
+ "arestas": 3390,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
-   "importado_por": 114
+   "importado_por": 116
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -65,12 +65,12 @@
    "importado_por": 56
   },
   {
-   "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 53
+   "arquivo": "src/contexts/auth-context.ts",
+   "importado_por": 54
   },
   {
-   "arquivo": "src/contexts/auth-context.ts",
-   "importado_por": 52
+   "arquivo": "src/components/ui/select.tsx",
+   "importado_por": 53
   },
   {
    "arquivo": "src/lib/mensagensDeErro.ts",

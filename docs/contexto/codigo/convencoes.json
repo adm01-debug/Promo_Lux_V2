@@ -12,7 +12,7 @@
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (125)",
+   "src/hooks (126)",
    "src/components (6)",
    "src/contexts (3)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (464)",
+   "co-localizado (__tests__) (467)",
    "co-localizado (*.test) (31)",
    "e2e/ (19)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(automacao): cadência completa, da coleta à insistência com quem não respondeu (#985)",
+   "test: resgata cobertura das branches excluídas e registra a revisão (#983)",
    "feat(empresas): busca avaliações do Google a partir da ficha da empresa (#982)",
    "feat(analytics): conta WhatsApp, SMS e campanhas na receita por canal (#981)",
-   "refactor(lusha): liga na tela o cartão, o histórico e os avisos já extraídos (#978)",
-   "fix(contatos): liga a gaveta completa de histórico do contato (#977)",
-   "fix(ci): frescor compara so migrations e run superado termina vermelho (#975)"
+   "refactor(lusha): liga na tela o cartão, o histórico e os avisos já extraídos (#978)"
   ]
  },
  "pr_template": null,

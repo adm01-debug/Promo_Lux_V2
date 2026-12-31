@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1392)",
+   "TypeScript (1396)",
    "SQL (588)",
    "Markdown (171)",
    "JSON (42)",
@@ -728,7 +728,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 203
+   "linhas": 207
   },
   {
    "arquivo": "CLAUDE.md",
@@ -853,7 +853,7 @@
   {
    "arquivo": "docs/auditoria-branches-261231.md",
    "titulo": "Auditoria de branches — 31/12/2026",
-   "linhas": 217
+   "linhas": 238
   },
   {
    "arquivo": "docs/auth.md",
@@ -1216,6 +1216,10 @@
     "arquivos": 3
    },
    {
+    "host": "projeto.test",
+    "arquivos": 3
+   },
+   {
     "host": "www.googleapis.com",
     "arquivos": 3
    },
@@ -1297,10 +1301,6 @@
    },
    {
     "host": "places.googleapis.com",
-    "arquivos": 2
-   },
-   {
-    "host": "projeto.test",
     "arquivos": 2
    },
    {
@@ -1854,7 +1854,7 @@
    },
    {
     "papel": "alert",
-    "ocorrencias": 18
+    "ocorrencias": 19
    },
    {
     "papel": "status",

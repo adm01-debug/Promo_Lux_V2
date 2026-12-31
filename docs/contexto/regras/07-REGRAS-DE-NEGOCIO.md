@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d4162575c` · branch `main` · 2026-12-31 17:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3cc17b4c0e` · branch `main` · 2026-12-31 17:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1230,7 +1230,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `courses` | escreve | `src/components/lux/lusha/DecisionMakersGrid.tsx` |
 | `type` | `deal` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/components/lux/deals/DealCard.tsx` |
 | `type` | `discovery` | escreve | `src/lib/companyTimeline.ts`<br>`src/lib/contactTimeline.ts` |
-| `type` | `email` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`src/components/lux/campaigns/EmailTemplatePicker.tsx`<br>`src/lib/demoDealModelo.ts`<br>… +4 |
+| `type` | `email` | compara, escreve | `src/components/automation/WorkflowEditor.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/campaigns/CampaignFormFields.tsx`<br>`src/components/lux/campaigns/EmailTemplatePicker.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>… +5 |
 | `type` | `engagement` | compara, escreve | `src/lib/companyTimeline.ts`<br>`src/lib/contactTimeline.ts` |
 | `type` | `enrich` | compara, escreve | `src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts`<br>`supabase/functions/_shared/workflow-steps.ts` |
 | `type` | `enrichment` | compara, escreve | `src/components/lux/ActivityFeed.tsx`<br>`src/lib/companyTimeline.ts`<br>`src/lib/demoData.ts` |
@@ -2758,6 +2758,7 @@ _nenhum item encontrado_
 | `MAX_TRACKED_LINKS` | `50` | `supabase/functions/_shared/tracking-links.ts` |
 | `TRACKING_MAX_AGE_SECONDS` | `90` | `supabase/functions/_shared/tracking-signature.ts` |
 | `TRACKING_CLOCK_SKEW_SECONDS` | `24` | `supabase/functions/_shared/tracking-signature.ts` |
+| `MAX_DESTINATARIOS_POR_PASSO` | `200` | `supabase/functions/_shared/workflow-steps.ts` |
 | `MAX_PASSOS` | `50` | `supabase/functions/_shared/workflow-steps.ts` |
 | `PONTOS_PERFIL` | `50` | `supabase/functions/_shared/domain/ipc/scoring.ts` |
 | `UA_SCRAPER` | `"lux-web-scraper"` | `supabase/functions/_shared/web-scrape/discover.ts` |
@@ -2892,9 +2893,11 @@ _nenhum item encontrado_
 | `MAX_DISPAROS_POR_EVENTO` | `10` | `supabase/functions/workflow-engine/eventos.ts` |
 | `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/workflow-engine/execucao.ts` |
 | `LIMIAR_QUALIFICADO_PADRAO` | `60` | `supabase/functions/workflow-engine/execucao.ts` |
+| `DIAS_SEM_REPETIR_EMAIL` | `30` | `supabase/functions/workflow-engine/execucao.ts` |
+| `LOTE_DE_CONSULTA` | `100` | `supabase/functions/workflow-engine/execucao.ts` |
 | `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/workflow-engine/index.ts` |
 | `IPC_SCORE_BATCH` | `500` | `supabase/functions/workflow-engine/index.ts` |
-| `IPC_RECALC_MAX_BATCHES` | `20` | `supabase/functions/workflow-engine/index.ts` |
+| … +1 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3173,6 +3176,7 @@ _nenhum item encontrado_
 | 50 | `src/hooks/useCompanyLifecycle.ts` |
 | 300 | `src/hooks/useCompanySocialSignals.ts` |
 | 50 | `src/hooks/useConsentimento.ts` |
+| 1 | `src/hooks/useContaDeEnvio.ts` |
 | 120 | `src/hooks/useContactTimeline.ts` |
 | 40 | `src/hooks/useContactTimeline.ts` |
 | 60 | `src/hooks/useContactTimeline.ts` |
@@ -3284,6 +3288,7 @@ _nenhum item encontrado_
 | view removida depois da consulta ao catálogo | `scripts/supabase_snapshot/test_snapshot.py` |
 | view sem permissão na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
 | ; import { ShieldCheck, AlertCircle, RefreshCw } from  | `src/components/auth/MFAVerify.tsx` |
+|            className= | `src/components/automation/WorkflowEditor.tsx` |
 | Erro ao limpar | `src/components/lux/AIAgentView.tsx` |
 | Not authenticated | `src/components/lux/AIAgentView.tsx` |
 | Corrija os campos inválidos | `src/components/lux/AddCompanyDialog.tsx` |
@@ -3539,8 +3544,7 @@ _nenhum item encontrado_
 | Não foi possível remover | `src/hooks/useDeals.ts` |
 | Não foi possível remover a tarefa | `src/hooks/useDeals.ts` |
 | Não foi possível remover o negócio | `src/hooks/useDeals.ts` |
-| Falha ao atender pedido | `src/hooks/useDsar.ts` |
-| … +229 linhas — lista completa em `context.json` | |
+| … +233 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3584,13 +3588,13 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4235 testes em 516 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4265 testes em 519 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `supabase/functions/_shared/__tests__/lusha-client.test.ts` | 80 | normalizeLushaCookie · JWT cru ganha o nome  · cookie string já nomeado passa intacto · string completa do DevTools passa intacta … |
 | `src/hooks/__tests__/useRateLimit.logic.test.ts` | 78 | BUG REGRESSION — else if (locked) vs else if (!locked) · BUG: UI permanece LOCKED após expiração (demonstração do bug original) · FIX: UI desbloqueada automaticamente após expiração · FIX: isLocked() e UI em sincronia após unlock … |
-| `supabase/functions/_shared/__tests__/workflow-steps.test.ts` | 46 | passosDeAcao · ignora entradas invalidas e nao-array · traz os passos na ordem declarada · resolverTemplate … |
+| `supabase/functions/_shared/__tests__/workflow-steps.test.ts` | 52 | passosDeAcao · ignora entradas invalidas e nao-array · traz os passos na ordem declarada · resolverTemplate … |
 | `scripts/maintenance/maintenance.unit.mjs` | 44 | CLI e config desconhecidas falham fechadas · tsconfig vazio impede doctor saudável · trava atômica impede segundo executor · timeout mata grupo de subprocessos e distingue resultado … |
 | `supabase/functions/_shared/__tests__/contrato.test.ts` | 42 | caminhoDoCampo · valorNoCaminho · acha chave presente mesmo com valor falso · distingue ausente de presente-com-undefined … |
 | `e2e/navigation.spec.ts` | 40 | Login Page · renders login form with all elements · switches between login and signup tabs · shows demo mode button … |
@@ -3655,6 +3659,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/tracking-signature.test.ts` | 15 | tracking-signature · round-trips a click URL · round-trips an open pixel (null url) · rejects a tampered url … |
 | `e2e/companies-crud.spec.ts` | 14 | Companies — List & Filters (Demo) · loads company list with header controls · real-time search filters list · filters panel exposes sector and IPC score facets … |
 | `src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts` | 14 | aplicaFiltrosServidor · sem filtro nenhum, nao adiciona nada a consulta · busca cobre nome, setor, localizacao e e-mail · escapa virgula e aspas no termo buscado … |
+| `src/components/lux/__tests__/WorkflowCard.test.tsx` | 14 | WorkflowCard · renders workflow name and description · renders status badge · calls onToggleExpand when clicked … |
 | `src/components/lux/layout/__tests__/Sidebar.test.tsx` | 14 | Sidebar · renders all nav items when expanded · hides labels when collapsed · calls onNavigate when a nav item is clicked … |
 | `src/lib/social-signals.test.ts` | 14 | extrairHandleInstagram · aceita as formas que aparecem no banco · recusa link que nao aponta para perfil · classificarSentimento … |
 | `src/lib/sourceQualityReport.test.ts` | 14 | totalsForSource · soma linhas e recalcula taxas sobre os totais · retorna taxas nulas sem amostra · ignora linhas de outra fonte … |
@@ -3662,7 +3667,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/audit-stream-format.test.ts` | 14 | formatarEventos · devolve string vazia sem eventos · ndjson produz uma linha JSON por evento · json produz array valido … |
 | `supabase/functions/extension-ingest/__tests__/normalize.test.ts` | 14 | canonizarLinkedinUrl · descarta query string, idioma e barra final · mantem URL fora do padrao apenas sem sujeira · normalizarPerfil … |
 | `src/components/lux/__tests__/StakeholderCard.test.tsx` | 13 | StakeholderCard utilities · getInitials returns first+last initials · getInitials devolve vazio para nome ausente · getSeniority returns correct config … |
-| `src/components/lux/__tests__/WorkflowCard.test.tsx` | 13 | WorkflowCard · renders workflow name and description · renders status badge · calls onToggleExpand when clicked … |
 | `src/hooks/__tests__/useKeyboardShortcuts.test.ts` | 13 | useKeyboardShortcuts — layout do teclado · Alt+1 navega no Windows/Linux, onde e.key é o próprio dígito · Alt+1 navega no macOS, onde Option+1 chega como e.key  · Alt+9 abre o Mapa de Empresas, como promete o doc de funcionalidades … |
 | `src/hooks/__tests__/useLushaCreditUsage.test.ts` | 13 | monthStartIso · devolve o primeiro dia do mês em UTC · não recua de mês no último instante do mês · summarizeLushaCreditUsage … |
 | `src/hooks/__tests__/useRealtimeScrapeJobs.test.ts` | 13 | useRealtimeScrapeJobs · uses private channel name scoped to org id · applies organization_id filter for UPDATE events only · does not subscribe when user is null … |
@@ -3745,6 +3749,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/StakeholderEditDialog.test.tsx` | 8 | normalizarTags · tira espaços e o cerquilha inicial · descarta repetidas ignorando maiúscula e minúscula · descarta vazias … |
 | `src/components/lux/__tests__/companyListFilters.cicloDeVida.test.ts` | 8 | filtro de ciclo de vida (item 29) · sem estagio marcado nao filtra · estagio especifico vira igualdade · marcar lead inclui a empresa sem estagio gravado … |
 | `src/components/lux/company-detail/strength.test.ts` | 8 | normalizeStrength · trata %s como alta · trata %s como baixa · texto desconhecido, vazio e nulo caem no meio … |
+| `src/components/lux/deals/__tests__/DealTasksPanel.test.tsx` | 8 | DealTasksPanel · recusar a confirmacao nao apaga a tarefa · oferece adicionar ao calendario a tarefa com vencimento · nao oferece calendario para tarefa concluida … |
 | `src/components/lux/layout/__tests__/Header.test.tsx` | 8 | Header · renders user initial when no avatar · renders avatar component when url provided · calls onOpenMobileSidebar on menu click … |
 | `src/components/lux/lusha/__tests__/historyUtils.fuzz.test.ts` | 8 | R35 fuzz — historyUtils robusto contra payloads adversos · filterHistory nunca lança e retorna subconjunto válido · filterHistory com janelas inválidas não estoura · formatDurationMs blindado contra NaN/negativos/infinito … |
 | `src/components/lux/monitoring/__tests__/CircuitBreakerHistoryCard.test.tsx` | 8 | circuitBreakerHistory · resume tempo degradado, aberturas e pico por serviço · agrupa capturas do mesmo minuto num ponto da série · informa o período realmente coberto … |
@@ -3776,15 +3781,16 @@ _nenhum item encontrado_
 | `supabase/functions/public-api/__tests__/publicApiSpec.test.ts` | 8 | spec lista um caminho de busca e um por id para cada recurso de escrita · stakeholders e somente leitura na spec · rotas de identidade e polling existem · relatorios agregados estao na spec com os nomes reais … |
 | `supabase/functions/send-scheduled-reports/__tests__/escopo-e-disparo-manual.test.ts` | 8 | send-scheduled-reports: numeros isolados por organizacao · toda consulta de metrica filtra por organization_id · agendamento sem organizacao nao envia · a conta remetente continua presa a organizacao do agendamento … |
 | `supabase/functions/sync-espelho/__tests__/espelho-nao-zera.test.ts` | 8 | sync do espelho · recusa rodar sem a credencial da origem · so avanca last_synced_at quando o sync termina inteiro · nao apaga linha do espelho … |
+| `supabase/functions/workflow-engine/__tests__/email-para-todas.test.ts` | 8 | e-mail para todas as empresas do fluxo · cria um envio so, com o texto de cada empresa · pula quem recebeu da mesma automacao em outro run, mas nao no mesmo · todas ja abordadas: nao cria envio vazio … |
 | `e2e/protected-navigation.spec.ts` | 7 | Navegação protegida — redirecionamento · rota protegida ${route} redireciona para /login sem sessão · rota inexistente renderiza página 404 · Navegação protegida — modo demo … |
 | `scripts/inventario/mudou-conteudo.unit.mjs` | 7 | o padrao e o edges.json deste repo · so a data mudou (arquivo numa linha, como o gerador grava) -> false · mudanca real na mesma linha da data -> true · carimbo aninhado e ordem de chaves nao contam; valor aninhado conta … |
+| `src/components/automation/__tests__/workflow-templates.test.ts` | 7 | modelos de workflow · todo modelo tem passos e nome proprio · todo modelo declara fase, e so passo de acao fica sem · clonar troca os ids e nao compartilha o config … |
 | `src/components/lux/__tests__/AutomationsList.test.tsx` | 7 | AutomationsList · le os workflows escopados pela organizacao ativa e sem itens na lixeira · navega para a tela de automacoes pelo botao Nova · mostra botao de criar workflow no estado vazio e navega … |
 | `src/components/lux/__tests__/CompaniesView.test.tsx` | 7 | CompaniesView — P0 Mobile Actions & P1 Score Tooltip · renders the view title · renders Score column header with HelpCircle tooltip · renders export CSV button … |
 | `src/components/lux/__tests__/ContagemSemCnpj.test.tsx` | 7 | E101 — contagem exata de empresas sem CNPJ · traduz o filtro para nulo ou vazio no servidor · sem o filtro ligado nao toca em cnpj · mostra a contagem EXATA vinda da RPC, nao a das 20 linhas da pagina … |
 | `src/components/lux/__tests__/ErroVersusVazio.test.tsx` | 7 | erro de rede nunca vira estado vazio (A-096) · supressão de e-mail: erro aparece como falha, não como lista vazia · supressão de e-mail: sem erro continua mostrando lista vazia · pipeline: erro nas etapas não vira  … |
 | `src/components/lux/__tests__/ErrorBoundary.test.tsx` | 7 | ErrorBoundary · renders children when no error · renders error UI when child throws · shows error message in details … |
 | `src/components/lux/__tests__/company-filters-utils.test.ts` | 7 | classificacao de empresa por nota · cada nota cai numa unica faixa · o nivel e derivado da faixa, nunca da tela · o rotulo acompanha o nivel … |
-| `src/components/lux/deals/__tests__/DealTasksPanel.test.tsx` | 7 | DealTasksPanel · oferece adicionar ao calendario a tarefa com vencimento · nao oferece calendario para tarefa concluida · nao oferece calendario para tarefa sem vencimento … |
 | `src/components/lux/deals/__tests__/StagesManagerDialog.tipo.test.tsx` | 7 | trocaDePosicao · troca as posições de duas etapas vizinhas · não move a primeira para cima nem a última para baixo · ignora id inexistente … |
 | `src/components/lux/lusha/DetailsModal.test.tsx` | 7 | DetailsModal · fechado nao renderiza conteudo · certificacoes: titulo, contagem e contexto do decisor · cursos e premios usam o titulo certo … |
 | `src/components/lux/lusha/constants.test.ts` | 7 | DEPT_GROUPS (R34) — estrutura e invariantes · expõe exatamente 5 grupos · labels PT-BR canônicos em ordem estável · grupo  … |
@@ -3826,6 +3832,7 @@ _nenhum item encontrado_
 | `supabase/functions/workflow-engine/__tests__/aviso-de-automacao-por-email.test.ts` | 7 | aviso de automação chega pelo canal escolhido (A-078) · ${nome}: lê todos os canais ligados, não só um · ${nome}: trata o canal e-mail com transporte de verdade · ${nome}: trata o canal push chamando o transporte que existe … |
 | `supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts` | 7 | historico de nota ipc · o recalculo manual grava com origem recalculo · o motor grava com origem workflow · os dois guardam a nota anterior e a nova, nao so a nova … |
 | `e2e/mobile-screens.spec.ts` | 6 | Celular — telas principais · painel inicial mostra o bloco de visao geral no celular · lista de empresas cabe na largura do celular sem rolagem horizontal · lista de empresas troca os botoes por menu de acoes no celular … |
+| `src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx` | 6 | WorkflowEditor — configuracao do passo de filtro · mostra campo, operador e valor para o passo filter · guarda no passo filter o valor digitado · filtro por resposta troca operador e valor por uma escolha simples … |
 | `src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx` | 6 | WorkflowEditor — reordenar passos (E102) · mostra alça de arraste para cada passo quando editável · não mostra alça em modo somente leitura · os botões subir e descer continuam mudando a ordem salva … |
 | `src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx` | 6 | AppBreadcrumbs - avançar (F30) · sem histórico para frente não mostra o botão Avançar · com histórico para frente mostra o botão e dispara onGoForward · Alt+ArrowRight dispara onGoForward quando há histórico para frente … |
 | `src/components/lux/__tests__/CampaignsView.test.tsx` | 6 | CampaignsView · renders heading · renders create button · shows campaign card when data loads … |
@@ -3885,10 +3892,7 @@ _nenhum item encontrado_
 | `src/__tests__/aviso-alteracoes-nao-salvas.test.tsx` | 5 | aviso de alteracoes nao salvas · fica dentro do UnsavedChangesProvider em src/App.tsx · abre o aviso quando ha alteracao pendente e so entao executa a navegacao · nao abre o aviso quando nao ha alteracao pendente … |
 | `src/components/lux/__tests__/AIAgentView.stream.test.ts` | 5 | lerRespostaEmStream · usa o evento done como texto final · monta o texto pelos deltas quando nao ha done · aceita resposta JSON do formato antigo … |
 | `src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts` | 5 | blocos clicaveis abrem pelo teclado · %s declara role, tabIndex e onKeyDown · helper de teclado · abre com Enter e com Espaco, e ignora outras teclas … |
-| `src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx` | 5 | CompaniesMapView (etapa 236) · nao traz raw_data e aplica teto na consulta · usa latitude/longitude da raspagem como coordenada · mantem no mapa a empresa que so tem lat/lng … |
-| `src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx` | 5 | CompanyReviewsList — escrita de avaliações (ST2) · registra uma avaliação nova com autor, nota e comentário · edita a avaliação existente levando o id junto · só remove depois da confirmação … |
-| `src/components/lux/__tests__/CompanyTable.integration.test.tsx` | 5 | CompanyTable — integração de virtualização com scroll · renderiza apenas uma janela de linhas, não a lista inteira · mostra os primeiros itens no topo e esconde os itens distantes · revela itens mais abaixo após rolar e recicla os do topo … |
-| … +216 linhas — lista completa em `context.json` | | |
+| … +219 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3899,6 +3903,7 @@ _nenhum item encontrado_
 | Chamada | Arquivo |
 |---|---|
 | `notify` | `src/components/automation/WorkflowEditor.tsx` |
+| `notify` | `src/components/automation/workflow-templates.ts` |
 | `invoke(` | `src/components/lux/CampaignsView.tsx` |
 | `sendEmail` | `src/components/lux/CompanyDetailModal.tsx` |
 | `invoke(` | `src/components/lux/IntentSignalsView.tsx` |
@@ -4097,6 +4102,7 @@ _nenhum item encontrado_
 | leitura devolve apenas o que o próprio usuário pediu — não há vazamento | `src/hooks/useCnpjEnrichFailures.ts` |
 | Nome da campanha de cada evento: sem isso a timeline dizia apenas "Campanha de | `src/hooks/useCompanyDetails.ts` |
 | configuração de IPC, regra de IP, aparelho ou sessão disparavam a mutação | `src/hooks/useConfirmarAcao.ts` |
+| * Diz se a pessoa tem conta de e-mail pronta para a automação usar. A regra é a | `src/hooks/useContaDeEnvio.ts` |
 | negócio e o consentimento ainda aparecem — a gaveta não pode ficar em branco | `src/hooks/useContactTimeline.ts` |
 | e-mail gravado, e é justamente a revogação que não pode passar despercebida. | `src/hooks/useContactTimeline.ts` |
 | * Datas (YYYY-MM-DD) no fuso do negócio, da mais antiga para hoje. */ | `src/hooks/useDashboardSparklines.ts` |
@@ -4288,5 +4294,4 @@ _nenhum item encontrado_
 | 1024)).toFixed(1)} MB (limite ${MAX_AUDIO_BYTES / (1024 * 1024)} MB)`, | `supabase/functions/_shared/conversation-intel-core.ts` |
 | Aceita tanto o header completo quanto apenas o valor bruto. | `supabase/functions/_shared/cookies.ts` |
 | nenhuma funcao do repositorio deve mais usa-lo. O caminho certo e | `supabase/functions/_shared/cors.ts` |
-| `corsPara(req)`, que devolve a origem exata. O objeto fica apenas como valor | `supabase/functions/_shared/cors.ts` |
-| … +365 linhas — lista completa em `context.json` | |
+| … +367 linhas — lista completa em `context.json` | |

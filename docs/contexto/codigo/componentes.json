@@ -59,7 +59,7 @@
     "WorkflowStep"
    ],
    "export_default": null,
-   "linhas": 720,
+   "linhas": 786,
    "dominio": "components/automation",
    "hooks_locais": [],
    "tabelas": [],
@@ -4771,7 +4771,7 @@
     "WorkflowCard"
    ],
    "export_default": null,
-   "linhas": 344,
+   "linhas": 354,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4785,13 +4785,15 @@
     "WorkflowsView"
    ],
    "export_default": null,
-   "linhas": 393,
+   "linhas": 401,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",
     "useActiveOrganization",
+    "useAuth",
     "useCan",
     "useConfirmarAcao",
+    "useContaDeEnvio",
     "useDemo"
    ],
    "tabelas": [
