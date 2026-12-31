@@ -20,10 +20,21 @@ export function declaredPhases(steps: unknown): string[] {
     .filter((p: unknown): p is string => typeof p === "string");
 }
 
-/** `filter` fica de fora: sem `phase` ele e do formato antigo (source/enrich/filter). */
-const TIPOS_SEM_FASE = new Set<unknown>(
-  TIPOS_DE_PASSO_DE_ACAO.filter((tipo) => tipo !== "filter"),
-);
+/**
+ * Tipos que nao declaram fase. `search` e `segment` sao o vocabulario que a
+ * tela de criacao gravou ANTES de o motor passar a ler `type` (evidencia:
+ * `workflows.steps` de "Outbound Logistica Sul" = `[{type:"search"}]` e de
+ * "Black Friday Brindes 2025" = `[{type:"segment"},{type:"email"}]`). Sem
+ * entrar aqui, um fluxo so desses passos caia em "todas as fases" e o motor
+ * gastava coleta, enriquecimento e IPC pagos que ninguem pediu.
+ *
+ * `filter` fica de fora: sem `phase` ele e do formato antigo (source/enrich/filter).
+ */
+const TIPOS_SEM_FASE = new Set<unknown>([
+  ...TIPOS_DE_PASSO_DE_ACAO.filter((tipo) => tipo !== "filter"),
+  "search",
+  "segment",
+]);
 
 function somenteAcoes(steps: unknown): boolean {
   if (!Array.isArray(steps) || steps.length === 0) return false;
