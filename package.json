@@ -143,6 +143,7 @@
   "devDependencies": {
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
+    "@lovable.dev/mcp-js": "3.7.3",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
