@@ -46,11 +46,7 @@ type Props = {
   onLimparHistorico: () => void;
   onExcluirEntrada: (id: string) => void;
   onRetomar: (h: DMHistoryEntry) => void;
-  onReprocessar: () => void;
-  setDomain: (v: string) => void;
-  setLinkedinCompanyUrl: (v: string) => void;
-  setDomainError: (v: string | null) => void;
-  setLinkedinError: (v: string | null) => void;
+  onReprocessar: (h: DMHistoryEntry) => void;
   buscaEmAndamento: boolean;
   rateLimitCountdown: number | null;
   highlightedHistoryId: string | null;
@@ -86,10 +82,6 @@ export function HistoricoDeBuscasCard({
   onExcluirEntrada,
   onRetomar,
   onReprocessar,
-  setDomain,
-  setLinkedinCompanyUrl,
-  setDomainError,
-  setLinkedinError,
   buscaEmAndamento,
   rateLimitCountdown,
   highlightedHistoryId,
@@ -302,13 +294,7 @@ export function HistoricoDeBuscasCard({
                     className="h-7 text-xs"
                     title="Preencher e buscar novamente"
                     disabled={buscaEmAndamento || (rateLimitCountdown != null && rateLimitCountdown > 0)}
-                    onClick={() => {
-                      setDomain(h.domain);
-                      setLinkedinCompanyUrl(h.linkedin ?? "");
-                      setDomainError(null);
-                      setLinkedinError(null);
-                      setTimeout(() => onReprocessar(), 0);
-                    }}
+                    onClick={() => onReprocessar(h)}
                   >
                     <RotateCw className="h-3 w-3 mr-1" /> Reprocessar
                   </Button>

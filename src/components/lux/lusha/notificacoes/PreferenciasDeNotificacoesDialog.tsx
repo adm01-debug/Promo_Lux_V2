@@ -6,7 +6,10 @@ import { Bell } from "lucide-react";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription,
 } from "@/components/ui/dialog";
-import { DEFAULT_NOTIF_PREFS, type NotifPrefs } from "./preferenciasDeNotificacao";
+import {
+  DEFAULT_LUSHA_NOTIF_PREFS as DEFAULT_NOTIF_PREFS,
+  type LushaNotifPrefs as NotifPrefs,
+} from "@/hooks/useLushaNotifPrefs";
 
 type Props = {
   open: boolean;
