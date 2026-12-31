@@ -86,6 +86,27 @@ export interface PausaDePasso {
   step_id: string | null;
 }
 
+/** Ids das empresas que os filtros mantiveram, guardados em `results.em_curso`. */
+export function idsEmCurso(empresas: EmpresaDoPasso[]): string[] {
+  return empresas
+    .map((e) => e.id)
+    .filter((id): id is string => typeof id === "string");
+}
+
+/**
+ * Empresas com que o run volta da espera. Sem `em_curso` (run pausado antes de
+ * ele existir) valem todas, como era.
+ */
+export function empresasDaRetomada(
+  empresas: EmpresaDoPasso[],
+  results: Record<string, unknown> | null,
+): EmpresaDoPasso[] {
+  const mantidas = results?.em_curso;
+  if (!Array.isArray(mantidas)) return empresas;
+  const ids = new Set(mantidas);
+  return empresas.filter((e) => ids.has(e.id));
+}
+
 export const RAMOS_DE_PASSO = ["herdar", "sempre", "se_verdadeiro", "se_falso"] as const;
 export type RamoDePasso = (typeof RAMOS_DE_PASSO)[number];
 
@@ -382,6 +403,7 @@ export async function executarPassosDeAcao(
         const antes = empresas.length;
         empresas = empresas.filter((e) => avaliarCondicao(config, e));
         primeira = empresas[0] ?? null;
+        ctx.empresas = empresas;
         resultados.push({
           ...base,
           status: "completed",

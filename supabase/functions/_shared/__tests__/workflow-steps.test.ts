@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   avaliarCondicao,
   duracaoEmMs,
+  empresasDaRetomada,
+  idsEmCurso,
   keywordsComLocal,
   normalizarKeywords,
   executarPassosDeAcao,
@@ -387,6 +389,37 @@ describe("E5 — espera real entre passos", () => {
     expect(passos[indice].type).toBe("wait");
     // O que o motor persiste como restante comeca depois do wait.
     expect(passos.slice(indice + 1).map((p) => p.id)).toEqual(["t"]);
+  });
+
+  it("filtro antes da espera continua valendo na retomada", async () => {
+    const empresas = [
+      { id: "c1", name: "Fraca", ipc_score: 20 },
+      { id: "c2", name: "Boa", ipc_score: 90 },
+    ];
+    const c = { ...ctx(), empresas };
+    const passos = [
+      { id: "f", type: "filter", config: { field: "ipc_score", operator: "gte", value: 60 } },
+      { id: "w", type: "wait", config: { amount: 1, unit: "days" } },
+      { id: "t", type: "tag", config: { tag: "quente" } },
+    ];
+    await executarPassosDeAcao(passos, c, executorEspiao());
+    const results = { em_curso: idsEmCurso(c.empresas) };
+    expect(results.em_curso).toEqual(["c2"]);
+
+    const exec = executorEspiao();
+    const volta = { ...ctx(), empresas: empresasDaRetomada(empresas, results) };
+    await executarPassosDeAcao(passos.slice(2), volta, exec);
+    expect(exec.marcarTag).toHaveBeenCalledWith(
+      { tipo: "tag", tag: "quente" },
+      [empresas[1]],
+    );
+  });
+
+  it("run pausado antes de em_curso existir volta com todas; filtro que zerou volta vazio", () => {
+    const empresas = [{ id: "c1" }, { id: "c2" }];
+    expect(empresasDaRetomada(empresas, null)).toEqual(empresas);
+    expect(empresasDaRetomada(empresas, { steps: [] })).toEqual(empresas);
+    expect(empresasDaRetomada(empresas, { em_curso: [] })).toEqual([]);
   });
 
   it("wait no ultimo passo nao pausa o run (nada a retomar)", async () => {

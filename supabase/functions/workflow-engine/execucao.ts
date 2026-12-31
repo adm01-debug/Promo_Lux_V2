@@ -9,7 +9,9 @@ import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
 import {
   configDaColeta,
+  empresasDaRetomada,
   executarPassosDeAcao,
+  idsEmCurso,
   keywordsComLocal,
   normalizarKeywords,
   passosDeAcao,
@@ -344,7 +346,7 @@ export function montarExecutorDeAcoes(
     },
     esperar: async (ms) => {
       const horas = Math.round((ms / 3_600_000) * 10) / 10;
-      return `Espera de ${horas}h registrada no run; o passo seguinte roda agora`;
+      return `Espera de ${horas}h registrada no run`;
     },
   
   };
@@ -1287,6 +1289,8 @@ export async function executarWorkflow(
       // E5: o run para no passo de espera e volta pelo cron de retomada.
       if (ctxDosPassos.pausadoEm) {
         const pausa = ctxDosPassos.pausadoEm;
+        // `paused_company_ids` segue com todas: o total do run conta por ele.
+        results.em_curso = idsEmCurso(ctxDosPassos.empresas);
         const restantes = passosDeAcao(workflow.steps).slice(
           pausa.indice + 1,
         );
@@ -1725,7 +1729,7 @@ export async function retomarRunsPausados(
       });
 
       const ctx: ContextoExecucao = {
-        empresas,
+        empresas: empresasDaRetomada(empresas, alvo.results),
         variaveis: { ...(alvo.paused_variables ?? {}) },
         emailPadrao: (contaEmail?.email as string | undefined) ?? null,
         condicaoFalsa: !!alvo.paused_condition_false,
@@ -1740,7 +1744,11 @@ export async function retomarRunsPausados(
         ? (alvo.results!.steps as unknown[])
         : [];
       const stepsTodos = [...acumulados, ...resultados];
-      const results = { ...(alvo.results ?? {}), steps: stepsTodos };
+      const results = {
+        ...(alvo.results ?? {}),
+        steps: stepsTodos,
+        em_curso: idsEmCurso(ctx.empresas),
+      };
 
       if (ctx.pausadoEm) {
         const pausa = ctx.pausadoEm;
