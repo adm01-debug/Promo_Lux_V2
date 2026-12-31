@@ -22,6 +22,7 @@ import {
 import { SourceComparisonSummary } from "./SourceComparisonSummary";
 import { SourceComparisonTable } from "./SourceComparisonTable";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
+import { avisarExportacaoDesligada, exportacaoLiberada } from "@/lib/registroDeExportacao";
 
 type Bucket = "day" | "week" | "month";
 
@@ -76,6 +77,10 @@ export function SourceComparisonReport() {
   const handleExport = () => {
     if (rows.length === 0) {
       toast.error("Nada para exportar no período selecionado.");
+      return;
+    }
+    if (!exportacaoLiberada("lusha-vs-apollo")) {
+      avisarExportacaoDesligada();
       return;
     }
     const blob = new Blob([buildReportCsv(rows)], { type: "text/csv;charset=utf-8;" });

@@ -2,6 +2,7 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { db } from "@/integrations/supabase/withOrg";
 import type { GraficoCapturado } from "@/lib/graficosParaPDF";
+import { avisarExportacaoDesligada, exportacaoLiberada } from "@/lib/registroDeExportacao";
 
 /** jsPDF instance augmented by jspdf-autotable with the last table's geometry. */
 type JsPDFWithAutoTable = jsPDF & {
@@ -17,6 +18,10 @@ export interface OpcoesRelatorioAnalytics {
 }
 
 export async function exportAnalyticsPDF({ graficos = [] }: OpcoesRelatorioAnalytics = {}) {
+  if (!exportacaoLiberada("analytics-pdf")) {
+    avisarExportacaoDesligada();
+    return;
+  }
   // Gather data
   const [
     { data: companies },

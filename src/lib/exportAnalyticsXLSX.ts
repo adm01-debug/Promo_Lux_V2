@@ -1,6 +1,10 @@
 import { db } from "@/integrations/supabase/withOrg";
 import { gerarXlsx, type XlsxCell, type XlsxSheet } from "@/lib/xlsx";
-import { registrarDownload } from "@/lib/registroDeExportacao";
+import {
+  avisarExportacaoDesligada,
+  exportacaoLiberada,
+  registrarDownload,
+} from "@/lib/registroDeExportacao";
 
 type Empresa = { sector: string | null; ipc_score: number | null; enriched: boolean | null };
 type Raspagem = { status: string | null; results_count: number | null };
@@ -57,6 +61,10 @@ export function porSetor(empresas: Empresa[]): XlsxCell[][] {
 }
 
 function baixar(blob: Blob, nome: string) {
+  if (!exportacaoLiberada("analytics-xlsx")) {
+    avisarExportacaoDesligada();
+    return;
+  }
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;

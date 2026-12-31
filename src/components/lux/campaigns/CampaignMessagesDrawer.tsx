@@ -15,6 +15,7 @@ import { Download, Inbox, Loader2, RefreshCw, Search } from "lucide-react";
 import type { Tables } from "@/integrations/supabase/types";
 import { sanitizeCell } from "@/lib/exportCSV";
 import { registrarExportacao } from "@/lib/registrarExportacao";
+import { avisarExportacaoDesligada, exportacaoLiberada } from "@/lib/registroDeExportacao";
 
 interface CampaignMessagesDrawerProps {
   campaign: Tables<"campaigns"> | null;
@@ -128,6 +129,10 @@ export function CampaignMessagesDrawer({ campaign, onClose }: CampaignMessagesDr
   }, [mensagens, filtro, busca]);
 
   const baixar = () => {
+    if (!exportacaoLiberada("mensagens-de-campanha")) {
+      avisarExportacaoDesligada();
+      return;
+    }
     const conteudo = csv(visiveis);
     const blob = new Blob([conteudo], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
