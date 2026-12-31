@@ -36,6 +36,7 @@ sem tocar no CHANGELOG.
 ### Corrigido
 - **Contador das buscas do Google Maps**: a busca feita por automacao passa a mostrar quantas empresas trouxe (aparecia 0 em todas), e cada busca conta so o que e dela.
 - **Aviso de funcao fora do ar**: apos cada publicacao e uma vez por dia, o sistema chama todas as edge functions e abre uma issue com o nome da que nao inicia.
+- **Automacao busca o segmento escolhido**: a coleta passa a usar as palavras-chave e a cidade preenchidas no passo do editor (procurava so "empresas", no mundo todo); sem palavra-chave, nao faz busca paga.
 - **Expurgo de exportações sem vazamento**: quando a limpeza dos CSVs antigos falha, `prune-job-exports` responde no formato único de erro (`error`, `code`, `correlation_id`) e o texto do banco fica só no log.
 - **Toda suíte de ponta a ponta passa a ter quem a rode**: o CI recusa spec de e2e sem executor e sem motivo escrito, para suíte quebrada não ficar meses em silêncio (E165).
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
