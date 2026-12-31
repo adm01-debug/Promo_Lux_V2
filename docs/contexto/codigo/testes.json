@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 525,
+ "total": 526,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 501
+  "unit": 502
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 29
+   "arquivos": 30
   },
   {
    "padrao": "e2e/",
@@ -3350,6 +3350,13 @@
     "src/pages/PrivacyPolicy.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/check-functions-boot.test.ts",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/test/confirmarAceitando.tsx",

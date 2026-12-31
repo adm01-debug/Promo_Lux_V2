@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d14c90c0ad` · branch `main` · 2026-12-31 14:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d23a2b929` · branch `main` · 2026-12-31 14:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3588,7 +3588,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4195 testes em 509 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4199 testes em 510 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3892,7 +3892,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/CompanyTable.integration.test.tsx` | 5 | CompanyTable — integração de virtualização com scroll · renderiza apenas uma janela de linhas, não a lista inteira · mostra os primeiros itens no topo e esconde os itens distantes · revela itens mais abaixo após rolar e recicla os do topo … |
 | `src/components/lux/__tests__/ConfirmacaoDestrutiva.test.tsx` | 5 | confirmação em ação destrutiva (A-094) · revogar chave: cancelar não revoga, confirmar revoga · excluir chave: pergunta antes e nomeia a chave · encerrar sessão: cancelar mantém a sessão viva … |
 | `src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx` | 5 | ConnectionStatus - tempo real (F29) · avisa quando o realtime caiu mesmo com internet · fica silencioso sem organiza\u00e7\u00e3o ativa (n\u00e3o h\u00e1 canal para cair) · fica silencioso na demonstra\u00e7\u00e3o … |
-| … +209 linhas — lista completa em `context.json` | | |
+| … +210 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

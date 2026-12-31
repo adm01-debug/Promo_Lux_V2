@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1386)",
+   "TypeScript (1387)",
    "SQL (588)",
    "Markdown (171)",
    "JSON (42)",
    "JavaScript (40)",
-   "Shell (36)",
+   "Shell (37)",
    "YAML (20)",
    "Python (7)"
   ],
@@ -436,6 +436,7 @@
    "permissoes": [],
    "scripts_usados": [
     "scripts/check-edge-fn-target.sh",
+    "scripts/check-functions-boot.sh",
     "scripts/check-functions-lint.sh",
     "scripts/check-functions-orphans.sh",
     "scripts/check-no-secret-echo.sh"
@@ -640,10 +641,14 @@
    "branches": [],
    "jobs": [
     "smoke",
+    "funcoes",
+    "avisar-funcoes",
     "avisar-falha"
    ],
    "permissoes": [],
-   "scripts_usados": [],
+   "scripts_usados": [
+    "scripts/check-functions-boot.sh"
+   ],
    "npm_scripts": [],
    "secrets": [],
    "actions": [
@@ -723,7 +728,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 195
+   "linhas": 196
   },
   {
    "arquivo": "CLAUDE.md",
@@ -773,7 +778,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Lux_V2",
-   "linhas": 211
+   "linhas": 212
   },
   {
    "arquivo": "docs/DATA_DICTIONARY.md",

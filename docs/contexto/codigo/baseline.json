@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d14c90c0ad520eaba558487a94c32ad20efe73fc",
+  "commit": "5d23a2b929e7c2ed13ff12d9f5e9ad8b82cbb835",
   "branch": "main",
-  "data_commit": "2026-12-31T10:51:27-03:00",
+  "data_commit": "2026-12-31T11:14:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "5d23a2b",
+    "data": "2026-12-31",
+    "assunto": "ci(edge): avisa quando uma função publicada não inicia (#973)"
+   },
    {
     "sha": "d14c90c",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "d24012a",
     "data": "2026-12-30",
     "assunto": "fix(e047): erro técnico do banco não chega cru à tela (#935)"
-   },
-   {
-    "sha": "1213710",
-    "data": "2026-12-30",
-    "assunto": "test(e091): resgata prova de que a exclusão de tarefa pergunta antes (#934)"
    }
   ],
-  "arquivos_mudados_7d": 881,
+  "arquivos_mudados_7d": 884,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -227,11 +227,11 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "package.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
@@ -243,6 +243,10 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 11
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2325,
-  "arquivos_codigo": 1432,
-  "linhas_codigo": 227308,
+  "arquivos_total": 2327,
+  "arquivos_codigo": 1433,
+  "linhas_codigo": 227378,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,9 +328,9 @@
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 525,
+  "testes": 526,
   "workflows": 17,
-  "scripts": 106,
+  "scripts": 107,
   "docs_md": 171
  },
  "por_pasta": {
@@ -607,8 +607,8 @@
    "linhas": 3561
   },
   "src/test": {
-   "arquivos": 6,
-   "linhas": 256
+   "arquivos": 7,
+   "linhas": 326
   },
   "src/tests": {
    "arquivos": 3,

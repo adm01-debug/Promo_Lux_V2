@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (459)",
-   "co-localizado (*.test) (29)",
+   "co-localizado (*.test) (30)",
    "e2e/ (19)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "ci(edge): avisa quando uma função publicada não inicia (#973)",
    "fix(edge): busca feita por automação grava quantas empresas trouxe (#972)",
    "docs(qa): preenche os levantamentos 055 e 057 com a medição de produção (#971)",
    "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#969)",
-   "fix(edge): expurgo de exportações não devolve mais o erro do banco (#968)",
-   "fix(front): recupera correções de tela que ficaram fora da main (#967)"
+   "fix(edge): expurgo de exportações não devolve mais o erro do banco (#968)"
   ]
  },
  "pr_template": null,

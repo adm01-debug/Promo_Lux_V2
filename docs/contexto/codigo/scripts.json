@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 106,
+ "total": 107,
  "scripts": [
   {
    "arquivo": "scripts/_db-guard.sh",
@@ -162,6 +162,18 @@
    ],
    "workflows": [
     "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-functions-boot.sh",
+   "descricao": "--------------------------------------------------------------------------- check-functions-boot.sh",
+   "linhas": 56,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "edge-functions-deploy.yml",
+    "production-smoke.yml"
    ],
    "orfao": false
   },
