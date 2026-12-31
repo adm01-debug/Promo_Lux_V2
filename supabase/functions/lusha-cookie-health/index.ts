@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 // ── CORS restrito ──
 const ALLOWED_ORIGINS = [
@@ -46,9 +47,9 @@ serve(async (req) => {
   // ── Auth ──
   const authHeader = req.headers.get("Authorization") ?? "";
   if (!authHeader.toLowerCase().startsWith("bearer ")) {
-    return new Response(JSON.stringify({ error: "unauthorized" }), {
-      status: 401,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    return respostaDeErro({
+      status: 401, codigo: "nao_autorizado", mensagem: "unauthorized",
+      headers: corsHeaders, escopo: "lusha-cookie-health",
     });
   }
   const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -59,9 +60,9 @@ serve(async (req) => {
   });
   const { data: userData, error: uErr } = await supabase.auth.getUser();
   if (uErr || !userData?.user) {
-    return new Response(JSON.stringify({ error: "unauthorized" }), {
-      status: 401,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    return respostaDeErro({
+      status: 401, codigo: "nao_autorizado", mensagem: "unauthorized",
+      headers: corsHeaders, escopo: "lusha-cookie-health",
     });
   }
 

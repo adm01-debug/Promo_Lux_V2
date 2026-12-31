@@ -7,6 +7,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { CorpoAutoTune } from "./schema.ts";
 
 interface TuneRow {
@@ -29,7 +30,12 @@ Deno.serve(async (req) => {
 
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
   const authorized = isCronAuthorized(req);
-  if (!authorized) return json(401, { ok: false, error: "unauthorized" });
+  if (!authorized) {
+    return respostaDeErro({
+      status: 401, codigo: "nao_autorizado", mensagem: "unauthorized",
+      headers: corsPara(req), escopo: "sla-auto-tune",
+    });
+  }
 
   const correlationId = crypto.randomUUID();
 

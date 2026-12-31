@@ -5,6 +5,7 @@
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 
 type Policy = { maxAttempts: number; baseDelaySecs: number; maxDelaySecs: number; jitterPct: number };
 
@@ -135,9 +136,9 @@ Deno.serve(async (req) => {
   // Rodada #27: gate de service_role para cron-only.
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
   if (!isCronAuthorized(req)) {
-    return new Response(JSON.stringify({ ok: false, error: "unauthorized" }), {
-      status: 401,
-      headers: { "Content-Type": "application/json" },
+    return respostaDeErro({
+      status: 401, codigo: "nao_autorizado", mensagem: "unauthorized",
+      headers: corsPara(req), escopo: "retry-policy-tuner",
     });
   }
 
@@ -150,9 +151,9 @@ Deno.serve(async (req) => {
       headers: { "Content-Type": "application/json" },
     });
   } catch (e) {
-    return new Response(JSON.stringify({ error: String(e) }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
+    return respostaDeErro({
+      status: 500, codigo: "falha_no_ajuste", mensagem: "Falha ao ajustar a politica.",
+      headers: corsPara(req), escopo: "retry-policy-tuner", detalheInterno: e,
     });
   }
 });
