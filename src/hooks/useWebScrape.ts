@@ -165,7 +165,11 @@ export function useWebScrapeExtract() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (input: { task_id: string; schema: Record<string, unknown>; instruction?: string }) =>
-      invoke<{ extracted: unknown; usage: unknown }>("web-scrape-extract", input),
+      invoke<{
+        extracted: unknown;
+        descartados?: Array<{ campo: string; motivo: string; esperado: string; recebido: string }>;
+        usage: unknown;
+      }>("web-scrape-extract", input),
     onSuccess: (_data, vars) => {
       qc.invalidateQueries({ queryKey: ["web-scrape-status", vars.task_id] });
       toast.success("Extração concluída.");

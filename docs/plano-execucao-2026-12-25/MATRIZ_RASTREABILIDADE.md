@@ -77,7 +77,7 @@
 | C-10 | Lux mantém funil de vendas e campanhas que o manual dá a (…) | E070 | D04 |
 | C-11 | Nada impede um vendedor de usar o Lux | E027 | D10 |
 | I05-A1 | Guia do modo simulado descreve um motor que não existe mais | E079 | – |
-| I05-F1 | Resposta da IA na extração de sites não é validada | E076 | – |
+| I05-F1 | Resposta da IA na extração de sites não é validada | E076 | `resolvido`: `conferirComSchema` mantém só os campos do schema pedido e devolve `descartados`; o edge grava em `extracted_json` apenas o conferido |
 | I05-F10 | Site feito só em JavaScript sempre falha na raspagem | E077 | D22 |
 | I05-F2 | Descoberta de páginas do site existe, mas nenhuma tela usa | E078 | D22 |
 | I05-G7 | Exportar dados em CSV não deixa registro | E177 | – |

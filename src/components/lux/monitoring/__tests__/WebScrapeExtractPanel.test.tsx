@@ -117,6 +117,41 @@ describe("WebScrapeExtractPanel", () => {
     );
   });
 
+  it("mostra o que a IA trouxe fora do schema como descartado (E076)", async () => {
+    estado.flag = true;
+    estado.resposta = {
+      data: {
+        extracted: { nome_empresa: "ACME" },
+        descartados: [
+          {
+            campo: "inventado",
+            motivo: "fora_do_schema",
+            esperado: "(campo não pedido)",
+            recebido: "number",
+          },
+          {
+            campo: "endereco",
+            motivo: "tipo_errado",
+            esperado: "string",
+            recebido: "number",
+          },
+        ],
+        usage: null,
+      },
+      error: null,
+    };
+    renderPainel();
+    fireEvent.click(screen.getByRole("button", { name: /Extrair com IA/ }));
+    const lista = await screen.findByRole("status");
+    expect(lista).toHaveTextContent("Descartados (2)");
+    expect(lista).toHaveTextContent("inventado");
+    expect(lista).toHaveTextContent("não pedido no schema");
+    expect(lista).toHaveTextContent("esperado string, veio number");
+    expect(await screen.findByLabelText("Dados extraídos")).toHaveValue(
+      JSON.stringify({ nome_empresa: "ACME" }, null, 2),
+    );
+  });
+
   it("não chama a edge com schema inválido", () => {
     estado.flag = true;
     renderPainel();

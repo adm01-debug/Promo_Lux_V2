@@ -76,7 +76,7 @@ E072,Provar em produção a sondagem de caixa de e-mail e fechar o caminho,3,A-0
 E073,Checar o e-mail enriquecido e tirar contato inexistente da campanha,3,I05-P2,edge,R2,M,E065 E072,E067 E069 E074 E075,D20,não,pendente,,,,
 E074,Disparar webhook para mudança feita por qualquer membro,3,A-068,migration,R3,P,E001,E067 E068 E071 E073,,sim,pendente,,,,
 E075,Aplicar a decisão sobre webhooks de saída com uma entrega provada,3,A-227,config,R1,P,E074,E068 E071 E073 E076,D21,não,pendente,,,,
-E076,Descartar da resposta da IA o que não foi pedido na extração de sites,3,I05-F1,edge,R2,P,E006,E071 E075 E079 E080,,não,pendente,,,,
+E076,Descartar da resposta da IA o que não foi pedido na extração de sites,3,I05-F1,edge,R2,P,E006,E071 E075 E079 E080,,não,concluida,copilot,#994,LOCAL,2026-12-31
 E077,Rodar o piloto de raspagem de sites e provar Instagram e avaliações,3,A-055 A-054 I05-F10,verificação,R3,M,E076,E079 E081 E082 E083,D22,sim,pendente,,,,
 E078,Ligar ou remover o botão de buscar contato no site da empresa,3,I05-F2,front,R1,M,E077,E079 E080 E081 E082,D22,não,concluida,claude,#887,,2026-01-04
 E079,"Retirar Bright Data, Apify e o simulador antigo da tela de conexões",3,A-083 A-082 I05-A1,edge,R3,P,E005,E076 E077 E078 E082,D23,sim,pendente,,,,
