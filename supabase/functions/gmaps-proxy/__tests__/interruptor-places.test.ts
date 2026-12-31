@@ -31,13 +31,14 @@ describe("gmaps-proxy: interruptor Places API (New)", () => {
     const trecho = trechoDoCreate();
     const teto = trecho.indexOf("limitPerHour: LIMITE_PLACES_DIRETO_POR_HORA");
     expect(teto).toBeGreaterThan(0);
-    expect(teto).toBeLessThan(trecho.indexOf("fetchPlacesResults("));
+    // E063: a consulta paga passa pelo wrapper do teto único.
+    expect(teto).toBeLessThan(trecho.indexOf("fetchPlacesComTeto("));
     expect(fonte).toContain("const LIMITE_PLACES_DIRETO_POR_HORA = 240;");
   });
 
   it("a consulta direta reaproveita o gravador da contingência", () => {
     const trecho = trechoDoCreate();
-    const consulta = trecho.indexOf("fetchPlacesResults(");
+    const consulta = trecho.indexOf("fetchPlacesComTeto(");
     expect(trecho.indexOf("saveScrapeResults(", consulta)).toBeGreaterThan(
       consulta,
     );

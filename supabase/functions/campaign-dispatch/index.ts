@@ -31,6 +31,7 @@ import { logErro } from "../_shared/log-estruturado.ts";
 import { validarValor } from "../_shared/contrato.ts";
 import { CorpoConviteOrg } from "./schema.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { enviarEtapa, type BancoDeEnvio, type SendMeta as MetaDoProvedor } from "./envio.ts";
 
 const BATCH_PER_CAMPAIGN = 25; // limite defensivo por ciclo para respeitar rate limits do provedor
 
@@ -728,14 +729,17 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: 
 
     // Reutiliza thread da primeira mensagem para manter o encadeamento (follow-ups).
     const thread = await firstThreadFor(admin, r.id);
+    // Instante unico da reserva: o mesmo valor vai para sent_at e para
+    // sending_started_at, e o reaper mede o prazo a partir dele.
+    const agoraDoEnvio = new Date().toISOString();
 
-    // RESERVA ANTES DE ENVIAR (etapa 061). O índice único
-    // (recipient_id, step_index) torna esta reserva exclusiva entre execuções
-    // sobrepostas: sem a linha reservada, nada é enviado.
-    const reserveStartedAt = new Date().toISOString();
-    const { data: reserved, error: reserveErr } = await admin
-      .from("campaign_messages")
-      .insert({
+    // RESERVA ANTES DE ENVIAR (etapa 061) e reenvio seguro da etapa que o
+    // provedor recusou (etapa 065). O modulo `envio.ts` concentra reserva,
+    // envio e confirmacao de UM destinatario, com o provedor injetado; e
+    // coberto por teste proprio (A-132).
+    const resultado = await enviarEtapa(
+      admin as unknown as BancoDeEnvio,
+      {
         organization_id: r.organization_id,
         user_id: fresh.user_id,
         campaign_id: r.campaign_id,
@@ -744,46 +748,21 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: 
         step_index: stepIdx,
         provider: fresh.provider,
         subject,
-        sent_at: reserveStartedAt,
+        sent_at: agoraDoEnvio,
         delivery_status: "sending",
-        sending_started_at: reserveStartedAt,
-      })
-      .select("id")
-      .maybeSingle();
+        sending_started_at: agoraDoEnvio,
+      },
+      () => enviarPeloProvedor(fresh, r.email, subject, body, thread, htmlBody, linkDescadastro),
+    );
 
-    if (reserveErr) {
-      // 23505 = unique_violation: outra execução já reservou esta etapa.
-      const code = (reserveErr as { code?: string }).code;
-      if (code === "23505" || /duplicate key|unique/i.test(reserveErr.message)) {
-        continue;
-      }
-      throw new Error(`reserva de ${r.email}: ${reserveErr.message}`);
+    if (resultado.situacao === "reserva_em_andamento") {
+      // Ja existe reserva em sending/sent/needs_review: nada sai e a etapa nao
+      // avanca. O destinatario ja foi empurrado para fora do topo da fila.
+      waiting++;
+      continue;
     }
-    const reservedId: string | null = reserved?.id ?? null;
 
-    try {
-      const meta = fresh.provider === "gmail"
-        ? await sendGmail(fresh, r.email, subject, body, thread, htmlBody, linkDescadastro, fresh.email)
-        : await sendOutlook(fresh, r.email, subject, body, htmlBody, linkDescadastro);
-
-      // Confirma a reserva com os identificadores do provedor (threading para
-      // reply-detection).
-      if (reservedId) {
-        const { error: confirmErr } = await admin.from("campaign_messages")
-          .update({
-            delivery_status: "sent",
-            provider: fresh.provider,
-            provider_message_id: meta.providerMessageId,
-            rfc822_message_id: meta.rfc822MessageId,
-            thread_id: meta.threadId ?? thread?.threadId ?? null,
-          })
-          .eq("id", reservedId);
-        // Mensagem já saiu: falha ao confirmar não desfaz o envio nem duplica.
-        if (confirmErr) {
-          logErro("campaign-dispatch", "falha ao confirmar envio ja realizado", { message_id: reservedId, error: confirmErr.message }, req);
-        }
-      }
-
+    if (resultado.situacao === "enviado") {
       // Evento "sent" apenas na primeira mensagem da sequência (métrica de envio).
       if (stepIdx === 0) {
         await admin.rpc("record_campaign_event", {
@@ -802,34 +781,21 @@ async function processCampaign(admin: SupabaseClient, campaign: Campaign, req?: 
       });
       sent++;
       if (isLast) completed++;
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      // O destinatario nao entra na linha: e-mail e dado pessoal e nao pode ir para o log.
-      logErro("campaign-dispatch", "falha ao enviar", { recipient_id: r.id, step: stepIdx, error: msg }, req);
-      // Libera a reserva: o provedor recusou com certeza, então a etapa pode
-      // ser retentada sem risco de duplicar. Se a reserva já não estiver em
-      // 'sending', nada é sobrescrito.
-      if (reservedId) {
-        await admin.from("campaign_messages")
-          .update({ delivery_status: "failed", send_error: msg.slice(0, 500) })
-          .eq("id", reservedId)
-          .eq("delivery_status", "sending");
-      }
-      if (stepIdx === 0) {
-        await admin.rpc("record_campaign_event", {
-          _recipient_id: r.id, _event_type: "failed", _url: null, _ip: null, _ua: null,
-        });
-      }
-      // Reprograma nova tentativa em 1h (não avança a etapa) e registra o erro.
-      await admin.rpc("advance_recipient_step", {
-        _recipient_id: r.id,
-        _next_step: stepIdx,
-        _next_action_at: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
-        _completed: false,
-        _error: msg.slice(0, 500),
-      });
-      failed++;
+      continue;
     }
+
+    // "recusado" (nova tentativa agendada) ou "esgotado" (destinatario marcado
+    // como falho e fora da fila). O e-mail nao entra no log: dado pessoal.
+    logErro("campaign-dispatch", "falha ao enviar", {
+      recipient_id: r.id, step: stepIdx, tentativa: resultado.tentativas, esgotado: resultado.situacao === "esgotado",
+      error: resultado.erro ?? "",
+    }, req);
+    if (stepIdx === 0) {
+      await admin.rpc("record_campaign_event", {
+        _recipient_id: r.id, _event_type: "failed", _url: null, _ip: null, _ua: null,
+      });
+    }
+    failed++;
   }
 
   // Avalia seleção automática de vencedor A/B (opt-in via ab_test_enabled).
@@ -1098,6 +1064,30 @@ function encodeBase64Url(input: string): string {
   let bin = "";
   bytes.forEach((b) => (bin += String.fromCharCode(b)));
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/**
+ * Envia pelo provedor conectado. Fica fora de `envio.ts` porque o modulo de
+ * reserva recebe o envio injetado: em teste o provedor e falso, em producao e
+ * este (Gmail/Outlook da conta da organizacao).
+ */
+async function enviarPeloProvedor(
+  acc: EmailAccount,
+  to: string,
+  subject: string,
+  body: string,
+  thread: { threadId: string | null; rfc822: string | null } | null,
+  htmlBody: string | null,
+  linkDescadastro: string | null,
+): Promise<MetaDoProvedor> {
+  const meta = acc.provider === "gmail"
+    ? await sendGmail(acc, to, subject, body, thread, htmlBody, linkDescadastro, acc.email)
+    : await sendOutlook(acc, to, subject, body, htmlBody, linkDescadastro);
+  return {
+    providerMessageId: meta.providerMessageId,
+    rfc822MessageId: meta.rfc822MessageId,
+    threadId: meta.threadId ?? thread?.threadId ?? null,
+  };
 }
 
 async function sendGmail(

@@ -69,7 +69,6 @@ import {
   parseTraceparent,
 } from "../_shared/tracing.ts";
 import { parseCsv, type RawGmapsRow } from "../_shared/gmaps-mapper.ts";
-import { fetchPlacesResults } from "../_shared/places-fallback.ts";
 import { criadorDeRegistroDeUso } from "../_shared/places-usage.ts";
 import { getUserOrgIds } from "../_shared/org-membership.ts";
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
@@ -1104,14 +1103,6 @@ serve(async (req) => {
               current_count: consulta.recusado.currentCount,
               limit: consulta.recusado.limit,
             });
-            if (idempotencyKey) {
-              await supabase.from("idempotency_keys").insert({
-                user_id: userId,
-                key: idempotencyKey,
-                response_body: responseBody,
-                status_code: 200,
-              });
-            }
             return new Response(JSON.stringify(responseBody), {
               status: consulta.recusado.status,
               headers: {
