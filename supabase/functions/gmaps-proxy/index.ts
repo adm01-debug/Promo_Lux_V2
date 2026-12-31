@@ -79,6 +79,28 @@ import {
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { podeGravar, type ScrapeJobStatus } from "../_shared/domain/scrape-job-machine.ts";
+import { hasMinRole } from "../_shared/role-rank.ts";
+
+/**
+ * Papel do chamador na organizacao do job.
+ *
+ * O client deste arquivo e service_role: RLS nao filtra nada, entao toda acao
+ * que muda estado revalida o papel aqui (mesmo padrao do `workflow-engine`).
+ */
+async function callerRoleIn(
+  admin: SupabaseClient,
+  userId: string,
+  organizationId: string,
+): Promise<string | null> {
+  const { data, error } = await admin
+    .from("organization_members")
+    .select("role")
+    .eq("user_id", userId)
+    .eq("organization_id", organizationId)
+    .maybeSingle();
+  if (error || !data) return null;
+  return (data as { role: string }).role;
+}
 
 const GMAPS_API_BASE = "https://gmaps.atomicabr.com.br/api/v1";
 
@@ -1261,6 +1283,104 @@ serve(async (req) => {
       return new Response(JSON.stringify({ success: true, status: "cancelled" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
+    }
+
+    // E038 (A-087): "Tentar Novamente" reenfileira de verdade.
+    //
+    // Antes a tela so gravava `pending` em `scrape_jobs`: o `scrape-queue-worker`
+    // le apenas `scrape_queue`, entao a busca nova nunca rodava. Aqui o job
+    // cancelado/falho volta a `pending` pela maquina de estados (RETRY), perde o
+    // `external_id` do fornecedor antigo e entra em `scrape_queue`, a unica
+    // fila que o worker le. O papel do chamador e revalidado aqui.
+    if (action === "retry" && req.method === "POST") {
+      const idParsed = validarValor(
+        { id: url.searchParams.get("id") ?? undefined },
+        ParametrosId,
+        opcoesContrato,
+      );
+      if (!idParsed.ok) return idParsed.resposta;
+      const jobId = idParsed.dados.id;
+
+      const { data: job, error: jobError } = await supabase
+        .from("scrape_jobs")
+        .select("id, organization_id, status, source")
+        .eq("id", jobId)
+        .eq("organization_id", userOrgId)
+        .maybeSingle();
+      if (jobError) throw jobError;
+      if (!job) {
+        return new Response(JSON.stringify({ error: "job_nao_encontrado" }), {
+          status: 404,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      // Autorizacao revalidada: service_role nao passa por RLS.
+      const role = await callerRoleIn(supabase, userId, job.organization_id);
+      if (!hasMinRole(role, "sdr")) {
+        return new Response(JSON.stringify({ error: "sem_permissao" }), {
+          status: 403,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      if (!podeGravar(job.status as ScrapeJobStatus, "RETRY")) {
+        return new Response(
+          JSON.stringify({
+            error: "job_nao_retentavel",
+            status: job.status,
+          }),
+          {
+            status: 409,
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          },
+        );
+      }
+
+      const { error: updateError } = await supabase
+        .from("scrape_jobs")
+        .update({
+          status: "pending",
+          external_id: null,
+          error_message: null,
+          started_at: null,
+          completed_at: null,
+        })
+        .eq("id", jobId)
+        .eq("organization_id", job.organization_id);
+      if (updateError) throw updateError;
+
+      // `auth.uid()` e NULL neste client (service_role); a funcao cai no
+      // `default_org_for_current_user()`, que tambem e NULL. Por isso a linha
+      // da fila e inserida aqui, com a organizacao e o usuario ja conferidos.
+      const { data: queueId, error: queueError } = await supabase
+        .from("scrape_queue")
+        .insert({
+          organization_id: job.organization_id,
+          user_id: userId,
+          scrape_job_id: jobId,
+          source: job.source ?? "gmaps",
+          payload: { retry: true },
+          status: "queued",
+          attempts: 0,
+          next_run_at: new Date().toISOString(),
+        })
+        .select("id")
+        .single();
+      if (queueError) throw queueError;
+
+      const duration = Math.round(performance.now() - start);
+      log.info("request_complete", {
+        action,
+        duration_ms: duration,
+        job_id: jobId,
+        queue_id: queueId?.id,
+      });
+
+      return new Response(
+        JSON.stringify({ success: true, status: "pending", queue_id: queueId?.id }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
     }
 
     if (action === "delete" && req.method === "DELETE") {

@@ -88,10 +88,10 @@
 | I05-P6 | Telefone depende de sessão automatizada do LinkedIn | E084 | D25 |
 | I05-S1 | Chamada ao CNPJá duplicada em duas funções | E088 | – |
 | I05-S6 | Não se sabe se há simulador ligado em produção | E005, E080 | – |
-| A-087 | Menu da execução: cancelar e tentar de novo mudam só o (…) | E038, E039 | – |
+| A-087 | Menu da execução: cancelar e tentar de novo mudam só o (…) | E038, E039 | resolvido: Cancelar chama `gmaps-proxy?action=cancel` (E039) e Tentar Novamente usa `action=retry`, que limpa `external_id`, devolve o job para `pending` pela maquina de estados e insere em `scrape_queue` (a unica fila do worker), com organizacao e papel revalidados; testes `retry-reenfileira-e038.test.ts` 6 verdes; PR #994 |
 | A-089 | Cinco exportações CSV ainda sem proteção contra fórmula | E050 | – |
 | A-092 | Ainda há cartões sem teclado e botões de ícone sem nome | E090 | – |
-| A-093 | Busca cancelada volta a rodar ou a concluir sozinha | E038 | – |
+| A-093 | Busca cancelada volta a rodar ou a concluir sozinha | E038 | resolvido: as duas sincronizacoes (`runAutoSync` e `action=list`) pulam `cancelled` antes de qualquer update e repetem o DELETE externo; `podeGravar(..., "COMPLETE")` barra transicao ilegal; testes `cancelado-nao-volta-e038.test.ts` 7 verdes; PR #994 |
 | A-094 | Ainda há exclusões e revogações com um clique só | E091 | – |
 | A-103 | Ferramentas de laboratório continuam dentro do produto | E093 | D28 |
 | A-107 | Filtro de raio do mapa não deixa escolher o ponto central | E094 | – |
