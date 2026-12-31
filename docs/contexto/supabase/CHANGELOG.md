@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 11:13 UTC
+
+- **functions** alterado (16): `public.aal2_quando_mfa_obrigatorio()`, `public.admin_mfa_policy()`, `public.archive_cron_http_results()`, `public.audit_stream_delete(_stream_id uuid)`, `public.authenticate_api_key(_key_hash text, _limit integer)`, `public.chamar_edge(nome text, corpo jsonb, cabecalhos jsonb, timeout_milliseconds integer, metodo text)`, `public.dismiss_retry_advisory(_advisory_id uuid)`, `public.has_org_role(_org_id uuid, _user_id uuid, _min_role app_role)`, `public.has_permission(_org_id uuid, _user_id uuid, _resource text, _action text)`, `public.has_role(_user_id uuid, _role app_role)`, `public.is_org_member(_org_id uuid, _user_id uuid)`, `public.pode_ver_registro(_visibility text, _owner_id uuid, _org_id uuid)`, `public.public_api_list(_key_hash text, _table_name text, _limit integer, _offset integer, _name text, _sector text)`, `public.read_login_attempts(_org_id uuid, _horas integer, _resultado text, _limite integer)`, `public.record_org_violation(_expected_org uuid, _payload jsonb)`, `public.run_readonly_query(query text, max_rows integer)`
+
 ## 2026-12-31 10:12 UTC
 
 - **functions** alterado (3): `public.default_org_for_current_user()`, `public.has_org_role(_org_id uuid, _user_id uuid, _min_role app_role)`, `public.has_role(_user_id uuid, _role app_role)`
