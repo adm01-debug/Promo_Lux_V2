@@ -108,6 +108,7 @@
     "useFeatureFlag",
     "useFeatureFlags",
     "useFocusMode",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useInView",
     "useIncidents",
@@ -135,6 +136,7 @@
     "useNavigate",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNotificationCount",
     "useNow",
     "useOAuthSandboxSnapshots",
@@ -300,6 +302,7 @@
     "useFeatureFlag",
     "useFeatureFlags",
     "useFocusMode",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
@@ -320,6 +323,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNotificationCount",
     "useNow",
     "useOAuthSandboxSnapshots",
@@ -653,7 +657,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 443
+   "arquivos_puxados": 446
   },
   {
    "protegida": true,
@@ -991,6 +995,7 @@
     "useEvents",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useInView",
     "useIncidents",
@@ -1017,6 +1022,7 @@
     "useNavigate",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
@@ -1170,6 +1176,7 @@
     "useEspelhoEntidades",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
@@ -1189,6 +1196,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
@@ -1504,7 +1512,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 402
+   "arquivos_puxados": 405
   },
   {
    "protegida": false,
@@ -2619,6 +2627,7 @@
     "useEvents",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useInView",
     "useIncidents",
@@ -2644,6 +2653,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
@@ -2797,6 +2807,7 @@
     "useEspelhoEntidades",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
@@ -2816,6 +2827,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
@@ -3130,7 +3142,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 400
+   "arquivos_puxados": 403
   },
   {
    "id": "companies",
@@ -3217,6 +3229,7 @@
     "useEvents",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useInView",
     "useIncidents",
@@ -3242,6 +3255,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
@@ -3395,6 +3409,7 @@
     "useEspelhoEntidades",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
@@ -3414,6 +3429,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
@@ -3728,7 +3744,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 400
+   "arquivos_puxados": 403
   },
   {
    "id": "dashboard",
@@ -3815,6 +3831,7 @@
     "useEvents",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useInView",
     "useIncidents",
@@ -3840,6 +3857,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
@@ -3993,6 +4011,7 @@
     "useEspelhoEntidades",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
@@ -4012,6 +4031,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
@@ -4326,7 +4346,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 400
+   "arquivos_puxados": 403
   },
   {
    "id": "deals",
@@ -4664,6 +4684,7 @@
     "useEvents",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useInView",
     "useIncidents",
@@ -4689,6 +4710,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
@@ -4842,6 +4864,7 @@
     "useEspelhoEntidades",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
@@ -4861,6 +4884,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
@@ -5175,7 +5199,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 400
+   "arquivos_puxados": 403
   },
   {
    "id": "icp",
@@ -5514,12 +5538,14 @@
     "useEffect",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useLushaCreditUsage",
     "useLushaNotifPrefs",
     "useMemberRecordCounts",
     "useMemo",
     "useMutation",
     "useMyOrganizations",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOracleEnrichContact",
     "useOraclePreflight",
@@ -5557,10 +5583,12 @@
     "useDeleteOrganization",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useLushaCreditUsage",
     "useLushaNotifPrefs",
     "useMemberRecordCounts",
     "useMyOrganizations",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOracleEnrichContact",
     "useOraclePreflight",
@@ -5633,7 +5661,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 77
+   "arquivos_puxados": 80
   },
   {
    "id": "map",
@@ -6458,6 +6486,7 @@
     "useEvents",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useInView",
     "useIncidents",
@@ -6483,6 +6512,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
@@ -6636,6 +6666,7 @@
     "useEspelhoEntidades",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
@@ -6655,6 +6686,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
@@ -6969,7 +7001,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 400
+   "arquivos_puxados": 403
   },
   {
    "id": "suppressions",
@@ -7125,6 +7157,7 @@
     "useEvents",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useInView",
     "useIncidents",
@@ -7150,6 +7183,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
@@ -7303,6 +7337,7 @@
     "useEspelhoEntidades",
     "useFeatureFlag",
     "useFeatureFlags",
+    "useHistoricoDeBuscas",
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
@@ -7322,6 +7357,7 @@
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
+    "useNotificacoesDeBusca",
     "useNow",
     "useOAuthSandboxSnapshots",
     "useOracleEnrichContact",
@@ -7636,7 +7672,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 400
+   "arquivos_puxados": 403
   }
  ],
  "menu": [

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 908,
- "arestas": 3390,
+ "arestas": 3384,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 154
+   "importado_por": 153
   },
   {
    "arquivo": "src/integrations/supabase/withOrg.ts",
-   "importado_por": 115
+   "importado_por": 114
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 77
+   "importado_por": 78
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
@@ -49,12 +49,12 @@
    "importado_por": 66
   },
   {
-   "arquivo": "src/lib/aviso.ts",
+   "arquivo": "supabase/functions/_shared/erro-resposta.ts",
    "importado_por": 59
   },
   {
-   "arquivo": "supabase/functions/_shared/erro-resposta.ts",
-   "importado_por": 59
+   "arquivo": "src/lib/aviso.ts",
+   "importado_por": 58
   },
   {
    "arquivo": "supabase/functions/_shared/contrato.ts",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 46
+   "importado_por": 45
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -86,7 +86,7 @@
   },
   {
    "arquivo": "src/lib/write-guard.ts",
-   "importado_por": 40
+   "importado_por": 39
   },
   {
    "arquivo": "src/contexts/demo-context.ts",
@@ -121,10 +121,6 @@
    "importado_por": 27
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 26
-  },
-  {
    "arquivo": "src/hooks/useConfirmarAcao.ts",
    "importado_por": 25
   },
@@ -133,8 +129,12 @@
    "importado_por": 25
   },
   {
+   "arquivo": "src/components/ui/scroll-area.tsx",
+   "importado_por": 24
+  },
+  {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 25
+   "importado_por": 24
   },
   {
    "arquivo": "supabase/functions/_shared/log-estruturado.ts",
@@ -252,10 +252,7 @@
   "extension/popup.js",
   "playwright-fixture.ts",
   "public/sw.js",
-  "src/components/lux/lusha/CardNovaBusca.tsx",
   "src/components/lux/lusha/DecisionMakersGrid.test-d.ts",
-  "src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
-  "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
   "src/lib/mcp/index.ts",
   "supabase/functions/public-api/url-publica.ts"
  ],

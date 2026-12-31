@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `815578c217` · branch `main` · 2026-12-31 16:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dc60e06db1` · branch `main` · 2026-12-31 16:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -320,11 +320,11 @@ _nenhum item encontrado_
 | Tipo | Problema | Onde |
 |---|---|---|
 | status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/MFAVerify.tsx`<br>`compara:src/components/lux/settings/MFASetup.tsx`<br>`compara:src/hooks/useMFA.ts`<br>`compara:src/lib/mfa-policy.ts` |
-| status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx`<br>`compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts`<br>`compara:src/contexts/ActiveOrgContext.tsx` |
-| status | valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/LushaIntelligenceView.tsx`<br>`compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts`<br>`compara:src/contexts/ActiveOrgContext.tsx` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/StakeholderFinderView.tsx` |
 | status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
 | status | valor `expiring_soon` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
+| status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts`<br>`compara:src/contexts/ActiveOrgContext.tsx` |
+| status | valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts`<br>`compara:src/contexts/ActiveOrgContext.tsx` |
 | status | valor `crit` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/monitoring/SlaCompliancePanel.tsx` |
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/contexts/ActiveOrgContext.tsx` |
 | status | valor `TIMED_OUT` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/contexts/ActiveOrgContext.tsx` |

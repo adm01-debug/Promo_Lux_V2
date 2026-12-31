@@ -15120,7 +15120,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_lusha_dm_hist_updated"
@@ -17102,7 +17102,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 8,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "dlq-alerts",
     "gmaps-proxy",
@@ -19718,7 +19718,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 12,
+   "usada_no_front": 11,
    "usada_em_edges": [
     "_shared",
     "message-send",

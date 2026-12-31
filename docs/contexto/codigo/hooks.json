@@ -119,7 +119,7 @@
    "hooks_exportados": [
     "useHistoricoDeBuscas"
    ],
-   "linhas": 316,
+   "linhas": 317,
    "dominio": "components/lux",
    "tabelas": [
     "lusha_dm_search_history"
@@ -137,8 +137,10 @@
    "canais_realtime": [
     "private:${uid}:lusha-dm-history"
    ],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/lux/LushaIntelligenceView.tsx"
+   ],
    "coberto_por_testes": 1
   },
   {
@@ -146,25 +148,24 @@
    "hooks_exportados": [
     "useNotificacoesDeBusca"
    ],
-   "linhas": 281,
+   "linhas": 165,
    "dominio": "components/lux",
    "tabelas": [
-    "notifications",
-    "profiles"
+    "notifications"
    ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useCallback",
     "useEffect",
+    "useLushaNotifPrefs",
     "useQueryClient",
-    "useRef",
     "useState"
    ],
    "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog.tsx"
+    "src/components/lux/LushaIntelligenceView.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -408,7 +409,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 76,
+   "usado_por": 77,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -2118,11 +2119,12 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/lux/LushaIntelligenceView.tsx"
+    "src/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog.tsx",
+    "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useMembershipAuditLog.ts",

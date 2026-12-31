@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "815578c2171c213d57290ad1ea9908fac1f4878f",
+  "sha": "dc60e06db1cc6c0bb8504808c06cad6ff71cf9a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 16:23 UTC",
-  "files_total": 2354,
-  "code_files": 2027,
-  "code_lines": 287847
+  "generated_at": "2026-12-31 16:45 UTC",
+  "files_total": 2355,
+  "code_files": 2028,
+  "code_lines": 286657
  },
  "version": "1.3.2",
- "facts_hash": "014b014bcdff449d",
+ "facts_hash": "e56d868079f86c0f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -308,7 +308,7 @@
   "languages": {
    ".ts": 893,
    ".sql": 588,
-   ".tsx": 496,
+   ".tsx": 497,
    ".mjs": 37,
    ".py": 7,
    ".js": 5,
@@ -48943,7 +48943,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 517,
+  "components_count": 518,
   "hooks": [
    {
     "name": "useContacts",
@@ -50283,8 +50283,8 @@
   },
   {
    "module": "src/components",
-   "files": 517,
-   "lines": 84319,
+   "files": 518,
+   "lines": 83129,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -52419,23 +52419,18 @@
    },
    "lusha_dm_search_history": {
     "ref": [
-     "src/components/lux/LushaIntelligenceView.tsx",
      "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts"
     ],
     "insert": [
-     "src/components/lux/LushaIntelligenceView.tsx",
      "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts"
     ],
     "select": [
-     "src/components/lux/LushaIntelligenceView.tsx",
      "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts"
     ],
     "update": [
-     "src/components/lux/LushaIntelligenceView.tsx",
      "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts"
     ],
     "delete": [
-     "src/components/lux/LushaIntelligenceView.tsx",
      "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts"
     ]
    },
@@ -52509,8 +52504,19 @@
     ]
    },
    "notifications": {
+    "select": [
+     "src/components/lux/NotificationsPanel.tsx",
+     "src/components/lux/layout/MobileBottomNav.tsx",
+     "src/hooks/useDashboardData.ts",
+     "src/hooks/useNotificationCount.ts"
+    ],
+    "update": [
+     "src/components/lux/NotificationsPanel.tsx"
+    ],
+    "delete": [
+     "src/components/lux/NotificationsPanel.tsx"
+    ],
     "insert": [
-     "src/components/lux/LushaIntelligenceView.tsx",
      "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
      "src/hooks/useRealtimeCompanies.ts",
      "src/hooks/useRealtimeScrapeJobs.ts",
@@ -52524,18 +52530,6 @@
      "supabase/functions/sla-auto-tune/index.ts",
      "supabase/functions/workflow-engine/execucao.ts",
      "supabase/functions/workflow-engine/index.ts"
-    ],
-    "select": [
-     "src/components/lux/NotificationsPanel.tsx",
-     "src/components/lux/layout/MobileBottomNav.tsx",
-     "src/hooks/useDashboardData.ts",
-     "src/hooks/useNotificationCount.ts"
-    ],
-    "update": [
-     "src/components/lux/NotificationsPanel.tsx"
-    ],
-    "delete": [
-     "src/components/lux/NotificationsPanel.tsx"
     ]
    },
    "oauth_sandbox_snapshots": {
@@ -52742,7 +52736,6 @@
    "profiles": {
     "select": [
      "src/components/lux/SettingsView.tsx",
-     "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
      "src/components/lux/settings/AvatarUploader.tsx",
      "src/hooks/useAuditTrail.ts",
      "src/hooks/useEmailAccountAuditLog.ts",
@@ -52760,7 +52753,6 @@
     ],
     "update": [
      "src/components/lux/SettingsView.tsx",
-     "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
      "src/hooks/useLushaNotifPrefs.ts",
      "src/hooks/useOnboardingState.ts",
      "src/hooks/useSkin.ts",
@@ -54498,8 +54490,6 @@
     "scripts/ai-context/gerar.unit.mjs"
    ],
    "DEV": [
-    "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
-    "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
     "src/hooks/useRateLimit.ts",
     "src/lib/consoleDeErro.ts",
     "src/lib/reportarErroNoNavegador.ts"
@@ -55821,7 +55811,6 @@
     "src/hooks/useRealtimeScrapeJobs.ts"
    ],
    "private:${uid}:lusha-dm-history": [
-    "src/components/lux/LushaIntelligenceView.tsx",
     "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts"
    ],
    "private:${user.id}:${activeOrgId}:dashboard": [
@@ -58356,18 +58345,6 @@
    },
    {
     "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "msg": "Falha ao copiar"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "msg": "Falha ao remover"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "msg": "Notificações indisponíveis"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
     "msg": "Sessão expirada. Faça login novamente."
    },
    {
@@ -58749,10 +58726,6 @@
    {
     "file": "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
     "msg": "Notificações indisponíveis"
-   },
-   {
-    "file": "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
-    "msg": "Suas preferências não foram salvas — verifique suas permissões."
    },
    {
     "file": "src/components/lux/lusha/oraculo/CopyIdButton.tsx",
@@ -60081,10 +60054,6 @@
     "value": "user"
    },
    {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "value": "granted"
-   },
-   {
     "file": "src/components/lux/OrganizationsView.tsx",
     "value": "admin"
    },
@@ -60328,10 +60297,6 @@
    },
    {
     "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "text": "── Tempo médio por domínio (apenas buscas concluídas com sucesso) ──"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
     "text": "── Auto-retry de buscas falhadas (respeita fila + rate-limit) ──"
    },
    {
@@ -60485,10 +60450,6 @@
    {
     "file": "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
     "text": "* Preferências de notificação, permissão do navegador e o aviso de fim de busca. */"
-   },
-   {
-    "file": "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
-    "text": "sem conta ou sem permissão: segue com o que o navegador tem */ }"
    },
    {
     "file": "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
@@ -70329,11 +70290,6 @@
     "value": "24"
    },
    {
-    "file": "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
-    "name": "NOTIF_PREFS_CHAVE_CONTA",
-    "value": "\"lusha_dm\""
-   },
-   {
     "file": "src/components/lux/monitoring/AutomationStatusPanel.tsx",
     "name": "REFETCH_MS",
     "value": "15"
@@ -72309,42 +72265,6 @@
    {
     "file": "src/components/lux/LushaIntelligenceView.tsx",
     "field": "status",
-    "value": "failed",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "queued",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "done",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "all",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "all",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "all",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
     "value": "processing",
     "kind": "escreve"
    },
@@ -72387,121 +72307,7 @@
    {
     "file": "src/components/lux/LushaIntelligenceView.tsx",
     "field": "status",
-    "value": "SUBSCRIBED",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "CLOSED",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
     "value": "failed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "cancelled",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "done",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "failed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "done",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "failed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "failed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "done",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "failed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "done",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "done",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "cancelled",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "processing",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "queued",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "done",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "done",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "failed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "field": "status",
-    "value": "cancelled",
     "kind": "compara"
    },
    {
@@ -73090,54 +72896,6 @@
     "file": "src/components/lux/lusha/CardNovaBusca.tsx",
     "field": "status",
     "value": "done",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/lusha/CardNovaBusca.tsx",
-    "field": "status",
-    "value": "done",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/lusha/CardNovaBusca.tsx",
-    "field": "status",
-    "value": "cancelled",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/lusha/CardNovaBusca.tsx",
-    "field": "status",
-    "value": "processing",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/lusha/CardNovaBusca.tsx",
-    "field": "status",
-    "value": "queued",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/lusha/CardNovaBusca.tsx",
-    "field": "status",
-    "value": "done",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/lusha/CardNovaBusca.tsx",
-    "field": "status",
-    "value": "done",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/lusha/CardNovaBusca.tsx",
-    "field": "status",
-    "value": "failed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/lux/lusha/CardNovaBusca.tsx",
-    "field": "status",
-    "value": "cancelled",
     "kind": "compara"
    },
    {
@@ -79609,10 +79367,6 @@
     "line": "phaseTimers.push(window.setTimeout(() => { setSearchStatusMsg(\"Recebendo resposta e normalizando dados...\"); setSearchProgress(72); }, 4500));"
    },
    {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "line": "setTimeout(() => setCopiedLinkedin(false), 1500);"
-   },
-   {
     "file": "src/components/lux/OnboardingTour.tsx",
     "line": "const timer = setTimeout(() => setActive(true), 1200);"
    },
@@ -83371,6 +83125,26 @@
    {
     "file": "src/components/lux/__tests__/LostReasonsDialog.currency.test.tsx",
     "name": "sem negocios perdidos, nao afirma valor nenhum"
+   },
+   {
+    "file": "src/components/lux/__tests__/LushaIntelligenceView.cartoes.test.tsx",
+    "name": "LushaIntelligenceView: cartão do histórico"
+   },
+   {
+    "file": "src/components/lux/__tests__/LushaIntelligenceView.cartoes.test.tsx",
+    "name": "filtra a lista, exporta só o filtrado e limpa os filtros"
+   },
+   {
+    "file": "src/components/lux/__tests__/LushaIntelligenceView.cartoes.test.tsx",
+    "name": "Retomar preenche os campos e Reprocessar dispara a busca"
+   },
+   {
+    "file": "src/components/lux/__tests__/LushaIntelligenceView.cartoes.test.tsx",
+    "name": "excluir pede confirmação e apaga só aquela linha"
+   },
+   {
+    "file": "src/components/lux/__tests__/LushaIntelligenceView.cartoes.test.tsx",
+    "name": "abre as preferências de aviso"
    },
    {
     "file": "src/components/lux/__tests__/LushaIntelligenceView.historico.test.tsx",
@@ -97642,14 +97416,6 @@
    {
     "file": "src/components/lux/LushaIntelligenceView.tsx",
     "call": "notifyLongSearch"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "call": "notifyOnCancel"
-   },
-   {
-    "file": "src/components/lux/LushaIntelligenceView.tsx",
-    "call": "notifyOnFailure"
    },
    {
     "file": "src/components/lux/OrganizationsView.tsx",
@@ -112658,12 +112424,37 @@
       "compara:src/components/lux/monitoring/ExecucoesTab.tsx",
       "compara:src/components/lux/monitoring/JobDetailsSheet.tsx"
      ],
+     "processing": [
+      "compara:src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
+      "compara:src/components/lux/lusha/historyUtils.ts",
+      "compara:src/hooks/useAutomationsMonitor.ts",
+      "escreve:src/components/lux/LushaIntelligenceView.tsx"
+     ],
+     "done": [
+      "compara:src/components/lux/automations/AutomationStageBadge.tsx",
+      "compara:src/components/lux/lusha/CardNovaBusca.tsx",
+      "compara:src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
+      "compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+      "compara:src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
+      "escreve:src/components/lux/LushaIntelligenceView.tsx",
+      "escreve:src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts"
+     ],
+     "cancelled": [
+      "compara:src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
+      "compara:src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
+      "compara:src/components/lux/monitoring/ExecucoesTab.tsx",
+      "compara:src/components/lux/settings/AccountDeletionPanel.tsx",
+      "compara:supabase/functions/calendar-sync/calendario.ts",
+      "compara:supabase/functions/gmaps-proxy/index.ts",
+      "escreve:src/components/lux/LushaIntelligenceView.tsx",
+      "escreve:src/lib/api/execucoes.ts",
+      "escreve:supabase/functions/gmaps-proxy/index.ts"
+     ],
      "failed": [
       "compara:src/components/lux/LushaIntelligenceView.tsx",
       "compara:src/components/lux/automations/AutomationEventsFeed.tsx",
       "compara:src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
       "compara:src/components/lux/integrations/WebhooksPanel.tsx",
-      "compara:src/components/lux/lusha/CardNovaBusca.tsx",
       "compara:src/components/lux/lusha/SessionsPanel.tsx",
       "compara:src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
       "compara:src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
@@ -112695,75 +112486,6 @@
       "escreve:supabase/functions/webhook-dispatcher/index.ts",
       "escreve:supabase/functions/workflow-engine/execucao.ts",
       "filtra:supabase/functions/workflow-engine/index.ts"
-     ],
-     "queued": [
-      "compara:src/components/lux/LushaIntelligenceView.tsx",
-      "compara:src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
-      "compara:src/components/lux/lusha/CardNovaBusca.tsx",
-      "compara:src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
-      "compara:src/components/lux/lusha/historyUtils.ts",
-      "compara:src/hooks/useAutomationsMonitor.ts",
-      "escreve:src/components/lux/LushaIntelligenceView.tsx",
-      "escreve:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
-      "escreve:src/hooks/useScrapeQueue.ts",
-      "escreve:src/hooks/useWebScrape.ts",
-      "escreve:src/lib/api/execucoes.ts",
-      "escreve:supabase/functions/_shared/rlsTableRegistry.ts",
-      "escreve:supabase/functions/instagram-worker/index.ts",
-      "escreve:supabase/functions/message-send/index.ts",
-      "escreve:supabase/functions/workflow-engine/index.ts",
-      "filtra:supabase/functions/instagram-enqueue/index.ts",
-      "filtra:supabase/functions/message-send/index.ts",
-      "filtra:supabase/functions/web-scrape-discover/index.ts",
-      "filtra:supabase/functions/web-scrape-enqueue/index.ts"
-     ],
-     "done": [
-      "compara:src/components/lux/LushaIntelligenceView.tsx",
-      "compara:src/components/lux/automations/AutomationStageBadge.tsx",
-      "compara:src/components/lux/lusha/CardNovaBusca.tsx",
-      "compara:src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
-      "compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
-      "compara:src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
-      "escreve:src/components/lux/LushaIntelligenceView.tsx",
-      "escreve:src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts"
-     ],
-     "all": [
-      "compara:src/components/lux/lusha/SessionsPanel.tsx",
-      "compara:src/components/lux/lusha/historyUtils.ts",
-      "escreve:src/components/lux/LushaIntelligenceView.tsx",
-      "escreve:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
-      "escreve:src/components/lux/lusha/historyUtils.ts"
-     ],
-     "processing": [
-      "compara:src/components/lux/LushaIntelligenceView.tsx",
-      "compara:src/components/lux/lusha/CardNovaBusca.tsx",
-      "compara:src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
-      "compara:src/components/lux/lusha/historyUtils.ts",
-      "compara:src/hooks/useAutomationsMonitor.ts",
-      "escreve:src/components/lux/LushaIntelligenceView.tsx"
-     ],
-     "cancelled": [
-      "compara:src/components/lux/LushaIntelligenceView.tsx",
-      "compara:src/components/lux/lusha/CardNovaBusca.tsx",
-      "compara:src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
-      "compara:src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
-      "compara:src/components/lux/monitoring/ExecucoesTab.tsx",
-      "compara:src/components/lux/settings/AccountDeletionPanel.tsx",
-      "compara:supabase/functions/calendar-sync/calendario.ts",
-      "compara:supabase/functions/gmaps-proxy/index.ts",
-      "escreve:src/components/lux/LushaIntelligenceView.tsx",
-      "escreve:src/lib/api/execucoes.ts",
-      "escreve:supabase/functions/gmaps-proxy/index.ts"
-     ],
-     "SUBSCRIBED": [
-      "compara:src/components/lux/LushaIntelligenceView.tsx",
-      "compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
-      "compara:src/contexts/ActiveOrgContext.tsx"
-     ],
-     "CLOSED": [
-      "compara:src/components/lux/LushaIntelligenceView.tsx",
-      "compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
-      "compara:src/contexts/ActiveOrgContext.tsx"
      ],
      "error": [
       "compara:src/components/lux/LuxImage.tsx",
@@ -112809,6 +112531,24 @@
      ],
      "bounced": [
       "compara:src/components/lux/campaigns/CampaignTrackingDrawer.tsx"
+     ],
+     "queued": [
+      "compara:src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
+      "compara:src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
+      "compara:src/components/lux/lusha/historyUtils.ts",
+      "compara:src/hooks/useAutomationsMonitor.ts",
+      "escreve:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+      "escreve:src/hooks/useScrapeQueue.ts",
+      "escreve:src/hooks/useWebScrape.ts",
+      "escreve:src/lib/api/execucoes.ts",
+      "escreve:supabase/functions/_shared/rlsTableRegistry.ts",
+      "escreve:supabase/functions/instagram-worker/index.ts",
+      "escreve:supabase/functions/message-send/index.ts",
+      "escreve:supabase/functions/workflow-engine/index.ts",
+      "filtra:supabase/functions/instagram-enqueue/index.ts",
+      "filtra:supabase/functions/message-send/index.ts",
+      "filtra:supabase/functions/web-scrape-discover/index.ts",
+      "filtra:supabase/functions/web-scrape-enqueue/index.ts"
      ],
      "sent": [
       "compara:src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
@@ -112880,6 +112620,20 @@
      ],
      "expiring_soon": [
       "compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx"
+     ],
+     "all": [
+      "compara:src/components/lux/lusha/SessionsPanel.tsx",
+      "compara:src/components/lux/lusha/historyUtils.ts",
+      "escreve:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+      "escreve:src/components/lux/lusha/historyUtils.ts"
+     ],
+     "SUBSCRIBED": [
+      "compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+      "compara:src/contexts/ActiveOrgContext.tsx"
+     ],
+     "CLOSED": [
+      "compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+      "compara:src/contexts/ActiveOrgContext.tsx"
      ],
      "enriching": [
       "compara:src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx"
@@ -129813,24 +129567,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/lux/LushaIntelligenceView.tsx",
-     "compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
-     "compara:src/contexts/ActiveOrgContext.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/lux/LushaIntelligenceView.tsx",
-     "compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
-     "compara:src/contexts/ActiveOrgContext.tsx"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/lux/StakeholderFinderView.tsx"
@@ -129848,6 +129584,22 @@
     "msg": "valor `expiring_soon` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/lux/lusha/LushaCookieHealthBanner.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+     "compara:src/contexts/ActiveOrgContext.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `CLOSED` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+     "compara:src/contexts/ActiveOrgContext.tsx"
     ]
    },
    {
@@ -135092,35 +134844,11 @@
   },
   "src/components/lux/LushaIntelligenceView.tsx": {
    "path": "src/components/lux/LushaIntelligenceView.tsx",
-   "lines": 1938,
+   "lines": 1027,
    "exports": [
     "const LushaIntelligenceView"
    ],
    "tables": [
-    {
-     "table": "lusha_dm_search_history",
-     "op": "ref"
-    },
-    {
-     "table": "lusha_dm_search_history",
-     "op": "insert,select"
-    },
-    {
-     "table": "lusha_dm_search_history",
-     "op": "update"
-    },
-    {
-     "table": "lusha_dm_search_history",
-     "op": "delete"
-    },
-    {
-     "table": "lusha_dm_search_history",
-     "op": "delete,select"
-    },
-    {
-     "table": "notifications",
-     "op": "insert"
-    },
     {
      "table": "lusha_search_sessions",
      "op": "select"
@@ -135135,10 +134863,6 @@
     }
    ],
    "table_cols": {
-    "lusha_dm_search_history": [
-     "id",
-     "user_id"
-    ],
     "lusha_search_sessions": [
      "company_name",
      "created_at",
@@ -135166,9 +134890,6 @@
      "session_id"
     ]
    },
-   "channels": [
-    "private:${uid}:lusha-dm-history"
-   ],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -135180,9 +134901,6 @@
     "Domínio obrigatório",
     "Erro na busca",
     "Erro na busca por domínio",
-    "Falha ao copiar",
-    "Falha ao remover",
-    "Notificações indisponíveis",
     "Sessão expirada. Faça login novamente."
    ],
    "params": [
@@ -135198,36 +134916,6 @@
    "status_values": [
     {
      "field": "status",
-     "value": "failed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "queued",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "done",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "all",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "all",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "all",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
      "value": "processing",
      "kind": "escreve"
     },
@@ -135263,110 +134951,11 @@
     },
     {
      "field": "status",
-     "value": "SUBSCRIBED",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "CLOSED",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
      "value": "failed",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "cancelled",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "done",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "failed",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "done",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "failed",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "failed",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "done",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "failed",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "done",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "done",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "cancelled",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "processing",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "queued",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "done",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "done",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "failed",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "cancelled",
      "kind": "compara"
     }
    ],
-   "role_checks": [
-    "granted"
-   ],
    "rule_comments": [
-    "── Tempo médio por domínio (apenas buscas concluídas com sucesso) ──",
     "── Auto-retry de buscas falhadas (respeita fila + rate-limit) ──",
     "── Helpers de normalização e validação ──",
     "mantém v como está — validação abaixo pegará o erro */ }",
@@ -135379,13 +134968,10 @@
    "temporal": [
     "phaseTimers.push(window.setTimeout(() => { setSearchStatusMsg(\"Buscando decisores (Decision Makers V3)...\"); setSearchProgress(55); }, 2200));",
     "phaseTimers.push(window.setTimeout(() => { setSearchStatusMsg(\"Persistindo contatos no banco...\"); setSearchProgress(85); }, 7500));",
-    "phaseTimers.push(window.setTimeout(() => { setSearchStatusMsg(\"Recebendo resposta e normalizando dados...\"); setSearchProgress(72); }, 4500));",
-    "setTimeout(() => setCopiedLinkedin(false), 1500);"
+    "phaseTimers.push(window.setTimeout(() => { setSearchStatusMsg(\"Recebendo resposta e normalizando dados...\"); setSearchProgress(72); }, 4500));"
    ],
    "side_effects": [
-    "notifyLongSearch",
-    "notifyOnCancel",
-    "notifyOnFailure"
+    "notifyLongSearch"
    ],
    "pagination": [
     "1"
@@ -136976,6 +136562,18 @@
     "nao soma moedas diferentes no valor perdido",
     "mostra o valor do motivo por moeda ao lado da contagem",
     "sem negocios perdidos, nao afirma valor nenhum"
+   ]
+  },
+  "src/components/lux/__tests__/LushaIntelligenceView.cartoes.test.tsx": {
+   "path": "src/components/lux/__tests__/LushaIntelligenceView.cartoes.test.tsx",
+   "lines": 151,
+   "is_test": true,
+   "tests": [
+    "LushaIntelligenceView: cartão do histórico",
+    "filtra a lista, exporta só o filtrado e limpa os filtros",
+    "Retomar preenche os campos e Reprocessar dispara a busca",
+    "excluir pede confirmação e apaga só aquela linha",
+    "abre as preferências de aviso"
    ]
   },
   "src/components/lux/__tests__/LushaIntelligenceView.historico.test.tsx": {
@@ -139594,7 +139192,7 @@
   },
   "src/components/lux/lusha/CardNovaBusca.tsx": {
    "path": "src/components/lux/lusha/CardNovaBusca.tsx",
-   "lines": 775,
+   "lines": 469,
    "exports": [
     "type SearchPhase",
     "const CardNovaBusca"
@@ -139612,46 +139210,6 @@
     {
      "field": "status",
      "value": "done",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "done",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "cancelled",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "processing",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "queued",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "done",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "done",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "failed",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "cancelled",
      "kind": "compara"
     }
    ],
@@ -140229,7 +139787,7 @@
   },
   "src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx": {
    "path": "src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
-   "lines": 356,
+   "lines": 342,
    "exports": [
     "function HistoricoDeBuscasCard"
    ],
@@ -140281,7 +139839,7 @@
   },
   "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts": {
    "path": "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
-   "lines": 316,
+   "lines": 317,
    "exports": [
     "const HISTORY_FILTERS_KEY",
     "function loadPersistedFilters",
@@ -140317,9 +139875,6 @@
    },
    "channels": [
     "private:${uid}:lusha-dm-history"
-   ],
-   "env": [
-    "DEV"
    ],
    "errors": [
     "Falha ao remover"
@@ -140377,7 +139932,7 @@
   },
   "src/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog.tsx": {
    "path": "src/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog.tsx",
-   "lines": 162,
+   "lines": 165,
    "exports": [
     "const PreferenciasDeNotificacoesDialog"
    ],
@@ -140388,53 +139943,18 @@
   },
   "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts": {
    "path": "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
-   "lines": 281,
+   "lines": 165,
    "exports": [
-    "type NotifPrefs",
-    "const NOTIF_PREFS_KEY",
-    "const NOTIF_PREFS_CHAVE_CONTA",
-    "const DEFAULT_NOTIF_PREFS",
-    "const carregarPreferenciasDeNotificacao",
-    "const lerPreferenciasDaConta",
-    "const gravarPreferenciasNaConta",
     "const useNotificacoesDeBusca"
    ],
    "tables": [
-    {
-     "table": "profiles",
-     "op": "select"
-    },
-    {
-     "table": "profiles",
-     "op": "select"
-    },
-    {
-     "table": "profiles",
-     "op": "select,update"
-    },
     {
      "table": "notifications",
      "op": "insert"
     }
    ],
-   "table_cols": {
-    "profiles": [
-     "id",
-     "notification_prefs"
-    ]
-   },
-   "env": [
-    "DEV"
-   ],
    "errors": [
-    "Notificações indisponíveis",
-    "Suas preferências não foram salvas — verifique suas permissões."
-   ],
-   "params": [
-    {
-     "name": "NOTIF_PREFS_CHAVE_CONTA",
-     "value": "\"lusha_dm\""
-    }
+    "Notificações indisponíveis"
    ],
    "status_values": [
     {
@@ -140482,8 +140002,7 @@
     "granted"
    ],
    "rule_comments": [
-    "* Preferências de notificação, permissão do navegador e o aviso de fim de busca. */",
-    "sem conta ou sem permissão: segue com o que o navegador tem */ }"
+    "* Preferências de notificação, permissão do navegador e o aviso de fim de busca. */"
    ],
    "hooks": [
     "useNotificacoesDeBusca"
@@ -140496,8 +140015,14 @@
   },
   "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx": {
    "path": "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx",
-   "lines": 126,
+   "lines": 128,
    "is_test": true,
+   "params": [
+    {
+     "name": "NOTIF_PREFS_CHAVE_CONTA",
+     "value": "\"lusha_dm\""
+    }
+   ],
    "tests": [
     "preferências do Oráculo na conta (E051)",
     "migra o valor que estava só no navegador para a conta",
@@ -175885,10 +175410,27 @@
   }
  },
  "git": {
-  "sha": "815578c2171c213d57290ad1ea9908fac1f4878f",
+  "sha": "dc60e06db1cc6c0bb8504808c06cad6ff71cf9a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "dc60e06",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "refactor(lusha): liga na tela o cartão, o histórico e os avisos já extraídos (#978)",
+    "files": [
+     "CHANGELOG.md",
+     "src/components/lux/LushaIntelligenceView.tsx",
+     "src/components/lux/__tests__/LushaIntelligenceView.cartoes.test.tsx",
+     "src/components/lux/lusha/CardNovaBusca.tsx",
+     "src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
+     "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+     "src/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog.tsx",
+     "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx",
+     "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts"
+    ]
+   },
    {
     "sha": "815578c",
     "date": "2026-12-31",
@@ -176407,26 +175949,24 @@
     "files": [
      "src/components/lux/deals/__tests__/DesfazerTarefa.test.tsx"
     ]
-   },
-   {
-    "sha": "7c98d29",
-    "date": "2026-12-30",
-    "author": "github-actions[bot]",
-    "subject": "chore: atualiza o grafo do Graphify [auto] (#930)",
-    "files": [
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    20
+    21
+   ],
+   [
+    "src/components/lux/LushaIntelligenceView.tsx",
+    4
    ],
    [
     "scripts/automation.config.json",
     4
+   ],
+   [
+    "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+    3
    ],
    [
     "src/components/lux/CompaniesView.tsx",
@@ -176449,8 +175989,12 @@
     3
    ],
    [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    3
+    "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx",
+    2
+   ],
+   [
+    "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
+    2
    ],
    [
     "src/components/lux/stakeholders/ContactHistory.tsx",
@@ -176486,18 +176030,6 @@
    ],
    [
     ".github/workflows/edge-functions-deploy.yml",
-    2
-   ],
-   [
-    "docs/auditoria-branches-261231.md",
-    2
-   ],
-   [
-    "src/components/lux/CompanyDetailModal.tsx",
-    2
-   ],
-   [
-    "src/components/lux/CompanyFilters.tsx",
     2
    ]
   ]

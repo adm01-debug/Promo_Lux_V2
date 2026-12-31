@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `815578c217` · branch `main` · 2026-12-31 16:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dc60e06db1` · branch `main` · 2026-12-31 16:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1281,18 +1281,18 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `won` | compara, escreve, filtra | `src/components/lux/analytics/useAtribuicao.ts`<br>`src/components/lux/analytics/usePipelineFunnel.ts`<br>`src/lib/deal-stages.ts`<br>`src/lib/demoDeals.ts` |
 | `type` | `workflow` | escreve | `src/lib/companyTimeline.ts` |
 | `status` | `CHANNEL_ERROR` | compara | `src/contexts/ActiveOrgContext.tsx` |
-| `status` | `CLOSED` | compara | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/historico/useHistoricoDeBuscas.ts`<br>`src/contexts/ActiveOrgContext.tsx` |
+| `status` | `CLOSED` | compara | `src/components/lux/lusha/historico/useHistoricoDeBuscas.ts`<br>`src/contexts/ActiveOrgContext.tsx` |
 | `status` | `FAILED` | escreve | `supabase/functions/_shared/apify-gateway.ts` |
-| `status` | `SUBSCRIBED` | compara | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/historico/useHistoricoDeBuscas.ts`<br>`src/contexts/ActiveOrgContext.tsx` |
+| `status` | `SUBSCRIBED` | compara | `src/components/lux/lusha/historico/useHistoricoDeBuscas.ts`<br>`src/contexts/ActiveOrgContext.tsx` |
 | `status` | `SUCCEEDED` | escreve | `supabase/functions/_shared/apify-gateway.ts` |
 | `status` | `TIMED_OUT` | compara | `src/contexts/ActiveOrgContext.tsx` |
 | `status` | `accepting` | compara | `src/pages/AcceptInvite.tsx` |
 | `status` | `active` | compara, escreve, filtra | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/CampaignsView.tsx`<br>`src/components/lux/WorkflowsView.tsx`<br>`src/components/lux/layout/Sidebar.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>… +6 |
-| `status` | `all` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>`src/components/lux/lusha/historico/useHistoricoDeBuscas.ts`<br>`src/components/lux/lusha/historyUtils.ts` |
+| `status` | `all` | compara, escreve | `src/components/lux/lusha/SessionsPanel.tsx`<br>`src/components/lux/lusha/historico/useHistoricoDeBuscas.ts`<br>`src/components/lux/lusha/historyUtils.ts` |
 | `status` | `already_completed` | compara | `src/hooks/useDsar.ts` |
 | `status` | `blocked` | compara, escreve | `src/components/lux/settings/AuditLogStreamPanel.tsx`<br>`supabase/functions/audit-stream-runner/index.ts`<br>`supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `bounced` | compara | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
-| `status` | `cancelled` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/CardNovaBusca.tsx`<br>`src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx`<br>`src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts`<br>`src/components/lux/monitoring/ExecucoesTab.tsx`<br>… +4 |
+| `status` | `cancelled` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx`<br>`src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts`<br>`src/components/lux/monitoring/ExecucoesTab.tsx`<br>`src/components/lux/settings/AccountDeletionPanel.tsx`<br>… +3 |
 | `status` | `circuit_open` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `completed` | compara, escreve, filtra | `src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/ScrapeResultsView.tsx`<br>`src/components/lux/analytics/useAnalyticsData.ts`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>… +21 |
 | `status` | `concedido` | compara | `src/components/lux/company-detail/tabs/ConsentTab.tsx` |
@@ -1313,7 +1313,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `error_rate_limit` | compara | `supabase/functions/oracle-enrich-contact/index.ts` |
 | `status` | `expired` | compara, escreve | `src/components/lux/ScrapeResultsView.tsx`<br>`src/components/lux/lusha/LushaCookieHealthBanner.tsx`<br>`supabase/functions/lusha-cookie-health/index.ts`<br>`supabase/functions/prune-job-exports/index.ts` |
 | `status` | `expiring_soon` | compara | `src/components/lux/lusha/LushaCookieHealthBanner.tsx` |
-| `status` | `failed` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/components/lux/lusha/CardNovaBusca.tsx`<br>… +25 |
+| `status` | `failed` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/automations/AutomationEventsFeed.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/components/lux/lusha/SessionsPanel.tsx`<br>… +24 |
 | `status` | `falha_tecnica` | compara, escreve | `src/hooks/useSatisfaction.ts`<br>`src/pages/SurveyResponse.tsx` |
 | `status` | `fulfilled` | compara | `src/components/lux/StakeholderFinderView.tsx` |
 | `status` | `healthy` | compara, escreve | `src/components/lux/layout/Sidebar.tsx`<br>`src/components/lux/lusha/LushaCookieHealthBanner.tsx`<br>`supabase/functions/_shared/places-fallback.ts`<br>`supabase/functions/health/index.ts`<br>`supabase/functions/lusha-cookie-health/index.ts` |
@@ -1332,8 +1332,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `paused` | compara, escreve | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/workflows/RunHistoryDrawer.tsx`<br>`src/components/lux/workflows/WorkflowCard.tsx`<br>`src/lib/demoData.ts`<br>`supabase/functions/workflow-engine/execucao.ts` |
 | `status` | `pending` | compara, escreve, filtra | `src/components/lux/EditCompanyDialog.tsx`<br>`src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/campaigns/CampaignRecipientsDrawer.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/monitoring/JobDetailsSheet.tsx`<br>… +16 |
 | `status` | `procesado` | escreve | `supabase/functions/export-scrape-job/schema.ts` |
-| `status` | `processing` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/CardNovaBusca.tsx`<br>`src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts` |
-| `status` | `queued` | compara, escreve, filtra | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/lusha/CardNovaBusca.tsx`<br>`src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx`<br>`src/components/lux/lusha/historico/useHistoricoDeBuscas.ts`<br>… +12 |
+| `status` | `processing` | compara, escreve | `src/components/lux/LushaIntelligenceView.tsx`<br>`src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts` |
+| `status` | `queued` | compara, escreve, filtra | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx`<br>`src/components/lux/lusha/historico/useHistoricoDeBuscas.ts`<br>`src/components/lux/lusha/historyUtils.ts`<br>`src/hooks/useAutomationsMonitor.ts`<br>… +10 |
 | `status` | `refresh_failed` | compara, escreve | `src/components/lux/integrations/EmailSyncHistorySheet.tsx`<br>`supabase/functions/email-poll-replies/index.ts` |
 | `status` | `rejected` | compara | `supabase/functions/email-writer-bulk/index.ts`<br>`supabase/functions/scrape-queue-worker/index.ts` |
 | `status` | `replied` | compara | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
@@ -2621,7 +2621,6 @@ _nenhum item encontrado_
 | `MAX_BADGE` | `9` | `src/components/lux/layout/Sidebar.tsx` |
 | `PAGE_SIZE` | `10` | `src/components/lux/lusha/SessionsPanel.tsx` |
 | `DUPLICATE_WINDOW_MS` | `24` | `src/components/lux/lusha/historyUtils.ts` |
-| `NOTIF_PREFS_CHAVE_CONTA` | `"lusha_dm"` | `src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts` |
 | `REFETCH_MS` | `15` | `src/components/lux/monitoring/AutomationStatusPanel.tsx` |
 | `WINDOW_HOURS` | `24` | `src/components/lux/monitoring/AutomationStatusPanel.tsx` |
 | `LIMITE_DE_LINHAS` | `1000` | `src/components/lux/monitoring/CircuitBreakerHistoryCard.tsx` |
@@ -2905,7 +2904,6 @@ _nenhum item encontrado_
 | `phaseTimers.push(window.setTimeout(() => { setSearchStatusMsg("Buscando decisores (Decision Makers V3)..."); setSearchProgress(55); }, 2200));` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `phaseTimers.push(window.setTimeout(() => { setSearchStatusMsg("Persistindo contatos no banco..."); setSearchProgress(85); }, 7500));` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `phaseTimers.push(window.setTimeout(() => { setSearchStatusMsg("Recebendo resposta e normalizando dados..."); setSearchProgress(72); }, 4500));` | `src/components/lux/LushaIntelligenceView.tsx` |
-| `setTimeout(() => setCopiedLinkedin(false), 1500);` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `const timer = setTimeout(() => setActive(true), 1200);` | `src/components/lux/OnboardingTour.tsx` |
 | `{ value: "24h", label: "Últimas 24h", ms: 24 * 60 * 60 * 1000 },` | `src/components/lux/OrgViolationsView.tsx` |
 | `{ value: "30d", label: "Últimos 30 dias", ms: 30 * 24 * 60 * 60 * 1000 },` | `src/components/lux/OrgViolationsView.tsx` |
@@ -3345,9 +3343,6 @@ _nenhum item encontrado_
 | Domínio obrigatório | `src/components/lux/LushaIntelligenceView.tsx` |
 | Erro na busca | `src/components/lux/LushaIntelligenceView.tsx` |
 | Erro na busca por domínio | `src/components/lux/LushaIntelligenceView.tsx` |
-| Falha ao copiar | `src/components/lux/LushaIntelligenceView.tsx` |
-| Falha ao remover | `src/components/lux/LushaIntelligenceView.tsx` |
-| Notificações indisponíveis | `src/components/lux/LushaIntelligenceView.tsx` |
 | Sessão expirada. Faça login novamente. | `src/components/lux/LushaIntelligenceView.tsx` |
 | Não foi possível apagar as notificações | `src/components/lux/NotificationsPanel.tsx` |
 | Não foi possível remover a notificação | `src/components/lux/NotificationsPanel.tsx` |
@@ -3444,7 +3439,6 @@ _nenhum item encontrado_
 | Falha ao copiar | `src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx` |
 | Falha ao remover | `src/components/lux/lusha/historico/useHistoricoDeBuscas.ts` |
 | Notificações indisponíveis | `src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts` |
-| Suas preferências não foram salvas — verifique suas permissões. | `src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts` |
 | Não foi possível copiar. Copie manualmente. | `src/components/lux/lusha/oraculo/CopyIdButton.tsx` |
 |        aria-live= | `src/components/lux/lusha/oraculo/VaultHealthBanner.tsx` |
 | Erro ao ligar ou desligar o chaos | `src/components/lux/monitoring/ChaosEngineeringPanel.tsx` |
@@ -3541,7 +3535,11 @@ _nenhum item encontrado_
 | Não foi possível criar a tarefa | `src/hooks/useDeals.ts` |
 | Não foi possível criar as etapas padrão do funil | `src/hooks/useDeals.ts` |
 | Não foi possível desfazer | `src/hooks/useDeals.ts` |
-| … +233 linhas — lista completa em `context.json` | |
+| Não foi possível remover | `src/hooks/useDeals.ts` |
+| Não foi possível remover a tarefa | `src/hooks/useDeals.ts` |
+| Não foi possível remover o negócio | `src/hooks/useDeals.ts` |
+| Falha ao atender pedido | `src/hooks/useDsar.ts` |
+| … +229 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3549,7 +3547,6 @@ _nenhum item encontrado_
 |---|---|
 | `agent` | `src/components/lux/AIAgentView.tsx` |
 | `user` | `src/components/lux/AIAgentView.tsx` |
-| `granted` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `admin` | `src/components/lux/OrganizationsView.tsx` |
 | `newRole` | `src/components/lux/OrganizationsView.tsx` |
 | `admin` | `src/components/lux/company-detail/tabs/ConsentTab.tsx` |
@@ -3586,7 +3583,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4219 testes em 513 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4224 testes em 514 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3890,7 +3887,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx` | 5 | CompaniesMapView (etapa 236) · nao traz raw_data e aplica teto na consulta · usa latitude/longitude da raspagem como coordenada · mantem no mapa a empresa que so tem lat/lng … |
 | `src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx` | 5 | CompanyReviewsList — escrita de avaliações (ST2) · registra uma avaliação nova com autor, nota e comentário · edita a avaliação existente levando o id junto · só remove depois da confirmação … |
 | `src/components/lux/__tests__/CompanyTable.integration.test.tsx` | 5 | CompanyTable — integração de virtualização com scroll · renderiza apenas uma janela de linhas, não a lista inteira · mostra os primeiros itens no topo e esconde os itens distantes · revela itens mais abaixo após rolar e recicla os do topo … |
-| … +213 linhas — lista completa em `context.json` | | |
+| … +214 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3905,8 +3902,6 @@ _nenhum item encontrado_
 | `sendEmail` | `src/components/lux/CompanyDetailModal.tsx` |
 | `invoke(` | `src/components/lux/IntentSignalsView.tsx` |
 | `notifyLongSearch` | `src/components/lux/LushaIntelligenceView.tsx` |
-| `notifyOnCancel` | `src/components/lux/LushaIntelligenceView.tsx` |
-| `notifyOnFailure` | `src/components/lux/LushaIntelligenceView.tsx` |
 | `invoke(` | `src/components/lux/OrganizationsView.tsx` |
 | `invoke(` | `src/components/lux/StakeholderFinderView.tsx` |
 | `invoke(` | `src/components/lux/campaigns/BulkEmailWriter.tsx` |
@@ -4018,7 +4013,6 @@ _nenhum item encontrado_
 | Validação imediata ao abrir: se a org do registro não bate com a | `src/components/lux/EditCompanyDialog.tsx` |
 | A-094: excluir raspagem não pode acontecer num clique só. | `src/components/lux/GmapsScraperView.tsx` |
 | a tela não tem como saber se o limite cortou algo. | `src/components/lux/IntentSignalsView.tsx` |
-| ── Tempo médio por domínio (apenas buscas concluídas com sucesso) ── | `src/components/lux/LushaIntelligenceView.tsx` |
 | ── Auto-retry de buscas falhadas (respeita fila + rate-limit) ── | `src/components/lux/LushaIntelligenceView.tsx` |
 | ── Helpers de normalização e validação ── | `src/components/lux/LushaIntelligenceView.tsx` |
 | mantém v como está — validação abaixo pegará o erro */ } | `src/components/lux/LushaIntelligenceView.tsx` |
@@ -4058,7 +4052,6 @@ _nenhum item encontrado_
 | * Requisito de permissão de um item de menu, ou `null` se não há. */ | `src/components/lux/layout/nav-items.ts` |
 | ── Tempo médio por domínio (apenas buscas concluídas com sucesso) ── | `src/components/lux/lusha/historico/useHistoricoDeBuscas.ts` |
 | * Preferências de notificação, permissão do navegador e o aviso de fim de busca. */ | `src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts` |
-| sem conta ou sem permissão: segue com o que o navegador tem */ } | `src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts` |
 | lista vazia: a query repete a cada 5s e uma falha de um poll nao pode apagar | `src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx` |
 | Degradado: serviços bloqueantes prontos, apenas opcionais (LinkedIn) com falha. | `src/components/lux/lusha/oraculo/VaultHealthBanner.tsx` |
 | * Raio em km. `0` significa "sem limite" (filtro desligado). */ | `src/components/lux/map/MapFilters.tsx` |
@@ -4293,4 +4286,6 @@ _nenhum item encontrado_
 | * Limite do inline de áudio do gateway (base64 infla ~33% sobre os bytes). */ | `supabase/functions/_shared/conversation-intel-core.ts` |
 | 1024)).toFixed(1)} MB (limite ${MAX_AUDIO_BYTES / (1024 * 1024)} MB)`, | `supabase/functions/_shared/conversation-intel-core.ts` |
 | Aceita tanto o header completo quanto apenas o valor bruto. | `supabase/functions/_shared/cookies.ts` |
-| … +367 linhas — lista completa em `context.json` | |
+| nenhuma funcao do repositorio deve mais usa-lo. O caminho certo e | `supabase/functions/_shared/cors.ts` |
+| `corsPara(req)`, que devolve a origem exata. O objeto fica apenas como valor | `supabase/functions/_shared/cors.ts` |
+| … +365 linhas — lista completa em `context.json` | |

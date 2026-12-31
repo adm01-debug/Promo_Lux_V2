@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "815578c2171c213d57290ad1ea9908fac1f4878f",
+  "commit": "dc60e06db1cc6c0bb8504808c06cad6ff71cf9a3",
   "branch": "main",
-  "data_commit": "2026-12-31T13:16:38-03:00",
+  "data_commit": "2026-12-31T13:41:09-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "dc60e06",
+    "data": "2026-12-31",
+    "assunto": "refactor(lusha): liga na tela o cartão, o histórico e os avisos já extraídos (#978)"
+   },
    {
     "sha": "815578c",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "e7aef6a",
     "data": "2026-12-30",
     "assunto": "fix(e197): erro tecnico fora da tela do cliente + guarda do console no CI (resgate sobre a main atual) (#947)"
-   },
-   {
-    "sha": "983f495",
-    "data": "2026-12-30",
-    "assunto": "feat(e124): teste da matriz de permissoes por papel no guard de autenticacao (#944)"
    }
   ],
-  "arquivos_mudados_7d": 888,
+  "arquivos_mudados_7d": 889,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1166
+    "mudancas": 1168
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -214,15 +214,15 @@
     "mudancas": 22
    },
    {
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 17
+   },
+   {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     "mudancas": 16
    },
    {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 16
    },
    {
@@ -262,14 +262,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 11
    },
@@ -283,6 +275,14 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 10
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2329,
-  "arquivos_codigo": 1435,
-  "linhas_codigo": 227782,
+  "arquivos_total": 2330,
+  "arquivos_codigo": 1436,
+  "linhas_codigo": 226592,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 529,
+  "testes": 530,
   "workflows": 17,
   "scripts": 107,
   "docs_md": 171
@@ -579,8 +579,8 @@
    "linhas": 396
   },
   "src/components": {
-   "arquivos": 517,
-   "linhas": 84319
+   "arquivos": 518,
+   "linhas": 83129
   },
   "src/contexts": {
    "arquivos": 10,
@@ -641,10 +641,6 @@
    "linhas": 2162
   },
   {
-   "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-   "linhas": 1938
-  },
-  {
    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
    "linhas": 1870
   },
@@ -677,6 +673,10 @@
    "linhas": 1031
   },
   {
+   "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+   "linhas": 1027
+  },
+  {
    "arquivo": "scripts/maintenance/lib.mjs",
    "linhas": 937
   },
@@ -699,10 +699,6 @@
   {
    "arquivo": "src/components/lux/OrganizationsView.tsx",
    "linhas": 787
-  },
-  {
-   "arquivo": "src/components/lux/lusha/CardNovaBusca.tsx",
-   "linhas": 775
   },
   {
    "arquivo": "src/pages/Monitoring.tsx",
@@ -731,6 +727,10 @@
   {
    "arquivo": "src/components/lux/CampaignsView.tsx",
    "linhas": 658
+  },
+  {
+   "arquivo": "scripts/ci/lint-ratchet.mjs",
+   "linhas": 651
   }
  ],
  "qualidade": {
@@ -739,7 +739,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 9,
-  "arquivos_acima_500_linhas": 47
+  "arquivos_acima_500_linhas": 46
  },
  "todos": [
   {
@@ -825,10 +825,7 @@
    "create_dsar_request",
    "export_subject_data"
   ],
-  "componentes_orfaos": [
-   "src/components/lux/lusha/CardNovaBusca.tsx",
-   "src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx"
-  ],
+  "componentes_orfaos": [],
   "componentes_com_nome_duplicado": [
    "StatusBadge",
    "Toaster"
