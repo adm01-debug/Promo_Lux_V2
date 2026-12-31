@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): automação busca o segmento e a cidade escolhidos no editor (#974)",
    "ci(edge): avisa quando uma função publicada não inicia (#973)",
    "fix(edge): busca feita por automação grava quantas empresas trouxe (#972)",
    "docs(qa): preenche os levantamentos 055 e 057 com a medição de produção (#971)",
-   "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#969)",
-   "fix(edge): expurgo de exportações não devolve mais o erro do banco (#968)"
+   "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#969)"
   ]
  },
  "pr_template": null,

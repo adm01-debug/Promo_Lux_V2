@@ -4838,11 +4838,11 @@
   {
    "arquivo": "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
    "tipo": "unit",
-   "linhas": 145,
+   "linhas": 179,
    "testa": [
     "supabase/functions/workflow-engine/execucao.ts"
    ],
-   "casos": 1
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/workflow-engine/__tests__/eventos.test.ts",

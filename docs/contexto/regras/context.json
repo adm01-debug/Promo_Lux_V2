@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5d23a2b929e7c2ed13ff12d9f5e9ad8b82cbb835",
+  "sha": "a6c3cac5181c4b6698f84b880d725e24bf702e0d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 14:29 UTC",
+  "generated_at": "2026-12-31 14:49 UTC",
   "files_total": 2352,
   "code_files": 2025,
-  "code_lines": 287443
+  "code_lines": 287508
  },
  "version": "1.3.2",
- "facts_hash": "10010d1b865ec85c",
+ "facts_hash": "c6bbd5865ef3b476",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -51158,7 +51158,7 @@
   {
    "module": "supabase/functions",
    "files": 398,
-   "lines": 63941,
+   "lines": 64006,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -76312,6 +76312,18 @@
    },
    {
     "file": "supabase/functions/_shared/workflow-steps.ts",
+    "field": "phase",
+    "value": "scrape",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-steps.ts",
+    "field": "type",
+    "value": "scrape",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-steps.ts",
     "field": "type",
     "value": "enrich",
     "kind": "compara"
@@ -78762,6 +78774,12 @@
     "file": "supabase/functions/workflow-engine/execucao.ts",
     "field": "status",
     "value": "running",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/execucao.ts",
+    "field": "status",
+    "value": "skipped",
     "kind": "escreve"
    },
    {
@@ -97491,6 +97509,22 @@
     "name": "grava em results_count quantas empresas a busca trouxe"
    },
    {
+    "file": "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
+    "name": "o que a busca procura"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
+    "name": "usa as palavras-chave e a cidade gravadas no passo pelo editor"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
+    "name": "continua aceitando a configuracao geral da tela de criacao"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
+    "name": "sem palavra-chave nao faz busca paga nem cria job"
+   },
+   {
     "file": "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
     "name": "normalizarGatilhos devolve vazio sem triggers no config"
    },
@@ -112983,6 +113017,7 @@
     },
     "phase": {
      "scrape": [
+      "compara:supabase/functions/_shared/workflow-steps.ts",
       "escreve:src/components/automation/WorkflowEditor.tsx",
       "escreve:src/components/lux/WorkflowsView.tsx",
       "escreve:supabase/functions/_shared/workflow-phases.ts"
@@ -159138,7 +159173,7 @@
   },
   "supabase/functions/_shared/workflow-steps.ts": {
    "path": "supabase/functions/_shared/workflow-steps.ts",
-   "lines": 515,
+   "lines": 538,
    "exports": [
     "const TIPOS_DE_PASSO_DE_ACAO",
     "const TIPOS_DE_FASE",
@@ -159154,6 +159189,7 @@
     "function passosDeAcao",
     "function resolverTemplate",
     "function normalizarKeywords",
+    "function configDaColeta",
     "function keywordsComLocal",
     "function avaliarCondicao",
     "function duracaoEmMs",
@@ -159326,6 +159362,16 @@
     {
      "field": "type",
      "value": "string",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "scrape",
+     "kind": "compara"
+    },
+    {
+     "field": "phase",
+     "value": "scrape",
      "kind": "compara"
     },
     {
@@ -171848,7 +171894,7 @@
   },
   "supabase/functions/workflow-engine/execucao.ts": {
    "path": "supabase/functions/workflow-engine/execucao.ts",
-   "lines": 1862,
+   "lines": 1870,
    "exports": [
     "type ResultadoDaExecucao",
     "type DependenciasDoMotor",
@@ -172230,6 +172276,11 @@
     {
      "field": "status",
      "value": "running",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "skipped",
      "kind": "escreve"
     },
     {
@@ -172719,7 +172770,7 @@
   },
   "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts": {
    "path": "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
-   "lines": 145,
+   "lines": 179,
    "is_test": true,
    "errors": [
     "fora do ar"
@@ -172733,7 +172784,11 @@
    "doc": "Executa o motor com banco e Google simulados, no caminho que roda em producao: raspador externo fora do ar e Places API no lugar dele.",
    "tests": [
     "contador de resultados da busca",
-    "grava em results_count quantas empresas a busca trouxe"
+    "grava em results_count quantas empresas a busca trouxe",
+    "o que a busca procura",
+    "usa as palavras-chave e a cidade gravadas no passo pelo editor",
+    "continua aceitando a configuracao geral da tela de criacao",
+    "sem palavra-chave nao faz busca paga nem cria job"
    ]
   },
   "supabase/functions/workflow-engine/__tests__/eventos.test.ts": {
@@ -175785,10 +175840,22 @@
   }
  },
  "git": {
-  "sha": "5d23a2b929e7c2ed13ff12d9f5e9ad8b82cbb835",
+  "sha": "a6c3cac5181c4b6698f84b880d725e24bf702e0d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "a6c3cac",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(edge): automação busca o segmento e a cidade escolhidos no editor (#974)",
+    "files": [
+     "CHANGELOG.md",
+     "supabase/functions/_shared/workflow-steps.ts",
+     "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
+     "supabase/functions/workflow-engine/execucao.ts"
+    ]
+   },
    {
     "sha": "5d23a2b",
     "date": "2026-12-31",
@@ -176308,19 +176375,6 @@
      "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql",
      "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql"
     ]
-   },
-   {
-    "sha": "bc21971",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(motor): fase do workflow resolve a ordem dos passos (#922)",
-    "files": [
-     "CHANGELOG.md",
-     "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
-     "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-     "supabase/functions/_shared/workflow-phases.ts",
-     "supabase/functions/_shared/workflow-steps.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -176361,6 +176415,14 @@
     3
    ],
    [
+    "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/workflow-engine/execucao.ts",
+    2
+   ],
+   [
     ".github/workflows/edge-functions-deploy.yml",
     2
    ],
@@ -176394,14 +176456,6 @@
    ],
    [
     ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    "src/components/lux/NotificationsPanel.tsx",
-    2
-   ],
-   [
-    "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql",
     2
    ]
   ]

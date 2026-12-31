@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5d23a2b929e7c2ed13ff12d9f5e9ad8b82cbb835",
+  "commit": "a6c3cac5181c4b6698f84b880d725e24bf702e0d",
   "branch": "main",
-  "data_commit": "2026-12-31T11:14:41-03:00",
+  "data_commit": "2026-12-31T11:37:11-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "a6c3cac",
+    "data": "2026-12-31",
+    "assunto": "fix(edge): automação busca o segmento e a cidade escolhidos no editor (#974)"
+   },
    {
     "sha": "5d23a2b",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "d5ed5f7",
     "data": "2026-12-30",
     "assunto": "fix(oraculo): card de envio ao CRM volta a aparecer apos a migracao do funil (#940)"
-   },
-   {
-    "sha": "d24012a",
-    "data": "2026-12-30",
-    "assunto": "fix(e047): erro técnico do banco não chega cru à tela (#935)"
    }
   ],
   "arquivos_mudados_7d": 884,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 287
+    "mudancas": 288
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 34
+    "mudancas": 36
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -226,16 +226,16 @@
     "mudancas": 16
    },
    {
+    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
+    "mudancas": 15
+   },
+   {
     "arquivo": "package-lock.json",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "package.json",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2327,
   "arquivos_codigo": 1433,
-  "linhas_codigo": 227378,
+  "linhas_codigo": 227443,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -616,7 +616,7 @@
   },
   "supabase/functions": {
    "arquivos": 398,
-   "linhas": 63941
+   "linhas": 64006
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -646,7 +646,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 1862
+   "linhas": 1870
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
