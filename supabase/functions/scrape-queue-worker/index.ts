@@ -20,6 +20,7 @@ import {
   saveScrapeResults,
 } from "../_shared/scrape-results-save.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logEstruturado } from "../_shared/log-estruturado.ts";
 
 
 /** Serviço externo protegido pelo circuit breaker. */
@@ -53,9 +54,7 @@ const PARALLEL_CHUNK = 3;
 const WORKER_ID = `worker-${crypto.randomUUID().slice(0, 8)}`;
 
 function log(level: "info" | "warn" | "error", msg: string, data?: Record<string, unknown>) {
-  console[level === "info" ? "log" : level](
-    JSON.stringify({ function: "scrape-queue-worker", worker: WORKER_ID, level, msg, ...data, ts: new Date().toISOString() }),
-  );
+  logEstruturado("scrape-queue-worker", level, msg, { worker: WORKER_ID, ...data });
 }
 
 // Melhoria #8: propaga trace_id do payload/job em todos os logs estruturados

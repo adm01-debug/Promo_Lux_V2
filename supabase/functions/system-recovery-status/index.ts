@@ -3,6 +3,7 @@
 // Admin-only (valida has_role via JWT do usuário).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { corsPara } from "../_shared/cors.ts";
 
 Deno.serve(async (req) => {
@@ -46,6 +47,7 @@ Deno.serve(async (req) => {
   );
   const { data, error } = await admin.rpc("system_recovery_health");
   if (error) {
+    logErro("system-recovery-status", "consulta_falhou", { detalheInterno: error.message }, req);
     return respostaDeErro({
       status: 500,
       codigo: "consulta_falhou",

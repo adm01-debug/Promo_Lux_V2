@@ -10,13 +10,11 @@ const PADRAO = /log-estruturado|createLogger/;
 // Só pode diminuir: ao migrar uma função, apague o nome daqui.
 const SEM_LOG_ESTRUTURADO = [
   "admin-list-companies",
-  "audit-stream-runner",
   "auth-rate-limit",
   "campaign-enqueue-recipients",
   "cnpj-enrich",
   "cnpj-settings-status",
   "conversation-intel",
-  "dlq-alerts",
   "email-oauth-connect",
   "email-oauth-disconnect",
   "email-writer-bulk",
@@ -30,27 +28,14 @@ const SEM_LOG_ESTRUTURADO = [
   "mcp-query",
   "news-signals-collect",
   "oracle-enrich-contact",
-  "oracle-pull-crm",
-  "oracle-push-crm",
   "oracle-search-decisors",
-  "pg-net-watchdog",
-  "pipedrive-sync",
-  "purge-soft-deleted",
   "push-send",
-  "reaper-alerts",
-  "salesforce-sync",
   "scim",
-  "scrape-queue-worker",
-  "sla-alerts",
-  "sync-espelho",
-  "system-recovery-status",
   "technographics-detect",
   "web-scrape-discover",
   "web-scrape-enqueue",
   "web-scrape-extract",
   "web-scrape-status",
-  "web-scrape-worker",
-  "webhook-dispatcher",
 ];
 
 function usaPadrao(dir: string): boolean {
@@ -84,6 +69,6 @@ describe("catraca do log estruturado", () => {
   });
 
   it("a lista de exceções não cresce", () => {
-    expect(SEM_LOG_ESTRUTURADO.length).toBeLessThanOrEqual(42);
+    expect(SEM_LOG_ESTRUTURADO.length).toBeLessThanOrEqual(27);
   });
 });
