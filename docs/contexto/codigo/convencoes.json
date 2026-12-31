@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(e429): botão 'Não quero contato' revoga todas as finalidades de marketing (#986)",
    "fix: raspagem e CNPJa param de mostrar zero (E427) (#976)",
    "feat(automacao): cadência completa, da coleta à insistência com quem não respondeu (#985)",
    "test: resgata cobertura das branches excluídas e registra a revisão (#983)",
-   "feat(empresas): busca avaliações do Google a partir da ficha da empresa (#982)",
-   "feat(analytics): conta WhatsApp, SMS e campanhas na receita por canal (#981)"
+   "feat(empresas): busca avaliações do Google a partir da ficha da empresa (#982)"
   ]
  },
  "pr_template": null,

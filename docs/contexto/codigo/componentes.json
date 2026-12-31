@@ -1043,7 +1043,7 @@
     "ConsentTab"
    ],
    "export_default": null,
-   "linhas": 213,
+   "linhas": 259,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "33a9a768544e94af9c52f2833bf87b8c3dc7470b",
+  "commit": "bb20783b0b98df5d78dc9b21f372367f22c4b25f",
   "branch": "main",
-  "data_commit": "2026-12-31T15:30:43-03:00",
+  "data_commit": "2026-12-31T16:35:12-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "bb20783",
+    "data": "2026-12-31",
+    "assunto": "feat(e429): botão 'Não quero contato' revoga todas as finalidades de marketing (#986)"
+   },
    {
     "sha": "33a9a76",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "6a59518",
     "data": "2026-12-30",
     "assunto": "resgate: E180 (ROPA/LGPD) e E101 sobre a main atual, sem perder o plano (#948)"
-   },
-   {
-    "sha": "af02d46",
-    "data": "2026-12-31",
-    "assunto": "fix(ci): validação de migration cancela o run anterior em vez de empilhar (#878)"
    }
   ],
   "arquivos_mudados_7d": 897,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1138
+    "mudancas": 1139
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,18 +157,18 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
     "mudancas": 40
    },
    {
-    "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 37
+    "pasta": "src/components/ui",
+    "mudancas": 36
    },
    {
-    "pasta": "src/components/ui",
+    "pasta": "supabase/functions/workflow-engine",
     "mudancas": 36
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2337,
   "arquivos_codigo": 1443,
-  "linhas_codigo": 228097,
+  "linhas_codigo": 228143,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -580,7 +580,7 @@
   },
   "src/components": {
    "arquivos": 521,
-   "linhas": 83875
+   "linhas": 83921
   },
   "src/contexts": {
    "arquivos": 10,

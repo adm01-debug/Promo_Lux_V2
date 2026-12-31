@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "33a9a768544e94af9c52f2833bf87b8c3dc7470b",
+  "sha": "bb20783b0b98df5d78dc9b21f372367f22c4b25f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 18:39 UTC",
+  "generated_at": "2026-12-31 19:40 UTC",
   "files_total": 2362,
   "code_files": 2035,
-  "code_lines": 288162
+  "code_lines": 288208
  },
  "version": "1.3.2",
- "facts_hash": "c6016d0dcf9c0435",
+ "facts_hash": "f722b4d35440855e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -50288,7 +50288,7 @@
   {
    "module": "src/components",
    "files": 521,
-   "lines": 83875,
+   "lines": 83921,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -72733,6 +72733,12 @@
    {
     "file": "src/components/lux/company-detail/tabs/ConsentTab.tsx",
     "field": "status",
+    "value": "revogado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/lux/company-detail/tabs/ConsentTab.tsx",
+    "field": "status",
     "value": "concedido",
     "kind": "compara"
    },
@@ -72764,6 +72770,12 @@
     "file": "src/components/lux/company-detail/tabs/ConsentTab.tsx",
     "field": "status",
     "value": "concedido",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/company-detail/tabs/ConsentTab.tsx",
+    "field": "status",
+    "value": "revogado",
     "kind": "compara"
    },
    {
@@ -112870,12 +112882,13 @@
      "replied": [
       "compara:src/components/lux/campaigns/CampaignTrackingDrawer.tsx"
      ],
-     "concedido": [
-      "compara:src/components/lux/company-detail/tabs/ConsentTab.tsx"
-     ],
      "revogado": [
       "compara:src/components/lux/company-detail/tabs/ConsentTab.tsx",
+      "escreve:src/components/lux/company-detail/tabs/ConsentTab.tsx",
       "filtra:supabase/functions/campaign-dispatch/index.ts"
+     ],
+     "concedido": [
+      "compara:src/components/lux/company-detail/tabs/ConsentTab.tsx"
      ],
      "success": [
       "compara:src/components/lux/integrations/EmailSyncHistorySheet.tsx",
@@ -138688,7 +138701,7 @@
   },
   "src/components/lux/company-detail/tabs/ConsentTab.tsx": {
    "path": "src/components/lux/company-detail/tabs/ConsentTab.tsx",
-   "lines": 213,
+   "lines": 259,
    "exports": [
     "const ConsentTab"
    ],
@@ -138696,6 +138709,11 @@
     "Não foi possível registrar"
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "revogado",
+     "kind": "escreve"
+    },
     {
      "field": "status",
      "value": "concedido",
@@ -138724,6 +138742,11 @@
     {
      "field": "status",
      "value": "concedido",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "revogado",
      "kind": "compara"
     },
     {
@@ -175987,10 +176010,20 @@
   }
  },
  "git": {
-  "sha": "33a9a768544e94af9c52f2833bf87b8c3dc7470b",
+  "sha": "bb20783b0b98df5d78dc9b21f372367f22c4b25f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "bb20783",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(e429): botão 'Não quero contato' revoga todas as finalidades de marketing (#986)",
+    "files": [
+     "CHANGELOG.md",
+     "src/components/lux/company-detail/tabs/ConsentTab.tsx"
+    ]
+   },
    {
     "sha": "33a9a76",
     "date": "2026-12-31",
@@ -176476,37 +176509,6 @@
     "files": [
      "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql"
     ]
-   },
-   {
-    "sha": "e7aef6a",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(e197): erro tecnico fora da tela do cliente + guarda do console no CI (resgate sobre a main atual) (#947)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/lux/CompaniesView.tsx",
-     "src/components/lux/LushaIntelligenceView.tsx",
-     "src/components/lux/WorkflowsView.tsx",
-     "src/components/lux/__tests__/CompaniesViewDelete.test.tsx",
-     "src/components/lux/companies/ImportCompaniesDialog.tsx",
-     "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
-     "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
-     "src/components/lux/monitoring/JobDetailsSheet.tsx",
-     "src/components/lux/settings/AvatarUploader.tsx",
-     "src/hooks/useEmailTemplates.ts",
-     "src/hooks/useLushaNotifPrefs.ts",
-     "src/hooks/useRateLimit.ts",
-     "src/hooks/useRevelarDecisor.ts",
-     "src/lib/__tests__/consoleDeErro.test.ts",
-     "src/lib/consoleDeErro.ts",
-     "src/lib/graficosParaPDF.ts",
-     "src/lib/orgErrorHandler.ts",
-     "src/lib/reportarErro.ts",
-     "src/lib/reportarErroNoNavegador.ts",
-     "src/pages/SurveyResponse.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -176531,14 +176533,6 @@
     3
    ],
    [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    3
-   ],
-   [
-    "src/components/lux/CompaniesView.tsx",
-    3
-   ],
-   [
     "package-lock.json",
     3
    ],
@@ -176547,23 +176541,15 @@
     3
    ],
    [
-    "src/components/lux/WorkflowsView.tsx",
-    2
-   ],
-   [
     "supabase/functions/_shared/workflow-steps.ts",
     2
    ],
    [
-    "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
+    "src/components/lux/LushaIntelligenceView.tsx",
     2
    ],
    [
     "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx",
-    2
-   ],
-   [
-    "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts",
     2
    ],
    [
@@ -176588,6 +176574,22 @@
    ],
    [
     "src/lib/contactTimeline.ts",
+    2
+   ],
+   [
+    "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
+    2
+   ],
+   [
+    ".github/workflows/edge-functions-deploy.yml",
+    2
+   ],
+   [
+    "src/components/lux/CompaniesView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/CompanyFilters.tsx",
     2
    ]
   ]
