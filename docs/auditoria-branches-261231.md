@@ -34,10 +34,14 @@ A pedido do dono, as 124 branches excluídas foram conferidas de novo, agora lin
 | ------------------------------------ | ------------------------------------------------------------------------------- | --- |
 | Histórico do contato                 | regressão: a tela passou a usar uma versão mais pobre do histórico              | 977 |
 | Tela da Lusha (E109/E110)            | cartão, histórico e avisos prontos e testados, sem nenhum import                | 978 |
-| Modelo de cadência (E041)            | fora da lista de modelos e com campos que o motor não lê                        | 979 |
-| Filtro da automação depois da espera | a retomada voltava a atingir empresas já descartadas; achado ao testar o modelo | 980 |
+| Modelo de cadência (E041)            | fora da lista de modelos e com campos que o motor não lê                        | 985 |
+| Filtro da automação depois da espera | a retomada voltava a atingir empresas já descartadas; achado ao testar o modelo | 985 |
 | Receita por canal (E104)             | sem WhatsApp/SMS e, com dados reais, sem as campanhas                           | 981 |
 | Botão de buscar avaliações           | existia, mas nenhuma tela passava a ação                                        | 982 |
+| E-mail da automação                  | só a primeira empresa recebia, e o motor não olhava quem respondeu              | 985 |
+| Sincronização com o HubSpot          | contava como atualizada empresa sem correspondente no LUX                       | 984 |
+
+Segunda conferência, por script, em todas as branches excluídas (não por amostra): cada função, tipo, tabela, rota, chamada, arquivo novo e texto de tela acrescentado foi procurado na `main` e nas PRs acima. Sobraram 22 nomes, 8 arquivos e 23 textos sem correspondência literal. Conferidos um a um, todos têm equivalente com outro nome ou outra redação (ex.: `aoTeclarAbrir` virou `tecladoComoBotao`, `useWarmupProgresso` virou `useWarmupState`, `registrarAviso` virou `reportarErroNoNavegador`).
 
 Testes que só existiam nas branches excluídas e voltaram, adaptados à tela atual: `CompaniesMapView.centro.test.tsx` (centro do raio, da `arquivo/261231/pr828`) e a recusa da exclusão em `DealTasksPanel.test.tsx`.
 
