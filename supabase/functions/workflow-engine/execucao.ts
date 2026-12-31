@@ -687,6 +687,7 @@ export async function executarWorkflow(
       // a Places API entrega o mesmo dado. Sem isto o job morria em `failed`,
       // o enrich nao encontrava nada e o run terminava com 0 empresas.
       let viaPlaces = false;
+      let gravadasNoJob = 0;
       if (!externalId && scrapeJobId) {
         const lugares = await fetchPlacesResults(
           keywords,
@@ -722,6 +723,7 @@ export async function executarWorkflow(
           for (const g of gravadas ?? []) {
             if (g.company_id) touchedCompanyIds.add(g.company_id as string);
           }
+          gravadasNoJob = saved;
           log.info("scrape_places_fallback", { saved, keywords });
         }
       }
@@ -738,7 +740,12 @@ export async function executarWorkflow(
           .update({
             external_id: externalId,
             status: externalId ? (viaPlaces ? "completed" : "running") : "failed",
-            ...(viaPlaces ? { completed_at: new Date().toISOString() } : {}),
+            ...(viaPlaces
+              ? {
+                  results_count: gravadasNoJob,
+                  completed_at: new Date().toISOString(),
+                }
+              : {}),
           })
           .eq("id", scrapeJobId);
       }
@@ -875,6 +882,11 @@ export async function executarWorkflow(
               );
             }
 
+            await supabase
+              .from("scrape_jobs")
+              .update({ results_count: saved })
+              .eq("id", job.id);
+
             enrichedCount += saved;
             continue;
           }
@@ -896,6 +908,8 @@ export async function executarWorkflow(
               .split(",")
               .map((h: string) => h.trim().replace(/"/g, ""));
 
+            // So deste job: `enrichedCount` acumula os jobs anteriores do laco.
+            let gravadasDoJob = 0;
             const batchCompanies: Record<string, unknown>[] = [];
             const batchRawData: Record<string, string>[] = [];
 
@@ -963,7 +977,8 @@ export async function executarWorkflow(
                   log.error("bulk_results_insert_failed", {
                     error: resError.message,
                   });
-                enrichedCount += insertedCompanies.length;
+                gravadasDoJob = insertedCompanies.length;
+                enrichedCount += gravadasDoJob;
                 for (const c of insertedCompanies)
                   touchedCompanyIds.add(c.id as string);
               }
@@ -971,7 +986,7 @@ export async function executarWorkflow(
 
             await supabase
               .from("scrape_jobs")
-              .update({ results_count: enrichedCount })
+              .update({ results_count: gravadasDoJob })
               .eq("id", job.id);
           } catch (err) {
             log.error("step_enrich_download_error", {
