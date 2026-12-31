@@ -21,6 +21,7 @@ e2e/dlq-web-smoke.spec.ts|exige Supabase local com HIKER_MOCK_MODE e o worker da
 e2e/instagram-dlq-replay.spec.ts|exige Supabase local + mock do worker (nunca chama o Instagram de verdade)
 e2e/instagram-worker-smoke.spec.ts|exige Supabase local + mock do worker
 e2e/oracle-v2.spec.ts|exige sessao real (E2E_TEST_EMAIL); depende da semente local da E166
+e2e/oracle-decisor-flow.spec.ts|exige sessao real (E2E_TEST_EMAIL/E2E_TEST_PASSWORD) e a funcao oracle-decide com chave real; nao roda no Supabase local sem isso
 "
 
 falhas=0
