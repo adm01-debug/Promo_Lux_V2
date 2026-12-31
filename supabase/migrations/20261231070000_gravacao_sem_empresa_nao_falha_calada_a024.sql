@@ -50,7 +50,9 @@ SECURITY DEFINER
 SET search_path TO 'public'
 AS $function$
 DECLARE
-  v_org uuid;
+  v_org    uuid;
+  v_pai_id uuid;
+  v_linha  jsonb;
 BEGIN
   IF NEW.organization_id IS NOT NULL THEN
     RETURN NEW;
@@ -63,15 +65,18 @@ BEGIN
   END IF;
 
   -- 2o: empresa da linha-pai (cron, service_role, API publica).
+  -- Le-se a linha inteira como json para que a funcao rode em qualquer tabela,
+  -- mesmo nas que nao tem o campo do pai (ex.: automation_alerts).
+  v_linha := to_jsonb(NEW);
   IF TG_TABLE_NAME = 'deal_predictions' THEN
-    SELECT d.organization_id INTO v_org FROM public.deals d WHERE d.id = NEW.deal_id;
+    v_pai_id := (v_linha ->> 'deal_id')::uuid;
+    SELECT d.organization_id INTO v_org FROM public.deals d WHERE d.id = v_pai_id;
   ELSIF TG_TABLE_NAME = 'lead_scores' THEN
-    SELECT s.organization_id INTO v_org FROM public.stakeholders s WHERE s.id = NEW.stakeholder_id;
+    v_pai_id := (v_linha ->> 'stakeholder_id')::uuid;
+    SELECT s.organization_id INTO v_org FROM public.stakeholders s WHERE s.id = v_pai_id;
   ELSIF TG_TABLE_NAME = 'job_exports' THEN
-    SELECT j.organization_id INTO v_org FROM public.scrape_jobs j WHERE j.id = NEW.job_id;
-  ELSIF TG_TABLE_NAME = 'automation_alerts' THEN
-    -- automation_alerts nasce do motor de fluxos, dentro da execucao.
-    v_org := NULL;
+    v_pai_id := (v_linha ->> 'job_id')::uuid;
+    SELECT j.organization_id INTO v_org FROM public.scrape_jobs j WHERE j.id = v_pai_id;
   END IF;
 
   NEW.organization_id := v_org;
