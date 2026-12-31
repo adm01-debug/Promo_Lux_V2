@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e8560a976f26ece4b50bef59efb5eadb06a12f9a` (2026-12-30T22:21:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `68ba501793f9756bd1a718a018cf00a8478f5697` (2026-12-31T02:21:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -302,7 +302,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:34, supabase/functions/_shared/__tests__/lusha-client.test.ts:37
 
 ## Grafo de código (graphify)
-- 13885 nós · 30517 arestas · 1202 comunidades · grafo do commit `e8560a97`
+- 13885 nós · 30517 arestas · 1202 comunidades · grafo do commit `68ba5017`
 - comunidades maiores: @tanstack/react-query (310), lucide-react (276), button.tsx (262), cn (193), ref_node_fs (184), corsPara (183), vitest (152), react (123), OrgViolationsView.tsx (119), fetchComPrazo (117), public-api/index.ts (114), tooltip.tsx (101)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -447,6 +447,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-31 `68ba501` chore(deps): sobe @hookform/resolvers para o patch 7.0.41 (#957)
 - 2026-12-30 `e8560a9` chore(deps): supabase-js 2.121.0, lucide-react 1.97.0 e mcp-js 3.7.3 fixo (#956)
 - 2026-12-30 `6a59518` resgate: E180 (ROPA/LGPD) e E101 sobre a main atual, sem perder o plano (#948)
 - 2026-12-31 `af02d46` fix(ci): validação de migration cancela o run anterior em vez de empilhar (#878)
@@ -461,7 +462,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `d24012a` fix(e047): erro técnico do banco não chega cru à tela (#935)
 - 2026-12-30 `1213710` test(e091): resgata prova de que a exclusão de tarefa pergunta antes (#934)
 - 2026-12-30 `7c98d29` chore: atualiza o grafo do Graphify [auto] (#930)
-- 2026-12-30 `bd96289` fix(edge): import repetido derrubava o boot de sete funcoes (#929)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e8560a976f26ece4b50bef59efb5eadb06a12f9a",
+  "sha": "68ba501793f9756bd1a718a018cf00a8478f5697",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 01:24 UTC",
+  "generated_at": "2026-12-31 05:22 UTC",
   "files_total": 2300,
   "code_files": 1982,
   "code_lines": 283526
@@ -174739,10 +174739,20 @@
   }
  },
  "git": {
-  "sha": "e8560a976f26ece4b50bef59efb5eadb06a12f9a",
+  "sha": "68ba501793f9756bd1a718a018cf00a8478f5697",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "68ba501",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore(deps): sobe @hookform/resolvers para o patch 7.0.41 (#957)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "e8560a9",
     "date": "2026-12-30",
@@ -175239,32 +175249,28 @@
      "supabase/functions/cnpj-enrich-worker/index.ts",
      "supabase/functions/cnpj-enrich/index.ts"
     ]
-   },
-   {
-    "sha": "4eb3a68",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(monitoring): cancelar e tentar novamente chegam à busca real (E039) (#889)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/lux/monitoring/JobDetailsSheet.tsx",
-     "src/components/lux/monitoring/__tests__/JobDetailsSheet.botoes.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    22
+    21
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    9
+    8
+   ],
+   [
+    "package-lock.json",
+    3
+   ],
+   [
+    "package.json",
+    3
    ],
    [
     "src/components/lux/monitoring/JobDetailsSheet.tsx",
-    4
+    3
    ],
    [
     "src/components/lux/LushaIntelligenceView.tsx",
@@ -175303,19 +175309,7 @@
     3
    ],
    [
-    "package-lock.json",
-    2
-   ],
-   [
-    "package.json",
-    2
-   ],
-   [
     "src/components/lux/CompaniesView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/monitoring/__tests__/JobDetailsSheet.botoes.test.tsx",
     2
    ],
    [
@@ -175332,6 +175326,10 @@
    ],
    [
     "supabase/functions/error-report/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
     2
    ]
   ]
