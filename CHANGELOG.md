@@ -27,9 +27,16 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **Dependencias em dia**: `@supabase/supabase-js` 2.121.0, `lucide-react` 1.97.0 e `@lovable.dev/mcp-js` 3.7.3 (fixado exato, porque o bundle do MCP grava a versao instalada). PR #955.
 - **Arquivos de desfazer das entregas 936/937/938**: toda entrega de banco passa a ter o seu `supabase/volta/<migration>.volta.sql`, que devolve o estado anterior. E101 devolve `company_facet_counts` (corpo idêntico, conferido por `md5(pg_get_functiondef)`), E193 devolve `read_login_attempts` de 4 argumentos com o `EXECUTE` de `anon` (idem), e o resgate 867/868/869/898 devolve as 11 migrations (E011, E014, E018, E034, E021, E022, E132, E145, E148, E169, E177): as 5 colunas `organization_id` voltam a aceitar nulo, `notifications_type_check` volta com a lista original e as 37 policies removidas voltam com o texto de origem.
 - **E124**: o guard de autenticação passa a provar a matriz de permissões por papel na prática (7 casos, C1–C7) — cada papel só escreve o que a matriz manda, e o teste reprova quando a policy quebra a regra.
 - **E109**: tempo real passa a ser privado de verdade (`config.private: true`) nos 8 canais — 5 de usuário e 3 de organização; a verificação antirrobô do login agora aparece dentro do formulário, não atrás do cartão em 3D.
+### Corrigido
+- **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.
+- **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #897.
+- **Desfazer em vez de so excluir**: a exclusao de tarefa do negocio ganhou a opcao de desfazer. PR #895.
+- **Empresas sem CNPJ e contagem por operador**: a contagem de empresas sem CNPJ passou a agrupar por operador e o historico do contato ganhou a gaveta nova. PR #863.
+- **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
 
 - **Quatro worktrees de agentes recuperadas**: o desfazer de tarefa voltou a devolver a promessa, o motor de automacao passou a executar os passos do editor, a conferencia semanal de producao ganhou workflow e inventario proprios, e o painel do Oraculo foi dividido em componentes (busca, lista e tipos). Nenhum trabalho de agente ficou perdido. PR #940.
 - **E197** (I07-11): erro técnico do navegador deixa de vazar em produção. Novo `src/lib/consoleDeErro.ts` (`avisarNoConsole`) escreve no console só em desenvolvimento e, em produção, envia para a edge `error-report` sem dado pessoal. Aplicado em Workflows (6), Lusha (3), limite de tentativas (1), importação de empresas, detalhe de rotina, tratamento de erro da organização, PDF, pesquisa, preferências de notificação, revelação de decisor e modelos de e-mail. `main.tsx` já enviava; `validarEnv.ts` mantém o console porque é a mensagem de configuração que sem ele vira tela branca.
@@ -41,6 +48,7 @@ sem tocar no CHANGELOG.
 - **Erro tecnico do banco nao chega cru a tela**: o painel de erro de dados e mais 29 telas passam a mostrar a mensagem em portugues no lugar do texto tecnico (`permission denied for table ...`, `Forbidden`, `Failed to fetch`); texto sem traducao conhecida continua aparecendo como veio (E047). PR #935.
 - **Sete funcoes de integracao voltam a subir**: `webhook-dispatcher`, `hubspot-sync`, `lead-score-ai`, `email-writer-bulk`, `oracle-push-crm`, `salesforce-sync` e `pipedrive-sync` tinham o mesmo import declarado duas vezes, o que derrubava o boot (`503 BOOT_ERROR`) e deixava o envio de webhooks parado com o cron rodando a cada minuto. O lint de functions passa a reprovar import de valor repetido. PR #925.
 - **Visibilidade por registro volta atras sem dor**: o arquivo de desfazer da mudanca de visibilidade permite reverter em um comando. PR #924.
+- **Validação de migration não empilha mais**: PR e push passam a cancelar o run anterior do mesmo grupo (o apply manual continua serializado, sem cancelamento, porque duas aplicações no mesmo banco corrompem `supabase_migrations.schema_migrations`). Fim dos runs presos em `pending` com 0 jobs. PR #878.
 - **Motor de automacao executa na ordem certa**: a fase do workflow passa a resolver corretamente a ordem dos passos em vez de pular etapas. Correcao do motor de automacao (E040). PR #922.
 - **Visibilidade de negocio volta atras sem dor**: o arquivo de desfazer da visibilidade por registro permite reverter em um comando. PR #924.
 - **Erro da funcao do servidor aparece no painel de erro**: a edge passou a registrar a falha com origem `edge`, a funcao e o codigo HTTP, usando o trace id da requisicao; o painel deixa de depender do rastro solto no log e o coletor nao dispara a si mesmo. PR #918.
@@ -79,6 +87,7 @@ sem tocar no CHANGELOG.
 - **Vendas e telas**: transferência de campanhas antes de remover membro, dono da organização travado e telas atualizando ao vivo. PR #860.
 
 ### Adicionado
+- **Empresas sem CNPJ, LGPD e contrato Singu**: filtro "Empresas sem CNPJ" na lista (a ficha avisa que falta), aviso de dados pessoais e ropa de operadores, contrato de sincronizacao com o Singu e as rotinas de acompanhamento (E101, E182, E184, E180, E181, E097). PR #863.
 - **Busca da Lusha usa um único cliente**: a busca avulsa e o Oráculo compartilham URL, cabeçalho, prazo e tratamento de erro, então correção num vale para o outro. PR #900.
 - **Filtro "Empresas sem CNPJ"**: a lista mostra só as empresas cujo cadastro ainda não tem CNPJ (as que a rotina diária nunca reenfileira), e a ficha avisa que falta o CNPJ. PR #PR101.
 - **Filtro "Empresas sem CNPJ"**: a lista mostra só as empresas cujo cadastro ainda não tem CNPJ (as que a rotina diária nunca reenfileira), e a ficha avisa que falta o CNPJ. PR #897.

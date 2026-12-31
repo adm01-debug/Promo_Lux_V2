@@ -79,7 +79,13 @@ concurrency:
   # `supabase_migrations.schema_migrations`. Push/PR não aplicam nada, então
   # usam o grupo `validacao` e não ficam presos atrás de um apply manual.
   group: db-migrations-${{ github.event_name == 'workflow_dispatch' && inputs.environment || 'validacao' }}
-  cancel-in-progress: false
+  # Na validação (push/PR) o run mais novo substitui o anterior: nada é
+  # aplicado em banco, e deixar o antigo vivo só empilha runs que disputam o
+  # mesmo grupo. Isso já causou `pending` com 0 jobs (52445328267) e, no
+  # histórico, runs 45483069837/45482589084. O apply manual continua
+  # serializado (`cancel-in-progress: false`), porque duas aplicações no mesmo
+  # banco corrompem `supabase_migrations.schema_migrations`.
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 jobs:
   # -------------------------------------------------------------------------

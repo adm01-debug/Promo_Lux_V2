@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { getActiveOrgId } from "@/integrations/supabase/withOrg";
+import { reportarErroNoNavegador } from "./reportarErroNoNavegador";
 
 /**
  * E177: grava em `audit_logs` quem baixou qual planilha e quantas linhas (nunca o
@@ -7,7 +8,7 @@ import { getActiveOrgId } from "@/integrations/supabase/withOrg";
  */
 export function registrarExportacao(arquivo: string, linhas?: number): void {
   const falhou = (erro: unknown) =>
-    console.warn("registrarExportacao: download nao registrado", erro);
+    reportarErroNoNavegador("registrarExportacao: download nao registrado", erro);
   try {
     const orgId = getActiveOrgId();
     if (!orgId) return;
