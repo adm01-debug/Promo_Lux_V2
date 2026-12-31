@@ -539,6 +539,21 @@
       "reason": "Remove do projeto as edge functions listadas em supabase/functions/retired.txt (o deploy roda sem --prune, então o repo não é a fonte do que está publicado). Roda no workflow functions-retirement.yml, no Environment production. O dispatcher não executa esta operação."
     },
     {
+      "id": "fn-boot",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-functions-boot.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-functions-boot.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Chama cada edge function em produção com OPTIONS (sem chave, só leitura) e falha com o nome da que não inicia. Roda no fim do workflow edge-functions-deploy.yml e todo dia no production-smoke.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "fn-orphans",
       "kind": "legacy",
       "files": [

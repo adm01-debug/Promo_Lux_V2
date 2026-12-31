@@ -77,6 +77,7 @@ Os registros `legacy` abaixo preservam ferramentas anteriores e seus chamadores;
 | `scripts/check-fila-sem-duplicata.sh`               | `sh scripts/check-fila-sem-duplicata.sh`                    | automation.config.json, package.json, workflow db-migrations                                |
 | `scripts/check-function-grants.sh`                  | `sh scripts/check-function-grants.sh`                       | automation.config.json, package.json, workflow ci, workflow db-migrations                   |
 | `scripts/check-functions-lint.sh`                   | `sh scripts/check-functions-lint.sh`                        | automation.config.json, workflow edge-functions-deploy                                      |
+| `scripts/check-functions-boot.sh`                   | `sh scripts/check-functions-boot.sh`                        | automation.config.json, workflow edge-functions-deploy, workflow production-smoke           |
 | `scripts/check-functions-orphans.sh`                | `sh scripts/check-functions-orphans.sh`                     | automation.config.json, workflow functions-retirement                                       |
 | `scripts/check-hardcoded-secrets.sh`                | `sh scripts/check-hardcoded-secrets.sh`                     | automation.config.json, workflow ci                                                         |
 | `scripts/check-migration-drift.sh`                  | `sh scripts/check-migration-drift.sh`                       | automation.config.json, workflow db-migrations                                              |
