@@ -29,10 +29,14 @@ export async function registrarDownload({ tela, linhas }: RegistroDeExportacao):
   // dado dela vazando, porque a tela também não carrega dado sem empresa.
   if (!orgId) return;
   try {
+    const linhasValidas =
+      typeof linhas === "number" && Number.isFinite(linhas) ? Math.max(0, Math.trunc(linhas)) : undefined;
     const { error } = await supabase.rpc("registrar_exportacao", {
       _org_id: orgId,
       _tela: tela,
-      _linhas: typeof linhas === "number" && Number.isFinite(linhas) ? Math.max(0, Math.trunc(linhas)) : null,
+      // `undefined` deixa o parâmetro no padrão do banco (null = desconhecida).
+      // O cliente tipado do Supabase não aceita `null` explícito aqui.
+      _linhas: linhasValidas,
     });
     if (error) avisarNoConsole("query", "registrar_exportacao", error);
   } catch (e) {

@@ -45,11 +45,11 @@ describe("registrarDownload (E177)", () => {
     expect(rpc).not.toHaveBeenCalled();
   });
 
-  it("manda null quando a quantidade de linhas é desconhecida ou inválida", async () => {
+  it("deixa o parâmetro de linhas no padrão do banco quando é desconhecido ou inválido", async () => {
     rpc.mockResolvedValue({ error: null });
     await registrarDownload({ tela: "x" });
-    expect(rpc.mock.calls[0][1]._linhas).toBeNull();
+    expect(rpc.mock.calls[0][1]._linhas).toBeUndefined();
     await registrarDownload({ tela: "x", linhas: Number.NaN });
-    expect(rpc.mock.calls[1][1]._linhas).toBeNull();
+    expect(rpc.mock.calls[1][1]._linhas).toBeUndefined();
   });
 });
