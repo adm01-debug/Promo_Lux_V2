@@ -2000,10 +2000,10 @@
    "src/hooks/useRealtimeScrapeJobs.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/api/execucoes.ts",
    "src/lib/csv.ts",
    "src/lib/jobReportCsv.ts",
-   "src/lib/monitoringJobStatus.ts",
-   "src/lib/write-guard.ts"
+   "src/lib/monitoringJobStatus.ts"
   ],
   "src/components/lux/monitoring/IncidentsPanel.tsx": [
    "src/components/lux/DataError.tsx",
@@ -2065,12 +2065,13 @@
    "src/components/ui/sheet.tsx",
    "src/components/ui/tabs.tsx",
    "src/contexts/active-org-context.ts",
+   "src/contexts/auth-context.ts",
    "src/hooks/use-toast.ts",
    "src/hooks/useRealtimeJobDetails.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
-   "src/lib/api/gmaps.ts",
+   "src/lib/api/execucoes.ts",
    "src/lib/consoleDeErro.ts",
    "src/lib/jobReportCsv.ts",
    "src/lib/mensagensDeErro.ts",
@@ -2703,8 +2704,15 @@
    "src/lib/companyTimeline.ts",
    "src/lib/contactTimeline.ts"
   ],
+  "src/components/lux/stakeholders/ContactHistory.tsx": [
+   "src/components/lux/company-detail/timeline.tsx",
+   "src/components/ui/badge.tsx",
+   "src/hooks/useContactTimeline.ts",
+   "src/lib/contactTimeline.ts"
+  ],
   "src/components/lux/stakeholders/StakeholderCard.tsx": [
    "src/components/lux/icons/LinkedinIcon.tsx",
+   "src/components/lux/stakeholders/ContactHistory.tsx",
    "src/components/lux/stakeholders/stakeholder-utils.ts",
    "src/components/ui/badge.tsx",
    "src/lib/tecladoDeBotao.ts",
@@ -3024,7 +3032,6 @@
   ],
   "src/hooks/useContactTimeline.ts": [
    "src/integrations/supabase/withOrg.ts",
-   "src/lib/companyTimeline.ts",
    "src/lib/contactTimeline.ts"
   ],
   "src/hooks/useDashboardData.ts": [
@@ -3488,6 +3495,12 @@
   ],
   "src/lib/api/enrichmentCost.ts": [
    "src/integrations/supabase/client.ts"
+  ],
+  "src/lib/api/execucoes.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/api/gmaps.ts",
+   "src/lib/write-guard.ts"
   ],
   "src/lib/api/gmaps.ts": [
    "src/integrations/supabase/client.ts"

@@ -7,7 +7,7 @@
    "src/pages (15)"
   ],
   "componentes": [
-   "src/components (313)",
+   "src/components (314)",
    "src/pages (15)",
    "src/contexts (3)"
   ],
@@ -17,12 +17,12 @@
    "src/contexts (3)"
   ],
   "servicos_logica": [
-   "src/lib (101)",
+   "src/lib (102)",
    "src/contexts (3)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (447)",
+   "co-localizado (__tests__) (449)",
    "co-localizado (*.test) (29)",
    "e2e/ (19)"
   ],
@@ -34,7 +34,7 @@
    "scripts/inventario (5)"
   ],
   "docs": [
-   "docs (30)",
+   "docs (31)",
    "(raiz) (6)"
   ]
  },
@@ -47,7 +47,7 @@
  },
  "barrels_index": 0,
  "extensao_componentes": [
-  ".tsx (334)"
+  ".tsx (335)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "resgate: E180 (ROPA/LGPD) e E101 sobre a main atual, sem perder o plano (#948)",
    "fix(ci): validação de migration cancela o run anterior em vez de empilhar (#878)",
    "docs(garimpo): inventario da onda 1 nas 6 fontes + religa o dialogo de preferencias orfao (#953)",
    "fix(deps): sobe ws e js-yaml que quebram o portao de auditoria (#954)",
-   "fix(banco): arquivos de desfazer das entregas 936, 937 e 938 (#951)",
-   "fix(banco): desfazer da E156 no lugar que a CI confere (#952)"
+   "fix(banco): arquivos de desfazer das entregas 936, 937 e 938 (#951)"
   ]
  },
  "pr_template": null,

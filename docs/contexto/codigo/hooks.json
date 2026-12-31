@@ -231,7 +231,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 50,
+   "usado_por": 51,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/CampaignsView.tsx",
@@ -248,6 +248,7 @@
     "src/components/lux/integrations/EmailAccountsPanel.tsx",
     "src/components/lux/lusha/OracleV2Panel.tsx",
     "src/components/lux/monitoring/ExecucoesTab.tsx",
+    "src/components/lux/monitoring/JobDetailsSheet.tsx",
     "src/components/lux/onboarding/BoasVindasMembro.tsx",
     "src/components/lux/organizations/TeamsSection.tsx",
     "src/components/lux/permissions/SoAdminDaPlataforma.tsx",
@@ -261,8 +262,7 @@
     "src/hooks/useChangelog.ts",
     "src/hooks/useConsentimento.ts",
     "src/hooks/useDashboardData.ts",
-    "src/hooks/useDashboardLayout.ts",
-    "src/hooks/useDealPredictions.ts"
+    "src/hooks/useDashboardLayout.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -1225,7 +1225,7 @@
    "hooks_exportados": [
     "useContactTimeline"
    ],
-   "linhas": 188,
+   "linhas": 200,
    "dominio": "hooks",
    "tabelas": [
     "campaign_events",
@@ -1240,10 +1240,11 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/lux/StakeholderFinderView.tsx",
-    "src/components/lux/stakeholders/ContactHistorico.tsx"
+    "src/components/lux/stakeholders/ContactHistorico.tsx",
+    "src/components/lux/stakeholders/ContactHistory.tsx"
    ],
    "coberto_por_testes": 0
   },

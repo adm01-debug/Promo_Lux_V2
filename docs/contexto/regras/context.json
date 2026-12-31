@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "af02d46a22f82f7e8e123b914657cfdc75f2fe10",
+  "sha": "6a5951826a26b6ef1eb4dbae049ca2d930ff9db5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 00:11 UTC",
-  "files_total": 2293,
-  "code_files": 1977,
-  "code_lines": 282507
+  "generated_at": "2026-12-31 00:52 UTC",
+  "files_total": 2300,
+  "code_files": 1982,
+  "code_lines": 283526
  },
  "version": "1.3.2",
- "facts_hash": "fb5b0cd10829995e",
+ "facts_hash": "3a0c540b35f307e5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,9 +306,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 880,
-   ".sql": 557,
-   ".tsx": 490,
+   ".ts": 881,
+   ".sql": 558,
+   ".tsx": 493,
    ".mjs": 37,
    ".py": 7,
    ".js": 5,
@@ -31920,6 +31920,7 @@
    "supabase/migrations/20261227134015_descreve_3_tabelas_e_2_visoes_e148.sql",
    "supabase/migrations/20261227134016_realtime_publica_tabelas_da_tela_e035.sql",
    "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql",
+   "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql",
    "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql",
    "supabase/tests/e124_matriz_por_papel.sql",
    "supabase/tests/status_page_incidente_publico.sql",
@@ -43954,6 +43955,22 @@
     "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "company_facet_counts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "company_facet_counts",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "read_login_attempts",
@@ -45912,6 +45929,7 @@
      "instagram-connection-status",
      "instagram-worker-health",
      "qa-ingest-run",
+     "scrape-queue-worker",
      "vault-cookie-health"
     ],
     "rpc_transitive": [
@@ -45952,7 +45970,7 @@
      "source_quality_report",
      "transferir_propriedade"
     ],
-    "deps_count": 157
+    "deps_count": 158
    },
    {
     "path": "",
@@ -48676,7 +48694,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 511,
+  "components_count": 514,
   "hooks": [
    {
     "name": "useContacts",
@@ -50012,8 +50030,8 @@
   },
   {
    "module": "src/components",
-   "files": 511,
-   "lines": 83236,
+   "files": 514,
+   "lines": 83756,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50050,7 +50068,6 @@
     "queue_sla_history",
     "retry_policy_advisories",
     "scrape_jobs",
-    "scrape_queue",
     "scrape_results",
     "sla_alert_history",
     "sla_alert_settings",
@@ -50275,7 +50292,7 @@
   {
    "module": "src/hooks",
    "files": 176,
-   "lines": 21788,
+   "lines": 21800,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -50404,7 +50421,7 @@
     "useConfirm.tsx: ConfirmProvider",
     "useConfirmarAcao.ts: useConfirmarAcao",
     "useConsentimento.ts: FINALIDADES, Finalidade, StatusConsentimento, FINALIDADE_LABEL, BASE_LEGAL_LABEL, ORIGEM_LABEL",
-    "useContactTimeline.ts: HistoricoDoContato, useContactTimeline",
+    "useContactTimeline.ts: HistoricoDoContato, ContatoTimeline, useContactTimeline",
     "useDashboardData.ts: DashboardStats, useDashboardStats, RecentCompany, ActivityItem, useRecentActivity",
     "useDashboardLayout.ts: DashboardWidget, useDashboardLayout",
     "useDashboardSparklines.ts: SeriesDoPainel, CHAVE_SERIES_DO_PAINEL, DIAS_DA_SERIE, useDashboardSparklines",
@@ -50586,14 +50603,15 @@
   },
   {
    "module": "src/lib",
-   "files": 176,
-   "lines": 17024,
+   "files": 177,
+   "lines": 17436,
    "tables": [
     "campaigns",
     "companies",
     "enrichment_provider_pricing",
     "lusha_contacts",
     "scrape_jobs",
+    "scrape_queue",
     "workflows"
    ],
    "exports": [
@@ -50608,10 +50626,10 @@
     "cnpj.ts: normalizeCnpj, formatCnpj, isValidCnpj",
     "cnpjEnrichPatch.ts: EmpresaEnriquecivel, camposDoEnriquecimento",
     "cohort.ts: EmpresaDaCoorte, EventoDaCoorte, EventoConversao, LinhaDeCoorte, mesDaCoorte, mesesDeDiferenca",
-    "companyFacets.ts: ContagemDeValor, ContagensDeEmpresas, LinhaDeEmpresa, lerContagens, contagensDeLinhas, comoFacetas",
+    "companyFacets.ts: ContagemDeValor, ContagensDeEmpresas, LinhaDeEmpresa, soDigitos, lerContagens, contagensDeLinhas",
     "companyTimeline.ts: CompanyTimelineEntry, FonteTimeline, EVENTO_CAMPANHA, montarTimeline",
     "consoleDeErro.ts: avisarNoConsole",
-    "contactTimeline.ts: TOQUE_LABEL, CONSENTIMENTO_LABEL, FonteTimelineContato, cortaTexto, montarTimelineDoContato, ultimoContato",
+    "contactTimeline.ts: FINALIDADE_CONSENTIMENTO, TOQUE_LABEL, CONSENTIMENTO_LABEL, STATUS_CONSENTIMENTO, FonteTimelineContato, cortaTexto",
     "contentRecommendation.ts: DealStageKind, ContentCandidate, ContentTarget, ContentRecommendation, CATEGORIAS_POR_ETAPA, faixaDaEtapa",
     "csv-import.ts: COMPANY_IMPORT_FIELDS, CompanyImportField, normalizeHeader, suggestMapping, decodeCsv, CsvDelimiter",
     "csv.ts: CsvValue, buildCsv, downloadCsv",
@@ -50756,7 +50774,7 @@
   {
    "module": "src/pages",
    "files": 20,
-   "lines": 3555,
+   "lines": 3561,
    "tables": [
     "automation_alerts",
     "email_accounts",
@@ -51123,8 +51141,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 523,
-   "lines": 49027,
+   "files": 524,
+   "lines": 49096,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -52657,6 +52675,7 @@
      "src/components/lux/monitoring/ExecucoesTab.tsx",
      "src/components/lux/monitoring/JobDetailsSheet.tsx",
      "src/hooks/useScrapeQueueJobs.ts",
+     "src/lib/api/execucoes.ts",
      "src/lib/exportAnalyticsPDF.ts",
      "src/lib/exportAnalyticsXLSX.ts",
      "src/lib/mcp/tools/list-scrape-jobs.ts",
@@ -52668,16 +52687,15 @@
      "supabase/functions/scrape-queue-worker/index.ts",
      "supabase/functions/workflow-engine/execucao.ts"
     ],
-    "update": [
-     "src/components/lux/monitoring/ExecucoesTab.tsx",
-     "src/components/lux/monitoring/JobDetailsSheet.tsx",
-     "supabase/functions/gmaps-proxy/index.ts",
-     "supabase/functions/scrape-queue-worker/index.ts",
-     "supabase/functions/workflow-engine/execucao.ts"
-    ],
     "delete": [
      "src/components/lux/monitoring/JobDetailsSheet.tsx",
      "supabase/functions/gmaps-proxy/index.ts"
+    ],
+    "update": [
+     "src/lib/api/execucoes.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
+     "supabase/functions/scrape-queue-worker/index.ts",
+     "supabase/functions/workflow-engine/execucao.ts"
     ],
     "insert": [
      "supabase/functions/gmaps-proxy/index.ts",
@@ -52688,12 +52706,12 @@
     ]
    },
    "scrape_queue": {
-    "ref": [
-     "src/components/lux/monitoring/JobDetailsSheet.tsx"
-    ],
     "select": [
      "src/hooks/useAutomationsMonitor.ts",
      "src/hooks/useScrapeQueue.ts"
+    ],
+    "insert": [
+     "src/lib/api/execucoes.ts"
     ]
    },
    "scrape_results": {
@@ -53299,6 +53317,7 @@
     "finalidade",
     "id",
     "origem",
+    "stakeholder_id",
     "status",
     "subject_email"
    ],
@@ -53988,6 +54007,7 @@
     "full_name",
     "hubspot_id",
     "id",
+    "last_contacted_at",
     "linkedin_url",
     "notes",
     "organization_id",
@@ -55474,6 +55494,9 @@
    ],
    "runtime-missing": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "scrape-queue-worker": [
+    "src/lib/api/execucoes.ts"
    ],
    "send-email": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -58466,11 +58489,19 @@
    },
    {
     "file": "src/components/lux/monitoring/ExecucoesTab.tsx",
+    "msg": "Entre para continuar"
+   },
+   {
+    "file": "src/components/lux/monitoring/ExecucoesTab.tsx",
     "msg": "Erro ao cancelar"
    },
    {
     "file": "src/components/lux/monitoring/ExecucoesTab.tsx",
     "msg": "Erro ao exportar"
+   },
+   {
+    "file": "src/components/lux/monitoring/ExecucoesTab.tsx",
+    "msg": "Erro ao tentar de novo"
    },
    {
     "file": "src/components/lux/monitoring/InstagramConnectionPanel.tsx",
@@ -58483,6 +58514,10 @@
    {
     "file": "src/components/lux/monitoring/InstagramEnqueuePanel.tsx",
     "msg": "Informe o alvo da coleta."
+   },
+   {
+    "file": "src/components/lux/monitoring/JobDetailsSheet.tsx",
+    "msg": "E preciso estar identificado para reenfileirar a execucao."
    },
    {
     "file": "src/components/lux/monitoring/JobDetailsSheet.tsx",
@@ -58663,6 +58698,10 @@
    {
     "file": "src/components/lux/settings/ScimPanel.tsx",
     "msg": "Org nao selecionada"
+   },
+   {
+    "file": "src/components/lux/stakeholders/ContactHistory.tsx",
+    "msg": ">\n        <AlertTriangle className="
    },
    {
     "file": "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
@@ -59231,6 +59270,14 @@
    {
     "file": "src/lib/validarEnv.ts",
     "msg": ");\n    caixa.style.cssText =\n      "
+   },
+   {
+    "file": "src/lib/api/execucoes.ts",
+    "msg": "Esta fonte não permite tentar de novo pela tela."
+   },
+   {
+    "file": "src/lib/api/execucoes.ts",
+    "msg": "Nenhuma organização ativa para reenfileirar a execução."
    },
    {
     "file": "src/lib/api/gmaps.ts",
@@ -59950,6 +59997,10 @@
    },
    {
     "file": "src/components/lux/CompaniesView.tsx",
+    "text": "E101: mesma regra do servidor - 14 digitos contam como CNPJ presente."
+   },
+   {
+    "file": "src/components/lux/CompaniesView.tsx",
     "text": "`enriched` apenas quando o provedor respondeu. Empresa sem CNPJ não é"
    },
    {
@@ -60321,6 +60372,14 @@
     "text": "configuração de IPC, regra de IP, aparelho ou sessão disparavam a mutação"
    },
    {
+    "file": "src/hooks/useContactTimeline.ts",
+    "text": "negócio e o consentimento ainda aparecem — a gaveta não pode ficar em branco"
+   },
+   {
+    "file": "src/hooks/useContactTimeline.ts",
+    "text": "e-mail gravado, e é justamente a revogação que não pode passar despercebida."
+   },
+   {
     "file": "src/hooks/useDashboardSparklines.ts",
     "text": "* Datas (YYYY-MM-DD) no fuso do negócio, da mais antiga para hoje. */"
    },
@@ -60577,6 +60636,10 @@
     "text": "empresas distintas tiveram um evento (negocio criado) no mes 0, 1, 2... apos"
    },
    {
+    "file": "src/lib/companyFacets.ts",
+    "text": "* E101: a regra de \"tem CNPJ\" e a mesma da rotina de reenfileiramento — 14"
+   },
+   {
     "file": "src/lib/companyTimeline.ts",
     "text": "* Junta as fontes numa timeline única, cortada em `limite` eventos. Datas"
    },
@@ -60590,7 +60653,15 @@
    },
    {
     "file": "src/lib/contactTimeline.ts",
-    "text": "* Não existe tabela nova: os toques de LinkedIn são atividades do negócio"
+    "text": "* Tipo de atividade do negócio, do jeito que está gravado em `deal_activities`. */"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "text": "antiga, cortada em `limite` eventos."
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "text": "Negócio aberto e fechado são linhas distintas, como na timeline da empresa:"
    },
    {
     "file": "src/lib/contentRecommendation.ts",
@@ -70335,6 +70406,11 @@
     "value": "\"/functions/v1/\""
    },
    {
+    "file": "src/lib/api/execucoes.ts",
+    "name": "FONTE_COM_CANCELAMENTO_REMOTO",
+    "value": "\"gmaps\""
+   },
+   {
     "file": "src/lib/resilience/compareReport.ts",
     "name": "IMPROVE_SUCCESS_DELTA",
     "value": "0.02"
@@ -70367,7 +70443,7 @@
    {
     "file": "src/pages/PrivacyPolicy.tsx",
     "name": "ATUALIZADA_EM",
-    "value": "\"4 de janeiro de 2027\""
+    "value": "\"27 de dezembro de 2026\""
    },
    {
     "file": "supabase/functions/_shared/api-rate-limit.ts",
@@ -73175,12 +73251,6 @@
    {
     "file": "src/components/lux/monitoring/ExecucoesTab.tsx",
     "field": "status",
-    "value": "cancelled",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/monitoring/ExecucoesTab.tsx",
-    "field": "status",
     "value": "completed",
     "kind": "compara"
    },
@@ -73284,24 +73354,6 @@
     "file": "src/components/lux/monitoring/JobDetailsSheet.tsx",
     "field": "status",
     "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/monitoring/JobDetailsSheet.tsx",
-    "field": "status",
-    "value": "cancelled",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/monitoring/JobDetailsSheet.tsx",
-    "field": "status",
-    "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/monitoring/JobDetailsSheet.tsx",
-    "field": "status",
-    "value": "queued",
     "kind": "escreve"
    },
    {
@@ -74422,26 +74474,92 @@
    },
    {
     "file": "src/lib/contactTimeline.ts",
+    "field": "tipo",
+    "value": "consent",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "field": "tipo",
+    "value": "consent",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "field": "tipo",
+    "value": "consent",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "field": "tipo",
+    "value": "consent-gap",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "field": "tipo",
+    "value": "consent-gap",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "field": "tipo",
+    "value": "consent-gap",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "field": "tipo",
+    "value": "consent-gap",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "field": "type",
+    "value": "outreach",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "field": "type",
+    "value": "engagement",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "field": "type",
+    "value": "outreach",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "field": "type",
+    "value": "opt-out",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "field": "type",
+    "value": "qualification",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "field": "type",
+    "value": "qualification",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "field": "type",
+    "value": "engagement",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
     "field": "type",
     "value": "discovery",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contactTimeline.ts",
-    "field": "type",
-    "value": "deal",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contactTimeline.ts",
-    "field": "type",
-    "value": "deal",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/lib/contactTimeline.ts",
-    "field": "type",
-    "value": "compliance",
     "kind": "escreve"
    },
    {
@@ -74452,14 +74570,8 @@
    },
    {
     "file": "src/lib/contactTimeline.ts",
-    "field": "type",
-    "value": "system",
-    "kind": "compara"
-   },
-   {
-    "file": "src/lib/contactTimeline.ts",
-    "field": "status",
-    "value": "revogado",
+    "field": "tipo",
+    "value": "consent-gap",
     "kind": "compara"
    },
    {
@@ -75042,6 +75154,24 @@
     "file": "src/lib/pipeline-funnel.ts",
     "field": "tipo",
     "value": "open",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/api/execucoes.ts",
+    "field": "status",
+    "value": "cancelled",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/api/execucoes.ts",
+    "field": "status",
+    "value": "queued",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/api/execucoes.ts",
+    "field": "status",
+    "value": "pending",
     "kind": "escreve"
    },
    {
@@ -78839,6 +78969,12 @@
     "body": "const { error } = await supabase .from(\"enrichment_provider_pricing\") .upsert( { organization_id: organizationId, provider: preco.provider, capability: preco.capability, unit_cost_usd: preco.unit_cost_usd, }, { onConflict: \"organization_id,provider,capability\" }, ); if (error) throw new Error(error.message);"
    },
    {
+    "file": "src/lib/api/execucoes.ts",
+    "name": "podeTentarDeNovo",
+    "params": "job: Pick<ExecucaoCancelavel, \"source\">,",
+    "body": "return job.source === FONTE_COM_CANCELAMENTO_REMOTO;"
+   },
+   {
     "file": "src/lib/api/gmaps.ts",
     "name": "cancelJob",
     "params": "id: string",
@@ -82383,6 +82519,34 @@
     "name": "fica silencioso com o canal conectado"
    },
    {
+    "file": "src/components/lux/__tests__/ContagemSemCnpj.test.tsx",
+    "name": "E101 — contagem exata de empresas sem CNPJ"
+   },
+   {
+    "file": "src/components/lux/__tests__/ContagemSemCnpj.test.tsx",
+    "name": "traduz o filtro para nulo ou vazio no servidor"
+   },
+   {
+    "file": "src/components/lux/__tests__/ContagemSemCnpj.test.tsx",
+    "name": "sem o filtro ligado nao toca em cnpj"
+   },
+   {
+    "file": "src/components/lux/__tests__/ContagemSemCnpj.test.tsx",
+    "name": "mostra a contagem EXATA vinda da RPC, nao a das 20 linhas da pagina"
+   },
+   {
+    "file": "src/components/lux/__tests__/ContagemSemCnpj.test.tsx",
+    "name": "sem contagem da RPC usa as linhas em vez de mostrar zero"
+   },
+   {
+    "file": "src/components/lux/__tests__/ContagemSemCnpj.test.tsx",
+    "name": "entra no contador de filtros ativos ao ser ligado"
+   },
+   {
+    "file": "src/components/lux/__tests__/ContagemSemCnpj.test.tsx",
+    "name": "sem a prop o botao nao aparece (tela que nao pediu nao muda)"
+   },
+   {
     "file": "src/components/lux/__tests__/ContagensDeFiltros.test.tsx",
     "name": "A-106 — contagens dos filtros vêm do banco"
    },
@@ -83704,7 +83868,7 @@
    },
    {
     "file": "src/components/lux/company-detail/timeline.test.tsx",
-    "name": "cobre os sete tipos que o banco emite"
+    "name": "cobre os tipos que o banco emite mais os de consentimento"
    },
    {
     "file": "src/components/lux/company-detail/tabs/__tests__/ContactsTab.a11y.test.tsx",
@@ -84611,6 +84775,22 @@
     "name": "confirmar apaga a execucao"
    },
    {
+    "file": "src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx",
+    "name": "JobDetailsSheet — cancelar e tentar de novo (E039 / A-087)"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx",
+    "name": "interromper uma busca de mapas chama o cancelamento no provedor"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx",
+    "name": "tentar de novo cria item na fila que o worker consome"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx",
+    "name": "fonte sem reenfileiramento nao mostra Tentar Novamente"
+   },
+   {
     "file": "src/components/lux/monitoring/__tests__/MonitoringView.test.tsx",
     "name": "MonitoringView com fontes reais"
    },
@@ -85245,6 +85425,34 @@
    {
     "file": "src/components/lux/settings/__tests__/WarmupPanel.progresso.test.tsx",
     "name": "n?o renderiza a se??o quando n?o h? estado de campanha"
+   },
+   {
+    "file": "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+    "name": "E100 — gaveta Histórico do contato"
+   },
+   {
+    "file": "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+    "name": "não renderiza nem busca nada enquanto o cartão está fechado"
+   },
+   {
+    "file": "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+    "name": "avisa que está carregando"
+   },
+   {
+    "file": "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+    "name": "mostra erro em vez de gaveta vazia"
+   },
+   {
+    "file": "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+    "name": "distingue contato sem histórico de falha"
+   },
+   {
+    "file": "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+    "name": "lista os eventos e o resumo de campanhas"
+   },
+   {
+    "file": "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+    "name": "grita quando a pessoa não pode mais ser contatada"
    },
    {
     "file": "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
@@ -88316,7 +88524,71 @@
    },
    {
     "file": "src/lib/__tests__/contactTimeline.test.ts",
-    "name": "montarTimelineDoContato"
+    "name": "E100 — timeline do contato"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "ordena da mais recente para a mais antiga"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "mostra envio, abertura e resposta como fatos distintos"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "não duplica o fato quando o destinatário e o evento têm a mesma informação"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "usa o destinatário quando a campanha antiga não gravou evento"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "separa negócio aberto do desfecho"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "marca revogação de consentimento em família própria, não como autorização"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "traduz a finalidade e cai no texto cru quando não conhece"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "respeita o limite sem quebrar a ordem"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "registro sem data não vira linha vazia na timeline"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "E100 — resumo do contato"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "conta campanhas, aberturas e respostas"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "bloqueia por descadastro e diz o motivo"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "bloqueia por consentimento revogado quando não houve descadastro"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "bloqueia por e-mail devolvido"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "contato sem histórico não fica bloqueado"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "montarTimelineContato"
    },
    {
     "file": "src/lib/__tests__/contactTimeline.test.ts",
@@ -88353,18 +88625,6 @@
    {
     "file": "src/lib/__tests__/contactTimeline.test.ts",
     "name": "devolve lista vazia quando o contato não teve nenhum evento"
-   },
-   {
-    "file": "src/lib/__tests__/contactTimeline.test.ts",
-    "name": "ultimoContato"
-   },
-   {
-    "file": "src/lib/__tests__/contactTimeline.test.ts",
-    "name": "devolve o toque mais recente entre outreach e engagement"
-   },
-   {
-    "file": "src/lib/__tests__/contactTimeline.test.ts",
-    "name": "devolve null quando só houve cadastro"
    },
    {
     "file": "src/lib/__tests__/contactTimeline.test.ts",
@@ -96915,6 +97175,10 @@
    },
    {
     "file": "src/hooks/useWebhooks.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/lib/api/execucoes.ts",
     "call": "invoke("
    },
    {
@@ -110248,11 +110512,7 @@
    },
    {
     "file": "src/hooks/useContactTimeline.ts",
-    "limit": "20"
-   },
-   {
-    "file": "src/hooks/useContactTimeline.ts",
-    "limit": "200"
+    "limit": "120"
    },
    {
     "file": "src/hooks/useContactTimeline.ts",
@@ -110261,6 +110521,10 @@
    {
     "file": "src/hooks/useContactTimeline.ts",
     "limit": "60"
+   },
+   {
+    "file": "src/hooks/useContactTimeline.ts",
+    "limit": "80"
    },
    {
     "file": "src/hooks/useDashboardData.ts",
@@ -111251,6 +111515,13 @@
      "delay": [
       "compara:src/lib/campaigns.ts"
      ],
+     "consent": [
+      "escreve:src/lib/contactTimeline.ts"
+     ],
+     "consent-gap": [
+      "compara:src/lib/contactTimeline.ts",
+      "escreve:src/lib/contactTimeline.ts"
+     ],
      "open": [
       "escreve:src/lib/pipeline-funnel.ts"
      ],
@@ -111381,8 +111652,7 @@
      ],
      "deal": [
       "compara:src/components/lux/ActivityFeed.tsx",
-      "escreve:src/components/lux/deals/DealCard.tsx",
-      "escreve:src/lib/contactTimeline.ts"
+      "escreve:src/components/lux/deals/DealCard.tsx"
      ],
      "enrichment": [
       "compara:src/components/lux/ActivityFeed.tsx",
@@ -111478,36 +111748,29 @@
       "escreve:supabase/functions/org-violation-alerts/index.ts"
      ],
      "qualification": [
-      "escreve:src/lib/companyTimeline.ts"
+      "escreve:src/lib/companyTimeline.ts",
+      "escreve:src/lib/contactTimeline.ts"
      ],
      "workflow": [
       "escreve:src/lib/companyTimeline.ts"
      ],
      "engagement": [
       "compara:src/lib/contactTimeline.ts",
-      "escreve:src/lib/companyTimeline.ts"
+      "escreve:src/lib/companyTimeline.ts",
+      "escreve:src/lib/contactTimeline.ts"
      ],
      "discovery": [
       "escreve:src/lib/companyTimeline.ts",
       "escreve:src/lib/contactTimeline.ts"
      ],
-     "compliance": [
+     "outreach": [
+      "compara:src/lib/contactTimeline.ts",
+      "escreve:src/lib/contactTimeline.ts"
+     ],
+     "opt-out": [
       "escreve:src/lib/contactTimeline.ts"
      ],
      "stage_change": [
-      "compara:src/lib/contactTimeline.ts"
-     ],
-     "system": [
-      "compara:src/lib/contactTimeline.ts",
-      "escreve:src/lib/demoData.ts",
-      "escreve:supabase/functions/_shared/crm-funil.ts",
-      "escreve:supabase/functions/dlq-alerts/index.ts",
-      "escreve:supabase/functions/pg-net-watchdog/index.ts",
-      "escreve:supabase/functions/reaper-alerts/index.ts",
-      "escreve:supabase/functions/sla-alerts/index.ts",
-      "escreve:supabase/functions/sla-auto-tune/index.ts"
-     ],
-     "outreach": [
       "compara:src/lib/contactTimeline.ts"
      ],
      "meeting": [
@@ -111516,6 +111779,15 @@
      ],
      "success": [
       "escreve:src/lib/demoData.ts"
+     ],
+     "system": [
+      "escreve:src/lib/demoData.ts",
+      "escreve:supabase/functions/_shared/crm-funil.ts",
+      "escreve:supabase/functions/dlq-alerts/index.ts",
+      "escreve:supabase/functions/pg-net-watchdog/index.ts",
+      "escreve:supabase/functions/reaper-alerts/index.ts",
+      "escreve:supabase/functions/sla-alerts/index.ts",
+      "escreve:supabase/functions/sla-auto-tune/index.ts"
      ],
      "error": [
       "escreve:src/lib/demoData.ts"
@@ -111682,6 +111954,7 @@
       "escreve:src/components/lux/monitoring/JobDetailsSheet.tsx",
       "escreve:src/hooks/useScheduledReports.ts",
       "escreve:src/hooks/useWebhooks.ts",
+      "escreve:src/lib/api/execucoes.ts",
       "escreve:supabase/functions/campaign-enqueue-recipients/index.ts",
       "escreve:supabase/functions/cnpj-enrich-worker/index.ts",
       "escreve:supabase/functions/export-scrape-job/index.ts",
@@ -111795,9 +112068,9 @@
       "compara:src/hooks/useAutomationsMonitor.ts",
       "escreve:src/components/lux/LushaIntelligenceView.tsx",
       "escreve:src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
-      "escreve:src/components/lux/monitoring/JobDetailsSheet.tsx",
       "escreve:src/hooks/useScrapeQueue.ts",
       "escreve:src/hooks/useWebScrape.ts",
+      "escreve:src/lib/api/execucoes.ts",
       "escreve:supabase/functions/_shared/rlsTableRegistry.ts",
       "escreve:supabase/functions/instagram-worker/index.ts",
       "escreve:supabase/functions/message-send/index.ts",
@@ -111842,8 +112115,7 @@
       "compara:supabase/functions/calendar-sync/calendario.ts",
       "compara:supabase/functions/gmaps-proxy/index.ts",
       "escreve:src/components/lux/LushaIntelligenceView.tsx",
-      "escreve:src/components/lux/monitoring/ExecucoesTab.tsx",
-      "escreve:src/components/lux/monitoring/JobDetailsSheet.tsx",
+      "escreve:src/lib/api/execucoes.ts",
       "escreve:supabase/functions/gmaps-proxy/index.ts"
      ],
      "SUBSCRIBED": [
@@ -111919,7 +112191,6 @@
      "revogado": [
       "compara:src/components/lux/company-detail/tabs/ConsentTab.tsx",
       "compara:src/components/lux/stakeholders/ContactHistorico.tsx",
-      "compara:src/lib/contactTimeline.ts",
       "filtra:supabase/functions/campaign-dispatch/index.ts"
      ],
      "success": [
@@ -115302,6 +115573,7 @@
    "supabase/migrations/20261227134012_chamar_edge_endereco_no_vault_a141.sql",
    "supabase/migrations/20261227134013_rotinas_http_usam_chamar_edge_a141.sql",
    "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
+   "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql",
    "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
   ],
   "security_definer_fns": [
@@ -127505,6 +127777,22 @@
     "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "company_facet_counts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "company_facet_counts",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "read_login_attempts",
@@ -133249,7 +133537,7 @@
   },
   "src/components/lux/CompaniesView.tsx": {
    "path": "src/components/lux/CompaniesView.tsx",
-   "lines": 736,
+   "lines": 743,
    "exports": [
     "const CompaniesView"
    ],
@@ -133326,6 +133614,7 @@
     }
    ],
    "rule_comments": [
+    "E101: mesma regra do servidor - 14 digitos contam como CNPJ presente.",
     "`enriched` apenas quando o provedor respondeu. Empresa sem CNPJ não é"
    ]
   },
@@ -133376,7 +133665,7 @@
   },
   "src/components/lux/CompanyFilters.tsx": {
    "path": "src/components/lux/CompanyFilters.tsx",
-   "lines": 343,
+   "lines": 353,
    "exports": [
     "interface CompanyFiltersState",
     "const CompanyFilters"
@@ -135533,6 +135822,20 @@
     "fica silencioso com o canal conectado"
    ]
   },
+  "src/components/lux/__tests__/ContagemSemCnpj.test.tsx": {
+   "path": "src/components/lux/__tests__/ContagemSemCnpj.test.tsx",
+   "lines": 145,
+   "is_test": true,
+   "tests": [
+    "E101 — contagem exata de empresas sem CNPJ",
+    "traduz o filtro para nulo ou vazio no servidor",
+    "sem o filtro ligado nao toca em cnpj",
+    "mostra a contagem EXATA vinda da RPC, nao a das 20 linhas da pagina",
+    "sem contagem da RPC usa as linhas em vez de mostrar zero",
+    "entra no contador de filtros ativos ao ser ligado",
+    "sem a prop o botao nao aparece (tela que nao pediu nao muda)"
+   ]
+  },
   "src/components/lux/__tests__/ContagensDeFiltros.test.tsx": {
    "path": "src/components/lux/__tests__/ContagensDeFiltros.test.tsx",
    "lines": 123,
@@ -137344,7 +137647,7 @@
   },
   "src/components/lux/companies/companyListFilters.ts": {
    "path": "src/components/lux/companies/companyListFilters.ts",
-   "lines": 145,
+   "lines": 144,
    "exports": [
     "const COLUNA_ORDENACAO",
     "function filtroOuPorTexto",
@@ -137474,17 +137777,17 @@
   },
   "src/components/lux/company-detail/timeline.test.tsx": {
    "path": "src/components/lux/company-detail/timeline.test.tsx",
-   "lines": 25,
+   "lines": 28,
    "is_test": true,
    "tests": [
     "timeline",
     "todo tipo com icone tem cor",
-    "cobre os sete tipos que o banco emite"
+    "cobre os tipos que o banco emite mais os de consentimento"
    ]
   },
   "src/components/lux/company-detail/timeline.tsx": {
    "path": "src/components/lux/company-detail/timeline.tsx",
-   "lines": 25,
+   "lines": 33,
    "exports": [
     "const timelineIcons",
     "const timelineColors"
@@ -139846,7 +140149,7 @@
   },
   "src/components/lux/monitoring/ExecucoesTab.tsx": {
    "path": "src/components/lux/monitoring/ExecucoesTab.tsx",
-   "lines": 433,
+   "lines": 471,
    "exports": [
     "function ExecucoesTab"
    ],
@@ -139866,10 +140169,6 @@
     {
      "table": "scrape_results",
      "op": "select"
-    },
-    {
-     "table": "scrape_jobs",
-     "op": "select,update"
     }
    ],
    "table_cols": {
@@ -139890,8 +140189,10 @@
     ]
    },
    "errors": [
+    "Entre para continuar",
     "Erro ao cancelar",
-    "Erro ao exportar"
+    "Erro ao exportar",
+    "Erro ao tentar de novo"
    ],
    "params": [
     {
@@ -139904,11 +140205,6 @@
     }
    ],
    "status_values": [
-    {
-     "field": "status",
-     "value": "cancelled",
-     "kind": "escreve"
-    },
     {
      "field": "status",
      "value": "completed",
@@ -140063,7 +140359,7 @@
   },
   "src/components/lux/monitoring/JobDetailsSheet.tsx": {
    "path": "src/components/lux/monitoring/JobDetailsSheet.tsx",
-   "lines": 731,
+   "lines": 702,
    "exports": [
     "const JobDetailsSheet"
    ],
@@ -140086,18 +140382,6 @@
     },
     {
      "table": "scrape_jobs",
-     "op": "select,update"
-    },
-    {
-     "table": "scrape_jobs",
-     "op": "select,update"
-    },
-    {
-     "table": "scrape_queue",
-     "op": "ref"
-    },
-    {
-     "table": "scrape_jobs",
      "op": "delete,select"
     }
    ],
@@ -140113,27 +140397,13 @@
     ]
    },
    "errors": [
+    "E preciso estar identificado para reenfileirar a execucao.",
     "Falha ao reiniciar etapa."
    ],
    "status_values": [
     {
      "field": "status",
      "value": "pending",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "cancelled",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "queued",
      "kind": "escreve"
     },
     {
@@ -141209,7 +141479,7 @@
   },
   "src/components/lux/monitoring/__tests__/JobDetailsSheet.botoes.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/JobDetailsSheet.botoes.test.tsx",
-   "lines": 125,
+   "lines": 129,
    "is_test": true,
    "rule_comments": [
     "Não deve marcar o status na mão: quem devolve `cancelled` é o serviço."
@@ -141223,13 +141493,17 @@
   },
   "src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx",
-   "lines": 118,
+   "lines": 225,
    "is_test": true,
    "tests": [
     "JobDetailsSheet — exclusao da execucao (A-094)",
     "pergunta antes e avisa que a execucao some em definitivo",
     "cancelar nao apaga a execucao",
-    "confirmar apaga a execucao"
+    "confirmar apaga a execucao",
+    "JobDetailsSheet — cancelar e tentar de novo (E039 / A-087)",
+    "interromper uma busca de mapas chama o cancelamento no provedor",
+    "tentar de novo cria item na fila que o worker consome",
+    "fonte sem reenfileiramento nao mostra Tentar Novamente"
    ]
   },
   "src/components/lux/monitoring/__tests__/MonitoringView.test.tsx": {
@@ -142510,9 +142784,19 @@
     }
    ]
   },
+  "src/components/lux/stakeholders/ContactHistory.tsx": {
+   "path": "src/components/lux/stakeholders/ContactHistory.tsx",
+   "lines": 142,
+   "exports": [
+    "const ContactHistory"
+   ],
+   "errors": [
+    ">\n        <AlertTriangle className="
+   ]
+  },
   "src/components/lux/stakeholders/StakeholderCard.tsx": {
    "path": "src/components/lux/stakeholders/StakeholderCard.tsx",
-   "lines": 178,
+   "lines": 185,
    "exports": [
     "const StakeholderCard"
    ],
@@ -142595,6 +142879,24 @@
     "const getSeniority",
     "const getScoreGradient",
     "const getInitials"
+   ]
+  },
+  "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx": {
+   "path": "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+   "lines": 79,
+   "is_test": true,
+   "errors": [
+    ")).toBeNull();\n  });\n\n  it(",
+    ")).toBeTruthy();\n    expect(screen.getByText(/Não foi possível carregar o histórico/)).toBeTruthy();\n  });\n\n  it("
+   ],
+   "tests": [
+    "E100 — gaveta Histórico do contato",
+    "não renderiza nem busca nada enquanto o cartão está fechado",
+    "avisa que está carregando",
+    "mostra erro em vez de gaveta vazia",
+    "distingue contato sem histórico de falha",
+    "lista os eventos e o resumo de campanhas",
+    "grita quando a pessoa não pode mais ser contatada"
    ]
   },
   "src/components/lux/workflows/RunEventsTimeline.tsx": {
@@ -144438,9 +144740,10 @@
   },
   "src/hooks/useContactTimeline.ts": {
    "path": "src/hooks/useContactTimeline.ts",
-   "lines": 188,
+   "lines": 200,
    "exports": [
-    "interface HistoricoDoContato",
+    "type HistoricoDoContato",
+    "interface ContatoTimeline",
     "function useContactTimeline"
    ],
    "tables": [
@@ -144449,15 +144752,15 @@
      "op": "select"
     },
     {
-     "table": "deals",
-     "op": "select"
-    },
-    {
      "table": "campaign_recipients",
      "op": "select"
     },
     {
-     "table": "deal_activities",
+     "table": "deals",
+     "op": "select"
+    },
+    {
+     "table": "consent_records",
      "op": "select"
     },
     {
@@ -144469,6 +144772,10 @@
      "op": "select"
     },
     {
+     "table": "deal_activities",
+     "op": "select"
+    },
+    {
      "table": "campaigns",
      "op": "select"
     }
@@ -144476,33 +144783,36 @@
    "table_cols": {
     "stakeholders": [
      "created_at",
-     "id"
+     "id",
+     "last_contacted_at"
+    ],
+    "campaign_recipients": [
+     "bounced_at",
+     "campaign_id",
+     "first_clicked_at",
+     "first_opened_at",
+     "id",
+     "replied_at",
+     "sent_at",
+     "stakeholder_id",
+     "unsubscribed_at"
     ],
     "deals": [
      "closed_at",
      "created_at",
+     "currency",
      "deleted_at",
      "id",
      "stakeholder_id",
-     "title"
-    ],
-    "campaign_recipients": [
-     "campaign_id",
-     "id",
-     "stakeholder_id"
-    ],
-    "deal_activities": [
-     "content",
-     "created_at",
-     "deal_id",
-     "id",
      "title",
-     "type"
+     "value"
     ],
     "consent_records": [
      "created_at",
      "finalidade",
      "id",
+     "origem",
+     "stakeholder_id",
      "status",
      "subject_email"
     ],
@@ -144513,19 +144823,31 @@
      "recipient_id",
      "url"
     ],
+    "deal_activities": [
+     "content",
+     "created_at",
+     "deal_id",
+     "id",
+     "title",
+     "type"
+    ],
     "campaigns": [
      "id",
      "name"
     ]
    },
+   "rule_comments": [
+    "negócio e o consentimento ainda aparecem — a gaveta não pode ficar em branco",
+    "e-mail gravado, e é justamente a revogação que não pode passar despercebida."
+   ],
    "hooks": [
     "useContactTimeline"
    ],
    "pagination": [
-    "20",
-    "200",
+    "120",
     "40",
-    "60"
+    "60",
+    "80"
    ]
   },
   "src/hooks/useDashboardData.ts": {
@@ -150448,14 +150770,18 @@
   },
   "src/lib/companyFacets.ts": {
    "path": "src/lib/companyFacets.ts",
-   "lines": 111,
+   "lines": 130,
    "exports": [
     "interface ContagemDeValor",
     "interface ContagensDeEmpresas",
     "interface LinhaDeEmpresa",
+    "const soDigitos",
     "const lerContagens",
     "const contagensDeLinhas",
     "const comoFacetas"
+   ],
+   "rule_comments": [
+    "* E101: a regra de \"tem CNPJ\" e a mesma da rotina de reenfileiramento — 14"
    ]
   },
   "src/lib/companyTimeline.ts": {
@@ -150575,34 +150901,93 @@
   },
   "src/lib/contactTimeline.ts": {
    "path": "src/lib/contactTimeline.ts",
-   "lines": 185,
+   "lines": 303,
    "exports": [
+    "const FINALIDADE_CONSENTIMENTO",
     "const TOQUE_LABEL",
     "const CONSENTIMENTO_LABEL",
+    "const STATUS_CONSENTIMENTO",
     "interface FonteTimelineContato",
     "const cortaTexto",
-    "const montarTimelineDoContato",
+    "const montarTimelineContato",
+    "const consentimentoVigente",
+    "const resumoDoContato",
     "const ultimoContato"
    ],
    "status_values": [
     {
+     "field": "tipo",
+     "value": "consent",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "consent",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "consent",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "consent-gap",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "consent-gap",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "consent-gap",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "consent-gap",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "outreach",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "engagement",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "outreach",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "opt-out",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "qualification",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "qualification",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "engagement",
+     "kind": "escreve"
+    },
+    {
      "field": "type",
      "value": "discovery",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "deal",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "deal",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "compliance",
      "kind": "escreve"
     },
     {
@@ -150611,13 +150996,8 @@
      "kind": "compara"
     },
     {
-     "field": "type",
-     "value": "system",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "revogado",
+     "field": "tipo",
+     "value": "consent-gap",
      "kind": "compara"
     },
     {
@@ -150632,8 +151012,11 @@
     }
    ],
    "rule_comments": [
-    "* Não existe tabela nova: os toques de LinkedIn são atividades do negócio"
-   ]
+    "* Tipo de atividade do negócio, do jeito que está gravado em `deal_activities`. */",
+    "antiga, cortada em `limite` eventos.",
+    "Negócio aberto e fechado são linhas distintas, como na timeline da empresa:"
+   ],
+   "doc": "Timeline do decisor (E100 do plano de 2026-12-25, gap G02-B3 do `docs/auditoria-planejado/02-gaps-enterprise.md`). Antes o cartão do contato mostrava só o cadastro: quem era a pessoa, cargo, e-mail e score. O histórico — campanhas que recebeu, negócios em que é o contato principal, atividades desses …"
   },
   "src/lib/contentRecommendation.ts": {
    "path": "src/lib/contentRecommendation.ts",
@@ -152700,10 +153083,26 @@
   },
   "src/lib/__tests__/contactTimeline.test.ts": {
    "path": "src/lib/__tests__/contactTimeline.test.ts",
-   "lines": 244,
+   "lines": 407,
    "is_test": true,
    "tests": [
-    "montarTimelineDoContato",
+    "E100 — timeline do contato",
+    "ordena da mais recente para a mais antiga",
+    "mostra envio, abertura e resposta como fatos distintos",
+    "não duplica o fato quando o destinatário e o evento têm a mesma informação",
+    "usa o destinatário quando a campanha antiga não gravou evento",
+    "separa negócio aberto do desfecho",
+    "marca revogação de consentimento em família própria, não como autorização",
+    "traduz a finalidade e cai no texto cru quando não conhece",
+    "respeita o limite sem quebrar a ordem",
+    "registro sem data não vira linha vazia na timeline",
+    "E100 — resumo do contato",
+    "conta campanhas, aberturas e respostas",
+    "bloqueia por descadastro e diz o motivo",
+    "bloqueia por consentimento revogado quando não houve descadastro",
+    "bloqueia por e-mail devolvido",
+    "contato sem histórico não fica bloqueado",
+    "montarTimelineContato",
     "ordena da fonte mais recente para a mais antiga",
     "rotula evento de campanha e junta nome da campanha ao detalhe",
     "mantém evento desconhecido de campanha com o nome cru",
@@ -152713,9 +153112,6 @@
     "não quebra quando a data é inválida: cai para o fim com traço",
     "respeita o limite de itens",
     "devolve lista vazia quando o contato não teve nenhum evento",
-    "ultimoContato",
-    "devolve o toque mais recente entre outreach e engagement",
-    "devolve null quando só houve cadastro",
     "cortaTexto",
     "colapsa espaços e limita o tamanho"
    ]
@@ -153521,6 +153917,82 @@
      "params": "organizationId: string, preco: Pick<PrecoDeProvider, \"provider\" | \"capability\" | \"unit_cost_usd\">,",
      "body": "const { error } = await supabase .from(\"enrichment_provider_pricing\") .upsert( { organization_id: organizationId, provider: preco.provider, capability: preco.capability, unit_cost_usd: preco.unit_cost_usd, }, { onConflict: \"organization_id,provider,capability\" }, ); if (error) throw new Error(error.message);"
     }
+   ]
+  },
+  "src/lib/api/execucoes.ts": {
+   "path": "src/lib/api/execucoes.ts",
+   "lines": 112,
+   "exports": [
+    "const FONTE_COM_CANCELAMENTO_REMOTO",
+    "type ExecucaoCancelavel",
+    "function podeTentarDeNovo",
+    "function cancelarExecucao",
+    "function tentarExecucaoDeNovo"
+   ],
+   "tables": [
+    {
+     "table": "scrape_jobs",
+     "op": "select,update"
+    },
+    {
+     "table": "scrape_jobs",
+     "op": "select"
+    },
+    {
+     "table": "scrape_queue",
+     "op": "insert"
+    },
+    {
+     "table": "scrape_jobs",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "scrape_jobs": [
+     "config",
+     "id"
+    ]
+   },
+   "invokes": [
+    "scrape-queue-worker"
+   ],
+   "errors": [
+    "Esta fonte não permite tentar de novo pela tela.",
+    "Nenhuma organização ativa para reenfileirar a execução."
+   ],
+   "params": [
+    {
+     "name": "FONTE_COM_CANCELAMENTO_REMOTO",
+     "value": "\"gmaps\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "cancelled",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "queued",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "E039 (A-087): acoes de executacao do Monitoramento. Antes o botao da tela so gravava `status` na tabela `scrape_jobs`. A busca continuava rodando no provedor (cancelar nao interrompia nada) e o \"tentar de novo\" virava uma linha `pending` que nenhum worker pegaria, porque o `scrape-queue-worker` so l …",
+   "calc_fns": [
+    {
+     "name": "podeTentarDeNovo",
+     "params": "job: Pick<ExecucaoCancelavel, \"source\">,",
+     "body": "return job.source === FONTE_COM_CANCELAMENTO_REMOTO;"
+    }
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/lib/api/gmaps.ts": {
@@ -154687,14 +155159,14 @@
   },
   "src/pages/PrivacyPolicy.tsx": {
    "path": "src/pages/PrivacyPolicy.tsx",
-   "lines": 113,
+   "lines": 114,
    "exports": [
     "function PrivacyPolicy"
    ],
    "params": [
     {
      "name": "ATUALIZADA_EM",
-     "value": "\"4 de janeiro de 2027\""
+     "value": "\"27 de dezembro de 2026\""
     }
    ]
   },
@@ -154782,7 +155254,7 @@
   },
   "src/pages/__tests__/PrivacyPolicy.test.tsx": {
    "path": "src/pages/__tests__/PrivacyPolicy.test.tsx",
-   "lines": 108,
+   "lines": 113,
    "is_test": true,
    "tests": [
     "página pública de privacidade",
@@ -174209,6 +174681,11 @@
    "path": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql",
    "lines": 34
   },
+  "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql": {
+   "path": "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql",
+   "lines": 69,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql": {
    "path": "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql",
    "lines": 44
@@ -174262,10 +174739,51 @@
   }
  },
  "git": {
-  "sha": "af02d46a22f82f7e8e123b914657cfdc75f2fe10",
+  "sha": "6a5951826a26b6ef1eb4dbae049ca2d930ff9db5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "6a59518",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "resgate: E180 (ROPA/LGPD) e E101 sobre a main atual, sem perder o plano (#948)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/INTEGRACAO-SINGU-CONTRATO-ENVIO.md",
+     "docs/LGPD-DPA.md",
+     "docs/LGPD-DPIA.md",
+     "docs/LGPD-ROPA.md",
+     "docs/LGPD.md",
+     "docs/estado/06-fontes-de-entidades.md",
+     "docs/plano-execucao-2026-12-25/VERIFICACAO-ONDAS-2026-12-27.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "docs/runbooks/disaster-recovery.md",
+     "src/components/lux/CompaniesView.tsx",
+     "src/components/lux/CompanyDetailModal.tsx",
+     "src/components/lux/CompanyFilters.tsx",
+     "src/components/lux/EditCompanyDialog.tsx",
+     "src/components/lux/__tests__/ContagemSemCnpj.test.tsx",
+     "src/components/lux/companies/companyListFilters.ts",
+     "src/components/lux/company-detail/timeline.test.tsx",
+     "src/components/lux/company-detail/timeline.tsx",
+     "src/components/lux/monitoring/ExecucoesTab.tsx",
+     "src/components/lux/monitoring/JobDetailsSheet.tsx",
+     "src/components/lux/monitoring/__tests__/JobDetailsSheet.botoes.test.tsx",
+     "src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx",
+     "src/components/lux/stakeholders/ContactHistory.tsx",
+     "src/components/lux/stakeholders/StakeholderCard.tsx",
+     "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+     "src/hooks/useContactTimeline.ts",
+     "src/lib/__tests__/contactTimeline.test.ts",
+     "src/lib/api/execucoes.ts",
+     "src/lib/companyFacets.ts",
+     "src/lib/contactTimeline.ts",
+     "src/pages/PrivacyPolicy.tsx",
+     "src/pages/__tests__/PrivacyPolicy.test.tsx",
+     "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql"
+    ]
+   },
    {
     "sha": "af02d46",
     "date": "2026-12-30",
@@ -174731,18 +175249,6 @@
      "CHANGELOG.md",
      "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
     ]
-   },
-   {
-    "sha": "54594ba",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(lgpd): politica de privacidade com todos os operadores do codigo (E181) (#892)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/LGPD-DPA.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/pages/PrivacyPolicy.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -174755,11 +175261,11 @@
     10
    ],
    [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    3
+    "src/components/lux/monitoring/JobDetailsSheet.tsx",
+    4
    ],
    [
-    "src/components/lux/monitoring/JobDetailsSheet.tsx",
+    "src/components/lux/LushaIntelligenceView.tsx",
     3
    ],
    [
@@ -174795,6 +175301,14 @@
     3
    ],
    [
+    "src/components/lux/CompaniesView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/monitoring/__tests__/JobDetailsSheet.botoes.test.tsx",
+    2
+   ],
+   [
     "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
     2
    ],
@@ -174816,14 +175330,6 @@
    ],
    [
     "supabase/functions/circuit-breaker-alerts/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/cnpj-enrich-worker/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/conversation-intel/index.ts",
     2
    ]
   ]

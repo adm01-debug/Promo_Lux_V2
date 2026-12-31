@@ -165,9 +165,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 319,
-   "testes": 150,
-   "linhas": 64696,
+   "arquivos": 320,
+   "testes": 152,
+   "linhas": 64878,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -224,7 +224,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 281,
+   "componentes": 282,
    "hooks_locais": [
     "useAcaoDeAtalho",
     "useAccountDeletion",
@@ -844,7 +844,6 @@
      "queue_sla_history",
      "retry_policy_advisories",
      "scrape_jobs",
-     "scrape_queue",
      "scrape_results",
      "sla_alert_history",
      "sla_alert_settings",
@@ -1109,7 +1108,7 @@
    "modulo": "hooks",
    "arquivos": 125,
    "testes": 0,
-   "linhas": 15211,
+   "linhas": 15223,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2145,7 +2144,7 @@
    "modulo": "lib",
    "arquivos": 76,
    "testes": 9,
-   "linhas": 8091,
+   "linhas": 8228,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2589,6 +2588,7 @@
     "components/ui",
     "contexts",
     "hooks",
+    "lib/api",
     "lib/schemas",
     "pages"
    ],
@@ -2637,9 +2637,9 @@
   },
   {
    "modulo": "lib/api",
-   "arquivos": 3,
+   "arquivos": 4,
    "testes": 0,
-   "linhas": 452,
+   "linhas": 564,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2651,7 +2651,9 @@
     "workflow-engine"
    ],
    "tabelas": [
-    "enrichment_provider_pricing"
+    "enrichment_provider_pricing",
+    "scrape_jobs",
+    "scrape_queue"
    ],
    "rpcs": [
     "enrichment_cost_summary",
@@ -2673,7 +2675,9 @@
      "workflow-engine"
     ],
     "tabelas": [
-     "enrichment_provider_pricing"
+     "enrichment_provider_pricing",
+     "scrape_jobs",
+     "scrape_queue"
     ],
     "rpcs": [
      "enrichment_cost_summary"
@@ -2686,6 +2690,7 @@
    ],
    "depende_de_modulos": [
     "integrations/supabase",
+    "lib",
     "lib/workflows"
    ],
    "pacotes_externos": []
@@ -2903,7 +2908,7 @@
    "modulo": "pages",
    "arquivos": 15,
    "testes": 1,
-   "linhas": 3133,
+   "linhas": 3134,
    "itens_menu": [
     "Central de Ajuda",
     "Empresas (Admin)",

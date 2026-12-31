@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "af02d46a22f82f7e8e123b914657cfdc75f2fe10",
+  "commit": "6a5951826a26b6ef1eb4dbae049ca2d930ff9db5",
   "branch": "main",
-  "data_commit": "2026-12-31T00:05:17Z",
+  "data_commit": "2026-12-30T21:47:04-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "6a59518",
+    "data": "2026-12-30",
+    "assunto": "resgate: E180 (ROPA/LGPD) e E101 sobre a main atual, sem perder o plano (#948)"
+   },
    {
     "sha": "af02d46",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "e27af16",
     "data": "2026-12-29",
     "assunto": "refactor(edge): cliente unico do CNPJa nas duas funcoes (E088) (#906)"
-   },
-   {
-    "sha": "909ad1d",
-    "data": "2026-12-29",
-    "assunto": "feat(crm): avisa quantas contas do CRM ficaram sem correspondente (E086) (#907)"
    }
   ],
-  "arquivos_mudados_7d": 852,
+  "arquivos_mudados_7d": 865,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1166
+    "mudancas": 1181
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -207,11 +207,15 @@
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 23
+   },
+   {
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+    "mudancas": 17
    },
    {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
@@ -219,10 +223,6 @@
    },
    {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 16
    },
    {
@@ -240,6 +240,10 @@
    {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 14
+   },
+   {
+    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
@@ -262,7 +266,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "arquivo": "src/components/lux/EditCompanyDialog.tsx",
     "mudancas": 12
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/automation/WorkflowEditor.tsx",
-    "mudancas": 11
    }
   ],
   "autores_30d": [
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2268,
-  "arquivos_codigo": 1416,
-  "linhas_codigo": 225023,
+  "arquivos_total": 2275,
+  "arquivos_codigo": 1420,
+  "linhas_codigo": 225973,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 32,
   "modulos": 23,
-  "componentes": 334,
+  "componentes": 335,
   "hooks": 135,
   "edge_functions": 79,
   "tabelas": 153,
-  "migrations": 523,
+  "migrations": 524,
   "cron_jobs": 63,
-  "testes": 513,
+  "testes": 515,
   "workflows": 17,
   "scripts": 98,
-  "docs_md": 167
+  "docs_md": 169
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -579,8 +579,8 @@
    "linhas": 332
   },
   "src/components": {
-   "arquivos": 511,
-   "linhas": 83236
+   "arquivos": 514,
+   "linhas": 83756
   },
   "src/contexts": {
    "arquivos": 10,
@@ -588,15 +588,15 @@
   },
   "src/hooks": {
    "arquivos": 176,
-   "linhas": 21788
+   "linhas": 21800
   },
   "src/integrations": {
    "arquivos": 24,
    "linhas": 12808
   },
   "src/lib": {
-   "arquivos": 176,
-   "linhas": 17024
+   "arquivos": 177,
+   "linhas": 17436
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -604,7 +604,7 @@
   },
   "src/pages": {
    "arquivos": 20,
-   "linhas": 3555
+   "linhas": 3561
   },
   "src/test": {
    "arquivos": 6,
@@ -710,11 +710,7 @@
   },
   {
    "arquivo": "src/components/lux/CompaniesView.tsx",
-   "linhas": 736
-  },
-  {
-   "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
-   "linhas": 731
+   "linhas": 743
   },
   {
    "arquivo": "supabase/functions/hubspot-sync/index.ts",
@@ -723,6 +719,10 @@
   {
    "arquivo": "src/components/automation/WorkflowEditor.tsx",
    "linhas": 720
+  },
+  {
+   "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
+   "linhas": 702
   },
   {
    "arquivo": "src/components/lux/IntentSignalsView.tsx",

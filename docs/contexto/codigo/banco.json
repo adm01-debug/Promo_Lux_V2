@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 523,
+ "migrations": 524,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -22343,7 +22343,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 9,
+   "usada_no_front": 10,
    "usada_em_edges": [
     "ai-agent",
     "export-scrape-job",
