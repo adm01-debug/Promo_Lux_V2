@@ -4,6 +4,7 @@ import { selecionarOrfaos, type Arquivo } from "./regras.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { EntradaPrune } from "./schema.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { corsPara } from "../_shared/cors.ts";
 import { BUCKET_ATIVO, copiarParaArquivo, type ClienteStorage } from "./arquivamento.ts";
 
 /**
@@ -52,6 +53,12 @@ function json(status: number, body: unknown): Response {
 }
 
 Deno.serve(async (req) => {
+  // E108: o pre-voo tem de ser respondido ANTES do gate. O navegador nao manda
+  // o cabecalho `Authorization` no OPTIONS; respondendo 401 aqui, o pre-voo
+  // falha, a tela nem chega a chamar a funcao e a conferencia semanal
+  // (`producao-x-main`) le a funcao como "nao verificada". OPTIONS nao executa
+  // nada: so devolve o cabecalho de origem.
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
   if (!isCronAuthorized(req)) {
     return json(401, { error: "Unauthorized" });
   }
