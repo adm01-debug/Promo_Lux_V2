@@ -3,6 +3,8 @@
  * Includes CSV injection protection against formula injection attacks.
  */
 
+import { registrarExportacao } from "./registrarExportacao";
+
 export const DANGEROUS_PREFIXES = ["=", "+", "-", "@", "\t", "\r"];
 
 export function sanitizeCell(value: unknown): string {
@@ -44,4 +46,5 @@ export function downloadCSV(rows: Record<string, unknown>[], filename: string) {
   a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+  registrarExportacao(filename, rows.length);
 }

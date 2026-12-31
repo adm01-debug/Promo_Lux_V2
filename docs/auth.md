@@ -40,6 +40,16 @@ const { data: verified } = await supabase.auth.mfa.verify({
 });
 ```
 
+### Administrador sem o aparelho do autenticador
+
+Com a exigência ligada (`require_admin_mfa`), o banco recusa as ações de administrador de quem entrou
+só com senha, inclusive desligar a própria exigência (`set_require_admin_mfa_flag`). A recuperação é pelo
+SQL Editor do painel do Supabase, com o projeto oficial selecionado:
+
+- uma conta: `delete from auth.mfa_factors where user_id = '<id da conta>';` e, no próximo acesso, a
+  pessoa cadastra o autenticador de novo;
+- todas: `update public.feature_flags set is_enabled = false where flag_key = 'require_admin_mfa';`.
+
 ## 🔑 Amtenticação Social
 
 - Google OAuth via Lovable AI Gateway
