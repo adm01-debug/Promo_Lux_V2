@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "93bc498b72276b33740b78a788438907de7b6781",
+  "sha": "d14c90c0ad520eaba558487a94c32ad20efe73fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 13:19 UTC",
-  "files_total": 2349,
-  "code_files": 2023,
-  "code_lines": 287213
+  "generated_at": "2026-12-31 14:14 UTC",
+  "files_total": 2350,
+  "code_files": 2024,
+  "code_lines": 287373
  },
  "version": "1.3.2",
- "facts_hash": "7a7fa2a0c659fc3e",
+ "facts_hash": "21913c32a858c6a0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,7 +306,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 891,
+   ".ts": 892,
    ".sql": 588,
    ".tsx": 494,
    ".mjs": 37,
@@ -51152,8 +51152,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 397,
-   "lines": 63781,
+   "files": 398,
+   "lines": 63941,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -97460,6 +97460,14 @@
    {
     "file": "supabase/functions/workflow-engine/__tests__/aviso-de-automacao-por-email.test.ts",
     "name": "ninguém mais registra "
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
+    "name": "contador de resultados da busca"
+   },
+   {
+    "file": "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
+    "name": "grava em results_count quantas empresas a busca trouxe"
    },
    {
     "file": "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
@@ -171808,7 +171816,7 @@
   },
   "supabase/functions/workflow-engine/execucao.ts": {
    "path": "supabase/functions/workflow-engine/execucao.ts",
-   "lines": 1847,
+   "lines": 1862,
    "exports": [
     "type ResultadoDaExecucao",
     "type DependenciasDoMotor",
@@ -171916,6 +171924,10 @@
     {
      "table": "companies",
      "op": "select"
+    },
+    {
+     "table": "scrape_jobs",
+     "op": "update"
     },
     {
      "table": "scrape_results",
@@ -172671,6 +172683,25 @@
     "${nome}: e-mail que falha cai no sino em vez de sumir",
     "${nome}: o aviso no sino informa a organização",
     "ninguém mais registra "
+   ]
+  },
+  "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts": {
+   "path": "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
+   "lines": 145,
+   "is_test": true,
+   "errors": [
+    "fora do ar"
+   ],
+   "params": [
+    {
+     "name": "ORG",
+     "value": "\"org-1\""
+    }
+   ],
+   "doc": "Executa o motor com banco e Google simulados, no caminho que roda em producao: raspador externo fora do ar e Places API no lugar dele.",
+   "tests": [
+    "contador de resultados da busca",
+    "grava em results_count quantas empresas a busca trouxe"
    ]
   },
   "supabase/functions/workflow-engine/__tests__/eventos.test.ts": {
@@ -175722,10 +175753,31 @@
   }
  },
  "git": {
-  "sha": "93bc498b72276b33740b78a788438907de7b6781",
+  "sha": "d14c90c0ad520eaba558487a94c32ad20efe73fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "d14c90c",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(edge): busca feita por automação grava quantas empresas trouxe (#972)",
+    "files": [
+     "CHANGELOG.md",
+     "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
+     "supabase/functions/workflow-engine/execucao.ts"
+    ]
+   },
+   {
+    "sha": "4ee7247",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(qa): preenche os levantamentos 055 e 057 com a medição de produção (#971)",
+    "files": [
+     "docs/auditoria-branches-261231.md",
+     "docs/qa/LEVANTAMENTO-055-057.md"
+    ]
+   },
    {
     "sha": "93bc498",
     "date": "2026-12-31",
@@ -176231,34 +176283,6 @@
     "files": [
      ".github/workflows/edge-functions-deploy.yml"
     ]
-   },
-   {
-    "sha": "29399b7",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(edge): erro da funcao do servidor no mesmo painel do erro de tela (E156) (#918)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/rollback/E156_volta.sql",
-     "src/integrations/supabase/types.ts",
-     "supabase/functions/_shared/__tests__/registrar-erro-da-edge.test.ts",
-     "supabase/functions/_shared/erro-resposta.ts",
-     "supabase/functions/_shared/registrar-erro-da-edge.ts",
-     "supabase/functions/error-report/index.ts",
-     "supabase/functions/error-report/schema.ts",
-     "supabase/functions/mcp-query/index.ts",
-     "supabase/functions/public-api/index.ts",
-     "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql"
-    ]
-   },
-   {
-    "sha": "8a0e618",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(plano): marcar E152, E153, E154 e E155 como concluidas (#917)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -176268,10 +176292,6 @@
    ],
    [
     "scripts/automation.config.json",
-    4
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     4
    ],
    [
@@ -176291,12 +176311,20 @@
     3
    ],
    [
+    "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    3
+   ],
+   [
     "src/components/lux/monitoring/JobDetailsSheet.tsx",
     3
    ],
    [
     "src/components/lux/LushaIntelligenceView.tsx",
     3
+   ],
+   [
+    "docs/auditoria-branches-261231.md",
+    2
    ],
    [
     "src/components/lux/CompanyDetailModal.tsx",
@@ -176332,10 +176360,6 @@
    ],
    [
     "src/components/lux/NotificationsPanel.tsx",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [

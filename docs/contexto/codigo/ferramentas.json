@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1385)",
+   "TypeScript (1386)",
    "SQL (588)",
    "Markdown (171)",
    "JSON (42)",
@@ -723,7 +723,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 194
+   "linhas": 195
   },
   {
    "arquivo": "CLAUDE.md",
@@ -1267,6 +1267,10 @@
     "arquivos": 2
    },
    {
+    "host": "exemplo.supabase.co",
+    "arquivos": 2
+   },
+   {
     "host": "facebook.com",
     "arquivos": 2
    },
@@ -1492,10 +1496,6 @@
    },
    {
     "host": "example.test",
-    "arquivos": 1
-   },
-   {
-    "host": "exemplo.supabase.co",
     "arquivos": 1
    },
    {

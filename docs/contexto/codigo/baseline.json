@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "93bc498b72276b33740b78a788438907de7b6781",
+  "commit": "d14c90c0ad520eaba558487a94c32ad20efe73fc",
   "branch": "main",
-  "data_commit": "2026-12-31T09:56:48-03:00",
+  "data_commit": "2026-12-31T10:51:27-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "d14c90c",
+    "data": "2026-12-31",
+    "assunto": "fix(edge): busca feita por automação grava quantas empresas trouxe (#972)"
+   },
+   {
+    "sha": "4ee7247",
+    "data": "2026-12-31",
+    "assunto": "docs(qa): preenche os levantamentos 055 e 057 com a medição de produção (#971)"
+   },
    {
     "sha": "93bc498",
     "data": "2026-12-31",
@@ -121,19 +131,9 @@
     "sha": "1213710",
     "data": "2026-12-30",
     "assunto": "test(e091): resgata prova de que a exclusão de tarefa pergunta antes (#934)"
-   },
-   {
-    "sha": "7c98d29",
-    "data": "2026-12-30",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#930)"
-   },
-   {
-    "sha": "bd96289",
-    "data": "2026-12-30",
-    "assunto": "fix(edge): import repetido derrubava o boot de sete funcoes (#929)"
    }
   ],
-  "arquivos_mudados_7d": 880,
+  "arquivos_mudados_7d": 881,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -168,12 +168,12 @@
     "mudancas": 36
    },
    {
-    "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 33
+    "pasta": "supabase/functions/workflow-engine",
+    "mudancas": 34
    },
    {
-    "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 32
+    "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    "mudancas": 33
    },
    {
     "pasta": "supabase/functions/public-api",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -218,14 +218,6 @@
     "mudancas": 16
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 16
-   },
-   {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
     "mudancas": 16
    },
@@ -234,11 +226,19 @@
     "mudancas": 16
    },
    {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-    "mudancas": 13
+    "arquivo": "package-lock.json",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 13
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2324,
-  "arquivos_codigo": 1431,
-  "linhas_codigo": 227148,
+  "arquivos_total": 2325,
+  "arquivos_codigo": 1432,
+  "linhas_codigo": 227308,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 524,
+  "testes": 525,
   "workflows": 17,
   "scripts": 106,
   "docs_md": 171
@@ -615,8 +615,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 397,
-   "linhas": 63781
+   "arquivos": 398,
+   "linhas": 63941
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -645,12 +645,12 @@
    "linhas": 1938
   },
   {
-   "arquivo": "scripts/supabase_snapshot/snapshot.py",
-   "linhas": 1853
+   "arquivo": "supabase/functions/workflow-engine/execucao.ts",
+   "linhas": 1862
   },
   {
-   "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 1847
+   "arquivo": "scripts/supabase_snapshot/snapshot.py",
+   "linhas": 1853
   },
   {
    "arquivo": "supabase/functions/gmaps-proxy/index.ts",

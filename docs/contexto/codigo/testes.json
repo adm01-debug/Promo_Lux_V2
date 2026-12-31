@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 524,
+ "total": 525,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 500
+  "unit": 501
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 458
+   "arquivos": 459
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4829,6 +4829,15 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
+   "tipo": "unit",
+   "linhas": 145,
+   "testa": [
+    "supabase/functions/workflow-engine/execucao.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "supabase/functions/workflow-engine/__tests__/eventos.test.ts",
    "tipo": "unit",
    "linhas": 136,
@@ -5349,7 +5358,7 @@
   "supabase/functions/webhook-dispatcher/schema.ts": 1,
   "supabase/functions/workflow-engine/agenda.ts": 1,
   "supabase/functions/workflow-engine/eventos.ts": 2,
-  "supabase/functions/workflow-engine/execucao.ts": 1,
+  "supabase/functions/workflow-engine/execucao.ts": 2,
   "supabase/functions/workflow-engine/schema.ts": 1
  },
  "sem_teste": {

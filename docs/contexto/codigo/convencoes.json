@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (458)",
+   "co-localizado (__tests__) (459)",
    "co-localizado (*.test) (29)",
    "e2e/ (19)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): busca feita por automação grava quantas empresas trouxe (#972)",
+   "docs(qa): preenche os levantamentos 055 e 057 com a medição de produção (#971)",
    "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#969)",
    "fix(edge): expurgo de exportações não devolve mais o erro do banco (#968)",
-   "fix(front): recupera correções de tela que ficaram fora da main (#967)",
-   "feat(exportacao): todo download de planilha deixa rastro de quem baixou (E177/E090) (#965)",
-   "fix(volta): desfazer do pacote #949 devolve o original de fato (banco antes x depois) (#961)"
+   "fix(front): recupera correções de tela que ficaram fora da main (#967)"
   ]
  },
  "pr_template": null,
