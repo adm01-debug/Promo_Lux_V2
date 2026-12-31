@@ -26,7 +26,7 @@ As exclusões usaram a mutação `updateRefs` com o SHA esperado (`beforeOid`): 
 
 ## MANTIDAS: o que falta
 
-- `claude/chore-levantamento-055-057-260102-2100`: medir as etapas 055 e 057 em produção, só leitura. A branch traz um workflow temporário que usa o segredo do banco (`.github/workflows/levantamento-055-057.yml`, `.levantamento/055-057.sql`), por isso não foi portada. As consultas estão em `scripts/sql/levantamento-055*.sql` e `levantamento-057*.sql`; o resultado vai em `docs/qa/LEVANTAMENTO-055-057.md`.
+- `claude/chore-levantamento-055-057-260102-2100`: medir as etapas 055 e 057 em produção, só leitura. A branch traz um workflow temporário que usa o segredo do banco (`.github/workflows/levantamento-055-057.yml`, `.levantamento/055-057.sql`), por isso não foi portada. As consultas estão em `scripts/sql/levantamento-055*.sql` e `levantamento-057*.sql`; o resultado vai em `docs/qa/LEVANTAMENTO-055-057.md`. **Atualização das 13:01Z:** medição feita pelo MCP de leitura e registrada lá; o workflow temporário ficou sem função e a branch (`9c34fdedde3c8647b61b2cb8ec5c8b508ebbc730`) sai com o merge desta atualização.
 - `dependabot/npm_and_yarn/desenvolvimento-71dfd943f0`: branch de bot, PR 874.
 
 ## Achados fora de escopo (nada foi alterado)
