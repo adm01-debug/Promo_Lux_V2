@@ -9,7 +9,6 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
-import { logErro } from "../_shared/log-estruturado.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
