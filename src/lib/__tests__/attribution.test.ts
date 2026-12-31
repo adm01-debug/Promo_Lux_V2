@@ -4,6 +4,8 @@ import {
   calcularAtribuicaoPorCanal,
   canalDaAtividade,
   canalDaMensagem,
+  chaveDeTelefone,
+  toquesDeMensagem,
   type NegocioFechado,
   type Toque,
   type ToqueDeCampanha,
@@ -199,5 +201,52 @@ describe("E104 — atribuição por canal", () => {
     expect(canalDaMensagem("sms")).toBe("mensagem");
     expect(canalDaMensagem("email")).toBe("campanha");
     expect(canalDaMensagem(null)).toBeNull();
+  });
+});
+
+describe("toques de WhatsApp/SMS (E104)", () => {
+  const msg = (id: string, to_number: string, sent_at: string | null = "2026-11-10T10:00:00Z") => ({
+    id,
+    channel: "whatsapp",
+    to_number,
+    sent_at,
+  });
+
+  it("reconhece o mesmo telefone escrito de formas diferentes", () => {
+    const chave = chaveDeTelefone("(11) 91234-5678");
+    for (const t of ["+5511912345678", "011 91234-5678", "551112345678", "11 1234-5678"])
+      expect(chaveDeTelefone(t)).toBe(chave);
+    expect(chaveDeTelefone("(21) 91234-5678")).not.toBe(chave);
+  });
+
+  it("numero sem DDD ou vazio nao casa com ninguem", () => {
+    expect(chaveDeTelefone("91234-5678")).toBeNull();
+    expect(chaveDeTelefone(null)).toBeNull();
+  });
+
+  it("chega a empresa pelo telefone dela ou do contato", () => {
+    const toques = toquesDeMensagem(
+      [msg("m1", "+5511912345678"), msg("m2", "+552133334444"), msg("m3", "+5531988887777")],
+      [
+        { companyId: "e1", telefone: "(11) 91234-5678" },
+        { companyId: "e2", telefone: "21 3333-4444" },
+      ],
+    );
+    expect(toques.map((t) => [t.origemId, t.companyId, t.canal])).toEqual([
+      ["m1", "e1", "mensagem"],
+      ["m2", "e2", "mensagem"],
+    ]);
+  });
+
+  it("telefone de duas empresas e mensagem nao enviada ficam de fora", () => {
+    const telefones = [
+      { companyId: "e1", telefone: "11912345678" },
+      { companyId: "e2", telefone: "11912345678" },
+      { companyId: "e2", telefone: "11912345678" },
+      { companyId: "e3", telefone: "11955554444" },
+      { companyId: "e3", telefone: "+5511955554444" },
+    ];
+    expect(toquesDeMensagem([msg("m1", "+5511912345678"), msg("m2", "+5511955554444", null)], telefones)).toEqual([]);
+    expect(toquesDeMensagem([msg("m3", "+5511955554444")], telefones)).toHaveLength(1);
   });
 });
