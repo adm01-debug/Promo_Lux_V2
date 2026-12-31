@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1388)",
+   "TypeScript (1389)",
    "SQL (588)",
    "Markdown (171)",
    "JSON (42)",
@@ -728,7 +728,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 199
+   "linhas": 200
   },
   {
    "arquivo": "CLAUDE.md",
@@ -1909,6 +1909,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "Compradora",
+    "ocorrencias": 2
+   },
+   {
     "papel": "img",
     "ocorrencias": 2
    },
@@ -1926,10 +1930,6 @@
    },
    {
     "papel": "CFO",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "Compradora",
     "ocorrencias": 1
    },
    {

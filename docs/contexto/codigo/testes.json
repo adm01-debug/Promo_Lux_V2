@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 527,
+ "total": 529,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 503
+  "unit": 505
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 460
+   "arquivos": 462
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1084,6 +1084,16 @@
    "casos": 1
   },
   {
+   "arquivo": "src/components/lux/__tests__/StakeholderFinderView.historico.test.tsx",
+   "tipo": "unit",
+   "linhas": 172,
+   "testa": [
+    "src/components/lux/StakeholderFinderView.tsx",
+    "src/components/ui/tooltip.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx",
    "tipo": "unit",
    "linhas": 89,
@@ -1880,13 +1890,22 @@
    "casos": 2
   },
   {
-   "arquivo": "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+   "arquivo": "src/components/lux/stakeholders/__tests__/ContactHistory.cliente.test.tsx",
    "tipo": "unit",
-   "linhas": 79,
+   "linhas": 48,
    "testa": [
     "src/components/lux/stakeholders/ContactHistory.tsx"
    ],
-   "casos": 6
+   "casos": 1
+  },
+  {
+   "arquivo": "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+   "tipo": "unit",
+   "linhas": 104,
+   "testa": [
+    "src/components/lux/stakeholders/ContactHistory.tsx"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
@@ -2719,11 +2738,11 @@
   {
    "arquivo": "src/lib/__tests__/contactTimeline.test.ts",
    "tipo": "unit",
-   "linhas": 407,
+   "linhas": 423,
    "testa": [
     "src/lib/contactTimeline.ts"
    ],
-   "casos": 24
+   "casos": 25
   },
   {
    "arquivo": "src/lib/__tests__/contentRecommendation.test.ts",
@@ -4927,7 +4946,7 @@
   "src/components/lux/SafeHTML.tsx": 1,
   "src/components/lux/SeloVisibilidade.tsx": 1,
   "src/components/lux/SettingsView.tsx": 1,
-  "src/components/lux/StakeholderFinderView.tsx": 2,
+  "src/components/lux/StakeholderFinderView.tsx": 3,
   "src/components/lux/StatsGrid.tsx": 1,
   "src/components/lux/UnsavedChangesDialog.tsx": 1,
   "src/components/lux/VoltarAoApp.tsx": 1,
@@ -5038,7 +5057,7 @@
   "src/components/lux/settings/ScimPanel.tsx": 1,
   "src/components/lux/settings/WarmupPanel.tsx": 1,
   "src/components/lux/settings/crm-conectores.ts": 1,
-  "src/components/lux/stakeholders/ContactHistory.tsx": 1,
+  "src/components/lux/stakeholders/ContactHistory.tsx": 2,
   "src/components/lux/stakeholders/StakeholderCard.tsx": 1,
   "src/components/lux/stakeholders/StakeholderEditDialog.tsx": 1,
   "src/components/lux/stakeholders/stakeholder-form-utils.ts": 1,
@@ -5046,7 +5065,7 @@
   "src/components/lux/workflows/RunEventsTimeline.tsx": 1,
   "src/components/lux/workflows/RunHistoryDrawer.tsx": 1,
   "src/components/lux/workflows/WorkflowCard.tsx": 1,
-  "src/components/ui/tooltip.tsx": 19,
+  "src/components/ui/tooltip.tsx": 20,
   "src/contexts/ActiveOrgContext.tsx": 2,
   "src/contexts/AuthContext.tsx": 1,
   "src/contexts/DemoContext.tsx": 1,

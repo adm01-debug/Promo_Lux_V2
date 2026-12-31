@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b6cfeb792f65d1bf8758c6bff86ae2484980952c",
+  "commit": "815578c2171c213d57290ad1ea9908fac1f4878f",
   "branch": "main",
-  "data_commit": "2026-12-31T12:20:08-03:00",
+  "data_commit": "2026-12-31T13:16:38-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "815578c",
+    "data": "2026-12-31",
+    "assunto": "fix(contatos): liga a gaveta completa de histórico do contato (#977)"
+   },
    {
     "sha": "b6cfeb7",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "983f495",
     "data": "2026-12-30",
     "assunto": "feat(e124): teste da matriz de permissoes por papel no guard de autenticacao (#944)"
-   },
-   {
-    "sha": "98ba859",
-    "data": "2026-12-30",
-    "assunto": "fix(e109): canal de tempo real privado de verdade e antirrobo visivel no login (#943)"
    }
   ],
-  "arquivos_mudados_7d": 886,
+  "arquivos_mudados_7d": 888,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1160
+    "mudancas": 1166
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 73
+    "mudancas": 74
    },
    {
     "pasta": "src/integrations/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "pasta": "src/components/automation",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -230,19 +230,7 @@
     "mudancas": 15
    },
    {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 12
    },
    {
@@ -266,7 +254,19 @@
     "mudancas": 12
    },
    {
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+    "mudancas": 12
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 11
    },
    {
@@ -275,10 +275,6 @@
    },
    {
     "arquivo": "src/components/lux/SettingsView.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 11
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/lux/IntentSignalsView.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
     "mudancas": 10
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2328,
-  "arquivos_codigo": 1434,
-  "linhas_codigo": 227641,
+  "arquivos_total": 2329,
+  "arquivos_codigo": 1435,
+  "linhas_codigo": 227782,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
   "itens_menu": 32,
   "modulos": 23,
-  "componentes": 335,
+  "componentes": 334,
   "hooks": 135,
   "edge_functions": 79,
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 527,
+  "testes": 529,
   "workflows": 17,
   "scripts": 107,
   "docs_md": 171
@@ -579,8 +579,8 @@
    "linhas": 396
   },
   "src/components": {
-   "arquivos": 516,
-   "linhas": 84193
+   "arquivos": 517,
+   "linhas": 84319
   },
   "src/contexts": {
    "arquivos": 10,
@@ -588,7 +588,7 @@
   },
   "src/hooks": {
    "arquivos": 177,
-   "linhas": 22002
+   "linhas": 22001
   },
   "src/integrations": {
    "arquivos": 24,
@@ -596,7 +596,7 @@
   },
   "src/lib": {
    "arquivos": 182,
-   "linhas": 17773
+   "linhas": 17789
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -682,7 +682,7 @@
   },
   {
    "arquivo": "src/components/lux/StakeholderFinderView.tsx",
-   "linhas": 934
+   "linhas": 923
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",

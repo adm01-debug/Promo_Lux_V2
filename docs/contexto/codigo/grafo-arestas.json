@@ -832,7 +832,6 @@
    "src/components/lux/DataError.tsx",
    "src/components/lux/ViewSkeleton.tsx",
    "src/components/lux/icons/LinkedinIcon.tsx",
-   "src/components/lux/stakeholders/ContactHistorico.tsx",
    "src/components/lux/stakeholders/StakeholderCard.tsx",
    "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
    "src/components/lux/stakeholders/StakeholderListRow.tsx",
@@ -841,7 +840,6 @@
    "src/contexts/active-org-context.ts",
    "src/contexts/demo-context.ts",
    "src/hooks/use-toast.ts",
-   "src/hooks/useContactTimeline.ts",
    "src/hooks/useLeadScores.ts",
    "src/hooks/useSyncedState.ts",
    "src/integrations/supabase/client.ts",
@@ -2703,13 +2701,6 @@
   "src/components/lux/skeletons/ViewSkeletons.tsx": [
    "src/components/lux/skeletons/SkeletonPrimitives.tsx",
    "src/components/ui/skeleton.tsx"
-  ],
-  "src/components/lux/stakeholders/ContactHistorico.tsx": [
-   "src/components/lux/company-detail/tabs/EmptyTab.tsx",
-   "src/components/lux/company-detail/timeline.tsx",
-   "src/hooks/useContactTimeline.ts",
-   "src/lib/companyTimeline.ts",
-   "src/lib/contactTimeline.ts"
   ],
   "src/components/lux/stakeholders/ContactHistory.tsx": [
    "src/components/lux/company-detail/timeline.tsx",

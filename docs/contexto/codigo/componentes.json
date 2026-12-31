@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 335,
+ "total": 334,
  "orfaos": 2,
  "nomes_duplicados": {
   "StatusBadge": [
@@ -1080,7 +1080,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -4527,12 +4527,11 @@
     "StakeholderFinderView"
    ],
    "export_default": null,
-   "linhas": 934,
+   "linhas": 923,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",
     "useActiveOrganization",
-    "useContactTimeline",
     "useDemo",
     "useLeadScores",
     "useResetOnChange"
@@ -4547,26 +4546,12 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/lux/stakeholders/ContactHistorico.tsx",
-   "exports": [
-    "ContactHistorico"
-   ],
-   "export_default": null,
-   "linhas": 119,
-   "dominio": "components/lux",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/components/lux/stakeholders/ContactHistory.tsx",
    "exports": [
     "ContactHistory"
    ],
    "export_default": null,
-   "linhas": 142,
+   "linhas": 158,
    "dominio": "components/lux",
    "hooks_locais": [
     "useContactTimeline"
@@ -4582,7 +4567,7 @@
     "StakeholderCard"
    ],
    "export_default": null,
-   "linhas": 185,
+   "linhas": 180,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],

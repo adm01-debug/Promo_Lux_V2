@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b6cfeb792f` · branch `main` · 2026-12-31 15:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `815578c217` · branch `main` · 2026-12-31 16:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1180,17 +1180,15 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `LUX_EXTRAIR_PERFIL` | compara, escreve | `extension/content.js`<br>`extension/popup.js` |
 | `tipo` | `LUX_LER_CONFIG` | compara, escreve | `extension/background.js`<br>`extension/popup.js` |
 | `tipo` | `LUX_SALVAR_CONFIG` | compara, escreve | `extension/background.js`<br>`extension/popup.js` |
-| `tipo` | `acquisition` | escreve | `src/components/lux/stakeholders/ContactHistorico.tsx` |
 | `tipo` | `admin` | compara, escreve | `supabase/functions/_shared/acesso-cron-ou-admin.ts`<br>`supabase/functions/instagram-worker-health/index.ts` |
 | `tipo` | `call` | compara | `src/lib/attribution.ts`<br>`supabase/functions/_shared/conversation-intel-core.ts` |
-| `tipo` | `consent` | escreve | `src/lib/contactTimeline.ts` |
+| `tipo` | `consent` | compara, escreve | `src/components/lux/stakeholders/ContactHistory.tsx`<br>`src/lib/contactTimeline.ts` |
 | `tipo` | `consent-gap` | compara, escreve | `src/lib/contactTimeline.ts` |
 | `tipo` | `cron` | escreve | `supabase/functions/_shared/acesso-cron-ou-admin.ts` |
-| `tipo` | `deal` | escreve | `src/components/lux/stakeholders/ContactHistorico.tsx` |
 | `tipo` | `delay` | compara | `src/lib/campaigns.ts` |
 | `tipo` | `email` | compara, escreve | `src/lib/attribution.ts`<br>`supabase/functions/_shared/conversation-intel-core.ts`<br>`supabase/functions/_shared/workflow-steps.ts`<br>`supabase/functions/email-writer-bulk/index.ts` |
 | `tipo` | `empresa` | escreve | `extension/content.js` |
-| `tipo` | `engagement` | escreve | `src/components/lux/stakeholders/ContactHistorico.tsx`<br>`src/lib/companyTimeline.ts` |
+| `tipo` | `engagement` | escreve | `src/lib/companyTimeline.ts` |
 | `tipo` | `exec_change` | escreve | `supabase/functions/_shared/news-signals.ts` |
 | `tipo` | `filter` | compara | `supabase/functions/_shared/workflow-phases.ts` |
 | `tipo` | `funding` | escreve | `supabase/functions/_shared/news-signals.ts` |
@@ -1204,7 +1202,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `notify` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
 | `tipo` | `open` | escreve | `src/lib/pipeline-funnel.ts` |
 | `tipo` | `organizacao` | escreve | `supabase/functions/instagram-worker-health/index.ts` |
-| `tipo` | `outreach` | escreve | `src/components/lux/stakeholders/ContactHistorico.tsx`<br>`src/lib/companyTimeline.ts` |
+| `tipo` | `outreach` | escreve | `src/lib/companyTimeline.ts` |
 | `tipo` | `perfil` | escreve | `extension/content.js` |
 | `tipo` | `tag` | escreve | `supabase/functions/_shared/workflow-steps.ts` |
 | `tipo` | `usuario` | compara, escreve | `supabase/functions/_shared/acesso-cron-ou-admin.ts`<br>`supabase/functions/email-poll-replies/index.ts` |
@@ -1342,7 +1340,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `resolved` | compara, escreve | `src/components/lux/monitoring/IncidentsPanel.tsx`<br>`src/hooks/useStatusPage.ts`<br>`src/pages/StatusPage.tsx` |
 | `status` | `retry` | escreve | `supabase/functions/instagram-worker/index.ts` |
 | `status` | `retrying` | compara, escreve | `src/components/lux/integrations/WebhooksPanel.tsx`<br>`src/hooks/useWebhooks.ts`<br>`supabase/functions/webhook-dispatcher/index.ts` |
-| `status` | `revogado` | compara, filtra | `src/components/lux/company-detail/tabs/ConsentTab.tsx`<br>`src/components/lux/stakeholders/ContactHistorico.tsx`<br>`supabase/functions/campaign-dispatch/index.ts` |
+| `status` | `revogado` | compara, filtra | `src/components/lux/company-detail/tabs/ConsentTab.tsx`<br>`supabase/functions/campaign-dispatch/index.ts` |
 | `status` | `running` | compara, escreve | `src/components/lux/AutomationsList.tsx`<br>`src/components/lux/GmapsScraperView.tsx`<br>`src/components/lux/monitoring/AutomationStatusPanel.tsx`<br>`src/components/lux/monitoring/ExecucoesTab.tsx`<br>`src/components/lux/monitoring/InstagramResultsPanel.tsx`<br>… +8 |
 | `status` | `sending` | escreve | `supabase/functions/message-send/index.ts`<br>`supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `sent` | compara, escreve | `src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`src/components/lux/settings/AuditLogStreamPanel.tsx`<br>`src/hooks/useAuditLogStreams.ts`<br>`src/hooks/useScheduledReports.ts`<br>`supabase/functions/audit-stream-runner/index.ts`<br>… +1 |
@@ -3588,7 +3586,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4213 testes em 511 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4219 testes em 513 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3604,7 +3602,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/conversation-intel-core.test.ts` | 33 | validacao de audio · aceita wav e calcula os bytes reais · reconhece mp3 com parametro de codec no mime · recusa formato desconhecido listando os aceitos … |
 | `supabase/functions/_shared/__tests__/scim-core.test.ts` | 32 | normalizeScimPath strips gateway prefix · normalizeScimPath strips bare /scim mount · normalizeScimPath keeps /v2 paths and normalizes leading slash · parseUserNameFilter extracts quoted value … |
 | `supabase/functions/_shared/__tests__/ssrf-guard.test.ts` | 32 | isPrivateOrReservedIPv4 · bloqueia ${nome} (${ip}) · permite ${nome} (${ip}) · isPrivateOrReservedIPv6 … |
-| `src/lib/__tests__/contactTimeline.test.ts` | 28 | E100 — timeline do contato · ordena da mais recente para a mais antiga · mostra envio, abertura e resposta como fatos distintos · não duplica o fato quando o destinatário e o evento têm a mesma informação … |
+| `src/lib/__tests__/contactTimeline.test.ts` | 29 | E100 — timeline do contato · ordena da mais recente para a mais antiga · mostra envio, abertura e resposta como fatos distintos · não duplica o fato quando o destinatário e o evento têm a mesma informação … |
 | `supabase/functions/_shared/__tests__/contrato-versao.test.ts` | 26 | versaoPedida · lê do cabeçalho, com maiúsculas e espaço · lê do parâmetro contract_version e do atalho v · cabeçalho vence o parâmetro … |
 | `supabase/functions/_shared/__tests__/email-writer.test.ts` | 25 | lerTextoPersonalizado · aceita JSON puro · remove cerca de markdown · devolve null quando nao e JSON … |
 | `scripts/graphify-local.unit.mjs` | 24 | mark é leve, aceita flags intercaladas e não importa runtime nem gera grafo · ensure gera em staging, valida e status usa fonte/config/versão/HEAD · query/path/explain sempre verificam freshness e usam CLI local · mark com hash igual não desperdiça nova extração … |
@@ -3756,6 +3754,7 @@ _nenhum item encontrado_
 | `src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx` | 8 | JobDetailsSheet — exclusao da execucao (A-094) · pergunta antes e avisa que a execucao some em definitivo · cancelar nao apaga a execucao · confirmar apaga a execucao … |
 | `src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx` | 8 | lerSchema · aceita objeto e recusa JSON inválido ou vazio · WebScrapeExtractPanel · com a flag desligada explica o motivo e não oferece o botão … |
 | `src/components/lux/monitoring/__tests__/cronFreshness.test.ts` | 8 | expectedIntervalSecs · lê a cadência das formas usadas no projeto · devolve null para expressão fora do subconjunto suportado · evaluateCronFreshness … |
+| `src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx` | 8 | E100 — gaveta Histórico do contato · não renderiza nem busca nada enquanto o cartão está fechado · avisa que está carregando · mostra erro em vez de gaveta vazia … |
 | `src/hooks/__tests__/useLeadScoreModel.test.ts` | 8 | useLeadScoreModel · busca o modelo ativo pela RPC escopada na organizacao · retorna null quando a organizacao ainda nao treinou nenhum modelo · descarta a linha em branco que a RPC devolve sem modelo ativo … |
 | `src/hooks/__tests__/usePermissionsPapelDesconhecido.test.ts` | 8 | usePermissions - papel desconhecido nao e administrador · enquanto as organizacoes carregam, nao se declara admin · se a busca falhou, nao se declara admin · resolve para admin quando o escopo pessoal e confirmado … |
 | `src/hooks/__tests__/usePiiRules.test.ts` | 8 | regrasAtivasPii · devolve lista vazia quando o hook ainda nao carregou · descarta regra desligada: so ela nao muda o arquivo exportado · resumoMascaramentoPii … |
@@ -3796,7 +3795,6 @@ _nenhum item encontrado_
 | `src/components/lux/monitoring/__tests__/slaRiskAnalysis.test.ts` | 7 | detectSlaRisk · sinaliza fila cujo p95 excede o SLA configurado · não sinaliza quando o p95 está dentro do SLA · respeita a tolerância percentual … |
 | `src/components/lux/onboarding/__tests__/BoasVindasMembro.test.tsx` | 7 | BoasVindasMembro (onboarding pós-aceite) · não abre quando não há marca de convite aceito · abre após o convite aceito e apresenta a organização e o papel · mostra o convite de time somente para admin … |
 | `src/components/lux/settings/__tests__/AuditLogExportPanel.test.tsx` | 7 | AuditLogExportPanel — aviso de mascaramento · avisa que o arquivo sai mascarado quando ha regra ligada · nao avisa nada quando nenhuma regra esta ligada · AuditLogExportPanel — previa do volume … |
-| `src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx` | 7 | E100 — gaveta Histórico do contato · não renderiza nem busca nada enquanto o cartão está fechado · avisa que está carregando · mostra erro em vez de gaveta vazia … |
 | `src/hooks/__tests__/useCnpjEnrichFailures.test.ts` | 7 | useCnpjEnrichFailures · lista apenas o que terminou sem dados, nao o que ainda esta na fila · nao consulta empresas quando a fila nao tem falha · procura o CNPJ com e sem mascara, porque companies.cnpj e texto livre … |
 | `src/hooks/__tests__/useDealsSeed.test.ts` | 7 | useDealStages - auto-preenchimento (etapas 195/196) · cria as etapas padrao uma unica vez mesmo com lista vazia nova a cada render · avisa o usuario e nao repete a tentativa quando a funcao do banco falha · nao semeia quando o funil ja tem etapas … |
 | `src/hooks/__tests__/useEspelhoEntidades.test.ts` | 7 | view espelho registrada em todos os pontos de navegação · está no registry de views · é reconhecida como view válida · mostra o aviso da demonstração em vez de tela vazia … |
@@ -3892,7 +3890,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/CompaniesMapView.consulta.test.tsx` | 5 | CompaniesMapView (etapa 236) · nao traz raw_data e aplica teto na consulta · usa latitude/longitude da raspagem como coordenada · mantem no mapa a empresa que so tem lat/lng … |
 | `src/components/lux/__tests__/CompanyReviewsList.escrita.test.tsx` | 5 | CompanyReviewsList — escrita de avaliações (ST2) · registra uma avaliação nova com autor, nota e comentário · edita a avaliação existente levando o id junto · só remove depois da confirmação … |
 | `src/components/lux/__tests__/CompanyTable.integration.test.tsx` | 5 | CompanyTable — integração de virtualização com scroll · renderiza apenas uma janela de linhas, não a lista inteira · mostra os primeiros itens no topo e esconde os itens distantes · revela itens mais abaixo após rolar e recicla os do topo … |
-| … +211 linhas — lista completa em `context.json` | | |
+| … +213 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4176,6 +4174,7 @@ _nenhum item encontrado_
 | Negocio fechado: so entra quando o negocio foi ganho ou perdido de fato. Sem | `src/lib/companyTimeline.ts` |
 | * O ADR-006 manda registrar erro no console apenas em desenvolvimento. Antes | `src/lib/consoleDeErro.ts` |
 | * Tipo de atividade do negócio, do jeito que está gravado em `deal_activities`. */ | `src/lib/contactTimeline.ts` |
+| * Diz de qual negócio é a atividade quando a pessoa participa de vários. */ | `src/lib/contactTimeline.ts` |
 | antiga, cortada em `limite` eventos. | `src/lib/contactTimeline.ts` |
 | Negócio aberto e fechado são linhas distintas, como na timeline da empresa: | `src/lib/contactTimeline.ts` |
 | Recomendação de conteúdo por negócio (I8 da matriz enterprise). | `src/lib/contentRecommendation.ts` |
@@ -4294,5 +4293,4 @@ _nenhum item encontrado_
 | * Limite do inline de áudio do gateway (base64 infla ~33% sobre os bytes). */ | `supabase/functions/_shared/conversation-intel-core.ts` |
 | 1024)).toFixed(1)} MB (limite ${MAX_AUDIO_BYTES / (1024 * 1024)} MB)`, | `supabase/functions/_shared/conversation-intel-core.ts` |
 | Aceita tanto o header completo quanto apenas o valor bruto. | `supabase/functions/_shared/cookies.ts` |
-| nenhuma funcao do repositorio deve mais usa-lo. O caminho certo e | `supabase/functions/_shared/cors.ts` |
-| … +366 linhas — lista completa em `context.json` | |
+| … +367 linhas — lista completa em `context.json` | |

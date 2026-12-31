@@ -165,9 +165,9 @@
   },
   {
    "modulo": "components/lux",
-   "arquivos": 320,
-   "testes": 154,
-   "linhas": 64972,
+   "arquivos": 319,
+   "testes": 156,
+   "linhas": 64853,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -224,7 +224,7 @@
     "workflows"
    ],
    "rotas_http": [],
-   "componentes": 282,
+   "componentes": 281,
    "hooks_locais": [
     "useAcaoDeAtalho",
     "useAccountDeletion",
@@ -1109,7 +1109,7 @@
    "modulo": "hooks",
    "arquivos": 125,
    "testes": 0,
-   "linhas": 15227,
+   "linhas": 15226,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

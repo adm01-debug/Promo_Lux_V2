@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b6cfeb792f65d1bf8758c6bff86ae2484980952c",
+  "sha": "815578c2171c213d57290ad1ea9908fac1f4878f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 15:24 UTC",
-  "files_total": 2353,
-  "code_files": 2026,
-  "code_lines": 287706
+  "generated_at": "2026-12-31 16:23 UTC",
+  "files_total": 2354,
+  "code_files": 2027,
+  "code_lines": 287847
  },
  "version": "1.3.2",
- "facts_hash": "4fa9a7ca2dc88a24",
+ "facts_hash": "014b014bcdff449d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -308,7 +308,7 @@
   "languages": {
    ".ts": 893,
    ".sql": 588,
-   ".tsx": 495,
+   ".tsx": 496,
    ".mjs": 37,
    ".py": 7,
    ".js": 5,
@@ -48943,7 +48943,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 516,
+  "components_count": 517,
   "hooks": [
    {
     "name": "useContacts",
@@ -50283,8 +50283,8 @@
   },
   {
    "module": "src/components",
-   "files": 516,
-   "lines": 84193,
+   "files": 517,
+   "lines": 84319,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50545,7 +50545,7 @@
   {
    "module": "src/hooks",
    "files": 177,
-   "lines": 22002,
+   "lines": 22001,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -50674,7 +50674,7 @@
     "useConfirm.tsx: ConfirmProvider",
     "useConfirmarAcao.ts: useConfirmarAcao",
     "useConsentimento.ts: FINALIDADES, Finalidade, StatusConsentimento, FINALIDADE_LABEL, BASE_LEGAL_LABEL, ORIGEM_LABEL",
-    "useContactTimeline.ts: HistoricoDoContato, ContatoTimeline, useContactTimeline",
+    "useContactTimeline.ts: ContatoTimeline, useContactTimeline",
     "useDashboardData.ts: DashboardStats, useDashboardStats, RecentCompany, ActivityItem, useRecentActivity",
     "useDashboardLayout.ts: DashboardWidget, useDashboardLayout",
     "useDashboardSparklines.ts: SeriesDoPainel, CHAVE_SERIES_DO_PAINEL, DIAS_DA_SERIE, useDashboardSparklines",
@@ -50857,7 +50857,7 @@
   {
    "module": "src/lib",
    "files": 182,
-   "lines": 17773,
+   "lines": 17789,
    "tables": [
     "campaigns",
     "companies",
@@ -50882,7 +50882,7 @@
     "companyFacets.ts: ContagemDeValor, ContagensDeEmpresas, LinhaDeEmpresa, soDigitos, lerContagens, contagensDeLinhas",
     "companyTimeline.ts: CompanyTimelineEntry, FonteTimeline, EVENTO_CAMPANHA, montarTimeline",
     "consoleDeErro.ts: avisarNoConsole",
-    "contactTimeline.ts: FINALIDADE_CONSENTIMENTO, TOQUE_LABEL, CONSENTIMENTO_LABEL, STATUS_CONSENTIMENTO, FonteTimelineContato, cortaTexto",
+    "contactTimeline.ts: FINALIDADE_CONSENTIMENTO, TOQUE_LABEL, STATUS_CONSENTIMENTO, FonteTimelineContato, cortaTexto, montarTimelineContato",
     "contentRecommendation.ts: DealStageKind, ContentCandidate, ContentTarget, ContentRecommendation, CATEGORIAS_POR_ETAPA, faixaDaEtapa",
     "csv-import.ts: COMPANY_IMPORT_FIELDS, CompanyImportField, normalizeHeader, suggestMapping, decodeCsv, CsvDelimiter",
     "csv.ts: CsvValue, buildCsv, downloadCsv",
@@ -60949,6 +60949,10 @@
    {
     "file": "src/lib/contactTimeline.ts",
     "text": "* Tipo de atividade do negócio, do jeito que está gravado em `deal_activities`. */"
+   },
+   {
+    "file": "src/lib/contactTimeline.ts",
+    "text": "* Diz de qual negócio é a atividade quando a pessoa participa de vários. */"
    },
    {
     "file": "src/lib/contactTimeline.ts",
@@ -74043,33 +74047,9 @@
     "kind": "compara"
    },
    {
-    "file": "src/components/lux/stakeholders/ContactHistorico.tsx",
+    "file": "src/components/lux/stakeholders/ContactHistory.tsx",
     "field": "tipo",
-    "value": "outreach",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/stakeholders/ContactHistorico.tsx",
-    "field": "tipo",
-    "value": "engagement",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/stakeholders/ContactHistorico.tsx",
-    "field": "tipo",
-    "value": "deal",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/stakeholders/ContactHistorico.tsx",
-    "field": "tipo",
-    "value": "acquisition",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/lux/stakeholders/ContactHistorico.tsx",
-    "field": "status",
-    "value": "revogado",
+    "value": "consent",
     "kind": "compara"
    },
    {
@@ -83813,6 +83793,18 @@
     "name": "contato da Acme abre o diálogo com "
    },
    {
+    "file": "src/components/lux/__tests__/StakeholderFinderView.historico.test.tsx",
+    "name": "StakeholderFinderView — histórico do contato"
+   },
+   {
+    "file": "src/components/lux/__tests__/StakeholderFinderView.historico.test.tsx",
+    "name": "abrir o cartão avisa que a pessoa não pode ser contatada"
+   },
+   {
+    "file": "src/components/lux/__tests__/StakeholderFinderView.historico.test.tsx",
+    "name": "falha na leitura aparece como erro, não como contato sem histórico"
+   },
+   {
     "file": "src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx",
     "name": "StakeholderFinderView — paginacao no servidor"
    },
@@ -85877,6 +85869,10 @@
     "name": "n?o renderiza a se??o quando n?o h? estado de campanha"
    },
    {
+    "file": "src/components/lux/stakeholders/__tests__/ContactHistory.cliente.test.tsx",
+    "name": "guarda o histórico no cache do app quando existe um"
+   },
+   {
     "file": "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
     "name": "E100 — gaveta Histórico do contato"
    },
@@ -85903,6 +85899,10 @@
    {
     "file": "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
     "name": "grita quando a pessoa não pode mais ser contatada"
+   },
+   {
+    "file": "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+    "name": "resume os negócios e o último toque e pinta de vermelho só o que bloqueia"
    },
    {
     "file": "src/contexts/__tests__/ActiveOrgContext.carregando.test.tsx",
@@ -89107,6 +89107,10 @@
    {
     "file": "src/lib/__tests__/contactTimeline.test.ts",
     "name": "mostra atividade do negócio com o rótulo do toque e o nome do negócio"
+   },
+   {
+    "file": "src/lib/__tests__/contactTimeline.test.ts",
+    "name": "ultimoContato devolve o toque comercial mais recente, nunca o cadastro"
    },
    {
     "file": "src/lib/__tests__/contactTimeline.test.ts",
@@ -112118,19 +112122,9 @@
       "compara:extension/content.js",
       "escreve:extension/popup.js"
      ],
-     "outreach": [
-      "escreve:src/components/lux/stakeholders/ContactHistorico.tsx",
-      "escreve:src/lib/companyTimeline.ts"
-     ],
-     "engagement": [
-      "escreve:src/components/lux/stakeholders/ContactHistorico.tsx",
-      "escreve:src/lib/companyTimeline.ts"
-     ],
-     "deal": [
-      "escreve:src/components/lux/stakeholders/ContactHistorico.tsx"
-     ],
-     "acquisition": [
-      "escreve:src/components/lux/stakeholders/ContactHistorico.tsx"
+     "consent": [
+      "compara:src/components/lux/stakeholders/ContactHistory.tsx",
+      "escreve:src/lib/contactTimeline.ts"
      ],
      "call": [
       "compara:src/lib/attribution.ts",
@@ -112155,8 +112149,11 @@
      "delay": [
       "compara:src/lib/campaigns.ts"
      ],
-     "consent": [
-      "escreve:src/lib/contactTimeline.ts"
+     "outreach": [
+      "escreve:src/lib/companyTimeline.ts"
+     ],
+     "engagement": [
+      "escreve:src/lib/companyTimeline.ts"
      ],
      "consent-gap": [
       "compara:src/lib/contactTimeline.ts",
@@ -112830,7 +112827,6 @@
      ],
      "revogado": [
       "compara:src/components/lux/company-detail/tabs/ConsentTab.tsx",
-      "compara:src/components/lux/stakeholders/ContactHistorico.tsx",
       "filtra:supabase/functions/campaign-dispatch/index.ts"
      ],
      "success": [
@@ -135882,7 +135878,7 @@
   },
   "src/components/lux/StakeholderFinderView.tsx": {
    "path": "src/components/lux/StakeholderFinderView.tsx",
-   "lines": 934,
+   "lines": 923,
    "exports": [
     "const StakeholderFinderView"
    ],
@@ -137235,6 +137231,16 @@
    "tests": [
     "StakeholderFinderView — edição de contato",
     "contato da Acme abre o diálogo com "
+   ]
+  },
+  "src/components/lux/__tests__/StakeholderFinderView.historico.test.tsx": {
+   "path": "src/components/lux/__tests__/StakeholderFinderView.historico.test.tsx",
+   "lines": 172,
+   "is_test": true,
+   "tests": [
+    "StakeholderFinderView — histórico do contato",
+    "abrir o cartão avisa que a pessoa não pode ser contatada",
+    "falha na leitura aparece como erro, não como contato sem histórico"
    ]
   },
   "src/components/lux/__tests__/StakeholderFinderView.paginacao.test.tsx": {
@@ -143635,53 +143641,26 @@
     "const SettingsSkeleton"
    ]
   },
-  "src/components/lux/stakeholders/ContactHistorico.tsx": {
-   "path": "src/components/lux/stakeholders/ContactHistorico.tsx",
-   "lines": 119,
-   "exports": [
-    "const ContactHistorico"
-   ],
-   "status_values": [
-    {
-     "field": "tipo",
-     "value": "outreach",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "engagement",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "deal",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "acquisition",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "revogado",
-     "kind": "compara"
-    }
-   ]
-  },
   "src/components/lux/stakeholders/ContactHistory.tsx": {
    "path": "src/components/lux/stakeholders/ContactHistory.tsx",
-   "lines": 142,
+   "lines": 158,
    "exports": [
     "const ContactHistory"
    ],
    "errors": [
     ">\n        <AlertTriangle className="
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "consent",
+     "kind": "compara"
+    }
    ]
   },
   "src/components/lux/stakeholders/StakeholderCard.tsx": {
    "path": "src/components/lux/stakeholders/StakeholderCard.tsx",
-   "lines": 185,
+   "lines": 180,
    "exports": [
     "const StakeholderCard"
    ],
@@ -143766,9 +143745,17 @@
     "const getInitials"
    ]
   },
+  "src/components/lux/stakeholders/__tests__/ContactHistory.cliente.test.tsx": {
+   "path": "src/components/lux/stakeholders/__tests__/ContactHistory.cliente.test.tsx",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "guarda o histórico no cache do app quando existe um"
+   ]
+  },
   "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx": {
    "path": "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
-   "lines": 79,
+   "lines": 104,
    "is_test": true,
    "errors": [
     ")).toBeNull();\n  });\n\n  it(",
@@ -143781,7 +143768,8 @@
     "mostra erro em vez de gaveta vazia",
     "distingue contato sem histórico de falha",
     "lista os eventos e o resumo de campanhas",
-    "grita quando a pessoa não pode mais ser contatada"
+    "grita quando a pessoa não pode mais ser contatada",
+    "resume os negócios e o último toque e pinta de vermelho só o que bloqueia"
    ]
   },
   "src/components/lux/workflows/RunEventsTimeline.tsx": {
@@ -145625,9 +145613,8 @@
   },
   "src/hooks/useContactTimeline.ts": {
    "path": "src/hooks/useContactTimeline.ts",
-   "lines": 200,
+   "lines": 199,
    "exports": [
-    "type HistoricoDoContato",
     "interface ContatoTimeline",
     "function useContactTimeline"
    ],
@@ -151807,7 +151794,6 @@
    "exports": [
     "const FINALIDADE_CONSENTIMENTO",
     "const TOQUE_LABEL",
-    "const CONSENTIMENTO_LABEL",
     "const STATUS_CONSENTIMENTO",
     "interface FonteTimelineContato",
     "const cortaTexto",
@@ -151915,6 +151901,7 @@
    ],
    "rule_comments": [
     "* Tipo de atividade do negócio, do jeito que está gravado em `deal_activities`. */",
+    "* Diz de qual negócio é a atividade quando a pessoa participa de vários. */",
     "antiga, cortada em `limite` eventos.",
     "Negócio aberto e fechado são linhas distintas, como na timeline da empresa:"
    ],
@@ -154020,7 +154007,7 @@
   },
   "src/lib/__tests__/contactTimeline.test.ts": {
    "path": "src/lib/__tests__/contactTimeline.test.ts",
-   "lines": 407,
+   "lines": 423,
    "is_test": true,
    "tests": [
     "E100 — timeline do contato",
@@ -154044,6 +154031,7 @@
     "rotula evento de campanha e junta nome da campanha ao detalhe",
     "mantém evento desconhecido de campanha com o nome cru",
     "mostra atividade do negócio com o rótulo do toque e o nome do negócio",
+    "ultimoContato devolve o toque comercial mais recente, nunca o cadastro",
     "registra o fechamento do negócio separado da abertura",
     "traduz consentimento concedido e revogado por finalidade",
     "não quebra quando a data é inválida: cai para o fim com traço",
@@ -175897,10 +175885,29 @@
   }
  },
  "git": {
-  "sha": "b6cfeb792f65d1bf8758c6bff86ae2484980952c",
+  "sha": "815578c2171c213d57290ad1ea9908fac1f4878f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "815578c",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(contatos): liga a gaveta completa de histórico do contato (#977)",
+    "files": [
+     "CHANGELOG.md",
+     "src/components/lux/StakeholderFinderView.tsx",
+     "src/components/lux/__tests__/StakeholderFinderView.historico.test.tsx",
+     "src/components/lux/stakeholders/ContactHistorico.tsx",
+     "src/components/lux/stakeholders/ContactHistory.tsx",
+     "src/components/lux/stakeholders/StakeholderCard.tsx",
+     "src/components/lux/stakeholders/__tests__/ContactHistory.cliente.test.tsx",
+     "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+     "src/hooks/useContactTimeline.ts",
+     "src/lib/__tests__/contactTimeline.test.ts",
+     "src/lib/contactTimeline.ts"
+    ]
+   },
    {
     "sha": "b6cfeb7",
     "date": "2026-12-31",
@@ -176410,25 +176417,6 @@
      "graphify-out/GRAPH_REPORT.md",
      "graphify-out/manifest.json"
     ]
-   },
-   {
-    "sha": "bd96289",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(edge): import repetido derrubava o boot de sete funcoes (#929)",
-    "files": [
-     "CHANGELOG.md",
-     "scripts/automation.config.json",
-     "scripts/check-functions-lint.sh",
-     "scripts/import-repetido.mjs",
-     "supabase/functions/email-writer-bulk/index.ts",
-     "supabase/functions/hubspot-sync/index.ts",
-     "supabase/functions/lead-score-ai/index.ts",
-     "supabase/functions/oracle-push-crm/index.ts",
-     "supabase/functions/pipedrive-sync/index.ts",
-     "supabase/functions/salesforce-sync/index.ts",
-     "supabase/functions/webhook-dispatcher/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -176438,7 +176426,7 @@
    ],
    [
     "scripts/automation.config.json",
-    5
+    4
    ],
    [
     "src/components/lux/CompaniesView.tsx",
@@ -176465,6 +176453,30 @@
     3
    ],
    [
+    "src/components/lux/stakeholders/ContactHistory.tsx",
+    2
+   ],
+   [
+    "src/components/lux/stakeholders/StakeholderCard.tsx",
+    2
+   ],
+   [
+    "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/useContactTimeline.ts",
+    2
+   ],
+   [
+    "src/lib/__tests__/contactTimeline.test.ts",
+    2
+   ],
+   [
+    "src/lib/contactTimeline.ts",
+    2
+   ],
+   [
     "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
     2
    ],
@@ -176486,30 +176498,6 @@
    ],
    [
     "src/components/lux/CompanyFilters.tsx",
-    2
-   ],
-   [
-    "src/components/lux/__tests__/ContagemSemCnpj.test.tsx",
-    2
-   ],
-   [
-    "src/components/lux/companies/companyListFilters.ts",
-    2
-   ],
-   [
-    "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
-    2
-   ],
-   [
-    "src/contexts/ActiveOrgContext.tsx",
-    2
-   ],
-   [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    "src/components/lux/NotificationsPanel.tsx",
     2
    ]
   ]

@@ -1225,7 +1225,7 @@
    "hooks_exportados": [
     "useContactTimeline"
    ],
-   "linhas": 200,
+   "linhas": 199,
    "dominio": "hooks",
    "tabelas": [
     "campaign_events",
@@ -1240,10 +1240,8 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/lux/StakeholderFinderView.tsx",
-    "src/components/lux/stakeholders/ContactHistorico.tsx",
     "src/components/lux/stakeholders/ContactHistory.tsx"
    ],
    "coberto_por_testes": 0
