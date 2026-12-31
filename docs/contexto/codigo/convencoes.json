@@ -34,7 +34,7 @@
    "scripts/inventario (5)"
   ],
   "docs": [
-   "docs (31)",
+   "docs (32)",
    "(raiz) (6)"
   ]
  },
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#969)",
    "fix(edge): expurgo de exportações não devolve mais o erro do banco (#968)",
    "fix(front): recupera correções de tela que ficaram fora da main (#967)",
    "feat(exportacao): todo download de planilha deixa rastro de quem baixou (E177/E090) (#965)",
-   "fix(volta): desfazer do pacote #949 devolve o original de fato (banco antes x depois) (#961)",
-   "fix(e2e): teste de tela com login nao passa mais medindo a tela de login (#963)"
+   "fix(volta): desfazer do pacote #949 devolve o original de fato (banco antes x depois) (#961)"
   ]
  },
  "pr_template": null,

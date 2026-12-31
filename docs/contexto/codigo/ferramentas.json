@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1385)",
    "SQL (588)",
-   "Markdown (170)",
+   "Markdown (171)",
    "JSON (42)",
    "JavaScript (40)",
    "Shell (36)",
@@ -844,6 +844,11 @@
    "arquivo": "docs/auditoria-backend-2026-07-12.md",
    "titulo": "Auditoria Profunda de Back-End — LUX IA",
    "linhas": 106
+  },
+  {
+   "arquivo": "docs/auditoria-branches-261231.md",
+   "titulo": "Auditoria de branches — 31/12/2026",
+   "linhas": 217
   },
   {
    "arquivo": "docs/auth.md",

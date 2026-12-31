@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e08b66f26fd2398f9a9d22289d77ef6aadce6f93",
+  "commit": "93bc498b72276b33740b78a788438907de7b6781",
   "branch": "main",
-  "data_commit": "2026-12-31T09:40:24-03:00",
+  "data_commit": "2026-12-31T09:56:48-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "93bc498",
+    "data": "2026-12-31",
+    "assunto": "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#969)"
+   },
    {
     "sha": "e08b66f",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "bd96289",
     "data": "2026-12-30",
     "assunto": "fix(edge): import repetido derrubava o boot de sete funcoes (#929)"
-   },
-   {
-    "sha": "6660803",
-    "data": "2026-12-30",
-    "assunto": "fix(visibilidade): negocio herda visibilidade por registro (E106) (#924)"
    }
   ],
-  "arquivos_mudados_7d": 879,
+  "arquivos_mudados_7d": 880,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 288
+    "mudancas": 287
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2323,
+  "arquivos_total": 2324,
   "arquivos_codigo": 1431,
   "linhas_codigo": 227148,
   "rotas": 17,
@@ -331,7 +331,7 @@
   "testes": 524,
   "workflows": 17,
   "scripts": 106,
-  "docs_md": 170
+  "docs_md": 171
  },
  "por_pasta": {
   "commitlint.config.cjs": {
