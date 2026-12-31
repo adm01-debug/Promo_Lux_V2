@@ -196,7 +196,7 @@
 | O23-sanitizeEmail | sanitizeEmail usada só em teste | E097 | – |
 | O23-sanitizeInput | sanitizeInput usada só em teste | E097 | – |
 | O23-staleCronNames | Painel conta rotinas atrasadas, mas não usa a função que dá (…) | E097 | – |
-| O23-teto-places | Contingência da raspagem paga o Google sem limite por hora | E063 | D02 |
+| O23-teto-places | Contingência da raspagem paga o Google sem limite por hora | E063 | `resolvido`: `fetchPlacesComTeto` confere o contador `gmaps-places-search` (240/h por organização) antes da consulta paga nos cinco caminhos (gmaps-proxy releitura e contingência, scrape-queue-worker, workflow-engine busca e enrich) |
 | O23-teto-places-unidade | Limite de 240 por hora conta raspagens, não consultas pagas | E062 | D02 |
 | O23-useMembershipAuditLog | Versão antiga do histórico de membros sem uso | E097 | – |
 | O23-useRecentCompanies | Consulta antiga de empresas recentes sem uso | E097 | – |

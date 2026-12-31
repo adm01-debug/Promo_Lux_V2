@@ -45,7 +45,14 @@ function bancoSimulado(workflow: Linha) {
     return consulta;
   };
   const rpc = async (nome: string) => ({
-    data: nome === "claim_workflow_run" ? [{ attempt: 1 }] : null,
+    data:
+      nome === "claim_workflow_run"
+        ? [{ attempt: 1 }]
+        : // E063: o teto único da Places API confere o contador antes da consulta
+          // paga; no banco simulado o contador está liberado.
+          nome === "check_org_function_rate_limit"
+          ? [{ allowed: true, current_count: 1, reset_at: null }]
+          : null,
     error: null,
   });
   return { cliente: { from, rpc }, escritas };

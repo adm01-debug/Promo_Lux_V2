@@ -40,7 +40,7 @@ E038,Fazer a raspagem cancelada ficar cancelada e o reenvio reenviar,2,A-087 A-0
 E039,Ligar os botões de cancelar e tentar de novo à busca real,2,A-087,front,R1,P,E038,E034 E035 E036 E037,,não,concluida,claude,#889,,2026-01-04
 E040,Fazer o motor de automação executar os passos que o editor grava,2,A-066,edge,R2,M,E006,E035 E036 E037 E044,,não,pendente,,,,
 E041,Alinhar os tipos de passo da tela de automações aos do motor,2,A-066,front,R1,P,E040,E034 E035 E036 E037,,não,concluida,claude,#890,,2026-01-04
-E042,Fazer o passo de webhook das automações achar o destino cadastrado,2,R08-21,edge,R2,P,E040,E044 E045 E046 E047,,não,pendente,,,,
+E042,Fazer o passo de webhook das automações achar o destino cadastrado,2,R08-21,edge,R2,P,E040,E044 E045 E046 E047,,não,concluida,copilot,#994,LOCAL,2026-12-31
 E043,"Parar de enviar coordenada 0,0 nas buscas de automação",2,A-074,edge,R2,P,E040,E044 E045 E046 E047,,não,pendente,,,,
 E044,Tirar da contagem do assistente de IA as automações na lixeira,2,A-050,edge,R2,P,E006,E034 E040 E042 E043,,não,concluida,,(codigo na main),,
 E045,Trocar tendências e selos inventados nos cartões do painel,2,A-088,front,R1,P,E001,E042 E043 E046 E047,,não,concluida,claude,#814,pendente,2026-12-26
@@ -63,7 +63,7 @@ E059,Aplicar o teto de crédito na busca comum da Lusha,3,A-063,edge,R2,P,E058,E
 E060,Estender o teto de crédito ao LeadContact,3,A-063,migration,R3,M,E059,E063 E064 E065 E066,D02,sim,pendente,,,,
 E061,Cadastrar o teto mensal e o preço por consulta de cada fornecedor,3,A-063 G02-D7,config,R1,P,E060,E062 E063 E064 E065,D02,não,pendente,,,,
 E062,"Contar por consulta, e não por raspagem, o limite do Google Maps",3,O23-teto-places-unidade,migration,R3,P,E006,E058 E059 E061 E066,D02,sim,pendente,,,,
-E063,Aplicar um teto único do Google Maps em todos os caminhos pagos,3,O23-teto-places,edge,R2,M,E062,E058 E059 E060 E061,D02,não,pendente,,,,
+E063,Aplicar um teto único do Google Maps em todos os caminhos pagos,3,O23-teto-places,edge,R2,M,E062,E058 E059 E060 E061,D02,não,concluida,copilot,#994,LOCAL,2026-12-31
 E064,Decidir a chave do Google Maps novo com o teto já em vigor,3,O23-use_places_api_new,config,R3,P,E063,E058 E059 E060 E061,D02,sim,pendente,,,,
 E065,Reenviar e-mail recusado sem travar a fila nem duplicar envio,3,Q03-061 A-132,edge,R2,M,E006,E058 E059 E060 E061,,não,pendente,,,,
 E066,Medir o que a leitura da caixa de e-mail realmente exige,3,DLG-DPA-S4-3,verificação,R0,P,E002,E060 E062 E070 E072,,não,pendente,,,,
