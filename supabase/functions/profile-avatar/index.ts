@@ -15,14 +15,17 @@
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { EntradaAvatar, TIPOS } from "./schema.ts";
 
 const BUCKET = "avatars";
 const MAX_BYTES = 2 * 1024 * 1024;
 
-const E = (req: Request, status: number, codigo: string, mensagem: string, detalhe?: unknown) =>
-  respostaDeErro({ status, codigo, mensagem, headers: corsPara(req), escopo: "profile-avatar", detalheInterno: detalhe });
+const E = (req: Request, status: number, codigo: string, mensagem: string, detalhe?: unknown) => {
+  if (status >= 500) logErro("profile-avatar", codigo, { status, detalheInterno: detalhe instanceof Error ? detalhe.message : detalhe }, req);
+  return respostaDeErro({ status, codigo, mensagem, headers: corsPara(req), escopo: "profile-avatar", detalheInterno: detalhe });
+};
 
 function json(req: Request, body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {

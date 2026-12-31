@@ -23,6 +23,7 @@ import { getMockStats } from "../_shared/apify-gateway.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { autorizarCronOuAdmin } from "../_shared/acesso-cron-ou-admin.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -40,6 +41,7 @@ Deno.serve(async (req) => {
   // A-086: `supabase.functions.invoke` manda POST. Aceitar so GET fazia o painel
   // do produto receber 405 antes mesmo de chegar ao gate de autorizacao.
   if (req.method !== "GET" && req.method !== "POST") {
+    logErro("instagram-worker-health", "metodo_nao_permitido", {}, req);
     return respostaDeErro({
       status: 405, codigo: "metodo_nao_permitido", mensagem: "method_not_allowed",
       headers: cors, escopo: "instagram-worker-health",
@@ -73,6 +75,7 @@ Deno.serve(async (req) => {
     },
   });
   if (acesso.tipo === "negado") {
+    logErro("instagram-worker-health", "acesso_negado", { codigo: acesso.erro }, req);
     return respostaDeErro({
       status: acesso.status, codigo: acesso.erro, mensagem: acesso.erro,
       headers: cors, escopo: "instagram-worker-health",
@@ -95,6 +98,9 @@ Deno.serve(async (req) => {
   const { data: queueRows, error: qErr } = await queueQuery;
 
   const queueByStatus: Record<string, number> = {};
+  if (qErr) {
+    logErro("instagram-worker-health", "fila_indisponivel", { detalheInterno: qErr.message }, req);
+  }
   if (!qErr && queueRows) {
     for (const row of queueRows) {
       const s = (row as { status: string }).status;

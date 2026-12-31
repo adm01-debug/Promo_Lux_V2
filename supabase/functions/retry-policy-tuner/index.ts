@@ -6,6 +6,7 @@ import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supa
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 type Policy = { maxAttempts: number; baseDelaySecs: number; maxDelaySecs: number; jitterPct: number };
 
@@ -151,6 +152,7 @@ Deno.serve(async (req) => {
       headers: { "Content-Type": "application/json" },
     });
   } catch (e) {
+    logErro("retry-policy-tuner", "falha_no_ajuste", { detalheInterno: e instanceof Error ? e.message : String(e) }, req);
     return respostaDeErro({
       status: 500, codigo: "falha_no_ajuste", mensagem: "Falha ao ajustar a politica.",
       headers: corsPara(req), escopo: "retry-policy-tuner", detalheInterno: e,

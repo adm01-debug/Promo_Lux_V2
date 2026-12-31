@@ -26,15 +26,12 @@ const SEM_LOG_ESTRUTURADO = [
   "export-scrape-job",
   "hubspot-sync",
   "instagram-connection-status",
-  "instagram-worker-health",
   "lead-score-ai",
-  "lusha-cookie-health",
   "lusha-decision-makers",
   "lusha-reveal",
   "mcp",
   "mcp-query",
   "news-signals-collect",
-  "oracle-cookies-preflight",
   "oracle-enrich-contact",
   "oracle-pull-crm",
   "oracle-push-crm",
@@ -42,18 +39,15 @@ const SEM_LOG_ESTRUTURADO = [
   "org-violation-alerts",
   "pg-net-watchdog",
   "pipedrive-sync",
-  "profile-avatar",
   "prune-job-exports",
   "purge-soft-deleted",
   "push-send",
   "reaper-alerts",
-  "retry-policy-tuner",
   "salesforce-sync",
   "scim",
   "scrape-queue-worker",
   "send-scheduled-reports",
   "sla-alerts",
-  "sla-auto-tune",
   "sync-espelho",
   "system-recovery-status",
   "technographics-detect",
@@ -97,6 +91,6 @@ describe("catraca do log estruturado", () => {
   });
 
   it("a lista de exceções não cresce", () => {
-    expect(SEM_LOG_ESTRUTURADO.length).toBeLessThanOrEqual(55);
+    expect(SEM_LOG_ESTRUTURADO.length).toBeLessThanOrEqual(49);
   });
 });

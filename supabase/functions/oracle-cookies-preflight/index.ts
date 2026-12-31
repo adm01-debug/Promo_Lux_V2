@@ -8,6 +8,8 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -222,6 +224,8 @@ serve(async (req) => {
       duration_ms: Date.now() - startedAt,
       correlation_id: correlationId,
     });
+    logErro("oracle-cookies-preflight", "vault_indisponivel", { correlation_id: correlationId, detalheInterno: message }, req);
+    logErro("oracle-cookies-preflight", "vault_indisponivel", { correlation_id: correlationId, detalheInterno: message }, req);
     return respostaDeErro({
       status: 502, codigo: "vault_indisponivel", mensagem: "vault_unavailable",
       headers: cors, escopo: "oracle-cookies-preflight",
