@@ -5,13 +5,12 @@ import type { WorkflowPhase } from "@/lib/api/workflows";
 //
 // O motor (`supabase/functions/workflow-engine`) executa as fases
 // `scrape`, `enrich` e `ipc_score` — `_shared/workflow-phases.ts`. Um fluxo sem
-// nenhuma dessas fases não roda: o passo `email`, `wait` e `condition` só fazem
-// sentido **depois** de uma coleta. Por isso todo modelo começa pela coleta e,
-// no `cadencia-pos-coleta`, e-mail, espera e condição vêm depois dela.
+// nenhuma dessas fases não produz empresa: `email`, `wait` e `condition` só fazem
+// sentido **depois** de uma coleta, como no `cadencia-pos-coleta` (E041 / A-066).
+// Passo de ação não declara fase, igual ao que o editor grava.
 //
-// E041 / A-066: o modelo de cadência existe para o usuário ver a sequência
-// certa (coletar → enriquecer → esperar → escrever → condição) sem criar um
-// fluxo que o motor ignora.
+// A cadência não checa "respondeu?": resposta não é campo da empresa, e o motor
+// só compara campos dela. Por isso ela termina num aviso para a pessoa conferir.
 
 export interface WorkflowTemplate {
   id: string;
@@ -24,9 +23,9 @@ const passo = (
   id: string,
   type: WorkflowStep["type"],
   label: string,
-  phase: WorkflowPhase,
+  phase: WorkflowPhase | null,
   config: Record<string, unknown>,
-): WorkflowStep => ({ id, type, label, phase, config });
+): WorkflowStep => ({ id, type, label, ...(phase ? { phase } : {}), config });
 
 export const WORKFLOW_TEMPLATES: WorkflowTemplate[] = [
   {
@@ -65,6 +64,26 @@ export const WORKFLOW_TEMPLATES: WorkflowTemplate[] = [
       passo("t4-filtro", "filter", "Só score ICP ≥ 50", "ipc_score", { field: "ipc_score", operator: "gte", value: "50" }),
     ],
   },
+  {
+    id: "cadencia-pos-coleta",
+    nome: "Cadência depois da coleta",
+    descricao: "Coleta, enriquece, escreve para a primeira empresa com e-mail e avisa você em 2 dias para retomar.",
+    passos: [
+      passo("t5-coleta", "scrape", "Coletar leads", "scrape", { keywords: "brindes corporativos", limit: "30" }),
+      passo("t5-enriquecer", "enrich", "Enriquecer contatos", "enrich", {}),
+      passo("t5-filtro", "filter", "Só quem tem e-mail", "ipc_score", { field: "email", operator: "contains", value: "@" }),
+      // Sem nenhuma empresa com e-mail o motor escreveria para a própria conta.
+      passo("t5-condicao", "condition", "Sobrou alguma?", null, { field: "email", operator: "contains", value: "@" }),
+      passo("t5-email", "email", "Primeiro contato", null, {
+        subject: "Uma ideia para {{empresa}}",
+        body: "Olá!\n\nConheci a {{empresa}} e acredito que podemos ajudar com brindes corporativos para clientes e equipe.\n\nPosso enviar algumas opções para vocês avaliarem?",
+      }),
+      passo("t5-espera", "wait", "Esperar 2 dias", null, { amount: "2", unit: "days" }),
+      passo("t5-aviso", "notify", "Hora de retomar", null, {
+        message: "Faz 2 dias que a cadência enviou o primeiro contato. Confira se houve resposta e retome a conversa.",
+      }),
+    ],
+  },
 ];
 
 // Sequência própria: dois cliques no mesmo milissegundo não podem gerar o
@@ -79,17 +98,4 @@ export const passosDoModelo = (template: WorkflowTemplate): WorkflowStep[] => {
     id: `step-${Date.now()}-${seq}-${i}`,
     config: { ...p.config },
   }));
-};
-
-export const TEMPLATE_CADENCIA: WorkflowTemplate = {
-  id: "cadencia-pos-coleta",
-  nome: "Cadência depois da coleta",
-  descricao: "Coleta os leads e segue uma sequência: enriquecer, esperar, enviar e-mail e checar a resposta.",
-  passos: [
-    passo("t5-coleta", "scrape", "Coletar leads", "scrape", { keywords: "brindes corporativos", limit: "30" }),
-    passo("t5-enriquecer", "enrich", "Enriquecer contatos", "enrich", {}),
-    passo("t5-espera", "wait", "Esperar 2 dias", "enrich", { days: "2" }),
-    passo("t5-email", "email", "Primeiro contato", "enrich", { assunto: "Uma ideia para {empresa}", corpo: "" }),
-    passo("t5-condicao", "condition", "Respondeu?", "enrich", { field: "status", operator: "eq", value: "respondido" }),
-  ],
 };
