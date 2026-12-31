@@ -3,6 +3,10 @@
 -- (anon NAO executa; authenticated e service_role executam).
 \set ON_ERROR_STOP on
 BEGIN;
+-- A E193 troca a assinatura de 4 para 5 argumentos (o 5o com DEFAULT). Como
+-- `CREATE OR REPLACE` nao substitui assinatura diferente, o overload de 5 tem
+-- de sair ANTES: senao fica sobrecarga e a chamada de 4 argumentos cai na de 5.
+DROP FUNCTION IF EXISTS public.read_login_attempts(uuid,integer,text,integer,integer);
 CREATE OR REPLACE FUNCTION public.read_login_attempts(_org_id uuid, _horas integer DEFAULT 168, _resultado text DEFAULT NULL::text, _limite integer DEFAULT 200)
  RETURNS TABLE(id uuid, criado_em timestamp with time zone, ultima_em timestamp with time zone, email text, conta_existe boolean, ip text, user_agent text, metodo text, resultado text, repeticoes integer, total_sucesso bigint, total_falha bigint, total_bloqueado bigint)
  LANGUAGE plpgsql
@@ -45,7 +49,6 @@ BEGIN
    LIMIT least(greatest(coalesce(_limite, 200), 1), 500);
 END;
 $function$;
-DROP FUNCTION IF EXISTS read_login_attempts(uuid,integer,text,integer,integer);
 REVOKE ALL ON FUNCTION public.read_login_attempts(uuid,integer,text,integer) FROM public, anon;
 GRANT EXECUTE ON FUNCTION public.read_login_attempts(uuid,integer,text,integer) TO authenticated, service_role;
 COMMIT;

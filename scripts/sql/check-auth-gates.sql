@@ -1520,7 +1520,13 @@ BEGIN
   IF has_function_privilege('anon', 'public.registrar_tentativa_login(text,text,text,boolean,boolean)', 'EXECUTE')
      OR has_function_privilege('authenticated', 'public.registrar_tentativa_login(text,text,text,boolean,boolean)', 'EXECUTE')
      OR has_function_privilege('authenticated', 'public.conciliar_tentativas_login()', 'EXECUTE')
-     OR has_function_privilege('anon', 'public.read_login_attempts(uuid,integer,text,integer)', 'EXECUTE')
+     -- A assinatura mudou na E193 (ganhou `_deslocamento` com DEFAULT): o
+     -- overload de 4 argumentos deixou de existir. Resolver pelo catalogo
+     -- mede a funcao que esta la, em vez de quebrar a check quando muda.
+     OR EXISTS (
+          SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+           WHERE n.nspname = 'public' AND p.proname = 'read_login_attempts'
+             AND has_function_privilege('anon', p.oid, 'EXECUTE'))
      OR has_table_privilege('anon', 'public.login_attempts', 'SELECT')
      OR has_table_privilege('authenticated', 'public.login_attempts', 'SELECT') THEN
     RAISE EXCEPTION 'FALHOU 26i: visitante ou usuario comum alcanca o registro de login direto';
