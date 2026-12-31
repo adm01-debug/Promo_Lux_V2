@@ -298,3 +298,42 @@ export const canalDaMensagem = (canal: string | null): CanalDeToque | null => {
   if (["email", "e-mail", "mail"].includes(c)) return "campanha";
   return null;
 };
+
+/**
+ * Chave para casar o mesmo telefone escrito de formas diferentes: DDD + 8
+ * dígitos finais. Ignora +55, zero à esquerda e o nono dígito, que o WhatsApp
+ * às vezes omite. Sem DDD devolve `null`: casar só pelo final trocaria empresa.
+ */
+export const chaveDeTelefone = (telefone: string | null): string | null => {
+  let d = (telefone ?? "").replace(/\D/g, "").replace(/^0+/, "");
+  if (d.startsWith("55") && (d.length === 12 || d.length === 13)) d = d.slice(2);
+  if (d.length === 11 && d[2] === "9") d = d.slice(0, 2) + d.slice(3);
+  return d.length >= 10 ? d : null;
+};
+
+/**
+ * E104: `message_logs` guarda só o número de destino, então a empresa é achada
+ * pelo telefone dela ou de um contato dela. Número repetido em duas empresas
+ * não diz de quem foi a venda e fica de fora.
+ */
+export function toquesDeMensagem(
+  mensagens: { id: string; channel: string | null; to_number: string | null; sent_at: string | null }[],
+  telefones: { companyId: string | null; telefone: string | null }[],
+): Toque[] {
+  const empresaDoTelefone = new Map<string, string | null>();
+  for (const { companyId, telefone } of telefones) {
+    const chave = chaveDeTelefone(telefone);
+    if (!chave || !companyId) continue;
+    const atual = empresaDoTelefone.get(chave);
+    empresaDoTelefone.set(chave, atual === undefined || atual === companyId ? companyId : null);
+  }
+  const toques: Toque[] = [];
+  for (const m of mensagens) {
+    const canal = canalDaMensagem(m.channel);
+    const chave = chaveDeTelefone(m.to_number);
+    const companyId = chave ? empresaDoTelefone.get(chave) : null;
+    if (!canal || !companyId || !m.sent_at) continue;
+    toques.push({ companyId, origemId: m.id, nome: ROTULO_DO_CANAL[canal], em: m.sent_at, canal });
+  }
+  return toques;
+}
