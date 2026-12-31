@@ -3,6 +3,7 @@
  * com escape correto de vírgulas, aspas e quebras de linha.
  */
 import { sanitizeCell } from "./exportCSV";
+import { registrarDownload } from "./registroDeExportacao";
 
 export type CsvValue = string | number | null | undefined;
 
@@ -23,7 +24,20 @@ export function buildCsv(headers: string[], rows: CsvValue[][]): string {
   return "\uFEFF" + lines.join("\n");
 }
 
-export function downloadCsv(filename: string, headers: string[], rows: CsvValue[][]): void {
+/**
+ * @param tela Nome da tela ou rotina que gera o arquivo, para o rastro da
+ *   E177 (`audit_logs`). Sem ele o download continua funcionando, mas fica
+ *   sem saber de onde saiu.
+ */
+export function downloadCsv(
+  filename: string,
+  headers: string[],
+  rows: CsvValue[][],
+  tela?: string,
+): void {
+  // Dispara antes do clique e sem `await`: o rastro não atrasa nem impede o
+  // download, e `registrarDownload` já engole qualquer falha.
+  void registrarDownload({ tela: tela ?? filename, linhas: rows.length });
   const blob = new Blob([buildCsv(headers, rows)], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
