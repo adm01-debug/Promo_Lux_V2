@@ -25,6 +25,7 @@ import { DEMO_WORKFLOWS } from "@/lib/demoData";
 import { toast } from "@/hooks/use-toast";
 import { WorkflowCard } from "./workflows/WorkflowCard";
 import { useCan } from "@/hooks/usePermissions";
+import { useContaDeEnvio } from "@/hooks/useContaDeEnvio";
 import { useConfirmarAcao } from "@/hooks/useConfirmarAcao";
 import type { GatilhoDeWorkflow } from "@/lib/workflows/eventos";
 
@@ -99,6 +100,10 @@ export const WorkflowsView = () => {
   const [radius, setRadius] = useState(10000);
   const [extractEmail, setExtractEmail] = useState(true);
   const [enabledPhases, setEnabledPhases] = useState<WorkflowPhase[]>(["scrape", "enrich", "ipc_score"]);
+
+  const { data: temContaDeEnvio } = useContaDeEnvio(
+    !isDemoMode && createOpen && createMode === "advanced",
+  );
 
   const { data: workflows = [], isLoading, error: workflowsError, refetch } = useQuery({
     queryKey: ["workflows", isDemoMode, activeOrgId],
@@ -316,6 +321,7 @@ export const WorkflowsView = () => {
                   initialSteps={advancedSteps}
                   onSave={setAdvancedSteps}
                   saving={false}
+                  semContaDeEmail={temContaDeEnvio === false}
                   className="max-h-[45vh] overflow-y-auto"
                 />
               )}

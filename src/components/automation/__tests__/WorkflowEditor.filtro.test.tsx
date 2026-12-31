@@ -89,4 +89,17 @@ describe("WorkflowEditor — configuracao do passo de filtro", () => {
     expect(screen.getByText(/nos últimos 30 dias fica de fora/)).toBeTruthy();
     expect(salvar(onSave)).toMatchObject({ alcance: "todas" });
   });
+
+  it("avisa que falta conta de e-mail so quando ha passo de e-mail", () => {
+    const email = { id: "s1", type: "email" as const, label: "Escrever", config: {} };
+    const espera = { id: "s2", type: "wait" as const, label: "Esperar", config: {} };
+    const { unmount } = render(<WorkflowEditor initialSteps={[email]} semContaDeEmail />);
+    expect(screen.getByRole("alert")).toHaveTextContent(/não tem conta de e-mail conectada/);
+    unmount();
+    const semPasso = render(<WorkflowEditor initialSteps={[espera]} semContaDeEmail />);
+    expect(screen.queryByRole("alert")).toBeNull();
+    semPasso.unmount();
+    render(<WorkflowEditor initialSteps={[email]} />);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
 });

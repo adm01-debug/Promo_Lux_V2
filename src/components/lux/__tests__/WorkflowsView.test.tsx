@@ -61,6 +61,8 @@ vi.mock("@/contexts/active-org-context", () => ({
   }),
 }));
 
+vi.mock("@/contexts/auth-context", () => ({ useAuth: () => ({ user: { id: "u1" } }) }));
+
 vi.mock("@/hooks/use-toast", () => ({
   toast: vi.fn(),
   useToast: () => ({ toast: vi.fn(), dismiss: vi.fn(), toasts: [] }),

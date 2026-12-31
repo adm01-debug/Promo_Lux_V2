@@ -76,6 +76,8 @@ export interface WorkflowEditorProps {
   onSave?: (steps: WorkflowStep[]) => void;
   readOnly?: boolean;
   saving?: boolean;
+  /** `true` quando quem edita não tem conta de e-mail pronta para enviar. */
+  semContaDeEmail?: boolean;
   className?: string;
 }
 
@@ -541,6 +543,7 @@ export function WorkflowEditor({
   onSave,
   readOnly = false,
   saving = false,
+  semContaDeEmail = false,
   className,
 }: WorkflowEditorProps) {
   const [steps, setSteps] = useState<WorkflowStep[]>(initialSteps);
@@ -604,6 +607,15 @@ export function WorkflowEditor({
 
   return (
     <div className={cn("space-y-3", className)}>
+      {semContaDeEmail && steps.some((s) => s.type === "email") && (
+        <p
+          role="alert"
+          className="rounded-md border border-warning/40 bg-warning/10 px-2.5 py-1.5 text-xs text-warning-text"
+        >
+          Você não tem conta de e-mail conectada: os passos de e-mail vão
+          falhar. Conecte uma em Integrações antes de ativar.
+        </p>
+      )}
       {!readOnly && steps.length === 0 && (
         <div className="flex items-center gap-2">
           <span className="text-[10px] uppercase tracking-widest text-muted-foreground shrink-0">
