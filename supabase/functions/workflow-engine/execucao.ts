@@ -8,6 +8,7 @@
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
 import {
+  configDaColeta,
   executarPassosDeAcao,
   keywordsComLocal,
   normalizarKeywords,
@@ -513,7 +514,8 @@ export async function executarWorkflow(
     .update({ status: "active", last_run_at: new Date().toISOString() })
     .eq("id", workflow_id);
 
-  const config = workflow.config as Record<string, unknown>;
+  const config = configDaColeta(workflow.steps, workflow.config);
+  const keywordsDoPasso = normalizarKeywords(config.keywords);
   const results: Record<string, unknown> = { summary: {} };
 
   // A organizacao do fluxo, nao a do usuario que clicou: e o escopo real do
@@ -580,13 +582,19 @@ export async function executarWorkflow(
 
   if (!phaseEnabled(workflow.steps, "scrape")) {
     results.scrape = { status: "skipped" };
+  } else if (keywordsDoPasso.length === 0) {
+    // Buscar so "empresas" trazia firma aleatoria do mundo todo e pagava por isso.
+    results.scrape = { status: "skipped", reason: "sem_palavras_chave" };
+    const semBusca = await insertStep("Busca de Leads", "Verificando a busca");
+    if (semBusca.data)
+      await updateStep(
+        semBusca.data.id,
+        "completed",
+        "Nenhuma busca feita: o fluxo não tem palavra-chave configurada",
+      );
   } else {
     try {
-      const keywordsDoPasso = normalizarKeywords(config.keywords);
-      const keywords = keywordsComLocal(
-        keywordsDoPasso.length > 0 ? keywordsDoPasso : ["empresas"],
-        config.location,
-      );
+      const keywords = keywordsComLocal(keywordsDoPasso, config.location);
       const lang = (config.lang as string) || "pt";
       const radius = (config.radius as number) || 10000;
       const depth = (config.depth as number) || 1;
