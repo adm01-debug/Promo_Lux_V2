@@ -37,6 +37,8 @@ export interface WorkflowRun {
 
 export interface Workflow {
   id: string;
+  /** Dono: o motor envia pela conta de e-mail desta pessoa. */
+  user_id?: string;
   name: string;
   description: string | null;
   status: string;

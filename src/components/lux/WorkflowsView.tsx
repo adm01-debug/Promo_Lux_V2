@@ -20,6 +20,7 @@ import type { Json, Tables } from "@/integrations/supabase/types";
 import { JobDetailsSheet } from "@/components/lux/monitoring/JobDetailsSheet";
 import { WorkflowEditor, type WorkflowStep } from "@/components/automation/WorkflowEditor";
 import { useDemo } from "@/contexts/demo-context";
+import { useAuth } from "@/contexts/auth-context";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { DEMO_WORKFLOWS } from "@/lib/demoData";
 import { toast } from "@/hooks/use-toast";
@@ -101,9 +102,8 @@ export const WorkflowsView = () => {
   const [extractEmail, setExtractEmail] = useState(true);
   const [enabledPhases, setEnabledPhases] = useState<WorkflowPhase[]>(["scrape", "enrich", "ipc_score"]);
 
-  const { data: temContaDeEnvio } = useContaDeEnvio(
-    !isDemoMode && createOpen && createMode === "advanced",
-  );
+  const { user } = useAuth();
+  const { data: temContaDeEnvio } = useContaDeEnvio(!isDemoMode);
 
   const { data: workflows = [], isLoading, error: workflowsError, refetch } = useQuery({
     queryKey: ["workflows", isDemoMode, activeOrgId],
@@ -365,6 +365,8 @@ export const WorkflowsView = () => {
               key={wf.id}
               workflow={wf}
               index={i}
+              // O motor usa a conta do dono da automação; a de outra pessoa não dá para afirmar.
+              semContaDeEmail={temContaDeEnvio === false && !!user && wf.user_id === user.id}
               isExpanded={expandedId === wf.id}
               isRunning={runMutation.isPending}
               onToggleExpand={() => setExpandedId(expandedId === wf.id ? null : wf.id)}

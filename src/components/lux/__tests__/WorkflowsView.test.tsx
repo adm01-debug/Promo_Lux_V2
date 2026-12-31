@@ -63,6 +63,9 @@ vi.mock("@/contexts/active-org-context", () => ({
 
 vi.mock("@/contexts/auth-context", () => ({ useAuth: () => ({ user: { id: "u1" } }) }));
 
+const conta = vi.hoisted(() => ({ tem: undefined as boolean | undefined }));
+vi.mock("@/hooks/useContaDeEnvio", () => ({ useContaDeEnvio: () => ({ data: conta.tem }) }));
+
 vi.mock("@/hooks/use-toast", () => ({
   toast: vi.fn(),
   useToast: () => ({ toast: vi.fn(), dismiss: vi.fn(), toasts: [] }),
@@ -73,6 +76,7 @@ vi.mock("framer-motion", async () => {
   return mockFramerMotion();
 });
 
+import { workflowApi } from "@/lib/api/workflows";
 import { WorkflowsView } from "../WorkflowsView";
 
 function renderWithProviders(ui: React.ReactElement) {
@@ -106,5 +110,20 @@ describe("WorkflowsView", () => {
     await waitFor(() => {
       expect(screen.getByText("Test Workflow")).toBeInTheDocument();
     });
+  });
+
+  it("avisa da conta de e-mail só na automação da própria pessoa", async () => {
+    conta.tem = false;
+    const passo = [{ id: "e", type: "email", label: "Escrever", config: {} }];
+    const base = { description: "", status: "active", steps: passo, config: {}, workflow_runs: [] };
+    vi.mocked(workflowApi.list).mockResolvedValueOnce([
+      { ...base, id: "m", name: "Minha", user_id: "u1" },
+      { ...base, id: "o", name: "De outra pessoa", user_id: "u2" },
+    ] as unknown as Awaited<ReturnType<typeof workflowApi.list>>);
+    renderWithProviders(<WorkflowsView />);
+    const avisos = await screen.findAllByText(/passo de e-mail vai falhar/);
+    expect(avisos).toHaveLength(1);
+    expect(avisos[0].parentElement).toHaveTextContent("Minha");
+    conta.tem = undefined;
   });
 });
