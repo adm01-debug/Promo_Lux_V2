@@ -1990,6 +1990,14 @@ ALTER TABLE IF EXISTS public.deal_predictions   DROP CONSTRAINT IF EXISTS deal_p
 ALTER TABLE IF EXISTS public.job_exports        DROP CONSTRAINT IF EXISTS job_exports_empresa_obrigatoria;
 ALTER TABLE IF EXISTS public.lead_scores        DROP CONSTRAINT IF EXISTS lead_scores_empresa_obrigatoria;
 ALTER TABLE IF EXISTS public.scheduled_reports  DROP CONSTRAINT IF EXISTS scheduled_reports_empresa_obrigatoria;
+
+-- As funcoes aal2_se_administrador() e exigir_aal2_admin() nascem na E011 e
+-- exige_empresa() na E022; nenhuma existia na base de antes. Sem estes DROP o
+-- desfazer deixava tres funcoes orfas, citadas por politicas ja removidas.
+DROP FUNCTION IF EXISTS public.exigir_aal2_admin();
+DROP FUNCTION IF EXISTS public.exige_empresa();
+DROP FUNCTION IF EXISTS public.aal2_se_administrador();
+
 COMMIT;
 
 -- 2) a restricao de tipos de notificacao (E034) tem arquivo proprio:

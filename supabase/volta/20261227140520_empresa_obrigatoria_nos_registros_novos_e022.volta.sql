@@ -14,5 +14,11 @@ ALTER TABLE IF EXISTS public.deal_predictions   DROP CONSTRAINT IF EXISTS deal_p
 ALTER TABLE IF EXISTS public.job_exports        DROP CONSTRAINT IF EXISTS job_exports_empresa_obrigatoria;
 ALTER TABLE IF EXISTS public.lead_scores        DROP CONSTRAINT IF EXISTS lead_scores_empresa_obrigatoria;
 ALTER TABLE IF EXISTS public.scheduled_reports  DROP CONSTRAINT IF EXISTS scheduled_reports_empresa_obrigatoria;
+-- a E022 tambem pos a mesma trava em duas tabelas que continuam aceitando nulo
+-- (nelas o nulo e o aviso global): a volta tira a trava e mantem a coluna como estava.
+ALTER TABLE IF EXISTS public.automation_alerts          DROP CONSTRAINT IF EXISTS automation_alerts_empresa_obrigatoria;
+ALTER TABLE IF EXISTS public.lusha_dm_search_history    DROP CONSTRAINT IF EXISTS lusha_dm_search_history_empresa_obrigatoria;
+DROP TRIGGER IF EXISTS automation_alerts_empresa_obrigatoria ON public.automation_alerts;
+DROP TRIGGER IF EXISTS lusha_dm_search_history_empresa_obrigatoria ON public.lusha_dm_search_history;
 
 COMMIT;
