@@ -2,12 +2,11 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  DEFAULT_NOTIF_PREFS,
-  NOTIF_PREFS_CHAVE_CONTA,
-  NOTIF_PREFS_KEY,
-  useNotificacoesDeBusca,
-} from "../preferenciasDeNotificacao";
+import { DEFAULT_LUSHA_NOTIF_PREFS as DEFAULT_NOTIF_PREFS } from "@/hooks/useLushaNotifPrefs";
+import { useNotificacoesDeBusca } from "../preferenciasDeNotificacao";
+
+const NOTIF_PREFS_KEY = "lusha-dm:notif-prefs:v1";
+const NOTIF_PREFS_CHAVE_CONTA = "lusha_dm";
 
 // E051: a preferência do Oráculo tem de acompanhar a conta, não o navegador.
 const banco = vi.hoisted(() => ({
@@ -19,7 +18,7 @@ vi.mock("@/integrations/supabase/client", () => {
   const encadeavel = (valor: unknown) => {
     const p: Record<string, unknown> = {};
     p.eq = () => p;
-    p.maybeSingle = () => Promise.resolve({ data: valor, error: null });
+    p.single = () => Promise.resolve({ data: valor, error: null });
     p.select = () => p;
     p.then = (ok: (v: unknown) => unknown, no: (e: unknown) => unknown) =>
       Promise.resolve({ data: [{ id: "u1" }], error: null }).then(ok, no);
@@ -29,7 +28,7 @@ vi.mock("@/integrations/supabase/client", () => {
     supabase: {
       auth: { getUser: async () => ({ data: { user: { id: "u1" } } }) },
       from: () => ({
-        select: () => encadeavel(banco.prefs === null ? null : { notification_prefs: banco.prefs }),
+        select: () => encadeavel({ notification_prefs: banco.prefs }),
         update: (valores: { notification_prefs: Record<string, unknown> }) => {
           banco.gravacoes.push(valores.notification_prefs);
           banco.prefs = valores.notification_prefs;
@@ -39,6 +38,7 @@ vi.mock("@/integrations/supabase/client", () => {
     },
   };
 });
+vi.mock("@/contexts/auth-context", () => ({ useAuth: () => ({ user: { id: "u1" } }) }));
 vi.mock("@/hooks/use-toast", () => ({
   toast: vi.fn(),
   useToast: () => ({ toast: vi.fn() }),
@@ -77,9 +77,11 @@ describe("preferências do Oráculo na conta (E051)", () => {
       [NOTIF_PREFS_CHAVE_CONTA]: { ...DEFAULT_NOTIF_PREFS, notifyOnCancel: false, notifyOnFailure: false },
     };
 
-    renderHook(() => useNotificacoesDeBusca(), { wrapper: envolver(new QueryClient()) });
+    const { result } = renderHook(() => useNotificacoesDeBusca(), { wrapper: envolver(new QueryClient()) });
 
-    await waitFor(() => expect(banco.gravacoes.length).toBe(0));
+    await waitFor(() => expect(result.current.notifPrefs.notifyOnFailure).toBe(false));
+    expect(result.current.notifPrefs.notifyOnCancel).toBe(false);
+    expect(banco.gravacoes.length).toBe(0);
     expect(banco.prefs).toHaveProperty("emailFromSettings", "sim");
     expect(
       (banco.prefs?.[NOTIF_PREFS_CHAVE_CONTA] as Record<string, unknown>).notifyOnCancel,

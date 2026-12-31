@@ -4,6 +4,7 @@ import {
   FINALIDADE_CONSENTIMENTO,
   montarTimelineContato,
   resumoDoContato,
+  ultimoContato,
   type FonteTimelineContato,
 } from "../contactTimeline";
 
@@ -302,17 +303,32 @@ describe("montarTimelineContato", () => {
           content: "Respondeu no LinkedIn pedindo o catálogo",
           type: "linkedin",
           created_at: "2025-02-05T10:00:00Z",
-  
+          deal_id: "d1",
         },
       ],
     });
 
     const toque = timeline.find((e) => e.id === "activity-a1");
     expect(toque?.action).toBe("Toque no LinkedIn");
-    expect(toque?.detail).toBe("Respondeu no LinkedIn pedindo o catálogo");
+    expect(toque?.detail).toBe("Kit personalizado · Respondeu no LinkedIn pedindo o catálogo");
     expect(timeline.find((e) => e.id === "deal-d1")?.action).toBe(
       "Negócio aberto: Kit personalizado",
     );
+  });
+
+  it("ultimoContato devolve o toque comercial mais recente, nunca o cadastro", () => {
+    const timeline = montarTimelineContato({
+      ...vazio,
+      criadoEm: "2025-06-01T10:00:00Z",
+      eventos: [
+        { id: "e1", event_type: "sent", occurred_at: "2025-02-01T10:00:00Z", url: null },
+        { id: "e2", event_type: "open", occurred_at: "2025-02-03T10:00:00Z", url: null },
+      ],
+    });
+    expect(ultimoContato(timeline)?.id).toBe("event-e2");
+    expect(
+      ultimoContato(montarTimelineContato({ ...vazio, criadoEm: "2025-06-01T10:00:00Z" })),
+    ).toBeNull();
   });
 
   it("registra o fechamento do negócio separado da abertura", () => {
