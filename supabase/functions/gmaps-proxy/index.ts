@@ -77,6 +77,7 @@ import {
 } from "../_shared/scrape-results-save.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { podeGravar, type ScrapeJobStatus } from "../_shared/domain/scrape-job-machine.ts";
 
 const GMAPS_API_BASE = "https://gmaps.atomicabr.com.br/api/v1";
 
@@ -292,12 +293,61 @@ async function runAutoSync(
 
     const { data: rows } = await admin
       .from("scrape_jobs")
-      .select("id, status")
+      .select("id, status, external_id")
       .eq("external_id", job.ID as string)
       .eq("source", "gmaps");
 
     for (const row of rows ?? []) {
       if (row.status === status) continue;
+
+      // E038 (A-093): a sincronizacao por minuto nao pode ressuscitar o que o
+      // usuario interrompeu. Se o local esta `cancelled` e o fornecedor ainda
+      // lista a busca com outro estado, a maquina de estados barra a gravacao
+      // (`cancelled` so sai por RETRY, que quem dispara e a tela). Antes o
+      // update cego levava `cancelled` de volta para `working`/`completed` e o
+      // job voltava a gastar e a gravar resultado depois de cancelado.
+      if (row.status === "cancelled") {
+        console.info(
+          JSON.stringify({
+            msg: "sync_pula_cancelado",
+            job_id: row.id,
+            fornecedor: status,
+          }),
+        );
+        // A corrida e cancelar enquanto o fornecedor ja tinha terminado: o
+        // DELETE externo do botao pode ter chegado tarde, entao repete para
+        // a busca parar de ocupar a frota.
+        if (status !== "failed" && row.external_id) {
+          try {
+            await fetch(`${GMAPS_API_BASE}/jobs/${row.external_id}`, {
+              method: "DELETE",
+              signal: AbortSignal.timeout(5000),
+            });
+          } catch (cancelErr) {
+            console.error(
+              JSON.stringify({
+                msg: "sync_cancel_retry_error",
+                job_id: row.id,
+                error: (cancelErr as Error).message,
+              }),
+            );
+          }
+        }
+        continue;
+      }
+
+      if (!podeGravar(row.status as ScrapeJobStatus, "COMPLETE")) {
+        console.info(
+          JSON.stringify({
+            msg: "sync_pula_transicao_ilegal",
+            job_id: row.id,
+            de: row.status,
+            para: status,
+          }),
+        );
+        continue;
+      }
+
       await admin
         .from("scrape_jobs")
         .update({ status, updated_at: new Date().toISOString() })
@@ -635,7 +685,7 @@ serve(async (req) => {
             // clientes: o vinculo e o `external_id` ja associado aqui na base.
             const { data: existing } = await supabase
               .from("scrape_jobs")
-              .select("id, status, auto_sync")
+              .select("id, status, auto_sync, external_id")
               .eq("external_id", job.ID as string)
               .eq("organization_id", userOrgId)
               .maybeSingle();
@@ -643,6 +693,14 @@ serve(async (req) => {
             if (!existing) {
               log.warn("external_job_sem_vinculo_local", {
                 external_id: job.ID as string,
+              });
+            } else if (existing.status === "cancelled") {
+              // E038 (A-093): mesmo guarda da sincronizacao agendada. O job
+              // local interrompido nao volta a `working`/`completed` so porque
+              // o fornecedor ainda lista a busca; so o RETRY da tela reabre.
+              log.info("list_pula_cancelado", {
+                job_id: existing.id,
+                fornecedor: status,
               });
             } else {
               if (
