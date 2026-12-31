@@ -59,6 +59,9 @@ const stepColors: Record<string, string> = {
   tag:       "bg-success/20 text-success-text border-success/30",
 };
 
+const temPassoDeEmail = (wf: Workflow) =>
+  ((wf.steps ?? []) as { type?: string }[]).some((s) => s.type === "email");
+
 interface WorkflowCardProps {
   workflow: Workflow;
   index: number;
@@ -75,6 +78,8 @@ interface WorkflowCardProps {
   onViewRun?: (runId: string) => void;
   canDelete?: boolean;
   canEdit?: boolean;
+  /** `true` quando o dono da automação não tem conta de e-mail pronta. */
+  semContaDeEmail?: boolean;
 }
 
 // E041 / A-066: mesmos tipos do editor e do motor (`scrape`, `enrich`, `filter`).
@@ -84,7 +89,7 @@ const defaultSteps = [
   { id: "s3", type: "filter" as const, label: "Scoring IPC", provider: "LUX IA" },
 ];
 
-export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onToggleExpand, onRun, onToggleStatus, onUpdateSchedule, onUpdateTriggers, onDelete, onViewRun, canDelete = true, canEdit = true }: WorkflowCardProps) => {
+export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onToggleExpand, onRun, onToggleStatus, onUpdateSchedule, onUpdateTriggers, onDelete, onViewRun, canDelete = true, canEdit = true, semContaDeEmail = false }: WorkflowCardProps) => {
   const config = statusConfig[wf.status] || statusConfig.draft;
   const steps = (wf.steps || defaultSteps) as typeof defaultSteps;
   const lastRun = wf.workflow_runs?.[0];
@@ -126,6 +131,11 @@ export const WorkflowCard = ({ workflow: wf, index, isExpanded, isRunning, onTog
           <div>
             <p className="font-medium text-sm text-foreground">{wf.name}</p>
             <p className="text-xs text-muted-foreground mt-0.5">{wf.description}</p>
+            {semContaDeEmail && temPassoDeEmail(wf) && (
+              <p className="text-xs text-warning-text mt-1">
+                O passo de e-mail vai falhar: não há conta de e-mail conectada. Conecte uma em Integrações.
+              </p>
+            )}
           </div>
         </div>
         <div className="flex items-center gap-3 flex-shrink-0">

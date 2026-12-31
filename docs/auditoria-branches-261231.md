@@ -24,6 +24,27 @@ As exclusões usaram a mutação `updateRefs` com o SHA esperado (`beforeOid`): 
 - 968: `prune-job-exports` sem erro cru. Mergeada em `e08b66f2`.
 - Nenhuma PR aberta precisou ser fechada: as abertas no inventário (874, 942, 964 e 965) são de bot ou de branch ATIVA.
 
+## Revisão do que foi excluído (31/12/2026, à tarde)
+
+A pedido do dono, as 124 branches excluídas foram conferidas de novo, agora linha a linha contra a `main`, mais testes que sumiram, arquivos apagados, exports sem uso e ações de tela nunca passadas.
+
+**Nenhuma branch precisou ser restaurada.** Toda função delas tem equivalente na `main`. O problema estava em outro lugar: trabalho de outros agentes que entrou na `main` e não chegava a quem usa.
+
+| O que                                | Situação encontrada                                                             | PR  |
+| ------------------------------------ | ------------------------------------------------------------------------------- | --- |
+| Histórico do contato                 | regressão: a tela passou a usar uma versão mais pobre do histórico              | 977 |
+| Tela da Lusha (E109/E110)            | cartão, histórico e avisos prontos e testados, sem nenhum import                | 978 |
+| Modelo de cadência (E041)            | fora da lista de modelos e com campos que o motor não lê                        | 985 |
+| Filtro da automação depois da espera | a retomada voltava a atingir empresas já descartadas; achado ao testar o modelo | 985 |
+| Receita por canal (E104)             | sem WhatsApp/SMS e, com dados reais, sem as campanhas                           | 981 |
+| Botão de buscar avaliações           | existia, mas nenhuma tela passava a ação                                        | 982 |
+| E-mail da automação                  | só a primeira empresa recebia, e o motor não olhava quem respondeu              | 985 |
+| Sincronização com o HubSpot          | contava como atualizada empresa sem correspondente no LUX                       | 984 |
+
+Segunda conferência, por script, em todas as branches excluídas (não por amostra): cada função, tipo, tabela, rota, chamada, arquivo novo e texto de tela acrescentado foi procurado na `main` e nas PRs acima. Sobraram 22 nomes, 8 arquivos e 23 textos sem correspondência literal. Conferidos um a um, todos têm equivalente com outro nome ou outra redação (ex.: `aoTeclarAbrir` virou `tecladoComoBotao`, `useWarmupProgresso` virou `useWarmupState`, `registrarAviso` virou `reportarErroNoNavegador`).
+
+Testes que só existiam nas branches excluídas e voltaram, adaptados à tela atual: `CompaniesMapView.centro.test.tsx` (centro do raio, da `arquivo/261231/pr828`) e a recusa da exclusão em `DealTasksPanel.test.tsx`.
+
 ## MANTIDAS: o que falta
 
 - `claude/chore-levantamento-055-057-260102-2100`: medir as etapas 055 e 057 em produção, só leitura. A branch traz um workflow temporário que usa o segredo do banco (`.github/workflows/levantamento-055-057.yml`, `.levantamento/055-057.sql`), por isso não foi portada. As consultas estão em `scripts/sql/levantamento-055*.sql` e `levantamento-057*.sql`; o resultado vai em `docs/qa/LEVANTAMENTO-055-057.md`. **Atualização das 13:01Z:** medição feita pelo MCP de leitura e registrada lá; o workflow temporário ficou sem função e a branch (`9c34fdedde3c8647b61b2cb8ec5c8b508ebbc730`) sai com o merge desta atualização.
