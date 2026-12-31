@@ -9,8 +9,10 @@ import { sanitizeCell } from "../_shared/csv.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import {
   checkFunctionRateLimit,
+  type FunctionRateLimitDecision,
   rateLimitResponseBody,
 } from "../_shared/org-function-rate-limit.ts";
+import { fetchPlacesComTeto } from "../_shared/places-orcamento.ts";
 
 /**
  * Circuit Breaker State
@@ -435,15 +437,39 @@ async function sincronizaResultadosDoJob(
   const isPlacesJob = String(job.external_id).startsWith("places:");
   try {
     if (isPlacesJob) {
-      // Job criado pelo fallback: o scraper externo nunca viu este job,
-      // entao os resultados tem que vir da Places API.
-      results = (await fetchPlacesResults(
-        jobConfig.keywords ?? [],
-        jobConfig.max_results ?? 20,
-        jobConfig.lang ?? "pt-BR",
-        "br",
-        criadorDeRegistroDeUso(supabase, job.organization_id),
-      )) ?? [];
+      // E063 / O23-teto-places: o teto unico (mesmo contador da Places API
+      // direta, 240/h por organizacao) e conferido antes da consulta paga.
+      const consulta = await fetchPlacesComTeto(supabase, {
+        organizationId: job.organization_id,
+        userId: params.userId,
+        keywords: jobConfig.keywords ?? [],
+        maxResults: jobConfig.max_results ?? 20,
+        lang: jobConfig.lang ?? "pt-BR",
+        region: "br",
+        onConsulta: criadorDeRegistroDeUso(supabase, job.organization_id),
+      });
+      if (consulta.recusado) {
+        await supabase
+          .from("scrape_jobs")
+          .update({
+            status: "failed",
+            error_message: consulta.recusado.status === 429
+              ? "Limite de consultas da Places API por hora atingido"
+              : "Nao foi possivel verificar o limite de consultas da Places API",
+            completed_at: new Date().toISOString(),
+          })
+          .eq("id", job.id)
+          .eq("organization_id", job.organization_id);
+        throw Object.assign(
+          new Error(
+            consulta.recusado.status === 429
+              ? "Limite de consultas da Places API por hora atingido"
+              : "Contador de consultas da Places API indisponivel",
+          ),
+          { rateLimit: consulta.recusado },
+        );
+      }
+      results = (consulta.linhas ?? []) as RawGmapsRow[];
       if (!results.length) throw new Error("Places API returned no results");
     } else {
       // Tenta JSON primeiro (endpoint mais rico), fallback para CSV.
@@ -1039,14 +1065,64 @@ serve(async (req) => {
       if (!externalId) {
         const keywords = parsed.dados.config.keywords ?? [];
         if (Deno.env.get("GOOGLE_MAPS_API_KEY") && keywords.length) {
-          externalId = `places:${dbJob.id}`;
-          const fallbackResults = await fetchPlacesResults(
+          // E063 / O23-teto-places: o teto unico da Places API (240/h por
+          // organizacao) e conferido antes da contingencia paga. Estourou:
+          // o job fica marcado como falha com o motivo, sem chamar a Places.
+          const consulta = await fetchPlacesComTeto(supabase, {
+            organizationId: userOrgId,
+            userId,
             keywords,
-            20,
-            parsed.dados.config.lang ?? "pt-BR",
-            "br",
-            criadorDeRegistroDeUso(supabase, userOrgId),
-          );
+            maxResults: 20,
+            lang: parsed.dados.config.lang ?? "pt-BR",
+            region: "br",
+            onConsulta: criadorDeRegistroDeUso(supabase, userOrgId),
+          });
+          if (consulta.recusado) {
+            const motivo = consulta.recusado.status === 429
+              ? "Limite de consultas da Places API por hora atingido"
+              : "Nao foi possivel verificar o limite de consultas da Places API";
+            await supabase
+              .from("scrape_jobs")
+              .update({
+                status: "failed",
+                error_message: motivo,
+                completed_at: new Date().toISOString(),
+              })
+              .eq("id", dbJob.id);
+            responseBody = {
+              id: dbJob.id,
+              status: "failed",
+              fallback: "places_api",
+              error: consulta.recusado.error,
+              results_count: 0,
+              ...rateLimitResponseBody(consulta.recusado),
+            };
+            log.warn("places_fallback_teto_atingido", {
+              job_id: dbJob.id,
+              keywords,
+              status: consulta.recusado.status,
+              current_count: consulta.recusado.currentCount,
+              limit: consulta.recusado.limit,
+            });
+            if (idempotencyKey) {
+              await supabase.from("idempotency_keys").insert({
+                user_id: userId,
+                key: idempotencyKey,
+                response_body: responseBody,
+                status_code: 200,
+              });
+            }
+            return new Response(JSON.stringify(responseBody), {
+              status: consulta.recusado.status,
+              headers: {
+                ...corsHeaders,
+                "Content-Type": "application/json",
+                "Retry-After": consulta.recusado.retryAfter,
+              },
+            });
+          }
+          externalId = `places:${dbJob.id}`;
+          const fallbackResults = consulta.linhas ?? [];
           const { saved } = await saveScrapeResults(supabase, {
             organizationId: userOrgId,
             userId,
@@ -1546,6 +1622,25 @@ serve(async (req) => {
     });
   } catch (err) {
     const duration = Math.round(performance.now() - start);
+    // E063: recusa do teto unico da Places API devolve 429/503 com Retry-After,
+    // nao o 500 generico.
+    const limite = (err as { rateLimit?: FunctionRateLimitDecision }).rateLimit;
+    if (limite) {
+      log.warn("request_rate_limited", {
+        action,
+        error: (err as Error).message,
+        status: limite.status,
+        duration_ms: duration,
+      });
+      return new Response(JSON.stringify(rateLimitResponseBody(limite)), {
+        status: limite.status,
+        headers: {
+          ...corsHeaders,
+          "Content-Type": "application/json",
+          "Retry-After": limite.retryAfter,
+        },
+      });
+    }
     log.error("request_failed", {
       error: (err as Error).message,
       action,

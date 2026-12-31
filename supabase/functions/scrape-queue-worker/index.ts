@@ -11,7 +11,7 @@ import {
   OMKAR_ROUTES,
   type LuxScrapeConfig,
 } from "../_shared/omkar-gmaps-config.ts";
-import { fetchPlacesResults } from "../_shared/places-fallback.ts";
+import { fetchPlacesComTeto } from "../_shared/places-orcamento.ts";
 import { criadorDeRegistroDeUso } from "../_shared/places-usage.ts";
 import { podeGravar, type ScrapeJobStatus } from "../_shared/domain/scrape-job-machine.ts";
 import { corsPara } from "../_shared/cors.ts";
@@ -114,13 +114,28 @@ async function completeWithPlacesFallback(
   const keywords = Array.isArray(cfg.keywords) ? (cfg.keywords as string[]) : [];
   if (!keywords.length) return false;
 
-  const rows = await fetchPlacesResults(
+  // E063 / O23-teto-places: o teto unico da Places API (240/h por
+  // organizacao) e conferido antes da consulta paga. Estourou: a tarefa volta
+  // para nova tentativa (transitoria, backoff) sem chamar a Places API.
+  const consulta = await fetchPlacesComTeto(supabase, {
+    organizationId: task.organization_id,
+    userId: task.user_id,
     keywords,
-    20,
-    (cfg.lang as string) ?? "pt-BR",
-    "br",
-    criadorDeRegistroDeUso(supabase, task.organization_id),
-  );
+    maxResults: 20,
+    lang: (cfg.lang as string) ?? "pt-BR",
+    region: "br",
+    onConsulta: criadorDeRegistroDeUso(supabase, task.organization_id),
+  });
+  if (consulta.recusado) {
+    log("warn", "places_fallback_teto_atingido", {
+      task_id: task.id,
+      status: consulta.recusado.status,
+      current_count: consulta.recusado.currentCount,
+      limit: consulta.recusado.limit,
+    });
+    return false;
+  }
+  const rows = consulta.linhas;
   if (!rows?.length) return false;
 
   // G16-1: a contingencia tem de GRAVAR o que obteve. Antes o job era concluido

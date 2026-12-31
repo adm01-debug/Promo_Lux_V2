@@ -814,14 +814,34 @@ export async function executarWorkflow(
       // o enrich nao encontrava nada e o run terminava com 0 empresas.
       let viaPlaces = false;
       let gravadasNoJob = 0;
+      let tetoPlacesNoScrape: string | null = null;
       if (!externalId && scrapeJobId) {
-        const lugares = await fetchPlacesResults(
+        // E063 / O23-teto-places: o teto unico da Places API (240/h por
+        // organizacao) e conferido antes da contingencia paga.
+        const consulta = await fetchPlacesComTeto(supabase, {
+          organizationId: workflow.organization_id,
+          userId,
           keywords,
-          20,
+          maxResults: 20,
           lang,
-          "br",
-          criadorDeRegistroDeUso(supabase, workflow.organization_id),
-        ).catch(() => null);
+          region: "br",
+          onConsulta: criadorDeRegistroDeUso(supabase, workflow.organization_id),
+        }).catch(() => ({
+          linhas: null,
+          recusado: null,
+        }));
+        if (consulta.recusado) {
+          tetoPlacesNoScrape = consulta.recusado.status === 429
+            ? "Teto de consultas da Places API por hora atingido"
+            : "Contador de consultas da Places API indisponivel";
+          log.warn("scrape_places_teto_atingido", {
+            workflow_id,
+            status: consulta.recusado.status,
+            current_count: consulta.recusado.currentCount,
+            limit: consulta.recusado.limit,
+          });
+        }
+        const lugares = consulta.linhas;
         if (lugares?.length) {
           externalId = `places:${scrapeJobId}`;
           viaPlaces = true;
