@@ -4844,11 +4844,11 @@
   {
    "arquivo": "supabase/functions/rls-tests/index.test.ts",
    "tipo": "unit",
-   "linhas": 220,
+   "linhas": 254,
    "testa": [
     "supabase/functions/rls-tests/_fixtures.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/salesforce-sync/__tests__/pull-e-vinculo.test.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cbd9ce4a5bc9e2aab03d1f7720b9284fa8cc6b5a",
+  "sha": "ec2d547ca0474c69ea5928725ca1365d962f62cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 20:38 UTC",
+  "generated_at": "2026-12-31 21:46 UTC",
   "files_total": 2363,
   "code_files": 2036,
-  "code_lines": 288241
+  "code_lines": 288281
  },
  "version": "1.3.2",
- "facts_hash": "9326f99faa379465",
+ "facts_hash": "a2a02e3a6fed7574",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -51164,7 +51164,7 @@
   {
    "module": "supabase/functions",
    "files": 401,
-   "lines": 64627,
+   "lines": 64667,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -97279,6 +97279,10 @@
    {
     "file": "supabase/functions/rls-tests/index.test.ts",
     "name": "rls-tests: retorna relatório estruturado quando admin chama"
+   },
+   {
+    "file": "supabase/functions/rls-tests/index.test.ts",
+    "name": "rls-tests: todo motivo devolvido é aceito pela trilha de auditoria"
    },
    {
     "file": "supabase/functions/salesforce-sync/__tests__/pull-e-vinculo.test.ts",
@@ -169703,7 +169707,7 @@
   },
   "supabase/functions/rls-tests/index.test.ts": {
    "path": "supabase/functions/rls-tests/index.test.ts",
-   "lines": 220,
+   "lines": 254,
    "is_test": true,
    "env": [
     "SUPABASE_ANON_KEY",
@@ -169721,13 +169725,14 @@
     "rls-tests: rejeita 401 quando NÃO há Authorization Bearer",
     "rls-tests: rejeita Bearer JWT corrompido (gateway OU guard)",
     "rls-tests: retorna 403 quando JWT é válido mas user não é admin",
-    "rls-tests: retorna relatório estruturado quando admin chama"
+    "rls-tests: retorna relatório estruturado quando admin chama",
+    "rls-tests: todo motivo devolvido é aceito pela trilha de auditoria"
    ],
    "uses_service_role": true
   },
   "supabase/functions/rls-tests/index.ts": {
    "path": "supabase/functions/rls-tests/index.ts",
-   "lines": 562,
+   "lines": 568,
    "tables": [
     {
      "table": "audit_logs",
@@ -176039,10 +176044,21 @@
   }
  },
  "git": {
-  "sha": "cbd9ce4a5bc9e2aab03d1f7720b9284fa8cc6b5a",
+  "sha": "ec2d547ca0474c69ea5928725ca1365d962f62cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "ec2d547",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: trilha de auditoria do rls-tests aceita todo motivo devolvido (E171) (#987)",
+    "files": [
+     "CHANGELOG.md",
+     "supabase/functions/rls-tests/index.test.ts",
+     "supabase/functions/rls-tests/index.ts"
+    ]
+   },
    {
     "sha": "cbd9ce4",
     "date": "2026-12-31",
@@ -176527,18 +176543,6 @@
     "files": [
      "package-lock.json",
      "package.json"
-    ]
-   },
-   {
-    "sha": "f36ea41",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(banco): arquivos de desfazer das entregas 936, 937 e 938 (#951)",
-    "files": [
-     "CHANGELOG.md",
-     "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql",
-     "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql",
-     "supabase/volta/20261227150000_contagem_sem_cnpj_e101.volta.sql"
     ]
    }
   ],

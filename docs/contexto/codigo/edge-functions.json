@@ -2628,7 +2628,7 @@
    "nome": "rls-tests",
    "entrada": "supabase/functions/rls-tests/index.ts",
    "arquivos": 2,
-   "linhas": 814,
+   "linhas": 820,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

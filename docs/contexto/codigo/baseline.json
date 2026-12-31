@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cbd9ce4a5bc9e2aab03d1f7720b9284fa8cc6b5a",
+  "commit": "ec2d547ca0474c69ea5928725ca1365d962f62cf",
   "branch": "main",
-  "data_commit": "2026-12-31T17:25:20-03:00",
+  "data_commit": "2026-12-31T18:28:05-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "ec2d547",
+    "data": "2026-12-31",
+    "assunto": "fix: trilha de auditoria do rls-tests aceita todo motivo devolvido (E171) (#987)"
+   },
    {
     "sha": "cbd9ce4",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "68ba501",
     "data": "2026-12-31",
     "assunto": "chore(deps): sobe @hookform/resolvers para o patch 7.0.41 (#957)"
-   },
-   {
-    "sha": "e8560a9",
-    "data": "2026-12-30",
-    "assunto": "chore(deps): supabase-js 2.121.0, lucide-react 1.97.0 e mcp-js 3.7.3 fixo (#956)"
    }
   ],
   "arquivos_mudados_7d": 898,
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 64
+    "mudancas": 65
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 64
+    "mudancas": 65
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2338,
   "arquivos_codigo": 1444,
-  "linhas_codigo": 228176,
+  "linhas_codigo": 228216,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -616,7 +616,7 @@
   },
   "supabase/functions": {
    "arquivos": 401,
-   "linhas": 64627
+   "linhas": 64667
   },
   "tailwind.config.ts": {
    "arquivos": 1,
