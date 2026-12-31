@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fe5c48b52f542349b58e86019789c79bec5095b3",
+  "commit": "c350336a9c5dd5cc69fe14687d36a5ef32fd6698",
   "branch": "main",
-  "data_commit": "2026-12-31T06:24:45-03:00",
+  "data_commit": "2026-12-31T09:40:56Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "c350336",
+    "data": "2026-12-31",
+    "assunto": "docs(garimpo): recontagem do F6 por artefato - 101 das 156 etapas ja estao feitas (#958)"
+   },
    {
     "sha": "fe5c48b",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "c24a0a6",
     "data": "2026-12-29",
     "assunto": "chore(plano): marcar E101, E150, E151, E153 e E155 como concluidas (#913)"
-   },
-   {
-    "sha": "59a6009",
-    "data": "2026-12-29",
-    "assunto": "fix(edge): reaplicar a E154 sobre a main sem desfazer a E153/E155 (#916)"
    }
   ],
-  "arquivos_mudados_7d": 821,
+  "arquivos_mudados_7d": 817,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",

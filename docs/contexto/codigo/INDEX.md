@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fe5c48b52f542349b58e86019789c79bec5095b3` (2026-12-31T06:24:45-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c350336a9c5dd5cc69fe14687d36a5ef32fd6698` (2026-12-31T09:40:56Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -302,7 +302,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:34, supabase/functions/_shared/__tests__/lusha-client.test.ts:37
 
 ## Grafo de código (graphify)
-- 13921 nós · 30523 arestas · 1238 comunidades · grafo do commit `fe5c48b5`
+- 13921 nós · 30523 arestas · 1238 comunidades · grafo do commit `c350336a`
 - comunidades maiores: ref_https (242), lucide-react (232), react (227), button.tsx (216), ref_node_fs (169), cn (163), use-toast.ts (154), vitest (149), public-api/index.ts (112), CompaniesView.tsx (111), useActiveOrganization (106), tooltip.tsx (98)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), getActiveOrgId() (src/integrations/supabase/withOrg.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -447,6 +447,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-31 `c350336` docs(garimpo): recontagem do F6 por artefato - 101 das 156 etapas ja estao feitas (#958)
 - 2026-12-31 `fe5c48b` feat(db): proibe registro sem empresa dona (E022/A-024) com guard de CI (#960)
 - 2026-12-31 `53985a5` chore: atualiza o grafo do Graphify [auto] (#959)
 - 2026-12-31 `68ba501` chore(deps): sobe @hookform/resolvers para o patch 7.0.41 (#957)
@@ -461,7 +462,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `983f495` feat(e124): teste da matriz de permissoes por papel no guard de autenticacao (#944)
 - 2026-12-30 `98ba859` fix(e109): canal de tempo real privado de verdade e antirrobo visivel no login (#943)
 - 2026-12-30 `d5ed5f7` fix(oraculo): card de envio ao CRM volta a aparecer apos a migracao do funil (#940)
-- 2026-12-30 `d24012a` fix(e047): erro técnico do banco não chega cru à tela (#935)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

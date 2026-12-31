@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "fe5c48b52f542349b58e86019789c79bec5095b3",
+  "sha": "c350336a9c5dd5cc69fe14687d36a5ef32fd6698",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 09:25 UTC",
+  "generated_at": "2026-12-31 10:12 UTC",
   "files_total": 2307,
   "code_files": 1986,
   "code_lines": 283755
@@ -174825,10 +174825,17 @@
   }
  },
  "git": {
-  "sha": "fe5c48b52f542349b58e86019789c79bec5095b3",
+  "sha": "c350336a9c5dd5cc69fe14687d36a5ef32fd6698",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "c350336",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(garimpo): recontagem do F6 por artefato - 101 das 156 etapas ja estao feitas (#958)",
+    "files": []
+   },
    {
     "sha": "fe5c48b",
     "date": "2026-12-31",
@@ -175322,23 +175329,12 @@
      "supabase/functions/vault-cookie-health/index.ts",
      "supabase/functions/workflow-engine/index.ts"
     ]
-   },
-   {
-    "sha": "909ad1d",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(crm): avisa quantas contas do CRM ficaram sem correspondente (E086) (#907)",
-    "files": [
-     "CHANGELOG.md",
-     "src/components/lux/settings/CrmPanel.tsx",
-     "src/components/lux/settings/__tests__/CrmPanel.e086.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    20
+    19
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",

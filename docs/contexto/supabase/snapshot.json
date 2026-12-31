@@ -40964,7 +40964,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 31,
+          "code_total_files": 32,
           "cron": [],
           "db": [
             "public.audit_stream_save",
@@ -43625,7 +43625,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 90,
+          "code_total_files": 91,
           "cron": [],
           "db": [
             "public.apply_retry_advisory",
@@ -43867,7 +43867,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 69,
+          "code_total_files": 70,
           "cron": [],
           "db": [
             "public.admin_apagar_novidade",

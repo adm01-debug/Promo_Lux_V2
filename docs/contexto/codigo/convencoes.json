@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(garimpo): recontagem do F6 por artefato - 101 das 156 etapas ja estao feitas (#958)",
    "feat(db): proibe registro sem empresa dona (E022/A-024) com guard de CI (#960)",
    "chore: atualiza o grafo do Graphify [auto] (#959)",
    "chore(deps): sobe @hookform/resolvers para o patch 7.0.41 (#957)",
-   "chore(deps): supabase-js 2.121.0, lucide-react 1.97.0 e mcp-js 3.7.3 fixo (#956)",
-   "resgate: E180 (ROPA/LGPD) e E101 sobre a main atual, sem perder o plano (#948)"
+   "chore(deps): supabase-js 2.121.0, lucide-react 1.97.0 e mcp-js 3.7.3 fixo (#956)"
   ]
  },
  "pr_template": null,
