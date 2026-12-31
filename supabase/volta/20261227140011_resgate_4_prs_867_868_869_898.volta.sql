@@ -20,7 +20,7 @@
 
 \set ON_ERROR_STOP on
 BEGIN;
-BEGIN;
+-- (o BEGIN unico desta volta esta na linha acima)
 CREATE OR REPLACE FUNCTION public.admin_apagar_novidade(p_id uuid)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -252,6 +252,8 @@ as $function$
 declare
   v_linhas integer := 0;
   v_falha  record;
+  v_org    uuid;
+  v_admin  uuid;
 begin
   if to_regclass('net._http_response') is null then
     raise notice 'pg_net ausente: nada a arquivar';
@@ -277,26 +279,22 @@ begin
     join cron.job j on j.jobid = x.jobid
     cross join janela w
     where x.start_time between w.de and w.ate
-      -- E132: por horario so quem chama net.http_* sem passar por chamar_edge.
-      and j.command ~* 'net\.http_'
   )
   insert into public.cron_http_archive
     (response_id, jobid, jobname, status_code, timed_out, error_msg, response_created)
   select
     r.id,
-    case when p.request_id is null then d.jobid else p.jobid end,
-    coalesce(p.jobname, d.jobname),
+    d.jobid,
+    d.jobname,
     r.status_code,
     coalesce(r.timed_out, false),
     r.error_msg,
     r.created
   from net._http_response r
-  left join public.cron_http_pedidos p on p.request_id = r.id
   left join lateral (
     select x.jobid, x.jobname
     from runs x
-    where p.request_id is null
-      and x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'
+    where x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'
     order by abs(extract(epoch from (x.start_time - r.created)))
     limit 1
   ) d on true
@@ -307,97 +305,62 @@ begin
 
   delete from public.cron_http_archive
   where response_created < now() - interval '7 days';
-  delete from public.cron_http_pedidos
-  where created_at < now() - interval '7 days';
 
   for v_falha in
-    -- Recusa ou erro de HTTP, tempo esgotado e falha de conexao (sem status).
-    select 'cron_http_error'::text as kind,
-           a.jobname,
-           null::bigint as runid,
-           interval '1 hour' as silencio,
-           'Edge function agendada falhando'::text as titulo,
-           format(
-             '%s: %s chamada(s) com %s nos ultimos 15 min.',
-             coalesce(a.jobname, 'chamada sem rotina identificada'),
-             count(*),
-             case
-               when bool_or(a.timed_out) then 'timeout'
-               when max(a.status_code) is null then 'falha de conexao'
-               else 'HTTP ' || max(a.status_code)::text
-             end
-           ) as mensagem,
-           jsonb_build_object(
-             'status_code', max(a.status_code),
-             'timed_out', bool_or(a.timed_out),
-             'calls', count(*)
-           ) as extra
-      from public.cron_http_archive a
-     where a.response_created > now() - interval '15 minutes'
-       and (a.status_code is null or a.status_code >= 400 or a.timed_out)
-     group by a.jobname
-    union all
-    -- Rotina ativa cuja ultima execucao terminada falhou.
-    select 'cron_run_failed',
-           j.jobname,
-           u.falhou,
-           interval '12 hours',
-           'Rotina agendada com erro',
-           format('%s: a ultima execucao terminou com erro no banco.',
-                  coalesce(j.jobname, 'job ' || j.jobid)),
-           jsonb_build_object('jobid', j.jobid, 'runid', u.falhou)
-      from (
-        select d.jobid,
-               max(d.runid) filter (where d.status = 'failed')    as falhou,
-               max(d.runid) filter (where d.status = 'succeeded') as ok
-          from cron.job_run_details d
-         group by d.jobid
-      ) u
-      join cron.job j on j.jobid = u.jobid and j.active
-     where u.falhou > coalesce(u.ok, 0)
+    select a.jobname,
+           count(*)              as chamadas,
+           max(a.status_code)    as pior_status,
+           bool_or(a.timed_out)  as teve_timeout
+    from public.cron_http_archive a
+    where a.response_created > now() - interval '15 minutes'
+      and (a.status_code >= 500 or a.timed_out)
+    group by a.jobname
   loop
     if exists (
       select 1
       from public.notifications n
-      where n.metadata->>'kind' = v_falha.kind
+      where n.metadata->>'kind' = 'cron_http_error'
         and coalesce(n.metadata->>'jobname', '') = coalesce(v_falha.jobname, '')
-        and (n.created_at > now() - v_falha.silencio
-             or n.metadata->>'runid' = v_falha.runid::text)
+        and n.created_at > now() - interval '1 hour'
     ) then
       continue;
     end if;
 
-    insert into public.notifications (user_id, organization_id, type, title, message, metadata)
-    select d.user_id,
-           d.organization_id,
-           'system',
-           v_falha.titulo,
-           v_falha.mensagem,
-           v_falha.extra || jsonb_build_object('kind', v_falha.kind, 'jobname', v_falha.jobname)
-    from (
-      select m.user_id, m.organization_id
-        from public.api_latency_alert_settings s
-        join public.organization_members m
-          on m.organization_id = s.organization_id and m.role = 'admin'
-       where s.enabled
-      union all
-      select ur.user_id, v.organization_id
-        from public.user_roles ur
-       cross join lateral (
-         select m.organization_id
-           from public.organization_members m
-          where m.user_id = ur.user_id and m.deleted_at is null and m.scim_active
-          order by m.created_at
-          limit 1
-       ) v
-       where ur.role = 'admin'
-         and not exists (select 1 from public.api_latency_alert_settings where enabled)
-    ) d;
+    for v_org in
+      select organization_id from public.api_latency_alert_settings where enabled
+    loop
+      for v_admin in
+        select user_id from public.organization_members
+        where organization_id = v_org and role = 'admin'
+      loop
+        insert into public.notifications (user_id, organization_id, type, title, message, metadata)
+        values (
+          v_admin,
+          v_org,
+          'system',
+          'Edge function agendada falhando',
+          format(
+            '%s: %s chamada(s) com %s nos ultimos 15 min.',
+            coalesce(v_falha.jobname, 'job sem correlacao de horario'),
+            v_falha.chamadas,
+            case when v_falha.teve_timeout then 'timeout' else 'HTTP ' || coalesce(v_falha.pior_status::text, '?') end
+          ),
+          jsonb_build_object(
+            'kind', 'cron_http_error',
+            'jobname', v_falha.jobname,
+            'status_code', v_falha.pior_status,
+            'timed_out', v_falha.teve_timeout,
+            'calls', v_falha.chamadas
+          )
+        );
+      end loop;
+    end loop;
   end loop;
 
   return v_linhas;
 end
 $function$;
+
 CREATE OR REPLACE FUNCTION public.audit_stream_delete(_stream_id uuid)
  RETURNS void
  LANGUAGE plpgsql
@@ -1937,6 +1900,55 @@ DROP POLICY IF EXISTS "Users can view own notifications" ON public.notifications
 CREATE POLICY "Users can view own notifications" ON public.notifications AS PERMISSIVE FOR SELECT TO authenticated USING ((user_id = auth.uid()));
 DROP POLICY IF EXISTS "admins can manage integrations" ON public.org_integrations;
 CREATE POLICY "admins can manage integrations" ON public.org_integrations AS PERMISSIVE FOR ALL TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role)) WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
+-- A E011 trocou a politica unica "admins can manage integrations" pelas 4
+-- separadas por verbo. Voltar = apagar as 4 (a linha acima ja remontou a unica).
+DROP POLICY IF EXISTS "admins view integrations" ON public.org_integrations;
+DROP POLICY IF EXISTS "admins insert integrations" ON public.org_integrations;
+DROP POLICY IF EXISTS "admins update integrations" ON public.org_integrations;
+DROP POLICY IF EXISTS "admins delete integrations" ON public.org_integrations;
+
+-- A E011 criou as 3 regras mfa_admin_* em cada tabela abaixo (secao 3 do arquivo
+-- de origem). Nenhuma existia antes do pacote; a volta apaga todas. A lista e a
+-- mesma do laco da E011, lida do arquivo de origem, nao digitada aqui.
+DO $e011$
+DECLARE
+  v_tabela text;
+BEGIN
+  FOREACH v_tabela IN ARRAY ARRAY[
+    'api_latency_alert_settings',
+    'circuit_breaker_alert_settings',
+    'consent_records',
+    'data_subject_requests',
+    'deal_stages',
+    'dlq_alert_settings',
+    'email_accounts',
+    'enrichment_provider_pricing',
+    'lead_score_models',
+    'message_channels',
+    'oauth_sandbox_snapshots',
+    'org_proxies',
+    'org_scrape_rate_limits',
+    'org_violation_alert_settings',
+    'partition_advisories',
+    'partition_policies',
+    'pii_redaction_rules',
+    'queue_sla_defaults',
+    'reaper_alert_settings',
+    'sla_alert_settings',
+    'team_members',
+    'teams',
+    'warmup_profiles',
+    'webhook_deliveries'
+  ] LOOP
+    IF to_regclass('public.' || v_tabela) IS NULL THEN CONTINUE; END IF;
+    EXECUTE format('DROP POLICY IF EXISTS mfa_admin_insert ON public.%I', v_tabela);
+    EXECUTE format('DROP POLICY IF EXISTS mfa_admin_update ON public.%I', v_tabela);
+    EXECUTE format('DROP POLICY IF EXISTS mfa_admin_delete ON public.%I', v_tabela);
+  END LOOP;
+END $e011$;
+
+-- A E011 criou as regras mfa_admin_* (segundo fator nas escritas de admin).
+-- Nenhuma existia antes do pacote; a volta apaga todas.
 DROP POLICY IF EXISTS "Admins delete role_permissions" ON public.role_permissions;
 CREATE POLICY "Admins delete role_permissions" ON public.role_permissions AS PERMISSIVE FOR DELETE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Admins insert role_permissions" ON public.role_permissions;
@@ -1978,6 +1990,15 @@ ALTER TABLE IF EXISTS public.deal_predictions   DROP CONSTRAINT IF EXISTS deal_p
 ALTER TABLE IF EXISTS public.job_exports        DROP CONSTRAINT IF EXISTS job_exports_empresa_obrigatoria;
 ALTER TABLE IF EXISTS public.lead_scores        DROP CONSTRAINT IF EXISTS lead_scores_empresa_obrigatoria;
 ALTER TABLE IF EXISTS public.scheduled_reports  DROP CONSTRAINT IF EXISTS scheduled_reports_empresa_obrigatoria;
+
+-- As funcoes aal2_se_administrador() e exigir_aal2_admin() nascem na E011 e
+-- exige_empresa() na E022; nenhuma existia na base de antes. Sem estes DROP o
+-- desfazer deixava tres funcoes orfas, citadas por politicas ja removidas.
+DROP FUNCTION IF EXISTS public.exigir_aal2_admin();
+DROP FUNCTION IF EXISTS public.exige_empresa();
+DROP FUNCTION IF EXISTS public.aal2_se_administrador();
+
+COMMIT;
 
 -- 2) a restricao de tipos de notificacao (E034) tem arquivo proprio:
 --    20261227140034_notificacao_de_automacao_cabe_no_sino_e034.volta.sql
