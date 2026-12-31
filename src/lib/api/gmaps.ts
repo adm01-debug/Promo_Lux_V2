@@ -1,4 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
+import { parseCsv } from "@/lib/csv-import";
+import { registrarExportacao } from "@/lib/registrarExportacao";
 
 const FUNCTIONS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/gmaps-proxy`;
 
@@ -157,6 +159,12 @@ export const gmapsApi = {
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+    // E177: a funcao nao informa a quantidade, entao conta no proprio arquivo.
+    void blob
+      .text()
+      .then((t): number => (format === "json" ? JSON.parse(t).length : parseCsv(t).length - 1))
+      .catch(() => undefined)
+      .then((linhas) => registrarExportacao("resultados-do-google-maps", linhas));
   },
 };
 

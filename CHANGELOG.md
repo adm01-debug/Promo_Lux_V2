@@ -44,6 +44,8 @@ sem tocar no CHANGELOG.
 ### Corrigido
 ### Corrigido
 - **Painel de preferencias de notificacao volta a ser um componente so**: o dialogo que estava copiado dentro da tela do Oraculo passa a ser usado pelo componente proprio, com os mesmos campos e o mesmo salvamento; comportamento igual na tela e 2 testes novos garantem que os ajustes continuam sendo gravados. PR #953.
+- **Registros sem empresa**: linhas antigas de nota de contato, previsao, exportacao, importacao, layout, alerta e relatorio agendado ganham a empresa quando ha vinculo sem ambiguidade; relatorio que ganhar empresa fica pausado (E021).
+- **Resgate de quatro entregas fechadas sem merge**: as PRs #867 (permissões e segundo fator), #868 (registros sem empresa, avisos de rotina e exportações), #869 (guardas de banco e inventário de rotinas) e #898 (guarda de executor nas specs E2E) foram fechadas em 30/12 sem entrar na main; o conteúdo delas (26 commits, 19 migrations) foi incorporado aqui, sem perda. PR #936.
 - **Erro tecnico do banco nao chega cru a tela**: o painel de erro de dados e mais 29 telas passam a mostrar a mensagem em portugues no lugar do texto tecnico (`permission denied for table ...`, `Forbidden`, `Failed to fetch`); texto sem traducao conhecida continua aparecendo como veio (E047). PR #935.
 - **Sete funcoes de integracao voltam a subir**: `webhook-dispatcher`, `hubspot-sync`, `lead-score-ai`, `email-writer-bulk`, `oracle-push-crm`, `salesforce-sync` e `pipedrive-sync` tinham o mesmo import declarado duas vezes, o que derrubava o boot (`503 BOOT_ERROR`) e deixava o envio de webhooks parado com o cron rodando a cada minuto. O lint de functions passa a reprovar import de valor repetido. PR #925.
 - **Visibilidade por registro volta atras sem dor**: o arquivo de desfazer da mudanca de visibilidade permite reverter em um comando. PR #924.
@@ -72,7 +74,14 @@ sem tocar no CHANGELOG.
 
 - **Guia de contribuição**: a tabela de testes voltou a ficar legível, e o guarda de encoding deixou de tolerar caractere de controle nesse arquivo.
 - **Falha de leitura não parece mais lista vazia**: auditoria de contas de e-mail e avaliações da empresa mostram erro com nova tentativa e não afirmam que não há nada enquanto carregam.
-- **Automações**: fluxo feito só de ações (e-mail, espera, condição, aviso, webhook, tag) não dispara mais coleta, enriquecimento nem pontuação; o filtro "Mantém quem tem e-mail ou telefone" passa a filtrar de verdade; fluxos antigos não mostram mais "Tipo de passo desconhecido" na coleta e no salvamento.
+- **Exportações registradas**: cada planilha baixada pela tela grava quem baixou, quando, de qual tela e quantas linhas (sem o conteúdo).
+- **API pública**: a listagem de contatos deixa fora o que está na lixeira; testes da lixeira, da exclusão reversível, da sonda de saúde e da consulta administrativa.
+- **Diagnóstico do banco**: as visões de extensões e de funções abertas a visitante voltam a mostrar o texto com acentos.
+- **Listas mais leves**: regras de acesso de empresas, contatos, resultados de raspagem, auditoria e avisos identificam o usuário uma vez por consulta; migration nova fora desse padrão reprova.
+- **Aviso de rotina com erro**: aponta a rotina que falhou, cobre recusa, falha de conexão e rotina de banco com erro, e chega ao administrador da plataforma quando nenhuma empresa ligou o alerta.
+- **Empresa obrigatória**: registro novo de alerta, importação, previsão, exportação, nota de contato, busca de decisores e relatório agendado exige a empresa; sem empresa ativa o layout do painel fica só no navegador.
+- **Registros sem empresa**: linhas antigas de nota de contato, previsão, exportação, importação, layout, alerta e relatório agendado ganham a empresa quando há vínculo sem ambiguidade; relatório que ganhar empresa fica pausado.
+- **Inventário de rotinas agendadas**: separa as pausadas das ativas e bate com a produção (46 ativas, 13 pausadas), em vez de listar 61 como ativas (E196).
 - **Acesso ao banco**: membro removido perde o papel na organização; rotinas de servidor e de plataforma fechadas para usuário comum; consulta de diagnóstico sem acesso a cofre, login ou chave de serviço. PR #860.
 - **Automações e integrações**: webhook dispara para mudança de qualquer membro e a entrega sai; leitura de sites de terceiros com limite de tamanho; rotina parada deixa de dar alarme falso. PR #860.
 - **Dados**: moeda dos negócios antigos conferida, empresa preenchida no histórico de busca de decisores e tráfego de teste fora do consumo da API. PR #860.
@@ -109,6 +118,9 @@ sem tocar no CHANGELOG.
 
 
 - **Produção conferida toda semana**: rotina de leitura compara migrations, funções e última publicação com a `main` e abre issue quando divergir. PR #864.
+- **Teste de isolamento em PR de banco**: roda quando a mudança toca migrations ou o próprio teste; o teste de ponta a ponta entre duas empresas agora exige ao menos uma empresa de cada lado (E125).
+- **Funções publicadas x repositório**: o fim do deploy lista o que está no ar, com a data da última publicação, e aponta as que estão fora do repositório, sem apagar nada e sem derrubar a publicação (E122).
+- **Guarda das regras de acesso**: o CI testa as demais funções de papel e vínculo, e a conferência diária de produção falha quando uma função de segurança difere da versão do repositório (E009).
 - **Guard do CHANGELOG ligado ao CI**: PR que mexe em `src/`, `supabase/functions/`, `supabase/migrations/` ou `scripts/` sem linha nova em `[Unreleased]` passa a falhar no check `security-scan`. O script `scripts/ci/check-changelog.mjs` existia desde a E193 e o `CONTRIBUTING.md` mandava rodá-lo, mas nenhum workflow o executava; o `doctor --static` do job "Automação local" já acusava esse script órfão. Registrado em `scripts/automation.config.json`, endurecido para não passar em silêncio quando o checkout é raso, e executado só em `pull_request`. PR #834.
 - **Aquecimento de domínio com ritmo por campanha**: o painel de Configurações agora mostra, para cada campanha, o dia da rampa, quantos e-mails saíram hoje e o teto do dia, com barra de progresso (vermelha a partir de 100%). Lê `campaign_warmup_state` por organização; a escrita continua só pelo `consume_warmup_slot`. PR #834.
 - **Nome da empresa no diálogo de edição de decisor**: o diálogo já recebia o nome, mas a busca de decisores nunca preenchia — quem editava via só o registro solto, sem saber de que empresa era. Agora a consulta traz `companies(name)` e o nome aparece no cabeçalho. PR #834.
