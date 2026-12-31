@@ -41,7 +41,7 @@ E039,Ligar os botões de cancelar e tentar de novo à busca real,2,A-087,front,R
 E040,Fazer o motor de automação executar os passos que o editor grava,2,A-066,edge,R2,M,E006,E035 E036 E037 E044,,não,concluida,copilot,#994,LOCAL,2026-12-31
 E041,Alinhar os tipos de passo da tela de automações aos do motor,2,A-066,front,R1,P,E040,E034 E035 E036 E037,,não,concluida,claude,#890,,2026-01-04
 E042,Fazer o passo de webhook das automações achar o destino cadastrado,2,R08-21,edge,R2,P,E040,E044 E045 E046 E047,,não,concluida,copilot,#994,LOCAL,2026-12-31
-E043,"Parar de enviar coordenada 0,0 nas buscas de automação",2,A-074,edge,R2,P,E040,E044 E045 E046 E047,,não,pendente,,,,
+E043,"Parar de enviar coordenada 0,0 nas buscas de automação",2,A-074,edge,R2,P,E040,E044 E045 E046 E047,,não,concluida,copilot,#994,LOCAL,2026-12-31
 E044,Tirar da contagem do assistente de IA as automações na lixeira,2,A-050,edge,R2,P,E006,E034 E040 E042 E043,,não,concluida,,(codigo na main),,
 E045,Trocar tendências e selos inventados nos cartões do painel,2,A-088,front,R1,P,E001,E042 E043 E046 E047,,não,concluida,claude,#814,pendente,2026-12-26
 E046,"Mostrar erro, e não nada cadastrado, nos 12 blocos que escondem a falha",2,A-096,front,R1,M,E001,E042 E043 E045 E047,concluido,não,concluida,claude,,nao_aplicavel,2026-01-04

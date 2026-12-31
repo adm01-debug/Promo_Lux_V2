@@ -64,7 +64,7 @@
 | A-068 | Webhook só dispara para mudanças feitas pelo próprio criador | E074 | – |
 | A-070 | Sondagem de caixa de e-mail nunca comprovada em produção | E072 | D20 |
 | A-071 | IA do produto ainda usa por padrão o gateway da Lovable | E081 | D24 |
-| A-074 | Automação e raspagem mandam coordenada 0,0 | E043 | – |
+| A-074 | Automação e raspagem mandam coordenada 0,0 | E043 | resolvido: `omkar-gmaps-config.toCoordinates` devolve '' para lat/lon 0; `_shared/geocodificador.ts` extraido do gmaps-proxy e usado por `workflow-engine/execucao.ts` para resolver `config.location` (sem resultado segue so com o texto); `rg 'lat: "0"' execucao.ts` = 0; vitest omkar 16 + workflow-steps 45 + workflow-phases 11 = 72 verdes; PR #994 |
 | A-079 | Formato único de erro só em 14 das 79 funções | E152, E153, E154 | – |
 | A-080 | 55 importações do supabase-js com versão flutuante | E129, E130 | D07 |
 | A-081 | Consentimento OAuth do servidor MCP pode estar morto | E003, E085 | D26 |
