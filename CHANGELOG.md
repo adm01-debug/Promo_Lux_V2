@@ -26,6 +26,7 @@ O CHANGELOG ficou parado em 2026-07-22. O período seguinte está registrado ape
 sem tocar no CHANGELOG.
 
 ## [Unreleased]
+- **Histórico do contato volta completo**: ao abrir um contato, a tela mostra o aviso "Não contatar" (descadastro, consentimento revogado ou e-mail devolvido), o erro de leitura, os totais de campanhas e negócios, o último toque e o nome do negócio em cada atividade. A versão completa existia no código e a tela usava uma mais simples (E100).
 - **Frescor do apply em CI**: o `check-run-freshness.sh` passa a comparar apenas `supabase/migrations` (commit de documento ou de tela nao derruba mais a aplicacao) e o run superado termina vermelho em vez de verde em silencio. PR #975.
 - **Funil proprio: aviso corrigido e coberto por teste**: o texto de confirmacao de envio ao CRM voltou a acento correto (`já`) e o `useCrmPull`/`useOraclePushCrm` passam a ter testes proprios (8 casos). PR #975.
 
