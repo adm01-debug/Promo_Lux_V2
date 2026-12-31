@@ -1937,16 +1937,12 @@ DROP POLICY IF EXISTS "Users can view own notifications" ON public.notifications
 CREATE POLICY "Users can view own notifications" ON public.notifications AS PERMISSIVE FOR SELECT TO authenticated USING ((user_id = auth.uid()));
 DROP POLICY IF EXISTS "admins can manage integrations" ON public.org_integrations;
 CREATE POLICY "admins can manage integrations" ON public.org_integrations AS PERMISSIVE FOR ALL TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role)) WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
--- A E011 dropou tambem as 4 politicas separadas por verbo que existiam antes
--- dela; sem estas linhas a volta deixava a tabela sem controle por verbo.
+-- A E011 trocou a politica unica "admins can manage integrations" pelas 4
+-- separadas por verbo. Voltar = apagar as 4 (a linha acima ja remontou a unica).
 DROP POLICY IF EXISTS "admins view integrations" ON public.org_integrations;
-CREATE POLICY "admins view integrations" ON public.org_integrations AS PERMISSIVE FOR SELECT TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "admins insert integrations" ON public.org_integrations;
-CREATE POLICY "admins insert integrations" ON public.org_integrations AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "admins update integrations" ON public.org_integrations;
-CREATE POLICY "admins update integrations" ON public.org_integrations AS PERMISSIVE FOR UPDATE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role)) WITH CHECK (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "admins delete integrations" ON public.org_integrations;
-CREATE POLICY "admins delete integrations" ON public.org_integrations AS PERMISSIVE FOR DELETE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Admins delete role_permissions" ON public.role_permissions;
 CREATE POLICY "Admins delete role_permissions" ON public.role_permissions AS PERMISSIVE FOR DELETE TO authenticated USING (has_org_role(organization_id, auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Admins insert role_permissions" ON public.role_permissions;
