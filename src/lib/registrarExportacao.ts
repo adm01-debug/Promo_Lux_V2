@@ -4,7 +4,7 @@ import { reportarErroNoNavegador } from "./reportarErroNoNavegador";
 
 /**
  * E177: grava em `audit_logs` quem baixou qual planilha e quantas linhas (nunca o
- * conteúdo). Não bloqueia o download: se o registro falhar, só avisa no console.
+ * conteudo). Nao bloqueia o download: se o registro falhar, o erro aparece no painel de erros.
  */
 export function registrarExportacao(arquivo: string, linhas?: number): void {
   const falhou = (erro: unknown) =>
