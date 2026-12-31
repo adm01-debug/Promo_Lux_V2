@@ -15,8 +15,10 @@ import {
   keywordsComLocal,
   normalizarKeywords,
   passosDeAcao,
+  perguntaQuemRespondeu,
   type ContextoExecucao,
   type EmpresaDoPasso,
+  type EnvioParaEmpresa,
   type ExecutorDePassos,
 } from "../_shared/workflow-steps.ts";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
@@ -153,6 +155,51 @@ export type ContextoDeExecucao = DependenciasDoMotor & {
   start: number;
 };
 
+/** Quem recebeu e-mail da mesma automação neste prazo não recebe de novo. */
+const DIAS_SEM_REPETIR_EMAIL = 30;
+const LOTE_DE_CONSULTA = 100;
+
+/** Fim do nome da campanha que o passo de e-mail cria; liga o envio ao run. */
+const marcaDoRun = (runId: string) => `#${runId.slice(0, 8)}`;
+
+const nomeDaCampanhaDe = (linha: { campaigns?: unknown }): string => {
+  const c = Array.isArray(linha.campaigns) ? linha.campaigns[0] : linha.campaigns;
+  return String((c as { name?: unknown } | null)?.name ?? "");
+};
+
+/**
+ * Preenche `respondeu` em cada empresa a partir das respostas que o
+ * `email-poll-replies` grava. Falha na leitura derruba a retomada: seguir sem
+ * saber mandaria cobrança para quem já respondeu.
+ */
+export async function marcarQuemRespondeu(
+  supabase: SupabaseClient,
+  organizationId: string,
+  runId: string,
+  empresas: EmpresaDoPasso[],
+): Promise<EmpresaDoPasso[]> {
+  const ids = empresas
+    .map((e) => e.id)
+    .filter((id): id is string => typeof id === "string");
+  const responderam = new Set<string>();
+  for (let i = 0; i < ids.length; i += LOTE_DE_CONSULTA) {
+    const { data, error } = await supabase
+      .from("campaign_recipients")
+      .select("company_id, campaigns!inner(name)")
+      .eq("organization_id", organizationId)
+      .not("replied_at", "is", null)
+      .in("company_id", ids.slice(i, i + LOTE_DE_CONSULTA));
+    if (error) throw new Error(`Falha ao ler respostas: ${error.message}`);
+    for (const r of data ?? [])
+      if (r.company_id && nomeDaCampanhaDe(r).endsWith(marcaDoRun(runId)))
+        responderam.add(String(r.company_id));
+  }
+  return empresas.map((e) => ({
+    ...e,
+    respondeu: typeof e.id === "string" && responderam.has(e.id),
+  }));
+}
+
 /** Dados que o executor de passos precisa; iguais no run e na retomada. */
 export type DepsDoExecutorDeAcoes = {
   supabase: SupabaseClient;
@@ -187,75 +234,144 @@ export function montarExecutorDeAcoes(
     contaEmail,
     log,
   } = deps;
+  const prefixoDaAutomacao = `Automacao ${workflow.name ?? workflow_id} `;
+
+  /** Destinatarios que esta automacao ja abordou em OUTRO run ha pouco tempo. */
+  const jaAbordados = async (emails: string[]): Promise<Set<string>> => {
+    const desde = new Date(
+      Date.now() - DIAS_SEM_REPETIR_EMAIL * 86_400_000,
+    ).toISOString();
+    const achados = new Set<string>();
+    for (let i = 0; i < emails.length; i += LOTE_DE_CONSULTA) {
+      const { data, error } = await supabase
+        .from("campaign_recipients")
+        .select("email, campaigns!inner(name)")
+        .eq("organization_id", workflowOrgId)
+        .gte("created_at", desde)
+        .in("email", emails.slice(i, i + LOTE_DE_CONSULTA));
+      if (error)
+        throw new Error(`Falha ao conferir envios anteriores: ${error.message}`);
+      for (const r of data ?? []) {
+        const nome = nomeDaCampanhaDe(r);
+        if (
+          nome.startsWith(prefixoDaAutomacao) &&
+          !nome.endsWith(marcaDoRun(runId))
+        )
+          achados.add(String(r.email));
+      }
+    }
+    return achados;
+  };
+
+  const criarEnvio = async (
+    nomeCampanha: string,
+    acao: { assunto: string; corpo: string },
+    destinatarios: Record<string, unknown>[],
+  ): Promise<void> => {
+    // Campanha já ativa: o `campaign-dispatch` é quem fala com Gmail/Graph (token, aquecimento, supressão,
+    // rastreio de abertura/clique). Semear um segundo caminho de
+    // envio aqui criaria um e-mail que não aparece no relatório.
+    const { data: campanha, error: campErro } = await supabase
+      .from("campaigns")
+      .insert({
+        organization_id: workflowOrgId,
+        user_id: userId,
+        name: nomeCampanha,
+        status: "active",
+        start_date: new Date().toISOString(),
+        sequence: [
+          {
+            step: 1,
+            type: "email",
+            subject: acao.assunto,
+            body: acao.corpo,
+            delay_days: 0,
+          },
+        ],
+      })
+      .select("id")
+      .single();
+    if (campErro || !campanha)
+      throw campErro ?? new Error("Falha ao criar o envio");
+
+    const { error: destErro } = await supabase
+      .from("campaign_recipients")
+      .insert(
+        destinatarios.map((d) => ({
+          ...d,
+          organization_id: workflowOrgId,
+          user_id: userId,
+          campaign_id: campanha.id,
+          status: "pending",
+          current_step: 0,
+          next_action_at: new Date().toISOString(),
+        })),
+      );
+    if (destErro) throw destErro;
+
+    await fetchComPrazo(
+      `${supabaseUrl}/functions/v1/campaign-dispatch`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization:
+            jwtDoUsuario ??
+            `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+        },
+        body: JSON.stringify({ campaign_id: campanha.id }),
+      },
+      { prazoMs: PRAZOS_MS.automacaoExterna, rotulo: "campaign-dispatch" },
+    ).catch((err) =>
+      log.warn("campaign_dispatch_kick_failed", {
+        error: (err as Error).message,
+      }),
+    );
+  };
+
   return {
+    enviarEmailParaTodas: async (envios: EnvioParaEmpresa[]) => {
+      if (!contaEmail?.id)
+        throw new Error("Nenhuma conta de e-mail conectada para enviar");
+      const repetidos = await jaAbordados(envios.map((e) => e.acao.para));
+      const novos = envios.filter((e) => !repetidos.has(e.acao.para));
+      const nomeCampanha = `${prefixoDaAutomacao}${marcaDoRun(runId)}`;
+      const via = `campanha ${nomeCampanha}, conta ${contaEmail.email}`;
+      if (novos.length > 0)
+        await criarEnvio(
+          nomeCampanha,
+          novos[0].acao,
+          novos.map(({ acao, empresa }) => ({
+            company_id: typeof empresa.id === "string" ? empresa.id : null,
+            email: acao.para,
+            full_name: typeof empresa.name === "string" ? empresa.name : null,
+            // Texto ja resolvido para a empresa; vence o da sequencia.
+            personalized_subject: acao.assunto,
+            personalized_body: acao.corpo,
+            personalized_step: 0,
+          })),
+        );
+      return {
+        enviados: novos.length,
+        jaContatadas: envios.length - novos.length,
+        via,
+      };
+    },
     enviarEmail: async (acao, empresaAlvo) => {
       // Sem provedor conectado o e-mail não sai: registrar como falha
       // honesta é melhor do que o usuário achar que foi enviado.
       if (!contaEmail?.id)
         throw new Error("Nenhuma conta de e-mail conectada para enviar");
-      // Campanha de um destinatário só, já ativa: o `campaign-dispatch`
-      // é quem fala com Gmail/Graph (token, aquecimento, supressão,
-      // rastreio de abertura/clique). Semear um segundo caminho de
-      // envio aqui criaria um e-mail que não aparece no relatório.
-      const nomeCampanha = `Automacao ${workflow.name ?? workflow_id} #${runId.slice(0, 8)}`;
-      const { data: campanha, error: campErro } = await supabase
-        .from("campaigns")
-        .insert({
-          organization_id: workflowOrgId,
-          user_id: userId,
-          name: nomeCampanha,
-          status: "active",
-          start_date: new Date().toISOString(),
-          sequence: [
-            {
-              step: 1,
-              type: "email",
-              subject: acao.assunto,
-              body: acao.corpo,
-              delay_days: 0,
-            },
-          ],
-        })
-        .select("id")
-        .single();
-      if (campErro || !campanha)
-        throw campErro ?? new Error("Falha ao criar o envio");
-
-      const { error: destErro } = await supabase
-        .from("campaign_recipients")
-        .insert({
-          organization_id: workflowOrgId,
-          user_id: userId,
-          campaign_id: campanha.id,
+      const nomeCampanha = `${prefixoDaAutomacao}${marcaDoRun(runId)}`;
+      await criarEnvio(nomeCampanha, acao, [
+        {
           company_id:
             typeof empresaAlvo?.id === "string" ? empresaAlvo.id : null,
           email: acao.para,
           full_name:
             typeof empresaAlvo?.name === "string" ? empresaAlvo.name : null,
-          status: "pending",
-          current_step: 0,
-          next_action_at: new Date().toISOString(),
-        });
-      if (destErro) throw destErro;
-
-      await fetchComPrazo(
-        `${supabaseUrl}/functions/v1/campaign-dispatch`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization:
-              jwtDoUsuario ??
-              `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
-          },
-          body: JSON.stringify({ campaign_id: campanha.id }),
         },
-        { prazoMs: PRAZOS_MS.automacaoExterna, rotulo: "campaign-dispatch" },
-      ).catch((err) =>
-        log.warn("campaign_dispatch_kick_failed", {
-          error: (err as Error).message,
-        }),
-      );
+      ]);
 
       return `campanha ${nomeCampanha}, conta ${contaEmail.email}`;
     },
@@ -1728,8 +1844,16 @@ export async function retomarRunsPausados(
         log,
       });
 
+      const emCurso = empresasDaRetomada(empresas, alvo.results);
       const ctx: ContextoExecucao = {
-        empresas: empresasDaRetomada(empresas, alvo.results),
+        empresas: perguntaQuemRespondeu(alvo.remaining_steps)
+          ? await marcarQuemRespondeu(
+              supabase,
+              alvo.organization_id,
+              alvo.run_id,
+              emCurso,
+            )
+          : emCurso,
         variaveis: { ...(alvo.paused_variables ?? {}) },
         emailPadrao: (contaEmail?.email as string | undefined) ?? null,
         condicaoFalsa: !!alvo.paused_condition_false,

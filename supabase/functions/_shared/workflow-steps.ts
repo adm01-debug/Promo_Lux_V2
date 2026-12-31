@@ -40,6 +40,9 @@ export const TIPOS_DE_PASSO_DE_ACAO = [
 
 export const TIPOS_DE_FASE = ["scrape", "enrich"] as const;
 
+/** Teto de empresas por passo de e-mail: coleta grande não vira disparo sem fim. */
+export const MAX_DESTINATARIOS_POR_PASSO = 200;
+
 /** Teto do laço: workflow com centenas de passos é erro de configuração. */
 export const MAX_PASSOS = 50;
 
@@ -105,6 +108,11 @@ export function empresasDaRetomada(
   if (!Array.isArray(mantidas)) return empresas;
   const ids = new Set(mantidas);
   return empresas.filter((e) => ids.has(e.id));
+}
+
+/** Diz se algum passo restante pergunta quem respondeu. */
+export function perguntaQuemRespondeu(steps: unknown): boolean {
+  return passosDeAcao(steps).some((p) => p.config?.field === "respondeu");
 }
 
 export const RAMOS_DE_PASSO = ["herdar", "sempre", "se_verdadeiro", "se_falso"] as const;
@@ -243,9 +251,13 @@ export function avaliarCondicao(
     return true;
 
   // `has_contact` não é coluna: vale e-mail ou telefone preenchido.
+  // `respondeu` também não: a retomada preenche com quem respondeu ao e-mail
+  // deste run. Antes dela ninguém respondeu.
   const atual = !empresa
     ? undefined
-    : campo === "has_contact"
+    : campo === "respondeu"
+      ? empresa.respondeu === true
+      : campo === "has_contact"
       ? [empresa.email, empresa.phone].some(
           (v) => String(v ?? "").trim() !== "",
         )
@@ -290,7 +302,16 @@ export type AcaoDePasso =
   | { tipo: "webhook"; url: string; metodo: string; corpo: unknown }
   | { tipo: "tag"; tag: string };
 
+export interface EnvioParaEmpresa {
+  acao: Extract<AcaoDePasso, { tipo: "email" }>;
+  empresa: EmpresaDoPasso;
+}
+
 export interface ExecutorDePassos {
+  /** Um envio só, com o texto de cada empresa. Pula quem já recebeu há pouco. */
+  enviarEmailParaTodas(
+    envios: EnvioParaEmpresa[],
+  ): Promise<{ enviados: number; jaContatadas: number; via: string }>;
   enviarEmail(
     acao: Extract<AcaoDePasso, { tipo: "email" }>,
     empresa: EmpresaDoPasso | null,
@@ -495,6 +516,49 @@ export async function executarPassosDeAcao(
           status: "completed",
           message: `Tag "${tag}" aplicada a ${marcadas} empresa(s)`,
           detail: { marcadas },
+        });
+        continue;
+      }
+
+      if (passo.type === "email" && config.alcance === "todas") {
+        const assunto = String(config.subject ?? "");
+        const corpo = String(config.body ?? "");
+        if (!assunto.trim() || !corpo.trim())
+          throw new Error("Passo de e-mail sem assunto ou corpo configurado");
+        const porEmail = new Map<string, EnvioParaEmpresa>();
+        for (const empresa of empresas) {
+          const para =
+            typeof empresa.email === "string" ? empresa.email.trim() : "";
+          const chave = para.toLowerCase();
+          if (!para.includes("@") || porEmail.has(chave)) continue;
+          porEmail.set(chave, {
+            empresa,
+            acao: {
+              tipo: "email",
+              para,
+              assunto: resolverTemplate(assunto, empresa, ctx.variaveis),
+              corpo: resolverTemplate(corpo, empresa, ctx.variaveis),
+            },
+          });
+        }
+        const envios = [...porEmail.values()].slice(
+          0,
+          MAX_DESTINATARIOS_POR_PASSO,
+        );
+        if (envios.length === 0)
+          throw new Error("Nenhuma empresa do fluxo tem e-mail");
+        const { enviados, jaContatadas, via } =
+          await exec.enviarEmailParaTodas(envios);
+        const alemDoTeto = porEmail.size - envios.length;
+        resultados.push({
+          ...base,
+          status: "completed",
+          message: [
+            `E-mail para ${enviados} empresa(s)`,
+            ...(jaContatadas ? [`${jaContatadas} já contatada(s)`] : []),
+            ...(alemDoTeto ? [`${alemDoTeto} além do teto por passo`] : []),
+          ].join(", "),
+          detail: { via, enviados, ja_contatadas: jaContatadas },
         });
         continue;
       }

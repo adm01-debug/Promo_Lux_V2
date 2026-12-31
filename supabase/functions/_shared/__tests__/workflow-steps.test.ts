@@ -4,6 +4,8 @@ import {
   duracaoEmMs,
   empresasDaRetomada,
   idsEmCurso,
+  MAX_DESTINATARIOS_POR_PASSO,
+  perguntaQuemRespondeu,
   keywordsComLocal,
   normalizarKeywords,
   executarPassosDeAcao,
@@ -32,6 +34,10 @@ function executorEspiao(): ExecutorDePassos & {
     enviarEmail: vi.fn(async (acao) => {
       emails.push(acao);
       return "via-teste";
+    }),
+    enviarEmailParaTodas: vi.fn(async (envios) => {
+      emails.push(...envios.map((e) => e.acao));
+      return { enviados: envios.length, jaContatadas: 0, via: "via-teste" };
     }),
     notificar: vi.fn(async (acao) => {
       notificacoes.push(acao);
@@ -389,6 +395,67 @@ describe("E5 — espera real entre passos", () => {
     expect(passos[indice].type).toBe("wait");
     // O que o motor persiste como restante comeca depois do wait.
     expect(passos.slice(indice + 1).map((p) => p.id)).toEqual(["t"]);
+  });
+
+  it("alcance todas escreve para cada empresa com e-mail, sem repetir endereco", async () => {
+    const exec = executorEspiao();
+    const c = {
+      ...ctx(),
+      empresas: [
+        { id: "c1", name: "Alfa", email: "a@x.com" },
+        { id: "c2", name: "Sem", email: null },
+        { id: "c3", name: "Alfa Filial", email: "A@x.com" },
+        { id: "c4", name: "Beta", email: "b@x.com" },
+      ],
+    };
+    const passo = {
+      type: "email",
+      config: { alcance: "todas", subject: "Oi {{empresa}}", body: "Texto {{empresa}}" },
+    };
+    const [r] = await executarPassosDeAcao([passo], c, exec);
+    expect(r).toMatchObject({ status: "completed", message: "E-mail para 2 empresa(s)" });
+    expect(exec.emails).toEqual([
+      { tipo: "email", para: "a@x.com", assunto: "Oi Alfa", corpo: "Texto Alfa" },
+      { tipo: "email", para: "b@x.com", assunto: "Oi Beta", corpo: "Texto Beta" },
+    ]);
+    expect(exec.enviarEmail).not.toHaveBeenCalled();
+  });
+
+  it("sem alcance o passo segue escrevendo so para a primeira", async () => {
+    const exec = executorEspiao();
+    const c = { ...ctx(), empresas: [{ id: "1", email: "a@x.com" }, { id: "2", email: "b@x.com" }] };
+    await executarPassosDeAcao([{ type: "email", config: { subject: "a", body: "b" } }], c, exec);
+    expect(exec.emails).toHaveLength(1);
+    expect(exec.enviarEmailParaTodas).not.toHaveBeenCalled();
+  });
+
+  it("alcance todas nunca cai na propria conta e respeita o teto", async () => {
+    const exec = executorEspiao();
+    const passo = { type: "email", config: { alcance: "todas", subject: "a", body: "b" } };
+    const [vazio] = await executarPassosDeAcao(
+      [passo],
+      { ...ctx(), empresas: [{ id: "1" }], emailPadrao: "eu@minha.com" },
+      exec,
+    );
+    expect(vazio).toMatchObject({ status: "failed", message: "Nenhuma empresa do fluxo tem e-mail" });
+    expect(exec.emails).toEqual([]);
+
+    const muitas = Array.from({ length: MAX_DESTINATARIOS_POR_PASSO + 3 }, (_, i) => ({
+      id: String(i),
+      email: `e${i}@x.com`,
+    }));
+    const [cheio] = await executarPassosDeAcao([passo], { ...ctx(), empresas: muitas }, exec);
+    expect(exec.emails).toHaveLength(MAX_DESTINATARIOS_POR_PASSO);
+    expect(cheio.message).toContain("3 além do teto");
+  });
+
+  it("respondeu so e verdadeiro para quem a retomada marcou", () => {
+    const nao = { field: "respondeu", operator: "eq", value: "false" };
+    expect(avaliarCondicao(nao, { id: "1" })).toBe(true);
+    expect(avaliarCondicao(nao, { id: "1", respondeu: true })).toBe(false);
+    expect(avaliarCondicao({ ...nao, value: "true" }, { id: "1", respondeu: true })).toBe(true);
+    expect(perguntaQuemRespondeu([{ type: "filter", config: nao }])).toBe(true);
+    expect(perguntaQuemRespondeu([{ type: "wait" }])).toBe(false);
   });
 
   it("filtro antes da espera continua valendo na retomada", async () => {

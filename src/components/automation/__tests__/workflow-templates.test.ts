@@ -6,6 +6,7 @@ import {
   type ContextoExecucao,
   type EmpresaDoPasso,
   type ExecutorDePassos,
+  type ResultadoPasso,
 } from "../../../../supabase/functions/_shared/workflow-steps";
 import { WORKFLOW_PHASES } from "../../../../supabase/functions/_shared/workflow-phases";
 
@@ -39,49 +40,66 @@ describe("modelos de workflow", () => {
   });
 
   // E041: o modelo roda no motor de verdade, nao so aparece no seletor.
-  const rodarCadencia = async (empresas: EmpresaDoPasso[]) => {
-    const modelo = WORKFLOW_TEMPLATES.find((t) => t.id === "cadencia-pos-coleta")!;
-    const enviados: Array<{ para: string; assunto: string; corpo: string }> = [];
+  const rodarCadencia = async (empresas: EmpresaDoPasso[], responderam: string[] = []) => {
+    const { passos } = WORKFLOW_TEMPLATES.find((t) => t.id === "cadencia-pos-coleta")!;
+    const enviados: string[][] = [];
     const avisos: string[] = [];
-    const ctx: ContextoExecucao = {
-      empresas,
-      variaveis: {},
-      emailPadrao: "eu@minhaempresa.com",
-      condicaoFalsa: false,
-    };
     const exec: ExecutorDePassos = {
-      enviarEmail: async (acao) => {
-        enviados.push(acao);
-        return "teste";
+      enviarEmail: async () => {
+        throw new Error("a cadencia escreve para todas");
+      },
+      enviarEmailParaTodas: async (envios) => {
+        enviados.push(envios.map((e) => `${e.acao.para}: ${e.acao.assunto}`));
+        for (const e of envios) expect(e.acao.corpo).not.toContain("{");
+        return { enviados: envios.length, jaContatadas: 0, via: "teste" };
       },
       notificar: async (acao) => void avisos.push(acao.mensagem),
       entregarWebhook: async () => {},
       marcarTag: async () => 0,
       esperar: async (ms) => `${ms} ms`,
     };
-    const resultados = await executarPassosDeAcao(modelo.passos, ctx, exec);
+    const ctx: ContextoExecucao = {
+      empresas,
+      variaveis: {},
+      emailPadrao: "eu@minhaempresa.com",
+      condicaoFalsa: false,
+    };
+    const falhas = (r: ResultadoPasso[]) => r.filter((x) => x.status === "failed");
+    expect(falhas(await executarPassosDeAcao(passos, ctx, exec))).toEqual([]);
     const pausa = ctx.pausadoEm;
-    ctx.pausadoEm = null;
-    await executarPassosDeAcao(modelo.passos.slice((pausa?.indice ?? 99) + 1), ctx, exec);
-    return { resultados, enviados, avisos, pausa };
+    if (pausa) {
+      ctx.pausadoEm = null;
+      ctx.empresas = ctx.empresas.map((e) => ({ ...e, respondeu: responderam.includes(String(e.id)) }));
+      expect(falhas(await executarPassosDeAcao(passos.slice(pausa.indice + 1), ctx, exec))).toEqual([]);
+    }
+    return { enviados, avisos, pausa };
   };
+  const empresas = [
+    { id: "a", name: "Sem e-mail" },
+    { id: "b", name: "Acme", email: "contato@acme.com" },
+    { id: "c", name: "Beta", email: "oi@beta.com" },
+  ];
 
-  it("cadencia escreve para quem tem e-mail, espera 2 dias e avisa", async () => {
-    const r = await rodarCadencia([
-      { id: "a", name: "Sem e-mail" },
-      { id: "b", name: "Acme", email: "contato@acme.com" },
+  it("cadencia escreve para todas e insiste so com quem nao respondeu", async () => {
+    const r = await rodarCadencia(empresas, ["b"]);
+    expect(r.enviados).toEqual([
+      ["contato@acme.com: Uma ideia para Acme", "oi@beta.com: Uma ideia para Beta"],
+      ["oi@beta.com: Sobre os brindes para a Beta"],
     ]);
-    expect(r.resultados.filter((x) => x.status === "failed")).toEqual([]);
-    expect(r.enviados).toHaveLength(1);
-    expect(r.enviados[0]).toMatchObject({ para: "contato@acme.com", assunto: "Uma ideia para Acme" });
-    expect(r.enviados[0].corpo).not.toContain("{");
     expect(r.pausa?.aguardar_ms).toBe(2 * 86_400_000);
     expect(r.avisos).toHaveLength(1);
   });
 
-  it("sem nenhum e-mail a cadencia nao escreve para a propria conta", async () => {
-    const r = await rodarCadencia([{ id: "a", name: "Sem e-mail" }]);
+  it("se todas responderam, ninguem recebe insistencia", async () => {
+    const r = await rodarCadencia(empresas, ["b", "c"]);
+    expect(r.enviados).toHaveLength(1);
+    expect(r.avisos).toEqual([]);
+  });
+
+  it("sem nenhum e-mail a cadencia termina sem escrever nem esperar", async () => {
+    const r = await rodarCadencia([empresas[0]]);
     expect(r.enviados).toEqual([]);
+    expect(r.pausa ?? null).toBeNull();
     expect(r.avisos).toEqual([]);
   });
 });

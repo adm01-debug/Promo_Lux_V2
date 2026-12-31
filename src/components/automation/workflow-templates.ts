@@ -9,8 +9,8 @@ import type { WorkflowPhase } from "@/lib/api/workflows";
 // sentido **depois** de uma coleta, como no `cadencia-pos-coleta` (E041 / A-066).
 // Passo de ação não declara fase, igual ao que o editor grava.
 //
-// A cadência não checa "respondeu?": resposta não é campo da empresa, e o motor
-// só compara campos dela. Por isso ela termina num aviso para a pessoa conferir.
+// A cadência confere a resposta depois da espera (`respondeu`), que o motor
+// preenche na retomada, e só insiste com quem não respondeu.
 
 export interface WorkflowTemplate {
   id: string;
@@ -67,20 +67,28 @@ export const WORKFLOW_TEMPLATES: WorkflowTemplate[] = [
   {
     id: "cadencia-pos-coleta",
     nome: "Cadência depois da coleta",
-    descricao: "Coleta, enriquece, escreve para a primeira empresa com e-mail e avisa você em 2 dias para retomar.",
+    descricao: "Coleta, enriquece, escreve para todas com e-mail, espera 2 dias e insiste só com quem não respondeu.",
     passos: [
       passo("t5-coleta", "scrape", "Coletar leads", "scrape", { keywords: "brindes corporativos", limit: "30" }),
       passo("t5-enriquecer", "enrich", "Enriquecer contatos", "enrich", {}),
       passo("t5-filtro", "filter", "Só quem tem e-mail", "ipc_score", { field: "email", operator: "contains", value: "@" }),
-      // Sem nenhuma empresa com e-mail o motor escreveria para a própria conta.
+      // Sem ninguém para escrever, o fluxo termina aqui em vez de esperar 2 dias.
       passo("t5-condicao", "condition", "Sobrou alguma?", null, { field: "email", operator: "contains", value: "@" }),
       passo("t5-email", "email", "Primeiro contato", null, {
         subject: "Uma ideia para {{empresa}}",
+        alcance: "todas",
         body: "Olá!\n\nConheci a {{empresa}} e acredito que podemos ajudar com brindes corporativos para clientes e equipe.\n\nPosso enviar algumas opções para vocês avaliarem?",
       }),
       passo("t5-espera", "wait", "Esperar 2 dias", null, { amount: "2", unit: "days" }),
-      passo("t5-aviso", "notify", "Hora de retomar", null, {
-        message: "Faz 2 dias que a cadência enviou o primeiro contato. Confira se houve resposta e retome a conversa.",
+      passo("t5-sem-resposta", "filter", "Só quem não respondeu", "ipc_score", { field: "respondeu", operator: "eq", value: "false" }),
+      passo("t5-ainda", "condition", "Falta alguém responder?", null, { field: "email", operator: "contains", value: "@" }),
+      passo("t5-retomada", "email", "Retomar contato", null, {
+        subject: "Sobre os brindes para a {{empresa}}",
+        alcance: "todas",
+        body: "Olá!\n\nPassando para saber se faz sentido conversarmos sobre brindes para a {{empresa}}.\n\nSe preferir, me diga o melhor momento.",
+      }),
+      passo("t5-aviso", "notify", "Avisar que terminou", null, {
+        message: "A cadência insistiu com quem não respondeu em 2 dias. Confira as respostas e siga a conversa.",
       }),
     ],
   },
