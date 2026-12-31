@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3cc17b4c0e` · branch `main` · 2026-12-31 17:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `33a9a76854` · branch `main` · 2026-12-31 18:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2584,6 +2584,7 @@ _nenhum item encontrado_
 | `// As funções são 100% puras (recebem a base pública e o secret como` | `supabase/functions/_shared/tracking-links.ts` |
 | `// esm.sh em runtime Deno). Cobre 90% dos casos de scraping: title, headings,` | `supabase/functions/_shared/web-scrape/html-to-markdown.ts` |
 | `// eslint-disable-next-line no-control-regex -- intencional: detecta se o assunto é 100% ASCII (0-127)` | `supabase/functions/campaign-dispatch/index.ts` |
+| `// (`taxId must be a string that obeys cnpj`): 21 itens falharam 100% assim.` | `supabase/functions/cnpj-enrich-worker/index.ts` |
 | `// 30s, 60s, 2m, 4m, 8m (cap 15m) + jitter até 20%` | `supabase/functions/cnpj-enrich-worker/index.ts` |
 | `return Math.floor(base * (1 + Math.random() * 0.2));` | `supabase/functions/cnpj-enrich-worker/index.ts` |
 | `// clicou — recebia 401 em 100% dos cliques. Agora o agendador continua` | `supabase/functions/email-poll-replies/index.ts` |
@@ -3588,7 +3589,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4265 testes em 519 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4269 testes em 520 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3892,7 +3893,7 @@ _nenhum item encontrado_
 | `src/__tests__/aviso-alteracoes-nao-salvas.test.tsx` | 5 | aviso de alteracoes nao salvas · fica dentro do UnsavedChangesProvider em src/App.tsx · abre o aviso quando ha alteracao pendente e so entao executa a navegacao · nao abre o aviso quando nao ha alteracao pendente … |
 | `src/components/lux/__tests__/AIAgentView.stream.test.ts` | 5 | lerRespostaEmStream · usa o evento done como texto final · monta o texto pelos deltas quando nao ha done · aceita resposta JSON do formato antigo … |
 | `src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts` | 5 | blocos clicaveis abrem pelo teclado · %s declara role, tabIndex e onKeyDown · helper de teclado · abre com Enter e com Espaco, e ignora outras teclas … |
-| … +219 linhas — lista completa em `context.json` | | |
+| … +220 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4294,4 +4295,4 @@ _nenhum item encontrado_
 | 1024)).toFixed(1)} MB (limite ${MAX_AUDIO_BYTES / (1024 * 1024)} MB)`, | `supabase/functions/_shared/conversation-intel-core.ts` |
 | Aceita tanto o header completo quanto apenas o valor bruto. | `supabase/functions/_shared/cookies.ts` |
 | nenhuma funcao do repositorio deve mais usa-lo. O caminho certo e | `supabase/functions/_shared/cors.ts` |
-| … +367 linhas — lista completa em `context.json` | |
+| … +368 linhas — lista completa em `context.json` | |

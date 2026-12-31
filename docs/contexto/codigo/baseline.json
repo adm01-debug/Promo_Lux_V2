@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3cc17b4c0ea61609c008a0c7e55ba8c3ca11a398",
+  "commit": "33a9a768544e94af9c52f2833bf87b8c3dc7470b",
   "branch": "main",
-  "data_commit": "2026-12-31T14:44:52-03:00",
+  "data_commit": "2026-12-31T15:30:43-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "33a9a76",
+    "data": "2026-12-31",
+    "assunto": "fix: raspagem e CNPJa param de mostrar zero (E427) (#976)"
+   },
    {
     "sha": "3cc17b4",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "af02d46",
     "data": "2026-12-31",
     "assunto": "fix(ci): validação de migration cancela o run anterior em vez de empilhar (#878)"
-   },
-   {
-    "sha": "9dc46bf",
-    "data": "2026-12-30",
-    "assunto": "docs(garimpo): inventario da onda 1 nas 6 fontes + religa o dialogo de preferencias orfao (#953)"
    }
   ],
-  "arquivos_mudados_7d": 896,
+  "arquivos_mudados_7d": 897,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -230,15 +230,15 @@
     "mudancas": 16
    },
    {
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+    "mudancas": 13
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
     "arquivo": "src/components/lux/WorkflowsView.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
     "mudancas": 12
    },
    {
@@ -274,10 +274,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 10
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/hooks/useDeals.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 10
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2336,
-  "arquivos_codigo": 1442,
-  "linhas_codigo": 227998,
+  "arquivos_total": 2337,
+  "arquivos_codigo": 1443,
+  "linhas_codigo": 228097,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 535,
+  "testes": 536,
   "workflows": 17,
   "scripts": 107,
   "docs_md": 171
@@ -615,8 +615,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 399,
-   "linhas": 64495
+   "arquivos": 400,
+   "linhas": 64594
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -650,7 +650,7 @@
   },
   {
    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-   "linhas": 1489
+   "linhas": 1503
   },
   {
    "arquivo": "scripts/graphify-local.mjs",

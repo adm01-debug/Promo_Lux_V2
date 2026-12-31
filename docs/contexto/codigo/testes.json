@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 535,
+ "total": 536,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 511
+  "unit": 512
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 467
+   "arquivos": 468
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4561,6 +4561,15 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/cnpj-enrich-worker/__tests__/cnpj-mascarado.test.ts",
+   "tipo": "unit",
+   "linhas": 71,
+   "testa": [
+    "supabase/functions/cnpj-enrich-worker/index.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/cnpj-enrich-worker/__tests__/retentativa.test.ts",
    "tipo": "unit",
    "linhas": 79,
@@ -5393,7 +5402,7 @@
   "supabase/functions/campaign-dispatch/index.ts": 1,
   "supabase/functions/campaign-dispatch/schema.ts": 1,
   "supabase/functions/campaign-enqueue-recipients/schema.ts": 1,
-  "supabase/functions/cnpj-enrich-worker/index.ts": 1,
+  "supabase/functions/cnpj-enrich-worker/index.ts": 2,
   "supabase/functions/cnpj-enrich/index.ts": 1,
   "supabase/functions/cnpj-enrich/schema.ts": 1,
   "supabase/functions/conversation-intel/schema.ts": 1,

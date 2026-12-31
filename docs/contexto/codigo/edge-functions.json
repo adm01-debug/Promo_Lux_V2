@@ -678,7 +678,7 @@
    "nome": "cnpj-enrich-worker",
    "entrada": "supabase/functions/cnpj-enrich-worker/index.ts",
    "arquivos": 1,
-   "linhas": 218,
+   "linhas": 232,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -712,7 +712,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "cnpj-settings-status",
@@ -1289,7 +1289,7 @@
    "nome": "gmaps-proxy",
    "entrada": "supabase/functions/gmaps-proxy/index.ts",
    "arquivos": 2,
-   "linhas": 1569,
+   "linhas": 1583,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
