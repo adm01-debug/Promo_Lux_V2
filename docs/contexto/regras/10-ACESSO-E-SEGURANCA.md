@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `53985a52dc` · branch `main` · 2026-12-31 07:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fe5c48b52f` · branch `main` · 2026-12-31 09:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -183,7 +183,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 399 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 400 arquivo(s)
 
 - `docs/plano-execucao-2026-12-25/rollback/E149_volta.sql`
 - `docs/resgate-bd-docker/9e7a70f208e9.sql`
@@ -335,7 +335,7 @@
 - `supabase/migrations/20260712112638_42e21fe1-53f4-4a40-98e2-d60931b3ab61.sql`
 - `supabase/migrations/20260712112725_a7208c18-129a-485e-850f-04d94000de8b.sql`
 - `supabase/migrations/20260712112941_b8b623ce-a575-4757-98d5-1422d1ac9c66.sql`
-- … +249 (lista completa em `context.json`)
+- … +250 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -713,14 +713,14 @@ Middleware matcher (Next.js): nenhum
 | grant | service_role | select | `oracle_v2_health`, `deal_lost_reason_stats`, `sales_goal_progress`, `sales_goals_detailed`, `org_leaderboard`, `satisfaction_stats`, `email_template_stats`, `cron_http_archive`, `cron_job_esperado`, `login_attempts` |
 | grant | service_role | select, insert, update, delete | `auth_rate_limits` |
 | grant | service_role | usage, select | `public_api_event_stream_seq_seq` |
-| revoke | PUBLIC | all | `capture_db_health_snapshot`, `enqueue_scrape_task`, `claim_scrape_tasks`, `complete_scrape_task`, `fail_scrape_task`, `replay_dead_letter`, `evaluate_partition_policies`, `log_automation_event`, `reset_circuit_breaker`, `capture_circuit_breaker_snapshots`, `evaluate_circuit_breaker_alerts`, `record_vault_cookie_snapshots`, `evaluate_vault_cookie_alerts`, `claim_instagram_tasks`, `replay_instagram_dead_letter_batch` … +26 |
+| revoke | PUBLIC | all | `capture_db_health_snapshot`, `enqueue_scrape_task`, `claim_scrape_tasks`, `complete_scrape_task`, `fail_scrape_task`, `replay_dead_letter`, `evaluate_partition_policies`, `log_automation_event`, `reset_circuit_breaker`, `capture_circuit_breaker_snapshots`, `evaluate_circuit_breaker_alerts`, `record_vault_cookie_snapshots`, `evaluate_vault_cookie_alerts`, `claim_instagram_tasks`, `replay_instagram_dead_letter_batch` … +27 |
 | revoke | PUBLIC | execute | `get_sector_summary`, `get_dashboard_stats`, `enqueue_webhook_event`, `handle_new_organization`, `handle_new_user`, `log_audit_event`, `log_deal_stage_change`, `notify_on_enrichment`, `notify_on_workflow_complete`, `prevent_user_id_change`, `process_audit_log`, `sync_suppression_from_recipient`, `advance_recipient_step`, `count_recent_org_violations`, `create_default_deal_stages` … +23 |
 | revoke | PUBLIC, anon | all | `replay_dead_letter_batch`, `purge_dead_letter`, `dlq_health_metrics`, `api_latency_trend`, `capture_api_latency_snapshots`, `evaluate_api_latency_alerts`, `prune_api_latency_snapshots`, `worker_should_run`, `worker_report_batch`, `dlq_top_reasons`, `api_latency_percentiles`, `apply_retry_advisory`, `rollback_retry_advisory`, `enrichment_funnel_counts`, `sla_deadline` … +43 |
 | revoke | PUBLIC, anon | execute | `get_sector_summary`, `campaign_ab_stats`, `record_org_violation`, `handle_new_user`, `handle_new_organization`, `log_audit_event`, `log_audit_event_safe`, `log_deal_stage_change`, `log_queue_sla_change`, `notify_on_enrichment`, `notify_on_workflow_complete`, `prevent_user_id_change`, `require_lost_reason_on_loss`, `set_deal_closed_at`, `set_deal_closed_at_insert` … +22 |
 | revoke | PUBLIC, anon, authenticated | all | `pg_catalog_rls_tables`, `defer_scrape_task`, `dlq_purge_stale_network_errors`, `record_places_api_call`, `claim_web_scrape_tasks`, `complete_web_scrape_task`, `fail_web_scrape_task`, `defer_web_scrape_task`, `prune_api_request_logs`, `prune_audit_logs`, `prune_automation_execution_logs`, `prune_campaign_events`, `prune_email_sync_log`, `worker_report_batch`, `worker_should_run` … +40 |
 | revoke | PUBLIC, anon, authenticated | execute | `purge_soft_deleted`, `advance_recipient_step`, `decide_ab_winner`, `replay_web_dead_letter_batch`, `web_dlq_health_metrics`, `api_latency_percentiles`, `dlq_top_reasons`, `prune_pg_net_health_snapshots`, `pg_net_watchdog_should_notify`, `pg_net_watchdog_try_lock`, `system_recovery_health`, `normal_two_sided_p`, `ab_two_proportion_test`, `decide_ab_winner`, `record_campaign_event` … +30 |
 | revoke | PUBLIC, authenticated, anon | execute | `check_oracle_rate_limit`, `check_api_key_rate_limit`, `authenticate_api_key`, `public_api_me`, `public_api_events`, `public_api_list`, `authenticate_api_key`, `public_api_list`, `public_api_list`, `check_org_function_rate_limit`, `public_api_eventos_zapier`, `public_api_url_publica`, `public_api_evento_assinatura`, `public_api_evento_desassinatura`, `public_api_evento_disparar_teste` … +3 |
-| revoke | anon | all | `v_sec_definer_anon_grants`, `v_extensions_audit`, `replay_instagram_dead_letter_batch`, `incidents`, `replay_web_dead_letter_batch`, `replay_instagram_dead_letter_batch`, `export_audit_logs`, `count_audit_logs`, `audit_log_facets`, `read_audit_logs_safe`, `get_hubspot_api_key`, `incidents`, `current_request_ip`, `ip_blocked_org`, `read_client_error_summary` … +19 |
+| revoke | anon | all | `v_sec_definer_anon_grants`, `v_extensions_audit`, `replay_instagram_dead_letter_batch`, `incidents`, `replay_web_dead_letter_batch`, `replay_instagram_dead_letter_batch`, `export_audit_logs`, `count_audit_logs`, `audit_log_facets`, `read_audit_logs_safe`, `get_hubspot_api_key`, `incidents`, `current_request_ip`, `ip_blocked_org`, `read_client_error_summary` … +20 |
 | revoke | anon | execute | `get_dashboard_stats`, `accept_org_invite`, `get_dashboard_stats`, `get_sector_summary`, `campaign_ab_stats`, `decide_ab_winner`, `has_role`, `has_org_role`, `is_org_member`, `default_org_for_current_user`, `api_latency_stats`, `reset_circuit_breaker`, `evaluate_partition_policies`, `enqueue_scrape_task`, `replay_dead_letter` … +20 |
 | revoke | anon | insert, update, delete, truncate | `auth_rate_limits` |
 | revoke | anon | select | `health_checks`, `api_rate_limits`, `bulk_imports`, `campaign_meetings`, `campaign_warmup_state`, `changelog_entries`, `company_lifecycle_history`, `dashboard_layouts`, `data_subject_requests`, `deal_lost_reasons`, `deal_predictions`, `email_templates`, `enrichment_provider_pricing`, `enrichment_provider_runs`, `ip_allowlist` … +14 |
@@ -734,7 +734,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon, authenticated, PUBLIC | execute | `public` |
 | revoke | anon, public | all | `message_channels`, `message_logs`, `message_channel_save`, `message_channel_secret`, `audit_log_streams`, `audit_log_stream_deliveries`, `audit_stream_save`, `audit_stream_set_active`, `audit_stream_delete` |
 | revoke | anon, public, authenticated | all | `message_channel_passphrase`, `audit_stream_passphrase`, `audit_stream_is_service`, `audit_stream_fetch`, `audit_stream_commit`, `audit_stream_secret` |
-| revoke | authenticated | all | `replay_instagram_dead_letter_batch`, `replay_web_dead_letter_batch`, `replay_instagram_dead_letter_batch`, `reenfileirar_enriquecimento`, `guard_dono_da_organizacao` |
+| revoke | authenticated | all | `replay_instagram_dead_letter_batch`, `replay_web_dead_letter_batch`, `replay_instagram_dead_letter_batch`, `reenfileirar_enriquecimento`, `guard_dono_da_organizacao`, `lux_preenche_organizacao_da_linha_pai` |
 | revoke | authenticated | execute | `pg_columns_for_insert`, `pg_catalog_rls_tables`, `evaluate_org_violation_alerts`, `assert_service_or_admin` |
 | revoke | authenticated | insert, update, delete | `campaign_warmup_state`, `workflow_run_events`, `health_checks` |
 | revoke | authenticated | select, insert, update | `email_accounts` |

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 98,
+ "total": 99,
  "scripts": [
   {
    "arquivo": "scripts/_db-guard.sh",
@@ -255,6 +255,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/check-orgless-tables.sh",
+   "descricao": "============================================================================= CI Guard -- Nenhum dado novo fica orfao (E022 / A-024)",
+   "linhas": 75,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/check-queue-kind-coverage.sh",
    "descricao": "============================================================================= CI Guard — Cobertura de queue_kind em DLQ/Advisories (Rodada #18)",
    "linhas": 17,
@@ -314,7 +323,7 @@
   {
    "arquivo": "scripts/check-view-security-definer.sh",
    "descricao": "============================================================================= CI Guard -- visao de public que roda como o dono (E124 / A-123)",
-   "linhas": 70,
+   "linhas": 76,
    "env": [],
    "npm_scripts": [],
    "workflows": [

@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 524,
+ "migrations": 526,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
  "avisos": [
-  "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -286,6 +286,7 @@
   "log_automation_event",
   "log_deal_stage_change",
   "log_queue_sla_change",
+  "lux_preenche_organizacao_da_linha_pai",
   "marcar_log_de_chave_interna",
   "mark_email_template_used",
   "mascarar_contato_lusha",
@@ -808,6 +809,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_org_do_pai",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "deal_predictions",
+   "funcao": "lux_preenche_organizacao_da_linha_pai"
+  },
+  {
    "nome": "trg_deal_stages_updated",
    "quando": "before",
    "evento": "update",
@@ -1046,11 +1054,25 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_org_do_pai",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "job_exports",
+   "funcao": "lux_preenche_organizacao_da_linha_pai"
+  },
+  {
    "nome": "trg_lead_scores_updated",
    "quando": "before",
    "evento": "update",
    "tabela": "lead_scores",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_org_do_pai",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "lead_scores",
+   "funcao": "lux_preenche_organizacao_da_linha_pai"
   },
   {
    "nome": "trg_audit_lusha_contacts",
@@ -4013,9 +4035,9 @@
     },
     "organization_id": {
      "tipo": "uuid",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": null,
+     "default": "public.default_org_for_current_user()",
      "ref": "organizations"
     },
     "updated_at": {
@@ -4784,9 +4806,9 @@
     },
     "organization_id": {
      "tipo": "uuid",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": null,
+     "default": "public.default_org_for_current_user()",
      "ref": "organizations"
     },
     "skipped_count": {
@@ -8814,9 +8836,9 @@
     },
     "organization_id": {
      "tipo": "uuid",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": null,
+     "default": "public.default_org_for_current_user()",
      "ref": "organizations"
     },
     "updated_at": {
@@ -9565,9 +9587,9 @@
     },
     "organization_id": {
      "tipo": "uuid",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": null,
+     "default": "public.default_org_for_current_user()",
      "ref": "organizations"
     },
     "predicted_close_date": {
@@ -9677,7 +9699,8 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
-    "trg_deal_predictions_updated"
+    "trg_deal_predictions_updated",
+    "trg_org_do_pai"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -13456,9 +13479,9 @@
     },
     "organization_id": {
      "tipo": "uuid",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": null,
+     "default": "public.default_org_for_current_user()",
      "ref": "organizations"
     },
     "status": {
@@ -13550,7 +13573,9 @@
     "export-scrape-job",
     "prune-job-exports"
    ],
-   "triggers": [],
+   "triggers": [
+    "trg_org_do_pai"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -13731,9 +13756,9 @@
     },
     "organization_id": {
      "tipo": "uuid",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": null,
+     "default": "public.default_org_for_current_user()",
      "ref": "organizations"
     },
     "score": {
@@ -13851,7 +13876,8 @@
     "lead-score-ai"
    ],
    "triggers": [
-    "trg_lead_scores_updated"
+    "trg_lead_scores_updated",
+    "trg_org_do_pai"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -14957,9 +14983,9 @@
     },
     "organization_id": {
      "tipo": "uuid",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": null,
+     "default": "public.default_org_for_current_user()",
      "ref": null
     },
     "status": {
@@ -21866,9 +21892,9 @@
     },
     "organization_id": {
      "tipo": "uuid",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": null,
+     "default": "public.default_org_for_current_user()",
      "ref": "organizations"
     },
     "recipients": {

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "53985a52dc3e1aa1768a15672724f170551a2ff3",
+  "commit": "fe5c48b52f542349b58e86019789c79bec5095b3",
   "branch": "main",
-  "data_commit": "2026-12-31T06:36:58Z",
+  "data_commit": "2026-12-31T06:24:45-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "fe5c48b",
+    "data": "2026-12-31",
+    "assunto": "feat(db): proibe registro sem empresa dona (E022/A-024) com guard de CI (#960)"
+   },
    {
     "sha": "53985a5",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "59a6009",
     "data": "2026-12-29",
     "assunto": "fix(edge): reaplicar a E154 sobre a main sem desfazer a E153/E155 (#916)"
-   },
-   {
-    "sha": "f231b6e",
-    "data": "2026-12-29",
-    "assunto": "refactor(edge): erro padronizado nas funcoes de IA/CRM e trace correlacionado (E153/E155) (#912)"
    }
   ],
-  "arquivos_mudados_7d": 814,
+  "arquivos_mudados_7d": 821,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1179
+    "mudancas": 1178
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2275,
+  "arquivos_total": 2282,
   "arquivos_codigo": 1420,
   "linhas_codigo": 225973,
   "rotas": 17,
@@ -326,12 +326,12 @@
   "hooks": 135,
   "edge_functions": 79,
   "tabelas": 153,
-  "migrations": 524,
+  "migrations": 526,
   "cron_jobs": 63,
   "testes": 515,
   "workflows": 17,
-  "scripts": 98,
-  "docs_md": 169
+  "scripts": 99,
+  "docs_md": 170
  },
  "por_pasta": {
   "commitlint.config.cjs": {

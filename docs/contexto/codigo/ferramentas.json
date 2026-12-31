@@ -4,11 +4,11 @@
  "stack": {
   "linguagens": [
    "TypeScript (1374)",
-   "SQL (558)",
-   "Markdown (169)",
+   "SQL (562)",
+   "Markdown (170)",
    "JSON (42)",
    "JavaScript (40)",
-   "Shell (32)",
+   "Shell (33)",
    "YAML (20)",
    "Python (7)"
   ],
@@ -717,7 +717,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 173
+   "linhas": 174
   },
   {
    "arquivo": "CLAUDE.md",
@@ -937,6 +937,10 @@
    "arquivos_md": 3
   },
   {
+   "pasta": "docs/garimpo",
+   "arquivos_md": 2
+  },
+  {
    "pasta": "docs/auditoria",
    "arquivos_md": 1
   },
@@ -946,10 +950,6 @@
   },
   {
    "pasta": "docs/contexto",
-   "arquivos_md": 1
-  },
-  {
-   "pasta": "docs/garimpo",
    "arquivos_md": 1
   },
   {

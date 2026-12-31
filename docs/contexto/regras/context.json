@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "53985a52dc3e1aa1768a15672724f170551a2ff3",
+  "sha": "fe5c48b52f542349b58e86019789c79bec5095b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 07:13 UTC",
-  "files_total": 2300,
-  "code_files": 1982,
-  "code_lines": 283526
+  "generated_at": "2026-12-31 09:25 UTC",
+  "files_total": 2307,
+  "code_files": 1986,
+  "code_lines": 283755
  },
  "version": "1.3.2",
- "facts_hash": "1a1f3acad5f9ab75",
+ "facts_hash": "fbc4801be9e5ba48",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -307,7 +307,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 881,
-   ".sql": 558,
+   ".sql": 562,
    ".tsx": 493,
    ".mjs": 37,
    ".py": 7,
@@ -4743,7 +4743,7 @@
      },
      {
       "name": "organization_id",
-      "type": "UUID REFERENCES public.organizations(id) ON DELETE CASCADE",
+      "type": "UUID REFERENCES public.organizations(id) ON DELETE CASCADE SET",
       "fk": "organizations.id ON DELETE CASCADE",
       "generated": "",
       "src": "supabase/migrations/20260522200911_96423cf5-4046-4014-8614-32fdce9f43da.sql"
@@ -4814,7 +4814,7 @@
      },
      {
       "name": "organization_id",
-      "type": "UUID REFERENCES public.organizations(id) ON DELETE CASCADE",
+      "type": "UUID REFERENCES public.organizations(id) ON DELETE CASCADE SET",
       "fk": "organizations.id ON DELETE CASCADE",
       "generated": "",
       "src": "supabase/migrations/20260522200911_96423cf5-4046-4014-8614-32fdce9f43da.sql"
@@ -6168,7 +6168,7 @@
      },
      {
       "name": "organization_id",
-      "type": "UUID",
+      "type": "UUID SET",
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260715110637_3b3c9da2-985e-4da4-82bf-37c8c8fc1b1d.sql"
@@ -9978,7 +9978,7 @@
      },
      {
       "name": "organization_id",
-      "type": "uuid references public.organizations(id) on delete cascade",
+      "type": "uuid references public.organizations(id) on delete cascade SET",
       "fk": "organizations.id on delete cascade",
       "generated": "",
       "src": "supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql"
@@ -10065,7 +10065,7 @@
      },
      {
       "name": "organization_id",
-      "type": "uuid references public.organizations(id) on delete cascade",
+      "type": "uuid references public.organizations(id) on delete cascade SET",
       "fk": "organizations.id on delete cascade",
       "generated": "",
       "src": "supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql"
@@ -10124,7 +10124,7 @@
      },
      {
       "name": "organization_id",
-      "type": "uuid references public.organizations(id) on delete cascade",
+      "type": "uuid references public.organizations(id) on delete cascade SET",
       "fk": "organizations.id on delete cascade",
       "generated": "",
       "src": "supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql"
@@ -10282,7 +10282,7 @@
      },
      {
       "name": "organization_id",
-      "type": "uuid references public.organizations(id) on delete cascade",
+      "type": "uuid references public.organizations(id) on delete cascade SET",
       "fk": "organizations.id on delete cascade",
       "generated": "",
       "src": "supabase/migrations/20261121230000_scheduled_reports_bulk_imports_role_permissions.sql"
@@ -10480,7 +10480,7 @@
      },
      {
       "name": "organization_id",
-      "type": "uuid references public.organizations(id) on delete cascade",
+      "type": "uuid references public.organizations(id) on delete cascade SET",
       "fk": "organizations.id on delete cascade",
       "generated": "",
       "src": "supabase/migrations/20261121230000_scheduled_reports_bulk_imports_role_permissions.sql"
@@ -31922,6 +31922,8 @@
    "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql",
    "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql",
    "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql",
+   "supabase/migrations/20261231063036_empresa_dona_obrigatoria_a024.sql",
+   "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
    "supabase/tests/e124_matriz_por_papel.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql",
@@ -31929,6 +31931,8 @@
    "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql",
    "supabase/volta/20261227150000_contagem_sem_cnpj_e101.volta.sql",
    "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql",
+   "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql",
+   "supabase/voltas/volta-20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -43971,6 +43975,30 @@
     "src": "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lux_preenche_organizacao_da_linha_pai",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lux_preenche_organizacao_da_linha_pai",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lux_preenche_organizacao_da_linha_pai",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "read_login_attempts",
@@ -45743,7 +45771,9 @@
    "column:api_request_logs.interna": "Chamada feita por chave interna (copiado de api_keys.interna na gravacao).",
    "column:client_error_reports.edge_function": "Nome da funcao do servidor que falhou. Preenchido so quando origem = edge.",
    "column:client_error_reports.trace_id": "Rastreio da requisicao (traceparent) que chegou na funcao; serve para cruzar com o log estruturado e com api_request_logs.",
-   "column:client_error_reports.codigo_http": "Codigo HTTP devolvido pela funcao quando o erro foi respondido ao navegador."
+   "column:client_error_reports.codigo_http": "Codigo HTTP devolvido pela funcao quando o erro foi respondido ao navegador.",
+   "column:audit_logs.organization_id": "Excecao legítima da regra \"nenhum registro sem empresa dona\" (E022/A-024): ",
+   "column:api_request_logs.organization_id": "Excecao legítima da regra \"nenhum registro sem empresa dona\" (E022/A-024): "
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -51141,8 +51171,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 524,
-   "lines": 49096,
+   "files": 526,
+   "lines": 49274,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51260,6 +51290,20 @@
     "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql",
     "supabase/volta/20261227150000_contagem_sem_cnpj_e101.volta.sql",
     "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql"
+   ]
+  },
+  {
+   "module": "supabase/voltas",
+   "files": 2,
+   "lines": 51,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql",
+    "supabase/voltas/volta-20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql"
    ]
   }
  ],
@@ -115574,6 +115618,7 @@
    "supabase/migrations/20261227134013_rotinas_http_usam_chamar_edge_a141.sql",
    "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
    "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql",
+   "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
    "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
   ],
   "security_definer_fns": [
@@ -127791,6 +127836,30 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lux_preenche_organizacao_da_linha_pai",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lux_preenche_organizacao_da_linha_pai",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lux_preenche_organizacao_da_linha_pai",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql"
    },
    {
     "kind": "grant",
@@ -174690,6 +174759,15 @@
    "path": "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql",
    "lines": 44
   },
+  "supabase/migrations/20261231063036_empresa_dona_obrigatoria_a024.sql": {
+   "path": "supabase/migrations/20261231063036_empresa_dona_obrigatoria_a024.sql",
+   "lines": 55
+  },
+  "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql": {
+   "path": "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
+   "lines": 123,
+   "uses_service_role": true
+  },
   "supabase/tests/e124_matriz_por_papel.sql": {
    "path": "supabase/tests/e124_matriz_por_papel.sql",
    "lines": 238,
@@ -174736,13 +174814,39 @@
   "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql": {
    "path": "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql",
    "lines": 29
+  },
+  "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql": {
+   "path": "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql",
+   "lines": 25
+  },
+  "supabase/voltas/volta-20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql": {
+   "path": "supabase/voltas/volta-20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
+   "lines": 26
   }
  },
  "git": {
-  "sha": "53985a52dc3e1aa1768a15672724f170551a2ff3",
+  "sha": "fe5c48b52f542349b58e86019789c79bec5095b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "fe5c48b",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(db): proibe registro sem empresa dona (E022/A-024) com guard de CI (#960)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/garimpo/RECONFERENCIA-F6.md",
+     "scripts/automation.config.json",
+     "scripts/check-orgless-tables.sh",
+     "scripts/check-view-security-definer.sh",
+     "scripts/sql/orgless-permitidas.txt",
+     "supabase/migrations/20261231063036_empresa_dona_obrigatoria_a024.sql",
+     "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
+     "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql",
+     "supabase/voltas/volta-20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql"
+    ]
+   },
    {
     "sha": "53985a5",
     "date": "2026-12-31",
@@ -175229,22 +175333,6 @@
      "src/components/lux/settings/CrmPanel.tsx",
      "src/components/lux/settings/__tests__/CrmPanel.e086.test.tsx"
     ]
-   },
-   {
-    "sha": "dea2e20",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "ci(producao): compara produção e main toda semana e avisa quando divergir (#864)",
-    "files": [
-     ".github/workflows/producao-x-main.yml",
-     ".github/workflows/vigia-rotinas.yml",
-     "CHANGELOG.md",
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/agentes/github-ci.md",
-     "scripts/automation.config.json",
-     "scripts/inventario/producao-x-main.mjs",
-     "scripts/inventario/producao-x-main.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -175305,6 +175393,10 @@
     3
    ],
    [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
     "graphify-out/GRAPH_REPORT.md",
     2
    ],
@@ -175322,10 +175414,6 @@
    ],
    [
     "src/components/lux/ScrapeResultsView.tsx",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
     2
    ]
   ]
