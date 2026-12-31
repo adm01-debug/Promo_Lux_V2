@@ -76,6 +76,8 @@ export interface WorkflowEditorProps {
   onSave?: (steps: WorkflowStep[]) => void;
   readOnly?: boolean;
   saving?: boolean;
+  /** `true` quando quem edita não tem conta de e-mail pronta para enviar. */
+  semContaDeEmail?: boolean;
   className?: string;
 }
 
@@ -220,6 +222,27 @@ function ConfigFields({
           placeholder="Corpo (use {{empresa}}, {{contato}}, {{cargo}}, {{cidade}}, {{segmento}})"
           className="text-xs min-h-[60px]"
         />
+        <div className="space-y-1">
+          <Label className="text-[10px] text-muted-foreground">Enviar para</Label>
+          <Select
+            value={cfg.alcance === "todas" ? "todas" : "primeira"}
+            onValueChange={(v) => onChange({ alcance: v })}
+          >
+            <SelectTrigger className="h-7 text-xs" aria-label="Enviar para">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="primeira">Só a primeira empresa do fluxo</SelectItem>
+              <SelectItem value="todas">Todas as empresas do fluxo com e-mail</SelectItem>
+            </SelectContent>
+          </Select>
+          {cfg.alcance === "todas" && (
+            <p className="text-[10px] text-muted-foreground">
+              Até 200 empresas por execução. Quem já recebeu e-mail desta
+              automação nos últimos 30 dias fica de fora.
+            </p>
+          )}
+        </div>
       </div>
     );
   }
@@ -270,7 +293,15 @@ function ConfigFields({
           <Label className="text-[10px] text-muted-foreground">Campo</Label>
           <Select
             value={(cfg.field as string) ?? "ipc_score"}
-            onValueChange={(v) => onChange({ field: v })}
+            onValueChange={(v) =>
+              onChange(
+                v === "respondeu"
+                  ? { field: v, operator: "eq", value: "false" }
+                  : cfg.field === "respondeu"
+                    ? { field: v, operator: "gte", value: "" }
+                    : { field: v },
+              )
+            }
           >
             <SelectTrigger className="h-7 text-xs">
               <SelectValue />
@@ -281,9 +312,32 @@ function ConfigFields({
               <SelectItem value="employees">Funcionários</SelectItem>
               <SelectItem value="email">Email</SelectItem>
               <SelectItem value="website">Site</SelectItem>
+              <SelectItem value="respondeu">Respondeu ao e-mail</SelectItem>
             </SelectContent>
           </Select>
         </div>
+        {cfg.field === "respondeu" ? (
+          <div className="space-y-1 col-span-2">
+            <Label className="text-[10px] text-muted-foreground">Seguir com</Label>
+            <Select
+              value={cfg.value === "true" ? "true" : "false"}
+              onValueChange={(v) => onChange({ operator: "eq", value: v })}
+            >
+              <SelectTrigger className="h-7 text-xs" aria-label="Seguir com">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="false">Quem não respondeu</SelectItem>
+                <SelectItem value="true">Quem respondeu</SelectItem>
+              </SelectContent>
+            </Select>
+            <p className="text-[10px] text-muted-foreground">
+              Vale depois de um passo de espera: é na volta que as respostas são
+              conferidas.
+            </p>
+          </div>
+        ) : (
+        <>
         <div className="space-y-1">
           <Label className="text-[10px] text-muted-foreground">Operador</Label>
           <Select
@@ -309,6 +363,8 @@ function ConfigFields({
             className="h-7 text-xs"
           />
         </div>
+        </>
+        )}
       </div>
     );
   }
@@ -487,6 +543,7 @@ export function WorkflowEditor({
   onSave,
   readOnly = false,
   saving = false,
+  semContaDeEmail = false,
   className,
 }: WorkflowEditorProps) {
   const [steps, setSteps] = useState<WorkflowStep[]>(initialSteps);
@@ -550,6 +607,15 @@ export function WorkflowEditor({
 
   return (
     <div className={cn("space-y-3", className)}>
+      {semContaDeEmail && steps.some((s) => s.type === "email") && (
+        <p
+          role="alert"
+          className="rounded-md border border-warning/40 bg-warning/10 px-2.5 py-1.5 text-xs text-warning-text"
+        >
+          Você não tem conta de e-mail conectada: os passos de e-mail vão
+          falhar. Conecte uma em Integrações antes de ativar.
+        </p>
+      )}
       {!readOnly && steps.length === 0 && (
         <div className="flex items-center gap-2">
           <span className="text-[10px] uppercase tracking-widest text-muted-foreground shrink-0">
