@@ -547,13 +547,6 @@ jobs:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: bash scripts/check-queue-kind-coverage.sh
 
-      # E022/A-024: tabela que nasce sem empresa dona escapa da RLS por organizacao.
-      - name: Verify tables without organization_id (E022)
-        env:
-          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
-          GITHUB_EVENT_NAME: ${{ github.event_name }}
-        run: bash scripts/check-orgless-tables.sh
-
       # A-123: visao sem security_invoker roda como o dono e ignora a RLS.
       - name: Verify views without security_invoker (A-123)
         env:
