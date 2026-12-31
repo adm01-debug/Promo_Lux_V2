@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 530,
+ "total": 531,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 506
+  "unit": 507
  },
  "onde_ficam": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 30
+   "arquivos": 31
   },
   {
    "padrao": "e2e/",
@@ -1182,6 +1182,16 @@
     "src/hooks/useConfirm.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/components/lux/analytics/useAtribuicao.test.tsx",
+   "tipo": "unit",
+   "linhas": 104,
+   "testa": [
+    "src/components/lux/analytics/useAtribuicao.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/lux/auth/__tests__/LoginCard.test.tsx",
@@ -2665,11 +2675,11 @@
   {
    "arquivo": "src/lib/__tests__/attribution.test.ts",
    "tipo": "unit",
-   "linhas": 204,
+   "linhas": 253,
    "testa": [
     "src/lib/attribution.ts"
    ],
-   "casos": 13
+   "casos": 17
   },
   {
    "arquivo": "src/lib/__tests__/audio-ligacao.test.ts",
@@ -4969,6 +4979,7 @@
   "src/components/lux/analytics/LeaderboardTab.tsx": 1,
   "src/components/lux/analytics/SatisfactionTab.tsx": 1,
   "src/components/lux/analytics/ScheduledReportsTab.tsx": 2,
+  "src/components/lux/analytics/useAtribuicao.ts": 1,
   "src/components/lux/auth/LoginCard.tsx": 1,
   "src/components/lux/auth/VerificacaoAntirrobo.tsx": 1,
   "src/components/lux/automations/AutomationsRealtimeView.tsx": 1,
@@ -5153,7 +5164,7 @@
   "src/hooks/useWeeklyPerformance.ts": 3,
   "src/hooks/useWorkspaceActivity.ts": 1,
   "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json": 2,
-  "src/integrations/supabase/client.ts": 1,
+  "src/integrations/supabase/client.ts": 2,
   "src/integrations/supabase/types.ts": 2,
   "src/integrations/supabase/withOrg.ts": 25,
   "src/lib/abaLaboratorio.ts": 1,
@@ -5422,7 +5433,6 @@
   ],
   "hooks": [
    "src/components/lux/analytics/useAnalyticsData.ts",
-   "src/components/lux/analytics/useAtribuicao.ts",
    "src/components/lux/analytics/useCohort.ts",
    "src/components/lux/analytics/usePipelineFunnel.ts",
    "src/hooks/useAccountDeletion.ts",

@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 165
+   "importado_por": 166
   },
   {
    "arquivo": "src/components/ui/badge.tsx",

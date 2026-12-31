@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dc60e06db1cc6c0bb8504808c06cad6ff71cf9a3",
+  "commit": "cf5acb8b93e0be442323516dc35cf8cc0122c55e",
   "branch": "main",
-  "data_commit": "2026-12-31T13:41:09-03:00",
+  "data_commit": "2026-12-31T13:53:51-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "cf5acb8",
+    "data": "2026-12-31",
+    "assunto": "feat(analytics): conta WhatsApp, SMS e campanhas na receita por canal (#981)"
+   },
    {
     "sha": "dc60e06",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "ab73369",
     "data": "2026-12-30",
     "assunto": "fix(banco): desfazer da E156 no lugar que a CI confere (#952)"
-   },
-   {
-    "sha": "e7aef6a",
-    "data": "2026-12-30",
-    "assunto": "fix(e197): erro tecnico fora da tela do cliente + guarda do console no CI (resgate sobre a main atual) (#947)"
    }
   ],
-  "arquivos_mudados_7d": 889,
+  "arquivos_mudados_7d": 890,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1168
+    "mudancas": 1131
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 74
+    "mudancas": 75
    },
    {
     "pasta": "src/integrations/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 57
+    "mudancas": 58
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 57
+    "mudancas": 58
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -214,16 +214,16 @@
     "mudancas": 22
    },
    {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-    "mudancas": 17
-   },
-   {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
     "mudancas": 16
+   },
+   {
+    "arquivo": "src/components/lux/CompanyDetailModal.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
@@ -235,18 +235,6 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/components/lux/CompaniesView.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/components/lux/EditCompanyDialog.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/components/lux/OrganizationsView.tsx",
     "mudancas": 12
    },
    {
@@ -263,6 +251,18 @@
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/lux/CompaniesView.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/lux/EditCompanyDialog.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/lux/OrganizationsView.tsx",
     "mudancas": 11
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/lux/IntentSignalsView.tsx",
+    "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
+    "arquivo": "src/components/lux/workflows/WorkflowCard.tsx",
     "mudancas": 10
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2330,
-  "arquivos_codigo": 1436,
-  "linhas_codigo": 226592,
+  "arquivos_total": 2331,
+  "arquivos_codigo": 1437,
+  "linhas_codigo": 226833,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 530,
+  "testes": 531,
   "workflows": 17,
   "scripts": 107,
   "docs_md": 171
@@ -579,8 +579,8 @@
    "linhas": 396
   },
   "src/components": {
-   "arquivos": 518,
-   "linhas": 83129
+   "arquivos": 519,
+   "linhas": 83282
   },
   "src/contexts": {
    "arquivos": 10,
@@ -596,7 +596,7 @@
   },
   "src/lib": {
    "arquivos": 182,
-   "linhas": 17789
+   "linhas": 17877
   },
   "src/main.tsx": {
    "arquivos": 1,

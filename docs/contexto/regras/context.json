@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dc60e06db1cc6c0bb8504808c06cad6ff71cf9a3",
+  "sha": "cf5acb8b93e0be442323516dc35cf8cc0122c55e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 16:45 UTC",
-  "files_total": 2355,
-  "code_files": 2028,
-  "code_lines": 286657
+  "generated_at": "2026-12-31 16:56 UTC",
+  "files_total": 2356,
+  "code_files": 2029,
+  "code_lines": 286898
  },
  "version": "1.3.2",
- "facts_hash": "e56d868079f86c0f",
+ "facts_hash": "2c0035b1e49dd3d0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -308,7 +308,7 @@
   "languages": {
    ".ts": 893,
    ".sql": 588,
-   ".tsx": 497,
+   ".tsx": 498,
    ".mjs": 37,
    ".py": 7,
    ".js": 5,
@@ -48943,7 +48943,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 518,
+  "components_count": 519,
   "hooks": [
    {
     "name": "useContacts",
@@ -50283,8 +50283,8 @@
   },
   {
    "module": "src/components",
-   "files": 518,
-   "lines": 83129,
+   "files": 519,
+   "lines": 83282,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50310,6 +50310,7 @@
     "lusha_contacts",
     "lusha_dm_search_history",
     "lusha_search_sessions",
+    "message_logs",
     "notifications",
     "org_integrations",
     "org_violation_alert_settings",
@@ -50857,7 +50858,7 @@
   {
    "module": "src/lib",
    "files": 182,
-   "lines": 17789,
+   "lines": 17877,
    "tables": [
     "campaigns",
     "companies",
@@ -51862,6 +51863,7 @@
      "src/components/lux/CompanyDetailModal.tsx",
      "src/components/lux/CompanyPicker.tsx",
      "src/components/lux/ScrapeResultsView.tsx",
+     "src/components/lux/analytics/useAtribuicao.ts",
      "src/components/lux/analytics/useCohort.ts",
      "src/components/lux/companies/ImportCompaniesDialog.tsx",
      "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
@@ -52463,10 +52465,11 @@
     ]
    },
    "message_logs": {
-    "update": [
+    "select": [
+     "src/components/lux/analytics/useAtribuicao.ts",
      "supabase/functions/message-send/index.ts"
     ],
-    "select": [
+    "update": [
      "supabase/functions/message-send/index.ts"
     ],
     "insert": [
@@ -53046,6 +53049,7 @@
     "select": [
      "src/components/lux/CommandPalette.tsx",
      "src/components/lux/StakeholderFinderView.tsx",
+     "src/components/lux/analytics/useAtribuicao.ts",
      "src/components/lux/stakeholders/StakeholderEditDialog.tsx",
      "src/hooks/useCompanyDetails.ts",
      "src/hooks/useContactTimeline.ts",
@@ -70245,6 +70249,11 @@
     "value": "20"
    },
    {
+    "file": "src/components/lux/analytics/useAtribuicao.ts",
+    "name": "LOTE_DE_IDS",
+    "value": "200"
+   },
+   {
     "file": "src/components/lux/analytics/useCohort.ts",
     "name": "MESES",
     "value": "6"
@@ -72476,6 +72485,12 @@
     "file": "src/components/lux/analytics/useAtribuicao.ts",
     "field": "type",
     "value": "call",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/components/lux/analytics/useAtribuicao.ts",
+    "field": "status",
+    "value": "sent",
     "kind": "filtra"
    },
    {
@@ -83915,6 +83930,18 @@
     "name": "exibe a recusa quando quem abriu nao e administrador da plataforma"
    },
    {
+    "file": "src/components/lux/analytics/useAtribuicao.test.tsx",
+    "name": "useAtribuicao: receita por canal com dados reais (E104)"
+   },
+   {
+    "file": "src/components/lux/analytics/useAtribuicao.test.tsx",
+    "name": "conta a campanha e o WhatsApp enviado ao contato da empresa"
+   },
+   {
+    "file": "src/components/lux/analytics/useAtribuicao.test.tsx",
+    "name": "sem mensagem enviada nao busca telefone nenhum"
+   },
+   {
     "file": "src/components/lux/auth/__tests__/LoginCard.test.tsx",
     "name": "LoginCard (E109)"
    },
@@ -88437,6 +88464,26 @@
    {
     "file": "src/lib/__tests__/attribution.test.ts",
     "name": "mapeia tipo de atividade e canal de mensagem"
+   },
+   {
+    "file": "src/lib/__tests__/attribution.test.ts",
+    "name": "toques de WhatsApp/SMS (E104)"
+   },
+   {
+    "file": "src/lib/__tests__/attribution.test.ts",
+    "name": "reconhece o mesmo telefone escrito de formas diferentes"
+   },
+   {
+    "file": "src/lib/__tests__/attribution.test.ts",
+    "name": "numero sem DDD ou vazio nao casa com ninguem"
+   },
+   {
+    "file": "src/lib/__tests__/attribution.test.ts",
+    "name": "chega a empresa pelo telefone dela ou do contato"
+   },
+   {
+    "file": "src/lib/__tests__/attribution.test.ts",
+    "name": "telefone de duas empresas e mensagem nao enviada ficam de fora"
    },
    {
     "file": "src/lib/__tests__/audio-ligacao.test.ts",
@@ -112518,6 +112565,16 @@
      "fulfilled": [
       "compara:src/components/lux/StakeholderFinderView.tsx"
      ],
+     "sent": [
+      "compara:src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
+      "compara:src/components/lux/settings/AuditLogStreamPanel.tsx",
+      "compara:src/hooks/useScheduledReports.ts",
+      "compara:supabase/functions/send-scheduled-reports/index.ts",
+      "escreve:src/hooks/useAuditLogStreams.ts",
+      "escreve:supabase/functions/audit-stream-runner/index.ts",
+      "escreve:supabase/functions/send-scheduled-reports/index.ts",
+      "filtra:src/components/lux/analytics/useAtribuicao.ts"
+     ],
      "succeeded": [
       "compara:src/components/lux/automations/AutomationEventsFeed.tsx",
       "compara:src/components/lux/monitoring/AutomationStatusPanel.tsx",
@@ -112549,15 +112606,6 @@
       "filtra:supabase/functions/message-send/index.ts",
       "filtra:supabase/functions/web-scrape-discover/index.ts",
       "filtra:supabase/functions/web-scrape-enqueue/index.ts"
-     ],
-     "sent": [
-      "compara:src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
-      "compara:src/components/lux/settings/AuditLogStreamPanel.tsx",
-      "compara:src/hooks/useScheduledReports.ts",
-      "compara:supabase/functions/send-scheduled-reports/index.ts",
-      "escreve:src/hooks/useAuditLogStreams.ts",
-      "escreve:supabase/functions/audit-stream-runner/index.ts",
-      "escreve:supabase/functions/send-scheduled-reports/index.ts"
      ],
      "replied": [
       "compara:src/components/lux/campaigns/CampaignTrackingDrawer.tsx"
@@ -137267,13 +137315,31 @@
     "useAnalyticsData"
    ]
   },
+  "src/components/lux/analytics/useAtribuicao.test.tsx": {
+   "path": "src/components/lux/analytics/useAtribuicao.test.tsx",
+   "lines": 104,
+   "is_test": true,
+   "tests": [
+    "useAtribuicao: receita por canal com dados reais (E104)",
+    "conta a campanha e o WhatsApp enviado ao contato da empresa",
+    "sem mensagem enviada nao busca telefone nenhum"
+   ]
+  },
   "src/components/lux/analytics/useAtribuicao.ts": {
    "path": "src/components/lux/analytics/useAtribuicao.ts",
-   "lines": 139,
+   "lines": 188,
    "exports": [
     "function useAtribuicao"
    ],
    "tables": [
+    {
+     "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "stakeholders",
+     "op": "select"
+    },
     {
      "table": "deal_stages",
      "op": "select"
@@ -137293,9 +137359,24 @@
     {
      "table": "deal_activities",
      "op": "select"
+    },
+    {
+     "table": "message_logs",
+     "op": "select"
     }
    ],
    "table_cols": {
+    "companies": [
+     "id",
+     "organization_id",
+     "phone"
+    ],
+    "stakeholders": [
+     "company_id",
+     "deleted_at",
+     "organization_id",
+     "phone"
+    ],
     "deal_stages": [
      "id",
      "organization_id",
@@ -137330,10 +137411,24 @@
      "organization_id",
      "title",
      "type"
+    ],
+    "message_logs": [
+     "channel",
+     "id",
+     "organization_id",
+     "sent_at",
+     "status",
+     "to_number"
     ]
    },
    "errors": [
     "Organizacao ativa nao definida"
+   ],
+   "params": [
+    {
+     "name": "LOTE_DE_IDS",
+     "value": "200"
+    }
    ],
    "status_values": [
     {
@@ -137344,6 +137439,11 @@
     {
      "field": "type",
      "value": "call",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "sent",
      "kind": "filtra"
     }
    ],
@@ -150903,7 +151003,7 @@
   },
   "src/lib/attribution.ts": {
    "path": "src/lib/attribution.ts",
-   "lines": 301,
+   "lines": 340,
    "exports": [
     "type ModeloAtribuicao",
     "type CanalDeToque",
@@ -150917,7 +151017,9 @@
     "function calcularAtribuicao",
     "function calcularAtribuicaoPorCanal",
     "const canalDaAtividade",
-    "const canalDaMensagem"
+    "const canalDaMensagem",
+    "const chaveDeTelefone",
+    "function toquesDeMensagem"
    ],
    "enums": [
     {
@@ -153360,7 +153462,7 @@
   },
   "src/lib/__tests__/attribution.test.ts": {
    "path": "src/lib/__tests__/attribution.test.ts",
-   "lines": 204,
+   "lines": 253,
    "is_test": true,
    "tests": [
     "calcularAtribuicao",
@@ -153377,7 +153479,12 @@
     "credita o LinkedIn no modelo primeiro",
     "divide a receita entre os canais no modelo linear",
     "ignora toque posterior ao fechamento e mantém receita sem atribuição",
-    "mapeia tipo de atividade e canal de mensagem"
+    "mapeia tipo de atividade e canal de mensagem",
+    "toques de WhatsApp/SMS (E104)",
+    "reconhece o mesmo telefone escrito de formas diferentes",
+    "numero sem DDD ou vazio nao casa com ninguem",
+    "chega a empresa pelo telefone dela ou do contato",
+    "telefone de duas empresas e mensagem nao enviada ficam de fora"
    ]
   },
   "src/lib/__tests__/audio-ligacao.test.ts": {
@@ -175410,10 +175517,23 @@
   }
  },
  "git": {
-  "sha": "dc60e06db1cc6c0bb8504808c06cad6ff71cf9a3",
+  "sha": "cf5acb8b93e0be442323516dc35cf8cc0122c55e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "cf5acb8",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(analytics): conta WhatsApp, SMS e campanhas na receita por canal (#981)",
+    "files": [
+     "CHANGELOG.md",
+     "src/components/lux/analytics/useAtribuicao.test.tsx",
+     "src/components/lux/analytics/useAtribuicao.ts",
+     "src/lib/__tests__/attribution.test.ts",
+     "src/lib/attribution.ts"
+    ]
+   },
    {
     "sha": "dc60e06",
     "date": "2026-12-31",
@@ -175940,21 +176060,12 @@
      "src/hooks/useMFA.ts",
      "src/pages/AdminCompanies.tsx"
     ]
-   },
-   {
-    "sha": "1213710",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "test(e091): resgata prova de que a exclusão de tarefa pergunta antes (#934)",
-    "files": [
-     "src/components/lux/deals/__tests__/DesfazerTarefa.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    21
+    22
    ],
    [
     "src/components/lux/LushaIntelligenceView.tsx",

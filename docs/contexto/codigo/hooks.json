@@ -40,14 +40,17 @@
    "hooks_exportados": [
     "useAtribuicao"
    ],
-   "linhas": 139,
+   "linhas": 188,
    "dominio": "components/lux",
    "tabelas": [
     "campaign_recipients",
     "campaigns",
+    "companies",
     "deal_activities",
     "deal_stages",
-    "deals"
+    "deals",
+    "message_logs",
+    "stakeholders"
    ],
    "rpcs": [],
    "edges": [],
@@ -61,7 +64,7 @@
    "usado_por_arquivos": [
     "src/components/lux/analytics/AttributionTab.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/lux/analytics/useCohort.ts",

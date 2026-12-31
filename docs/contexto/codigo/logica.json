@@ -408,7 +408,7 @@
     "lib/api",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -726,10 +726,12 @@
     "calcularAtribuicao",
     "calcularAtribuicaoPorCanal",
     "canalDaAtividade",
-    "canalDaMensagem"
+    "canalDaMensagem",
+    "chaveDeTelefone",
+    "toquesDeMensagem"
    ],
    "export_default": null,
-   "linhas": 301,
+   "linhas": 340,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
