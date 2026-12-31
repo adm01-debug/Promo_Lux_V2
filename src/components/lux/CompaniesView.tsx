@@ -169,7 +169,6 @@ const assinaturaFiltros = (filtros: CompanyFiltersState, busca: string) => ({
   notas: Array.from(filtros.selectedScores).sort(),
   etapas: Array.from(filtros.selectedStages ?? []).sort(),
   somenteFavoritos: filtros.onlyFavorites === true,
-  somenteSemCnpj: filtros.onlyMissingCnpj === true,
 });
 
 export const CompaniesView = () => {
@@ -182,7 +181,7 @@ export const CompaniesView = () => {
     search: "", selectedSectors: new Set(), selectedLocations: new Set(),
     selectedSources: new Set(),     selectedStatus: new Set(), selectedScores: new Set(), selectedStages: new Set(),
     onlyFavorites: false,
-    onlyMissingCnpj: false,
+    onlyWithoutCnpj: false,
   });
   const [selectedCompany, setSelectedCompany] = useState<Company | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -719,6 +718,10 @@ export const CompaniesView = () => {
         company={selectedCompany}
         open={modalOpen}
         onOpenChange={setModalOpen}
+        onEditarEmpresa={selectedCompany ? () => {
+          setModalOpen(false);
+          openEdit(selectedCompany);
+        } : undefined}
         demoIndex={selectedCompany ? Math.max(0, DEMO_COMPANIES_FULL.findIndex((c) => c.id === selectedCompany.id)) : 0}
       />
       <EditCompanyDialog company={editCompany} open={editOpen} onOpenChange={setEditOpen} />

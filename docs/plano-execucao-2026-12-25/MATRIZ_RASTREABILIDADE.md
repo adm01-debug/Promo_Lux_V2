@@ -178,7 +178,7 @@
 | G02-D8 | Empresa sem CNPJ nunca é reenriquecida | E101 | – |
 | G02-E1 | Passos do workflow não podem ser arrastados | E102 | – |
 | G02-G11 | Notificação push depende de chave no build da Vercel. | E002, E005, E135 | D32 |
-| G02-G6 | Sincronização com CRM descarta em silêncio conta nova do (…) | E086 | D27 |
+| G02-G6 | Sincronização com CRM descarta em silêncio conta nova do (…) | E086 | D27 · `bloqueado`: mapa de etapas do CRM (partes 2 e 3), sem resposta; só o aviso foi feito |
 | G02-G9 | WhatsApp Business e SMS prontos e nunca ligados | E133 | D31 |
 | G02-H10 | Envio da trilha de auditoria para sistema externo pronto e (…) | E133 | D31 |
 | G02-H14 | Teste de invasão externo nunca contratado | E198 | D48 |

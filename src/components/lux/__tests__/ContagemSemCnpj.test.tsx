@@ -39,7 +39,7 @@ const cadeiaQueRegistra = (chamadas: string[]) => {
 describe("E101 — contagem exata de empresas sem CNPJ", () => {
   it("traduz o filtro para nulo ou vazio no servidor", () => {
     const chamadas: string[] = [];
-    aplicaFiltrosServidor(cadeiaQueRegistra(chamadas), vazio({ onlyMissingCnpj: true }), "");
+    aplicaFiltrosServidor(cadeiaQueRegistra(chamadas), vazio({ onlyWithoutCnpj: true }), "");
     expect(chamadas).toHaveLength(1);
     expect(chamadas[0]).toBe('cnpj.is.null,cnpj.eq.');
   });
@@ -100,7 +100,7 @@ describe("E101 — contagem exata de empresas sem CNPJ", () => {
   it("entra no contador de filtros ativos ao ser ligado", () => {
     const { rerender } = render(
       <CompanyFilters
-        filters={vazio({ onlyMissingCnpj: true })}
+        filters={vazio({ onlyWithoutCnpj: true })}
         onSearchChange={vi.fn()}
         onToggleSector={vi.fn()}
         onToggleLocation={vi.fn()}
@@ -114,7 +114,7 @@ describe("E101 — contagem exata de empresas sem CNPJ", () => {
     expect(screen.getByRole("button", { name: /Sem CNPJ/i })).toHaveAttribute("aria-pressed", "true");
     rerender(
       <CompanyFilters
-        filters={vazio({ onlyMissingCnpj: true })}
+        filters={vazio({ onlyWithoutCnpj: true })}
         onSearchChange={vi.fn()}
         onToggleSector={vi.fn()}
         onToggleLocation={vi.fn()}

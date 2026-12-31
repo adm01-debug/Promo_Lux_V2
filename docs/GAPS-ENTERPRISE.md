@@ -436,7 +436,7 @@ Motivo de cada grupo:
 | I05-P7 (D46)                                                                                      | validar o celular do contato            | só normaliza o número; ver a pesquisa de LinkedIn   | envio por WhatsApp em uso com número errado      |
 | G02-D1, G02-I7, A-076 (D47)                                                                       | outra base de contatos ou de intenção   | nada contratado; A-076 é a People Data Labs         | medir por 30 dias o acerto das bases atuais      |
 | D00-40, R08-40, G02-P3 (D27) | RD Station | ausente, nada novo | alguém passar a usar RD Station |
-| #21, G02-G6 (D27) | conta e etapa do CRM voltando ao LUX | parcial; a tela não mostra contas sem par (E086) | alguém passar a usar HubSpot, Salesforce ou Pipedrive |
+| #21, G02-G6 (D27) | conta e etapa do CRM voltando ao LUX | parcial; a tela só conta as contas sem par, não as importa (E086) | alguém passar a usar HubSpot, Salesforce ou Pipedrive |
 | #17                                                                                               | discador                                | ver G02-I9                                          | haver time telefonando                           |
 | G02-DOC, A-167                                                                                    | este documento e o placar               | corrigidos nesta revisão                            | —                                                |
 

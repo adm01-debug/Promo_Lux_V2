@@ -120,7 +120,7 @@ describe("aplicaFiltrosServidor", () => {
 
   it("empresa sem CNPJ vira filtro de nulo ou string vazia (E101)", () => {
     const filtros = filtrosVazios();
-    filtros.onlyMissingCnpj = true;
+    filtros.onlyWithoutCnpj = true;
     const { cadeia, chamadas } = cadeiaFalsa();
     aplicaFiltrosServidor(cadeia, filtros, "");
     expect(chamadas).toEqual([

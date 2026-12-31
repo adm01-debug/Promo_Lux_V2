@@ -5,7 +5,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ConfirmProvider } from "@/hooks/useConfirm";
 
 /**
- * A-096 (E046) — Auditoria de contas de e-mail e avaliações da empresa. Os hooks são os de verdade: só o cliente do banco é
+ * A-096 (E046) — Motivos de perda, auditoria de contas de e-mail, avaliações e
+ * histórico do negócio. Os hooks são os de verdade: só o cliente do banco é
  * falso, respondendo erro, vazio ou nunca (carregando).
  */
 
@@ -80,15 +81,54 @@ vi.mock("@/hooks/usePermissions", () => ({
   useCan: () => true,
   usePermissions: () => ({ can: () => true }),
 }));
+vi.mock("@/hooks/useRecommendedContent", () => ({
+  useRecommendedContent: () => ({ recomendacoes: [] }),
+}));
+vi.mock("../deals/DealTasksPanel", () => ({ DealTasksPanel: () => null }));
+
+const { LostReasonsDialog } = await import("../deals/LostReasonsDialog");
+const { LostReasonPromptDialog } =
+  await import("../deals/LostReasonPromptDialog");
 const { EmailAccountsAuditPanel } =
   await import("../integrations/EmailAccountsAuditPanel");
 const { CompanyReviewsList } = await import("../CompanyReviewsList");
+const { DealDetailDrawer } = await import("../deals/DealDetailDrawer");
+
+const negocio = {
+  id: "d1",
+  title: "Negócio Alfa",
+  value: 1000,
+  currency: "BRL",
+  stage_id: null,
+  version: 1,
+} as never;
+
 const blocos: Array<{
   nome: string;
   tela: ReactElement;
   tabela: string;
   textoDeVazio: RegExp;
 }> = [
+  {
+    nome: "Motivos de perda",
+    tela: <LostReasonsDialog open onOpenChange={() => {}} deals={[]} />,
+    tabela: "deal_lost_reasons",
+    textoDeVazio: /Nenhum motivo cadastrado|Nenhum negócio perdido/,
+  },
+  {
+    nome: "Motivo ao mover o negócio para perdido",
+    tela: (
+      <LostReasonPromptDialog
+        open
+        onOpenChange={() => {}}
+        dealTitle="Negócio Alfa"
+        onConfirm={() => {}}
+        onCancel={() => {}}
+      />
+    ),
+    tabela: "deal_lost_reasons",
+    textoDeVazio: /Nenhum motivo cadastrado/,
+  },
   {
     nome: "Auditoria de contas de e-mail",
     tela: <EmailAccountsAuditPanel />,
@@ -100,6 +140,12 @@ const blocos: Array<{
     tela: <CompanyReviewsList companyId="c1" />,
     tabela: "company_reviews",
     textoDeVazio: /Nenhuma avaliação registrada/,
+  },
+  {
+    nome: "Histórico do negócio",
+    tela: <DealDetailDrawer deal={negocio} open onOpenChange={() => {}} />,
+    tabela: "deal_activities",
+    textoDeVazio: /Nenhuma atividade ainda/,
   },
 ];
 
@@ -150,6 +196,14 @@ describe.each(blocos)("A-096 — $nome", ({ tela, tabela, textoDeVazio }) => {
     expect(
       screen.queryByRole("button", { name: /Tentar novamente/ }),
     ).not.toBeInTheDocument();
+  });
+});
+
+describe("A-096 — catálogo de motivos de perda", () => {
+  it("leitura que falhou não semeia os motivos padrão por cima do catálogo", async () => {
+    abrir(<LostReasonsDialog open onOpenChange={() => {}} deals={[]} />);
+    await screen.findAllByRole("button", { name: /Tentar novamente/ });
+    expect(banco.inseridas).toEqual([]);
   });
 });
 

@@ -32,7 +32,8 @@ export const CONECTORES_CRM: ConectorCrm[] = [
     provider: "hubspot",
     nome: "HubSpot CRM",
     emoji: "🧡",
-    descricao: "Envia as empresas da organização para o HubSpot",
+    descricao:
+      "Envia empresas, negócios e contatos ao HubSpot e traz o que mudou lá (no botão e a cada 6 horas): o HubSpot sobrescreve no LUX nome, telefone, cidade e setor da empresa e título, valor e data prevista do negócio.",
     funcao: "hubspot-sync",
     campoObrigatorio: "api_key",
     campos: [
@@ -44,13 +45,14 @@ export const CONECTORES_CRM: ConectorCrm[] = [
       },
     ],
     ajuda:
-      "Crie uma Private App no HubSpot com o escopo crm.objects.companies.write e cole a chave acima.",
+      "Crie uma Private App no HubSpot com os escopos de leitura e escrita (.read e .write) de crm.objects.companies, crm.objects.deals e crm.objects.contacts e cole a chave acima.",
   },
   {
     provider: "salesforce",
     nome: "Salesforce",
     emoji: "☁️",
-    descricao: "Envia as empresas da organização como contas (Account)",
+    descricao:
+      "Envia as empresas como contas (Account) e traz o que mudou lá (no botão e a cada 6 horas): o Salesforce sobrescreve no LUX nome, telefone, setor e cidade.",
     funcao: "salesforce-sync",
     campoObrigatorio: "instance_url",
     campos: [
@@ -94,7 +96,8 @@ export const CONECTORES_CRM: ConectorCrm[] = [
     provider: "pipedrive",
     nome: "Pipedrive",
     emoji: "🟢",
-    descricao: "Envia as empresas da organização como organizações",
+    descricao:
+      "Envia as empresas como organizações e traz o que mudou lá (no botão e a cada 6 horas): o Pipedrive sobrescreve no LUX nome e endereço.",
     funcao: "pipedrive-sync",
     campoObrigatorio: "api_token",
     campos: [
