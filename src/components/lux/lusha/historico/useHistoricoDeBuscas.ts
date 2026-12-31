@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import type { TablesUpdate } from "@/integrations/supabase/types";
+import { avisarNoConsole } from "@/lib/consoleDeErro";
 import { exigirLinhaGravada } from "@/lib/write-guard";
 import {
   DMHistoryEntry,
@@ -117,7 +118,7 @@ export function useHistoricoDeBuscas(activeOrgId: string | null | undefined) {
         )
         .subscribe((status) => {
           if (status !== "SUBSCRIBED" && status !== "CLOSED") {
-            if (import.meta.env.DEV) console.warn("[oraculo] realtime channel status:", status);
+            avisarNoConsole("query", "[oraculo] realtime channel status:", status);
           }
         });
       canalAtual = channel;

@@ -3,131 +3,14 @@ import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { toast } from "@/hooks/use-toast";
-
-// ── Preferências de notificações do Oráculo ──
-// E051 / A-058: a fonte da verdade é `profiles.notification_prefs.lusha_dm`, para a
-// preferência acompanhar o usuário em qualquer computador. O localStorage só
-// permanece como memória do primeiro desenho (sem piscar o padrão) e como origem
-// da migração única de quem tinha o valor gravado antes.
-export type NotifPrefs = {
-  nativeEnabled: boolean;      // notificação nativa do navegador
-  inAppEnabled: boolean;       // grava no centro de notificações do app
-  hiddenTabOnly: boolean;      // só notifica se a aba estiver oculta
-  notifyOnFailure: boolean;    // notificar em falhas
-  notifyOnCancel: boolean;     // notificar em cancelamentos
-  thresholdMs: number;         // duração mínima para considerar "longa"
-  repeatUntilFocus: boolean;   // renotifica a cada N segundos até o usuário focar
-  repeatIntervalMs: number;    // intervalo do repeat
-};
-
-export const NOTIF_PREFS_KEY = "lusha-dm:notif-prefs:v1";
-/** Chave dentro de `profiles.notification_prefs` (a outra tela usa as dela). */
-export const NOTIF_PREFS_CHAVE_CONTA = "lusha_dm";
-
-export const DEFAULT_NOTIF_PREFS: NotifPrefs = {
-  nativeEnabled: true,
-  inAppEnabled: true,
-  hiddenTabOnly: false,
-  notifyOnFailure: true,
-  notifyOnCancel: false,
-  thresholdMs: 15_000,
-  repeatUntilFocus: false,
-  repeatIntervalMs: 30_000,
-};
-
-export const carregarPreferenciasDeNotificacao = (): NotifPrefs => {
-  try {
-    const raw = typeof localStorage !== "undefined" ? localStorage.getItem(NOTIF_PREFS_KEY) : null;
-    if (!raw) return DEFAULT_NOTIF_PREFS;
-    const parsed = JSON.parse(raw) as Partial<NotifPrefs>;
-    return { ...DEFAULT_NOTIF_PREFS, ...parsed };
-  } catch { return DEFAULT_NOTIF_PREFS; }
-};
-
-/**
- * Lê as preferências do Oráculo da conta. Sem linha, sem coluna ou com valor
- * inválido devolve `null` e quem chamou decide (localStorage ou padrão).
- */
-export const lerPreferenciasDaConta = async (userId: string): Promise<NotifPrefs | null> => {
-  const { data, error } = await supabase
-    .from("profiles")
-    .select("notification_prefs")
-    .eq("id", userId)
-    .maybeSingle();
-  if (error) throw error;
-  const todas = data?.notification_prefs as Record<string, unknown> | null | undefined;
-  const daConta = todas?.[NOTIF_PREFS_CHAVE_CONTA];
-  if (!daConta || typeof daConta !== "object") return null;
-  return { ...DEFAULT_NOTIF_PREFS, ...(daConta as Partial<NotifPrefs>) };
-};
-
-/**
- * Grava só a chave `lusha_dm` da coluna, preservando as preferências que a tela
- * de Configurações guarda no mesmo objeto.
- */
-export const gravarPreferenciasNaConta = async (userId: string, prefs: NotifPrefs): Promise<void> => {
-  const { data: perfil, error: erroLeitura } = await supabase
-    .from("profiles")
-    .select("notification_prefs")
-    .eq("id", userId)
-    .maybeSingle();
-  if (erroLeitura) throw erroLeitura;
-  const todas = (perfil?.notification_prefs as Record<string, unknown> | null) ?? {};
-  const { data, error } = await supabase
-    .from("profiles")
-    .update({ notification_prefs: { ...todas, [NOTIF_PREFS_CHAVE_CONTA]: prefs } as never })
-    .eq("id", userId)
-    .select("id");
-  if (error) throw error;
-  if (!data || data.length === 0) throw new Error("Suas preferências não foram salvas — verifique suas permissões.");
-};
+import { useLushaNotifPrefs } from "@/hooks/useLushaNotifPrefs";
+import { avisarNoConsole } from "@/lib/consoleDeErro";
 
 /** Preferências de notificação, permissão do navegador e o aviso de fim de busca. */
 export const useNotificacoesDeBusca = () => {
   const queryClient = useQueryClient();
   const [prefsOpen, setPrefsOpen] = useState(false);
-  const [notifPrefs, setNotifPrefs] = useState<NotifPrefs>(carregarPreferenciasDeNotificacao);
-  // false até a leitura da conta terminar: sem isso o primeiro `set` do padrão
-  // sobrescreveria na conta o que o usuário já tinha gravado em outro aparelho.
-  const prefsHidratadasRef = useRef(false);
-
-  useEffect(() => {
-    let cancelado = false;
-    void (async () => {
-      try {
-        const { data } = await supabase.auth.getUser();
-        const uid = data?.user?.id;
-        if (!uid) return;
-        const daConta = await lerPreferenciasDaConta(uid);
-        if (cancelado) return;
-        if (daConta) {
-          setNotifPrefs(daConta);
-        } else {
-          // Migração única: quem já usava o Oráculo tem o valor só no navegador.
-          const doNavegador = carregarPreferenciasDeNotificacao();
-          await gravarPreferenciasNaConta(uid, doNavegador);
-        }
-      } catch { /* sem conta ou sem permissão: segue com o que o navegador tem */ }
-      finally { if (!cancelado) prefsHidratadasRef.current = true; }
-    })();
-    return () => { cancelado = true; };
-  }, []);
-
-  // Espelho local para o primeiro desenho (evita piscar o padrão) e gravação na
-  // conta depois da hidratação. Os avisos 'system' continuam fora do escopo.
-  useEffect(() => {
-    try { localStorage.setItem(NOTIF_PREFS_KEY, JSON.stringify(notifPrefs)); } catch { /* ignore */ }
-    if (!prefsHidratadasRef.current) return;
-    void (async () => {
-      try {
-        const { data } = await supabase.auth.getUser();
-        const uid = data?.user?.id;
-        if (!uid) return;
-        await gravarPreferenciasNaConta(uid, notifPrefs);
-      } catch { /* erro de rede: o próximo ajuste tenta de novo */ }
-    })();
-  }, [notifPrefs]);
-
+  const [notifPrefs, setNotifPrefs] = useLushaNotifPrefs();
   const repeatTimersRef = useRef<Map<string, ReturnType<typeof setInterval>>>(new Map());
   const clearRepeatTimer = useCallback((key: string) => {
     const t = repeatTimersRef.current.get(key);
@@ -139,8 +22,13 @@ export const useNotificacoesDeBusca = () => {
       repeatTimersRef.current.clear();
     };
     window.addEventListener("focus", onFocus);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) onFocus(); });
-    return () => window.removeEventListener("focus", onFocus);
+    const onVisivel = () => { if (!document.hidden) onFocus(); };
+    document.addEventListener("visibilitychange", onVisivel);
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisivel);
+      onFocus();
+    };
   }, []);
 
   // ── Notificações de buscas longas ──
@@ -251,17 +139,13 @@ export const useNotificacoesDeBusca = () => {
           });
           if (insertErr) {
             // Loga em dev para diagnosticar RLS / schema drift silenciosos
-            if (import.meta.env.DEV) {
-              console.warn("[oraculo] falha ao gravar notificação:", insertErr.message);
-            }
+            avisarNoConsole("query", "[oraculo] falha ao gravar notificação:", insertErr.message);
           } else {
             queryClient.invalidateQueries({ queryKey: ["notifications"] });
             queryClient.invalidateQueries({ queryKey: ["notifications-count"] });
           }
         } catch (e) {
-          if (import.meta.env.DEV) {
-            console.warn("[oraculo] exceção ao gravar notificação:", (e as Error).message);
-          }
+          avisarNoConsole("query", "[oraculo] exceção ao gravar notificação:", (e as Error).message);
         }
       }
     },

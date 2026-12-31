@@ -10,9 +10,6 @@ import {
 
 export type { CompanyTimelineEntry };
 
-/** Nome antigo mantido para o cartao (`ContactHistorico` da main) compilar. */
-export type HistoricoDoContato = ContatoTimeline;
-
 export interface ContatoTimeline {
   timeline: CompanyTimelineEntry[];
   resumo: ReturnType<typeof resumoDoContato>;
@@ -132,7 +129,7 @@ export function useContactTimeline(
         negocioIds.length
           ? db
               .from("deal_activities")
-              .select("id, title, content, type, created_at")
+              .select("id, title, content, type, created_at, deal_id")
               .in("deal_id", negocioIds)
               .order("created_at", { ascending: false })
               .limit(60)
@@ -143,6 +140,7 @@ export function useContactTimeline(
                 content: string | null;
                 type: string | null;
                 created_at: string;
+                deal_id: string | null;
               }[],
             }),
         // Nome da campanha: sem ele a gaveta dizia só "Campanha de e-mail".
