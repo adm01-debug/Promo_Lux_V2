@@ -10,6 +10,7 @@
 // Config: org admin guarda a API key da Private App em org_integrations (provider='hubspot').
 
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
@@ -644,6 +645,7 @@ Deno.serve(async (req: Request) => {
         }
       }
     } catch (err) {
+      logErro("hubspot-sync", "negocio_falhou", { detalheInterno: (err as Error).message }, req);
       dealsResults.failed++;
       dealsResults.errors.push(`${deal.title}: ${(err as Error).message}`);
     }
@@ -700,6 +702,7 @@ Deno.serve(async (req: Request) => {
         if (saveErr) contactResults.errors.push(`${st.full_name}: ${saveErr.message}`);
       }
     } catch (err) {
+      logErro("hubspot-sync", "contato_falhou", { detalheInterno: (err as Error).message }, req);
       contactResults.failed++;
       contactResults.errors.push(`${st.full_name}: ${(err as Error).message}`);
     }

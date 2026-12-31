@@ -20,6 +20,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { CorpoEnvioPush } from "./schema.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 interface Assinatura {
   id: string;
@@ -117,6 +118,13 @@ Deno.serve(async (req) => {
   if (userIds && userIds.length > 0) consulta = consulta.in("user_id", userIds);
 
   const { data: assinaturas, error: erroLeitura } = await consulta;
+  if (erroLeitura)
+    logErro(
+      "push-send",
+      "consulta_falhou",
+      { detalheInterno: erroLeitura.message },
+      req,
+    );
   if (erroLeitura)
     respostaDeErro({
       status: 500,

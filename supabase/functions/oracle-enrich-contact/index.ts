@@ -21,6 +21,7 @@ import { findEmailAll, findPhone, LeadContactError, type FoundEmail, type FoundP
 import { formatPhoneBitrix } from "../_shared/phone-br.ts";
 import { checkCircuitBreaker, reportFailure, reportSuccess } from "../_shared/circuit-breaker.ts";
 import { OracleLogger } from "../_shared/oracle-logger.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { updateContact } from "../_shared/safe-update.ts";
 import { getUserOrgIds } from "../_shared/org-membership.ts";
 import {
@@ -376,6 +377,7 @@ serve(async (req) => {
       message: "cookie leadcontact indisponível",
       errorDetail: (err as Error).message, transient: isUnavailable,
     });
+    logErro("oracle-enrich-contact", "cookie_preflight_falhou", { detalheInterno: (err as Error).message }, req);
     return respostaDeErro({
       status: 503, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",

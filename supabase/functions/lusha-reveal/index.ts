@@ -20,6 +20,7 @@ import {
 } from "../_shared/org-credit-budget.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro, logWarn } from "../_shared/log-estruturado.ts";
 
 const LUSHA_API_KEY = Deno.env.get("LUSHA_API_KEY") ?? "";
 const LUSHA_REVEAL_URL = "https://api.lusha.com/v2/person";
@@ -57,16 +58,8 @@ const REVEAL_RATE_LIMIT_PER_HOUR = 50;
 // Falha de registro de consumo nunca vira erro para o cliente (o crédito já
 // foi gasto): só linha de log estruturado, no mesmo formato das demais.
 const logCreditLogError = (msg: string, detail: string) =>
-  console.error(
-    // E178: o detail traz a resposta do banco, que pode citar e-mail de decisor.
-    JSON.stringify({
-      function: "lusha-reveal",
-      level: "error",
-      msg: limparDadoPessoal(msg),
-      detail: limparDadoPessoal(detail),
-      ts: new Date().toISOString(),
-    }),
-  );
+  // E178: o detail traz a resposta do banco, que pode citar e-mail de decisor.
+  logErro("lusha-reveal", msg, { detalheInterno: limparDadoPessoal(detail) });
 
 /**
  * Revela contatos (emails + telefones) de decisores previamente enfileirados
@@ -194,14 +187,10 @@ serve(async (req) => {
     admin,
     { organizationId: orgId, provider: "lusha", units: contactIds.length },
     (code, detail) =>
-      console.error(JSON.stringify({
-        function: "lusha-reveal",
-        level: "warn",
-        msg: "credit_budget_check_failed",
-        code,
-        detail,
-        ts: new Date().toISOString(),
-      })),
+      logWarn("lusha-reveal", "credit_budget_check_failed", {
+        codigo: code,
+        detalheInterno: limparDadoPessoal(String(detail ?? "")),
+      }),
   );
   if (!orcamento.allowed) {
     return new Response(
@@ -248,14 +237,10 @@ serve(async (req) => {
       }, { prazoMs: PRAZOS_MS.enriquecimento, rotulo: "Lusha reveal" });
     } catch (err) {
       if (!(err instanceof TempoLimiteExcedidoError)) throw err;
-      console.error(JSON.stringify({
-        function: "lusha-reveal",
-        level: "error",
-        msg: "lusha_api_timeout",
+      logErro("lusha-reveal", "lusha_api_timeout", {
         prazo_ms: err.prazoMs,
         user_id: userData.user.id,
-        ts: new Date().toISOString(),
-      }));
+      });
       // Desistir por prazo não garante que a Lusha não cobrou: a tentativa é
       // registrada para o painel de consumo (etapa 149) não perder o evento.
       await logLushaCreditUsage(
@@ -281,14 +266,10 @@ serve(async (req) => {
 
     if (!lushaResp.ok) {
       const errText = await lushaResp.text();
-      console.error(JSON.stringify({
-        function: "lusha-reveal",
-        level: "error",
-        msg: "lusha_api_error",
+      logErro("lusha-reveal", "lusha_api_error", {
         status: lushaResp.status,
         user_id: userData.user.id,
-        ts: new Date().toISOString(),
-      }));
+      });
       // A chamada falhou: nenhum crédito foi cobrado, mas a tentativa fica
       // registrada para o painel de consumo separar falha de ausência de uso.
       await logLushaCreditUsage(

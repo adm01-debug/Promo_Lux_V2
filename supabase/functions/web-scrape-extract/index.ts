@@ -6,6 +6,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { CorpoScrapeExtract } from "./schema.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";
@@ -116,7 +117,8 @@ Deno.serve(async (req) => {
   let extracted: unknown;
   try {
     extracted = typeof content === "string" ? JSON.parse(content) : content;
-  } catch {
+  } catch (err) {
+    logErro("web-scrape-extract", "ai_json_invalido", { detalheInterno: err instanceof Error ? err.message : String(err) }, req);
     return json(502, { error: "ai_returned_invalid_json" }, req);
   }
 

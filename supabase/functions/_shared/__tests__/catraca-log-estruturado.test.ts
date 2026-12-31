@@ -9,33 +9,9 @@ const PADRAO = /log-estruturado|createLogger/;
 
 // Só pode diminuir: ao migrar uma função, apague o nome daqui.
 const SEM_LOG_ESTRUTURADO = [
-  "admin-list-companies",
-  "auth-rate-limit",
-  "campaign-enqueue-recipients",
-  "cnpj-enrich",
-  "cnpj-settings-status",
-  "conversation-intel",
-  "email-oauth-connect",
-  "email-oauth-disconnect",
-  "email-writer-bulk",
-  "error-report",
-  "hubspot-sync",
-  "instagram-connection-status",
-  "lead-score-ai",
-  "lusha-decision-makers",
-  "lusha-reveal",
+  // Gerado por @lovable.dev/mcp-js (banner "do not edit"): migrar exige mudar
+  // o gerador no src/lib/mcp, não o arquivo da função.
   "mcp",
-  "mcp-query",
-  "news-signals-collect",
-  "oracle-enrich-contact",
-  "oracle-search-decisors",
-  "push-send",
-  "scim",
-  "technographics-detect",
-  "web-scrape-discover",
-  "web-scrape-enqueue",
-  "web-scrape-extract",
-  "web-scrape-status",
 ];
 
 function usaPadrao(dir: string): boolean {
@@ -69,6 +45,6 @@ describe("catraca do log estruturado", () => {
   });
 
   it("a lista de exceções não cresce", () => {
-    expect(SEM_LOG_ESTRUTURADO.length).toBeLessThanOrEqual(27);
+    expect(SEM_LOG_ESTRUTURADO.length).toBeLessThanOrEqual(1);
   });
 });

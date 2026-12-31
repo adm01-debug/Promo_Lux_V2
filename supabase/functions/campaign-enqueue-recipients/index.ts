@@ -13,6 +13,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { montarDestinatarios, type ContatoElegivel, type EmpresaElegivel } from "../_shared/lista-destinatarios.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoEnfileirarDestinatarios } from "./schema.ts";
@@ -91,6 +92,7 @@ Deno.serve(async (req) => {
       .order("id", { ascending: true })
       .range(inicio, inicio + PAGINA - 1);
     if (error) {
+      logErro("campaign-enqueue-recipients", "contatos_falhou", { detalheInterno: error instanceof Error ? error.message : String(error) }, req);
       return respostaDeErro({
         status: 500,
         codigo: "contatos_falhou",
@@ -110,6 +112,7 @@ Deno.serve(async (req) => {
     .select("id, name, deleted_at")
     .eq("organization_id", campaign.organization_id)
     .range(0, 4999);
+  if (empErr) logErro("campaign-enqueue-recipients", "consulta_falhou", { detalheInterno: empErr.message }, req);
   if (empErr) return respostaDeErro({
     status: 500, codigo: "consulta_falhou",
     mensagem: "Não foi possível concluir a operação.",
@@ -122,6 +125,7 @@ Deno.serve(async (req) => {
     .select("email")
     .eq("organization_id", campaign.organization_id)
     .range(0, 4999);
+  if (supErr) logErro("campaign-enqueue-recipients", "consulta_falhou", { detalheInterno: supErr.message }, req);
   if (supErr) return respostaDeErro({
     status: 500, codigo: "consulta_falhou",
     mensagem: "Não foi possível concluir a operação.",
@@ -161,6 +165,7 @@ Deno.serve(async (req) => {
       .upsert(lote, { onConflict: "campaign_id,stakeholder_id", ignoreDuplicates: true })
       .select("id");
     if (error) {
+      logErro("campaign-enqueue-recipients", "destinatarios_falhou", { detalheInterno: error instanceof Error ? error.message : String(error) }, req);
       return respostaDeErro({
         status: 500,
         codigo: "destinatarios_falhou",

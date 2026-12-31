@@ -9,6 +9,7 @@
 // -> { gerados: n, falhas: [{recipient_id, motivo}], itens: [{recipient_id, email, subject, body}] }
 
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";
@@ -235,6 +236,7 @@ Deno.serve(async (req) => {
       .in("id", pedido.recipient_ids)
       .eq("organization_id", organizationId)
       .is("unsubscribed_at", null);
+    if (errEscolhidos) logErro("email-writer-bulk", "consulta_falhou", { detalheInterno: errEscolhidos.message }, req);
     if (errEscolhidos) respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",
@@ -259,6 +261,7 @@ Deno.serve(async (req) => {
       .eq("organization_id", organizationId)
       .is("deleted_at", null)
       .maybeSingle();
+    if (errCampanha) logErro("email-writer-bulk", "consulta_falhou", { detalheInterno: errCampanha.message }, req);
     if (errCampanha) return respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",
