@@ -33,7 +33,7 @@ import { useCan } from "@/hooks/usePermissions";
 import { useConfirm } from "@/hooks/confirm-context";
 import { useCnpjEnrich } from "@/hooks/useCnpjEnrich";
 import { camposDoEnriquecimento } from "@/lib/cnpjEnrichPatch";
-import { contagensDeLinhas, lerContagens, type ContagensDeEmpresas } from "@/lib/companyFacets";
+import { contagensDeLinhas, lerContagens, soDigitos, type ContagensDeEmpresas } from "@/lib/companyFacets";
 import { reportarErroNoNavegador } from "@/lib/reportarErroNoNavegador";
 
 import {
@@ -59,11 +59,13 @@ interface Company {
   organization_id?: string | null;
   visibility?: string | null;
   /** Item 29: estagio derivado pelo banco; nulo so para empresa antiga. */
-  lifecycleStage?: LifecycleStage;}
+  lifecycleStage?: LifecycleStage;
+  /** E101: entra na lista para o filtro "Sem CNPJ" funcionar. */
+  cnpj?: string | null;}
 
 /** Colunas que a tabela realmente exibe (etapa 248) — sem `raw_data`. */
 const COLUNAS_LISTA =
-  "id, name, sector, location, ipc_score, source, website, employees, revenue, email, phone, enriched, starred, version, organization_id, visibility, lifecycle_stage" as const;
+  "id, name, sector, location, ipc_score, source, website, employees, revenue, email, phone, enriched, starred, version, organization_id, visibility, lifecycle_stage, cnpj" as const;
 
 const ITENS_POR_PAGINA = 20;
 
@@ -89,6 +91,7 @@ interface EmpresaDb {
   organization_id: string;
   visibility: string | null;
   lifecycle_stage: string | null;
+  cnpj: string | null;
 }
 
 const mapeiaEmpresa = (c: EmpresaDb): Company => ({
@@ -99,6 +102,7 @@ const mapeiaEmpresa = (c: EmpresaDb): Company => ({
   version: c.version, organization_id: c.organization_id ?? null,
   visibility: c.visibility ?? null,
   lifecycleStage: (c.lifecycle_stage ?? "lead") as LifecycleStage,
+  cnpj: c.cnpj ?? null,
 });
 
 /** Linha lida para o enriquecimento em massa por CNPJ (A-113). */
@@ -140,8 +144,9 @@ function filtraEmMemoria(
     const etapas = filtros.selectedStages;
     const matchStage = !etapas || etapas.size === 0 || etapas.has(c.lifecycleStage ?? "lead");
     const matchFavorito = !filtros.onlyFavorites || c.starred;
-    const matchCnpj = !filtros.onlyMissingCnpj || !((c as Company & { cnpj?: string | null }).cnpj ?? "").trim();
-    return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore && matchStage && matchFavorito && matchCnpj;
+    // E101: mesma regra do servidor - 14 digitos contam como CNPJ presente.
+    const matchSemCnpj = !filtros.onlyWithoutCnpj || soDigitos(c.cnpj).length !== 14;
+    return matchSearch && matchSector && matchLocation && matchSource && matchStatus && matchScore && matchStage && matchFavorito && matchSemCnpj;
   });
   resultado.sort((a, b) => {
     let cmp = 0;
@@ -160,6 +165,7 @@ const assinaturaFiltros = (filtros: CompanyFiltersState, busca: string) => ({
   locais: Array.from(filtros.selectedLocations).sort(),
   fontes: Array.from(filtros.selectedSources).sort(),
   situacao: Array.from(filtros.selectedStatus).sort(),
+  semCnpj: filtros.onlyWithoutCnpj === true,
   notas: Array.from(filtros.selectedScores).sort(),
   etapas: Array.from(filtros.selectedStages ?? []).sort(),
   somenteFavoritos: filtros.onlyFavorites === true,
@@ -281,7 +287,7 @@ export const CompaniesView = () => {
   // Depois de filtrar, a pagina atual pode nao existir mais.
   if (currentPage > totalPages) setCurrentPage(totalPages);
 
-  const totalActiveFilters = filters.selectedSectors.size + filters.selectedLocations.size + filters.selectedSources.size + filters.selectedStatus.size + filters.selectedScores.size + (filters.selectedStages?.size ?? 0) + (filters.onlyFavorites ? 1 : 0) + (filters.onlyMissingCnpj ? 1 : 0);
+  const totalActiveFilters = filters.selectedSectors.size + filters.selectedLocations.size + filters.selectedSources.size + filters.selectedStatus.size + filters.selectedScores.size + (filters.selectedStages?.size ?? 0) + (filters.onlyFavorites ? 1 : 0) + (filters.onlyWithoutCnpj ? 1 : 0);
 
   const handleExport = useCallback(async () => {
     setIsExporting(true);
@@ -552,6 +558,7 @@ export const CompaniesView = () => {
   filters.selectedSources.forEach((v) => activeFilterChips.push({ label: `Fonte: ${v}`, onRemove: () => setFilters((f) => ({ ...f, selectedSources: toggleSet(f.selectedSources, v) })) }));
   filters.selectedStatus.forEach((v) => activeFilterChips.push({ label: v === "enriched" ? "Enriquecido" : "Pendente", onRemove: () => setFilters((f) => ({ ...f, selectedStatus: toggleSet(f.selectedStatus, v) })) }));
   if (filters.onlyFavorites) activeFilterChips.push({ label: "Somente favoritos", onRemove: () => setFilters((f) => ({ ...f, onlyFavorites: false })) });
+  if (filters.onlyWithoutCnpj) activeFilterChips.push({ label: "Sem CNPJ", onRemove: () => setFilters((f) => ({ ...f, onlyWithoutCnpj: false })) });
   filters.selectedScores.forEach((v) => activeFilterChips.push({ label: `Score ${v}`, onRemove: () => setFilters((f) => ({ ...f, selectedScores: toggleSet(f.selectedScores, v) })) }));
   filters.selectedStages?.forEach((v) => activeFilterChips.push({ label: `Estágio: ${lifecycleLabel(v)}`, onRemove: () => setFilters((f) => ({ ...f, selectedStages: toggleSet(f.selectedStages ?? new Set<string>(), v) })) }));
 
@@ -613,7 +620,7 @@ export const CompaniesView = () => {
           onToggleScore={(v) => setFilters((f) => ({ ...f, selectedScores: toggleSet(f.selectedScores, v as ScoreRange) }))}
           onToggleStage={(v) => setFilters((f) => ({ ...f, selectedStages: toggleSet(f.selectedStages ?? new Set<string>(), v) }))}
           onToggleFavorites={() => setFilters((f) => ({ ...f, onlyFavorites: !f.onlyFavorites }))}
-          onToggleMissingCnpj={() => setFilters((f) => ({ ...f, onlyMissingCnpj: !f.onlyMissingCnpj }))}
+          onToggleMissingCnpj={() => setFilters((f) => ({ ...f, onlyWithoutCnpj: !f.onlyWithoutCnpj }))}
           onClearAll={resetFilters}
           contagens={facetas}
         />

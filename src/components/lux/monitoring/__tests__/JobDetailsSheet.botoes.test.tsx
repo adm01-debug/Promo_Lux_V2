@@ -27,6 +27,7 @@ vi.mock("@/lib/api/gmaps", () => ({
 }));
 
 vi.mock("@/integrations/supabase/withOrg", () => ({
+  getActiveOrgId: async () => "org-teste",
   db: {
     from: (tabela: string) => ({
       select: () => ({
@@ -59,6 +60,9 @@ vi.mock("@/integrations/supabase/withOrg", () => ({
 }));
 vi.mock("@/contexts/active-org-context", () => ({
   useActiveOrganization: () => ({ activeOrgId: "org-teste" }),
+}));
+vi.mock("@/contexts/auth-context", () => ({
+  useAuth: () => ({ user: { id: "u1" } }),
 }));
 vi.mock("@/hooks/useRealtimeJobDetails", () => ({ useRealtimeJobDetails: () => {} }));
 vi.mock("@/integrations/supabase/client", () => ({

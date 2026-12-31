@@ -34,6 +34,16 @@ Produtos (`Promo_Gifts_V4`) seguem sem nenhuma referência: esse sim é vínculo
 
 ---
 
+## Envio do Lux para o Singu (E184, 2026-12-27)
+
+O fluxo descrito acima é **mão única de leitura**. Não existe escrita do Lux para o Singu, e por
+isso uma empresa qualificada no Lux não entra no rodízio de carteira do Singu.
+
+O contrato de envio está desenhado e versionado em
+[`docs/INTEGRACAO-SINGU-CONTRATO-ENVIO.md`](../INTEGRACAO-SINGU-CONTRATO-ENVIO.md): campos do lote,
+chave de deduplicação (CNPJ, depois domínio), situação `NAO_ATIVADO`, marca de ICP e formato do
+retorno com o id do Singu. A implementação é a **E185**; nada foi escrito no Singu ainda.
+
 ## Singu_V2 — o modelo não é uma flag, são quatro tabelas
 
 A leitura fácil ("empresa com `is_customer` / `is_supplier` / `is_carrier`")
