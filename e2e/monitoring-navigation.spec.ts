@@ -19,7 +19,7 @@ test.describe("Monitoramento — demonstração", () => {
         name: "Monitoramento de Automações não está disponível na demonstração",
       }),
     ).toBeVisible();
-    await expect(page.getByRole("button", { name: "Criar conta gratuita" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Entrar na minha conta" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Voltar ao painel" })).toBeVisible();
   });
 });

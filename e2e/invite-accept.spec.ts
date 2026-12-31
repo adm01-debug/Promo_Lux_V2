@@ -39,7 +39,7 @@ test.describe("Convite — /invite/:token", () => {
 
     // O usuário ainda consegue interagir com o formulário de login normalmente.
     await expect(page.getByPlaceholder("seu@email.com")).toBeVisible();
-    await expect(page.getByRole("tab", { name: "Entrar" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Entrar" })).toBeVisible();
   });
 
   test("não aceita o convite automaticamente (requer ação do usuário)", async ({ page }) => {

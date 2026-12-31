@@ -15,12 +15,14 @@ test.describe("Auth — Login Page", () => {
     // O E2E roda sem a variável (o provedor está desligado no Supabase), então
     // o que vale garantir é que a tela entre direto pelo formulário.
     await expect(page.getByText("Entrar com Google")).toHaveCount(0);
-    await expect(page.getByRole("tab", { name: "Entrar" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Entrar" })).toBeVisible();
   });
 
-  test("renders both Entrar and Criar Conta tabs", async ({ page }) => {
-    await expect(page.getByRole("tab", { name: "Entrar" })).toBeVisible();
-    await expect(page.getByRole("tab", { name: "Criar Conta" })).toBeVisible();
+  // E109: o cadastro livre fechou. A tela de login nao tem mais a aba
+  // "Criar Conta" e passa a apontar o caminho: pedir acesso ao administrador.
+  test("nao oferece mais a aba Criar Conta e aponta o acesso pelo administrador", async ({ page }) => {
+    await expect(page.getByRole("tab", { name: "Criar Conta" })).toHaveCount(0);
+    await expect(page.getByTestId("aviso-cadastro-fechado")).toBeVisible();
   });
 
   test("toggles password visibility", async ({ page }) => {
@@ -29,19 +31,10 @@ test.describe("Auth — Login Page", () => {
     await expect(pwd).toHaveAttribute("type", "password");
   });
 
-  test("switches to signup tab and shows password strength meter", async ({ page }) => {
-    await page.getByRole("tab", { name: "Criar Conta" }).click();
-    const pwd = page.locator('input[id="signup-password"]');
-    await expect(pwd).toBeVisible();
-    await pwd.fill("Abc12345");
-    // Strength meter renders some bars
-    await expect(page.locator('input[id="signup-password"]')).toHaveValue("Abc12345");
-  });
-
-  test("signup requires min 8 chars (HTML constraint)", async ({ page }) => {
-    await page.getByRole("tab", { name: "Criar Conta" }).click();
-    const pwd = page.locator('input[id="signup-password"]');
-    await expect(pwd).toHaveAttribute("minlength", "8");
+  // E109: sem aba de cadastro, o campo de senha do cadastro nao existe mais.
+  test("campo de cadastro nao existe mais na tela de login", async ({ page }) => {
+    await expect(page.locator('input[id="signup-password"]')).toHaveCount(0);
+    await expect(page.getByPlaceholder("seu@email.com")).toBeVisible();
   });
 
   test("forgot password overlay opens and closes", async ({ page }) => {
