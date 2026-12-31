@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9dc46bf339aa2fcb5c138752904e3ffc90b9f7ac",
+  "commit": "af02d46a22f82f7e8e123b914657cfdc75f2fe10",
   "branch": "main",
-  "data_commit": "2026-12-30T20:58:16-03:00",
+  "data_commit": "2026-12-31T00:05:17Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "af02d46",
+    "data": "2026-12-31",
+    "assunto": "fix(ci): validação de migration cancela o run anterior em vez de empilhar (#878)"
+   },
    {
     "sha": "9dc46bf",
     "data": "2026-12-30",
@@ -126,11 +131,6 @@
     "sha": "909ad1d",
     "data": "2026-12-29",
     "assunto": "feat(crm): avisa quantas contas do CRM ficaram sem correspondente (E086) (#907)"
-   },
-   {
-    "sha": "dea2e20",
-    "data": "2026-12-29",
-    "assunto": "ci(producao): compara produção e main toda semana e avisa quando divergir (#864)"
    }
   ],
   "arquivos_mudados_7d": 852,
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",

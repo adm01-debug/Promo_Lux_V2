@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): validação de migration cancela o run anterior em vez de empilhar (#878)",
    "docs(garimpo): inventario da onda 1 nas 6 fontes + religa o dialogo de preferencias orfao (#953)",
    "fix(deps): sobe ws e js-yaml que quebram o portao de auditoria (#954)",
    "fix(banco): arquivos de desfazer das entregas 936, 937 e 938 (#951)",
-   "fix(banco): desfazer da E156 no lugar que a CI confere (#952)",
-   "fix(e197): erro tecnico fora da tela do cliente + guarda do console no CI (resgate sobre a main atual) (#947)"
+   "fix(banco): desfazer da E156 no lugar que a CI confere (#952)"
   ]
  },
  "pr_template": null,

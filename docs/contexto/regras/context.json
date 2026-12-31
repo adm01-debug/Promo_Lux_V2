@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9dc46bf339aa2fcb5c138752904e3ffc90b9f7ac",
+  "sha": "af02d46a22f82f7e8e123b914657cfdc75f2fe10",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 00:00 UTC",
+  "generated_at": "2026-12-31 00:11 UTC",
   "files_total": 2293,
   "code_files": 1977,
   "code_lines": 282507
@@ -174262,10 +174262,20 @@
   }
  },
  "git": {
-  "sha": "9dc46bf339aa2fcb5c138752904e3ffc90b9f7ac",
+  "sha": "af02d46a22f82f7e8e123b914657cfdc75f2fe10",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "af02d46",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(ci): validação de migration cancela o run anterior em vez de empilhar (#878)",
+    "files": [
+     ".github/workflows/db-migrations.yml",
+     "CHANGELOG.md"
+    ]
+   },
    {
     "sha": "9dc46bf",
     "date": "2026-12-30",
@@ -174733,20 +174743,6 @@
      "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
      "src/pages/PrivacyPolicy.tsx"
     ]
-   },
-   {
-    "sha": "7906fb7",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "ci: avisa no CI quando nasce exportação sem uso (E098) (#829)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "scripts/automation.config.json",
-     "scripts/ci/check-exports-sem-uso.mjs",
-     "src/components/lux/command-palette/commandPaletteData.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -174756,7 +174752,7 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    11
+    10
    ],
    [
     "src/components/lux/LushaIntelligenceView.tsx",
@@ -174764,10 +174760,6 @@
    ],
    [
     "src/components/lux/monitoring/JobDetailsSheet.tsx",
-    3
-   ],
-   [
-    "scripts/automation.config.json",
     3
    ],
    [
@@ -174803,15 +174795,15 @@
     3
    ],
    [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
     "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
     2
    ],
    [
     "src/components/lux/ScrapeResultsView.tsx",
+    2
+   ],
+   [
+    "scripts/automation.config.json",
     2
    ],
    [
@@ -174828,6 +174820,10 @@
    ],
    [
     "supabase/functions/cnpj-enrich-worker/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/conversation-intel/index.ts",
     2
    ]
   ]
