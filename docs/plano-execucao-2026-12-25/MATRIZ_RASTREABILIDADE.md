@@ -84,7 +84,7 @@
 | I05-I15 | Logotipo da empresa nunca carrega | E054 | – |
 | I05-L7 | Busca comum usa um cliente próprio da Lusha | E087 | – |
 | I05-O1 | Validade dos acessos de Lusha, LeadContact e LinkedIn não (…) | E004, E083 | – |
-| I05-P2 | E-mail enriquecido não é verificado sozinho nem bloqueia (…) | E073 | – |
+| I05-P2 | E-mail enriquecido não é verificado sozinho nem bloqueia (…) | E073 | resolvido: `oracle-enrich-contact` grava `email_validation_status`/`email_validated_at` ao salvar o e-mail (formato+MX sem custo, D20-A); `campaign-enqueue-recipients` exclui `invalido`/`inexistente` de `lusha_contacts` e informa `emailRecusado`; status nulo segue incluído; testes `validacao-email.test.ts` e `lista-destinatarios.test.ts` verdes (285 na suíte shared); PR #994 |
 | I05-P6 | Telefone depende de sessão automatizada do LinkedIn | E084 | D25 |
 | I05-S1 | Chamada ao CNPJá duplicada em duas funções | E088 | – |
 | I05-S6 | Não se sabe se há simulador ligado em produção | E005, E080 | – |

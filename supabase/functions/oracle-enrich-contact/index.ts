@@ -23,6 +23,7 @@ import { checkCircuitBreaker, reportFailure, reportSuccess } from "../_shared/ci
 import { OracleLogger } from "../_shared/oracle-logger.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 import { updateContact } from "../_shared/safe-update.ts";
+import { checarEmailSemCusto, statusDeChecagem } from "../_shared/validacao-email.ts";
 import { getUserOrgIds } from "../_shared/org-membership.ts";
 import {
   executarWaterfall,
@@ -284,6 +285,19 @@ async function enrichOne(
   if (coletado.email && !contact.email) {
     updates.email = coletado.email.email;
     updates.email_source = "leadcontact";
+    // E073: o veredito de formato+MX acompanha o e-mail enriquecido. A
+    // campanha deixa de fora quem estiver 'invalido'/'inexistente'; falha de
+    // DNS nunca derruba o enriquecimento (fica sem status, como antes).
+    try {
+      const checagem = await checarEmailSemCusto(coletado.email.email);
+      updates.email_validation_status = statusDeChecagem(checagem);
+      updates.email_validated_at = new Date().toISOString();
+    } catch (err) {
+      logErro("oracle-enrich-contact", "validacao_email_falhou", {
+        contact_id: contact.id,
+        motivo: err instanceof Error ? err.message : String(err),
+      });
+    }
   }
   if (coletado.phone && !contact.phone_formatted) {
     updates.phone_raw = coletado.phone.raw;

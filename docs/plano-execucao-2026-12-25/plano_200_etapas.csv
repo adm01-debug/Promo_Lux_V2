@@ -73,7 +73,7 @@ E069,Provar o relatório agendado e desligar os agendamentos de teste,3,A-062,ve
 E070,Registrar se funil e campanhas ficam no Lux ou em outro sistema,3,C-10,docs,R1,P,E001,E066 E067 E068 E069,D04,não,pendente,,,,
 E071,Enviar a primeira campanha para um grupo interno pequeno,3,A-067,verificação,R2,P,E065 E068 E070,E069 E074 E075 E076,D04 D03,não,pendente,,,,
 E072,Provar em produção a sondagem de caixa de e-mail e fechar o caminho,3,A-070,edge,R2,M,E006,E066 E067 E068 E069,D20,não,pendente,,,,
-E073,Checar o e-mail enriquecido e tirar contato inexistente da campanha,3,I05-P2,edge,R2,M,E065 E072,E067 E069 E074 E075,D20,não,pendente,,,,
+E073,Checar o e-mail enriquecido e tirar contato inexistente da campanha,3,I05-P2,edge,R2,M,E065 E072,E067 E069 E074 E075,D20,não,concluida,copilot,#994,LOCAL,2026-12-31
 E074,Disparar webhook para mudança feita por qualquer membro,3,A-068,migration,R3,P,E001,E067 E068 E071 E073,,sim,pendente,,,,
 E075,Aplicar a decisão sobre webhooks de saída com uma entrega provada,3,A-227,config,R1,P,E074,E068 E071 E073 E076,D21,não,pendente,,,,
 E076,Descartar da resposta da IA o que não foi pedido na extração de sites,3,I05-F1,edge,R2,P,E006,E071 E075 E079 E080,,não,concluida,copilot,#994,LOCAL,2026-12-31

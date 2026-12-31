@@ -12,6 +12,7 @@
 // duplica e nao recoloca no fluxo quem ja recebeu.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { montarDestinatarios, type ContatoElegivel, type EmpresaElegivel } from "../_shared/lista-destinatarios.ts";
+import { checarEmailSemCusto, statusDeChecagem } from "../_shared/validacao-email.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 import { corsPara } from "../_shared/cors.ts";
@@ -132,10 +133,34 @@ Deno.serve(async (req) => {
     detalheInterno: supErr, escopo: "campaign-enqueue-recipients",
   });
 
+  // E-mail recusado pelo servidor (email-verify: 'invalido' ou 'inexistente')
+  // sai da campanha. Contato nunca verificado (status nulo) segue valendo.
+  const emailsRecusados: string[] = [];
+  for (let inicio = 0; ; inicio += PAGINA) {
+    const { data: recusados, error: recErr } = await admin
+      .from("lusha_contacts")
+      .select("email")
+      .eq("organization_id", campaign.organization_id)
+      .in("email_validation_status", ["invalido", "inexistente"])
+      .order("id", { ascending: true })
+      .range(inicio, inicio + PAGINA - 1);
+    if (recErr) {
+      logErro("campaign-enqueue-recipients", "consulta_falhou", { detalheInterno: recErr.message }, req);
+      return respostaDeErro({
+        status: 500, codigo: "consulta_falhou",
+        mensagem: "Não foi possível concluir a operação.",
+        detalheInterno: recErr, escopo: "campaign-enqueue-recipients",
+      });
+    }
+    emailsRecusados.push(...((recusados ?? []) as { email: string }[]).map((c) => c.email));
+    if (!recusados || recusados.length < PAGINA) break;
+  }
+
   const montagem = montarDestinatarios(
     contatos,
     empresas,
     ((supressoes ?? []) as { email: string }[]).map((s) => s.email),
+    emailsRecusados,
   );
 
   if (montagem.destinatarios.length === 0) {
