@@ -43,7 +43,6 @@ export const GmapsScraperView = () => {
 
   // A-090: "Nova Raspagem Google Maps" na paleta de comandos (Ctrl+K) abre
   // este formulário.
-  useAcaoDeAtalho("gmaps", "novo", () => setCreateDialogOpen(true));
   const [jobName, setJobName] = useState("");
   const [keywords, setKeywords] = useState("");
   const [lang, setLang] = useState<"pt" | "en" | "es">("pt");
@@ -54,6 +53,18 @@ export const GmapsScraperView = () => {
   const [extraReviews, setExtraReviews] = useState(false);
   const [autoSync, setAutoSync] = useState(true);
   const [expandedJob, setExpandedJob] = useState<string | null>(null);
+
+  // Vindo da ficha da empresa, o formulário já abre preenchido para buscar as
+  // avaliações dela; quem confere e dispara a busca é a pessoa.
+  useAcaoDeAtalho("gmaps", "novo", (dados) => {
+    if (typeof dados?.palavraChave === "string") {
+      setKeywords(dados.palavraChave);
+      setJobName(typeof dados.nome === "string" ? dados.nome : "");
+      setExtraReviews(true);
+      setFastMode(false);
+    }
+    setCreateDialogOpen(true);
+  });
 
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["gmaps-jobs"],
