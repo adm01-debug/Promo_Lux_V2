@@ -20,13 +20,17 @@ BEGIN
     SELECT tablename, policyname, qual, with_check
       FROM pg_policies
      WHERE schemaname = 'public'
-       AND tablename IN ('companies', 'stakeholders', 'scrape_results', 'audit_logs', 'notifications')
-       AND concat_ws(' ', qual, with_check) ~ '\(\s*SELECT\s+auth\.(uid|role)\(\)'
+       AND concat_ws(' ', qual, with_check) ~ '\(\s*SELECT\s+(auth\.(uid|role)|aal2_se_administrador)\(\)'
   LOOP
     _expr := ARRAY[_p.qual, _p.with_check];
     FOR _i IN 1..2 LOOP
+      -- Sem 'i': com a flag case-insensitive o \1 do Postgres devolve o texto
+      -- do alvo com o case trocado e a expressao nao voltava a ser auth.uid().
       _expr[_i] := regexp_replace(_expr[_i],
-        '\(\s*SELECT\s+auth\.(uid|role)\(\)(\s+AS\s+\w+)?\s*\)', 'auth.\1()', 'gi');
+        '\(\s*SELECT\s+auth\.(uid|role)\(\)(\s+AS\s+\w+)?\s*\)', 'auth.\1()', 'g');
+      -- E011: aal2_se_administrador() tambem ficou embrulhada no segundo fator.
+      _expr[_i] := regexp_replace(_expr[_i],
+        '\(\s*SELECT\s+aal2_se_administrador\(\)(\s+AS\s+\w+)?\s*\)', 'aal2_se_administrador()', 'g');
     END LOOP;
 
     BEGIN
