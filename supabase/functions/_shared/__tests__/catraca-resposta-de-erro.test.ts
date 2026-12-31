@@ -24,7 +24,6 @@ const SEM_FORMATO_UNICO = [
   "mcp",
   "oracle-cookies-preflight",
   "profile-avatar",
-  "prune-job-exports",
   "public-api",
   "qa-ingest-run",
   "retry-policy-tuner",
@@ -69,6 +68,6 @@ describe("catraca do formato único de erro", () => {
   });
 
   it("a lista de exceções não cresce", () => {
-    expect(SEM_FORMATO_UNICO.length).toBeLessThanOrEqual(26);
+    expect(SEM_FORMATO_UNICO.length).toBeLessThanOrEqual(25);
   });
 });
