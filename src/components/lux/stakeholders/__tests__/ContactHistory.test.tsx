@@ -76,4 +76,28 @@ describe("E100 — gaveta Histórico do contato", () => {
     expect(screen.getByText("Não contatar: Pediu descadastro")).toBeTruthy();
     expect(screen.getByText("Consentimento revogado")).toBeTruthy();
   });
+
+  it("resume os negócios e o último toque e pinta de vermelho só o que bloqueia", () => {
+    mockUse.mockReturnValue({
+      data: {
+        timeline: [
+          { id: "n", action: "Negócio aberto: Brindes", type: "qualification", date: "05 mar 2026", detail: "" },
+          { id: "e", action: "E-mail aberto", type: "engagement", date: "02 mar 2026", detail: "Inverno" },
+        ],
+        resumo,
+        negocios: 2,
+        consentimentos: [
+          { finalidade: "analytics", status: "ativo", em: null },
+          { finalidade: "marketing_email", status: "revogado", em: null },
+        ],
+      },
+      isLoading: false,
+      isError: false,
+    });
+    render(<ContactHistory stakeholderId="s1" aberto />);
+    expect(screen.getByText("2 negócios")).toBeTruthy();
+    expect(screen.getByText("Último toque: E-mail aberto em 02 mar 2026")).toBeTruthy();
+    expect(screen.getByText("Analytics").className).toContain("success");
+    expect(screen.getByText("Comunicação de marketing").className).toContain("destructive");
+  });
 });
