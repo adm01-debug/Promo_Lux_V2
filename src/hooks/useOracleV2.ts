@@ -248,7 +248,7 @@ export function useOraclePushCrm() {
       const { sent, duplicates, errors, sem_dado } = data.summary;
       const partes: string[] = [];
       if (sent > 0) partes.push(`${sent} no funil`);
-      if (duplicates > 0) partes.push(`${duplicates} j? existia(m)`);
+      if (duplicates > 0) partes.push(`${duplicates} já existia(m)`);
       if (sem_dado > 0) partes.push(`${sem_dado} sem e-mail/telefone`);
       if (errors > 0) partes.push(`${errors} com erro`);
       const resumo = partes.join(", ") || "nada a enviar";
