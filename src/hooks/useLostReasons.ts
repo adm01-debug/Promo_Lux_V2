@@ -98,6 +98,7 @@ export function useLostReasons() {
     reasons: query.data ?? [],
     isLoading: query.isLoading,
     error: query.error as Error | null,
+    refetch: query.refetch,
     createReason, updateReason, deleteReason,
   };
 }
@@ -142,10 +143,11 @@ export function useLostReasonSeed() {
   const { user } = useAuth();
   const { activeOrgId: orgId } = useActiveOrganization();
   const qc = useQueryClient();
-  const { reasons, isLoading } = useLostReasons();
+  const { reasons, isLoading, error } = useLostReasons();
 
   useEffect(() => {
-    if (!user || !orgId || isLoading || reasons.length > 0) return;
+    // Leitura que falhou não é catálogo vazio: semear aqui duplicaria os motivos.
+    if (!user || !orgId || isLoading || error || reasons.length > 0) return;
     (async () => {
       const { error } = await db.from("deal_lost_reasons").insert(
         DEFAULT_LOST_REASONS.map((r, i) => ({
@@ -156,5 +158,5 @@ export function useLostReasonSeed() {
       );
       if (!error) qc.invalidateQueries({ queryKey: ["deal_lost_reasons", orgId] });
     })();
-  }, [user, orgId, isLoading, reasons.length, qc]);
+  }, [user, orgId, isLoading, error, reasons.length, qc]);
 }

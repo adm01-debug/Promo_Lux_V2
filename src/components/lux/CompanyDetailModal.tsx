@@ -69,9 +69,11 @@ interface CompanyDetailModalProps {
   onOpenChange: (open: boolean) => void;
   /** Posição da empresa na lista demo, para escolher o conjunto de exemplo. */
   demoIndex?: number;
+  /** E101: abre o cadastro desta empresa para preencher o CNPJ. */
+  onEditarEmpresa?: () => void;
 }
 
-export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 }: CompanyDetailModalProps) => {
+export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0, onEditarEmpresa }: CompanyDetailModalProps) => {
   const { isDemoMode } = useDemo();
   const { data, isLoading } = useCompanyDetails(company?.id, open && !!company, { ativo: isDemoMode, indice: demoIndex });
   const { data: ciclo, isLoading: cicloCarregando } = useCompanyLifecycle(company?.id, open && !!company);
@@ -285,6 +287,11 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
                     >
                       Sem CNPJ — cadastre para entrar na fila de enriquecimento
                     </span>
+                  )}
+                  {!company.cnpj?.trim() && onEditarEmpresa && (
+                    <Button type="button" variant="outline" size="sm" className="h-6 px-2 text-[11px]" onClick={onEditarEmpresa}>
+                      Preencher CNPJ
+                    </Button>
                   )}
                   {company.enriched ? (
                     <Badge variant="outline" className="text-[10px] bg-success/10 text-success border-success/30">Enriquecido</Badge>

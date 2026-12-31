@@ -47,10 +47,11 @@ describe("helper de teclado", () => {
     let aberturas = 0;
     const tratador = tecladoComoBotao(() => { aberturas += 1; });
     const chamadas: string[] = [];
+    const alvo = {};
     tratador({
       key: " ",
-      target: {},
-      currentTarget: {},
+      target: alvo,
+      currentTarget: alvo,
       preventDefault: () => chamadas.push("preventDefault"),
       stopPropagation: () => chamadas.push("stopPropagation"),
     } as never);
