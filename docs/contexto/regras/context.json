@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "68ba501793f9756bd1a718a018cf00a8478f5697",
+  "sha": "53985a52dc3e1aa1768a15672724f170551a2ff3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 05:22 UTC",
+  "generated_at": "2026-12-31 07:13 UTC",
   "files_total": 2300,
   "code_files": 1982,
   "code_lines": 283526
@@ -174739,10 +174739,20 @@
   }
  },
  "git": {
-  "sha": "68ba501793f9756bd1a718a018cf00a8478f5697",
+  "sha": "53985a52dc3e1aa1768a15672724f170551a2ff3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "53985a5",
+    "date": "2026-12-31",
+    "author": "github-actions[bot]",
+    "subject": "chore: atualiza o grafo do Graphify [auto] (#959)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "68ba501",
     "date": "2026-12-31",
@@ -175235,30 +175245,16 @@
      "scripts/inventario/producao-x-main.mjs",
      "scripts/inventario/producao-x-main.unit.mjs"
     ]
-   },
-   {
-    "sha": "9a830db",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "refactor(edge): cliente único do CNPJá nas duas funções (E088) (#899)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "supabase/functions/_shared/__tests__/cnpja-client.test.ts",
-     "supabase/functions/_shared/cnpja-client.ts",
-     "supabase/functions/cnpj-enrich-worker/index.ts",
-     "supabase/functions/cnpj-enrich/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    21
+    20
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    8
+    7
    ],
    [
     "package-lock.json",
@@ -175309,6 +175305,14 @@
     3
    ],
    [
+    "graphify-out/GRAPH_REPORT.md",
+    2
+   ],
+   [
+    "graphify-out/manifest.json",
+    2
+   ],
+   [
     "src/components/lux/CompaniesView.tsx",
     2
    ],
@@ -175322,14 +175326,6 @@
    ],
    [
     "scripts/automation.config.json",
-    2
-   ],
-   [
-    "supabase/functions/error-report/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
     2
    ]
   ]

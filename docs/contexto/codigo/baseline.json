@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "68ba501793f9756bd1a718a018cf00a8478f5697",
+  "commit": "53985a52dc3e1aa1768a15672724f170551a2ff3",
   "branch": "main",
-  "data_commit": "2026-12-31T02:21:13-03:00",
+  "data_commit": "2026-12-31T06:36:58Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "53985a5",
+    "data": "2026-12-31",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#959)"
+   },
    {
     "sha": "68ba501",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "f231b6e",
     "data": "2026-12-29",
     "assunto": "refactor(edge): erro padronizado nas funcoes de IA/CRM e trace correlacionado (E153/E155) (#912)"
-   },
-   {
-    "sha": "db36633",
-    "data": "2026-12-29",
-    "assunto": "feat(edge): validar o corpo do qa-ingest-run e guarda de entrada (E150/E151) (#911)"
    }
   ],
-  "arquivos_mudados_7d": 864,
+  "arquivos_mudados_7d": 814,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -286,26 +286,26 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 12
-   },
-   {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
     "mudancas": 12
    },
    {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
+    "mudancas": 11
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 284
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 10
+    "commits": 11
    },
    {
     "autor": "dependabot[bot]",
