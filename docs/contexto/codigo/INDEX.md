@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9ded574f795117c8e9258f5251527deed741b00a` (2026-12-31T09:19:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e08b66f26fd2398f9a9d22289d77ef6aadce6f93` (2026-12-31T09:40:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2323 |
 | arquivos_codigo | 1431 |
-| linhas_codigo | 227143 |
+| linhas_codigo | 227148 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -302,13 +302,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:34, supabase/functions/_shared/__tests__/lusha-client.test.ts:37
 
 ## Grafo de código (graphify)
-- 14034 nós · 30694 arestas · 1252 comunidades · grafo do commit `9ded574f`
+- 14034 nós · 30697 arestas · 1256 comunidades · grafo do commit `e08b66f2`
 - comunidades maiores: react (238), lucide-react (224), corsPara (218), framer-motion (159), ref_node_fs (152), gmaps-proxy/index.ts (146), client.ts (127), cn (121), cors.ts (120), useAuth (117), webhook-dispatcher/index.ts (115), vitest (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), getActiveOrgId() (src/integrations/supabase/withOrg.ts), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts), mockFramerMotion() (src/test/mockFramerMotion.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (50)
+- CHANGELOG.md (51)
 - docs/auditoria-planejado/02-gaps-enterprise.md (40)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (33)
 - src/integrations/supabase/types.ts (22)
@@ -407,7 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Documentos (raiz e docs/)
 - `AGENTS.md` — AGENTS.md — Promo Lux V2 (LUX IA) (207 linhas)
-- `CHANGELOG.md` — Changelog (192 linhas)
+- `CHANGELOG.md` — Changelog (194 linhas)
 - `CLAUDE.md` (2 linhas)
 - `CONTRIBUTING.md` — 📐 Guia de Contribuição — LUX IA (72 linhas)
 - `README.md` — LUX IA — Sistema de Prospecção B2B Inteligente (285 linhas)
@@ -447,6 +447,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-31 `e08b66f` fix(edge): expurgo de exportações não devolve mais o erro do banco (#968)
 - 2026-12-31 `9ded574` fix(front): recupera correções de tela que ficaram fora da main (#967)
 - 2026-12-31 `4e5de31` feat(exportacao): todo download de planilha deixa rastro de quem baixou (E177/E090) (#965)
 - 2026-12-31 `898e3d3` fix(volta): desfazer do pacote #949 devolve o original de fato (banco antes x depois) (#961)
@@ -461,7 +462,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `9dc46bf` docs(garimpo): inventario da onda 1 nas 6 fontes + religa o dialogo de preferencias orfao (#953)
 - 2026-12-30 `fcfa400` fix(deps): sobe ws e js-yaml que quebram o portao de auditoria (#954)
 - 2026-12-30 `f36ea41` fix(banco): arquivos de desfazer das entregas 936, 937 e 938 (#951)
-- 2026-12-30 `ab73369` fix(banco): desfazer da E156 no lugar que a CI confere (#952)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

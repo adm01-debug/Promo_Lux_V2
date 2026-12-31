@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9ded574f79` · branch `main` · 2026-12-31 12:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e08b66f26f` · branch `main` · 2026-12-31 12:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1444,7 +1444,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `health_status` | `expired` | compara, escreve | `supabase/functions/_shared/cookies.ts`<br>`supabase/functions/lusha-cookie-health/index.ts`<br>`supabase/functions/lusha-search/index.ts`<br>`supabase/functions/oracle-cookies-preflight/index.ts` |
 | `health_status` | `expiring_soon` | compara | `supabase/functions/lusha-cookie-health/index.ts` |
 | `email_validation_status` | `valido` | escreve | `supabase/functions/email-verify/index.ts` |
-| `etapa` | `geral` | escreve | `supabase/functions/prune-job-exports/index.ts` |
 | `etapa` | `job_exports` | escreve | `supabase/functions/export-scrape-job/index.ts` |
 | `etapa` | `storage` | escreve | `supabase/functions/export-scrape-job/index.ts`<br>`supabase/functions/prune-job-exports/index.ts` |
 | `current_step` | `enrich` | escreve | `supabase/functions/workflow-engine/execucao.ts` |

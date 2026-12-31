@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9ded574f795117c8e9258f5251527deed741b00a",
+  "commit": "e08b66f26fd2398f9a9d22289d77ef6aadce6f93",
   "branch": "main",
-  "data_commit": "2026-12-31T09:19:54-03:00",
+  "data_commit": "2026-12-31T09:40:24-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e08b66f",
+    "data": "2026-12-31",
+    "assunto": "fix(edge): expurgo de exportações não devolve mais o erro do banco (#968)"
+   },
    {
     "sha": "9ded574",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "6660803",
     "data": "2026-12-30",
     "assunto": "fix(visibilidade): negocio herda visibilidade por registro (E106) (#924)"
-   },
-   {
-    "sha": "bc21971",
-    "data": "2026-12-29",
-    "assunto": "fix(motor): fase do workflow resolve a ordem dos passos (#922)"
    }
   ],
   "arquivos_mudados_7d": 879,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 287
+    "mudancas": 288
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2323,
   "arquivos_codigo": 1431,
-  "linhas_codigo": 227143,
+  "linhas_codigo": 227148,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -616,7 +616,7 @@
   },
   "supabase/functions": {
    "arquivos": 397,
-   "linhas": 63776
+   "linhas": 63781
   },
   "tailwind.config.ts": {
    "arquivos": 1,

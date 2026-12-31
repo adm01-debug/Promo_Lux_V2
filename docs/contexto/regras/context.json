@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9ded574f795117c8e9258f5251527deed741b00a",
+  "sha": "e08b66f26fd2398f9a9d22289d77ef6aadce6f93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 12:36 UTC",
+  "generated_at": "2026-12-31 12:43 UTC",
   "files_total": 2348,
   "code_files": 2023,
-  "code_lines": 287208
+  "code_lines": 287213
  },
  "version": "1.3.2",
- "facts_hash": "1621e3befafac408",
+ "facts_hash": "7a7fa2a0c659fc3e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -51153,7 +51153,7 @@
   {
    "module": "supabase/functions",
    "files": 397,
-   "lines": 63776,
+   "lines": 63781,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -78032,12 +78032,6 @@
     "field": "role",
     "value": "admin",
     "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/prune-job-exports/index.ts",
-    "field": "etapa",
-    "value": "geral",
-    "kind": "escreve"
    },
    {
     "file": "supabase/functions/prune-job-exports/index.ts",
@@ -113313,9 +113307,6 @@
      ],
      "storage": [
       "escreve:supabase/functions/export-scrape-job/index.ts",
-      "escreve:supabase/functions/prune-job-exports/index.ts"
-     ],
-     "geral": [
       "escreve:supabase/functions/prune-job-exports/index.ts"
      ]
     },
@@ -159534,7 +159525,7 @@
   },
   "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts": {
    "path": "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
-   "lines": 75,
+   "lines": 74,
    "is_test": true,
    "doc": "E152 (A-079): função de borda nova responde erro por `respostaDeErro` (error, code, correlation_id). As da lista ainda não migraram; scim, public-api e as páginas para pessoas têm contrato próprio e continuam nela.",
    "tests": [
@@ -168316,7 +168307,7 @@
   },
   "supabase/functions/prune-job-exports/index.ts": {
    "path": "supabase/functions/prune-job-exports/index.ts",
-   "lines": 298,
+   "lines": 304,
    "tables": [
     {
      "table": "job_exports",
@@ -168377,11 +168368,6 @@
     }
    ],
    "status_values": [
-    {
-     "field": "etapa",
-     "value": "geral",
-     "kind": "escreve"
-    },
     {
      "field": "etapa",
      "value": "storage",
@@ -175736,10 +175722,21 @@
   }
  },
  "git": {
-  "sha": "9ded574f795117c8e9258f5251527deed741b00a",
+  "sha": "e08b66f26fd2398f9a9d22289d77ef6aadce6f93",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e08b66f",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(edge): expurgo de exportações não devolve mais o erro do banco (#968)",
+    "files": [
+     "CHANGELOG.md",
+     "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+     "supabase/functions/prune-job-exports/index.ts"
+    ]
+   },
    {
     "sha": "9ded574",
     "date": "2026-12-31",
@@ -176261,58 +176258,6 @@
     "subject": "chore(plano): marcar E101, E150, E151, E153 e E155 como concluidas (#913)",
     "files": [
      "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
-   },
-   {
-    "sha": "59a6009",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(edge): reaplicar a E154 sobre a main sem desfazer a E153/E155 (#916)",
-    "files": [
-     "CHANGELOG.md",
-     "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
-     "supabase/functions/admin-list-companies/index.ts",
-     "supabase/functions/ai-agent/index.ts",
-     "supabase/functions/audit-stream-runner/index.ts",
-     "supabase/functions/auth-rate-limit/index.ts",
-     "supabase/functions/campaign-dispatch/index.ts",
-     "supabase/functions/campaign-enqueue-recipients/index.ts",
-     "supabase/functions/circuit-breaker-alerts/index.ts",
-     "supabase/functions/cnpj-enrich-worker/index.ts",
-     "supabase/functions/cnpj-settings-status/index.ts",
-     "supabase/functions/conversation-intel/index.ts",
-     "supabase/functions/dlq-alerts/index.ts",
-     "supabase/functions/email-oauth-callback/index.ts",
-     "supabase/functions/email-oauth-connect/index.ts",
-     "supabase/functions/email-oauth-disconnect/index.ts",
-     "supabase/functions/email-writer-bulk/index.ts",
-     "supabase/functions/error-report/index.ts",
-     "supabase/functions/export-scrape-job/index.ts",
-     "supabase/functions/gmaps-proxy/index.ts",
-     "supabase/functions/hubspot-sync/index.ts",
-     "supabase/functions/instagram-connection-status/index.ts",
-     "supabase/functions/instagram-enqueue/index.ts",
-     "supabase/functions/instagram-worker/index.ts",
-     "supabase/functions/lead-score-ai/index.ts",
-     "supabase/functions/lusha-reveal/index.ts",
-     "supabase/functions/lusha-search/index.ts",
-     "supabase/functions/message-send/index.ts",
-     "supabase/functions/news-signals-collect/index.ts",
-     "supabase/functions/oracle-enrich-contact/index.ts",
-     "supabase/functions/oracle-pull-crm/index.ts",
-     "supabase/functions/oracle-push-crm/index.ts",
-     "supabase/functions/oracle-search-decisors/index.ts",
-     "supabase/functions/pipedrive-sync/index.ts",
-     "supabase/functions/push-send/index.ts",
-     "supabase/functions/reaper-alerts/index.ts",
-     "supabase/functions/salesforce-sync/index.ts",
-     "supabase/functions/scrape-queue-worker/index.ts",
-     "supabase/functions/send-scheduled-reports/index.ts",
-     "supabase/functions/sla-alerts/index.ts",
-     "supabase/functions/technographics-detect/index.ts",
-     "supabase/functions/vault-cookie-health/index.ts",
-     "supabase/functions/web-scrape-enqueue/index.ts",
-     "supabase/functions/webhook-dispatcher/index.ts"
     ]
    }
   ],

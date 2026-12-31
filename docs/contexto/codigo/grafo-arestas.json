@@ -4400,6 +4400,7 @@
   "supabase/functions/prune-job-exports/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/prune-job-exports/regras.ts",
    "supabase/functions/prune-job-exports/schema.ts"
   ],

@@ -4,19 +4,19 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "9ded574f795117c8e9258f5251527deed741b00a",
+ "commit_do_grafo": "e08b66f26fd2398f9a9d22289d77ef6aadce6f93",
  "grafo_atual": true,
  "nos": 14034,
- "arestas": 30694,
- "comunidades_total": 1252,
+ "arestas": 30697,
+ "comunidades_total": 1256,
  "relacoes": {
   "calls": 3770,
   "cites": 37,
   "contains": 10427,
   "defines": 23,
   "dynamic_import": 134,
-  "imports": 6872,
-  "imports_from": 6409,
+  "imports": 6873,
+  "imports_from": 6410,
   "indexes": 472,
   "indirect_call": 161,
   "inherits": 15,
@@ -24,12 +24,12 @@
   "rationale_for": 26,
   "re_exports": 19,
   "reads_from": 408,
-  "references": 1579,
+  "references": 1580,
   "triggers": 169
  },
  "origem": {
-  "EXTRACTED": 29353,
-  "INFERRED": 1341
+  "EXTRACTED": 29355,
+  "INFERRED": 1342
  },
  "comunidades": [
   {
@@ -477,16 +477,6 @@
   },
   {
    "id": 27,
-   "nome": "03 — ACHADOS, AGRUPADOS POR CAUSA RAIZ",
-   "nos": 72,
-   "callables": 0,
-   "arquivos": 1,
-   "exemplos_arquivos": [
-    "docs/qa/03-ACHADOS.md"
-   ]
-  },
-  {
-   "id": 28,
    "nome": "@tanstack/react-query",
    "nos": 72,
    "callables": 22,
@@ -503,7 +493,7 @@
    ]
   },
   {
-   "id": 29,
+   "id": 28,
    "nome": "ref_https",
    "nos": 70,
    "callables": 35,
@@ -520,7 +510,7 @@
    ]
   },
   {
-   "id": 30,
+   "id": 29,
    "nome": "use-toast.ts",
    "nos": 68,
    "callables": 37,
@@ -537,7 +527,7 @@
    ]
   },
   {
-   "id": 31,
+   "id": 30,
    "nome": "oracle-search-decisors/index.ts",
    "nos": 67,
    "callables": 38,
@@ -554,7 +544,7 @@
    ]
   },
   {
-   "id": 32,
+   "id": 31,
    "nome": "dependencies",
    "nos": 66,
    "callables": 0,
@@ -564,7 +554,7 @@
    ]
   },
   {
-   "id": 33,
+   "id": 32,
    "nome": "LushaIntelligenceView.tsx",
    "nos": 65,
    "callables": 40,
@@ -581,7 +571,7 @@
    ]
   },
   {
-   "id": 34,
+   "id": 33,
    "nome": "send-scheduled-reports/index.ts",
    "nos": 63,
    "callables": 43,
@@ -598,7 +588,7 @@
    ]
   },
   {
-   "id": 35,
+   "id": 34,
    "nome": "ConversionTab.tsx",
    "nos": 61,
    "callables": 37,
@@ -615,7 +605,7 @@
    ]
   },
   {
-   "id": 36,
+   "id": 35,
    "nome": "SettingsView.tsx",
    "nos": 61,
    "callables": 34,
@@ -632,7 +622,7 @@
    ]
   },
   {
-   "id": 37,
+   "id": 36,
    "nome": "scripts",
    "nos": 61,
    "callables": 0,
@@ -642,7 +632,7 @@
    ]
   },
   {
-   "id": 38,
+   "id": 37,
    "nome": "lib.mjs",
    "nos": 61,
    "callables": 45,
@@ -655,17 +645,7 @@
    ]
   },
   {
-   "id": 39,
-   "nome": "snapshot.py",
-   "nos": 60,
-   "callables": 44,
-   "arquivos": 1,
-   "exemplos_arquivos": [
-    "scripts/supabase_snapshot/snapshot.py"
-   ]
-  },
-  {
-   "id": 40,
+   "id": 38,
    "nome": "Itens IMPLEMENTADO (prova de cobertura)",
    "nos": 55,
    "callables": 32,
@@ -682,7 +662,7 @@
    ]
   },
   {
-   "id": 41,
+   "id": 39,
    "nome": "CompanyDetailModal.tsx",
    "nos": 55,
    "callables": 38,
@@ -699,7 +679,17 @@
    ]
   },
   {
-   "id": 42,
+   "id": 40,
+   "nome": "test_snapshot.py",
+   "nos": 53,
+   "callables": 45,
+   "arquivos": 1,
+   "exemplos_arquivos": [
+    "scripts/supabase_snapshot/test_snapshot.py"
+   ]
+  },
+  {
+   "id": 41,
    "nome": "execucao.ts",
    "nos": 53,
    "callables": 39,
@@ -716,7 +706,7 @@
    ]
   },
   {
-   "id": 43,
+   "id": 42,
    "nome": "ONDA 5 — Robustez: erros, estados e concorrência (181–232)",
    "nos": 53,
    "callables": 0,
@@ -726,7 +716,7 @@
    ]
   },
   {
-   "id": 44,
+   "id": 43,
    "nome": "lint-ratchet.mjs",
    "nos": 53,
    "callables": 46,
@@ -738,7 +728,7 @@
    ]
   },
   {
-   "id": 45,
+   "id": 44,
    "nome": "withOrg",
    "nos": 51,
    "callables": 19,
@@ -755,7 +745,7 @@
    ]
   },
   {
-   "id": 46,
+   "id": 45,
    "nome": "scim-core.ts",
    "nos": 51,
    "callables": 30,
@@ -769,7 +759,7 @@
    ]
   },
   {
-   "id": 47,
+   "id": 46,
    "nome": "email-verify/index.ts",
    "nos": 51,
    "callables": 28,
@@ -786,7 +776,7 @@
    ]
   },
   {
-   "id": 48,
+   "id": 47,
    "nome": "MonitoringView.tsx",
    "nos": 50,
    "callables": 32,
@@ -803,21 +793,7 @@
    ]
   },
   {
-   "id": 49,
-   "nome": "test_snapshot.py",
-   "nos": 49,
-   "callables": 19,
-   "arquivos": 5,
-   "exemplos_arquivos": [
-    "scripts/closed-at-levantamento.py",
-    "scripts/regras_negocio/indice.py",
-    "scripts/regras_negocio/test_generate.py",
-    "scripts/status-levantamento-109.py",
-    "scripts/supabase_snapshot/test_snapshot.py"
-   ]
-  },
-  {
-   "id": 50,
+   "id": 48,
    "nome": "3. Decisões pendentes",
    "nos": 49,
    "callables": 0,
@@ -827,7 +803,7 @@
    ]
   },
   {
-   "id": 51,
+   "id": 49,
    "nome": "useEspelhoEntidades.ts",
    "nos": 48,
    "callables": 15,
@@ -844,7 +820,7 @@
    ]
   },
   {
-   "id": 52,
+   "id": 50,
    "nome": "Onda 1 — Segurança e risco de perda de dado",
    "nos": 48,
    "callables": 23,
@@ -861,7 +837,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 51,
    "nome": "ONDA 3 — Integridade de dados e regras de negócio (093–142)",
    "nos": 48,
    "callables": 0,
@@ -871,7 +847,7 @@
    ]
   },
   {
-   "id": 54,
+   "id": 52,
    "nome": "salesforce.ts",
    "nos": 47,
    "callables": 30,
@@ -888,7 +864,17 @@
    ]
   },
   {
-   "id": 55,
+   "id": 53,
+   "nome": "snapshot.py",
+   "nos": 46,
+   "callables": 36,
+   "arquivos": 1,
+   "exemplos_arquivos": [
+    "scripts/supabase_snapshot/snapshot.py"
+   ]
+  },
+  {
+   "id": 54,
    "nome": "NextBestActionPanel.tsx",
    "nos": 46,
    "callables": 31,
@@ -905,18 +891,47 @@
    ]
   },
   {
-   "id": 56,
-   "nome": ".metadata",
-   "nos": 45,
-   "callables": 35,
-   "arquivos": 2,
+   "id": 55,
+   "nome": "status",
+   "nos": 46,
+   "callables": 1,
+   "arquivos": 3,
    "exemplos_arquivos": [
     "docs/estado/schema-tabelas-principais-2026-12-12.md",
-    "scripts/supabase_snapshot/test_snapshot.py"
+    "docs/plano-execucao-2026-12-25/RELATORIO-E200-COBERTURA-FINAL.md",
+    "scripts/graphify-local.mjs"
+   ]
+  },
+  {
+   "id": 56,
+   "nome": "orgErrorHandler.ts",
+   "nos": 45,
+   "callables": 27,
+   "arquivos": 6,
+   "exemplos_arquivos": [
+    "docs/qa/04-PLANO.md",
+    "src/components/lux/OrgErrorBanner.tsx",
+    "src/lib/__tests__/orgErrorHandler.audit.test.ts",
+    "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
+    "src/lib/__tests__/orgErrorHandler.test.ts",
+    "src/lib/orgErrorHandler.ts"
    ]
   },
   {
    "id": 57,
+   "nome": "graphify-local.mjs",
+   "nos": 45,
+   "callables": 35,
+   "arquivos": 4,
+   "exemplos_arquivos": [
+    "docs/qa/05-PROGRESSO.md",
+    "scripts/graphify-local.mjs",
+    "scripts/graphify-local.unit.mjs",
+    "supabase/functions/webhook-dispatcher/__tests__/assinatura-com-horario.test.ts"
+   ]
+  },
+  {
+   "id": 58,
    "nome": "20261214210000_mensageria_multicanal_g9.sql",
    "nos": 45,
    "callables": 0,
@@ -929,7 +944,7 @@
    ]
   },
   {
-   "id": 58,
+   "id": 59,
    "nome": "hubspot-sync/index.ts",
    "nos": 44,
    "callables": 26,
@@ -944,51 +959,38 @@
    ]
   },
   {
-   "id": 59,
-   "nome": "main",
+   "id": 60,
+   "nome": "useHistoricoDeBuscas.ts",
    "nos": 43,
-   "callables": 35,
-   "arquivos": 2,
+   "callables": 22,
+   "arquivos": 10,
    "exemplos_arquivos": [
+    "CHANGELOG.md",
+    "docs/adr/029-round35-historyutils-fuzz-and-grid-typed-contract.md",
+    "src/components/lux/lusha/__tests__/historyQuery.test.ts",
+    "src/components/lux/lusha/__tests__/historyUtils.fuzz.test.ts",
+    "src/components/lux/lusha/__tests__/historyUtils.test.ts",
+    "src/components/lux/lusha/historico/HistoricoDeBuscasCard.tsx",
+    "src/components/lux/lusha/historico/__tests__/useHistoricoDeBuscas.test.ts",
+    "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts"
+   ]
+  },
+  {
+   "id": 61,
+   "nome": "main",
+   "nos": 41,
+   "callables": 28,
+   "arquivos": 3,
+   "exemplos_arquivos": [
+    "CHANGELOG.md",
     "docs/contrato-de-entrada.md",
     "scripts/supabase_snapshot/snapshot.py"
    ]
   },
   {
-   "id": 60,
-   "nome": "orgErrorHandler.ts",
-   "nos": 43,
-   "callables": 27,
-   "arquivos": 5,
-   "exemplos_arquivos": [
-    "src/components/lux/OrgErrorBanner.tsx",
-    "src/lib/__tests__/orgErrorHandler.audit.test.ts",
-    "src/lib/__tests__/orgErrorHandler.mensagens.test.ts",
-    "src/lib/__tests__/orgErrorHandler.test.ts",
-    "src/lib/orgErrorHandler.ts"
-   ]
-  },
-  {
-   "id": 61,
-   "nome": "App.tsx",
-   "nos": 42,
-   "callables": 15,
-   "arquivos": 14,
-   "exemplos_arquivos": [
-    "docs/qa/03-ACHADOS.md",
-    "docs/qa/04-PLANO.md",
-    "package.json",
-    "src/App.tsx",
-    "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx",
-    "src/components/lux/AutoTopProgressBar.tsx",
-    "src/components/lux/TopProgressBar.tsx",
-    "src/components/lux/UnsavedChangesDialog.tsx"
-   ]
-  },
-  {
    "id": 62,
    "nome": "ONDA 2 — Fluxos principais quebrados (047–092)",
-   "nos": 42,
+   "nos": 41,
    "callables": 0,
    "arquivos": 1,
    "exemplos_arquivos": [
@@ -997,18 +999,6 @@
   },
   {
    "id": 63,
-   "nome": "graphify-local.mjs",
-   "nos": 42,
-   "callables": 35,
-   "arquivos": 3,
-   "exemplos_arquivos": [
-    "docs/qa/05-PROGRESSO.md",
-    "scripts/graphify-local.mjs",
-    "scripts/graphify-local.unit.mjs"
-   ]
-  },
-  {
-   "id": 64,
    "nome": "ref_node_child_process",
    "nos": 41,
    "callables": 11,
@@ -1025,7 +1015,7 @@
    ]
   },
   {
-   "id": 65,
+   "id": 64,
    "nome": "ref_node_url",
    "nos": 41,
    "callables": 15,
@@ -1042,7 +1032,7 @@
    ]
   },
   {
-   "id": 66,
+   "id": 65,
    "nome": "automation.mjs",
    "nos": 41,
    "callables": 35,
@@ -1053,7 +1043,7 @@
    ]
   },
   {
-   "id": 67,
+   "id": 66,
    "nome": "RLSDiscoveryView.tsx",
    "nos": 41,
    "callables": 24,
@@ -1069,7 +1059,7 @@
    ]
   },
   {
-   "id": 68,
+   "id": 67,
    "nome": "log-estruturado.ts",
    "nos": 41,
    "callables": 29,
@@ -1086,7 +1076,7 @@
    ]
   },
   {
-   "id": 69,
+   "id": 68,
    "nome": "Onda 1: Quebras de design",
    "nos": 40,
    "callables": 0,
@@ -1096,7 +1086,7 @@
    ]
   },
   {
-   "id": 70,
+   "id": 69,
    "nome": "StakeholderFinderView.tsx",
    "nos": 40,
    "callables": 26,
@@ -1113,7 +1103,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 70,
    "nome": "useContactTimeline.ts",
    "nos": 39,
    "callables": 17,
@@ -1130,7 +1120,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 71,
    "nome": "apify-gateway.ts",
    "nos": 38,
    "callables": 23,
@@ -1144,18 +1134,7 @@
    ]
   },
   {
-   "id": 73,
-   "nome": "status",
-   "nos": 38,
-   "callables": 1,
-   "arquivos": 2,
-   "exemplos_arquivos": [
-    "docs/estado/schema-tabelas-principais-2026-12-12.md",
-    "scripts/graphify-local.mjs"
-   ]
-  },
-  {
-   "id": 74,
+   "id": 72,
    "nome": "_db-guard.sh",
    "nos": 38,
    "callables": 0,
@@ -1172,7 +1151,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 73,
    "nome": "CompaniesView.tsx",
    "nos": 38,
    "callables": 30,
@@ -1189,7 +1168,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 74,
    "nome": "ONDA 4 — Funcionalidades incompletas (143–180)",
    "nos": 37,
    "callables": 0,
@@ -1199,7 +1178,7 @@
    ]
   },
   {
-   "id": 77,
+   "id": 75,
    "nome": "react-router-dom",
    "nos": 37,
    "callables": 13,
@@ -1216,7 +1195,7 @@
    ]
   },
   {
-   "id": 78,
+   "id": 76,
    "nome": "useCompanyDetails.ts",
    "nos": 37,
    "callables": 19,
@@ -1233,7 +1212,7 @@
    ]
   },
   {
-   "id": 79,
+   "id": 77,
    "nome": "social-signals.ts",
    "nos": 37,
    "callables": 25,
@@ -1243,6 +1222,35 @@
     "src/hooks/useCompanySocialSignals.ts",
     "src/lib/social-signals.test.ts",
     "src/lib/social-signals.ts"
+   ]
+  },
+  {
+   "id": 78,
+   "nome": "calendar-sync/index.ts",
+   "nos": 37,
+   "callables": 27,
+   "arquivos": 4,
+   "exemplos_arquivos": [
+    "supabase/functions/calendar-sync/__tests__/decisao.test.ts",
+    "supabase/functions/calendar-sync/calendario.ts",
+    "supabase/functions/calendar-sync/index.ts",
+    "supabase/functions/calendar-sync/schema.ts"
+   ]
+  },
+  {
+   "id": 79,
+   "nome": "leadcontact-client.ts",
+   "nos": 37,
+   "callables": 27,
+   "arquivos": 7,
+   "exemplos_arquivos": [
+    "supabase/functions/_shared/__tests__/leadcontact-client.test.ts",
+    "supabase/functions/_shared/__tests__/linkedin-url.test.ts",
+    "supabase/functions/_shared/__tests__/phone-br.test.ts",
+    "supabase/functions/_shared/cookies.ts",
+    "supabase/functions/_shared/leadcontact-client.ts",
+    "supabase/functions/_shared/linkedin-url.ts",
+    "supabase/functions/_shared/phone-br.ts"
    ]
   }
  ],
@@ -1650,7 +1658,7 @@
    "id": "supabase_functions_shared_erro_resposta",
    "rotulo": "erro-resposta.ts",
    "arquivo": "supabase/functions/_shared/erro-resposta.ts",
-   "grau": 68,
+   "grau": 69,
    "comunidade": "corsPara"
   },
   {
@@ -2083,7 +2091,7 @@
   ".lovable/plan.md": "Levantamento OSS + Plano de PoC — Descoberta de email/telefone a partir do LinkedIn",
   "@playwright/test": "@playwright/test",
   "AGENTS.md": "AGENTS.md — Promo Lux V2 (LUX IA)",
-  "CHANGELOG.md": "historyUtils.ts",
+  "CHANGELOG.md": "reportarErro",
   "CLAUDE.md": "CLAUDE.md",
   "CONTRIBUTING.md": "📐 Guia de Contribuição — LUX IA",
   "README.md": "LUX IA — Sistema de Prospecção B2B Inteligente",
@@ -2136,7 +2144,7 @@
   "docs/adr/026-round32-sessions-panel-split.md": "ADR-026 — Rodada #32: Split do SessionsPanel",
   "docs/adr/027-round33-lusha-e2e-expansion.md": "lushaMocks.ts",
   "docs/adr/028-round34-regression-lusha-primitives.md": "ADR-028 — Rodada #34: Regressão para primitivas Lusha (StatusBadge, constants, types)",
-  "docs/adr/029-round35-historyutils-fuzz-and-grid-typed-contract.md": "historyUtils.ts",
+  "docs/adr/029-round35-historyutils-fuzz-and-grid-typed-contract.md": "useHistoricoDeBuscas.ts",
   "docs/adr/030-rodadas-36-40-sao-simulacao.md": "generateScenarios",
   "docs/adr/055-negocio-herda-visibilidade-da-empresa.md": "ADR-055 - quem pode ver um negocio",
   "docs/agentes/banco.md": "Banco de dados — referência para agentes",
@@ -2163,7 +2171,7 @@
   "docs/auditoria-planejado/03-qa-plano-001-147.md": "scoring.ts",
   "docs/auditoria-planejado/04-qa-plano-148-300-achados-cenarios.md": "active-org-context.ts",
   "docs/auditoria-planejado/05-integracoes-lgpd.md": "webhook-dispatcher/index.ts",
-  "docs/auditoria-planejado/06-backend-banco.md": "10 gaps mais graves",
+  "docs/auditoria-planejado/06-backend-banco.md": "popupEmpresa.ts",
   "docs/auditoria-planejado/07-adrs-infra-pendencias.md": "Fatos transversais (provados, usados em vários itens)",
   "docs/auditoria-planejado/08-reverificacao-2026-12-05.md": "useDemo",
   "docs/auditoria-planejado/09-verificacao-banco-front-2026-12-12.md": "corsPara",
@@ -2171,7 +2179,7 @@
   "docs/auditoria-planejado/11-auditoria-descartes-2026-12-13.md": "useDemo",
   "docs/auditoria-planejado/12-auditoria-exaustiva-2026-12-14.md": "webhook-dispatcher/index.ts",
   "docs/auditoria-planejado/13-cruzamento-ecossistema-2026-12-17.md": "Cruzamento — manual do Ecossistema × código do Promo Lux V2 (17/12/2026)",
-  "docs/auditoria/2026-12-26-varredura-front.md": "Severidade alta — confirmada na verificação",
+  "docs/auditoria/2026-12-26-varredura-front.md": "Demais achados por fatia",
   "docs/audits/PLANO_REMOCAO_BITRIX24.md": "useOracleV2.ts",
   "docs/auth.md": "PasswordStrengthMeter.tsx",
   "docs/contexto/regras/manual/README.md": "manual/README.md",
@@ -2184,7 +2192,7 @@
   "docs/estado/04-integracoes.md": "Dimensão 4 — Integrações",
   "docs/estado/05-infra-ci-testes.md": "Dimensão 4 — Integrações",
   "docs/estado/06-fontes-de-entidades.md": "Contrato de envio de empresas do Lux ao Singu (E184)",
-  "docs/estado/schema-tabelas-principais-2026-12-12.md": "10 gaps mais graves",
+  "docs/estado/schema-tabelas-principais-2026-12-12.md": "Prospecção / CRM",
   "docs/garimpo/INVENTARIO.md": "INVENTÁRIO DO GARIMPO — Promo_Lux_V2",
   "docs/garimpo/RECONFERENCIA-F6.md": "F6 - RECONFERENCIA POR CODIGO (31/12, base 68ba50179)",
   "docs/lgpd/registro-de-incidentes.md": "Registro de incidentes com dados pessoais (LGPD art. 48 · Resolução CD/ANPD nº 15/2024)",
@@ -2197,7 +2205,7 @@
   "docs/plano-execucao-2026-12-25/ONDA-0-EXECUCAO.md": "ONDA-0-EXECUCAO.md",
   "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md": "PLANO_200_ETAPAS.md",
   "docs/plano-execucao-2026-12-25/RELATORIO-E199-RECONFERENCIA.md": "E199 - Reconfêrencia dos itens já marcados como resolvidos",
-  "docs/plano-execucao-2026-12-25/RELATORIO-E200-COBERTURA-FINAL.md": "E200 - Relatorio final de cobertura",
+  "docs/plano-execucao-2026-12-25/RELATORIO-E200-COBERTURA-FINAL.md": "status",
   "docs/plano-execucao-2026-12-25/VERIFICACAO-ONDAS-2026-12-27.md": "Verificação das ondas em produção — 2026-12-27",
   "docs/plano-execucao-2026-12-25/etapas/onda-0-preparacao.md": "PLANO_200_ETAPAS.md",
   "docs/plano-execucao-2026-12-25/etapas/onda-1-acesso-e-publicacao-1.md": "Onda 1: Publicação presa e acesso indevido — E006 a E014",
@@ -2228,7 +2236,7 @@
   "docs/qa/01-INVENTARIO.md": "01 — INVENTÁRIO DO SISTEMA E REGISTRO DE COBERTURA",
   "docs/qa/02-CENARIOS.md": "02 — MATRIZ DE CENÁRIOS POR JORNADA",
   "docs/qa/03-ACHADOS.md": "scoring.ts",
-  "docs/qa/04-PLANO.md": "withOrg.ts",
+  "docs/qa/04-PLANO.md": "ONDA 8 — Higiene: código morto, CI e observabilidade (278–300)",
   "docs/qa/05-PROGRESSO.md": "Backlog verificado — Promo_Lux_V2",
   "docs/qa/06-VARREDURA-POLITICAS.md": "Varredura de políticas por papel (etapas 020 e 023)",
   "docs/qa/07-VARREDURA-ERRO-200.md": "regras_negocio — regras de negócio para agentes de IA",
@@ -2333,9 +2341,9 @@
   "scripts/ci/check-org-wrapper.mjs": "check-org-wrapper.mjs",
   "scripts/ci/gerar-org-scoped-fixture.mjs": "ref_node_url",
   "scripts/ci/lint-ratchet.mjs": "lint-ratchet.mjs",
-  "scripts/ci/lint-ratchet.unit.mjs": "10 gaps mais graves",
+  "scripts/ci/lint-ratchet.unit.mjs": "lint-ratchet.mjs",
   "scripts/ci/seed-e2e-local.mjs": "seed-e2e-local.mjs",
-  "scripts/closed-at-levantamento.py": "test_snapshot.py",
+  "scripts/closed-at-levantamento.py": "indice.py",
   "scripts/gen-current-report.ts": "simulator.ts",
   "scripts/gen-legacy-baseline.ts": "scenarios.ts",
   "scripts/gen-round18-preflight.ts": "gen-round18-preflight.ts",
@@ -2379,7 +2387,7 @@
   "scripts/patch-mcp-plugin.mjs": "ref_node_url",
   "scripts/regras_negocio/README.md": "regras_negocio — regras de negócio para agentes de IA",
   "scripts/regras_negocio/generate.py": "generate.py",
-  "scripts/regras_negocio/indice.py": "test_snapshot.py",
+  "scripts/regras_negocio/indice.py": "indice.py",
   "scripts/regras_negocio/publish.sh": "publish.sh",
   "scripts/regras_negocio/test_generate.py": "CurrentSqlSourcesTests",
   "scripts/retire-functions.sh": "retire-functions.sh",
@@ -2412,11 +2420,11 @@
   "scripts/staged-autofix/README.md": "staged-autofix/README.md",
   "scripts/staged-autofix/run.mjs": "ref_node_child_process",
   "scripts/staged-autofix/run.unit.mjs": "gerar.unit.mjs",
-  "scripts/status-levantamento-109.py": "test_snapshot.py",
+  "scripts/status-levantamento-109.py": "indice.py",
   "scripts/supabase_snapshot/README.md": ".lint",
-  "scripts/supabase_snapshot/snapshot.py": "snapshot.py",
+  "scripts/supabase_snapshot/snapshot.py": "log",
   "scripts/supabase_snapshot/test_snapshot.py": ".lint",
-  "src/App.tsx": "active-org-context.ts",
+  "src/App.tsx": "main.tsx",
   "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx": "App.tsx",
   "src/__tests__/botoes-com-manipulador.test.ts": "botoes-com-manipulador.test.ts",
   "src/__tests__/cabecalhos-de-seguranca.test.ts": "typesCobreBanco.test.ts",
@@ -2545,7 +2553,7 @@
   "src/components/lux/__tests__/ErroVersusVazio.test.tsx": "tooltip.tsx",
   "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx": "useConfirm.tsx",
   "src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx": "ErroVersusVazioTelas.test.tsx",
-  "src/components/lux/__tests__/ErrorBoundary.test.tsx": "ErrorBoundary",
+  "src/components/lux/__tests__/ErrorBoundary.test.tsx": "ONDA 8 — Higiene: código morto, CI e observabilidade (278–300)",
   "src/components/lux/__tests__/FalhaDaTela.test.tsx": "vitest",
   "src/components/lux/__tests__/GradientAvatar.test.tsx": "vitest",
   "src/components/lux/__tests__/ICPConfigView.test.tsx": "useAuth",
@@ -2725,8 +2733,8 @@
   "src/components/lux/lusha/StatusBadge.tsx": "OrgViolationsView.tsx",
   "src/components/lux/lusha/__tests__/OracleV2Panel.test.tsx": "OracleV2Panel.test.tsx",
   "src/components/lux/lusha/__tests__/historyQuery.test.ts": "useHistoricoDeBuscas.ts",
-  "src/components/lux/lusha/__tests__/historyUtils.fuzz.test.ts": "historyUtils.ts",
-  "src/components/lux/lusha/__tests__/historyUtils.test.ts": "historyUtils.ts",
+  "src/components/lux/lusha/__tests__/historyUtils.fuzz.test.ts": "useHistoricoDeBuscas.ts",
+  "src/components/lux/lusha/__tests__/historyUtils.test.ts": "useHistoricoDeBuscas.ts",
   "src/components/lux/lusha/__tests__/rotuloDaOperacao.test.ts": "webhook-dispatcher/index.ts",
   "src/components/lux/lusha/constants.test.ts": "LushaIntelligenceView.tsx",
   "src/components/lux/lusha/constants.ts": "LushaIntelligenceView.tsx",
@@ -2734,7 +2742,7 @@
   "src/components/lux/lusha/historico/__tests__/useHistoricoDeBuscas.test.ts": "useHistoricoDeBuscas.ts",
   "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts": "useHistoricoDeBuscas.ts",
   "src/components/lux/lusha/historyQuery.ts": "useHistoricoDeBuscas.ts",
-  "src/components/lux/lusha/historyUtils.ts": "historyUtils.ts",
+  "src/components/lux/lusha/historyUtils.ts": "useHistoricoDeBuscas.ts",
   "src/components/lux/lusha/notificacoes/PreferenciasDeNotificacoesDialog.tsx": "react",
   "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx": "preferenciasDeNotificacao.ts",
   "src/components/lux/lusha/notificacoes/preferenciasDeNotificacao.ts": "preferenciasDeNotificacao.ts",
@@ -2766,7 +2774,7 @@
   "src/components/lux/monitoring/CircuitBreakerPanel.tsx": "lucide-react",
   "src/components/lux/monitoring/DLQReplayPanel.tsx": "ActiveOrgContext.tsx",
   "src/components/lux/monitoring/DbHealthDashboard.tsx": "lucide-react",
-  "src/components/lux/monitoring/DlqAlertSettingsCard.tsx": "aggregations.ts",
+  "src/components/lux/monitoring/DlqAlertSettingsCard.tsx": "DlqAlertSettingsCard",
   "src/components/lux/monitoring/DlqHealthCard.tsx": "DlqHealthCard.tsx",
   "src/components/lux/monitoring/DlqTriageView.tsx": "OrgViolationsView.tsx",
   "src/components/lux/monitoring/ErrosClientePanel.tsx": "useDemo",
@@ -2864,7 +2872,7 @@
   "src/components/lux/settings/ActiveSessionsPanel.tsx": "SettingsView.tsx",
   "src/components/lux/settings/AuditLogExportPanel.tsx": "usePiiRules.ts",
   "src/components/lux/settings/AuditLogStreamPanel.tsx": "SettingsView.tsx",
-  "src/components/lux/settings/AvatarUploader.tsx": "[Unreleased]",
+  "src/components/lux/settings/AvatarUploader.tsx": "reportarErro",
   "src/components/lux/settings/CrmPanel.tsx": "SettingsView.tsx",
   "src/components/lux/settings/DsarPanel.tsx": "useDsar.ts",
   "src/components/lux/settings/ExposicaoDeVisitanteCard.tsx": "client.ts",
@@ -3015,7 +3023,7 @@
   "src/hooks/useAuditLogExport.ts": "downloadCSV",
   "src/hooks/useAuditLogStreams.ts": "useAuditLogStreams.ts",
   "src/hooks/useAuditTrail.ts": "Onda 1 — Segurança e risco de perda de dado",
-  "src/hooks/useAutomationLogs.ts": "useAutomationLogs.ts",
+  "src/hooks/useAutomationLogs.ts": "DlqHealthCard.tsx",
   "src/hooks/useAutomationsMonitor.ts": "useActiveOrganization",
   "src/hooks/useBiEmbedTokens.ts": "useApiKeys.ts",
   "src/hooks/useBottomNavSwipe.ts": "active-org-context.ts",
@@ -3042,7 +3050,7 @@
   "src/hooks/useDbHealth.ts": "MonitoringView.tsx",
   "src/hooks/useDealPredictions.ts": "useDemo",
   "src/hooks/useDeals.ts": "DealCard.tsx",
-  "src/hooks/useDlqAlertSettings.ts": "useDlqAlertSettings.ts",
+  "src/hooks/useDlqAlertSettings.ts": "DlqAlertSettingsCard",
   "src/hooks/useDlqHealth.ts": "DlqHealthCard.tsx",
   "src/hooks/useDlqItems.ts": "useDlqItems.ts",
   "src/hooks/useDlqReplay.ts": "ActiveOrgContext.tsx",
@@ -3192,7 +3200,7 @@
   "src/lib/__tests__/monitoringJobStatus.test.ts": "useAuth",
   "src/lib/__tests__/motivoDeEntregaDeWebhook.test.ts": "vitest",
   "src/lib/__tests__/orgErrorHandler.audit.test.ts": "orgErrorHandler.ts",
-  "src/lib/__tests__/orgErrorHandler.e2e.test.ts": "App.tsx",
+  "src/lib/__tests__/orgErrorHandler.e2e.test.ts": "orgErrorHandler.e2e.test.ts",
   "src/lib/__tests__/orgErrorHandler.mensagens.test.ts": "orgErrorHandler.ts",
   "src/lib/__tests__/orgErrorHandler.test.ts": "orgErrorHandler.ts",
   "src/lib/__tests__/permissions.test.ts": "PermissionsMatrix.tsx",
@@ -3202,13 +3210,13 @@
   "src/lib/__tests__/registroDeExportacao.test.ts": "lib/csv.ts",
   "src/lib/__tests__/reportarErro.test.ts": "reportarErro",
   "src/lib/__tests__/rlsRegistrySync.test.ts": "rls-tests/index.ts",
-  "src/lib/__tests__/safe-next-path.test.ts": "ONDA 7 — Experiência de uso e consistência (251–277)",
+  "src/lib/__tests__/safe-next-path.test.ts": "02 — MATRIZ DE CENÁRIOS POR JORNADA",
   "src/lib/__tests__/sanitize.test.ts": "popupEmpresa.ts",
   "src/lib/__tests__/signal-groups.test.ts": "signal-groups.ts",
   "src/lib/__tests__/task-recurrence.test.ts": "useDemo",
   "src/lib/__tests__/tecladoDeBotao.test.ts": "DealCard.tsx",
   "src/lib/__tests__/temaContraste.test.ts": "ref_node_url",
-  "src/lib/__tests__/tracingBrowser.test.ts": "tracingBrowser.ts",
+  "src/lib/__tests__/tracingBrowser.test.ts": "main.tsx",
   "src/lib/__tests__/utils.test.ts": "cn",
   "src/lib/__tests__/validarEnv.test.ts": "main.tsx",
   "src/lib/__tests__/write-guard.test.ts": "useAuth",
@@ -3245,7 +3253,7 @@
   "src/lib/demoDeals.ts": "useEspelhoEntidades.ts",
   "src/lib/demoRotas.ts": "react-router-dom",
   "src/lib/demoViews.ts": "useEspelhoEntidades.ts",
-  "src/lib/dlq/__tests__/aggregations.test.ts": "aggregations.ts",
+  "src/lib/dlq/__tests__/aggregations.test.ts": "Demais achados por fatia",
   "src/lib/dlq/__tests__/classify.test.ts": "useDlqItems.ts",
   "src/lib/dlq/aggregations.ts": "aggregations.ts",
   "src/lib/dlq/classify.ts": "useDlqItems.ts",
@@ -3294,7 +3302,7 @@
   "src/lib/redirectUriChecklist.ts": "redirectUriChecklist.ts",
   "src/lib/registrarExportacao.ts": "downloadCSV",
   "src/lib/registroDeExportacao.ts": "lib/csv.ts",
-  "src/lib/reportarErro.ts": "Severidade alta — confirmada na verificação",
+  "src/lib/reportarErro.ts": "Demais achados por fatia",
   "src/lib/reportarErroNoNavegador.ts": "reportarErro",
   "src/lib/resilience/__tests__/compareReport.test.ts": "compareReport.ts",
   "src/lib/resilience/autotune.test.ts": "autotune.ts",
@@ -3305,7 +3313,7 @@
   "src/lib/resilience/simulator.test.ts": "simulator.ts",
   "src/lib/resilience/simulator.ts": "useResilienceSimulator.ts",
   "src/lib/rlsRegistry.ts": "RLSDiscoveryView.tsx",
-  "src/lib/safe-next-path.ts": "ONDA 7 — Experiência de uso e consistência (251–277)",
+  "src/lib/safe-next-path.ts": "02 — MATRIZ DE CENÁRIOS POR JORNADA",
   "src/lib/sanitize.ts": "popupEmpresa.ts",
   "src/lib/schemas/__tests__/validation.test.ts": "company.ts",
   "src/lib/schemas/auth.ts": "3. Funcionalidades perdidas (A)",
@@ -3321,9 +3329,9 @@
   "src/lib/taxaPorEtapa.test.ts": "ConversionTab.tsx",
   "src/lib/taxaPorEtapa.ts": "ConversionTab.tsx",
   "src/lib/tecladoDeBotao.ts": "DealCard.tsx",
-  "src/lib/tracingBrowser.ts": "tracingBrowser.ts",
+  "src/lib/tracingBrowser.ts": "main.tsx",
   "src/lib/turnstile.ts": "VerificacaoAntirrobo.test.tsx",
-  "src/lib/utils.ts": "tracingBrowser.ts",
+  "src/lib/utils.ts": "main.tsx",
   "src/lib/validarEnv.ts": "main.tsx",
   "src/lib/viewRegistry.ts": "Sidebar.tsx",
   "src/lib/visibility.ts": "react",
@@ -3539,7 +3547,7 @@
   "supabase/functions/_shared/oracle-logger.ts": "log-estruturado.ts",
   "supabase/functions/_shared/org-credit-budget.ts": "oracle-search-decisors/index.ts",
   "supabase/functions/_shared/org-function-rate-limit.ts": "public-api/index.ts",
-  "supabase/functions/_shared/org-membership.ts": "Regras de domínio que o código não deixa óbvio — referência para agentes",
+  "supabase/functions/_shared/org-membership.ts": "ref_https",
   "supabase/functions/_shared/pagina-de-link-invalido.ts": "ref_https",
   "supabase/functions/_shared/permissao-conta-email.ts": "permissao-conta-email.ts",
   "supabase/functions/_shared/phone-br.ts": "leadcontact-client.ts",
@@ -3752,7 +3760,7 @@
   "supabase/functions/web-scrape-extract/schema.ts": "contrato-dos-endpoints.test.ts",
   "supabase/functions/web-scrape-status/index.ts": "corsPara",
   "supabase/functions/web-scrape-worker/index.ts": "web-scrape-worker/index.ts",
-  "supabase/functions/webhook-dispatcher/__tests__/assinatura-com-horario.test.ts": "ref_node_crypto",
+  "supabase/functions/webhook-dispatcher/__tests__/assinatura-com-horario.test.ts": "graphify-local.mjs",
   "supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts": "decisao-pos-resposta.test.ts",
   "supabase/functions/webhook-dispatcher/__tests__/payload-do-destino.test.ts": "webhook-dispatcher/index.ts",
   "supabase/functions/webhook-dispatcher/index.ts": "webhook-dispatcher/index.ts",

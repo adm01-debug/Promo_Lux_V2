@@ -2365,7 +2365,7 @@
    "nome": "prune-job-exports",
    "entrada": "supabase/functions/prune-job-exports/index.ts",
    "arquivos": 3,
-   "linhas": 373,
+   "linhas": 379,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -2383,7 +2383,8 @@
    "hosts_externos": [],
    "usa_shared": [
     "contrato.ts",
-    "cron-auth.ts"
+    "cron-auth.ts",
+    "erro-resposta.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
