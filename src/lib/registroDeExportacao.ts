@@ -45,9 +45,14 @@ const TELAS_LIBERADAS: ReadonlySet<string> = new Set(
 export const AVISO_EXPORTACAO_DESLIGADA =
   "A exportação de planilhas está desligada: nenhuma informação sai do sistema. Fale com o administrador.";
 
-/** `true` quando a tela informada pode gerar arquivo. */
+/**
+ * `true` quando a tela informada pode gerar arquivo.
+ *
+ * O curinga `*` libera todas as telas de uma vez — usado nos testes que
+ * exercitam o caminho liberado; em producao a lista traz nomes de tela.
+ */
 export function exportacaoLiberada(tela: string): boolean {
-  return TELAS_LIBERADAS.has(tela.trim());
+  return TELAS_LIBERADAS.has("*") || TELAS_LIBERADAS.has(tela.trim());
 }
 
 /** Avisa o usuário, sem depender de a tela ter toast montado. */

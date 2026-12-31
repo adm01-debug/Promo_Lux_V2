@@ -13,6 +13,11 @@ vi.mock("@/hooks/use-toast", () => ({
   toast: (...a: unknown[]) => toast(...a),
 }));
 
+// Este arquivo testa o estado DESLIGADO (sem liberacao), entao limpa o
+// curinga que o setup.ts define para os demais testes.
+(
+  import.meta.env as unknown as Record<string, string>
+).VITE_TELAS_EXPORTACAO_LIBERADAS = "";
 const { downloadCSV, sanitizeCell } = await import("@/lib/exportCSV");
 
 const cliques: string[] = [];
