@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6a5951826a26b6ef1eb4dbae049ca2d930ff9db5",
+  "commit": "e8560a976f26ece4b50bef59efb5eadb06a12f9a",
   "branch": "main",
-  "data_commit": "2026-12-30T21:47:04-03:00",
+  "data_commit": "2026-12-30T22:21:51-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e8560a9",
+    "data": "2026-12-30",
+    "assunto": "chore(deps): supabase-js 2.121.0, lucide-react 1.97.0 e mcp-js 3.7.3 fixo (#956)"
+   },
    {
     "sha": "6a59518",
     "data": "2026-12-30",
@@ -126,18 +131,13 @@
     "sha": "98497e4",
     "data": "2026-12-29",
     "assunto": "chore(plano): realinhar CSV, remover duplicatas e marcar 13 etapas já entregues (#910)"
-   },
-   {
-    "sha": "e27af16",
-    "data": "2026-12-29",
-    "assunto": "refactor(edge): cliente unico do CNPJa nas duas funcoes (E088) (#906)"
    }
   ],
   "arquivos_mudados_7d": 865,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1181
+    "mudancas": 1179
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/automation",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -227,11 +227,11 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "package.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",

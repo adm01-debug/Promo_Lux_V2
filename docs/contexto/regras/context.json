@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6a5951826a26b6ef1eb4dbae049ca2d930ff9db5",
+  "sha": "e8560a976f26ece4b50bef59efb5eadb06a12f9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 00:52 UTC",
+  "generated_at": "2026-12-31 01:24 UTC",
   "files_total": 2300,
   "code_files": 1982,
   "code_lines": 283526
  },
  "version": "1.3.2",
- "facts_hash": "3a0c540b35f307e5",
+ "facts_hash": "1a1f3acad5f9ab75",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22,7 +22,7 @@
     "in": "package.json"
    },
    "@supabase/supabase-js": {
-    "version": "^2.120.1",
+    "version": "^2.121.0",
     "role": "Supabase (DB/Auth/Storage/Functions)",
     "in": "package.json"
    },
@@ -42,7 +42,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^1.94.0",
+    "version": "^1.97.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -174739,10 +174739,22 @@
   }
  },
  "git": {
-  "sha": "6a5951826a26b6ef1eb4dbae049ca2d930ff9db5",
+  "sha": "e8560a976f26ece4b50bef59efb5eadb06a12f9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e8560a9",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(deps): supabase-js 2.121.0, lucide-react 1.97.0 e mcp-js 3.7.3 fixo (#956)",
+    "files": [
+     "CHANGELOG.md",
+     "package-lock.json",
+     "package.json",
+     "supabase/functions/mcp/index.ts"
+    ]
+   },
    {
     "sha": "6a59518",
     "date": "2026-12-30",
@@ -175239,16 +175251,6 @@
      "src/components/lux/monitoring/JobDetailsSheet.tsx",
      "src/components/lux/monitoring/__tests__/JobDetailsSheet.botoes.test.tsx"
     ]
-   },
-   {
-    "sha": "500b8fd",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registrar a E091 (confirmacao e desfazer) como concluida (#895)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -175258,7 +175260,7 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    10
+    9
    ],
    [
     "src/components/lux/monitoring/JobDetailsSheet.tsx",
@@ -175301,6 +175303,14 @@
     3
    ],
    [
+    "package-lock.json",
+    2
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
     "src/components/lux/CompaniesView.tsx",
     2
    ],
@@ -175322,14 +175332,6 @@
    ],
    [
     "supabase/functions/error-report/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/circuit-breaker-alerts/index.ts",
     2
    ]
   ]
