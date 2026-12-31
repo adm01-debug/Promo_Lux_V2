@@ -169,6 +169,35 @@ describe("CompanyDetailModal — identidade da empresa (E054 / I05-I15)", () => 
   });
 });
 
+describe("CompanyDetailModal — empresa sem CNPJ (E101)", () => {
+  beforeEach(() => setActiveOrgId(ORG));
+  afterEach(() => setActiveOrgId(null));
+
+  const abrir = (cnpj: string | null, onEditarEmpresa: () => void) =>
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <CompanyDetailModal
+          company={{ ...baseCompany, cnpj } as never}
+          open
+          onOpenChange={vi.fn()}
+          onEditarEmpresa={onEditarEmpresa}
+        />
+      </QueryClientProvider>,
+    );
+
+  it("o botao Preencher CNPJ leva ao cadastro da empresa", () => {
+    const onEditarEmpresa = vi.fn();
+    abrir(null, onEditarEmpresa);
+    fireEvent.click(screen.getByRole("button", { name: "Preencher CNPJ" }));
+    expect(onEditarEmpresa).toHaveBeenCalledOnce();
+  });
+
+  it("com CNPJ preenchido o botao nao aparece", () => {
+    abrir("11222333000181", vi.fn());
+    expect(screen.queryByRole("button", { name: "Preencher CNPJ" })).toBeNull();
+  });
+});
+
 describe("CompanyDetailModal — acoes do rodape", () => {
   beforeEach(() => {
     invokeMock.mockReset();

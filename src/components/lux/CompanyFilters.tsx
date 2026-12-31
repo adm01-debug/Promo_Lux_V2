@@ -93,12 +93,6 @@ export interface CompanyFiltersState {
    * desta mudanca continue valendo.
    */
   onlyFavorites?: boolean;
-  /**
-   * E101 / G02-D8: empresa sem CNPJ não entra na rotina de reenriquecimento
-   * (ela exige 14 dígitos). Sem esta lista, essas empresas ficavam esquecidas
-   * porque ninguém via quais eram.
-   */
-  onlyMissingCnpj?: boolean;
   selectedSectors: Set<string>;
   selectedLocations: Set<string>;
   selectedSources: Set<string>;
@@ -287,9 +281,9 @@ export const CompanyFilters = ({
           <button
             type="button"
             onClick={onToggleMissingCnpj}
-            aria-pressed={filters.onlyMissingCnpj === true}
+            aria-pressed={filters.onlyWithoutCnpj === true}
             className={`w-full flex items-center justify-between py-2 text-xs transition-colors ${
-              filters.onlyMissingCnpj ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              filters.onlyWithoutCnpj ? "text-primary" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <span className="flex items-center gap-1.5">

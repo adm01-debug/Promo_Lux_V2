@@ -196,7 +196,7 @@ export function ContactRow({
               <TooltipContent side="top" className="max-w-xs text-xs">
                 {crmPronto
                   ? "Cadastra este contato e abre um negócio na primeira etapa do funil."
-                  : "Envio bloqueado. Sua conta precisa estar ligada a uma organiza??o."}
+                  : "Envio bloqueado. Sua conta precisa estar ligada a uma organização."}
               </TooltipContent>
             </Tooltip>
           )}
@@ -304,7 +304,7 @@ const STATUS_INFO: Record<
     label: "sem dado",
     variant: "secondary",
     explanation:
-      "Este contato foi PULADO porque o LeadContact não retornou nem e-mail nem telefone — sem esses dados ele n?o entra no funil. Você pode tentar Revelar novamente mais tarde.",
+      "Este contato foi PULADO porque o LeadContact não retornou nem e-mail nem telefone — sem esses dados ele não entra no funil. Você pode tentar Revelar novamente mais tarde.",
   },
   error_auth: {
     label: "cookie inválido",

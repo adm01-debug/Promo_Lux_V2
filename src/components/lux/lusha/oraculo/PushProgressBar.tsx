@@ -54,7 +54,7 @@ export function PushProgressBar({
       <CardHeader className="pb-2">
         <CardTitle className="text-sm flex items-center gap-2">
           <Loader2 className="h-4 w-4 animate-spin text-primary" />
-          Enviando ao funil? {processed}/{total} ({pct}%)
+          Enviando ao funil… {processed}/{total} ({pct}%)
         </CardTitle>
       </CardHeader>
       <CardContent className="pt-0 space-y-3">
