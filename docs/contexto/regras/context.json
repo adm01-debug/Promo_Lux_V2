@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "898e3d3ea3e9733e1f988e6c9dca742f4a674ff4",
+  "sha": "4e5de315c8fdc198a947ba5620f52023a1435b9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 11:09 UTC",
-  "files_total": 2342,
-  "code_files": 2019,
-  "code_lines": 286700
+  "generated_at": "2026-12-31 12:04 UTC",
+  "files_total": 2344,
+  "code_files": 2021,
+  "code_lines": 286822
  },
  "version": "1.3.2",
- "facts_hash": "60ac78ac6cf5a1cc",
+ "facts_hash": "99c299dcda93ed10",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,7 +306,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 888,
+   ".ts": 890,
    ".sql": 588,
    ".tsx": 493,
    ".mjs": 37,
@@ -46214,7 +46214,7 @@
      "source_quality_report",
      "transferir_propriedade"
     ],
-    "deps_count": 162
+    "deps_count": 163
    },
    {
     "path": "",
@@ -50856,8 +50856,8 @@
   },
   {
    "module": "src/lib",
-   "files": 179,
-   "lines": 17599,
+   "files": 181,
+   "lines": 17721,
    "tables": [
     "campaigns",
     "companies",
@@ -51004,6 +51004,7 @@
     "src/lib/ranking.ts",
     "src/lib/redirectUriChecklist.ts",
     "src/lib/registrarExportacao.ts",
+    "src/lib/registroDeExportacao.ts",
     "src/lib/reportarErro.ts",
     "src/lib/reportarErroNoNavegador.ts",
     "src/lib/rlsRegistry.ts",
@@ -51020,8 +51021,7 @@
     "src/lib/tecladoDeBotao.ts",
     "src/lib/tracingBrowser.ts",
     "src/lib/turnstile.ts",
-    "src/lib/utils.ts",
-    "src/lib/validarEnv.ts"
+    "src/lib/utils.ts"
    ]
   },
   {
@@ -55568,7 +55568,8 @@
     "src/hooks/useLeadScores.ts"
    ],
    "registrar_exportacao": [
-    "src/lib/registrarExportacao.ts"
+    "src/lib/registrarExportacao.ts",
+    "src/lib/registroDeExportacao.ts"
    ],
    "registrar_tentativa_login": [
     "supabase/functions/auth-rate-limit/index.ts"
@@ -61067,6 +61068,10 @@
    {
     "file": "src/lib/push-notifications.ts",
     "text": "* Pede permissao, assina e devolve o que precisa ser gravado. Precisa ser"
+   },
+   {
+    "file": "src/lib/registroDeExportacao.ts",
+    "text": "* Regra de ouro: auditoria não pode impedir o trabalho. Se o registro falhar"
    },
    {
     "file": "src/lib/reportarErro.ts",
@@ -90025,6 +90030,30 @@
    {
     "file": "src/lib/__tests__/registrarExportacao.test.ts",
     "name": "sem empresa ativa não chama o banco"
+   },
+   {
+    "file": "src/lib/__tests__/registroDeExportacao.test.ts",
+    "name": "registrarDownload (E177)"
+   },
+   {
+    "file": "src/lib/__tests__/registroDeExportacao.test.ts",
+    "name": "grava ator, empresa, tela e linhas na função de auditoria"
+   },
+   {
+    "file": "src/lib/__tests__/registroDeExportacao.test.ts",
+    "name": "não falha o download quando a auditoria devolve erro"
+   },
+   {
+    "file": "src/lib/__tests__/registroDeExportacao.test.ts",
+    "name": "não falha o download quando a chamada lança"
+   },
+   {
+    "file": "src/lib/__tests__/registroDeExportacao.test.ts",
+    "name": "não chama o banco quando não há empresa ativa"
+   },
+   {
+    "file": "src/lib/__tests__/registroDeExportacao.test.ts",
+    "name": "deixa o parâmetro de linhas no padrão do banco quando é desconhecido ou inválido"
    },
    {
     "file": "src/lib/__tests__/reportarErro.test.ts",
@@ -151733,7 +151762,7 @@
   },
   "src/lib/csv.ts": {
    "path": "src/lib/csv.ts",
-   "lines": 37,
+   "lines": 51,
    "exports": [
     "type CsvValue",
     "function buildCsv",
@@ -152512,7 +152541,7 @@
   },
   "src/lib/exportAnalyticsXLSX.ts": {
    "path": "src/lib/exportAnalyticsXLSX.ts",
-   "lines": 182,
+   "lines": 188,
    "exports": [
     "function soma",
     "function agruparPorSoma",
@@ -153086,6 +153115,20 @@
    ],
    "rpc": [
     "registrar_exportacao"
+   ]
+  },
+  "src/lib/registroDeExportacao.ts": {
+   "path": "src/lib/registroDeExportacao.ts",
+   "lines": 46,
+   "exports": [
+    "type RegistroDeExportacao",
+    "function registrarDownload"
+   ],
+   "rpc": [
+    "registrar_exportacao"
+   ],
+   "rule_comments": [
+    "* Regra de ouro: auditoria não pode impedir o trabalho. Se o registro falhar"
    ]
   },
   "src/lib/reportarErro.ts": {
@@ -154340,6 +154383,19 @@
     "registro de exportação",
     "downloadCSV registra a tela e o número de linhas, sem o conteúdo",
     "sem empresa ativa não chama o banco"
+   ]
+  },
+  "src/lib/__tests__/registroDeExportacao.test.ts": {
+   "path": "src/lib/__tests__/registroDeExportacao.test.ts",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "registrarDownload (E177)",
+    "grava ator, empresa, tela e linhas na função de auditoria",
+    "não falha o download quando a auditoria devolve erro",
+    "não falha o download quando a chamada lança",
+    "não chama o banco quando não há empresa ativa",
+    "deixa o parâmetro de linhas no padrão do banco quando é desconhecido ou inválido"
    ]
   },
   "src/lib/__tests__/reportarErro.test.ts": {
@@ -175573,10 +175629,23 @@
   }
  },
  "git": {
-  "sha": "898e3d3ea3e9733e1f988e6c9dca742f4a674ff4",
+  "sha": "4e5de315c8fdc198a947ba5620f52023a1435b9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "4e5de31",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(exportacao): todo download de planilha deixa rastro de quem baixou (E177/E090) (#965)",
+    "files": [
+     "CHANGELOG.md",
+     "src/lib/__tests__/registroDeExportacao.test.ts",
+     "src/lib/csv.ts",
+     "src/lib/exportAnalyticsXLSX.ts",
+     "src/lib/registroDeExportacao.ts"
+    ]
+   },
    {
     "sha": "898e3d3",
     "date": "2026-12-31",
@@ -176116,18 +176185,6 @@
      "supabase/functions/pipedrive-sync/index.ts",
      "supabase/functions/salesforce-sync/index.ts",
      "supabase/functions/webhook-dispatcher/index.ts"
-    ]
-   },
-   {
-    "sha": "db36633",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(edge): validar o corpo do qa-ingest-run e guarda de entrada (E150/E151) (#911)",
-    "files": [
-     "CHANGELOG.md",
-     "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts",
-     "supabase/functions/qa-ingest-run/index.ts",
-     "supabase/functions/qa-ingest-run/schema.ts"
     ]
    }
   ],

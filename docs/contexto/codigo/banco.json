@@ -26689,7 +26689,7 @@
   {
    "nome": "registrar_exportacao",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "registrar_tentativa_login",

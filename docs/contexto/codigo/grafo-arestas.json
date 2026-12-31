@@ -3532,7 +3532,8 @@
    "src/lib/companyTimeline.ts"
   ],
   "src/lib/csv.ts": [
-   "src/lib/exportCSV.ts"
+   "src/lib/exportCSV.ts",
+   "src/lib/registroDeExportacao.ts"
   ],
   "src/lib/demoCompanyDetails.ts": [
    "src/lib/companyTimeline.ts",
@@ -3557,6 +3558,7 @@
   ],
   "src/lib/exportAnalyticsXLSX.ts": [
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/registroDeExportacao.ts",
    "src/lib/xlsx.ts"
   ],
   "src/lib/exportCSV.ts": [
@@ -3615,6 +3617,11 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/reportarErroNoNavegador.ts"
+  ],
+  "src/lib/registroDeExportacao.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/consoleDeErro.ts"
   ],
   "src/lib/reportarErroNoNavegador.ts": [
    "src/lib/reportarErro.ts"

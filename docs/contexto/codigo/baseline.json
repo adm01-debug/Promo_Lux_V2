@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "898e3d3ea3e9733e1f988e6c9dca742f4a674ff4",
+  "commit": "4e5de315c8fdc198a947ba5620f52023a1435b9a",
   "branch": "main",
-  "data_commit": "2026-12-31T08:05:46-03:00",
+  "data_commit": "2026-12-31T08:48:17-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "4e5de31",
+    "data": "2026-12-31",
+    "assunto": "feat(exportacao): todo download de planilha deixa rastro de quem baixou (E177/E090) (#965)"
+   },
    {
     "sha": "898e3d3",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "2817ef4",
     "data": "2026-12-29",
     "assunto": "infra(ci): deploy da main nao cancela run que espera aprovacao (E108) (#921)"
-   },
-   {
-    "sha": "29399b7",
-    "data": "2026-12-29",
-    "assunto": "feat(edge): erro da funcao do servidor no mesmo painel do erro de tela (E156) (#918)"
    }
   ],
-  "arquivos_mudados_7d": 867,
+  "arquivos_mudados_7d": 871,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1173
+    "mudancas": 1170
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "pasta": "src/integrations/supabase",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -286,15 +286,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/integrations/supabase/withOrg.ts",
     "mudancas": 11
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2317,
-  "arquivos_codigo": 1427,
-  "linhas_codigo": 226635,
+  "arquivos_total": 2319,
+  "arquivos_codigo": 1429,
+  "linhas_codigo": 226757,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 521,
+  "testes": 522,
   "workflows": 17,
   "scripts": 104,
   "docs_md": 170
@@ -595,8 +595,8 @@
    "linhas": 12867
   },
   "src/lib": {
-   "arquivos": 179,
-   "linhas": 17599
+   "arquivos": 181,
+   "linhas": 17721
   },
   "src/main.tsx": {
    "arquivos": 1,

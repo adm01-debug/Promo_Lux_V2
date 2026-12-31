@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 521,
+ "total": 522,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 497
+  "unit": 498
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 455
+   "arquivos": 456
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3004,6 +3004,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/lib/__tests__/registroDeExportacao.test.ts",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/lib/registroDeExportacao.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/lib/__tests__/reportarErro.test.ts",
    "tipo": "unit",
    "linhas": 83,
@@ -5127,6 +5136,7 @@
   "src/lib/push-notifications.ts": 1,
   "src/lib/ranking.ts": 1,
   "src/lib/registrarExportacao.ts": 1,
+  "src/lib/registroDeExportacao.ts": 1,
   "src/lib/reportarErro.ts": 2,
   "src/lib/resilience/autotune.ts": 1,
   "src/lib/resilience/compareReport.ts": 1,

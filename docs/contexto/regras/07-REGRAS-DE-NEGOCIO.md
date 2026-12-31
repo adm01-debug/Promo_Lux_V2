@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `898e3d3ea3` · branch `main` · 2026-12-31 11:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4e5de315c8` · branch `main` · 2026-12-31 12:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3589,7 +3589,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4170 testes em 505 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4176 testes em 506 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3860,6 +3860,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/demoViews.test.ts` | 6 | shouldShowDemoNotice · avisa nas views sem dados de exemplo quando a demonstração está ativa · não avisa nas views que têm dados de exemplo · abre Configuracoes na demonstração: a aba da conta le só a própria sessão … |
 | `src/lib/__tests__/jobReportCsv.test.ts` | 6 | montarRelatorioDoJob (A-087/A-089) · neutraliza formula em nome de empresa raspado · nao corrompe numero negativo legitimo · escapa aspas e virgula sem quebrar a coluna … |
 | `src/lib/__tests__/pipeline-funnel.test.ts` | 6 | funil por etapa do pipeline · ordena pelas posicoes das etapas e conta os negocios · agrupa etapas duplicadas na mesma posicao · negocio sem etapa conhecida vira linha  … |
+| `src/lib/__tests__/registroDeExportacao.test.ts` | 6 | registrarDownload (E177) · grava ator, empresa, tela e linhas na função de auditoria · não falha o download quando a auditoria devolve erro · não falha o download quando a chamada lança … |
 | `supabase/functions/_shared/__tests__/aviso-por-push.test.ts` | 6 | avisarPorWebPush (A-078) · chama push-send com a organizacao e o usuario do aviso · não considera entregue quando ninguém está inscrito · devolve o motivo quando push-send recusa, sem lançar … |
 | `supabase/functions/_shared/__tests__/chaos.chi2.test.ts` | 6 | Chaos — χ² & colisões (Rodada #20) · χ² para rate=${rate} em ${N} tasks (erro relativo < 5%) · rate=0 absoluto (0 hits em 5.000) · rate=1 absoluto (5.000/5.000) … |
 | `supabase/functions/_shared/__tests__/chaos.test.ts` | 6 | shouldInjectChaos · é determinístico para o mesmo task_id · respeita rate=0 (nunca injeta) · respeita rate=1 (sempre injeta) … |
@@ -3892,8 +3893,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx` | 5 | ConnectionStatus - tempo real (F29) · avisa quando o realtime caiu mesmo com internet · fica silencioso sem organiza\u00e7\u00e3o ativa (n\u00e3o h\u00e1 canal para cair) · fica silencioso na demonstra\u00e7\u00e3o … |
 | `src/components/lux/__tests__/ContagensDeFiltros.test.tsx` | 5 | A-106 — contagens dos filtros vêm do banco · lerContagens converte o jsonb da RPC e tolera chave faltando · painel de filtros mostra a contagem do banco, sem depender das linhas carregadas · funil usa a contagem por estágio do banco … |
 | `src/components/lux/__tests__/LeadScoreModelPanel.test.tsx` | 5 | LeadScoreModelPanel · explica o minimo de amostra quando nao existe modelo treinado · mostra versao, acuracia e pesos aprendidos do modelo ativo · dispara o treino e o recalculo pelos hooks … |
-| `src/components/lux/__tests__/LimiteQualificado.test.tsx` | 5 | limite de lead qualificado: fonte única · a fonte vale 60, o mesmo número conferido no banco por scripts/sql/check-perfil-ideal.sql · o marcador e o balão do mapa seguem a fonte · a tabela de automações segue a fonte … |
-| … +205 linhas — lista completa em `context.json` | | |
+| … +206 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4209,6 +4209,7 @@ _nenhum item encontrado_
 | usuario recusou a permissao | `src/lib/push-notifications.ts` |
 | * Estado atual do push neste aparelho (sem pedir permissao). */ | `src/lib/push-notifications.ts` |
 | * Pede permissao, assina e devolve o que precisa ser gravado. Precisa ser | `src/lib/push-notifications.ts` |
+| * Regra de ouro: auditoria não pode impedir o trabalho. Se o registro falhar | `src/lib/registroDeExportacao.ts` |
 | - no maximo 5 envios por carregamento e 1 por segundo, para erro em laco; | `src/lib/reportarErro.ts` |
 | Aqui ficam apenas transformações determinísticas — nada de I/O — para que | `src/lib/sourceQualityReport.ts` |
 | * Proximo vencimento de uma tarefa recorrente a partir da data de referencia. | `src/lib/ta[REDACTED].ts` |
@@ -4295,5 +4296,4 @@ _nenhum item encontrado_
 | 1024)).toFixed(1)} MB (limite ${MAX_AUDIO_BYTES / (1024 * 1024)} MB)`, | `supabase/functions/_shared/conversation-intel-core.ts` |
 | Aceita tanto o header completo quanto apenas o valor bruto. | `supabase/functions/_shared/cookies.ts` |
 | nenhuma funcao do repositorio deve mais usa-lo. O caminho certo e | `supabase/functions/_shared/cors.ts` |
-| `corsPara(req)`, que devolve a origem exata. O objeto fica apenas como valor | `supabase/functions/_shared/cors.ts` |
-| … +365 linhas — lista completa em `context.json` | |
+| … +366 linhas — lista completa em `context.json` | |

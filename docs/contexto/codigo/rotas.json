@@ -653,7 +653,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 443
+   "arquivos_puxados": 444
   },
   {
    "protegida": true,
@@ -1504,7 +1504,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 402
+   "arquivos_puxados": 403
   },
   {
    "protegida": false,
@@ -1928,7 +1928,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 162
+   "arquivos_puxados": 163
   },
   {
    "protegida": false,
@@ -2437,6 +2437,7 @@
     "lixeira_listar",
     "lixeira_restaurar",
     "reatribuir_registros",
+    "registrar_exportacao",
     "submit_survey_response",
     "transferir_propriedade"
    ],
@@ -2451,7 +2452,7 @@
     "group",
     "manager"
    ],
-   "arquivos_puxados": 67
+   "arquivos_puxados": 68
   },
   {
    "id": "automations",
@@ -3129,7 +3130,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 400
+   "arquivos_puxados": 401
   },
   {
    "id": "companies",
@@ -3727,7 +3728,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 400
+   "arquivos_puxados": 401
   },
   {
    "id": "dashboard",
@@ -4325,7 +4326,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 400
+   "arquivos_puxados": 401
   },
   {
    "id": "deals",
@@ -5173,7 +5174,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 400
+   "arquivos_puxados": 401
   },
   {
    "id": "icp",
@@ -6967,7 +6968,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 400
+   "arquivos_puxados": 401
   },
   {
    "id": "suppressions",
@@ -7634,7 +7635,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 400
+   "arquivos_puxados": 401
   }
  ],
  "menu": [

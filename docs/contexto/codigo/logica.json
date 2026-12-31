@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 114,
+ "total": 115,
  "por_camada": {
   "contexts": 3,
   "integrations": 3,
-  "lib": 103,
+  "lib": 104,
   "python": 5
  },
  "arquivos": [
@@ -398,7 +398,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 163,
+   "usado_por": 164,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -479,7 +479,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 89,
+   "usado_por": 90,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -1053,7 +1053,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components/lux",
     "hooks",
@@ -1166,7 +1166,7 @@
     "downloadCsv"
    ],
    "export_default": null,
-   "linhas": 37,
+   "linhas": 51,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1687,7 +1687,7 @@
     "soma"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 188,
    "tabelas": [
     "campaigns",
     "companies",
@@ -2562,6 +2562,32 @@
     "hooks",
     "lib",
     "lib/api"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/registroDeExportacao.ts",
+   "camada": "lib",
+   "exports": [
+    "RegistroDeExportacao",
+    "registrarDownload"
+   ],
+   "export_default": null,
+   "linhas": 46,
+   "tabelas": [],
+   "rpcs": [
+    "registrar_exportacao"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "lib"
    ],
    "coberto_por_testes": 1,
    "orfao": false
