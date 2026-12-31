@@ -593,7 +593,7 @@
    "hooks_exportados": [
     "useAuditLogExport"
    ],
-   "linhas": 159,
+   "linhas": 161,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [

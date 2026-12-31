@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 99,
+ "total": 104,
  "scripts": [
   {
    "arquivo": "scripts/_db-guard.sh",
@@ -106,6 +106,17 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/check-e2e-specs-com-executor.sh",
+   "descricao": "E165 / I07-37. Spec de ponta a ponta que nenhum workflow executa nao prova nada: ela pode",
+   "linhas": 44,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/check-edge-fn-target.sh",
    "descricao": "--------------------------------------------------------------------------- check-edge-fn-target.sh",
    "linhas": 58,
@@ -144,7 +155,7 @@
   {
    "arquivo": "scripts/check-function-grants.sh",
    "descricao": "============================================================================= CI Guard -- Grants de EXECUTE em funcoes do schema public",
-   "linhas": 159,
+   "linhas": 185,
    "env": [],
    "npm_scripts": [
     "test:grants"
@@ -168,10 +179,11 @@
   {
    "arquivo": "scripts/check-functions-orphans.sh",
    "descricao": "--------------------------------------------------------------------------- check-functions-orphans.sh",
-   "linhas": 133,
+   "linhas": 153,
    "env": [],
    "npm_scripts": [],
    "workflows": [
+    "edge-functions-deploy.yml",
     "functions-retirement.yml"
    ],
    "orfao": false
@@ -230,7 +242,7 @@
   {
    "arquivo": "scripts/check-migrations.sh",
    "descricao": "--------------------------------------------------------------------------- check-migrations.sh",
-   "linhas": 228,
+   "linhas": 250,
    "env": [],
    "npm_scripts": [
     "db:lint"
@@ -301,18 +313,19 @@
   {
    "arquivo": "scripts/check-schema-replay-drift.sh",
    "descricao": "--------------------------------------------------------------------------- check-schema-replay-drift.sh",
-   "linhas": 250,
+   "linhas": 305,
    "env": [],
    "npm_scripts": [],
    "workflows": [
-    "db-migrations.yml"
+    "db-migrations.yml",
+    "guarda-producao.yml"
    ],
    "orfao": false
   },
   {
    "arquivo": "scripts/check-security-definer.sh",
    "descricao": "============================================================================= CI Guard — SECURITY DEFINER anti-regression (Rodada #24 hardening)",
-   "linhas": 71,
+   "linhas": 129,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -620,7 +633,7 @@
   {
    "arquivo": "scripts/inventario/crons.mjs",
    "descricao": "Leitura dos agendamentos `pg_cron` declarados nas migrations (etapas 147/148). Por que existe: os agendamentos vivem DENTRO do banco, e `cron.schedule` e",
-   "linhas": 170,
+   "linhas": 215,
    "env": [],
    "npm_scripts": [
     "inventario:crons",
@@ -631,8 +644,8 @@
   },
   {
    "arquivo": "scripts/inventario/gerar-crons.mjs",
-   "descricao": "Gera `inventario/estado/crons.json`: os agendamentos pg_cron que as migrations declaram, com o estado liquido depois de aplicar schedule/unschedule na ordem",
-   "linhas": 59,
+   "descricao": "Gera `inventario/estado/crons.json`: os agendamentos pg_cron que as migrations declaram, com o estado liquido depois de aplicar schedule/unschedule/alter_job",
+   "linhas": 71,
    "env": [],
    "npm_scripts": [
     "inventario:crons",
@@ -860,6 +873,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/sql/check-api-publica-lixeira.sql",
+   "descricao": null,
+   "linhas": 119,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/sql/check-audit-trail-readers.sql",
    "descricao": null,
    "linhas": 146,
@@ -880,7 +902,7 @@
   {
    "arquivo": "scripts/sql/check-auth-gates.sql",
    "descricao": null,
-   "linhas": 2229,
+   "linhas": 2604,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -905,6 +927,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/sql/check-aviso-rotina.sql",
+   "descricao": null,
+   "linhas": 86,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/sql/check-chave-hubspot.sql",
    "descricao": null,
    "linhas": 101,
@@ -921,6 +952,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/check-empresa-obrigatoria.sql",
+   "descricao": null,
+   "linhas": 29,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/sql/check-funil.sql",
@@ -975,6 +1015,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/sql/check-registro-de-exportacao.sql",
+   "descricao": null,
+   "linhas": 52,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/sql/check-view-security-definer.sql",

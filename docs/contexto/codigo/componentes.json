@@ -523,7 +523,7 @@
     "MfaEnrollmentGate"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 84,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth"
@@ -750,7 +750,7 @@
     "CampaignMessagesDrawer"
    ],
    "export_default": null,
-   "linhas": 252,
+   "linhas": 254,
    "dominio": "components/lux",
    "hooks_locais": [
     "useCampaignMessages"
@@ -3534,7 +3534,7 @@
     "NotificationsPanel"
    ],
    "export_default": null,
-   "linhas": 349,
+   "linhas": 350,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",
@@ -4017,7 +4017,7 @@
     "ScrapeResultsView"
    ],
    "export_default": null,
-   "linhas": 584,
+   "linhas": 588,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",

@@ -557,6 +557,7 @@
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
+    "registrar_exportacao",
     "request_account_deletion",
     "restos_de_empresa_apagada",
     "revoke_my_session",
@@ -652,7 +653,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 442
+   "arquivos_puxados": 443
   },
   {
    "protegida": true,
@@ -743,7 +744,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -1417,6 +1418,7 @@
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
+    "registrar_exportacao",
     "request_account_deletion",
     "restos_de_empresa_apagada",
     "revoke_my_session",
@@ -1502,7 +1504,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 401
+   "arquivos_puxados": 402
   },
   {
    "protegida": false,
@@ -1556,7 +1558,7 @@
     "main",
     "separator"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 39
   },
   {
    "protegida": false,
@@ -1891,6 +1893,7 @@
     "read_client_error_summary",
     "read_login_attempts",
     "reatribuir_registros",
+    "registrar_exportacao",
     "replay_dead_letter",
     "replay_dead_letter_batch",
     "reset_circuit_breaker",
@@ -1925,7 +1928,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 158
+   "arquivos_puxados": 162
   },
   {
    "protegida": false,
@@ -1985,7 +1988,7 @@
     "main",
     "status"
    ],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 14
   },
   {
    "protegida": true,
@@ -2076,7 +2079,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -2217,7 +2220,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 19
   }
  ],
  "rotas_http_backend": [],
@@ -2300,7 +2303,7 @@
     "agent",
     "user"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 21
   },
   {
    "id": "analytics",
@@ -2448,7 +2451,7 @@
     "group",
     "manager"
    ],
-   "arquivos_puxados": 66
+   "arquivos_puxados": 67
   },
   {
    "id": "automations",
@@ -2528,7 +2531,7 @@
    ],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 27
   },
   {
    "id": "campaigns",
@@ -3040,6 +3043,7 @@
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
+    "registrar_exportacao",
     "request_account_deletion",
     "restos_de_empresa_apagada",
     "revoke_my_session",
@@ -3125,7 +3129,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 399
+   "arquivos_puxados": 400
   },
   {
    "id": "companies",
@@ -3637,6 +3641,7 @@
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
+    "registrar_exportacao",
     "request_account_deletion",
     "restos_de_empresa_apagada",
     "revoke_my_session",
@@ -3722,7 +3727,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 399
+   "arquivos_puxados": 400
   },
   {
    "id": "dashboard",
@@ -4234,6 +4239,7 @@
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
+    "registrar_exportacao",
     "request_account_deletion",
     "restos_de_empresa_apagada",
     "revoke_my_session",
@@ -4319,7 +4325,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 399
+   "arquivos_puxados": 400
   },
   {
    "id": "deals",
@@ -4488,7 +4494,7 @@
     "img",
     "manager"
    ],
-   "arquivos_puxados": 73
+   "arquivos_puxados": 74
   },
   {
    "id": "espelho",
@@ -4569,7 +4575,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 20
   },
   {
    "id": "gmaps",
@@ -5081,6 +5087,7 @@
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
+    "registrar_exportacao",
     "request_account_deletion",
     "restos_de_empresa_apagada",
     "revoke_my_session",
@@ -5166,7 +5173,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 399
+   "arquivos_puxados": 400
   },
   {
    "id": "icp",
@@ -5251,7 +5258,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 32
   },
   {
    "id": "integrations",
@@ -5387,7 +5394,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 68
+   "arquivos_puxados": 69
   },
   {
    "id": "intent",
@@ -5482,7 +5489,7 @@
     "CTO",
     "combobox"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 36
   },
   {
    "id": "lusha",
@@ -5594,6 +5601,7 @@
     "lixeira_restaurar",
     "org_credit_budget_status",
     "reatribuir_registros",
+    "registrar_exportacao",
     "set_org_credit_budget",
     "transferir_propriedade"
    ],
@@ -5623,7 +5631,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 74
+   "arquivos_puxados": 77
   },
   {
    "id": "map",
@@ -5651,15 +5659,17 @@
    "rpcs": [
     "lixeira_excluir_definitivo",
     "lixeira_listar",
-    "lixeira_restaurar"
+    "lixeira_restaurar",
+    "registrar_exportacao"
    ],
    "edges": [
+    "error-report",
     "gmaps-proxy"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 29
   },
   {
    "id": "monitoring",
@@ -5757,7 +5767,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 21
   },
   {
    "id": "org-violations",
@@ -5841,7 +5851,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "id": "organizations",
@@ -5922,10 +5932,12 @@
     "lixeira_listar",
     "lixeira_restaurar",
     "reatribuir_registros",
+    "registrar_exportacao",
     "transferir_propriedade"
    ],
    "edges": [
-    "campaign-dispatch"
+    "campaign-dispatch",
+    "error-report"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -5933,7 +5945,7 @@
     "admin",
     "button"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 51
   },
   {
    "id": "recycle-bin",
@@ -5959,7 +5971,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 13
   },
   {
    "id": "rls-discovery",
@@ -6027,12 +6039,18 @@
     "default_role_permissions",
     "excluir_workspace",
     "has_role",
+    "lixeira_excluir_definitivo",
+    "lixeira_listar",
+    "lixeira_restaurar",
     "pg_catalog_rls_tables",
     "pg_columns_for_insert",
     "reatribuir_registros",
+    "registrar_exportacao",
     "transferir_propriedade"
    ],
-   "edges": [],
+   "edges": [
+    "error-report"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
@@ -6041,7 +6059,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 31
   },
   {
    "id": "scrape-results",
@@ -6121,9 +6139,11 @@
     "lixeira_listar",
     "lixeira_restaurar",
     "reatribuir_registros",
+    "registrar_exportacao",
     "transferir_propriedade"
    ],
    "edges": [
+    "error-report",
     "export-scrape-job"
    ],
    "canais_realtime": [
@@ -6135,7 +6155,7 @@
     "button",
     "manager"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 31
   },
   {
    "id": "settings",
@@ -6317,6 +6337,7 @@
     "reatribuir_registros",
     "refresh_next_best_actions",
     "refresh_org_scores",
+    "registrar_exportacao",
     "request_account_deletion",
     "restos_de_empresa_apagada",
     "revoke_my_session",
@@ -6348,7 +6369,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 98
+   "arquivos_puxados": 99
   },
   {
    "id": "stakeholders",
@@ -6860,6 +6881,7 @@
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
+    "registrar_exportacao",
     "request_account_deletion",
     "restos_de_empresa_apagada",
     "revoke_my_session",
@@ -6945,7 +6967,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 399
+   "arquivos_puxados": 400
   },
   {
    "id": "suppressions",
@@ -7014,7 +7036,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 20
   },
   {
    "id": "workflows",
@@ -7526,6 +7548,7 @@
     "record_org_violation",
     "refresh_next_best_actions",
     "refresh_org_scores",
+    "registrar_exportacao",
     "request_account_deletion",
     "restos_de_empresa_apagada",
     "revoke_my_session",
@@ -7611,7 +7634,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 399
+   "arquivos_puxados": 400
   }
  ],
  "menu": [

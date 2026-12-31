@@ -782,6 +782,7 @@
    "src/integrations/supabase/types.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/mensagensDeErro.ts",
+   "src/lib/registrarExportacao.ts",
    "src/lib/write-guard.ts"
   ],
   "src/components/lux/SeloVisibilidade.tsx": [
@@ -1083,7 +1084,8 @@
   "src/components/lux/auth/MfaEnrollmentGate.tsx": [
    "src/components/lux/settings/MFASetup.tsx",
    "src/components/ui/button.tsx",
-   "src/contexts/auth-context.ts"
+   "src/contexts/auth-context.ts",
+   "src/lib/mfa-policy.ts"
   ],
   "src/components/lux/auth/PasswordInput.tsx": [
    "src/components/ui/input.tsx",
@@ -1166,7 +1168,8 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useCampaignMessages.ts",
    "src/integrations/supabase/types.ts",
-   "src/lib/exportCSV.ts"
+   "src/lib/exportCSV.ts",
+   "src/lib/registrarExportacao.ts"
   ],
   "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx": [
    "src/components/lux/DataError.tsx",
@@ -2915,7 +2918,8 @@
    "src/contexts/active-org-context.ts",
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/exportCSV.ts"
+   "src/lib/exportCSV.ts",
+   "src/lib/registrarExportacao.ts"
   ],
   "src/hooks/useAuditLogStreams.ts": [
    "src/contexts/active-org-context.ts",
@@ -3503,7 +3507,9 @@
    "src/lib/write-guard.ts"
   ],
   "src/lib/api/gmaps.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/csv-import.ts",
+   "src/lib/registrarExportacao.ts"
   ],
   "src/lib/api/workflows.ts": [
    "src/integrations/supabase/client.ts",
@@ -3553,6 +3559,9 @@
    "src/integrations/supabase/withOrg.ts",
    "src/lib/xlsx.ts"
   ],
+  "src/lib/exportCSV.ts": [
+   "src/lib/registrarExportacao.ts"
+  ],
   "src/lib/exportRLSReport.ts": [
    "src/lib/exportCSV.ts"
   ],
@@ -3560,7 +3569,8 @@
    "src/lib/consoleDeErro.ts"
   ],
   "src/lib/jobReportCsv.ts": [
-   "src/lib/exportCSV.ts"
+   "src/lib/exportCSV.ts",
+   "src/lib/registrarExportacao.ts"
   ],
   "src/lib/lusha/departmentMap.ts": [
    "src/lib/lusha/departmentMap.data.ts"
@@ -3587,6 +3597,9 @@
   "src/lib/mcp/tools/list-scrape-jobs.ts": [
    "src/lib/mcp/supabase.ts"
   ],
+  "src/lib/mensagensDeErro.ts": [
+   "src/lib/mfa-policy.ts"
+  ],
   "src/lib/orgErrorHandler.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
@@ -3597,6 +3610,11 @@
   "src/lib/ranking.ts": [
    "src/hooks/useLeaderboard.ts",
    "src/lib/money.ts"
+  ],
+  "src/lib/registrarExportacao.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/withOrg.ts",
+   "src/lib/reportarErroNoNavegador.ts"
   ],
   "src/lib/reportarErroNoNavegador.ts": [
    "src/lib/reportarErro.ts"

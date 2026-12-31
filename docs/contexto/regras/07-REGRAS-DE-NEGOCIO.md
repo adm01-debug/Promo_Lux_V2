@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce73b7a3d9` · branch `main` · 2026-12-31 10:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `898e3d3ea3` · branch `main` · 2026-12-31 11:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -167,6 +167,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `web_scrape_dead_letter` | web_scrape_dl_org_select | SELECT | authenticated | permissive | `public.is_org_member(organization_id, auth.uid())` |  |
 | `robots_cache` | robots_cache_read_all | SELECT | authenticated | permissive | `true` |  |
 | `pg_net_health_snapshots` | admins read pg_net snapshots | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `instagram_scrape_queue` | org members read ig queue | SELECT | authenticated | permissive | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |  |
 | `instagram_scrape_results` | org members read ig results | SELECT | authenticated | permissive | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |  |
 | `instagram_scrape_dead_letter` | org members read ig dlq | SELECT | authenticated | permissive | `organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())` |  |
 | `qa_test_runs` | qa_runs_read_authenticated | SELECT | authenticated | permissive | `true` |  |
@@ -310,7 +311,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `vault_cookie_snapshots` | vault_cookie_snapshots_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | `mirror_suppliers` | mirror_suppliers_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | `mirror_carriers` | mirror_carriers_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
-| `mirror_contacts` | mirror_contacts_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | … +130 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
@@ -408,7 +408,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `notifications` | `created_at` | default now() |
 | `notifications` | `user_id` | default auth.uid(); FK → users.id ON DELETE CASCADE |
 | `notifications` | `organization_id` | default public.default_org_for_current_user() |
-| `notifications` | `(tabela)` | constraint notifications_type_check CHECK (type = ANY (ARRAY['system','signal','scrape','enrichment','discovery']::text[])) |
+| `notifications` | `(tabela)` | constraint notifications_type_check CHECK (type IN ('system', 'signal', 'scrape', 'enrichment', 'discovery', 'task_due')) |
 | `intent_signals` | `id` | PK; default gen_random_uuid() |
 | `intent_signals` | `company_id` | FK → companies.id ON DELETE CASCADE |
 | `intent_signals` | `company_name` | obrigatório |
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `campaign_replies` | `provider` | obrigatório |
 | `campaign_replies` | `provider_message_id` | obrigatório |
 | `campaign_replies` | `received_at` | obrigatório |
-| … +1159 linhas — lista completa em `context.json` | | |
+| … +1162 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -989,6 +989,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `contar_registros_do_membro` | sem sessao | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
 | `contar_registros_do_membro` | somente admin da organizacao pode contar registros de um membro | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
 | `guard_dono_da_organizacao` | o dono da organizacao so muda pela rotina transferir_propriedade | `supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql` |
+| `exigir_aal2_admin` | segundo fator obrigatorio para administradores | `supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql` |
+| `exige_empresa` | registro sem empresa em % | `supabase/migrations/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.sql` |
+| `registrar_exportacao` | sem acesso a esta empresa | `supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql` |
 | `read_login_attempts` | sem sessao | `supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql` |
 | `read_login_attempts` | apenas admin da organizacao pode ler tentativas de login | `supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql` |
 | `admin_apagar_novidade` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
@@ -1051,7 +1054,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `message_channel_save` | token do provedor e obrigatorio na criacao | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 | `message_channel_save` | canal inexistente | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 | `message_channel_save` | apenas manager/admin altera canal | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
-| `public_api_list` | recurso nao permitido na API publica: % | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 | `reatribuir_registros` | sem sessao | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 | `reatribuir_registros` | somente admin da organizacao pode reatribuir registros | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 | `reatribuir_registros` | origem e destino sao o mesmo usuario | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
@@ -1090,6 +1092,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `treinar_lead_score_modelo` | Proibido: treinar_lead_score_modelo exige admin da organizacao ou service_role | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 | `treinar_lead_score_modelo` | Amostra insuficiente para treinar: % ganho(s) e % perdido(s); minimo de 5 de cada | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 | `treinar_lead_score_modelo` | Sinais sem variancia na amostra: modelo nao treinado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `public_api_list` | recurso nao permitido na API publica: % | `supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2065,8 +2068,8 @@ _nenhum item encontrado_
 | View | SELECT |
 |---|---|
 | `oracle_v2_health` | `SELECT organization_id, source, count(*) FILTER (WHERE created_at >= now() - interval '24 hours') AS events_24h, count(*) FILTER (WHERE status = 'error' AND created_at >= now() - interval '24 hours') AS errors_24h, count(*) FILTER (WHERE status = 'success' AND created_at >= now() - interval '24 hour …` |
-| `v_sec_definer_anon_grants` | `SELECT n.nspname AS schema_name, p.proname AS function_name, pg_get_function_identity_arguments(p.oid) AS function_args, r.rolname AS grantee_role, 'EXECUTE'::text AS privilege_type, CASE WHEN (r.rolname = 'anon'::name) THEN 'CRITICO'::text WHEN ((r.rolname = 'authenticated'::name) AND p.prosecdef) …` |
-| `v_extensions_audit` | `SELECT e.extname AS extension_name, n.nspname AS "current_schema", e.extversion AS version, CASE n.nspname WHEN 'public'::name THEN 'EM PUBLIC: candidata a migracao para extensions'::text WHEN 'extensions'::name THEN 'OK: ja no schema correto'::text ELSE 'OK: outro schema'::text END AS status, CASE …` |
+| `v_sec_definer_anon_grants` | `SELECT n.nspname AS schema_name, p.proname AS function_name, pg_get_function_identity_arguments(p.oid) AS function_args, r.rolname AS grantee_role, 'EXECUTE'::text AS privilege_type, CASE WHEN r.rolname = 'anon'::name THEN '?? CR�TICO'::text WHEN r.rolname = 'authenticated'::name AND p.prosecdef THE …` |
+| `v_extensions_audit` | `SELECT e.extname AS extension_name, n.nspname AS "current_schema", e.extversion AS version, CASE n.nspname WHEN 'public'::name THEN '?? Em public - candidata � migra��o para extensions'::text WHEN 'extensions'::name THEN '? J� no schema correto'::text ELSE '?? Outro schema - OK'::text END AS status, …` |
 | `deal_lost_reason_stats` | `SELECT d.organization_id, r.id AS lost_reason_id, r.label, r.category, COUNT(*)::int AS deal_count, COALESCE(SUM(d.value), 0) AS total_value FROM public.deals d JOIN public.deal_lost_reasons r ON r.id = d.lost_reason_id JOIN public.deal_stages s ON s.id = d.stage_id AND s.type = 'lost' GROUP BY d.or …` |
 | `sales_goal_progress` | `SELECT q.* FROM ( SELECT g.id AS goal_id, g.organization_id, g.owner_id, g.period, g.period_start, g.metric, g.target, CASE g.metric WHEN 'won_value'::text THEN COALESCE(w.total_value, (0)::numeric) WHEN 'won_deals'::text THEN COALESCE(w.deal_count, (0)::numeric) WHEN 'activities'::text THEN COALESC …` |
 | `sales_goals_detailed` | `SELECT p.goal_id, p.organization_id, p.owner_id, p.period, p.period_start, p.metric, p.target, p.achieved, p.pct, pr.full_name AS owner_name, g.created_at, g.updated_at, p.achieved_by_currency FROM ((sales_goal_progress p JOIN sales_goals g ON ((g.id = p.goal_id))) LEFT JOIN profiles pr ON ((pr.id = …` |
@@ -3097,6 +3100,15 @@ _nenhum item encontrado_
 | `(v_window + interval '1 hour');` | `supabase/migrations/20261223210000_quota_api_publica_por_plano_g4.sql` |
 | `and n.created_at > now() - interval '12 hours'` | `supabase/migrations/20261227134009_cron_parado_sem_alarme_falso_e037.sql` |
 | `(v_window + interval '1 hour');` | `supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql` |
+| `and x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'` | `supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql` |
+| `interval '1 hour' as silencio,` | `supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql` |
+| `interval '12 hours',` | `supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql` |
+| `max(created) + interval '2 seconds' as ate` | `supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql` |
+| `select min(created) - interval '10 seconds' as de,` | `supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql` |
+| `where a.response_created > now() - interval '15 minutes'` | `supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql` |
+| `where created_at < now() - interval '7 days';` | `supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql` |
+| `where r.created > now() - interval '60 minutes'` | `supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql` |
+| `where response_created < now() - interval '7 days';` | `supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql` |
 | `_subject_user_id, _legal_basis, _notes, now() + interval '30 days',` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 | `and n.created_at > now() - interval '1 hour'` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 | `max(created) + interval '2 seconds' as ate` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
@@ -3577,7 +3589,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4155 testes em 501 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4170 testes em 505 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3669,6 +3681,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAuditTrail.test.ts` | 12 | fetchAuditTrail · lê pelo leitor mascarado com a organização ativa · pagina via _limit/_offset a partir de page/pageSize (1-indexada) · envia o período como timestamps ISO inclusivos … |
 | `src/hooks/__tests__/useRealtimeCompanies.test.ts` | 12 | useRealtimeCompanies · uses private channel name scoped to org id · declara o canal como privado de verdade (config.private) · applies organization_id filter in subscription config … |
 | `src/lib/__tests__/exportCSV.test.ts` | 12 | sanitizeCell · prefixes formula injection with a quote · does not corrupt legitimate negative numbers · still blocks a non-numeric string that merely starts with - … |
+| `src/lib/__tests__/mensagensDeErro.test.ts` | 12 | tradução de erro técnico · traduz as recusas mais comuns do banco · recusa de segundo fator usa o mesmo aviso do portão de cadastro · traduz falta de permissão sem citar tabela nem política … |
 | `supabase/functions/workflow-engine/__tests__/agenda.test.ts` | 12 | janela do workflow · sem schedule_minutes no config usa 6 horas · schedule_minutes 0 e manual · respeita o valor configurado e descarta valores invalidos … |
 | `e2e/auth.spec.ts` | 11 | Auth — Login Page · renders login card with brand and core elements · renders both Entrar and Criar Conta tabs · toggles password visibility … |
 | `e2e/rls-guarantees.spec.ts` | 11 | RLS — leitura anônima bloqueada em tabelas multi-tenant · anon não lê linhas de  · RLS — leitura anônima bloqueada em tabelas isentas sensíveis · anon não lê linhas de  … |
@@ -3677,7 +3690,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/contentRecommendation.test.ts` | 11 | faixaDaEtapa · usa o estado terminal da etapa antes da probabilidade · fatia o funil aberto pela probabilidade · trata probabilidade ausente como abertura … |
 | `src/lib/__tests__/edgeFunctionError.test.ts` | 11 | motivoDaFalhaDaEdge · lê o motivo do corpo da resposta · não consome o corpo original (usa clone) · devolve null quando o corpo não é JSON … |
 | `src/lib/__tests__/geo.test.ts` | 11 | distanciaKm · é zero para o mesmo ponto · acerta São Paulo ↔ Rio de Janeiro (~357 km) · acerta São Paulo ↔ Brasília (~870 km) … |
-| `src/lib/__tests__/mensagensDeErro.test.ts` | 11 | tradução de erro técnico · traduz as recusas mais comuns do banco · traduz falta de permissão sem citar tabela nem política · traduz sessão expirada e credencial errada … |
 | `src/lib/__tests__/money.test.ts` | 11 | money — totais por moeda (etapa 120) · agrupa os valores por moeda em vez de somar tudo num número só · trata moeda ausente ou em branco como BRL e valor inválido como zero · formata cada total com o símbolo da própria moeda … |
 | `supabase/functions/_shared/__tests__/contrato-em-todo-endpoint.test.ts` | 11 | catraca de validação de contrato · o repositório ainda tem endpoints lendo corpo (sanidade da varredura) · todo endpoint que lê corpo valida pela camada ou está na lista de pendentes · a lista de pendentes não cita endpoint já resolvido … |
 | `supabase/functions/_shared/__tests__/cors.test.ts` | 11 | corsPara: origem por requisicao · devolve a origem exata quando ela e legitima · cai para a origem canonica quando a origem e estranha · nunca devolve curinga … |
@@ -3688,6 +3700,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/workflow-phases.test.ts` | 11 | declaredPhases · devolve vazio para steps ausente, nulo ou nao-array · ignora entradas sem phase ou com phase nao-string · coleta as fases declaradas … |
 | `supabase/functions/lusha-reveal/__tests__/resposta-da-lusha.test.ts` | 11 | contrato da resposta da Lusha (V2 Person) · mapeia a resposta completa de um decisor · contato com erro entra na lista só com o motivo, sem derrubar os outros · erro só com código usa o código; erro vazio vira reveal_failed … |
 | `supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts` | 11 | webhook-dispatcher: decisão depois da resposta · 200 encerra como entregue · %i desiste na primeira, sem abrir o disjuntor · 429 tenta de novo com o dobro da espera (5 min em vez de 1) … |
+| `scripts/inventario/crons.unit.mjs` | 10 | le cron.schedule escrito em varias linhas (o falso negativo da auditoria) · ignora cron.schedule citado em comentario · resolve unschedule por variavel a partir do predicado jobname · resolve unschedule em laco com jobname in (...) … |
 | `src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx` | 10 | telas de lista mostram falha em vez de vazio (A-096 / etapa 46) · lixeira: falha do banco aparece no lugar do spinner · lixeira: o aviso oferece tentar de novo · chaves de API: erro n?o deixa a tela como se n?o houvesse chave … |
 | `src/components/lux/lusha/StatusBadge.test.tsx` | 10 | StatusBadge — contrato visual (R34) · renderiza status  · cobre exatamente as 9 chaves conhecidas do map · agrupa todos os estados error* sob label  … |
 | `src/hooks/__tests__/useLushaNotifPrefs.test.ts` | 10 | useLushaNotifPrefs (E051) · grava na conta sem apagar as outras chaves e rele em outra montagem · migra o valor antigo do navegador uma unica vez · o que esta na conta vence o que sobrou no navegador … |
@@ -3727,7 +3740,6 @@ _nenhum item encontrado_
 | `supabase/functions/calendar-sync/__tests__/decisao.test.ts` | 9 | sem mudanca dos dois lados nao empurra nem aceita · tarefa alterada vai para o provedor · evento alterado volta para a tarefa · os dois mudaram: vence o lado alterado por ultimo … |
 | `supabase/functions/lusha-reveal/__tests__/corpo-validado.test.ts` | 9 | corpo do lusha-reveal · valida por esquema, pela camada de contrato · corpo que nao e JSON vira resposta de erro, e nao 500 · recusa antes de chamar a Lusha (nao gasta credito com corpo invalido) … |
 | `supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts` | 9 | public-api: erro de banco nao vaza para o cliente · nenhuma resposta devolve error.message no corpo · usa o helper que troca o detalhe por texto seguro · o corpo do cliente vem do formato unico de erro … |
-| `scripts/inventario/crons.unit.mjs` | 8 | le cron.schedule escrito em varias linhas (o falso negativo da auditoria) · ignora cron.schedule citado em comentario · resolve unschedule por variavel a partir do predicado jobname · resolve unschedule em laco com jobname in (...) … |
 | `scripts/inventario/producao-x-main.unit.mjs` | 8 | migrations iguais em número e nome -> sem problema · acusa os dois sentidos e o nome trocado · número repetido e nome fora do padrão não passam calados · leitura vazia nunca vira  … |
 | `src/__tests__/cabecalhos-de-seguranca.test.ts` | 8 | cabeçalhos de segurança do site (A-012) · serve a política de conteúdo como cabeçalho HTTP · barra o site dentro de outro site · não libera script embutido nem os domínios da Lovable (morta) … |
 | `src/components/lux/__tests__/CompanyTable.test.tsx` | 8 | CompanyTable — Virtualized list · renders Score IPC header · renders company names · applies correct score color classes … |
@@ -3881,7 +3893,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/ContagensDeFiltros.test.tsx` | 5 | A-106 — contagens dos filtros vêm do banco · lerContagens converte o jsonb da RPC e tolera chave faltando · painel de filtros mostra a contagem do banco, sem depender das linhas carregadas · funil usa a contagem por estágio do banco … |
 | `src/components/lux/__tests__/LeadScoreModelPanel.test.tsx` | 5 | LeadScoreModelPanel · explica o minimo de amostra quando nao existe modelo treinado · mostra versao, acuracia e pesos aprendidos do modelo ativo · dispara o treino e o recalculo pelos hooks … |
 | `src/components/lux/__tests__/LimiteQualificado.test.tsx` | 5 | limite de lead qualificado: fonte única · a fonte vale 60, o mesmo número conferido no banco por scripts/sql/check-perfil-ideal.sql · o marcador e o balão do mapa seguem a fonte · a tabela de automações segue a fonte … |
-| … +201 linhas — lista completa em `context.json` | | |
+| … +205 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

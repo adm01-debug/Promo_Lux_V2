@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1376)",
-   "SQL (562)",
+   "TypeScript (1381)",
+   "SQL (588)",
    "Markdown (170)",
    "JSON (42)",
    "JavaScript (40)",
-   "Shell (33)",
+   "Shell (34)",
    "YAML (20)",
    "Python (7)"
   ],
@@ -234,6 +234,7 @@
     "scripts/check-anon-grants.sh",
     "scripts/check-audit-triggers.sh",
     "scripts/check-auth-grants.sh",
+    "scripts/check-e2e-specs-com-executor.sh",
     "scripts/check-encoding.sh",
     "scripts/check-function-grants.sh",
     "scripts/check-hardcoded-secrets.sh",
@@ -436,6 +437,7 @@
    "scripts_usados": [
     "scripts/check-edge-fn-target.sh",
     "scripts/check-functions-lint.sh",
+    "scripts/check-functions-orphans.sh",
     "scripts/check-no-secret-echo.sh"
    ],
    "npm_scripts": [],
@@ -461,6 +463,7 @@
    "branches": [],
    "jobs": [
     "deno-edge-tests",
+    "escopo-rls",
     "rls-tests"
    ],
    "permissoes": [],
@@ -550,13 +553,16 @@
    "permissoes": [
     "contents: read"
    ],
-   "scripts_usados": [],
+   "scripts_usados": [
+    "scripts/check-schema-replay-drift.sh"
+   ],
    "npm_scripts": [],
    "secrets": [
     "SUPABASE_DB_URL"
    ],
    "actions": [
-    "actions/checkout"
+    "actions/checkout",
+    "supabase/setup-cli"
    ]
   },
   {
@@ -717,7 +723,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 174
+   "linhas": 186
   },
   {
    "arquivo": "CLAUDE.md",
@@ -842,7 +848,7 @@
   {
    "arquivo": "docs/auth.md",
    "titulo": "Estratégia de Autenticação — LUX IA",
-   "linhas": 71
+   "linhas": 81
   },
   {
    "arquivo": "docs/contrato-de-entrada.md",
@@ -1249,6 +1255,10 @@
    },
    {
     "host": "exemplo.invalido",
+    "arquivos": 2
+   },
+   {
+    "host": "exemplo.local",
     "arquivos": 2
    },
    {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ce73b7a3d97f5215ca3fb112cd89fa6177de4706",
+  "sha": "898e3d3ea3e9733e1f988e6c9dca742f4a674ff4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 10:42 UTC",
-  "files_total": 2309,
-  "code_files": 1988,
-  "code_lines": 283840
+  "generated_at": "2026-12-31 11:09 UTC",
+  "files_total": 2342,
+  "code_files": 2019,
+  "code_lines": 286700
  },
  "version": "1.3.2",
- "facts_hash": "554378eae5a13ab0",
+ "facts_hash": "60ac78ac6cf5a1cc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,8 +306,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 883,
-   ".sql": 562,
+   ".ts": 888,
+   ".sql": 588,
    ".tsx": 493,
    ".mjs": 37,
    ".py": 7,
@@ -1647,7 +1647,7 @@
      }
     ],
     "constraints": [
-     "constraint notifications_type_check CHECK (type = ANY (ARRAY['system','signal','scrape','enrichment','discovery']::text[]))"
+     "constraint notifications_type_check CHECK (type IN ('system', 'signal', 'scrape', 'enrichment', 'discovery', 'task_due'))"
     ],
     "src": "supabase/migrations/20260330103933_75d0c0e8-bff6-4ebe-9593-0d6ee62a418a.sql",
     "comment": "Aviso dentro do produto para uma pessoa (tipo, titulo, mensagem e se ja foi lido).",
@@ -14844,6 +14844,42 @@
     "comment": "R1.7: recorte da auditoria de um workspace excluido por excluir_workspace(). audit_logs e append-only e e expurgada para a FK nao travar o DELETE; este arquivo e a trilha que sobra. Leitura apenas por service_role (governanca).",
     "origin": "migration"
    },
+   "cron_http_pedidos": {
+    "columns": [
+     {
+      "name": "request_id",
+      "type": "bigint primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql"
+     },
+     {
+      "name": "jobid",
+      "type": "bigint",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql"
+     },
+     {
+      "name": "jobname",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+    "comment": "E132: numero do pedido HTTP de cada rotina agendada (7 dias), para ligar a resposta a quem pediu.",
+    "origin": "migration"
+   },
    "consentimento_atual": {
     "columns": [
      {
@@ -17355,6 +17391,16 @@
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "",
     "src": "supabase/migrations/20260722115903_e036397e-e483-46f6-8d8d-00fc632767e0.sql"
+   },
+   {
+    "name": "org members read ig queue",
+    "table": "instagram_scrape_queue",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20260723105701_8063c052-209d-42e5-a34b-bd3c0f8427a5.sql"
    },
    {
     "name": "org members read ig results",
@@ -20030,21 +20076,21 @@
     "name": "Users can insert automation steps for their organization",
     "table": "automation_steps",
     "cmd": "INSERT",
-    "roles": "public",
+    "roles": "authenticated",
     "mode": "permissive",
     "using": "",
-    "check": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "check": "organization_id IN (SELECT organization_members.organization_id FROM public.organization_members WHERE organization_members.user_id = (SELECT auth.uid()))",
+    "src": "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql"
    },
    {
     "name": "Users can update automation steps for their organization",
     "table": "automation_steps",
     "cmd": "UPDATE",
-    "roles": "public",
+    "roles": "authenticated",
     "mode": "permissive",
-    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "using": "organization_id IN (SELECT organization_members.organization_id FROM public.organization_members WHERE organization_members.user_id = (SELECT auth.uid()))",
+    "check": "organization_id IN (SELECT organization_members.organization_id FROM public.organization_members WHERE organization_members.user_id = (SELECT auth.uid()))",
+    "src": "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql"
    },
    {
     "name": "Users can delete automation steps for their organization",
@@ -20052,19 +20098,9 @@
     "cmd": "DELETE",
     "roles": "public",
     "mode": "permissive",
-    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
+    "using": "organization_id IN (SELECT organization_members.organization_id FROM public.organization_members WHERE organization_members.user_id = (SELECT auth.uid()))",
     "check": "",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
-   },
-   {
-    "name": "org members read ig queue",
-    "table": "instagram_scrape_queue",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql"
    },
    {
     "name": "org members write ig queue",
@@ -20073,8 +20109,8 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "",
-    "check": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "check": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = (SELECT auth.uid()))",
+    "src": "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql"
    },
    {
     "name": "org members update ig queue",
@@ -20082,9 +20118,9 @@
     "cmd": "UPDATE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
+    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = (SELECT auth.uid()))",
     "check": "",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql"
    },
    {
     "name": "org members delete ig queue",
@@ -20092,9 +20128,9 @@
     "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
+    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = (SELECT auth.uid()))",
     "check": "",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql"
    }
   ],
   "triggers": [
@@ -24600,10 +24636,10 @@
     ]
    },
    "public_api_list": {
-    "args": "_key_hash text, _table_name text, _limit integer DEFAULT 50, _offset integer DEFAULT 0, _name text DEFAULT NULL::text, _sector text DEFAULT NULL::text",
-    "returns": "json",
+    "args": "_key_hash TEXT, _table_name TEXT, _limit INTEGER DEFAULT 50, _offset INTEGER DEFAULT 0, _name TEXT DEFAULT NULL, _sector TEXT DEFAULT NULL",
+    "returns": "JSON",
     "lang": "plpgsql",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql",
+    "src": "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_auth RECORD; v_limit INTEGER := greatest(coalesce(_limit, 50), 1); v_offset INTEGER := greatest(coalesce(_offset, 0), 0); v_where TEXT; v_items JSON; v_total BIGINT; BEGIN PERFORM set_config('TimeZone', 'UTC', true); IF _table_name IS NULL OR _table_name NOT IN ('companies', 'deals', 'stakeholders') THEN RAISE EXCEPTION 'recurso nao permitido na API publica: %', _table_name; END IF; SELECT * INTO v_auth FROM public.authenticate_api_key(_key_hash, 600); IF v_auth.key_id IS NULL THEN RETURN json_build_object('status', 401); END IF; IF v_auth.allowed IS NOT TRUE THEN RETURN json_build_object( 'status', 429, 'current_count', v_auth.current_count, 'reset_at', v_auth.reset_at ); END IF; …",
@@ -27059,6 +27095,25 @@
     "raises": [],
     "tables": []
    },
+   "read_login_attempts": {
+    "args": "_org_id uuid, _horas integer DEFAULT 168, _resultado text DEFAULT NULL::text, _limite integer DEFAULT 200",
+    "returns": "TABLE(id uuid, criado_em timestamp with time zone, ultima_em timestamp with time zone, email text, conta_existe boolean, ip text, user_agent text, metodo text, resultado text, repeticoes integer, total_sucesso bigint, total_falha bigint, total_bloqueado bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_plataforma boolean; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'sem sessao' USING ERRCODE = '42501'; END IF; IF NOT public.has_org_role(_org_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'apenas admin da organizacao pode ler tentativas de login' USING ERRCODE = '42501'; END IF; v_plataforma := public.has_role(auth.uid(), 'admin'::public.app_role); RETURN QUERY WITH visiveis AS ( SELECT a.* FROM public.login_attempts a WHERE a.created_at >= now() - make_interval(hours => least(greatest(coalesce(_horas, 168), 1), 8760)) AND ( EXISTS (SELECT 1 FROM public.organization_members m WHERE m.organization_id = _org_id AND m.user_id = a.user_id) OR (v_plataforma AND NOT …",
+    "raises": [
+     "sem sessao",
+     "apenas admin da organizacao pode ler tentativas de login"
+    ],
+    "tables": [
+     "login_attempts",
+     "organization_members",
+     "totais",
+     "visiveis"
+    ]
+   },
    "create_dsar_request": {
     "args": "_org_id uuid, _request_type text, _subject_email text, _subject_name text DEFAULT NULL::text, _subject_user_id uuid DEFAULT NULL::uuid, _legal_basis text DEFAULT NULL::text, _notes text DEFAULT NULL:: …",
     "returns": "uuid",
@@ -27134,7 +27189,7 @@
     "raises": [],
     "tables": []
    },
-   "read_login_attempts": {
+   "registrar_exportacao": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -31353,12 +31408,12 @@
     "src": "supabase/migrations/20260715170429_60ef5195-eadf-4adc-843a-f23012c9aa3a.sql"
    },
    "v_sec_definer_anon_grants": {
-    "body": "SELECT n.nspname AS schema_name, p.proname AS function_name, pg_get_function_identity_arguments(p.oid) AS function_args, r.rolname AS grantee_role, 'EXECUTE'::text AS privilege_type, CASE WHEN (r.rolname = 'anon'::name) THEN 'CRITICO'::text WHEN ((r.rolname = 'authenticated'::name) AND p.prosecdef) THEN 'REVISAR'::text ELSE 'OK'::text END AS risk_level, now() AS checked_at FROM (((pg_proc p JOIN pg_namespace n ON ((p.pronamespace = n.oid))) JOIN pg_auth_members am ON ((am.roleid = ( SELECT pg_roles.oid FROM pg_roles WHERE (pg_roles.rolname = 'anon'::name))))) JOIN pg_roles r ON ((r.oid = am.ro …",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "body": "SELECT n.nspname AS schema_name, p.proname AS function_name, pg_get_function_identity_arguments(p.oid) AS function_args, r.rolname AS grantee_role, 'EXECUTE'::text AS privilege_type, CASE WHEN r.rolname = 'anon'::name THEN '?? CR�TICO'::text WHEN r.rolname = 'authenticated'::name AND p.prosecdef THEN '?? REVISAR'::text ELSE '?? OK'::text END AS risk_level, now() AS checked_at FROM pg_proc p JOIN pg_namespace n ON p.pronamespace = n.oid JOIN pg_auth_members am ON am.roleid = (( SELECT pg_roles.oid FROM pg_roles WHERE pg_roles.rolname = 'anon'::name)) JOIN pg_roles r ON r.oid = am.roleid WHERE p …",
+    "src": "supabase/volta/20261227140620_visoes_de_diagnostico_com_acento_correto_e148.volta.sql"
    },
    "v_extensions_audit": {
-    "body": "SELECT e.extname AS extension_name, n.nspname AS \"current_schema\", e.extversion AS version, CASE n.nspname WHEN 'public'::name THEN 'EM PUBLIC: candidata a migracao para extensions'::text WHEN 'extensions'::name THEN 'OK: ja no schema correto'::text ELSE 'OK: outro schema'::text END AS status, CASE e.extname WHEN 'uuid-ossp'::name THEN 'CRITICO: nao mover sem atualizar SET search_path em todas as funcoes SECURITY DEFINER'::text WHEN 'pg_trgm'::name THEN 'MOVIVEL: verificar indices GIN/GIST existentes antes'::text WHEN 'unaccent'::name THEN 'MOVIVEL: sem efeitos colaterais esperados'::text WHEN …",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "body": "SELECT e.extname AS extension_name, n.nspname AS \"current_schema\", e.extversion AS version, CASE n.nspname WHEN 'public'::name THEN '?? Em public - candidata � migra��o para extensions'::text WHEN 'extensions'::name THEN '? J� no schema correto'::text ELSE '?? Outro schema - OK'::text END AS status, CASE e.extname WHEN 'uuid-ossp'::name THEN '?? CR�TICO: n�o mover sem atualizar SET search_path em todas as fun��es SECURITY DEFINER'::text WHEN 'pg_trgm'::name THEN '?? Mov�vel: verificar �ndices GIN/GIST existentes antes'::text WHEN 'unaccent'::name THEN '?? Mov�vel: sem efeitos colaterais espera …",
+    "src": "supabase/volta/20261227140620_visoes_de_diagnostico_com_acento_correto_e148.volta.sql"
    },
    "deal_lost_reason_stats": {
     "body": "SELECT d.organization_id, r.id AS lost_reason_id, r.label, r.category, COUNT(*)::int AS deal_count, COALESCE(SUM(d.value), 0) AS total_value FROM public.deals d JOIN public.deal_lost_reasons r ON r.id = d.lost_reason_id JOIN public.deal_stages s ON s.id = d.stage_id AND s.type = 'lost' GROUP BY d.organization_id, r.id, r.label, r.category",
@@ -31920,6 +31975,18 @@
    "supabase/migrations/20261227134015_descreve_3_tabelas_e_2_visoes_e148.sql",
    "supabase/migrations/20261227134016_realtime_publica_tabelas_da_tela_e035.sql",
    "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql",
+   "supabase/migrations/20261227134018_pagina_do_historico_de_login_e193.sql",
+   "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql",
+   "supabase/migrations/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.sql",
+   "supabase/migrations/20261227140018_revoke_funcoes_sem_chamador_e018.sql",
+   "supabase/migrations/20261227140034_notificacao_de_automacao_cabe_no_sino_e034.sql",
+   "supabase/migrations/20261227140500_preenche_empresa_dos_registros_sem_dono_e021.sql",
+   "supabase/migrations/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.sql",
+   "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+   "supabase/migrations/20261227140600_auth_uid_uma_vez_por_consulta_e145.sql",
+   "supabase/migrations/20261227140620_visoes_de_diagnostico_com_acento_correto_e148.sql",
+   "supabase/migrations/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.sql",
+   "supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql",
    "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql",
    "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql",
    "supabase/migrations/20261231063036_empresa_dona_obrigatoria_a024.sql",
@@ -31929,6 +31996,16 @@
    "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql",
    "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql",
    "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql",
+   "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql",
+   "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql",
+   "supabase/volta/20261227140034_notificacao_de_automacao_cabe_no_sino_e034.volta.sql",
+   "supabase/volta/20261227140500_preenche_empresa_dos_registros_sem_dono_e021.volta.sql",
+   "supabase/volta/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.volta.sql",
+   "supabase/volta/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.volta.sql",
+   "supabase/volta/20261227140600_auth_uid_uma_vez_por_consulta_e145.volta.sql",
+   "supabase/volta/20261227140620_visoes_de_diagnostico_com_acento_correto_e148.volta.sql",
+   "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql",
+   "supabase/volta/20261227140700_registra_quem_exportou_planilha_e177.volta.sql",
    "supabase/volta/20261227150000_contagem_sem_cnpj_e101.volta.sql",
    "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql",
    "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql",
@@ -32091,7 +32168,8 @@
    "public_api_event_stream": "enabled",
    "login_attempts": "enabled",
    "plans": "enabled",
-   "organizations_deleted_audit": "enabled"
+   "organizations_deleted_audit": "enabled",
+   "cron_http_pedidos": "enabled"
   },
   "grants": [
    {
@@ -43961,6 +44039,94 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "read_login_attempts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227134018_pagina_do_historico_de_login_e193.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "read_login_attempts",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227134018_pagina_do_historico_de_login_e193.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aal2_se_administrador",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aal2_se_administrador",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "exigir_aal2_admin",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "exigir_aal2_admin",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "exige_empresa",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cron_http_pedidos",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "cron_http_pedidos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_exportacao",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_exportacao",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "company_facet_counts",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -43999,11 +44165,19 @@
     "src": "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "read_login_attempts",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "read_login_attempts",
     "objkind": "function",
-    "roles": "anon",
+    "roles": "authenticated, service_role",
     "src": "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql"
    },
    {
@@ -44012,7 +44186,7 @@
     "object": "api_latency_percentiles",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -44020,7 +44194,7 @@
     "object": "audit_stream_set_active",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -44028,7 +44202,7 @@
     "object": "can_access",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -44036,7 +44210,7 @@
     "object": "dlq_top_reasons",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -44044,7 +44218,7 @@
     "object": "enqueue_scrape_task",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -44052,7 +44226,7 @@
     "object": "get_hubspot_api_key",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -44060,7 +44234,7 @@
     "object": "is_service_role",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -44068,7 +44242,7 @@
     "object": "seed_default_lost_reasons",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -44076,7 +44250,23 @@
     "object": "workflow_run_aguardando",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_list",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "public_api_list",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql"
    }
   ],
   "raises": [
@@ -45026,6 +45216,21 @@
     "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
    },
    {
+    "function": "exigir_aal2_admin",
+    "msg": "segundo fator obrigatorio para administradores",
+    "src": "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql"
+   },
+   {
+    "function": "exige_empresa",
+    "msg": "registro sem empresa em %",
+    "src": "supabase/migrations/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.sql"
+   },
+   {
+    "function": "registrar_exportacao",
+    "msg": "sem acesso a esta empresa",
+    "src": "supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql"
+   },
+   {
     "function": "read_login_attempts",
     "msg": "sem sessao",
     "src": "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql"
@@ -45336,11 +45541,6 @@
     "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
    },
    {
-    "function": "public_api_list",
-    "msg": "recurso nao permitido na API publica: %",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
-   },
-   {
     "function": "reatribuir_registros",
     "msg": "sem sessao",
     "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
@@ -45529,6 +45729,11 @@
     "function": "treinar_lead_score_modelo",
     "msg": "Sinais sem variancia na amostra: modelo nao treinado",
     "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+   },
+   {
+    "function": "public_api_list",
+    "msg": "recurso nao permitido na API publica: %",
+    "src": "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql"
    }
   ],
   "seed": [],
@@ -45769,11 +45974,19 @@
    "column:webhooks.contract_version": "Forma do corpo enviado ao integrado: v1 (legado) ou v2. Lida por versaoDoWebhook em _shared/contrato-versao.ts; ver docs/contrato-de-entrada.md.",
    "column:api_keys.interna": "Chave de teste do proprio sistema: fora do consumo mostrado e da cota da organizacao.",
    "column:api_request_logs.interna": "Chamada feita por chave interna (copiado de api_keys.interna na gravacao).",
+   "column:api_request_logs.organization_id": "Excecao legítima da regra \"nenhum registro sem empresa dona\" (E022/A-024): ",
+   "column:audit_logs.organization_id": "Excecao legítima da regra \"nenhum registro sem empresa dona\" (E022/A-024): ",
+   "column:client_error_reports.organization_id": "Opcional (E022): erro de navegador antes do login ou de usuario sem vinculo.",
+   "column:dashboard_layouts.organization_id": "Opcional (E022): a tela ainda grava layout sem empresa ativa.",
+   "column:deal_lost_reasons.organization_id": "Opcional (E022): as regras de acesso so mostram a usuarios as linhas com empresa.",
+   "column:feature_flags.organization_id": "Opcional (E022): sem empresa = chave global, vale para todas.",
+   "column:oauth_state_nonces.organization_id": "Opcional (E022): conexao de conta de e-mail por usuario sem empresa.",
+   "column:public_api_event_stream.organization_id": "Opcional (E022): copia de audit_logs, que tambem registra acao sem empresa.",
+   "column:retry_policy_advisories.organization_id": "Opcional (E022): sem empresa = sugestao global, vista so por admin da plataforma.",
+   "table:cron_http_pedidos": "E132: numero do pedido HTTP de cada rotina agendada (7 dias), para ligar a resposta a quem pediu.",
    "column:client_error_reports.edge_function": "Nome da funcao do servidor que falhou. Preenchido so quando origem = edge.",
    "column:client_error_reports.trace_id": "Rastreio da requisicao (traceparent) que chegou na funcao; serve para cruzar com o log estruturado e com api_request_logs.",
-   "column:client_error_reports.codigo_http": "Codigo HTTP devolvido pela funcao quando o erro foi respondido ao navegador.",
-   "column:audit_logs.organization_id": "Excecao legítima da regra \"nenhum registro sem empresa dona\" (E022/A-024): ",
-   "column:api_request_logs.organization_id": "Excecao legítima da regra \"nenhum registro sem empresa dona\" (E022/A-024): "
+   "column:client_error_reports.codigo_http": "Codigo HTTP devolvido pela funcao quando o erro foi respondido ao navegador."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -45796,7 +46009,7 @@
      "reatribuir_registros",
      "transferir_propriedade"
     ],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "",
@@ -45805,7 +46018,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "",
@@ -45850,7 +46063,7 @@
      "set_org_cnpj_auto_enrich",
      "transferir_propriedade"
     ],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -45900,7 +46113,7 @@
      "sistema_saude_atual",
      "transferir_propriedade"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -45989,6 +46202,7 @@
      "read_client_error_summary",
      "read_login_attempts",
      "reatribuir_registros",
+     "registrar_exportacao",
      "replay_dead_letter",
      "replay_dead_letter_batch",
      "reset_circuit_breaker",
@@ -46000,7 +46214,7 @@
      "source_quality_report",
      "transferir_propriedade"
     ],
-    "deps_count": 158
+    "deps_count": 162
    },
    {
     "path": "",
@@ -46045,7 +46259,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 13
+    "deps_count": 14
    },
    {
     "path": "",
@@ -46073,7 +46287,7 @@
      "auth-rate-limit"
     ],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "/survey/:token",
@@ -46100,7 +46314,7 @@
      "submit_survey_response",
      "transferir_propriedade"
     ],
-    "deps_count": 18
+    "deps_count": 19
    }
   ],
   "edge_functions": [
@@ -48645,6 +48859,11 @@
    },
    {
     "kind": "cron (código)",
+    "detail": "${n} * * * * *",
+    "file": "scripts/inventario/crons.unit.mjs"
+   },
+   {
+    "kind": "cron (código)",
     "detail": "daily_orders 0 0 * * *",
     "file": "scripts/regras_negocio/test_generate.py"
    },
@@ -48724,7 +48943,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 514,
+  "components_count": 515,
   "hooks": [
    {
     "name": "useContacts",
@@ -49761,7 +49980,7 @@
   {
    "module": "e2e",
    "files": 19,
-   "lines": 2584,
+   "lines": 2588,
    "tables": [
     "companies",
     "dlq_health_snapshots",
@@ -49847,8 +50066,8 @@
   },
   {
    "module": "scripts",
-   "files": 82,
-   "lines": 22798,
+   "files": 86,
+   "lines": 23548,
    "tables": [],
    "exports": [
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
@@ -49976,26 +50195,26 @@
     "scripts/regras_negocio/test_generate.py",
     "scripts/sql/check-anon-table-grants.sql",
     "scripts/sql/check-anon-table-select.sql",
+    "scripts/sql/check-api-publica-lixeira.sql",
     "scripts/sql/check-audit-trail-readers.sql",
     "scripts/sql/check-audit-triggers.sql",
     "scripts/sql/check-auth-gates.sql",
     "scripts/sql/check-auth-table-select.sql",
     "scripts/sql/check-auth-view-select.sql",
+    "scripts/sql/check-aviso-rotina.sql",
     "scripts/sql/check-chave-hubspot.sql",
     "scripts/sql/check-dsar-erasure.sql",
+    "scripts/sql/check-empresa-obrigatoria.sql",
     "scripts/sql/check-funil.sql",
     "scripts/sql/check-metas-ranking.sql",
     "scripts/sql/check-perfil-ideal.sql",
     "scripts/sql/check-queue-kind-coverage.sql",
     "scripts/sql/check-rastreio-campanha.sql",
     "scripts/sql/check-reaper-dlq.sql",
+    "scripts/sql/check-registro-de-exportacao.sql",
     "scripts/sql/check-view-security-definer.sql",
     "scripts/sql/levantamento-055-jobs-importados.sql",
-    "scripts/sql/levantamento-057-entregas-webhook.sql",
-    "scripts/sql/medir-limpeza-cron.sql",
-    "scripts/sql/medir-tamanho-relacoes.sql",
-    "scripts/staged-autofix/run.mjs",
-    "scripts/staged-autofix/run.unit.mjs"
+    "scripts/sql/levantamento-057-entregas-webhook.sql"
    ]
   },
   {
@@ -50064,8 +50283,8 @@
   },
   {
    "module": "src/components",
-   "files": 514,
-   "lines": 83756,
+   "files": 515,
+   "lines": 83861,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50326,7 +50545,7 @@
   {
    "module": "src/hooks",
    "files": 176,
-   "lines": 21800,
+   "lines": 21802,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -50574,7 +50793,7 @@
   {
    "module": "src/integrations",
    "files": 24,
-   "lines": 12808,
+   "lines": 12867,
    "tables": [
     "changelog_entries",
     "companies",
@@ -50637,8 +50856,8 @@
   },
   {
    "module": "src/lib",
-   "files": 177,
-   "lines": 17436,
+   "files": 179,
+   "lines": 17599,
    "tables": [
     "campaigns",
     "companies",
@@ -50784,6 +51003,7 @@
     "src/lib/push-notifications.ts",
     "src/lib/ranking.ts",
     "src/lib/redirectUriChecklist.ts",
+    "src/lib/registrarExportacao.ts",
     "src/lib/reportarErro.ts",
     "src/lib/reportarErroNoNavegador.ts",
     "src/lib/rlsRegistry.ts",
@@ -50801,8 +51021,7 @@
     "src/lib/tracingBrowser.ts",
     "src/lib/turnstile.ts",
     "src/lib/utils.ts",
-    "src/lib/validarEnv.ts",
-    "src/lib/viewRegistry.ts"
+    "src/lib/validarEnv.ts"
    ]
   },
   {
@@ -50933,8 +51152,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 395,
-   "lines": 63621,
+   "files": 397,
+   "lines": 63776,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -51175,8 +51394,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 526,
-   "lines": 49274,
+   "files": 538,
+   "lines": 50443,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51281,8 +51500,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 5,
-   "lines": 2161,
+   "files": 15,
+   "lines": 2614,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51292,6 +51511,16 @@
     "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql",
     "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql",
     "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql",
+    "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql",
+    "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql",
+    "supabase/volta/20261227140034_notificacao_de_automacao_cabe_no_sino_e034.volta.sql",
+    "supabase/volta/20261227140500_preenche_empresa_dos_registros_sem_dono_e021.volta.sql",
+    "supabase/volta/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.volta.sql",
+    "supabase/volta/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.volta.sql",
+    "supabase/volta/20261227140600_auth_uid_uma_vez_por_consulta_e145.volta.sql",
+    "supabase/volta/20261227140620_visoes_de_diagnostico_com_acento_correto_e148.volta.sql",
+    "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql",
+    "supabase/volta/20261227140700_registra_quem_exportou_planilha_e177.volta.sql",
     "supabase/volta/20261227150000_contagem_sem_cnpj_e101.volta.sql",
     "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql"
    ]
@@ -55338,6 +55567,9 @@
     "src/hooks/useLeadScoreModel.ts",
     "src/hooks/useLeadScores.ts"
    ],
+   "registrar_exportacao": [
+    "src/lib/registrarExportacao.ts"
+   ],
    "registrar_tentativa_login": [
     "supabase/functions/auth-rate-limit/index.ts"
    ],
@@ -55888,6 +56120,7 @@
    "auth_rate_limits",
    "campaign_meetings",
    "cron_http_archive",
+   "cron_http_pedidos",
    "cron_job_esperado",
    "data_subject_requests",
    "lead_score_models",
@@ -63103,7 +63336,7 @@
    {
     "table": "notifications",
     "column": "(tabela)",
-    "rule": "constraint notifications_type_check CHECK (type = ANY (ARRAY['system','signal','scrape','enrichment','discovery']::text[]))"
+    "rule": "constraint notifications_type_check CHECK (type IN ('system', 'signal', 'scrape', 'enrichment', 'discovery', 'task_due'))"
    },
    {
     "table": "intent_signals",
@@ -69712,6 +69945,21 @@
    },
    {
     "table": "organizations_deleted_audit",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "cron_http_pedidos",
+    "column": "request_id",
+    "rule": "PK"
+   },
+   {
+    "table": "cron_http_pedidos",
+    "column": "jobname",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cron_http_pedidos",
     "column": "created_at",
     "rule": "default now()"
    },
@@ -80123,6 +80371,42 @@
     "line": "(v_window + interval '1 hour');"
    },
    {
+    "file": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+    "line": "and x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'"
+   },
+   {
+    "file": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+    "line": "interval '1 hour' as silencio,"
+   },
+   {
+    "file": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+    "line": "interval '12 hours',"
+   },
+   {
+    "file": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+    "line": "max(created) + interval '2 seconds' as ate"
+   },
+   {
+    "file": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+    "line": "select min(created) - interval '10 seconds' as de,"
+   },
+   {
+    "file": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+    "line": "where a.response_created > now() - interval '15 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+    "line": "where created_at < now() - interval '7 days';"
+   },
+   {
+    "file": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+    "line": "where r.created > now() - interval '60 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+    "line": "where response_created < now() - interval '7 days';"
+   },
+   {
     "file": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql",
     "line": "_subject_user_id, _legal_basis, _notes, now() + interval '30 days',"
    },
@@ -81465,6 +81749,14 @@
    {
     "file": "scripts/inventario/crons.unit.mjs",
     "name": "remocao e reagendamento no mesmo arquivo deixam o job ativo"
+   },
+   {
+    "file": "scripts/inventario/crons.unit.mjs",
+    "name": "alter_job pausa e religa pelo nome, sem remover o agendamento"
+   },
+   {
+    "file": "scripts/inventario/crons.unit.mjs",
+    "name": "alter_job em laco pega os nomes do array; sem active nao muda nada"
    },
    {
     "file": "scripts/inventario/mudou-conteudo.unit.mjs",
@@ -83701,6 +83993,22 @@
    {
     "file": "src/components/lux/__tests__/companyListFilters.favoritos.test.ts",
     "name": "estado antigo sem a chave continua valido (nao filtra)"
+   },
+   {
+    "file": "src/components/lux/__tests__/notificacoesTipos.test.ts",
+    "name": "tipos de notificação (E034)"
+   },
+   {
+    "file": "src/components/lux/__tests__/notificacoesTipos.test.ts",
+    "name": "a varredura encontra os gravadores conhecidos"
+   },
+   {
+    "file": "src/components/lux/__tests__/notificacoesTipos.test.ts",
+    "name": "todo tipo gravado passa na regra do banco"
+   },
+   {
+    "file": "src/components/lux/__tests__/notificacoesTipos.test.ts",
+    "name": "todo tipo gravado tem rótulo no sino"
    },
    {
     "file": "src/components/lux/admin/__tests__/MfaDaPlataformaCard.test.tsx",
@@ -89316,6 +89624,10 @@
    },
    {
     "file": "src/lib/__tests__/mensagensDeErro.test.ts",
+    "name": "recusa de segundo fator usa o mesmo aviso do portão de cadastro"
+   },
+   {
+    "file": "src/lib/__tests__/mensagensDeErro.test.ts",
     "name": "traduz falta de permissão sem citar tabela nem política"
    },
    {
@@ -89701,6 +90013,18 @@
    {
     "file": "src/lib/__tests__/ranking.test.ts",
     "name": "empate: os dois continuam no ranking com o mesmo valor, na ordem de chegada"
+   },
+   {
+    "file": "src/lib/__tests__/registrarExportacao.test.ts",
+    "name": "registro de exportação"
+   },
+   {
+    "file": "src/lib/__tests__/registrarExportacao.test.ts",
+    "name": "downloadCSV registra a tela e o número de linhas, sem o conteúdo"
+   },
+   {
+    "file": "src/lib/__tests__/registrarExportacao.test.ts",
+    "name": "sem empresa ativa não chama o banco"
    },
    {
     "file": "src/lib/__tests__/reportarErro.test.ts",
@@ -96079,6 +96403,14 @@
     "name": "nenhuma outra funcao do proxy sobrescreve o trace"
    },
    {
+    "file": "supabase/functions/health/__tests__/sonda-publica.test.ts",
+    "name": "health: sonda publica"
+   },
+   {
+    "file": "supabase/functions/health/__tests__/sonda-publica.test.ts",
+    "name": "%s: 200 so com status e hora, 0 consultas"
+   },
+   {
     "file": "supabase/functions/hubspot-sync/__tests__/contatos-e-pull.test.ts",
     "name": "mapeamento de contato"
    },
@@ -96485,6 +96817,18 @@
    {
     "file": "supabase/functions/prune-job-exports/__tests__/selecao-de-orfaos.test.ts",
     "name": "respeita o lote e mantem a ordem da varredura"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/delete-reversivel.test.ts",
+    "name": "public-api: DELETE e reversivel"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/delete-reversivel.test.ts",
+    "name": "%s vai para a lixeira"
+   },
+   {
+    "file": "supabase/functions/public-api/__tests__/delete-reversivel.test.ts",
+    "name": "stakeholders nao e apagado pela API"
    },
    {
     "file": "supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts",
@@ -98990,6 +99334,16 @@
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "",
     "src": "supabase/migrations/20260722115903_e036397e-e483-46f6-8d8d-00fc632767e0.sql"
+   },
+   {
+    "name": "org members read ig queue",
+    "table": "instagram_scrape_queue",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20260723105701_8063c052-209d-42e5-a34b-bd3c0f8427a5.sql"
    },
    {
     "name": "org members read ig results",
@@ -101665,21 +102019,21 @@
     "name": "Users can insert automation steps for their organization",
     "table": "automation_steps",
     "cmd": "INSERT",
-    "roles": "public",
+    "roles": "authenticated",
     "mode": "permissive",
     "using": "",
-    "check": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "check": "organization_id IN (SELECT organization_members.organization_id FROM public.organization_members WHERE organization_members.user_id = (SELECT auth.uid()))",
+    "src": "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql"
    },
    {
     "name": "Users can update automation steps for their organization",
     "table": "automation_steps",
     "cmd": "UPDATE",
-    "roles": "public",
+    "roles": "authenticated",
     "mode": "permissive",
-    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "using": "organization_id IN (SELECT organization_members.organization_id FROM public.organization_members WHERE organization_members.user_id = (SELECT auth.uid()))",
+    "check": "organization_id IN (SELECT organization_members.organization_id FROM public.organization_members WHERE organization_members.user_id = (SELECT auth.uid()))",
+    "src": "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql"
    },
    {
     "name": "Users can delete automation steps for their organization",
@@ -101687,19 +102041,9 @@
     "cmd": "DELETE",
     "roles": "public",
     "mode": "permissive",
-    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
+    "using": "organization_id IN (SELECT organization_members.organization_id FROM public.organization_members WHERE organization_members.user_id = (SELECT auth.uid()))",
     "check": "",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
-   },
-   {
-    "name": "org members read ig queue",
-    "table": "instagram_scrape_queue",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql"
    },
    {
     "name": "org members write ig queue",
@@ -101708,8 +102052,8 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "",
-    "check": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "check": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = (SELECT auth.uid()))",
+    "src": "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql"
    },
    {
     "name": "org members update ig queue",
@@ -101717,9 +102061,9 @@
     "cmd": "UPDATE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
+    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = (SELECT auth.uid()))",
     "check": "",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql"
    },
    {
     "name": "org members delete ig queue",
@@ -101727,9 +102071,9 @@
     "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())",
+    "using": "organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = (SELECT auth.uid()))",
     "check": "",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql"
    }
   ],
   "db_triggers": [
@@ -106235,10 +106579,10 @@
     ]
    },
    "public_api_list": {
-    "args": "_key_hash text, _table_name text, _limit integer DEFAULT 50, _offset integer DEFAULT 0, _name text DEFAULT NULL::text, _sector text DEFAULT NULL::text",
-    "returns": "json",
+    "args": "_key_hash TEXT, _table_name TEXT, _limit INTEGER DEFAULT 50, _offset INTEGER DEFAULT 0, _name TEXT DEFAULT NULL, _sector TEXT DEFAULT NULL",
+    "returns": "JSON",
     "lang": "plpgsql",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql",
+    "src": "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_auth RECORD; v_limit INTEGER := greatest(coalesce(_limit, 50), 1); v_offset INTEGER := greatest(coalesce(_offset, 0), 0); v_where TEXT; v_items JSON; v_total BIGINT; BEGIN PERFORM set_config('TimeZone', 'UTC', true); IF _table_name IS NULL OR _table_name NOT IN ('companies', 'deals', 'stakeholders') THEN RAISE EXCEPTION 'recurso nao permitido na API publica: %', _table_name; END IF; SELECT * INTO v_auth FROM public.authenticate_api_key(_key_hash, 600); IF v_auth.key_id IS NULL THEN RETURN json_build_object('status', 401); END IF; IF v_auth.allowed IS NOT TRUE THEN RETURN json_build_object( 'status', 429, 'current_count', v_auth.current_count, 'reset_at', v_auth.reset_at ); END IF; …",
@@ -108694,6 +109038,25 @@
     "raises": [],
     "tables": []
    },
+   "read_login_attempts": {
+    "args": "_org_id uuid, _horas integer DEFAULT 168, _resultado text DEFAULT NULL::text, _limite integer DEFAULT 200",
+    "returns": "TABLE(id uuid, criado_em timestamp with time zone, ultima_em timestamp with time zone, email text, conta_existe boolean, ip text, user_agent text, metodo text, resultado text, repeticoes integer, total_sucesso bigint, total_falha bigint, total_bloqueado bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_plataforma boolean; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'sem sessao' USING ERRCODE = '42501'; END IF; IF NOT public.has_org_role(_org_id, auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'apenas admin da organizacao pode ler tentativas de login' USING ERRCODE = '42501'; END IF; v_plataforma := public.has_role(auth.uid(), 'admin'::public.app_role); RETURN QUERY WITH visiveis AS ( SELECT a.* FROM public.login_attempts a WHERE a.created_at >= now() - make_interval(hours => least(greatest(coalesce(_horas, 168), 1), 8760)) AND ( EXISTS (SELECT 1 FROM public.organization_members m WHERE m.organization_id = _org_id AND m.user_id = a.user_id) OR (v_plataforma AND NOT …",
+    "raises": [
+     "sem sessao",
+     "apenas admin da organizacao pode ler tentativas de login"
+    ],
+    "tables": [
+     "login_attempts",
+     "organization_members",
+     "totais",
+     "visiveis"
+    ]
+   },
    "create_dsar_request": {
     "args": "_org_id uuid, _request_type text, _subject_email text, _subject_name text DEFAULT NULL::text, _subject_user_id uuid DEFAULT NULL::uuid, _legal_basis text DEFAULT NULL::text, _notes text DEFAULT NULL:: …",
     "returns": "uuid",
@@ -108769,7 +109132,7 @@
     "raises": [],
     "tables": []
    },
-   "read_login_attempts": {
+   "registrar_exportacao": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -109797,6 +110160,21 @@
     "src": "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql"
    },
    {
+    "function": "exigir_aal2_admin",
+    "msg": "segundo fator obrigatorio para administradores",
+    "src": "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql"
+   },
+   {
+    "function": "exige_empresa",
+    "msg": "registro sem empresa em %",
+    "src": "supabase/migrations/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.sql"
+   },
+   {
+    "function": "registrar_exportacao",
+    "msg": "sem acesso a esta empresa",
+    "src": "supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql"
+   },
+   {
     "function": "read_login_attempts",
     "msg": "sem sessao",
     "src": "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql"
@@ -110107,11 +110485,6 @@
     "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
    },
    {
-    "function": "public_api_list",
-    "msg": "recurso nao permitido na API publica: %",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
-   },
-   {
     "function": "reatribuir_registros",
     "msg": "sem sessao",
     "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
@@ -110300,6 +110673,11 @@
     "function": "treinar_lead_score_modelo",
     "msg": "Sinais sem variancia na amostra: modelo nao treinado",
     "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+   },
+   {
+    "function": "public_api_list",
+    "msg": "recurso nao permitido na API publica: %",
+    "src": "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql"
    }
   ],
   "db_generated": [],
@@ -110309,12 +110687,12 @@
     "src": "supabase/migrations/20260715170429_60ef5195-eadf-4adc-843a-f23012c9aa3a.sql"
    },
    "v_sec_definer_anon_grants": {
-    "body": "SELECT n.nspname AS schema_name, p.proname AS function_name, pg_get_function_identity_arguments(p.oid) AS function_args, r.rolname AS grantee_role, 'EXECUTE'::text AS privilege_type, CASE WHEN (r.rolname = 'anon'::name) THEN 'CRITICO'::text WHEN ((r.rolname = 'authenticated'::name) AND p.prosecdef) THEN 'REVISAR'::text ELSE 'OK'::text END AS risk_level, now() AS checked_at FROM (((pg_proc p JOIN pg_namespace n ON ((p.pronamespace = n.oid))) JOIN pg_auth_members am ON ((am.roleid = ( SELECT pg_roles.oid FROM pg_roles WHERE (pg_roles.rolname = 'anon'::name))))) JOIN pg_roles r ON ((r.oid = am.ro …",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "body": "SELECT n.nspname AS schema_name, p.proname AS function_name, pg_get_function_identity_arguments(p.oid) AS function_args, r.rolname AS grantee_role, 'EXECUTE'::text AS privilege_type, CASE WHEN r.rolname = 'anon'::name THEN '?? CR�TICO'::text WHEN r.rolname = 'authenticated'::name AND p.prosecdef THEN '?? REVISAR'::text ELSE '?? OK'::text END AS risk_level, now() AS checked_at FROM pg_proc p JOIN pg_namespace n ON p.pronamespace = n.oid JOIN pg_auth_members am ON am.roleid = (( SELECT pg_roles.oid FROM pg_roles WHERE pg_roles.rolname = 'anon'::name)) JOIN pg_roles r ON r.oid = am.roleid WHERE p …",
+    "src": "supabase/volta/20261227140620_visoes_de_diagnostico_com_acento_correto_e148.volta.sql"
    },
    "v_extensions_audit": {
-    "body": "SELECT e.extname AS extension_name, n.nspname AS \"current_schema\", e.extversion AS version, CASE n.nspname WHEN 'public'::name THEN 'EM PUBLIC: candidata a migracao para extensions'::text WHEN 'extensions'::name THEN 'OK: ja no schema correto'::text ELSE 'OK: outro schema'::text END AS status, CASE e.extname WHEN 'uuid-ossp'::name THEN 'CRITICO: nao mover sem atualizar SET search_path em todas as funcoes SECURITY DEFINER'::text WHEN 'pg_trgm'::name THEN 'MOVIVEL: verificar indices GIN/GIST existentes antes'::text WHEN 'unaccent'::name THEN 'MOVIVEL: sem efeitos colaterais esperados'::text WHEN …",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "body": "SELECT e.extname AS extension_name, n.nspname AS \"current_schema\", e.extversion AS version, CASE n.nspname WHEN 'public'::name THEN '?? Em public - candidata � migra��o para extensions'::text WHEN 'extensions'::name THEN '? J� no schema correto'::text ELSE '?? Outro schema - OK'::text END AS status, CASE e.extname WHEN 'uuid-ossp'::name THEN '?? CR�TICO: n�o mover sem atualizar SET search_path em todas as fun��es SECURITY DEFINER'::text WHEN 'pg_trgm'::name THEN '?? Mov�vel: verificar �ndices GIN/GIST existentes antes'::text WHEN 'unaccent'::name THEN '?? Mov�vel: sem efeitos colaterais espera …",
+    "src": "supabase/volta/20261227140620_visoes_de_diagnostico_com_acento_correto_e148.volta.sql"
    },
    "deal_lost_reason_stats": {
     "body": "SELECT d.organization_id, r.id AS lost_reason_id, r.label, r.category, COUNT(*)::int AS deal_count, COALESCE(SUM(d.value), 0) AS total_value FROM public.deals d JOIN public.deal_lost_reasons r ON r.id = d.lost_reason_id JOIN public.deal_stages s ON s.id = d.stage_id AND s.type = 'lost' GROUP BY d.organization_id, r.id, r.label, r.category",
@@ -113164,13 +113542,13 @@
      "public: organization_id IN ( SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid() )"
     ],
     "INSERT": [
-     "public: organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())"
+     "authenticated: organization_id IN (SELECT organization_members.organization_id FROM public.organization_members WHERE organization_members.u"
     ],
     "UPDATE": [
-     "public: organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())"
+     "authenticated: organization_id IN (SELECT organization_members.organization_id FROM public.organization_members WHERE organization_members.u"
     ],
     "DELETE": [
-     "public: organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())"
+     "public: organization_id IN (SELECT organization_members.organization_id FROM public.organization_members WHERE organization_members.user_id "
     ]
    },
    "bi_embed_tokens": {
@@ -113488,6 +113866,13 @@
     "DELETE": []
    },
    "cron_http_archive": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "cron_http_pedidos": {
     "rls": "enabled",
     "SELECT": [],
     "INSERT": [],
@@ -113889,13 +114274,13 @@
      "authenticated: organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())"
     ],
     "INSERT": [
-     "authenticated: organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())"
+     "authenticated: organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = (SELECT auth.uid()))"
     ],
     "UPDATE": [
-     "authenticated: organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())"
+     "authenticated: organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = (SELECT auth.uid()))"
     ],
     "DELETE": [
-     "authenticated: organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = auth.uid())"
+     "authenticated: organization_id IN (SELECT organization_id FROM public.organization_members WHERE user_id = (SELECT auth.uid()))"
     ]
    },
    "instagram_scrape_results": {
@@ -115251,6 +115636,7 @@
    "scripts/ci/seed-e2e-local.mjs",
    "scripts/gen-round24-preflight.ts",
    "scripts/regras_negocio/generate.py",
+   "scripts/sql/check-api-publica-lixeira.sql",
    "scripts/sql/check-auth-gates.sql",
    "scripts/sql/check-chave-hubspot.sql",
    "scripts/supabase_snapshot/snapshot.py",
@@ -115306,6 +115692,7 @@
    "supabase/functions/export-scrape-job/index.ts",
    "supabase/functions/extension-ingest/index.ts",
    "supabase/functions/gmaps-proxy/index.ts",
+   "supabase/functions/health/__tests__/sonda-publica.test.ts",
    "supabase/functions/health/index.ts",
    "supabase/functions/hubspot-sync/__tests__/contatos-e-pull.test.ts",
    "supabase/functions/hubspot-sync/index.ts",
@@ -115637,9 +116024,17 @@
    "supabase/migrations/20261227134012_chamar_edge_endereco_no_vault_a141.sql",
    "supabase/migrations/20261227134013_rotinas_http_usam_chamar_edge_a141.sql",
    "supabase/migrations/20261227134014_carteira_com_campanhas_e_dono_so_pela_rotina_e031.sql",
+   "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql",
+   "supabase/migrations/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.sql",
+   "supabase/migrations/20261227140018_revoke_funcoes_sem_chamador_e018.sql",
+   "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+   "supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql",
    "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql",
    "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
-   "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+   "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql",
+   "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql",
+   "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql",
+   "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql"
   ],
   "security_definer_fns": [
    "_dsar_pseudonymize",
@@ -115866,6 +116261,7 @@
    "quer_notificacao",
    "read_audit_logs_safe",
    "read_client_error_summary",
+   "read_login_attempts",
    "reap_stuck_campaign_messages",
    "reap_stuck_queue_tasks",
    "reatribuir_registros",
@@ -127844,6 +128240,94 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "read_login_attempts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227134018_pagina_do_historico_de_login_e193.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "read_login_attempts",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227134018_pagina_do_historico_de_login_e193.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aal2_se_administrador",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aal2_se_administrador",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "exigir_aal2_admin",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "exigir_aal2_admin",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "exige_empresa",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cron_http_pedidos",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "cron_http_pedidos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_exportacao",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_exportacao",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "company_facet_counts",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -127882,11 +128366,19 @@
     "src": "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "read_login_attempts",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "read_login_attempts",
     "objkind": "function",
-    "roles": "anon",
+    "roles": "authenticated, service_role",
     "src": "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql"
    },
    {
@@ -127895,7 +128387,7 @@
     "object": "api_latency_percentiles",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -127903,7 +128395,7 @@
     "object": "audit_stream_set_active",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -127911,7 +128403,7 @@
     "object": "can_access",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -127919,7 +128411,7 @@
     "object": "dlq_top_reasons",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -127927,7 +128419,7 @@
     "object": "enqueue_scrape_task",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -127935,7 +128427,7 @@
     "object": "get_hubspot_api_key",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -127943,7 +128435,7 @@
     "object": "is_service_role",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -127951,7 +128443,7 @@
     "object": "seed_default_lost_reasons",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
    },
    {
     "kind": "grant",
@@ -127959,7 +128451,23 @@
     "object": "workflow_run_aguardando",
     "objkind": "function",
     "roles": "authenticated",
-    "src": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql"
+    "src": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "public_api_list",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated, anon",
+    "src": "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "public_api_list",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql"
    }
   ],
   "guards": [
@@ -128217,6 +128725,7 @@
    "mirror_carriers",
    "mirror_contacts",
    "mirror_employees",
+   "cron_http_pedidos",
    "v_sec_definer_anon_grants"
   ],
   "tenant_cov": 0.7,
@@ -128866,6 +129375,9 @@
    "organizations_deleted_audit": [
     "created_at",
     "deleted_by"
+   ],
+   "cron_http_pedidos": [
+    "created_at"
    ],
    "consentimento_atual": [
     "created_by"
@@ -129815,6 +130327,11 @@
    },
    {
     "kind": "tenant",
+    "msg": "`cron_http_pedidos` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto)",
+    "where": []
+   },
+   {
+    "kind": "tenant",
     "msg": "`v_sec_definer_anon_grants` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto)",
     "where": []
    },
@@ -130104,7 +130621,7 @@
    "`consentimento_atual.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_extensions_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "12/164 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`",
+   "12/165 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -130707,7 +131224,7 @@
   },
   "e2e/rls-guarantees.spec.ts": {
    "path": "e2e/rls-guarantees.spec.ts",
-   "lines": 119,
+   "lines": 123,
    "is_test": true,
    "tables": [
     {
@@ -131951,7 +132468,7 @@
   },
   "scripts/inventario/crons.mjs": {
    "path": "scripts/inventario/crons.mjs",
-   "lines": 170,
+   "lines": 215,
    "exports": [
     "function semComentarios",
     "function nomesEmPredicado",
@@ -131969,7 +132486,7 @@
   },
   "scripts/inventario/crons.unit.mjs": {
    "path": "scripts/inventario/crons.unit.mjs",
-   "lines": 74,
+   "lines": 106,
    "is_test": true,
    "doc": "Testes do leitor de agendamentos (scripts/inventario/crons.mjs). Rode: node --test scripts/inventario/crons.unit.mjs",
    "cron": [
@@ -131978,7 +132495,8 @@
     "j 0 3 * * *",
     "k * * * * *",
     "j * * * * *",
-    "j 5 * * * *"
+    "j 5 * * * *",
+    "${n} * * * * *"
    ],
    "tests": [
     "le cron.schedule escrito em varias linhas (o falso negativo da auditoria)",
@@ -131988,13 +132506,15 @@
     "conta unschedule sem nome literal nenhum",
     "alvo reconhece funcao SQL, inclusive com SELECT * FROM e varias chamadas",
     "estado liquido: ultima migration que cita o nome manda",
-    "remocao e reagendamento no mesmo arquivo deixam o job ativo"
+    "remocao e reagendamento no mesmo arquivo deixam o job ativo",
+    "alter_job pausa e religa pelo nome, sem remover o agendamento",
+    "alter_job em laco pega os nomes do array; sem active nao muda nada"
    ]
   },
   "scripts/inventario/gerar-crons.mjs": {
    "path": "scripts/inventario/gerar-crons.mjs",
-   "lines": 59,
-   "doc": "!/usr/bin/env node Gera `inventario/estado/crons.json`: os agendamentos pg_cron que as migrations declaram, com o estado liquido depois de aplicar schedule/unschedule na ordem em que o Supabase aplica os arquivos. Uso: node scripts/inventario/gerar-crons.mjs node scripts/inventario/gerar-crons.mjs - …"
+   "lines": 71,
+   "doc": "!/usr/bin/env node Gera `inventario/estado/crons.json`: os agendamentos pg_cron que as migrations declaram, com o estado liquido depois de aplicar schedule/unschedule/alter_job na ordem em que o Supabase aplica os arquivos. Uso: node scripts/inventario/gerar-crons.mjs node scripts/inventario/gerar-c …"
   },
   "scripts/inventario/gerar-repo.mjs": {
    "path": "scripts/inventario/gerar-repo.mjs",
@@ -132423,6 +132943,11 @@
    "path": "scripts/sql/check-anon-table-select.sql",
    "lines": 14
   },
+  "scripts/sql/check-api-publica-lixeira.sql": {
+   "path": "scripts/sql/check-api-publica-lixeira.sql",
+   "lines": 119,
+   "uses_service_role": true
+  },
   "scripts/sql/check-audit-trail-readers.sql": {
    "path": "scripts/sql/check-audit-trail-readers.sql",
    "lines": 146,
@@ -132447,7 +132972,10 @@
   },
   "scripts/sql/check-auth-gates.sql": {
    "path": "scripts/sql/check-auth-gates.sql",
-   "lines": 2229,
+   "lines": 2604,
+   "role_checks": [
+    "admin"
+   ],
    "temporal": [
     "SET last_attempt = now() - interval '20 minutes'",
     "SET last_attempt = now() - interval '20 minutes',",
@@ -132465,6 +132993,10 @@
    "path": "scripts/sql/check-auth-view-select.sql",
    "lines": 17
   },
+  "scripts/sql/check-aviso-rotina.sql": {
+   "path": "scripts/sql/check-aviso-rotina.sql",
+   "lines": 86
+  },
   "scripts/sql/check-chave-hubspot.sql": {
    "path": "scripts/sql/check-chave-hubspot.sql",
    "lines": 101,
@@ -132476,6 +133008,10 @@
    "temporal": [
     "UPDATE public.account_deletion_requests SET due_at = now() - interval '1 day'"
    ]
+  },
+  "scripts/sql/check-empresa-obrigatoria.sql": {
+   "path": "scripts/sql/check-empresa-obrigatoria.sql",
+   "lines": 29
   },
   "scripts/sql/check-funil.sql": {
    "path": "scripts/sql/check-funil.sql",
@@ -132509,6 +133045,10 @@
   "scripts/sql/check-reaper-dlq.sql": {
    "path": "scripts/sql/check-reaper-dlq.sql",
    "lines": 211
+  },
+  "scripts/sql/check-registro-de-exportacao.sql": {
+   "path": "scripts/sql/check-registro-de-exportacao.sql",
+   "lines": 52
   },
   "scripts/sql/check-view-security-definer.sql": {
    "path": "scripts/sql/check-view-security-definer.sql",
@@ -134692,7 +135232,7 @@
   },
   "src/components/lux/NotificationsPanel.tsx": {
    "path": "src/components/lux/NotificationsPanel.tsx",
-   "lines": 349,
+   "lines": 350,
    "exports": [
     "const NotificationsPanel"
    ],
@@ -134957,7 +135497,7 @@
   },
   "src/components/lux/ScrapeResultsView.tsx": {
    "path": "src/components/lux/ScrapeResultsView.tsx",
-   "lines": 584,
+   "lines": 588,
    "exports": [
     "const ScrapeResultsView"
    ],
@@ -136623,6 +137163,21 @@
     "estado antigo sem a chave continua valido (nao filtra)"
    ]
   },
+  "src/components/lux/__tests__/notificacoesTipos.test.ts": {
+   "path": "src/components/lux/__tests__/notificacoesTipos.test.ts",
+   "lines": 97,
+   "is_test": true,
+   "rule_comments": [
+    "* E034 — todo tipo de notificação que o código grava precisa passar na regra do",
+    "* Valores da definição mais recente da regra nas migrations. */"
+   ],
+   "tests": [
+    "tipos de notificação (E034)",
+    "a varredura encontra os gravadores conhecidos",
+    "todo tipo gravado passa na regra do banco",
+    "todo tipo gravado tem rótulo no sino"
+   ]
+  },
   "src/components/lux/admin/MfaDaPlataformaCard.tsx": {
    "path": "src/components/lux/admin/MfaDaPlataformaCard.tsx",
    "lines": 111,
@@ -137182,7 +137737,7 @@
   },
   "src/components/lux/auth/MfaEnrollmentGate.tsx": {
    "path": "src/components/lux/auth/MfaEnrollmentGate.tsx",
-   "lines": 83,
+   "lines": 84,
    "exports": [
     "function MfaEnrollmentGate"
    ]
@@ -137403,7 +137958,7 @@
   },
   "src/components/lux/campaigns/CampaignMessagesDrawer.tsx": {
    "path": "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
-   "lines": 252,
+   "lines": 254,
    "exports": [
     "function CampaignMessagesDrawer"
    ]
@@ -143737,7 +144292,7 @@
   },
   "src/hooks/useAuditLogExport.ts": {
    "path": "src/hooks/useAuditLogExport.ts",
-   "lines": 159,
+   "lines": 161,
    "exports": [
     "interface AuditLogRow",
     "interface AuditFilters",
@@ -149792,7 +150347,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 10147,
+   "lines": 10172,
    "exports": [
     "type Json",
     "type Database",
@@ -149915,7 +150470,7 @@
   },
   "src/integrations/supabase/__tests__/driftRealtime.test.ts": {
    "path": "src/integrations/supabase/__tests__/driftRealtime.test.ts",
-   "lines": 89,
+   "lines": 123,
    "is_test": true,
    "env": [
     "PATH"
@@ -152027,7 +152582,7 @@
   },
   "src/lib/exportCSV.ts": {
    "path": "src/lib/exportCSV.ts",
-   "lines": 48,
+   "lines": 51,
    "exports": [
     "const DANGEROUS_PREFIXES",
     "function sanitizeCell",
@@ -152201,7 +152756,7 @@
   },
   "src/lib/jobReportCsv.ts": {
    "path": "src/lib/jobReportCsv.ts",
-   "lines": 154,
+   "lines": 156,
    "exports": [
     "interface JobDoRelatorio",
     "interface EtapaDoRelatorio",
@@ -152219,7 +152774,7 @@
   },
   "src/lib/mensagensDeErro.ts": {
    "path": "src/lib/mensagensDeErro.ts",
-   "lines": 239,
+   "lines": 246,
    "exports": [
     "function traduzirErroTecnico",
     "function textoDoErro",
@@ -152232,9 +152787,10 @@
   },
   "src/lib/mfa-policy.ts": {
    "path": "src/lib/mfa-policy.ts",
-   "lines": 103,
+   "lines": 107,
    "exports": [
     "interface AdminMfaPolicy",
+    "const AVISO_MFA_ADMIN",
     "const ADMIN_MFA_POLICY_OFF",
     "function parseAdminMfaPolicy",
     "interface MfaFactorLike",
@@ -152521,6 +153077,16 @@
     }
    ],
    "doc": "Compara um redirect URI digitado (candidato) contra entradas autorizadas no provedor OAuth (Google Cloud Console / Azure App Registration), destacando divergências exatas — incluindo trailing slash, porta, query string e hash — já que provedores OAuth exigem match byte-a-byte."
+  },
+  "src/lib/registrarExportacao.ts": {
+   "path": "src/lib/registrarExportacao.ts",
+   "lines": 34,
+   "exports": [
+    "function registrarExportacao"
+   ],
+   "rpc": [
+    "registrar_exportacao"
+   ]
   },
   "src/lib/reportarErro.ts": {
    "path": "src/lib/reportarErro.ts",
@@ -153529,7 +154095,7 @@
   },
   "src/lib/__tests__/mensagensDeErro.test.ts": {
    "path": "src/lib/__tests__/mensagensDeErro.test.ts",
-   "lines": 139,
+   "lines": 146,
    "is_test": true,
    "rule_comments": [
     "A-109: erro técnico em inglês não pode chegar ao usuário."
@@ -153537,6 +154103,7 @@
    "tests": [
     "tradução de erro técnico",
     "traduz as recusas mais comuns do banco",
+    "recusa de segundo fator usa o mesmo aviso do portão de cadastro",
     "traduz falta de permissão sem citar tabela nem política",
     "traduz sessão expirada e credencial errada",
     "traduz falha de rede e serviço fora do ar",
@@ -153762,6 +154329,17 @@
     "1 mês: só o mês corrente, com a receita separada por moeda",
     "3 meses: soma cada métrica e cada moeda, sem o mês anterior à janela",
     "empate: os dois continuam no ranking com o mesmo valor, na ordem de chegada"
+   ]
+  },
+  "src/lib/__tests__/registrarExportacao.test.ts": {
+   "path": "src/lib/__tests__/registrarExportacao.test.ts",
+   "lines": 98,
+   "is_test": true,
+   "doc": "E177: todo download passa pelo registro (tela e linhas, nunca conteúdo) e o registro que falha não derruba o download.",
+   "tests": [
+    "registro de exportação",
+    "downloadCSV registra a tela e o número de linhas, sem o conteúdo",
+    "sem empresa ativa não chama o banco"
    ]
   },
   "src/lib/__tests__/reportarErro.test.ts": {
@@ -154107,7 +154685,7 @@
   },
   "src/lib/api/gmaps.ts": {
    "path": "src/lib/api/gmaps.ts",
-   "lines": 163,
+   "lines": 171,
    "exports": [
     "interface ScrapeJob",
     "interface CreateJobRequest",
@@ -164585,6 +165163,17 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/health/__tests__/sonda-publica.test.ts": {
+   "path": "supabase/functions/health/__tests__/sonda-publica.test.ts",
+   "lines": 47,
+   "is_test": true,
+   "doc": "E169 (Q04-J9): sem credencial de servico, /health responde so o status e nao consulta o banco nem servico externo.",
+   "tests": [
+    "health: sonda publica",
+    "%s: 200 so com status e hora, 0 consultas"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/hubspot-sync/index.ts": {
    "path": "supabase/functions/hubspot-sync/index.ts",
    "lines": 724,
@@ -168148,6 +168737,17 @@
    ],
    "doc": "Gap G5: mesma regra de `public.public_api_url_publica()` (migration 20261223050000), em TypeScript puro, para o teste offline poder afirmar o que a RPC faz sem subir Postgres. Se a regra mudar, mude nos dois. Por que a checagem existe: a edge roda com service_role e a assinatura de webhook e' feita …",
    "uses_service_role": true
+  },
+  "supabase/functions/public-api/__tests__/delete-reversivel.test.ts": {
+   "path": "supabase/functions/public-api/__tests__/delete-reversivel.test.ts",
+   "lines": 108,
+   "is_test": true,
+   "doc": "E169 (Q04-J8): o DELETE da API publica manda para a lixeira (grava `deleted_at`, dentro da organizacao da chave) e nunca apaga a linha.",
+   "tests": [
+    "public-api: DELETE e reversivel",
+    "%s vai para a lixeira",
+    "stakeholders nao e apagado pela API"
+   ]
   },
   "supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts": {
    "path": "supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts",
@@ -174791,6 +175391,70 @@
    "path": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql",
    "lines": 34
   },
+  "supabase/migrations/20261227134018_pagina_do_historico_de_login_e193.sql": {
+   "path": "supabase/migrations/20261227134018_pagina_do_historico_de_login_e193.sql",
+   "lines": 83
+  },
+  "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql": {
+   "path": "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql",
+   "lines": 286,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.sql": {
+   "path": "supabase/migrations/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.sql",
+   "lines": 49,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227140018_revoke_funcoes_sem_chamador_e018.sql": {
+   "path": "supabase/migrations/20261227140018_revoke_funcoes_sem_chamador_e018.sql",
+   "lines": 49,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227140034_notificacao_de_automacao_cabe_no_sino_e034.sql": {
+   "path": "supabase/migrations/20261227140034_notificacao_de_automacao_cabe_no_sino_e034.sql",
+   "lines": 20
+  },
+  "supabase/migrations/20261227140500_preenche_empresa_dos_registros_sem_dono_e021.sql": {
+   "path": "supabase/migrations/20261227140500_preenche_empresa_dos_registros_sem_dono_e021.sql",
+   "lines": 110
+  },
+  "supabase/migrations/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.sql": {
+   "path": "supabase/migrations/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.sql",
+   "lines": 92
+  },
+  "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql": {
+   "path": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+   "lines": 248,
+   "temporal": [
+    "and x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'",
+    "interval '1 hour' as silencio,",
+    "interval '12 hours',",
+    "max(created) + interval '2 seconds' as ate",
+    "select min(created) - interval '10 seconds' as de,",
+    "where a.response_created > now() - interval '15 minutes'",
+    "where created_at < now() - interval '7 days';",
+    "where r.created > now() - interval '60 minutes'",
+    "where response_created < now() - interval '7 days';"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227140600_auth_uid_uma_vez_por_consulta_e145.sql": {
+   "path": "supabase/migrations/20261227140600_auth_uid_uma_vez_por_consulta_e145.sql",
+   "lines": 51
+  },
+  "supabase/migrations/20261227140620_visoes_de_diagnostico_com_acento_correto_e148.sql": {
+   "path": "supabase/migrations/20261227140620_visoes_de_diagnostico_com_acento_correto_e148.sql",
+   "lines": 58
+  },
+  "supabase/migrations/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.sql": {
+   "path": "supabase/migrations/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.sql",
+   "lines": 82
+  },
+  "supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql": {
+   "path": "supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql",
+   "lines": 41,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql": {
    "path": "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql",
    "lines": 69,
@@ -174828,11 +175492,12 @@
   },
   "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql": {
    "path": "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql",
-   "lines": 49
+   "lines": 55,
+   "uses_service_role": true
   },
   "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql": {
    "path": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql",
-   "lines": 2010,
+   "lines": 2017,
    "role_checks": [
     "admin"
    ],
@@ -174847,6 +175512,48 @@
     "where x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'"
    ],
    "uses_service_role": true
+  },
+  "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql": {
+   "path": "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql",
+   "lines": 49
+  },
+  "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql": {
+   "path": "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql",
+   "lines": 15,
+   "uses_service_role": true
+  },
+  "supabase/volta/20261227140034_notificacao_de_automacao_cabe_no_sino_e034.volta.sql": {
+   "path": "supabase/volta/20261227140034_notificacao_de_automacao_cabe_no_sino_e034.volta.sql",
+   "lines": 17
+  },
+  "supabase/volta/20261227140500_preenche_empresa_dos_registros_sem_dono_e021.volta.sql": {
+   "path": "supabase/volta/20261227140500_preenche_empresa_dos_registros_sem_dono_e021.volta.sql",
+   "lines": 88
+  },
+  "supabase/volta/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.volta.sql": {
+   "path": "supabase/volta/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.volta.sql",
+   "lines": 25
+  },
+  "supabase/volta/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.volta.sql": {
+   "path": "supabase/volta/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.volta.sql",
+   "lines": 27
+  },
+  "supabase/volta/20261227140600_auth_uid_uma_vez_por_consulta_e145.volta.sql": {
+   "path": "supabase/volta/20261227140600_auth_uid_uma_vez_por_consulta_e145.volta.sql",
+   "lines": 49
+  },
+  "supabase/volta/20261227140620_visoes_de_diagnostico_com_acento_correto_e148.volta.sql": {
+   "path": "supabase/volta/20261227140620_visoes_de_diagnostico_com_acento_correto_e148.volta.sql",
+   "lines": 65
+  },
+  "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql": {
+   "path": "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql",
+   "lines": 97,
+   "uses_service_role": true
+  },
+  "supabase/volta/20261227140700_registra_quem_exportou_planilha_e177.volta.sql": {
+   "path": "supabase/volta/20261227140700_registra_quem_exportou_planilha_e177.volta.sql",
+   "lines": 8
   },
   "supabase/volta/20261227150000_contagem_sem_cnpj_e101.volta.sql": {
    "path": "supabase/volta/20261227150000_contagem_sem_cnpj_e101.volta.sql",
@@ -174866,10 +175573,88 @@
   }
  },
  "git": {
-  "sha": "ce73b7a3d97f5215ca3fb112cd89fa6177de4706",
+  "sha": "898e3d3ea3e9733e1f988e6c9dca742f4a674ff4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "898e3d3",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(volta): desfazer do pacote #949 devolve o original de fato (banco antes x depois) (#961)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/edge-functions-deploy.yml",
+     ".github/workflows/edge-tests-daily.yml",
+     ".github/workflows/guarda-producao.yml",
+     "CHANGELOG.md",
+     "docs/adr/009-security-baseline.md",
+     "docs/auth.md",
+     "e2e/rls-guarantees.spec.ts",
+     "inventario/estado/README.md",
+     "inventario/estado/crons.json",
+     "scripts/automation.config.json",
+     "scripts/check-e2e-specs-com-executor.sh",
+     "scripts/check-function-grants.sh",
+     "scripts/check-functions-orphans.sh",
+     "scripts/check-migrations.sh",
+     "scripts/check-schema-replay-drift.sh",
+     "scripts/check-security-definer.sh",
+     "scripts/inventario/crons.mjs",
+     "scripts/inventario/crons.unit.mjs",
+     "scripts/inventario/gerar-crons.mjs",
+     "scripts/sql/authenticated-required.txt",
+     "scripts/sql/check-api-publica-lixeira.sql",
+     "scripts/sql/check-auth-gates.sql",
+     "scripts/sql/check-aviso-rotina.sql",
+     "scripts/sql/check-chave-hubspot.sql",
+     "scripts/sql/check-empresa-obrigatoria.sql",
+     "scripts/sql/check-registro-de-exportacao.sql",
+     "scripts/sql/security-definer-authenticated-baseline.txt",
+     "src/components/lux/NotificationsPanel.tsx",
+     "src/components/lux/ScrapeResultsView.tsx",
+     "src/components/lux/__tests__/notificacoesTipos.test.ts",
+     "src/components/lux/auth/MfaEnrollmentGate.tsx",
+     "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
+     "src/hooks/useAuditLogExport.ts",
+     "src/integrations/supabase/__tests__/driftRealtime.test.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/__tests__/mensagensDeErro.test.ts",
+     "src/lib/__tests__/registrarExportacao.test.ts",
+     "src/lib/api/gmaps.ts",
+     "src/lib/exportCSV.ts",
+     "src/lib/jobReportCsv.ts",
+     "src/lib/mensagensDeErro.ts",
+     "src/lib/mfa-policy.ts",
+     "src/lib/registrarExportacao.ts",
+     "supabase/functions/health/__tests__/sonda-publica.test.ts",
+     "supabase/functions/public-api/__tests__/delete-reversivel.test.ts",
+     "supabase/migrations/20261227134018_pagina_do_historico_de_login_e193.sql",
+     "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql",
+     "supabase/migrations/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.sql",
+     "supabase/migrations/20261227140018_revoke_funcoes_sem_chamador_e018.sql",
+     "supabase/migrations/20261227140034_notificacao_de_automacao_cabe_no_sino_e034.sql",
+     "supabase/migrations/20261227140500_preenche_empresa_dos_registros_sem_dono_e021.sql",
+     "supabase/migrations/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.sql",
+     "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+     "supabase/migrations/20261227140600_auth_uid_uma_vez_por_consulta_e145.sql",
+     "supabase/migrations/20261227140620_visoes_de_diagnostico_com_acento_correto_e148.sql",
+     "supabase/migrations/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.sql",
+     "supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql",
+     "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql",
+     "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql",
+     "supabase/volta/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.volta.sql",
+     "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql",
+     "supabase/volta/20261227140034_notificacao_de_automacao_cabe_no_sino_e034.volta.sql",
+     "supabase/volta/20261227140500_preenche_empresa_dos_registros_sem_dono_e021.volta.sql",
+     "supabase/volta/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.volta.sql",
+     "supabase/volta/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.volta.sql",
+     "supabase/volta/20261227140600_auth_uid_uma_vez_por_consulta_e145.volta.sql",
+     "supabase/volta/20261227140620_visoes_de_diagnostico_com_acento_correto_e148.volta.sql",
+     "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql",
+     "supabase/volta/20261227140700_registra_quem_exportou_planilha_e177.volta.sql"
+    ]
+   },
    {
     "sha": "ce73b7a",
     "date": "2026-12-31",
@@ -175344,25 +176129,24 @@
      "supabase/functions/qa-ingest-run/index.ts",
      "supabase/functions/qa-ingest-run/schema.ts"
     ]
-   },
-   {
-    "sha": "98497e4",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(plano): realinhar CSV, remover duplicatas e marcar 13 etapas já entregues (#910)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    18
+    19
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    6
+    5
+   ],
+   [
+    "scripts/automation.config.json",
+    3
+   ],
+   [
+    "src/components/lux/ScrapeResultsView.tsx",
+    3
    ],
    [
     "package-lock.json",
@@ -175409,31 +176193,23 @@
     3
    ],
    [
-    "scripts/automation.config.json",
+    ".github/workflows/ci.yml",
     2
    ],
    [
-    "graphify-out/GRAPH_REPORT.md",
+    ".github/workflows/edge-functions-deploy.yml",
     2
    ],
    [
-    "graphify-out/manifest.json",
+    "src/components/lux/NotificationsPanel.tsx",
     2
    ],
    [
-    "src/components/lux/CompaniesView.tsx",
+    "src/integrations/supabase/types.ts",
     2
    ],
    [
-    "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
-    2
-   ],
-   [
-    "src/components/lux/ScrapeResultsView.tsx",
-    2
-   ],
-   [
-    "supabase/functions/error-report/index.ts",
+    "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql",
     2
    ]
   ]

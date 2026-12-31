@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ce73b7a3d97f5215ca3fb112cd89fa6177de4706",
+  "commit": "898e3d3ea3e9733e1f988e6c9dca742f4a674ff4",
   "branch": "main",
-  "data_commit": "2026-12-31T07:41:55-03:00",
+  "data_commit": "2026-12-31T08:05:46-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "898e3d3",
+    "data": "2026-12-31",
+    "assunto": "fix(volta): desfazer do pacote #949 devolve o original de fato (banco antes x depois) (#961)"
+   },
    {
     "sha": "ce73b7a",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "29399b7",
     "data": "2026-12-29",
     "assunto": "feat(edge): erro da funcao do servidor no mesmo painel do erro de tela (E156) (#918)"
-   },
-   {
-    "sha": "8a0e618",
-    "data": "2026-12-29",
-    "assunto": "chore(plano): marcar E152, E153, E154 e E155 como concluidas (#917)"
    }
   ],
-  "arquivos_mudados_7d": 820,
+  "arquivos_mudados_7d": 867,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1168
+    "mudancas": 1173
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,15 +149,15 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 69
+    "mudancas": 71
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 68
+    "mudancas": 70
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "supabase/functions/public-api",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
@@ -246,6 +246,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/components/lux/CampaignsView.tsx",
     "mudancas": 12
    },
@@ -276,10 +280,6 @@
    {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
     "mudancas": 12
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
    },
    {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2284,
-  "arquivos_codigo": 1422,
-  "linhas_codigo": 226058,
+  "arquivos_total": 2317,
+  "arquivos_codigo": 1427,
+  "linhas_codigo": 226635,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -325,12 +325,12 @@
   "componentes": 335,
   "hooks": 135,
   "edge_functions": 79,
-  "tabelas": 153,
-  "migrations": 526,
+  "tabelas": 155,
+  "migrations": 538,
   "cron_jobs": 63,
-  "testes": 517,
+  "testes": 521,
   "workflows": 17,
-  "scripts": 99,
+  "scripts": 104,
   "docs_md": 170
  },
  "por_pasta": {
@@ -404,7 +404,7 @@
   },
   "e2e/rls-guarantees.spec.ts": {
    "arquivos": 1,
-   "linhas": 119
+   "linhas": 123
   },
   "eslint.config.js": {
    "arquivos": 1,
@@ -528,7 +528,7 @@
   },
   "scripts/inventario": {
    "arquivos": 8,
-   "linhas": 782
+   "linhas": 871
   },
   "scripts/lib": {
    "arquivos": 2,
@@ -579,8 +579,8 @@
    "linhas": 396
   },
   "src/components": {
-   "arquivos": 514,
-   "linhas": 83756
+   "arquivos": 515,
+   "linhas": 83861
   },
   "src/contexts": {
    "arquivos": 10,
@@ -588,15 +588,15 @@
   },
   "src/hooks": {
    "arquivos": 176,
-   "linhas": 21800
+   "linhas": 21802
   },
   "src/integrations": {
    "arquivos": 24,
-   "linhas": 12808
+   "linhas": 12867
   },
   "src/lib": {
-   "arquivos": 177,
-   "linhas": 17436
+   "arquivos": 179,
+   "linhas": 17599
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -615,8 +615,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 395,
-   "linhas": 63621
+   "arquivos": 397,
+   "linhas": 63776
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -634,7 +634,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 10147
+   "linhas": 10172
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -833,7 +833,12 @@
    "StatusBadge",
    "Toaster"
   ],
-  "scripts_orfaos": [],
+  "scripts_orfaos": [
+   "scripts/sql/check-api-publica-lixeira.sql",
+   "scripts/sql/check-aviso-rotina.sql",
+   "scripts/sql/check-empresa-obrigatoria.sql",
+   "scripts/sql/check-registro-de-exportacao.sql"
+  ],
   "env_usadas_nao_declaradas": [
    "DEV",
    "PATH",

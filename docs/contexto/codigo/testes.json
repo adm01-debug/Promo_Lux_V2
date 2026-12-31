@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 517,
+ "total": 521,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 493
+  "unit": 497
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 451
+   "arquivos": 455
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -175,7 +175,7 @@
   {
    "arquivo": "e2e/rls-guarantees.spec.ts",
    "tipo": "e2e",
-   "linhas": 119,
+   "linhas": 123,
    "testa": [
     "src/lib/rlsRegistry.ts"
    ],
@@ -219,11 +219,11 @@
   {
    "arquivo": "scripts/inventario/crons.unit.mjs",
    "tipo": "unit",
-   "linhas": 74,
+   "linhas": 106,
    "testa": [
     "scripts/inventario/crons.mjs"
    ],
-   "casos": 8
+   "casos": 10
   },
   {
    "arquivo": "scripts/inventario/mudou-conteudo.unit.mjs",
@@ -930,6 +930,13 @@
     "src/pages/Monitoring.tsx"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/components/lux/__tests__/notificacoesTipos.test.ts",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "src/components/lux/__tests__/OrganizationsView.remover-membro.test.tsx",
@@ -2417,9 +2424,9 @@
   {
    "arquivo": "src/integrations/supabase/__tests__/driftRealtime.test.ts",
    "tipo": "unit",
-   "linhas": 89,
+   "linhas": 123,
    "testa": [],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/integrations/supabase/__tests__/orgFixtureSync.test.ts",
@@ -2873,12 +2880,13 @@
   {
    "arquivo": "src/lib/__tests__/mensagensDeErro.test.ts",
    "tipo": "unit",
-   "linhas": 139,
+   "linhas": 146,
    "testa": [
     "src/hooks/use-toast.ts",
-    "src/lib/mensagensDeErro.ts"
+    "src/lib/mensagensDeErro.ts",
+    "src/lib/mfa-policy.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/lib/__tests__/mfa-policy.test.ts",
@@ -2983,6 +2991,17 @@
     "src/lib/ranking.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/lib/__tests__/registrarExportacao.test.ts",
+   "tipo": "unit",
+   "linhas": 98,
+   "testa": [
+    "src/lib/api/gmaps.ts",
+    "src/lib/exportCSV.ts",
+    "src/lib/registrarExportacao.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/lib/__tests__/reportarErro.test.ts",
@@ -4520,6 +4539,15 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/health/__tests__/sonda-publica.test.ts",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "supabase/functions/health/index.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "supabase/functions/hubspot-sync/__tests__/contatos-e-pull.test.ts",
    "tipo": "unit",
    "linhas": 120,
@@ -4611,6 +4639,15 @@
     "supabase/functions/prune-job-exports/regras.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/public-api/__tests__/delete-reversivel.test.ts",
+   "tipo": "unit",
+   "linhas": 108,
+   "testa": [
+    "supabase/functions/public-api/index.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "supabase/functions/public-api/__tests__/erro-sem-detalhe-interno.test.ts",
@@ -5037,6 +5074,7 @@
   "src/lib/abaLaboratorio.ts": 1,
   "src/lib/acaoDeAtalho.ts": 2,
   "src/lib/api/enrichmentCost.ts": 2,
+  "src/lib/api/gmaps.ts": 1,
   "src/lib/api/workflows.ts": 1,
   "src/lib/apiRateLimit.ts": 1,
   "src/lib/attribution.ts": 1,
@@ -5070,7 +5108,7 @@
   "src/lib/enrichFailureMessages.ts": 1,
   "src/lib/exportAnalyticsPDF.ts": 1,
   "src/lib/exportAnalyticsXLSX.ts": 1,
-  "src/lib/exportCSV.ts": 1,
+  "src/lib/exportCSV.ts": 2,
   "src/lib/geo.ts": 2,
   "src/lib/graficosParaPDF.ts": 1,
   "src/lib/helpContent.ts": 1,
@@ -5079,7 +5117,7 @@
   "src/lib/jobReportCsv.ts": 2,
   "src/lib/lusha/departmentMap.data.ts": 1,
   "src/lib/mensagensDeErro.ts": 2,
-  "src/lib/mfa-policy.ts": 1,
+  "src/lib/mfa-policy.ts": 2,
   "src/lib/money.ts": 1,
   "src/lib/monitoringJobStatus.ts": 1,
   "src/lib/motivoDeEntregaDeWebhook.ts": 1,
@@ -5088,6 +5126,7 @@
   "src/lib/pipeline-funnel.ts": 1,
   "src/lib/push-notifications.ts": 1,
   "src/lib/ranking.ts": 1,
+  "src/lib/registrarExportacao.ts": 1,
   "src/lib/reportarErro.ts": 2,
   "src/lib/resilience/autotune.ts": 1,
   "src/lib/resilience/compareReport.ts": 1,
@@ -5229,6 +5268,7 @@
   "supabase/functions/extension-ingest/schema.ts": 1,
   "supabase/functions/gmaps-proxy/index.ts": 1,
   "supabase/functions/gmaps-proxy/schema.ts": 1,
+  "supabase/functions/health/index.ts": 1,
   "supabase/functions/hubspot-sync/mapeamento.ts": 1,
   "supabase/functions/hubspot-sync/schema.ts": 1,
   "supabase/functions/instagram-dlq-replay/schema.ts": 1,
@@ -5253,6 +5293,7 @@
   "supabase/functions/prune-job-exports/regras.ts": 1,
   "supabase/functions/prune-job-exports/schema.ts": 1,
   "supabase/functions/public-api/index-constants.ts": 1,
+  "supabase/functions/public-api/index.ts": 1,
   "supabase/functions/public-api/openapi.ts": 1,
   "supabase/functions/public-api/reports.ts": 2,
   "supabase/functions/public-api/url-publica.ts": 1,
@@ -5371,7 +5412,6 @@
    "email-writer-bulk",
    "error-report",
    "export-scrape-job",
-   "health",
    "instagram-connection-status",
    "instagram-worker",
    "instagram-worker-health",

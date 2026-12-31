@@ -1387,7 +1387,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "hubspot-sync",
@@ -2445,7 +2445,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 5
+   "testes": 6
   },
   {
    "nome": "purge-soft-deleted",

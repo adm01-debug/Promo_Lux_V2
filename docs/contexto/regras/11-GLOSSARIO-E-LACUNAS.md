@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ce73b7a3d9` · branch `main` · 2026-12-31 10:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `898e3d3ea3` · branch `main` · 2026-12-31 11:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -50,6 +50,7 @@
 | `consent_records` | Log append-only de consentimento por titular e finalidade (H16 / LGPD art. 8º). Estado vigente = evento mais recente; ver view consentimento_atual. | 12 colunas | migration |
 | `consentimento_atual` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `cron_http_archive` | Resposta HTTP das edge functions agendadas pelo cron, preservada por 7 dias. O pg_net mantem apenas ~6 h. | 8 colunas | migration |
+| `cron_http_pedidos` | E132: numero do pedido HTTP de cada rotina agendada (7 dias), para ligar a resposta a quem pediu. | 4 colunas | migration |
 | `cron_job_esperado` | Intervalo esperado de cada rotina agendada, para detectar job que parou de rodar (etapa 292). | 5 colunas | migration |
 | `dashboard_layouts` | Arranjo de widgets que cada pessoa salvou para um painel. | 7 colunas | migration |
 | `data_subject_requests` | Pedido de titular de dados (acesso, portabilidade ou exclusao) com prazo legal, estado e quem atendeu. | 19 colunas | migration |
@@ -306,8 +307,7 @@
 | `TIPOS_DE_PASSO_DE_ACAO` (TS) | "email", "wait", "condition", "notify", "webhook", "tag", "filter", |  | `supabase/functions/_shared/workflow-steps.ts` |
 | `TIPOS_DE_FASE` (TS) | "scrape", "enrich" |  | `supabase/functions/_shared/workflow-steps.ts` |
 | `RAMOS_DE_PASSO` (TS) | "herdar", "sempre", "se_verdadeiro", "se_falso" |  | `supabase/functions/_shared/workflow-steps.ts` |
-| `ScrapeJobStatus` (TS) | pending \| running \| working \| completed \| failed \| cancelled |  | `supabase/functions/_shared/domain/scrape-job-machine.ts` |
-| … +19 linhas — lista completa em `context.json` | | | |
+| … +20 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -431,6 +431,7 @@ _nenhum item encontrado_
 | tenant | `mirror_carriers` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | tenant | `mirror_contacts` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | tenant | `mirror_employees` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
+| tenant | `cron_http_pedidos` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | tenant | `v_sec_definer_anon_grants` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
@@ -497,7 +498,7 @@ _nenhum item encontrado_
 - `consentimento_atual.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_extensions_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 12/164 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`
+- 12/165 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

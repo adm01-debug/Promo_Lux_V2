@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 113,
+ "total": 114,
  "por_camada": {
   "contexts": 3,
   "integrations": 3,
-  "lib": 102,
+  "lib": 103,
   "python": 5
  },
  "arquivos": [
@@ -398,7 +398,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 162,
+   "usado_por": 163,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -425,7 +425,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 10147,
+   "linhas": 10172,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -479,7 +479,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 88,
+   "usado_por": 89,
    "usado_por_modulos": [
     "components/lux",
     "contexts",
@@ -624,7 +624,7 @@
     "gmapsApi"
    ],
    "export_default": null,
-   "linhas": 163,
+   "linhas": 171,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -643,7 +643,7 @@
     "components/lux",
     "lib/api"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -1149,9 +1149,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "components/lux"
+    "components/lux",
+    "lib/api"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -1716,7 +1717,7 @@
     "sanitizeCell"
    ],
    "export_default": null,
-   "linhas": 48,
+   "linhas": 51,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1731,7 +1732,7 @@
     "hooks",
     "lib"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -1938,7 +1939,7 @@
     "montarRelatorioDoJob"
    ],
    "export_default": null,
-   "linhas": 154,
+   "linhas": 156,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2214,7 +2215,7 @@
     "traduzirErroTecnico"
    ],
    "export_default": null,
-   "linhas": 239,
+   "linhas": 246,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2238,6 +2239,7 @@
    "camada": "lib",
    "exports": [
     "ADMIN_MFA_POLICY_OFF",
+    "AVISO_MFA_ADMIN",
     "AdminMfaPolicy",
     "MfaFactorLike",
     "ORG_MFA_POLICY_OFF",
@@ -2249,7 +2251,7 @@
     "parseOrgMfaPolicy"
    ],
    "export_default": null,
-   "linhas": 103,
+   "linhas": 107,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2258,12 +2260,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 5,
    "usado_por_modulos": [
+    "components/lux",
     "contexts",
-    "hooks"
+    "hooks",
+    "lib"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -2535,6 +2539,34 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/registrarExportacao.ts",
+   "camada": "lib",
+   "exports": [
+    "registrarExportacao"
+   ],
+   "export_default": null,
+   "linhas": 34,
+   "tabelas": [],
+   "rpcs": [
+    "registrar_exportacao"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 6,
+   "usado_por_modulos": [
+    "components/lux",
+    "hooks",
+    "lib",
+    "lib/api"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/reportarErro.ts",
    "camada": "lib",
    "exports": [
@@ -2587,9 +2619,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
-    "components/lux"
+    "components/lux",
+    "lib"
    ],
    "coberto_por_testes": 0,
    "orfao": false

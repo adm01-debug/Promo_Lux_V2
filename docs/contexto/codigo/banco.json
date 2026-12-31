@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 526,
+ "migrations": 538,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
  "avisos": [
-  "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "66 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -96,6 +96,7 @@
   "_pii_redact_jsonb",
   "_utc_month_start",
   "aal2_quando_mfa_obrigatorio",
+  "aal2_se_administrador",
   "ab_two_proportion_test",
   "accept_org_invite",
   "admin_apagar_novidade",
@@ -219,6 +220,8 @@
   "evaluate_partition_policies",
   "evaluate_vault_cookie_alerts",
   "excluir_workspace",
+  "exige_empresa",
+  "exigir_aal2_admin",
   "export_audit_logs",
   "exposicao_de_visitante",
   "fail_scrape_task",
@@ -373,6 +376,7 @@
   "refresh_lead_score",
   "refresh_next_best_actions",
   "refresh_org_scores",
+  "registrar_exportacao",
   "registrar_reuniao_campanha",
   "registrar_tentativa_login",
   "replay_dead_letter",
@@ -4505,21 +4509,21 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Users can delete automation steps for their organization",
+     "nome": "Matriz permite apagar automation_steps",
      "comando": "delete",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
-     "nome": "Users can insert automation steps for their organization",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update automation steps for their organization",
+     "nome": "Matriz permite atualizar automation_steps",
      "comando": "update",
-     "para": "public",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite inserir automation_steps",
+     "comando": "insert",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -4878,7 +4882,7 @@
     "id": "string",
     "inserted_count": "number",
     "invalid_count": "number",
-    "organization_id": "string | null",
+    "organization_id": "string",
     "skipped_count": "number",
     "total_rows": "number",
     "user_id": "string"
@@ -8751,6 +8755,58 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "cron_http_pedidos": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "jobid": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "jobname": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "request_id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
+   "colunas_types": {
+    "created_at": "string",
+    "jobid": "number | null",
+    "jobname": "string",
+    "request_id": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "cron_job_esperado": {
    "colunas": {
     "ativo": {
@@ -9685,7 +9741,7 @@
     "drivers": "Json",
     "id": "string",
     "model_version": "string",
-    "organization_id": "string | null",
+    "organization_id": "string",
     "predicted_close_date": "string | null",
     "updated_at": "string",
     "user_id": "string",
@@ -12787,26 +12843,26 @@
    "rls": true,
    "policies": [
     {
-     "nome": "org members delete ig queue",
+     "nome": "Matriz permite apagar instagram_scrape_queue",
      "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite atualizar instagram_scrape_queue",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Matriz permite inserir instagram_scrape_queue",
+     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
     {
      "nome": "org members read ig queue",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "org members update ig queue",
-     "comando": "update",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "org members write ig queue",
-     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -13560,7 +13616,7 @@
     "format": "string",
     "id": "string",
     "job_id": "string",
-    "organization_id": "string | null",
+    "organization_id": "string",
     "status": "string | null",
     "user_id": "string"
    },
@@ -13859,7 +13915,7 @@
     "created_at": "string",
     "id": "string",
     "model_version": "string",
-    "organization_id": "string | null",
+    "organization_id": "string",
     "score": "number",
     "signals": "Json",
     "stakeholder_id": "string",
@@ -17697,8 +17753,26 @@
    "rls": true,
    "policies": [
     {
-     "nome": "admins can manage integrations",
-     "comando": "all",
+     "nome": "admins delete integrations",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "admins insert integrations",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "admins update integrations",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "admins view integrations",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -19657,6 +19731,21 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "public": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": null,
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "guard_soft_delete_apenas_admin"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "public_api_event_stream": {
    "colunas": {
@@ -21980,7 +22069,7 @@
     "last_sent_at": "string | null",
     "metric": "string",
     "name": "string",
-    "organization_id": "string | null",
+    "organization_id": "string",
     "recipients": "string[]",
     "updated_at": "string",
     "user_id": "string"
@@ -26596,6 +26685,11 @@
    "nome": "refresh_org_scores",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "registrar_exportacao",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "registrar_tentativa_login",
