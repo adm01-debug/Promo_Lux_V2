@@ -26,6 +26,9 @@ O CHANGELOG ficou parado em 2026-07-22. O período seguinte está registrado ape
 sem tocar no CHANGELOG.
 
 ## [Unreleased]
+- **Raspagem e CNPJa nao mostram mais dado falso (E427)**: job cujo provedor externo concluia era marcado `completed` sem reconciliar `results_count` — o painel dizia "0 resultados" com 3.245 resultados ja gravados em 168 jobs. Agora o contador e reconciliado ao concluir. E o robo da fila de CNPJ consultava com mascara (`11.222.333/0001-81`) e o CNPJa recusava 100% dos itens (`taxId must obey cnpj`); passa a consultar com 14 digitos e item invalido e encerrado como `cnpj_invalido` sem gastar chamada.
+- **Frescor do apply em CI**: o `check-run-freshness.sh` passa a comparar apenas `supabase/migrations` (commit de documento ou de tela nao derruba mais a aplicacao) e o run superado termina vermelho em vez de verde em silencio. PR #975.
+- **Funil proprio: aviso corrigido e coberto por teste**: o texto de confirmacao de envio ao CRM voltou a acento correto (`já`) e o `useCrmPull`/`useOraclePushCrm` passam a ter testes proprios (8 casos). PR #975.
 
 - **Rastro de exportacao de planilha (E177/E090)**: todo download de CSV (Execucoes, DLQ, Resiliencia, Monitoramento) e o Excel multi-aba do Analytics passam a gravar em `audit_logs` quem exportou, de qual tela e quantas linhas, pela funcao `registrar_exportacao` que existia sem chamador. Falha de auditoria nao impede o download. PR #965.
 - **E022 — empresa dona obrigatoria**: `organization_id` passa a ser `NOT NULL` em 8 tabelas que aceitavam registro sem empresa (e por isso escapavam da RLS por organizacao); `retry_policy_advisories` fica de fora de proposito, porque nulo ali significa aviso GLOBAL do sistema e a leitura, o `dismiss` e o rollback ramificam por `IS NULL`. Para a escrita que nao manda a coluna: `DEFAULT default_org_for_current_user()` nas 8 tabelas e um gatilho que puxa a empresa da linha-pai (`deal` -> `deal_predictions`, `stakeholder` -> `lead_scores`, `scrape_job` -> `job_exports`), que e o caso do cron. Sem empresa e sem pai, a gravacao reprova em voz alta (`23502`), nunca calada. Guard `scripts/check-orgless-tables.sh` no job `db-guards` e volta em `supabase/voltas/`. PR #960.
@@ -34,6 +37,9 @@ sem tocar no CHANGELOG.
 - **E124**: o guard de autenticação passa a provar a matriz de permissões por papel na prática (7 casos, C1–C7) — cada papel só escreve o que a matriz manda, e o teste reprova quando a policy quebra a regra.
 - **E109**: tempo real passa a ser privado de verdade (`config.private: true`) nos 8 canais — 5 de usuário e 3 de organização; a verificação antirrobô do login agora aparece dentro do formulário, não atrás do cartão em 3D.
 ### Corrigido
+- **Contador das buscas do Google Maps**: a busca feita por automacao passa a mostrar quantas empresas trouxe (aparecia 0 em todas), e cada busca conta so o que e dela.
+- **Aviso de funcao fora do ar**: apos cada publicacao e uma vez por dia, o sistema chama todas as edge functions e abre uma issue com o nome da que nao inicia.
+- **Automacao busca o segmento escolhido**: a coleta passa a usar as palavras-chave e a cidade preenchidas no passo do editor (procurava so "empresas", no mundo todo); sem palavra-chave, nao faz busca paga.
 - **Expurgo de exportações sem vazamento**: quando a limpeza dos CSVs antigos falha, `prune-job-exports` responde no formato único de erro (`error`, `code`, `correlation_id`) e o texto do banco fica só no log.
 - **Toda suíte de ponta a ponta passa a ter quem a rode**: o CI recusa spec de e2e sem executor e sem motivo escrito, para suíte quebrada não ficar meses em silêncio (E165).
 - **Consolidacao de cliente**: uma unica entrada para Lusha e CNPJá em vez de duas. PR #900.

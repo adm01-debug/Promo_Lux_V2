@@ -8,6 +8,7 @@
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
 import {
+  configDaColeta,
   executarPassosDeAcao,
   keywordsComLocal,
   normalizarKeywords,
@@ -513,7 +514,8 @@ export async function executarWorkflow(
     .update({ status: "active", last_run_at: new Date().toISOString() })
     .eq("id", workflow_id);
 
-  const config = workflow.config as Record<string, unknown>;
+  const config = configDaColeta(workflow.steps, workflow.config);
+  const keywordsDoPasso = normalizarKeywords(config.keywords);
   const results: Record<string, unknown> = { summary: {} };
 
   // A organizacao do fluxo, nao a do usuario que clicou: e o escopo real do
@@ -580,13 +582,19 @@ export async function executarWorkflow(
 
   if (!phaseEnabled(workflow.steps, "scrape")) {
     results.scrape = { status: "skipped" };
+  } else if (keywordsDoPasso.length === 0) {
+    // Buscar so "empresas" trazia firma aleatoria do mundo todo e pagava por isso.
+    results.scrape = { status: "skipped", reason: "sem_palavras_chave" };
+    const semBusca = await insertStep("Busca de Leads", "Verificando a busca");
+    if (semBusca.data)
+      await updateStep(
+        semBusca.data.id,
+        "completed",
+        "Nenhuma busca feita: o fluxo não tem palavra-chave configurada",
+      );
   } else {
     try {
-      const keywordsDoPasso = normalizarKeywords(config.keywords);
-      const keywords = keywordsComLocal(
-        keywordsDoPasso.length > 0 ? keywordsDoPasso : ["empresas"],
-        config.location,
-      );
+      const keywords = keywordsComLocal(keywordsDoPasso, config.location);
       const lang = (config.lang as string) || "pt";
       const radius = (config.radius as number) || 10000;
       const depth = (config.depth as number) || 1;
@@ -687,6 +695,7 @@ export async function executarWorkflow(
       // a Places API entrega o mesmo dado. Sem isto o job morria em `failed`,
       // o enrich nao encontrava nada e o run terminava com 0 empresas.
       let viaPlaces = false;
+      let gravadasNoJob = 0;
       if (!externalId && scrapeJobId) {
         const lugares = await fetchPlacesResults(
           keywords,
@@ -722,6 +731,7 @@ export async function executarWorkflow(
           for (const g of gravadas ?? []) {
             if (g.company_id) touchedCompanyIds.add(g.company_id as string);
           }
+          gravadasNoJob = saved;
           log.info("scrape_places_fallback", { saved, keywords });
         }
       }
@@ -738,7 +748,12 @@ export async function executarWorkflow(
           .update({
             external_id: externalId,
             status: externalId ? (viaPlaces ? "completed" : "running") : "failed",
-            ...(viaPlaces ? { completed_at: new Date().toISOString() } : {}),
+            ...(viaPlaces
+              ? {
+                  results_count: gravadasNoJob,
+                  completed_at: new Date().toISOString(),
+                }
+              : {}),
           })
           .eq("id", scrapeJobId);
       }
@@ -875,6 +890,11 @@ export async function executarWorkflow(
               );
             }
 
+            await supabase
+              .from("scrape_jobs")
+              .update({ results_count: saved })
+              .eq("id", job.id);
+
             enrichedCount += saved;
             continue;
           }
@@ -896,6 +916,8 @@ export async function executarWorkflow(
               .split(",")
               .map((h: string) => h.trim().replace(/"/g, ""));
 
+            // So deste job: `enrichedCount` acumula os jobs anteriores do laco.
+            let gravadasDoJob = 0;
             const batchCompanies: Record<string, unknown>[] = [];
             const batchRawData: Record<string, string>[] = [];
 
@@ -963,7 +985,8 @@ export async function executarWorkflow(
                   log.error("bulk_results_insert_failed", {
                     error: resError.message,
                   });
-                enrichedCount += insertedCompanies.length;
+                gravadasDoJob = insertedCompanies.length;
+                enrichedCount += gravadasDoJob;
                 for (const c of insertedCompanies)
                   touchedCompanyIds.add(c.id as string);
               }
@@ -971,7 +994,7 @@ export async function executarWorkflow(
 
             await supabase
               .from("scrape_jobs")
-              .update({ results_count: enrichedCount })
+              .update({ results_count: gravadasDoJob })
               .eq("id", job.id);
           } catch (err) {
             log.error("step_enrich_download_error", {

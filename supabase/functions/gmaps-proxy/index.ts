@@ -688,9 +688,23 @@ serve(async (req) => {
               // Atualiza o job LOCAL (por id): o `external_id` sozinho nao
               // identifica uma linha e o filtro por `user_id` errava quando
               // outro membro da organizacao foi quem criou a busca.
+              // E427: so marcar `completed` sem reconciliar o contador deixava
+              // job com resultados gravados e `results_count=0` (o painel
+              // mostrava "0 resultados"). Reconcilia com o que ja existe.
+              const updateJob: Record<string, unknown> = { status: status };
+              if (status === "completed") {
+                const { count: gravados } = await supabase
+                  .from("scrape_results")
+                  .select("id", { count: "exact", head: true })
+                  .eq("job_id", existing.id);
+                if ((gravados ?? 0) > 0) {
+                  updateJob.results_count = gravados;
+                  updateJob.completed_at = new Date().toISOString();
+                }
+              }
               await supabase
                 .from("scrape_jobs")
-                .update({ status: status })
+                .update(updateJob)
                 .eq("id", existing.id)
                 .eq("organization_id", userOrgId);
             }

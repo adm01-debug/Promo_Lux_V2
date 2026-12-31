@@ -171,6 +171,29 @@ export function normalizarKeywords(bruto: unknown): string[] {
 }
 
 /**
+ * Configuracao da coleta. O editor grava palavras-chave, local e raio dentro do
+ * passo `scrape`; a tela de criacao grava em `workflows.config`. Vale o passo, e
+ * o que ele deixou em branco vem da configuracao geral.
+ */
+export function configDaColeta(
+  steps: unknown,
+  configGeral: unknown,
+): Record<string, unknown> {
+  const passo = Array.isArray(steps)
+    ? (steps as Array<Record<string, unknown> | null>).find(
+        (s) => s?.type === "scrape" || s?.phase === "scrape",
+      )
+    : undefined;
+  const preenchidos = Object.entries(
+    (passo?.config ?? {}) as Record<string, unknown>,
+  ).filter(([, v]) => v !== undefined && v !== null && v !== "");
+  return {
+    ...((configGeral ?? {}) as Record<string, unknown>),
+    ...Object.fromEntries(preenchidos),
+  };
+}
+
+/**
  * O passo `scrape` guarda o local separado das palavras-chave, mas o scraper e
  * o fallback Places buscam por texto: sem juntar, a cidade do workflow nunca
  * entrava na busca.

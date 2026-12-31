@@ -67,3 +67,9 @@ if [ -n "${GITHUB_OUTPUT:-}" ]; then
 else
   printf 'aplicar=%s\n' "$APLICAR"
 fi
+# Run superado termina vermelho: "sucesso" numa execucao que nao aplicou nada
+# esconde a migration pendente. Os steps de banco ja sao pulados por
+# `aplicar=false`; o codigo de saida e o que conta para quem olha a execucao.
+if [ "$APLICAR" != "true" ]; then
+  exit 1
+fi
