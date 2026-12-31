@@ -16,7 +16,6 @@ ALTER TABLE public.deal_predictions        ALTER COLUMN organization_id DROP NOT
 ALTER TABLE public.job_exports             ALTER COLUMN organization_id DROP NOT NULL;
 ALTER TABLE public.lead_scores             ALTER COLUMN organization_id DROP NOT NULL;
 ALTER TABLE public.lusha_dm_search_history ALTER COLUMN organization_id DROP NOT NULL;
-ALTER TABLE public.retry_policy_advisories ALTER COLUMN organization_id DROP NOT NULL;
 ALTER TABLE public.scheduled_reports       ALTER COLUMN organization_id DROP NOT NULL;
 
 ALTER TABLE public.audit_logs         ALTER COLUMN organization_id DROP NOT NULL;

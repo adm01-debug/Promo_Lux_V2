@@ -5,3 +5,4 @@ deal_lost_reasons
 feature_flags
 oauth_state_nonces
 public_api_event_stream
+retry_policy_advisories

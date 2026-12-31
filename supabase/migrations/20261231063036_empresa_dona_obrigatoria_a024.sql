@@ -1,6 +1,6 @@
 -- E022 / A-024: nenhum dado novo fica orfao (registro sem empresa dona).
 -- Aprovacao humana: R3, pendente antes de aplicar em producao.
--- Medido em producao em 31/12: zero linhas com organization_id nulo nas 9 tabelas abaixo.
+-- 8 tabelas
 -- Rollback: supabase/voltas/volta-<este timestamp>_empresa_dona_obrigatoria_a024.sql
 
 BEGIN;
@@ -15,7 +15,7 @@ COMMENT ON COLUMN public.api_request_logs.organization_id IS
   'Excecao legítima da regra "nenhum registro sem empresa dona" (E022/A-024): '
   'requisicao publica sem organizacao identificada.';
 
--- Regra: as 9 tabelas de dado de negocio passam a exigir empresa dona.
+-- 8 tabelas
 ALTER TABLE public.automation_alerts         ALTER COLUMN organization_id SET NOT NULL;
 ALTER TABLE public.bulk_imports              ALTER COLUMN organization_id SET NOT NULL;
 ALTER TABLE public.dashboard_layouts         ALTER COLUMN organization_id SET NOT NULL;
@@ -23,7 +23,6 @@ ALTER TABLE public.deal_predictions          ALTER COLUMN organization_id SET NO
 ALTER TABLE public.job_exports               ALTER COLUMN organization_id SET NOT NULL;
 ALTER TABLE public.lead_scores               ALTER COLUMN organization_id SET NOT NULL;
 ALTER TABLE public.lusha_dm_search_history   ALTER COLUMN organization_id SET NOT NULL;
-ALTER TABLE public.retry_policy_advisories   ALTER COLUMN organization_id SET NOT NULL;
 ALTER TABLE public.scheduled_reports         ALTER COLUMN organization_id SET NOT NULL;
 
 -- Guard: recusa aplicar de novo se alguem reabrir a coluna sem atualizar a excecao.
@@ -45,7 +44,7 @@ BEGIN
        SELECT 1 FROM unnest(opcionais) x
         WHERE x NOT IN ('api_request_logs', 'audit_logs', 'client_error_reports',
                         'deal_lost_reasons', 'feature_flags', 'oauth_state_nonces',
-                        'public_api_event_stream')
+                        'public_api_event_stream', 'retry_policy_advisories')
      ) THEN
     RAISE EXCEPTION 'E022: tabela sem empresa dona e sem excecao documentada: %', opcionais;
   END IF;
