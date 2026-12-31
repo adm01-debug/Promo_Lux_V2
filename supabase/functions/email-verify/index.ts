@@ -17,9 +17,10 @@ import { logErro } from "../_shared/log-estruturado.ts";
 import { gerarCandidatos } from "../_shared/email-permutator.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { EmailVerifySchema } from "./schema.ts";
-import { DISPOSABLE_DOMAINS, ROLE_ACCOUNTS } from "../_shared/lista-emails-bloqueados.ts";
-
-
+import {
+  DISPOSABLE_DOMAINS,
+  ROLE_ACCOUNTS,
+} from "../_shared/lista-emails-bloqueados.ts";
 
 function jsonResponse(req: Request, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {

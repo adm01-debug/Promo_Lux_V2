@@ -33,6 +33,7 @@ import { avisarPorWebPush } from "../_shared/aviso-por-push.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
 import { fetchPlacesComTeto } from "../_shared/places-orcamento.ts";
+import { geocodificar } from "../_shared/geocodificador.ts";
 import { criadorDeRegistroDeUso } from "../_shared/places-usage.ts";
 import { preencherEmailsPorSite } from "../_shared/site-email.ts";
 import {
@@ -713,6 +714,15 @@ export async function executarWorkflow(
   } else {
     try {
       const keywords = keywordsComLocal(keywordsDoPasso, config.location);
+      // E043/A-074: a cidade vai no texto E vira coordenada de verdade. Mandar
+      // "0","0" fixos fazia o provedor procurar no Golfo da Guine (0,0 e uma
+      // coordenada valida para ele). Sem geocodificacao, segue so com o texto.
+      const lugar = typeof config.location === "string"
+        ? config.location.trim()
+        : "";
+      const coords = lugar ? await geocodificar(lugar) : null;
+      const lat = coords ? String(coords.lat) : "";
+      const lon = coords ? String(coords.lng) : "";
       const lang = (config.lang as string) || "pt";
       const radius = (config.radius as number) || 10000;
       const depth = (config.depth as number) || 1;
@@ -736,8 +746,8 @@ export async function executarWorkflow(
             email: emailFlag,
             fast_mode: fastMode,
             zoom: 15,
-            lat: "0",
-            lon: "0",
+            lat,
+            lon,
             max_time: 480000000000,
             proxies: [],
           },
@@ -767,8 +777,8 @@ export async function executarWorkflow(
             email: emailFlag,
             fast_mode: fastMode,
             zoom: 15,
-            lat: "0",
-            lon: "0",
+            lat,
+            lon,
             max_time: 480000000000,
             proxies: [],
           }),
