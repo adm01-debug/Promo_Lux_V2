@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fcfa400c72857e2a5ad9959fa660d9b606684924",
+  "sha": "9dc46bf339aa2fcb5c138752904e3ffc90b9f7ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-30 23:50 UTC",
-  "files_total": 2292,
+  "generated_at": "2026-12-31 00:00 UTC",
+  "files_total": 2293,
   "code_files": 1977,
-  "code_lines": 282595
+  "code_lines": 282507
  },
  "version": "1.3.2",
- "facts_hash": "d0b6e137659aed2b",
+ "facts_hash": "fb5b0cd10829995e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -50013,7 +50013,7 @@
   {
    "module": "src/components",
    "files": 511,
-   "lines": 83324,
+   "lines": 83236,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -84353,6 +84353,18 @@
    {
     "file": "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx",
     "name": "lê da conta sem sobrescrever o que outra máquina gravou"
+   },
+   {
+    "file": "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx",
+    "name": "diálogo de preferências ligado na tela do Oráculo (#877)"
+   },
+   {
+    "file": "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx",
+    "name": "renderiza o diálogo extraído com os 7 controles"
+   },
+   {
+    "file": "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx",
+    "name": "a tela do Oráculo importa o diálogo em vez de copiar o bloco"
    },
    {
     "file": "src/components/lux/map/__tests__/centroDoRaio.test.ts",
@@ -133949,7 +133961,7 @@
   },
   "src/components/lux/LushaIntelligenceView.tsx": {
    "path": "src/components/lux/LushaIntelligenceView.tsx",
-   "lines": 2063,
+   "lines": 1938,
    "exports": [
     "const LushaIntelligenceView"
    ],
@@ -139291,12 +139303,15 @@
   },
   "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx": {
    "path": "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx",
-   "lines": 89,
+   "lines": 126,
    "is_test": true,
    "tests": [
     "preferências do Oráculo na conta (E051)",
     "migra o valor que estava só no navegador para a conta",
-    "lê da conta sem sobrescrever o que outra máquina gravou"
+    "lê da conta sem sobrescrever o que outra máquina gravou",
+    "diálogo de preferências ligado na tela do Oráculo (#877)",
+    "renderiza o diálogo extraído com os 7 controles",
+    "a tela do Oráculo importa o diálogo em vez de copiar o bloco"
    ],
    "side_effects": [
     "notifyOnCancel",
@@ -174247,10 +174262,22 @@
   }
  },
  "git": {
-  "sha": "fcfa400c72857e2a5ad9959fa660d9b606684924",
+  "sha": "9dc46bf339aa2fcb5c138752904e3ffc90b9f7ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "9dc46bf",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "docs(garimpo): inventario da onda 1 nas 6 fontes + religa o dialogo de preferencias orfao (#953)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/garimpo/INVENTARIO.md",
+     "src/components/lux/LushaIntelligenceView.tsx",
+     "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx"
+    ]
+   },
    {
     "sha": "fcfa400",
     "date": "2026-12-30",
@@ -174720,21 +174747,6 @@
      "scripts/ci/check-exports-sem-uso.mjs",
      "src/components/lux/command-palette/commandPaletteData.ts"
     ]
-   },
-   {
-    "sha": "f913164",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(empresas): filtro de empresas sem CNPJ e aviso na ficha (E101) (#897)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/lux/CompaniesView.tsx",
-     "src/components/lux/CompanyDetailModal.tsx",
-     "src/components/lux/CompanyFilters.tsx",
-     "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
-     "src/components/lux/companies/companyListFilters.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -174744,7 +174756,11 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    12
+    11
+   ],
+   [
+    "src/components/lux/LushaIntelligenceView.tsx",
+    3
    ],
    [
     "src/components/lux/monitoring/JobDetailsSheet.tsx",
@@ -174791,14 +174807,6 @@
     2
    ],
    [
-    "src/components/lux/CompaniesView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    2
-   ],
-   [
     "src/components/lux/lusha/historico/useHistoricoDeBuscas.ts",
     2
    ],
@@ -174816,6 +174824,10 @@
    ],
    [
     "supabase/functions/circuit-breaker-alerts/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/cnpj-enrich-worker/index.ts",
     2
    ]
   ]

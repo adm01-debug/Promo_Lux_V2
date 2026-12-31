@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 334,
- "orfaos": 3,
+ "orfaos": 2,
  "nomes_duplicados": {
   "StatusBadge": [
    "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
@@ -2282,8 +2282,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/lux/lusha/OracleV2ErrorBoundary.tsx",
@@ -2486,7 +2486,7 @@
     "LushaIntelligenceView"
    ],
    "export_default": "LushaIntelligenceView",
-   "linhas": 2063,
+   "linhas": 1938,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -4980,7 +4980,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 43,
+   "usado_por": 42,
    "orfao": false
   },
   {
@@ -5214,7 +5214,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 31,
+   "usado_por": 30,
    "orfao": false
   },
   {
