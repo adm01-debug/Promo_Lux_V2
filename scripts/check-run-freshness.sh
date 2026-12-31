@@ -22,6 +22,17 @@
 # Saida: escreve `aplicar=true|false` no $GITHUB_OUTPUT. Os steps que tocam o
 # banco alvo usam `if: steps.<id>.outputs.aplicar == 'true'`.
 #
+# Compara SO `supabase/migrations`: commit que nao toca migration (documento,
+# codigo de tela, script) nao supera este run. Antes a comparacao era o commit
+# inteiro, e a main andar um commit de documento pulava a aplicacao de uma
+# migration pendente -- foi o que deixou as 17 aprovadas de 29/12 fora da
+# producao (execucao recusada por estar superada).
+#
+# Run superado ainda que nao aplicou nada termina VERMELHO: a execucao que
+# pulou a aplicacao nao pode reportar sucesso, porque sucesso sem aplicar
+# esconde justamente a migration que ficou de fora. Quem aplica e o run do
+# commit mais novo, e ele e quem fica verde.
+#
 # Fail-open: se o `git fetch` falhar (rede), seguimos com `aplicar=true`. Um
 # hiccup de rede nao pode liberar nem bloquear migration.
 # ---------------------------------------------------------------------------
@@ -30,17 +41,21 @@ set -uo pipefail
 APLICAR="true"
 BRANCO="${GITHUB_REF_NAME:-main}"
 SHA="${GITHUB_SHA:-}"
+# Caminho comparado: trocavel no teste. Em producao, o das migrations.
+ESCUTA="${CHECK_FRESHNESS_ESCOPO:-supabase/migrations}"
 
 if [ -z "$SHA" ]; then
   echo "Sem GITHUB_SHA (execucao local?): seguindo."
 else
   if git fetch --quiet --depth=1 origin "$BRANCO" 2>/dev/null; then
     ATUAL="$(git rev-parse FETCH_HEAD 2>/dev/null)"
-    if [ -n "$ATUAL" ] && [ "$ATUAL" != "$SHA" ]; then
-      APLICAR="false"
-      echo "::notice::Run superado: main esta em ${ATUAL:0:8} e este run partiu de ${SHA:0:8}. Nada a aplicar aqui - o run do commit mais novo e quem aplica."
-    else
+    if [ -z "$ATUAL" ] || [ "$ATUAL" = "$SHA" ]; then
       echo "Run em dia: ${SHA:0:8} e o topo de $BRANCO."
+    elif git diff --quiet "$SHA" "$ATUAL" -- "$ESCUTA" 2>/dev/null; then
+      echo "Run em dia para $ESCUTA: $BRANCO andou ate ${ATUAL:0:8}, mas sem mudar $ESCUTA. Aplicacao segue."
+    else
+      APLICAR="false"
+      echo "::error title=Run superado::Run superado: $BRANCO esta em ${ATUAL:0:8} e mudou $ESCUTA desde ${SHA:0:8}. Nada foi aplicado aqui - o run do commit mais novo e quem aplica."
     fi
   else
     echo "::warning::check-run-freshness: nao consegui ler origin/$BRANCO; seguindo sem a guarda de corrida."
