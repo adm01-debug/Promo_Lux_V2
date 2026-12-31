@@ -19,6 +19,7 @@ DECLARE
   _activities int;
   _result jsonb;
 BEGIN
+  PERFORM public.exigir_aal2_admin();
   IF auth.uid() IS NULL THEN
     RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000';
   END IF;

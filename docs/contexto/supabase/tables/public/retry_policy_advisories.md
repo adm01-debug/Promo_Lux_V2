@@ -32,7 +32,7 @@
 | 12 | `applied_by` | `uuid` | sim |  |  |  |
 | 13 | `dismissed_at` | `timestamp with time zone` | sim |  |  |  |
 | 14 | `notes` | `text` | sim |  |  |  |
-| 15 | `organization_id` | `uuid` | sim |  |  |  |
+| 15 | `organization_id` | `uuid` | sim |  |  | Opcional (E022): sem empresa = sugestao global, vista so por admin da plataforma. |
 | 16 | `previous_policy` | `jsonb` | sim |  |  |  |
 | 17 | `rolled_back_at` | `timestamp with time zone` | sim |  |  |  |
 | 18 | `rolled_back_by` | `uuid` | sim |  |  |  |

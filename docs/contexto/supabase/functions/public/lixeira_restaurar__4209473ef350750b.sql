@@ -7,6 +7,7 @@ AS $function$
 DECLARE
   v_linhas integer;
 BEGIN
+  PERFORM public.exigir_aal2_admin();
   PERFORM public.lixeira_exige_admin(_org_id, _tabela);
 
   EXECUTE format(

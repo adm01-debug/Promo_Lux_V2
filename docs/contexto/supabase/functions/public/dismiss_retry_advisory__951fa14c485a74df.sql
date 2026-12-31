@@ -9,6 +9,7 @@ DECLARE
   result public.retry_policy_advisories%ROWTYPE;
   uid uuid := auth.uid();
 BEGIN
+  PERFORM public.exigir_aal2_admin();
   IF uid IS NULL THEN
     RAISE EXCEPTION 'not authenticated' USING ERRCODE = '28000';
   END IF;

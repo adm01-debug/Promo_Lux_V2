@@ -61,7 +61,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| USING | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 | WITH CHECK |  |
 
 ### `bi_embed_tokens_admin_insert`
@@ -72,7 +72,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (created_by = auth.uid()))` |
+| WITH CHECK | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND (created_by = ( SELECT auth.uid() AS uid)) AND aal2_quando_mfa_obrigatorio())` |
 
 ### `bi_embed_tokens_admin_select`
 
@@ -91,8 +91,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
-| WITH CHECK | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| USING | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
+| WITH CHECK | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 
 
 ## Triggers

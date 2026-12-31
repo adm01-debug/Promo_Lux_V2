@@ -162,7 +162,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text)` |
+| USING | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'delete'::text)` |
 | WITH CHECK |  |
 
 ### `Matriz permite atualizar companies`
@@ -172,8 +172,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_permission(organization_id, auth.uid(), 'companies'::text, 'update'::text)` |
-| WITH CHECK | `(has_permission(organization_id, auth.uid(), 'companies'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text)))` |
+| USING | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'update'::text)` |
+| WITH CHECK | `(has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'delete'::text)))` |
 
 ### `Matriz permite inserir companies`
 
@@ -183,7 +183,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `has_permission(organization_id, auth.uid(), 'companies'::text, 'create'::text)` |
+| WITH CHECK | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'create'::text)` |
 
 ### `Members view companies`
 
@@ -192,7 +192,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND pode_ver_registro(visibility, user_id, organization_id))` |
+| USING | `((deleted_at IS NULL) AND is_org_member(organization_id, ( SELECT auth.uid() AS uid)) AND pode_ver_registro(visibility, user_id, organization_id))` |
 | WITH CHECK |  |
 
 ### `Quem pode excluir enxerga a lixeira de companies`
@@ -202,7 +202,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((deleted_at IS NOT NULL) AND (has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` |
+| USING | `((deleted_at IS NOT NULL) AND (has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'delete'::text) OR has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role)))` |
 | WITH CHECK |  |
 
 ### `Service can manage companies`

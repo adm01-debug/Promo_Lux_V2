@@ -7,6 +7,7 @@ AS $function$
 DECLARE
   _uid uuid := auth.uid();
 BEGIN
+  PERFORM public.exigir_aal2_admin();
   IF _uid IS NULL THEN
     RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000';
   END IF;

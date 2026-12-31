@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `user_id` | `uuid` | não |  |  |  |
-| 3 | `organization_id` | `uuid` | sim |  |  |  |
+| 3 | `organization_id` | `uuid` | não | `default_org_for_current_user()` |  |  |
 | 4 | `event_type` | `text` | não |  |  |  |
 | 5 | `delivery_method` | `text` | não |  |  |  |
 | 6 | `is_active` | `boolean` | sim | `true` |  |  |
@@ -32,6 +32,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| automation_alerts_empresa_obrigatoria | CHECK | `CHECK (organization_id IS NOT NULL)` |  |  | sim |
 | automation_alerts_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | automation_alerts_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | automation_alerts_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |

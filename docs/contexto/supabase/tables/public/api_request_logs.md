@@ -21,7 +21,7 @@
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `api_key_id` | `uuid` | sim |  |  |  |
 | 3 | `api_key_prefix` | `text` | sim |  |  |  |
-| 4 | `organization_id` | `uuid` | sim |  |  |  |
+| 4 | `organization_id` | `uuid` | sim |  |  | Excecao legítima da regra "nenhum registro sem empresa dona" (E022/A-024): requisicao publica sem organizacao identificada. |
 | 5 | `user_id` | `uuid` | sim |  |  |  |
 | 6 | `method` | `text` | não |  |  |  |
 | 7 | `path` | `text` | não |  |  |  |

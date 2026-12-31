@@ -40,10 +40,8 @@ BEGIN
     v_where := format('t.user_id = %L', v_auth.user_id);
   END IF;
 
-  -- Lixeira (ADR-008): so as tabelas que tem a coluna.
-  IF _table_name IN ('companies', 'deals') THEN
-    v_where := v_where || ' AND t.deleted_at IS NULL';
-  END IF;
+  -- Lixeira (ADR-008).
+  v_where := v_where || ' AND t.deleted_at IS NULL';
 
   IF _name IS NOT NULL THEN
     v_where := v_where || format(' AND t.name ILIKE %L', '%' || _name || '%');

@@ -8,6 +8,7 @@ DECLARE
   v_pol public.partition_policies; v_rows bigint; v_bytes bigint;
   v_breach boolean; v_recent timestamptz; v_created boolean; v_reco text; v_admin uuid;
 BEGIN
+  PERFORM public.exigir_aal2_admin();
   -- Camada 2 da 20261206120000: guard centralizado no lugar do padrao fragil.
   PERFORM public.assert_service_or_platform_admin();
   FOR v_pol IN SELECT * FROM public.partition_policies WHERE enabled = true LOOP

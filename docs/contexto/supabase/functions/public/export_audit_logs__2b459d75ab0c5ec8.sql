@@ -7,6 +7,7 @@ AS $function$
 DECLARE
   _lim int := LEAST(GREATEST(COALESCE(_limit, 1000), 1), 5000);
 BEGIN
+  PERFORM public.exigir_aal2_admin();
   IF auth.uid() IS NULL THEN
     RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000';
   END IF;

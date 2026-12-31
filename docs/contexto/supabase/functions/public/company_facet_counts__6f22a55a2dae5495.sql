@@ -11,7 +11,8 @@ AS $function$
       coalesce(nullif(btrim(c.source), ''), 'manual') AS fonte,
       coalesce(c.enriched, false) AS enriquecida,
       coalesce(c.ipc_score, 0) AS nota,
-      coalesce(c.lifecycle_stage, 'lead') AS estagio
+      coalesce(c.lifecycle_stage, 'lead') AS estagio,
+      length(regexp_replace(coalesce(c.cnpj, ''), '\D', '', 'g')) = 14 AS tem_cnpj
     FROM public.companies c
     WHERE c.organization_id = p_org_id
       AND c.deleted_at IS NULL
@@ -19,6 +20,7 @@ AS $function$
   SELECT jsonb_build_object(
     'total', (SELECT count(*) FROM base),
     'enriquecidas', (SELECT count(*) FROM base WHERE enriquecida),
+    'semCnpj', (SELECT count(*) FROM base WHERE NOT tem_cnpj),
     'setores', coalesce((
       SELECT jsonb_agg(jsonb_build_object('valor', setor, 'total', n) ORDER BY n DESC, setor)
       FROM (SELECT setor, count(*) AS n FROM base GROUP BY setor) s
@@ -35,7 +37,6 @@ AS $function$
       SELECT jsonb_agg(jsonb_build_object('valor', estagio, 'total', n) ORDER BY n DESC, estagio)
       FROM (SELECT estagio, count(*) AS n FROM base GROUP BY estagio) s
     ), '[]'::jsonb),
-    -- Mesmas faixas de `getScoreRange` no front.
     'faixas', jsonb_build_object(
       '90+', (SELECT count(*) FROM base WHERE nota >= 90),
       '75-89', (SELECT count(*) FROM base WHERE nota >= 75 AND nota < 90),

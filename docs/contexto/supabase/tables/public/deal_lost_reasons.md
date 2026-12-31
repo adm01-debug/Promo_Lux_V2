@@ -20,7 +20,7 @@
 | # | coluna | tipo | nullable | default | identity/generated | comentário |
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
-| 2 | `organization_id` | `uuid` | sim |  |  |  |
+| 2 | `organization_id` | `uuid` | sim |  |  | Opcional (E022): as regras de acesso so mostram a usuarios as linhas com empresa. |
 | 3 | `user_id` | `uuid` | não | `auth.uid()` |  |  |
 | 4 | `label` | `text` | não |  |  |  |
 | 5 | `category` | `text` | não | `'other'::text` |  |  |

@@ -199,6 +199,7 @@ Uso e tamanho em `stats.md`.
 | public.cron_http_archive | cron_http_archive_created_idx | btree | response_created | não | sim |  |
 | public.cron_http_archive | cron_http_archive_falhas_idx | btree | response_created | não | sim | `((status_code >= 500) OR timed_out)` |
 | public.cron_http_archive | cron_http_archive_pkey | btree | response_id | sim | sim |  |
+| public.cron_http_pedidos | cron_http_pedidos_pkey | btree | request_id | sim | sim |  |
 | public.cron_job_esperado | cron_job_esperado_pkey | btree | jobname | sim | sim |  |
 | public.dashboard_layouts | dashboard_layouts_pkey | btree | id | sim | sim |  |
 | public.dashboard_layouts | dashboard_layouts_user_id_organization_id_dashboard_key_key | btree | user_id, organization_id, dashboard_key | sim | sim |  |

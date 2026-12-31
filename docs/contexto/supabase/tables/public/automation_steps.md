@@ -56,35 +56,35 @@
 
 ## Policies (RLS)
 
-### `Users can delete automation steps for their organization`
+### `Matriz permite apagar automation_steps`
 
 | campo | valor |
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |
+| roles | authenticated |
+| USING | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'workflows'::text, 'delete'::text)` |
 | WITH CHECK |  |
 
-### `Users can insert automation steps for their organization`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | public |
-| USING |  |
-| WITH CHECK | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |
-
-### `Users can update automation steps for their organization`
+### `Matriz permite atualizar automation_steps`
 
 | campo | valor |
 |---|---|
 | comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |
-| WITH CHECK |  |
+| roles | authenticated |
+| USING | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'workflows'::text, 'update'::text)` |
+| WITH CHECK | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'workflows'::text, 'update'::text)` |
+
+### `Matriz permite inserir automation_steps`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'workflows'::text, 'create'::text)` |
 
 ### `Users can view their organization's automation steps`
 

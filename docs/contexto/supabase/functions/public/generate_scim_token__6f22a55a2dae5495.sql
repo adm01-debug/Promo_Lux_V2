@@ -8,6 +8,7 @@ DECLARE
   v_token text;
   v_hash  text;
 BEGIN
+  PERFORM public.exigir_aal2_admin();
   -- Somente admin pode gerar token SCIM
   IF NOT has_org_role(p_org_id, auth.uid(), 'admin') THEN
     RAISE EXCEPTION 'permission_denied';

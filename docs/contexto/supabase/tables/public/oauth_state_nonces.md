@@ -22,7 +22,7 @@
 | 2 | `user_id` | `uuid` | não |  |  |  |
 | 3 | `provider` | `text` | não |  |  |  |
 | 4 | `scope_type` | `text` | não |  |  |  |
-| 5 | `organization_id` | `uuid` | sim |  |  |  |
+| 5 | `organization_id` | `uuid` | sim |  |  | Opcional (E022): conexao de conta de e-mail por usuario sem empresa. |
 | 6 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 7 | `expires_at` | `timestamp with time zone` | não | `(now() + '00:10:00'::interval)` |  |  |
 

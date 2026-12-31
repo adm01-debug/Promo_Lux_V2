@@ -124,7 +124,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |
+| USING | `((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND deal_visivel(company_id, user_id, organization_id))` |
 | WITH CHECK |  |
 
 ### `Quem pode excluir enxerga a lixeira de deals`

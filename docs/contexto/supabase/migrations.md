@@ -507,6 +507,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261224180000 | [excluir_workspace_arquiva_auditoria](migrations/20261224180000_excluir_workspace_arquiva_auditoria.sql) | 15 |
 | 20261225120000 | [pausa_rotinas_de_expurgo](migrations/20261225120000_pausa_rotinas_de_expurgo.sql) | 2 |
 | 20261226021500 | [webhooks_contract_version](migrations/20261226021500_webhooks_contract_version.sql) | 11 |
+| 20261226120000 | [visibilidade_por_registro_a4](migrations/20261226120000_visibilidade_por_registro_a4.sql) | 15 |
 | 20261227134000 | [revoga_funcoes_so_de_servidor_e016](migrations/20261227134000_revoga_funcoes_so_de_servidor_e016.sql) | 1 |
 | 20261227134001 | [visoes_de_diagnostico_com_invoker_e023](migrations/20261227134001_visoes_de_diagnostico_com_invoker_e023.sql) | 3 |
 | 20261227134002 | [ip_in_cidr_compara_ipv6_como_endereco_a020](migrations/20261227134002_ip_in_cidr_compara_ipv6_como_endereco_a020.sql) | 3 |
@@ -525,3 +526,19 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261227134015 | [descreve_3_tabelas_e_2_visoes_e148](migrations/20261227134015_descreve_3_tabelas_e_2_visoes_e148.sql) | 5 |
 | 20261227134016 | [realtime_publica_tabelas_da_tela_e035](migrations/20261227134016_realtime_publica_tabelas_da_tela_e035.sql) | 1 |
 | 20261227134017 | [sessoes_lusha_iguais_a_producao_a036](migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql) | 8 |
+| 20261227134018 | [pagina_do_historico_de_login_e193](migrations/20261227134018_pagina_do_historico_de_login_e193.sql) | 5 |
+| 20261227140011 | [segundo_fator_nas_demais_escritas_admin_e011](migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql) | 37 |
+| 20261227140014 | [matriz_na_escrita_de_automacao_e_raspagem_e014](migrations/20261227140014_matriz_na_escrita_de_automacao_e_raspagem_e014.sql) | 18 |
+| 20261227140018 | [revoke_funcoes_sem_chamador_e018](migrations/20261227140018_revoke_funcoes_sem_chamador_e018.sql) | 1 |
+| 20261227140034 | [notificacao_de_automacao_cabe_no_sino_e034](migrations/20261227140034_notificacao_de_automacao_cabe_no_sino_e034.sql) | 3 |
+| 20261227140500 | [preenche_empresa_dos_registros_sem_dono_e021](migrations/20261227140500_preenche_empresa_dos_registros_sem_dono_e021.sql) | 1 |
+| 20261227140520 | [empresa_obrigatoria_nos_registros_novos_e022](migrations/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.sql) | 12 |
+| 20261227140540 | [aviso_de_rotina_com_erro_pela_rotina_certa_e132](migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql) | 8 |
+| 20261227140600 | [auth_uid_uma_vez_por_consulta_e145](migrations/20261227140600_auth_uid_uma_vez_por_consulta_e145.sql) | 1 |
+| 20261227140620 | [visoes_de_diagnostico_com_acento_correto_e148](migrations/20261227140620_visoes_de_diagnostico_com_acento_correto_e148.sql) | 2 |
+| 20261227140640 | [lista_da_api_publica_sem_itens_da_lixeira_e169](migrations/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.sql) | 1 |
+| 20261227140700 | [registra_quem_exportou_planilha_e177](migrations/20261227140700_registra_quem_exportou_planilha_e177.sql) | 4 |
+| 20261227150000 | [contagem_sem_cnpj_e101](migrations/20261227150000_contagem_sem_cnpj_e101.sql) | 4 |
+| 20261229190000 | [erro_da_edge_no_painel_e156](migrations/20261229190000_erro_da_edge_no_painel_e156.sql) | 8 |
+| 20261231063036 | [empresa_dona_obrigatoria_a024](migrations/20261231063036_empresa_dona_obrigatoria_a024.sql) | 13 |
+| 20261231070000 | [gravacao_sem_empresa_nao_falha_calada_a024](migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql) | 21 |

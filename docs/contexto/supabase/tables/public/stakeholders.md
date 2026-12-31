@@ -90,7 +90,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'delete'::text)` |
+| USING | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'delete'::text)` |
 | WITH CHECK |  |
 
 ### `Matriz permite atualizar stakeholders`
@@ -100,8 +100,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'update'::text)` |
-| WITH CHECK | `(has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'delete'::text)))` |
+| USING | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'update'::text)` |
+| WITH CHECK | `(has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'delete'::text)))` |
 
 ### `Matriz permite inserir stakeholders`
 
@@ -111,7 +111,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'create'::text)` |
+| WITH CHECK | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'create'::text)` |
 
 ### `Members view stakeholders`
 
@@ -120,7 +120,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |
+| USING | `(is_org_member(organization_id, ( SELECT auth.uid() AS uid)) AND (deleted_at IS NULL))` |
 | WITH CHECK |  |
 
 ### `Service can manage stakeholders`

@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `user_id` | `uuid` | não | `auth.uid()` |  |  |
-| 3 | `organization_id` | `uuid` | sim |  |  |  |
+| 3 | `organization_id` | `uuid` | não | `default_org_for_current_user()` |  | Opcional (E022): a tela ainda grava layout sem empresa ativa. |
 | 4 | `dashboard_key` | `text` | não | `'default'::text` |  |  |
 | 5 | `widgets` | `jsonb` | não | `'[]'::jsonb` |  |  |
 | 6 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |

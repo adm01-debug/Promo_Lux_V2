@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `user_id` | `uuid` | não |  |  |  |
-| 3 | `organization_id` | `uuid` | sim |  |  |  |
+| 3 | `organization_id` | `uuid` | não | `default_org_for_current_user()` |  |  |
 | 4 | `domain` | `text` | não |  |  |  |
 | 5 | `linkedin_url` | `text` | sim |  |  |  |
 | 6 | `status` | `text` | não |  |  |  |
@@ -36,6 +36,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| lusha_dm_search_history_empresa_obrigatoria | CHECK | `CHECK (organization_id IS NOT NULL)` |  |  | sim |
 | lusha_dm_search_history_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE NOT VALID` | CASCADE | NO ACTION | não |
 | lusha_dm_search_history_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | lusha_dm_search_history_status_check | CHECK | `CHECK (status = ANY (ARRAY['done'::text, 'failed'::text, 'cancelled'::text, 'processing'::text, 'queued'::text]))` |  |  | sim |

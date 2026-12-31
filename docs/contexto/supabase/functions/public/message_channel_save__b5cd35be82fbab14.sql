@@ -8,6 +8,7 @@ declare
   v_org uuid;
   v_id uuid;
 begin
+  PERFORM public.exigir_aal2_admin();
   if _channel not in ('whatsapp', 'sms') then
     raise exception 'canal invalido: %', _channel using errcode = '22023';
   end if;

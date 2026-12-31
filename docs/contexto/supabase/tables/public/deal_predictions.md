@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `deal_id` | `uuid` | não |  |  |  |
-| 3 | `organization_id` | `uuid` | sim |  |  |  |
+| 3 | `organization_id` | `uuid` | não | `default_org_for_current_user()` |  |  |
 | 4 | `user_id` | `uuid` | não | `auth.uid()` |  |  |
 | 5 | `win_probability` | `integer` | não | `0` |  |  |
 | 6 | `predicted_close_date` | `date` | sim |  |  |  |
@@ -92,7 +92,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `is_org_member(organization_id, auth.uid())` |
+| USING | `(is_org_member(organization_id, auth.uid()) AND (EXISTS ( SELECT 1    FROM deals d   WHERE ((d.id = deal_predictions.deal_id) AND (d.deleted_at IS NULL) AND deal_visivel(d.company_id, d.user_id, d.organization_id)))))` |
 | WITH CHECK |  |
 
 ### `Service manage deal_predictions`
@@ -111,6 +111,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_deal_predictions_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_org_do_pai | BEFORE | INSERT | ROW | enabled | public.lux_preenche_organizacao_da_linha_pai |
 
 
 ## Grants

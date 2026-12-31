@@ -7,6 +7,7 @@ AS $function$
 DECLARE
   v_row public.circuit_breakers;
 BEGIN
+  PERFORM public.exigir_aal2_admin();
   -- A-014: a checagem manual antiga so reclamava quando havia usuario, entao
   -- chamada sem usuario passava direto. A trava central fecha por padrao.
   PERFORM public.assert_service_or_platform_admin();

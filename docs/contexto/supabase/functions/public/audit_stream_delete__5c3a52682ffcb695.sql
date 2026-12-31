@@ -7,6 +7,7 @@ AS $function$
 declare
   v_org uuid;
 begin
+  PERFORM public.exigir_aal2_admin();
   select organization_id into v_org from public.audit_log_streams where id = _stream_id;
   if v_org is null then
     return;

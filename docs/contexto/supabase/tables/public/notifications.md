@@ -35,7 +35,7 @@
 |---|---|---|---|---|---|
 | notifications_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE NOT VALID` | CASCADE | NO ACTION | não |
 | notifications_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| notifications_type_check | CHECK | `CHECK (type = ANY (ARRAY['system'::text, 'signal'::text, 'scrape'::text, 'enrichment'::text, 'discovery'::text, 'task_due'::text]))` |  |  | sim |
+| notifications_type_check | CHECK | `CHECK (type = ANY (ARRAY['system'::text, 'signal'::text, 'scrape'::text, 'enrichment'::text, 'discovery'::text, 'task_due'::text, 'automation'::text]))` |  |  | sim |
 | notifications_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 
 
@@ -69,7 +69,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(user_id = auth.uid())` |
+| USING | `(user_id = ( SELECT auth.uid() AS uid))` |
 | WITH CHECK |  |
 
 ### `Users can insert own notifications`
@@ -80,7 +80,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(user_id = auth.uid())` |
+| WITH CHECK | `(user_id = ( SELECT auth.uid() AS uid))` |
 
 ### `Users can update own notifications`
 
@@ -89,8 +89,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(user_id = auth.uid())` |
-| WITH CHECK | `(user_id = auth.uid())` |
+| USING | `(user_id = ( SELECT auth.uid() AS uid))` |
+| WITH CHECK | `(user_id = ( SELECT auth.uid() AS uid))` |
 
 ### `Users can view own notifications`
 
@@ -99,7 +99,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(user_id = auth.uid())` |
+| USING | `(user_id = ( SELECT auth.uid() AS uid))` |
 | WITH CHECK |  |
 
 

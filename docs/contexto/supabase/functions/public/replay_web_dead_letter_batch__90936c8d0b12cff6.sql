@@ -12,6 +12,7 @@ DECLARE
   v_ids UUID[] := ARRAY[]::UUID[];
   v_payload JSONB;
 BEGIN
+  PERFORM public.exigir_aal2_admin();
   -- A-161: sem JWT (painel SQL com service_role, pg_cron, restore) o operador
   -- de desastre nao tinha como drenar a fila de TODAS as organizacoes. O portao
   -- canonico decide: service_role ou admin passa e enxerga tudo; qualquer outro

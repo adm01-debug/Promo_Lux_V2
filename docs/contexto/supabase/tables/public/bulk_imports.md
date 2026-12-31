@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `user_id` | `uuid` | não | `auth.uid()` |  |  |
-| 3 | `organization_id` | `uuid` | sim |  |  |  |
+| 3 | `organization_id` | `uuid` | não | `default_org_for_current_user()` |  |  |
 | 4 | `entity` | `text` | não | `'companies'::text` |  |  |
 | 5 | `file_name` | `text` | sim |  |  |  |
 | 6 | `total_rows` | `integer` | não | `0` |  |  |

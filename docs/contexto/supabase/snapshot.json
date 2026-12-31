@@ -1072,7 +1072,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Excecao legítima da regra \"nenhum registro sem empresa dona\" (E022/A-024): requisicao publica sem organizacao identificada.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -1956,7 +1956,7 @@
         "type": "timestamp with time zone"
       },
       {
-        "comment": null,
+        "comment": "Excecao legítima da regra \"nenhum registro sem empresa dona\" (E022/A-024): eventos de login anonimo e de borda podem ocorrer antes do vinculo com a organizacao.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -2113,12 +2113,12 @@
       },
       {
         "comment": null,
-        "default": null,
+        "default": "default_org_for_current_user()",
         "generated": null,
         "identity": null,
         "is_enum": false,
         "name": "organization_id",
-        "nullable": true,
+        "nullable": false,
         "position": 3,
         "schema": "public",
         "table": "automation_alerts",
@@ -2893,12 +2893,12 @@
       },
       {
         "comment": null,
-        "default": null,
+        "default": "default_org_for_current_user()",
         "generated": null,
         "identity": null,
         "is_enum": false,
         "name": "organization_id",
-        "nullable": true,
+        "nullable": false,
         "position": 3,
         "schema": "public",
         "table": "bulk_imports",
@@ -5128,7 +5128,7 @@
         "type": "text"
       },
       {
-        "comment": "error | unhandledrejection | react (tela) | query (leitura de dados via React Query)",
+        "comment": "error | unhandledrejection | react | query (tela) | edge (funcao do servidor)",
         "default": null,
         "generated": null,
         "identity": null,
@@ -5167,7 +5167,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Opcional (E022): erro de navegador antes do login ou de usuario sem vinculo.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -5243,6 +5243,45 @@
         "schema": "public",
         "table": "client_error_reports",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Nome da funcao do servidor que falhou. Preenchido so quando origem = edge.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "edge_function",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "client_error_reports",
+        "type": "text"
+      },
+      {
+        "comment": "Rastreio da requisicao (traceparent) que chegou na funcao; serve para cruzar com o log estruturado e com api_request_logs.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "trace_id",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "client_error_reports",
+        "type": "uuid"
+      },
+      {
+        "comment": "Codigo HTTP devolvido pela funcao quando o erro foi respondido ao navegador.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "codigo_http",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "client_error_reports",
+        "type": "smallint"
       },
       {
         "comment": null,
@@ -7135,6 +7174,58 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "request_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "cron_http_pedidos",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "jobid",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "cron_http_pedidos",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "jobname",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "cron_http_pedidos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "cron_http_pedidos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "jobname",
         "nullable": false,
         "position": 1,
@@ -7221,13 +7312,13 @@
         "type": "uuid"
       },
       {
-        "comment": null,
-        "default": null,
+        "comment": "Opcional (E022): a tela ainda grava layout sem empresa ativa.",
+        "default": "default_org_for_current_user()",
         "generated": null,
         "identity": null,
         "is_enum": false,
         "name": "organization_id",
-        "nullable": true,
+        "nullable": false,
         "position": 3,
         "schema": "public",
         "table": "dashboard_layouts",
@@ -7910,7 +8001,7 @@
         "type": "uuid"
       },
       {
-        "comment": null,
+        "comment": "Opcional (E022): as regras de acesso so mostram a usuarios as linhas com empresa.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -8041,12 +8132,12 @@
       },
       {
         "comment": null,
-        "default": null,
+        "default": "default_org_for_current_user()",
         "generated": null,
         "identity": null,
         "is_enum": false,
         "name": "organization_id",
-        "nullable": true,
+        "nullable": false,
         "position": 3,
         "schema": "public",
         "table": "deal_predictions",
@@ -10562,7 +10653,7 @@
         "type": "timestamp with time zone"
       },
       {
-        "comment": null,
+        "comment": "Opcional (E022): sem empresa = chave global, vale para todas.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -11902,12 +11993,12 @@
       },
       {
         "comment": null,
-        "default": null,
+        "default": "default_org_for_current_user()",
         "generated": null,
         "identity": null,
         "is_enum": false,
         "name": "organization_id",
-        "nullable": true,
+        "nullable": false,
         "position": 4,
         "schema": "public",
         "table": "job_exports",
@@ -12162,12 +12253,12 @@
       },
       {
         "comment": null,
-        "default": null,
+        "default": "default_org_for_current_user()",
         "generated": null,
         "identity": null,
         "is_enum": false,
         "name": "organization_id",
-        "nullable": true,
+        "nullable": false,
         "position": 3,
         "schema": "public",
         "table": "lead_scores",
@@ -13462,12 +13553,12 @@
       },
       {
         "comment": null,
-        "default": null,
+        "default": "default_org_for_current_user()",
         "generated": null,
         "identity": null,
         "is_enum": false,
         "name": "organization_id",
-        "nullable": true,
+        "nullable": false,
         "position": 3,
         "schema": "public",
         "table": "lusha_dm_search_history",
@@ -16113,7 +16204,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Opcional (E022): conexao de conta de e-mail por usuario sem empresa.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -18687,7 +18778,7 @@
         "type": "uuid"
       },
       {
-        "comment": null,
+        "comment": "Opcional (E022): copia de audit_logs, que tambem registra acao sem empresa.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -20000,7 +20091,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Opcional (E022): sem empresa = sugestao global, vista so por admin da plataforma.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -21340,12 +21431,12 @@
       },
       {
         "comment": null,
-        "default": null,
+        "default": "default_org_for_current_user()",
         "generated": null,
         "identity": null,
         "is_enum": false,
         "name": "organization_id",
-        "nullable": true,
+        "nullable": false,
         "position": 3,
         "schema": "public",
         "table": "scheduled_reports",
@@ -26653,6 +26744,23 @@
           "organization_id"
         ],
         "deferrable": false,
+        "definition": "CHECK (organization_id IS NOT NULL)",
+        "name": "automation_alerts_empresa_obrigatoria",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "automation_alerts",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
         "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE",
         "name": "automation_alerts_organization_id_fkey",
         "on_delete": "CASCADE",
@@ -28050,7 +28158,7 @@
           "origem"
         ],
         "deferrable": false,
-        "definition": "CHECK (origem = ANY (ARRAY['error'::text, 'unhandledrejection'::text, 'react'::text, 'query'::text]))",
+        "definition": "CHECK (origem = ANY (ARRAY['error'::text, 'unhandledrejection'::text, 'react'::text, 'query'::text, 'edge'::text]))",
         "name": "client_error_reports_origem_check",
         "on_delete": null,
         "on_update": null,
@@ -28678,6 +28786,23 @@
         "ref_table": null,
         "schema": "public",
         "table": "cron_http_archive",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "request_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (request_id)",
+        "name": "cron_http_pedidos_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cron_http_pedidos",
         "type": "PRIMARY KEY",
         "validated": true
       },
@@ -31575,6 +31700,23 @@
           "organization_id"
         ],
         "deferrable": false,
+        "definition": "CHECK (organization_id IS NOT NULL)",
+        "name": "lusha_dm_search_history_empresa_obrigatoria",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lusha_dm_search_history",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "organization_id"
+        ],
+        "deferrable": false,
         "definition": "FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE NOT VALID",
         "name": "lusha_dm_search_history_organization_id_fkey",
         "on_delete": "CASCADE",
@@ -32413,7 +32555,7 @@
           "type"
         ],
         "deferrable": false,
-        "definition": "CHECK (type = ANY (ARRAY['system'::text, 'signal'::text, 'scrape'::text, 'enrichment'::text, 'discovery'::text, 'task_due'::text]))",
+        "definition": "CHECK (type = ANY (ARRAY['system'::text, 'signal'::text, 'scrape'::text, 'enrichment'::text, 'discovery'::text, 'task_due'::text, 'automation'::text]))",
         "name": "notifications_type_check",
         "on_delete": null,
         "on_update": null,
@@ -37048,7 +37190,9 @@
           ],
           "code_total_files": 4,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.aal2_se_administrador"
+          ],
           "triggers": [],
           "views": []
         },
@@ -37069,6 +37213,43 @@
         "returns": "boolean",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.exigir_aal2_admin"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "False apenas para administrador sem segundo fator com require_admin_mfa ligado. Usada nas politicas mfa_admin_* e em exigir_aal2_admin() (E011).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "596bfd4c95c19b8d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "aal2_se_administrador",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "stable"
       },
@@ -37169,7 +37350,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d1abf1b63f6559fc",
+        "definition_sha": "7381b78a0e2ce7ca",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37204,7 +37385,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "6aae54977779816a",
+        "definition_sha": "82607e5d8efb7100",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37277,7 +37458,9 @@
           ],
           "code_total_files": 4,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.aal2_se_administrador"
+          ],
           "triggers": [],
           "views": []
         },
@@ -37321,7 +37504,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d603a9ce3ff0bbef",
+        "definition_sha": "f193096a0735ebc3",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37356,7 +37539,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4d1db23e2b1f0f94",
+        "definition_sha": "9faa2c48ce9b9e89",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37469,7 +37652,7 @@
         ],
         "definition": null,
         "definition_sha": "0f1afd9b212843ed",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -37763,7 +37946,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b2a5e912c2710d0a",
+        "definition_sha": "692b356b820333f8",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37802,7 +37985,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "71cc14069cdc9db8",
+        "definition_sha": "56c39cd7412f9af5",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -37842,12 +38025,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Copia net._http_response para cron_http_archive (7 dias), resolve o jobname pelo horario do run e notifica 5xx/timeout.",
+        "comment": "Copia net._http_response para cron_http_archive (7 dias), liga a resposta a rotina pelo numero do pedido (por horario so quem chama net.http_* direto) e avisa 4xx/5xx, timeout, falha de conexao e rotina SQL com erro.",
         "config": [
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "45a03ba91c95b7b9",
+        "definition_sha": "ed397dc0e0d51169",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -38248,7 +38431,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "68cea88a74968f0e",
+        "definition_sha": "a1f6e9b279da642e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -38399,7 +38582,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "07b4c8d4b44fb144",
+        "definition_sha": "8df78cc219f7f1b3",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -38465,7 +38648,7 @@
         ],
         "definition": null,
         "definition_sha": "43026944cd0140a1",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -38840,7 +39023,7 @@
         ],
         "definition": null,
         "definition_sha": "1d22f3bd1da02ceb",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -39290,7 +39473,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "79245bb7591f6d5c",
+        "definition_sha": "de16a2b0ce27c516",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -39968,12 +40151,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "A-106: contagens exatas do painel de filtros de empresas (setor, cidade, fonte, estagio, faixa de nota). SECURITY INVOKER: respeita a RLS de companies.",
+        "comment": "A-106 + E101: contagens exatas do painel de filtros de empresas (setor, cidade, fonte, estagio, faixa de nota, sem CNPJ). SECURITY INVOKER: respeita a RLS de companies.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "747cee0b7389c2ae",
+        "definition_sha": "3f4d78a03cc3a37d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -40684,7 +40867,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0ddf3fd4b2849ffe",
+        "definition_sha": "58050a72474a70f4",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -40817,6 +41000,41 @@
         "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_company_id uuid, _owner_id uuid, _org_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261226120000_visibilidade_por_registro_a4.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E106/D16(A): o negocio herda a visibilidade da empresa vinculada; sem empresa, todos da organizacao veem.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "987d102f6453955b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "deal_visivel",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "stable"
       },
@@ -40995,6 +41213,7 @@
             "public.create_default_deal_stages",
             "public.enqueue_scrape_task",
             "public.evaluate_circuit_breaker_alerts",
+            "public.lux_preenche_organizacao_da_linha_pai",
             "public.message_channel_save"
           ],
           "triggers": [],
@@ -41250,7 +41469,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d58ef8b5a5947121",
+        "definition_sha": "96cda9543eb4bbc1",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -41385,7 +41604,7 @@
         ],
         "definition": null,
         "definition_sha": "c0c7dbd5b81fde0e",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -41662,7 +41881,7 @@
         ],
         "definition": null,
         "definition_sha": "8e7c4428a804014e",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -42066,7 +42285,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "65852f19dfb20249",
+        "definition_sha": "74f54b80dd74d677",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42144,7 +42363,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "f46cb2f3b1ba2520",
+        "definition_sha": "08be5995a7fe2e26",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42158,6 +42377,117 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "69267206c2b3cf2c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "exige_empresa",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/sql/check-auth-gates.sql",
+              "hits": 2
+            },
+            {
+              "file": "src/lib/mensagensDeErro.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [
+            "public.admin_apagar_novidade",
+            "public.admin_conceder_papel_global",
+            "public.admin_revogar_papel_global",
+            "public.admin_salvar_novidade",
+            "public.apply_retry_advisory",
+            "public.apply_sla_recommendation",
+            "public.audit_stream_delete",
+            "public.audit_stream_save",
+            "public.create_dsar_request",
+            "public.dismiss_retry_advisory",
+            "public.evaluate_partition_policies",
+            "public.excluir_workspace",
+            "public.export_audit_logs",
+            "public.export_subject_data",
+            "public.fulfill_dsar_request",
+            "public.generate_scim_token",
+            "public.limpar_restos_de_empresa_apagada",
+            "public.lixeira_excluir_definitivo",
+            "public.lixeira_restaurar",
+            "public.message_channel_save",
+            "public.reatribuir_registros",
+            "public.replay_web_dead_letter_batch",
+            "public.reset_circuit_breaker",
+            "public.rollback_retry_advisory",
+            "public.set_org_cnpj_auto_enrich",
+            "public.set_org_credit_budget",
+            "public.set_org_mfa_required",
+            "public.set_pii_rule",
+            "public.set_places_api_new_flag",
+            "public.set_require_admin_mfa_flag",
+            "public.transferir_propriedade",
+            "public.treinar_lead_score_modelo"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Recusa administrador sem segundo fator quando require_admin_mfa esta ligado. Chamada no inicio das funcoes SECURITY DEFINER de administracao (E011).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "34f03c42f76fb5ae",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "exigir_aal2_admin",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "_org_id uuid, _from timestamp with time zone, _to timestamp with time zone, _action text, _table_name text, _actor_id uuid, _after_created_at timestamp with time zone, _after_id uuid, _limit integer",
@@ -42183,7 +42513,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "86f41f2606ec4b0f",
+        "definition_sha": "0584aa5e86494ca0",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42232,7 +42562,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1061ef0017e62902",
+        "definition_sha": "b1d40fdb592fbbdf",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42798,7 +43128,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ad9d443d9d82fc55",
+        "definition_sha": "41e34b28b2361857",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42870,7 +43200,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "42cf2dcaa53856a8",
+        "definition_sha": "b378219c967b3a92",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42961,7 +43291,7 @@
         ],
         "definition": null,
         "definition_sha": "ed27ef2aed0a7818",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -44466,6 +44796,7 @@
             "public.org_mfa_policy",
             "public.pode_ver_registro",
             "public.refresh_next_best_actions",
+            "public.registrar_exportacao",
             "public.replay_dead_letter",
             "public.replay_dead_letter_batch",
             "public.seed_default_lost_reasons",
@@ -44550,7 +44881,7 @@
         ],
         "definition": null,
         "definition_sha": "eb20367524545b61",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -44811,7 +45142,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "9b08188d1c075476",
+        "definition_sha": "ed69089360e999fa",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -44990,7 +45321,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "981fb134b9bc7c3d",
+        "definition_sha": "3bcbc345051746ab",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -45099,7 +45430,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a2c7c9b960a507ea",
+        "definition_sha": "05690f4a1766c398",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -45469,6 +45800,45 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.deal_predictions.trg_org_do_pai",
+            "public.job_exports.trg_org_do_pai",
+            "public.lead_scores.trg_org_do_pai"
+          ],
+          "views": []
+        },
+        "comment": "E022/A-024: preenche organization_id pela empresa do usuario ou pela linha-pai quando a escrita nao manda a coluna. Deixa nulo para a trava NOT NULL reprovar em voz alta.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "370d9adacc2abff0",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lux_preenche_organizacao_da_linha_pai",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261227134011_trafego_de_teste_fora_do_consumo_da_api_e149.sql",
               "hits": 1
             }
@@ -45638,7 +46008,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "51863512973009f5",
+        "definition_sha": "813a803b639cf66e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -46779,7 +47149,9 @@
           ],
           "code_total_files": 3,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.deal_visivel"
+          ],
           "triggers": [],
           "views": []
         },
@@ -47949,7 +48321,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5eec639f3937032e",
+        "definition_sha": "704041a983500f30",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -48249,7 +48621,7 @@
         "volatility": "stable"
       },
       {
-        "args": "_org_id uuid, _horas integer, _resultado text, _limite integer",
+        "args": "_org_id uuid, _horas integer, _resultado text, _limite integer, _deslocamento integer",
         "callers": {
           "code": [
             {
@@ -48267,12 +48639,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Tentativas de login visiveis ao admin da organizacao, com totais do periodo.",
+        "comment": "Tentativas de login visiveis ao admin da organizacao, com totais do periodo. Paginado por _deslocamento; historico guardado sem prazo de limpeza (decisao do dono de 26/12/2026).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "78302b35e66e6bfb",
+        "definition_sha": "24ea7e2d99bcd2b0",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -48397,7 +48769,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a4b7308b027b482b",
+        "definition_sha": "8858fc3cd2e05b5e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -48957,6 +49329,49 @@
         "volatility": "volatile"
       },
       {
+        "args": "_org_id uuid, _tela text, _linhas integer",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/sql/check-registro-de-exportacao.sql",
+              "hits": 3
+            },
+            {
+              "file": "src/lib/registrarExportacao.ts",
+              "hits": 1
+            },
+            {
+              "file": "src/lib/registroDeExportacao.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E177: registra em audit_logs um download de planilha (tela e numero de linhas, sem conteudo).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "29a7f5dffd5d78a9",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_exportacao",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_company_id uuid, p_deal_id uuid",
         "callers": {
           "code": [
@@ -49170,7 +49585,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "29dd213dc05c3b8c",
+        "definition_sha": "77c45dff5d918696",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -49286,7 +49701,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ada3e5643e467146",
+        "definition_sha": "06587cbebbd0d84d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -49467,7 +49882,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "75a6dc545a8aae97",
+        "definition_sha": "2f18e4f13f113516",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -49582,7 +49997,7 @@
         ],
         "definition": null,
         "definition_sha": "1fac04a306c5eb83",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -49731,7 +50146,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "24ac1f3da95c0524",
+        "definition_sha": "d59b5062fc1f5fb8",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -49766,7 +50181,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "2731dd95a2b6625b",
+        "definition_sha": "8b56cb7bc0eacc78",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -49805,7 +50220,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1f6cfd725e1462e0",
+        "definition_sha": "b6b8ae6e9e19c47b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -49840,7 +50255,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "88cf6b2911ab3c77",
+        "definition_sha": "5c6def5ba77536b4",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -49875,7 +50290,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "f933247eb31fde24",
+        "definition_sha": "dc88ec657c114b05",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -49910,7 +50325,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "8b75407331ff8ea0",
+        "definition_sha": "fad5c36483d48957",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -50448,7 +50863,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "7949529480589adf",
+        "definition_sha": "d6e3d62528539136",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -50483,7 +50898,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ad6480ed0708c60a",
+        "definition_sha": "d69cb42e6dfba601",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -51521,7 +51936,7 @@
         ],
         "definition": null,
         "definition_sha": "d2b099d4a4cf043d",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -51980,6 +52395,20 @@
           "schema": "public"
         },
         {
+          "arguments": "",
+          "function_name": "aal2_se_administrador",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
+          "function_name": "aal2_se_administrador",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
           "arguments": "_success_a bigint, _total_a bigint, _success_b bigint, _total_b bigint",
           "function_name": "ab_two_proportion_test",
           "grantee": "service_role",
@@ -52095,13 +52524,6 @@
           "arguments": "p_tabela text",
           "function_name": "anexar_auditoria",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_path text, _hours integer",
-          "function_name": "api_latency_percentiles",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -52325,13 +52747,6 @@
         {
           "arguments": "_stream_id uuid, _active boolean",
           "function_name": "audit_stream_set_active",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_stream_id uuid, _active boolean",
-          "function_name": "audit_stream_set_active",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -52403,13 +52818,6 @@
           "arguments": "",
           "function_name": "campaigns_status_transicao_valida",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_org_id uuid, _user_id uuid, _resource text, _action text",
-          "function_name": "can_access",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -52883,6 +53291,20 @@
           "schema": "public"
         },
         {
+          "arguments": "_company_id uuid, _owner_id uuid, _org_id uuid",
+          "function_name": "deal_visivel",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_company_id uuid, _owner_id uuid, _org_id uuid",
+          "function_name": "deal_visivel",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
           "arguments": "_campaign_id uuid",
           "function_name": "decide_ab_winner",
           "grantee": "service_role",
@@ -53011,13 +53433,6 @@
         {
           "arguments": "_limit integer",
           "function_name": "dlq_top_reasons",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_limit integer",
-          "function_name": "dlq_top_reasons",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -53082,13 +53497,6 @@
           "arguments": "",
           "function_name": "enforce_soft_delete_admin_only",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_scrape_job_id uuid, _source text, _payload jsonb, _max_attempts integer, _priority integer",
-          "function_name": "enqueue_scrape_task",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -53200,6 +53608,20 @@
         {
           "arguments": "p_org uuid, p_confirmacao text",
           "function_name": "excluir_workspace",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
+          "function_name": "exige_empresa",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
+          "function_name": "exigir_aal2_admin",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -53397,13 +53819,6 @@
           "arguments": "p_org_id uuid",
           "function_name": "get_dashboard_stats",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "p_org_id uuid",
-          "function_name": "get_hubspot_api_key",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -53718,13 +54133,6 @@
         {
           "arguments": "",
           "function_name": "is_service_role",
-          "grantee": "authenticated",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "",
-          "function_name": "is_service_role",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -53956,6 +54364,13 @@
         {
           "arguments": "",
           "function_name": "log_queue_sla_change",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
+          "function_name": "lux_preenche_organizacao_da_linha_pai",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -54626,14 +55041,14 @@
           "schema": "public"
         },
         {
-          "arguments": "_org_id uuid, _horas integer, _resultado text, _limite integer",
+          "arguments": "_org_id uuid, _horas integer, _resultado text, _limite integer, _deslocamento integer",
           "function_name": "read_login_attempts",
           "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
         {
-          "arguments": "_org_id uuid, _horas integer, _resultado text, _limite integer",
+          "arguments": "_org_id uuid, _horas integer, _resultado text, _limite integer, _deslocamento integer",
           "function_name": "read_login_attempts",
           "grantee": "service_role",
           "privileges": "EXECUTE",
@@ -54775,6 +55190,20 @@
         {
           "arguments": "_org_id uuid",
           "function_name": "refresh_org_scores",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_org_id uuid, _tela text, _linhas integer",
+          "function_name": "registrar_exportacao",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "_org_id uuid, _tela text, _linhas integer",
+          "function_name": "registrar_exportacao",
           "grantee": "service_role",
           "privileges": "EXECUTE",
           "schema": "public"
@@ -54965,13 +55394,6 @@
           "arguments": "",
           "function_name": "scrape_jobs_set_config_hash",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_org_id uuid",
-          "function_name": "seed_default_lost_reasons",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -55462,13 +55884,6 @@
           "arguments": "_worker text",
           "function_name": "worker_should_run",
           "grantee": "service_role",
-          "privileges": "EXECUTE",
-          "schema": "public"
-        },
-        {
-          "arguments": "_run_id uuid",
-          "function_name": "workflow_run_aguardando",
-          "grantee": "authenticated",
           "privileges": "EXECUTE",
           "schema": "public"
         },
@@ -56514,6 +56929,24 @@
           "privileges": "SELECT",
           "schema": "public",
           "table": "cron_http_archive"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "cron_http_pedidos"
+        },
+        {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "cron_http_pedidos"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, SELECT",
+          "schema": "public",
+          "table": "cron_http_pedidos"
         },
         {
           "grantee": "authenticated",
@@ -62298,6 +62731,20 @@
         "predicate": null,
         "schema": "public",
         "table": "cron_http_archive"
+      },
+      {
+        "columns": [
+          "request_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX cron_http_pedidos_pkey ON public.cron_http_pedidos USING btree (request_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "cron_http_pedidos_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "cron_http_pedidos"
       },
       {
         "columns": [
@@ -68600,6 +69047,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.cron_http_pedidos",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.cron_job_esperado",
         "severity": "MÉDIA"
       },
@@ -68738,24 +69191,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.audit_logs.Actor view own orgless audit logs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.audit_logs.Admins view audit logs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.audit_logs.Admins view org audit logs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.automation_alerts.Users can manage their own alerts",
         "severity": "BAIXA"
       },
@@ -68780,49 +69215,13 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.automation_steps.Users can delete automation steps for their organization",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.automation_steps.Users can insert automation steps for their organization",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.automation_steps.Users can update automation steps for their organization",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.automation_steps.Users can view their organization's automation steps",
         "severity": "BAIXA"
       },
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.bi_embed_tokens.bi_embed_tokens_admin_delete",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.bi_embed_tokens.bi_embed_tokens_admin_insert",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.bi_embed_tokens.bi_embed_tokens_admin_select",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.bi_embed_tokens.bi_embed_tokens_admin_update",
         "severity": "BAIXA"
       },
       {
@@ -68967,36 +69366,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.cnpj_enrich_queue.cnpj_queue_read_own",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.companies.Matriz permite apagar companies",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.companies.Matriz permite atualizar companies",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.companies.Matriz permite inserir companies",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.companies.Members view companies",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.companies.Quem pode excluir enxerga a lixeira de companies",
         "severity": "BAIXA"
       },
       {
@@ -69476,25 +69845,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.instagram_scrape_queue.org members delete ig queue",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.instagram_scrape_queue.org members read ig queue",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.instagram_scrape_queue.org members update ig queue",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.instagram_scrape_queue.org members write ig queue",
         "severity": "BAIXA"
       },
       {
@@ -69800,30 +70151,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.notifications.Users can delete own notifications",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.notifications.Users can insert own notifications",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.notifications.Users can update own notifications",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.notifications.Users can view own notifications",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.oauth_sandbox_snapshots.Admins delete oauth snapshots",
         "severity": "BAIXA"
       },
@@ -69867,12 +70194,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.org_credit_budgets.org_credit_budgets_select_admin",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.org_integrations.admins can manage integrations",
         "severity": "BAIXA"
       },
       {
@@ -70184,24 +70505,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.role_permissions.Admins delete role_permissions",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.role_permissions.Admins insert role_permissions",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.role_permissions.Admins update role_permissions",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.role_permissions.Members view role_permissions",
         "severity": "BAIXA"
       },
@@ -70334,36 +70637,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.scrape_results.Admins delete scrape_results",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.scrape_results.Members insert scrape_results",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.scrape_results.Members view scrape_results",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.scrape_results.SDR+ update scrape_results",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.scrape_results.Users can delete own scrape_results",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.scrape_worker_state.scrape_worker_state_admin_select",
         "severity": "BAIXA"
       },
@@ -70407,30 +70680,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.sla_snapshots.sla_snapshots_admin_select",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.stakeholders.Matriz permite apagar stakeholders",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.stakeholders.Matriz permite atualizar stakeholders",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.stakeholders.Matriz permite inserir stakeholders",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.stakeholders.Members view stakeholders",
         "severity": "BAIXA"
       },
       {
@@ -70545,24 +70794,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.webhook_deliveries.Admins view deliveries",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.webhooks.Admins delete webhooks",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.webhooks.Admins insert webhooks",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.webhooks.Admins update webhooks",
         "severity": "BAIXA"
       },
       {
@@ -73473,6 +73704,12 @@
         "version": "20261226021500"
       },
       {
+        "name": "visibilidade_por_registro_a4",
+        "statements": 15,
+        "statements_sha": "8e6dd047102b5c1a",
+        "version": "20261226120000"
+      },
+      {
         "name": "revoga_funcoes_so_de_servidor_e016",
         "statements": 1,
         "statements_sha": "96654bba481554c2",
@@ -73579,6 +73816,102 @@
         "statements": 8,
         "statements_sha": "53a57c35693dda91",
         "version": "20261227134017"
+      },
+      {
+        "name": "pagina_do_historico_de_login_e193",
+        "statements": 5,
+        "statements_sha": "2929dbf32bd39885",
+        "version": "20261227134018"
+      },
+      {
+        "name": "segundo_fator_nas_demais_escritas_admin_e011",
+        "statements": 37,
+        "statements_sha": "ca2dcdb8b2192111",
+        "version": "20261227140011"
+      },
+      {
+        "name": "matriz_na_escrita_de_automacao_e_raspagem_e014",
+        "statements": 18,
+        "statements_sha": "3079822fa56f0842",
+        "version": "20261227140014"
+      },
+      {
+        "name": "revoke_funcoes_sem_chamador_e018",
+        "statements": 1,
+        "statements_sha": "15f5d70587e076cc",
+        "version": "20261227140018"
+      },
+      {
+        "name": "notificacao_de_automacao_cabe_no_sino_e034",
+        "statements": 3,
+        "statements_sha": "14773dfc8a6a1e86",
+        "version": "20261227140034"
+      },
+      {
+        "name": "preenche_empresa_dos_registros_sem_dono_e021",
+        "statements": 1,
+        "statements_sha": "d5c7e0138fa50928",
+        "version": "20261227140500"
+      },
+      {
+        "name": "empresa_obrigatoria_nos_registros_novos_e022",
+        "statements": 12,
+        "statements_sha": "97dccb70130610ed",
+        "version": "20261227140520"
+      },
+      {
+        "name": "aviso_de_rotina_com_erro_pela_rotina_certa_e132",
+        "statements": 8,
+        "statements_sha": "0fa33d856e999a0e",
+        "version": "20261227140540"
+      },
+      {
+        "name": "auth_uid_uma_vez_por_consulta_e145",
+        "statements": 1,
+        "statements_sha": "50fe14f23b480d04",
+        "version": "20261227140600"
+      },
+      {
+        "name": "visoes_de_diagnostico_com_acento_correto_e148",
+        "statements": 2,
+        "statements_sha": "7880650ba5763c6b",
+        "version": "20261227140620"
+      },
+      {
+        "name": "lista_da_api_publica_sem_itens_da_lixeira_e169",
+        "statements": 1,
+        "statements_sha": "13f25b5f7b42a0ff",
+        "version": "20261227140640"
+      },
+      {
+        "name": "registra_quem_exportou_planilha_e177",
+        "statements": 4,
+        "statements_sha": "337ae602e534abf5",
+        "version": "20261227140700"
+      },
+      {
+        "name": "contagem_sem_cnpj_e101",
+        "statements": 4,
+        "statements_sha": "e8f7329f9d06447a",
+        "version": "20261227150000"
+      },
+      {
+        "name": "erro_da_edge_no_painel_e156",
+        "statements": 8,
+        "statements_sha": "10dcc46bf1c91462",
+        "version": "20261229190000"
+      },
+      {
+        "name": "empresa_dona_obrigatoria_a024",
+        "statements": 13,
+        "statements_sha": "10ac7341ba049a1d",
+        "version": "20261231063036"
+      },
+      {
+        "name": "gravacao_sem_empresa_nao_falha_calada_a024",
+        "statements": 21,
+        "statements_sha": "43154307cb12a741",
+        "version": "20261231070000"
       }
     ],
     "policies": [
@@ -73775,6 +74108,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "api_latency_alert_settings",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "api_latency_alert_settings",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "api_latency_alert_settings",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "Membros veem snapshots de latência da sua organização",
         "permissive": "PERMISSIVE",
@@ -73903,7 +74272,7 @@
         ],
         "schema": "public",
         "table": "audit_logs",
-        "using": "((organization_id IS NULL) AND (actor_id = auth.uid()))",
+        "using": "((organization_id IS NULL) AND (actor_id = ( SELECT auth.uid() AS uid)))",
         "with_check": null
       },
       {
@@ -73915,7 +74284,7 @@
         ],
         "schema": "public",
         "table": "audit_logs",
-        "using": "((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text))",
+        "using": "((organization_id IS NOT NULL) AND has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND has_permission(organization_id, ( SELECT auth.uid() AS uid), 'audit_logs'::text, 'view'::text))",
         "with_check": null
       },
       {
@@ -73927,7 +74296,7 @@
         ],
         "schema": "public",
         "table": "audit_logs",
-        "using": "((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text))",
+        "using": "((organization_id IS NOT NULL) AND has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND has_permission(organization_id, ( SELECT auth.uid() AS uid), 'audit_logs'::text, 'view'::text))",
         "with_check": null
       },
       {
@@ -74004,39 +74373,39 @@
       },
       {
         "cmd": "DELETE",
-        "name": "Users can delete automation steps for their organization",
+        "name": "Matriz permite apagar automation_steps",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "automation_steps",
-        "using": "(organization_id IN ( SELECT organization_members.organization_id\n   FROM organization_members\n  WHERE (organization_members.user_id = auth.uid())))",
+        "using": "has_permission(organization_id, ( SELECT auth.uid() AS uid), 'workflows'::text, 'delete'::text)",
         "with_check": null
       },
       {
-        "cmd": "INSERT",
-        "name": "Users can insert automation steps for their organization",
+        "cmd": "UPDATE",
+        "name": "Matriz permite atualizar automation_steps",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "automation_steps",
+        "using": "has_permission(organization_id, ( SELECT auth.uid() AS uid), 'workflows'::text, 'update'::text)",
+        "with_check": "has_permission(organization_id, ( SELECT auth.uid() AS uid), 'workflows'::text, 'update'::text)"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "Matriz permite inserir automation_steps",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
         ],
         "schema": "public",
         "table": "automation_steps",
         "using": null,
-        "with_check": "(organization_id IN ( SELECT organization_members.organization_id\n   FROM organization_members\n  WHERE (organization_members.user_id = auth.uid())))"
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "Users can update automation steps for their organization",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "automation_steps",
-        "using": "(organization_id IN ( SELECT organization_members.organization_id\n   FROM organization_members\n  WHERE (organization_members.user_id = auth.uid())))",
-        "with_check": null
+        "with_check": "has_permission(organization_id, ( SELECT auth.uid() AS uid), 'workflows'::text, 'create'::text)"
       },
       {
         "cmd": "SELECT",
@@ -74059,7 +74428,7 @@
         ],
         "schema": "public",
         "table": "bi_embed_tokens",
-        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
+        "using": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())",
         "with_check": null
       },
       {
@@ -74072,7 +74441,7 @@
         "schema": "public",
         "table": "bi_embed_tokens",
         "using": null,
-        "with_check": "(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (created_by = auth.uid()))"
+        "with_check": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND (created_by = ( SELECT auth.uid() AS uid)) AND aal2_quando_mfa_obrigatorio())"
       },
       {
         "cmd": "SELECT",
@@ -74095,8 +74464,8 @@
         ],
         "schema": "public",
         "table": "bi_embed_tokens",
-        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
-        "with_check": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)"
+        "using": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())",
+        "with_check": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())"
       },
       {
         "cmd": "ALL",
@@ -74423,6 +74792,42 @@
         "with_check": "true"
       },
       {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "circuit_breaker_alert_settings",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "circuit_breaker_alert_settings",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "circuit_breaker_alert_settings",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Service role gerencia snapshots",
         "permissive": "PERMISSIVE",
@@ -74503,7 +74908,7 @@
         ],
         "schema": "public",
         "table": "companies",
-        "using": "has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text)",
+        "using": "has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'delete'::text)",
         "with_check": null
       },
       {
@@ -74515,8 +74920,8 @@
         ],
         "schema": "public",
         "table": "companies",
-        "using": "has_permission(organization_id, auth.uid(), 'companies'::text, 'update'::text)",
-        "with_check": "(has_permission(organization_id, auth.uid(), 'companies'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text)))"
+        "using": "has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'update'::text)",
+        "with_check": "(has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'delete'::text)))"
       },
       {
         "cmd": "INSERT",
@@ -74528,7 +74933,7 @@
         "schema": "public",
         "table": "companies",
         "using": null,
-        "with_check": "has_permission(organization_id, auth.uid(), 'companies'::text, 'create'::text)"
+        "with_check": "has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'create'::text)"
       },
       {
         "cmd": "SELECT",
@@ -74539,7 +74944,7 @@
         ],
         "schema": "public",
         "table": "companies",
-        "using": "((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND pode_ver_registro(visibility, user_id, organization_id))",
+        "using": "((deleted_at IS NULL) AND is_org_member(organization_id, ( SELECT auth.uid() AS uid)) AND pode_ver_registro(visibility, user_id, organization_id))",
         "with_check": null
       },
       {
@@ -74551,7 +74956,7 @@
         ],
         "schema": "public",
         "table": "companies",
-        "using": "((deleted_at IS NOT NULL) AND (has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role)))",
+        "using": "((deleted_at IS NOT NULL) AND (has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'delete'::text) OR has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role)))",
         "with_check": null
       },
       {
@@ -74675,6 +75080,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "consent_records",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "consent_records",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "consent_records",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Service manage dashboard_layouts",
         "permissive": "PERMISSIVE",
@@ -74771,6 +75212,42 @@
         "with_check": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)"
       },
       {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "data_subject_requests",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "data_subject_requests",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "data_subject_requests",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "Admins can view db health snapshots",
         "permissive": "PERMISSIVE",
@@ -74803,7 +75280,7 @@
         ],
         "schema": "public",
         "table": "deal_activities",
-        "using": "is_org_member(organization_id, auth.uid())",
+        "using": "(is_org_member(organization_id, auth.uid()) AND (EXISTS ( SELECT 1\n   FROM deals d\n  WHERE ((d.id = deal_activities.deal_id) AND (d.deleted_at IS NULL) AND deal_visivel(d.company_id, d.user_id, d.organization_id)))))",
         "with_check": null
       },
       {
@@ -74923,7 +75400,7 @@
         ],
         "schema": "public",
         "table": "deal_predictions",
-        "using": "is_org_member(organization_id, auth.uid())",
+        "using": "(is_org_member(organization_id, auth.uid()) AND (EXISTS ( SELECT 1\n   FROM deals d\n  WHERE ((d.id = deal_predictions.deal_id) AND (d.deleted_at IS NULL) AND deal_visivel(d.company_id, d.user_id, d.organization_id)))))",
         "with_check": null
       },
       {
@@ -74984,6 +75461,42 @@
         "schema": "public",
         "table": "deal_stages",
         "using": "is_org_member(organization_id, auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "deal_stages",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "deal_stages",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "deal_stages",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
         "with_check": null
       },
       {
@@ -75067,7 +75580,7 @@
         ],
         "schema": "public",
         "table": "deal_tasks",
-        "using": "is_org_member(organization_id, auth.uid())",
+        "using": "(is_org_member(organization_id, auth.uid()) AND (EXISTS ( SELECT 1\n   FROM deals d\n  WHERE ((d.id = deal_tasks.deal_id) AND (d.deleted_at IS NULL) AND deal_visivel(d.company_id, d.user_id, d.organization_id)))))",
         "with_check": null
       },
       {
@@ -75139,7 +75652,7 @@
         ],
         "schema": "public",
         "table": "deals",
-        "using": "(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))",
+        "using": "((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND deal_visivel(company_id, user_id, organization_id))",
         "with_check": null
       },
       {
@@ -75227,6 +75740,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "dlq_alert_settings",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "dlq_alert_settings",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "dlq_alert_settings",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "Org members can read DLQ snapshots",
         "permissive": "PERMISSIVE",
@@ -75308,6 +75857,42 @@
         "schema": "public",
         "table": "email_accounts",
         "using": "((((scope_type = 'user'::text) AND (user_id = auth.uid())) OR ((scope_type = 'organization'::text) AND is_org_member(organization_id, auth.uid()))) AND (deleted_at IS NULL))",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "email_accounts",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "email_accounts",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "email_accounts",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
         "with_check": null
       },
       {
@@ -75491,6 +76076,42 @@
         "with_check": "true"
       },
       {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "enrichment_provider_pricing",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "Members view enrichment_provider_runs",
         "permissive": "PERMISSIVE",
@@ -75672,15 +76293,39 @@
       },
       {
         "cmd": "DELETE",
-        "name": "org members delete ig queue",
+        "name": "Matriz permite apagar instagram_scrape_queue",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "instagram_scrape_queue",
-        "using": "(organization_id IN ( SELECT organization_members.organization_id\n   FROM organization_members\n  WHERE (organization_members.user_id = auth.uid())))",
+        "using": "has_permission(organization_id, ( SELECT auth.uid() AS uid), 'scrape_jobs'::text, 'delete'::text)",
         "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "Matriz permite atualizar instagram_scrape_queue",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "instagram_scrape_queue",
+        "using": "has_permission(organization_id, ( SELECT auth.uid() AS uid), 'scrape_jobs'::text, 'update'::text)",
+        "with_check": "has_permission(organization_id, ( SELECT auth.uid() AS uid), 'scrape_jobs'::text, 'update'::text)"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "Matriz permite inserir instagram_scrape_queue",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "instagram_scrape_queue",
+        "using": null,
+        "with_check": "has_permission(organization_id, ( SELECT auth.uid() AS uid), 'scrape_jobs'::text, 'create'::text)"
       },
       {
         "cmd": "SELECT",
@@ -75693,30 +76338,6 @@
         "table": "instagram_scrape_queue",
         "using": "(organization_id IN ( SELECT organization_members.organization_id\n   FROM organization_members\n  WHERE (organization_members.user_id = auth.uid())))",
         "with_check": null
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "org members update ig queue",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "instagram_scrape_queue",
-        "using": "(organization_id IN ( SELECT organization_members.organization_id\n   FROM organization_members\n  WHERE (organization_members.user_id = auth.uid())))",
-        "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "org members write ig queue",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "instagram_scrape_queue",
-        "using": null,
-        "with_check": "(organization_id IN ( SELECT organization_members.organization_id\n   FROM organization_members\n  WHERE (organization_members.user_id = auth.uid())))"
       },
       {
         "cmd": "SELECT",
@@ -75968,6 +76589,42 @@
         "schema": "public",
         "table": "lead_score_models",
         "using": "is_org_member(organization_id, auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lead_score_models",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lead_score_models",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lead_score_models",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
         "with_check": null
       },
       {
@@ -76248,6 +76905,42 @@
       },
       {
         "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "message_channels",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "message_channels",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "message_channels",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
         "name": "Admin delete message logs",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -76435,7 +77128,7 @@
         ],
         "schema": "public",
         "table": "notifications",
-        "using": "(user_id = auth.uid())",
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
         "with_check": null
       },
       {
@@ -76448,7 +77141,7 @@
         "schema": "public",
         "table": "notifications",
         "using": null,
-        "with_check": "(user_id = auth.uid())"
+        "with_check": "(user_id = ( SELECT auth.uid() AS uid))"
       },
       {
         "cmd": "UPDATE",
@@ -76459,8 +77152,8 @@
         ],
         "schema": "public",
         "table": "notifications",
-        "using": "(user_id = auth.uid())",
-        "with_check": "(user_id = auth.uid())"
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
+        "with_check": "(user_id = ( SELECT auth.uid() AS uid))"
       },
       {
         "cmd": "SELECT",
@@ -76471,7 +77164,7 @@
         ],
         "schema": "public",
         "table": "notifications",
-        "using": "(user_id = auth.uid())",
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
         "with_check": null
       },
       {
@@ -76547,6 +77240,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "oauth_sandbox_snapshots",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "oauth_sandbox_snapshots",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "oauth_sandbox_snapshots",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "org_members_view_rate_limits",
         "permissive": "PERMISSIVE",
@@ -76607,16 +77336,88 @@
         "with_check": "true"
       },
       {
-        "cmd": "ALL",
-        "name": "admins can manage integrations",
+        "cmd": "DELETE",
+        "name": "admins delete integrations",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "org_integrations",
-        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
-        "with_check": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)"
+        "using": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "admins insert integrations",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "org_integrations",
+        "using": null,
+        "with_check": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "admins update integrations",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "org_integrations",
+        "using": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())",
+        "with_check": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "admins view integrations",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "org_integrations",
+        "using": "has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "org_proxies",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "org_proxies",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "org_proxies",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
       },
       {
         "cmd": "DELETE",
@@ -76704,6 +77505,42 @@
       },
       {
         "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "org_scrape_rate_limits",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "org_scrape_rate_limits",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "org_scrape_rate_limits",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
         "name": "Admins can delete settings",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -76749,6 +77586,42 @@
         "table": "org_violation_alert_settings",
         "using": null,
         "with_check": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "org_violation_alert_settings",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "org_violation_alert_settings",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "org_violation_alert_settings",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -76931,6 +77804,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "partition_advisories",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "partition_advisories",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "partition_advisories",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Admins gerenciam políticas de partição",
         "permissive": "PERMISSIVE",
@@ -76943,6 +77852,42 @@
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "partition_policies",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "partition_policies",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "partition_policies",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "admins read pg_net snapshots",
         "permissive": "PERMISSIVE",
@@ -76952,6 +77897,42 @@
         "schema": "public",
         "table": "pg_net_health_snapshots",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "pii_redaction_rules",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "pii_redaction_rules",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "pii_redaction_rules",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
         "with_check": null
       },
       {
@@ -77160,6 +78141,42 @@
       },
       {
         "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "queue_sla_defaults",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "queue_sla_defaults",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "queue_sla_defaults",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
         "name": "queue_sla_defaults_so_admin_apaga",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -77279,6 +78296,42 @@
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "reaper_alert_settings",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "reaper_alert_settings",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "reaper_alert_settings",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "service_role manages reaper settings",
         "permissive": "PERMISSIVE",
@@ -77335,7 +78388,7 @@
         ],
         "schema": "public",
         "table": "role_permissions",
-        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
+        "using": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())",
         "with_check": null
       },
       {
@@ -77348,7 +78401,7 @@
         "schema": "public",
         "table": "role_permissions",
         "using": null,
-        "with_check": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)"
+        "with_check": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())"
       },
       {
         "cmd": "UPDATE",
@@ -77359,8 +78412,8 @@
         ],
         "schema": "public",
         "table": "role_permissions",
-        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
-        "with_check": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)"
+        "using": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())",
+        "with_check": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())"
       },
       {
         "cmd": "SELECT",
@@ -77683,7 +78736,7 @@
         ],
         "schema": "public",
         "table": "scrape_results",
-        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
+        "using": "has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -77696,7 +78749,7 @@
         "schema": "public",
         "table": "scrape_results",
         "using": null,
-        "with_check": "is_org_member(organization_id, auth.uid())"
+        "with_check": "is_org_member(organization_id, ( SELECT auth.uid() AS uid))"
       },
       {
         "cmd": "SELECT",
@@ -77707,7 +78760,7 @@
         ],
         "schema": "public",
         "table": "scrape_results",
-        "using": "is_org_member(organization_id, auth.uid())",
+        "using": "is_org_member(organization_id, ( SELECT auth.uid() AS uid))",
         "with_check": null
       },
       {
@@ -77719,8 +78772,8 @@
         ],
         "schema": "public",
         "table": "scrape_results",
-        "using": "has_org_role(organization_id, auth.uid(), 'sdr'::app_role)",
-        "with_check": "has_org_role(organization_id, auth.uid(), 'sdr'::app_role)"
+        "using": "has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'sdr'::app_role)",
+        "with_check": "has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'sdr'::app_role)"
       },
       {
         "cmd": "ALL",
@@ -77743,7 +78796,7 @@
         ],
         "schema": "public",
         "table": "scrape_results",
-        "using": "(user_id = auth.uid())",
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
         "with_check": null
       },
       {
@@ -77780,6 +78833,42 @@
         "schema": "public",
         "table": "sla_alert_history",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sla_alert_settings",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sla_alert_settings",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sla_alert_settings",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
         "with_check": null
       },
       {
@@ -77875,7 +78964,7 @@
         ],
         "schema": "public",
         "table": "stakeholders",
-        "using": "has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'delete'::text)",
+        "using": "has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'delete'::text)",
         "with_check": null
       },
       {
@@ -77887,8 +78976,8 @@
         ],
         "schema": "public",
         "table": "stakeholders",
-        "using": "has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'update'::text)",
-        "with_check": "(has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'delete'::text)))"
+        "using": "has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'update'::text)",
+        "with_check": "(has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'delete'::text)))"
       },
       {
         "cmd": "INSERT",
@@ -77900,7 +78989,7 @@
         "schema": "public",
         "table": "stakeholders",
         "using": null,
-        "with_check": "has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'create'::text)"
+        "with_check": "has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'create'::text)"
       },
       {
         "cmd": "SELECT",
@@ -77911,7 +79000,7 @@
         ],
         "schema": "public",
         "table": "stakeholders",
-        "using": "(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))",
+        "using": "(is_org_member(organization_id, ( SELECT auth.uid() AS uid)) AND (deleted_at IS NULL))",
         "with_check": null
       },
       {
@@ -77963,6 +79052,42 @@
         "with_check": null
       },
       {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "team_members",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "team_members",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "team_members",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
         "cmd": "INSERT",
         "name": "Managers create teams",
         "permissive": "PERMISSIVE",
@@ -78008,6 +79133,42 @@
         "schema": "public",
         "table": "teams",
         "using": "(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "teams",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "teams",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "teams",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
         "with_check": null
       },
       {
@@ -78119,6 +79280,42 @@
         "with_check": "true"
       },
       {
+        "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "warmup_profiles",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "warmup_profiles",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "warmup_profiles",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
         "cmd": "SELECT",
         "name": "web_scrape_dl_org_select",
         "permissive": "PERMISSIVE",
@@ -78192,6 +79389,42 @@
       },
       {
         "cmd": "DELETE",
+        "name": "mfa_admin_delete",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "webhook_deliveries",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "mfa_admin_insert",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "webhook_deliveries",
+        "using": null,
+        "with_check": "( SELECT aal2_se_administrador() AS aal2_se_administrador)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "mfa_admin_update",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "webhook_deliveries",
+        "using": "( SELECT aal2_se_administrador() AS aal2_se_administrador)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
         "name": "Admins delete webhooks",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -78199,7 +79432,7 @@
         ],
         "schema": "public",
         "table": "webhooks",
-        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
+        "using": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())",
         "with_check": null
       },
       {
@@ -78212,7 +79445,7 @@
         "schema": "public",
         "table": "webhooks",
         "using": null,
-        "with_check": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)"
+        "with_check": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())"
       },
       {
         "cmd": "UPDATE",
@@ -78223,8 +79456,8 @@
         ],
         "schema": "public",
         "table": "webhooks",
-        "using": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)",
-        "with_check": "has_org_role(organization_id, auth.uid(), 'admin'::app_role)"
+        "using": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())",
+        "with_check": "(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())"
       },
       {
         "cmd": "SELECT",
@@ -79399,7 +80632,7 @@
         "schema": "public"
       },
       {
-        "comment": "Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role.",
+        "comment": "Erros nao tratados que o navegador e as funcoes do servidor (origem edge) reportam. Agrupados por fingerprint, com rastreio da requisicao.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -79539,6 +80772,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "cron_http_archive",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "E132: numero do pedido HTTP de cada rotina agendada (7 dias), para ligar a resposta a quem pediu.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "cron_http_pedidos",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -81861,6 +83109,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_org_do_pai BEFORE INSERT ON deal_predictions FOR EACH ROW EXECUTE FUNCTION lux_preenche_organizacao_da_linha_pai('deal_id', 'public', 'deals')",
+        "events": "INSERT",
+        "function": "public.lux_preenche_organizacao_da_linha_pai",
+        "level": "ROW",
+        "name": "trg_org_do_pai",
+        "schema": "public",
+        "status": "enabled",
+        "table": "deal_predictions",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_audit_deal_stages AFTER INSERT OR DELETE OR UPDATE ON deal_stages FOR EACH ROW EXECUTE FUNCTION log_audit_event_safe()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "public.log_audit_event_safe",
@@ -82356,6 +83615,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER trg_org_do_pai BEFORE INSERT ON job_exports FOR EACH ROW EXECUTE FUNCTION lux_preenche_organizacao_da_linha_pai('job_id', 'public', 'scrape_jobs')",
+        "events": "INSERT",
+        "function": "public.lux_preenche_organizacao_da_linha_pai",
+        "level": "ROW",
+        "name": "trg_org_do_pai",
+        "schema": "public",
+        "status": "enabled",
+        "table": "job_exports",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_audit_lead_score_models AFTER INSERT OR DELETE OR UPDATE ON lead_score_models FOR EACH ROW EXECUTE FUNCTION log_audit_event_safe()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "public.log_audit_event_safe",
@@ -82372,6 +83642,17 @@
         "function": "public.update_updated_at_column",
         "level": "ROW",
         "name": "trg_lead_scores_updated",
+        "schema": "public",
+        "status": "enabled",
+        "table": "lead_scores",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_org_do_pai BEFORE INSERT ON lead_scores FOR EACH ROW EXECUTE FUNCTION lux_preenche_organizacao_da_linha_pai('stakeholder_id', 'public', 'stakeholders')",
+        "events": "INSERT",
+        "function": "public.lux_preenche_organizacao_da_linha_pai",
+        "level": "ROW",
+        "name": "trg_org_do_pai",
         "schema": "public",
         "status": "enabled",
         "table": "lead_scores",
@@ -83795,7 +85076,7 @@
       },
       {
         "comment": "Auditoria de extensões PostgreSQL. Identifica candidatas à migração para o schema extensions. Consultar antes de executar migração de extensões. ADR-009.",
-        "definition": " SELECT e.extname AS extension_name,\n    n.nspname AS \"current_schema\",\n    e.extversion AS version,\n        CASE n.nspname\n            WHEN 'public'::name THEN '??  Em public - candidata � migra��o para extensions'::text\n            WHEN 'extensions'::name THEN '?  J� no schema correto'::text\n            ELSE '??  Outro schema - OK'::text\n        END AS status,\n        CASE e.extname\n            WHEN 'uuid-ossp'::name THEN '?? CR�TICO: n�o mover sem atualizar SET search_path em todas as fun��es SECURITY DEFINER'::text\n            WHEN 'pg_trgm'::name THEN '?? Mov�vel: verificar �ndices GIN/GIST existentes antes'::text\n            WHEN 'unaccent'::name THEN '?? Mov�vel: sem efeitos colaterais esperados'::text\n            WHEN 'pgcrypto'::name THEN '?? Mov�vel: verificar chamadas a crypt(), digest()'::text\n            WHEN 'pg_cron'::name THEN '?? CR�TICO: n�o mover - cron roda como postgres superuser'::text\n            ELSE '?? Avaliar individualmente'::text\n        END AS migration_risk\n   FROM pg_extension e\n     JOIN pg_namespace n ON e.extnamespace = n.oid\n  ORDER BY (\n        CASE n.nspname\n            WHEN 'public'::name THEN 0\n            ELSE 1\n        END), e.extname;",
+        "definition": " SELECT e.extname AS extension_name,\n    n.nspname AS \"current_schema\",\n    e.extversion AS version,\n        CASE n.nspname\n            WHEN 'public'::name THEN '⚠️  Em public — candidata à migração para extensions'::text\n            WHEN 'extensions'::name THEN '✅  Já no schema correto'::text\n            ELSE '🔵  Outro schema — OK'::text\n        END AS status,\n        CASE e.extname\n            WHEN 'uuid-ossp'::name THEN '🔴 CRÍTICO: não mover sem atualizar SET search_path em todas as funções SECURITY DEFINER'::text\n            WHEN 'pg_trgm'::name THEN '🟡 Movível: verificar índices GIN/GIST existentes antes'::text\n            WHEN 'unaccent'::name THEN '🟢 Movível: sem efeitos colaterais esperados'::text\n            WHEN 'pgcrypto'::name THEN '🟡 Movível: verificar chamadas a crypt(), digest()'::text\n            WHEN 'pg_cron'::name THEN '🔴 CRÍTICO: não mover — cron roda como postgres superuser'::text\n            ELSE '🔵 Avaliar individualmente'::text\n        END AS migration_risk\n   FROM pg_extension e\n     JOIN pg_namespace n ON e.extnamespace = n.oid\n  ORDER BY (\n        CASE n.nspname\n            WHEN 'public'::name THEN 0\n            ELSE 1\n        END), e.extname;",
         "depends_on": [],
         "kind": "view",
         "name": "v_extensions_audit",
@@ -83841,7 +85122,7 @@
       },
       {
         "comment": "Detecta funções SECURITY DEFINER com grant EXECUTE para anon. O conjunto esperado está em scripts/sql/security-definer-allowlist.txt e o CI (scripts/check-anon-grants-view.sh) falha se divergir. ADR-009.",
-        "definition": " SELECT n.nspname AS schema_name,\n    p.proname AS function_name,\n    pg_get_function_identity_arguments(p.oid) AS function_args,\n    r.rolname AS grantee_role,\n    'EXECUTE'::text AS privilege_type,\n        CASE\n            WHEN r.rolname = 'anon'::name THEN '?? CR�TICO'::text\n            WHEN r.rolname = 'authenticated'::name AND p.prosecdef THEN '?? REVISAR'::text\n            ELSE '?? OK'::text\n        END AS risk_level,\n    now() AS checked_at\n   FROM pg_proc p\n     JOIN pg_namespace n ON p.pronamespace = n.oid\n     JOIN pg_auth_members am ON am.roleid = (( SELECT pg_roles.oid\n           FROM pg_roles\n          WHERE pg_roles.rolname = 'anon'::name))\n     JOIN pg_roles r ON r.oid = am.roleid\n  WHERE p.prosecdef = true AND n.nspname = 'public'::name AND has_function_privilege('anon'::name, p.oid, 'execute'::text)\n  ORDER BY (\n        CASE\n            WHEN r.rolname = 'anon'::name THEN '?? CR�TICO'::text\n            WHEN r.rolname = 'authenticated'::name AND p.prosecdef THEN '?? REVISAR'::text\n            ELSE '?? OK'::text\n        END), n.nspname, p.proname;",
+        "definition": " SELECT n.nspname AS schema_name,\n    p.proname AS function_name,\n    pg_get_function_identity_arguments(p.oid) AS function_args,\n    r.rolname AS grantee_role,\n    'EXECUTE'::text AS privilege_type,\n        CASE\n            WHEN r.rolname = 'anon'::name THEN '🔴 CRÍTICO'::text\n            WHEN r.rolname = 'authenticated'::name AND p.prosecdef THEN '🟡 REVISAR'::text\n            ELSE '🟢 OK'::text\n        END AS risk_level,\n    now() AS checked_at\n   FROM pg_proc p\n     JOIN pg_namespace n ON p.pronamespace = n.oid\n     JOIN pg_auth_members am ON am.roleid = (( SELECT pg_roles.oid\n           FROM pg_roles\n          WHERE pg_roles.rolname = 'anon'::name))\n     JOIN pg_roles r ON r.oid = am.roleid\n  WHERE p.prosecdef = true AND n.nspname = 'public'::name AND has_function_privilege('anon'::name, p.oid, 'execute'::text)\n  ORDER BY (\n        CASE\n            WHEN r.rolname = 'anon'::name THEN '🔴 CRÍTICO'::text\n            WHEN r.rolname = 'authenticated'::name AND p.prosecdef THEN '🟡 REVISAR'::text\n            ELSE '🟢 OK'::text\n        END), n.nspname, p.proname;",
         "depends_on": [
           "pg_catalog.pg_roles"
         ],

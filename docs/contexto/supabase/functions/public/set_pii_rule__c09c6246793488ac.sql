@@ -5,6 +5,7 @@ CREATE OR REPLACE FUNCTION public.set_pii_rule(_org_id uuid, _category text, _ac
  SET search_path TO 'public'
 AS $function$
 BEGIN
+  PERFORM public.exigir_aal2_admin();
   IF auth.uid() IS NULL THEN
     RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000';
   END IF;

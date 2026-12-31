@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `user_id` | `uuid` | não | `auth.uid()` |  |  |
-| 3 | `organization_id` | `uuid` | sim |  |  |  |
+| 3 | `organization_id` | `uuid` | não | `default_org_for_current_user()` |  |  |
 | 4 | `name` | `text` | não |  |  |  |
 | 5 | `metric` | `text` | não |  |  |  |
 | 6 | `frequency` | `text` | não | `'weekly'::text` |  |  |

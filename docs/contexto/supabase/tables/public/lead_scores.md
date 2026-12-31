@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `stakeholder_id` | `uuid` | não |  |  |  |
-| 3 | `organization_id` | `uuid` | sim |  |  |  |
+| 3 | `organization_id` | `uuid` | não | `default_org_for_current_user()` |  |  |
 | 4 | `user_id` | `uuid` | não | `auth.uid()` |  |  |
 | 5 | `score` | `integer` | não | `0` |  |  |
 | 6 | `tier` | `text` | não | `'cold'::text` |  |  |
@@ -111,6 +111,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_lead_scores_updated | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| trg_org_do_pai | BEFORE | INSERT | ROW | enabled | public.lux_preenche_organizacao_da_linha_pai |
 
 
 ## Grants

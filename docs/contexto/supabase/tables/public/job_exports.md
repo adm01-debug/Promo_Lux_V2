@@ -21,7 +21,7 @@
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `job_id` | `uuid` | não |  |  |  |
 | 3 | `user_id` | `uuid` | não |  |  |  |
-| 4 | `organization_id` | `uuid` | sim |  |  |  |
+| 4 | `organization_id` | `uuid` | não | `default_org_for_current_user()` |  |  |
 | 5 | `format` | `text` | não |  |  |  |
 | 6 | `status` | `text` | sim | `'pending'::text` |  |  |
 | 7 | `file_url` | `text` | sim |  |  | Caminho do CSV no bucket privado job-exports. So aceita o caminho canonico da propria linha (<user_id>/<job_id>/<id>.csv): sem isso daria para apontar para o arquivo de outra empresa (A-006). |
@@ -99,6 +99,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_audit_job_exports | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_audit_event_safe |
+| trg_org_do_pai | BEFORE | INSERT | ROW | enabled | public.lux_preenche_organizacao_da_linha_pai |
 
 
 ## Grants

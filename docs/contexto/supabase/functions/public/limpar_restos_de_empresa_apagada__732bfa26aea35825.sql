@@ -12,6 +12,7 @@ DECLARE
   _total     bigint := 0;
   _validadas int := 0;
 BEGIN
+  PERFORM public.exigir_aal2_admin();
   PERFORM public.assert_service_or_platform_admin();
 
   IF NOT _confirmar THEN

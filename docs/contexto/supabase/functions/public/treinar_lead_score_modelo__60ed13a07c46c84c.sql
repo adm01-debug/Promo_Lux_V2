@@ -18,6 +18,7 @@ declare
   v_versao text;
   v_row public.lead_score_models;
 begin
+  PERFORM public.exigir_aal2_admin();
   v_privileged :=
        coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') = 'service_role'
     OR coalesce(nullif(current_setting('request.jwt.role', true), ''), '') = 'service_role'

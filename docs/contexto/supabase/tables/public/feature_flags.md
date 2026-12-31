@@ -21,7 +21,7 @@
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 3 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
-| 4 | `organization_id` | `uuid` | sim |  |  |  |
+| 4 | `organization_id` | `uuid` | sim |  |  | Opcional (E022): sem empresa = chave global, vale para todas. |
 | 5 | `flag_key` | `text` | sim |  |  |  |
 | 6 | `is_enabled` | `boolean` | sim | `false` |  |  |
 | 7 | `config` | `jsonb` | sim | `'{}'::jsonb` |  |  |

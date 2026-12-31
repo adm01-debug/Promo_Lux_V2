@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION public.read_login_attempts(_org_id uuid, _horas integer DEFAULT 168, _resultado text DEFAULT NULL::text, _limite integer DEFAULT 200)
+CREATE OR REPLACE FUNCTION public.read_login_attempts(_org_id uuid, _horas integer DEFAULT 168, _resultado text DEFAULT NULL::text, _limite integer DEFAULT 200, _deslocamento integer DEFAULT 0)
  RETURNS TABLE(id uuid, criado_em timestamp with time zone, ultima_em timestamp with time zone, email text, conta_existe boolean, ip text, user_agent text, metodo text, resultado text, repeticoes integer, total_sucesso bigint, total_falha bigint, total_bloqueado bigint)
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
@@ -37,6 +37,7 @@ BEGIN
     FROM visiveis v CROSS JOIN totais t
    WHERE _resultado IS NULL OR v.resultado = _resultado
    ORDER BY v.created_at DESC, v.id
-   LIMIT least(greatest(coalesce(_limite, 200), 1), 500);
+   LIMIT least(greatest(coalesce(_limite, 200), 1), 500)
+  OFFSET greatest(coalesce(_deslocamento, 0), 0);
 END;
 $function$

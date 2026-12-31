@@ -6,6 +6,7 @@ CREATE OR REPLACE FUNCTION public.apply_sla_recommendation(p_queue_kind text, p_
 AS $function$
 DECLARE v_rec record; v_row public.queue_sla_defaults;
 BEGIN
+  PERFORM public.exigir_aal2_admin();
   IF NOT public.has_role(auth.uid(),'admin'::app_role) THEN RAISE EXCEPTION 'forbidden: admin role required'; END IF;
   IF p_queue_kind NOT IN ('scrape','web','instagram') THEN RAISE EXCEPTION 'invalid queue_kind: %', p_queue_kind; END IF;
   SELECT * INTO v_rec FROM public.sla_recommendations(GREATEST(1,LEAST(720,COALESCE(p_hours,168)))) WHERE queue_kind=p_queue_kind;

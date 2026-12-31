@@ -11,6 +11,7 @@ declare
   v_atividades integer := 0;
   v_campanhas integer := 0;
 begin
+  PERFORM public.exigir_aal2_admin();
   if auth.uid() is null then
     raise exception 'sem sessao' using errcode = '42501';
   end if;

@@ -73,15 +73,35 @@
 
 ## Policies (RLS)
 
-### `org members delete ig queue`
+### `Matriz permite apagar instagram_scrape_queue`
 
 | campo | valor |
 |---|---|
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |
+| USING | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'scrape_jobs'::text, 'delete'::text)` |
 | WITH CHECK |  |
+
+### `Matriz permite atualizar instagram_scrape_queue`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'scrape_jobs'::text, 'update'::text)` |
+| WITH CHECK | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'scrape_jobs'::text, 'update'::text)` |
+
+### `Matriz permite inserir instagram_scrape_queue`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'scrape_jobs'::text, 'create'::text)` |
 
 ### `org members read ig queue`
 
@@ -92,26 +112,6 @@
 | roles | authenticated |
 | USING | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |
 | WITH CHECK |  |
-
-### `org members update ig queue`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |
-| WITH CHECK |  |
-
-### `org members write ig queue`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING |  |
-| WITH CHECK | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |
 
 
 ## Triggers

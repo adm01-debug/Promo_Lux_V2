@@ -26,7 +26,7 @@
 | 6 | `old_data` | `jsonb` | sim |  |  |  |
 | 7 | `new_data` | `jsonb` | sim |  |  |  |
 | 8 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
-| 9 | `organization_id` | `uuid` | sim |  |  |  |
+| 9 | `organization_id` | `uuid` | sim |  |  | Excecao legítima da regra "nenhum registro sem empresa dona" (E022/A-024): eventos de login anonimo e de borda podem ocorrer antes do vinculo com a organizacao. |
 | 10 | `metadata` | `jsonb` | sim | `'{}'::jsonb` |  |  |
 | 11 | `trace_id` | `uuid` | sim |  |  |  |
 
@@ -61,7 +61,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((organization_id IS NULL) AND (actor_id = auth.uid()))` |
+| USING | `((organization_id IS NULL) AND (actor_id = ( SELECT auth.uid() AS uid)))` |
 | WITH CHECK |  |
 
 ### `Admins view audit logs`
@@ -71,7 +71,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text))` |
+| USING | `((organization_id IS NOT NULL) AND has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND has_permission(organization_id, ( SELECT auth.uid() AS uid), 'audit_logs'::text, 'view'::text))` |
 | WITH CHECK |  |
 
 ### `Admins view org audit logs`
@@ -81,7 +81,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text))` |
+| USING | `((organization_id IS NOT NULL) AND has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND has_permission(organization_id, ( SELECT auth.uid() AS uid), 'audit_logs'::text, 'view'::text))` |
 | WITH CHECK |  |
 
 ### `Service can manage audit logs`

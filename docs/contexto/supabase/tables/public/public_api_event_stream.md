@@ -20,7 +20,7 @@
 |---|---|---|---|---|---|---|
 | 1 | `seq` | `bigint` | não |  | a | Cursor do trigger: sempre crescente, nunca reaproveitado (IDENTITY). |
 | 2 | `audit_id` | `uuid` | não |  |  |  |
-| 3 | `organization_id` | `uuid` | sim |  |  |  |
+| 3 | `organization_id` | `uuid` | sim |  |  | Opcional (E022): copia de audit_logs, que tambem registra acao sem empresa. |
 | 4 | `actor_id` | `uuid` | sim |  |  |  |
 | 5 | `table_name` | `text` | sim |  |  |  |
 | 6 | `action` | `text` | sim |  |  |  |

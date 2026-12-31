@@ -178,6 +178,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.cron_http_archive | ci_guards_ro | SELECT |
 | public.cron_http_archive | mcp_leitor | SELECT |
 | public.cron_http_archive | service_role | SELECT |
+| public.cron_http_pedidos | ci_guards_ro | SELECT |
+| public.cron_http_pedidos | mcp_leitor | SELECT |
+| public.cron_http_pedidos | service_role | DELETE, INSERT, SELECT |
 | public.cron_job_esperado | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.cron_job_esperado | ci_guards_ro | SELECT |
 | public.cron_job_esperado | mcp_leitor | SELECT |
@@ -723,6 +726,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public._utc_month_start() | service_role | EXECUTE |
 | public.aal2_quando_mfa_obrigatorio() | authenticated | EXECUTE |
 | public.aal2_quando_mfa_obrigatorio() | service_role | EXECUTE |
+| public.aal2_se_administrador() | authenticated | EXECUTE |
+| public.aal2_se_administrador() | service_role | EXECUTE |
 | public.ab_two_proportion_test(_success_a bigint, _total_a bigint, _success_b bigint, _total_b bigint) | service_role | EXECUTE |
 | public.accept_org_invite(_token text) | authenticated | EXECUTE |
 | public.accept_org_invite(_token text) | service_role | EXECUTE |
@@ -740,7 +745,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.admin_salvar_novidade(p_slug text, p_title text, p_body text, p_category text, p_version text, p_published_at timestamp with time zone) | service_role | EXECUTE |
 | public.advance_recipient_step(_recipient_id uuid, _next_step integer, _next_action_at timestamp with time zone, _completed boolean, _error text) | service_role | EXECUTE |
 | public.anexar_auditoria(p_tabela text) | service_role | EXECUTE |
-| public.api_latency_percentiles(_path text, _hours integer) | authenticated | EXECUTE |
 | public.api_latency_percentiles(_path text, _hours integer) | service_role | EXECUTE |
 | public.api_latency_stats(_hours integer, _limit integer, _incluir_internos boolean) | authenticated | EXECUTE |
 | public.api_latency_stats(_hours integer, _limit integer, _incluir_internos boolean) | service_role | EXECUTE |
@@ -772,7 +776,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.audit_stream_save(_stream_id uuid, _name text, _endpoint_url text, _format text, _auth_header_name text, _auth_value text, _filters_actions text[], _filters_tables text[]) | authenticated | EXECUTE |
 | public.audit_stream_save(_stream_id uuid, _name text, _endpoint_url text, _format text, _auth_header_name text, _auth_value text, _filters_actions text[], _filters_tables text[]) | service_role | EXECUTE |
 | public.audit_stream_secret(_stream_id uuid) | service_role | EXECUTE |
-| public.audit_stream_set_active(_stream_id uuid, _active boolean) | authenticated | EXECUTE |
 | public.audit_stream_set_active(_stream_id uuid, _active boolean) | service_role | EXECUTE |
 | public.auditar_contato_lusha() | service_role | EXECUTE |
 | public.authenticate_api_key(_key_hash text, _limit integer) | service_role | EXECUTE |
@@ -784,7 +787,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.campaign_step_stats(_campaign_id uuid) | authenticated | EXECUTE |
 | public.campaign_step_stats(_campaign_id uuid) | service_role | EXECUTE |
 | public.campaigns_status_transicao_valida() | service_role | EXECUTE |
-| public.can_access(_org_id uuid, _user_id uuid, _resource text, _action text) | authenticated | EXECUTE |
 | public.can_access(_org_id uuid, _user_id uuid, _resource text, _action text) | service_role | EXECUTE |
 | public.cancel_account_deletion() | authenticated | EXECUTE |
 | public.cancel_account_deletion() | service_role | EXECUTE |
@@ -852,6 +854,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.current_request_ip() | service_role | EXECUTE |
 | public.dashboard_sparklines(p_org_id uuid, p_dias integer) | authenticated | EXECUTE |
 | public.dashboard_sparklines(p_org_id uuid, p_dias integer) | service_role | EXECUTE |
+| public.deal_visivel(_company_id uuid, _owner_id uuid, _org_id uuid) | authenticated | EXECUTE |
+| public.deal_visivel(_company_id uuid, _owner_id uuid, _org_id uuid) | service_role | EXECUTE |
 | public.decide_ab_winner(_campaign_id uuid) | service_role | EXECUTE |
 | public.default_org_for_current_user() | authenticated | EXECUTE |
 | public.default_org_for_current_user() | service_role | EXECUTE |
@@ -870,7 +874,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.dlq_health_trend(_hours integer) | authenticated | EXECUTE |
 | public.dlq_health_trend(_hours integer) | service_role | EXECUTE |
 | public.dlq_purge_stale_network_errors(_days integer) | service_role | EXECUTE |
-| public.dlq_top_reasons(_limit integer) | authenticated | EXECUTE |
 | public.dlq_top_reasons(_limit integer) | service_role | EXECUTE |
 | public.dsar_sla_alerts(_org_id uuid, _within_days integer) | authenticated | EXECUTE |
 | public.dsar_sla_alerts(_org_id uuid, _within_days integer) | service_role | EXECUTE |
@@ -881,7 +884,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.enfileirar_evento_execucao(_organization_id uuid, _event text, _payload jsonb) | service_role | EXECUTE |
 | public.enforce_incident_public_admin() | service_role | EXECUTE |
 | public.enforce_soft_delete_admin_only() | service_role | EXECUTE |
-| public.enqueue_scrape_task(_scrape_job_id uuid, _source text, _payload jsonb, _max_attempts integer, _priority integer) | authenticated | EXECUTE |
 | public.enqueue_scrape_task(_scrape_job_id uuid, _source text, _payload jsonb, _max_attempts integer, _priority integer) | service_role | EXECUTE |
 | public.enqueue_webhook_event() | service_role | EXECUTE |
 | public.enrichment_cost_summary(_days integer) | authenticated | EXECUTE |
@@ -898,6 +900,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.evaluate_vault_cookie_alerts() | service_role | EXECUTE |
 | public.excluir_workspace(p_org uuid, p_confirmacao text) | authenticated | EXECUTE |
 | public.excluir_workspace(p_org uuid, p_confirmacao text) | service_role | EXECUTE |
+| public.exige_empresa() | service_role | EXECUTE |
+| public.exigir_aal2_admin() | service_role | EXECUTE |
 | public.export_audit_logs(_org_id uuid, _from timestamp with time zone, _to timestamp with time zone, _action text, _table_name text, _actor_id uuid, _after_created_at timestamp with time zone, _after_id uuid, _limit integer) | authenticated | EXECUTE |
 | public.export_audit_logs(_org_id uuid, _from timestamp with time zone, _to timestamp with time zone, _action text, _table_name text, _actor_id uuid, _after_created_at timestamp with time zone, _after_id uuid, _limit integer) | service_role | EXECUTE |
 | public.export_subject_data(_org_id uuid, _subject_email text, _subject_user_id uuid, _subject_handles text[], _subject_urls text[]) | authenticated | EXECUTE |
@@ -926,7 +930,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.generate_scim_token(p_org_id uuid) | service_role | EXECUTE |
 | public.get_dashboard_stats(p_org_id uuid) | authenticated | EXECUTE |
 | public.get_dashboard_stats(p_org_id uuid) | service_role | EXECUTE |
-| public.get_hubspot_api_key(p_org_id uuid) | authenticated | EXECUTE |
 | public.get_hubspot_api_key(p_org_id uuid) | service_role | EXECUTE |
 | public.get_my_ip_access() | service_role | EXECUTE |
 | public.get_my_ip_status() | authenticated | EXECUTE |
@@ -971,7 +974,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.is_org_member(_org_id uuid, _user_id uuid) | authenticated | EXECUTE |
 | public.is_org_member(_org_id uuid, _user_id uuid) | service_role | EXECUTE |
 | public.is_places_api_new_enabled() | service_role | EXECUTE |
-| public.is_service_role() | authenticated | EXECUTE |
 | public.is_service_role() | service_role | EXECUTE |
 | public.lead_score_amostra(_org_id uuid) | service_role | EXECUTE |
 | public.lead_score_bruto(_org_id uuid, _pesos jsonb) | service_role | EXECUTE |
@@ -1006,6 +1008,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.log_deal_stage_change() | service_role | EXECUTE |
 | public.log_queue_sla_change() | authenticated | EXECUTE |
 | public.log_queue_sla_change() | service_role | EXECUTE |
+| public.lux_preenche_organizacao_da_linha_pai() | service_role | EXECUTE |
 | public.marcar_log_de_chave_interna() | service_role | EXECUTE |
 | public.mark_email_template_used(_template_id uuid) | authenticated | EXECUTE |
 | public.mark_email_template_used(_template_id uuid) | service_role | EXECUTE |
@@ -1101,8 +1104,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.read_audit_logs_safe(_org_id uuid, _limit integer, _offset integer, _action text, _tables text[], _from timestamp with time zone, _to timestamp with time zone) | service_role | EXECUTE |
 | public.read_client_error_summary(_org_id uuid, _horas integer, _limite integer) | authenticated | EXECUTE |
 | public.read_client_error_summary(_org_id uuid, _horas integer, _limite integer) | service_role | EXECUTE |
-| public.read_login_attempts(_org_id uuid, _horas integer, _resultado text, _limite integer) | authenticated | EXECUTE |
-| public.read_login_attempts(_org_id uuid, _horas integer, _resultado text, _limite integer) | service_role | EXECUTE |
+| public.read_login_attempts(_org_id uuid, _horas integer, _resultado text, _limite integer, _deslocamento integer) | authenticated | EXECUTE |
+| public.read_login_attempts(_org_id uuid, _horas integer, _resultado text, _limite integer, _deslocamento integer) | service_role | EXECUTE |
 | public.reap_stuck_campaign_messages(p_stale_after_seconds integer) | service_role | EXECUTE |
 | public.reap_stuck_queue_tasks(p_stale_after_seconds integer) | service_role | EXECUTE |
 | public.reatribuir_registros(p_org uuid, p_de uuid, p_para uuid) | authenticated | EXECUTE |
@@ -1123,6 +1126,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.refresh_next_best_actions(_org_id uuid) | service_role | EXECUTE |
 | public.refresh_org_scores(_org_id uuid) | authenticated | EXECUTE |
 | public.refresh_org_scores(_org_id uuid) | service_role | EXECUTE |
+| public.registrar_exportacao(_org_id uuid, _tela text, _linhas integer) | authenticated | EXECUTE |
+| public.registrar_exportacao(_org_id uuid, _tela text, _linhas integer) | service_role | EXECUTE |
 | public.registrar_reuniao_campanha(p_company_id uuid, p_deal_id uuid) | service_role | EXECUTE |
 | public.registrar_tentativa_login(p_email text, p_ip text, p_user_agent text, p_bloqueada boolean, p_bloqueio_por_ip boolean) | service_role | EXECUTE |
 | public.replay_dead_letter(_dlq_id uuid) | authenticated | EXECUTE |
@@ -1150,7 +1155,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.run_readonly_query(query text, max_rows integer) | service_role | EXECUTE |
 | public.scrape_jobs_set_config_hash() | authenticated | EXECUTE |
 | public.scrape_jobs_set_config_hash() | service_role | EXECUTE |
-| public.seed_default_lost_reasons(_org_id uuid) | authenticated | EXECUTE |
 | public.seed_default_lost_reasons(_org_id uuid) | service_role | EXECUTE |
 | public.seed_role_permissions() | service_role | EXECUTE |
 | public.set_deal_closed_at() | service_role | EXECUTE |
@@ -1221,7 +1225,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.webhook_envelope(_contract_version text, _delivery_id uuid, _event text, _data jsonb, _organization_id uuid, _occurred_at timestamp with time zone) | service_role | EXECUTE |
 | public.worker_report_batch(_worker text, _size integer) | service_role | EXECUTE |
 | public.worker_should_run(_worker text) | service_role | EXECUTE |
-| public.workflow_run_aguardando(_run_id uuid) | authenticated | EXECUTE |
 | public.workflow_run_aguardando(_run_id uuid) | service_role | EXECUTE |
 
 

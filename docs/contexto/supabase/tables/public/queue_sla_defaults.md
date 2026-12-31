@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 8 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -45,6 +45,36 @@
 
 
 ## Policies (RLS)
+
+### `mfa_admin_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| WITH CHECK |  |
+
+### `mfa_admin_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+
+### `mfa_admin_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| WITH CHECK |  |
 
 ### `queue_sla_defaults_so_admin_apaga`
 

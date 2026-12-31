@@ -21,6 +21,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.api_latency_alert_settings | Admins inserem config de alerta de latência | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.api_latency_alert_settings | Admins removem config de alerta de latência | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.api_latency_alert_settings | Membros veem config de alerta de latência | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.api_latency_alert_settings | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.api_latency_alert_settings | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.api_latency_alert_settings | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.api_latency_snapshots | Membros veem snapshots de latência da sua organização | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.api_org_rate_limits | service_role_full_api_org_rate_limits | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.api_rate_limits | service_role_full_api_rate_limits | ALL | PERMISSIVE | service_role | `true` | `true` |
@@ -31,23 +34,23 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.apollo_search_cache | apollo_cache_service_all | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.audit_log_stream_deliveries | Admins view audit stream deliveries | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.audit_log_streams | Admins view audit streams | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
-| public.audit_logs | Actor view own orgless audit logs | SELECT | PERMISSIVE | authenticated | `((organization_id IS NULL) AND (actor_id = auth.uid()))` |  |
-| public.audit_logs | Admins view audit logs | SELECT | PERMISSIVE | public | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text))` |  |
-| public.audit_logs | Admins view org audit logs | SELECT | PERMISSIVE | public | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND has_permission(organization_id, auth.uid(), 'audit_logs'::text, 'view'::text))` |  |
+| public.audit_logs | Actor view own orgless audit logs | SELECT | PERMISSIVE | authenticated | `((organization_id IS NULL) AND (actor_id = ( SELECT auth.uid() AS uid)))` |  |
+| public.audit_logs | Admins view audit logs | SELECT | PERMISSIVE | public | `((organization_id IS NOT NULL) AND has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND has_permission(organization_id, ( SELECT auth.uid() AS uid), 'audit_logs'::text, 'view'::text))` |  |
+| public.audit_logs | Admins view org audit logs | SELECT | PERMISSIVE | public | `((organization_id IS NOT NULL) AND has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND has_permission(organization_id, ( SELECT auth.uid() AS uid), 'audit_logs'::text, 'view'::text))` |  |
 | public.audit_logs | Service can manage audit logs | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.auth_rate_limits | Servico interno apenas | ALL | PERMISSIVE | public | `false` | `false` |
 | public.automation_alerts | Users can manage their own alerts | ALL | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.automation_execution_logs | Admins removem logs de automacao escopado por organizacao | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.automation_execution_logs | Membros registram logs na sua organização | INSERT | PERMISSIVE | authenticated |  | `is_org_member(organization_id, auth.uid())` |
 | public.automation_execution_logs | Membros veem logs de automação da sua organização | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
-| public.automation_steps | Users can delete automation steps for their organization | DELETE | PERMISSIVE | public | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |  |
-| public.automation_steps | Users can insert automation steps for their organization | INSERT | PERMISSIVE | public |  | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |
-| public.automation_steps | Users can update automation steps for their organization | UPDATE | PERMISSIVE | public | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |  |
+| public.automation_steps | Matriz permite apagar automation_steps | DELETE | PERMISSIVE | authenticated | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'workflows'::text, 'delete'::text)` |  |
+| public.automation_steps | Matriz permite atualizar automation_steps | UPDATE | PERMISSIVE | authenticated | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'workflows'::text, 'update'::text)` | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'workflows'::text, 'update'::text)` |
+| public.automation_steps | Matriz permite inserir automation_steps | INSERT | PERMISSIVE | authenticated |  | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'workflows'::text, 'create'::text)` |
 | public.automation_steps | Users can view their organization's automation steps | SELECT | PERMISSIVE | public | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |  |
-| public.bi_embed_tokens | bi_embed_tokens_admin_delete | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
-| public.bi_embed_tokens | bi_embed_tokens_admin_insert | INSERT | PERMISSIVE | authenticated |  | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (created_by = auth.uid()))` |
+| public.bi_embed_tokens | bi_embed_tokens_admin_delete | DELETE | PERMISSIVE | authenticated | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |  |
+| public.bi_embed_tokens | bi_embed_tokens_admin_insert | INSERT | PERMISSIVE | authenticated |  | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND (created_by = ( SELECT auth.uid() AS uid)) AND aal2_quando_mfa_obrigatorio())` |
 | public.bi_embed_tokens | bi_embed_tokens_admin_select | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
-| public.bi_embed_tokens | bi_embed_tokens_admin_update | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| public.bi_embed_tokens | bi_embed_tokens_admin_update | UPDATE | PERMISSIVE | authenticated | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 | public.bulk_imports | Service manage bulk_imports | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.bulk_imports | Users insert own bulk_imports | INSERT | PERMISSIVE | authenticated |  | `(user_id = auth.uid())` |
 | public.bulk_imports | Users view own bulk_imports | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
@@ -75,17 +78,20 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.circuit_breaker_alert_history | Service role gerencia histórico | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.circuit_breaker_alert_settings | Admins alteram settings | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.circuit_breaker_alert_settings | Service role gerencia settings | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.circuit_breaker_alert_settings | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.circuit_breaker_alert_settings | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.circuit_breaker_alert_settings | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.circuit_breaker_snapshots | Service role gerencia snapshots | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.circuit_breaker_snapshots | circuit_breaker_snapshots_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.circuit_breakers | Circuit breakers are viewable by authenticated users | SELECT | PERMISSIVE | public | `(auth.role() = 'authenticated'::text)` |  |
 | public.client_error_reports | Servico interno apenas | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.cnpj_enrich_queue | cnpj_queue_insert_own | INSERT | PERMISSIVE | authenticated |  | `(requested_by = auth.uid())` |
 | public.cnpj_enrich_queue | cnpj_queue_read_own | SELECT | PERMISSIVE | authenticated | `(requested_by = auth.uid())` |  |
-| public.companies | Matriz permite apagar companies | DELETE | PERMISSIVE | authenticated | `has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text)` |  |
-| public.companies | Matriz permite atualizar companies | UPDATE | PERMISSIVE | authenticated | `has_permission(organization_id, auth.uid(), 'companies'::text, 'update'::text)` | `(has_permission(organization_id, auth.uid(), 'companies'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text)))` |
-| public.companies | Matriz permite inserir companies | INSERT | PERMISSIVE | authenticated |  | `has_permission(organization_id, auth.uid(), 'companies'::text, 'create'::text)` |
-| public.companies | Members view companies | SELECT | PERMISSIVE | authenticated | `((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND pode_ver_registro(visibility, user_id, organization_id))` |  |
-| public.companies | Quem pode excluir enxerga a lixeira de companies | SELECT | PERMISSIVE | authenticated | `((deleted_at IS NOT NULL) AND (has_permission(organization_id, auth.uid(), 'companies'::text, 'delete'::text) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` |  |
+| public.companies | Matriz permite apagar companies | DELETE | PERMISSIVE | authenticated | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'delete'::text)` |  |
+| public.companies | Matriz permite atualizar companies | UPDATE | PERMISSIVE | authenticated | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'update'::text)` | `(has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'delete'::text)))` |
+| public.companies | Matriz permite inserir companies | INSERT | PERMISSIVE | authenticated |  | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'create'::text)` |
+| public.companies | Members view companies | SELECT | PERMISSIVE | authenticated | `((deleted_at IS NULL) AND is_org_member(organization_id, ( SELECT auth.uid() AS uid)) AND pode_ver_registro(visibility, user_id, organization_id))` |  |
+| public.companies | Quem pode excluir enxerga a lixeira de companies | SELECT | PERMISSIVE | authenticated | `((deleted_at IS NOT NULL) AND (has_permission(organization_id, ( SELECT auth.uid() AS uid), 'companies'::text, 'delete'::text) OR has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role)))` |  |
 | public.companies | Service can manage companies | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.company_lifecycle_history | Membros leem historico de ciclo de vida | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.company_reviews | org members delete company_reviews | DELETE | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
@@ -96,6 +102,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.company_score_history | Service role grava historico de nota | INSERT | PERMISSIVE | service_role |  | `true` |
 | public.consent_records | Managers record consent | INSERT | PERMISSIVE | authenticated |  | `(has_org_role(organization_id, auth.uid(), 'manager'::app_role) AND (created_by = auth.uid()))` |
 | public.consent_records | Members view consent records | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.consent_records | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.consent_records | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.consent_records | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.dashboard_layouts | Service manage dashboard_layouts | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.dashboard_layouts | Users delete own dashboard_layouts | DELETE | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.dashboard_layouts | Users insert own dashboard_layouts | INSERT | PERMISSIVE | authenticated |  | `((user_id = auth.uid()) AND ((organization_id IS NULL) OR is_org_member(organization_id, auth.uid())))` |
@@ -104,9 +113,12 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.data_subject_requests | dsr_insert_admin | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.data_subject_requests | dsr_select_admin | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.data_subject_requests | dsr_update_admin | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| public.data_subject_requests | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.data_subject_requests | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.data_subject_requests | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.db_health_snapshots | Admins can view db health snapshots | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.deal_activities | Admins delete deal_activities | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
-| public.deal_activities | Members view deal_activities | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.deal_activities | Members view deal_activities | SELECT | PERMISSIVE | authenticated | `(is_org_member(organization_id, auth.uid()) AND (EXISTS ( SELECT 1    FROM deals d   WHERE ((d.id = deal_activities.deal_id) AND (d.deleted_at IS NULL) AND deal_visivel(d.company_id, d.user_id, d.organization_id)))))` |  |
 | public.deal_activities | SDR+ insert deal_activities | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 | public.deal_activities | SDR+ update deal_activities | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 | public.deal_lost_reasons | Admins delete lost reasons | DELETE | PERMISSIVE | authenticated | `((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |  |
@@ -116,25 +128,28 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.deal_predictions | Admins delete deal_predictions | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.deal_predictions | Members update deal_predictions | UPDATE | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` | `is_org_member(organization_id, auth.uid())` |
 | public.deal_predictions | Members upsert deal_predictions | INSERT | PERMISSIVE | authenticated |  | `is_org_member(organization_id, auth.uid())` |
-| public.deal_predictions | Members view deal_predictions | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.deal_predictions | Members view deal_predictions | SELECT | PERMISSIVE | authenticated | `(is_org_member(organization_id, auth.uid()) AND (EXISTS ( SELECT 1    FROM deals d   WHERE ((d.id = deal_predictions.deal_id) AND (d.deleted_at IS NULL) AND deal_visivel(d.company_id, d.user_id, d.organization_id)))))` |  |
 | public.deal_predictions | Service manage deal_predictions | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.deal_stages | Admins delete deal_stages | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.deal_stages | Admins manage deal_stages insert | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.deal_stages | Admins manage deal_stages update | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.deal_stages | Members view deal_stages | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.deal_stages | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.deal_stages | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.deal_stages | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.deal_task_calendar_links | Admins delete task calendar links | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.deal_task_calendar_links | Members view task calendar links | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.deal_task_calendar_links | SDR+ insert task calendar links | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 | public.deal_task_calendar_links | SDR+ update task calendar links | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 | public.deal_task_calendar_links | Service task calendar links | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.deal_tasks | Admins delete deal_tasks | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
-| public.deal_tasks | Members view deal_tasks | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.deal_tasks | Members view deal_tasks | SELECT | PERMISSIVE | authenticated | `(is_org_member(organization_id, auth.uid()) AND (EXISTS ( SELECT 1    FROM deals d   WHERE ((d.id = deal_tasks.deal_id) AND (d.deleted_at IS NULL) AND deal_visivel(d.company_id, d.user_id, d.organization_id)))))` |  |
 | public.deal_tasks | SDR+ insert deal_tasks | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 | public.deal_tasks | SDR+ update deal_tasks | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
 | public.deals | Matriz permite apagar deals | DELETE | PERMISSIVE | authenticated | `has_permission(organization_id, auth.uid(), 'deals'::text, 'delete'::text)` |  |
 | public.deals | Matriz permite atualizar deals | UPDATE | PERMISSIVE | authenticated | `has_permission(organization_id, auth.uid(), 'deals'::text, 'update'::text)` | `(has_permission(organization_id, auth.uid(), 'deals'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'deals'::text, 'delete'::text)))` |
 | public.deals | Matriz permite inserir deals | INSERT | PERMISSIVE | authenticated |  | `has_permission(organization_id, auth.uid(), 'deals'::text, 'create'::text)` |
-| public.deals | Members view deals | SELECT | PERMISSIVE | authenticated | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |  |
+| public.deals | Members view deals | SELECT | PERMISSIVE | authenticated | `((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND deal_visivel(company_id, user_id, organization_id))` |  |
 | public.deals | Quem pode excluir enxerga a lixeira de deals | SELECT | PERMISSIVE | authenticated | `((deleted_at IS NOT NULL) AND (has_permission(organization_id, auth.uid(), 'deals'::text, 'delete'::text) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` |  |
 | public.deals | Service manage deals | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.dlq_alert_history | Org members can read DLQ alert history | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
@@ -142,6 +157,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.dlq_alert_settings | Org admins can insert DLQ alert settings | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.dlq_alert_settings | Org admins can update DLQ alert settings | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.dlq_alert_settings | Org members can read DLQ alert settings | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.dlq_alert_settings | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.dlq_alert_settings | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.dlq_alert_settings | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.dlq_health_snapshots | Org members can read DLQ snapshots | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.email_accounts | Delete email accounts by scope | DELETE | PERMISSIVE | authenticated | `(((scope_type = 'user'::text) AND (user_id = auth.uid())) OR ((scope_type = 'organization'::text) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` |  |
 | public.email_accounts | Insert email accounts by scope | INSERT | PERMISSIVE | authenticated |  | `(((scope_type = 'user'::text) AND (user_id = auth.uid())) OR ((scope_type = 'organization'::text) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` |
@@ -149,6 +167,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.email_accounts | Service manage email_accounts | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.email_accounts | Update email accounts by scope | UPDATE | PERMISSIVE | authenticated | `(((scope_type = 'user'::text) AND (user_id = auth.uid())) OR ((scope_type = 'organization'::text) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` | `(((scope_type = 'user'::text) AND (user_id = auth.uid())) OR ((scope_type = 'organization'::text) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` |
 | public.email_accounts | View own or shared email accounts | SELECT | PERMISSIVE | authenticated | `((((scope_type = 'user'::text) AND (user_id = auth.uid())) OR ((scope_type = 'organization'::text) AND is_org_member(organization_id, auth.uid()))) AND (deleted_at IS NULL))` |  |
+| public.email_accounts | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.email_accounts | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.email_accounts | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.email_suppressions | Membros podem adicionar supressões manualmente | INSERT | PERMISSIVE | authenticated |  | `is_org_member(organization_id, auth.uid())` |
 | public.email_suppressions | Membros podem atualizar supressões da sua organização | UPDATE | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` | `is_org_member(organization_id, auth.uid())` |
 | public.email_suppressions | Membros podem remover supressões da sua organização | DELETE | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
@@ -164,6 +185,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.enrichment_provider_pricing | Admins manage enrichment_provider_pricing | ALL | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.enrichment_provider_pricing | Members view enrichment_provider_pricing | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.enrichment_provider_pricing | Service manage enrichment_provider_pricing | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.enrichment_provider_pricing | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.enrichment_provider_pricing | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.enrichment_provider_pricing | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.enrichment_provider_runs | Members view enrichment_provider_runs | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.enrichment_provider_runs | Service manage enrichment_provider_runs | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.feature_flags | Admins insert feature flags | INSERT | PERMISSIVE | authenticated |  | `(has_role(auth.uid(), 'admin'::app_role) AND COALESCE(((auth.jwt() ->> 'aal'::text) = 'aal2'::text), false))` |
@@ -179,10 +203,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.incidents | Members view incidents | SELECT | PERMISSIVE | authenticated | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |  |
 | public.incidents | Service manage incidents | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.instagram_scrape_dead_letter | org members read ig dlq | SELECT | PERMISSIVE | authenticated | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |  |
-| public.instagram_scrape_queue | org members delete ig queue | DELETE | PERMISSIVE | authenticated | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |  |
+| public.instagram_scrape_queue | Matriz permite apagar instagram_scrape_queue | DELETE | PERMISSIVE | authenticated | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'scrape_jobs'::text, 'delete'::text)` |  |
+| public.instagram_scrape_queue | Matriz permite atualizar instagram_scrape_queue | UPDATE | PERMISSIVE | authenticated | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'scrape_jobs'::text, 'update'::text)` | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'scrape_jobs'::text, 'update'::text)` |
+| public.instagram_scrape_queue | Matriz permite inserir instagram_scrape_queue | INSERT | PERMISSIVE | authenticated |  | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'scrape_jobs'::text, 'create'::text)` |
 | public.instagram_scrape_queue | org members read ig queue | SELECT | PERMISSIVE | authenticated | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |  |
-| public.instagram_scrape_queue | org members update ig queue | UPDATE | PERMISSIVE | authenticated | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |  |
-| public.instagram_scrape_queue | org members write ig queue | INSERT | PERMISSIVE | authenticated |  | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |
 | public.instagram_scrape_results | org members read ig results | SELECT | PERMISSIVE | authenticated | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |  |
 | public.intent_signals | Admins delete intent_signals | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.intent_signals | Members view intent_signals | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
@@ -204,6 +228,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.job_exports | Dono le as proprias exportacoes | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.lead_score_models | lead_score_models: admin escreve | ALL | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.lead_score_models | lead_score_models: membro le | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.lead_score_models | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.lead_score_models | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.lead_score_models | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.lead_scores | Admins delete lead_scores | DELETE | PERMISSIVE | authenticated | `(((organization_id IS NULL) AND (user_id = auth.uid())) OR has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |  |
 | public.lead_scores | Members update lead_scores | UPDATE | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` | `is_org_member(organization_id, auth.uid())` |
 | public.lead_scores | Members upsert own lead_scores | INSERT | PERMISSIVE | authenticated |  | `is_org_member(organization_id, auth.uid())` |
@@ -227,6 +254,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.message_channels | Admins delete message channels | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` |  |
 | public.message_channels | Admins update message channels | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` |
 | public.message_channels | Admins view message channels | SELECT | PERMISSIVE | authenticated | `((deleted_at IS NULL) AND is_org_member(organization_id, auth.uid()) AND has_org_role(organization_id, auth.uid(), 'manager'::app_role))` |  |
+| public.message_channels | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.message_channels | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.message_channels | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.message_logs | Admin delete message logs | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.message_logs | Org members view message logs | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.message_logs | SDR+ insert message logs | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
@@ -242,22 +272,31 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.next_best_actions | Members view next_best_actions | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.next_best_actions | Service manage next_best_actions | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.notifications | Service can manage notifications | ALL | PERMISSIVE | service_role | `true` | `true` |
-| public.notifications | Users can delete own notifications | DELETE | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
-| public.notifications | Users can insert own notifications | INSERT | PERMISSIVE | authenticated |  | `(user_id = auth.uid())` |
-| public.notifications | Users can update own notifications | UPDATE | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
-| public.notifications | Users can view own notifications | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
+| public.notifications | Users can delete own notifications | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
+| public.notifications | Users can insert own notifications | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.notifications | Users can update own notifications | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
+| public.notifications | Users can view own notifications | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.oauth_sandbox_snapshots | Admins delete oauth snapshots | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.oauth_sandbox_snapshots | Admins insert oauth snapshots | INSERT | PERMISSIVE | authenticated |  | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (user_id = auth.uid()))` |
 | public.oauth_sandbox_snapshots | Admins update oauth snapshots | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.oauth_sandbox_snapshots | Members view oauth snapshots | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.oauth_sandbox_snapshots | Users can manage org oauth_snapshots | ALL | PERMISSIVE | public | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE ((organization_members.user_id = auth.uid()) AND (organization_members.role = 'admin'::app_role))))` | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE ((organization_members.user_id = auth.uid()) AND (organization_members.role = 'admin'::app_role))))` |
 | public.oauth_sandbox_snapshots | Users can view org oauth_snapshots | SELECT | PERMISSIVE | public | `(organization_id IN ( SELECT organization_members.organization_id    FROM organization_members   WHERE (organization_members.user_id = auth.uid())))` |  |
+| public.oauth_sandbox_snapshots | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.oauth_sandbox_snapshots | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.oauth_sandbox_snapshots | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.oracle_rate_limits | org_members_view_rate_limits | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.oracle_rate_limits | service_role_full_rate_limits | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.org_credit_budgets | org_credit_budgets_select_admin | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.org_credit_budgets | org_credit_budgets_service_role | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.org_function_rate_limits | service_role_full_org_function_rate_limits | ALL | PERMISSIVE | service_role | `true` | `true` |
-| public.org_integrations | admins can manage integrations | ALL | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| public.org_integrations | admins delete integrations | DELETE | PERMISSIVE | authenticated | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |  |
+| public.org_integrations | admins insert integrations | INSERT | PERMISSIVE | authenticated |  | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
+| public.org_integrations | admins update integrations | UPDATE | PERMISSIVE | authenticated | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
+| public.org_integrations | admins view integrations | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.org_proxies | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.org_proxies | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.org_proxies | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.org_proxies | org admins delete org_proxies | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.org_proxies | org admins insert org_proxies | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.org_proxies | org admins read org_proxies | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
@@ -265,10 +304,16 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.org_retry_policies | Org members view active policy | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.org_scrape_rate_limits | Org admins manage rate limits | ALL | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.org_scrape_rate_limits | Org members view rate limits | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.org_scrape_rate_limits | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.org_scrape_rate_limits | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.org_scrape_rate_limits | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.org_violation_alert_settings | Admins can delete settings | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.org_violation_alert_settings | Admins can read settings | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.org_violation_alert_settings | Admins can update settings | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.org_violation_alert_settings | Admins can upsert settings | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| public.org_violation_alert_settings | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.org_violation_alert_settings | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.org_violation_alert_settings | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.org_violation_alerts | Admins can view alerts | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.organization_invites | Admin cria convite com e-mail do convidado | INSERT | PERMISSIVE | authenticated |  | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (created_by = auth.uid()) AND (email IS NOT NULL) AND (btrim(email) <> ''::text) AND (btrim(email) ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'::text) AND aal2_quando_mfa_obrigatorio())` |
 | public.organization_invites | Admin da organizacao ve os convites | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
@@ -284,8 +329,17 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.organizations | Owner can delete organization | DELETE | PERMISSIVE | authenticated | `((owner_id = auth.uid()) AND aal2_quando_mfa_obrigatorio())` |  |
 | public.partition_advisories | Admins reconhecem recomendações de partição | UPDATE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.partition_advisories | Admins veem recomendações de partição | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.partition_advisories | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.partition_advisories | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.partition_advisories | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.partition_policies | Admins gerenciam políticas de partição | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.partition_policies | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.partition_policies | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.partition_policies | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.pg_net_health_snapshots | admins read pg_net snapshots | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.pii_redaction_rules | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.pii_redaction_rules | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.pii_redaction_rules | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.pii_redaction_rules | pii_rules_write_admin | ALL | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.places_api_usage | Members can read org places usage | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.plans | plans_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
@@ -303,6 +357,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.qa_reaper_runs | service_role manages reaper runs | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.qa_test_runs | qa_runs_service_role_all | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.qa_test_runs | qa_test_runs_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.queue_sla_defaults | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.queue_sla_defaults | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.queue_sla_defaults | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.queue_sla_defaults | queue_sla_defaults_so_admin_apaga | DELETE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.queue_sla_defaults | queue_sla_defaults_so_admin_edita | UPDATE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.queue_sla_defaults | queue_sla_defaults_so_admin_grava | INSERT | PERMISSIVE | authenticated |  | `has_role(auth.uid(), 'admin'::app_role)` |
@@ -313,13 +370,16 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.reaper_alert_history | service_role manages reaper history | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.reaper_alert_settings | admins read reaper settings | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.reaper_alert_settings | admins update reaper settings | UPDATE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.reaper_alert_settings | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.reaper_alert_settings | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.reaper_alert_settings | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.reaper_alert_settings | service_role manages reaper settings | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.retry_policy_advisories | Advisories select scoped | SELECT | PERMISSIVE | authenticated | `(((organization_id IS NULL) AND has_role(auth.uid(), 'admin'::app_role)) OR ((organization_id IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role)))` |  |
 | public.robots_cache | robots_cache_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.robots_cache | robots_cache_svc | ALL | PERMISSIVE | service_role | `true` | `true` |
-| public.role_permissions | Admins delete role_permissions | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
-| public.role_permissions | Admins insert role_permissions | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
-| public.role_permissions | Admins update role_permissions | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| public.role_permissions | Admins delete role_permissions | DELETE | PERMISSIVE | authenticated | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |  |
+| public.role_permissions | Admins insert role_permissions | INSERT | PERMISSIVE | authenticated |  | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
+| public.role_permissions | Admins update role_permissions | UPDATE | PERMISSIVE | authenticated | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 | public.role_permissions | Members view role_permissions | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.role_permissions | Service manage role_permissions | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.sales_goals | Admins delete goals | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
@@ -346,15 +406,18 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.scrape_jobs | Members view scrape_jobs | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.scrape_jobs | Service can manage scrape_jobs | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.scrape_queue | Org members view scrape queue | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
-| public.scrape_results | Admins delete scrape_results | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
-| public.scrape_results | Members insert scrape_results | INSERT | PERMISSIVE | authenticated |  | `is_org_member(organization_id, auth.uid())` |
-| public.scrape_results | Members view scrape_results | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
-| public.scrape_results | SDR+ update scrape_results | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` | `has_org_role(organization_id, auth.uid(), 'sdr'::app_role)` |
+| public.scrape_results | Admins delete scrape_results | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.scrape_results | Members insert scrape_results | INSERT | PERMISSIVE | authenticated |  | `is_org_member(organization_id, ( SELECT auth.uid() AS uid))` |
+| public.scrape_results | Members view scrape_results | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, ( SELECT auth.uid() AS uid))` |  |
+| public.scrape_results | SDR+ update scrape_results | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'sdr'::app_role)` | `has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'sdr'::app_role)` |
 | public.scrape_results | Service can manage scrape_results | ALL | PERMISSIVE | service_role | `true` | `true` |
-| public.scrape_results | Users can delete own scrape_results | DELETE | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
+| public.scrape_results | Users can delete own scrape_results | DELETE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
 | public.scrape_worker_state | scrape_worker_state_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.scrape_worker_state | scrape_worker_state_svc | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.sla_alert_history | sla_alert_history_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.sla_alert_settings | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.sla_alert_settings | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.sla_alert_settings | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.sla_alert_settings | sla_alert_settings_admin_delete | DELETE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.sla_alert_settings | sla_alert_settings_admin_insert | INSERT | PERMISSIVE | authenticated |  | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.sla_alert_settings | sla_alert_settings_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -362,18 +425,24 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.sla_autotune_runs | sla_autotune_runs_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.sla_snapshots | sla_snapshots_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.sla_snapshots | sla_snapshots_svc | ALL | PERMISSIVE | service_role | `true` | `true` |
-| public.stakeholders | Matriz permite apagar stakeholders | DELETE | PERMISSIVE | authenticated | `has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'delete'::text)` |  |
-| public.stakeholders | Matriz permite atualizar stakeholders | UPDATE | PERMISSIVE | authenticated | `has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'update'::text)` | `(has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'delete'::text)))` |
-| public.stakeholders | Matriz permite inserir stakeholders | INSERT | PERMISSIVE | authenticated |  | `has_permission(organization_id, auth.uid(), 'stakeholders'::text, 'create'::text)` |
-| public.stakeholders | Members view stakeholders | SELECT | PERMISSIVE | authenticated | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |  |
+| public.stakeholders | Matriz permite apagar stakeholders | DELETE | PERMISSIVE | authenticated | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'delete'::text)` |  |
+| public.stakeholders | Matriz permite atualizar stakeholders | UPDATE | PERMISSIVE | authenticated | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'update'::text)` | `(has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'update'::text) AND ((deleted_at IS NULL) OR has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'delete'::text)))` |
+| public.stakeholders | Matriz permite inserir stakeholders | INSERT | PERMISSIVE | authenticated |  | `has_permission(organization_id, ( SELECT auth.uid() AS uid), 'stakeholders'::text, 'create'::text)` |
+| public.stakeholders | Members view stakeholders | SELECT | PERMISSIVE | authenticated | `(is_org_member(organization_id, ( SELECT auth.uid() AS uid)) AND (deleted_at IS NULL))` |  |
 | public.stakeholders | Service can manage stakeholders | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.team_members | Managers add team members | INSERT | PERMISSIVE | authenticated |  | `(has_org_role(organization_id, auth.uid(), 'manager'::app_role) AND (EXISTS ( SELECT 1    FROM teams t   WHERE ((t.id = team_members.team_id) AND (t.organization_id = team_members.organization_id) AND (t.deleted_at IS NULL)))) AND is_org_member(organization_id, user_id))` |
 | public.team_members | Managers remove team members | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` |  |
 | public.team_members | Members view team members | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
+| public.team_members | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.team_members | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.team_members | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.teams | Managers create teams | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` |
 | public.teams | Managers delete teams | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` |  |
 | public.teams | Managers update teams | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` | `has_org_role(organization_id, auth.uid(), 'manager'::app_role)` |
 | public.teams | Members view teams | SELECT | PERMISSIVE | authenticated | `(is_org_member(organization_id, auth.uid()) AND (deleted_at IS NULL))` |  |
+| public.teams | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.teams | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.teams | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.user_roles | Service role can manage user roles | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.user_roles | Users can view their own roles | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.vault_cookie_alert_history | vault_cookie_alert_history_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -383,15 +452,21 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.warmup_profiles | Admins update warmup_profiles | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
 | public.warmup_profiles | Members view warmup_profiles | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.warmup_profiles | Service manage warmup_profiles | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.warmup_profiles | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.warmup_profiles | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.warmup_profiles | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
 | public.web_scrape_dead_letter | web_scrape_dl_org_select | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.web_scrape_queue | web_scrape_queue_org_select | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.web_scrape_results | web_scrape_results_org_select | SELECT | PERMISSIVE | authenticated | `is_org_member(organization_id, auth.uid())` |  |
 | public.webhook_deliveries | Admins replay deliveries | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (status = 'pending'::text) AND (attempts = 0))` |
 | public.webhook_deliveries | Admins view deliveries | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.webhook_deliveries | Service manage deliveries | ALL | PERMISSIVE | service_role | `true` | `true` |
-| public.webhooks | Admins delete webhooks | DELETE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
-| public.webhooks | Admins insert webhooks | INSERT | PERMISSIVE | authenticated |  | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
-| public.webhooks | Admins update webhooks | UPDATE | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |
+| public.webhook_deliveries | mfa_admin_delete | DELETE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.webhook_deliveries | mfa_admin_insert | INSERT | RESTRICTIVE | authenticated |  | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |
+| public.webhook_deliveries | mfa_admin_update | UPDATE | RESTRICTIVE | authenticated | `( SELECT aal2_se_administrador() AS aal2_se_administrador)` |  |
+| public.webhooks | Admins delete webhooks | DELETE | PERMISSIVE | authenticated | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |  |
+| public.webhooks | Admins insert webhooks | INSERT | PERMISSIVE | authenticated |  | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
+| public.webhooks | Admins update webhooks | UPDATE | PERMISSIVE | authenticated | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` | `(has_org_role(organization_id, ( SELECT auth.uid() AS uid), 'admin'::app_role) AND aal2_quando_mfa_obrigatorio())` |
 | public.webhooks | Admins view webhooks | SELECT | PERMISSIVE | authenticated | `(has_org_role(organization_id, auth.uid(), 'admin'::app_role) AND (deleted_at IS NULL))` |  |
 | public.webhooks | Quem pode excluir enxerga a lixeira de webhooks | SELECT | PERMISSIVE | authenticated | `((deleted_at IS NOT NULL) AND has_org_role(organization_id, auth.uid(), 'admin'::app_role))` |  |
 | public.webhooks | Service manage webhooks | ALL | PERMISSIVE | service_role | `true` | `true` |

@@ -11,6 +11,7 @@ declare
   v_format text := lower(btrim(coalesce(_format, 'ndjson')));
   v_header text := coalesce(nullif(btrim(coalesce(_auth_header_name, '')), ''), 'Authorization');
 begin
+  PERFORM public.exigir_aal2_admin();
   if v_name = '' then
     raise exception 'nome do stream e obrigatorio' using errcode = '22023';
   end if;

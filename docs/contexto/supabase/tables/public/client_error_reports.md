@@ -1,6 +1,6 @@
 # public.client_error_reports
 
-> Etapa 291: erros nao tratados do navegador. Escrita so pela edge error-report (service_role); leitura so service_role.
+> Erros nao tratados que o navegador e as funcoes do servidor (origem edge) reportam. Agrupados por fingerprint, com rastreio da requisicao.
 
 | propriedade | valor |
 |---|---|
@@ -21,15 +21,18 @@
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `message` | `text` | não |  |  |  |
 | 3 | `stack` | `text` | sim |  |  |  |
-| 4 | `origem` | `text` | não |  |  | error \| unhandledrejection \| react (tela) \| query (leitura de dados via React Query) |
+| 4 | `origem` | `text` | não |  |  | error \| unhandledrejection \| react \| query (tela) \| edge (funcao do servidor) |
 | 5 | `url` | `text` | sim |  |  |  |
 | 6 | `user_agent` | `text` | sim |  |  |  |
-| 7 | `organization_id` | `uuid` | sim |  |  |  |
+| 7 | `organization_id` | `uuid` | sim |  |  | Opcional (E022): erro de navegador antes do login ou de usuario sem vinculo. |
 | 8 | `actor_id` | `uuid` | sim |  |  |  |
 | 9 | `ip` | `text` | sim |  |  |  |
 | 10 | `fingerprint` | `text` | sim |  |  |  |
 | 11 | `ocorrido_em` | `timestamp with time zone` | não | `now()` |  |  |
 | 12 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 13 | `edge_function` | `text` | sim |  |  | Nome da funcao do servidor que falhou. Preenchido so quando origem = edge. |
+| 14 | `trace_id` | `uuid` | sim |  |  | Rastreio da requisicao (traceparent) que chegou na funcao; serve para cruzar com o log estruturado e com api_request_logs. |
+| 15 | `codigo_http` | `smallint` | sim |  |  | Codigo HTTP devolvido pela funcao quando o erro foi respondido ao navegador. |
 
 
 ## Constraints
@@ -37,7 +40,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | client_error_reports_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
-| client_error_reports_origem_check | CHECK | `CHECK (origem = ANY (ARRAY['error'::text, 'unhandledrejection'::text, 'react'::text, 'query'::text]))` |  |  | sim |
+| client_error_reports_origem_check | CHECK | `CHECK (origem = ANY (ARRAY['error'::text, 'unhandledrejection'::text, 'react'::text, 'query'::text, 'edge'::text]))` |  |  | sim |
 | client_error_reports_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 
