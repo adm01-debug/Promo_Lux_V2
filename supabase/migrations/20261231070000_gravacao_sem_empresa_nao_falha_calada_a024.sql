@@ -50,7 +50,8 @@ SECURITY DEFINER
 SET search_path TO 'public'
 AS $function$
 DECLARE
-  v_org uuid;
+  v_org    uuid;
+  v_pai_id uuid;
 BEGIN
   IF NEW.organization_id IS NOT NULL THEN
     RETURN NEW;
@@ -63,15 +64,15 @@ BEGIN
   END IF;
 
   -- 2o: empresa da linha-pai (cron, service_role, API publica).
-  IF TG_TABLE_NAME = 'deal_predictions' THEN
-    SELECT d.organization_id INTO v_org FROM public.deals d WHERE d.id = NEW.deal_id;
-  ELSIF TG_TABLE_NAME = 'lead_scores' THEN
-    SELECT s.organization_id INTO v_org FROM public.stakeholders s WHERE s.id = NEW.stakeholder_id;
-  ELSIF TG_TABLE_NAME = 'job_exports' THEN
-    SELECT j.organization_id INTO v_org FROM public.scrape_jobs j WHERE j.id = NEW.job_id;
-  ELSIF TG_TABLE_NAME = 'automation_alerts' THEN
-    -- automation_alerts nasce do motor de fluxos, dentro da execucao.
-    v_org := NULL;
+  -- O pai e o esquema vem por TG_ARGV para a funcao nao citar coluna que so
+  -- existe em uma das tabelas (o record NEW estoura nas outras).
+  IF array_length(TG_ARGV, 1) >= 3 THEN
+    v_pai_id := (to_jsonb(NEW) ->> TG_ARGV[0])::uuid;
+    IF v_pai_id IS NOT NULL THEN
+      EXECUTE format('SELECT %I.organization_id FROM %I.%I %I WHERE %I.id = $1',
+                     'pai', TG_ARGV[1], TG_ARGV[2], 'pai', 'pai')
+        INTO v_org USING v_pai_id;
+    END IF;
   END IF;
 
   NEW.organization_id := v_org;
@@ -82,17 +83,24 @@ $function$;
 COMMENT ON FUNCTION public.lux_preenche_organizacao_da_linha_pai() IS
   'E022/A-024: preenche organization_id pela empresa do usuario ou pela linha-pai quando a escrita nao manda a coluna. Deixa nulo para a trava NOT NULL reprovar em voz alta.';
 
+-- Ninguem chama esta funcao direto: ela so roda como gatilho. O Supabase
+-- devolve EXECUTE a anon e authenticated por padrao, dai o revoke explicito
+-- nos dois depois de publicar a funcao.
+REVOKE ALL ON FUNCTION public.lux_preenche_organizacao_da_linha_pai() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.lux_preenche_organizacao_da_linha_pai() FROM anon;
+REVOKE ALL ON FUNCTION public.lux_preenche_organizacao_da_linha_pai() FROM authenticated;
+
 DROP TRIGGER IF EXISTS trg_org_do_pai ON public.deal_predictions;
 CREATE TRIGGER trg_org_do_pai BEFORE INSERT ON public.deal_predictions
-  FOR EACH ROW EXECUTE FUNCTION public.lux_preenche_organizacao_da_linha_pai();
+  FOR EACH ROW EXECUTE FUNCTION public.lux_preenche_organizacao_da_linha_pai('deal_id', 'public', 'deals');
 
 DROP TRIGGER IF EXISTS trg_org_do_pai ON public.lead_scores;
 CREATE TRIGGER trg_org_do_pai BEFORE INSERT ON public.lead_scores
-  FOR EACH ROW EXECUTE FUNCTION public.lux_preenche_organizacao_da_linha_pai();
+  FOR EACH ROW EXECUTE FUNCTION public.lux_preenche_organizacao_da_linha_pai('stakeholder_id', 'public', 'stakeholders');
 
 DROP TRIGGER IF EXISTS trg_org_do_pai ON public.job_exports;
 CREATE TRIGGER trg_org_do_pai BEFORE INSERT ON public.job_exports
-  FOR EACH ROW EXECUTE FUNCTION public.lux_preenche_organizacao_da_linha_pai();
+  FOR EACH ROW EXECUTE FUNCTION public.lux_preenche_organizacao_da_linha_pai('job_id', 'public', 'scrape_jobs');
 
 -- ---------------------------------------------------------------------------
 -- 3) retry_policy_advisories: NAO entra no NOT NULL de proposito
