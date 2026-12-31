@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (456)",
+   "co-localizado (__tests__) (458)",
    "co-localizado (*.test) (29)",
    "e2e/ (19)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(front): recupera correções de tela que ficaram fora da main (#967)",
    "feat(exportacao): todo download de planilha deixa rastro de quem baixou (E177/E090) (#965)",
    "fix(volta): desfazer do pacote #949 devolve o original de fato (banco antes x depois) (#961)",
    "fix(e2e): teste de tela com login nao passa mais medindo a tela de login (#963)",
-   "docs(garimpo): recontagem do F6 por artefato - 101 das 156 etapas ja estao feitas (#958)",
-   "feat(db): proibe registro sem empresa dona (E022/A-024) com guard de CI (#960)"
+   "docs(garimpo): recontagem do F6 por artefato - 101 das 156 etapas ja estao feitas (#958)"
   ]
  },
  "pr_template": null,

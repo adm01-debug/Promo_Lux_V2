@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4e5de315c8fdc198a947ba5620f52023a1435b9a",
+  "sha": "9ded574f795117c8e9258f5251527deed741b00a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 12:04 UTC",
-  "files_total": 2344,
-  "code_files": 2021,
-  "code_lines": 286822
+  "generated_at": "2026-12-31 12:36 UTC",
+  "files_total": 2348,
+  "code_files": 2023,
+  "code_lines": 287208
  },
  "version": "1.3.2",
- "facts_hash": "99c299dcda93ed10",
+ "facts_hash": "1621e3befafac408",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,9 +306,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 890,
+   ".ts": 891,
    ".sql": 588,
-   ".tsx": 493,
+   ".tsx": 494,
    ".mjs": 37,
    ".py": 7,
    ".js": 5,
@@ -48943,7 +48943,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 515,
+  "components_count": 516,
   "hooks": [
    {
     "name": "useContacts",
@@ -50283,8 +50283,8 @@
   },
   {
    "module": "src/components",
-   "files": 515,
-   "lines": 83861,
+   "files": 516,
+   "lines": 84193,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50545,7 +50545,7 @@
   {
    "module": "src/hooks",
    "files": 176,
-   "lines": 21802,
+   "lines": 21804,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -50687,7 +50687,7 @@
     "contagemTotalListas.test.ts: eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados dentro de `renderHook`; o lint nao reconhece o callback como componente",
     "orgCacheKeys.test.ts: eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados dentro de `renderHook`; o lint nao reconhece o callback como componente",
     "orgGateQueries.test.ts: eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados direto porque `useQuery`, `useActiveOrganization`, `useDemo` e `useAuth` estao todos mockados: nenhum hook real executa.",
-    "useICPConfigDuasAbas.test.tsx: E167 (Q04-J4): duas abas editando o mesmo perfil ideal. A decisão registrada aqui é \"o último grava\": a segunda escrita não é barrada por versão e a pessoa recebe a confirmação. Um perfil ativo por organização é garantido no banco (scripts/sql/check-perfil-ideal.sql)."
+    "useICPConfigDuasAbas.test.tsx: E167 (Q04-J4): duas abas editando o mesmo perfil ideal. A decisão registrada aqui é \"o último grava\": a segunda escrita não é barrada por versão e a pessoa recebe a confirmação. Um perfil ativo por organização é garantido no banco (scripts/check-perfil-ideal.sh)."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -50856,8 +50856,8 @@
   },
   {
    "module": "src/lib",
-   "files": 181,
-   "lines": 17721,
+   "files": 182,
+   "lines": 17773,
    "tables": [
     "campaigns",
     "companies",
@@ -58956,6 +58956,10 @@
    {
     "file": "src/components/lux/settings/CrmPanel.tsx",
     "msg": "Erro: ${err.message}"
+   },
+   {
+    "file": "src/components/lux/settings/CrmPanel.tsx",
+    "msg": "Falha ao trazer do ${nome}: ${falhaNaVolta}"
    },
    {
     "file": "src/components/lux/settings/CrmPanel.tsx",
@@ -82529,6 +82533,18 @@
    },
    {
     "file": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
+    "name": "CompanyDetailModal — empresa sem CNPJ (E101)"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
+    "name": "o botao Preencher CNPJ leva ao cadastro da empresa"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
+    "name": "com CNPJ preenchido o botao nao aparece"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
     "name": "CompanyDetailModal — acoes do rodape"
    },
    {
@@ -82928,6 +82944,38 @@
     "name": "modo demonstração conta em memória no mesmo formato"
    },
    {
+    "file": "src/components/lux/__tests__/CrmPanel.test.tsx",
+    "name": "CrmPanel — contas do CRM sem correspondente (E086)"
+   },
+   {
+    "file": "src/components/lux/__tests__/CrmPanel.test.tsx",
+    "name": "pede envio e volta, e mostra quantas contas ficaram de fora"
+   },
+   {
+    "file": "src/components/lux/__tests__/CrmPanel.test.tsx",
+    "name": "sem conta de fora não mostra aviso; falha na volta não passa calada"
+   },
+   {
+    "file": "src/components/lux/__tests__/CrmPanel.test.tsx",
+    "name": "leitura que falhou oferece nova tentativa em vez de "
+   },
+   {
+    "file": "src/components/lux/__tests__/CrmPanel.test.tsx",
+    "name": "enquanto carrega não afirma que o CRM não está configurado"
+   },
+   {
+    "file": "src/components/lux/__tests__/CrmPanel.test.tsx",
+    "name": "sem integração gravada mostra "
+   },
+   {
+    "file": "src/components/lux/__tests__/CrmPanel.test.tsx",
+    "name": "CrmPanel — a tela diz que o CRM também sobrescreve o LUX (E086)"
+   },
+   {
+    "file": "src/components/lux/__tests__/CrmPanel.test.tsx",
+    "name": "a ajuda do HubSpot pede os escopos que o envio e a volta usam"
+   },
+   {
     "file": "src/components/lux/__tests__/DashboardView.test.tsx",
     "name": "DashboardView — P1 Chart Legibility"
    },
@@ -83125,6 +83173,14 @@
    },
    {
     "file": "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
+    "name": "A-096 — catálogo de motivos de perda"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
+    "name": "leitura que falhou não semeia os motivos padrão por cima do catálogo"
+   },
+   {
+    "file": "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
     "name": "A-096 — auditoria de contas de e-mail, página seguinte"
    },
    {
@@ -83289,7 +83345,7 @@
    },
    {
     "file": "src/components/lux/__tests__/LimiteQualificado.test.tsx",
-    "name": "a fonte vale 60, o mesmo número conferido no banco por scripts/sql/check-perfil-ideal.sql"
+    "name": "a fonte vale 60, o mesmo número conferido no banco por scripts/check-perfil-ideal.sh"
    },
    {
     "file": "src/components/lux/__tests__/LimiteQualificado.test.tsx",
@@ -88440,6 +88496,18 @@
     "name": "o pedido é atendido uma única vez, mesmo remontando a tela"
    },
    {
+    "file": "src/lib/__tests__/acentosEmSrc.test.ts",
+    "name": "acentos em src (E047)"
+   },
+   {
+    "file": "src/lib/__tests__/acentosEmSrc.test.ts",
+    "name": "nenhuma tela tem palavra com acento perdido"
+   },
+   {
+    "file": "src/lib/__tests__/acentosEmSrc.test.ts",
+    "name": "a guarda reconhece os textos que chegaram à tela"
+   },
+   {
     "file": "src/lib/__tests__/apiRateLimit.test.ts",
     "name": "calcularConsumoDaChave"
    },
@@ -90282,6 +90350,10 @@
    {
     "file": "src/lib/__tests__/tecladoDeBotao.test.ts",
     "name": "ignora as demais teclas"
+   },
+   {
+    "file": "src/lib/__tests__/tecladoDeBotao.test.ts",
+    "name": "Enter num controle de dentro é dele: não abre o bloco nem cancela a tecla"
    },
    {
     "file": "src/lib/__tests__/tecladoDeBotao.test.ts",
@@ -134216,7 +134288,7 @@
   },
   "src/components/lux/CompaniesView.tsx": {
    "path": "src/components/lux/CompaniesView.tsx",
-   "lines": 743,
+   "lines": 746,
    "exports": [
     "const CompaniesView"
    ],
@@ -134299,7 +134371,7 @@
   },
   "src/components/lux/CompanyDetailModal.tsx": {
    "path": "src/components/lux/CompanyDetailModal.tsx",
-   "lines": 469,
+   "lines": 476,
    "exports": [
     "const CompanyDetailModal"
    ],
@@ -134344,7 +134416,7 @@
   },
   "src/components/lux/CompanyFilters.tsx": {
    "path": "src/components/lux/CompanyFilters.tsx",
-   "lines": 353,
+   "lines": 347,
    "exports": [
     "interface CompanyFiltersState",
     "const CompanyFilters"
@@ -136119,7 +136191,7 @@
   },
   "src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts": {
    "path": "src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts",
-   "lines": 61,
+   "lines": 62,
    "is_test": true,
    "tests": [
     "blocos clicaveis abrem pelo teclado",
@@ -136296,7 +136368,7 @@
   },
   "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx": {
    "path": "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
-   "lines": 382,
+   "lines": 411,
    "is_test": true,
    "params": [
     {
@@ -136316,6 +136388,9 @@
     "CompanyDetailModal — identidade da empresa (E054 / I05-I15)",
     "mostra as iniciais da empresa no lugar do logo externo",
     "empresa sem nome cai no icone padrao, sem quebrar",
+    "CompanyDetailModal — empresa sem CNPJ (E101)",
+    "o botao Preencher CNPJ leva ao cadastro da empresa",
+    "com CNPJ preenchido o botao nao aparece",
     "CompanyDetailModal — acoes do rodape",
     "le os dados do Google Meu Negocio escopados pela organizacao ativa",
     "nao exibe mais o botao Iniciar Sequencia (sem motor de sequencias)",
@@ -136527,6 +136602,21 @@
     "modo demonstração conta em memória no mesmo formato"
    ]
   },
+  "src/components/lux/__tests__/CrmPanel.test.tsx": {
+   "path": "src/components/lux/__tests__/CrmPanel.test.tsx",
+   "lines": 162,
+   "is_test": true,
+   "tests": [
+    "CrmPanel — contas do CRM sem correspondente (E086)",
+    "pede envio e volta, e mostra quantas contas ficaram de fora",
+    "sem conta de fora não mostra aviso; falha na volta não passa calada",
+    "leitura que falhou oferece nova tentativa em vez de ",
+    "enquanto carrega não afirma que o CRM não está configurado",
+    "sem integração gravada mostra ",
+    "CrmPanel — a tela diz que o CRM também sobrescreve o LUX (E086)",
+    "a ajuda do HubSpot pede os escopos que o envio e a volta usam"
+   ]
+  },
   "src/components/lux/__tests__/DashboardView.test.tsx": {
    "path": "src/components/lux/__tests__/DashboardView.test.tsx",
    "lines": 174,
@@ -136647,13 +136737,18 @@
   },
   "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx": {
    "path": "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
-   "lines": 168,
+   "lines": 222,
    "is_test": true,
+   "rule_comments": [
+    "histórico do negócio. Os hooks são os de verdade: só o cliente do banco é"
+   ],
    "tests": [
     "A-096 — $nome",
     "com a consulta rejeitada oferece nova tentativa e não afirma que está vazio",
     "enquanto carrega não afirma que está vazio",
     "com resposta vazia mostra o texto de vazio, sem erro",
+    "A-096 — catálogo de motivos de perda",
+    "leitura que falhou não semeia os motivos padrão por cima do catálogo",
     "A-096 — auditoria de contas de e-mail, página seguinte",
     "falha na página 2 não mostra total zerado e deixa voltar"
    ]
@@ -136775,7 +136870,7 @@
    "doc": "E167 (Q04-J4): mapa, tabela e relatório semanal decidem \"qualificado\" pela fonte única. Aqui a fonte é trocada por um limite diferente (90): quem tiver um número solto continua respondendo como se fosse 60 e o teste reprova.",
    "tests": [
     "limite de lead qualificado: fonte única",
-    "a fonte vale 60, o mesmo número conferido no banco por scripts/sql/check-perfil-ideal.sql",
+    "a fonte vale 60, o mesmo número conferido no banco por scripts/check-perfil-ideal.sh",
     "o marcador e o balão do mapa seguem a fonte",
     "a tabela de automações segue a fonte",
     "o relatório semanal segue a fonte"
@@ -138719,7 +138814,7 @@
   },
   "src/components/lux/deals/DealDetailDrawer.tsx": {
    "path": "src/components/lux/deals/DealDetailDrawer.tsx",
-   "lines": 464,
+   "lines": 475,
    "exports": [
     "function DealDetailDrawer"
    ],
@@ -138762,7 +138857,7 @@
   },
   "src/components/lux/deals/LostReasonPromptDialog.tsx": {
    "path": "src/components/lux/deals/LostReasonPromptDialog.tsx",
-   "lines": 156,
+   "lines": 165,
    "exports": [
     "function LostReasonPromptDialog"
    ],
@@ -138773,7 +138868,7 @@
   },
   "src/components/lux/deals/LostReasonsDialog.tsx": {
    "path": "src/components/lux/deals/LostReasonsDialog.tsx",
-   "lines": 187,
+   "lines": 209,
    "exports": [
     "function LostReasonsDialog"
    ]
@@ -142938,7 +143033,7 @@
   },
   "src/components/lux/settings/CrmPanel.tsx": {
    "path": "src/components/lux/settings/CrmPanel.tsx",
-   "lines": 292,
+   "lines": 329,
    "exports": [
     "function CrmPanel"
    ],
@@ -142967,6 +143062,7 @@
     "Digite o novo valor para rotacionar",
     "Erro de sincronizacao: ${err.message}",
     "Erro: ${err.message}",
+    "Falha ao trazer do ${nome}: ${falhaNaVolta}",
     "Nao autenticado",
     "Org nao selecionada"
    ],
@@ -143256,7 +143352,7 @@
   },
   "src/components/lux/settings/crm-conectores.ts": {
    "path": "src/components/lux/settings/crm-conectores.ts",
-   "lines": 113,
+   "lines": 116,
    "exports": [
     "interface CampoCredencial",
     "interface ConectorCrm",
@@ -146832,7 +146928,7 @@
   },
   "src/hooks/useLostReasons.ts": {
    "path": "src/hooks/useLostReasons.ts",
-   "lines": 160,
+   "lines": 162,
    "exports": [
     "type LostReasonCategory",
     "interface LostReason",
@@ -149743,7 +149839,7 @@
    "path": "src/hooks/__tests__/useICPConfigDuasAbas.test.tsx",
    "lines": 82,
    "is_test": true,
-   "doc": "E167 (Q04-J4): duas abas editando o mesmo perfil ideal. A decisão registrada aqui é \"o último grava\": a segunda escrita não é barrada por versão e a pessoa recebe a confirmação. Um perfil ativo por organização é garantido no banco (scripts/sql/check-perfil-ideal.sql).",
+   "doc": "E167 (Q04-J4): duas abas editando o mesmo perfil ideal. A decisão registrada aqui é \"o último grava\": a segunda escrita não é barrada por versão e a pessoa recebe a confirmação. Um perfil ativo por organização é garantido no banco (scripts/check-perfil-ideal.sh).",
    "tests": [
     "perfil ideal em duas abas",
     "o último a salvar grava por cima e recebe a confirmação"
@@ -152660,7 +152756,7 @@
    "env": [
     "VITE_GOOGLE_LOGIN_ENABLED"
    ],
-   "doc": "F01-F33: o botão \"Entrar com Google\" só pode aparecer onde o provedor realmente est? ligado no projeto Supabase. Em produ??o `external_google_enabled = false` (lido em 2026-12-25): o botão levava a um erro em vez de entrar. A visibilidade fica sob `VITE_GOOGLE_LOGIN_ENABLED`, então ligar o Google no …"
+   "doc": "F01-F33: o botão \"Entrar com Google\" só pode aparecer onde o provedor realmente está ligado no projeto Supabase. Em produção `external_google_enabled = false` (lido em 2026-12-25): o botão levava a um erro em vez de entrar. A visibilidade fica sob `VITE_GOOGLE_LOGIN_ENABLED`, então ligar o Google no …"
   },
   "src/lib/graficosParaPDF.test.ts": {
    "path": "src/lib/graficosParaPDF.test.ts",
@@ -153369,7 +153465,7 @@
   },
   "src/lib/tecladoDeBotao.ts": {
    "path": "src/lib/tecladoDeBotao.ts",
-   "lines": 25,
+   "lines": 27,
    "exports": [
     "function tecladoComoBotao"
    ],
@@ -153603,6 +153699,16 @@
     "a tela já montada recebe o pedido pelo evento",
     "pedido de outra tela ou de outra ação é ignorado",
     "o pedido é atendido uma única vez, mesmo remontando a tela"
+   ]
+  },
+  "src/lib/__tests__/acentosEmSrc.test.ts": {
+   "path": "src/lib/__tests__/acentosEmSrc.test.ts",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "acentos em src (E047)",
+    "nenhuma tela tem palavra com acento perdido",
+    "a guarda reconhece os textos que chegaram à tela"
    ]
   },
   "src/lib/__tests__/apiRateLimit.test.ts": {
@@ -154495,13 +154601,14 @@
   },
   "src/lib/__tests__/tecladoDeBotao.test.ts": {
    "path": "src/lib/__tests__/tecladoDeBotao.test.ts",
-   "lines": 42,
+   "lines": 53,
    "is_test": true,
    "tests": [
     "tecladoComoBotao (E090)",
     "abre com Enter",
     "abre com Espaço e não deixa a página rolar",
     "ignora as demais teclas",
+    "Enter num controle de dentro é dele: não abre o bloco nem cancela a tecla",
     "não deixa o evento vazar para o elemento pai (arraste)"
    ]
   },
@@ -175629,10 +175736,52 @@
   }
  },
  "git": {
-  "sha": "4e5de315c8fdc198a947ba5620f52023a1435b9a",
+  "sha": "9ded574f795117c8e9258f5251527deed741b00a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "9ded574",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(front): recupera correções de tela que ficaram fora da main (#967)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/GAPS-ENTERPRISE.md",
+     "docs/agentes/github-ci.md",
+     "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
+     "scripts/automation.config.json",
+     "scripts/check-perfil-ideal.sh",
+     "scripts/check-rastreio-campanha.sh",
+     "src/components/lux/CompaniesView.tsx",
+     "src/components/lux/CompanyDetailModal.tsx",
+     "src/components/lux/CompanyFilters.tsx",
+     "src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts",
+     "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
+     "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
+     "src/components/lux/__tests__/ContagemSemCnpj.test.tsx",
+     "src/components/lux/__tests__/CrmPanel.test.tsx",
+     "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
+     "src/components/lux/__tests__/LimiteQualificado.test.tsx",
+     "src/components/lux/companies/companyListFilters.ts",
+     "src/components/lux/deals/DealDetailDrawer.tsx",
+     "src/components/lux/deals/LostReasonPromptDialog.tsx",
+     "src/components/lux/deals/LostReasonsDialog.tsx",
+     "src/components/lux/lusha/oraculo/BuscaDeDecisoresCard.tsx",
+     "src/components/lux/lusha/oraculo/PushProgressBar.tsx",
+     "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
+     "src/components/lux/settings/CrmPanel.tsx",
+     "src/components/lux/settings/crm-conectores.ts",
+     "src/contexts/ActiveOrgContext.tsx",
+     "src/hooks/__tests__/useICPConfigDuasAbas.test.tsx",
+     "src/hooks/useLostReasons.ts",
+     "src/lib/__tests__/acentosEmSrc.test.ts",
+     "src/lib/__tests__/tecladoDeBotao.test.ts",
+     "src/lib/demoData.ts",
+     "src/lib/google-auth.ts",
+     "src/lib/tecladoDeBotao.ts"
+    ]
+   },
    {
     "sha": "4e5de31",
     "date": "2026-12-31",
@@ -176165,27 +176314,6 @@
      "supabase/functions/web-scrape-enqueue/index.ts",
      "supabase/functions/webhook-dispatcher/index.ts"
     ]
-   },
-   {
-    "sha": "f231b6e",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "refactor(edge): erro padronizado nas funcoes de IA/CRM e trace correlacionado (E153/E155) (#912)",
-    "files": [
-     "CHANGELOG.md",
-     "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
-     "supabase/functions/ai-agent/index.ts",
-     "supabase/functions/conversation-intel/index.ts",
-     "supabase/functions/email-writer-bulk/index.ts",
-     "supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts",
-     "supabase/functions/gmaps-proxy/index.ts",
-     "supabase/functions/hubspot-sync/index.ts",
-     "supabase/functions/lead-score-ai/index.ts",
-     "supabase/functions/oracle-push-crm/index.ts",
-     "supabase/functions/pipedrive-sync/index.ts",
-     "supabase/functions/salesforce-sync/index.ts",
-     "supabase/functions/webhook-dispatcher/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -176199,6 +176327,10 @@
    ],
    [
     "scripts/automation.config.json",
+    4
+   ],
+   [
+    "src/components/lux/CompaniesView.tsx",
     3
    ],
    [
@@ -176222,32 +176354,28 @@
     3
    ],
    [
-    "supabase/functions/email-writer-bulk/index.ts",
-    3
+    "src/components/lux/CompanyDetailModal.tsx",
+    2
    ],
    [
-    "supabase/functions/hubspot-sync/index.ts",
-    3
+    "src/components/lux/CompanyFilters.tsx",
+    2
    ],
    [
-    "supabase/functions/lead-score-ai/index.ts",
-    3
+    "src/components/lux/__tests__/ContagemSemCnpj.test.tsx",
+    2
    ],
    [
-    "supabase/functions/oracle-push-crm/index.ts",
-    3
+    "src/components/lux/companies/companyListFilters.ts",
+    2
    ],
    [
-    "supabase/functions/pipedrive-sync/index.ts",
-    3
+    "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
+    2
    ],
    [
-    "supabase/functions/salesforce-sync/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/webhook-dispatcher/index.ts",
-    3
+    "src/contexts/ActiveOrgContext.tsx",
+    2
    ],
    [
     ".github/workflows/ci.yml",

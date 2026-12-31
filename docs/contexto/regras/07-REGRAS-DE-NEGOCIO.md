@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4e5de315c8` · branch `main` · 2026-12-31 12:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9ded574f79` · branch `main` · 2026-12-31 12:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3500,6 +3500,7 @@ _nenhum item encontrado_
 | Digite o novo valor para rotacionar | `src/components/lux/settings/CrmPanel.tsx` |
 | Erro de sincronizacao: ${err.message} | `src/components/lux/settings/CrmPanel.tsx` |
 | Erro: ${err.message} | `src/components/lux/settings/CrmPanel.tsx` |
+| Falha ao trazer do ${nome}: ${falhaNaVolta} | `src/components/lux/settings/CrmPanel.tsx` |
 | Nao autenticado | `src/components/lux/settings/CrmPanel.tsx` |
 | Org nao selecionada | `src/components/lux/settings/CrmPanel.tsx` |
 | Erro no MFA | `src/components/lux/settings/MFASetup.tsx` |
@@ -3543,8 +3544,7 @@ _nenhum item encontrado_
 | Não foi possível criar a tarefa | `src/hooks/useDeals.ts` |
 | Não foi possível criar as etapas padrão do funil | `src/hooks/useDeals.ts` |
 | Não foi possível desfazer | `src/hooks/useDeals.ts` |
-| Não foi possível remover | `src/hooks/useDeals.ts` |
-| … +232 linhas — lista completa em `context.json` | |
+| … +233 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3589,7 +3589,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4176 testes em 506 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4193 testes em 508 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3624,6 +3624,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/domain/ipc/__tests__/ponderacao.test.ts` | 20 | etapa 095 — uma formula para os dois caminhos · da a mesma nota para a empresa vinda do motor de fluxos e da raspagem · organizacao sem perfil configurado mantem a linha de base de 50 · nao da ponto de consolacao para empresa fora do perfil … |
 | `supabase/functions/_shared/__tests__/forma-resposta.test.ts` | 19 | resumoSeguro — só tipo e chaves, nunca valores · não expõe valores do fornecedor · descreve lista, nulo e primitivo · corta a lista de chaves longa … |
 | `supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts` | 19 | normalizeLang · reduz a tag regional ao código base · cai no fallback quando inválido · mapToOmkarTaskInput … |
+| `src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx` | 18 | CompanyDetailModal — identidade da empresa (E054 / I05-I15) · mostra as iniciais da empresa no lugar do logo externo · empresa sem nome cai no icone padrao, sem quebrar · CompanyDetailModal — empresa sem CNPJ (E101) … |
 | `src/components/lux/lusha/__tests__/historyUtils.test.ts` | 18 | filterHistory · busca por domínio e por linkedin (case-insensitive) · filtra por status · aplica janela de datas inclusiva … |
 | `src/integrations/supabase/__tests__/withOrg.maliciousFilters.test.ts` | 18 | db (withOrg) — malicious payloads & filter bypass attempts · UPDATE — tentativas de mover registro para outra org · bloqueia update com organization_id divergente no payload (singular) · bloqueia update com organization_id divergente em array (bulk) … |
 | `supabase/functions/_shared/__tests__/apollo-cache.test.ts` | 18 | buildApolloCacheKey · é estável independente da ordem dos filtros · normaliza caixa do domínio e dos filtros · remove duplicatas dos filtros … |
@@ -3644,7 +3645,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/smtp-check.test.ts` | 16 | smtp-check: parser de resposta · le o codigo dos tres primeiros digitos · resposta ilegivel vira 0, nao NaN nem crash · distingue continuacao de resposta final … |
 | `supabase/functions/_shared/domain/ipc/__tests__/scoring.test.ts` | 16 | calculateIPCScore · returns baseline 50 with no criteria and no enrichment signals · matches sector case-insensitively (substring) · matches sector as a substring, not just exact … |
 | `e2e/lusha-flows.spec.ts` | 15 | Lusha Intelligence — fluxos ampliados (R33) · A · Busca · 1) clicar em Buscar mostra o resultado da empresa · 2) resposta lenta (2s) resolve sem erro … |
-| `src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx` | 15 | CompanyDetailModal — identidade da empresa (E054 / I05-I15) · mostra as iniciais da empresa no lugar do logo externo · empresa sem nome cai no icone padrao, sem quebrar · CompanyDetailModal — acoes do rodape … |
 | `src/components/lux/lusha/SessionsPanel.test.tsx` | 15 | SessionsPanel (R36 server-side) · estado vazio original quando o backend retorna zero sem filtros · renderiza uma linha por sessão retornada pelo servidor · mostra badge  … |
 | `src/components/lux/monitoring/__tests__/PaineisErroCarregamento.test.tsx` | 15 | painéis de monitoramento: erro não se confunde com vazio · tendência de SLA mostra erro e não a mensagem de vazio · tendência de SLA: nova tentativa dispara outra leitura · resiliência multi-fila mostra erro e não  … |
 | `src/hooks/__tests__/useReaperAlertSettings.test.ts` | 15 | validarAjustesReaper · aceita os valores padrão e valores no limite das faixas · recusa execuções consecutivas fora de 1–20 · recusa tarefas mortas negativas e aceita zero … |
@@ -3743,7 +3743,9 @@ _nenhum item encontrado_
 | `scripts/inventario/producao-x-main.unit.mjs` | 8 | migrations iguais em número e nome -> sem problema · acusa os dois sentidos e o nome trocado · número repetido e nome fora do padrão não passam calados · leitura vazia nunca vira  … |
 | `src/__tests__/cabecalhos-de-seguranca.test.ts` | 8 | cabeçalhos de segurança do site (A-012) · serve a política de conteúdo como cabeçalho HTTP · barra o site dentro de outro site · não libera script embutido nem os domínios da Lovable (morta) … |
 | `src/components/lux/__tests__/CompanyTable.test.tsx` | 8 | CompanyTable — Virtualized list · renders Score IPC header · renders company names · applies correct score color classes … |
+| `src/components/lux/__tests__/CrmPanel.test.tsx` | 8 | CrmPanel — contas do CRM sem correspondente (E086) · pede envio e volta, e mostra quantas contas ficaram de fora · sem conta de fora não mostra aviso; falha na volta não passa calada · leitura que falhou oferece nova tentativa em vez de  … |
 | `src/components/lux/__tests__/DashboardView.test.tsx` | 8 | DashboardView — P1 Chart Legibility · renders Performance Semanal chart section · renders chart with strokeWidth 2.5 for better legibility · renders chart dots for data points … |
+| `src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx` | 8 | A-096 — $nome · com a consulta rejeitada oferece nova tentativa e não afirma que está vazio · enquanto carrega não afirma que está vazio · com resposta vazia mostra o texto de vazio, sem erro … |
 | `src/components/lux/__tests__/StakeholderEditDialog.test.tsx` | 8 | normalizarTags · tira espaços e o cerquilha inicial · descarta repetidas ignorando maiúscula e minúscula · descarta vazias … |
 | `src/components/lux/__tests__/companyListFilters.cicloDeVida.test.ts` | 8 | filtro de ciclo de vida (item 29) · sem estagio marcado nao filtra · estagio especifico vira igualdade · marcar lead inclui a empresa sem estagio gravado … |
 | `src/components/lux/company-detail/strength.test.ts` | 8 | normalizeStrength · trata %s como alta · trata %s como baixa · texto desconhecido, vazio e nulo caem no meio … |
@@ -3835,7 +3837,6 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/DataError.test.tsx` | 6 | DataError · renders default error message · renders custom error message · renders retry button when onRetry provided … |
 | `src/components/lux/__tests__/DemoRouteBanner.test.tsx` | 6 | DemoRouteBanner · aparece nas rotas de página própria sem dados de exemplo · ignora barra final na comparação da rota · não aparece fora da demonstração nem em rotas cobertas por dados de exemplo … |
 | `src/components/lux/__tests__/EmptyState.test.tsx` | 6 | EmptyState · renders title and description · renders action button when actionLabel and onAction provided · renders multiple action buttons … |
-| `src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx` | 6 | A-096 — $nome · com a consulta rejeitada oferece nova tentativa e não afirma que está vazio · enquanto carrega não afirma que está vazio · com resposta vazia mostra o texto de vazio, sem erro … |
 | `src/components/lux/__tests__/LuxImage.test.tsx` | 6 | LuxImage · mostra fallback quando não há src · mostra o ícone de fallback (não o texto N/A) quando o consumidor passa fallbackIcon · troca para o fallback quando a imagem falha (antes ficava um buraco vazio) … |
 | `src/components/lux/__tests__/RunEventsTimeline.test.tsx` | 6 | RunEventsTimeline (A-108) · mostra vazio quando o run nao tem evento gravado · distingue falha de consulta de lista vazia · nao consulta o banco enquanto a linha do tempo esta fechada … |
 | `src/components/lux/campaigns/__tests__/CampaignRecipientsDrawer.test.tsx` | 6 | CampaignRecipientsDrawer · mostra estado vazio quando a campanha nao tem destinatarios · mostra o badge de verificacao em cada destinatario com e-mail · nao oferece verificacao quando o destinatario nao tem e-mail … |
@@ -3861,6 +3862,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/jobReportCsv.test.ts` | 6 | montarRelatorioDoJob (A-087/A-089) · neutraliza formula em nome de empresa raspado · nao corrompe numero negativo legitimo · escapa aspas e virgula sem quebrar a coluna … |
 | `src/lib/__tests__/pipeline-funnel.test.ts` | 6 | funil por etapa do pipeline · ordena pelas posicoes das etapas e conta os negocios · agrupa etapas duplicadas na mesma posicao · negocio sem etapa conhecida vira linha  … |
 | `src/lib/__tests__/registroDeExportacao.test.ts` | 6 | registrarDownload (E177) · grava ator, empresa, tela e linhas na função de auditoria · não falha o download quando a auditoria devolve erro · não falha o download quando a chamada lança … |
+| `src/lib/__tests__/tecladoDeBotao.test.ts` | 6 | tecladoComoBotao (E090) · abre com Enter · abre com Espaço e não deixa a página rolar · ignora as demais teclas … |
 | `supabase/functions/_shared/__tests__/aviso-por-push.test.ts` | 6 | avisarPorWebPush (A-078) · chama push-send com a organizacao e o usuario do aviso · não considera entregue quando ninguém está inscrito · devolve o motivo quando push-send recusa, sem lançar … |
 | `supabase/functions/_shared/__tests__/chaos.chi2.test.ts` | 6 | Chaos — χ² & colisões (Rodada #20) · χ² para rate=${rate} em ${N} tasks (erro relativo < 5%) · rate=0 absoluto (0 hits em 5.000) · rate=1 absoluto (5.000/5.000) … |
 | `supabase/functions/_shared/__tests__/chaos.test.ts` | 6 | shouldInjectChaos · é determinístico para o mesmo task_id · respeita rate=0 (nunca injeta) · respeita rate=1 (sempre injeta) … |
@@ -3891,9 +3893,7 @@ _nenhum item encontrado_
 | `src/components/lux/__tests__/CompanyTable.integration.test.tsx` | 5 | CompanyTable — integração de virtualização com scroll · renderiza apenas uma janela de linhas, não a lista inteira · mostra os primeiros itens no topo e esconde os itens distantes · revela itens mais abaixo após rolar e recicla os do topo … |
 | `src/components/lux/__tests__/ConfirmacaoDestrutiva.test.tsx` | 5 | confirmação em ação destrutiva (A-094) · revogar chave: cancelar não revoga, confirmar revoga · excluir chave: pergunta antes e nomeia a chave · encerrar sessão: cancelar mantém a sessão viva … |
 | `src/components/lux/__tests__/ConnectionStatus.realtime.test.tsx` | 5 | ConnectionStatus - tempo real (F29) · avisa quando o realtime caiu mesmo com internet · fica silencioso sem organiza\u00e7\u00e3o ativa (n\u00e3o h\u00e1 canal para cair) · fica silencioso na demonstra\u00e7\u00e3o … |
-| `src/components/lux/__tests__/ContagensDeFiltros.test.tsx` | 5 | A-106 — contagens dos filtros vêm do banco · lerContagens converte o jsonb da RPC e tolera chave faltando · painel de filtros mostra a contagem do banco, sem depender das linhas carregadas · funil usa a contagem por estágio do banco … |
-| `src/components/lux/__tests__/LeadScoreModelPanel.test.tsx` | 5 | LeadScoreModelPanel · explica o minimo de amostra quando nao existe modelo treinado · mostra versao, acuracia e pesos aprendidos do modelo ativo · dispara o treino e o recalculo pelos hooks … |
-| … +206 linhas — lista completa em `context.json` | | |
+| … +208 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

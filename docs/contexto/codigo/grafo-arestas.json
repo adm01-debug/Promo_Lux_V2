@@ -1346,6 +1346,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/lux/deals/DealDetailDrawer.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/lux/deals/DealTasksPanel.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -1383,12 +1384,14 @@
    "src/lib/utils.ts"
   ],
   "src/components/lux/deals/LostReasonPromptDialog.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useLostReasons.ts"
   ],
   "src/components/lux/deals/LostReasonsDialog.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -2540,6 +2543,7 @@
    "src/lib/reportarErroNoNavegador.ts"
   ],
   "src/components/lux/settings/CrmPanel.tsx": [
+   "src/components/lux/DataError.tsx",
    "src/components/lux/settings/crm-conectores.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

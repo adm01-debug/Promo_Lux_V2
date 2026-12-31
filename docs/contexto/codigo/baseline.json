@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4e5de315c8fdc198a947ba5620f52023a1435b9a",
+  "commit": "9ded574f795117c8e9258f5251527deed741b00a",
   "branch": "main",
-  "data_commit": "2026-12-31T08:48:17-03:00",
+  "data_commit": "2026-12-31T09:19:54-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "9ded574",
+    "data": "2026-12-31",
+    "assunto": "fix(front): recupera correções de tela que ficaram fora da main (#967)"
+   },
    {
     "sha": "4e5de31",
     "data": "2026-12-31",
@@ -126,42 +131,37 @@
     "sha": "bc21971",
     "data": "2026-12-29",
     "assunto": "fix(motor): fase do workflow resolve a ordem dos passos (#922)"
-   },
-   {
-    "sha": "2817ef4",
-    "data": "2026-12-29",
-    "assunto": "infra(ci): deploy da main nao cancela run que espera aprovacao (E108) (#921)"
    }
   ],
-  "arquivos_mudados_7d": 871,
+  "arquivos_mudados_7d": 879,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1170
+    "mudancas": 1160
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 292
+    "mudancas": 287
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 78
+    "mudancas": 79
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 72
+    "mudancas": 73
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 70
+    "mudancas": 67
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "pasta": "src/components/ui",
@@ -173,11 +173,11 @@
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "pasta": "supabase/functions/public-api",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -211,11 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 23
-   },
-   {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-    "mudancas": 17
+    "mudancas": 22
    },
    {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -234,8 +230,8 @@
     "mudancas": 16
    },
    {
-    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
-    "mudancas": 13
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 16
    },
    {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
@@ -246,11 +242,7 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "arquivo": "docs/auditoria-planejado/08-reverificacao-2026-12-05.md",
     "mudancas": 12
    },
    {
@@ -266,36 +258,44 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/lux/SettingsView.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/components/lux/WorkflowsView.tsx",
     "mudancas": 12
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/lux/CampaignsView.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/lux/SettingsView.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "supabase/functions/workflow-engine/index.ts",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
-    "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
-    "mudancas": 11
+    "arquivo": "src/components/automation/WorkflowEditor.tsx",
+    "mudancas": 10
    },
    {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/integrations/supabase/withOrg.ts",
-    "mudancas": 11
+    "arquivo": "src/components/lux/IntentSignalsView.tsx",
+    "mudancas": 10
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2319,
-  "arquivos_codigo": 1429,
-  "linhas_codigo": 226757,
+  "arquivos_total": 2323,
+  "arquivos_codigo": 1431,
+  "linhas_codigo": 227143,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,9 +328,9 @@
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 522,
+  "testes": 524,
   "workflows": 17,
-  "scripts": 104,
+  "scripts": 106,
   "docs_md": 170
  },
  "por_pasta": {
@@ -579,8 +579,8 @@
    "linhas": 396
   },
   "src/components": {
-   "arquivos": 515,
-   "linhas": 83861
+   "arquivos": 516,
+   "linhas": 84193
   },
   "src/contexts": {
    "arquivos": 10,
@@ -588,15 +588,15 @@
   },
   "src/hooks": {
    "arquivos": 176,
-   "linhas": 21802
+   "linhas": 21804
   },
   "src/integrations": {
    "arquivos": 24,
    "linhas": 12867
   },
   "src/lib": {
-   "arquivos": 181,
-   "linhas": 17721
+   "arquivos": 182,
+   "linhas": 17773
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -710,7 +710,7 @@
   },
   {
    "arquivo": "src/components/lux/CompaniesView.tsx",
-   "linhas": 743
+   "linhas": 746
   },
   {
    "arquivo": "supabase/functions/hubspot-sync/index.ts",

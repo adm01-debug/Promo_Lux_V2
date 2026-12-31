@@ -2051,7 +2051,7 @@
     "useLostReasonStats",
     "useLostReasons"
    ],
-   "linhas": 160,
+   "linhas": 162,
    "dominio": "hooks",
    "tabelas": [
     "deal_lost_reason_stats",

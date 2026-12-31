@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 909,
- "arestas": 3392,
+ "arestas": 3396,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -61,12 +61,12 @@
    "importado_por": 57
   },
   {
-   "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 53
+   "arquivo": "src/components/lux/DataError.tsx",
+   "importado_por": 56
   },
   {
-   "arquivo": "src/components/lux/DataError.tsx",
-   "importado_por": 52
+   "arquivo": "src/components/ui/select.tsx",
+   "importado_por": 53
   },
   {
    "arquivo": "src/contexts/auth-context.ts",

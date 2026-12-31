@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 104,
+ "total": 106,
  "scripts": [
   {
    "arquivo": "scripts/_db-guard.sh",
@@ -276,6 +276,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/check-perfil-ideal.sh",
+   "descricao": "============================================================================= Guarda de comportamento — perfil ideal e limite de lead qualificado (E167)",
+   "linhas": 34,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/check-queue-kind-coverage.sh",
    "descricao": "============================================================================= CI Guard — Cobertura de queue_kind em DLQ/Advisories (Rodada #18)",
    "linhas": 17,
@@ -284,6 +293,15 @@
    "workflows": [
     "ci.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-rastreio-campanha.sh",
+   "descricao": "============================================================================= Guarda de comportamento — abertura de e-mail e fim de campanha (E168)",
+   "linhas": 34,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {

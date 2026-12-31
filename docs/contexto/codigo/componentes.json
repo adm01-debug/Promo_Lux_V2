@@ -972,7 +972,7 @@
     "CompaniesView"
    ],
    "export_default": null,
-   "linhas": 743,
+   "linhas": 746,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",
@@ -1177,7 +1177,7 @@
     "CompanyDetailModal"
    ],
    "export_default": null,
-   "linhas": 469,
+   "linhas": 476,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -1203,7 +1203,7 @@
     "CompanyFiltersState"
    ],
    "export_default": null,
-   "linhas": 353,
+   "linhas": 347,
    "dominio": "components/lux",
    "hooks_locais": [
     "useIsMobile"
@@ -1359,7 +1359,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 51,
+   "usado_por": 55,
    "orfao": false
   },
   {
@@ -1428,7 +1428,7 @@
     "DealDetailDrawer"
    ],
    "export_default": null,
-   "linhas": 464,
+   "linhas": 475,
    "dominio": "components/lux",
    "hooks_locais": [
     "useConfirm",
@@ -1472,7 +1472,7 @@
     "LostReasonPromptDialog"
    ],
    "export_default": null,
-   "linhas": 156,
+   "linhas": 165,
    "dominio": "components/lux",
    "hooks_locais": [
     "useLostReasonSeed",
@@ -1489,7 +1489,7 @@
     "LostReasonsDialog"
    ],
    "export_default": null,
-   "linhas": 187,
+   "linhas": 209,
    "dominio": "components/lux",
    "hooks_locais": [
     "useCan",
@@ -4164,7 +4164,7 @@
     "CrmPanel"
    ],
    "export_default": null,
-   "linhas": 292,
+   "linhas": 329,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization"
