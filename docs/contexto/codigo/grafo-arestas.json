@@ -334,7 +334,6 @@
   "src/components/lux/CompanyFilters.tsx": [
    "src/components/lux/company-filters-utils.ts",
    "src/components/ui/input.tsx",
-   "src/hooks/use-mobile.tsx",
    "src/lib/companyFacets.ts"
   ],
   "src/components/lux/CompanyOpenHours.tsx": [
@@ -2386,7 +2385,8 @@
   "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx": [
    "src/components/ui/button.tsx",
    "src/hooks/useChecklistPrimeirosPassos.ts",
-   "src/hooks/useNavigationHistory.ts"
+   "src/hooks/useNavigationHistory.ts",
+   "src/lib/utils.ts"
   ],
   "src/components/lux/onboarding/ConfettiEffect.tsx": [
    "src/hooks/useSyncedState.ts"

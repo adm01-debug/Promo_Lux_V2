@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 101
+   "importado_por": 102
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -255,6 +255,7 @@
   "playwright-fixture.ts",
   "public/sw.js",
   "src/components/lux/lusha/DecisionMakersGrid.test-d.ts",
+  "src/hooks/use-mobile.tsx",
   "src/lib/mcp/index.ts",
   "supabase/functions/public-api/url-publica.ts"
  ],

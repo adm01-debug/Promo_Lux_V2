@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 556,
+ "total": 558,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 530
+  "unit": 532
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 486
+   "arquivos": 488
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -441,14 +441,14 @@
   {
    "arquivo": "src/components/lux/__tests__/CampaignsView.test.tsx",
    "tipo": "unit",
-   "linhas": 137,
+   "linhas": 192,
    "testa": [
     "src/components/lux/CampaignsView.tsx",
     "src/components/ui/tooltip.tsx",
     "src/hooks/useConfirm.tsx",
     "src/integrations/supabase/withOrg.ts"
    ],
-   "casos": 5
+   "casos": 8
   },
   {
    "arquivo": "src/components/lux/__tests__/CommandPalette.busca.test.tsx",
@@ -565,14 +565,23 @@
    "casos": 15
   },
   {
+   "arquivo": "src/components/lux/__tests__/CompanyDialogs.cancelar.test.tsx",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [
+    "src/components/lux/AddCompanyDialog.tsx",
+    "src/components/lux/EditCompanyDialog.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/lux/__tests__/CompanyFilters.test.tsx",
    "tipo": "unit",
-   "linhas": 158,
+   "linhas": 162,
    "testa": [
-    "src/components/lux/CompanyFilters.tsx",
-    "src/hooks/use-mobile.tsx"
+    "src/components/lux/CompanyFilters.tsx"
    ],
-   "casos": 16
+   "casos": 17
   },
   {
    "arquivo": "src/components/lux/__tests__/companyListFilters.cicloDeVida.test.ts",
@@ -626,13 +635,13 @@
   {
    "arquivo": "src/components/lux/__tests__/CompanyTable.integration.test.tsx",
    "tipo": "unit",
-   "linhas": 115,
+   "linhas": 124,
    "testa": [
     "src/components/lux/CompanyTable.tsx",
     "src/components/ui/tooltip.tsx",
     "src/hooks/useVirtualCompanies.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/components/lux/__tests__/CompanyTable.test.tsx",
@@ -740,11 +749,11 @@
   {
    "arquivo": "src/components/lux/__tests__/DealsView.currency.test.tsx",
    "tipo": "unit",
-   "linhas": 108,
+   "linhas": 118,
    "testa": [
     "src/components/lux/DealsView.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/lux/__tests__/DemoNotice.test.tsx",
@@ -884,12 +893,12 @@
   {
    "arquivo": "src/components/lux/__tests__/IntentSignalsPaginacao.test.tsx",
    "tipo": "unit",
-   "linhas": 122,
+   "linhas": 141,
    "testa": [
     "src/components/lux/IntentSignalsView.tsx",
     "src/hooks/useConfirm.tsx"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/components/lux/__tests__/KeyboardShortcutsDialog.test.tsx",
@@ -1803,12 +1812,12 @@
   {
    "arquivo": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
    "tipo": "unit",
-   "linhas": 92,
+   "linhas": 124,
    "testa": [
     "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
     "src/hooks/useChecklistPrimeirosPassos.ts"
    ],
-   "casos": 5
+   "casos": 8
   },
   {
    "arquivo": "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
@@ -2817,11 +2826,11 @@
   {
    "arquivo": "src/lib/__tests__/companyTimeline.test.ts",
    "tipo": "unit",
-   "linhas": 138,
+   "linhas": 150,
    "testa": [
     "src/lib/companyTimeline.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/lib/__tests__/consoleDeErro.test.ts",
@@ -4840,6 +4849,15 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/hubspot-sync/__tests__/pull-sem-correspondente.test.ts",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "supabase/functions/hubspot-sync/index.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/hubspot-sync/__tests__/sync-automatico.test.ts",
    "tipo": "unit",
    "linhas": 49,
@@ -5150,6 +5168,7 @@
   "src/components/automation/email-step-template.ts": 1,
   "src/components/automation/reordenaPassos.ts": 1,
   "src/components/automation/workflow-templates.ts": 1,
+  "src/components/lux/AddCompanyDialog.tsx": 1,
   "src/components/lux/AppBreadcrumbs.tsx": 1,
   "src/components/lux/AutomationsList.tsx": 1,
   "src/components/lux/CampaignsView.tsx": 2,
@@ -5168,7 +5187,7 @@
   "src/components/lux/DealsView.tsx": 2,
   "src/components/lux/DemoNotice.tsx": 1,
   "src/components/lux/DemoRouteBanner.tsx": 1,
-  "src/components/lux/EditCompanyDialog.tsx": 1,
+  "src/components/lux/EditCompanyDialog.tsx": 2,
   "src/components/lux/EmailSuppressionsView.tsx": 1,
   "src/components/lux/EmptyState.tsx": 1,
   "src/components/lux/EnrichmentCostPanel.tsx": 1,
@@ -5320,7 +5339,6 @@
   "src/contexts/demo-context.ts": 2,
   "src/hooks/confirm-context.ts": 2,
   "src/hooks/unsaved-changes-context.ts": 1,
-  "src/hooks/use-mobile.tsx": 1,
   "src/hooks/use-toast.ts": 1,
   "src/hooks/useApiKeys.ts": 1,
   "src/hooks/useApiLatency.ts": 1,
@@ -5597,6 +5615,7 @@
   "supabase/functions/gmaps-proxy/index.ts": 1,
   "supabase/functions/gmaps-proxy/schema.ts": 2,
   "supabase/functions/health/index.ts": 1,
+  "supabase/functions/hubspot-sync/index.ts": 1,
   "supabase/functions/hubspot-sync/mapeamento.ts": 1,
   "supabase/functions/hubspot-sync/schema.ts": 1,
   "supabase/functions/instagram-dlq-replay/schema.ts": 1,
@@ -5670,6 +5689,7 @@
    "src/components/lux/analytics/useAnalyticsData.ts",
    "src/components/lux/analytics/useCohort.ts",
    "src/components/lux/analytics/usePipelineFunnel.ts",
+   "src/hooks/use-mobile.tsx",
    "src/hooks/useAccountDeletion.ts",
    "src/hooks/useActiveSessions.ts",
    "src/hooks/useApiLatencyAlertSettings.ts",

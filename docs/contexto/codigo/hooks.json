@@ -392,11 +392,9 @@
     "useSyncExternalStore"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/lux/CompanyFilters.tsx"
-   ],
-   "coberto_por_testes": 1
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/use-toast.ts",

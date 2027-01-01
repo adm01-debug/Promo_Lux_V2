@@ -1427,7 +1427,7 @@
    "nome": "hubspot-sync",
    "entrada": "supabase/functions/hubspot-sync/index.ts",
    "arquivos": 3,
-   "linhas": 815,
+   "linhas": 824,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1463,7 +1463,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 4
+   "testes": 5
   },
   {
    "nome": "instagram-connection-status",

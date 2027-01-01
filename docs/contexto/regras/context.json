@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "250561384ed03b9ddd1e6f8b7f88be0ea64169c8",
+  "sha": "7f6da0b80c9ab1fe60ca0316f4aab1cee61acd81",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2027-01-01 19:09 UTC",
-  "files_total": 2395,
-  "code_files": 2067,
-  "code_lines": 293102
+  "generated_at": "2027-01-01 21:01 UTC",
+  "files_total": 2397,
+  "code_files": 2069,
+  "code_lines": 293489
  },
  "version": "1.3.2",
- "facts_hash": "acf344448fe552a8",
+ "facts_hash": "9e73b7cf1c1c4759",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,9 +306,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 921,
+   ".ts": 922,
    ".sql": 593,
-   ".tsx": 503,
+   ".tsx": 504,
    ".mjs": 37,
    ".py": 7,
    ".js": 5,
@@ -46246,7 +46246,7 @@
      "sistema_saude_atual",
      "transferir_propriedade"
     ],
-    "deps_count": 92
+    "deps_count": 91
    },
    {
     "path": "",
@@ -49076,7 +49076,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 523,
+  "components_count": 524,
   "hooks": [
    {
     "name": "useContacts",
@@ -50421,8 +50421,8 @@
   },
   {
    "module": "src/components",
-   "files": 523,
-   "lines": 84253,
+   "files": 524,
+   "lines": 84541,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50997,7 +50997,7 @@
   {
    "module": "src/lib",
    "files": 183,
-   "lines": 18045,
+   "lines": 18057,
    "tables": [
     "campaigns",
     "companies",
@@ -51297,8 +51297,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 421,
-   "lines": 67997,
+   "files": 422,
+   "lines": 68084,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -51863,6 +51863,7 @@
    },
    "campaign_recipients": {
     "select": [
+     "src/components/lux/CampaignsView.tsx",
      "src/components/lux/analytics/useAtribuicao.ts",
      "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
      "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
@@ -60727,6 +60728,10 @@
    {
     "file": "src/components/lux/onboarding/BoasVindasMembro.tsx",
     "text": "* Decide se o guia deve aparecer agora. Puro (só leitura de storage) para"
+   },
+   {
+    "file": "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
+    "text": "Mesmo limite em que a barra inferior aparece (lg)."
    },
    {
     "file": "src/components/lux/organizations/MemberRow.tsx",
@@ -70685,6 +70690,16 @@
     "value": "\"lux-checklist-primeiros-passos-dispensado\""
    },
    {
+    "file": "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
+    "name": "CHAVE_RECOLHIDO",
+    "value": "\"lux-checklist-primeiros-passos-recolhido\""
+   },
+   {
+    "file": "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
+    "name": "TELA_ESTREITA",
+    "value": "\"(max-width: 1023px)\""
+   },
+   {
     "file": "src/components/lux/organizations/MembershipAuditLog.tsx",
     "name": "PAGE_SIZE",
     "value": "50"
@@ -72429,8 +72444,8 @@
    {
     "file": "src/components/lux/CampaignsView.tsx",
     "field": "status",
-    "value": "active",
-    "kind": "compara"
+    "value": "pending",
+    "kind": "escreve"
    },
    {
     "file": "src/components/lux/CampaignsView.tsx",
@@ -72461,6 +72476,18 @@
     "field": "status",
     "value": "active",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/CampaignsView.tsx",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/lux/CampaignsView.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "filtra"
    },
    {
     "file": "src/components/lux/CompanyTable.tsx",
@@ -82726,6 +82753,10 @@
    },
    {
     "file": "src/components/lux/__tests__/CampaignsView.test.tsx",
+    "name": "anuncia qual visao esta ativa no alternador"
+   },
+   {
+    "file": "src/components/lux/__tests__/CampaignsView.test.tsx",
     "name": "shows campaign card when data loads"
    },
    {
@@ -82735,6 +82766,18 @@
    {
     "file": "src/components/lux/__tests__/CampaignsView.test.tsx",
     "name": "oferece criar a primeira campanha quando nao existe nenhuma"
+   },
+   {
+    "file": "src/components/lux/__tests__/CampaignsView.test.tsx",
+    "name": "CampaignsView — Enviar agora"
+   },
+   {
+    "file": "src/components/lux/__tests__/CampaignsView.test.tsx",
+    "name": "pede confirmacao com o nome e os destinatarios antes de disparar"
+   },
+   {
+    "file": "src/components/lux/__tests__/CampaignsView.test.tsx",
+    "name": "gira e trava so a campanha que esta sendo enviada"
    },
    {
     "file": "src/components/lux/__tests__/CommandPalette.busca.test.tsx",
@@ -83009,6 +83052,18 @@
     "name": "Enriquecer nao sobrescreve campos ja preenchidos"
    },
    {
+    "file": "src/components/lux/__tests__/CompanyDialogs.cancelar.test.tsx",
+    "name": "Modais de empresa — rodapé com Cancelar"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyDialogs.cancelar.test.tsx",
+    "name": "Nova empresa: Cancelar fecha o modal e descarta o que foi digitado"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyDialogs.cancelar.test.tsx",
+    "name": "Editar empresa: Cancelar pede o fechamento do modal"
+   },
+   {
     "file": "src/components/lux/__tests__/CompanyFilters.test.tsx",
     "name": "CompanyFilters — P0 Mobile Collapsible"
    },
@@ -83067,6 +83122,10 @@
    {
     "file": "src/components/lux/__tests__/CompanyFilters.test.tsx",
     "name": "expands filter content on mobile when toggle clicked"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyFilters.test.tsx",
+    "name": "abre e fecha os filtros pelo botão quando a largura não é de celular"
    },
    {
     "file": "src/components/lux/__tests__/CompanyFilters.test.tsx",
@@ -83139,6 +83198,10 @@
    {
     "file": "src/components/lux/__tests__/CompanyTable.integration.test.tsx",
     "name": "mantém o container com altura total proporcional ao número de itens"
+   },
+   {
+    "file": "src/components/lux/__tests__/CompanyTable.integration.test.tsx",
+    "name": "mantém o cabeçalho fora da área onde as linhas são posicionadas, sem cobrir a primeira"
    },
    {
     "file": "src/components/lux/__tests__/CompanyTable.test.tsx",
@@ -83462,6 +83525,10 @@
    },
    {
     "file": "src/components/lux/__tests__/DealsView.currency.test.tsx",
+    "name": "mantem cada rotulo no mesmo bloco do seu valor"
+   },
+   {
+    "file": "src/components/lux/__tests__/DealsView.currency.test.tsx",
     "name": "mantem um total unico quando todos os negocios estao na mesma moeda"
    },
    {
@@ -83735,6 +83802,14 @@
    {
     "file": "src/components/lux/__tests__/IntentSignalsPaginacao.test.tsx",
     "name": "com tudo na tela, nao oferece carregar mais"
+   },
+   {
+    "file": "src/components/lux/__tests__/IntentSignalsPaginacao.test.tsx",
+    "name": "textos da lista de sinais"
+   },
+   {
+    "file": "src/components/lux/__tests__/IntentSignalsPaginacao.test.tsx",
+    "name": "descreve o grupo por extenso, sem símbolo corrompido"
    },
    {
     "file": "src/components/lux/__tests__/KeyboardShortcutsDialog.test.tsx",
@@ -86095,6 +86170,18 @@
    {
     "file": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
     "name": "não renderiza enquanto carrega ou em erro"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
+    "name": "começa recolhido no Agente IA, para não cobrir o campo de mensagem"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
+    "name": "começa recolhido em tela abaixo de 1024 px"
+   },
+   {
+    "file": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
+    "name": "lembra a escolha de recolher"
    },
    {
     "file": "src/components/lux/organizations/__tests__/MemberRow.suspensao.test.tsx",
@@ -89563,6 +89650,10 @@
    {
     "file": "src/lib/__tests__/companyTimeline.test.ts",
     "name": "traduz os eventos de campanha e separa engajamento de envio"
+   },
+   {
+    "file": "src/lib/__tests__/companyTimeline.test.ts",
+    "name": "separa os trechos do detalhe com ponto médio"
    },
    {
     "file": "src/lib/__tests__/companyTimeline.test.ts",
@@ -97667,6 +97758,18 @@
    {
     "file": "supabase/functions/hubspot-sync/__tests__/negocios-sem-duplicar.test.ts",
     "name": "impede dois negocios locais apontando para o mesmo negocio externo"
+   },
+   {
+    "file": "supabase/functions/hubspot-sync/__tests__/pull-sem-correspondente.test.ts",
+    "name": "volta do HubSpot (E086)"
+   },
+   {
+    "file": "supabase/functions/hubspot-sync/__tests__/pull-sem-correspondente.test.ts",
+    "name": "separa empresa atualizada de empresa sem par no LUX"
+   },
+   {
+    "file": "supabase/functions/hubspot-sync/__tests__/pull-sem-correspondente.test.ts",
+    "name": "erro do banco conta como falha, nao como sem par"
    },
    {
     "file": "supabase/functions/hubspot-sync/__tests__/sync-automatico.test.ts",
@@ -113650,6 +113753,7 @@
       "compara:src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
       "compara:src/components/lux/monitoring/JobDetailsSheet.tsx",
       "compara:src/components/lux/settings/AccountDeletionPanel.tsx",
+      "escreve:src/components/lux/CampaignsView.tsx",
       "escreve:src/components/lux/EditCompanyDialog.tsx",
       "escreve:src/components/lux/monitoring/JobDetailsSheet.tsx",
       "escreve:src/hooks/useScheduledReports.ts",
@@ -113663,6 +113767,7 @@
       "escreve:supabase/functions/send-scheduled-reports/index.ts",
       "escreve:supabase/functions/workflow-engine/execucao.ts",
       "escreve:supabase/functions/workflow-engine/index.ts",
+      "filtra:src/components/lux/CampaignsView.tsx",
       "filtra:src/components/lux/EditCompanyDialog.tsx",
       "filtra:supabase/functions/campaign-dispatch/index.ts",
       "filtra:supabase/functions/email-unsubscribe/index.ts",
@@ -135239,7 +135344,7 @@
   },
   "src/components/lux/AddCompanyDialog.tsx": {
    "path": "src/components/lux/AddCompanyDialog.tsx",
-   "lines": 355,
+   "lines": 358,
    "exports": [
     "const AddCompanyDialog"
    ],
@@ -135346,7 +135451,7 @@
   },
   "src/components/lux/CampaignsView.tsx": {
    "path": "src/components/lux/CampaignsView.tsx",
-   "lines": 658,
+   "lines": 690,
    "exports": [
     "const CampaignsView"
    ],
@@ -135370,11 +135475,22 @@
     {
      "table": "campaigns",
      "op": "delete,select"
+    },
+    {
+     "table": "campaign_recipients",
+     "op": "select"
     }
    ],
    "table_cols": {
     "campaigns": [
      "id"
+    ],
+    "campaign_recipients": [
+     "campaign_id",
+     "id",
+     "next_action_at",
+     "sequence_completed_at",
+     "status"
     ]
    },
    "invokes": [
@@ -135420,8 +135536,8 @@
     },
     {
      "field": "status",
-     "value": "active",
-     "kind": "compara"
+     "value": "pending",
+     "kind": "escreve"
     },
     {
      "field": "status",
@@ -135447,6 +135563,16 @@
      "field": "status",
      "value": "active",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "filtra"
     }
    ],
    "percents": [
@@ -135564,7 +135690,7 @@
   },
   "src/components/lux/CompaniesView.tsx": {
    "path": "src/components/lux/CompaniesView.tsx",
-   "lines": 746,
+   "lines": 750,
    "exports": [
     "const CompaniesView"
    ],
@@ -135692,7 +135818,7 @@
   },
   "src/components/lux/CompanyFilters.tsx": {
    "path": "src/components/lux/CompanyFilters.tsx",
-   "lines": 347,
+   "lines": 343,
    "exports": [
     "interface CompanyFiltersState",
     "const CompanyFilters"
@@ -135747,7 +135873,7 @@
   },
   "src/components/lux/CompanyTable.tsx": {
    "path": "src/components/lux/CompanyTable.tsx",
-   "lines": 228,
+   "lines": 230,
    "exports": [
     "const CompanyTable"
    ],
@@ -135819,7 +135945,7 @@
   },
   "src/components/lux/DealsView.tsx": {
    "path": "src/components/lux/DealsView.tsx",
-   "lines": 253,
+   "lines": 254,
    "exports": [
     "function DealsView"
    ],
@@ -135849,7 +135975,7 @@
   },
   "src/components/lux/EditCompanyDialog.tsx": {
    "path": "src/components/lux/EditCompanyDialog.tsx",
-   "lines": 505,
+   "lines": 508,
    "exports": [
     "const EditCompanyDialog"
    ],
@@ -137322,7 +137448,7 @@
   },
   "src/components/lux/__tests__/CampaignsView.test.tsx": {
    "path": "src/components/lux/__tests__/CampaignsView.test.tsx",
-   "lines": 137,
+   "lines": 192,
    "is_test": true,
    "params": [
     {
@@ -137330,13 +137456,20 @@
      "value": "\"org-teste-campanhas\""
     }
    ],
+   "rule_comments": [
+    "Um segundo envio não pode liberar o botão do primeiro."
+   ],
    "tests": [
     "CampaignsView",
     "renders heading",
     "renders create button",
+    "anuncia qual visao esta ativa no alternador",
     "shows campaign card when data loads",
     "le as campanhas escopadas pela organizacao ativa e sem itens na lixeira",
-    "oferece criar a primeira campanha quando nao existe nenhuma"
+    "oferece criar a primeira campanha quando nao existe nenhuma",
+    "CampaignsView — Enviar agora",
+    "pede confirmacao com o nome e os destinatarios antes de disparar",
+    "gira e trava so a campanha que esta sendo enviada"
    ]
   },
   "src/components/lux/__tests__/CommandPalette.busca.test.tsx": {
@@ -137526,9 +137659,19 @@
     "Enriquecer nao sobrescreve campos ja preenchidos"
    ]
   },
+  "src/components/lux/__tests__/CompanyDialogs.cancelar.test.tsx": {
+   "path": "src/components/lux/__tests__/CompanyDialogs.cancelar.test.tsx",
+   "lines": 74,
+   "is_test": true,
+   "tests": [
+    "Modais de empresa — rodapé com Cancelar",
+    "Nova empresa: Cancelar fecha o modal e descarta o que foi digitado",
+    "Editar empresa: Cancelar pede o fechamento do modal"
+   ]
+  },
   "src/components/lux/__tests__/CompanyFilters.test.tsx": {
    "path": "src/components/lux/__tests__/CompanyFilters.test.tsx",
-   "lines": 158,
+   "lines": 162,
    "is_test": true,
    "tests": [
     "CompanyFilters — P0 Mobile Collapsible",
@@ -137546,6 +137689,7 @@
     "calls onClearAll when clear button clicked",
     "hides filter content on mobile by default",
     "expands filter content on mobile when toggle clicked",
+    "abre e fecha os filtros pelo botão quando a largura não é de celular",
     "has sticky positioning",
     "renders with fixed width on desktop (lg:w-60)"
    ]
@@ -137584,7 +137728,7 @@
   },
   "src/components/lux/__tests__/CompanyTable.integration.test.tsx": {
    "path": "src/components/lux/__tests__/CompanyTable.integration.test.tsx",
-   "lines": 115,
+   "lines": 124,
    "is_test": true,
    "params": [
     {
@@ -137610,7 +137754,8 @@
     "renderiza apenas uma janela de linhas, não a lista inteira",
     "mostra os primeiros itens no topo e esconde os itens distantes",
     "revela itens mais abaixo após rolar e recicla os do topo",
-    "mantém o container com altura total proporcional ao número de itens"
+    "mantém o container com altura total proporcional ao número de itens",
+    "mantém o cabeçalho fora da área onde as linhas são posicionadas, sem cobrir a primeira"
    ]
   },
   "src/components/lux/__tests__/CompanyTable.test.tsx": {
@@ -137771,12 +137916,13 @@
   },
   "src/components/lux/__tests__/DealsView.currency.test.tsx": {
    "path": "src/components/lux/__tests__/DealsView.currency.test.tsx",
-   "lines": 108,
+   "lines": 118,
    "is_test": true,
    "tests": [
     "DealsView — total por moeda (etapa 120)",
     "mostra um total rotulado por moeda, nunca a soma das duas",
     "mostra o total ponderado tambem por moeda",
+    "mantem cada rotulo no mesmo bloco do seu valor",
     "mantem um total unico quando todos os negocios estao na mesma moeda"
    ]
   },
@@ -137954,7 +138100,7 @@
   },
   "src/components/lux/__tests__/IntentSignalsPaginacao.test.tsx": {
    "path": "src/components/lux/__tests__/IntentSignalsPaginacao.test.tsx",
-   "lines": 122,
+   "lines": 141,
    "is_test": true,
    "calc_fns": [
     {
@@ -137966,7 +138112,9 @@
    "tests": [
     "feed de sinais de intenção (A-095)",
     "diz quantos sinais existem de verdade e oferece carregar o resto",
-    "com tudo na tela, nao oferece carregar mais"
+    "com tudo na tela, nao oferece carregar mais",
+    "textos da lista de sinais",
+    "descreve o grupo por extenso, sem símbolo corrompido"
    ]
   },
   "src/components/lux/__tests__/KeyboardShortcutsDialog.test.tsx": {
@@ -143633,7 +143781,7 @@
   },
   "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx": {
    "path": "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
-   "lines": 125,
+   "lines": 169,
    "exports": [
     "const ChecklistPrimeirosPassos"
    ],
@@ -143641,7 +143789,18 @@
     {
      "name": "CHAVE_DISPENSA",
      "value": "\"lux-checklist-primeiros-passos-dispensado\""
+    },
+    {
+     "name": "CHAVE_RECOLHIDO",
+     "value": "\"lux-checklist-primeiros-passos-recolhido\""
+    },
+    {
+     "name": "TELA_ESTREITA",
+     "value": "\"(max-width: 1023px)\""
     }
+   ],
+   "rule_comments": [
+    "Mesmo limite em que a barra inferior aparece (lg)."
    ]
   },
   "src/components/lux/onboarding/ConfettiEffect.tsx": {
@@ -143710,7 +143869,7 @@
   },
   "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx": {
    "path": "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
-   "lines": 92,
+   "lines": 124,
    "is_test": true,
    "params": [
     {
@@ -143724,7 +143883,10 @@
     "leva para a tela do passo ao clicar",
     "some quando todos os passos estão concluídos",
     "dispensa e não volta a aparecer nesta máquina",
-    "não renderiza enquanto carrega ou em erro"
+    "não renderiza enquanto carrega ou em erro",
+    "começa recolhido no Agente IA, para não cobrir o campo de mensagem",
+    "começa recolhido em tela abaixo de 1024 px",
+    "lembra a escolha de recolher"
    ]
   },
   "src/components/lux/organizations/ActivityHistory.tsx": {
@@ -155122,11 +155284,12 @@
   },
   "src/lib/__tests__/companyTimeline.test.ts": {
    "path": "src/lib/__tests__/companyTimeline.test.ts",
-   "lines": 138,
+   "lines": 150,
    "is_test": true,
    "tests": [
     "montarTimeline",
     "traduz os eventos de campanha e separa engajamento de envio",
+    "separa os trechos do detalhe com ponto médio",
     "ordena da mais recente para a mais antiga misturando fontes",
     "marca tarefa concluída e usa due_at quando existe",
     "mostra a variação de score com a origem do recálculo",
@@ -167281,15 +167444,18 @@
   },
   "supabase/functions/hubspot-sync/index.ts": {
    "path": "supabase/functions/hubspot-sync/index.ts",
-   "lines": 727,
+   "lines": 736,
+   "exports": [
+    "function puxarDoHubSpot"
+   ],
    "tables": [
     {
      "table": "companies",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "deals",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "organization_members",
@@ -167527,6 +167693,19 @@
     "coluna de mapeamento",
     "cria deals.hubspot_id",
     "impede dois negocios locais apontando para o mesmo negocio externo"
+   ]
+  },
+  "supabase/functions/hubspot-sync/__tests__/pull-sem-correspondente.test.ts": {
+   "path": "supabase/functions/hubspot-sync/__tests__/pull-sem-correspondente.test.ts",
+   "lines": 78,
+   "is_test": true,
+   "rule_comments": [
+    "nao pode ser contada como \"atualizada\"."
+   ],
+   "tests": [
+    "volta do HubSpot (E086)",
+    "separa empresa atualizada de empresa sem par no LUX",
+    "erro do banco conta como falha, nao como sem par"
    ]
   },
   "supabase/functions/hubspot-sync/__tests__/sync-automatico.test.ts": {
@@ -177846,10 +178025,46 @@
   }
  },
  "git": {
-  "sha": "250561384ed03b9ddd1e6f8b7f88be0ea64169c8",
+  "sha": "7f6da0b80c9ab1fe60ca0316f4aab1cee61acd81",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "7f6da0b",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(ui): resgata 16 correcoes de tela de 31/12 que ficaram fora da main (#1016)",
+    "files": [
+     "CHANGELOG.md",
+     "src/components/lux/AddCompanyDialog.tsx",
+     "src/components/lux/CampaignsView.tsx",
+     "src/components/lux/CompaniesView.tsx",
+     "src/components/lux/CompanyDetailModal.tsx",
+     "src/components/lux/CompanyFilters.tsx",
+     "src/components/lux/CompanyTable.tsx",
+     "src/components/lux/DealsView.tsx",
+     "src/components/lux/EditCompanyDialog.tsx",
+     "src/components/lux/IntentSignalsView.tsx",
+     "src/components/lux/NotificationsPanel.tsx",
+     "src/components/lux/__tests__/CampaignsView.test.tsx",
+     "src/components/lux/__tests__/CompanyDialogs.cancelar.test.tsx",
+     "src/components/lux/__tests__/CompanyFilters.test.tsx",
+     "src/components/lux/__tests__/CompanyTable.integration.test.tsx",
+     "src/components/lux/__tests__/DealsView.currency.test.tsx",
+     "src/components/lux/__tests__/IntentSignalsPaginacao.test.tsx",
+     "src/components/lux/monitoring/JobDetailsSheet.tsx",
+     "src/components/lux/onboarding/ChecklistPrimeirosPassos.tsx",
+     "src/components/lux/onboarding/__tests__/ChecklistPrimeirosPassos.test.tsx",
+     "src/components/lux/settings/CrmPanel.tsx",
+     "src/components/ui/tabs.tsx",
+     "src/index.css",
+     "src/lib/__tests__/companyTimeline.test.ts",
+     "src/lib/companyTimeline.ts",
+     "src/pages/Index.tsx",
+     "supabase/functions/hubspot-sync/__tests__/pull-sem-correspondente.test.ts",
+     "supabase/functions/hubspot-sync/index.ts"
+    ]
+   },
    {
     "sha": "2505613",
     "date": "2027-01-01",
@@ -178392,19 +178607,6 @@
      "src/lib/google-auth.ts",
      "src/lib/tecladoDeBotao.ts"
     ]
-   },
-   {
-    "sha": "4e5de31",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "feat(exportacao): todo download de planilha deixa rastro de quem baixou (E177/E090) (#965)",
-    "files": [
-     "CHANGELOG.md",
-     "src/lib/__tests__/registroDeExportacao.test.ts",
-     "src/lib/csv.ts",
-     "src/lib/exportAnalyticsXLSX.ts",
-     "src/lib/registroDeExportacao.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -178415,6 +178617,10 @@
    [
     "supabase/functions/workflow-engine/execucao.ts",
     4
+   ],
+   [
+    "src/components/lux/CompanyDetailModal.tsx",
+    3
    ],
    [
     "supabase/functions/prune-job-exports/index.ts",
@@ -178433,19 +178639,27 @@
     3
    ],
    [
+    "src/components/lux/CompaniesView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/CompanyFilters.tsx",
+    2
+   ],
+   [
+    "src/components/lux/settings/CrmPanel.tsx",
+    2
+   ],
+   [
+    "src/pages/Index.tsx",
+    2
+   ],
+   [
+    "supabase/functions/hubspot-sync/index.ts",
+    2
+   ],
+   [
     "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "src/lib/csv.ts",
-    2
-   ],
-   [
-    "src/lib/exportAnalyticsXLSX.ts",
-    2
-   ],
-   [
-    "src/lib/registroDeExportacao.ts",
     2
    ],
    [
@@ -178474,18 +178688,6 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
-    2
-   ],
-   [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    2
-   ],
-   [
-    "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
     2
    ]
   ]

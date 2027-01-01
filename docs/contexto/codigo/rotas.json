@@ -114,7 +114,6 @@
     "useInView",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useKeyboardShortcuts",
     "useLeadScoreModel",
     "useLeadScores",
@@ -133,6 +132,7 @@
     "useMessageChannels",
     "useMotionValue",
     "useMutation",
+    "useMutationState",
     "useMyOrganizations",
     "useNavigate",
     "useNavigationHistory",
@@ -308,7 +308,6 @@
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useKeyboardShortcuts",
     "useLeadScoreModel",
     "useLeadScores",
@@ -661,7 +660,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 447
+   "arquivos_puxados": 446
   },
   {
    "protegida": true,
@@ -1005,7 +1004,6 @@
     "useInView",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
@@ -1023,6 +1021,7 @@
     "useMessageChannels",
     "useMotionValue",
     "useMutation",
+    "useMutationState",
     "useMyOrganizations",
     "useNavigate",
     "useNavigationHistory",
@@ -1082,7 +1081,6 @@
     "useSortable",
     "useState",
     "useSurveys",
-    "useSyncExternalStore",
     "useTaskReminders",
     "useTheme",
     "useThemeColors",
@@ -1186,7 +1184,6 @@
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
@@ -1519,7 +1516,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 406
+   "arquivos_puxados": 405
   },
   {
    "protegida": false,
@@ -2641,7 +2638,6 @@
     "useInView",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
@@ -2659,6 +2655,7 @@
     "useMessageChannels",
     "useMotionValue",
     "useMutation",
+    "useMutationState",
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
@@ -2717,7 +2714,6 @@
     "useSortable",
     "useState",
     "useSurveys",
-    "useSyncExternalStore",
     "useTaskReminders",
     "useTheme",
     "useThemeColors",
@@ -2821,7 +2817,6 @@
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
@@ -3153,7 +3148,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 404
+   "arquivos_puxados": 403
   },
   {
    "id": "companies",
@@ -3246,7 +3241,6 @@
     "useInView",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
@@ -3264,6 +3258,7 @@
     "useMessageChannels",
     "useMotionValue",
     "useMutation",
+    "useMutationState",
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
@@ -3322,7 +3317,6 @@
     "useSortable",
     "useState",
     "useSurveys",
-    "useSyncExternalStore",
     "useTaskReminders",
     "useTheme",
     "useThemeColors",
@@ -3426,7 +3420,6 @@
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
@@ -3758,7 +3751,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 404
+   "arquivos_puxados": 403
   },
   {
    "id": "dashboard",
@@ -3851,7 +3844,6 @@
     "useInView",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
@@ -3869,6 +3861,7 @@
     "useMessageChannels",
     "useMotionValue",
     "useMutation",
+    "useMutationState",
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
@@ -3927,7 +3920,6 @@
     "useSortable",
     "useState",
     "useSurveys",
-    "useSyncExternalStore",
     "useTaskReminders",
     "useTheme",
     "useThemeColors",
@@ -4031,7 +4023,6 @@
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
@@ -4363,7 +4354,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 404
+   "arquivos_puxados": 403
   },
   {
    "id": "deals",
@@ -4707,7 +4698,6 @@
     "useInView",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
@@ -4725,6 +4715,7 @@
     "useMessageChannels",
     "useMotionValue",
     "useMutation",
+    "useMutationState",
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
@@ -4783,7 +4774,6 @@
     "useSortable",
     "useState",
     "useSurveys",
-    "useSyncExternalStore",
     "useTaskReminders",
     "useTheme",
     "useThemeColors",
@@ -4887,7 +4877,6 @@
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
@@ -5219,7 +5208,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 404
+   "arquivos_puxados": 403
   },
   {
    "id": "icp",
@@ -6512,7 +6501,6 @@
     "useInView",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
@@ -6530,6 +6518,7 @@
     "useMessageChannels",
     "useMotionValue",
     "useMutation",
+    "useMutationState",
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
@@ -6588,7 +6577,6 @@
     "useSortable",
     "useState",
     "useSurveys",
-    "useSyncExternalStore",
     "useTaskReminders",
     "useTheme",
     "useThemeColors",
@@ -6692,7 +6680,6 @@
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
@@ -7024,7 +7011,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 404
+   "arquivos_puxados": 403
   },
   {
    "id": "suppressions",
@@ -7186,7 +7173,6 @@
     "useInView",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
@@ -7204,6 +7190,7 @@
     "useMessageChannels",
     "useMotionValue",
     "useMutation",
+    "useMutationState",
     "useMyOrganizations",
     "useNavigationHistory",
     "useNextBestActions",
@@ -7262,7 +7249,6 @@
     "useSortable",
     "useState",
     "useSurveys",
-    "useSyncExternalStore",
     "useTaskReminders",
     "useTheme",
     "useThemeColors",
@@ -7366,7 +7352,6 @@
     "useICPConfig",
     "useIncidents",
     "useIpAllowlist",
-    "useIsMobile",
     "useLeadScoreModel",
     "useLeadScores",
     "useLeaderboard",
@@ -7698,7 +7683,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 404
+   "arquivos_puxados": 403
   }
  ],
  "menu": [

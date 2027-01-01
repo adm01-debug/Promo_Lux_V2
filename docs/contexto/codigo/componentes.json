@@ -89,7 +89,7 @@
     "AddCompanyDialog"
    ],
    "export_default": null,
-   "linhas": 355,
+   "linhas": 358,
    "dominio": "components/lux",
    "hooks_locais": [
     "useCnpjAutoEnrichSetting",
@@ -844,7 +844,7 @@
     "CampaignsView"
    ],
    "export_default": null,
-   "linhas": 658,
+   "linhas": 690,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",
@@ -856,6 +856,7 @@
     "useUnsavedChanges"
    ],
    "tabelas": [
+    "campaign_recipients",
     "campaigns"
    ],
    "edges": [
@@ -974,7 +975,7 @@
     "CompaniesView"
    ],
    "export_default": null,
-   "linhas": 746,
+   "linhas": 750,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAcaoDeAtalho",
@@ -1207,11 +1208,9 @@
     "CompanyFiltersState"
    ],
    "export_default": null,
-   "linhas": 347,
+   "linhas": 343,
    "dominio": "components/lux",
-   "hooks_locais": [
-    "useIsMobile"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -1290,7 +1289,7 @@
     "CompanyTable"
    ],
    "export_default": null,
-   "linhas": 228,
+   "linhas": 230,
    "dominio": "components/lux",
    "hooks_locais": [
     "useVirtualCompanies",
@@ -1530,7 +1529,7 @@
     "DealsView"
    ],
    "export_default": null,
-   "linhas": 253,
+   "linhas": 254,
    "dominio": "components/lux",
    "hooks_locais": [
     "useDealPredictions",
@@ -1581,7 +1580,7 @@
     "EditCompanyDialog"
    ],
    "export_default": null,
-   "linhas": 505,
+   "linhas": 508,
    "dominio": "components/lux",
    "hooks_locais": [
     "useResetOnChange",
@@ -3575,7 +3574,7 @@
     "ChecklistPrimeirosPassos"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 169,
    "dominio": "components/lux",
    "hooks_locais": [
     "useChecklistPrimeirosPassos"
