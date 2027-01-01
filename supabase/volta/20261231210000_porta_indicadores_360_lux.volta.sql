@@ -8,7 +8,7 @@
 -- fonte), o desfazer recusa em vez de apagar a chave: tire as chaves antes, de
 -- proposito. Nada de dado de negocio e tocado aqui.
 
-\\set ON_ERROR_STOP on
+\set ON_ERROR_STOP on
 BEGIN;
 
 DROP FUNCTION IF EXISTS public.indicadores_360_lux(text);
