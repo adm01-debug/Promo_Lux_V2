@@ -1784,11 +1784,11 @@
   {
    "arquivo": "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 83,
+   "linhas": 111,
    "testa": [
     "src/components/lux/monitoring/TentativasLoginPanel.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",

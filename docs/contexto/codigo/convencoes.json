@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(login): resgata paginacao do historico de tentativas de login (E193) (#1017)",
    "fix(ui): resgata 16 correcoes de tela de 31/12 que ficaram fora da main (#1016)",
    "fix(e108): registra registrar_exportacao no baseline da guarda de producao (#1014)",
    "fix(e110): trava de credito recusa sem teto e cobre a busca paga da Lusha (#1013)",
-   "feat(e503): executa o contrato de entrada nos handlers reais e separa o trafego de teste (#1012)",
-   "fix(e325): porta indicadores-360 do Lux sincronizada com a main e volta com ON_ERROR_STOP simples (#998)"
+   "feat(e503): executa o contrato de entrada nos handlers reais e separa o trafego de teste (#1012)"
   ]
  },
  "pr_template": null,

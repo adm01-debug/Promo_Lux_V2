@@ -3460,7 +3460,7 @@
     "TentativasLoginPanel"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 180,
    "dominio": "components/lux",
    "hooks_locais": [
     "useTentativasLogin"

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7f6da0b80c9ab1fe60ca0316f4aab1cee61acd81",
+  "commit": "1decb54c72195225733316d35775e1f2c212091c",
   "branch": "main",
-  "data_commit": "2027-01-01T18:00:57-03:00",
+  "data_commit": "2027-01-01T18:49:01-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "1decb54",
+    "data": "2027-01-01",
+    "assunto": "fix(login): resgata paginacao do historico de tentativas de login (E193) (#1017)"
+   },
    {
     "sha": "7f6da0b",
     "data": "2027-01-01",
@@ -126,18 +131,13 @@
     "sha": "a6c3cac",
     "data": "2026-12-31",
     "assunto": "fix(edge): automação busca o segmento e a cidade escolhidos no editor (#974)"
-   },
-   {
-    "sha": "5d23a2b",
-    "data": "2026-12-31",
-    "assunto": "ci(edge): avisa quando uma função publicada não inicia (#973)"
    }
   ],
-  "arquivos_mudados_7d": 924,
+  "arquivos_mudados_7d": 927,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1176
+    "mudancas": 1178
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 76
+    "mudancas": 77
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 76
+    "mudancas": 77
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2372,
   "arquivos_codigo": 1472,
-  "linhas_codigo": 232931,
+  "linhas_codigo": 232993,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -584,7 +584,7 @@
   },
   "src/components": {
    "arquivos": 524,
-   "linhas": 84541
+   "linhas": 84588
   },
   "src/contexts": {
    "arquivos": 10,
@@ -592,11 +592,11 @@
   },
   "src/hooks": {
    "arquivos": 181,
-   "linhas": 22300
+   "linhas": 22314
   },
   "src/integrations": {
    "arquivos": 24,
-   "linhas": 12906
+   "linhas": 12907
   },
   "src/lib": {
    "arquivos": 183,
@@ -638,7 +638,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 10211
+   "linhas": 10212
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

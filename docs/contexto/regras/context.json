@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7f6da0b80c9ab1fe60ca0316f4aab1cee61acd81",
+  "sha": "1decb54c72195225733316d35775e1f2c212091c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2027-01-01 21:01 UTC",
+  "generated_at": "2027-01-01 21:49 UTC",
   "files_total": 2397,
   "code_files": 2069,
-  "code_lines": 293489
+  "code_lines": 293551
  },
  "version": "1.3.2",
- "facts_hash": "9e73b7cf1c1c4759",
+ "facts_hash": "cd1500ae86e0447e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -50422,7 +50422,7 @@
   {
    "module": "src/components",
    "files": 524,
-   "lines": 84541,
+   "lines": 84588,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50684,7 +50684,7 @@
   {
    "module": "src/hooks",
    "files": 181,
-   "lines": 22300,
+   "lines": 22314,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -50933,7 +50933,7 @@
   {
    "module": "src/integrations",
    "files": 24,
-   "lines": 12906,
+   "lines": 12907,
    "tables": [
     "changelog_entries",
     "companies",
@@ -70860,6 +70860,11 @@
     "value": "\"scrape-worker-state\""
    },
    {
+    "file": "src/hooks/useTentativasLogin.ts",
+    "name": "TAMANHO_PAGINA_LOGINS",
+    "value": "200"
+   },
+   {
     "file": "src/hooks/useWorkflowRunEvents.ts",
     "name": "LIMITE_DE_EVENTOS",
     "value": "200"
@@ -85994,6 +85999,10 @@
    {
     "file": "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx",
     "name": "erro do servidor aparece como erro, não como lista vazia"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx",
+    "name": "histórico longo continua carregando de onde parou"
    },
    {
     "file": "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx",
@@ -143271,7 +143280,7 @@
   },
   "src/components/lux/monitoring/TentativasLoginPanel.tsx": {
    "path": "src/components/lux/monitoring/TentativasLoginPanel.tsx",
-   "lines": 161,
+   "lines": 180,
    "exports": [
     "function TentativasLoginPanel"
    ]
@@ -143691,12 +143700,13 @@
   },
   "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx",
-   "lines": 83,
+   "lines": 111,
    "is_test": true,
    "tests": [
     "TentativasLoginPanel (AU13)",
     "mostra quem tentou, o resultado e os totais do período",
     "erro do servidor aparece como erro, não como lista vazia",
+    "histórico longo continua carregando de onde parou",
     "não-administrador não vê nada"
    ]
   },
@@ -150448,11 +150458,12 @@
   },
   "src/hooks/useTentativasLogin.ts": {
    "path": "src/hooks/useTentativasLogin.ts",
-   "lines": 47,
+   "lines": 61,
    "exports": [
     "type ResultadoLogin",
     "type FiltroResultado",
     "interface TentativaLogin",
+    "const TAMANHO_PAGINA_LOGINS",
     "function useTentativasLogin"
    ],
    "rpc": [
@@ -150466,6 +150477,12 @@
     {
      "name": "FiltroResultado",
      "values": "todos | sucesso | falha | bloqueado"
+    }
+   ],
+   "params": [
+    {
+     "name": "TAMANHO_PAGINA_LOGINS",
+     "value": "200"
     }
    ],
    "hooks": [
@@ -151865,7 +151882,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 10211,
+   "lines": 10212,
    "exports": [
     "type Json",
     "type Database",
@@ -178025,10 +178042,23 @@
   }
  },
  "git": {
-  "sha": "7f6da0b80c9ab1fe60ca0316f4aab1cee61acd81",
+  "sha": "1decb54c72195225733316d35775e1f2c212091c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "1decb54",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(login): resgata paginacao do historico de tentativas de login (E193) (#1017)",
+    "files": [
+     "CHANGELOG.md",
+     "src/components/lux/monitoring/TentativasLoginPanel.tsx",
+     "src/components/lux/monitoring/__tests__/TentativasLoginPanel.test.tsx",
+     "src/hooks/useTentativasLogin.ts",
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "7f6da0b",
     "date": "2027-01-01",
@@ -178565,48 +178595,6 @@
      "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
      "supabase/functions/prune-job-exports/index.ts"
     ]
-   },
-   {
-    "sha": "9ded574",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(front): recupera correções de tela que ficaram fora da main (#967)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/GAPS-ENTERPRISE.md",
-     "docs/agentes/github-ci.md",
-     "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
-     "scripts/automation.config.json",
-     "scripts/check-perfil-ideal.sh",
-     "scripts/check-rastreio-campanha.sh",
-     "src/components/lux/CompaniesView.tsx",
-     "src/components/lux/CompanyDetailModal.tsx",
-     "src/components/lux/CompanyFilters.tsx",
-     "src/components/lux/__tests__/BlocosClicaveisAcessiveis.test.ts",
-     "src/components/lux/__tests__/CompaniesView.filtrosServidor.test.ts",
-     "src/components/lux/__tests__/CompanyDetailModal.actions.test.tsx",
-     "src/components/lux/__tests__/ContagemSemCnpj.test.tsx",
-     "src/components/lux/__tests__/CrmPanel.test.tsx",
-     "src/components/lux/__tests__/ErroVersusVazioDialogos.test.tsx",
-     "src/components/lux/__tests__/LimiteQualificado.test.tsx",
-     "src/components/lux/companies/companyListFilters.ts",
-     "src/components/lux/deals/DealDetailDrawer.tsx",
-     "src/components/lux/deals/LostReasonPromptDialog.tsx",
-     "src/components/lux/deals/LostReasonsDialog.tsx",
-     "src/components/lux/lusha/oraculo/BuscaDeDecisoresCard.tsx",
-     "src/components/lux/lusha/oraculo/PushProgressBar.tsx",
-     "src/components/lux/lusha/oraculo/ResultadosDoOraculoList.tsx",
-     "src/components/lux/settings/CrmPanel.tsx",
-     "src/components/lux/settings/crm-conectores.ts",
-     "src/contexts/ActiveOrgContext.tsx",
-     "src/hooks/__tests__/useICPConfigDuasAbas.test.tsx",
-     "src/hooks/useLostReasons.ts",
-     "src/lib/__tests__/acentosEmSrc.test.ts",
-     "src/lib/__tests__/tecladoDeBotao.test.ts",
-     "src/lib/demoData.ts",
-     "src/lib/google-auth.ts",
-     "src/lib/tecladoDeBotao.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -178619,7 +178607,7 @@
     4
    ],
    [
-    "src/components/lux/CompanyDetailModal.tsx",
+    "src/integrations/supabase/types.ts",
     3
    ],
    [
@@ -178639,15 +178627,7 @@
     3
    ],
    [
-    "src/components/lux/CompaniesView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/CompanyFilters.tsx",
-    2
-   ],
-   [
-    "src/components/lux/settings/CrmPanel.tsx",
+    "src/components/lux/CompanyDetailModal.tsx",
     2
    ],
    [
@@ -178656,10 +178636,6 @@
    ],
    [
     "supabase/functions/hubspot-sync/index.ts",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -178687,7 +178663,19 @@
     2
    ],
    [
-    "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
+    "src/components/lux/LushaIntelligenceView.tsx",
+    2
+   ],
+   [
+    "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/cnpj-enrich-worker/index.ts",
     2
    ]
   ]

@@ -3519,7 +3519,7 @@
    "hooks_exportados": [
     "useTentativasLogin"
    ],
-   "linhas": 47,
+   "linhas": 61,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [
@@ -3528,7 +3528,7 @@
    "edges": [],
    "hooks_internos": [
     "useActiveOrganization",
-    "useQuery"
+    "useInfiniteQuery"
    ],
    "canais_realtime": [],
    "usado_por": 1,

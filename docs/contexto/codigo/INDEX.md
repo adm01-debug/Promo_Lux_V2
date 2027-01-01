@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7f6da0b80c9ab1fe60ca0316f4aab1cee61acd81` (2027-01-01T18:00:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1decb54c72195225733316d35775e1f2c212091c` (2027-01-01T18:49:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2372 |
 | arquivos_codigo | 1472 |
-| linhas_codigo | 232931 |
+| linhas_codigo | 232993 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -302,16 +302,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:34, supabase/functions/_shared/__tests__/lusha-client.test.ts:37
 
 ## Grafo de código (graphify)
-- 14290 nós · 31459 arestas · 1328 comunidades · grafo do commit `7f6da0b8`
-- comunidades maiores: @tanstack/react-query (305), lucide-react (300), react (250), corsPara (191), cn (156), ref_https (150), framer-motion (146), gmaps-proxy/index.ts (137), oracle-search-decisors/index.ts (136), DataError (131), ref_node_fs (128), SettingsView.tsx (127)
+- 14291 nós · 31460 arestas · 1291 comunidades · grafo do commit `1decb54c`
+- comunidades maiores: lucide-react (238), button.tsx (219), @tanstack/react-query (175), cn (174), SettingsView.tsx (150), useAuth (141), ref_node_fs (139), CompaniesView.tsx (138), useActiveOrganization (125), DealsView.tsx (120), contrato.ts (117), vitest (116)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), getActiveOrgId() (src/integrations/supabase/withOrg.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (76)
+- CHANGELOG.md (77)
 - docs/auditoria-planejado/02-gaps-enterprise.md (39)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (34)
-- src/integrations/supabase/types.ts (24)
+- src/integrations/supabase/types.ts (25)
 - src/components/lux/CompanyDetailModal.tsx (17)
 - src/components/lux/LushaIntelligenceView.tsx (17)
 - docs/auditoria-planejado/01-funcionalidades-frontend.md (16)
@@ -407,7 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Documentos (raiz e docs/)
 - `AGENTS.md` — AGENTS.md — Promo Lux V2 (LUX IA) (207 linhas)
-- `CHANGELOG.md` — Changelog (226 linhas)
+- `CHANGELOG.md` — Changelog (227 linhas)
 - `CLAUDE.md` (2 linhas)
 - `CONTRIBUTING.md` — 📐 Guia de Contribuição — LUX IA (72 linhas)
 - `README.md` — LUX IA — Sistema de Prospecção B2B Inteligente (285 linhas)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2027-01-01 `1decb54` fix(login): resgata paginacao do historico de tentativas de login (E193) (#1017)
 - 2027-01-01 `7f6da0b` fix(ui): resgata 16 correcoes de tela de 31/12 que ficaram fora da main (#1016)
 - 2027-01-01 `2505613` fix(e108): registra registrar_exportacao no baseline da guarda de producao (#1014)
 - 2027-01-01 `e9d69e5` fix(e110): trava de credito recusa sem teto e cobre a busca paga da Lusha (#1013)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `e6b1e02` feat(edge): rotinas usam o erro unico e o log estruturado (E156) (#994)
 - 2026-12-31 `ec2d547` fix: trilha de auditoria do rls-tests aceita todo motivo devolvido (E171) (#987)
 - 2026-12-31 `cbd9ce4` fix: coletor de erro mascara dado pessoal antes de gravar (E325) (#988)
-- 2026-12-31 `bb20783` feat(e429): botão 'Não quero contato' revoga todas as finalidades de marketing (#986)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

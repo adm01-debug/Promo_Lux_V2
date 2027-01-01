@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7f6da0b80c` · branch `main` · 2027-01-01 21:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1decb54c72` · branch `main` · 2027-01-01 21:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2686,6 +2686,7 @@ _nenhum item encontrado_
 | `MAX_ATTEMPTS` | `3` | `src/hooks/useRevelarDecisor.ts` |
 | `CHAVE_ROTINAS_HTTP` | `"cron-http-resumo"` | `src/hooks/useRotinasHttp.ts` |
 | `CHAVE_TRABALHADORES` | `"scrape-worker-state"` | `src/hooks/useRotinasHttp.ts` |
+| `TAMANHO_PAGINA_LOGINS` | `200` | `src/hooks/useTentativasLogin.ts` |
 | `LIMITE_DE_EVENTOS` | `200` | `src/hooks/useWorkflowRunEvents.ts` |
 | `EVENTO` | `"lux:acao-de-atalho"` | `src/lib/acaoDeAtalho.ts` |
 | `LIMITE_REQUISICOES_POR_HORA` | `600` | `src/lib/apiRateLimit.ts` |
@@ -2910,8 +2911,7 @@ _nenhum item encontrado_
 | `TAMANHO_DA_PAGINA` | `200` | `supabase/functions/workflow-engine/agenda.ts` |
 | `MAX_PAGINAS` | `20` | `supabase/functions/workflow-engine/agenda.ts` |
 | `MAX_GATILHOS` | `10` | `supabase/functions/workflow-engine/eventos.ts` |
-| `MAX_DISPAROS_POR_EVENTO` | `10` | `supabase/functions/workflow-engine/eventos.ts` |
-| … +7 linhas — lista completa em `context.json` | | |
+| … +8 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3600,7 +3600,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4411 testes em 541 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4412 testes em 541 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
