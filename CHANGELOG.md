@@ -27,6 +27,8 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **Guarda diária de produção volta a passar (E108)**: `registrar_exportacao` (E177, SECURITY DEFINER com checagem `is_org_member`) faltava em `scripts/sql/security-definer-authenticated-baseline.txt` e fazia `check-security-definer.sh` reprovar a guarda diária de produção; a função usada pela tela `registrarExportacao.ts` passa a constar do baseline com o motivo.
+
 - **Teto mensal de consulta paga fecha sem teto (E110)**: `check_org_credit_budget` (TS) recusa organização sem teto cadastrado (403, fail-closed), `lusha-search` passa a conferir o teto antes de chamar a Lusha e registra o consumo no mesmo ledger (`search_contacts`).
 
 - **Contrato de entrada executado de verdade (E503)**: a bateria nova importa os manipuladores de 5 endpoints (banco falso, sem rede) e prova 400 `json_invalido` para JSON quebrado, 422 com `fields` para campo ausente e tipo errado, mesmo id no corpo, no cabeçalho e no log, pedidos em paralelo sem troca de id e `x-test: 1` gravado como `teste: true` no log (liberado no CORS); falha de validação passa a ir ao painel como 400/422 em vez de 500. PR #1012.
