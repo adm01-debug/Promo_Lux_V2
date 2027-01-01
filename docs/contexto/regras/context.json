@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e6b1e02b29c0806e6707c0f7a6fea32a668f23fa",
+  "sha": "316144983ed21ac8c26f6e10aa4021f0e3b10d70",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2027-01-01 00:40 UTC",
+  "generated_at": "2027-01-01 01:33 UTC",
   "files_total": 2380,
   "code_files": 2053,
-  "code_lines": 290914
+  "code_lines": 290836
  },
  "version": "1.3.2",
- "facts_hash": "39cb3925877a9a51",
+ "facts_hash": "79b793bda225b584",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -46287,7 +46287,7 @@
      "auth-rate-limit"
     ],
     "rpc_transitive": [],
-    "deps_count": 39
+    "deps_count": 37
    },
    {
     "path": "/survey/:token",
@@ -49983,7 +49983,7 @@
   {
    "module": "e2e",
    "files": 19,
-   "lines": 2589,
+   "lines": 2580,
    "tables": [
     "companies",
     "dlq_health_snapshots",
@@ -50287,7 +50287,7 @@
   {
    "module": "src/components",
    "files": 522,
-   "lines": 84208,
+   "lines": 84184,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50549,7 +50549,7 @@
   {
    "module": "src/hooks",
    "files": 179,
-   "lines": 22090,
+   "lines": 22045,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -59257,10 +59257,6 @@
    {
     "file": "src/hooks/useLoginForm.ts",
     "msg": "Email inválido"
-   },
-   {
-    "file": "src/hooks/useLoginForm.ts",
-    "msg": "Erro no cadastro"
    },
    {
     "file": "src/hooks/useLoginForm.ts",
@@ -80907,7 +80903,7 @@
    },
    {
     "file": "e2e/auth.spec.ts",
-    "name": "renders both Entrar and Criar Conta tabs"
+    "name": "nao oferece mais a aba Criar Conta e aponta o acesso pelo administrador"
    },
    {
     "file": "e2e/auth.spec.ts",
@@ -80915,11 +80911,7 @@
    },
    {
     "file": "e2e/auth.spec.ts",
-    "name": "switches to signup tab and shows password strength meter"
-   },
-   {
-    "file": "e2e/auth.spec.ts",
-    "name": "signup requires min 8 chars (HTML constraint)"
+    "name": "campo de cadastro nao existe mais na tela de login"
    },
    {
     "file": "e2e/auth.spec.ts",
@@ -81171,7 +81163,7 @@
    },
    {
     "file": "e2e/navigation.spec.ts",
-    "name": "switches between login and signup tabs"
+    "name": "formulario de login continua direto, sem aba de cadastro"
    },
    {
     "file": "e2e/navigation.spec.ts",
@@ -83231,7 +83223,7 @@
    },
    {
     "file": "src/components/lux/__tests__/DemoNotice.test.tsx",
-    "name": "explica qual área não tem demonstração e leva para criar conta"
+    "name": "explica qual área não tem demonstração e leva para entrar"
    },
    {
     "file": "src/components/lux/__tests__/DemoNotice.test.tsx",
@@ -84384,6 +84376,10 @@
    {
     "file": "src/components/lux/auth/__tests__/LoginCard.test.tsx",
     "name": "nao quebra quando a verificacao nao esta configurada"
+   },
+   {
+    "file": "src/components/lux/auth/__tests__/LoginCard.test.tsx",
+    "name": "nao oferece criar conta e manda pedir acesso ao administrador"
    },
    {
     "file": "src/components/lux/auth/__tests__/VerificacaoAntirrobo.test.tsx",
@@ -131603,7 +131599,7 @@
   },
   "e2e/auth.spec.ts": {
    "path": "e2e/auth.spec.ts",
-   "lines": 97,
+   "lines": 90,
    "is_test": true,
    "env": [
     "VITE_GOOGLE_LOGIN_ENABLED"
@@ -131615,10 +131611,9 @@
    "tests": [
     "Auth — Login Page",
     "renders login card with brand and core elements",
-    "renders both Entrar and Criar Conta tabs",
+    "nao oferece mais a aba Criar Conta e aponta o acesso pelo administrador",
     "toggles password visibility",
-    "switches to signup tab and shows password strength meter",
-    "signup requires min 8 chars (HTML constraint)",
+    "campo de cadastro nao existe mais na tela de login",
     "forgot password overlay opens and closes",
     "Google login button respects VITE_GOOGLE_LOGIN_ENABLED",
     "redirects unauthenticated users from protected routes to /login",
@@ -131967,7 +131962,7 @@
   },
   "e2e/navigation.spec.ts": {
    "path": "e2e/navigation.spec.ts",
-   "lines": 362,
+   "lines": 360,
    "is_test": true,
    "rule_comments": [
     "testável em modo demo — cobrimos aqui apenas o gate, que é o",
@@ -131990,7 +131985,7 @@
    "tests": [
     "Login Page",
     "renders login form with all elements",
-    "switches between login and signup tabs",
+    "formulario de login continua direto, sem aba de cadastro",
     "shows demo mode button",
     "shows validation error for empty email submit",
     "shows forgot password overlay",
@@ -135321,7 +135316,7 @@
   },
   "src/components/lux/DemoNotice.tsx": {
    "path": "src/components/lux/DemoNotice.tsx",
-   "lines": 65,
+   "lines": 66,
    "exports": [
     "const DemoNotice"
    ]
@@ -137275,7 +137270,7 @@
    "is_test": true,
    "tests": [
     "DemoNotice",
-    "explica qual área não tem demonstração e leva para criar conta",
+    "explica qual área não tem demonstração e leva para entrar",
     "oferece voltar ao painel quando o layout passa a navegação"
    ]
   },
@@ -138547,7 +138542,7 @@
   },
   "src/components/lux/auth/LoginCard.tsx": {
    "path": "src/components/lux/auth/LoginCard.tsx",
-   "lines": 227,
+   "lines": 188,
    "exports": [
     "function LoginCard"
    ],
@@ -138601,12 +138596,13 @@
   },
   "src/components/lux/auth/__tests__/LoginCard.test.tsx": {
    "path": "src/components/lux/auth/__tests__/LoginCard.test.tsx",
-   "lines": 47,
+   "lines": 61,
    "is_test": true,
    "tests": [
     "LoginCard (E109)",
     "mostra a verificacao antirrobo dentro do formulario de entrada",
-    "nao quebra quando a verificacao nao esta configurada"
+    "nao quebra quando a verificacao nao esta configurada",
+    "nao oferece criar conta e manda pedir acesso ao administrador"
    ]
   },
   "src/components/lux/auth/__tests__/VerificacaoAntirrobo.test.tsx": {
@@ -147584,7 +147580,7 @@
   },
   "src/hooks/useLoginForm.ts": {
    "path": "src/hooks/useLoginForm.ts",
-   "lines": 249,
+   "lines": 210,
    "exports": [
     "function useLoginForm"
    ],
@@ -147592,7 +147588,6 @@
     "Acesso bloqueado",
     "Dados inválidos",
     "Email inválido",
-    "Erro no cadastro",
     "Erro no login",
     "Segurança: Bloqueio Ativo",
     "Verificação de segurança em andamento"
@@ -150595,7 +150590,7 @@
   },
   "src/hooks/__tests__/useLoginForm.captcha.test.ts": {
    "path": "src/hooks/__tests__/useLoginForm.captcha.test.ts",
-   "lines": 107,
+   "lines": 101,
    "is_test": true,
    "tests": [
     "useLoginForm — verificação antirrobô (A-021)",
@@ -177138,10 +177133,30 @@
   }
  },
  "git": {
-  "sha": "e6b1e02b29c0806e6707c0f7a6fea32a668f23fa",
+  "sha": "316144983ed21ac8c26f6e10aa4021f0e3b10d70",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "3161449",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(e109): cadastro livre fechado; tela de criar conta sai (traz a main) (#996)",
+    "files": [
+     "CHANGELOG.md",
+     "e2e/auth.spec.ts",
+     "e2e/invite-accept.spec.ts",
+     "e2e/monitoring-navigation.spec.ts",
+     "e2e/navigation.spec.ts",
+     "src/components/lux/DemoNotice.tsx",
+     "src/components/lux/__tests__/DemoNotice.test.tsx",
+     "src/components/lux/auth/LoginCard.tsx",
+     "src/components/lux/auth/__tests__/LoginCard.test.tsx",
+     "src/hooks/__tests__/useLoginForm.captcha.test.ts",
+     "src/hooks/useLoginForm.ts",
+     "src/pages/Index.tsx"
+    ]
+   },
    {
     "sha": "e6b1e02",
     "date": "2026-12-31",
@@ -177733,18 +177748,6 @@
      ".github/workflows/db-migrations.yml",
      "CHANGELOG.md"
     ]
-   },
-   {
-    "sha": "9dc46bf",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "docs(garimpo): inventario da onda 1 nas 6 fontes + religa o dialogo de preferencias orfao (#953)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/garimpo/INVENTARIO.md",
-     "src/components/lux/LushaIntelligenceView.tsx",
-     "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -177759,10 +177762,6 @@
    [
     "scripts/automation.config.json",
     4
-   ],
-   [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    3
    ],
    [
     "supabase/functions/_shared/workflow-steps.ts",
@@ -177786,6 +177785,10 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    2
+   ],
+   [
+    "src/components/lux/LushaIntelligenceView.tsx",
     2
    ],
    [

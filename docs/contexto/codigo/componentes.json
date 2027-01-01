@@ -507,7 +507,7 @@
     "LoginCard"
    ],
    "export_default": null,
-   "linhas": 227,
+   "linhas": 188,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth"
@@ -558,7 +558,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -1551,7 +1551,7 @@
     "DemoNotice"
    ],
    "export_default": null,
-   "linhas": 65,
+   "linhas": 66,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -5258,7 +5258,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 14,
    "orfao": false
   },
   {

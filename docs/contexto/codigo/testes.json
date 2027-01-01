@@ -42,11 +42,11 @@
   {
    "arquivo": "e2e/auth.spec.ts",
    "tipo": "e2e",
-   "linhas": 97,
+   "linhas": 90,
    "testa": [
     "playwright-fixture.ts"
    ],
-   "casos": 10
+   "casos": 9
   },
   {
    "arquivo": "e2e/companies-crud.spec.ts",
@@ -150,7 +150,7 @@
   {
    "arquivo": "e2e/navigation.spec.ts",
    "tipo": "e2e",
-   "linhas": 362,
+   "linhas": 360,
    "testa": [
     "playwright-fixture.ts"
    ],
@@ -1220,11 +1220,11 @@
   {
    "arquivo": "src/components/lux/auth/__tests__/LoginCard.test.tsx",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 61,
    "testa": [
     "src/components/lux/auth/LoginCard.tsx"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/components/lux/auth/__tests__/VerificacaoAntirrobo.test.tsx",
@@ -2271,7 +2271,7 @@
   {
    "arquivo": "src/hooks/__tests__/useLoginForm.captcha.test.ts",
    "tipo": "unit",
-   "linhas": 107,
+   "linhas": 101,
    "testa": [
     "src/hooks/useLoginForm.ts"
    ],

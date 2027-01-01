@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e6b1e02b29c0806e6707c0f7a6fea32a668f23fa` (2026-12-31T21:39:52-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `316144983ed21ac8c26f6e10aa4021f0e3b10d70` (2026-12-31T22:32:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2355 |
 | arquivos_codigo | 1461 |
-| linhas_codigo | 230849 |
+| linhas_codigo | 230771 |
 | rotas | 17 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 24 |
@@ -302,13 +302,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:34, supabase/functions/_shared/__tests__/lusha-client.test.ts:37
 
 ## Grafo de código (graphify)
-- 14201 nós · 31231 arestas · 1270 comunidades · grafo do commit `e6b1e02b`
-- comunidades maiores: react (238), useActiveOrganization (198), corsPara (195), ref_https (152), badge.tsx (151), vitest (151), gmaps-proxy/index.ts (142), @tanstack/react-query (128), oracle-search-decisors/index.ts (122), NotificationsPanel.tsx (120), cn (116), SettingsView.tsx (96)
+- 14199 nós · 31223 arestas · 1263 comunidades · grafo do commit `31614498`
+- comunidades maiores: lucide-react (335), react (298), corsPara (215), useActiveOrganization (207), traduzirErroTecnico (188), ref_node_fs (170), input.tsx (161), vitest (151), cn (127), fetchComPrazo (126), ref_https (112), tooltip.tsx (105)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), getActiveOrgId() (src/integrations/supabase/withOrg.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- CHANGELOG.md (66)
+- CHANGELOG.md (67)
 - docs/auditoria-planejado/02-gaps-enterprise.md (40)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (34)
 - src/integrations/supabase/types.ts (22)
@@ -407,7 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Documentos (raiz e docs/)
 - `AGENTS.md` — AGENTS.md — Promo Lux V2 (LUX IA) (207 linhas)
-- `CHANGELOG.md` — Changelog (210 linhas)
+- `CHANGELOG.md` — Changelog (211 linhas)
 - `CLAUDE.md` (2 linhas)
 - `CONTRIBUTING.md` — 📐 Guia de Contribuição — LUX IA (72 linhas)
 - `README.md` — LUX IA — Sistema de Prospecção B2B Inteligente (285 linhas)
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2026-12-31 `3161449` fix(e109): cadastro livre fechado; tela de criar conta sai (traz a main) (#996)
 - 2026-12-31 `e6b1e02` feat(edge): rotinas usam o erro unico e o log estruturado (E156) (#994)
 - 2026-12-31 `ec2d547` fix: trilha de auditoria do rls-tests aceita todo motivo devolvido (E171) (#987)
 - 2026-12-31 `cbd9ce4` fix: coletor de erro mascara dado pessoal antes de gravar (E325) (#988)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `b6cfeb7` fix(ci): frescor compara so migrations e run superado termina vermelho (#975)
 - 2026-12-31 `a6c3cac` fix(edge): automação busca o segmento e a cidade escolhidos no editor (#974)
 - 2026-12-31 `5d23a2b` ci(edge): avisa quando uma função publicada não inicia (#973)
-- 2026-12-31 `d14c90c` fix(edge): busca feita por automação grava quantas empresas trouxe (#972)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

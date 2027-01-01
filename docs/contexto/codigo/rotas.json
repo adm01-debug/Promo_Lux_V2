@@ -1543,7 +1543,6 @@
     "useEffect",
     "useLoginForm",
     "useMFA",
-    "useMemo",
     "useNavigate",
     "useRateLimit",
     "useRef",
@@ -1572,7 +1571,7 @@
     "main",
     "separator"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 37
   },
   {
    "protegida": false,

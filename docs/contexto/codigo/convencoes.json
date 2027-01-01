@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e109): cadastro livre fechado; tela de criar conta sai (traz a main) (#996)",
    "feat(edge): rotinas usam o erro unico e o log estruturado (E156) (#994)",
    "fix: trilha de auditoria do rls-tests aceita todo motivo devolvido (E171) (#987)",
    "fix: coletor de erro mascara dado pessoal antes de gravar (E325) (#988)",
-   "feat(e429): botão 'Não quero contato' revoga todas as finalidades de marketing (#986)",
-   "fix: raspagem e CNPJa param de mostrar zero (E427) (#976)"
+   "feat(e429): botão 'Não quero contato' revoga todas as finalidades de marketing (#986)"
   ]
  },
  "pr_template": null,

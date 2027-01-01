@@ -1068,11 +1068,9 @@
    "src/components/lux/auth/ForgotPasswordOverlay.tsx",
    "src/components/lux/auth/GoogleLoginButton.tsx",
    "src/components/lux/auth/PasswordInput.tsx",
-   "src/components/lux/auth/PasswordStrengthMeter.tsx",
    "src/components/lux/auth/RateLimitWarning.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/separator.tsx",
-   "src/components/ui/tabs.tsx",
    "src/contexts/auth-context.ts"
   ],
   "src/components/lux/auth/MfaEnrollmentGate.tsx": [

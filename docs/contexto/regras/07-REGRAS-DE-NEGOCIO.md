@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e6b1e02b29` · branch `main` · 2027-01-01 00:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `316144983e` · branch `main` · 2027-01-01 01:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3553,7 +3553,7 @@ _nenhum item encontrado_
 | Não foi possível desfazer | `src/hooks/useDeals.ts` |
 | Não foi possível remover | `src/hooks/useDeals.ts` |
 | Não foi possível remover a tarefa | `src/hooks/useDeals.ts` |
-| … +235 linhas — lista completa em `context.json` | |
+| … +234 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3606,7 +3606,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/workflow-steps.test.ts` | 53 | passosDeAcao · ignora entradas invalidas e nao-array · traz os passos na ordem declarada · resolverTemplate … |
 | `scripts/maintenance/maintenance.unit.mjs` | 44 | CLI e config desconhecidas falham fechadas · tsconfig vazio impede doctor saudável · trava atômica impede segundo executor · timeout mata grupo de subprocessos e distingue resultado … |
 | `supabase/functions/_shared/__tests__/contrato.test.ts` | 42 | caminhoDoCampo · valorNoCaminho · acha chave presente mesmo com valor falso · distingue ausente de presente-com-undefined … |
-| `e2e/navigation.spec.ts` | 40 | Login Page · renders login form with all elements · switches between login and signup tabs · shows demo mode button … |
+| `e2e/navigation.spec.ts` | 40 | Login Page · renders login form with all elements · formulario de login continua direto, sem aba de cadastro · shows demo mode button … |
 | `src/lib/dlq/__tests__/aggregations.test.ts` | 39 | filterByPeriod · retorna tudo quando period é null · filtra por janela de 24h · filtra por janela de 7 dias … |
 | `scripts/ci/lint-ratchet.unit.mjs` | 36 | ignora artefatos gerados de coverage no comando do ESLint · baseline e deterministico e aceita o mesmo relatorio · bloqueia troca de uma ocorrencia antiga por outra com a mesma contagem · bloqueia codigo diferente no mesmo local com a mesma regra e mensagem … |
 | `scripts/automation.unit.mjs` | 33 | fixture · doctor static le workflow com fim de linha CRLF sem falso positivo · doctor static verifica alias, arquivos, eventos e run real sem ativar Git · doctor bloqueia script novo órfão e legado catch-all ou sem justificativa … |
@@ -3692,7 +3692,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/exportCSV.test.ts` | 12 | sanitizeCell · prefixes formula injection with a quote · does not corrupt legitimate negative numbers · still blocks a non-numeric string that merely starts with - … |
 | `src/lib/__tests__/mensagensDeErro.test.ts` | 12 | tradução de erro técnico · traduz as recusas mais comuns do banco · recusa de segundo fator usa o mesmo aviso do portão de cadastro · traduz falta de permissão sem citar tabela nem política … |
 | `supabase/functions/workflow-engine/__tests__/agenda.test.ts` | 12 | janela do workflow · sem schedule_minutes no config usa 6 horas · schedule_minutes 0 e manual · respeita o valor configurado e descarta valores invalidos … |
-| `e2e/auth.spec.ts` | 11 | Auth — Login Page · renders login card with brand and core elements · renders both Entrar and Criar Conta tabs · toggles password visibility … |
 | `e2e/rls-guarantees.spec.ts` | 11 | RLS — leitura anônima bloqueada em tabelas multi-tenant · anon não lê linhas de  · RLS — leitura anônima bloqueada em tabelas isentas sensíveis · anon não lê linhas de  … |
 | `src/components/lux/__tests__/MapFilters.test.tsx` | 11 | MapFilters · renders search input and filter count · displays IPC score label with current value · calls onSearchChange when typing … |
 | `src/hooks/__tests__/useOrgCreditBudget.test.ts` | 11 | parseOrgCreditBudget · lê a linha da RPC (array de uma linha) · organização sem teto: consumo continua visível, teto não · resposta vazia ou inválida vira  … |
@@ -3709,6 +3708,7 @@ _nenhum item encontrado_
 | `supabase/functions/campaign-dispatch/__tests__/envio.test.ts` | 11 | enviarEtapa — reserva antes do envio (A-132) · duas execucoes sobre a mesma reserva enviam uma vez so · a reserva e confirmada como  · enviarEtapa — provedor recusa e nova tentativa (Q03-061) … |
 | `supabase/functions/lusha-reveal/__tests__/resposta-da-lusha.test.ts` | 11 | contrato da resposta da Lusha (V2 Person) · mapeia a resposta completa de um decisor · contato com erro entra na lista só com o motivo, sem derrubar os outros · erro só com código usa o código; erro vazio vira reveal_failed … |
 | `supabase/functions/webhook-dispatcher/__tests__/decisao-pos-resposta.test.ts` | 11 | webhook-dispatcher: decisão depois da resposta · 200 encerra como entregue · %i desiste na primeira, sem abrir o disjuntor · 429 tenta de novo com o dobro da espera (5 min em vez de 1) … |
+| `e2e/auth.spec.ts` | 10 | Auth — Login Page · renders login card with brand and core elements · nao oferece mais a aba Criar Conta e aponta o acesso pelo administrador · toggles password visibility … |
 | `scripts/inventario/crons.unit.mjs` | 10 | le cron.schedule escrito em varias linhas (o falso negativo da auditoria) · ignora cron.schedule citado em comentario · resolve unschedule por variavel a partir do predicado jobname · resolve unschedule em laco com jobname in (...) … |
 | `src/components/lux/__tests__/ErroVersusVazioTelas.test.tsx` | 10 | telas de lista mostram falha em vez de vazio (A-096 / etapa 46) · lixeira: falha do banco aparece no lugar do spinner · lixeira: o aviso oferece tentar de novo · chaves de API: erro n?o deixa a tela como se n?o houvesse chave … |
 | `src/components/lux/lusha/StatusBadge.test.tsx` | 10 | StatusBadge — contrato visual (R34) · renderiza status  · cobre exatamente as 9 chaves conhecidas do map · agrupa todos os estados error* sob label  … |

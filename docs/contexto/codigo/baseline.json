@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e6b1e02b29c0806e6707c0f7a6fea32a668f23fa",
+  "commit": "316144983ed21ac8c26f6e10aa4021f0e3b10d70",
   "branch": "main",
-  "data_commit": "2026-12-31T21:39:52-03:00",
+  "data_commit": "2026-12-31T22:32:49-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "3161449",
+    "data": "2026-12-31",
+    "assunto": "fix(e109): cadastro livre fechado; tela de criar conta sai (traz a main) (#996)"
+   },
    {
     "sha": "e6b1e02",
     "data": "2026-12-31",
@@ -126,38 +131,33 @@
     "sha": "fe5c48b",
     "data": "2026-12-31",
     "assunto": "feat(db): proibe registro sem empresa dona (E022/A-024) com guard de CI (#960)"
-   },
-   {
-    "sha": "53985a5",
-    "data": "2026-12-31",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#959)"
    }
   ],
-  "arquivos_mudados_7d": 923,
+  "arquivos_mudados_7d": 928,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1146
+    "mudancas": 1150
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 312
+    "mudancas": 310
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 81
+    "mudancas": 82
    },
    {
     "pasta": "src/lib/__tests__",
     "mudancas": 75
    },
    {
-    "pasta": "src/integrations/supabase",
+    "pasta": "CHANGELOG.md",
     "mudancas": 67
    },
    {
-    "pasta": "CHANGELOG.md",
-    "mudancas": 66
+    "pasta": "src/integrations/supabase",
+    "mudancas": 67
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 66
+    "mudancas": 67
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2355,
   "arquivos_codigo": 1461,
-  "linhas_codigo": 230849,
+  "linhas_codigo": 230771,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -348,7 +348,7 @@
   },
   "e2e/auth.spec.ts": {
    "arquivos": 1,
-   "linhas": 97
+   "linhas": 90
   },
   "e2e/companies-crud.spec.ts": {
    "arquivos": 1,
@@ -392,7 +392,7 @@
   },
   "e2e/navigation.spec.ts": {
    "arquivos": 1,
-   "linhas": 362
+   "linhas": 360
   },
   "e2e/oracle-v2.spec.ts": {
    "arquivos": 1,
@@ -580,7 +580,7 @@
   },
   "src/components": {
    "arquivos": 522,
-   "linhas": 84208
+   "linhas": 84184
   },
   "src/contexts": {
    "arquivos": 10,
@@ -588,7 +588,7 @@
   },
   "src/hooks": {
    "arquivos": 179,
-   "linhas": 22090
+   "linhas": 22045
   },
   "src/integrations": {
    "arquivos": 24,
