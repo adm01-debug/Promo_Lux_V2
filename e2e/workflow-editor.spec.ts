@@ -36,14 +36,18 @@ type PassoEnviado = { id: string; type: string; label: string; config: Record<st
  */
 async function abrirWorkflows(page: Page, opcoes: { travado?: boolean } = {}) {
   const enviados: PassoEnviado[][] = [];
-  await mockSessaoLogada(page, SUPABASE_URL);
   await page.addInitScript((org) => {
     localStorage.setItem("lux:active-org", org);
-    // O motor (create via edge) devolve o workflow salvo.
-    localStorage.setItem("lux-e2e-workflows", "[]");
   }, E2E_ORG_ID);
 
-  await page.route("**/functions/v1/workflow-engine*", async (route) => {
+  // A matriz de permissões vem do banco (useRolePermissions); o mock padrão
+  // devolve lista vazia e o app cai no mapa estático — admin pode criar.
+  // Antes da sessão de mentira: a rota registrada por último tem prioridade,
+  // e a da sessão responde 404 para /functions/ — sem esta, a lista falha e o
+  // cartão "Novo Workflow" (que depende da consulta) não aparece.
+  await mockSessaoLogada(page, SUPABASE_URL);
+
+  await page.route(/\/functions\/v1\/workflow-engine\?/, async (route) => {
     const acao = new URL(route.request().url()).searchParams.get("action");
     if (acao !== "create") {
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify([]) });
@@ -77,9 +81,13 @@ async function abrirWorkflows(page: Page, opcoes: { travado?: boolean } = {}) {
     });
   });
 
-  await page.goto("/");
-  await page.getByRole("button", { name: /Workflows/ }).first().click();
+  // Tela direto pela URL: o modo demonstração mostra outra tela para
+  // "Workflows" e o mock de sessão não devolve lista nenhuma.
+  await page.goto("/?view=workflows");
   await expect(page.getByText("Workflows de Automação")).toBeVisible({ timeout: 15_000 });
+  // "Novo Workflow" só aparece com a permissão resolvida (useCan): esperar o
+  // botão evita clicar antes de o papel da organização chegar.
+  await expect(page.getByRole("button", { name: /Novo Workflow/ })).toBeVisible({ timeout: 20_000 });
   return { enviados };
 }
 
