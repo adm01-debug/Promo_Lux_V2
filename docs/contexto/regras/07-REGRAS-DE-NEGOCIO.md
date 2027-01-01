@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2af304a650` · branch `main` · 2027-01-01 07:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c64a6df5a9` · branch `main` · 2027-01-01 12:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2629,7 +2629,6 @@ _nenhum item encontrado_
 | `MOUSE_RADIUS` | `120` | `src/components/lux/auth/FloatingParticles.tsx` |
 | `PAGE_SIZE` | `1000` | `src/components/lux/companies/ImportCompaniesDialog.tsx` |
 | `PAGE_SIZE` | `20` | `src/components/lux/integrations/EmailSyncHistorySheet.tsx` |
-| `MAX_UNREAD` | `99` | `src/components/lux/layout/MobileBottomNav.tsx` |
 | `MAX_BADGE` | `9` | `src/components/lux/layout/Sidebar.tsx` |
 | `PAGE_SIZE` | `10` | `src/components/lux/lusha/SessionsPanel.tsx` |
 | `DUPLICATE_WINDOW_MS` | `24` | `src/components/lux/lusha/historyUtils.ts` |
@@ -2673,7 +2672,6 @@ _nenhum item encontrado_
 | `INSTAGRAM_RESULTS_LIMIT` | `500` | `src/hooks/useInstagramResults.ts` |
 | `RECHECK_MS` | `60` | `src/hooks/useIpBlockedNotice.ts` |
 | `CHAVE_ANTIGA` | `"lusha-dm:notif-prefs:v1"` | `src/hooks/useLushaNotifPrefs.ts` |
-| `MAX_UNREAD` | `99` | `src/hooks/useNotificationCount.ts` |
 | `CHAVE_NOVIDADES_ADMIN` | `"admin-novidades"` | `src/hooks/useNovidadesAdmin.ts` |
 | `LIMITE_DE_NOVIDADES` | `50` | `src/hooks/useNovidadesAdmin.ts` |
 | `CHAVE_PAPEIS_GLOBAIS` | `"admin-papeis-globais"` | `src/hooks/usePapeisGlobais.ts` |
@@ -2908,7 +2906,9 @@ _nenhum item encontrado_
 | `MAX_DISPAROS_POR_EVENTO` | `10` | `supabase/functions/workflow-engine/eventos.ts` |
 | `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/workflow-engine/execucao.ts` |
 | `LIMIAR_QUALIFICADO_PADRAO` | `60` | `supabase/functions/workflow-engine/execucao.ts` |
-| … +5 linhas — lista completa em `context.json` | | |
+| `DIAS_SEM_REPETIR_EMAIL` | `30` | `supabase/functions/workflow-engine/execucao.ts` |
+| `LOTE_DE_CONSULTA` | `100` | `supabase/functions/workflow-engine/execucao.ts` |
+| … +3 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3597,7 +3597,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4358 testes em 533 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4374 testes em 536 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3845,6 +3845,7 @@ _nenhum item encontrado_
 | `supabase/functions/workflow-engine/__tests__/aviso-de-automacao-por-email.test.ts` | 7 | aviso de automação chega pelo canal escolhido (A-078) · ${nome}: lê todos os canais ligados, não só um · ${nome}: trata o canal e-mail com transporte de verdade · ${nome}: trata o canal push chamando o transporte que existe … |
 | `supabase/functions/workflow-engine/__tests__/historico-de-nota.test.ts` | 7 | historico de nota ipc · o recalculo manual grava com origem recalculo · o motor grava com origem workflow · os dois guardam a nota anterior e a nova, nao so a nova … |
 | `e2e/mobile-screens.spec.ts` | 6 | Celular — telas principais · painel inicial mostra o bloco de visao geral no celular · lista de empresas cabe na largura do celular sem rolagem horizontal · lista de empresas troca os botoes por menu de acoes no celular … |
+| `e2e/workflow-editor.spec.ts` | 6 | E393 — editor de passos do Workflow · sem passos, não deixa criar · os nove tipos de passo entram na ordem escolhida e liberam a criação · o que a tela monta chega inteiro na criação … |
 | `src/components/automation/__tests__/WorkflowEditor.filtro.test.tsx` | 6 | WorkflowEditor — configuracao do passo de filtro · mostra campo, operador e valor para o passo filter · guarda no passo filter o valor digitado · filtro por resposta troca operador e valor por uma escolha simples … |
 | `src/components/automation/__tests__/WorkflowEditor.ordem.test.tsx` | 6 | WorkflowEditor — reordenar passos (E102) · mostra alça de arraste para cada passo quando editável · não mostra alça em modo somente leitura · os botões subir e descer continuam mudando a ordem salva … |
 | `src/components/lux/__tests__/AppBreadcrumbs.avancar.test.tsx` | 6 | AppBreadcrumbs - avançar (F30) · sem histórico para frente não mostra o botão Avançar · com histórico para frente mostra o botão e dispara onGoForward · Alt+ArrowRight dispara onGoForward quando há histórico para frente … |
@@ -3865,6 +3866,7 @@ _nenhum item encontrado_
 | `src/components/lux/settings/__tests__/AvatarUploader.test.tsx` | 6 | AvatarUploader (F25) · manda a imagem para a edge function e grava a URL devolvida no perfil · recusa formato fora da lista sem chamar a funcao · recusa arquivo acima de 2 MB … |
 | `src/hooks/__tests__/desfazerTarefa.test.ts` | 6 | tarefaParaReinserir · devolve a tarefa com tudo o que a pessoa preencheu · nao manda id nem created_at: quem gera é o banco · tarefa concluida volta concluida, com a data original … |
 | `src/hooks/__tests__/useDemoDealData.test.ts` | 6 | negocios no modo demonstracao · lista o historico de exemplo sem exigir sessao · negocio sem historico de exemplo devolve lista vazia, nao undefined · adicionar atividade na demonstracao nao grava no banco e aparece na sessao … |
+| `src/hooks/__tests__/useNotificationCount.teto.test.ts` | 6 | useNotificationCount conta não lidas sem saturar no teto (E393) · com 193 não lidas o número exato chega ao sino (não trava em 100) · zero não lidas devolve 0 · erro do banco propaga (não vira zero silencioso) … |
 | `src/hooks/__tests__/useScrapeQueueJobs.test.ts` | 6 | useScrapeQueueJobs · usa o prefixo que o realtime de scrape_jobs invalida · nao consulta quando nenhuma tarefa tem job ligado · deduplica e ordena os ids para a chave nao variar com a ordem da fila … |
 | `src/hooks/__tests__/useSidebarState.test.ts` | 6 | useSidebarState · starts expanded by default · toggles collapse state · persists collapsed state to localStorage … |
 | `src/hooks/__tests__/useWorkspaceActivity.test.ts` | 6 | classificaAtividade (A-105) · convite criado vira  · revogação é lida pela virada de revoked · aceite é lido pelo accepted_at que apareceu … |
@@ -3899,9 +3901,7 @@ _nenhum item encontrado_
 | `supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts` | 6 | gmaps-proxy: trace_id correlacionado · importa o leitor de trace da requisicao · nao gera trace novo ignorando o recebido · usa o trace da requisicao e so gera quando falta … |
 | `supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts` | 6 | qa-ingest-run: idempotencia da ingestao · grava com a chave natural da execucao · usa upsert com conflito em run_key em vez de insert cego · deduplica chaves repetidas no mesmo corpo … |
 | `supabase/functions/reaper-alerts/__tests__/aviso-organizacao.test.ts` | 6 | reaper-alerts: aviso do sino com a organizacao do admin (E111) · grava o aviso com a organizacao resolvida e pula admin sem organizacao · sla-alerts: aviso do sino com a organizacao do admin (E111) · grava o aviso com a organizacao resolvida e pula admin sem organizacao … |
-| `supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts` | 6 | contador de resultados da busca · grava em results_count quantas empresas a busca trouxe · o que a busca procura · usa as palavras-chave e a cidade gravadas no passo pelo editor … |
-| `supabase/functions/workflow-engine/__tests__/eventos.test.ts` | 6 | normalizarGatilhos devolve vazio sem triggers no config · normalizarGatilhos descarta evento desconhecido e filtro malformado vira {} · normalizarGatilhos deduplica e respeita o teto · gatilhoCasa: filtro vazio casa, filtro com chave exige valor igual … |
-| … +233 linhas — lista completa em `context.json` | | |
+| … +236 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4129,7 +4129,7 @@ _nenhum item encontrado_
 | - `actor_id` must be present and equal to `old_data.user_id` (not merely | `src/hooks/useMembershipAuditLog.ts` |
 | nova aba, mas nada ficava gravado: o negocio continuava "sem contato" e a | `src/hooks/useNextBestActions.ts` |
 | Registrar o toque e' util, nao pode travar a abordagem: o aviso aparece | `src/hooks/useNextBestActions.ts` |
-| então basta contar até MAX_UNREAD + 1 via limit — index-only scan. | `src/hooks/useNotificationCount.ts` |
+| Contagem exata: `limit(100)` travava em 100 com 193 não lidas e o | `src/hooks/useNotificationCount.ts` |
 | * Lista snapshots de validação OAuth da organização ativa. | `src/hooks/useOAuthSandboxSnapshots.ts` |
 | * true somente quando TODOS os serviços, inclusive o opcional linkedin, estão prontos. */ | `src/hooks/useOracleV2.ts` |
 | HTTP 429 do rate-limit por organização vem com Retry-After em segundos. | `src/hooks/useOracleV2.ts` |

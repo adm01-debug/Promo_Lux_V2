@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2af304a65035b5c30419f4ec27d9273c9acd43df",
+  "sha": "c64a6df5a94668211adca61f260855bc539f48b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2027-01-01 07:13 UTC",
-  "files_total": 2382,
-  "code_files": 2055,
-  "code_lines": 291084
+  "generated_at": "2027-01-01 12:24 UTC",
+  "files_total": 2385,
+  "code_files": 2058,
+  "code_lines": 291487
  },
  "version": "1.3.2",
- "facts_hash": "e25d65c3137d8dc8",
+ "facts_hash": "7d8449d7dc6c5ac4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,9 +306,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 915,
+   ".ts": 917,
    ".sql": 588,
-   ".tsx": 502,
+   ".tsx": 503,
    ".mjs": 37,
    ".py": 7,
    ".js": 5,
@@ -46113,7 +46113,7 @@
      "sistema_saude_atual",
      "transferir_propriedade"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -48942,7 +48942,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 522,
+  "components_count": 523,
   "hooks": [
    {
     "name": "useContacts",
@@ -49982,8 +49982,8 @@
   },
   {
    "module": "e2e",
-   "files": 19,
-   "lines": 2580,
+   "files": 20,
+   "lines": 2826,
    "tables": [
     "companies",
     "dlq_health_snapshots",
@@ -50029,6 +50029,7 @@
     "e2e/oracle-v2.spec.ts",
     "e2e/protected-navigation.spec.ts",
     "e2e/rls-guarantees.spec.ts",
+    "e2e/workflow-editor.spec.ts",
     "e2e/helpers/auth.ts",
     "e2e/helpers/lushaMocks.ts",
     "e2e/helpers/selectors.ts",
@@ -50286,8 +50287,8 @@
   },
   {
    "module": "src/components",
-   "files": 522,
-   "lines": 84184,
+   "files": 523,
+   "lines": 84228,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50548,8 +50549,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 180,
-   "lines": 22182,
+   "files": 181,
+   "lines": 22295,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -52520,7 +52521,6 @@
    "notifications": {
     "select": [
      "src/components/lux/NotificationsPanel.tsx",
-     "src/components/lux/layout/MobileBottomNav.tsx",
      "src/hooks/useDashboardData.ts",
      "src/hooks/useNotificationCount.ts"
     ],
@@ -60756,7 +60756,7 @@
    },
    {
     "file": "src/hooks/useNotificationCount.ts",
-    "text": "então basta contar até MAX_UNREAD + 1 via limit — index-only scan."
+    "text": "Contagem exata: `limit(100)` travava em 100 com 193 não lidas e o"
    },
    {
     "file": "src/hooks/useOAuthSandboxSnapshots.ts",
@@ -70382,11 +70382,6 @@
     "value": "20"
    },
    {
-    "file": "src/components/lux/layout/MobileBottomNav.tsx",
-    "name": "MAX_UNREAD",
-    "value": "99"
-   },
-   {
     "file": "src/components/lux/layout/Sidebar.tsx",
     "name": "MAX_BADGE",
     "value": "9"
@@ -70600,11 +70595,6 @@
     "file": "src/hooks/useLushaNotifPrefs.ts",
     "name": "CHAVE_ANTIGA",
     "value": "\"lusha-dm:notif-prefs:v1\""
-   },
-   {
-    "file": "src/hooks/useNotificationCount.ts",
-    "name": "MAX_UNREAD",
-    "value": "99"
    },
    {
     "file": "src/hooks/useNovidadesAdmin.ts",
@@ -81406,6 +81396,30 @@
     "name": "um usuário autenticado consulta suas próprias empresas sem erro de permissão"
    },
    {
+    "file": "e2e/workflow-editor.spec.ts",
+    "name": "E393 — editor de passos do Workflow"
+   },
+   {
+    "file": "e2e/workflow-editor.spec.ts",
+    "name": "sem passos, não deixa criar"
+   },
+   {
+    "file": "e2e/workflow-editor.spec.ts",
+    "name": "os nove tipos de passo entram na ordem escolhida e liberam a criação"
+   },
+   {
+    "file": "e2e/workflow-editor.spec.ts",
+    "name": "o que a tela monta chega inteiro na criação"
+   },
+   {
+    "file": "e2e/workflow-editor.spec.ts",
+    "name": "mover e remover passos pela tela vai para a criação"
+   },
+   {
+    "file": "e2e/workflow-editor.spec.ts",
+    "name": "com o motor fora, a tela continua de pé e avisa o motivo"
+   },
+   {
     "file": "scripts/automation.unit.mjs",
     "name": "fixture"
    },
@@ -84742,6 +84756,22 @@
     "name": "Enter leva o texto digitado para a paleta de comandos"
    },
    {
+    "file": "src/components/lux/layout/__tests__/MobileBottomNav.contagem.test.tsx",
+    "name": "MobileBottomNav usa a mesma contagem do sino (E393)"
+   },
+   {
+    "file": "src/components/lux/layout/__tests__/MobileBottomNav.contagem.test.tsx",
+    "name": "com 0 não lidas não mostra badge"
+   },
+   {
+    "file": "src/components/lux/layout/__tests__/MobileBottomNav.contagem.test.tsx",
+    "name": "com 193 não lidas mostra 9+ (não 100 nem 99)"
+   },
+   {
+    "file": "src/components/lux/layout/__tests__/MobileBottomNav.contagem.test.tsx",
+    "name": "quando a contagem falha o badge some e o rótulo avisa indisponível"
+   },
+   {
     "file": "src/components/lux/layout/__tests__/Sidebar.test.tsx",
     "name": "Sidebar"
    },
@@ -87012,6 +87042,30 @@
    {
     "file": "src/hooks/__tests__/useNotificationCount.realtime.test.ts",
     "name": "remove o canal ao desmontar"
+   },
+   {
+    "file": "src/hooks/__tests__/useNotificationCount.teto.test.ts",
+    "name": "useNotificationCount conta não lidas sem saturar no teto (E393)"
+   },
+   {
+    "file": "src/hooks/__tests__/useNotificationCount.teto.test.ts",
+    "name": "com 193 não lidas o número exato chega ao sino (não trava em 100)"
+   },
+   {
+    "file": "src/hooks/__tests__/useNotificationCount.teto.test.ts",
+    "name": "zero não lidas devolve 0"
+   },
+   {
+    "file": "src/hooks/__tests__/useNotificationCount.teto.test.ts",
+    "name": "erro do banco propaga (não vira zero silencioso)"
+   },
+   {
+    "file": "src/hooks/__tests__/useNotificationCount.teto.test.ts",
+    "name": "avisa quando a contagem falha (badge da barra móvel não mente zero)"
+   },
+   {
+    "file": "src/hooks/__tests__/useNotificationCount.teto.test.ts",
+    "name": "mantém o polling de 30s e a espera pela organização ativa"
    },
    {
     "file": "src/hooks/__tests__/useNovidadesAdmin.test.tsx",
@@ -132160,6 +132214,32 @@
     "200"
    ]
   },
+  "e2e/workflow-editor.spec.ts": {
+   "path": "e2e/workflow-editor.spec.ts",
+   "lines": 246,
+   "is_test": true,
+   "rule_comments": [
+    "`travado` deixa a criação responder erro: a tela deve continuar abrindo a",
+    "\"Novo Workflow\" só aparece com a permissão resolvida (useCan): esperar o"
+   ],
+   "temporal": [
+    "await expect(page.getByRole(\"button\", { name: /Novo Workflow/ })).toBeVisible({ timeout: 20_000 });",
+    "await expect(page.getByText(\"Workflow criado!\", { exact: true }).first()).toBeVisible({ timeout: 10_000 });",
+    "await expect(page.getByText(\"Workflows de Automação\")).toBeVisible({ timeout: 15_000 });",
+    "await expect(page.getByText(/Erro/i).first()).toBeVisible({ timeout: 10_000 });"
+   ],
+   "tests": [
+    "E393 — editor de passos do Workflow",
+    "sem passos, não deixa criar",
+    "os nove tipos de passo entram na ordem escolhida e liberam a criação",
+    "o que a tela monta chega inteiro na criação",
+    "mover e remover passos pela tela vai para a criação",
+    "com o motor fora, a tela continua de pé e avisa o motivo"
+   ],
+   "side_effects": [
+    "notify"
+   ]
+  },
   "e2e/helpers/auth.ts": {
    "path": "e2e/helpers/auth.ts",
    "lines": 57,
@@ -134386,7 +134466,7 @@
   },
   "src/components/automation/WorkflowEditor.tsx": {
    "path": "src/components/automation/WorkflowEditor.tsx",
-   "lines": 786,
+   "lines": 785,
    "exports": [
     "type StepType",
     "interface WorkflowStep",
@@ -140070,27 +140150,9 @@
   },
   "src/components/lux/layout/MobileBottomNav.tsx": {
    "path": "src/components/lux/layout/MobileBottomNav.tsx",
-   "lines": 184,
+   "lines": 177,
    "exports": [
     "function MobileBottomNav"
-   ],
-   "tables": [
-    {
-     "table": "notifications",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "notifications": [
-     "id",
-     "read"
-    ]
-   },
-   "params": [
-    {
-     "name": "MAX_UNREAD",
-     "value": "99"
-    }
    ],
    "status_values": [
     {
@@ -140230,6 +140292,17 @@
     "renders search shortcut",
     "Header — busca do topo (A-090)",
     "Enter leva o texto digitado para a paleta de comandos"
+   ]
+  },
+  "src/components/lux/layout/__tests__/MobileBottomNav.contagem.test.tsx": {
+   "path": "src/components/lux/layout/__tests__/MobileBottomNav.contagem.test.tsx",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "MobileBottomNav usa a mesma contagem do sino (E393)",
+    "com 0 não lidas não mostra badge",
+    "com 193 não lidas mostra 9+ (não 100 nem 99)",
+    "quando a contagem falha o badge some e o rótulo avisa indisponível"
    ]
   },
   "src/components/lux/layout/__tests__/Sidebar.test.tsx": {
@@ -148031,7 +148104,7 @@
   },
   "src/hooks/useNotificationCount.ts": {
    "path": "src/hooks/useNotificationCount.ts",
-   "lines": 62,
+   "lines": 74,
    "exports": [
     "const useNotificationCount"
    ],
@@ -148050,14 +148123,8 @@
    "channels": [
     "private:${userId}:notifications:count"
    ],
-   "params": [
-    {
-     "name": "MAX_UNREAD",
-     "value": "99"
-    }
-   ],
    "rule_comments": [
-    "então basta contar até MAX_UNREAD + 1 via limit — index-only scan."
+    "Contagem exata: `limit(100)` travava em 100 com 193 não lidas e o"
    ],
    "hooks": [
     "useNotificationCount"
@@ -150722,6 +150789,22 @@
     "um aviso novo invalida a contagem do sino sem esperar o polling",
     "não assina canal privado sem usuário logado",
     "remove o canal ao desmontar"
+   ]
+  },
+  "src/hooks/__tests__/useNotificationCount.teto.test.ts": {
+   "path": "src/hooks/__tests__/useNotificationCount.teto.test.ts",
+   "lines": 101,
+   "is_test": true,
+   "rule_comments": [
+    "limit(n) devolve no máximo n linhas e não devolve count."
+   ],
+   "tests": [
+    "useNotificationCount conta não lidas sem saturar no teto (E393)",
+    "com 193 não lidas o número exato chega ao sino (não trava em 100)",
+    "zero não lidas devolve 0",
+    "erro do banco propaga (não vira zero silencioso)",
+    "avisa quando a contagem falha (badge da barra móvel não mente zero)",
+    "mantém o polling de 30s e a espera pela organização ativa"
    ]
   },
   "src/hooks/__tests__/useNovidadesAdmin.test.tsx": {
@@ -177229,10 +177312,26 @@
   }
  },
  "git": {
-  "sha": "2af304a65035b5c30419f4ec27d9273c9acd43df",
+  "sha": "c64a6df5a94668211adca61f260855bc539f48b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "c64a6df",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(e393): sino conta todas as nao lidas e barra movel usa a mesma contagem (#1009)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "CHANGELOG.md",
+     "e2e/workflow-editor.spec.ts",
+     "src/components/automation/WorkflowEditor.tsx",
+     "src/components/lux/layout/MobileBottomNav.tsx",
+     "src/components/lux/layout/__tests__/MobileBottomNav.contagem.test.tsx",
+     "src/hooks/__tests__/useNotificationCount.teto.test.ts",
+     "src/hooks/useNotificationCount.ts"
+    ]
+   },
    {
     "sha": "2af304a",
     "date": "2027-01-01",
@@ -177808,22 +177907,12 @@
      "graphify-out/GRAPH_REPORT.md",
      "graphify-out/manifest.json"
     ]
-   },
-   {
-    "sha": "68ba501",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "chore(deps): sobe @hookform/resolvers para o patch 7.0.41 (#957)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    23
+    24
    ],
    [
     "supabase/functions/workflow-engine/execucao.ts",
@@ -177844,6 +177933,18 @@
    [
     "docs/auditoria-branches-261231.md",
     3
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    "src/components/automation/WorkflowEditor.tsx",
+    2
+   ],
+   [
+    "src/hooks/useNotificationCount.ts",
+    2
    ],
    [
     "graphify-out/GRAPH_REPORT.md",
@@ -177887,18 +177988,6 @@
    ],
    [
     "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/cnpj-enrich-worker/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/error-report/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/gmaps-proxy/index.ts",
     2
    ]
   ]

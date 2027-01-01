@@ -2311,7 +2311,7 @@
    "hooks_exportados": [
     "useNotificationCount"
    ],
-   "linhas": 62,
+   "linhas": 74,
    "dominio": "hooks",
    "tabelas": [
     "notifications"
@@ -2329,11 +2329,12 @@
    "canais_realtime": [
     "private:${userId}:notifications:count"
    ],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/lux/layout/Header.tsx"
+    "src/components/lux/layout/Header.tsx",
+    "src/components/lux/layout/MobileBottomNav.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useNovidadesAdmin.ts",

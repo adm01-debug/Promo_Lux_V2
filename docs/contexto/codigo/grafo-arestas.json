@@ -1595,7 +1595,7 @@
   ],
   "src/components/lux/layout/MobileBottomNav.tsx": [
    "src/hooks/useNavigationHistory.ts",
-   "src/integrations/supabase/withOrg.ts",
+   "src/hooks/useNotificationCount.ts",
    "src/lib/utils.ts"
   ],
   "src/components/lux/layout/Sidebar.tsx": [
@@ -3247,6 +3247,7 @@
    "src/hooks/useOrganizations.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
+   "src/lib/consoleDeErro.ts",
    "src/lib/demoData.ts"
   ],
   "src/hooks/useNovidadesAdmin.ts": [

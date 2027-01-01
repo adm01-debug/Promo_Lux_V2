@@ -59,7 +59,7 @@
     "WorkflowStep"
    ],
    "export_default": null,
-   "linhas": 786,
+   "linhas": 785,
    "dominio": "components/automation",
    "hooks_locais": [],
    "tabelas": [],
@@ -2138,12 +2138,12 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 184,
+   "linhas": 177,
    "dominio": "components/lux",
-   "hooks_locais": [],
-   "tabelas": [
-    "notifications"
+   "hooks_locais": [
+    "useNotificationCount"
    ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false

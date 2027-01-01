@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2af304a65035b5c30419f4ec27d9273c9acd43df",
+  "commit": "c64a6df5a94668211adca61f260855bc539f48b2",
   "branch": "main",
-  "data_commit": "2027-01-01T06:34:09Z",
+  "data_commit": "2027-01-01T09:23:43-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "c64a6df",
+    "data": "2027-01-01",
+    "assunto": "fix(e393): sino conta todas as nao lidas e barra movel usa a mesma contagem (#1009)"
+   },
    {
     "sha": "2af304a",
     "data": "2027-01-01",
@@ -126,18 +131,13 @@
     "sha": "4e5de31",
     "data": "2026-12-31",
     "assunto": "feat(exportacao): todo download de planilha deixa rastro de quem baixou (E177/E090) (#965)"
-   },
-   {
-    "sha": "898e3d3",
-    "data": "2026-12-31",
-    "assunto": "fix(volta): desfazer do pacote #949 devolve o original de fato (banco antes x depois) (#961)"
    }
   ],
-  "arquivos_mudados_7d": 923,
+  "arquivos_mudados_7d": 907,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1150
+    "mudancas": 1152
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "pasta": "src/lib/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -234,16 +234,16 @@
     "mudancas": 14
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
     "arquivo": "src/components/lux/WorkflowsView.tsx",
     "mudancas": 12
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
    },
    {
     "arquivo": "src/components/automation/WorkflowEditor.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2357,
-  "arquivos_codigo": 1463,
-  "linhas_codigo": 231019,
+  "arquivos_total": 2360,
+  "arquivos_codigo": 1466,
+  "linhas_codigo": 231422,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 549,
+  "testes": 552,
   "workflows": 17,
   "scripts": 107,
   "docs_md": 171
@@ -405,6 +405,10 @@
   "e2e/rls-guarantees.spec.ts": {
    "arquivos": 1,
    "linhas": 123
+  },
+  "e2e/workflow-editor.spec.ts": {
+   "arquivos": 1,
+   "linhas": 246
   },
   "eslint.config.js": {
    "arquivos": 1,
@@ -579,16 +583,16 @@
    "linhas": 396
   },
   "src/components": {
-   "arquivos": 522,
-   "linhas": 84184
+   "arquivos": 523,
+   "linhas": 84228
   },
   "src/contexts": {
    "arquivos": 10,
    "linhas": 715
   },
   "src/hooks": {
-   "arquivos": 180,
-   "linhas": 22182
+   "arquivos": 181,
+   "linhas": 22295
   },
   "src/integrations": {
    "arquivos": 24,
@@ -702,7 +706,7 @@
   },
   {
    "arquivo": "src/components/automation/WorkflowEditor.tsx",
-   "linhas": 786
+   "linhas": 785
   },
   {
    "arquivo": "src/pages/Monitoring.tsx",
