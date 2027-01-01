@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 01:13 UTC
+
+- **functions** alterado (4): `public.advance_recipient_step(_recipient_id uuid, _next_step integer, _next_action_at timestamp with time zone, _completed boolean, _error text)`, `public.default_org_for_current_user()`, `public.has_org_role(_org_id uuid, _user_id uuid, _min_role app_role)`, `public.is_org_member(_org_id uuid, _user_id uuid)`
+
 ## 2026-12-31 17:40 UTC
 
 - **colunas** adicionado (7): `public.client_error_reports.codigo_http`, `public.client_error_reports.edge_function`, `public.client_error_reports.trace_id`, `public.cron_http_pedidos.created_at`, `public.cron_http_pedidos.jobid`, `public.cron_http_pedidos.jobname`, `public.cron_http_pedidos.request_id`
