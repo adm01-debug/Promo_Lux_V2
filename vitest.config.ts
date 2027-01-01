@@ -103,6 +103,24 @@ export default defineConfig({
                 "./supabase/functions/_shared/__tests__/_shims/deno-serve.ts",
               ),
             },
+            // E503: dois módulos de edge usam especificadores que o Deno
+            // resolve e o Node/vitest não (o runtime de tipos do Supabase e o
+            // pacote `web-push`). Em teste eles entram pelos shims — o código
+            // de produção não muda.
+            {
+              find: /^jsr:@supabase\/functions-js\/edge-runtime\.d\.ts$/,
+              replacement: path.resolve(
+                __dirname,
+                "./supabase/functions/_shared/__tests__/_shims/edge-runtime.ts",
+              ),
+            },
+            {
+              find: /^npm:web-push(@[\d.]+)?$/,
+              replacement: path.resolve(
+                __dirname,
+                "./supabase/functions/_shared/__tests__/_shims/web-push-falso.ts",
+              ),
+            },
           ],
         },
         test: {

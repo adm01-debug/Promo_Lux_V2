@@ -14,19 +14,19 @@ Deno.serve(async (req) => {
     return new Response('ok', { headers: corsPara(req) });
   }
   if (req.method !== 'POST') {
-    return json({ error: 'method_not_allowed' }, 405);
+    return json(req, { error: 'method_not_allowed' }, 405);
   }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
   const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
   if (!supabaseUrl || !anonKey || !serviceKey) {
-    return json({ error: 'server_misconfigured' }, 500);
+    return json(req, { error: 'server_misconfigured' }, 500);
   }
 
   const authHeader = req.headers.get('Authorization') ?? '';
   if (!authHeader.startsWith('Bearer ')) {
-    return json({ error: 'unauthorized' }, 401);
+    return json(req, { error: 'unauthorized' }, 401);
   }
 
   const userClient = createClient(supabaseUrl, anonKey, {
@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
   });
   const { data: userRes, error: userErr } = await userClient.auth.getUser();
   if (userErr || !userRes?.user) {
-    return json({ error: 'unauthorized' }, 401);
+    return json(req, { error: 'unauthorized' }, 401);
   }
   const userId = userRes.user.id;
 
@@ -54,10 +54,10 @@ Deno.serve(async (req) => {
     .maybeSingle();
   if (memberErr) {
     logErro("web-dlq-replay", "membership_check_failed", { motivo: memberErr instanceof Error ? memberErr.message : String(memberErr) });
-    return json({ error: 'membership_check_failed' }, 500);
+    return json(req, { error: 'membership_check_failed' }, 500);
   }
   if (!member) {
-    return json({ error: 'forbidden_org' }, 403);
+    return json(req, { error: 'forbidden_org' }, 403);
   }
 
   // Replay reenfileira scraping com custo de rede: só admin da org.
@@ -68,10 +68,10 @@ Deno.serve(async (req) => {
   });
   if (roleErr) {
     logErro("web-dlq-replay", "role_check_failed", { motivo: roleErr instanceof Error ? roleErr.message : String(roleErr) });
-    return json({ error: 'role_check_failed' }, 500);
+    return json(req, { error: 'role_check_failed' }, 500);
   }
   if (!isOrgAdmin) {
-    return json({ error: 'forbidden_role' }, 403);
+    return json(req, { error: 'forbidden_role' }, 403);
   }
 
   const { data, error } = await admin.rpc('replay_web_dead_letter_batch', {
@@ -93,10 +93,10 @@ Deno.serve(async (req) => {
     });
   }
 
-  return json({ ok: true, result: data }, 200);
+  return json(req, { ok: true, result: data }, 200);
 });
 
-function json(payload: unknown, status: number) {
+function json(req: Request, payload: unknown, status: number) {
   return new Response(JSON.stringify(payload), {
     status,
     headers: { ...corsPara(req), 'Content-Type': 'application/json' },
