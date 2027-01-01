@@ -1711,6 +1711,36 @@ export type Database = {
         }
         Relationships: []
       }
+      indicadores_360_chaves: {
+        Row: {
+          ativo: boolean
+          chave_hash: string
+          criado_em: string
+          empresa_id: string | null
+          expira_em: string | null
+          id: string
+          nome: string
+        }
+        Insert: {
+          ativo?: boolean
+          chave_hash: string
+          criado_em?: string
+          empresa_id?: string | null
+          expira_em?: string | null
+          id?: string
+          nome: string
+        }
+        Update: {
+          ativo?: boolean
+          chave_hash?: string
+          criado_em?: string
+          empresa_id?: string | null
+          expira_em?: string | null
+          id?: string
+          nome?: string
+        }
+        Relationships: []
+      }
       cnpj_enrich_cache: {
         Row: {
           cnpj: string
