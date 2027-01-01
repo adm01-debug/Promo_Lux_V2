@@ -5,6 +5,7 @@ import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "@/hooks/use-toast";
 import { sanitizeCell } from "@/lib/exportCSV";
 import { registrarExportacao } from "@/lib/registrarExportacao";
+import { avisarExportacaoDesligada, exportacaoLiberada } from "@/lib/registroDeExportacao";
 
 export interface AuditLogRow {
   id: string;
@@ -102,6 +103,10 @@ export function useAuditLogExport() {
 
   const download = useCallback(
     async (filters: AuditFilters, format: "ndjson" | "json" | "csv") => {
+      if (!exportacaoLiberada("audit-log")) {
+        avisarExportacaoDesligada();
+        return 0;
+      }
       setIsExporting(true);
       try {
         const rows = await fetchAll(filters);

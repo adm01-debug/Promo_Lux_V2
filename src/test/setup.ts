@@ -38,3 +38,8 @@ if (typeof prototipoDoElemento.hasPointerCapture !== "function") {
 if (typeof prototipoDoElemento.scrollIntoView !== "function") {
   prototipoDoElemento.scrollIntoView = () => {};
 }
+
+// E090: nos testes, a exportacao comeca LIBERADA (curinga "*") para que os
+// testes antigos de CSV/PDF exercitem o caminho do arquivo. O teste da trava
+// (registroDeExportacao.trava.test.ts) limpa a env antes do import.
+(import.meta.env as unknown as Record<string, string>).VITE_TELAS_EXPORTACAO_LIBERADAS = "*";

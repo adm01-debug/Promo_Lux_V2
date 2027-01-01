@@ -4342,6 +4342,9 @@ export type Database = {
       }
       job_exports: {
         Row: {
+          arquivado_em: string | null
+          arquivo_bytes: number | null
+          arquivo_objeto: string | null
           created_at: string | null
           file_url: string | null
           format: string
@@ -4352,6 +4355,9 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          arquivado_em?: string | null
+          arquivo_bytes?: number | null
+          arquivo_objeto?: string | null
           created_at?: string | null
           file_url?: string | null
           format: string
@@ -4362,6 +4368,9 @@ export type Database = {
           user_id: string
         }
         Update: {
+          arquivado_em?: string | null
+          arquivo_bytes?: number | null
+          arquivo_objeto?: string | null
           created_at?: string | null
           file_url?: string | null
           format?: string
