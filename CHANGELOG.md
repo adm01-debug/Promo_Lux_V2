@@ -28,6 +28,7 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **Historico de login paginado (E193)**: o painel de tentativas de login carrega 200 registros por vez e o botao "Carregar mais" continua de onde parou, alinhado a migration ja publicada `read_login_attempts` (`_deslocamento`). PR #1017.
 - **Correcoes de tela de 31/12 que ficaram fora da main**: recupera 16 correcoes feitas no fim do ano que nao entraram na main (abas da ficha, rolagem das abas, botoes e totais em celular/tablet, modais de empresa, tabela do dashboard, lixeira das notificacoes, rodape mobile, simbolos de sinais de intencao, confirmacao de disparo, filtros ate 1023 px e correspondencia HubSpot).
 
 - **Guarda diária de produção volta a passar (E108)**: `registrar_exportacao` (E177, SECURITY DEFINER com checagem `is_org_member`) faltava em `scripts/sql/security-definer-authenticated-baseline.txt` e fazia `check-security-definer.sh` reprovar a guarda diária de produção; a função usada pela tela `registrarExportacao.ts` passa a constar do baseline com o motivo.
