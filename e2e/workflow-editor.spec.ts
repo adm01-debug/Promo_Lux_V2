@@ -36,27 +36,20 @@ type PassoEnviado = { id: string; type: string; label: string; config: Record<st
  */
 async function abrirWorkflows(page: Page, opcoes: { travado?: boolean } = {}) {
   const enviados: PassoEnviado[][] = [];
-  page.on("requestfailed", (r) => console.log("[wf:reqfail]", r.method(), r.url().slice(0, 150), r.failure()?.errorText));
-  page.on("console", (m) => { if (m.type() === "error") console.log("[wf:console]", m.text().slice(0, 220)); });
-  page.on("response", (r) => { if (r.status() >= 400) console.log("[wf:resp]", r.status(), r.url().slice(0, 150)); });
   await page.addInitScript((org) => {
     localStorage.setItem("lux:active-org", org);
   }, E2E_ORG_ID);
 
   // A matriz de permissões vem do banco (useRolePermissions); o mock padrão
   // devolve lista vazia e o app cai no mapa estático — admin pode criar.
-  // Antes da sessão de mentira: a rota registrada por último tem prioridade,
-  // e a da sessão responde 404 para /functions/ — sem esta, a lista falha e o
-  // cartão "Novo Workflow" (que depende da consulta) não aparece.
+  // A rota registrada por último tem prioridade, e a da sessão responde 404
+  // para /functions/ — sem as rotas por base abaixo, a lista falha e o cartão
+  // "Novo Workflow" (que depende da consulta) não aparece.
   await mockSessaoLogada(page, SUPABASE_URL);
-  // No CI o bundle já fala com VITE_SUPABASE_URL (mock da sessão acima). Aqui o
-  // bundle local aponta para o proxy CORS :54533; repassamos as chamadas reais
-  // ao stack local (sem a CSP da resposta) e o mock acima cuida do resto.
-  // O bundle pode falar com VITE_SUPABASE_URL (:54521) ou com o proxy :54533.
-  // Para qualquer um dos dois, a sessão de mentira é a mesma: responder local.
+  // O bundle local pode falar com o proxy CORS :54533 em vez de
+  // VITE_SUPABASE_URL (:54521); a sessão de mentira vale para os dois.
   for (const base of [SUPABASE_URL, SUPABASE_URL?.replace(":54521", ":54533")]) {
     if (!base || !/:(54521|54533)$/.test(new URL(base).origin)) continue;
-    if (base.endsWith(":54533")) await mockSessaoLogada(page, base).catch(() => undefined);
     await page.route(`${base}/**`, async (route) => {
       const req = route.request();
       const u = new URL(req.url());
@@ -82,7 +75,6 @@ async function abrirWorkflows(page: Page, opcoes: { travado?: boolean } = {}) {
     });
   }
   await page.route("**/functions/v1/workflow-engine*", async (route) => {
-    console.log("[we]", route.request().method(), route.request().url().slice(0, 140));
     const acao = new URL(route.request().url()).searchParams.get("action");
     if (acao !== "create") {
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify([]) });
@@ -138,6 +130,10 @@ async function abrirEditorAvancado(page: Page, nome: string) {
 const botaoCriar = (dialogo: ReturnType<Page["getByRole"]>) =>
   dialogo.getByRole("button", { name: /Criar & Ativar Workflow/ });
 
+// O app registra /sw.js em produção; o Service Worker escapa das rotas do
+// mock e devolve ERR_FAILED — aqui a rede é toda de mentira.
+test.use({ serviceWorkers: "block" });
+
 test.describe("E393 — editor de passos do Workflow", () => {
   test("sem passos, não deixa criar", async ({ page }) => {
     await abrirWorkflows(page);
@@ -182,7 +178,7 @@ test.describe("E393 — editor de passos do Workflow", () => {
     await dialogo.getByLabel("Fechar ajustes do passo 7").click();
 
     await botaoCriar(dialogo).click();
-    await expect(page.getByText("Workflow criado!")).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText("Workflow criado!", { exact: true }).first()).toBeVisible({ timeout: 10_000 });
 
     expect(enviados).toHaveLength(1);
     const passos = enviados[0];
@@ -221,7 +217,7 @@ test.describe("E393 — editor de passos do Workflow", () => {
     await expect(dialogo.locator("[data-passo-id]")).toHaveCount(2);
 
     await botaoCriar(dialogo).click();
-    await expect(page.getByText("Workflow criado!")).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText("Workflow criado!", { exact: true }).first()).toBeVisible({ timeout: 10_000 });
     expect(enviados[0].map((p) => p.type)).toEqual(["wait", "notify"]);
   });
 
