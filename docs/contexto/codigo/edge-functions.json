@@ -65,6 +65,7 @@
   "supabase/functions/_shared/__tests__/company-validation.test.ts",
   "supabase/functions/_shared/__tests__/contrato-compat.test.ts",
   "supabase/functions/_shared/__tests__/contrato-dos-endpoints.test.ts",
+  "supabase/functions/_shared/__tests__/contrato-em-todo-endpoint.execucao.test.ts",
   "supabase/functions/_shared/__tests__/contrato-em-todo-endpoint.test.ts",
   "supabase/functions/_shared/__tests__/contrato-versao.test.ts",
   "supabase/functions/_shared/__tests__/contrato.test.ts",

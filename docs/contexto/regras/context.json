@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "295a6706a5acb5fd29511a57f691cb4e3d21d11a",
+  "sha": "e737884734904861bfea21596b3bc18aa9f74448",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2027-01-01 15:09 UTC",
-  "files_total": 2394,
-  "code_files": 2066,
-  "code_lines": 292450
+  "generated_at": "2027-01-01 17:01 UTC",
+  "files_total": 2395,
+  "code_files": 2067,
+  "code_lines": 293023
  },
  "version": "1.3.2",
- "facts_hash": "8c2ef6e7e7d41834",
+ "facts_hash": "9645cd0ddf61a267",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,7 +306,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 920,
+   ".ts": 921,
    ".sql": 593,
    ".tsx": 503,
    ".mjs": 37,
@@ -51296,8 +51296,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 420,
-   "lines": 67345,
+   "files": 421,
+   "lines": 67918,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -51420,7 +51420,7 @@
     "email-permutator.ts: NomeParaPermutar, Permutacao, normalizarParte, normalizarDominio, separarNome, gerarCandidatos",
     "email-writer.ts: DestinatarioDoLote, TextoPersonalizado, LIMITE_POR_LOTE, TONS_VALIDOS, Tom, ehTomValido",
     "enrichment-waterfall.ts: CapacidadeDeEnriquecimento, StatusDeProvider, ResultadoDeProvider, ExecutorDeProvider, PassoDoWaterfall, TabelaDePrecos",
-    "erro-resposta.ts: CABECALHO_CORRELACAO, CorpoErro, OpcoesRespostaErro, novaCorrelacao, detalheParaLog, registrarErroInterno",
+    "erro-resposta.ts: CABECALHO_CORRELACAO, CABECALHO_TESTE, ehRequisicaoDeTeste, CorpoErro, OpcoesRespostaErro, novaCorrelacao",
     "fetch-timeout.ts: PRAZOS_MS, PRAZO_PADRAO_MS, TempoLimiteExcedidoError, OpcoesFetchComPrazo, rotuloDoDestino, fetchComPrazo",
     "forma-resposta.ts: RespostaInesperadaError, resumoSeguro, exigirObjeto, exigirLista, exigirTexto, textoOpcional",
     "geocodificador.ts: geocodificar",
@@ -51441,6 +51441,7 @@
     "https:",
     "jsr:@std",
     "jsr:@supabase",
+    "node:async_hooks",
     "node:crypto",
     "node:fs",
     "node:path",
@@ -61584,6 +61585,10 @@
    },
    {
     "file": "supabase/functions/_shared/contrato.ts",
+    "text": "* E503: requisição que falhou. Quando vem, a falha de validação também cai no"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato.ts",
     "text": "* Mesma validação, para quem já tem o valor (query string, corpo já lido). */"
    },
    {
@@ -61597,6 +61602,10 @@
    {
     "file": "supabase/functions/_shared/cookies.ts",
     "text": "Aceita tanto o header completo quanto apenas o valor bruto."
+   },
+   {
+    "file": "supabase/functions/_shared/cors.ts",
+    "text": "estiver liberada aqui — e a marca NUNCA dispensa login, permissão ou validação."
    },
    {
     "file": "supabase/functions/_shared/cors.ts",
@@ -61664,7 +61673,19 @@
    },
    {
     "file": "supabase/functions/_shared/erro-resposta.ts",
+    "text": "* A marca NÃO dispensa login, permissão nem validação: ela só é LIDA depois de"
+   },
+   {
+    "file": "supabase/functions/_shared/erro-resposta.ts",
     "text": "Vai **somente** para o log, junto da correlação. Nunca para o corpo."
+   },
+   {
+    "file": "supabase/functions/_shared/erro-resposta.ts",
+    "text": "falha de validacao (que e 400/422). Padrao 500, como antes."
+   },
+   {
+    "file": "supabase/functions/_shared/erro-resposta.ts",
+    "text": "E503: a falha de VALIDACAO tambem vai para o painel. Antes so o 500 iam;"
    },
    {
     "file": "supabase/functions/_shared/fetch-timeout.ts",
@@ -71133,6 +71154,11 @@
     "file": "supabase/functions/_shared/erro-resposta.ts",
     "name": "CABECALHO_CORRELACAO",
     "value": "\"x-correlation-id\""
+   },
+   {
+    "file": "supabase/functions/_shared/erro-resposta.ts",
+    "name": "CABECALHO_TESTE",
+    "value": "\"x-test\""
    },
    {
     "file": "supabase/functions/_shared/fetch-timeout.ts",
@@ -92498,6 +92524,14 @@
     "name": "responde sempre no mesmo formato"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/contrato-em-todo-endpoint.execucao.test.ts",
+    "name": "E503: $endpoint executa o contrato de entrada"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato-em-todo-endpoint.execucao.test.ts",
+    "name": "corpo válido não é recusado pela validação de contrato"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/contrato-em-todo-endpoint.test.ts",
     "name": "catraca de validação de contrato"
    },
@@ -92812,6 +92846,26 @@
    {
     "file": "supabase/functions/_shared/__tests__/contrato.test.ts",
     "name": "respostaJsonInvalido mantém o mesmo conjunto de chaves do 422"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato.test.ts",
+    "name": "E503: marca de tráfego de teste (x-test)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato.test.ts",
+    "name": "liga com 1, true e sim, sem diferenciar maiúsculas"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato.test.ts",
+    "name": "não liga sem a marca, com 0 ou com qualquer outro valor"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato.test.ts",
+    "name": "a marca não dispensa a validação: corpo inválido marcado continua 422"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato.test.ts",
+    "name": "a linha de log sai com teste: true quando marcada e sem a chave quando não"
    },
    {
     "file": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
@@ -158228,7 +158282,7 @@
   },
   "supabase/functions/_shared/contrato.ts": {
    "path": "supabase/functions/_shared/contrato.ts",
-   "lines": 540,
+   "lines": 561,
    "exports": [
     "const CODIGO_VALIDACAO",
     "const CODIGO_JSON_INVALIDO",
@@ -158288,6 +158342,7 @@
     "* Reprovou numa regra própria do schema (refine/custom). */",
     "* Erro de validação na forma mínima: só a lista de issues. */",
     "Mínimo 1 em texto ou lista é \"não pode ser vazio\" — a falha mais comum",
+    "* E503: requisição que falhou. Quando vem, a falha de validação também cai no",
     "* Mesma validação, para quem já tem o valor (query string, corpo já lido). */"
    ],
    "doc": "Contrato de entrada das edge functions: validação de corpo e o formato único da resposta 422. Problema que este módulo resolve: `erro-resposta.ts` já unificou o corpo de erro em `{ error, code, correlation_id }`, mas a falha de VALIDAÇÃO ficou de fora e seguia em três formatos diferentes: web-scrape …",
@@ -158419,7 +158474,7 @@
   },
   "supabase/functions/_shared/cors.ts": {
    "path": "supabase/functions/_shared/cors.ts",
-   "lines": 122,
+   "lines": 125,
    "exports": [
     "const CABECALHOS_SDK",
     "type CorsHeaders",
@@ -158432,6 +158487,7 @@
     "CORS_EXTRA_ORIGINS"
    ],
    "rule_comments": [
+    "estiver liberada aqui — e a marca NUNCA dispensa login, permissão ou validação.",
     "nenhuma funcao do repositorio deve mais usa-lo. O caminho certo e",
     "`corsPara(req)`, que devolve a origem exata. O objeto fica apenas como valor"
    ],
@@ -158862,9 +158918,11 @@
   },
   "supabase/functions/_shared/erro-resposta.ts": {
    "path": "supabase/functions/_shared/erro-resposta.ts",
-   "lines": 169,
+   "lines": 200,
    "exports": [
     "const CABECALHO_CORRELACAO",
+    "const CABECALHO_TESTE",
+    "function ehRequisicaoDeTeste",
     "interface CorpoErro",
     "interface OpcoesRespostaErro",
     "function novaCorrelacao",
@@ -158880,10 +158938,17 @@
     {
      "name": "CABECALHO_CORRELACAO",
      "value": "\"x-correlation-id\""
+    },
+    {
+     "name": "CABECALHO_TESTE",
+     "value": "\"x-test\""
     }
    ],
    "rule_comments": [
-    "Vai **somente** para o log, junto da correlação. Nunca para o corpo."
+    "* A marca NÃO dispensa login, permissão nem validação: ela só é LIDA depois de",
+    "Vai **somente** para o log, junto da correlação. Nunca para o corpo.",
+    "falha de validacao (que e 400/422). Padrao 500, como antes.",
+    "E503: a falha de VALIDACAO tambem vai para o painel. Antes so o 500 iam;"
    ],
    "doc": "Formato único das respostas de erro das edge functions (etapas 179 e 180 de docs/qa/04-PLANO.md, achados G22-7 e G22-6). Problema que este módulo resolve: 179 — três contratos de erro conviviam: `{error}` (24 funções), `{ok,error}` (15) e texto puro. Quem integra precisava tratar os três, e a tela n …"
   },
@@ -161068,6 +161133,34 @@
     "responde sempre no mesmo formato"
    ]
   },
+  "supabase/functions/_shared/__tests__/contrato-em-todo-endpoint.execucao.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/contrato-em-todo-endpoint.execucao.test.ts",
+   "lines": 443,
+   "is_test": true,
+   "errors": [
+    "rede proibida no teste da E503"
+   ],
+   "params": [
+    {
+     "name": "CORPO_QUEBRADO",
+     "value": "'{\""
+    },
+    {
+     "name": "CHAVE_CTX",
+     "value": "\"__e503_ctx\""
+    }
+   ],
+   "rule_comments": [
+    "//   cor \"validacao\"      - a recusa sai da camada de contrato: 400/422, `fields`",
+    "* Só `validacao` é provada de ponta a ponta neste arquivo. */",
+    "o status e o id que existem hoje; fechar a lacuna = virar `validacao`."
+   ],
+   "doc": "E503 (passos 19 a 21): executa os MANIPULADORES de verdade. A catraca de `contrato-em-todo-endpoint.test.ts` lê o código-fonte: ela prova que a função USA a camada de contrato, não que a resposta sai com o status certo, o campo certo e o MESMO id no corpo, no cabeçalho e no log. Aqui os `index.ts` s …",
+   "tests": [
+    "E503: $endpoint executa o contrato de entrada",
+    "corpo válido não é recusado pela validação de contrato"
+   ]
+  },
   "supabase/functions/_shared/__tests__/contrato-em-todo-endpoint.test.ts": {
    "path": "supabase/functions/_shared/__tests__/contrato-em-todo-endpoint.test.ts",
    "lines": 202,
@@ -161135,10 +161228,13 @@
   },
   "supabase/functions/_shared/__tests__/contrato.test.ts": {
    "path": "supabase/functions/_shared/__tests__/contrato.test.ts",
-   "lines": 519,
+   "lines": 566,
    "is_test": true,
    "errors": [
     "deveria reprovar"
+   ],
+   "rule_comments": [
+    "muda o resultado da validação — é lida no log, depois de tudo."
    ],
    "doc": "Formato único da resposta 422 e mapeamento de falha de schema para campo. Os casos rodam contra as DUAS versões do zod que o repositório usa — 3.23.8 (URL, nas edge functions) e 4.6.7 (`package.json`, front) — porque o vocabulário de issue mudou entre elas (`invalid_enum_value` virou `invalid_value` …",
    "tests": [
@@ -161183,7 +161279,12 @@
     "JSON quebrado é 400 json_invalido, não 422 — não há campo a apontar",
     "corpo ausente é 400 por padrão",
     "corpo ausente vira {} quando o endpoint aceita isso",
-    "respostaJsonInvalido mantém o mesmo conjunto de chaves do 422"
+    "respostaJsonInvalido mantém o mesmo conjunto de chaves do 422",
+    "E503: marca de tráfego de teste (x-test)",
+    "liga com 1, true e sim, sem diferenciar maiúsculas",
+    "não liga sem a marca, com 0 ou com qualquer outro valor",
+    "a marca não dispensa a validação: corpo inválido marcado continua 422",
+    "a linha de log sai com teste: true quando marcada e sem a chave quando não"
    ]
   },
   "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts": {
@@ -163076,7 +163177,7 @@
   },
   "supabase/functions/_shared/__tests__/_shims/deno-global.ts": {
    "path": "supabase/functions/_shared/__tests__/_shims/deno-global.ts",
-   "lines": 39,
+   "lines": 42,
    "is_test": true,
    "doc": "`Deno` dentro do vitest (A-133). Ver `_shims/deno-asserts.ts` para o porque. Só o que os testes das edge functions usam: `Deno.test` (vira `it`), `Deno.env` (lê e escreve `process.env`) e `Deno.readTextFileSync`."
   },
@@ -163091,7 +163192,7 @@
   },
   "supabase/functions/_shared/__tests__/_shims/edge.ts": {
    "path": "supabase/functions/_shared/__tests__/_shims/edge.ts",
-   "lines": 148,
+   "lines": 171,
    "is_test": true,
    "exports": [
     "interface Consulta",
@@ -163112,7 +163213,7 @@
   },
   "supabase/functions/_shared/__tests__/_shims/supabase-js-falso.ts": {
    "path": "supabase/functions/_shared/__tests__/_shims/supabase-js-falso.ts",
-   "lines": 20,
+   "lines": 22,
    "is_test": true,
    "exports": [
     "function createClient",
@@ -177724,10 +177825,28 @@
   }
  },
  "git": {
-  "sha": "295a6706a5acb5fd29511a57f691cb4e3d21d11a",
+  "sha": "e737884734904861bfea21596b3bc18aa9f74448",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e737884",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(e503): executa o contrato de entrada nos handlers reais e separa o trafego de teste (#1012)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/contrato-de-entrada.md",
+     "supabase/functions/_shared/__tests__/_shims/deno-global.ts",
+     "supabase/functions/_shared/__tests__/_shims/edge.ts",
+     "supabase/functions/_shared/__tests__/_shims/supabase-js-falso.ts",
+     "supabase/functions/_shared/__tests__/contrato-em-todo-endpoint.execucao.test.ts",
+     "supabase/functions/_shared/__tests__/contrato.test.ts",
+     "supabase/functions/_shared/contrato.ts",
+     "supabase/functions/_shared/cors.ts",
+     "supabase/functions/_shared/erro-resposta.ts"
+    ]
+   },
    {
     "sha": "295a670",
     "date": "2027-01-01",
@@ -178331,19 +178450,12 @@
      "src/__tests__/guardiao-login-chamado.test.ts",
      "src/__tests__/guardiao-login.test.ts"
     ]
-   },
-   {
-    "sha": "c350336",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "docs(garimpo): recontagem do F6 por artefato - 101 das 156 etapas ja estao feitas (#958)",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    25
+    26
    ],
    [
     "supabase/functions/workflow-engine/execucao.ts",

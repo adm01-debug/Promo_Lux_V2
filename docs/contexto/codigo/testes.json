@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 555,
+ "total": 556,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 529
+  "unit": 530
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 485
+   "arquivos": 486
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3573,7 +3573,7 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/_shims/deno-global.ts",
    "tipo": "unit",
-   "linhas": 39,
+   "linhas": 42,
    "testa": [],
    "casos": 2
   },
@@ -3587,14 +3587,14 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/_shims/edge.ts",
    "tipo": "unit",
-   "linhas": 148,
+   "linhas": 171,
    "testa": [],
    "casos": 0
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/_shims/supabase-js-falso.ts",
    "tipo": "unit",
-   "linhas": 20,
+   "linhas": 22,
    "testa": [],
    "casos": 0
   },
@@ -3801,6 +3801,15 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/contrato-em-todo-endpoint.execucao.test.ts",
+   "tipo": "unit",
+   "linhas": 443,
+   "testa": [
+    "supabase/functions/_shared/erro-resposta.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/contrato-em-todo-endpoint.test.ts",
    "tipo": "unit",
    "linhas": 202,
@@ -3822,12 +3831,12 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 519,
+   "linhas": 566,
    "testa": [
     "supabase/functions/_shared/contrato.ts",
     "supabase/functions/_shared/erro-resposta.ts"
    ],
-   "casos": 37
+   "casos": 41
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/conversation-intel-core.test.ts",
@@ -5504,7 +5513,7 @@
   "supabase/functions/_shared/email-permutator.ts": 1,
   "supabase/functions/_shared/email-writer.ts": 1,
   "supabase/functions/_shared/enrichment-waterfall.ts": 1,
-  "supabase/functions/_shared/erro-resposta.ts": 2,
+  "supabase/functions/_shared/erro-resposta.ts": 3,
   "supabase/functions/_shared/fetch-timeout.ts": 1,
   "supabase/functions/_shared/forma-resposta.ts": 1,
   "supabase/functions/_shared/gmaps-mapper.ts": 2,

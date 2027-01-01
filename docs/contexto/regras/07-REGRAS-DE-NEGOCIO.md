@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `295a6706a5` · branch `main` · 2027-01-01 15:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e737884734` · branch `main` · 2027-01-01 17:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2748,6 +2748,7 @@ _nenhum item encontrado_
 | `LIMITE_ASSUNTO` | `70` | `supabase/functions/_shared/email-writer.ts` |
 | `LIMITE_CORPO` | `900` | `supabase/functions/_shared/email-writer.ts` |
 | `CABECALHO_CORRELACAO` | `"x-correlation-id"` | `supabase/functions/_shared/erro-resposta.ts` |
+| `CABECALHO_TESTE` | `"x-test"` | `supabase/functions/_shared/erro-resposta.ts` |
 | `PRAZO_PADRAO_MS` | `20` | `supabase/functions/_shared/fetch-timeout.ts` |
 | `GEOCODE_CACHE_MAX` | `500` | `supabase/functions/_shared/geocodificador.ts` |
 | `ESPERA_TOTAL_MAX_MS` | `20` | `supabase/functions/_shared/hiker-client.ts` |
@@ -2910,8 +2911,7 @@ _nenhum item encontrado_
 | `MAX_DISPAROS_POR_EVENTO` | `10` | `supabase/functions/workflow-engine/eventos.ts` |
 | `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/workflow-engine/execucao.ts` |
 | `LIMIAR_QUALIFICADO_PADRAO` | `60` | `supabase/functions/workflow-engine/execucao.ts` |
-| `DIAS_SEM_REPETIR_EMAIL` | `30` | `supabase/functions/workflow-engine/execucao.ts` |
-| … +4 linhas — lista completa em `context.json` | | |
+| … +5 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3600,15 +3600,15 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4383 testes em 538 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4390 testes em 539 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `supabase/functions/_shared/__tests__/lusha-client.test.ts` | 80 | normalizeLushaCookie · JWT cru ganha o nome  · cookie string já nomeado passa intacto · string completa do DevTools passa intacta … |
 | `src/hooks/__tests__/useRateLimit.logic.test.ts` | 78 | BUG REGRESSION — else if (locked) vs else if (!locked) · BUG: UI permanece LOCKED após expiração (demonstração do bug original) · FIX: UI desbloqueada automaticamente após expiração · FIX: isLocked() e UI em sincronia após unlock … |
 | `supabase/functions/_shared/__tests__/workflow-steps.test.ts` | 53 | passosDeAcao · ignora entradas invalidas e nao-array · traz os passos na ordem declarada · resolverTemplate … |
+| `supabase/functions/_shared/__tests__/contrato.test.ts` | 47 | caminhoDoCampo · valorNoCaminho · acha chave presente mesmo com valor falso · distingue ausente de presente-com-undefined … |
 | `scripts/maintenance/maintenance.unit.mjs` | 44 | CLI e config desconhecidas falham fechadas · tsconfig vazio impede doctor saudável · trava atômica impede segundo executor · timeout mata grupo de subprocessos e distingue resultado … |
-| `supabase/functions/_shared/__tests__/contrato.test.ts` | 42 | caminhoDoCampo · valorNoCaminho · acha chave presente mesmo com valor falso · distingue ausente de presente-com-undefined … |
 | `e2e/navigation.spec.ts` | 40 | Login Page · renders login form with all elements · formulario de login continua direto, sem aba de cadastro · shows demo mode button … |
 | `src/lib/dlq/__tests__/aggregations.test.ts` | 39 | filterByPeriod · retorna tudo quando period é null · filtra por janela de 24h · filtra por janela de 7 dias … |
 | `scripts/ci/lint-ratchet.unit.mjs` | 36 | ignora artefatos gerados de coverage no comando do ESLint · baseline e deterministico e aceita o mesmo relatorio · bloqueia troca de uma ocorrencia antiga por outra com a mesma contagem · bloqueia codigo diferente no mesmo local com a mesma regra e mensagem … |
@@ -3904,7 +3904,7 @@ _nenhum item encontrado_
 | `supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts` | 6 | gmaps-proxy: trace_id correlacionado · importa o leitor de trace da requisicao · nao gera trace novo ignorando o recebido · usa o trace da requisicao e so gera quando falta … |
 | `supabase/functions/prune-job-exports/__tests__/arquivamento.test.ts` | 6 | copia confirmada devolve o tamanho e guarda o byte no bucket frio · falha ao ler o original nao apaga: devolve erro · falha ao gravar no bucket frio devolve erro (quem chama nao apaga) · copia truncada (tamanho diferente) e recusada … |
 | `supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts` | 6 | qa-ingest-run: idempotencia da ingestao · grava com a chave natural da execucao · usa upsert com conflito em run_key em vez de insert cego · deduplica chaves repetidas no mesmo corpo … |
-| … +238 linhas — lista completa em `context.json` | | |
+| … +239 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4302,9 +4302,9 @@ _nenhum item encontrado_
 | * Reprovou numa regra própria do schema (refine/custom). */ | `supabase/functions/_shared/contrato.ts` |
 | * Erro de validação na forma mínima: só a lista de issues. */ | `supabase/functions/_shared/contrato.ts` |
 | Mínimo 1 em texto ou lista é "não pode ser vazio" — a falha mais comum | `supabase/functions/_shared/contrato.ts` |
+| * E503: requisição que falhou. Quando vem, a falha de validação também cai no | `supabase/functions/_shared/contrato.ts` |
 | * Mesma validação, para quem já tem o valor (query string, corpo já lido). */ | `supabase/functions/_shared/contrato.ts` |
 | * Limite do inline de áudio do gateway (base64 infla ~33% sobre os bytes). */ | `supabase/functions/_shared/conversation-intel-core.ts` |
 | 1024)).toFixed(1)} MB (limite ${MAX_AUDIO_BYTES / (1024 * 1024)} MB)`, | `supabase/functions/_shared/conversation-intel-core.ts` |
 | Aceita tanto o header completo quanto apenas o valor bruto. | `supabase/functions/_shared/cookies.ts` |
-| nenhuma funcao do repositorio deve mais usa-lo. O caminho certo e | `supabase/functions/_shared/cors.ts` |
-| … +377 linhas — lista completa em `context.json` | |
+| … +382 linhas — lista completa em `context.json` | |

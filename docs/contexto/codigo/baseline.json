@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "295a6706a5acb5fd29511a57f691cb4e3d21d11a",
+  "commit": "e737884734904861bfea21596b3bc18aa9f74448",
   "branch": "main",
-  "data_commit": "2027-01-01T12:08:54-03:00",
+  "data_commit": "2027-01-01T14:01:02-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e737884",
+    "data": "2027-01-01",
+    "assunto": "feat(e503): executa o contrato de entrada nos handlers reais e separa o trafego de teste (#1012)"
+   },
    {
     "sha": "295a670",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "93bc498",
     "data": "2026-12-31",
     "assunto": "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#969)"
-   },
-   {
-    "sha": "e08b66f",
-    "data": "2026-12-31",
-    "assunto": "fix(edge): expurgo de exportações não devolve mais o erro do banco (#968)"
    }
   ],
-  "arquivos_mudados_7d": 917,
+  "arquivos_mudados_7d": 919,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 309
+    "mudancas": 315
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 72
+    "mudancas": 73
    },
    {
     "pasta": "src/integrations/supabase",
@@ -168,11 +168,11 @@
     "mudancas": 36
    },
    {
-    "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 35
+    "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    "mudancas": 34
    },
    {
-    "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    "pasta": "supabase/functions/workflow-engine",
     "mudancas": 34
    },
    {
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/automation",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 72
+    "mudancas": 73
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -230,10 +230,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
@@ -246,8 +242,8 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/automation/WorkflowEditor.tsx",
-    "mudancas": 11
+    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
+    "mudancas": 12
    },
    {
     "arquivo": "src/components/lux/CampaignsView.tsx",
@@ -286,6 +282,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/automation/WorkflowEditor.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
     "mudancas": 10
    },
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2369,
-  "arquivos_codigo": 1469,
-  "linhas_codigo": 231892,
+  "arquivos_total": 2370,
+  "arquivos_codigo": 1470,
+  "linhas_codigo": 232465,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 156,
   "migrations": 540,
   "cron_jobs": 63,
-  "testes": 555,
+  "testes": 556,
   "workflows": 17,
   "scripts": 107,
   "docs_md": 172
@@ -619,8 +619,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 420,
-   "linhas": 67345
+   "arquivos": 421,
+   "linhas": 67918
   },
   "tailwind.config.ts": {
    "arquivos": 1,
