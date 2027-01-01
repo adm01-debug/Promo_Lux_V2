@@ -148,8 +148,17 @@ Deno.serve(async (req) => {
           : `O reaper não executa há mais de ${s.no_run_hours}h (última: ${lastRunAt ?? "nunca"}).`;
 
       for (const user_id of uniqueUsers) {
+        // A-032: `notifications.organization_id` e NOT NULL e o padrao depende
+        // de `auth.uid()`, que e nulo no cron; sem a organizacao do admin o
+        // INSERT abortava e o aviso nunca chegava.
+        const { data: organizationId } = await supa.rpc(
+          "organizacao_para_aviso",
+          { _user_id: user_id },
+        );
+        if (!organizationId) continue;
         await supa.from("notifications").insert({
           user_id,
+          organization_id: organizationId,
           type: "system",
           title,
           message,
