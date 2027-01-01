@@ -26,6 +26,8 @@ O CHANGELOG ficou parado em 2026-07-22. O período seguinte está registrado ape
 sem tocar no CHANGELOG.
 
 ## [Unreleased]
+
+- fix(e393): contador do sino reage na hora ao canal privado de notificacoes (sem esperar o polling de 30s)
 - **Avisos das rotinas de alerta chegam ao administrador (E111)**: `dlq-alerts`, `reaper-alerts`, `sla-alerts` e `pg-net-watchdog` gravavam a notificacao sem `organization_id` (NOT NULL, default dependia de `auth.uid()`, nulo no cron) e o INSERT abortava em silencio; agora levam a organizacao do admin. PR #1000.
 - **Erro unico nas funcoes de rotina (E156)**: sete edge functions (`bi-embed`, `instagram-worker-health`, `lusha-cookie-health`, `oracle-cookies-preflight`, `profile-avatar`, `retry-policy-tuner` e `sla-auto-tune`) passam a responder recusas pelo formato unico (`error`, `code`, `correlation_id`) e deixam de devolver `String(e)`/`detail` cru ao cliente; o detalhe interno vai so ao log. A catraca de funcoes fora do formato cai de 25 para 18 nomes. PR #994.
 - **Coletor de erro mascara dado pessoal (E325)**: `error-report` passa a gravar `message`, `stack` e `url` limpos (`limparDadoPessoal`), em vez do texto cru do navegador que podia carregar e-mail, CPF/CNPJ, telefone ou token; a `fingerprint` usa o texto limpo e o teste novo fixa o contrato.
