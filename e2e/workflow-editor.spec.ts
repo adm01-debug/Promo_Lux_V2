@@ -49,25 +49,18 @@ async function abrirWorkflows(page: Page, opcoes: { travado?: boolean } = {}) {
   // No CI o bundle já fala com VITE_SUPABASE_URL (mock da sessão acima). Aqui o
   // bundle local aponta para o proxy CORS :54533; repassamos as chamadas reais
   // ao stack local (sem a CSP da resposta) e o mock acima cuida do resto.
-  if (SUPABASE_URL && SUPABASE_URL.includes(":54521")) {
-    const alvo = SUPABASE_URL.replace(":54521", ":54533");
-    // O bundle local fala com :54533 (proxy) e guarda a sessão sob `sb-127-auth-token`;
-    // o mock acima grava a sessão sob `sb-127-auth-token` porque o alvo é 127.0.0.1,
-    // então a chave já coincide — nada a copiar.
-    await page.route(`${alvo}/**`, async (route) => {
+  // O bundle pode falar com VITE_SUPABASE_URL (:54521) ou com o proxy :54533.
+  // Para qualquer um dos dois, a sessão de mentira é a mesma: responder local.
+  for (const base of [SUPABASE_URL, SUPABASE_URL?.replace(":54521", ":54533")]) {
+    if (!base || !/:(54521|54533)$/.test(new URL(base).origin)) continue;
+    if (base.endsWith(":54533")) await mockSessaoLogada(page, base).catch(() => undefined);
+    await page.route(`${base}/**`, async (route) => {
       const req = route.request();
-      if (req.url().includes("error-report")) {
-        return route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' });
-      }
-      if (req.url().includes("/auth/v1/user")) {
+      const u = new URL(req.url());
+      if (u.pathname.startsWith("/auth/v1/")) {
         return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ id: "00000000-0000-4000-8000-0000000000aa", aud: "authenticated", role: "authenticated", email: "e2e@exemplo.test", app_metadata: {}, user_metadata: {}, factors: [], created_at: new Date().toISOString() }) });
       }
-      const resp = await route.fetch();
-      const h = { ...resp.headers() };
-      delete h["content-security-policy"];
-      h["access-control-allow-origin"] = "*";
-      h["access-control-allow-credentials"] = "true";
-      return route.fulfill({ status: resp.status(), headers: h, body: await resp.text() });
+      return route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
     });
   }
   await page.route("**/functions/v1/workflow-engine*", async (route) => {

@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useActiveOrganization } from "@/hooks/useOrganizations";
 import { useAuth } from "@/contexts/auth-context";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { avisarNoConsole } from "@/lib/consoleDeErro";
 
 /**
  * Unread notifications count (real or demo mode).
@@ -23,19 +24,28 @@ export const useNotificationCount = (erroDeContagem?: (indisponivel: boolean) =>
     // Sem login (ex.: telas de navegação que renderizam o Header sem sessão) não
     // há canal privado: evita assinar `private:undefined:...`.
     if (isDemoMode || !userId) return;
-    const channel = supabase
-      .channel(`private:${userId}:notifications:count`, { config: { private: true } })
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "notifications", filter: `user_id=eq.${userId}` },
-        () => {
-          queryClient.invalidateQueries({ queryKey: ["notifications-count"] });
-        },
-      )
-      .subscribe();
-    return () => {
-      supabase.removeChannel(channel);
-    };
+    // E393: o canal é público à fábrica; um React.StrictMode/remontagem reusa o
+    // tópico e o realtime-js lança "cannot add postgres_changes callbacks ...
+    // after subscribe()", derrubando a tela inteira no ErrorBoundary.
+    // O aviso fica no console, nunca como exceção.
+    try {
+      const channel = supabase
+        .channel(`private:${userId}:notifications:count`, { config: { private: true } })
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "notifications", filter: `user_id=eq.${userId}` },
+          () => {
+            queryClient.invalidateQueries({ queryKey: ["notifications-count"] });
+          },
+        )
+        .subscribe();
+      return () => {
+        supabase.removeChannel(channel);
+      };
+    } catch (err) {
+      avisarNoConsole("realtime", "[useNotificationCount] canal de notificações indisponível:", err);
+      return undefined;
+    }
   }, [isDemoMode, queryClient, userId]);
 
   const { data, isError } = useQuery({
