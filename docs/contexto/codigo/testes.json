@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 547,
+ "total": 548,
  "por_tipo": {
   "e2e": 20,
   "pytest": 2,
-  "unit": 523
+  "unit": 524
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 479
+   "arquivos": 480
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4660,7 +4660,7 @@
   {
    "arquivo": "supabase/functions/dlq-alerts/__tests__/decisao.test.ts",
    "tipo": "unit",
-   "linhas": 128,
+   "linhas": 129,
    "testa": [
     "supabase/functions/dlq-alerts/index.ts"
    ],
@@ -4920,6 +4920,17 @@
    "linhas": 37,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/reaper-alerts/__tests__/aviso-organizacao.test.ts",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "supabase/functions/pg-net-watchdog/index.ts",
+    "supabase/functions/reaper-alerts/index.ts",
+    "supabase/functions/sla-alerts/index.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/retry-policy-tuner/__tests__/simulacao.test.ts",
@@ -5539,6 +5550,7 @@
   "supabase/functions/oracle-pull-crm/schema.ts": 1,
   "supabase/functions/oracle-push-crm/schema.ts": 1,
   "supabase/functions/oracle-search-decisors/schema.ts": 1,
+  "supabase/functions/pg-net-watchdog/index.ts": 1,
   "supabase/functions/pipedrive-sync/pipedrive.ts": 2,
   "supabase/functions/pipedrive-sync/schema.ts": 1,
   "supabase/functions/profile-avatar/schema.ts": 1,
@@ -5550,12 +5562,14 @@
   "supabase/functions/public-api/reports.ts": 2,
   "supabase/functions/public-api/url-publica.ts": 1,
   "supabase/functions/push-send/schema.ts": 1,
+  "supabase/functions/reaper-alerts/index.ts": 1,
   "supabase/functions/retry-policy-tuner/index.ts": 1,
   "supabase/functions/rls-tests/_fixtures.ts": 1,
   "supabase/functions/salesforce-sync/salesforce.ts": 2,
   "supabase/functions/salesforce-sync/schema.ts": 1,
   "supabase/functions/send-scheduled-reports/agenda.ts": 1,
   "supabase/functions/send-scheduled-reports/schema.ts": 1,
+  "supabase/functions/sla-alerts/index.ts": 1,
   "supabase/functions/sla-auto-tune/schema.ts": 1,
   "supabase/functions/sync-espelho/schema.ts": 1,
   "supabase/functions/technographics-detect/schema.ts": 1,
@@ -5680,7 +5694,6 @@
    "profile-avatar",
    "purge-soft-deleted",
    "push-send",
-   "reaper-alerts",
    "scim",
    "scrape-queue-worker",
    "sla-alerts",

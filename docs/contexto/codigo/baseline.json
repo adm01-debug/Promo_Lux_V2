@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "316144983ed21ac8c26f6e10aa4021f0e3b10d70",
+  "commit": "35a582282f7faaac9b3a58c5d4c696bf57350697",
   "branch": "main",
-  "data_commit": "2026-12-31T22:32:49-03:00",
+  "data_commit": "2026-12-31T23:15:52-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "35a5822",
+    "data": "2026-12-31",
+    "assunto": "fix(e111): avisos das rotinas de alerta gravam com a organizacao do admin (#1000)"
+   },
    {
     "sha": "3161449",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "c350336",
     "data": "2026-12-31",
     "assunto": "docs(garimpo): recontagem do F6 por artefato - 101 das 156 etapas ja estao feitas (#958)"
-   },
-   {
-    "sha": "fe5c48b",
-    "data": "2026-12-31",
-    "assunto": "feat(db): proibe registro sem empresa dona (E022/A-024) com guard de CI (#960)"
    }
   ],
-  "arquivos_mudados_7d": 928,
+  "arquivos_mudados_7d": 923,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2355,
-  "arquivos_codigo": 1461,
-  "linhas_codigo": 230771,
+  "arquivos_total": 2356,
+  "arquivos_codigo": 1462,
+  "linhas_codigo": 230882,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 547,
+  "testes": 548,
   "workflows": 17,
   "scripts": 107,
   "docs_md": 171
@@ -615,8 +615,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 417,
-   "linhas": 66985
+   "arquivos": 418,
+   "linhas": 67096
   },
   "tailwind.config.ts": {
    "arquivos": 1,

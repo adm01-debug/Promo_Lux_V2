@@ -852,7 +852,7 @@
    "nome": "dlq-alerts",
    "entrada": "supabase/functions/dlq-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 171,
+   "linhas": 172,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2308,7 +2308,7 @@
    "nome": "pg-net-watchdog",
    "entrada": "supabase/functions/pg-net-watchdog/index.ts",
    "arquivos": 1,
-   "linhas": 98,
+   "linhas": 107,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2319,6 +2319,7 @@
     "user_roles"
    ],
    "rpcs": [
+    "organizacao_para_aviso",
     "pg_net_health",
     "pg_net_watchdog_should_notify",
     "pg_net_watchdog_try_lock"
@@ -2619,7 +2620,7 @@
    "nome": "reaper-alerts",
    "entrada": "supabase/functions/reaper-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 213,
+   "linhas": 222,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2631,7 +2632,9 @@
     "reaper_alert_settings",
     "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "organizacao_para_aviso"
+   ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -2649,7 +2652,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "retry-policy-tuner",
@@ -2916,7 +2919,7 @@
    "nome": "sla-alerts",
    "entrada": "supabase/functions/sla-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 153,
+   "linhas": 162,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2928,6 +2931,7 @@
     "user_roles"
    ],
    "rpcs": [
+    "organizacao_para_aviso",
     "sla_compliance_stats"
    ],
    "env": [
