@@ -12,7 +12,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
  * Atualiza na hora quando uma notificação chega pelo canal privado do usuário
  * (o mesmo que o sino assina) e mantém o polling de 30s como rede de segurança.
  */
-export const useNotificationCount = () => {
+export const useNotificationCount = (erroDeContagem?: (indisponivel: boolean) => void) => {
   const { isDemoMode } = useDemo();
   const { activeOrgId } = useActiveOrganization();
   const { user } = useAuth();
@@ -38,24 +38,26 @@ export const useNotificationCount = () => {
     };
   }, [isDemoMode, queryClient, userId]);
 
-  const { data } = useQuery({
+  const { data, isError } = useQuery({
     queryKey: ["notifications-count", isDemoMode, activeOrgId],
     enabled: isDemoMode || !!activeOrgId,
     queryFn: isDemoMode
       ? () => DEMO_NOTIFICATIONS.filter((n) => !n.read).length
       : async () => {
-          // Evita count=exact (scan completo). Badge exibe "99+" acima do teto,
-          // então basta contar até MAX_UNREAD + 1 via limit — index-only scan.
-          const MAX_UNREAD = 99;
-          const { data, error } = await db
+          // Contagem exata: `limit(100)` travava em 100 com 193 não lidas e o
+          // sino lia "100 não lidas" para sempre. `head: true` só traz o número.
+          const { count, error } = await db
             .from("notifications")
-            .select("id")
-            .eq("read", false)
-            .limit(MAX_UNREAD + 1);
+            .select("id", { count: "exact", head: true })
+            .eq("read", false);
           if (error) throw error;
-          return data?.length ?? 0;
+          return count ?? 0;
         },
     refetchInterval: 30_000,
   });
+  useEffect(() => {
+    if (isError) erroDeContagem?.(true);
+    else if (data !== undefined) erroDeContagem?.(false);
+  }, [data, erroDeContagem, isError]);
   return data ?? 0;
 };
