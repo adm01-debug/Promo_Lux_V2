@@ -74,7 +74,7 @@ export default function LoginPage() {
             <Button
               variant="outline"
               className="w-full gap-2 glass border-primary/20 hover:border-primary/40 hover:bg-primary/5 text-muted-foreground hover:text-foreground transition-all duration-300 group"
-              onClick={handleDemo}
+              onClick={() => {}}
             >
               <Play className="h-4 w-4 text-primary group-hover:scale-110 transition-transform" />
               <span>Explorar em modo demonstração</span>
