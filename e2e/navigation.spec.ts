@@ -14,18 +14,16 @@ test.describe("Login Page", () => {
     // E030: o botão do Google depende de VITE_GOOGLE_LOGIN_ENABLED; nesta suíte
     // roda desligado, então a entrada é pelo formulário.
     await expect(page.getByText("Entrar com Google")).toHaveCount(0);
-    await expect(page.getByRole("tab", { name: "Criar Conta" })).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Criar Conta" })).toHaveCount(0);
     await expect(page.getByText("Esqueceu a senha?")).toBeVisible();
   });
 
-  test("switches between login and signup tabs", async ({ page }) => {
+  // E109: a aba "Criar Conta" saiu porque o cadastro livre fechou.
+  test("formulario de login continua direto, sem aba de cadastro", async ({ page }) => {
     await page.goto("/login");
-    // Aba e botão de envio do cadastro têm o mesmo texto: por texto o locator
-    // casaria os dois e violaria o strict mode assim que o painel monta.
-    await page.getByRole("tab", { name: "Criar Conta" }).click();
-    await expect(page.getByRole("button", { name: "Criar Conta" })).toBeVisible();
-    await page.getByRole("tab", { name: "Entrar" }).click();
-    await expect(page.getByPlaceholder("seu@email.com")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Entrar" })).toBeVisible();
+    await expect(page.locator('input[id="login-password"]')).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Criar Conta" })).toHaveCount(0);
   });
 
   test("shows demo mode button", async ({ page }) => {
