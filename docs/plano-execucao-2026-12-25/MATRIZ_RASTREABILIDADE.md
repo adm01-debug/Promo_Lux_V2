@@ -28,7 +28,7 @@
 | R08-48 | Contratos de tratamento de dados com os operadores não (…) | E182 | D42 |
 | R08-62 | Teste de isolamento com dois clientes reais nunca roda | E170 | D39 |
 | R08-64 | Piso de cobertura de testes abaixo da meta original | E172 | D40 |
-| R08-68 | 117 de 139 cenários de QA nunca executados | E171 | – |
+| R08-68 | 117 de 139 cenários de QA nunca executados | E171 | resolvido em E171: coluna `teste hoje` recontada em `docs/qa/02-CENARIOS.md` (85 executados/54 rastreados; 67 passou, 24 parcial, 13 só lê código, 10 e2e não rodado, 25 nenhum) |
 | R08-7 | Caminho antigo de autenticação da API pública continua no (…) | E019, E020 | – |
 | A-030 | Restos de empresas apagadas: ferramenta no ar, limpeza (…) | E139, E140 | D34 |
 | A-033 | Alarme falso de rotina parada para rotinas diárias (…) | E037 | – |
@@ -158,7 +158,7 @@
 | A-179 | Documentos com caracteres de controle no meio das palavras | E148 | – |
 | A-183 | Histórico de busca de decisores é gravado sem a empresa do (…) | E053 | – |
 | A-184 | Gerador de regras ainda acusa tabela usada sem migration | E196 | – |
-| D00-68 | Matriz de cenários de QA parada em 23/11 | E171 | – |
+| D00-68 | Matriz de cenários de QA parada em 23/11 | E171 | resolvido em E171: coluna `teste hoje` + top-10 sem teste atualizados em 27/12 |
 | D12-S81-A028 | Documento de prontidão chama visões com privilégio de dono (…) | E023 | – |
 | D12-S81-A071 | ADR-005 descreve IA só pela Lovable, com chave única | E081 | – |
 | D12-S81-A135 | Runbooks e comentário do CI descrevem errado onde fica a (…) | E120 | – |
