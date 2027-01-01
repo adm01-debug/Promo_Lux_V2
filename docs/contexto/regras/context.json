@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1209a258223285918d04e536bb9bd218e9f6366f",
+  "sha": "295a6706a5acb5fd29511a57f691cb4e3d21d11a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2027-01-01 14:42 UTC",
-  "files_total": 2390,
-  "code_files": 2063,
-  "code_lines": 292021
+  "generated_at": "2027-01-01 15:09 UTC",
+  "files_total": 2394,
+  "code_files": 2066,
+  "code_lines": 292450
  },
  "version": "1.3.2",
- "facts_hash": "9ef98a0c3de0175c",
+ "facts_hash": "8c2ef6e7e7d41834",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -307,7 +307,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 920,
-   ".sql": 590,
+   ".sql": 593,
    ".tsx": 503,
    ".mjs": 37,
    ".py": 7,
@@ -14899,6 +14899,63 @@
     "constraints": [],
     "src": "supabase/migrations/20261227140540_aviso_de_rotina_com_erro_pela_rotina_certa_e132.sql",
     "comment": "E132: numero do pedido HTTP de cada rotina agendada (7 dias), para ligar a resposta a quem pediu.",
+    "origin": "migration"
+   },
+   "indicadores_360_chaves": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+     },
+     {
+      "name": "nome",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+     },
+     {
+      "name": "empresa_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+     },
+     {
+      "name": "chave_hash",
+      "type": "text NOT NULL UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+     },
+     {
+      "name": "expira_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql",
+    "comment": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256.",
     "origin": "migration"
    },
    "consentimento_atual": {
@@ -32020,8 +32077,10 @@
    "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql",
    "supabase/migrations/20261231063036_empresa_dona_obrigatoria_a024.sql",
    "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
+   "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql",
    "supabase/migrations/20261231230000_nada_apagado_sem_arquivar_e090.sql",
    "supabase/tests/e124_matriz_por_papel.sql",
+   "supabase/tests/indicadores_360_lux.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql",
    "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql",
@@ -32038,6 +32097,7 @@
    "supabase/volta/20261227140700_registra_quem_exportou_planilha_e177.volta.sql",
    "supabase/volta/20261227150000_contagem_sem_cnpj_e101.volta.sql",
    "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql",
+   "supabase/volta/20261231210000_porta_indicadores_360_lux.volta.sql",
    "supabase/volta/20261231230000_nada_apagado_sem_arquivar_e090.volta.sql",
    "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql",
    "supabase/voltas/volta-20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
@@ -32200,7 +32260,8 @@
    "login_attempts": "enabled",
    "plans": "enabled",
    "organizations_deleted_audit": "enabled",
-   "cron_http_pedidos": "enabled"
+   "cron_http_pedidos": "enabled",
+   "indicadores_360_chaves": "enabled"
   },
   "grants": [
    {
@@ -44198,6 +44259,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "indicadores_360_chaves",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "indicadores_360_chaves",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_lux",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_lux",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "read_login_attempts",
     "objkind": "function",
     "roles": "public, anon",
@@ -45262,6 +45355,11 @@
     "src": "supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql"
    },
    {
+    "function": "indicadores_360_lux",
+    "msg": "chave invalida para indicadores-360",
+    "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+   },
+   {
     "function": "read_login_attempts",
     "msg": "sem sessao",
     "src": "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql"
@@ -46018,6 +46116,7 @@
    "column:client_error_reports.edge_function": "Nome da funcao do servidor que falhou. Preenchido so quando origem = edge.",
    "column:client_error_reports.trace_id": "Rastreio da requisicao (traceparent) que chegou na funcao; serve para cruzar com o log estruturado e com api_request_logs.",
    "column:client_error_reports.codigo_http": "Codigo HTTP devolvido pela funcao quando o erro foi respondido ao navegador.",
+   "table:indicadores_360_chaves": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256.",
    "column:job_exports.arquivado_em": "E090: momento em que o CSV foi copiado para o bucket frio job-exports-arquivo, antes do expurgo. NULL = nunca arquivado (ou nunca expurgado).",
    "column:job_exports.arquivo_bytes": "E090: tamanho em bytes do objeto arquivado no bucket frio.",
    "column:job_exports.arquivo_objeto": "E090: caminho do objeto dentro de job-exports-arquivo (mesmo nome do objeto ativo)."
@@ -50833,7 +50932,7 @@
   {
    "module": "src/integrations",
    "files": 24,
-   "lines": 12876,
+   "lines": 12906,
    "tables": [
     "changelog_entries",
     "companies",
@@ -51440,8 +51539,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 539,
-   "lines": 50494,
+   "files": 540,
+   "lines": 50771,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51532,8 +51631,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 2,
-   "lines": 377,
+   "files": 3,
+   "lines": 469,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51541,13 +51640,14 @@
    "imports_modules": [],
    "file_list": [
     "supabase/tests/e124_matriz_por_papel.sql",
+    "supabase/tests/indicadores_360_lux.sql",
     "supabase/tests/status_page_incidente_publico.sql"
    ]
   },
   {
    "module": "supabase/volta",
-   "files": 16,
-   "lines": 2652,
+   "files": 17,
+   "lines": 2682,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51569,6 +51669,7 @@
     "supabase/volta/20261227140700_registra_quem_exportou_planilha_e177.volta.sql",
     "supabase/volta/20261227150000_contagem_sem_cnpj_e101.volta.sql",
     "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql",
+    "supabase/volta/20261231210000_porta_indicadores_360_lux.volta.sql",
     "supabase/volta/20261231230000_nada_apagado_sem_arquivar_e090.volta.sql"
    ]
   },
@@ -56189,6 +56290,7 @@
    "cron_http_pedidos",
    "cron_job_esperado",
    "data_subject_requests",
+   "indicadores_360_chaves",
    "lead_score_models",
    "login_attempts",
    "next_best_actions",
@@ -63003,6 +63105,10 @@
    {
     "file": "supabase/migrations/20261227134004_consulta_mcp_com_papel_de_leitura_sem_cofre_nem_auth_a001.sql",
     "text": "FROM (%s) AS consulta LIMIT %s) AS t',"
+   },
+   {
+    "file": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql",
+    "text": "sem dado pessoal: so contagem, valor, prazo e o codigo da regra."
    }
   ],
   "db_constraints": [
@@ -70089,6 +70195,31 @@
    {
     "table": "cron_http_pedidos",
     "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "indicadores_360_chaves",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "indicadores_360_chaves",
+    "column": "nome",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "indicadores_360_chaves",
+    "column": "chave_hash",
+    "rule": "obrigatório; único"
+   },
+   {
+    "table": "indicadores_360_chaves",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "indicadores_360_chaves",
+    "column": "criado_em",
     "rule": "default now()"
    },
    {
@@ -111227,6 +111358,11 @@
     "src": "supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql"
    },
    {
+    "function": "indicadores_360_lux",
+    "msg": "chave invalida para indicadores-360",
+    "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+   },
+   {
     "function": "read_login_attempts",
     "msg": "sem sessao",
     "src": "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql"
@@ -115321,6 +115457,13 @@
      "service_role: true"
     ]
    },
+   "indicadores_360_chaves": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "instagram_scrape_dead_letter": {
     "rls": "enabled",
     "SELECT": [
@@ -117095,6 +117238,7 @@
    "supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql",
    "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql",
    "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
+   "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql",
    "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql",
    "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql",
    "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql",
@@ -129432,6 +129576,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "indicadores_360_chaves",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "indicadores_360_chaves",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_lux",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_lux",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "read_login_attempts",
     "objkind": "function",
     "roles": "public, anon",
@@ -129790,9 +129966,10 @@
    "mirror_contacts",
    "mirror_employees",
    "cron_http_pedidos",
+   "indicadores_360_chaves",
    "v_sec_definer_anon_grants"
   ],
-  "tenant_cov": 0.7,
+  "tenant_cov": 0.69,
   "soft_delete": [
    [
     "companies",
@@ -129936,6 +130113,10 @@
    ],
    [
     "plans",
+    "ativo"
+   ],
+   [
+    "indicadores_360_chaves",
     "ativo"
    ],
    [
@@ -130442,6 +130623,9 @@
    ],
    "cron_http_pedidos": [
     "created_at"
+   ],
+   "indicadores_360_chaves": [
+    "criado_em"
    ],
    "consentimento_atual": [
     "created_by"
@@ -131395,6 +131579,11 @@
    },
    {
     "kind": "tenant",
+    "msg": "`indicadores_360_chaves` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto)",
+    "where": []
+   },
+   {
+    "kind": "tenant",
     "msg": "`v_sec_definer_anon_grants` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto)",
     "where": []
    },
@@ -131691,7 +131880,7 @@
    "`consentimento_atual.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_extensions_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "12/165 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`",
+   "12/166 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -151443,7 +151632,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 10181,
+   "lines": 10211,
    "exports": [
     "type Json",
     "type Database",
@@ -177410,6 +177599,14 @@
    "lines": 123,
    "uses_service_role": true
   },
+  "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql": {
+   "path": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql",
+   "lines": 277,
+   "rule_comments": [
+    "sem dado pessoal: so contagem, valor, prazo e o codigo da regra."
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261231230000_nada_apagado_sem_arquivar_e090.sql": {
    "path": "supabase/migrations/20261231230000_nada_apagado_sem_arquivar_e090.sql",
    "lines": 51
@@ -177417,6 +177614,11 @@
   "supabase/tests/e124_matriz_por_papel.sql": {
    "path": "supabase/tests/e124_matriz_por_papel.sql",
    "lines": 238,
+   "is_test": true
+  },
+  "supabase/tests/indicadores_360_lux.sql": {
+   "path": "supabase/tests/indicadores_360_lux.sql",
+   "lines": 92,
    "is_test": true
   },
   "supabase/tests/status_page_incidente_publico.sql": {
@@ -177504,6 +177706,10 @@
    "path": "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql",
    "lines": 29
   },
+  "supabase/volta/20261231210000_porta_indicadores_360_lux.volta.sql": {
+   "path": "supabase/volta/20261231210000_porta_indicadores_360_lux.volta.sql",
+   "lines": 30
+  },
   "supabase/volta/20261231230000_nada_apagado_sem_arquivar_e090.volta.sql": {
    "path": "supabase/volta/20261231230000_nada_apagado_sem_arquivar_e090.volta.sql",
    "lines": 38
@@ -177518,10 +177724,25 @@
   }
  },
  "git": {
-  "sha": "1209a258223285918d04e536bb9bd218e9f6366f",
+  "sha": "295a6706a5acb5fd29511a57f691cb4e3d21d11a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "295a670",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(e325): porta indicadores-360 do Lux sincronizada com a main e volta com ON_ERROR_STOP simples (#998)",
+    "files": [
+     ".github/workflows/db-migrations.yml",
+     "CHANGELOG.md",
+     "docs/contratos/indicadores-360-lux.md",
+     "src/integrations/supabase/types.ts",
+     "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql",
+     "supabase/tests/indicadores_360_lux.sql",
+     "supabase/volta/20261231210000_porta_indicadores_360_lux.volta.sql"
+    ]
+   },
    {
     "sha": "1209a25",
     "date": "2027-01-01",
@@ -178117,24 +178338,6 @@
     "author": "adm01-debug",
     "subject": "docs(garimpo): recontagem do F6 por artefato - 101 das 156 etapas ja estao feitas (#958)",
     "files": []
-   },
-   {
-    "sha": "fe5c48b",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "feat(db): proibe registro sem empresa dona (E022/A-024) com guard de CI (#960)",
-    "files": [
-     "CHANGELOG.md",
-     "docs/garimpo/RECONFERENCIA-F6.md",
-     "scripts/automation.config.json",
-     "scripts/check-orgless-tables.sh",
-     "scripts/check-view-security-definer.sh",
-     "scripts/sql/orgless-permitidas.txt",
-     "supabase/migrations/20261231063036_empresa_dona_obrigatoria_a024.sql",
-     "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
-     "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql",
-     "supabase/voltas/volta-20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -178147,8 +178350,8 @@
     4
    ],
    [
-    "scripts/automation.config.json",
-    4
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "supabase/functions/prune-job-exports/index.ts",
@@ -178167,6 +178370,10 @@
     3
    ],
    [
+    "scripts/automation.config.json",
+    3
+   ],
+   [
     "src/components/lux/ScrapeResultsView.tsx",
     2
    ],
@@ -178176,10 +178383,6 @@
    ],
    [
     "src/hooks/useAuditLogExport.ts",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [

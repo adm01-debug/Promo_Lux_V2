@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1209a25822` · branch `main` · 2027-01-01 14:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `295a6706a5` · branch `main` · 2027-01-01 15:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `campaign_replies` | `provider` | obrigatório |
 | `campaign_replies` | `provider_message_id` | obrigatório |
 | `campaign_replies` | `received_at` | obrigatório |
-| … +1162 linhas — lista completa em `context.json` | | |
+| … +1167 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -992,6 +992,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `exigir_aal2_admin` | segundo fator obrigatorio para administradores | `supabase/migrations/20261227140011_segundo_fator_nas_demais_escritas_admin_e011.sql` |
 | `exige_empresa` | registro sem empresa em % | `supabase/migrations/20261227140520_empresa_obrigatoria_nos_registros_novos_e022.sql` |
 | `registrar_exportacao` | sem acesso a esta empresa | `supabase/migrations/20261227140700_registra_quem_exportou_planilha_e177.sql` |
+| `indicadores_360_lux` | chave invalida para indicadores-360 | `supabase/migrations/20261231210000_porta_indicadores_360_lux.sql` |
 | `read_login_attempts` | sem sessao | `supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql` |
 | `read_login_attempts` | apenas admin da organizacao pode ler tentativas de login | `supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql` |
 | `admin_apagar_novidade` | nao autenticado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
@@ -4306,4 +4307,4 @@ _nenhum item encontrado_
 | 1024)).toFixed(1)} MB (limite ${MAX_AUDIO_BYTES / (1024 * 1024)} MB)`, | `supabase/functions/_shared/conversation-intel-core.ts` |
 | Aceita tanto o header completo quanto apenas o valor bruto. | `supabase/functions/_shared/cookies.ts` |
 | nenhuma funcao do repositorio deve mais usa-lo. O caminho certo e | `supabase/functions/_shared/cors.ts` |
-| … +376 linhas — lista completa em `context.json` | |
+| … +377 linhas — lista completa em `context.json` | |

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 539,
+ "migrations": 540,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -260,6 +260,7 @@
   "heartbeat_workflow_run",
   "herda_soft_delete_da_empresa",
   "increment_version",
+  "indicadores_360_lux",
   "ip_blocked_org",
   "ip_in_cidr",
   "ipc_config_unico_ativo",
@@ -12567,6 +12568,82 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "indicadores_360_chaves": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "chave_hash": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "empresa_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "expira_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261231210000_porta_indicadores_360_lux.sql",
+   "colunas_types": {
+    "ativo": "boolean",
+    "chave_hash": "string",
+    "criado_em": "string",
+    "empresa_id": "string | null",
+    "expira_em": "string | null",
+    "id": "string",
+    "nome": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "instagram_scrape_dead_letter": {
    "colunas": {

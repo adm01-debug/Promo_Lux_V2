@@ -2113,7 +2113,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 3,
    "testes": 21,
-   "linhas": 10753,
+   "linhas": 10783,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

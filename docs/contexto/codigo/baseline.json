@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1209a258223285918d04e536bb9bd218e9f6366f",
+  "commit": "295a6706a5acb5fd29511a57f691cb4e3d21d11a",
   "branch": "main",
-  "data_commit": "2027-01-01T11:41:29-03:00",
+  "data_commit": "2027-01-01T12:08:54-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "295a670",
+    "data": "2027-01-01",
+    "assunto": "fix(e325): porta indicadores-360 do Lux sincronizada com a main e volta com ON_ERROR_STOP simples (#998)"
+   },
    {
     "sha": "1209a25",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "e08b66f",
     "data": "2026-12-31",
     "assunto": "fix(edge): expurgo de exportações não devolve mais o erro do banco (#968)"
-   },
-   {
-    "sha": "9ded574",
-    "data": "2026-12-31",
-    "assunto": "fix(front): recupera correções de tela que ficaram fora da main (#967)"
    }
   ],
-  "arquivos_mudados_7d": 913,
+  "arquivos_mudados_7d": 917,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 68
+    "mudancas": 69
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2365,
+  "arquivos_total": 2369,
   "arquivos_codigo": 1469,
-  "linhas_codigo": 231862,
+  "linhas_codigo": 231892,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -325,13 +325,13 @@
   "componentes": 334,
   "hooks": 136,
   "edge_functions": 79,
-  "tabelas": 155,
-  "migrations": 539,
+  "tabelas": 156,
+  "migrations": 540,
   "cron_jobs": 63,
-  "testes": 554,
+  "testes": 555,
   "workflows": 17,
   "scripts": 107,
-  "docs_md": 171
+  "docs_md": 172
  },
  "por_pasta": {
   "commitlint.config.cjs": {
@@ -596,7 +596,7 @@
   },
   "src/integrations": {
    "arquivos": 24,
-   "linhas": 12876
+   "linhas": 12906
   },
   "src/lib": {
    "arquivos": 183,
@@ -638,7 +638,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 10181
+   "linhas": 10211
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
