@@ -9,61 +9,9 @@ const PADRAO = /log-estruturado|createLogger/;
 
 // Só pode diminuir: ao migrar uma função, apague o nome daqui.
 const SEM_LOG_ESTRUTURADO = [
-  "admin-list-companies",
-  "audit-stream-runner",
-  "auth-rate-limit",
-  "campaign-enqueue-recipients",
-  "circuit-breaker-alerts",
-  "cnpj-enrich",
-  "cnpj-enrich-worker",
-  "cnpj-settings-status",
-  "conversation-intel",
-  "dlq-alerts",
-  "email-oauth-connect",
-  "email-oauth-disconnect",
-  "email-writer-bulk",
-  "error-report",
-  "export-scrape-job",
-  "hubspot-sync",
-  "instagram-connection-status",
-  "instagram-worker-health",
-  "lead-score-ai",
-  "lusha-cookie-health",
-  "lusha-decision-makers",
-  "lusha-reveal",
+  // Gerado por @lovable.dev/mcp-js (banner "do not edit"): migrar exige mudar
+  // o gerador no src/lib/mcp, não o arquivo da função.
   "mcp",
-  "mcp-query",
-  "news-signals-collect",
-  "oracle-cookies-preflight",
-  "oracle-enrich-contact",
-  "oracle-pull-crm",
-  "oracle-push-crm",
-  "oracle-search-decisors",
-  "org-violation-alerts",
-  "pg-net-watchdog",
-  "pipedrive-sync",
-  "profile-avatar",
-  "prune-job-exports",
-  "purge-soft-deleted",
-  "push-send",
-  "reaper-alerts",
-  "retry-policy-tuner",
-  "salesforce-sync",
-  "scim",
-  "scrape-queue-worker",
-  "send-scheduled-reports",
-  "sla-alerts",
-  "sla-auto-tune",
-  "sync-espelho",
-  "system-recovery-status",
-  "technographics-detect",
-  "vault-cookie-health",
-  "web-scrape-discover",
-  "web-scrape-enqueue",
-  "web-scrape-extract",
-  "web-scrape-status",
-  "web-scrape-worker",
-  "webhook-dispatcher",
 ];
 
 function usaPadrao(dir: string): boolean {
@@ -97,6 +45,6 @@ describe("catraca do log estruturado", () => {
   });
 
   it("a lista de exceções não cresce", () => {
-    expect(SEM_LOG_ESTRUTURADO.length).toBeLessThanOrEqual(55);
+    expect(SEM_LOG_ESTRUTURADO.length).toBeLessThanOrEqual(1);
   });
 });

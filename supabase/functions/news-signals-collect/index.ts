@@ -31,6 +31,7 @@ import {
   type SinalNoticia,
 } from "../_shared/news-signals.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -277,6 +278,13 @@ Deno.serve(async (req) => {
   if (body.company_id) consulta = consulta.eq("id", body.company_id);
 
   const { data: empresas, error: erroEmpresas } = await consulta;
+  if (erroEmpresas)
+    logErro(
+      "news-signals-collect",
+      "consulta_falhou",
+      { detalheInterno: erroEmpresas.message },
+      req,
+    );
   if (erroEmpresas)
     respostaDeErro({
       status: 500,

@@ -64,7 +64,7 @@ describe("montarDestinatarios", () => {
       ["DESCADASTROU@exemplo.com"],
     );
     expect(r.destinatarios.map((d) => d.email)).toEqual(["ok@exemplo.com"]);
-    expect(r.ignorados).toEqual({ semEmail: 2, suprimido: 1, empresaExcluida: 1, duplicado: 0 });
+    expect(r.ignorados).toEqual({ semEmail: 2, suprimido: 1, emailRecusado: 0, empresaExcluida: 1, duplicado: 0 });
   });
 
   it("nao entrega o mesmo email duas vezes", () => {
@@ -79,6 +79,21 @@ describe("montarDestinatarios", () => {
     expect(r.destinatarios).toHaveLength(1);
     expect(r.destinatarios[0].stakeholder_id).toBe("s1");
     expect(r.ignorados.duplicado).toBe(1);
+  });
+
+  it("deixa de fora e-mail marcado como inexistente ou invalido em lusha_contacts", () => {
+    const r = montarDestinatarios(
+      [
+        contato({ id: "s1", email: "ok@exemplo.com" }),
+        contato({ id: "s2", email: "nao-existe@exemplo.com" }),
+        contato({ id: "s3", email: "pessoa.invalida@exemplo.com" }),
+      ],
+      empresas,
+      [],
+      ["NAO-EXISTE@exemplo.com", "pessoa.invalida@exemplo.com"],
+    );
+    expect(r.destinatarios.map((d) => d.email)).toEqual(["ok@exemplo.com"]);
+    expect(r.ignorados.emailRecusado).toBe(2);
   });
 
   it("usa o email como nome quando o contato nao tem nome", () => {

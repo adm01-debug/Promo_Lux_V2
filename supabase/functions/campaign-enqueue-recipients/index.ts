@@ -12,7 +12,9 @@
 // duplica e nao recoloca no fluxo quem ja recebeu.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { montarDestinatarios, type ContatoElegivel, type EmpresaElegivel } from "../_shared/lista-destinatarios.ts";
+import { checarEmailSemCusto, statusDeChecagem } from "../_shared/validacao-email.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoEnfileirarDestinatarios } from "./schema.ts";
@@ -91,6 +93,7 @@ Deno.serve(async (req) => {
       .order("id", { ascending: true })
       .range(inicio, inicio + PAGINA - 1);
     if (error) {
+      logErro("campaign-enqueue-recipients", "contatos_falhou", { detalheInterno: error instanceof Error ? error.message : String(error) }, req);
       return respostaDeErro({
         status: 500,
         codigo: "contatos_falhou",
@@ -110,6 +113,7 @@ Deno.serve(async (req) => {
     .select("id, name, deleted_at")
     .eq("organization_id", campaign.organization_id)
     .range(0, 4999);
+  if (empErr) logErro("campaign-enqueue-recipients", "consulta_falhou", { detalheInterno: empErr.message }, req);
   if (empErr) return respostaDeErro({
     status: 500, codigo: "consulta_falhou",
     mensagem: "Não foi possível concluir a operação.",
@@ -122,16 +126,41 @@ Deno.serve(async (req) => {
     .select("email")
     .eq("organization_id", campaign.organization_id)
     .range(0, 4999);
+  if (supErr) logErro("campaign-enqueue-recipients", "consulta_falhou", { detalheInterno: supErr.message }, req);
   if (supErr) return respostaDeErro({
     status: 500, codigo: "consulta_falhou",
     mensagem: "Não foi possível concluir a operação.",
     detalheInterno: supErr, escopo: "campaign-enqueue-recipients",
   });
 
+  // E-mail recusado pelo servidor (email-verify: 'invalido' ou 'inexistente')
+  // sai da campanha. Contato nunca verificado (status nulo) segue valendo.
+  const emailsRecusados: string[] = [];
+  for (let inicio = 0; ; inicio += PAGINA) {
+    const { data: recusados, error: recErr } = await admin
+      .from("lusha_contacts")
+      .select("email")
+      .eq("organization_id", campaign.organization_id)
+      .in("email_validation_status", ["invalido", "inexistente"])
+      .order("id", { ascending: true })
+      .range(inicio, inicio + PAGINA - 1);
+    if (recErr) {
+      logErro("campaign-enqueue-recipients", "consulta_falhou", { detalheInterno: recErr.message }, req);
+      return respostaDeErro({
+        status: 500, codigo: "consulta_falhou",
+        mensagem: "Não foi possível concluir a operação.",
+        detalheInterno: recErr, escopo: "campaign-enqueue-recipients",
+      });
+    }
+    emailsRecusados.push(...((recusados ?? []) as { email: string }[]).map((c) => c.email));
+    if (!recusados || recusados.length < PAGINA) break;
+  }
+
   const montagem = montarDestinatarios(
     contatos,
     empresas,
     ((supressoes ?? []) as { email: string }[]).map((s) => s.email),
+    emailsRecusados,
   );
 
   if (montagem.destinatarios.length === 0) {
@@ -161,6 +190,7 @@ Deno.serve(async (req) => {
       .upsert(lote, { onConflict: "campaign_id,stakeholder_id", ignoreDuplicates: true })
       .select("id");
     if (error) {
+      logErro("campaign-enqueue-recipients", "destinatarios_falhou", { detalheInterno: error instanceof Error ? error.message : String(error) }, req);
       return respostaDeErro({
         status: 500,
         codigo: "destinatarios_falhou",

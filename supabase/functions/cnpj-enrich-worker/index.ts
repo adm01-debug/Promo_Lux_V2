@@ -7,6 +7,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { consultarCnpja } from "../_shared/cnpja-client.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -221,7 +222,7 @@ Deno.serve(async (req) => {
       status: 200, headers: { ...corsPara(req), "Content-Type": "application/json" },
     });
   } catch (err) {
-    console.error(JSON.stringify({ level: "error", trace_id: traceId, err: (err as Error).message }));
+    logErro("cnpj-enrich-worker", "consulta_falhou", { trace_id: traceId, detalheInterno: (err as Error).message }, req);
     return respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",

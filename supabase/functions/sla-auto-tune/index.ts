@@ -7,6 +7,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { CorpoAutoTune } from "./schema.ts";
 
 interface TuneRow {
@@ -29,7 +31,12 @@ Deno.serve(async (req) => {
 
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
   const authorized = isCronAuthorized(req);
-  if (!authorized) return json(401, { ok: false, error: "unauthorized" });
+  if (!authorized) {
+    return respostaDeErro({
+      status: 401, codigo: "nao_autorizado", mensagem: "unauthorized",
+      headers: corsPara(req), escopo: "sla-auto-tune",
+    });
+  }
 
   const correlationId = crypto.randomUUID();
 
@@ -66,7 +73,7 @@ Deno.serve(async (req) => {
           reason: r.reason ?? null,
         })),
       );
-      if (logError) console.error("[sla-auto-tune] log insert failed", correlationId, logError.message);
+      if (logError) logErro("sla-auto-tune", "registro_falhou", { correlation_id: correlationId, detalheInterno: logError.message }, req);
     }
 
     // Filas bloqueadas por amostra insuficiente há N execuções consecutivas.
@@ -143,7 +150,7 @@ Deno.serve(async (req) => {
       results: rows,
     });
   } catch (err) {
-    console.error("[sla-auto-tune] failure", correlationId, err);
+    logErro("sla-auto-tune", "falhou", { correlation_id: correlationId, detalheInterno: err instanceof Error ? err.message : String(err) }, req);
     return json(500, {
       ok: false,
       correlation_id: correlationId,

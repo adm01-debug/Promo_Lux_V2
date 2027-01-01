@@ -317,6 +317,23 @@ describe("executarPassosDeAcao", () => {
     ]);
   });
 
+  // E040 (A-066): `search` e `segment` foram gravados pela tela anterior ao
+  // motor e não podem aparecer como "tipo desconhecido" na execução.
+  it("search e segment da tela anterior sao etapa interna do motor", async () => {
+    const r = await executarPassosDeAcao(
+      [
+        { id: "s1", type: "search" },
+        { id: "s2", type: "segment" },
+      ],
+      ctx(),
+      executorEspiao(),
+    );
+    expect(r.map((p) => [p.status, p.message])).toEqual([
+      ["skipped", "Etapa interna do motor"],
+      ["skipped", "Etapa interna do motor"],
+    ]);
+  });
+
   it("filtro do modelo t2 mantem so quem tem e-mail ou telefone", async () => {
     const c = {
       ...ctx(),

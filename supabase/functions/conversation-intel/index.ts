@@ -21,6 +21,7 @@
 // `metadata.kind = "conversation_intel"`, que é como a tela identifica a análise.
 
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";
@@ -180,6 +181,7 @@ Deno.serve(async (req) => {
     // pode omitir/renomear campos. `normalizarAnalise` garante o contrato.
     analysis = normalizarAnalise(extrairJsonDaResposta(rawContent)) as unknown as Record<string, unknown>;
   } catch (err) {
+    logErro("conversation-intel", "consulta_falhou", { detalheInterno: err instanceof Error ? err.message : String(err) }, req);
     return respostaDeErro({
       status: 502, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",

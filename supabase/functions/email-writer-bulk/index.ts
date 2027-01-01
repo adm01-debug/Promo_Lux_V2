@@ -9,6 +9,7 @@
 // -> { gerados: n, falhas: [{recipient_id, motivo}], itens: [{recipient_id, email, subject, body}] }
 
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";
@@ -29,6 +30,7 @@ import {
 } from "../_shared/email-writer.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { BodySchema } from "./schema.ts";
+import { resolverOrganizacaoAtiva } from "../_shared/organizacao-ativa.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -169,24 +171,25 @@ Deno.serve(async (req) => {
 
   const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
-  const { data: member } = await admin
-    .from("organization_members")
-    .select("organization_id")
-    .eq("user_id", user.id)
-    .limit(1)
-    .maybeSingle();
-  if (!member) return respostaDeErro({
-    status: 403,
-    codigo: "org_ausente",
-    mensagem: "Sem org ativa",
-  });
-  const organizationId = (member as { organization_id: string }).organization_id;
-
   const validado = await validarCorpo(req, BodySchema, {
     escopo: "email-writer-bulk",
     headers: corsPara(req),
   });
   if (!validado.ok) return validado.resposta;
+
+  // E015: org ativa informada no corpo, vinculo conferido pelo helper; so
+  // sem parametro cai na padrao do usuario.
+  const orgAtiva = await resolverOrganizacaoAtiva(
+    anonClient,
+    user.id,
+    validado.dados.organization_id,
+  );
+  if (!orgAtiva.ok) return respostaDeErro({
+    status: 403,
+    codigo: orgAtiva.erro === "org_nao_membro" ? "org_nao_membro" : "org_ausente",
+    mensagem: orgAtiva.mensagem,
+  });
+  const organizationId = orgAtiva.organizationId;
   const pedido = validado.dados;
   if (!pedido.campaign_id && !pedido.company_ids?.length && !pedido.recipient_ids?.length) {
     return respostaDeErro({
@@ -235,6 +238,7 @@ Deno.serve(async (req) => {
       .in("id", pedido.recipient_ids)
       .eq("organization_id", organizationId)
       .is("unsubscribed_at", null);
+    if (errEscolhidos) logErro("email-writer-bulk", "consulta_falhou", { detalheInterno: errEscolhidos.message }, req);
     if (errEscolhidos) respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",
@@ -259,6 +263,7 @@ Deno.serve(async (req) => {
       .eq("organization_id", organizationId)
       .is("deleted_at", null)
       .maybeSingle();
+    if (errCampanha) logErro("email-writer-bulk", "consulta_falhou", { detalheInterno: errCampanha.message }, req);
     if (errCampanha) return respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",

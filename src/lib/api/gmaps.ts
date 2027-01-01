@@ -113,6 +113,16 @@ export const gmapsApi = {
     await callProxy("cancel", { method: "DELETE" }, { id });
   },
 
+  /**
+   * E038 (A-087): reenfileira a busca que o usuario interrompeu.
+   * O proxy limpa o `external_id` antigo, devolve o job para `pending` pela
+   * maquina de estados e insere a tarefa em `scrape_queue` — a unica fila que
+   * o `scrape-queue-worker` le.
+   */
+  async retryJob(id: string): Promise<void> {
+    await callProxy("retry", { method: "POST" }, { id });
+  },
+
   async syncResults(jobId: string): Promise<{ companies_created: number; total_results: number }> {
     return callProxy("sync-results", {
       method: "POST",

@@ -26,7 +26,10 @@
 //   notify    — grava na caixa de notificações do dono do fluxo;
 //   filter    — limita os passos seguintes às empresas que passam no teste;
 //   scrape/enrich — fase do pipeline, executada pelo motor;
-//   source/action — formato antigo: coleta e "Salvar no Banco", também do motor.
+//   source/action — formato antigo: coleta e "Salvar no Banco", também do motor;
+//   search/segment — vocabulário da tela de criação anterior ao motor: "search"
+//               era a coleta e "segment" a escolha da carteira. Os dois são
+//               etapa interna do motor, não passo desconhecido.
 
 export const TIPOS_DE_PASSO_DE_ACAO = [
   "email",
@@ -365,7 +368,13 @@ export async function executarPassosDeAcao(
     }
 
     // "Salvar no Banco" do formato antigo: a gravação já é feita pelo motor.
-    if (passo.type === "action") {
+    // `search`/`segment` são o formato da tela anterior (coleta e carteira):
+    // também são etapa interna e não podem virar "tipo desconhecido".
+    if (
+      passo.type === "action" ||
+      passo.type === "search" ||
+      passo.type === "segment"
+    ) {
       resultados.push({
         ...base,
         status: "skipped",

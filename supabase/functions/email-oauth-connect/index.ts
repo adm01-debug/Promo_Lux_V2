@@ -5,6 +5,7 @@ import { limparDadoPessoal } from "../_shared/dado-pessoal.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoOAuthConnect } from "./schema.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const GMAIL_SCOPES = [
   "https://www.googleapis.com/auth/gmail.send",
@@ -159,13 +160,13 @@ Deno.serve(async (req) => {
     });
     if (nonceErr) {
       // E178: o erro do banco pode citar o e-mail da caixa conectada.
-      console.error("email-oauth-connect: falha ao guardar nonce", limparDadoPessoal(String((nonceErr as Error)?.message ?? nonceErr)));
+      logErro("email-oauth-connect", "nonce_falhou", { detalheInterno: limparDadoPessoal(String((nonceErr as Error)?.message ?? nonceErr)) }, req);
       return json(req, { error: "Não foi possível iniciar a conexão. Tente novamente." }, 500);
     }
 
     return json(req, { url: authUrl, state });
   } catch (e) {
-    console.error(limparDadoPessoal(e instanceof Error ? e.message : String(e)));
+    logErro("email-oauth-connect", "consulta_falhou", { detalheInterno: limparDadoPessoal(e instanceof Error ? e.message : String(e)) }, req);
     return respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",
