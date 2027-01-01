@@ -2,8 +2,7 @@
 // resolve cada um — "Reenviar" libera a reserva e "Dar como enviado" confirma,
 // sempre pela ação `resolver-revisao` da campanha. Nenhum botão envia e-mail.
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const estado = vi.hoisted(() => ({
@@ -96,7 +95,7 @@ describe("CampaignTrackingDrawer — revisão de envio preso (E065)", () => {
 
   it("Reenviar chama a campanha com a ação certa, sem abrir caminho de envio", async () => {
     renderDrawer();
-    await userEvent.click(await screen.findByText("Reenviar"));
+    fireEvent.click(await screen.findByText("Reenviar"));
     await waitFor(() => expect(invoke).toHaveBeenCalledTimes(1));
     expect(invoke).toHaveBeenCalledWith("campaign-dispatch", {
       body: {
@@ -111,7 +110,7 @@ describe("CampaignTrackingDrawer — revisão de envio preso (E065)", () => {
 
   it("Dar como enviado confirma a etapa", async () => {
     renderDrawer();
-    await userEvent.click(await screen.findByText("Dar como enviado"));
+    fireEvent.click(await screen.findByText("Dar como enviado"));
     await waitFor(() => expect(invoke).toHaveBeenCalledTimes(1));
     expect(invoke).toHaveBeenCalledWith("campaign-dispatch", {
       body: {
@@ -129,7 +128,7 @@ describe("CampaignTrackingDrawer — revisão de envio preso (E065)", () => {
       error: null,
     });
     renderDrawer();
-    await userEvent.click(await screen.findByText("Reenviar"));
+    fireEvent.click(await screen.findByText("Reenviar"));
     await waitFor(() =>
       expect(convidados.join(" ")).toContain(
         "Não foi possível resolver a revisão",
