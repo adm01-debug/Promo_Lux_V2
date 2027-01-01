@@ -136,7 +136,7 @@ export function LoginCard(props: LoginCardProps) {
             onClick={() => { setShowForgotPassword(true); setResetEmail(email); }}
             className="w-full text-xs text-muted-foreground hover:text-primary transition-colors text-center py-1"
           >
-            Esqueceu a senha?
+            Esqueceu a senha? (prova B)
           </button>
           {antirrobo}
         </form>
