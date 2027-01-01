@@ -13,7 +13,7 @@ E011,"Exigir segundo fator para as ações de administrador, com aviso na tela",
 E012,Travar na matriz as linhas que não obedecem à matriz,1,A-008,front,R1,P,E001,E007 E008 E009 E010,D12,não,concluida,claude,#888(ancora),,2026-01-04
 E013,Fazer as funções do servidor obedecerem à matriz de permissões,1,A-008,edge,R3,M,E012,E007 E008 E009 E010,D12,sim,pendente,,,,
 E014,Aplicar a matriz de permissões nas tabelas de automação e raspagem,1,A-008,migration,R3,M,E013,E017 E019 E024 E027,D12,sim,pendente,,,,
-E015,"Respeitar a empresa ativa em Lusha, mensagens, e-mail em lote, agenda e push",1,A-017,edge,R2,M,E006,E007 E008 E009 E010,,não,pendente,,,,
+E015,"Respeitar a empresa ativa em Lusha, mensagens, e-mail em lote, agenda e push",1,A-017,edge,R2,M,E006,E007 E008 E009 E010,,não,concluida,copilot,#994,LOCAL,2026-12-31
 E016,Listar e revogar as funções privilegiadas que só o servidor usa,1,A-018,migration,R3,M,E001,E019 E024 E027 E028,,sim,pendente,,,,
 E017,Criar a lista oficial de funções abertas e reprovar o que fugir dela,1,A-018 A-166,ci,R3,M,E016,E007 E011 E014 E019,,sim,pendente,,,,
 E018,Revogar as funções que a revisão marcar como sem chamador,1,A-166,migration,R3,P,E017,E024 E027 E028 E029,,sim,pendente,,,,
@@ -44,7 +44,7 @@ E042,Fazer o passo de webhook das automações achar o destino cadastrado,2,R08-
 E043,"Parar de enviar coordenada 0,0 nas buscas de automação",2,A-074,edge,R2,P,E040,E044 E045 E046 E047,,não,concluida,copilot,#994,LOCAL,2026-12-31
 E044,Tirar da contagem do assistente de IA as automações na lixeira,2,A-050,edge,R2,P,E006,E034 E040 E042 E043,,não,concluida,,(codigo na main),,
 E045,Trocar tendências e selos inventados nos cartões do painel,2,A-088,front,R1,P,E001,E042 E043 E046 E047,,não,concluida,claude,#814,pendente,2026-12-26
-E046,"Mostrar erro, e não nada cadastrado, nos 12 blocos que escondem a falha",2,A-096,front,R1,M,E001,E042 E043 E045 E047,concluido,não,concluida,claude,,nao_aplicavel,2026-01-04
+E046,"Mostrar erro, e não nada cadastrado, nos 12 blocos que escondem a falha",2,A-096,front,R1,M,E001,E042 E043 E045 E047,concluida,não,concluida,claude,,nao_aplicavel,2026-01-04
 E047,Traduzir avisos em inglês e corrigir acentos quebrados,2,A-109,front,R1,P,E001,E042 E043 E045 E046,,não,concluida,claude,#814,pendente,2026-12-26
 E048,Corrigir a leitura da fila no painel do Instagram,2,I05-A3,front,R1,P,E001,E049 E050 E051 E052,,não,concluida,claude,,ja na main antes do plano,2026-12-26
 E049,Abrir o contato e a automação achados pelo Ctrl+K,2,A-090,front,R1,P,E001,E048 E050 E051 E052,,não,concluida,claude,,ja na main antes do plano,2026-12-26
@@ -54,7 +54,6 @@ E052,Desmarcar empresas enriquecidas sem dado e registrar as consultas de CNPJ,2
 E053,Gravar a empresa do usuário no histórico de busca de decisores,2,A-183,migration,R3,P,E001,E054 E055 E056,,sim,concluida,claude,#812,,2026-01-04
 E054,Trocar o logotipo que nunca carrega por iniciais da empresa,2,I05-I15,front,R1,P,E001,E053 E055 E056,,não,concluida,claude,#893,,2026-01-04
 E054,Trocar o logotipo que nunca carrega por iniciais da empresa,2,I05-I15,front,R1,P,E001,E053 E055 E056,,não,concluida,,#863,,2026-12-27
-||||||| parent of c3c763559 (chore(monitoring): remove staleCronNames, sem uso desde que o painel passou a usar evaluateCronFreshness (E097))
 E055,Provar a análise de ligação com uma ligação real e decidir o limite,2,G02-I5,verificação,R2,M,E006,E053 E054 E056,,não,pendente,,,,
 E056,Cadastrar a primeira meta e conferir ranking e previsão com venda real,2,A-118,config,R1,P,E001,E053 E054 E055,D17,não,pendente,,,,
 E057,"Verificar a onda 2 em produção: sino, cancelar busca, painel, planilha exportada e lixeira",2,onda 2,verificação,R0,P,E034–E056,,,não,concluida,,#863,,2026-12-27
@@ -91,18 +90,17 @@ E087,Usar um cliente único da Lusha nas duas buscas,3,I05-L7,edge,R2,M,E015 E05
 E088,Usar um cliente único do CNPJá nas duas funções,3,I05-S1,edge,R2,P,E006,E084 E087,,não,concluida,claude,#906,nao_aplicavel,2026-01-04
 E089,"Verificar a onda 3 em produção: consumo registrado, teto barrando, relatório recebido e campanha interna",3,onda 3,verificação,R0,P,E058–E088,,,não,pendente,,,,
 E090,Permitir abrir os cartões pelo teclado e dar nome aos botões de ícone,4,A-092,front,R1,M,E001,E091 E092 E094 E095,,não,concluida,claude,#894,nao_aplicavel,2026-01-04
-E091,Pedir confirmação nas exclusões e oferecer desfazer na tarefa do negócio,4,A-094 G02-Q1,front,R1,M,E001,E090 E093 E094 E095,D28,não,concluido,,#816,nao_aplicavel,2026-12-26
+E091,Pedir confirmação nas exclusões e oferecer desfazer na tarefa do negócio,4,A-094 G02-Q1,front,R1,M,E001,E090 E093 E094 E095,D28,não,concluida,,#816,nao_aplicavel,2026-12-26
 E092,Trocar as cores fixas pelos tons do tema e barrar cor nova,4,A-098,front,R1,G,E001,E090 E093 E094 E095,,não,concluida,,#770,,2026-12-26
 E093,Agrupar as ferramentas de engenharia numa aba Laboratório,4,A-103,front,R1,P,E010,E091 E092 E094 E095,D28,não,concluida,claude,#896,,2026-01-04
 E094,Permitir escolher o ponto central do raio no mapa,4,A-107,front,R1,M,E001,E090 E091 E092 E093,,não,concluida,,#882,,2026-12-26
 E095,Retirar a permissão do navegador para um mapa que não é mais usado,4,A-073,front,R1,P,E001,E090 E091 E092 E093,,não,concluida,,#773,,2026-12-26
 E096,Remover o login antigo da Lovable e 7 sobras de tela sem uso,4,A-110 O23-lovable-index O23-ActionFeedback O23-TableSkeleton O23-VIEW_ICONS O23-getScoreTierLabel O23-isLostStage O23-TIER_LABEL O23-DeliveryStatus,front,R0,P,E001,E099 E100 E101 E102,,não,concluida,,#775,,2026-12-26
 E097,Remover 9 funções e tipos sem uso dos dados e papéis,4,O23-staleCronNames O23-useRecentCompanies O23-useMembershipAuditLog O23-dlqCategoryRetryable O23-sanitizeInput O23-sanitizeEmail O23-FeatureFlag O23-WebScrapePaginaDescoberta O23-atalhos-de-papel,front,R0,P,E096,E099 E100 E101 E102,,não,concluida,claude,#885,,2026-01-04
-||||||| parent of c3c763559 (chore(monitoring): remove staleCronNames, sem uso desde que o painel passou a usar evaluateCronFreshness (E097))
 E098,Avisar no CI quando surgir exportação sem uso,4,A-110,ci,R3,P,E097,E099 E100 E101 E102,,sim,pendente,,,,
 E099,"Ligar 3 recursos prontos: dia do aquecimento, empresa no contato e atalho Avançar",4,O23-WarmupState O23-companyNome O23-atalho-avancar,front,R1,P,E001,E096 E097 E098 E100,,nao,concluida,claude,804,2026-12-26,
 E100,Mostrar a linha do tempo no cartão do contato,4,G02-B3,front,R1,M,E001,E096 E097 E098 E099,,não,concluida,claude,(ja na main),nao_aplicavel,2026-01-04
-E101,Filtrar empresas sem CNPJ e reenriquecer quando ele for preenchido,4,G02-D8,front,R1,P,E001,E096 E097 E098 E102,,não,concluída,claude,#897,,2026-01-04
+E101,Filtrar empresas sem CNPJ e reenriquecer quando ele for preenchido,4,G02-D8,front,R1,P,E001,E096 E097 E098 E102,,não,concluida,claude,#897,,2026-01-04
 E102,Permitir arrastar os passos da automação,4,G02-E1,front,R1,P,E041,E096 E097 E098 E101,,não,concluida,claude,(ja na main),nao_aplicavel,2026-01-04
 E103,Reordenar etapas do funil e marcar ganho ou perdido na tela,4,G02-F3,front,R1,P,E001,E104 E105 E107 E108,,não,concluida,,#796,,2026-12-26
 E104,"Medir venda por origem e dar crédito também a ligação, reunião e mensagem",4,G02-F4 G02-F5,front,R1,M,E001,E103 E105 E106 E107,,não,concluida,,#802,,2026-12-26
@@ -151,8 +149,8 @@ E146,Reescrever as regras de acesso das demais tabelas,6,A-042,migration,R3,M,E1
 E147,Atualizar os tipos do banco no código e comparar no CI,6,A-035,ci,R3,P,E142 E143,E140 E144 E145 E146,,sim,pendente,,,,
 E148,Descrever 3 tabelas e corrigir comentários com letras quebradas,6,A-170 A-179,migration,R3,P,E001,E153 E154 E155 E156,,sim,pendente,,,,
 E149,Separar o tráfego de teste do uso real da API,6,A-057,migration,R3,P,E020,E155 E156 E157,,sim,pendente,,,,
-E150,Criar o leitor único de dados recebidos e aplicar na entrada externa,6,A-023 F01-F36,edge,R2,M,E130,E140 E141 E142 E143,,não,concluída,,,,2026-01-04
-E151,"Validar os dados das funções pagas, de IA, campanha e agenda e barrar novas sem isso",6,A-023 F01-F36,edge,R2,M,E150,E140 E141 E142 E143,,não,concluída,,,,2026-01-04
+E150,Criar o leitor único de dados recebidos e aplicar na entrada externa,6,A-023 F01-F36,edge,R2,M,E130,E140 E141 E142 E143,,não,concluida,,,,2026-01-04
+E151,"Validar os dados das funções pagas, de IA, campanha e agenda e barrar novas sem isso",6,A-023 F01-F36,edge,R2,M,E150,E140 E141 E142 E143,,não,concluida,,,,2026-01-04
 E152,Padronizar o erro das funções pagas chamadas pela tela,6,A-079 A-056,edge,R2,M,E151,E140 E141 E142 E143,,não,concluida,copilot,#911,db366336d,2026-12-29
 E153,Padronizar o erro das funções de IA e de CRM,6,A-079,edge,R2,M,E152,E144 E145 E146 E148,,não,concluida,copilot,#912,f231b6e80,2026-12-29
 E154,Padronizar o erro das demais funções e barrar mensagem interna,6,A-079 A-056,edge,R2,G,E153,E144 E145 E146 E148,,não,concluida,copilot,#916,59a6009c1,2026-12-29

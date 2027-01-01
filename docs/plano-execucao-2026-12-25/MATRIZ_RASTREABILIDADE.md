@@ -12,7 +12,7 @@
 | A-010 | Cadastro aberto ou fechado no Supabase Auth | E002, E003, E027 | D10 |
 | A-014 | Funções de plataforma só para admin da plataforma | E010 | – |
 | A-015 | Conferir em produção as funções que decidem o vínculo do (…) | E008, E009 | – |
-| A-017 | 5 edges ainda usam a primeira empresa do usuário | E015 | – |
+| A-017 | 5 edges ainda usam a primeira empresa do usuário | E015 | resolvido: `_shared/organizacao-ativa.ts` resolve a org do corpo e confere o vínculo por `is_org_member`; só sem o parâmetro usa a padrão. Aplicado em lusha-reveal, message-send, email-writer-bulk, push-send e calendar-sync; front envia a org ativa no reveal (9 testes verdes, #994) |
 | A-018 | 149 funções privilegiadas abertas a usuário logado | E016, E017 | – |
 | A-019 | 26 funções do banco sem nenhum chamador | E141, E142 | D35, D36 |
 | A-020 | Restrição por IP: IPv6 frouxo, edges fora e bloqueio global | E025, E026 | D14 |
