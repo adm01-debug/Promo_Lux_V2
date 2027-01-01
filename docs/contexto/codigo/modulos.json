@@ -739,7 +739,8 @@
     "private:${user.id}:${activeOrgId}:dashboard",
     "private:${user.id}:gmaps-jobs",
     "private:${user.id}:notifications",
-    "private:${user.id}:scrape-results"
+    "private:${user.id}:scrape-results",
+    "private:${userId}:notifications:count"
    ],
    "env": [
     "DEV",
@@ -1114,7 +1115,7 @@
    "modulo": "hooks",
    "arquivos": 126,
    "testes": 0,
-   "linhas": 15223,
+   "linhas": 15253,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1827,7 +1828,8 @@
     "private:${uid}:lusha-dm-history",
     "private:${user.id}:${activeOrgId}:dashboard",
     "private:${user.id}:gmaps-jobs",
-    "private:${user.id}:scrape-results"
+    "private:${user.id}:scrape-results",
+    "private:${userId}:notifications:count"
    ],
    "env": [
     "DEV",
@@ -2080,7 +2082,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 53,
+   "testes": 54,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3478,7 +3480,8 @@
     "private:${user.id}:${activeOrgId}:dashboard",
     "private:${user.id}:gmaps-jobs",
     "private:${user.id}:notifications",
-    "private:${user.id}:scrape-results"
+    "private:${user.id}:scrape-results",
+    "private:${userId}:notifications:count"
    ],
    "env": [
     "DEV",

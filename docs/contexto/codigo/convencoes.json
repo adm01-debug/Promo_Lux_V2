@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (480)",
+   "co-localizado (__tests__) (481)",
    "co-localizado (*.test) (31)",
    "e2e/ (19)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(e393): sino reage ao vivo a notificacao nova (canal privado no contador) (#1004)",
    "fix(e111): avisos das rotinas de alerta gravam com a organizacao do admin (#1000)",
    "fix(e109): cadastro livre fechado; tela de criar conta sai (traz a main) (#996)",
    "feat(edge): rotinas usam o erro unico e o log estruturado (E156) (#994)",
-   "fix: trilha de auditoria do rls-tests aceita todo motivo devolvido (E171) (#987)",
-   "fix: coletor de erro mascara dado pessoal antes de gravar (E325) (#988)"
+   "fix: trilha de auditoria do rls-tests aceita todo motivo devolvido (E171) (#987)"
   ]
  },
  "pr_template": null,

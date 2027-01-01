@@ -235,7 +235,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 53,
+   "usado_por": 54,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/lux/CampaignsView.tsx",
@@ -2311,7 +2311,7 @@
    "hooks_exportados": [
     "useNotificationCount"
    ],
-   "linhas": 32,
+   "linhas": 62,
    "dominio": "hooks",
    "tabelas": [
     "notifications"
@@ -2320,15 +2320,20 @@
    "edges": [],
    "hooks_internos": [
     "useActiveOrganization",
+    "useAuth",
     "useDemo",
-    "useQuery"
+    "useEffect",
+    "useQuery",
+    "useQueryClient"
    ],
-   "canais_realtime": [],
+   "canais_realtime": [
+    "private:${userId}:notifications:count"
+   ],
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/lux/layout/Header.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useNovidadesAdmin.ts",

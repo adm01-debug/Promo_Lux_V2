@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "35a582282f7faaac9b3a58c5d4c696bf57350697",
+  "commit": "c488103ebbed62c85b635654f140606f3ff52443",
   "branch": "main",
-  "data_commit": "2026-12-31T23:15:52-03:00",
+  "data_commit": "2027-01-01T01:08:10-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "c488103",
+    "data": "2027-01-01",
+    "assunto": "feat(e393): sino reage ao vivo a notificacao nova (canal privado no contador) (#1004)"
+   },
    {
     "sha": "35a5822",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "ce73b7a",
     "data": "2026-12-31",
     "assunto": "fix(e2e): teste de tela com login nao passa mais medindo a tela de login (#963)"
-   },
-   {
-    "sha": "c350336",
-    "data": "2026-12-31",
-    "assunto": "docs(garimpo): recontagem do F6 por artefato - 101 das 156 etapas ja estao feitas (#958)"
    }
   ],
   "arquivos_mudados_7d": 923,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 82
+    "mudancas": 84
    },
    {
     "pasta": "src/lib/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 68
+    "mudancas": 69
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 68
+    "mudancas": 69
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2356,
-  "arquivos_codigo": 1462,
-  "linhas_codigo": 230882,
+  "arquivos_total": 2357,
+  "arquivos_codigo": 1463,
+  "linhas_codigo": 231019,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 548,
+  "testes": 549,
   "workflows": 17,
   "scripts": 107,
   "docs_md": 171
@@ -587,8 +587,8 @@
    "linhas": 715
   },
   "src/hooks": {
-   "arquivos": 179,
-   "linhas": 22045
+   "arquivos": 180,
+   "linhas": 22182
   },
   "src/integrations": {
    "arquivos": 24,

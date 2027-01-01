@@ -3242,8 +3242,10 @@
    "src/lib/aviso.ts"
   ],
   "src/hooks/useNotificationCount.ts": [
+   "src/contexts/auth-context.ts",
    "src/contexts/demo-context.ts",
    "src/hooks/useOrganizations.ts",
+   "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/demoData.ts"
   ],

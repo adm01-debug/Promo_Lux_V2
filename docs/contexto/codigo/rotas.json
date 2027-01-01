@@ -630,7 +630,8 @@
     "private:${user.id}:${activeOrgId}:dashboard",
     "private:${user.id}:gmaps-jobs",
     "private:${user.id}:notifications",
-    "private:${user.id}:scrape-results"
+    "private:${user.id}:scrape-results",
+    "private:${userId}:notifications:count"
    ],
    "flags": [
     "FEATURE_LABEL",
