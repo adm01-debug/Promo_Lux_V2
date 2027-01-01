@@ -45,43 +45,32 @@ on conflict (id) do nothing;
 create or replace function pg_temp.atuar_como(_uid text) returns void
 language plpgsql as $$
 begin
-  perform set_config($q$request.jwt.claims$q$,
+  perform set_config('request.jwt.claim.sub', coalesce(_uid, ''), true);
+  perform set_config('request.jwt.claims',
     case when _uid is null then '' else format('{"sub":"%s","role":"authenticated"}', _uid) end,
-    false);
-  perform set_config($q$request.jwt.claim.sub$q$, coalesce(_uid, ''), false);
-  raise notice 'atuar_como uid=% claims=% local=% role=%', _uid, current_setting('request.jwt.claims', true), current_setting('request.jwt.claim.sub', true), current_setting('role', true);
+    true);
 end $$;
 
 -- Tenta uma operacao no papel `authenticated` e diz se o banco RECUSOU.
 -- UPDATE/DELETE que nao enxerga linha devolve 0 (nao levanta), entao a recusa
 -- e o par (erro) OU (nada alterado). As duas contam como "recusado".
--- Tenta uma operacao no papel `authenticated` e diz se o banco RECUSOU.
--- UPDATE/DELETE que nao enxerga linha devolve 0 (nao levanta), entao a recusa
--- e o par (erro) OU (nada alterado). As duas contam como "recusado".
 create or replace function pg_temp.recusou(_uid text, _sql text) returns boolean
 language plpgsql as $$
-declare n bigint; _x text;
+declare n bigint;
 begin
   perform pg_temp.atuar_como(_uid);
   set local role authenticated;
-  if _sql ilike 'delete from public.companies where id like ''e1242000%'' then raise notice 'DBG pre: role=% hp_delete=% hp_update=% eh_admin=% org_admin=% has_role_admin=%', current_user, (select has_permission('e1241000-0000-4000-8000-000000000001','e1240000-0000-4000-8000-0000000000a3','companies','delete')), (select has_permission('e1241000-0000-4000-8000-000000000001','e1240000-0000-4000-8000-0000000000a3','companies','update')), (select has_org_role('e1241000-0000-4000-8000-000000000001','e1240000-0000-4000-8000-0000000000a3','admin')), (select role from organization_members where organization_id='e1241000-0000-4000-8000-000000000001' and user_id='e1240000-0000-4000-8000-0000000000a3'), (select has_role(auth.uid(),'admin'::app_role)); end if;
   begin
     execute _sql;
     get diagnostics n = row_count;
     reset role;
-    if _sql ilike 'delete from public.companies where id = ''e1242000%' then raise notice 'DBG pos: n=% role=% row_security=% is_super=%', n, current_user, current_setting('row_security', true), current_setting('is_superuser', true); end if;
     return n = 0;
-  exception
-    when insufficient_privilege then
-      raise notice 'DBG exc insufficient_privilege uid=%', _uid;
-      reset role;
-      return true;
-    when others then
-      raise notice 'DBG exc % nao tratada uid=% sql=%', SQLERRM, _uid, left(_sql, 60);
-      reset role;
-      raise;
+  exception when insufficient_privilege then
+    reset role;
+    return true;
   end;
 end $$;
+
 -- =========================================================================
 -- C1. A matriz do banco e a matriz do codigo sao a mesma.
 --     Qualquer divergencia aqui e o banco abrindo o que a tela proibe (ou o
