@@ -130,6 +130,12 @@ async function abrirEditorAvancado(page: Page, nome: string) {
 const botaoCriar = (dialogo: ReturnType<Page["getByRole"]>) =>
   dialogo.getByRole("button", { name: /Criar & Ativar Workflow/ });
 
+// O editor entrega os passos ao formulário só quando se clica em "Salvar
+// Workflow": sem isso o "Criar & Ativar" fica desabilitado, que é o sintoma
+// que esta entrega corrige. O clique é o caminho real do usuário.
+const salvarWorkflow = async (dialogo: ReturnType<Page["getByRole"]>) =>
+  dialogo.getByRole("button", { name: /Salvar Workflow/ }).click();
+
 // O app registra /sw.js em produção; o Service Worker escapa das rotas do
 // mock e devolve ERR_FAILED — aqui a rede é toda de mentira.
 test.use({ serviceWorkers: "block" });
@@ -177,6 +183,8 @@ test.describe("E393 — editor de passos do Workflow", () => {
     await notificar.getByPlaceholder("Mensagem da notificação").fill("Fluxo E393 concluído");
     await dialogo.getByLabel("Fechar ajustes do passo 7").click();
 
+    await salvarWorkflow(dialogo);
+
     await botaoCriar(dialogo).click();
     await expect(page.getByText("Workflow criado!", { exact: true }).first()).toBeVisible({ timeout: 10_000 });
 
@@ -216,6 +224,8 @@ test.describe("E393 — editor de passos do Workflow", () => {
     await dialogo.getByLabel("Remover o passo 1").click();
     await expect(dialogo.locator("[data-passo-id]")).toHaveCount(2);
 
+    await salvarWorkflow(dialogo);
+
     await botaoCriar(dialogo).click();
     await expect(page.getByText("Workflow criado!", { exact: true }).first()).toBeVisible({ timeout: 10_000 });
     expect(enviados[0].map((p) => p.type)).toEqual(["wait", "notify"]);
@@ -225,6 +235,7 @@ test.describe("E393 — editor de passos do Workflow", () => {
     await abrirWorkflows(page, { travado: true });
     const dialogo = await abrirEditorAvancado(page, "E393 motor fora");
     await dialogo.getByRole("button", { name: "Notificar", exact: true }).click();
+    await salvarWorkflow(dialogo);
     await botaoCriar(dialogo).click();
 
     await expect(page.getByText("Workflows de Automação")).toBeVisible();
