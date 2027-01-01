@@ -20,7 +20,6 @@ O CHANGELOG ficou parado em 2026-07-22. O período seguinte está registrado ape
 | **Agentes**           | `AGENTS.md` + `docs/agentes/`, retrato vivo do banco na branch `contexto` (a cada 10 min) e do código em `inventario-estado-semanal`.                                                           |
 
 **Regra daqui para frente:** cada PR escreve sua linha no `## [Unreleased]` (seção que combina). O script
-- **Sino conta todas as não lidas**: o contador trocava o número real por 100 quando havia mais de 100 notificações não lidas (aria-label "100 não lidas" com 193); passa a usar contagem exata e a barra móvel reutiliza o mesmo hook do Header (E393). PR #1009.
 
 - **Um unico auxiliar de erro no navegador**: `reportarErroNoNavegador` centraliza o aviso ao cliente, o CI passa a reprovar `console.` solto fora de `import.meta.env.DEV` na mesma linha, e `CompaniesView`, `AvatarUploader` e o historico de buscas passam a usar o auxiliar. (E197). PR #941.
 `npm run changelog:check` (ver `CONTRIBUTING.md`) reprova PR que mexe em `src/`, `supabase/` ou `scripts/`
@@ -28,6 +27,7 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **Sino conta todas as não lidas**: o contador trocava o número real por 100 quando havia mais de 100 notificações não lidas (aria-label "100 não lidas" com 193); passa a usar contagem exata e a barra móvel reutiliza o mesmo hook do Header (E393). PR #1009.
 - fix(e393): contador do sino reage na hora ao canal privado de notificacoes (sem esperar o polling de 30s)
 - **Avisos das rotinas de alerta chegam ao administrador (E111)**: `dlq-alerts`, `reaper-alerts`, `sla-alerts` e `pg-net-watchdog` gravavam a notificacao sem `organization_id` (NOT NULL, default dependia de `auth.uid()`, nulo no cron) e o INSERT abortava em silencio; agora levam a organizacao do admin. PR #1000.
 - **Erro unico nas funcoes de rotina (E156)**: sete edge functions (`bi-embed`, `instagram-worker-health`, `lusha-cookie-health`, `oracle-cookies-preflight`, `profile-avatar`, `retry-policy-tuner` e `sla-auto-tune`) passam a responder recusas pelo formato unico (`error`, `code`, `correlation_id`) e deixam de devolver `String(e)`/`detail` cru ao cliente; o detalhe interno vai so ao log. A catraca de funcoes fora do formato cai de 25 para 18 nomes. PR #994.
