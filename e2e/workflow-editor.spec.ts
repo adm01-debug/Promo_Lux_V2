@@ -64,7 +64,9 @@ async function abrirWorkflows(page: Page, opcoes: { travado?: boolean } = {}) {
       return route.fulfill({ status, contentType: "application/json", body: "{}" });
     });
   }
+  page.on("response", (r) => { if (r.status() >= 400) console.log("[resp]", r.status(), r.request().method(), r.url().slice(0, 150)); });
   await page.route("**/functions/v1/workflow-engine*", async (route) => {
+    console.log("[we]", route.request().method(), route.request().url().slice(0, 140));
     const acao = new URL(route.request().url()).searchParams.get("action");
     if (acao !== "create") {
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify([]) });
