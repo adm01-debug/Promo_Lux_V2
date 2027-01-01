@@ -161,6 +161,7 @@ test.describe("E393 — editor de passos do Workflow", () => {
     for (let i = 0; i < TIPOS.length; i++) {
       await expect(linhas.nth(i).locator("input").first()).toHaveValue(TIPOS[i]);
     }
+    await salvarWorkflow(dialogo);
     await expect(botaoCriar(dialogo)).toBeEnabled();
   });
 
