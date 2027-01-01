@@ -46,25 +46,30 @@ async function abrirWorkflows(page: Page, opcoes: { travado?: boolean } = {}) {
   // e a da sessão responde 404 para /functions/ — sem esta, a lista falha e o
   // cartão "Novo Workflow" (que depende da consulta) não aparece.
   await mockSessaoLogada(page, SUPABASE_URL);
-  // 54531: no CI VITE_SUPABASE_URL já é esse host; aqui o bundle local aponta para ele.
-  if (SUPABASE_URL && !SUPABASE_URL.includes(":54531")) {
-    await page.route("http://127.0.0.1:54531/**", async (route) => {
+  // No CI o bundle já fala com VITE_SUPABASE_URL (mock da sessão acima). Aqui o
+  // bundle local aponta para o proxy CORS :54533; repassamos as chamadas reais
+  // ao stack local (sem a CSP da resposta) e o mock acima cuida do resto.
+  if (SUPABASE_URL && SUPABASE_URL.includes(":54521")) {
+    const alvo = SUPABASE_URL.replace(":54521", ":54533");
+    // O bundle local fala com :54533 (proxy) e guarda a sessão sob `sb-127-auth-token`;
+    // o mock acima grava a sessão sob `sb-127-auth-token` porque o alvo é 127.0.0.1,
+    // então a chave já coincide — nada a copiar.
+    await page.route(`${alvo}/**`, async (route) => {
       const req = route.request();
-      const { pathname, search } = new URL(req.url());
-      if (pathname.startsWith("/functions/")) return route.continue();
-      const status = pathname.includes("/auth/v1/user") ? 200 : 200;
-      if (pathname === "/auth/v1/user") {
-        return route.fulfill({ status, contentType: "application/json", body: JSON.stringify({ id: "00000000-0000-4000-8000-0000000000aa", aud: "authenticated", role: "authenticated", email: "e2e@exemplo.test" }) });
+      if (req.url().includes("error-report")) {
+        return route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' });
       }
-      if (pathname === "/rest/v1/organization_members" && req.method() === "GET") {
-        const body = JSON.stringify([{ id: "m-1", user_id: "00000000-0000-4000-8000-0000000000aa", organization_id: E2E_ORG_ID, role: "admin", organizations: { id: E2E_ORG_ID, name: "Org E2E", slug: "org-e2e" }, created_at: new Date().toISOString(), scim_active: true }]);
-        return route.fulfill({ status, contentType: "application/json", body });
+      if (req.url().includes("/auth/v1/user")) {
+        return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ id: "00000000-0000-4000-8000-0000000000aa", aud: "authenticated", role: "authenticated", email: "e2e@exemplo.test", app_metadata: {}, user_metadata: {}, factors: [], created_at: new Date().toISOString() }) });
       }
-      if (req.method() === "GET") return route.fulfill({ status, contentType: "application/json", body: "[]" });
-      return route.fulfill({ status, contentType: "application/json", body: "{}" });
+      const resp = await route.fetch();
+      const h = { ...resp.headers() };
+      delete h["content-security-policy"];
+      h["access-control-allow-origin"] = "*";
+      h["access-control-allow-credentials"] = "true";
+      return route.fulfill({ status: resp.status(), headers: h, body: await resp.text() });
     });
   }
-  page.on("response", (r) => { if (r.status() >= 400) console.log("[resp]", r.status(), r.request().method(), r.url().slice(0, 150)); });
   await page.route("**/functions/v1/workflow-engine*", async (route) => {
     console.log("[we]", route.request().method(), route.request().url().slice(0, 140));
     const acao = new URL(route.request().url()).searchParams.get("action");
