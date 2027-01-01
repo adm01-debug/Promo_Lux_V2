@@ -22,7 +22,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   carregarEdge,
   pedido,
-  type BancoFalso,
   type Consulta,
   type Handler,
   type Resposta,
@@ -33,6 +32,8 @@ import {
 } from "../erro-resposta.ts";
 
 const CORPO_QUEBRADO = '{"campo":';
+/** Token com o qual o banco falso reconhece o usuário autenticado dos testes. */
+const TOKEN = "jwt-do-usuario";
 
 type Cor = "validacao" | "acesso" | "fora-da-camada";
 
@@ -71,7 +72,8 @@ const CASOS: Caso[] = [
     tipoErrado: { message: 42 },
     foraDoSchema: { campo_que_nao_existe: true },
     cor: "acesso",
-    acesso: "exige JWT válido antes de ler o corpo; sem a chave do provedor de LLM o caminho válido é 500",
+    acesso: "exige JWT válido antes de ler o corpo (o cliente LLM é externo: o corpo quebrado nunca chega ao parse)",
+    env: { AI_API_KEY: "chave-de-teste" },
   },
   {
     endpoint: "auth-rate-limit",
@@ -111,9 +113,7 @@ const CASOS: Caso[] = [
     campoAusente: "(corpo)",
     tipoErrado: { email: 42 },
     foraDoSchema: { campo_que_nao_existe: true },
-    cor: "fora-da-camada",
-    idEm: "correlation_id",
-    idDoLog: null,
+    cor: "validacao",
   },
 ];
 
@@ -128,7 +128,7 @@ function requisicao(
       body: corpo,
     });
   }
-  return pedido(corpo, { Authorization: "Bearer jwt-do-usuario", ...cabecalhos });
+  return pedido(corpo, { Authorization: `Bearer ${TOKEN}`, ...cabecalhos });
 }
 
 interface Medida {
@@ -182,6 +182,7 @@ async function carregar(caso: Caso): Promise<Handler> {
     () => import(`../../${caso.endpoint}/index.ts`),
     caso.env,
   );
+  banco.usuarioPorToken = { [`Bearer ${TOKEN}`]: { id: "usuario-1" } };
   banco.responder = (c) => caso.banco?.(c) ?? undefined;
   return handler;
 }
@@ -208,7 +209,16 @@ function camposDa(med: Medida): Array<{ field?: string; code?: string }> {
 const pelaCamada = (caso: Caso) => caso.cor === "validacao";
 
 beforeEach(() => {
-  vi.stubGlobal("fetch", () => {
+  vi.stubGlobal("fetch", (url: string) => {
+    // Só o gateway de LLM do ai-agent pode responder (corpo válido → stream SSE).
+    if (String(url).includes("/chat/completions")) {
+      return Promise.resolve(
+        new Response("data: [DONE]\n\n", {
+          status: 200,
+          headers: { "Content-Type": "text/event-stream" },
+        }),
+      );
+    }
     throw new Error("rede proibida no teste da E503");
   });
 });
@@ -327,8 +337,6 @@ describe.each(CASOS)("E503: $endpoint executa o contrato de entrada", (caso) => 
     "recusa de acesso / formato próprio: comportamento medido, sem regressão",
     async () => {
       const r = await chamar(await carregar(caso), CORPO_QUEBRADO);
-      require("node:fs").appendFileSync("/tmp/probe-e503.txt", `PROBE ${caso.endpoint} ${r.status} ${JSON.stringify(r.corpo).slice(0, 240)} LOG=${JSON.stringify(r.log).slice(0, 500)}
-`);
       if (caso.cor === "acesso") {
         expect([401, 403]).toContain(r.status);
         expect(r.corpo.fields).toBeUndefined();
