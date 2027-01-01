@@ -150,6 +150,7 @@ test.describe("Lusha Intelligence — fluxos ampliados (R33)", () => {
         contactIds: ["dm-1"],
         revealEmails: true,
         revealPhones: true,
+        organization_id: E2E_ORG_ID,
       });
       await expect(linha.getByRole("link", { name: "dm-1@acme.com" })).toBeVisible();
       await expect(linha.getByRole("link", { name: "+5511999998888" })).toBeVisible();
