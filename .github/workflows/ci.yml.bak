@@ -1,0 +1,639 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  # O inventario semanal abre o PR dele com GITHUB_TOKEN e, por regra do GitHub, esse
+  # token nao dispara evento de push/pull_request - logo este workflow nunca rodava no
+  # PR do bot e os 3 checks obrigatorios do ruleset de `main` nunca apareciam.
+  # workflow_dispatch e a excecao documentada a essa regra.
+  workflow_dispatch:
+  # O `if:` do job `db-guards` ja trata `schedule`, mas sem este gatilho a
+  # vigia de producao nunca teria cadencia (auditoria de 2026-12-22).
+  schedule:
+    - cron: '17 9 * * *'
+
+# Fila sem fim (medido em 2026-12-12): todo push criava um run novo de quality-gate e
+# security-scan e nada cancelava o anterior. Com 30+ runs na fila, nenhum era
+# promovido e as PRs ficaram ~2h sem runner. Uma lane por branch cancela o run
+# obsoleto da propria branch e mantem na fila so o que ainda importa.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          # 22.19+: o jsdom 31 (bump de devDeps) instala undici 8, que declara
+          # engines.node >=22.19.0. Em Node 20 o worker do vitest nao sobe
+          # ("Cannot read properties of undefined (reading 'bind')" em
+          # undici/lib/interceptor/decompress.js) e o quality-gate reprova em
+          # Unit & Integration Tests. A suite completa passa em Node 24 local.
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        # --legacy-peer-deps: parte da árvore (next-themes@0.3, react-day-picker@8
+        # + date-fns@4) ainda declara peer ranges de React 17/18 e date-fns 2/3,
+        # sem ter sido republicada para as versões usadas aqui (React 19,
+        # date-fns 4). Funcionam na prática — sem essa flag, uma instalação
+        # limpa aborta com ERESOLVE antes de instalar qualquer coisa.
+        #
+        # Etapa 280 do docs/qa/04-PLANO.md (achado G8-2): era `npm install`, que
+        # RESOLVE a árvore e reescreve package-lock.json — duas execuções do mesmo
+        # commit podiam instalar versões diferentes. `npm ci` só obedece a trava e
+        # falha se ela divergir de package.json. Medido em 2026-12-02 (npm 10.9.9,
+        # lockfileVersion 3): `npm ci --legacy-peer-deps` instala 774 pacotes e
+        # deixa package-lock.json byte a byte idêntico, com o postinstall real.
+        run: npm ci --legacy-peer-deps
+
+      - name: Lint (ratchet — só falha em novas ocorrências)
+        run: node scripts/ci/lint-ratchet.mjs
+
+      - name: TypeScript check
+        # tsconfig.json tem "files": [] e só referencia os projetos: `tsc --noEmit`
+        # na raiz não verificava NENHUM arquivo. Verifica cada projeto de verdade.
+        run: npx tsc --noEmit -p tsconfig.app.json && npx tsc --noEmit -p tsconfig.node.json
+
+      - name: Unit & Integration Tests (+ cobertura — etapa 283)
+        # Etapa 283 do docs/qa/04-PLANO.md (achado G2-2). `npm run test` rodava
+        # sem --coverage, então o limite declarado em vitest.config.ts nunca era
+        # cobrado. `test:coverage` roda a MESMA suíte e, no fim, reprova se a
+        # cobertura cair abaixo da catraca (piso medido, ver vitest.config.ts).
+        # Custo medido localmente: 48 s no total (a suíte sem cobertura já levava
+        # a maior parte disso) — não vale um job separado.
+        run: npm run test:coverage
+
+      - name: Vulnerabilidades conhecidas nas dependencias
+        # Item 62 da reverificacao de 2026-12-05: o `npm audit` nunca rodou em
+        # workflow nenhum. Medido na branch em 2026-12-06: 0 vulnerabilidades
+        # de qualquer severidade, entao o portao nasce verde. `--audit-level=high`
+        # deixa passar ruido de severidade baixa/moderada (que costuma exigir
+        # bump major) e barra o que realmente importa.
+        run: npm audit --audit-level=high
+
+      - name: Build
+        run: npm run build
+
+      - name: "Guard: integridade das instruções de agente (etapa 289)"
+        # Etapa 289 do docs/qa/04-PLANO.md (achado G24-1). O script existia e não
+        # estava em portão nenhum — só como execução manual —, por isso as oito
+        # divergências do achado passaram. Cobra as 8 seções obrigatórias de
+        # AGENTS.md, que CLAUDE.md seja só `@AGENTS.md`, e que o conjunto
+        # AGENTS.md + docs/agentes/*.md não encolha (>30% no conjunto, >50% em
+        # qualquer arquivo) — o cenário de uma sessão paralela apagar instrução.
+        # O checkout do CI tem profundidade 1, então a `main` precisa ser buscada
+        # à parte; sem ela o script ainda cobra seções e CLAUDE.md, só pula a
+        # comparação de tamanho. Passa na main hoje (medido: 58931 bytes, 9 arquivos).
+        run: |
+          git fetch --depth=1 origin main:refs/remotes/origin/main 2>/dev/null || true
+          CLAUDE_MD_BASE=origin/main node scripts/ci/check-claude-md-integrity.mjs
+
+      - name: "Aviso: exportação sem uso (etapa E098 · A-110)"
+        # E098 do docs/plano-execucao-2026-12-25. A-110 mediu ~15 exportações órfãs
+        # que acumularam sem ninguém ver. O script imprime a lista no resumo do run e
+        # sai sempre com 0: começa como aviso, não como portão. Promover a falha só
+        # quando a lista atual (380, conferido em 2026-12-26) estiver zerada.
+        run: node scripts/ci/check-exports-sem-uso.mjs
+
+  e2e:
+    name: E2E (Playwright)
+    # ubuntu-latest ja aponta para 26.04, que o Playwright 1.59 ainda nao
+    # suporta ("Cannot install dependencies for ubuntu26.04-x64").
+    runs-on: ubuntu-24.04
+    # Etapa 284 do docs/qa/04-PLANO.md (achado G22-3). A suite de e2e existia
+    # em e2e/ mas nenhum workflow a executava -- quebra de navegacao, de
+    # acessibilidade e de RLS passava pelo merge sem ninguem rodar. Os casos
+    # que exigem credencial real se auto-pulam (test.skip) quando a env var
+    # nao existe, entao o job cobra sem depender de segredo.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2 # o escopo compara a PR com a main
+
+      # Não é check obrigatório. PR que só foi atualizada com a main (merge ou rebase) não repete
+      # o E2E que já passou com exatamente a mesma mudança. Na main e no agendado roda sempre.
+      - name: Ver se a PR muda a interface
+        id: escopo
+        uses: ./.github/actions/escopo
+        with:
+          dispensa: '^docs/|^supabase/migrations/|\.md$'
+          prova: e2e
+
+      - name: Setup Node
+        if: steps.escopo.outputs.rodar == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          # 22, nao 20, SO neste job. e2e/rls-guarantees.spec.ts chama
+          # createClient() em e2e/helpers/supabase.ts:37 e o
+          # @supabase/realtime-js embutido exige `globalThis.WebSocket`, que o
+          # Node 20 nao tem: no Node 20 o construtor aborta com
+          # "Node.js detected but native WebSocket not found. Suggested
+          # solution: Ensure you are running Node.js 22+ or provide a WebSocket
+          # implementation via the transport option." — e a propria biblioteca
+          # manda usar Node 22+. Reproduzido fora do CI: com WebSocket global o
+          # createClient passa; com `delete globalThis.WebSocket` ele lanca essa
+          # mensagem exata. O `quality-gate` fica em 20 de proposito (e ele que
+          # roda o build de producao); aqui os outros specs sao de browser e nao
+          # dependem da versao do Node.
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        if: steps.escopo.outputs.rodar == 'true'
+        # Etapa 280: mesma troca do quality-gate — instalação fiel à trava.
+        run: npm ci --legacy-peer-deps
+
+      - name: Install Playwright browser
+        if: steps.escopo.outputs.rodar == 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E suite
+        if: steps.escopo.outputs.rodar == 'true'
+        # So as specs autossuficientes: elas navegam o app com dados de
+        # demonstracao. As demais exigem Supabase real (servico, org,
+        # credencial de usuario) e um backend vivo; rodar sem isso produz
+        # 92 falhas de ambiente que nao dizem nada sobre o codigo.
+        #
+        # Lista medida em 2026-12-06: os 9 specs abaixo rodam so com a URL e a
+        # chave placeholder e passam 30/30 com 4 pulos (os 4 pulos sao os casos
+        # de "requires real credentials"). Os 7 restantes nao entram.
+        run: >-
+          npx playwright test
+          e2e/navigation.spec.ts
+          e2e/accessibility.spec.ts
+          e2e/monitoring-navigation.spec.ts
+          e2e/lusha-smoke.spec.ts
+          e2e/lusha-flows.spec.ts
+          e2e/protected-navigation.spec.ts
+          e2e/auth.spec.ts
+          e2e/mobile-screens.spec.ts
+          e2e/companies-crud.spec.ts
+          e2e/invite-accept.spec.ts
+          e2e/workflow-editor.spec.ts
+          --trace off
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
+
+      - name: "Suíte de garantias de acesso (RLS) — etapa 285"
+        if: steps.escopo.outputs.rodar == 'true'
+        # Etapa 285 do docs/qa/04-PLANO.md (achado G2-1). e2e/rls-guarantees.spec.ts
+        # não usa browser: fala direto com a Data API usando a chave PUBLICÁVEL
+        # (pública por projeto, sem privilégio) e prova que `anon` não lê nenhuma
+        # tabela multi-tenant nem tabela isenta sensível, e que as RPCs
+        # SECURITY DEFINER tiveram EXECUTE revogado de anon. Só leitura: não
+        # escreve nada em produção (conferido lendo o spec).
+        #
+        # NÃO depende de SUPABASE_DB_URL (que não existe neste repositório) — por
+        # isso entra aqui, no job `e2e`, e não no `db-guards`.
+        #
+        # Os 2 casos de isolamento entre inquilinos se auto-pulam
+        # (test.describe.skip em e2e/rls-guarantees.spec.ts:95) porque
+        # E2E_USER_A_*/E2E_USER_B_* não estão cadastrados — depende do dono criar
+        # dois usuários de teste em organizações distintas.
+        run: |
+          set -euo pipefail
+          if [ -z "${VITE_SUPABASE_URL:-}" ] || [ -z "${VITE_SUPABASE_PUBLISHABLE_KEY:-}" ]; then
+            echo "::notice::VITE_SUPABASE_* ausente (PR de fork não recebe segredo) — suíte de garantias de acesso pulada."
+            exit 0
+          fi
+          npx playwright test e2e/rls-guarantees.spec.ts --trace off
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
+          E2E_USER_A_EMAIL: ${{ secrets.E2E_USER_A_EMAIL }}
+          E2E_USER_A_PASSWORD: ${{ secrets.E2E_USER_A_PASSWORD }}
+          E2E_USER_B_EMAIL: ${{ secrets.E2E_USER_B_EMAIL }}
+          E2E_USER_B_PASSWORD: ${{ secrets.E2E_USER_B_PASSWORD }}
+
+      - name: Upload Playwright report on failure
+        if: failure() && steps.escopo.outputs.rodar == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+
+      - name: "Guard: pacote MCP igual ao gerador (etapa 279)"
+        if: steps.escopo.outputs.rodar == 'true'
+        # Etapa 279 do docs/qa/04-PLANO.md (achado G8-1). O arquivo
+        # supabase/functions/mcp/index.ts e gerado pelo build e versionado:
+        # subir uma dependencia sem regerar deixa o deploy importando versao
+        # antiga do mcp-js/zod sem nenhum portao avisar. Roda DEPOIS do build
+        # de proposito -- e o build que regera o arquivo.
+        run: node scripts/ci/check-mcp-bundle.mjs
+
+      - name: Registrar que passou com esta mudança
+        if: success() && steps.escopo.outputs.rodar == 'true' && steps.escopo.outputs.chave != ''
+        run: date -u > .escopo-prova
+
+      - name: Guardar o registro
+        if: success() && steps.escopo.outputs.rodar == 'true' && steps.escopo.outputs.chave != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .escopo-prova
+          key: ${{ steps.escopo.outputs.chave }}
+
+  security-scan:
+    name: Security Scan (console.log + hardcoded secrets)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Check for console.log in production code
+        run: |
+          echo "▶ Verificando console.log em código de produção"
+          VIOLATIONS=$(grep -rn "console\.log" src/ supabase/functions/ \
+            --include="*.ts" --include="*.tsx" \
+            --exclude-dir="__tests__" \
+            --exclude-dir="test" \
+            --exclude-dir="tests" \
+            | grep -v "// console.log" \
+            | grep -v ".test." \
+            | grep -v ".spec." \
+            | grep -v "demoData" \
+            | grep -v "resilience/simulator" \
+            | grep -v "vite-env.d.ts" \
+            | grep -v "_shared/log-estruturado.ts" \
+            | grep -vE 'console\.log\(JSON\.stringify\(' \
+            | grep -vE 'console\.log\(line\);?$' \
+            || true)
+          if [ -n "$VIOLATIONS" ]; then
+            echo "::error::console.log encontrado em produção (viola ADR-006):"
+            echo "$VIOLATIONS"
+            exit 1
+          fi
+          echo "✅ Nenhum console.log em produção."
+
+      - name: Check for console.warn / console.error in production code
+        # Etapa E197 (I07-11). O ADR-006 manda registrar erro no console só em
+        # desenvolvimento. Até aqui o CI só olhava `console.log`, então
+        # `console.warn`/`console.error` fora de `import.meta.env.DEV` passavam
+        # e o cliente via detalhe técnico no console do navegador.
+        #
+        # Regra: em `src/`, `console.warn`/`console.error` só pode aparecer
+        #   - dentro do auxiliar que isola o ambiente (reportarErroNoNavegador)
+        #   - ou num arquivo desta lista, cada um com o motivo ao lado.
+        # Para registrar erro novo use `reportarErroNoNavegador(origem, erro)`.
+        run: |
+          echo "✅ Verificando console.warn/console.error em src/"
+          EXCECOES='src/main\.tsx|src/lib/validarEnv\.ts'
+          EXCECOES="$EXCECOES|src/components/lux/ErrorBoundary\.tsx"
+          EXCECOES="$EXCECOES|src/components/lux/lusha/OracleV2ErrorBoundary\.tsx"
+          EXCECOES="$EXCECOES|src/lib/reportarErroNoNavegador\.ts|src/lib/reportarErro\.ts"
+          EXCECOES="$EXCECOES|src/lib/consoleDeErro\.ts"
+          # Sobra so o que realmente vaza: arquivo fora da lista, fora de comentario,
+          # e sem `import.meta.env.DEV` na mesma linha nem na linha de cima.
+          # (Duas linhas `grep -v` seguidas nao servem: a segunda descartaria o par
+          # inteiro, inclusive o caso em que o DEV pertence a outro bloco.)
+          VIOLACOES=$(grep -rn "console\.\(warn\|error\)" src/ \
+            --include="*.ts" --include="*.tsx" \
+            --exclude-dir="__tests__" --exclude-dir="test" --exclude-dir="tests" \
+            | grep -vE "^($EXCECOES):" \
+            | grep -vE "\.(test|spec)\." \
+            | grep -vE "^src/hooks/useRateLimit\.ts:[0-9]+:[[:space:]]*console\.\(warn\|error\)\([[:space:]]*\.\.\.args" \
+            | grep -vE "^src/[^:]+:[0-9]+:[[:space:]]*//" \
+            | grep -vE "^\.\.\.args\." | grep -vE "console\.[a-z]+\([[:space:]]*\.\.\.args" \
+            | grep -vE "import\.meta\.env\.DEV\)[[:space:]]*(console\.|\{[^}]*console\.)" \
+            | while IFS= read -r linha; do
+                arquivo=${linha%%:*}
+                n=$(printf '%s' "${linha#*:}" | cut -d: -f1)
+                if sed -n "1,$((n-1))p" "$arquivo" 2>/dev/null \
+                  | awk '/import\.meta\.env\.DEV\)[[:space:]]*\{?[[:space:]]*$/ {profundidade=1; dentro=1; next}
+                         dentro==1 { abre=gsub(/\{/,"{"); fecha=gsub(/\}/,"}"); profundidade+=abre-fecha; if (profundidade<=0) dentro=0 }
+                         END {exit !dentro}'; then
+                  continue
+                fi
+                printf '%s\n' "$linha"
+              done)
+          if [ -n "$VIOLACOES" ]; then
+            echo "::error::console.warn/console.error fora de desenvolvimento (viola ADR-006 e E197). Use reportarErroNoNavegador:"
+            echo "$VIOLACOES"
+            exit 1
+          fi
+          echo "✅ Nenhum console.warn/console.error de produção fora do auxiliar."
+
+      - name: "Guard: segredo no corpo da resposta (edge functions)"
+        # Etapa 004 do docs/qa/04-PLANO.md. O caso real era a migrate-helper,
+        # que devolvia a service_role key no JSON; o bloco inline antigo olhava
+        # so uma linha e nao pegava segredo montado em varias.
+        run: bash scripts/check-no-secret-echo.sh
+
+      - name: "Guard: consulta crua em tabela de organizacao (etapa 300)"
+        # O wrapper `db` de src/integrations/supabase/withOrg.ts e convencao;
+        # este guard e a barreira. Modo estrito: qualquer `supabase.from` em
+        # tabela de ORG_SCOPED_TABLES fora de src/integrations/supabase/ falha.
+        # Chegou a zero ocorrencia na onda de 2026-12-02 (o achado G30-3 contava
+        # 50; eram 4 quando o guard foi escrito).
+        run: node scripts/ci/check-org-wrapper.mjs --strict
+
+      - name: "Guard: PR que muda comportamento acrescenta linha no CHANGELOG"
+        # Regra do CONTRIBUTING.md. So roda em pull_request: compara com
+        # origin/main e reprova quando o PR toca src/, supabase/functions/,
+        # supabase/migrations/ ou scripts/ sem item novo em [Unreleased].
+        # Era o unico guard documentado que nenhum workflow executava.
+        if: github.event_name == 'pull_request'
+        env:
+          # O script le GITHUB_BASE_REF (ou CHANGELOG_BASE); sem ele a base
+          # "nao e encontrada" e o guard passa em silencio.
+          GITHUB_BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          node scripts/ci/check-changelog.mjs
+
+      - name: "Guard: texto com encoding corrompido (etapa 253)"
+        # Etapa 253 do docs/qa/04-PLANO.md (achado G3-1). Arquivo gravado em
+        # outro charset nao quebra o build, so aparece errado na tela e no
+        # CSV exportado -- por isso a falha tem que ser aqui.
+        run: bash scripts/check-encoding.sh
+
+      - name: "Guard: toda spec de e2e tem executor ou motivo (E165)"
+        # I07-37. Spec que nenhum workflow roda fica meses quebrada em silencio
+        # (foi o caso das suites de fila, Instagram e Oraculo). Spec sem
+        # executor precisa constar da lista de excecoes do proprio script,
+        # com o motivo escrito.
+        run: bash scripts/check-e2e-specs-com-executor.sh
+
+      - name: Check for hardcoded secrets patterns
+        # Etapa 005. Amplia o padrao inline antigo (so AKIA e sk_live, so em
+        # src/ e supabase/functions/) para 7 regras e escopo src supabase e2e
+        # scripts .github; isencao com motivo em scripts/secrets-allowlist.txt.
+        run: bash scripts/check-hardcoded-secrets.sh
+
+      - name: "Guard: ação de terceiro sem código fixo (E128)"
+        # Achado A-150. Tag ou branch de acao pode ser movida pelo dono dela e o
+        # codigo rodado no CI muda sem commit aqui. Todo `uses:` que nao seja
+        # local precisa de SHA de 40 caracteres. Sem segredo: vale tambem em fork.
+        run: bash scripts/check-actions-pinned.sh
+
+  db-guards:
+    name: Database Guards (Grants/RLS + Audit Triggers)
+    runs-on: ubuntu-latest
+    # Baixar a imagem de replay do ghcr.io exige autenticacao enquanto o
+    # pacote nao for publico. O token do repository com `read` no repositorio
+    # nao tem `packages`, entao o escopo e pedido aqui, no job que precisa.
+    permissions:
+      contents: read
+      packages: read
+    # workflow_dispatch so existe em branch do proprio repositorio (fork nao tem dispatch)
+    # e exige permissao de escrita - mesma garantia de um PR interno. PR de fork segue fora.
+    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
+    env:
+      # E124: D07 ("as travas novas podem barrar a main?") sem resposta do dono,
+      # entao elas so avisam. Trocar para 'false' faz passarem a reprovar o job.
+      TRAVAS_SO_AVISAM: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # O primeiro pai do merge de teste e a base da PR (passo "A PR mexe
+          # em migration?").
+          fetch-depth: 2
+
+      - name: Install psql client
+        # O mirror padr?o dos runners (azure.archive.ubuntu.com) falha por
+        # resolucao de DNS de forma transitoria; usa o repositorio oficial
+        # do PostgreSQL (PGDG), com hostname proprio e retry por passo.
+        run: |
+          set -euo pipefail
+          retry() {
+            local n=0
+            until "$@"; do
+              n=$((n + 1))
+              if [ "$n" -ge 5 ]; then
+                echo "::error::comando falhou 5x: $*" >&2
+                return 1
+              fi
+              echo "tentativa $n falhou, aguardando 10s..." >&2
+              sleep 10
+            done
+          }
+          retry sudo install -d /usr/share/postgresql-common/pgdg
+          retry sudo curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+          retry sudo sh -c 'echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+          retry sudo apt-get update
+          retry sudo apt-get install -y postgresql-client-16
+
+      - name: Alvo dos guardas (producao ou replay efemero)
+        # Achado P2-1 (auditoria de 2026-12-22): este job e check obrigatorio da
+        # main, mas le producao por `secrets.*`. Pull request aberto pelo
+        # dependabot recebe secrets do dependabot, nao os do repositorio, entao
+        # o `if:` deixa o job rodar e a URL chega vazia: o check vermelho nao
+        # diz nada sobre o banco. `schedule` e `pull_request` de fork nao
+        # recebem segredo nenhum.
+        #
+        # Aqui, quando producao nao esta acessivel (schedule, ou pull request
+        # sem a URL resolvida), os guardas rodam contra o schema completo
+        # montado pelo job `shadow` do db-migrations.yml. O step falha se a
+        # imagem nao existir em vez de pular a verificacao, e deixa no resumo o
+        # alvo usado.
+        #
+        # Visibilidade (24/12/2026): o job `publicar-replay` tenta deixar o
+        # pacote publico via API, mas o `GITHUB_TOKEN` do workflow so tem
+        # `packages: write` — a API de visibilidade exige administracao do
+        # pacote e responde 404. O pacote continuou privado e o pull anonimo
+        # devolvia 401, o que derrubava este check em toda PR do dependabot.
+        # Como este job so roda em push/dispatch ou PR do proprio repositorio
+        # (ver `if:`), ha `GITHUB_TOKEN` disponivel: autentica no ghcr com ele
+        # e so cai no pull anonimo se o login nao resolver.
+        id: alvo
+        env:
+          URL_BANCO: ${{ secrets.SUPABASE_DB_URL }}
+          E_SCHEDULE: ${{ github.event_name == 'schedule' }}
+          GHCR_ATOR: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -n "${URL_BANCO:-}" ] && [ "${E_SCHEDULE}" != "true" ]; then
+            echo "url=$URL_BANCO" >> "$GITHUB_OUTPUT"
+            echo "modo=producao" >> "$GITHUB_OUTPUT"
+            echo "### Guardas do banco: producao" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          img="ghcr.io/${GITHUB_REPOSITORY,,}/migrations-replay:main"
+          autenticado=nao
+          if [ -n "${GHCR_TOKEN:-}" ]; then
+            if echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ATOR" --password-stdin >/dev/null 2>&1; then
+              autenticado=sim
+            fi
+          fi
+          if ! docker pull "$img" && [ "$autenticado" = "sim" ]; then
+            docker logout ghcr.io >/dev/null 2>&1 || true
+            autenticado=nao
+          fi
+          if ! docker image inspect "$img" >/dev/null 2>&1; then
+            echo "::error title=Database Guards sem alvo::producao nao esta acessivel neste evento e a imagem de replay ($img) nao pode ser baixada (login ghcr: $autenticado). Os guardas NAO rodaram."
+            exit 1
+          fi
+          echo "imagem de replay obtida (login ghcr: $autenticado)"
+          docker rm -f db-replay >/dev/null 2>&1 || true
+          docker run -d --name db-replay -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 54322:5432 "$img"
+          for _ in $(seq 1 60); do
+            pg_isready -h 127.0.0.1 -p 54322 -U supabase_admin >/dev/null 2>&1 && break
+            sleep 2
+          done
+          pg_isready -h 127.0.0.1 -p 54322 -U supabase_admin
+          echo "url=postgresql://supabase_admin:postgres@127.0.0.1:54322/postgres" >> "$GITHUB_OUTPUT"
+          echo "modo=replay" >> "$GITHUB_OUTPUT"
+          echo "### Guardas do banco: replay do schema completo ($img)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify function EXECUTE grants (anon/authenticated/service_role)
+        env:
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: bash scripts/check-function-grants.sh
+
+      - name: Verify audit trigger integrity (1 log_audit_event per table, no duplicates)
+        env:
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        # R1.6 acrescenta 44 tabelas a lista expected_tables; o guard le producao
+        # e producao so recebe os gatilhos no merge para main. Mesmo padrao do
+        # step de anon table grants (etapa 023): continue-on-error mantem o
+        # resultado visivel no job (X no step quando houver desvio) sem deixar
+        # o check vermelho por definicao ate o merge. So em pull_request.
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        run: bash scripts/check-audit-triggers.sh
+
+      - name: Verify v_sec_definer_anon_grants (zero rows = secure)
+        env:
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: bash scripts/check-anon-grants-view.sh
+
+      - name: Verify anon table grants (etapa 023)
+        env:
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        # Esta PR e a primeira em que o grant ainda existe no banco: o guard le
+        # producao, e producao so recebe a migration no merge para main. Sem a
+        # saida, o check ficaria vermelho por definicao ate o merge, e um guard
+        # que sempre falha deixa de ser guarda. `continue-on-error` mantem o
+        # resultado visivel no job (warning + resumo verde) sem esconder nada:
+        # o step aparece com X no run quando o desvio existir. So em
+        # pull_request: em push/schedule o codigo novo ja esta no banco e
+        # qualquer desvio e' regressao que precisa reprovar.
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        run: bash scripts/check-anon-grants.sh
+
+      # A-016, regressao de 23/12/2026: em producao, 33 erros
+      # `permission denied` em 30 segundos porque `authenticated` perdeu SELECT
+      # em organization_members, role_permissions e na view consentimento_atual.
+      # Nenhum guard olhava este lado (anon e EXECUTE de funcao ja eram cobertos).
+      # O guard parte do estado ja corrigido por
+      # 20261223060000_authenticated_recupera_leitura_a016_regressao.sql, entao
+      # em PR le producao e precisa ver a coluna concedida; a migration do proprio
+      # PR e que a concede, por isso o mesmo continue-on-error de PR.
+      - name: Verify authenticated table/view grants (A-016)
+        env:
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        run: bash scripts/check-auth-grants.sh
+
+      - name: Verify SECURITY DEFINER allowlist (ADR-009)
+        env:
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: bash scripts/check-security-definer.sh
+
+      - name: Verify queue_kind coverage (Round18)
+        env:
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: bash scripts/check-queue-kind-coverage.sh
+
+      # A-123: visao sem security_invoker roda como o dono e ignora a RLS.
+      - name: Verify views without security_invoker (A-123)
+        env:
+          SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        continue-on-error: ${{ env.TRAVAS_SO_AVISAM == 'true' }}
+        run: bash scripts/check-view-security-definer.sh
+
+      # A-130: os passos acima leem producao, que so recebe a migration depois do
+      # merge - permissao publica nova passava pela propria PR. Quando a PR mexe
+      # em migration, os mesmos guardas rodam num banco descartavel com TODAS as
+      # migrations do checkout (mesmo replay do job `shadow`). Sem segredo: o
+      # SQL da PR so alcanca o container local.
+      - name: A PR mexe em migration?
+        id: migrations
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        continue-on-error: ${{ env.TRAVAS_SO_AVISAM == 'true' }}
+        run: |
+          set -euo pipefail
+          mudou="$(git diff --name-only HEAD^1 HEAD -- supabase/migrations/)"
+          if [ -n "$mudou" ]; then
+            echo "mudou=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        if: ${{ !cancelled() && steps.migrations.outputs.mudou == 'true' }}
+        continue-on-error: ${{ env.TRAVAS_SO_AVISAM == 'true' }}
+        with:
+          version: v3.1.0
+
+      - name: Travas nas migrations da PR (banco descartavel)
+        if: ${{ !cancelled() && steps.migrations.outputs.mudou == 'true' }}
+        continue-on-error: ${{ env.TRAVAS_SO_AVISAM == 'true' }}
+        env:
+          SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+        run: |
+          set -euo pipefail
+          nivel=error
+          if [ "$TRAVAS_SO_AVISAM" = "true" ]; then nivel=warning; fi
+          # O passo "Alvo" pode ter deixado a imagem de replay na porta 54322.
+          docker rm -f db-replay >/dev/null 2>&1 || true
+          if ! { supabase db start && supabase migration up --local; }; then
+            echo "::$nivel title=Travas da PR nao rodaram::as migrations nao aplicaram num banco limpo."
+            exit 1
+          fi
+          falhas=""
+          for guarda in check-function-grants check-anon-grants-view check-anon-grants \
+            check-auth-grants check-audit-triggers check-security-definer \
+            check-queue-kind-coverage check-view-security-definer; do
+            echo "::group::$guarda"
+            # `push` de proposito: aqui o banco ja tem as migrations da PR, entao
+            # nao vale a tolerancia a "RPC ainda nao existe" do modo pull_request.
+            GITHUB_EVENT_NAME=push bash "scripts/$guarda.sh" || falhas="$falhas $guarda"
+            echo "::endgroup::"
+          done
+          if [ -n "$falhas" ]; then
+            echo "::$nivel title=Migrations desta PR reprovam nas travas do banco::$falhas"
+            echo "### Travas nas migrations da PR: reprovaram$falhas" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "### Travas nas migrations da PR: todas passaram" >> "$GITHUB_STEP_SUMMARY"
+
+  avisar-falha:
+    name: Avisar falha (etapa 286)
+    # Etapa 286 do docs/qa/04-PLANO.md (achado G22-2). Nenhum workflow avisava
+    # falha: o deploy podia quebrar produção e a única pista ficava na página do
+    # Actions, que ninguém abre. Aqui o aviso é uma issue do próprio repositório
+    # — não exige segredo novo (webhook de Slack/e-mail precisaria), reaproveita
+    # o padrão já em produção em deploy-watchdog.yml e chega por e-mail a quem
+    # acompanha o repositório.
+    #
+    # Só em push na `main`: em PR a falha já aparece no próprio PR, e abrir issue
+    # a cada PR vermelho viraria ruído que ninguém lê.
+    needs: [quality-gate, e2e, security-scan, db-guards]
+    if: ${{ failure() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/avisar-falha.yml
+    with:
+      workflow: CI Pipeline
+      titulo: "[ci] CI Pipeline falhou na main"
