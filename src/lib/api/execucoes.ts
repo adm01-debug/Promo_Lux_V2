@@ -67,6 +67,15 @@ export async function tentarExecucaoDeNovo(
   if (!podeTentarDeNovo(job)) {
     throw new Error("Esta fonte não permite tentar de novo pela tela.");
   }
+  // E038 (A-087): quando a busca tem fornecedor externo, o reenfileiramento e
+  // do servidor — la o `external_id` antigo e limpo e o papel do chamador e
+  // revalidado (o update direto aqui deixava o `external_id` de uma busca que
+  // ja nao existe mais). Sem `external_id`, o caminho local abaixo continua.
+  if (job.source === FONTE_COM_CANCELAMENTO_REMOTO && job.external_id) {
+    await gmapsApi.retryJob(job.id);
+    return;
+  }
+
   const orgId = organizacaoId ?? getActiveOrgId();
   if (!orgId)
     throw new Error("Nenhuma organização ativa para reenfileirar a execução.");

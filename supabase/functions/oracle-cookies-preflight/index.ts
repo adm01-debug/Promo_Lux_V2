@@ -7,6 +7,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const ALLOWED_ORIGINS = [
   "https://promo-lux-v2.vercel.app",
@@ -147,8 +149,9 @@ serve(async (req) => {
   // Auth
   const authHeader = req.headers.get("Authorization") ?? "";
   if (!authHeader.toLowerCase().startsWith("bearer ")) {
-    return new Response(JSON.stringify({ error: "unauthorized" }), {
-      status: 401, headers: { ...cors, "Content-Type": "application/json" },
+    return respostaDeErro({
+      status: 401, codigo: "nao_autorizado", mensagem: "unauthorized",
+      headers: cors, escopo: "oracle-cookies-preflight", correlacao: correlationId,
     });
   }
   const supabase = createClient(
@@ -158,8 +161,9 @@ serve(async (req) => {
   );
   const { data: userData, error: uErr } = await supabase.auth.getUser();
   if (uErr || !userData?.user) {
-    return new Response(JSON.stringify({ error: "unauthorized" }), {
-      status: 401, headers: { ...cors, "Content-Type": "application/json" },
+    return respostaDeErro({
+      status: 401, codigo: "nao_autorizado", mensagem: "unauthorized",
+      headers: cors, escopo: "oracle-cookies-preflight", correlacao: correlationId,
     });
   }
 
@@ -219,9 +223,12 @@ serve(async (req) => {
       duration_ms: Date.now() - startedAt,
       correlation_id: correlationId,
     });
-    return new Response(
-      JSON.stringify({ ok: false, error: "vault_unavailable", detail: message, correlation_id: correlationId }),
-      { status: 502, headers: { ...cors, "Content-Type": "application/json" } },
-    );
+    logErro("oracle-cookies-preflight", "vault_indisponivel", { correlation_id: correlationId, detalheInterno: message }, req);
+    logErro("oracle-cookies-preflight", "vault_indisponivel", { correlation_id: correlationId, detalheInterno: message }, req);
+    return respostaDeErro({
+      status: 502, codigo: "vault_indisponivel", mensagem: "vault_unavailable",
+      headers: cors, escopo: "oracle-cookies-preflight",
+      correlacao: correlationId, detalheInterno: message,
+    });
   }
 });

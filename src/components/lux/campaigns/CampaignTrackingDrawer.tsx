@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { DataError } from "@/components/lux/DataError";
 import { Mail, MousePointerClick, Eye, AlertCircle, Reply, UserMinus, Clock, XCircle, RefreshCw } from "lucide-react";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
+import { toast } from "@/hooks/use-toast";
 
 interface Recipient {
   id: string;
@@ -215,6 +216,39 @@ export const CampaignTrackingDrawer = ({
     },
   });
 
+  // E065: decisão do dono sobre um envio preso em revisão. "Reenviar" libera a
+  // reserva e deixa o motor enviar no próximo ciclo; "dar como enviado" só
+  // avança a etapa. Nenhum dos dois envia e-mail da tela.
+  const queryClient = useQueryClient();
+  const resolver = useMutation({
+    mutationFn: async (entrada: { message_id: string; acao: "reenviar" | "marcar_enviado" }) => {
+      const { data, error } = await supabase.functions.invoke("campaign-dispatch", {
+        body: { action: "resolver-revisao", ...entrada },
+      });
+      if (error) throw error;
+      const resposta = (data ?? {}) as { ok?: boolean; error?: string };
+      if (resposta.error || resposta.ok !== true) {
+        throw new Error(resposta.error ?? "falha ao resolver a revisão");
+      }
+      return resposta;
+    },
+    onSuccess: (_resposta, entrada) => {
+      void refetchReview();
+      void queryClient.invalidateQueries({ queryKey: ["campaign-recipients", campaignId] });
+      toast({
+        title: entrada.acao === "reenviar" ? "Liberado para reenvio" : "Marcado como enviado",
+        description: entrada.acao === "reenviar"
+          ? "O motor envia no próximo ciclo da campanha."
+          : "A etapa foi confirmada e a sequência segue para a próxima.",
+      });
+    },
+    onError: (err: Error) => toast({
+      title: "Não foi possível resolver a revisão",
+      description: traduzirErroTecnico(err.message),
+      variant: "destructive",
+    }),
+  });
+
   // Falha de carregamento não pode virar "zero" silencioso: os KPIs abaixo
   // derivam de recipients e ficariam mentindo com 0.
   const loadErrors = [errR, errE, errReplies, errAbStats, errAbConfig, errReview, errPassos].filter(Boolean) as Error[];
@@ -326,6 +360,26 @@ export const CampaignTrackingDrawer = ({
                   {m.send_error && (
                     <p className="text-[10px] text-muted-foreground break-words mt-0.5">{m.send_error}</p>
                   )}
+                  <div className="flex items-center gap-1.5 mt-1.5">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-6 px-2 text-[10px] gap-1"
+                      disabled={resolver.isPending}
+                      onClick={() => resolver.mutate({ message_id: m.id, acao: "reenviar" })}
+                    >
+                      <RefreshCw className="h-3 w-3" /> Reenviar
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-6 px-2 text-[10px] gap-1"
+                      disabled={resolver.isPending}
+                      onClick={() => resolver.mutate({ message_id: m.id, acao: "marcar_enviado" })}
+                    >
+                      <Mail className="h-3 w-3" /> Dar como enviado
+                    </Button>
+                  </div>
                 </li>
               ))}
             </ul>

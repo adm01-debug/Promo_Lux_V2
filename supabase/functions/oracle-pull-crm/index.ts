@@ -21,6 +21,7 @@ import { lerCardLocal, lerStakeholderLocal } from "../_shared/crm-funil.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { EntradaPullCrm, LIMITE } from "./schema.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 function json(req: Request, corpo: unknown, status = 200): Response {
   return new Response(JSON.stringify(corpo), {
@@ -166,10 +167,12 @@ Deno.serve(async (req) => {
       resultados.push({ contact_id: contactId, status: "updated", mudancas });
     } catch (e) {
       errors++;
+      const detalhe = e instanceof Error ? e.message : String(e);
+      logErro("oracle-pull-crm", "contato_falhou", { contact_id: contactId, detalheInterno: detalhe }, req);
       resultados.push({
         contact_id: contactId,
         status: "error",
-        error: e instanceof Error ? e.message : String(e),
+        error: detalhe,
       });
     }
   }

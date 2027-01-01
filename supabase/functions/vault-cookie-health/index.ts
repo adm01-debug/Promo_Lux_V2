@@ -14,6 +14,7 @@ import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { autorizarCronOuAdmin } from "../_shared/acesso-cron-ou-admin.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logEstruturado } from "../_shared/log-estruturado.ts";
 
 type Servico = "lusha" | "leadcontact" | "linkedin";
 const SERVICES: Servico[] = ["lusha", "leadcontact", "linkedin"];
@@ -35,15 +36,7 @@ interface SnapshotPayload {
 }
 
 function log(level: "info" | "warn" | "error", msg: string, fields: Record<string, unknown> = {}) {
-  const line = JSON.stringify({
-    function: "vault-cookie-health",
-    level,
-    msg,
-    ts: new Date().toISOString(),
-    ...fields,
-  });
-  if (level === "error") console.error(line);
-  else console.info(line);
+  logEstruturado("vault-cookie-health", level, msg, fields);
 }
 
 async function fetchVault(requestId: string): Promise<

@@ -7,6 +7,7 @@ import { limparDadoPessoal } from "../_shared/dado-pessoal.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoOAuthDisconnect } from "./schema.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsPara(req) });
@@ -125,7 +126,7 @@ Deno.serve(async (req) => {
 
     return json(req, { ok: true, revocation });
   } catch (e) {
-    console.error(limparDadoPessoal(e instanceof Error ? e.message : String(e)));
+    logErro("email-oauth-disconnect", "consulta_falhou", { detalheInterno: limparDadoPessoal(e instanceof Error ? e.message : String(e)) }, req);
     return respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",
