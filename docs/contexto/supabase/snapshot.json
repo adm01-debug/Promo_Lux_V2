@@ -46621,6 +46621,18 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/pg-net-watchdog/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/functions/reaper-alerts/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/functions/sla-alerts/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261217230900_aviso_de_plataforma_com_organizacao_a032.sql",
               "hits": 3
             },
@@ -46629,7 +46641,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.evaluate_circuit_breaker_alerts",

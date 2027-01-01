@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 02:18 UTC
+
+- **functions** alterado (1): `public.organizacao_para_aviso(_user_id uuid)`
+
 ## 2027-01-01 01:13 UTC
 
 - **functions** alterado (4): `public.advance_recipient_step(_recipient_id uuid, _next_step integer, _next_action_at timestamp with time zone, _completed boolean, _error text)`, `public.default_org_for_current_user()`, `public.has_org_role(_org_id uuid, _user_id uuid, _min_role app_role)`, `public.is_org_member(_org_id uuid, _user_id uuid)`
