@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e9d69e5e26237e393bdcb5a82261a4072703a20f",
+  "commit": "250561384ed03b9ddd1e6f8b7f88be0ea64169c8",
   "branch": "main",
-  "data_commit": "2027-01-01T14:34:19-03:00",
+  "data_commit": "2027-01-01T15:28:29-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "2505613",
+    "data": "2027-01-01",
+    "assunto": "fix(e108): registra registrar_exportacao no baseline da guarda de producao (#1014)"
+   },
    {
     "sha": "e9d69e5",
     "data": "2027-01-01",
@@ -126,18 +131,13 @@
     "sha": "d14c90c",
     "data": "2026-12-31",
     "assunto": "fix(edge): busca feita por automação grava quantas empresas trouxe (#972)"
-   },
-   {
-    "sha": "4ee7247",
-    "data": "2026-12-31",
-    "assunto": "docs(qa): preenche os levantamentos 055 e 057 com a medição de produção (#971)"
    }
   ],
-  "arquivos_mudados_7d": 920,
+  "arquivos_mudados_7d": 915,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1157
+    "mudancas": 1156
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 74
+    "mudancas": 75
    },
    {
     "pasta": "src/integrations/supabase",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/automation",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 74
+    "mudancas": 75
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -282,10 +282,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/automation/WorkflowEditor.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",
     "mudancas": 10
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/hooks/useDeals.ts",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
     "mudancas": 10
    }
   ],
