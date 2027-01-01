@@ -94,6 +94,7 @@ read_client_error_summary  # tela: useErrosCliente.ts
 read_login_attempts  # tela: useTentativasLogin.ts
 reatribuir_registros  # tela: useOrganizations.ts
 record_org_violation  # tela: orgErrorHandler.ts
+registrar_exportacao  # tela: registrarExportacao.ts (E177, confere is_org_member)
 refresh_next_best_actions  # tela: useNextBestActions.ts
 refresh_org_scores  # tela: useLeadScoreModel.ts
 replay_dead_letter  # tela: useScrapeQueue.ts
