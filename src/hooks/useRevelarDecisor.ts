@@ -111,12 +111,15 @@ export function useRevelarDecisor({
   jaRevelado,
   onRevelado,
   onRevelando,
+  organizationId,
 }: {
   requestId: string | null;
   revelando: Set<string>;
   jaRevelado: Record<string, unknown>;
   onRevelado: (id: string, dado: RevelacaoDoDecisor) => void;
   onRevelando: (id: string, ativo: boolean) => void;
+  /** E015: organizacao ativa da tela; o reveal pago cai nela, nao na padrao. */
+  organizationId?: string | null;
 }) {
   return useCallback(
     async (dm: DecisionMaker) => {
@@ -158,6 +161,7 @@ export function useRevelarDecisor({
                 contactIds: [dm.id],
                 revealEmails: dm.hasEmail,
                 revealPhones: dm.hasPhone,
+                ...(organizationId ? { organization_id: organizationId } : {}),
               },
             });
             if (error) throw new Error(error.message || "network_error");
@@ -221,6 +225,6 @@ export function useRevelarDecisor({
         onRevelando(dm.id, false);
       }
     },
-    [requestId, revelando, jaRevelado, onRevelado, onRevelando],
+    [requestId, revelando, jaRevelado, onRevelado, onRevelando, organizationId],
   );
 }

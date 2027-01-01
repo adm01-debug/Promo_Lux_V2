@@ -22,6 +22,7 @@ import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supa
 import { isCronAuthorized, timingSafeEqual } from "../_shared/cron-auth.ts";
 import { fetchComPrazo, PRAZOS_MS, TempoLimiteExcedidoError } from "../_shared/fetch-timeout.ts";
 import { novaCorrelacao, registrarErroInterno, respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { getClientIp } from "../_shared/request-ip.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoConsultaMcp } from "./schema.ts";
@@ -287,6 +288,7 @@ Deno.serve(async (req) => {
       }, { prazoMs: PRAZOS_MS.consulta, rotulo: `admin ${path}` });
     } catch (err) {
       if (!(err instanceof TempoLimiteExcedidoError)) throw err;
+      logErro(ESCOPO, "timeout", { detalheInterno: err.message }, req);
       // Etapa 180: a mensagem do tempo-limite carrega o host do destino; ela
       // vai para o log com a correlação, não para o corpo da resposta.
       return respostaDeErro({
@@ -340,6 +342,7 @@ Deno.serve(async (req) => {
     }, { prazoMs: PRAZOS_MS.consulta, rotulo: "consulta SQL" });
   } catch (err) {
     if (!(err instanceof TempoLimiteExcedidoError)) throw err;
+    logErro(ESCOPO, "timeout", { detalheInterno: err.message }, req);
     return respostaDeErro({
       status: 504,
       codigo: "timeout",

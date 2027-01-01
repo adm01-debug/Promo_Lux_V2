@@ -7,6 +7,7 @@
 import { corsPara } from "../_shared/cors.ts";
 import { sanitizeCell } from "../_shared/csv.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoExportarJob } from "./schema.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
@@ -90,12 +91,11 @@ Deno.serve(async (req) => {
     // desta linha — o mesmo que o modo criar grava la embaixo.
     const caminhoCanonico = `${userId}/${exp.job_id}/${exportId}.csv`;
     if (path !== caminhoCanonico) {
-      console.error(JSON.stringify({
+      logErro("export-scrape-job", "caminho_inesperado", {
         trace_id,
-        etapa: "storage:caminho_inesperado",
         export_id: exportId,
         motivo: "file_url fora do padrao <user_id>/<job_id>/<export_id>.csv",
-      }));
+      }, req);
       return json(409, { error: "Exportacao com caminho inesperado - gere o CSV de novo", trace_id }, req);
     }
     const { data: file, error: dlErr } = service
@@ -203,7 +203,7 @@ Deno.serve(async (req) => {
     })
     .select("id")
     .maybeSingle();
-  if (recErr) console.error(JSON.stringify({ trace_id, etapa: "job_exports", erro: recErr.message }));
+  if (recErr) logErro("export-scrape-job", "job_exports", { trace_id, detalheInterno: recErr.message }, req);
 
   // Guarda o arquivo no bucket privado: o historico passa a ter o CSV, nao so a linha.
   // Falha de storage nao derruba a resposta - o CSV continua indo no corpo.
@@ -218,14 +218,14 @@ Deno.serve(async (req) => {
         .upload(path, new Blob([csv], { type: "text/csv; charset=utf-8" }), { upsert: true })
       : { error: { message: "SUPABASE_SERVICE_ROLE_KEY ausente no ambiente" } };
     if (upErr) {
-      console.error(JSON.stringify({ trace_id, etapa: "storage", erro: upErr.message }));
+      logErro("export-scrape-job", "storage", { trace_id, detalheInterno: upErr.message }, req);
       await supabase.from("job_exports").update({ status: "failed" }).eq("id", createdId);
     } else {
       const { error: updErr } = await supabase
         .from("job_exports")
         .update({ file_url: path, status: "completed" })
         .eq("id", createdId);
-      if (updErr) console.error(JSON.stringify({ trace_id, etapa: "job_exports:update", erro: updErr.message }));
+      if (updErr) logErro("export-scrape-job", "job_exports:update", { trace_id, detalheInterno: updErr.message }, req);
       stored = !updErr;
     }
   }

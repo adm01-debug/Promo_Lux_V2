@@ -23,6 +23,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import {
   type AuthUserInfo,
   ERRO_ULTIMO_ADMIN,
@@ -142,7 +143,10 @@ Deno.serve(async (req: Request) => {
       .eq("organization_id", orgId)
       .order("created_at", { ascending: true });
 
-    if (error) return scimError(req, error.message, 500);
+    if (error) {
+      logErro("scim", "membros_falhou", { detalheInterno: error.message }, req);
+      return scimError(req, error.message, 500);
+    }
 
     const userNameFilter = parseUserNameFilter(filter);
     const resources: Record<string, unknown>[] = [];
@@ -289,7 +293,10 @@ Deno.serve(async (req: Request) => {
       .eq("organization_id", orgId)
       .eq("user_id", userId);
 
-    if (error) return scimError(req, error.message, 404);
+    if (error) {
+      logErro("scim", "desativacao_falhou", { detalheInterno: error.message }, req);
+      return scimError(req, error.message, 404);
+    }
     return new Response(null, { status: 204, headers: corsPara(req) });
   }
 
@@ -395,7 +402,10 @@ Deno.serve(async (req: Request) => {
           .update({ role: mudanca.para })
           .eq("organization_id", orgId)
           .eq("user_id", mudanca.userId);
-        if (error) return scimError(req, error.message, 500);
+        if (error) {
+          logErro("scim", "atualizacao_falhou", { detalheInterno: error.message }, req);
+          return scimError(req, error.message, 500);
+        }
       }
     }
 
@@ -432,7 +442,10 @@ Deno.serve(async (req: Request) => {
         .update({ role: mudanca.para })
         .eq("organization_id", orgId)
         .eq("user_id", mudanca.userId);
-      if (error) return scimError(req, error.message, 500);
+      if (error) {
+        logErro("scim", "atualizacao_falhou", { detalheInterno: error.message }, req);
+        return scimError(req, error.message, 500);
+      }
     }
 
     const atualizado = await membrosPorPapel();

@@ -14,6 +14,7 @@
 // org_integrations (provider='salesforce').
 
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
@@ -115,6 +116,7 @@ Deno.serve(async (req: Request) => {
   try {
     tokens = await obterToken(config);
   } catch (err) {
+    logErro("salesforce-sync", "token_falhou", { detalheInterno: err.message }, req);
     return respostaDeErro({
       status: 400,
       codigo: "requisicao_invalida",

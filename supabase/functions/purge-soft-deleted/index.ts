@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 /**
  * Expurga permanentemente registros na lixeira há mais de 30 dias (ADR-008).
@@ -48,6 +49,12 @@ Deno.serve(async (req) => {
   } catch (e) {
     // A mensagem do banco vai para o log com a correlação, não para o corpo
     // (etapa 180): nome de função e de tabela não precisam sair daqui.
+    logErro(
+      ESCOPO,
+      "expurgo_falhou",
+      { detalheInterno: e instanceof Error ? e.message : String(e) },
+      req,
+    );
     return respostaDeErro({
       status: 500,
       codigo: "expurgo_falhou",

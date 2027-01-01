@@ -5,6 +5,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { respostaJsonInvalido, validarValor } from "../_shared/contrato.ts";
 import { CorpoErroDeCliente, MAX_UA } from "./schema.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { limparDadoPessoal } from "../_shared/dado-pessoal.ts";
 
 /**
@@ -136,6 +137,7 @@ serve(async (req) => {
     // 204: nada para o cliente fazer com a resposta.
     return new Response(null, { status: 204, headers: corsPara(req) });
   } catch (err) {
+    logErro("error-report", "consulta_falhou", { detalheInterno: err instanceof Error ? err.message : String(err) }, req);
     return respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",

@@ -23,6 +23,7 @@ import {
   descobrirPaginas,
 } from "../_shared/web-scrape/discover.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { CorpoScrapeDiscover } from "./schema.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -155,6 +156,7 @@ Deno.serve(async (req) => {
     }
     html = (await lerTextoComTeto(res, TETO_HTML_BYTES)).texto;
   } catch (e) {
+    logErro("web-scrape-discover", "home_falhou", { detalheInterno: (e as Error).message }, req);
     return json(
       502,
       { error: "home_falhou", detail: (e as Error).message },

@@ -617,6 +617,7 @@ export const LushaIntelligenceView = () => {
 
   const handleReveal = useRevelarDecisor({
     requestId: dmRequestId,
+    organizationId: activeOrgId,
     revelando: revealingIds,
     jaRevelado: revealedData,
     onRevelado: useCallback((id: string, dado: {

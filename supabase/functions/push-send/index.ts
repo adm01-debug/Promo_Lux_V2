@@ -19,7 +19,9 @@ import { validarCorpo } from "../_shared/contrato.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { CorpoEnvioPush } from "./schema.ts";
+import { resolverOrganizacaoAtiva } from "../_shared/organizacao-ativa.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 interface Assinatura {
   id: string;
@@ -82,15 +84,22 @@ Deno.serve(async (req) => {
     if (error || !usuario?.user)
       return json(401, { error: "Sessao invalida." }, req);
     userIds = [usuario.user.id];
-    if (!organizationId) {
-      const { data: vinculo } = await admin
-        .from("organization_members")
-        .select("organization_id")
-        .eq("user_id", usuario.user.id)
-        .limit(1)
-        .maybeSingle();
-      organizationId = (vinculo?.organization_id as string | undefined) ?? null;
+    // E015: org ativa informada no corpo, vinculo conferido pelo helper; so
+    // sem parametro cai na padrao do usuario (antes pegava o primeiro vinculo
+    // da tabela, que podia ser a org errada).
+    const orgAtiva = await resolverOrganizacaoAtiva(
+      admin,
+      usuario.user.id,
+      organizationId,
+    );
+    if (!orgAtiva.ok) {
+      return json(
+        403,
+        { error: orgAtiva.erro, detail: orgAtiva.mensagem },
+        req,
+      );
     }
+    organizationId = orgAtiva.organizationId;
   }
 
   if (!organizationId)
@@ -117,6 +126,13 @@ Deno.serve(async (req) => {
   if (userIds && userIds.length > 0) consulta = consulta.in("user_id", userIds);
 
   const { data: assinaturas, error: erroLeitura } = await consulta;
+  if (erroLeitura)
+    logErro(
+      "push-send",
+      "consulta_falhou",
+      { detalheInterno: erroLeitura.message },
+      req,
+    );
   if (erroLeitura)
     respostaDeErro({
       status: 500,

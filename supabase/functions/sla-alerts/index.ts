@@ -7,6 +7,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 type Settings = {
   enabled: boolean;
@@ -141,6 +142,7 @@ Deno.serve(async (req) => {
 
     return json(200, { ok: true, triggered: triggered.length, queues: triggered });
   } catch (e) {
+    logErro("sla-alerts", "consulta_falhou", { detalheInterno: (e as Error).message }, req);
     return respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",

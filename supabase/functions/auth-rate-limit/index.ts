@@ -5,6 +5,7 @@ import { getClientIp } from "../_shared/request-ip.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoRateLimit } from "./schema.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const MAX_ATTEMPTS = 5;
 const WINDOW_MINUTES = 15;
@@ -81,7 +82,7 @@ serve(async (req) => {
         p_bloqueio_por_ip: porIp,
       });
       if (registroError) {
-        console.error("[auth-rate-limit] tentativa de login não registrada:", registroError.message);
+        logErro("auth-rate-limit", "registro_falhou", { detalheInterno: registroError.message }, req);
       }
     };
 

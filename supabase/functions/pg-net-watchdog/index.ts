@@ -4,6 +4,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { corsPara } from "../_shared/cors.ts";
 
 const ERROR_RATE_THRESHOLD = 5.0;
@@ -33,6 +34,7 @@ Deno.serve(async (req) => {
 
   const { data, error } = await supa.rpc("pg_net_health", { _window_hours: 24 });
   if (error) {
+    logErro("pg-net-watchdog", "consulta_falhou", { detalheInterno: error.message }, req);
     return respostaDeErro({
       status: 500,
       codigo: "consulta_falhou",

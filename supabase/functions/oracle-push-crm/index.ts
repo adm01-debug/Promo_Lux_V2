@@ -14,6 +14,7 @@
 //     de `enrichment_status` para `pushing_crm`
 // ============================================================================
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
@@ -242,6 +243,7 @@ Deno.serve(async (req) => {
       });
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
+      logErro("oracle-push-crm", "push_crm_erro", { contact_id: c.id, detalheInterno: msg }, req);
       await updateContact(admin, logger, c.id, {
         enrichment_status: "error_crm",
         last_error: `push_crm: ${msg}`.slice(0, 500),

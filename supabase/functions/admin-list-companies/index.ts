@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
 
 const ALLOWED_ORIGINS = [
@@ -113,6 +114,7 @@ serve(async (req) => {
   const { data, error, count } = await query;
 
   if (error) {
+    logErro("admin-list-companies", "consulta_falhou", { detalheInterno: error instanceof Error ? error.message : String(error) }, req);
     return respostaDeErro({
       status: 500,
       codigo: "consulta_falhou",
@@ -132,6 +134,7 @@ serve(async (req) => {
       .select("id, name")
       .in("id", orgIds);
     if (orgsErr) {
+      logErro("admin-list-companies", "consulta_falhou", { detalheInterno: orgsErr.message }, req);
       return respostaDeErro({
         status: 500, codigo: "consulta_falhou",
         mensagem: "Não foi possível concluir a operação.",

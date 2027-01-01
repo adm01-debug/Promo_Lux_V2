@@ -6,6 +6,7 @@ import { EntradaPrune } from "./schema.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { BUCKET_ATIVO, copiarParaArquivo, type ClienteStorage } from "./arquivamento.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 /**
  * Expurgo do bucket `job-exports` (retencao dos CSVs de exportacao de leads).
@@ -81,8 +82,8 @@ Deno.serve(async (req) => {
     );
     const corte = new Date(Date.now() - dias * 86_400_000).toISOString();
 
-    const retencao = await expurgarPorRetencao(supabase, corte, dias, simular);
-    const orfaos = await expurgarOrfaos(supabase, corte, dias, simular);
+    const retencao = await expurgarPorRetencao(supabase, corte, dias, simular, req);
+    const orfaos = await expurgarOrfaos(supabase, corte, dias, simular, req);
 
     const resultado = {
       ok: retencao.expirados > 0 || orfaos.removidos > 0 || (retencao.candidatos === 0 && orfaos.candidatos === 0),
@@ -117,6 +118,7 @@ async function expurgarPorRetencao(
   corte: string,
   dias: number,
   simular: boolean,
+  req: Request,
 ) {
   const { data: linhas, error: leituraErro } = await supabase
     .from("job_exports")
@@ -165,7 +167,7 @@ async function expurgarPorRetencao(
       .remove(copiados.map((l) => l.file_url));
     if (storageErro) {
       erroStorage = storageErro.message;
-      console.error(JSON.stringify({ etapa: "storage", erro: storageErro.message, n: copiados.length }));
+      logErro("prune-job-exports", "storage", { detalheInterno: storageErro.message, n: copiados.length }, req);
       continue;
     }
     apagados.push(...copiados.map((l) => l.id));
@@ -197,7 +199,7 @@ async function expurgarPorRetencao(
       .in("id", trecho);
     if (updateErro) {
       erroUpdate = updateErro.message;
-      console.error(JSON.stringify({ etapa: "job_exports:update", erro: updateErro.message, n: trecho.length }));
+      logErro("prune-job-exports", "job_exports:update", { detalheInterno: updateErro.message, n: trecho.length }, req);
       continue;
     }
     expirados += trecho.length;
@@ -232,6 +234,7 @@ async function expurgarOrfaos(
   corte: string,
   dias: number,
   simular: boolean,
+  req: Request,
 ) {
   const arquivos: Arquivo[] = [];
   let varreduraOk = true;
@@ -250,7 +253,7 @@ async function expurgarOrfaos(
       if (error) {
         varreduraOk = false;
         erro = `storage.list(${prefixo || "/"}): ${error.message}`;
-        console.error(JSON.stringify({ etapa: "storage:list", erro: error.message, prefixo }));
+        logErro("prune-job-exports", "storage:list", { detalheInterno: error.message, prefixo }, req);
         return;
       }
       const itens = (data ?? []) as ItemBucket[];
@@ -279,7 +282,7 @@ async function expurgarOrfaos(
 
   // Teto atingido tambem aborta: listar so metade e o mesmo que listar nada.
   if (truncado) {
-    console.error(JSON.stringify({ etapa: "storage:list", erro: "teto de entradas atingido", max: MAX_ENTRADAS }));
+    logErro("prune-job-exports", "storage:list", { detalheInterno: "teto de entradas atingido", max: MAX_ENTRADAS }, req);
     return { dias, varredura_ok: false, arquivos: arquivos.length, candidatos: 0, removidos: 0, erro: "teto de entradas atingido" };
   }
   if (!varreduraOk) {
@@ -296,7 +299,7 @@ async function expurgarOrfaos(
       .order("id", { ascending: true })
       .range(logico, logico + PAGINA_DB - 1);
     if (error) {
-      console.error(JSON.stringify({ etapa: "job_exports:orfaos", erro: error.message }));
+      logErro("prune-job-exports", "job_exports:orfaos", { detalheInterno: error.message }, req);
       return { dias, varredura_ok: false, arquivos: arquivos.length, candidatos: 0, removidos: 0, erro: `job_exports: ${error.message}` };
     }
     const pagina = data ?? [];
@@ -345,7 +348,7 @@ async function expurgarOrfaos(
     const { error: rmErro } = await supabase.storage.from(BUCKET).remove(copiados);
     if (rmErro) {
       erroRemocao = rmErro.message;
-      console.error(JSON.stringify({ etapa: "storage:remove-orfao", erro: rmErro.message, n: copiados.length }));
+      logErro("prune-job-exports", "storage:remove-orfao", { detalheInterno: rmErro.message, n: copiados.length }, req);
       continue;
     }
     removidos += copiados.length;
