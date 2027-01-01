@@ -1833,7 +1833,7 @@
    "nome": "lusha-search",
    "entrada": "supabase/functions/lusha-search/index.ts",
    "arquivos": 2,
-   "linhas": 625,
+   "linhas": 672,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1869,7 +1869,9 @@
     "departmentMap.ts",
     "erro-resposta.ts",
     "lusha-client.ts",
-    "notification-preferences.ts"
+    "lusha-credit-log.ts",
+    "notification-preferences.ts",
+    "org-credit-budget.ts"
    ],
    "chamada_pelo_front": [
     "src/components/lux/LushaIntelligenceView.tsx",

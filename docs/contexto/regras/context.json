@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e737884734904861bfea21596b3bc18aa9f74448",
+  "sha": "e9d69e5e26237e393bdcb5a82261a4072703a20f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2027-01-01 17:01 UTC",
+  "generated_at": "2027-01-01 17:34 UTC",
   "files_total": 2395,
   "code_files": 2067,
-  "code_lines": 293023
+  "code_lines": 293102
  },
  "version": "1.3.2",
- "facts_hash": "9645cd0ddf61a267",
+ "facts_hash": "acf344448fe552a8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -47465,6 +47465,7 @@
     "tables": [
      "audit_logs",
      "lusha_contacts",
+     "lusha_credit_usage_log",
      "lusha_search_sessions",
      "notifications",
      "organization_members",
@@ -51297,7 +51298,7 @@
   {
    "module": "supabase/functions",
    "files": 421,
-   "lines": 67918,
+   "lines": 67997,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -61825,6 +61826,10 @@
    },
    {
     "file": "supabase/functions/_shared/org-credit-budget.ts",
+    "text": "regra e fechada mesmo que o banco mude de ideia."
+   },
+   {
+    "file": "supabase/functions/_shared/org-credit-budget.ts",
     "text": "* Cliente mínimo: só a RPC é usada, e só com service_role. */"
    },
    {
@@ -62546,6 +62551,10 @@
    {
     "file": "supabase/functions/lusha-search/index.ts",
     "text": "`_shared/api-rate-limit.ts` (mesma regra da etapa 038) cobre o soluco"
+   },
+   {
+    "file": "supabase/functions/lusha-search/index.ts",
+    "text": "cadastrado ou acima do limite, a chamada a Lusha NAO acontece (0 chamadas)."
    },
    {
     "file": "supabase/functions/lusha-search/schema.ts",
@@ -95009,7 +95018,7 @@
    },
    {
     "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
-    "name": "trata organização sem teto como liberada e não configurada"
+    "name": "E110: organização sem teto é RECUSADA (configured=false fecha a porta)"
    },
    {
     "file": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
@@ -96194,6 +96203,14 @@
    {
     "file": "supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts",
     "name": "a busca do Oráculo registra o volume no mesmo ledger que o teto lê"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts",
+    "name": "E110: lusha-search passa pela trava e registra o consumo no mesmo ledger"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts",
+    "name": "E110: a trava de orçamento recusa organização sem teto (fail-closed)"
    },
    {
     "file": "supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts",
@@ -159609,7 +159626,7 @@
   },
   "supabase/functions/_shared/org-credit-budget.ts": {
    "path": "supabase/functions/_shared/org-credit-budget.ts",
-   "lines": 138,
+   "lines": 156,
    "exports": [
     "interface OrgCreditBudgetDecision",
     "function parseOrgCreditBudgetDecision",
@@ -159626,6 +159643,7 @@
     "20261202080000). Aqui fica só a leitura da resposta e a regra de recusa,",
     "// Regra de ouro, e o motivo desta função existir: **teto que falha abrindo não",
     "a chamada paga é RECUSADA. É o oposto do que `_shared/api-rate-limit.ts`",
+    "regra e fechada mesmo que o banco mude de ideia.",
     "* Cliente mínimo: só a RPC é usada, e só com service_role. */",
     "* Créditos que a chamada deve consumir. Default 1. */"
    ],
@@ -162253,7 +162271,7 @@
   },
   "supabase/functions/_shared/__tests__/org-credit-budget.test.ts": {
    "path": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
-   "lines": 126,
+   "lines": 128,
    "is_test": true,
    "errors": [
     "timeout"
@@ -162264,7 +162282,7 @@
     "aceita o objeto solto",
     "recusa (fail-closed) quando a resposta não é uma decisão",
     "preserva a recusa do banco quando o teto estourou",
-    "trata organização sem teto como liberada e não configurada",
+    "E110: organização sem teto é RECUSADA (configured=false fecha a porta)",
     "checkOrgCreditBudget",
     "chama a RPC com provedor e unidades normalizadas",
     "recusa sem cliente service_role",
@@ -162849,13 +162867,15 @@
   },
   "supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts": {
    "path": "supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts",
-   "lines": 58,
+   "lines": 70,
    "is_test": true,
    "tests": [
     "teto de crédito aplicado nas edges pagas (A-063)",
     "%s consulta o teto antes da chamada paga",
     "%s recusa quando o teto não libera",
     "a busca do Oráculo registra o volume no mesmo ledger que o teto lê",
+    "E110: lusha-search passa pela trava e registra o consumo no mesmo ledger",
+    "E110: a trava de orçamento recusa organização sem teto (fail-closed)",
     "o endpoint MCP não faz chamada paga — por isso não tem teto"
    ]
   },
@@ -168288,7 +168308,7 @@
   },
   "supabase/functions/lusha-search/index.ts": {
    "path": "supabase/functions/lusha-search/index.ts",
-   "lines": 592,
+   "lines": 639,
    "tables": [
     {
      "table": "organization_members",
@@ -168426,7 +168446,8 @@
    "rule_comments": [
     "E087: transporte (URL, cabeçalho, prazo e leitura) vem de _shared/lusha-client.ts.",
     "E087: mesmo transporte do Oráculo (prazo 20s, igual ao searchDecisors).",
-    "`_shared/api-rate-limit.ts` (mesma regra da etapa 038) cobre o soluco"
+    "`_shared/api-rate-limit.ts` (mesma regra da etapa 038) cobre o soluco",
+    "cadastrado ou acima do limite, a chamada a Lusha NAO acontece (0 chamadas)."
    ],
    "temporal": [
     "await new Promise(r => setTimeout(r, 1500));"
@@ -177825,10 +177846,23 @@
   }
  },
  "git": {
-  "sha": "e737884734904861bfea21596b3bc18aa9f74448",
+  "sha": "e9d69e5e26237e393bdcb5a82261a4072703a20f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e9d69e5",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(e110): trava de credito recusa sem teto e cobre a busca paga da Lusha (#1013)",
+    "files": [
+     "CHANGELOG.md",
+     "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
+     "supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts",
+     "supabase/functions/_shared/org-credit-budget.ts",
+     "supabase/functions/lusha-search/index.ts"
+    ]
+   },
    {
     "sha": "e737884",
     "date": "2027-01-01",
@@ -178439,23 +178473,12 @@
      "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql",
      "supabase/volta/20261227140700_registra_quem_exportou_planilha_e177.volta.sql"
     ]
-   },
-   {
-    "sha": "ce73b7a",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): teste de tela com login nao passa mais medindo a tela de login (#963)",
-    "files": [
-     "e2e/helpers/auth.ts",
-     "src/__tests__/guardiao-login-chamado.test.ts",
-     "src/__tests__/guardiao-login.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    26
+    27
    ],
    [
     "supabase/functions/workflow-engine/execucao.ts",

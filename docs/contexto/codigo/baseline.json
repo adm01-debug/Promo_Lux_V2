@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e737884734904861bfea21596b3bc18aa9f74448",
+  "commit": "e9d69e5e26237e393bdcb5a82261a4072703a20f",
   "branch": "main",
-  "data_commit": "2027-01-01T14:01:02-03:00",
+  "data_commit": "2027-01-01T14:34:19-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e9d69e5",
+    "data": "2027-01-01",
+    "assunto": "fix(e110): trava de credito recusa sem teto e cobre a busca paga da Lusha (#1013)"
+   },
    {
     "sha": "e737884",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "4ee7247",
     "data": "2026-12-31",
     "assunto": "docs(qa): preenche os levantamentos 055 e 057 com a medição de produção (#971)"
-   },
-   {
-    "sha": "93bc498",
-    "data": "2026-12-31",
-    "assunto": "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#969)"
    }
   ],
-  "arquivos_mudados_7d": 919,
+  "arquivos_mudados_7d": 920,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 315
+    "mudancas": 318
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 73
+    "mudancas": 74
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 73
+    "mudancas": 74
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2370,
   "arquivos_codigo": 1470,
-  "linhas_codigo": 232465,
+  "linhas_codigo": 232544,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -620,7 +620,7 @@
   },
   "supabase/functions": {
    "arquivos": 421,
-   "linhas": 67918
+   "linhas": 67997
   },
   "tailwind.config.ts": {
    "arquivos": 1,

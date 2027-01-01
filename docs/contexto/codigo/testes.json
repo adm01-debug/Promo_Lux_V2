@@ -4231,7 +4231,7 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/org-credit-budget.test.ts",
    "tipo": "unit",
-   "linhas": 126,
+   "linhas": 128,
    "testa": [
     "supabase/functions/_shared/org-credit-budget.ts"
    ],
@@ -4513,9 +4513,9 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/teto-de-credito-aplicado.test.ts",
    "tipo": "unit",
-   "linhas": 58,
+   "linhas": 70,
    "testa": [],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/toda-chamada-externa-com-prazo.test.ts",

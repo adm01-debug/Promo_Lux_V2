@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e110): trava de credito recusa sem teto e cobre a busca paga da Lusha (#1013)",
    "feat(e503): executa o contrato de entrada nos handlers reais e separa o trafego de teste (#1012)",
    "fix(e325): porta indicadores-360 do Lux sincronizada com a main e volta com ON_ERROR_STOP simples (#998)",
    "feat(e090): exportacao desligada por padrao e expurgo arquiva antes de apagar (em dia com a main) (#997)",
-   "fix(e393): sino conta todas as nao lidas e barra movel usa a mesma contagem (#1009)",
-   "chore: atualiza o grafo do Graphify [auto] (#1008)"
+   "fix(e393): sino conta todas as nao lidas e barra movel usa a mesma contagem (#1009)"
   ]
  },
  "pr_template": null,

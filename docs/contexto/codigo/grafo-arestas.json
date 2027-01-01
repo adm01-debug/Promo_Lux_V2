@@ -4337,7 +4337,9 @@
    "supabase/functions/_shared/departmentMap.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/lusha-client.ts",
+   "supabase/functions/_shared/lusha-credit-log.ts",
    "supabase/functions/_shared/notification-preferences.ts",
+   "supabase/functions/_shared/org-credit-budget.ts",
    "supabase/functions/lusha-search/schema.ts"
   ],
   "supabase/functions/mcp-query/index.ts": [
