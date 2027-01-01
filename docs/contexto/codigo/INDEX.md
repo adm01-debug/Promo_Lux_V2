@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c488103ebbed62c85b635654f140606f3ff52443` (2027-01-01T01:08:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2af304a65035b5c30419f4ec27d9273c9acd43df` (2027-01-01T06:34:09Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -302,7 +302,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: supabase/functions/_shared/__tests__/lusha-client.test.ts:34, supabase/functions/_shared/__tests__/lusha-client.test.ts:37
 
 ## Grafo de código (graphify)
-- 14204 nós · 31244 arestas · 1274 comunidades · grafo do commit `c488103e`
+- 14204 nós · 31244 arestas · 1274 comunidades · grafo do commit `2af304a6`
 - comunidades maiores: @tanstack/react-query (371), react (339), badge.tsx (265), @testing-library/react (195), ref_node_fs (193), corsPara (178), cn (175), vitest (133), gmaps-proxy/index.ts (111), webhook-dispatcher/index.ts (98), email-writer-bulk/index.ts (96), NotificationsPanel.tsx (91)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useActiveOrganization() (src/contexts/active-org-context.ts), useAuth() (src/contexts/auth-context.ts), traduzirErroTecnico() (src/lib/mensagensDeErro.ts), exigirLinhaGravada() (src/lib/write-guard.ts), useDemo() (src/contexts/demo-context.ts), corsPara() (supabase/functions/_shared/cors.ts), fetchComPrazo() (supabase/functions/_shared/fetch-timeout.ts), q() (scripts/supabase_snapshot/snapshot.py), getActiveOrgId() (src/integrations/supabase/withOrg.ts), mockFramerMotion() (src/test/mockFramerMotion.ts), useConfirmarAcao() (src/hooks/useConfirmarAcao.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -448,6 +448,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [2026-07 a 2026-12] — resumo do período
 
 ## Últimos commits
+- 2027-01-01 `2af304a` chore: atualiza o grafo do Graphify [auto] (#1008)
 - 2027-01-01 `c488103` feat(e393): sino reage ao vivo a notificacao nova (canal privado no contador) (#1004)
 - 2026-12-31 `35a5822` fix(e111): avisos das rotinas de alerta gravam com a organizacao do admin (#1000)
 - 2026-12-31 `3161449` fix(e109): cadastro livre fechado; tela de criar conta sai (traz a main) (#996)
@@ -462,7 +463,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `cf5acb8` feat(analytics): conta WhatsApp, SMS e campanhas na receita por canal (#981)
 - 2026-12-31 `dc60e06` refactor(lusha): liga na tela o cartão, o histórico e os avisos já extraídos (#978)
 - 2026-12-31 `815578c` fix(contatos): liga a gaveta completa de histórico do contato (#977)
-- 2026-12-31 `b6cfeb7` fix(ci): frescor compara so migrations e run superado termina vermelho (#975)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

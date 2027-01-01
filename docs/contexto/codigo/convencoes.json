@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: atualiza o grafo do Graphify [auto] (#1008)",
    "feat(e393): sino reage ao vivo a notificacao nova (canal privado no contador) (#1004)",
    "fix(e111): avisos das rotinas de alerta gravam com a organizacao do admin (#1000)",
    "fix(e109): cadastro livre fechado; tela de criar conta sai (traz a main) (#996)",
-   "feat(edge): rotinas usam o erro unico e o log estruturado (E156) (#994)",
-   "fix: trilha de auditoria do rls-tests aceita todo motivo devolvido (E171) (#987)"
+   "feat(edge): rotinas usam o erro unico e o log estruturado (E156) (#994)"
   ]
  },
  "pr_template": null,

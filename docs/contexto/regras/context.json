@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c488103ebbed62c85b635654f140606f3ff52443",
+  "sha": "2af304a65035b5c30419f4ec27d9273c9acd43df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2027-01-01 04:08 UTC",
+  "generated_at": "2027-01-01 07:13 UTC",
   "files_total": 2382,
   "code_files": 2055,
   "code_lines": 291084
@@ -177229,10 +177229,20 @@
   }
  },
  "git": {
-  "sha": "c488103ebbed62c85b635654f140606f3ff52443",
+  "sha": "2af304a65035b5c30419f4ec27d9273c9acd43df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "2af304a",
+    "date": "2027-01-01",
+    "author": "github-actions[bot]",
+    "subject": "chore: atualiza o grafo do Graphify [auto] (#1008)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "c488103",
     "date": "2027-01-01",
@@ -177808,24 +177818,12 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "e8560a9",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "chore(deps): supabase-js 2.121.0, lucide-react 1.97.0 e mcp-js 3.7.3 fixo (#956)",
-    "files": [
-     "CHANGELOG.md",
-     "package-lock.json",
-     "package.json",
-     "supabase/functions/mcp/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    24
+    23
    ],
    [
     "supabase/functions/workflow-engine/execucao.ts",
@@ -177846,6 +177844,14 @@
    [
     "docs/auditoria-branches-261231.md",
     3
+   ],
+   [
+    "graphify-out/GRAPH_REPORT.md",
+    2
+   ],
+   [
+    "graphify-out/manifest.json",
+    2
    ],
    [
     "supabase/functions/dlq-alerts/index.ts",
@@ -177893,14 +177899,6 @@
    ],
    [
     "supabase/functions/gmaps-proxy/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/prune-job-exports/index.ts",
-    2
-   ],
-   [
-    "src/components/lux/CompanyDetailModal.tsx",
     2
    ]
   ]

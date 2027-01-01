@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c488103ebbed62c85b635654f140606f3ff52443",
+  "commit": "2af304a65035b5c30419f4ec27d9273c9acd43df",
   "branch": "main",
-  "data_commit": "2027-01-01T01:08:10-03:00",
+  "data_commit": "2027-01-01T06:34:09Z",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "2af304a",
+    "data": "2027-01-01",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1008)"
+   },
    {
     "sha": "c488103",
     "data": "2027-01-01",
@@ -126,11 +131,6 @@
     "sha": "898e3d3",
     "data": "2026-12-31",
     "assunto": "fix(volta): desfazer do pacote #949 devolve o original de fato (banco antes x depois) (#961)"
-   },
-   {
-    "sha": "ce73b7a",
-    "data": "2026-12-31",
-    "assunto": "fix(e2e): teste de tela com login nao passa mais medindo a tela de login (#963)"
    }
   ],
   "arquivos_mudados_7d": 923,
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 284
+    "commits": 283
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 11
+    "commits": 12
    },
    {
     "autor": "dependabot[bot]",
