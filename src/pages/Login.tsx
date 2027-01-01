@@ -77,7 +77,7 @@ export default function LoginPage() {
               onClick={handleDemo}
             >
               <Play className="h-4 w-4 text-primary group-hover:scale-110 transition-transform" />
-              <span>Explorar em modo demonstração</span>
+              <span>Explorar em modo demonstração (rota removida)</span>
               <span className="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full font-medium ml-auto">
                 sem login
               </span>
