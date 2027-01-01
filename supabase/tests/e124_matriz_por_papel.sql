@@ -60,18 +60,14 @@ end $$;
 -- e o par (erro) OU (nada alterado). As duas contam como "recusado".
 create or replace function pg_temp.recusou(_uid text, _sql text) returns boolean
 language plpgsql as $$
-declare n bigint;
+declare n bigint; _x text;
 begin
   perform pg_temp.atuar_como(_uid);
-  perform set_config('row_security', 'on', false);
   set local role authenticated;
-  raise notice 'DBG sess: sub=% claims=% user=%', current_setting('request.jwt.claim.sub', true), current_setting('request.jwt.claims', true), session_user;
-  if _sql ilike 'delete from public.companies where id = ''e1242000%' then raise notice 'DBG pre: role=% hp_delete=% hp_update=% eh_admin=% org_admin=% has_role_admin=%', current_user, (select has_permission('e1241000-0000-4000-8000-000000000001','e1240000-0000-4000-8000-0000000000a3','companies','delete')), (select has_permission('e1241000-0000-4000-8000-000000000001','e1240000-0000-4000-8000-0000000000a3','companies','update')), (select has_org_role('e1241000-0000-4000-8000-000000000001','e1240000-0000-4000-8000-0000000000a3','admin')), (select role from organization_members where organization_id='e1241000-0000-4000-8000-000000000001' and user_id='e1240000-0000-4000-8000-0000000000a3'), (select has_role(auth.uid(),'admin'::app_role)); end if;
+  if _sql ilike 'delete from public.companies where id like ''e1242000%'' then raise notice 'DBG pre: role=% hp_delete=% hp_update=% eh_admin=% org_admin=% has_role_admin=%', current_user, (select has_permission('e1241000-0000-4000-8000-000000000001','e1240000-0000-4000-8000-0000000000a3','companies','delete')), (select has_permission('e1241000-0000-4000-8000-000000000001','e1240000-0000-4000-8000-0000000000a3','companies','update')), (select has_org_role('e1241000-0000-4000-8000-000000000001','e1240000-0000-4000-8000-0000000000a3','admin')), (select role from organization_members where organization_id='e1241000-0000-4000-8000-000000000001' and user_id='e1240000-0000-4000-8000-0000000000a3'), (select has_role(auth.uid(),'admin'::app_role)); end if;
   begin
     execute _sql;
     get diagnostics n = row_count;
-    if _sql ilike 'delete from public.companies where id = ''e1242000%' then raise notice 'DBG rls: relrowsecurity=% force=% current_user=%', (select relrowsecurity from pg_class where relname='companies'), (select relforcerowsecurity from pg_class where relname='companies'), current_user; end if;
-    if _sql ilike 'delete from public.companies where id = ''e1242000%' then raise notice 'DBG dentro: n=% role=% row_security=%', n, current_user, current_setting('row_security', true); end if;
     reset role;
     if _sql ilike 'delete from public.companies where id = ''e1242000%' then raise notice 'DBG pos: n=% role=% row_security=% is_super=%', n, current_user, current_setting('row_security', true), current_setting('is_superuser', true); end if;
     return n = 0;
@@ -81,6 +77,7 @@ begin
       reset role;
       return true;
     when others then
+      raise notice 'DBG exc % nao tratada uid=% sql=%', SQLERRM, _uid, left(_sql, 60);
       reset role;
       raise;
   end;
