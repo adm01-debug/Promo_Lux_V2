@@ -79,8 +79,17 @@ Deno.serve(async (req) => {
         suppressed++;
         continue;
       }
+      // A-032: `notifications.organization_id` e NOT NULL e o padrao depende
+      // de `auth.uid()`, nulo no cron; sem a organizacao do admin o INSERT
+      // abortava e o aviso nunca chegava.
+      const { data: organizationId } = await supa.rpc(
+        "organizacao_para_aviso",
+        { _user_id: a.user_id },
+      );
+      if (!organizationId) continue;
       await supa.from("notifications").insert({
         user_id: a.user_id,
+        organization_id: organizationId,
         type: "system",
         title: "pg_net degradado",
         message: `Taxa de erro ${errorRate}% e backlog ${backlog} em 24h — verifique cron jobs.`,

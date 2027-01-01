@@ -107,6 +107,7 @@ async function processKind(supa: SupabaseClient, kind: QueueKind): Promise<numbe
     for (const a of (admins ?? []) as { user_id: string }[]) {
       await supa.from("notifications").insert({
         user_id: a.user_id,
+        organization_id: s.organization_id,
         type: "system",
         title: kindLabel,
         message: `A fila de dead-letter (${kind}) acumulou ${topPending} itens pendentes acima do limite (${critical}).`,
