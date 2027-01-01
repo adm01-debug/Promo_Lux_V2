@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const rpc = vi.hoisted(() => vi.fn());
@@ -63,6 +63,7 @@ describe("TentativasLoginPanel (AU13)", () => {
       _horas: 168,
       _resultado: undefined,
       _limite: 200,
+      _deslocamento: 0,
     });
   });
 
@@ -71,6 +72,33 @@ describe("TentativasLoginPanel (AU13)", () => {
     montar();
     expect(await screen.findByText(/falhou no banco/)).toBeInTheDocument();
     expect(screen.queryByText("Nenhuma tentativa de login")).not.toBeInTheDocument();
+  });
+
+  it("histórico longo continua carregando de onde parou", async () => {
+    const primeira = Array.from({ length: 200 }, (_, i) => ({
+      ...base,
+      id: `a${i}`,
+      email: `pessoa${i}@x.com`,
+      resultado: "sucesso" as const,
+    }));
+    rpc.mockResolvedValueOnce({ data: primeira, error: null }).mockResolvedValueOnce({
+      data: [{ ...base, id: "b1", email: "ultima@x.com", resultado: "sucesso" }],
+      error: null,
+    });
+    montar();
+    const carregar = await screen.findByRole("button", { name: "Carregar mais" });
+    fireEvent.click(carregar);
+    expect(await screen.findByText("ultima@x.com")).toBeInTheDocument();
+    await waitFor(() =>
+      expect(rpc).toHaveBeenLastCalledWith("read_login_attempts", {
+        _org_id: "org-1",
+        _horas: 168,
+        _resultado: undefined,
+        _limite: 200,
+        _deslocamento: 200,
+      }),
+    );
+    expect(screen.queryByRole("button", { name: "Carregar mais" })).not.toBeInTheDocument();
   });
 
   it("não-administrador não vê nada", () => {

@@ -44,11 +44,18 @@ const METODO: Record<string, string> = {
 export function TentativasLoginPanel() {
   const [horas, setHoras] = useState("168");
   const [resultado, setResultado] = useState<FiltroResultado>("todos");
-  const { data, isLoading, isError, error, isFetching, refetch } = useTentativasLogin(
-    Number(horas),
-    resultado,
-  );
-  const linhas = data ?? [];
+  const {
+    data,
+    isLoading,
+    isError,
+    error,
+    isFetching,
+    refetch,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useTentativasLogin(Number(horas), resultado);
+  const linhas = data?.pages.flat() ?? [];
   const totais = linhas[0];
 
   return (
@@ -153,6 +160,18 @@ export function TentativasLoginPanel() {
               ))}
             </ul>
           )}
+          {!isLoading && !isError && hasNextPage ? (
+            <div className="flex justify-center pt-4">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => void fetchNextPage()}
+                disabled={isFetchingNextPage}
+              >
+                {isFetchingNextPage ? "Carregando…" : "Carregar mais"}
+              </Button>
+            </div>
+          ) : null}
         </CardContent>
       </Card>
     </PermissionGate>
