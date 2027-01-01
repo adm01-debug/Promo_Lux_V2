@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara, type CorsHeaders } from "../_shared/cors.ts";
+import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { logEstruturado } from "../_shared/log-estruturado.ts";
 import { gerarRelatorio } from "../public-api/reports.ts";
 import { validarValor } from "../_shared/contrato.ts";
@@ -30,6 +31,22 @@ interface Corpo {
   relatorio?: unknown;
 }
 
+const E = (
+  status: number,
+  codigo: string,
+  mensagem: string,
+  cors: CorsHeaders,
+  detalhe?: unknown,
+) =>
+  respostaDeErro({
+    status,
+    codigo,
+    mensagem,
+    headers: cors,
+    escopo: "bi-embed",
+    detalheInterno: detalhe,
+  });
+
 function json(body: unknown, status: number, cors: CorsHeaders) {
   return new Response(JSON.stringify(body), {
     status,
@@ -54,12 +71,12 @@ Deno.serve(async (req) => {
   if (req.method === "POST")
     corpo = (await req.json().catch(() => ({}))) as Corpo;
   else if (req.method !== "GET")
-    return json({ error: "method_not_allowed" }, 405, cors);
+    return E(405, "metodo_nao_permitido", "method_not_allowed", cors);
 
   const tokenBruto = corpo.token ?? url.searchParams.get("t");
 
   if (typeof tokenBruto !== "string" || tokenBruto.trim().length < 20) {
-    return json({ error: "token_invalido" }, 401, cors);
+    return E(401, "token_invalido", "token_invalido", cors);
   }
   // O corpo ja foi lido acima (ele tem precedencia sobre a query), entao a
   // validacao recebe o valor em vez da Request.
@@ -85,18 +102,14 @@ Deno.serve(async (req) => {
       { code: erroToken.code },
       req,
     );
-    return json({ error: "token_indisponivel" }, 503, cors);
+    return E(503, "token_indisponivel", "token_indisponivel", cors, erroToken);
   }
   const linha = Array.isArray(resolvido) ? resolvido[0] : null;
-  if (!linha) return json({ error: "token_invalido" }, 401, cors);
+  if (!linha) return E(401, "token_invalido", "token_invalido", cors);
 
   const permitidos = (linha.allowed_reports ?? []) as string[];
   if (!permitidos.includes(relatorioBruto)) {
-    return json(
-      { error: "relatorio_nao_autorizado", aceitos: permitidos },
-      403,
-      cors,
-    );
+    return E(403, "relatorio_nao_autorizado", "relatorio_nao_autorizado", cors);
   }
 
   const { data, erro } = await gerarRelatorio(
@@ -113,7 +126,13 @@ Deno.serve(async (req) => {
       { relatorio: relatorioBruto, erro },
       req,
     );
-    return json({ error: "relatorio_indisponivel", detail: erro }, 503, cors);
+    return E(
+      503,
+      "relatorio_indisponivel",
+      "relatorio_indisponivel",
+      cors,
+      erro,
+    );
   }
 
   return json({ relatorio: relatorioBruto, dados: data }, 200, cors);

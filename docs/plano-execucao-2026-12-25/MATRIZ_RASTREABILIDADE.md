@@ -12,7 +12,7 @@
 | A-010 | Cadastro aberto ou fechado no Supabase Auth | E002, E003, E027 | D10 |
 | A-014 | Funções de plataforma só para admin da plataforma | E010 | – |
 | A-015 | Conferir em produção as funções que decidem o vínculo do (…) | E008, E009 | – |
-| A-017 | 5 edges ainda usam a primeira empresa do usuário | E015 | – |
+| A-017 | 5 edges ainda usam a primeira empresa do usuário | E015 | resolvido: `_shared/organizacao-ativa.ts` resolve a org do corpo e confere o vínculo por `is_org_member`; só sem o parâmetro usa a padrão. Aplicado em lusha-reveal, message-send, email-writer-bulk, push-send e calendar-sync; front envia a org ativa no reveal (9 testes verdes, #994) |
 | A-018 | 149 funções privilegiadas abertas a usuário logado | E016, E017 | – |
 | A-019 | 26 funções do banco sem nenhum chamador | E141, E142 | D35, D36 |
 | A-020 | Restrição por IP: IPv6 frouxo, edges fora e bloqueio global | E025, E026 | D14 |
@@ -28,7 +28,7 @@
 | R08-48 | Contratos de tratamento de dados com os operadores não (…) | E182 | D42 |
 | R08-62 | Teste de isolamento com dois clientes reais nunca roda | E170 | D39 |
 | R08-64 | Piso de cobertura de testes abaixo da meta original | E172 | D40 |
-| R08-68 | 117 de 139 cenários de QA nunca executados | E171 | – |
+| R08-68 | 117 de 139 cenários de QA nunca executados | E171 | resolvido em E171: coluna `teste hoje` recontada em `docs/qa/02-CENARIOS.md` (85 executados/54 rastreados; 67 passou, 24 parcial, 13 só lê código, 10 e2e não rodado, 25 nenhum) |
 | R08-7 | Caminho antigo de autenticação da API pública continua no (…) | E019, E020 | – |
 | A-030 | Restos de empresas apagadas: ferramenta no ar, limpeza (…) | E139, E140 | D34 |
 | A-033 | Alarme falso de rotina parada para rotinas diárias (…) | E037 | – |
@@ -43,7 +43,7 @@
 | A-046 | Visões de diagnóstico sem tela | E142 | D36 |
 | A-050 | Assistente de IA conta automações da lixeira | E044 | – |
 | A-051 | Coletor de erros do navegador sem limpeza automática e sem (…) | E141 | – |
-| A-052 | Rastreio e log estruturado em 24 das 79 funções | E155, E156 | – |
+| A-052 | Rastreio e log estruturado em 24 das 79 funções | E155, E156 | `resolvido`: 79 de 80 funções com log estruturado; `mcp` é auto-gerada e fica de exceção na catraca |
 | A-053 | Alertas de operação só dentro do sistema | E135 | D32 |
 | A-054 | Avaliações de empresa ainda sem nenhum registro | E077 | D22 |
 | A-055 | Raspagem de sites e Instagram nunca produziu resultado | E077 | D22 |
@@ -59,12 +59,12 @@
 | A-061 | Busca comum da Lusha não registra consumo | E058 | – |
 | A-062 | Relatório agendado ainda não sai por falta de conta de (…) | E068, E069 | D03 |
 | A-063 | Teto de crédito não cobre a busca comum nem o LeadContact | E059, E060, E061 | D02 |
-| A-066 | Editor e motor de automação ainda desalinhados | E040, E041 | – |
+| A-066 | Editor e motor de automação ainda desalinhados | E040, E041 | resolvido: `workflow-phases.ts` so roda todas as fases com `steps` vazio ou formato antigo e nao roda nenhuma em fluxo so de acao/search/segment; `workflow-steps.ts` trata `source`/`search`/`segment` como etapa interna e `action` como passo interno, e `avaliarCondicao` resolve `has_contact` (e-mail ou telefone preenchido); testes `workflow-phases.test.ts` 11 + `workflow-steps.test.ts` 45 = 56 verdes (inclui modelo t2); PR #994 |
 | A-067 | Campanhas nunca enviaram: falta conta de e-mail e texto | E068, E071 | D03, D04 |
 | A-068 | Webhook só dispara para mudanças feitas pelo próprio criador | E074 | – |
 | A-070 | Sondagem de caixa de e-mail nunca comprovada em produção | E072 | D20 |
 | A-071 | IA do produto ainda usa por padrão o gateway da Lovable | E081 | D24 |
-| A-074 | Automação e raspagem mandam coordenada 0,0 | E043 | – |
+| A-074 | Automação e raspagem mandam coordenada 0,0 | E043 | resolvido: `omkar-gmaps-config.toCoordinates` devolve '' para lat/lon 0; `_shared/geocodificador.ts` extraido do gmaps-proxy e usado por `workflow-engine/execucao.ts` para resolver `config.location` (sem resultado segue so com o texto); `rg 'lat: "0"' execucao.ts` = 0; vitest omkar 16 + workflow-steps 45 + workflow-phases 11 = 72 verdes; PR #994 |
 | A-079 | Formato único de erro só em 14 das 79 funções | E152, E153, E154 | – |
 | A-080 | 55 importações do supabase-js com versão flutuante | E129, E130 | D07 |
 | A-081 | Consentimento OAuth do servidor MCP pode estar morto | E003, E085 | D26 |
@@ -77,21 +77,21 @@
 | C-10 | Lux mantém funil de vendas e campanhas que o manual dá a (…) | E070 | D04 |
 | C-11 | Nada impede um vendedor de usar o Lux | E027 | D10 |
 | I05-A1 | Guia do modo simulado descreve um motor que não existe mais | E079 | – |
-| I05-F1 | Resposta da IA na extração de sites não é validada | E076 | – |
+| I05-F1 | Resposta da IA na extração de sites não é validada | E076 | `resolvido`: `conferirComSchema` mantém só os campos do schema pedido e devolve `descartados`; o edge grava em `extracted_json` apenas o conferido |
 | I05-F10 | Site feito só em JavaScript sempre falha na raspagem | E077 | D22 |
 | I05-F2 | Descoberta de páginas do site existe, mas nenhuma tela usa | E078 | D22 |
 | I05-G7 | Exportar dados em CSV não deixa registro | E177 | – |
 | I05-I15 | Logotipo da empresa nunca carrega | E054 | – |
 | I05-L7 | Busca comum usa um cliente próprio da Lusha | E087 | – |
 | I05-O1 | Validade dos acessos de Lusha, LeadContact e LinkedIn não (…) | E004, E083 | – |
-| I05-P2 | E-mail enriquecido não é verificado sozinho nem bloqueia (…) | E073 | – |
+| I05-P2 | E-mail enriquecido não é verificado sozinho nem bloqueia (…) | E073 | resolvido: `oracle-enrich-contact` grava `email_validation_status`/`email_validated_at` ao salvar o e-mail (formato+MX sem custo, D20-A); `campaign-enqueue-recipients` exclui `invalido`/`inexistente` de `lusha_contacts` e informa `emailRecusado`; status nulo segue incluído; testes `validacao-email.test.ts` e `lista-destinatarios.test.ts` verdes (285 na suíte shared); PR #994 |
 | I05-P6 | Telefone depende de sessão automatizada do LinkedIn | E084 | D25 |
 | I05-S1 | Chamada ao CNPJá duplicada em duas funções | E088 | – |
 | I05-S6 | Não se sabe se há simulador ligado em produção | E005, E080 | – |
-| A-087 | Menu da execução: cancelar e tentar de novo mudam só o (…) | E038, E039 | – |
+| A-087 | Menu da execução: cancelar e tentar de novo mudam só o (…) | E038, E039 | resolvido: Cancelar chama `gmaps-proxy?action=cancel` (E039) e Tentar Novamente usa `action=retry`, que limpa `external_id`, devolve o job para `pending` pela maquina de estados e insere em `scrape_queue` (a unica fila do worker), com organizacao e papel revalidados; testes `retry-reenfileira-e038.test.ts` 6 verdes; PR #994 |
 | A-089 | Cinco exportações CSV ainda sem proteção contra fórmula | E050 | – |
 | A-092 | Ainda há cartões sem teclado e botões de ícone sem nome | E090 | – |
-| A-093 | Busca cancelada volta a rodar ou a concluir sozinha | E038 | – |
+| A-093 | Busca cancelada volta a rodar ou a concluir sozinha | E038 | resolvido: as duas sincronizacoes (`runAutoSync` e `action=list`) pulam `cancelled` antes de qualquer update e repetem o DELETE externo; `podeGravar(..., "COMPLETE")` barra transicao ilegal; testes `cancelado-nao-volta-e038.test.ts` 7 verdes; PR #994 |
 | A-094 | Ainda há exclusões e revogações com um clique só | E091 | – |
 | A-103 | Ferramentas de laboratório continuam dentro do produto | E093 | D28 |
 | A-107 | Filtro de raio do mapa não deixa escolher o ponto central | E094 | – |
@@ -113,7 +113,7 @@
 | A-127 | Alertas da fila de erros e ajuste de retentativa sem teste | E162 | – |
 | A-129 | Fluxos de busca e revelação Lusha fora do CI e sem clique (…) | E163 | – |
 | A-130 | Guarda de permissão pública em tabelas só avisa na PR | E124 | D07 |
-| A-132 | Disparo de campanha sem teste de duplicidade | E065 | – |
+| A-132 | Disparo de campanha sem teste de duplicidade | E065 | resolvido: `enviarEtapa` reserva antes de enviar, confirmado por mutação (5 testes vermelhos) e 12/12 verdes; PR #994 |
 | A-133 | Dez testes de funções do servidor ainda só rodam na rotina (…) | E164 | – |
 | A-135 | Senha do banco de produção segue disponível para qualquer (…) | E118, E119, E120 | D06 |
 | A-136 | Merge na main publica site, funções e banco sem revisão de (…) | E127 | D08 |
@@ -135,7 +135,7 @@
 | I07-11 | Navegador do cliente ainda recebe mensagens técnicas em (…) | E197 | – |
 | I07-37 | Cinco suítes E2E de fila, Instagram e Oráculo nunca rodam (…) | E165 | – |
 | I07-82 | O guarda diário do banco de produção nunca roda | E116 | – |
-| Q03-061 | E-mail recusado pelo provedor nunca é reenviado e trava a (…) | E065 | – |
+| Q03-061 | E-mail recusado pelo provedor nunca é reenviado e trava a (…) | E065 | resolvido: reserva `failed` é retomada (limite 3 tentativas/etapa, espera 1 h), `sending`/`sent`/`needs_review` nunca reenviam; tela Reenviar/Dar como enviado via `resolver-revisao`; PR #994 |
 | Q04-283 | Cobertura mínima de testes parada no piso de 2/12 | E172 | D40 |
 | Q04-284 | Fluxos com usuário logado nunca são testados de ponta a (…) | E166 | – |
 | Q04-286 | Falha de rotina noturna, deploy ou migration não avisa (…) | E116 | – |
@@ -147,7 +147,7 @@
 | Q04-J7 | Entrega de webhook e proxies por empresa sem teste | E168 | – |
 | Q04-J8 | API pública e empresa excluída sem teste de lixeira e de (…) | E169 | – |
 | Q04-J9 | Consulta administrativa, saúde pública e dispensa de (…) | E169 | – |
-| A-153 | Política de privacidade e fichas LGPD não citam os (…) | E180, E181 | – |
+| A-153 | Política de privacidade e fichas LGPD não citam os (…) | E180, E181 | resolvido em E180: DPA §1 fechou em 16 destinos medidos e o ROPA cita os operadores por operação |
 | A-155 | Termos de uso não existem e não foram publicados | E183 | D43 |
 | A-160 | Prazo de 90 dias do backup após exclusão não comprovado | E002, E182 | – |
 | A-166 | Revisão prometida das funções privilegiadas não acontece | E017, E018 | – |
@@ -158,16 +158,16 @@
 | A-179 | Documentos com caracteres de controle no meio das palavras | E148 | – |
 | A-183 | Histórico de busca de decisores é gravado sem a empresa do (…) | E053 | – |
 | A-184 | Gerador de regras ainda acusa tabela usada sem migration | E196 | – |
-| D00-68 | Matriz de cenários de QA parada em 23/11 | E171 | – |
+| D00-68 | Matriz de cenários de QA parada em 23/11 | E171 | resolvido em E171: coluna `teste hoje` + top-10 sem teste atualizados em 27/12 |
 | D12-S81-A028 | Documento de prontidão chama visões com privilégio de dono (…) | E023 | – |
 | D12-S81-A071 | ADR-005 descreve IA só pela Lovable, com chave única | E081 | – |
 | D12-S81-A135 | Runbooks e comentário do CI descrevem errado onde fica a (…) | E120 | – |
 | DLG-DPA-S4-1 | Contratos com operadores e base legal da transferência (…) | E182 | D42 |
-| DLG-DPA-S4-3 | Conexão de e-mail pede leitura da caixa inteira e agora (…) | E066, E067, E180 | D19 |
-| DLG-DPIA-S2 | Relatório de impacto e LGPD.md descrevem como aberto o que (…) | E180 | – |
+| DLG-DPA-S4-3 | Conexão de e-mail pede leitura da caixa inteira e agora (…) | E066, E067, E180 | resolvido em E180: DPA registra que `calendar.events`/`Calendars.ReadWrite` ficam (só evento de tarefa) e o teste `escopo-oauth-conta-email.test.ts` (3 verdes) trava os escopos, sem `calendar` completo nem `.Shared` |
+| DLG-DPIA-S2 | Relatório de impacto e LGPD.md descrevem como aberto o que (…) | E180 | resolvido: R2, R6 e R10 do DPIA com evidência de produção (521 migrations) e sem `aguardando merge` nem `até a migration` em LGPD.md/LGPD-DPIA.md |
 | DLG-DPIA-S6-1 | Pessoa prospectada não tem canal próprio para pedir acesso (…) | E176 | D41 |
 | DLG-LGPD-S4 | Eliminação de conta não encerra o login nem alcança tabelas (…) | E174, E175 | D41 |
-| DLG-ROPA-S1 | Registro de operações LGPD não cobre dados que entraram em (…) | E180 | – |
+| DLG-ROPA-S1 | Registro de operações LGPD não cobre dados que entraram em (…) | E180 | resolvido: `LGPD-ROPA.md` tem as operações 12 (espelho), 13 (mensageria) e 14 (login/consentimento) com finalidade, base, retenção e origem, e cita as 7 tabelas do checklist |
 | DLG-ROPA-S1-2 | Tentativas de login guardam e-mail e IP sem prazo de (…) | E179 | D35 |
 | DPEN-S0 | Itens 'não executar ainda': chave própria do cliente, dados (…) | E195 | D45 |
 | DPEN-S5-3 | Site antigo da Lovable ainda pode estar no ar | E005, E082 | D24 |
@@ -183,7 +183,7 @@
 | G02-H10 | Envio da trilha de auditoria para sistema externo pronto e (…) | E133 | D31 |
 | G02-H14 | Teste de invasão externo nunca contratado | E198 | D48 |
 | G02-I5 | Análise de ligação limitada a áudio de 15 MB e nunca (…) | E055 | – |
-| G02-J6 | Erro das funções do servidor não vai para ferramenta de (…) | E156 | D32 |
+| G02-J6 | Erro das funções do servidor não vai para ferramenta de (…) | E156 | D32 · `resolvido`: `registrar-erro-da-edge.ts` grava `origem='edge'` em `client_error_reports`, com função e `trace_id` |
 | G02-Q1 | Tarefa de negócio excluída não tem lixeira | E091 | D28 |
 | G02-R2.5 | Sequência de campanha não ramifica por abertura, clique ou (…) | E195 | D46 |
 | O23-FeatureFlag | Tipo FeatureFlag exportado e sem uso | E097 | – |
@@ -196,7 +196,7 @@
 | O23-sanitizeEmail | sanitizeEmail usada só em teste | E097 | – |
 | O23-sanitizeInput | sanitizeInput usada só em teste | E097 | – |
 | O23-staleCronNames | Painel conta rotinas atrasadas, mas não usa a função que dá (…) | E097 | – |
-| O23-teto-places | Contingência da raspagem paga o Google sem limite por hora | E063 | D02 |
+| O23-teto-places | Contingência da raspagem paga o Google sem limite por hora | E063 | `resolvido`: `fetchPlacesComTeto` confere o contador `gmaps-places-search` (240/h por organização) antes da consulta paga nos cinco caminhos (gmaps-proxy releitura e contingência, scrape-queue-worker, workflow-engine busca e enrich) |
 | O23-teto-places-unidade | Limite de 240 por hora conta raspagens, não consultas pagas | E062 | D02 |
 | O23-useMembershipAuditLog | Versão antiga do histórico de membros sem uso | E097 | – |
 | O23-useRecentCompanies | Consulta antiga de empresas recentes sem uso | E097 | – |

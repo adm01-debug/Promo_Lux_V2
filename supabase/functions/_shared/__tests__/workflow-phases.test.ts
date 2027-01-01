@@ -57,16 +57,41 @@ describe("phaseEnabled", () => {
   });
 
   it("formatos ja gravados sem phase continuam rodando todas as fases", () => {
+    // Formato antigo com passo de fase (`source`/`enrich`/`filter`): o filtro
+    // não declara fase e o resto é do próprio motor.
     for (const steps of [
       [{ type: "source" }, { type: "enrich" }, { type: "filter" }, { type: "action" }],
+      // `search` acompanhado de um passo de fase continua sendo fluxo de pipeline.
       [{ type: "search" }, { type: "filter" }, { type: "enrich" }, { type: "email" }],
-      [{ type: "segment" }, { type: "email" }],
       [{ type: "filter" }, { type: "email" }],
     ]) {
       for (const phase of ["scrape", "enrich", "ipc_score"] as const) {
         expect(phaseEnabled(steps, phase)).toBe(true);
       }
     }
+  });
+
+  // E040 (A-066): os fluxos de produção gravados pela tela anterior usam só
+  // `search`/`segment` (`workflows.steps` de "Outbound Logística Sul" e "Black
+  // Friday Brindes 2025"). Antes, `somenteAcoes` não reconhecia esses dois
+  // tipos e o motor rodava coleta, enriquecimento e IPC pagos sem ninguém pedir.
+  it("fluxo so com search/segment nao roda fase nenhuma", () => {
+    for (const steps of [
+      [{ type: "search" }],
+      [{ type: "segment" }, { type: "email" }],
+      [{ type: "segment" }],
+      [{ type: "search" }, { type: "wait", config: { duration: 1, unit: "hours" } }],
+    ]) {
+      for (const phase of ["scrape", "enrich", "ipc_score"] as const) {
+        expect(phaseEnabled(steps, phase)).toBe(false);
+      }
+    }
+  });
+
+  it("segment com passo de fase continua rodando o pipeline", () => {
+    const steps = [{ type: "segment" }, { type: "scrape", phase: "scrape" }];
+    expect(phaseEnabled(steps, "scrape")).toBe(true);
+    expect(phaseEnabled(steps, "enrich")).toBe(false);
   });
 });
 

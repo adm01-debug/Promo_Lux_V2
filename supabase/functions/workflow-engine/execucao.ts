@@ -32,7 +32,8 @@ import {
 import { avisarPorWebPush } from "../_shared/aviso-por-push.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
-import { fetchPlacesResults } from "../_shared/places-fallback.ts";
+import { fetchPlacesComTeto } from "../_shared/places-orcamento.ts";
+import { geocodificar } from "../_shared/geocodificador.ts";
 import { criadorDeRegistroDeUso } from "../_shared/places-usage.ts";
 import { preencherEmailsPorSite } from "../_shared/site-email.ts";
 import {
@@ -713,6 +714,15 @@ export async function executarWorkflow(
   } else {
     try {
       const keywords = keywordsComLocal(keywordsDoPasso, config.location);
+      // E043/A-074: a cidade vai no texto E vira coordenada de verdade. Mandar
+      // "0","0" fixos fazia o provedor procurar no Golfo da Guine (0,0 e uma
+      // coordenada valida para ele). Sem geocodificacao, segue so com o texto.
+      const lugar = typeof config.location === "string"
+        ? config.location.trim()
+        : "";
+      const coords = lugar ? await geocodificar(lugar) : null;
+      const lat = coords ? String(coords.lat) : "";
+      const lon = coords ? String(coords.lng) : "";
       const lang = (config.lang as string) || "pt";
       const radius = (config.radius as number) || 10000;
       const depth = (config.depth as number) || 1;
@@ -736,8 +746,8 @@ export async function executarWorkflow(
             email: emailFlag,
             fast_mode: fastMode,
             zoom: 15,
-            lat: "0",
-            lon: "0",
+            lat,
+            lon,
             max_time: 480000000000,
             proxies: [],
           },
@@ -767,8 +777,8 @@ export async function executarWorkflow(
             email: emailFlag,
             fast_mode: fastMode,
             zoom: 15,
-            lat: "0",
-            lon: "0",
+            lat,
+            lon,
             max_time: 480000000000,
             proxies: [],
           }),
@@ -814,14 +824,31 @@ export async function executarWorkflow(
       // o enrich nao encontrava nada e o run terminava com 0 empresas.
       let viaPlaces = false;
       let gravadasNoJob = 0;
+      let tetoPlacesNoScrape: string | null = null;
       if (!externalId && scrapeJobId) {
-        const lugares = await fetchPlacesResults(
+        // E063 / O23-teto-places: o teto unico da Places API (240/h por
+        // organizacao) e conferido antes da contingencia paga.
+        const consulta = await fetchPlacesComTeto(supabase, {
+          organizationId: workflow.organization_id,
+          userId,
           keywords,
-          20,
+          maxResults: 20,
           lang,
-          "br",
-          criadorDeRegistroDeUso(supabase, workflow.organization_id),
-        ).catch(() => null);
+          region: "br",
+          onConsulta: criadorDeRegistroDeUso(supabase, workflow.organization_id),
+        }).catch(() => null);
+        if (consulta?.recusado) {
+          tetoPlacesNoScrape = consulta.recusado.status === 429
+            ? "Teto de consultas da Places API por hora atingido"
+            : "Contador de consultas da Places API indisponivel";
+          log.warn("scrape_places_teto_atingido", {
+            workflow_id,
+            status: consulta.recusado.status,
+            current_count: consulta.recusado.currentCount,
+            limit: consulta.recusado.limit,
+          });
+        }
+        const lugares = consulta?.linhas;
         if (lugares?.length) {
           externalId = `places:${scrapeJobId}`;
           viaPlaces = true;
@@ -857,8 +884,21 @@ export async function executarWorkflow(
       const stepSearch = await insertStep(
         "Busca de Leads",
         "Iniciando busca no Google Maps",
-        { external_id: externalId },
+        {
+          external_id: externalId,
+          ...(tetoPlacesNoScrape
+            ? { teto_places: tetoPlacesNoScrape }
+            : {}),
+        },
       );
+      if (tetoPlacesNoScrape && stepSearch.data) {
+        await updateStep(
+          stepSearch.data.id,
+          "failed",
+          tetoPlacesNoScrape,
+          { external_id: externalId, teto_places: tetoPlacesNoScrape },
+        );
+      }
 
       if (scrapeJobId) {
         await supabase
@@ -871,6 +911,9 @@ export async function executarWorkflow(
                   results_count: gravadasNoJob,
                   completed_at: new Date().toISOString(),
                 }
+              : {}),
+            ...(tetoPlacesNoScrape
+              ? { error_message: tetoPlacesNoScrape }
               : {}),
           })
           .eq("id", scrapeJobId);
@@ -885,7 +928,7 @@ export async function executarWorkflow(
             : "Busca iniciada remotamente",
           { external_id: externalId },
         );
-      } else if (stepSearch.data) {
+      } else if (stepSearch.data && !tetoPlacesNoScrape) {
         await updateStep(
           stepSearch.data.id,
           "failed",
@@ -957,13 +1000,28 @@ export async function executarWorkflow(
               keywords?: string[];
               lang?: string;
             };
-            const lugares = await fetchPlacesResults(
-              cfgDoJob.keywords ?? [],
-              20,
-              cfgDoJob.lang ?? "pt-BR",
-              "br",
-              criadorDeRegistroDeUso(supabase, workflowOrgId),
-            ).catch(() => null);
+            // E063 / O23-teto-places: o teto unico da Places API (240/h por
+            // organizacao) e conferido antes da consulta paga do enrich.
+            const consultaEnrich = await fetchPlacesComTeto(supabase, {
+              organizationId: workflowOrgId,
+              userId,
+              keywords: cfgDoJob.keywords ?? [],
+              maxResults: 20,
+              lang: cfgDoJob.lang ?? "pt-BR",
+              region: "br",
+              onConsulta: criadorDeRegistroDeUso(supabase, workflowOrgId),
+            }).catch(() => null);
+            if (consultaEnrich?.recusado) {
+              log.warn("enrich_places_teto_atingido", {
+                workflow_id,
+                job_id: job.id,
+                status: consultaEnrich.recusado.status,
+                current_count: consultaEnrich.recusado.currentCount,
+                limit: consultaEnrich.recusado.limit,
+              });
+              continue;
+            }
+            const lugares = consultaEnrich?.linhas;
             if (!lugares?.length) continue;
 
             const { saved } = await saveScrapeResults(supabase, {

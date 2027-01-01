@@ -33,6 +33,7 @@ import {
   type FormatoStream,
 } from "../_shared/audit-stream-format.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logWarn } from "../_shared/log-estruturado.ts";
 
 const LOTE = 500;
 const PRAZO_ENVIO_MS = 20_000;
@@ -78,6 +79,7 @@ async function entregarStream(
   supabase: Db,
   stream: Stream,
   opts: { dryRun?: boolean } = {},
+  req?: Request,
 ): Promise<Resultado> {
   const { data: linhas, error } = await supabase.rpc("audit_stream_fetch", {
     _stream_id: stream.id,
@@ -157,6 +159,11 @@ async function entregarStream(
   }
   const duracao = Date.now() - inicio;
   const sucesso = erroEnvio === null && httpStatus !== null && httpStatus >= 200 && httpStatus < 300;
+  if (!sucesso) {
+    logWarn("audit-stream-runner", "entrega_falhou", {
+      stream_id: stream.id, http_status: httpStatus, detalheInterno: erroEnvio,
+    }, req);
+  }
 
   await supabase.rpc("audit_stream_commit", {
     _stream_id: stream.id,
@@ -254,7 +261,7 @@ Deno.serve(async (req) => {
 
   const resultados: Resultado[] = [];
   for (const stream of (streams ?? []) as Stream[]) {
-    resultados.push(await entregarStream(supabase, stream, { dryRun }));
+    resultados.push(await entregarStream(supabase, stream, { dryRun }, req));
   }
 
   return json(

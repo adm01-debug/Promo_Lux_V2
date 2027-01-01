@@ -7,6 +7,7 @@ import { CABECALHOS_SDK } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoSchema, LIMITE_TEXTO_WHATSAPP } from "./schema.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { resolverOrganizacaoAtiva } from "../_shared/organizacao-ativa.ts";
 
 /**
  * G9 - envio multicanal (WhatsApp Cloud API + Twilio SMS).
@@ -281,16 +282,20 @@ serve(async (req) => {
   }
   const userId = userData.user.id;
 
-  const { data: orgData } = await client.rpc("default_org_for_current_user");
-  const orgId = (orgData as string | null) ?? null;
-  if (!orgId) return json({ error: "no_organization" }, 403);
-
   const validado = await validarCorpo(req, CorpoSchema, {
     escopo: "message-send",
     headers: corsHeaders,
   });
   if (!validado.ok) return validado.resposta;
   const corpo = validado.dados;
+
+  // E015: org ativa informada no corpo, vinculo conferido pelo helper; so
+  // sem parametro cai na padrao do usuario.
+  const orgAtiva = await resolverOrganizacaoAtiva(client, userId, corpo.organization_id);
+  if (!orgAtiva.ok) {
+    return json({ error: orgAtiva.erro, detail: orgAtiva.mensagem }, orgAtiva.erro === "org_nao_membro" ? 403 : 403);
+  }
+  const orgId = orgAtiva.organizationId;
 
   const { data: rl } = await admin.rpc("check_oracle_rate_limit", {
     _organization_id: orgId,

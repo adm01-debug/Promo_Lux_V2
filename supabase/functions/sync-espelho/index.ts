@@ -32,6 +32,7 @@ import {
 import { isCronAuthorized, requestToken } from "../_shared/cron-auth.ts";
 import { PRAZO_PADRAO_MS } from "../_shared/fetch-timeout.ts";
 import { corsPara } from "../_shared/cors.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoSyncEspelho } from "./schema.ts";
 
@@ -475,6 +476,12 @@ Deno.serve(async (req) => {
       await marcarEstado(db, origem, "ok", null, total);
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
+      logErro(
+        "sync-espelho",
+        "origem_falhou",
+        { origem, detalheInterno: msg },
+        req,
+      );
       falhas.push({ origem, erro: msg });
       try {
         await marcarEstado(db, origem, "falha", msg.slice(0, 500), null);

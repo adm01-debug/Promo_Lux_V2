@@ -6,6 +6,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
+import { conferirComSchema } from "../_shared/web-scrape/conferir-schema.ts";
 import { CorpoScrapeExtract } from "./schema.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { resolverConfigLlm } from "../_shared/llm-config.ts";
@@ -116,19 +118,25 @@ Deno.serve(async (req) => {
   let extracted: unknown;
   try {
     extracted = typeof content === "string" ? JSON.parse(content) : content;
-  } catch {
+  } catch (err) {
+    logErro("web-scrape-extract", "ai_json_invalido", { detalheInterno: err instanceof Error ? err.message : String(err) }, req);
     return json(502, { error: "ai_returned_invalid_json" }, req);
   }
 
+  // E076 / I05-F1: só grava e devolve o que foi pedido no schema, com o tipo
+  // certo; o que a IA trouxe fora do schema vai para `descartados`.
+  const conferencia = conferirComSchema(extracted, schema);
+
   await admin
     .from("web_scrape_results")
-    .update({ extracted_json: extracted })
+    .update({ extracted_json: conferencia.mantidos })
     .eq("id", result.id);
 
   return json(200, {
     task_id,
     result_id: result.id,
-    extracted,
+    extracted: conferencia.mantidos,
+    descartados: conferencia.descartados,
     duration_ms: Date.now() - started,
     usage: aiJson.usage ?? null,
   });

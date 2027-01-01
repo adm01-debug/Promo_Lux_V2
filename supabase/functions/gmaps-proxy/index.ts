@@ -9,8 +9,11 @@ import { sanitizeCell } from "../_shared/csv.ts";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import {
   checkFunctionRateLimit,
+  type FunctionRateLimitDecision,
   rateLimitResponseBody,
 } from "../_shared/org-function-rate-limit.ts";
+import { fetchPlacesComTeto } from "../_shared/places-orcamento.ts";
+import { geocodificar } from "../_shared/geocodificador.ts";
 
 /**
  * Circuit Breaker State
@@ -67,7 +70,6 @@ import {
   parseTraceparent,
 } from "../_shared/tracing.ts";
 import { parseCsv, type RawGmapsRow } from "../_shared/gmaps-mapper.ts";
-import { fetchPlacesResults } from "../_shared/places-fallback.ts";
 import { criadorDeRegistroDeUso } from "../_shared/places-usage.ts";
 import { getUserOrgIds } from "../_shared/org-membership.ts";
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
@@ -77,6 +79,29 @@ import {
 } from "../_shared/scrape-results-save.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { podeGravar, type ScrapeJobStatus } from "../_shared/domain/scrape-job-machine.ts";
+import { hasMinRole } from "../_shared/role-rank.ts";
+
+/**
+ * Papel do chamador na organizacao do job.
+ *
+ * O client deste arquivo e service_role: RLS nao filtra nada, entao toda acao
+ * que muda estado revalida o papel aqui (mesmo padrao do `workflow-engine`).
+ */
+async function callerRoleIn(
+  admin: SupabaseClient,
+  userId: string,
+  organizationId: string,
+): Promise<string | null> {
+  const { data, error } = await admin
+    .from("organization_members")
+    .select("role")
+    .eq("user_id", userId)
+    .eq("organization_id", organizationId)
+    .maybeSingle();
+  if (error || !data) return null;
+  return (data as { role: string }).role;
+}
 
 const GMAPS_API_BASE = "https://gmaps.atomicabr.com.br/api/v1";
 
@@ -185,65 +210,6 @@ const LIMITE_GEOCODE_POR_HORA = 600;
  * Mesmo nome e mesmo teto da edge `gmaps-places-search`, que consome o mesmo recurso.
  */
 const LIMITE_PLACES_DIRETO_POR_HORA = 240;
-const NOMINATIM_URL = "https://nominatim.openstreetmap.org/search";
-const NOMINATIM_USER_AGENT = Deno.env.get("NOMINATIM_USER_AGENT") ??
-  "Promo-Lux-EdgeGeocode/1.0 (+https://promolux.com.br)";
-
-const geocodeCache = new Map<string, { lat: number; lng: number } | null>();
-const GEOCODE_CACHE_MAX = 500;
-let ultimaChamadaNominatim = 0;
-
-function dormir(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-async function geocodificar(
-  location: string,
-): Promise<{ lat: number; lng: number } | null> {
-  const chave = location.trim().toLowerCase();
-  if (!chave) return null;
-  if (geocodeCache.has(chave)) return geocodeCache.get(chave)!;
-
-  // Espaca as chamadas externas em ~1,1 s, mesmo requisito que o front
-  // cumpria com setTimeout e que agora fica do lado do servidor.
-  const espera = 1100 - (Date.now() - ultimaChamadaNominatim);
-  if (espera > 0) await dormir(espera);
-  ultimaChamadaNominatim = Date.now();
-
-  let resultado: { lat: number; lng: number } | null = null;
-  try {
-    const alvo = new URL(NOMINATIM_URL);
-    alvo.searchParams.set("format", "json");
-    alvo.searchParams.set("limit", "1");
-    alvo.searchParams.set("q", location);
-    const res = await fetchComPrazo(
-      alvo.toString(),
-      { headers: { "User-Agent": NOMINATIM_USER_AGENT, Accept: "application/json" } },
-      { prazoMs: PRAZOS_MS.buscaLugares, rotulo: "nominatim" },
-    );
-    if (res.ok) {
-      const dados = await res.json().catch(() => []);
-      const primeiro = Array.isArray(dados) ? dados[0] : null;
-      const lat = primeiro ? parseFloat(String(primeiro.lat)) : NaN;
-      const lng = primeiro ? parseFloat(String(primeiro.lon)) : NaN;
-      if (Number.isFinite(lat) && Number.isFinite(lng)) resultado = { lat, lng };
-    }
-  } catch (err) {
-    console.warn(JSON.stringify({
-      level: "warn",
-      function: "gmaps-proxy",
-      msg: "geocode_falhou",
-      location,
-      error: (err as Error).message,
-      ts: new Date().toISOString(),
-    }));
-  }
-
-  if (geocodeCache.size >= GEOCODE_CACHE_MAX) geocodeCache.clear();
-  geocodeCache.set(chave, resultado);
-  return resultado;
-}
-
 /**
  * Sincronizacao agendada (cron 28 `sync-gmaps-jobs`): mesma acao `list` do
  * fluxo autenticado, porem sem usuario. Escopo estrito -- apenas atualiza o
@@ -292,12 +258,61 @@ async function runAutoSync(
 
     const { data: rows } = await admin
       .from("scrape_jobs")
-      .select("id, status")
+      .select("id, status, external_id")
       .eq("external_id", job.ID as string)
       .eq("source", "gmaps");
 
     for (const row of rows ?? []) {
       if (row.status === status) continue;
+
+      // E038 (A-093): a sincronizacao por minuto nao pode ressuscitar o que o
+      // usuario interrompeu. Se o local esta `cancelled` e o fornecedor ainda
+      // lista a busca com outro estado, a maquina de estados barra a gravacao
+      // (`cancelled` so sai por RETRY, que quem dispara e a tela). Antes o
+      // update cego levava `cancelled` de volta para `working`/`completed` e o
+      // job voltava a gastar e a gravar resultado depois de cancelado.
+      if (row.status === "cancelled") {
+        console.info(
+          JSON.stringify({
+            msg: "sync_pula_cancelado",
+            job_id: row.id,
+            fornecedor: status,
+          }),
+        );
+        // A corrida e cancelar enquanto o fornecedor ja tinha terminado: o
+        // DELETE externo do botao pode ter chegado tarde, entao repete para
+        // a busca parar de ocupar a frota.
+        if (status !== "failed" && row.external_id) {
+          try {
+            await fetch(`${GMAPS_API_BASE}/jobs/${row.external_id}`, {
+              method: "DELETE",
+              signal: AbortSignal.timeout(5000),
+            });
+          } catch (cancelErr) {
+            console.error(
+              JSON.stringify({
+                msg: "sync_cancel_retry_error",
+                job_id: row.id,
+                error: (cancelErr as Error).message,
+              }),
+            );
+          }
+        }
+        continue;
+      }
+
+      if (!podeGravar(row.status as ScrapeJobStatus, "COMPLETE")) {
+        console.info(
+          JSON.stringify({
+            msg: "sync_pula_transicao_ilegal",
+            job_id: row.id,
+            de: row.status,
+            para: status,
+          }),
+        );
+        continue;
+      }
+
       await admin
         .from("scrape_jobs")
         .update({ status, updated_at: new Date().toISOString() })
@@ -385,15 +400,39 @@ async function sincronizaResultadosDoJob(
   const isPlacesJob = String(job.external_id).startsWith("places:");
   try {
     if (isPlacesJob) {
-      // Job criado pelo fallback: o scraper externo nunca viu este job,
-      // entao os resultados tem que vir da Places API.
-      results = (await fetchPlacesResults(
-        jobConfig.keywords ?? [],
-        jobConfig.max_results ?? 20,
-        jobConfig.lang ?? "pt-BR",
-        "br",
-        criadorDeRegistroDeUso(supabase, job.organization_id),
-      )) ?? [];
+      // E063 / O23-teto-places: o teto unico (mesmo contador da Places API
+      // direta, 240/h por organizacao) e conferido antes da consulta paga.
+      const consulta = await fetchPlacesComTeto(supabase, {
+        organizationId: job.organization_id,
+        userId: params.userId,
+        keywords: jobConfig.keywords ?? [],
+        maxResults: jobConfig.max_results ?? 20,
+        lang: jobConfig.lang ?? "pt-BR",
+        region: "br",
+        onConsulta: criadorDeRegistroDeUso(supabase, job.organization_id),
+      });
+      if (consulta.recusado) {
+        await supabase
+          .from("scrape_jobs")
+          .update({
+            status: "failed",
+            error_message: consulta.recusado.status === 429
+              ? "Limite de consultas da Places API por hora atingido"
+              : "Nao foi possivel verificar o limite de consultas da Places API",
+            completed_at: new Date().toISOString(),
+          })
+          .eq("id", job.id)
+          .eq("organization_id", job.organization_id);
+        throw Object.assign(
+          new Error(
+            consulta.recusado.status === 429
+              ? "Limite de consultas da Places API por hora atingido"
+              : "Contador de consultas da Places API indisponivel",
+          ),
+          { rateLimit: consulta.recusado },
+        );
+      }
+      results = (consulta.linhas ?? []) as RawGmapsRow[];
       if (!results.length) throw new Error("Places API returned no results");
     } else {
       // Tenta JSON primeiro (endpoint mais rico), fallback para CSV.
@@ -635,7 +674,7 @@ serve(async (req) => {
             // clientes: o vinculo e o `external_id` ja associado aqui na base.
             const { data: existing } = await supabase
               .from("scrape_jobs")
-              .select("id, status, auto_sync")
+              .select("id, status, auto_sync, external_id")
               .eq("external_id", job.ID as string)
               .eq("organization_id", userOrgId)
               .maybeSingle();
@@ -643,6 +682,14 @@ serve(async (req) => {
             if (!existing) {
               log.warn("external_job_sem_vinculo_local", {
                 external_id: job.ID as string,
+              });
+            } else if (existing.status === "cancelled") {
+              // E038 (A-093): mesmo guarda da sincronizacao agendada. O job
+              // local interrompido nao volta a `working`/`completed` so porque
+              // o fornecedor ainda lista a busca; so o RETRY da tela reabre.
+              log.info("list_pula_cancelado", {
+                job_id: existing.id,
+                fornecedor: status,
               });
             } else {
               if (
@@ -981,14 +1028,56 @@ serve(async (req) => {
       if (!externalId) {
         const keywords = parsed.dados.config.keywords ?? [];
         if (Deno.env.get("GOOGLE_MAPS_API_KEY") && keywords.length) {
-          externalId = `places:${dbJob.id}`;
-          const fallbackResults = await fetchPlacesResults(
+          // E063 / O23-teto-places: o teto unico da Places API (240/h por
+          // organizacao) e conferido antes da contingencia paga. Estourou:
+          // o job fica marcado como falha com o motivo, sem chamar a Places.
+          const consulta = await fetchPlacesComTeto(supabase, {
+            organizationId: userOrgId,
+            userId,
             keywords,
-            20,
-            parsed.dados.config.lang ?? "pt-BR",
-            "br",
-            criadorDeRegistroDeUso(supabase, userOrgId),
-          );
+            maxResults: 20,
+            lang: parsed.dados.config.lang ?? "pt-BR",
+            region: "br",
+            onConsulta: criadorDeRegistroDeUso(supabase, userOrgId),
+          });
+          if (consulta.recusado) {
+            const motivo = consulta.recusado.status === 429
+              ? "Limite de consultas da Places API por hora atingido"
+              : "Nao foi possivel verificar o limite de consultas da Places API";
+            await supabase
+              .from("scrape_jobs")
+              .update({
+                status: "failed",
+                error_message: motivo,
+                completed_at: new Date().toISOString(),
+              })
+              .eq("id", dbJob.id);
+            responseBody = {
+              id: dbJob.id,
+              status: "failed",
+              fallback: "places_api",
+              error: consulta.recusado.error,
+              results_count: 0,
+              ...rateLimitResponseBody(consulta.recusado),
+            };
+            log.warn("places_fallback_teto_atingido", {
+              job_id: dbJob.id,
+              keywords,
+              status: consulta.recusado.status,
+              current_count: consulta.recusado.currentCount,
+              limit: consulta.recusado.limit,
+            });
+            return new Response(JSON.stringify(responseBody), {
+              status: consulta.recusado.status,
+              headers: {
+                ...corsHeaders,
+                "Content-Type": "application/json",
+                "Retry-After": consulta.recusado.retryAfter,
+              },
+            });
+          }
+          externalId = `places:${dbJob.id}`;
+          const fallbackResults = consulta.linhas ?? [];
           const { saved } = await saveScrapeResults(supabase, {
             organizationId: userOrgId,
             userId,
@@ -1136,6 +1225,104 @@ serve(async (req) => {
       return new Response(JSON.stringify({ success: true, status: "cancelled" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
+    }
+
+    // E038 (A-087): "Tentar Novamente" reenfileira de verdade.
+    //
+    // Antes a tela so gravava `pending` em `scrape_jobs`: o `scrape-queue-worker`
+    // le apenas `scrape_queue`, entao a busca nova nunca rodava. Aqui o job
+    // cancelado/falho volta a `pending` pela maquina de estados (RETRY), perde o
+    // `external_id` do fornecedor antigo e entra em `scrape_queue`, a unica
+    // fila que o worker le. O papel do chamador e revalidado aqui.
+    if (action === "retry" && req.method === "POST") {
+      const idParsed = validarValor(
+        { id: url.searchParams.get("id") ?? undefined },
+        ParametrosId,
+        opcoesContrato,
+      );
+      if (!idParsed.ok) return idParsed.resposta;
+      const jobId = idParsed.dados.id;
+
+      const { data: job, error: jobError } = await supabase
+        .from("scrape_jobs")
+        .select("id, organization_id, status, source")
+        .eq("id", jobId)
+        .eq("organization_id", userOrgId)
+        .maybeSingle();
+      if (jobError) throw jobError;
+      if (!job) {
+        return new Response(JSON.stringify({ error: "job_nao_encontrado" }), {
+          status: 404,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      // Autorizacao revalidada: service_role nao passa por RLS.
+      const role = await callerRoleIn(supabase, userId, job.organization_id);
+      if (!hasMinRole(role, "sdr")) {
+        return new Response(JSON.stringify({ error: "sem_permissao" }), {
+          status: 403,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+
+      if (!podeGravar(job.status as ScrapeJobStatus, "RETRY")) {
+        return new Response(
+          JSON.stringify({
+            error: "job_nao_retentavel",
+            status: job.status,
+          }),
+          {
+            status: 409,
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          },
+        );
+      }
+
+      const { error: updateError } = await supabase
+        .from("scrape_jobs")
+        .update({
+          status: "pending",
+          external_id: null,
+          error_message: null,
+          started_at: null,
+          completed_at: null,
+        })
+        .eq("id", jobId)
+        .eq("organization_id", job.organization_id);
+      if (updateError) throw updateError;
+
+      // `auth.uid()` e NULL neste client (service_role); a funcao cai no
+      // `default_org_for_current_user()`, que tambem e NULL. Por isso a linha
+      // da fila e inserida aqui, com a organizacao e o usuario ja conferidos.
+      const { data: queueId, error: queueError } = await supabase
+        .from("scrape_queue")
+        .insert({
+          organization_id: job.organization_id,
+          user_id: userId,
+          scrape_job_id: jobId,
+          source: job.source ?? "gmaps",
+          payload: { retry: true },
+          status: "queued",
+          attempts: 0,
+          next_run_at: new Date().toISOString(),
+        })
+        .select("id")
+        .single();
+      if (queueError) throw queueError;
+
+      const duration = Math.round(performance.now() - start);
+      log.info("request_complete", {
+        action,
+        duration_ms: duration,
+        job_id: jobId,
+        queue_id: queueId?.id,
+      });
+
+      return new Response(
+        JSON.stringify({ success: true, status: "pending", queue_id: queueId?.id }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
     }
 
     if (action === "delete" && req.method === "DELETE") {
@@ -1488,6 +1675,25 @@ serve(async (req) => {
     });
   } catch (err) {
     const duration = Math.round(performance.now() - start);
+    // E063: recusa do teto unico da Places API devolve 429/503 com Retry-After,
+    // nao o 500 generico.
+    const limite = (err as { rateLimit?: FunctionRateLimitDecision }).rateLimit;
+    if (limite) {
+      log.warn("request_rate_limited", {
+        action,
+        error: (err as Error).message,
+        status: limite.status,
+        duration_ms: duration,
+      });
+      return new Response(JSON.stringify(rateLimitResponseBody(limite)), {
+        status: limite.status,
+        headers: {
+          ...corsHeaders,
+          "Content-Type": "application/json",
+          "Retry-After": limite.retryAfter,
+        },
+      });
+    }
     log.error("request_failed", {
       error: (err as Error).message,
       action,

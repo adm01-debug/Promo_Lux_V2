@@ -12,6 +12,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoTechnographics } from "./schema.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -201,6 +202,7 @@ Deno.serve(async (req) => {
       html = (await lerTextoComTeto(resp, TETO_HTML_BYTES)).texto;
     }
   } catch (err) {
+    logErro("technographics-detect", "consulta_falhou", { detalheInterno: err instanceof Error ? err.message : String(err) }, req);
     return respostaDeErro({
       status: 502, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",

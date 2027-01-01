@@ -11,6 +11,7 @@
 // Atualiza lead_scores com o resultado (upsert).
 
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { fetchComPrazo, PRAZOS_MS } from "../_shared/fetch-timeout.ts";
 import { montarContextoDeLead } from "../_shared/lead-score-context.ts";
@@ -188,6 +189,7 @@ Deno.serve(async (req) => {
     const cleaned = rawContent.replace(/^```[a-z]*\n?/i, "").replace(/\n?```$/i, "").trim();
     result = JSON.parse(cleaned);
   } catch (err) {
+    logErro("lead-score-ai", "consulta_falhou", { detalheInterno: err instanceof Error ? err.message : String(err) }, req);
     return respostaDeErro({
       status: 502, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",

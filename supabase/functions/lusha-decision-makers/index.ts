@@ -14,6 +14,7 @@ import { CABECALHOS_SDK } from "../_shared/cors.ts";
 import { limparDadoPessoal, limparDadoPessoalProfundo } from "../_shared/dado-pessoal.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoDecisores } from "./schema.ts";
+import { logEstruturado } from "../_shared/log-estruturado.ts";
 
 const LUSHA_API_KEY = Deno.env.get("LUSHA_API_KEY") ?? "";
 const LUSHA_API_URL = "https://api.lusha.com/v3/contacts/decision-makers";
@@ -51,17 +52,11 @@ type LogLevel = "debug" | "info" | "warn" | "error";
 function log(level: LogLevel, correlationId: string, event: string, fields: Record<string, unknown> = {}) {
   // E178: o payload da Lusha traz nome/e-mail do decisor; o log tecnico passa
   // pelo filtro antes de sair.
-  const line = JSON.stringify(limparDadoPessoalProfundo({
-    ts: new Date().toISOString(),
-    level,
-    fn: FUNCTION_NAME,
+  // E156/A-052: o log tecnico sai pelo modulo unico (trace_id e filtro proprios).
+  logEstruturado(FUNCTION_NAME, level === "debug" ? "info" : level, event, {
     correlation_id: correlationId,
-    event,
-    ...fields,
-  }));
-  if (level === "error") console.error(line);
-  else if (level === "warn") console.warn(line);
-  else console.info(line);
+    ...limparDadoPessoalProfundo(fields),
+  });
 }
 
 // ── Helpers de normalização defensiva para payload V3 parcial ──

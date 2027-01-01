@@ -11,7 +11,7 @@ import {
   OMKAR_ROUTES,
   type LuxScrapeConfig,
 } from "../_shared/omkar-gmaps-config.ts";
-import { fetchPlacesResults } from "../_shared/places-fallback.ts";
+import { fetchPlacesComTeto } from "../_shared/places-orcamento.ts";
 import { criadorDeRegistroDeUso } from "../_shared/places-usage.ts";
 import { podeGravar, type ScrapeJobStatus } from "../_shared/domain/scrape-job-machine.ts";
 import { corsPara } from "../_shared/cors.ts";
@@ -20,6 +20,7 @@ import {
   saveScrapeResults,
 } from "../_shared/scrape-results-save.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logEstruturado } from "../_shared/log-estruturado.ts";
 
 
 /** Serviço externo protegido pelo circuit breaker. */
@@ -53,9 +54,7 @@ const PARALLEL_CHUNK = 3;
 const WORKER_ID = `worker-${crypto.randomUUID().slice(0, 8)}`;
 
 function log(level: "info" | "warn" | "error", msg: string, data?: Record<string, unknown>) {
-  console[level === "info" ? "log" : level](
-    JSON.stringify({ function: "scrape-queue-worker", worker: WORKER_ID, level, msg, ...data, ts: new Date().toISOString() }),
-  );
+  logEstruturado("scrape-queue-worker", level, msg, { worker: WORKER_ID, ...data });
 }
 
 // Melhoria #8: propaga trace_id do payload/job em todos os logs estruturados
@@ -115,13 +114,28 @@ async function completeWithPlacesFallback(
   const keywords = Array.isArray(cfg.keywords) ? (cfg.keywords as string[]) : [];
   if (!keywords.length) return false;
 
-  const rows = await fetchPlacesResults(
+  // E063 / O23-teto-places: o teto unico da Places API (240/h por
+  // organizacao) e conferido antes da consulta paga. Estourou: a tarefa volta
+  // para nova tentativa (transitoria, backoff) sem chamar a Places API.
+  const consulta = await fetchPlacesComTeto(supabase, {
+    organizationId: task.organization_id,
+    userId: task.user_id,
     keywords,
-    20,
-    (cfg.lang as string) ?? "pt-BR",
-    "br",
-    criadorDeRegistroDeUso(supabase, task.organization_id),
-  );
+    maxResults: 20,
+    lang: (cfg.lang as string) ?? "pt-BR",
+    region: "br",
+    onConsulta: criadorDeRegistroDeUso(supabase, task.organization_id),
+  });
+  if (consulta.recusado) {
+    log("warn", "places_fallback_teto_atingido", {
+      task_id: task.id,
+      status: consulta.recusado.status,
+      current_count: consulta.recusado.currentCount,
+      limit: consulta.recusado.limit,
+    });
+    return false;
+  }
+  const rows = consulta.linhas;
   if (!rows?.length) return false;
 
   // G16-1: a contingencia tem de GRAVAR o que obteve. Antes o job era concluido

@@ -49,6 +49,7 @@ import { resolveCompanyDomain } from "../_shared/company-domain.ts";
 import { buildExistingKeyIndex, dedupeLeads, leadIdentity } from "../_shared/lead-identity.ts";
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logWarn } from "../_shared/log-estruturado.ts";
 
 
 const ALLOWED_ORIGINS = [
@@ -206,15 +207,11 @@ serve(async (req) => {
     admin,
     { organizationId: input.organization_id, provider: "lusha", units: 1 },
     (code, detail) =>
-      console.error(JSON.stringify({
-        function: "oracle-search-decisors",
-        level: "warn",
-        msg: "credit_budget_check_failed",
-        code,
-        // E178: `detail` vem da RPC e pode citar e-mail de quem pediu.
-        detail: limparDadoPessoal(String(detail ?? "")),
-        ts: new Date().toISOString(),
-      })),
+      // E178: `detail` vem da RPC e pode citar e-mail de quem pediu.
+      logWarn("oracle-search-decisors", "credit_budget_check_failed", {
+        codigo: code,
+        detalheInterno: limparDadoPessoal(String(detail ?? "")),
+      }),
   );
   if (!orcamento.allowed) {
     await logger.log({
@@ -763,13 +760,7 @@ serve(async (req) => {
       recordsReturned: totalUnicos,
     }),
     (msg, detail) =>
-      console.error(JSON.stringify({
-        function: "oracle-search-decisors",
-        level: "warn",
-        msg,
-        detail,
-        ts: new Date().toISOString(),
-      })),
+      logWarn("oracle-search-decisors", msg, { detalheInterno: limparDadoPessoal(String(detail ?? "")) }),
   );
 
   await logger.log({

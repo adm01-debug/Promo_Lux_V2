@@ -13,6 +13,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { consultarCnpja } from "../_shared/cnpja-client.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoCnpjEnrich } from "./schema.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -173,7 +174,7 @@ Deno.serve(async (req) => {
       _source: source, _limit_per_minute: limit,
     });
     if (reserveErr) {
-      console.error(JSON.stringify({ level: "error", trace_id: traceId, reserveErr: reserveErr.message }));
+      logErro("cnpj-enrich", "reserva_falhou", { trace_id: traceId, detalheInterno: reserveErr.message }, req);
     }
     if (!reserved) {
       // Enfileira e retorna 202
@@ -217,7 +218,7 @@ Deno.serve(async (req) => {
     }
     if (!res.ok) {
       const details = await res.text().catch(() => "");
-      console.error(JSON.stringify({ level: "error", trace_id: traceId, status: res.status, details }));
+      logErro("cnpj-enrich", "provider_error", { trace_id: traceId, status: res.status, detalheInterno: details }, req);
       return json(res.status, { error: "provider_error", status: res.status, trace_id: traceId });
     }
 
@@ -231,7 +232,7 @@ Deno.serve(async (req) => {
 
     return json(200, { source, data, cached: false, trace_id: traceId }, req);
   } catch (err) {
-    console.error(JSON.stringify({ level: "error", trace_id: traceId, err: (err as Error).message }));
+    logErro("cnpj-enrich", "consulta_falhou", { trace_id: traceId, detalheInterno: (err as Error).message }, req);
     return json(500, { error: "internal_error", trace_id: traceId }, req);
   }
 });
