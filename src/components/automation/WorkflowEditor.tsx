@@ -548,7 +548,6 @@ export function WorkflowEditor({
 }: WorkflowEditorProps) {
   const [steps, setSteps] = useState<WorkflowStep[]>(initialSteps);
   const [expandedId, setExpandedId] = useState<string | null>(null);
-
   const addStep = useCallback((type: StepType) => {
     const meta = STEP_META[type];
     const newStep: WorkflowStep = {

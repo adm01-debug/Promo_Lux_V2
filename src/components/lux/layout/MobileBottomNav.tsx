@@ -2,8 +2,8 @@ import { View } from "@/hooks/useNavigationHistory";
 import { LayoutDashboard, Building2, Bot, BarChart3, Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
-import { useQuery } from "@tanstack/react-query";
-import { db } from "@/integrations/supabase/withOrg";
+import { useCallback, useRef, useState } from "react";
+import { useNotificationCount } from "@/hooks/useNotificationCount";
 
 interface MobileBottomNavProps {
   activeView: View;
@@ -29,25 +29,18 @@ const triggerHaptic = (style: "light" | "medium" | "heavy" = "light") => {
 };
 
 export function MobileBottomNav({ activeView, onNavigate, onOpenMenu }: MobileBottomNavProps) {
-  // Reutiliza mesma queryKey do Header para deduplicar a request (index-only scan).
-  // `isError` sem `retry: false` deixaria a contagem em 0 por 4 tentativas, como
-  // se não houvesse notificação — o badge prefere não existir a mentir (G27-1).
-  const { data: unreadCount, isError } = useQuery({
-    queryKey: ["notifications-count", false],
-    queryFn: async () => {
-      const MAX_UNREAD = 99;
-      const { data, error } = await db
-        .from("notifications")
-        .select("id")
-        .eq("read", false)
-        .limit(MAX_UNREAD + 1);
-      // Devolver 0 num erro desenhava "sem notificações" para quem falhou a
-      // leitura. Quem falha agora é `isError`, e a barra não mostra contagem.
-      if (error) throw error;
-      return data?.length ?? 0;
-    },
-    staleTime: 30_000,
-  });
+  // Mesma contagem do Header (uma query só, chave igual e canal do sino): antes
+  // era uma segunda query com chave divergente, presa em 100 (E393).
+  // Quando a contagem falha o badge não aparece — prefere não existir a mentir (G27-1).
+  const [contagemIndisponivel, setContagemIndisponivel] = useState(false);
+  const indisponivelRef = useRef(false);
+  const aoMudarContagem = useCallback((indisponivel: boolean) => {
+    if (indisponivelRef.current === indisponivel) return;
+    indisponivelRef.current = indisponivel;
+    setContagemIndisponivel(indisponivel);
+  }, []);
+  const unreadCount = useNotificationCount(aoMudarContagem);
+  const isError = contagemIndisponivel;
 
   const handleNavigate = (id: View) => {
     if (activeView !== id) {
