@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { PlayCircle, Download, ShieldAlert, ShieldCheck, AlertTriangle, Info, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useResilienceSimulator } from "@/hooks/useResilienceSimulator";
+import { avisarExportacaoDesligada, exportacaoLiberada } from "@/lib/registroDeExportacao";
 import { RetryAutoTunerCard } from "./RetryAutoTunerCard";
 import type { GapSeverity } from "@/lib/resilience/report";
 
@@ -40,6 +41,10 @@ export function ResilienceSimulatorPanel() {
 
   function downloadReport() {
     if (!report) return;
+    if (!exportacaoLiberada("gap-report")) {
+      avisarExportacaoDesligada();
+      return;
+    }
     const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

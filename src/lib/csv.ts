@@ -3,7 +3,7 @@
  * com escape correto de vírgulas, aspas e quebras de linha.
  */
 import { sanitizeCell } from "./exportCSV";
-import { registrarDownload } from "./registroDeExportacao";
+import { avisarExportacaoDesligada, exportacaoLiberada, registrarDownload } from "./registroDeExportacao";
 
 export type CsvValue = string | number | null | undefined;
 
@@ -35,6 +35,11 @@ export function downloadCsv(
   rows: CsvValue[][],
   tela?: string,
 ): void {
+  // E090: sem liberação explícita da tela, o arquivo não é gerado.
+  if (!exportacaoLiberada(tela ?? filename)) {
+    avisarExportacaoDesligada();
+    return;
+  }
   // Dispara antes do clique e sem `await`: o rastro não atrasa nem impede o
   // download, e `registrarDownload` já engole qualquer falha.
   void registrarDownload({ tela: tela ?? filename, linhas: rows.length });

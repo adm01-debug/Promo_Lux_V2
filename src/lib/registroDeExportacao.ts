@@ -22,6 +22,46 @@ export type RegistroDeExportacao = {
   linhas?: number;
 };
 
+/**
+ * E090: trava de saída de dado.
+ *
+ * O rastro da E177 dizia quem baixou, mas não impedia nada — a planilha saía
+ * igual. Enquanto o dono não decidir quais telas podem exportar, o desfecho do
+ * arquivo passa por aqui: sem liberação explícita (variável de ambiente do
+ * build, servida só pela tela que o dono liberar), nada sai.
+ *
+ * A trava é "quebrada por configuração", não por código: para liberar, o dono
+ * informa a lista de telas em `VITE_TELAS_EXPORTACAO_LIBERADAS`. Nenhuma tela
+ * solta a trava sozinha.
+ */
+const TELAS_LIBERADAS: ReadonlySet<string> = new Set(
+  (import.meta.env.VITE_TELAS_EXPORTACAO_LIBERADAS ?? "")
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean),
+);
+
+/** Texto único mostrado ao usuário quando a exportação está desligada. */
+export const AVISO_EXPORTACAO_DESLIGADA =
+  "A exportação de planilhas está desligada: nenhuma informação sai do sistema. Fale com o administrador.";
+
+/**
+ * `true` quando a tela informada pode gerar arquivo.
+ *
+ * O curinga `*` libera todas as telas de uma vez — usado nos testes que
+ * exercitam o caminho liberado; em producao a lista traz nomes de tela.
+ */
+export function exportacaoLiberada(tela: string): boolean {
+  return TELAS_LIBERADAS.has("*") || TELAS_LIBERADAS.has(tela.trim());
+}
+
+/** Avisa o usuário, sem depender de a tela ter toast montado. */
+export function avisarExportacaoDesligada(): void {
+  void import("@/hooks/use-toast").then(({ toast }) =>
+    toast({ title: "Exportação desligada", description: AVISO_EXPORTACAO_DESLIGADA, variant: "destructive" }),
+  );
+}
+
 /** Grava o rastro. Nunca lança: o download nunca depende daqui. */
 export async function registrarDownload({ tela, linhas }: RegistroDeExportacao): Promise<void> {
   const orgId = getActiveOrgId();

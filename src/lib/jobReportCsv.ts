@@ -1,6 +1,10 @@
 import { format } from "date-fns";
 import { sanitizeCell } from "./exportCSV";
 import { registrarExportacao } from "./registrarExportacao";
+import {
+  avisarExportacaoDesligada,
+  exportacaoLiberada,
+} from "./registroDeExportacao";
 
 export interface JobDoRelatorio {
   id: string;
@@ -139,6 +143,10 @@ export const baixarRelatorioDoJob = (
   etapas: EtapaDoRelatorio[],
   resultados: ResultadoDoRelatorio[],
 ): void => {
+  if (!exportacaoLiberada("relatorio-do-job")) {
+    avisarExportacaoDesligada();
+    return;
+  }
   const blob = new Blob([montarRelatorioDoJob(job, etapas, resultados)], {
     type: "text/csv;charset=utf-8;",
   });
