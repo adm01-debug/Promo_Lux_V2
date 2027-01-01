@@ -27,6 +27,7 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **Prova B da E171 (descartavel)**: quebra proposital do fluxo de demonstracao para provar que o E2E obrigatorio barra a PR. Nao juntar.
 - **Sino conta todas as não lidas**: o contador trocava o número real por 100 quando havia mais de 100 notificações não lidas (aria-label "100 não lidas" com 193); passa a usar contagem exata e a barra móvel reutiliza o mesmo hook do Header (E393). PR #1009.
 - fix(e393): contador do sino reage na hora ao canal privado de notificacoes (sem esperar o polling de 30s)
 - **Avisos das rotinas de alerta chegam ao administrador (E111)**: `dlq-alerts`, `reaper-alerts`, `sla-alerts` e `pg-net-watchdog` gravavam a notificacao sem `organization_id` (NOT NULL, default dependia de `auth.uid()`, nulo no cron) e o INSERT abortava em silencio; agora levam a organizacao do admin. PR #1000.
