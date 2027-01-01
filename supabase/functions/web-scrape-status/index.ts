@@ -4,6 +4,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -35,6 +36,7 @@ Deno.serve(async (req) => {
     .maybeSingle();
 
   if (error) {
+    logErro("web-scrape-status", "consulta_falhou", { detalheInterno: error.message }, req);
     return respostaDeErro({
       status: 500,
       codigo: "consulta_falhou",

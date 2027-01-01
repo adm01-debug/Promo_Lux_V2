@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, renderHook } from "@testing-library/react";
 
 const signInWithPassword = vi.fn();
-const signUp = vi.fn();
 const resetPasswordForEmail = vi.fn();
 const checkServerRateLimit = vi.fn();
 const toast = vi.fn();
@@ -11,7 +10,6 @@ vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     auth: {
       signInWithPassword: (...a: unknown[]) => signInWithPassword(...a),
-      signUp: (...a: unknown[]) => signUp(...a),
       resetPasswordForEmail: (...a: unknown[]) => resetPasswordForEmail(...a),
     },
   },
@@ -43,7 +41,6 @@ function abrir() {
 describe("useLoginForm — verificação antirrobô (A-021)", () => {
   beforeEach(() => {
     signInWithPassword.mockReset().mockResolvedValue({ error: null });
-    signUp.mockReset().mockResolvedValue({ error: null });
     resetPasswordForEmail.mockReset().mockResolvedValue({ error: null });
     checkServerRateLimit.mockReset().mockResolvedValue(false);
     toast.mockReset();
@@ -65,18 +62,15 @@ describe("useLoginForm — verificação antirrobô (A-021)", () => {
     vi.stubEnv("VITE_TURNSTILE_SITE_KEY", "chave-do-site");
     const form = abrir();
     await act(() => form.current.handleEmailLogin(evt));
-    await act(() => form.current.handleEmailSignup(evt));
     await act(() => form.current.handleForgotPassword(evt));
     expect(checkServerRateLimit).not.toHaveBeenCalled();
     expect(signInWithPassword).not.toHaveBeenCalled();
-    expect(signUp).not.toHaveBeenCalled();
     expect(resetPasswordForEmail).not.toHaveBeenCalled();
-    expect(toast).toHaveBeenCalledTimes(3);
+    expect(toast).toHaveBeenCalledTimes(2);
   });
 
   it.each([
     ["login", "handleEmailLogin", signInWithPassword, 0],
-    ["cadastro", "handleEmailSignup", signUp, 0],
     ["esqueci a senha", "handleForgotPassword", resetPasswordForEmail, 1],
   ] as const)("%s envia o comprovante e pede outro", async (_n, acao, chamada, arg) => {
     vi.stubEnv("VITE_TURNSTILE_SITE_KEY", "chave-do-site");

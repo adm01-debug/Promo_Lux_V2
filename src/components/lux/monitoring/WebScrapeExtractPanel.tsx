@@ -117,6 +117,25 @@ export function WebScrapeExtractPanel({
           />
         </div>
       )}
+
+      {(extract.data?.descartados?.length ?? 0) > 0 && (
+        <div role="status" className="space-y-1">
+          <Label className="text-xs">
+            Descartados ({extract.data?.descartados?.length}): fora do schema ou
+            com tipo diferente do pedido
+          </Label>
+          <ul className="list-disc pl-4 text-[11px] text-muted-foreground">
+            {extract.data?.descartados?.map((d) => (
+              <li key={`${d.campo}-${d.motivo}`}>
+                <span className="font-mono">{d.campo}</span> —{" "}
+                {d.motivo === "fora_do_schema"
+                  ? "não pedido no schema"
+                  : `esperado ${d.esperado}, veio ${d.recebido}`}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

@@ -40,6 +40,9 @@ export const ParametrosAcao = z.object({
     "create",
     "delete",
     "cancel",
+    // E038 (A-087): reenfileira a busca cancelada/falha em `scrape_queue`
+    // depois de limpar o `external_id` (o fornecedor antigo nao manda mais).
+    "retry",
     "sync-results",
     "export",
     "geocode",

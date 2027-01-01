@@ -5,6 +5,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -70,6 +71,7 @@ Deno.serve(async (req) => {
       trace_id: traceId,
     });
   } catch (err) {
+    logErro("cnpj-settings-status", "consulta_falhou", { correlacao: traceId, detalheInterno: (err as Error).message }, req);
     return respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",

@@ -9,12 +9,12 @@ vi.mock("framer-motion", async () => {
 const { DemoNotice } = await import("../DemoNotice");
 
 describe("DemoNotice", () => {
-  it("explica qual área não tem demonstração e leva para criar conta", () => {
+  it("explica qual área não tem demonstração e leva para entrar", () => {
     const onSignUp = vi.fn();
     render(<DemoNotice area="Análises" onSignUp={onSignUp} />);
 
     expect(screen.getByText(/Análises não está disponível na demonstração/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Criar conta gratuita/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Entrar na minha conta/ }));
     expect(onSignUp).toHaveBeenCalledTimes(1);
   });
 

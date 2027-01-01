@@ -1,9 +1,8 @@
-import { Activity, Mail, Sparkles } from "lucide-react";
+import { Activity, Mail } from "lucide-react";
 import { Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { AuthLogo } from "@/components/lux/auth/AuthLogo";
 import { EmailInput } from "@/components/lux/auth/EmailInput";
@@ -11,7 +10,6 @@ import { PasswordInput } from "@/components/lux/auth/PasswordInput";
 import { GoogleLoginButton } from "@/components/lux/auth/GoogleLoginButton";
 import { ForgotPasswordOverlay } from "@/components/lux/auth/ForgotPasswordOverlay";
 import { RateLimitWarning } from "@/components/lux/auth/RateLimitWarning";
-import { PasswordStrengthMeter } from "@/components/lux/auth/PasswordStrengthMeter";
 import { MFAVerify } from "@/components/auth/MFAVerify";
 import { useAuth } from "@/contexts/auth-context";
 
@@ -21,8 +19,6 @@ interface LoginCardProps {
   password: string;
   setPassword: (v: string) => void;
   isSubmitting: boolean;
-  authTab: "login" | "signup";
-  setAuthTab: (v: "login" | "signup") => void;
   showForgotPassword: boolean;
   setShowForgotPassword: (v: boolean) => void;
   resetEmail: string;
@@ -34,7 +30,6 @@ interface LoginCardProps {
   shakeError: boolean;
   handleGoogleLogin: () => void;
   handleEmailLogin: (e: React.FormEvent) => void;
-  handleEmailSignup: (e: React.FormEvent) => void;
   /** E109: a verificação antirrobô precisa ficar dentro do cartão, não atrás dele. */
   antirrobo?: React.ReactNode;
   handleForgotPassword: (e: React.FormEvent) => void;
@@ -53,20 +48,14 @@ const fadeUp = {
   show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.4, ease: "easeOut" as const } },
 };
 
-const tabSlide = {
-  initial: { opacity: 0, x: 12, filter: "blur(3px)" },
-  animate: { opacity: 1, x: 0, filter: "blur(0px)", transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] as const } },
-  exit: { opacity: 0, x: -12, filter: "blur(3px)", transition: { duration: 0.15 } },
-};
-
 export function LoginCard(props: LoginCardProps) {
   const {
     email, setEmail, password, setPassword,
-    isSubmitting, authTab, setAuthTab,
+    isSubmitting,
     showForgotPassword, setShowForgotPassword,
     resetEmail, setResetEmail, googleLoading, googleHabilitado,
     locked, rateLimitMsg, shakeError,
-    handleGoogleLogin, handleEmailLogin, handleEmailSignup, handleForgotPassword,
+    handleGoogleLogin, handleEmailLogin, handleForgotPassword,
     antirrobo,
   } = props;
   const { mfaRequired, setMfaRequired } = useAuth();
@@ -127,62 +116,34 @@ export function LoginCard(props: LoginCardProps) {
         </>
       )}
 
+      {/* E109: cadastro livre fechado na origem (`disable_signup` no Auth). A
+          aba "Criar Conta" saiu porque `signUp` respondia "Signups not allowed":
+          a pessoa preenchia o formulário inteiro para receber um erro que a
+          própria tela já sabia. Quem não tem conta pede acesso ao administrador,
+          que cria por convite ou por SCIM. */}
       <motion.div variants={fadeUp}>
-        <Tabs value={authTab} onValueChange={(v) => setAuthTab(v as "login" | "signup")} className="w-full">
-          <TabsList className="w-full bg-secondary/50">
-            <TabsTrigger value="login" className="flex-1 text-xs font-medium">Entrar</TabsTrigger>
-            <TabsTrigger value="signup" className="flex-1 text-xs font-medium">Criar Conta</TabsTrigger>
-          </TabsList>
+        <form onSubmit={handleEmailLogin} className="mt-4 space-y-3">
+          <EmailInput id="login-email" value={email} onChange={setEmail} />
+          <PasswordInput id="login-password" label="Senha" value={password} onChange={setPassword} />
+          <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+            <Button type="submit" disabled={locked.locked || isSubmitting} className="w-full gap-2 h-11 shadow-[0_4px_20px_hsl(var(--primary)/0.25)] hover:shadow-[0_6px_28px_hsl(var(--primary)/0.35)] transition-shadow" size="lg">
+              {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4" />}
+              Entrar
+            </Button>
+          </motion.div>
+          <button
+            type="button"
+            onClick={() => { setShowForgotPassword(true); setResetEmail(email); }}
+            className="w-full text-xs text-muted-foreground hover:text-primary transition-colors text-center py-1"
+          >
+            Esqueceu a senha?
+          </button>
+          {antirrobo}
+        </form>
 
-          <div className="mt-4 relative overflow-hidden">
-            <AnimatePresence mode="wait" initial={false}>
-              {authTab === "login" ? (
-                <motion.div key="login" {...tabSlide}>
-                  <form onSubmit={handleEmailLogin} className="space-y-3">
-                    <EmailInput id="login-email" value={email} onChange={setEmail} />
-                    <PasswordInput id="login-password" label="Senha" value={password} onChange={setPassword} />
-                    <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
-                      <Button type="submit" disabled={locked.locked || isSubmitting} className="w-full gap-2 h-11 shadow-[0_4px_20px_hsl(var(--primary)/0.25)] hover:shadow-[0_6px_28px_hsl(var(--primary)/0.35)] transition-shadow" size="lg">
-                        {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Mail className="h-4 w-4" />}
-                        Entrar
-                      </Button>
-                    </motion.div>
-                    <button
-                      type="button"
-                      onClick={() => { setShowForgotPassword(true); setResetEmail(email); }}
-                      className="w-full text-xs text-muted-foreground hover:text-primary transition-colors text-center py-1"
-                    >
-                      Esqueceu a senha?
-                    </button>
-                    {antirrobo}
-                  </form>
-                </motion.div>
-              ) : (
-                <motion.div key="signup" {...tabSlide}>
-                  <form onSubmit={handleEmailSignup} className="space-y-3">
-                    <EmailInput id="signup-email" value={email} onChange={setEmail} />
-                    <PasswordInput
-                      id="signup-password"
-                      label="Senha (mín. 8 caracteres e esp.)"
-                      value={password}
-                      onChange={setPassword}
-                      autoComplete="new-password"
-                      minLength={8}
-                    />
-                    <PasswordStrengthMeter password={password} />
-                    {antirrobo}
-                    <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
-                      <Button type="submit" disabled={locked.locked || isSubmitting} className="w-full gap-2 h-11 shadow-[0_4px_20px_hsl(var(--primary)/0.25)] hover:shadow-[0_6px_28px_hsl(var(--primary)/0.35)] transition-shadow" size="lg">
-                        {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-                        Criar Conta
-                      </Button>
-                    </motion.div>
-                  </form>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </Tabs>
+        <p className="mt-4 text-xs text-muted-foreground text-center leading-relaxed" data-testid="aviso-cadastro-fechado">
+          Ainda não tem conta? Peça acesso ao administrador da sua organização.
+        </p>
       </motion.div>
 
       {/* Etapa 068: a pagina publica de status passa a ter porta de entrada.

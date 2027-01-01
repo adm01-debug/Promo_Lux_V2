@@ -32,6 +32,8 @@ const MetadataSchema = z
 
 export const CorpoRevelacao = z.object({
   requestId: z.string().min(1),
+  // E015: organizacao da tela; ausente usa a padrao do usuario.
+  organization_id: z.string().trim().min(1).optional(),
   contactIds: z.array(z.string().min(1)).min(1).max(MAX_CONTATOS),
   revealEmails: z.boolean().default(true),
   revealPhones: z.boolean().default(true),
