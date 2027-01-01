@@ -107,8 +107,17 @@ describe("CompanyTable — integração de virtualização com scroll", () => {
 
   it("mantém o container com altura total proporcional ao número de itens", () => {
     const { scrollContainer } = renderTable();
-    const spacer = scrollContainer.firstElementChild as HTMLElement;
+    const spacer = scrollContainer.lastElementChild as HTMLElement;
     // O spacer interno reserva a altura total (itens * itemHeight) para o scrollbar.
     expect(spacer.style.height).toBe(`${TOTAL * ITEM_HEIGHT}px`);
+  });
+
+  it("mantém o cabeçalho fora da área onde as linhas são posicionadas, sem cobrir a primeira", () => {
+    const { scrollContainer } = renderTable();
+    // As linhas são absolutas a partir deste bloco: um cabeçalho dentro dele cobre a primeira.
+    const area = scrollContainer.querySelector("tbody")?.closest<HTMLElement>('div[style*="position: relative"]');
+    expect(area).toBeTruthy();
+    expect(area?.querySelector("thead")).toBeNull();
+    expect(scrollContainer.querySelector("thead")).toBeInTheDocument();
   });
 });

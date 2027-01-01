@@ -93,6 +93,16 @@ describe("DealsView — total por moeda (etapa 120)", () => {
     expect(ocorrencias("R$ 250 · US$ 500")).toBe(1);
   });
 
+  it("mantem cada rotulo no mesmo bloco do seu valor", () => {
+    estado.deals = [{ id: "d1", stage_id: "s1", value: 1000, currency: "BRL" }];
+    estado.predictions = new Map([["d1", { weighted_value: 250 }]]);
+
+    render(<DealsView />, { wrapper });
+
+    const blocos = screen.getAllByRole("listitem").map((li) => normaliza(li.textContent ?? ""));
+    expect(blocos).toEqual(["1 negócios", "Total R$ 1.000", "Ponderado R$ 250"]);
+  });
+
   it("mantem um total unico quando todos os negocios estao na mesma moeda", () => {
     estado.deals = [
       { id: "d1", stage_id: "s1", value: 1000, currency: "BRL" },

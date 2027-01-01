@@ -136,25 +136,26 @@ export function DealsView() {
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Pipeline de Vendas</h1>
-          <p className="text-xs text-muted-foreground mt-1 flex items-center gap-2">
-            <TrendingUp className="h-3 w-3 text-primary" />
-            {deals.length} negócios · Total{" "}
-            <span className="text-primary font-mono">
-              {formatCurrencyTotals(totals)}
-            </span>
-            {weightedTotals.length > 0 && (
-              <span className="text-muted-foreground" title="Receita esperada = valor × probabilidade de fechamento">
-                · Ponderado <span className="text-success font-mono">
-                  {formatCurrencyTotals(weightedTotals)}
-                </span>
-              </span>
-            )}
-          </p>
+          <div className="text-xs text-muted-foreground mt-1 flex items-start gap-2">
+            <TrendingUp className="h-3 w-3 shrink-0 mt-1 text-primary" />
+            <ul className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <li className="whitespace-nowrap">
+                <span className="text-sm font-medium tabular-nums">{deals.length}</span> negócios
+              </li>
+              <li>
+                Total <span className="text-sm font-medium tabular-nums text-primary">{formatCurrencyTotals(totals)}</span>
+              </li>
+              {weightedTotals.length > 0 && (
+                <li title="Receita esperada = valor × probabilidade de fechamento">
+                  Ponderado <span className="text-sm font-medium tabular-nums text-success">{formatCurrencyTotals(weightedTotals)}</span>
+                </li>
+              )}
+            </ul>
+          </div>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2 w-full sm:w-auto">
           <Button
             variant="ghost"
-            size="sm"
             className="gap-1.5 text-xs"
             onClick={() => refreshScores.mutate()}
             disabled={refreshScores.isPending}
@@ -172,7 +173,7 @@ export function DealsView() {
             <TrendingDown className="h-4 w-4 mr-1.5" /> Perdas
           </Button>
           <PermissionGate entity="deals" action="create">
-            <Button onClick={() => { setDefaultStage(null); setAddOpen(true); }}>
+            <Button className="order-first sm:order-none" onClick={() => { setDefaultStage(null); setAddOpen(true); }}>
               <Plus className="h-4 w-4 mr-1.5" /> Novo Negócio
             </Button>
           </PermissionGate>
