@@ -1,7 +1,6 @@
-// Prova B da E171 (temporaria, NAO JUNTAR): consulta crua de proposito para o
-// guard de organizacao (Security Scan) acusar. Nao e fluxo de interface.
-import { supabase } from "@/integrations/supabase/client";
-
+// Prova B da E171 (temporaria, NAO JUNTAR): console.log de producao de proposito
+// para o guard do Security Scan acusar. Nao e fluxo de interface.
 export function ProvaE171() {
-  return supabase.from("deals").select("*").limit(1);
+  console.log("prova B E171: log de producao");
+  return null;
 }
