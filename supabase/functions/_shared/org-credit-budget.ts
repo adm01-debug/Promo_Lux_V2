@@ -51,8 +51,21 @@ export function parseOrgCreditBudgetDecision(rpcResult: unknown): OrgCreditBudge
   if (!row || typeof row !== "object") return UNAVAILABLE;
   const o = row as Record<string, unknown>;
   if (typeof o.allowed !== "boolean") return UNAVAILABLE;
+  // E110: sem teto cadastrado (configured=false) a chamada paga NAO sai.
+  // A RPC devolve allowed=true, configured=false no estado padrao; aqui a
+  // regra e fechada mesmo que o banco mude de ideia.
+  if (o.configured !== true) {
+    return {
+      allowed: false,
+      configured: false,
+      monthlyLimit: null,
+      usedCredits: asNumber(o.used_credits),
+      remainingCredits: null,
+      available: true,
+    };
+  }
   return {
-    allowed: o.allowed,
+    allowed: o.allowed === true,
     configured: o.configured === true,
     monthlyLimit: asNumber(o.monthly_credit_limit),
     usedCredits: asNumber(o.used_credits),
@@ -121,6 +134,9 @@ export function budgetRefusalMessage(decision: OrgCreditBudgetDecision): string 
   if (!decision.available) {
     return "Não foi possível verificar o teto de gasto da organização. A chamada paga foi recusada por segurança — tente novamente em instantes.";
   }
+  if (decision.available && !decision.configured) {
+    return "Nenhum teto mensal de credito cadastrado para a organizacao. Um administrador pode definir o teto em Lusha > Consumo de credito.";
+  }
   if (decision.configured && decision.monthlyLimit !== null) {
     return `Teto de crédito do mês atingido (${decision.usedCredits ?? 0} de ${decision.monthlyLimit}). Um administrador da organização pode aumentar o teto em Lusha › Consumo de créditos.`;
   }
@@ -133,5 +149,7 @@ export function budgetRefusalMessage(decision: OrgCreditBudgetDecision): string 
  * respondeu (problema nosso, pode ser repetida).
  */
 export function budgetRefusalStatus(decision: OrgCreditBudgetDecision): number {
-  return decision.available ? 402 : 503;
+  // Sem teto cadastrado e problema de configuracao, nao de orcamento esgotado.
+  if (!decision.available) return 503;
+  return decision.configured ? 402 : 403;
 }
