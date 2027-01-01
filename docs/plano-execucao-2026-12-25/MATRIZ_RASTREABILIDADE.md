@@ -147,7 +147,7 @@
 | Q04-J7 | Entrega de webhook e proxies por empresa sem teste | E168 | – |
 | Q04-J8 | API pública e empresa excluída sem teste de lixeira e de (…) | E169 | – |
 | Q04-J9 | Consulta administrativa, saúde pública e dispensa de (…) | E169 | – |
-| A-153 | Política de privacidade e fichas LGPD não citam os (…) | E180, E181 | – |
+| A-153 | Política de privacidade e fichas LGPD não citam os (…) | E180, E181 | resolvido em E180: DPA §1 fechou em 16 destinos medidos e o ROPA cita os operadores por operação |
 | A-155 | Termos de uso não existem e não foram publicados | E183 | D43 |
 | A-160 | Prazo de 90 dias do backup após exclusão não comprovado | E002, E182 | – |
 | A-166 | Revisão prometida das funções privilegiadas não acontece | E017, E018 | – |
@@ -163,11 +163,11 @@
 | D12-S81-A071 | ADR-005 descreve IA só pela Lovable, com chave única | E081 | – |
 | D12-S81-A135 | Runbooks e comentário do CI descrevem errado onde fica a (…) | E120 | – |
 | DLG-DPA-S4-1 | Contratos com operadores e base legal da transferência (…) | E182 | D42 |
-| DLG-DPA-S4-3 | Conexão de e-mail pede leitura da caixa inteira e agora (…) | E066, E067, E180 | D19 |
-| DLG-DPIA-S2 | Relatório de impacto e LGPD.md descrevem como aberto o que (…) | E180 | – |
+| DLG-DPA-S4-3 | Conexão de e-mail pede leitura da caixa inteira e agora (…) | E066, E067, E180 | resolvido em E180: DPA registra que `calendar.events`/`Calendars.ReadWrite` ficam (só evento de tarefa) e o teste `escopo-oauth-conta-email.test.ts` (3 verdes) trava os escopos, sem `calendar` completo nem `.Shared` |
+| DLG-DPIA-S2 | Relatório de impacto e LGPD.md descrevem como aberto o que (…) | E180 | resolvido: R2, R6 e R10 do DPIA com evidência de produção (521 migrations) e sem `aguardando merge` nem `até a migration` em LGPD.md/LGPD-DPIA.md |
 | DLG-DPIA-S6-1 | Pessoa prospectada não tem canal próprio para pedir acesso (…) | E176 | D41 |
 | DLG-LGPD-S4 | Eliminação de conta não encerra o login nem alcança tabelas (…) | E174, E175 | D41 |
-| DLG-ROPA-S1 | Registro de operações LGPD não cobre dados que entraram em (…) | E180 | – |
+| DLG-ROPA-S1 | Registro de operações LGPD não cobre dados que entraram em (…) | E180 | resolvido: `LGPD-ROPA.md` tem as operações 12 (espelho), 13 (mensageria) e 14 (login/consentimento) com finalidade, base, retenção e origem, e cita as 7 tabelas do checklist |
 | DLG-ROPA-S1-2 | Tentativas de login guardam e-mail e IP sem prazo de (…) | E179 | D35 |
 | DPEN-S0 | Itens 'não executar ainda': chave própria do cliente, dados (…) | E195 | D45 |
 | DPEN-S5-3 | Site antigo da Lovable ainda pode estar no ar | E005, E082 | D24 |
