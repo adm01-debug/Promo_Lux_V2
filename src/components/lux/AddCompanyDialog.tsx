@@ -179,14 +179,14 @@ export const AddCompanyDialog = () => {
           Nova Empresa
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="sm:max-w-[640px] max-h-[85dvh] flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Building2 className="h-5 w-5 text-primary" />
             Nova Empresa
           </DialogTitle>
         </DialogHeader>
-        <div className="grid grid-cols-2 gap-4 mt-2">
+        <div className="grid grid-cols-2 gap-4 mt-2 flex-1 min-h-0 overflow-y-auto -mx-1 px-1 py-1">
           <div className="col-span-2 sm:col-span-1">
             <Label>Nome *</Label>
             <Input placeholder="Nome da empresa" value={name} onChange={(e) => { setName(e.target.value); clearError("name"); }} className={`mt-1 ${fieldErrors.name ? "border-destructive" : ""}`} />
@@ -344,10 +344,13 @@ export const AddCompanyDialog = () => {
             <FieldError message={fieldErrors.description} />
           </div>
         </div>
-        <Button className="w-full mt-4 gap-2" onClick={handleSave} disabled={saving}>
-          {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
-          {saving ? "Salvando..." : "Adicionar Empresa"}
-        </Button>
+        <div className="flex justify-end gap-2">
+          <Button variant="outline" onClick={() => { setOpen(false); reset(); }}>Cancelar</Button>
+          <Button className="gap-2" onClick={handleSave} disabled={saving}>
+            {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
+            {saving ? "Salvando..." : "Adicionar Empresa"}
+          </Button>
+        </div>
       </DialogContent>
     </Dialog>
   );

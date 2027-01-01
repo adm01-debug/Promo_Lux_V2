@@ -22,6 +22,18 @@ describe("montarTimeline", () => {
     expect(r[2].type).toBe("outreach");
   });
 
+  it("separa os trechos do detalhe com ponto médio", () => {
+    const r = montarTimeline({
+      ...vazio,
+      eventos: [
+        { id: "e1", event_type: "click", occurred_at: "2026-12-01T12:00:00Z", url: "https://x.test/p", campanha: "Natal", etapa: "Passo 1" },
+      ],
+      negocios: [{ id: "d1", title: "Brindes", created_at: "2026-06-01T00:00:00Z", closed_at: "2026-06-02T00:00:00Z", valor: 1000, moeda: "BRL" }],
+    });
+    expect(r[0].detail).toBe("Natal · Passo 1 · https://x.test/p");
+    expect(r[1].detail).toMatch(/^Desfecho registrado no CRM · R\$/);
+  });
+
   it("ordena da mais recente para a mais antiga misturando fontes", () => {
     const r = montarTimeline({
       ...vazio,

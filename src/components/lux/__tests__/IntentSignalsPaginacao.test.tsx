@@ -12,16 +12,18 @@ import { ConfirmProvider } from "@/hooks/useConfirm";
 const estado = vi.hoisted(() => ({
   total: 120,
   limites: [] as number[],
+  empresa: null as string | null,
+  forca: "medium",
 }));
 
 const sinal = (i: number) => ({
   id: `s${i}`,
   user_id: "u1",
   company_id: null,
-  company_name: `Empresa ${i}`,
+  company_name: estado.empresa ?? `Empresa ${i}`,
   type: "website_visit",
   signal: `Visitou a página ${i}`,
-  strength: "medium",
+  strength: estado.forca,
   details: null,
   metadata: null,
   created_at: "2026-12-16T10:00:00.000Z",
@@ -95,6 +97,8 @@ const renderizar = (ui: ReactNode) => {
 beforeEach(() => {
   estado.total = 120;
   estado.limites = [];
+  estado.empresa = null;
+  estado.forca = "medium";
 });
 
 describe("feed de sinais de intenção (A-095)", () => {
@@ -117,5 +121,20 @@ describe("feed de sinais de intenção (A-095)", () => {
 
     expect(await screen.findByText(/10 sinais registrados/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Carregar mais/i })).not.toBeInTheDocument();
+  });
+});
+
+describe("textos da lista de sinais", () => {
+  it("descreve o grupo por extenso, sem símbolo corrompido", async () => {
+    estado.total = 2;
+    estado.empresa = "Acme";
+    estado.forca = "high";
+    renderizar(<IntentSignalsView />);
+
+    const grupo = await screen.findByRole("button", { name: /Acme/ });
+    expect(grupo).toHaveTextContent("2 sinais · 2 fortes · mais recente");
+    expect(grupo).not.toHaveTextContent("?");
+    expect(screen.getAllByText("Alta")).toHaveLength(3);
+    expect(screen.getByText("1 empresa com sinal. Clique para abrir e editar cada sinal")).toBeInTheDocument();
   });
 });

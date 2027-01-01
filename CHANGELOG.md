@@ -27,6 +27,8 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **Correcoes de tela de 31/12 que ficaram fora da main**: recupera 16 correcoes feitas no fim do ano que nao entraram na main (abas da ficha, rolagem das abas, botoes e totais em celular/tablet, modais de empresa, tabela do dashboard, lixeira das notificacoes, rodape mobile, simbolos de sinais de intencao, confirmacao de disparo, filtros ate 1023 px e correspondencia HubSpot).
+
 - **Guarda diária de produção volta a passar (E108)**: `registrar_exportacao` (E177, SECURITY DEFINER com checagem `is_org_member`) faltava em `scripts/sql/security-definer-authenticated-baseline.txt` e fazia `check-security-definer.sh` reprovar a guarda diária de produção; a função usada pela tela `registrarExportacao.ts` passa a constar do baseline com o motivo.
 
 - **Teto mensal de consulta paga fecha sem teto (E110)**: `check_org_credit_budget` (TS) recusa organização sem teto cadastrado (403, fail-closed), `lusha-search` passa a conferir o teto antes de chamar a Lusha e registra o consumo no mesmo ledger (`search_contacts`).

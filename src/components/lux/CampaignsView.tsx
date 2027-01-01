@@ -23,7 +23,7 @@ import { DESCRICAO_VISIBILIDADE, VISIBILIDADES, normalizarVisibilidade, ROTULO_V
 import { SeloVisibilidade } from "@/components/lux/SeloVisibilidade";
 import { EmptyState } from "@/components/lux/EmptyState";
 import { DataError } from "@/components/lux/DataError";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useMutation, useMutationState, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { db } from "@/integrations/supabase/withOrg";
 import { exigirLinhaGravada } from "@/lib/write-guard";
@@ -275,6 +275,7 @@ export const CampaignsView = () => {
   });
 
   const dispatchMutation = useMutation({
+    mutationKey: ["campaign-dispatch"],
     mutationFn: async (campaignId: string) => {
       const { data, error } = await supabase.functions.invoke("campaign-dispatch", {
         body: { campaign_id: campaignId },
@@ -293,6 +294,35 @@ export const CampaignsView = () => {
     },
     onError: (err: Error) => toast({ title: "Erro no envio", description: err.message, variant: "destructive" }),
   });
+
+  // `dispatchMutation.variables` só guarda o último clique; com dois envios em
+  // andamento, o primeiro pareceria livre de novo.
+  const enviando = useMutationState({
+    filters: { mutationKey: ["campaign-dispatch"], status: "pending" },
+    select: (m) => m.state.variables as string,
+  });
+
+  const enviarAgora = async (campaign: Tables<"campaigns">) => {
+    const { count, error } = await db
+      .from("campaign_recipients")
+      .select("id", { count: "exact", head: true })
+      .eq("campaign_id", campaign.id)
+      .is("sequence_completed_at", null)
+      .in("status", ["pending", "queued"])
+      .lte("next_action_at", new Date().toISOString());
+    if (error) {
+      toast({ title: "Erro no envio", description: error.message, variant: "destructive" });
+      return;
+    }
+    await confirmarAcao(
+      {
+        titulo: "Enviar esta campanha agora?",
+        descricao: `"${campaign.name}" tem ${count ?? 0} destinatário(s) aguardando envio. E-mail enviado não volta.`,
+        rotulo: "Enviar agora",
+      },
+      () => dispatchMutation.mutate(campaign.id),
+    );
+  };
 
   const openEdit = (campaign: Tables<"campaigns">) => {
     setEditingCampaign(campaign);
@@ -335,11 +365,12 @@ export const CampaignsView = () => {
             {activeCount} ativas — {totalSent} emails enviados
           </p>
         </div>
-        <div className="flex items-center gap-2">
-        <div className="inline-flex rounded-lg border border-border p-0.5">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+        <div className="inline-flex h-10 items-center rounded-lg border border-border p-0.5">
           <Button
             size="sm"
             variant={view === "campanhas" ? "secondary" : "ghost"}
+            aria-pressed={view === "campanhas"}
             onClick={() => setView("campanhas")}
             className="h-8 gap-1.5 text-xs"
           >
@@ -348,6 +379,7 @@ export const CampaignsView = () => {
           <Button
             size="sm"
             variant={view === "templates" ? "secondary" : "ghost"}
+            aria-pressed={view === "templates"}
             onClick={() => setView("templates")}
             className="h-8 gap-1.5 text-xs"
           >
@@ -566,12 +598,12 @@ export const CampaignsView = () => {
                     {canEdit && campaign.status === "active" && !isDemoMode && (
                       <Button
                         size="sm"
-                        variant="default"
+                        variant="outline"
                         className="gap-1 text-xs h-8"
-                        onClick={() => dispatchMutation.mutate(campaign.id)}
-                        disabled={dispatchMutation.isPending}
+                        onClick={() => void enviarAgora(campaign)}
+                        disabled={enviando.includes(campaign.id)}
                       >
-                        {dispatchMutation.isPending ? <Loader2 className="h-3 w-3 animate-spin" /> : <Mail className="h-3 w-3" />}
+                        {enviando.includes(campaign.id) ? <Loader2 className="h-3 w-3 animate-spin" /> : <Mail className="h-3 w-3" />}
                         Enviar agora
                       </Button>
                     )}

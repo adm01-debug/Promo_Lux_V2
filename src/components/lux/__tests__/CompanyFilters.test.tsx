@@ -2,16 +2,10 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { CompanyFilters, CompanyFiltersState } from "../CompanyFilters";
 
-vi.mock("@/hooks/use-mobile", () => ({
-  useIsMobile: vi.fn(() => false),
-}));
-
 vi.mock("framer-motion", async () => {
   const { mockFramerMotion } = await import("@/test/mockFramerMotion");
   return mockFramerMotion();
 });
-
-import { useIsMobile } from "@/hooks/use-mobile";
 
 const emptyFilters: CompanyFiltersState = {
   search: "",
@@ -130,7 +124,6 @@ describe("CompanyFilters — P0 Mobile Collapsible", () => {
   });
 
   it("hides filter content on mobile by default", () => {
-    vi.mocked(useIsMobile).mockReturnValue(true);
     const { container } = render(<CompanyFilters {...defaultProps} />);
     // Desktop block is hidden on mobile, mobile block not expanded
     const hiddenBlock = container.querySelector(".hidden.lg\\:block");
@@ -138,10 +131,21 @@ describe("CompanyFilters — P0 Mobile Collapsible", () => {
   });
 
   it("expands filter content on mobile when toggle clicked", () => {
-    vi.mocked(useIsMobile).mockReturnValue(true);
     render(<CompanyFilters {...defaultProps} />);
     fireEvent.click(screen.getByText("Filtros"));
     // After click, framer-motion div renders the filter content
+  });
+
+  // E008: entre 768 e 1023 px o bloco fixo (lg) não aparece; o painel
+  // recolhível precisa abrir e fechar pelo botão mesmo fora do celular.
+  it("abre e fecha os filtros pelo botão quando a largura não é de celular", () => {
+    render(<CompanyFilters {...defaultProps} />);
+    const buscas = () => screen.getAllByPlaceholderText(/Buscar/);
+    expect(buscas()).toHaveLength(1);
+    fireEvent.click(screen.getByText("Filtros"));
+    expect(buscas()).toHaveLength(2);
+    fireEvent.click(screen.getByText("Filtros"));
+    expect(buscas()).toHaveLength(1);
   });
 
   it("has sticky positioning", () => {
