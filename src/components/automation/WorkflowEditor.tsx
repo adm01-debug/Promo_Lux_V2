@@ -1,4 +1,4 @@
-import { useState, useCallback, createContext, useContext, useEffect } from "react";
+import { useState, useCallback, createContext, useContext } from "react";
 import {
   DndContext,
   KeyboardSensor,
@@ -548,14 +548,6 @@ export function WorkflowEditor({
 }: WorkflowEditorProps) {
   const [steps, setSteps] = useState<WorkflowStep[]>(initialSteps);
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  // E393: num diálogo, "Salvar Workflow" precisa entregar os passos a quem monta
-  // a criação; sem isso o botão só fechava os ajustes e "Criar & Ativar" ficava
-  // travado (o pai só recebia a lista vazia).
-  useEffect(() => {
-    onSave?.(steps);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- só quando a lista muda
-  }, [steps]);
-
   const addStep = useCallback((type: StepType) => {
     const meta = STEP_META[type];
     const newStep: WorkflowStep = {
