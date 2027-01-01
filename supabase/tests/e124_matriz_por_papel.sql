@@ -59,18 +59,21 @@ language plpgsql as $$
 declare n bigint;
 begin
   perform pg_temp.atuar_como(_uid);
-  set local role authenticated;
   begin
-    execute _sql;
-    get diagnostics n = row_count;
+    set local role authenticated;
+    begin
+      execute _sql;
+      get diagnostics n = row_count;
+    exception when insufficient_privilege then
+      n := 0;
+    end;
     reset role;
-    return n = 0;
-  exception when insufficient_privilege then
+    return coalesce(n, 0) = 0;
+  exception when others then
     reset role;
-    return true;
+    raise;
   end;
 end $$;
-
 -- =========================================================================
 -- C1. A matriz do banco e a matriz do codigo sao a mesma.
 --     Qualquer divergencia aqui e o banco abrindo o que a tela proibe (ou o
