@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1420)",
-   "SQL (588)",
+   "TypeScript (1423)",
+   "SQL (590)",
    "Markdown (171)",
    "JSON (42)",
    "JavaScript (40)",
@@ -728,7 +728,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 215
+   "linhas": 217
   },
   {
    "arquivo": "CLAUDE.md",
@@ -996,6 +996,7 @@
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
+   "VITE_TELAS_EXPORTACAO_LIBERADAS",
    "VITE_TURNSTILE_SITE_KEY",
    "VITE_VAPID_PUBLIC_KEY"
   ],
@@ -1082,6 +1083,7 @@
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
+   "VITE_TELAS_EXPORTACAO_LIBERADAS",
    "VITE_TURNSTILE_SITE_KEY",
    "VITE_VAPID_PUBLIC_KEY"
   ],

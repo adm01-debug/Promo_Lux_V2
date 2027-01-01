@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c64a6df5a94668211adca61f260855bc539f48b2",
+  "sha": "1209a258223285918d04e536bb9bd218e9f6366f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2027-01-01 12:24 UTC",
-  "files_total": 2385,
-  "code_files": 2058,
-  "code_lines": 291487
+  "generated_at": "2027-01-01 14:42 UTC",
+  "files_total": 2390,
+  "code_files": 2063,
+  "code_lines": 292021
  },
  "version": "1.3.2",
- "facts_hash": "7d8449d7dc6c5ac4",
+ "facts_hash": "9ef98a0c3de0175c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,8 +306,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 917,
-   ".sql": 588,
+   ".ts": 920,
+   ".sql": 590,
    ".tsx": 503,
    ".mjs": 37,
    ".py": 7,
@@ -4846,6 +4846,27 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260522200911_96423cf5-4046-4014-8614-32fdce9f43da.sql"
+     },
+     {
+      "name": "arquivado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261231230000_nada_apagado_sem_arquivar_e090.sql"
+     },
+     {
+      "name": "arquivo_bytes",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "arquivo_objeto",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -31350,6 +31371,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql"
+   },
+   {
+    "name": "idx_job_exports_arquivado",
+    "table": "job_exports",
+    "columns": "created_at",
+    "unique": false,
+    "where": "where arquivado_em is not null",
+    "src": "supabase/migrations/20261231230000_nada_apagado_sem_arquivar_e090.sql"
    }
   ],
   "cron_jobs": [
@@ -31991,6 +32020,7 @@
    "supabase/migrations/20261229190000_erro_da_edge_no_painel_e156.sql",
    "supabase/migrations/20261231063036_empresa_dona_obrigatoria_a024.sql",
    "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
+   "supabase/migrations/20261231230000_nada_apagado_sem_arquivar_e090.sql",
    "supabase/tests/e124_matriz_por_papel.sql",
    "supabase/tests/status_page_incidente_publico.sql",
    "supabase/volta/20261226120000_visibilidade_por_registro_a4.volta.sql",
@@ -32008,6 +32038,7 @@
    "supabase/volta/20261227140700_registra_quem_exportou_planilha_e177.volta.sql",
    "supabase/volta/20261227150000_contagem_sem_cnpj_e101.volta.sql",
    "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql",
+   "supabase/volta/20261231230000_nada_apagado_sem_arquivar_e090.volta.sql",
    "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql",
    "supabase/voltas/volta-20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
    "src/integrations/supabase/types.ts"
@@ -45986,7 +46017,10 @@
    "table:cron_http_pedidos": "E132: numero do pedido HTTP de cada rotina agendada (7 dias), para ligar a resposta a quem pediu.",
    "column:client_error_reports.edge_function": "Nome da funcao do servidor que falhou. Preenchido so quando origem = edge.",
    "column:client_error_reports.trace_id": "Rastreio da requisicao (traceparent) que chegou na funcao; serve para cruzar com o log estruturado e com api_request_logs.",
-   "column:client_error_reports.codigo_http": "Codigo HTTP devolvido pela funcao quando o erro foi respondido ao navegador."
+   "column:client_error_reports.codigo_http": "Codigo HTTP devolvido pela funcao quando o erro foi respondido ao navegador.",
+   "column:job_exports.arquivado_em": "E090: momento em que o CSV foi copiado para o bucket frio job-exports-arquivo, antes do expurgo. NULL = nunca arquivado (ou nunca expurgado).",
+   "column:job_exports.arquivo_bytes": "E090: tamanho em bytes do objeto arquivado no bucket frio.",
+   "column:job_exports.arquivo_objeto": "E090: caminho do objeto dentro de job-exports-arquivo (mesmo nome do objeto ativo)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -47706,7 +47740,7 @@
     "name": "prune-job-exports",
     "file": "supabase/functions/prune-job-exports/index.ts",
     "methods": [
-     "POST?"
+     "OPTIONS"
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
@@ -50224,7 +50258,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 490,
+   "lines": 495,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -50288,7 +50322,7 @@
   {
    "module": "src/components",
    "files": 523,
-   "lines": 84228,
+   "lines": 84253,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50550,7 +50584,7 @@
   {
    "module": "src/hooks",
    "files": 181,
-   "lines": 22295,
+   "lines": 22300,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -50799,7 +50833,7 @@
   {
    "module": "src/integrations",
    "files": 24,
-   "lines": 12867,
+   "lines": 12876,
    "tables": [
     "changelog_entries",
     "companies",
@@ -50862,8 +50896,8 @@
   },
   {
    "module": "src/lib",
-   "files": 182,
-   "lines": 17898,
+   "files": 183,
+   "lines": 18045,
    "tables": [
     "campaigns",
     "companies",
@@ -51102,7 +51136,7 @@
   {
    "module": "src/test",
    "files": 7,
-   "lines": 326,
+   "lines": 331,
    "tables": [],
    "exports": [
     "confirmarAceitando.tsx: ConfirmarAceitando, ConfirmarRecusando",
@@ -51163,8 +51197,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 418,
-   "lines": 67096,
+   "files": 420,
+   "lines": 67345,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -51406,8 +51440,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 538,
-   "lines": 50443,
+   "files": 539,
+   "lines": 50494,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51512,8 +51546,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 15,
-   "lines": 2614,
+   "files": 16,
+   "lines": 2652,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51534,7 +51568,8 @@
     "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql",
     "supabase/volta/20261227140700_registra_quem_exportou_planilha_e177.volta.sql",
     "supabase/volta/20261227150000_contagem_sem_cnpj_e101.volta.sql",
-    "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql"
+    "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql",
+    "supabase/volta/20261231230000_nada_apagado_sem_arquivar_e090.volta.sql"
    ]
   },
   {
@@ -55083,6 +55118,9 @@
     "src/main.tsx",
     "supabase/functions/rls-tests/index.test.ts"
    ],
+   "VITE_TELAS_EXPORTACAO_LIBERADAS": [
+    "src/lib/registroDeExportacao.ts"
+   ],
    "VITE_TURNSTILE_SITE_KEY": [
     "src/lib/turnstile.ts"
    ],
@@ -55935,6 +55973,10 @@
    {
     "file": "supabase/functions/profile-avatar/index.ts",
     "count": 1
+   },
+   {
+    "file": "supabase/functions/prune-job-exports/arquivamento.ts",
+    "count": 3
    },
    {
     "file": "supabase/functions/prune-job-exports/index.ts",
@@ -59579,6 +59621,10 @@
     "msg": "O navegador devolveu uma assinatura incompleta."
    },
    {
+    "file": "src/lib/registroDeExportacao.ts",
+    "msg": "Exportação desligada"
+   },
+   {
     "file": "src/lib/validarEnv.ts",
     "msg": ");\n    caixa.style.cssText =\n      "
    },
@@ -62533,10 +62579,6 @@
    {
     "file": "supabase/functions/profile-avatar/schema.ts",
     "text": "* Antes a validação era uma escada de `if` com um status e um código próprios"
-   },
-   {
-    "file": "supabase/functions/prune-job-exports/index.ts",
-    "text": "continua intacto; some apenas o arquivo."
    },
    {
     "file": "supabase/functions/prune-job-exports/index.ts",
@@ -71477,9 +71519,14 @@
     "value": "2"
    },
    {
-    "file": "supabase/functions/prune-job-exports/index.ts",
-    "name": "BUCKET",
+    "file": "supabase/functions/prune-job-exports/arquivamento.ts",
+    "name": "BUCKET_ATIVO",
     "value": "\"job-exports\""
+   },
+   {
+    "file": "supabase/functions/prune-job-exports/arquivamento.ts",
+    "name": "BUCKET_ARQUIVO",
+    "value": "\"job-exports-arquivo\""
    },
    {
     "file": "supabase/functions/prune-job-exports/index.ts",
@@ -78167,8 +78214,20 @@
    },
    {
     "file": "supabase/functions/prune-job-exports/index.ts",
+    "field": "etapa",
+    "value": "arquivo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/prune-job-exports/index.ts",
     "field": "status",
     "value": "expired",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/prune-job-exports/index.ts",
+    "field": "etapa",
+    "value": "arquivo-orfao",
     "kind": "escreve"
    },
    {
@@ -90564,6 +90623,18 @@
     "name": "deixa o parâmetro de linhas no padrão do banco quando é desconhecido ou inválido"
    },
    {
+    "file": "src/lib/__tests__/registroDeExportacao.trava.test.ts",
+    "name": "downloadCSV com a exportação desligada (E090)"
+   },
+   {
+    "file": "src/lib/__tests__/registroDeExportacao.trava.test.ts",
+    "name": "não gera arquivo quando a tela não está liberada"
+   },
+   {
+    "file": "src/lib/__tests__/registroDeExportacao.trava.test.ts",
+    "name": "continua sanitizando a célula (proteção de fórmula intacta)"
+   },
+   {
     "file": "src/lib/__tests__/reportarErro.test.ts",
     "name": "reportarErro (etapa 291)"
    },
@@ -97670,6 +97741,30 @@
    {
     "file": "supabase/functions/pipedrive-sync/__tests__/pull-e-vinculo.test.ts",
     "name": "pull sem organizacao nova devolve lista vazia, nao erro"
+   },
+   {
+    "file": "supabase/functions/prune-job-exports/__tests__/arquivamento.test.ts",
+    "name": "copia confirmada devolve o tamanho e guarda o byte no bucket frio"
+   },
+   {
+    "file": "supabase/functions/prune-job-exports/__tests__/arquivamento.test.ts",
+    "name": "falha ao ler o original nao apaga: devolve erro"
+   },
+   {
+    "file": "supabase/functions/prune-job-exports/__tests__/arquivamento.test.ts",
+    "name": "falha ao gravar no bucket frio devolve erro (quem chama nao apaga)"
+   },
+   {
+    "file": "supabase/functions/prune-job-exports/__tests__/arquivamento.test.ts",
+    "name": "copia truncada (tamanho diferente) e recusada"
+   },
+   {
+    "file": "supabase/functions/prune-job-exports/__tests__/arquivamento.test.ts",
+    "name": "objeto inexistente no bucket ativo devolve erro, nunca bytes 0"
+   },
+   {
+    "file": "supabase/functions/prune-job-exports/__tests__/arquivamento.test.ts",
+    "name": "arquivo vazio nao e aceito como copia confirmada"
    },
    {
     "file": "supabase/functions/prune-job-exports/__tests__/selecao-de-orfaos.test.ts",
@@ -114175,6 +114270,14 @@
      ],
      "valido": [
       "escreve:supabase/functions/email-verify/index.ts"
+     ]
+    },
+    "etapa": {
+     "arquivo": [
+      "escreve:supabase/functions/prune-job-exports/index.ts"
+     ],
+     "arquivo-orfao": [
+      "escreve:supabase/functions/prune-job-exports/index.ts"
      ]
     },
     "current_step": {
@@ -130995,6 +131098,20 @@
    },
    {
     "kind": "status",
+    "msg": "valor `arquivo` para `etapa` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/prune-job-exports/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `arquivo-orfao` para `etapa` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/prune-job-exports/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `save` para `current_step` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/workflow-engine/execucao.ts"
@@ -131503,6 +131620,13 @@
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/profile-avatar/index.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "3 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "supabase/functions/prune-job-exports/arquivamento.ts"
     ]
    },
    {
@@ -134381,7 +134505,7 @@
   },
   "src/vite-env.d.ts": {
    "path": "src/vite-env.d.ts",
-   "lines": 14,
+   "lines": 19,
    "doc": "/ <reference types=\"vite/client\" />"
   },
   "src/__tests__/aviso-alteracoes-nao-salvas.test.tsx": {
@@ -136324,7 +136448,7 @@
   },
   "src/components/lux/ScrapeResultsView.tsx": {
    "path": "src/components/lux/ScrapeResultsView.tsx",
-   "lines": 588,
+   "lines": 593,
    "exports": [
     "const ScrapeResultsView"
    ],
@@ -138906,7 +139030,7 @@
   },
   "src/components/lux/campaigns/CampaignMessagesDrawer.tsx": {
    "path": "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
-   "lines": 254,
+   "lines": 259,
    "exports": [
     "function CampaignMessagesDrawer"
    ]
@@ -142308,7 +142432,7 @@
   },
   "src/components/lux/monitoring/ResilienceReport.tsx": {
    "path": "src/components/lux/monitoring/ResilienceReport.tsx",
-   "lines": 284,
+   "lines": 289,
    "exports": [
     "const ResilienceReport"
    ],
@@ -142318,7 +142442,7 @@
   },
   "src/components/lux/monitoring/ResilienceSimulatorPanel.tsx": {
    "path": "src/components/lux/monitoring/ResilienceSimulatorPanel.tsx",
-   "lines": 185,
+   "lines": 190,
    "exports": [
     "function ResilienceSimulatorPanel"
    ]
@@ -142672,7 +142796,7 @@
   },
   "src/components/lux/monitoring/SourceComparisonReport.tsx": {
    "path": "src/components/lux/monitoring/SourceComparisonReport.tsx",
-   "lines": 173,
+   "lines": 178,
    "exports": [
     "function SourceComparisonReport"
    ],
@@ -145184,7 +145308,7 @@
   },
   "src/hooks/useAuditLogExport.ts": {
    "path": "src/hooks/useAuditLogExport.ts",
-   "lines": 161,
+   "lines": 166,
    "exports": [
     "interface AuditLogRow",
     "interface AuditFilters",
@@ -151319,7 +151443,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 10172,
+   "lines": 10181,
    "exports": [
     "type Json",
     "type Database",
@@ -152707,7 +152831,7 @@
   },
   "src/lib/csv.ts": {
    "path": "src/lib/csv.ts",
-   "lines": 51,
+   "lines": 56,
    "exports": [
     "type CsvValue",
     "function buildCsv",
@@ -153412,7 +153536,7 @@
   },
   "src/lib/exportAnalyticsPDF.ts": {
    "path": "src/lib/exportAnalyticsPDF.ts",
-   "lines": 196,
+   "lines": 201,
    "exports": [
     "interface OpcoesRelatorioAnalytics",
     "function exportAnalyticsPDF"
@@ -153486,7 +153610,7 @@
   },
   "src/lib/exportAnalyticsXLSX.ts": {
    "path": "src/lib/exportAnalyticsXLSX.ts",
-   "lines": 188,
+   "lines": 196,
    "exports": [
     "function soma",
     "function agruparPorSoma",
@@ -153556,7 +153680,7 @@
   },
   "src/lib/exportCSV.ts": {
    "path": "src/lib/exportCSV.ts",
-   "lines": 51,
+   "lines": 57,
    "exports": [
     "const DANGEROUS_PREFIXES",
     "function sanitizeCell",
@@ -153730,7 +153854,7 @@
   },
   "src/lib/jobReportCsv.ts": {
    "path": "src/lib/jobReportCsv.ts",
-   "lines": 156,
+   "lines": 164,
    "exports": [
     "interface JobDoRelatorio",
     "interface EtapaDoRelatorio",
@@ -154064,13 +154188,22 @@
   },
   "src/lib/registroDeExportacao.ts": {
    "path": "src/lib/registroDeExportacao.ts",
-   "lines": 46,
+   "lines": 86,
    "exports": [
     "type RegistroDeExportacao",
+    "const AVISO_EXPORTACAO_DESLIGADA",
+    "function exportacaoLiberada",
+    "function avisarExportacaoDesligada",
     "function registrarDownload"
    ],
    "rpc": [
     "registrar_exportacao"
+   ],
+   "env": [
+    "VITE_TELAS_EXPORTACAO_LIBERADAS"
+   ],
+   "errors": [
+    "Exportação desligada"
    ],
    "rule_comments": [
     "* Regra de ouro: auditoria não pode impedir o trabalho. Se o registro falhar"
@@ -154849,7 +154982,7 @@
   },
   "src/lib/__tests__/csv.guarda.test.ts": {
    "path": "src/lib/__tests__/csv.guarda.test.ts",
-   "lines": 72,
+   "lines": 75,
    "is_test": true,
    "tests": [
     "guardas de CSV — E050",
@@ -155357,6 +155490,16 @@
     "não falha o download quando a chamada lança",
     "não chama o banco quando não há empresa ativa",
     "deixa o parâmetro de linhas no padrão do banco quando é desconhecido ou inválido"
+   ]
+  },
+  "src/lib/__tests__/registroDeExportacao.trava.test.ts": {
+   "path": "src/lib/__tests__/registroDeExportacao.trava.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "tests": [
+    "downloadCSV com a exportação desligada (E090)",
+    "não gera arquivo quando a tela não está liberada",
+    "continua sanitizando a célula (proteção de fórmula intacta)"
    ]
   },
   "src/lib/__tests__/reportarErro.test.ts": {
@@ -157078,7 +157221,7 @@
   },
   "src/test/setup.ts": {
    "path": "src/test/setup.ts",
-   "lines": 41,
+   "lines": 46,
    "is_test": true,
    "calc_fns": [
     {
@@ -162725,10 +162868,11 @@
   },
   "supabase/functions/_shared/__tests__/_shims/deno-asserts.ts": {
    "path": "supabase/functions/_shared/__tests__/_shims/deno-asserts.ts",
-   "lines": 93,
+   "lines": 97,
    "is_test": true,
    "exports": [
     "function assert",
+    "function assertFalse",
     "function assertEquals",
     "function assertNotEquals",
     "function assertStrictEquals",
@@ -169802,13 +169946,40 @@
     "* Antes a validação era uma escada de `if` com um status e um código próprios"
    ]
   },
+  "supabase/functions/prune-job-exports/arquivamento.ts": {
+   "path": "supabase/functions/prune-job-exports/arquivamento.ts",
+   "lines": 63,
+   "exports": [
+    "const BUCKET_ATIVO",
+    "const BUCKET_ARQUIVO",
+    "type Bucket",
+    "type ClienteStorage",
+    "function copiarParaArquivo"
+   ],
+   "dyn_from": 3,
+   "params": [
+    {
+     "name": "BUCKET_ATIVO",
+     "value": "\"job-exports\""
+    },
+    {
+     "name": "BUCKET_ARQUIVO",
+     "value": "\"job-exports-arquivo\""
+    }
+   ],
+   "doc": "E090: copia para o bucket frio antes de apagar. Fica fora do `index.ts` para poder ser testado: esta funcao e a unica barreira entre \"o expurgo rodou\" e \"o CSV foi embora para sempre\". Quem chama so remove o objeto ativo depois de receber { bytes }."
+  },
   "supabase/functions/prune-job-exports/index.ts": {
    "path": "supabase/functions/prune-job-exports/index.ts",
-   "lines": 307,
+   "lines": 368,
    "tables": [
     {
      "table": "job_exports",
      "op": "select"
+    },
+    {
+     "table": "job_exports",
+     "op": "update"
     },
     {
      "table": "job_exports",
@@ -169836,10 +170007,6 @@
    ],
    "params": [
     {
-     "name": "BUCKET",
-     "value": "\"job-exports\""
-    },
-    {
      "name": "LOTE",
      "value": "500"
     },
@@ -169866,13 +170033,22 @@
    ],
    "status_values": [
     {
+     "field": "etapa",
+     "value": "arquivo",
+     "kind": "escreve"
+    },
+    {
      "field": "status",
      "value": "expired",
+     "kind": "escreve"
+    },
+    {
+     "field": "etapa",
+     "value": "arquivo-orfao",
      "kind": "escreve"
     }
    ],
    "rule_comments": [
-    "continua intacto; some apenas o arquivo.",
     "apenas se forem mais velhos que a retencao - um upload feito entre a"
    ],
    "uses_service_role": true
@@ -169926,6 +170102,28 @@
    ],
    "rule_comments": [
     "* Antes não existia resposta de erro de validação: o corpo era lido com"
+   ]
+  },
+  "supabase/functions/prune-job-exports/__tests__/arquivamento.test.ts": {
+   "path": "supabase/functions/prune-job-exports/__tests__/arquivamento.test.ts",
+   "lines": 121,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CAMINHO",
+     "value": "\"u1/j1/e1.csv\""
+    }
+   ],
+   "rule_comments": [
+    "* E090: \"nada apagado sem arquivar\". A regra vive em `copiarParaArquivo`:"
+   ],
+   "tests": [
+    "copia confirmada devolve o tamanho e guarda o byte no bucket frio",
+    "falha ao ler o original nao apaga: devolve erro",
+    "falha ao gravar no bucket frio devolve erro (quem chama nao apaga)",
+    "copia truncada (tamanho diferente) e recusada",
+    "objeto inexistente no bucket ativo devolve erro, nunca bytes 0",
+    "arquivo vazio nao e aceito como copia confirmada"
    ]
   },
   "supabase/functions/prune-job-exports/__tests__/selecao-de-orfaos.test.ts": {
@@ -177212,6 +177410,10 @@
    "lines": 123,
    "uses_service_role": true
   },
+  "supabase/migrations/20261231230000_nada_apagado_sem_arquivar_e090.sql": {
+   "path": "supabase/migrations/20261231230000_nada_apagado_sem_arquivar_e090.sql",
+   "lines": 51
+  },
   "supabase/tests/e124_matriz_por_papel.sql": {
    "path": "supabase/tests/e124_matriz_por_papel.sql",
    "lines": 238,
@@ -177302,6 +177504,10 @@
    "path": "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql",
    "lines": 29
   },
+  "supabase/volta/20261231230000_nada_apagado_sem_arquivar_e090.volta.sql": {
+   "path": "supabase/volta/20261231230000_nada_apagado_sem_arquivar_e090.volta.sql",
+   "lines": 38
+  },
   "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql": {
    "path": "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql",
    "lines": 25
@@ -177312,10 +177518,42 @@
   }
  },
  "git": {
-  "sha": "c64a6df5a94668211adca61f260855bc539f48b2",
+  "sha": "1209a258223285918d04e536bb9bd218e9f6366f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "1209a25",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(e090): exportacao desligada por padrao e expurgo arquiva antes de apagar (em dia com a main) (#997)",
+    "files": [
+     "CHANGELOG.md",
+     "src/components/lux/ScrapeResultsView.tsx",
+     "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
+     "src/components/lux/monitoring/ResilienceReport.tsx",
+     "src/components/lux/monitoring/ResilienceSimulatorPanel.tsx",
+     "src/components/lux/monitoring/SourceComparisonReport.tsx",
+     "src/hooks/useAuditLogExport.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/__tests__/csv.guarda.test.ts",
+     "src/lib/__tests__/registroDeExportacao.trava.test.ts",
+     "src/lib/csv.ts",
+     "src/lib/exportAnalyticsPDF.ts",
+     "src/lib/exportAnalyticsXLSX.ts",
+     "src/lib/exportCSV.ts",
+     "src/lib/jobReportCsv.ts",
+     "src/lib/registroDeExportacao.ts",
+     "src/test/setup.ts",
+     "src/vite-env.d.ts",
+     "supabase/functions/_shared/__tests__/_shims/deno-asserts.ts",
+     "supabase/functions/prune-job-exports/__tests__/arquivamento.test.ts",
+     "supabase/functions/prune-job-exports/arquivamento.ts",
+     "supabase/functions/prune-job-exports/index.ts",
+     "supabase/migrations/20261231230000_nada_apagado_sem_arquivar_e090.sql",
+     "supabase/volta/20261231230000_nada_apagado_sem_arquivar_e090.volta.sql"
+    ]
+   },
    {
     "sha": "c64a6df",
     "date": "2027-01-01",
@@ -177897,22 +178135,12 @@
      "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql",
      "supabase/voltas/volta-20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql"
     ]
-   },
-   {
-    "sha": "53985a5",
-    "date": "2026-12-31",
-    "author": "github-actions[bot]",
-    "subject": "chore: atualiza o grafo do Graphify [auto] (#959)",
-    "files": [
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    24
+    25
    ],
    [
     "supabase/functions/workflow-engine/execucao.ts",
@@ -177921,6 +178149,10 @@
    [
     "scripts/automation.config.json",
     4
+   ],
+   [
+    "supabase/functions/prune-job-exports/index.ts",
+    3
    ],
    [
     "supabase/functions/_shared/workflow-steps.ts",
@@ -177935,6 +178167,42 @@
     3
    ],
    [
+    "src/components/lux/ScrapeResultsView.tsx",
+    2
+   ],
+   [
+    "src/components/lux/campaigns/CampaignMessagesDrawer.tsx",
+    2
+   ],
+   [
+    "src/hooks/useAuditLogExport.ts",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "src/lib/csv.ts",
+    2
+   ],
+   [
+    "src/lib/exportAnalyticsXLSX.ts",
+    2
+   ],
+   [
+    "src/lib/exportCSV.ts",
+    2
+   ],
+   [
+    "src/lib/jobReportCsv.ts",
+    2
+   ],
+   [
+    "src/lib/registroDeExportacao.ts",
+    2
+   ],
+   [
     ".github/workflows/ci.yml",
     2
    ],
@@ -177947,47 +178215,7 @@
     2
    ],
    [
-    "graphify-out/GRAPH_REPORT.md",
-    2
-   ],
-   [
-    "graphify-out/manifest.json",
-    2
-   ],
-   [
     "supabase/functions/dlq-alerts/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/pg-net-watchdog/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/reaper-alerts/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/sla-alerts/index.ts",
-    2
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
-    2
-   ],
-   [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    2
-   ],
-   [
-    "src/lib/api/gmaps.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
     2
    ]
   ]

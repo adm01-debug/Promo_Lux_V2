@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c64a6df5a94668211adca61f260855bc539f48b2",
+  "commit": "1209a258223285918d04e536bb9bd218e9f6366f",
   "branch": "main",
-  "data_commit": "2027-01-01T09:23:43-03:00",
+  "data_commit": "2027-01-01T11:41:29-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "1209a25",
+    "data": "2027-01-01",
+    "assunto": "feat(e090): exportacao desligada por padrao e expurgo arquiva antes de apagar (em dia com a main) (#997)"
+   },
    {
     "sha": "c64a6df",
     "data": "2027-01-01",
@@ -126,22 +131,17 @@
     "sha": "9ded574",
     "data": "2026-12-31",
     "assunto": "fix(front): recupera correções de tela que ficaram fora da main (#967)"
-   },
-   {
-    "sha": "4e5de31",
-    "data": "2026-12-31",
-    "assunto": "feat(exportacao): todo download de planilha deixa rastro de quem baixou (E177/E090) (#965)"
    }
   ],
-  "arquivos_mudados_7d": 907,
+  "arquivos_mudados_7d": 913,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1152
+    "mudancas": 1157
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 310
+    "mudancas": 309
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -149,15 +149,15 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 75
+    "mudancas": 77
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 70
+    "mudancas": 71
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 70
+    "mudancas": 71
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2360,
-  "arquivos_codigo": 1466,
-  "linhas_codigo": 231422,
+  "arquivos_total": 2365,
+  "arquivos_codigo": 1469,
+  "linhas_codigo": 231862,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -326,9 +326,9 @@
   "hooks": 136,
   "edge_functions": 79,
   "tabelas": 155,
-  "migrations": 538,
+  "migrations": 539,
   "cron_jobs": 63,
-  "testes": 552,
+  "testes": 554,
   "workflows": 17,
   "scripts": 107,
   "docs_md": 171
@@ -584,7 +584,7 @@
   },
   "src/components": {
    "arquivos": 523,
-   "linhas": 84228
+   "linhas": 84253
   },
   "src/contexts": {
    "arquivos": 10,
@@ -592,15 +592,15 @@
   },
   "src/hooks": {
    "arquivos": 181,
-   "linhas": 22295
+   "linhas": 22300
   },
   "src/integrations": {
    "arquivos": 24,
-   "linhas": 12867
+   "linhas": 12876
   },
   "src/lib": {
-   "arquivos": 182,
-   "linhas": 17898
+   "arquivos": 183,
+   "linhas": 18045
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -612,15 +612,15 @@
   },
   "src/test": {
    "arquivos": 7,
-   "linhas": 326
+   "linhas": 331
   },
   "src/tests": {
    "arquivos": 3,
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 418,
-   "linhas": 67096
+   "arquivos": 420,
+   "linhas": 67345
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -638,7 +638,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 10172
+   "linhas": 10181
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -852,6 +852,7 @@
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
+   "VITE_TELAS_EXPORTACAO_LIBERADAS",
    "VITE_TURNSTILE_SITE_KEY",
    "VITE_VAPID_PUBLIC_KEY"
   ],

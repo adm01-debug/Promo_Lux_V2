@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c64a6df5a9` · branch `main` · 2027-01-01 12:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1209a25822` · branch `main` · 2027-01-01 14:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1448,6 +1448,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `situacao` | `reserva_em_andamento` | compara, escreve | `supabase/functions/campaign-dispatch/envio.ts`<br>`supabase/functions/campaign-dispatch/index.ts` |
 | `email_validation_status` | `invalido` | filtra | `supabase/functions/campaign-enqueue-recipients/index.ts` |
 | `email_validation_status` | `valido` | escreve | `supabase/functions/email-verify/index.ts` |
+| `etapa` | `arquivo` | escreve | `supabase/functions/prune-job-exports/index.ts` |
+| `etapa` | `arquivo-orfao` | escreve | `supabase/functions/prune-job-exports/index.ts` |
 | `current_step` | `enrich` | escreve | `supabase/functions/workflow-engine/execucao.ts` |
 | `current_step` | `ipc_score` | escreve | `supabase/functions/workflow-engine/execucao.ts` |
 | `current_step` | `save` | escreve | `supabase/functions/workflow-engine/execucao.ts` |
@@ -2848,7 +2850,8 @@ _nenhum item encontrado_
 | `API` | `"https://api.pipedrive.com/v1"` | `supabase/functions/pipedrive-sync/pipedrive.ts` |
 | `BUCKET` | `"avatars"` | `supabase/functions/profile-avatar/index.ts` |
 | `MAX_BYTES` | `2` | `supabase/functions/profile-avatar/index.ts` |
-| `BUCKET` | `"job-exports"` | `supabase/functions/prune-job-exports/index.ts` |
+| `BUCKET_ATIVO` | `"job-exports"` | `supabase/functions/prune-job-exports/arquivamento.ts` |
+| `BUCKET_ARQUIVO` | `"job-exports-arquivo"` | `supabase/functions/prune-job-exports/arquivamento.ts` |
 | `LOTE` | `500` | `supabase/functions/prune-job-exports/index.ts` |
 | `FATIA` | `100` | `supabase/functions/prune-job-exports/index.ts` |
 | `PAGINA_LIST` | `1000` | `supabase/functions/prune-job-exports/index.ts` |
@@ -2907,8 +2910,7 @@ _nenhum item encontrado_
 | `GMAPS_API_BASE` | `"https://gmaps.atomicabr.com.br/api/v1"` | `supabase/functions/workflow-engine/execucao.ts` |
 | `LIMIAR_QUALIFICADO_PADRAO` | `60` | `supabase/functions/workflow-engine/execucao.ts` |
 | `DIAS_SEM_REPETIR_EMAIL` | `30` | `supabase/functions/workflow-engine/execucao.ts` |
-| `LOTE_DE_CONSULTA` | `100` | `supabase/functions/workflow-engine/execucao.ts` |
-| … +3 linhas — lista completa em `context.json` | | |
+| … +4 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3553,7 +3555,7 @@ _nenhum item encontrado_
 | Não foi possível desfazer | `src/hooks/useDeals.ts` |
 | Não foi possível remover | `src/hooks/useDeals.ts` |
 | Não foi possível remover a tarefa | `src/hooks/useDeals.ts` |
-| … +234 linhas — lista completa em `context.json` | |
+| … +235 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3597,7 +3599,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4374 testes em 536 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4383 testes em 538 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3899,9 +3901,9 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts` | 6 | validacao de entrada das edge functions · encontra as edge functions · nenhuma funcao critica le o corpo sem validacao · as funcoes criticas existem … |
 | `supabase/functions/_shared/__tests__/webhook-sem-pular-para-rede-interna.test.ts` | 6 | A-007: webhook nao sai para a rede interna nem depois de redirecionar · usa o envelope que revalida cada salto · nao chama fetch cru para a URL do webhook · continua checando a URL cadastrada antes de gastar tentativa … |
 | `supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts` | 6 | gmaps-proxy: trace_id correlacionado · importa o leitor de trace da requisicao · nao gera trace novo ignorando o recebido · usa o trace da requisicao e so gera quando falta … |
+| `supabase/functions/prune-job-exports/__tests__/arquivamento.test.ts` | 6 | copia confirmada devolve o tamanho e guarda o byte no bucket frio · falha ao ler o original nao apaga: devolve erro · falha ao gravar no bucket frio devolve erro (quem chama nao apaga) · copia truncada (tamanho diferente) e recusada … |
 | `supabase/functions/qa-ingest-run/__tests__/idempotencia.test.ts` | 6 | qa-ingest-run: idempotencia da ingestao · grava com a chave natural da execucao · usa upsert com conflito em run_key em vez de insert cego · deduplica chaves repetidas no mesmo corpo … |
-| `supabase/functions/reaper-alerts/__tests__/aviso-organizacao.test.ts` | 6 | reaper-alerts: aviso do sino com a organizacao do admin (E111) · grava o aviso com a organizacao resolvida e pula admin sem organizacao · sla-alerts: aviso do sino com a organizacao do admin (E111) · grava o aviso com a organizacao resolvida e pula admin sem organizacao … |
-| … +236 linhas — lista completa em `context.json` | | |
+| … +238 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4304,4 +4306,4 @@ _nenhum item encontrado_
 | 1024)).toFixed(1)} MB (limite ${MAX_AUDIO_BYTES / (1024 * 1024)} MB)`, | `supabase/functions/_shared/conversation-intel-core.ts` |
 | Aceita tanto o header completo quanto apenas o valor bruto. | `supabase/functions/_shared/cookies.ts` |
 | nenhuma funcao do repositorio deve mais usa-lo. O caminho certo e | `supabase/functions/_shared/cors.ts` |
-| … +377 linhas — lista completa em `context.json` | |
+| … +376 linhas — lista completa em `context.json` | |

@@ -777,6 +777,7 @@
    "src/integrations/supabase/withOrg.ts",
    "src/lib/mensagensDeErro.ts",
    "src/lib/registrarExportacao.ts",
+   "src/lib/registroDeExportacao.ts",
    "src/lib/write-guard.ts"
   ],
   "src/components/lux/SeloVisibilidade.tsx": [
@@ -1161,7 +1162,8 @@
    "src/hooks/useCampaignMessages.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/exportCSV.ts",
-   "src/lib/registrarExportacao.ts"
+   "src/lib/registrarExportacao.ts",
+   "src/lib/registroDeExportacao.ts"
   ],
   "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx": [
    "src/components/lux/DataError.tsx",
@@ -2173,6 +2175,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/hooks/useResilienceComparison.ts",
    "src/lib/csv.ts",
+   "src/lib/registroDeExportacao.ts",
    "src/lib/resilience/compareReport.ts"
   ],
   "src/components/lux/monitoring/ResilienceSimulatorPanel.tsx": [
@@ -2185,6 +2188,7 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useResilienceSimulator.ts",
+   "src/lib/registroDeExportacao.ts",
    "src/lib/resilience/report.ts",
    "src/lib/utils.ts"
   ],
@@ -2301,6 +2305,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/aviso.ts",
    "src/lib/mensagensDeErro.ts",
+   "src/lib/registroDeExportacao.ts",
    "src/lib/sourceQualityReport.ts"
   ],
   "src/components/lux/monitoring/SourceComparisonSummary.tsx": [
@@ -2911,7 +2916,8 @@
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/exportCSV.ts",
-   "src/lib/registrarExportacao.ts"
+   "src/lib/registrarExportacao.ts",
+   "src/lib/registroDeExportacao.ts"
   ],
   "src/hooks/useAuditLogStreams.ts": [
    "src/contexts/active-org-context.ts",
@@ -3553,7 +3559,8 @@
   ],
   "src/lib/exportAnalyticsPDF.ts": [
    "src/integrations/supabase/withOrg.ts",
-   "src/lib/graficosParaPDF.ts"
+   "src/lib/graficosParaPDF.ts",
+   "src/lib/registroDeExportacao.ts"
   ],
   "src/lib/exportAnalyticsXLSX.ts": [
    "src/integrations/supabase/withOrg.ts",
@@ -3561,7 +3568,8 @@
    "src/lib/xlsx.ts"
   ],
   "src/lib/exportCSV.ts": [
-   "src/lib/registrarExportacao.ts"
+   "src/lib/registrarExportacao.ts",
+   "src/lib/registroDeExportacao.ts"
   ],
   "src/lib/exportRLSReport.ts": [
    "src/lib/exportCSV.ts"
@@ -3571,7 +3579,8 @@
   ],
   "src/lib/jobReportCsv.ts": [
    "src/lib/exportCSV.ts",
-   "src/lib/registrarExportacao.ts"
+   "src/lib/registrarExportacao.ts",
+   "src/lib/registroDeExportacao.ts"
   ],
   "src/lib/lusha/departmentMap.ts": [
    "src/lib/lusha/departmentMap.data.ts"
@@ -3618,6 +3627,7 @@
    "src/lib/reportarErroNoNavegador.ts"
   ],
   "src/lib/registroDeExportacao.ts": [
+   "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/consoleDeErro.ts"
@@ -4456,9 +4466,11 @@
   ],
   "supabase/functions/prune-job-exports/index.ts": [
    "supabase/functions/_shared/contrato.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/prune-job-exports/arquivamento.ts",
    "supabase/functions/prune-job-exports/regras.ts",
    "supabase/functions/prune-job-exports/schema.ts"
   ],

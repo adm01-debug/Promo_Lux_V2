@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 538,
+ "migrations": 539,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
@@ -2059,6 +2059,11 @@
   },
   {
    "nome": "job-exports",
+   "criado_em_sql": true,
+   "usado_em": 0
+  },
+  {
+   "nome": "job-exports-arquivo",
    "criado_em_sql": true,
    "usado_em": 0
   }
@@ -13498,6 +13503,27 @@
   },
   "job_exports": {
    "colunas": {
+    "arquivado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "arquivo_bytes": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "arquivo_objeto": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamp with time zone",
      "nn": false,
@@ -13584,6 +13610,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_job_exports_arquivado",
+     "colunas": "created_at",
+     "unico": false
+    },
+    {
      "nome": "idx_job_exports_expiravel",
      "colunas": "created_at",
      "unico": false
@@ -13611,6 +13642,9 @@
    ],
    "criada_em": "20260522200911_96423cf5-4046-4014-8614-32fdce9f43da.sql",
    "colunas_types": {
+    "arquivado_em": "string | null",
+    "arquivo_bytes": "number | null",
+    "arquivo_objeto": "string | null",
     "created_at": "string | null",
     "file_url": "string | null",
     "format": "string",

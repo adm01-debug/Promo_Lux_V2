@@ -412,7 +412,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 78,
+   "usado_por": 79,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -597,7 +597,7 @@
    "hooks_exportados": [
     "useAuditLogExport"
    ],
-   "linhas": 161,
+   "linhas": 166,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [

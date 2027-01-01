@@ -168,7 +168,7 @@
    "modulo": "components/lux",
    "arquivos": 319,
    "testes": 162,
-   "linhas": 63699,
+   "linhas": 63724,
    "itens_menu": [
     "Agente IA",
     "Analytics",
@@ -748,6 +748,7 @@
     "VITE_APP_URL",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
+    "VITE_TELAS_EXPORTACAO_LIBERADAS",
     "VITE_TURNSTILE_SITE_KEY",
     "VITE_VAPID_PUBLIC_KEY"
    ],
@@ -1115,7 +1116,7 @@
    "modulo": "hooks",
    "arquivos": 126,
    "testes": 0,
-   "linhas": 15265,
+   "linhas": 15270,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1838,6 +1839,7 @@
     "VITE_GOOGLE_LOGIN_ENABLED",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
+    "VITE_TELAS_EXPORTACAO_LIBERADAS",
     "VITE_TURNSTILE_SITE_KEY",
     "VITE_VAPID_PUBLIC_KEY"
    ],
@@ -2111,7 +2113,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 3,
    "testes": 21,
-   "linhas": 10744,
+   "linhas": 10753,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2159,7 +2161,7 @@
    "modulo": "lib",
    "arquivos": 78,
    "testes": 9,
-   "linhas": 8385,
+   "linhas": 8457,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2562,6 +2564,7 @@
     "VITE_GOOGLE_LOGIN_ENABLED",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
+    "VITE_TELAS_EXPORTACAO_LIBERADAS",
     "VITE_TURNSTILE_SITE_KEY",
     "VITE_VAPID_PUBLIC_KEY"
    ],
@@ -2631,7 +2634,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 60,
+   "testes": 61,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3490,6 +3493,7 @@
     "VITE_GOOGLE_LOGIN_ENABLED",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
+    "VITE_TELAS_EXPORTACAO_LIBERADAS",
     "VITE_TURNSTILE_SITE_KEY",
     "VITE_VAPID_PUBLIC_KEY"
    ],

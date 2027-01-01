@@ -5681,7 +5681,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 80
+   "arquivos_puxados": 81
   },
   {
    "id": "map",
@@ -5995,7 +5995,7 @@
     "admin",
     "button"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 53
   },
   {
    "id": "recycle-bin",
@@ -6109,7 +6109,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 33
   },
   {
    "id": "scrape-results",
@@ -6205,7 +6205,7 @@
     "button",
     "manager"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 33
   },
   {
    "id": "settings",
@@ -6419,7 +6419,7 @@
     "progressbar",
     "status"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 101
   },
   {
    "id": "stakeholders",

@@ -425,7 +425,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 10172,
+   "linhas": 10181,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1166,7 +1166,7 @@
     "downloadCsv"
    ],
    "export_default": null,
-   "linhas": 51,
+   "linhas": 56,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1652,7 +1652,7 @@
     "exportAnalyticsPDF"
    ],
    "export_default": null,
-   "linhas": 196,
+   "linhas": 201,
    "tabelas": [
     "campaigns",
     "companies",
@@ -1687,7 +1687,7 @@
     "soma"
    ],
    "export_default": null,
-   "linhas": 188,
+   "linhas": 196,
    "tabelas": [
     "campaigns",
     "companies",
@@ -1717,7 +1717,7 @@
     "sanitizeCell"
    ],
    "export_default": null,
-   "linhas": 51,
+   "linhas": 57,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1732,7 +1732,7 @@
     "hooks",
     "lib"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -1939,7 +1939,7 @@
     "montarRelatorioDoJob"
    ],
    "export_default": null,
-   "linhas": 156,
+   "linhas": 164,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2570,23 +2570,30 @@
    "arquivo": "src/lib/registroDeExportacao.ts",
    "camada": "lib",
    "exports": [
+    "AVISO_EXPORTACAO_DESLIGADA",
     "RegistroDeExportacao",
+    "avisarExportacaoDesligada",
+    "exportacaoLiberada",
     "registrarDownload"
    ],
    "export_default": null,
-   "linhas": 46,
+   "linhas": 86,
    "tabelas": [],
    "rpcs": [
     "registrar_exportacao"
    ],
    "edges": [],
-   "env": [],
+   "env": [
+    "VITE_TELAS_EXPORTACAO_LIBERADAS"
+   ],
    "externos": [],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 11,
    "usado_por_modulos": [
+    "components/lux",
+    "hooks",
     "lib"
    ],
    "coberto_por_testes": 1,

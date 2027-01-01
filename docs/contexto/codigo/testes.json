@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 552,
+ "total": 554,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 527
+  "unit": 529
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 483
+   "arquivos": 485
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2870,7 +2870,7 @@
   {
    "arquivo": "src/lib/__tests__/csv.guarda.test.ts",
    "tipo": "unit",
-   "linhas": 72,
+   "linhas": 75,
    "testa": [],
    "casos": 3
   },
@@ -3157,6 +3157,15 @@
     "src/lib/registroDeExportacao.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/lib/__tests__/registroDeExportacao.trava.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/lib/exportCSV.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/lib/__tests__/reportarErro.test.ts",
@@ -3524,7 +3533,7 @@
   {
    "arquivo": "src/test/setup.ts",
    "tipo": "unit",
-   "linhas": 41,
+   "linhas": 46,
    "testa": [],
    "casos": 0
   },
@@ -3557,7 +3566,7 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/_shims/deno-asserts.ts",
    "tipo": "unit",
-   "linhas": 93,
+   "linhas": 97,
    "testa": [],
    "casos": 0
   },
@@ -4890,6 +4899,15 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/prune-job-exports/__tests__/arquivamento.test.ts",
+   "tipo": "unit",
+   "linhas": 121,
+   "testa": [
+    "supabase/functions/prune-job-exports/arquivamento.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/prune-job-exports/__tests__/selecao-de-orfaos.test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -5402,7 +5420,7 @@
   "src/lib/enrichFailureMessages.ts": 1,
   "src/lib/exportAnalyticsPDF.ts": 1,
   "src/lib/exportAnalyticsXLSX.ts": 1,
-  "src/lib/exportCSV.ts": 2,
+  "src/lib/exportCSV.ts": 3,
   "src/lib/geo.ts": 2,
   "src/lib/graficosParaPDF.ts": 1,
   "src/lib/helpContent.ts": 1,
@@ -5591,6 +5609,7 @@
   "supabase/functions/pipedrive-sync/pipedrive.ts": 2,
   "supabase/functions/pipedrive-sync/schema.ts": 1,
   "supabase/functions/profile-avatar/schema.ts": 1,
+  "supabase/functions/prune-job-exports/arquivamento.ts": 1,
   "supabase/functions/prune-job-exports/regras.ts": 1,
   "supabase/functions/prune-job-exports/schema.ts": 1,
   "supabase/functions/public-api/index-constants.ts": 1,

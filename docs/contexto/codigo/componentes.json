@@ -750,7 +750,7 @@
     "CampaignMessagesDrawer"
    ],
    "export_default": null,
-   "linhas": 254,
+   "linhas": 259,
    "dominio": "components/lux",
    "hooks_locais": [
     "useCampaignMessages"
@@ -3152,7 +3152,7 @@
     "ResilienceReport"
    ],
    "export_default": "ResilienceReport",
-   "linhas": 284,
+   "linhas": 289,
    "dominio": "components/lux",
    "hooks_locais": [
     "useResilienceComparison"
@@ -3168,7 +3168,7 @@
     "ResilienceSimulatorPanel"
    ],
    "export_default": null,
-   "linhas": 185,
+   "linhas": 190,
    "dominio": "components/lux",
    "hooks_locais": [
     "useResilienceSimulator"
@@ -3399,7 +3399,7 @@
     "SourceComparisonReport"
    ],
    "export_default": null,
-   "linhas": 173,
+   "linhas": 178,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [],
@@ -4020,7 +4020,7 @@
     "ScrapeResultsView"
    ],
    "export_default": null,
-   "linhas": 588,
+   "linhas": 593,
    "dominio": "components/lux",
    "hooks_locais": [
     "useAuth",

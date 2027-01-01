@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c64a6df5a9` · branch `main` · 2027-01-01 12:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1209a25822` · branch `main` · 2027-01-01 14:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -83,7 +83,7 @@
 | `intent_signals` | Sinal de intencao de compra detectado para uma empresa (vaga, noticia, mudanca de time), com tipo e forca. | 11 colunas | migration |
 | `ip_allowlist` | Faixas de IP (CIDR) liberadas para a organizacao quando o bloqueio por IP esta ligado. | 7 colunas | migration |
 | `ipc_config` | Configuracao do calculo do IPC (perfil de cliente ideal): criterios e pesos. So uma pode estar ativa por organizacao. | 8 colunas | migration |
-| `job_exports` | Pedido de exportacao do resultado de uma raspagem (formato, estado e link do arquivo). | 8 colunas | migration |
+| `job_exports` | Pedido de exportacao do resultado de uma raspagem (formato, estado e link do arquivo). | 11 colunas | migration |
 | `lead_score_models` | Modelo de lead score treinado por organizacao (I2). Pesos aprendidos da diferenca de media entre empresas com deal ganho e perdido. | 13 colunas | migration |
 | `lead_scores` | Nota de lead calculada por stakeholder, com a faixa (tier), os sinais que pesaram e a versao do modelo. | 11 colunas | migration |
 | `login_attempts` | Tentativas de login: quando, e-mail, IP, navegador, meio e resultado (sucesso, falha, bloqueado). O resultado vem das sessoes reais do Auth, nao da tela. | 11 colunas | migration |
@@ -377,6 +377,8 @@ _nenhum item encontrado_
 | status | valor `insert_contacts` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-search-decisors/index.ts` |
 | status | valor `search_done` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-search-decisors/index.ts` |
 | status | valor `expiring_soon` para `health_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/lusha-cookie-health/index.ts` |
+| status | valor `arquivo` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/prune-job-exports/index.ts` |
+| status | valor `arquivo-orfao` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/prune-job-exports/index.ts` |
 | status | valor `save` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/workflow-engine/execucao.ts` |
 | coluna | coluna `phone` usada no código não existe no schema de `profiles` |  |
 | tabela | tabela `org_members` usada no código não existe nas migrations/types do repo | `supabase/functions/rls-tests/index.ts` |
@@ -463,6 +465,7 @@ _nenhum item encontrado_
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/export-scrape-job/index.ts` |
 | dinâmico | 6 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/extension-ingest/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/profile-avatar/index.ts` |
+| dinâmico | 3 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/prune-job-exports/arquivamento.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/prune-job-exports/index.ts` |
 | dinâmico | 5 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/public-api/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/public-api/reports.ts` |
