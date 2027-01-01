@@ -44,7 +44,10 @@ const JOB_GPS_RODANDO = {
 /** Job de mapas que falhou: mostra "Tentar Novamente". */
 const JOB_GPS_FALHOU = { ...JOB_GPS_RODANDO, status: "failed" };
 
-let jobAtual: typeof JOB_LEGADO | typeof JOB_GPS_RODANDO = JOB_LEGADO;
+let jobAtual: Record<string, unknown> = JOB_LEGADO as unknown as Record<
+  string,
+  unknown
+>;
 
 const deleteMock = vi.hoisted(() =>
   vi.fn(() => Promise.resolve({ data: [{ id: "job-1" }], error: null })),
