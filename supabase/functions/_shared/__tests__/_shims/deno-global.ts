@@ -28,6 +28,9 @@ const denoFalso = {
     has: (chave: string) => chave in process.env,
     toObject: () => ({ ...process.env }) as Record<string, string>,
   },
+  // Consulta DNS de nome de domínio: no vitest não há rede; devolve vazio.
+  // (email-verify usa isto só quando `check_mx` é true; nos testes passa false.)
+  resolveDns: async () => [],
   readTextFileSync: (caminho: string | URL) => fs.readFileSync(caminho, "utf8"),
   writeTextFileSync: (caminho: string | URL, dados: string) =>
     fs.writeFileSync(caminho, dados),
