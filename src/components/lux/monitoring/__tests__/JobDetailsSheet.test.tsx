@@ -62,12 +62,13 @@ const updateMock = vi.hoisted(() =>
   })),
 );
 const cancelJobMock = vi.hoisted(() => vi.fn(() => Promise.resolve()));
+const retryJobMock = vi.hoisted(() => vi.fn(() => Promise.resolve()));
 const invokeMock = vi.hoisted(() =>
   vi.fn(() => Promise.resolve({ data: null, error: null })),
 );
 
 vi.mock("@/lib/api/gmaps", () => ({
-  gmapsApi: { cancelJob: cancelJobMock },
+  gmapsApi: { cancelJob: cancelJobMock, retryJob: retryJobMock },
 }));
 
 vi.mock("@/integrations/supabase/withOrg", () => ({
@@ -124,6 +125,7 @@ beforeEach(() => {
   insertMock.mockClear();
   updateMock.mockClear();
   cancelJobMock.mockClear();
+  retryJobMock.mockClear();
   invokeMock.mockClear();
   jobAtual = JOB_LEGADO;
 });
@@ -186,8 +188,24 @@ describe("JobDetailsSheet — cancelar e tentar de novo (E039 / A-087)", () => {
     expect(updateMock).not.toHaveBeenCalled();
   });
 
-  it("tentar de novo cria item na fila que o worker consome", async () => {
+  it("tentar de novo com external_id pede o reenfileiramento ao servidor", async () => {
     jobAtual = JOB_GPS_FALHOU;
+    renderizar(
+      <JobDetailsSheet jobId="job-gps" open onOpenChange={() => {}} />,
+    );
+
+    fireEvent.click(
+      await screen.findByRole("button", { name: /Tentar Novamente \(Geral\)/ }),
+    );
+
+    // E038: quem reenfileira e o servidor; a tela nao escreve na fila nem no job.
+    await waitFor(() => expect(retryJobMock).toHaveBeenCalledWith("job-gps"));
+    expect(insertMock).not.toHaveBeenCalled();
+    expect(updateMock).not.toHaveBeenCalled();
+  });
+
+  it("tentar de novo sem external_id cria item na fila que o worker consome", async () => {
+    jobAtual = { ...JOB_GPS_FALHOU, external_id: null };
     renderizar(
       <JobDetailsSheet jobId="job-gps" open onOpenChange={() => {}} />,
     );
