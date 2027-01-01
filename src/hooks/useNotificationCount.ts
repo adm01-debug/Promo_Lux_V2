@@ -43,7 +43,7 @@ export const useNotificationCount = (erroDeContagem?: (indisponivel: boolean) =>
         supabase.removeChannel(channel);
       };
     } catch (err) {
-      avisarNoConsole("realtime", "[useNotificationCount] canal de notificações indisponível:", err);
+      avisarNoConsole("error", "[useNotificationCount] canal de notificações indisponível:", err);
       return undefined;
     }
   }, [isDemoMode, queryClient, userId]);

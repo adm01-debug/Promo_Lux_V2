@@ -36,6 +36,9 @@ type PassoEnviado = { id: string; type: string; label: string; config: Record<st
  */
 async function abrirWorkflows(page: Page, opcoes: { travado?: boolean } = {}) {
   const enviados: PassoEnviado[][] = [];
+  page.on("requestfailed", (r) => console.log("[wf:reqfail]", r.method(), r.url().slice(0, 150), r.failure()?.errorText));
+  page.on("console", (m) => { if (m.type() === "error") console.log("[wf:console]", m.text().slice(0, 220)); });
+  page.on("response", (r) => { if (r.status() >= 400) console.log("[wf:resp]", r.status(), r.url().slice(0, 150)); });
   await page.addInitScript((org) => {
     localStorage.setItem("lux:active-org", org);
   }, E2E_ORG_ID);
@@ -59,6 +62,21 @@ async function abrirWorkflows(page: Page, opcoes: { travado?: boolean } = {}) {
       const u = new URL(req.url());
       if (u.pathname.startsWith("/auth/v1/")) {
         return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ id: "00000000-0000-4000-8000-0000000000aa", aud: "authenticated", role: "authenticated", email: "e2e@exemplo.test", app_metadata: {}, user_metadata: {}, factors: [], created_at: new Date().toISOString() }) });
+      }
+      if (u.pathname.endsWith("/rest/v1/organization_members")) {
+        const linhas = [
+          {
+            id: "m-1",
+            user_id: "00000000-0000-4000-8000-0000000000aa",
+            organization_id: E2E_ORG_ID,
+            role: "admin",
+            created_at: "2026-12-01T00:00:00.000Z",
+            scim_active: true,
+            organizations: { id: E2E_ORG_ID, name: "Org E2E", slug: "org-e2e", owner_id: "00000000-0000-4000-8000-0000000000aa" },
+          },
+        ];
+        const um = req.headers()["accept"]?.includes("vnd.pgrst.object");
+        return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(um ? linhas[0] : linhas) });
       }
       return route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
     });
