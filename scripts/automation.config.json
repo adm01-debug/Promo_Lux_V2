@@ -359,6 +359,21 @@
       "reason": "Etapa 023 (seguimento): guard de grants de tabela do anon. Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-check-anon-policies",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-anon-policies.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-anon-policies.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "E171: guard de policies de RLS que liberam leitura para o anon (SELECT/ALL TO anon ou TO public USING true) em public. Roda no loop das travas do banco descartavel em .github/workflows/ci.yml. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-909977c776e6adf1",
       "kind": "legacy",
       "files": [

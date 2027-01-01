@@ -27,6 +27,7 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **Travas de RLS e E2E passam a barrar PR (E171)**: policy de leitura aberta para `anon` (ou `TO public USING (true)`) reprova o job `Database Guards` pelo novo `check-anon-policies.sh`, e o job `E2E (Playwright)` passa a rodar em toda PR que nao seja so documentacao.
 - **Sino conta todas as não lidas**: o contador trocava o número real por 100 quando havia mais de 100 notificações não lidas (aria-label "100 não lidas" com 193); passa a usar contagem exata e a barra móvel reutiliza o mesmo hook do Header (E393). PR #1009.
 - fix(e393): contador do sino reage na hora ao canal privado de notificacoes (sem esperar o polling de 30s)
 - **Avisos das rotinas de alerta chegam ao administrador (E111)**: `dlq-alerts`, `reaper-alerts`, `sla-alerts` e `pg-net-watchdog` gravavam a notificacao sem `organization_id` (NOT NULL, default dependia de `auth.uid()`, nulo no cron) e o INSERT abortava em silencio; agora levam a organizacao do admin. PR #1000.

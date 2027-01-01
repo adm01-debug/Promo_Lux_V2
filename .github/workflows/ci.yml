@@ -125,8 +125,10 @@ jobs:
         id: escopo
         uses: ./.github/actions/escopo
         with:
-          dispensa: '^docs/|^supabase/migrations/|\.md$'
-          prova: e2e
+          # E171: migration pode quebrar a interface (policy nova, coluna,
+          # trigger) e o E2E tem que rodar. So docs e markdown dispensam.
+          dispensa: '^docs/|\.md$'
+          exige: '.*'
 
       - name: Setup Node
         if: steps.escopo.outputs.rodar == 'true'
@@ -560,7 +562,6 @@ jobs:
         env:
           SUPABASE_DB_URL: ${{ steps.alvo.outputs.url }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
-        continue-on-error: ${{ env.TRAVAS_SO_AVISAM == 'true' }}
         run: bash scripts/check-view-security-definer.sh
 
       # A-130: os passos acima leem producao, que so recebe a migration depois do
@@ -571,7 +572,6 @@ jobs:
       - name: A PR mexe em migration?
         id: migrations
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
-        continue-on-error: ${{ env.TRAVAS_SO_AVISAM == 'true' }}
         run: |
           set -euo pipefail
           mudou="$(git diff --name-only HEAD^1 HEAD -- supabase/migrations/)"
@@ -581,19 +581,16 @@ jobs:
 
       - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
         if: ${{ !cancelled() && steps.migrations.outputs.mudou == 'true' }}
-        continue-on-error: ${{ env.TRAVAS_SO_AVISAM == 'true' }}
         with:
           version: v3.1.0
 
       - name: Travas nas migrations da PR (banco descartavel)
         if: ${{ !cancelled() && steps.migrations.outputs.mudou == 'true' }}
-        continue-on-error: ${{ env.TRAVAS_SO_AVISAM == 'true' }}
         env:
           SUPABASE_DB_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
         run: |
           set -euo pipefail
           nivel=error
-          if [ "$TRAVAS_SO_AVISAM" = "true" ]; then nivel=warning; fi
           # O passo "Alvo" pode ter deixado a imagem de replay na porta 54322.
           docker rm -f db-replay >/dev/null 2>&1 || true
           if ! { supabase db start && supabase migration up --local; }; then
@@ -601,7 +598,7 @@ jobs:
             exit 1
           fi
           falhas=""
-          for guarda in check-function-grants check-anon-grants-view check-anon-grants \
+          for guarda in check-function-grants check-anon-grants-view check-anon-grants check-anon-policies \
             check-auth-grants check-audit-triggers check-security-definer \
             check-queue-kind-coverage check-view-security-definer; do
             echo "::group::$guarda"
