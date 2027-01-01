@@ -166,4 +166,20 @@ describe("WorkflowCard", () => {
     renderCard(<WorkflowCard {...defaultProps} isExpanded={true} canEdit={false} />);
     expect(screen.queryByText("Disparar quando:")).not.toBeInTheDocument();
   });
+
+  it("avisa que o e-mail vai falhar só com passo de e-mail e sem conta", () => {
+    const comEmail = {
+      ...mockWorkflow,
+      steps: [{ id: "s1", type: "email", label: "Escrever" }],
+    } as unknown as Workflow;
+    const aviso = /passo de e-mail vai falhar/;
+    const { unmount } = renderCard(<WorkflowCard {...defaultProps} workflow={comEmail} semContaDeEmail />);
+    expect(screen.getByText(aviso)).toBeInTheDocument();
+    unmount();
+    const semPasso = renderCard(<WorkflowCard {...defaultProps} semContaDeEmail />);
+    expect(screen.queryByText(aviso)).toBeNull();
+    semPasso.unmount();
+    renderCard(<WorkflowCard {...defaultProps} workflow={comEmail} />);
+    expect(screen.queryByText(aviso)).toBeNull();
+  });
 });

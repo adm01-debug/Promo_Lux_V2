@@ -1,6 +1,5 @@
 import { useState, useMemo, forwardRef } from "react";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch, Building } from "lucide-react";
+import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
 import { getScoreRange, getCity, LIFECYCLE_STAGES, type ScoreRange, type FacetItem } from "./company-filters-utils";
@@ -93,12 +92,6 @@ export interface CompanyFiltersState {
    * desta mudanca continue valendo.
    */
   onlyFavorites?: boolean;
-  /**
-   * E101 / G02-D8: empresa sem CNPJ não entra na rotina de reenriquecimento
-   * (ela exige 14 dígitos). Sem esta lista, essas empresas ficavam esquecidas
-   * porque ninguém via quais eram.
-   */
-  onlyMissingCnpj?: boolean;
   selectedSectors: Set<string>;
   selectedLocations: Set<string>;
   selectedSources: Set<string>;
@@ -106,6 +99,14 @@ export interface CompanyFiltersState {
   selectedScores: Set<ScoreRange>;
   /** Item 29: estagio do ciclo de vida (lead, mql, sql…). */
   selectedStages?: Set<string>;
+  /**
+   * E101 (G02-D8): empresa sem CNPJ de 14 digitos nao entra na rodizio de
+   * carteira nem no enriquecimento do CNPJ. Este filtro existe para a lista
+   * dessas empresas ser encontrável - sem ele, "sem CNPJ" só se descobre
+   * abrindo ficha por ficha. Opcional para que filtro salvo antes continue
+   * valendo.
+   */
+  onlyWithoutCnpj?: boolean;
 }
 
 interface CompanyFiltersProps {
@@ -117,7 +118,7 @@ interface CompanyFiltersProps {
   onToggleStatus: (val: string) => void;
   onToggleScore: (val: string) => void;
   onClearAll: () => void;
-  companies?: { sector: string; location: string; source: string; enriched: boolean; ipcScore: number; lifecycleStage?: string | null }[];
+  companies?: { sector: string; location: string; source: string; enriched: boolean; ipcScore: number; lifecycleStage?: string | null; cnpj?: string | null }[];
   /**
    * A-106: contagens exatas vindas do banco. Quando vêm, mandam nelas; sem elas
    * (modo demonstração e testes) as contagens saem das linhas de `companies`.
@@ -146,7 +147,6 @@ export const CompanyFilters = ({
   onToggleFavorites,
   onToggleMissingCnpj,
 }: CompanyFiltersProps) => {
-  const isMobile = useIsMobile();
   const [mobileExpanded, setMobileExpanded] = useState(false);
   const totalActiveFilters =
     filters.selectedSectors.size +
@@ -154,7 +154,8 @@ export const CompanyFilters = ({
     filters.selectedSources.size +
     filters.selectedStatus.size +
     filters.selectedScores.size +
-    (filters.selectedStages?.size ?? 0);
+    (filters.selectedStages?.size ?? 0) +
+    (filters.onlyWithoutCnpj ? 1 : 0);
 
   const sectorFacets: FacetItem[] = useMemo(() => {
     if (contagens) return comoFacetas(contagens.setores);
@@ -272,22 +273,23 @@ export const CompanyFilters = ({
             )}
           </button>
         )}
+        {/* E101: lista de trabalho para completar o CNPJ. Sem este atalho a
+            empresa fica fora do rodizio de carteira sem ninguem notar. */}
         {onToggleMissingCnpj && (
           <button
             type="button"
             onClick={onToggleMissingCnpj}
-            aria-pressed={filters.onlyMissingCnpj === true}
+            aria-pressed={filters.onlyWithoutCnpj === true}
             className={`w-full flex items-center justify-between py-2 text-xs transition-colors ${
-              filters.onlyMissingCnpj ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              filters.onlyWithoutCnpj ? "text-primary" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <span className="flex items-center gap-1.5">
-              <Building className="h-3 w-3" />
-              Empresas sem CNPJ
+              Sem CNPJ
             </span>
-            {filters.onlyMissingCnpj && (
-              <span className="text-[9px] bg-primary/20 text-primary rounded-full px-1.5 py-0.5 font-bold">1</span>
-            )}
+            <span className="text-[9px] text-muted-foreground">
+              {contagens?.semCnpj ?? companies.filter((c) => !c.cnpj).length}
+            </span>
           </button>
         )}
         <FacetGroup title="Fonte" items={sourceFacets} selected={filters.selectedSources} onToggle={onToggleSource} />
@@ -301,7 +303,7 @@ export const CompanyFilters = ({
         <div className="flex items-center justify-between mb-3">
           <button
             className="text-xs font-semibold text-foreground flex items-center gap-1.5 lg:cursor-default"
-            onClick={() => isMobile && setMobileExpanded(!mobileExpanded)}
+            onClick={() => setMobileExpanded(!mobileExpanded)}
           >
             <Filter className="h-3.5 w-3.5 text-primary" /> Filtros
             {totalActiveFilters > 0 && (
@@ -309,9 +311,7 @@ export const CompanyFilters = ({
                 {totalActiveFilters}
               </span>
             )}
-            {isMobile && (
-              mobileExpanded ? <ChevronUp className="h-3.5 w-3.5 text-muted-foreground" /> : <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
-            )}
+            {mobileExpanded ? <ChevronUp className="h-3.5 w-3.5 text-muted-foreground lg:hidden" /> : <ChevronDown className="h-3.5 w-3.5 text-muted-foreground lg:hidden" />}
           </button>
           {totalActiveFilters > 0 && (
             <button onClick={onClearAll} className="text-[10px] text-primary hover:underline flex items-center gap-0.5">
@@ -320,12 +320,12 @@ export const CompanyFilters = ({
           )}
         </div>
 
-        {/* Desktop: always show. Mobile: collapsible */}
+        {/* A partir de 1024 px: sempre visível. Abaixo disso: recolhível */}
         <div className="hidden lg:block">
           {filterContent}
         </div>
         <AnimatePresence>
-          {isMobile && mobileExpanded && (
+          {mobileExpanded && (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}

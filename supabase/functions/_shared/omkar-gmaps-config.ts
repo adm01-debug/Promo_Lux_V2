@@ -141,6 +141,9 @@ function toCoordinates(lat: unknown, lon: unknown, warnings: string[]): string {
   const latN = toFiniteNumber(lat);
   const lonN = toFiniteNumber(lon);
   if (latN === null || lonN === null) return "";
+  // 0,0 e o valor padrao que o motor antigo mandava: para o provedor e uma
+  // coordenada valida no Golfo da Guine e a busca trazia firma de la.
+  if (latN === 0 && lonN === 0) return "";
   if (latN < -90 || latN > 90 || lonN < -180 || lonN > 180) {
     warnings.push("coordinates_out_of_range_ignored");
     return "";

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { getSeniority, getScoreGradient, getInitials } from "./stakeholder-utils";
 import { Flame, Snowflake, ThermometerSun } from "lucide-react";
 import { tecladoComoBotao } from "@/lib/tecladoDeBotao";
+import { ContactHistory } from "./ContactHistory";
 
 interface Stakeholder {
   id: string;
@@ -36,8 +37,6 @@ interface StakeholderCardProps {
   leadScore?: LeadScore;
   /** Abre a edição de contato/tags/anotações. Sem ele o botão não aparece. */
   onEdit?: (stakeholder: Stakeholder) => void;
-  /** Histórico do contato (G02-B3), mostrado abaixo do cartão aberto. */
-  historico?: React.ReactNode;
 }
 
 const TIER_BADGE: Record<LeadScore["tier"], { icon: React.ElementType; label: string; className: string }> = {
@@ -46,7 +45,7 @@ const TIER_BADGE: Record<LeadScore["tier"], { icon: React.ElementType; label: st
   cold: { icon: Snowflake, label: "Frio", className: "bg-secondary/60 text-muted-foreground border-border/50" },
 };
 
-export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail, onToggleExpand, onCopyEmail, leadScore, onEdit, historico }: StakeholderCardProps) => {
+export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail, onToggleExpand, onCopyEmail, leadScore, onEdit }: StakeholderCardProps) => {
   const sen = getSeniority(s.seniority);
   const score = s.confidence_score || 0;
   const tier = leadScore ? TIER_BADGE[leadScore.tier] : null;
@@ -171,7 +170,10 @@ export const StakeholderCard = ({ stakeholder: s, index, isExpanded, copiedEmail
         </div>
       )}
 
-      {isExpanded && historico}
+      {/* E100: o historico so entra na arvore quando o cartao esta aberto - a
+          lista de contatos pode ter centenas de cartoes e cada gaveta monta
+          proprio hook. */}
+      {isExpanded && <ContactHistory stakeholderId={s.id} email={s.email} aberto />}
     </motion.div>
   );
 };

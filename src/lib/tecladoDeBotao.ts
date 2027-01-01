@@ -9,6 +9,8 @@ import type { KeyboardEvent } from "react";
  */
 export function tecladoComoBotao(acao: () => void) {
   return (evento: KeyboardEvent<HTMLElement>) => {
+    // Tecla num controle de dentro (botão, caixa de seleção) é dele, não do bloco.
+    if (evento.target !== evento.currentTarget) return;
     if (
       evento.key !== "Enter" &&
       evento.key !== " " &&

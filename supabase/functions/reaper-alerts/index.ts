@@ -8,6 +8,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 type ReaperRun = {
   ran_at: string;
@@ -147,8 +148,17 @@ Deno.serve(async (req) => {
           : `O reaper não executa há mais de ${s.no_run_hours}h (última: ${lastRunAt ?? "nunca"}).`;
 
       for (const user_id of uniqueUsers) {
+        // A-032: `notifications.organization_id` e NOT NULL e o padrao depende
+        // de `auth.uid()`, que e nulo no cron; sem a organizacao do admin o
+        // INSERT abortava e o aviso nunca chegava.
+        const { data: organizationId } = await supa.rpc(
+          "organizacao_para_aviso",
+          { _user_id: user_id },
+        );
+        if (!organizationId) continue;
         await supa.from("notifications").insert({
           user_id,
+          organization_id: organizationId,
           type: "system",
           title,
           message,
@@ -201,6 +211,7 @@ Deno.serve(async (req) => {
       last_run_at: lastRunAt,
     });
   } catch (e) {
+    logErro("reaper-alerts", "consulta_falhou", { detalheInterno: (e as Error).message }, req);
     return respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",

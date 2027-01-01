@@ -1,10 +1,17 @@
 # Levantamentos 055 e 057 — o que medir e como
 
-**Estado: NÃO VERIFICADO em produção.** A sessão que escreveu este documento não
-teve acesso ao banco oficial `pttzwlbidamibjssqiqb` (sem MCP de SQL, sem Docker,
-sem rede para o Postgres). Nenhum número abaixo foi coletado — o que está
-entregue são as **consultas versionadas** que produzem os números e a decisão que
-cada um destrava. Quem rodar preenche as tabelas e o dono decide.
+**Estado: MEDIDO em produção em 2026-12-31, 13:01 UTC**, no banco oficial
+`pttzwlbidamibjssqiqb`, pelo MCP de leitura (papel `mcp_leitor`,
+`default_transaction_read_only = on`, `rolbypassrls = true`: a RLS não esconde
+linhas da contagem). Nenhuma escrita.
+
+- **055: nada a limpar.** 168 jobs com `external_id`, todos com `trace_id` e
+  `keywords`; nenhum tem cara de importado. O banco tem uma organização só.
+- **057: nada acumulado.** `webhook_deliveries` está vazia e não há webhook
+  cadastrado. A pergunta sobre descartar entregas antigas perde o objeto.
+
+Limite: a medição mostra o que existe hoje. O job mais antigo é de 2026-12-09;
+registro apagado antes disso não aparece.
 
 Rodar ambas em **somente leitura**, com `SUPABASE_DB_URL` do projeto oficial:
 
@@ -17,7 +24,7 @@ psql "$SUPABASE_DB_URL" -f scripts/sql/levantamento-057-entregas-webhook.sql
 
 > **Atualização de 2026-12-27:** o agendamento citado na etapa 057 já existe (rotina `webhook-dispatcher-1min`,
 > ativa no retrato `docs/contexto/supabase/cron.md` da branch `contexto`), então a pergunta "antes de ligar"
-> ficou para trás. As tabelas abaixo continuam sem valor: exigem leitura em produção, não feita.
+> ficou para trás. As tabelas abaixo foram preenchidas em 2026-12-31.
 
 ---
 
@@ -58,11 +65,11 @@ reportados em colunas separadas para o dono ver divergência em vez de um númer
 
 | Métrica | Valor |
 | --- | --- |
-| Jobs com `external_id` (gmaps) | _a medir_ |
-| Suspeitos pelos dois sinais | _a medir_ |
-| Organizações afetadas | _a medir_ |
-| `external_id` em mais de uma organização | _a medir_ |
-| Empresas vinculadas a jobs suspeitos | _a medir_ |
+| Jobs com `external_id` (gmaps) | 168 |
+| Suspeitos pelos dois sinais | 0 |
+| Organizações afetadas | 0 (168 jobs em 1 organização, nenhum suspeito) |
+| `external_id` em mais de uma organização | 0 |
+| Empresas vinculadas a jobs suspeitos | 0 |
 
 **Nenhuma escrita.** A etapa é de levantamento: o que fazer com os registros é
 decisão do dono, em etapa própria.
@@ -108,18 +115,20 @@ visível.
 
 | Métrica | Valor |
 | --- | --- |
-| A entregar no primeiro ciclo (`pending` + `retrying`) | _a medir_ |
-| Mais velhas que 7 dias | _a medir_ |
-| Mais velhas que 30 dias | _a medir_ |
-| Endpoints que receberiam | _a medir_ |
-| Data da mais antiga | _a medir_ |
-| Entregas com `delivered_at` preenchido | _a medir_ |
+| A entregar no primeiro ciclo (`pending` + `retrying`) | 0 |
+| Mais velhas que 7 dias | 0 |
+| Mais velhas que 30 dias | 0 |
+| Endpoints que receberiam | 0 |
+| Data da mais antiga | não há |
+| Entregas com `delivered_at` preenchido | 0 (tabela vazia) |
 
 **Nenhuma escrita.**
 
 ---
 
 ## Estado da execucao em 2026-01-02
+
+> Superado em 2026-12-31: as tabelas acima foram preenchidas. Mantido como histórico.
 
 As duas tabelas acima continuam sem valor preenchido, e a razao e operacional, nao
 descuido. Registrado aqui para que a proxima sessao nao repita a tentativa do

@@ -37,19 +37,41 @@
   },
   "registrations": [
     {
+      "id": "legacy-check-e2e-specs-com-executor",
+      "kind": "legacy",
+      "files": ["scripts/check-e2e-specs-com-executor.sh"],
+      "manual": ["bash", "scripts/check-e2e-specs-com-executor.sh"],
+      "triggers": ["manual"],
+      "reason": "Guarda E165/I07-37: toda spec de e2e precisa de executor. Chamado por .github/workflows/ci.yml (linha 319); o dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-seed-e2e-local",
       "kind": "legacy",
-      "files": ["scripts/ci/seed-e2e-local.mjs"],
-      "manual": ["node", "scripts/ci/seed-e2e-local.mjs"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/ci/seed-e2e-local.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/seed-e2e-local.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Semente do Supabase local das suites E2E, chamada por edge-tests-daily.yml; o dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-check-view-security-definer",
       "kind": "legacy",
-      "files": ["scripts/check-view-security-definer.sh"],
-      "manual": ["bash", "scripts/check-view-security-definer.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-view-security-definer.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-view-security-definer.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Guarda de banco chamada direto pelos workflows do repositorio; o dispatcher nao executa esta operacao."
     },
     {
@@ -294,9 +316,16 @@
     {
       "id": "legacy-check-actions-pinned",
       "kind": "legacy",
-      "files": ["scripts/check-actions-pinned.sh"],
-      "manual": ["bash", "scripts/check-actions-pinned.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-actions-pinned.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-actions-pinned.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "E128 (A-150): reprova `uses:` de terceiro sem SHA de 40 caracteres; referência literal: .github/workflows/ci.yml (job Security Scan). O dispatcher não executa esta operação."
     },
     {
@@ -508,6 +537,21 @@
         "manual"
       ],
       "reason": "Remove do projeto as edge functions listadas em supabase/functions/retired.txt (o deploy roda sem --prune, então o repo não é a fonte do que está publicado). Roda no workflow functions-retirement.yml, no Environment production. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "fn-boot",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-functions-boot.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-functions-boot.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Chama cada edge function em produção com OPTIONS (sem chave, só leitura) e falha com o nome da que não inicia. Roda no fim do workflow edge-functions-deploy.yml e todo dia no production-smoke.yml. O dispatcher não executa esta operação."
     },
     {
       "id": "fn-orphans",
@@ -1277,18 +1321,48 @@
     {
       "id": "legacy-check-metas-ranking",
       "kind": "legacy",
-      "files": ["scripts/check-metas-ranking.sh"],
-      "manual": ["bash", "scripts/check-metas-ranking.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-metas-ranking.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-metas-ranking.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Guarda de comportamento de metas e ranking (A-125) para banco local; na CI o SQL scripts/sql/check-metas-ranking.sql roda pelo \\ir no fim de scripts/sql/check-auth-gates.sql. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-check-funil",
       "kind": "legacy",
-      "files": ["scripts/check-funil.sh"],
-      "manual": ["bash", "scripts/check-funil.sh"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/check-funil.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/check-funil.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Guarda de comportamento das regras do funil (Q04-J5) para banco local; na CI o SQL scripts/sql/check-funil.sql roda pelo \\ir no fim de scripts/sql/check-auth-gates.sql. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-perfil-ideal",
+      "kind": "legacy",
+      "files": ["scripts/check-perfil-ideal.sh"],
+      "manual": ["bash", "scripts/check-perfil-ideal.sh"],
+      "triggers": ["manual"],
+      "reason": "Guarda de comportamento do perfil ideal e do limite de lead qualificado (E167) para banco local, com o SQL em scripts/sql/check-perfil-ideal.sql; nenhum workflow o executa ainda. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-rastreio-campanha",
+      "kind": "legacy",
+      "files": ["scripts/check-rastreio-campanha.sh"],
+      "manual": ["bash", "scripts/check-rastreio-campanha.sh"],
+      "triggers": ["manual"],
+      "reason": "Guarda de comportamento da abertura de e-mail e do fim de campanha (E168) para banco local, com o SQL em scripts/sql/check-rastreio-campanha.sql; nenhum workflow o executa ainda. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-check-changelog",
@@ -1319,6 +1393,21 @@
         "manual"
       ],
       "reason": "Guarda da E098 (A-110): executado pelo job quality-gate de .github/workflows/ci.yml em toda PR. Roda fora do dispatcher, como os demais scripts chamados direto por workflow. O script so tem efeito dentro de PR (compara com origin/main), por isso nao entra em push de main nem no agendamento."
+    },
+    {
+      "id": "legacy-orgless-tables-e022",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-orgless-tables.sh"
+      ],
+      "manual": [
+        "sh",
+        "scripts/check-orgless-tables.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guard da E022/A-024: reprova tabela publica sem organization_id fora da baseline. Referencia literal: .github/workflows/ci.yml."
     }
   ],
   "ci": [

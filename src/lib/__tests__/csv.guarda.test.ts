@@ -28,6 +28,9 @@ const IGNORAR = new Set([
 /** Arquivos que só recebem upload / copiam bytes — não montam célula. */
 const SO_RECEBE_UPLOAD = new Set([
   "src/components/lux/companies/ImportCompaniesDialog.tsx",
+  // E090: copia bytes de um objeto ja pronto (bucket ativo -> bucket frio),
+  // nao monta celula nem gera CSV.
+  "supabase/functions/prune-job-exports/arquivamento.ts",
 ]);
 
 /** Helpers que já neutralizam fórmula internamente. */

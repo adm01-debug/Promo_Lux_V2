@@ -7,6 +7,7 @@ import {
   calcularAtribuicao,
   calcularAtribuicaoPorCanal,
   canalDaAtividade,
+  toquesDeMensagem,
   type ModeloAtribuicao,
   type NegocioFechado,
   type Toque,
@@ -19,10 +20,40 @@ import {
  * (ligacao, reuniao, LinkedIn e e-mail), alem
  * dos negocios fechados como ganhos (`deal_stages.type = 'won'`).
  *
- * `message_logs` ainda nao tem `deal_id`/`company_id`, entao mensagem de
- * WhatsApp/SMS nao entra como toque; o canal `mensagem` ja existe na lib e
- * passa a contar assim que a coluna for criada.
+ * `message_logs` nao tem `company_id`: a mensagem de WhatsApp/SMS chega a
+ * empresa pelo telefone dela ou de um contato (`toquesDeMensagem`).
  */
+
+/** Filtro `in` com milhares de ids estoura o tamanho da URL. */
+const LOTE_DE_IDS = 200;
+
+async function telefonesDasEmpresas(orgId: string, ids: string[]) {
+  const telefones: { companyId: string | null; telefone: string | null }[] = [];
+  for (let i = 0; i < ids.length; i += LOTE_DE_IDS) {
+    const lote = ids.slice(i, i + LOTE_DE_IDS);
+    const [empresas, contatos] = await Promise.all([
+      supabase
+        .from("companies")
+        .select("id, phone")
+        .eq("organization_id", orgId)
+        .in("id", lote)
+        .not("phone", "is", null),
+      supabase
+        .from("stakeholders")
+        .select("company_id, phone")
+        .eq("organization_id", orgId)
+        .in("company_id", lote)
+        .is("deleted_at", null)
+        .not("phone", "is", null),
+    ]);
+    if (empresas.error) throw empresas.error;
+    if (contatos.error) throw contatos.error;
+    for (const e of empresas.data ?? []) telefones.push({ companyId: e.id, telefone: e.phone });
+    for (const c of contatos.data ?? []) telefones.push({ companyId: c.company_id, telefone: c.phone });
+  }
+  return telefones;
+}
+
 export function useAtribuicao(modelo: ModeloAtribuicao) {
   const { isDemoMode } = useDemo();
   const { activeOrgId } = useActiveOrganization();
@@ -64,7 +95,7 @@ export function useAtribuicao(modelo: ModeloAtribuicao) {
       if (etapasRes.error) throw etapasRes.error;
       const ganhas = (etapasRes.data ?? []).map((e) => e.id);
 
-      const [dealsRes, recipientesRes, campanhasRes, atividadesRes] = await Promise.all([
+      const [dealsRes, recipientesRes, campanhasRes, atividadesRes, mensagensRes] = await Promise.all([
         ganhas.length
           ? supabase
               .from("deals")
@@ -87,12 +118,19 @@ export function useAtribuicao(modelo: ModeloAtribuicao) {
           .eq("organization_id", activeOrgId)
           .in("type", ["call", "meeting", "linkedin", "email"])
           .limit(20000),
-
+        supabase
+          .from("message_logs")
+          .select("id, channel, to_number, sent_at")
+          .eq("organization_id", activeOrgId)
+          .in("status", ["sent", "delivered"])
+          .not("sent_at", "is", null)
+          .limit(20000),
       ]);
       if (dealsRes.error) throw dealsRes.error;
       if (recipientesRes.error) throw recipientesRes.error;
       if (campanhasRes.error) throw campanhasRes.error;
       if (atividadesRes.error) throw atividadesRes.error;
+      if (mensagensRes.error) throw mensagensRes.error;
 
       const nomeDaCampanha = new Map<string, string>();
       for (const c of campanhasRes.data ?? []) nomeDaCampanha.set(c.id, c.name);
@@ -118,12 +156,23 @@ export function useAtribuicao(modelo: ModeloAtribuicao) {
 
       const resultado = calcularAtribuicao(toques, negocios, modelo);
 
-      // E104: toques de canal a partir das atividades e das mensagens.
+      // E104: toques de canal a partir das campanhas, atividades e mensagens.
       const empresaDoDeal = new Map<string, string>();
       for (const d of dealsRes.data ?? []) {
         if (d.company_id) empresaDoDeal.set(d.id, d.company_id);
       }
-      const toquesDeCanal: Toque[] = [];
+      const toquesDeCanal: Toque[] = toques.map((c) => ({
+        companyId: c.companyId,
+        origemId: c.campaignId,
+        nome: c.campanha,
+        em: c.em,
+        canal: "campanha",
+      }));
+      const mensagens = mensagensRes.data ?? [];
+      if (mensagens.length > 0) {
+        const empresas = [...new Set(empresaDoDeal.values())];
+        toquesDeCanal.push(...toquesDeMensagem(mensagens, await telefonesDasEmpresas(activeOrgId, empresas)));
+      }
       for (const a of atividadesRes.data ?? []) {
         const canal = canalDaAtividade(a.type);
         if (!canal || !a.deal_id || !a.created_at) continue;

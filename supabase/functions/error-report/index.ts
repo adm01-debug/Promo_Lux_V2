@@ -5,6 +5,8 @@ import { corsPara } from "../_shared/cors.ts";
 import { respostaJsonInvalido, validarValor } from "../_shared/contrato.ts";
 import { CorpoErroDeCliente, MAX_UA } from "./schema.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
+import { limparDadoPessoal } from "../_shared/dado-pessoal.ts";
 
 /**
  * error-report — coletor de erro do navegador (etapa 291).
@@ -110,27 +112,32 @@ serve(async (req) => {
       }
     }
 
+    // E325: mensagem, stack e url sao texto livre que o navegador mandou — podem
+    // carregar e-mail, CPF/CNPJ, telefone ou token. Grava o limpo (mascarado) e
+    // calcula a fingerprint com o texto limpo, para o agrupamento nao mudar.
+    const messageLimpa = limparDadoPessoal(message);
     const { error } = await supabaseAdmin.from("client_error_reports").insert({
-      message,
-      stack: body.stack,
+      message: messageLimpa,
+      stack: body.stack ? limparDadoPessoal(body.stack) : body.stack,
       origem,
       edge_function,
       trace_id,
       codigo_http,
-      url: body.url,
+      url: body.url ? limparDadoPessoal(body.url) : body.url,
       user_agent: (req.headers.get("user-agent") ?? "").trim()
         ? (req.headers.get("user-agent") as string).slice(0, MAX_UA)
         : body.user_agent,
       organization_id: organizationId,
       actor_id: actorId,
       ip: callerIp,
-      fingerprint: await fingerprintar(origem, message),
+      fingerprint: await fingerprintar(origem, messageLimpa),
     });
     if (error) throw error;
 
     // 204: nada para o cliente fazer com a resposta.
     return new Response(null, { status: 204, headers: corsPara(req) });
   } catch (err) {
+    logErro("error-report", "consulta_falhou", { detalheInterno: err instanceof Error ? err.message : String(err) }, req);
     return respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",

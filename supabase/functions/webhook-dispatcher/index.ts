@@ -5,6 +5,7 @@
 // o lote dos outros clientes.
 
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { lerTextoComTeto, TETO_RESPOSTA_BYTES } from "../_shared/leitura-com-teto.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { assertSafeOutboundUrl, fetchSemSairParaRedeInterna } from "../_shared/ssrf-guard.ts";
@@ -352,6 +353,7 @@ Deno.serve(async (req) => {
     } catch (e) {
       const isFinal = attempts >= MAX_ATTEMPTS;
       const msg = e instanceof Error ? e.message : String(e);
+      logErro("webhook-dispatcher", "entrega_falhou", { delivery_id: d.id, tentativa: attempts, definitivo: isFinal, detalheInterno: msg }, req);
       await supabase.from("webhook_deliveries").update({
         status: isFinal ? "failed" : "retrying",
         attempts,

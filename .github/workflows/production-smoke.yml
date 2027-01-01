@@ -94,6 +94,33 @@ jobs:
           done
           exit "$FAILED"
 
+  # Job proprio: front fora do ar nao pode esconder function fora do ar.
+  funcoes:
+    name: Functions iniciam em producao
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: >-
+      github.event_name != 'deployment_status' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Chamar todas as functions
+        run: bash scripts/check-functions-boot.sh
+
+  avisar-funcoes:
+    name: Avisar function fora do ar
+    needs: funcoes
+    if: ${{ failure() }}
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/avisar-falha.yml
+    with:
+      workflow: Production Smoke Test
+      titulo: "[producao] Edge function fora do ar"
+
   avisar-falha:
     name: Avisar falha (etapa 286)
     # O plano (etapa 287) pede explicitamente combinar com a 286: smoke de

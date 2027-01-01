@@ -4,7 +4,7 @@ import { useRateLimit } from "@/hooks/useRateLimit";
 import { toast } from "@/hooks/use-toast";
 import { chaveTurnstile } from "@/lib/turnstile";
 import { loginGoogleHabilitado } from "@/lib/google-auth";
-import { loginSchema, resetEmailSchema, signupSchema } from "@/lib/schemas/auth";
+import { loginSchema, resetEmailSchema } from "@/lib/schemas/auth";
 /**
  * Destino pós-autenticação. Quando o usuário chega ao login vindo da tela de
  * consentimento OAuth (`/login?next=/.lovable/oauth/consent?...`), TODOS os
@@ -26,7 +26,6 @@ export function useLoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [authTab, setAuthTab] = useState<"login" | "signup">("login");
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -153,42 +152,6 @@ export function useLoginForm() {
     }
   };
 
-  const handleEmailSignup = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (semComprovante()) return;
-    if (await guardRate()) return;
-
-    const result = signupSchema.safeParse({ email, password });
-    if (!result.success) {
-      triggerShake();
-      toast({ title: "Dados inválidos", description: result.error.issues[0].message, variant: "destructive" });
-      return;
-    }
-
-    setIsSubmitting(true);
-    try {
-      const { error } = await supabase.auth.signUp({
-        email: result.data.email,
-        password: result.data.password,
-        options: { emailRedirectTo: postAuthRedirect(), ...opcaoCaptcha },
-      });
-      if (error) {
-        triggerShake();
-        toast({ title: "Erro no cadastro", description: mensagemDeErro(error), variant: "destructive" });
-      } else {
-        toast({
-          title: "Verifique seu email ✉️",
-          description: "Enviamos um link de confirmação para " + result.data.email,
-        });
-        setAuthTab("login");
-        setPassword("");
-      }
-    } finally {
-      renovarComprovante();
-      setIsSubmitting(false);
-    }
-  };
-
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (semComprovante()) return;
@@ -228,7 +191,6 @@ export function useLoginForm() {
     email, setEmail,
     password, setPassword,
     isSubmitting,
-    authTab, setAuthTab,
     showForgotPassword, setShowForgotPassword,
     resetEmail, setResetEmail,
     googleLoading,
@@ -239,7 +201,6 @@ export function useLoginForm() {
     showConfetti, setShowConfetti,
     handleGoogleLogin,
     handleEmailLogin,
-    handleEmailSignup,
     handleForgotPassword,
     captchaSiteKey,
     captchaRodada,

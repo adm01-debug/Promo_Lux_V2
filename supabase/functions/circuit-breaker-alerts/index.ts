@@ -16,21 +16,14 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logEstruturado } from "../_shared/log-estruturado.ts";
 
 interface LogFields {
   [k: string]: unknown;
 }
 
 function log(level: "info" | "warn" | "error", msg: string, fields: LogFields = {}) {
-  const line = JSON.stringify({
-    function: "circuit-breaker-alerts",
-    level,
-    msg,
-    ts: new Date().toISOString(),
-    ...fields,
-  });
-  if (level === "error") console.error(line);
-  else console.info(line);
+  logEstruturado("circuit-breaker-alerts", level, msg, fields);
 }
 
 Deno.serve(async (req) => {

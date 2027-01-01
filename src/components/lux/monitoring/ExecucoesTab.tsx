@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Building2, Calendar, CheckCircle2, Clock, Download, ExternalLink, Filter,
-  MoreVertical, RefreshCw, Search, Terminal, XCircle,
+  MoreVertical, RefreshCw, RotateCcw, Search, Terminal, XCircle,
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -23,8 +23,12 @@ import { PainelComEstado } from "@/components/lux/monitoring/PainelComEstado";
 import { JobDetailsSheet } from "@/components/lux/monitoring/JobDetailsSheet";
 import { downloadCsv } from "@/lib/csv";
 import { baixarRelatorioDoJob } from "@/lib/jobReportCsv";
-import { exigirLinhaGravada } from "@/lib/write-guard";
 import { rotuloDoStatus, podeCancelar } from "@/lib/monitoringJobStatus";
+import {
+  cancelarExecucao,
+  podeTentarDeNovo,
+  tentarExecucaoDeNovo,
+} from "@/lib/api/execucoes";
 import type { Tables } from "@/integrations/supabase/types";
 
 type ScrapeJobRow = Tables<"scrape_jobs">;
@@ -192,8 +196,9 @@ export function ExecucoesTab() {
   };
 
   /**
-   * A-087 + A-093: "Cancelar Execução" não tinha ação. Agora pede confirmação e
-   * marca `cancelled` (valor do enum), sem apagar o histórico.
+   * A-087 + A-093 (E039): "Cancelar Execução" pede confirmação e interrompe a
+   * busca no provedor (`gmaps-proxy?action=cancel`) antes de marcar `cancelled`.
+   * Antes só gravava o status e a busca seguia rodando.
    */
   const handleCancelarExecucao = async (job: ScrapeJobRow) => {
     const ok = await confirmar({
@@ -204,19 +209,44 @@ export function ExecucoesTab() {
     });
     if (!ok) return;
     try {
-      const { data, error } = await db
-        .from("scrape_jobs")
-        .update({ status: "cancelled", error_message: "Cancelado pelo usuário" })
-        .eq("id", job.id)
-        .select("id");
-      if (error) throw error;
-      exigirLinhaGravada(data, "Sem permissão para cancelar esta execução.");
+      await cancelarExecucao(job);
       refetchJobs();
       toast({ title: "Execução cancelada", description: job.name ?? job.id.slice(0, 8) });
     } catch (erro) {
       toast({
         title: "Erro ao cancelar",
         description: erro instanceof Error ? erro.message : "Não foi possível cancelar a execução.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  /**
+   * E039 (A-087): "Tentar de novo" só trocava o status para `pending`, o que
+   * nenhum worker pegava — o `scrape-queue-worker` lê `scrape_queue`. Agora a
+   * execução volta para a fila e o worker é acordado; a linha do job só vira
+   * `pending` depois que o item existe.
+   */
+  const handleTentarDeNovo = async (job: ScrapeJobRow) => {
+    if (!user?.id) {
+      toast({
+        title: "Entre para continuar",
+        description: "É preciso estar identificado para reenfileirar uma execução.",
+        variant: "destructive",
+      });
+      return;
+    }
+    try {
+      await tentarExecucaoDeNovo(job, user.id);
+      refetchJobs();
+      toast({
+        title: "Execução reenfileirada",
+        description: `"${job.name ?? job.id.slice(0, 8)}" voltou para a fila e será reprocessada.`,
+      });
+    } catch (erro) {
+      toast({
+        title: "Erro ao tentar de novo",
+        description: erro instanceof Error ? erro.message : "Não foi possível reenfileirar a execução.",
         variant: "destructive",
       });
     }
@@ -380,6 +410,14 @@ export function ExecucoesTab() {
                         >
                           <ExternalLink className="h-3 w-3" />
                           Exportar Resultados
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className="gap-2 text-xs"
+                          disabled={!podeTentarDeNovo(job)}
+                          onClick={(e) => { e.stopPropagation(); void handleTentarDeNovo(job); }}
+                        >
+                          <RotateCcw className="h-3 w-3" />
+                          Tentar de novo
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           className="gap-2 text-xs text-destructive"

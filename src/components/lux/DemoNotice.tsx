@@ -39,7 +39,8 @@ export const DemoNotice = ({ area, onBack, onSignUp }: DemoNoticeProps) => (
     </h2>
     <p className="text-sm text-muted-foreground max-w-md mb-6">
       Esta área trabalha com os dados da sua conta — não há versão de exemplo.
-      Crie uma conta gratuita para usá-la com os seus próprios dados.
+      Entre com sua conta para usá-la com os seus próprios dados. Ainda não tem
+      conta? Peça acesso ao administrador da sua organização.
     </p>
 
     <div className="flex flex-wrap items-center justify-center gap-2">
@@ -51,7 +52,7 @@ export const DemoNotice = ({ area, onBack, onSignUp }: DemoNoticeProps) => (
         }}
       >
         <LogIn className="h-4 w-4" aria-hidden="true" />
-        Criar conta gratuita
+        Entrar na minha conta
       </Button>
       {onBack && (
         <Button variant="ghost" className="gap-1.5" onClick={onBack}>

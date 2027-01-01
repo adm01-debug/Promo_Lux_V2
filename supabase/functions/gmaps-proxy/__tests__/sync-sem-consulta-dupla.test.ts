@@ -36,7 +36,8 @@ describe("gmaps-proxy: sync-results nao paga duas vezes pela mesma busca", () =>
     const guarda = bloco.indexOf('from("scrape_results")');
     const places = bloco.indexOf("sincronizaResultadosDoJob(");
     const download = helper.indexOf("/download");
-    expect(helper, "o download saiu do helper").toContain("fetchPlacesResults(");
+    // E063: a consulta paga do helper passa pelo teto único.
+    expect(helper, "o download saiu do helper").toContain("fetchPlacesComTeto(");
     expect(guarda, "o guard de resultados gravados sumiu").toBeGreaterThan(-1);
     expect(places).toBeGreaterThan(guarda);
     expect(download).toBeGreaterThan(guarda);

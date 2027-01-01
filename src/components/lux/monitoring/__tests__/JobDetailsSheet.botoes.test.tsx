@@ -17,16 +17,19 @@ const estado = vi.hoisted(() => ({
 }));
 
 const cancelarMock = vi.hoisted(() => vi.fn(() => Promise.resolve()));
+const reenfileirarMock = vi.hoisted(() => vi.fn(() => Promise.resolve()));
 
 vi.mock("@/lib/api/gmaps", () => ({
   gmapsApi: {
     cancelJob: cancelarMock,
+    retryJob: reenfileirarMock,
     syncResults: vi.fn(),
     geocode: vi.fn(),
   },
 }));
 
 vi.mock("@/integrations/supabase/withOrg", () => ({
+  getActiveOrgId: async () => "org-teste",
   db: {
     from: (tabela: string) => ({
       select: () => ({
@@ -60,6 +63,9 @@ vi.mock("@/integrations/supabase/withOrg", () => ({
 vi.mock("@/contexts/active-org-context", () => ({
   useActiveOrganization: () => ({ activeOrgId: "org-teste" }),
 }));
+vi.mock("@/contexts/auth-context", () => ({
+  useAuth: () => ({ user: { id: "u1" } }),
+}));
 vi.mock("@/hooks/useRealtimeJobDetails", () => ({ useRealtimeJobDetails: () => {} }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
@@ -84,6 +90,7 @@ const montar = () => {
 
 beforeEach(() => {
   cancelarMock.mockClear();
+  reenfileirarMock.mockClear();
   estado.inserts = [];
   estado.updates = [];
 });
@@ -108,10 +115,25 @@ describe("JobDetailsSheet — botões ligados à busca (E039)", () => {
     const botao = await screen.findByRole("button", { name: /Tentar Novamente \(Geral\)/ });
     fireEvent.click(botao);
 
+    // E038: com `external_id` quem reenfileira e o servidor (limpa o id antigo
+    // e revalida o papel); a tela nao mexe na fila nem no job.
+    await waitFor(() => expect(reenfileirarMock).toHaveBeenCalledWith("job-1"));
+    expect(estado.inserts).toHaveLength(0);
+    expect(estado.updates).toHaveLength(0);
+  });
+
+  it("sem external_id o reenfileiramento e local, na fila do worker", async () => {
+    estado.job = { ...base, id: "job-1", status: "failed", source: "gmaps", external_id: null };
+    montar();
+
+    const botao = await screen.findByRole("button", { name: /Tentar Novamente \(Geral\)/ });
+    fireEvent.click(botao);
+
     await waitFor(() => expect(estado.inserts).toHaveLength(1));
     expect(estado.inserts[0].tabela).toBe("scrape_queue");
     expect(estado.inserts[0].valores).toMatchObject({ scrape_job_id: "job-1", source: "gmaps" });
     expect(estado.updates.some((u) => u.tabela === "scrape_jobs" && u.valores.status === "pending")).toBe(true);
+    expect(reenfileirarMock).not.toHaveBeenCalled();
   });
 
   it("fonte sem reenfileiramento não mostra o botão de interromper", async () => {

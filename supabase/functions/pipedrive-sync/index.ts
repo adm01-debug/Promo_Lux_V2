@@ -9,6 +9,7 @@
 //  - Admin JWT: Authorization Bearer <user jwt>, body { org_id, company_id? }.
 
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
@@ -168,6 +169,7 @@ Deno.serve(async (req: Request) => {
       }
     } catch (err) {
       pull.errors.push(`leitura do Pipedrive: ${(err as Error).message}`);
+      logErro("pipedrive-sync", "leitura_falhou", { detalheInterno: (err as Error).message }, req);
     }
   }
 

@@ -4,6 +4,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useActiveOrganization } from "@/contexts/active-org-context";
 import { toast } from "@/hooks/use-toast";
 import { sanitizeCell } from "@/lib/exportCSV";
+import { registrarExportacao } from "@/lib/registrarExportacao";
+import { avisarExportacaoDesligada, exportacaoLiberada } from "@/lib/registroDeExportacao";
 
 export interface AuditLogRow {
   id: string;
@@ -101,6 +103,10 @@ export function useAuditLogExport() {
 
   const download = useCallback(
     async (filters: AuditFilters, format: "ndjson" | "json" | "csv") => {
+      if (!exportacaoLiberada("audit-log")) {
+        avisarExportacaoDesligada();
+        return 0;
+      }
       setIsExporting(true);
       try {
         const rows = await fetchAll(filters);
@@ -135,6 +141,7 @@ export function useAuditLogExport() {
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+        registrarExportacao("audit-log", rows.length);
 
         toast({ title: `${rows.length} registro(s) exportado(s)` });
         return rows.length;

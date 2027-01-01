@@ -178,6 +178,7 @@ jobs:
           e2e/mobile-screens.spec.ts
           e2e/companies-crud.spec.ts
           e2e/invite-accept.spec.ts
+          e2e/workflow-editor.spec.ts
           --trace off
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
@@ -358,6 +359,13 @@ jobs:
         # outro charset nao quebra o build, so aparece errado na tela e no
         # CSV exportado -- por isso a falha tem que ser aqui.
         run: bash scripts/check-encoding.sh
+
+      - name: "Guard: toda spec de e2e tem executor ou motivo (E165)"
+        # I07-37. Spec que nenhum workflow roda fica meses quebrada em silencio
+        # (foi o caso das suites de fila, Instagram e Oraculo). Spec sem
+        # executor precisa constar da lista de excecoes do proprio script,
+        # com o motivo escrito.
+        run: bash scripts/check-e2e-specs-com-executor.sh
 
       - name: Check for hardcoded secrets patterns
         # Etapa 005. Amplia o padrao inline antigo (so AKIA e sk_live, so em

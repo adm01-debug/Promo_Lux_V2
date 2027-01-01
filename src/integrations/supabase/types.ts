@@ -931,7 +931,7 @@ export type Database = {
           id: string
           inserted_count: number
           invalid_count: number
-          organization_id: string | null
+          organization_id: string
           skipped_count: number
           total_rows: number
           user_id: string
@@ -944,7 +944,7 @@ export type Database = {
           id?: string
           inserted_count?: number
           invalid_count?: number
-          organization_id?: string | null
+          organization_id: string
           skipped_count?: number
           total_rows?: number
           user_id?: string
@@ -957,7 +957,7 @@ export type Database = {
           id?: string
           inserted_count?: number
           invalid_count?: number
-          organization_id?: string | null
+          organization_id?: string
           skipped_count?: number
           total_rows?: number
           user_id?: string
@@ -1711,6 +1711,36 @@ export type Database = {
         }
         Relationships: []
       }
+      indicadores_360_chaves: {
+        Row: {
+          ativo: boolean
+          chave_hash: string
+          criado_em: string
+          empresa_id: string | null
+          expira_em: string | null
+          id: string
+          nome: string
+        }
+        Insert: {
+          ativo?: boolean
+          chave_hash: string
+          criado_em?: string
+          empresa_id?: string | null
+          expira_em?: string | null
+          id?: string
+          nome: string
+        }
+        Update: {
+          ativo?: boolean
+          chave_hash?: string
+          criado_em?: string
+          empresa_id?: string | null
+          expira_em?: string | null
+          id?: string
+          nome?: string
+        }
+        Relationships: []
+      }
       cnpj_enrich_cache: {
         Row: {
           cnpj: string
@@ -2269,6 +2299,27 @@ export type Database = {
           error_msg?: string | null
           response_created?: string
           archived_at?: string
+        }
+        Relationships: []
+      }
+      cron_http_pedidos: {
+        Row: {
+          request_id: number
+          jobid: number | null
+          jobname: string
+          created_at: string
+        }
+        Insert: {
+          request_id: number
+          jobid?: number | null
+          jobname: string
+          created_at?: string
+        }
+        Update: {
+          request_id?: number
+          jobid?: number | null
+          jobname?: string
+          created_at?: string
         }
         Relationships: []
       }
@@ -3071,7 +3122,7 @@ export type Database = {
           drivers: Json
           id: string
           model_version: string
-          organization_id: string | null
+          organization_id: string
           predicted_close_date: string | null
           updated_at: string
           user_id: string
@@ -3085,7 +3136,7 @@ export type Database = {
           drivers?: Json
           id?: string
           model_version?: string
-          organization_id?: string | null
+          organization_id: string
           predicted_close_date?: string | null
           updated_at?: string
           user_id?: string
@@ -3099,7 +3150,7 @@ export type Database = {
           drivers?: Json
           id?: string
           model_version?: string
-          organization_id?: string | null
+          organization_id?: string
           predicted_close_date?: string | null
           updated_at?: string
           user_id?: string
@@ -4321,32 +4372,41 @@ export type Database = {
       }
       job_exports: {
         Row: {
+          arquivado_em: string | null
+          arquivo_bytes: number | null
+          arquivo_objeto: string | null
           created_at: string | null
           file_url: string | null
           format: string
           id: string
           job_id: string
-          organization_id: string | null
+          organization_id: string
           status: string | null
           user_id: string
         }
         Insert: {
+          arquivado_em?: string | null
+          arquivo_bytes?: number | null
+          arquivo_objeto?: string | null
           created_at?: string | null
           file_url?: string | null
           format: string
           id?: string
           job_id: string
-          organization_id?: string | null
+          organization_id: string
           status?: string | null
           user_id: string
         }
         Update: {
+          arquivado_em?: string | null
+          arquivo_bytes?: number | null
+          arquivo_objeto?: string | null
           created_at?: string | null
           file_url?: string | null
           format?: string
           id?: string
           job_id?: string
-          organization_id?: string | null
+          organization_id?: string
           status?: string | null
           user_id?: string
         }
@@ -4429,7 +4489,7 @@ export type Database = {
           created_at: string
           id: string
           model_version: string
-          organization_id: string | null
+          organization_id: string
           score: number
           signals: Json
           stakeholder_id: string
@@ -4442,7 +4502,7 @@ export type Database = {
           created_at?: string
           id?: string
           model_version?: string
-          organization_id?: string | null
+          organization_id: string
           score?: number
           signals?: Json
           stakeholder_id: string
@@ -4455,7 +4515,7 @@ export type Database = {
           created_at?: string
           id?: string
           model_version?: string
-          organization_id?: string | null
+          organization_id?: string
           score?: number
           signals?: Json
           stakeholder_id?: string
@@ -6716,7 +6776,7 @@ export type Database = {
           last_sent_at: string | null
           metric: string
           name: string
-          organization_id: string | null
+          organization_id: string
           recipients: string[]
           updated_at: string
           user_id: string
@@ -6734,7 +6794,7 @@ export type Database = {
           last_sent_at?: string | null
           metric: string
           name: string
-          organization_id?: string | null
+          organization_id: string
           recipients?: string[]
           updated_at?: string
           user_id?: string
@@ -6752,7 +6812,7 @@ export type Database = {
           last_sent_at?: string | null
           metric?: string
           name?: string
-          organization_id?: string | null
+          organization_id?: string
           recipients?: string[]
           updated_at?: string
           user_id?: string
@@ -8405,6 +8465,10 @@ export type Database = {
       reatribuir_registros: {
         Args: { p_de: string; p_org: string; p_para: string }
         Returns: Json
+      }
+      registrar_exportacao: {
+        Args: { _linhas?: number; _org_id: string; _tela: string }
+        Returns: undefined
       }
       registrar_tentativa_login: {
         Args: {

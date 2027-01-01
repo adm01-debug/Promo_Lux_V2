@@ -21,6 +21,8 @@ import { z } from "https://esm.sh/zod@3.23.8";
 import { LIMITE_POR_LOTE, TONS_VALIDOS } from "../_shared/email-writer.ts";
 
 export const BodySchema = z.object({
+  // E015: organizacao da tela; ausente usa a padrao do usuario.
+  organization_id: z.string().uuid().optional(),
   campaign_id: z.string().uuid().optional(),
   company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(),
   // Reescrita individual: o drawer de destinatarios pede UM destinatario por

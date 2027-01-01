@@ -71,3 +71,35 @@ test("remocao e reagendamento no mesmo arquivo deixam o job ativo", () => {
   assert.deepEqual(estado.ativos.map((j) => j.expressao), ["5 * * * *"]);
   assert.equal(estado.desagendados.length, 0);
 });
+
+test("alter_job pausa e religa pelo nome, sem remover o agendamento", () => {
+  const agenda = (n) => `select cron.schedule('${n}', '* * * * *', $$ select public.a(); $$);`;
+  const pausa = (n, v) =>
+    `select cron.alter_job((select jobid from cron.job where jobname = '${n}'), active := ${v});`;
+  const migrations = [
+    { arquivo: "1.sql", sql: `${agenda("j")} ${agenda("k")}` },
+    { arquivo: "2.sql", sql: `${pausa("j", false)} ${pausa("k", false)}` },
+    // Reagendar sem unschedule nao religa; unschedule + schedule cria um job novo, ativo.
+    { arquivo: "3.sql", sql: `${agenda("j")} select cron.unschedule('k'); ${agenda("k")}` },
+  ];
+  const estado = estadoLiquido(migrations);
+  assert.deepEqual(estado.ativos.map((j) => j.nome), ["k"]);
+  assert.deepEqual(estado.desativados.map((j) => [j.nome, j.desativado_por]), [["j", "2.sql"]]);
+  const religado = estadoLiquido([...migrations, { arquivo: "4.sql", sql: pausa("j", true) }]);
+  assert.deepEqual(religado.desativados, []);
+});
+
+test("alter_job em laco pega os nomes do array; sem active nao muda nada", () => {
+  const sql = `do $p$ declare n text; r record; begin
+    if to_regprocedure('cron.alter_job(bigint,text,text,text,text,boolean)') is null then return; end if;
+    foreach n in array array['a-1', 'b-2'] loop
+      for r in execute 'select jobid from cron.job where jobname = $1' using n loop
+        perform cron.alter_job(r.jobid, active := false);
+      end loop;
+    end loop;
+  end $p$;`;
+  const r = lerMigration(sql);
+  assert.deepEqual(r.alterados, [{ nome: "a-1", ativo: false }, { nome: "b-2", ativo: false }]);
+  assert.equal(r.alter_job_sem_nome, 0);
+  assert.deepEqual(lerMigration("select cron.alter_job(1, command := 'select 1');").alterados, []);
+});

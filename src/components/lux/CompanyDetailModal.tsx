@@ -44,7 +44,7 @@ import { camposDoEnriquecimento } from "@/lib/cnpjEnrichPatch";
 interface Company {
   id: string;
   name: string;
-  cnpj?: string;
+  cnpj?: string | null;
   sector: string;
   location: string;
   ipcScore: number;
@@ -69,9 +69,11 @@ interface CompanyDetailModalProps {
   onOpenChange: (open: boolean) => void;
   /** Posição da empresa na lista demo, para escolher o conjunto de exemplo. */
   demoIndex?: number;
+  /** E101: abre o cadastro desta empresa para preencher o CNPJ. */
+  onEditarEmpresa?: () => void;
 }
 
-export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 }: CompanyDetailModalProps) => {
+export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0, onEditarEmpresa }: CompanyDetailModalProps) => {
   const { isDemoMode } = useDemo();
   const { data, isLoading } = useCompanyDetails(company?.id, open && !!company, { ativo: isDemoMode, indice: demoIndex });
   const { data: ciclo, isLoading: cicloCarregando } = useCompanyLifecycle(company?.id, open && !!company);
@@ -242,7 +244,7 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl bg-card border-border/50 p-0 gap-0 max-h-[90vh] flex flex-col">
+      <DialogContent className="max-w-4xl bg-card border-border/50 p-0 gap-0 max-h-[90vh] flex flex-col">
 
         {/* Header */}
         <div className="p-6 pb-4 flex-shrink-0">
@@ -285,6 +287,11 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
                     >
                       Sem CNPJ — cadastre para entrar na fila de enriquecimento
                     </span>
+                  )}
+                  {!company.cnpj?.trim() && onEditarEmpresa && (
+                    <Button type="button" variant="outline" size="sm" className="h-6 px-2 text-[11px]" onClick={onEditarEmpresa}>
+                      Preencher CNPJ
+                    </Button>
                   )}
                   {company.enriched ? (
                     <Badge variant="outline" className="text-[10px] bg-success/10 text-success border-success/30">Enriquecido</Badge>
@@ -347,7 +354,7 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
 
         {/* Tabbed content */}
         <Tabs defaultValue="signals" className="flex-1 flex flex-col min-h-0">
-          <TabsList className="w-full justify-start rounded-none border-b border-border/30 bg-transparent px-6 h-10 flex-shrink-0">
+          <TabsList className="w-full justify-start overflow-x-auto [&>*]:shrink-0 rounded-none border-b border-border/30 bg-transparent px-6 h-auto min-h-10 flex-shrink-0">
             <TabsTrigger value="signals" className="text-xs data-[state=active]:bg-primary/10 data-[state=active]:text-primary rounded-md gap-1.5">
               <Radar className="h-3 w-3" /> Sinais ({signals.length})
             </TabsTrigger>
@@ -405,7 +412,12 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0 
 
             {/* Google (GMB) Tab */}
             <TabsContent value="gmb" className="p-5 space-y-4 mt-0">
-              <GoogleTab gmbData={gmbData} companyId={company.id} />
+              <GoogleTab
+                gmbData={gmbData}
+                companyId={company.id}
+                companyName={company.name}
+                companyLocation={company.location}
+              />
             </TabsContent>
 
             {/* Ciclo de vida Tab — item 29 */}

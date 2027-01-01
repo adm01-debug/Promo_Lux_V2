@@ -94,6 +94,39 @@ export const ConsentTab = ({ companyId, contacts, isLoading }: ConsentTabProps) 
     }
   };
 
+  // "Não quero contato": revoga toda finalidade de marketing do titular de uma vez
+  // (o envio libera sozinho por finalidade; revogar todas fecha a porta de fechamento).
+  // Nao apaga nem reescreve evento antigo — o historico e append-only.
+  const naoQueroContato = async (
+    contato: CompanyStakeholder & { email: string },
+  ) => {
+    const alvo = FINALIDADES.filter(
+      (f) => !estadoDe(contato.email, f)?.status || estadoDe(contato.email, f)?.status !== "revogado",
+    );
+    const alvos = alvo.length ? alvo : FINALIDADES;
+    try {
+      for (const finalidade of alvos) {
+        await registrar.mutateAsync({
+          email: contato.email,
+          finalidade,
+          status: "revogado",
+          stakeholderId: contato.id,
+          evidencia: `Contato marcado como "não quero contato" na ficha da empresa em ${new Date().toISOString()}`,
+        });
+      }
+      toast({
+        title: "Contato bloqueado",
+        description: `${contato.email} não receberá mais campanhas de marketing`,
+      });
+    } catch (e) {
+      toast({
+        title: "Não foi possível registrar",
+        description: e instanceof Error ? e.message : String(e),
+        variant: "destructive",
+      });
+    }
+  };
+
   if (isLoading || carregando) return <EmptyTab text="Carregando consentimentos..." />;
   if (comEmail.length === 0) {
     return <EmptyTab text="Nenhum contato com e-mail. Registre o e-mail de um stakeholder para acompanhar o consentimento." />;
@@ -118,6 +151,19 @@ export const ConsentTab = ({ companyId, contacts, isLoading }: ConsentTabProps) 
           <div className="flex items-baseline gap-2 mb-2">
             <p className="text-sm font-medium text-foreground">{contato.full_name}</p>
             <p className="text-[10px] text-muted-foreground font-mono truncate">{contato.email}</p>
+            {podeRegistrar && (
+              <Button
+                size="sm"
+                variant="destructive"
+                className="h-6 px-2 text-[10px] ml-auto flex-shrink-0"
+                disabled={registrar.isPending}
+                onClick={() => naoQueroContato(contato)}
+                aria-label={`Marcar ${contato.email} como não quero contato (bloqueia todo marketing)`}
+                title="Revoga todas as finalidades de marketing deste contato (LGPD art. 18)"
+              >
+                Não quero contato
+              </Button>
+            )}
           </div>
 
           <div className="space-y-1.5">

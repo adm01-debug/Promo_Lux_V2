@@ -1,0 +1,123 @@
+# Lista completa das funcoes SECURITY DEFINER (nao-gatilho) do schema public que
+# 'authenticated' pode executar, com o motivo de cada uma ficar aberta.
+#
+# Contrato (E017): scripts/check-security-definer.sh compara esta lista com o
+# banco nos DOIS sentidos -- funcao aberta que nao esta aqui reprova, e linha
+# aqui que nao esta mais aberta tambem. Funcao nova nasce fechada: faca
+#   REVOKE ALL ON FUNCTION public.<nome>(...) FROM PUBLIC, anon, authenticated;
+# e so entre aqui (e em authenticated-required.txt) se a tela, uma funcao do
+# servidor com o JWT do usuario ou uma politica precisar dela -- com o motivo,
+# e com a checagem de papel dentro da propria funcao.
+#
+# Formato: nome  # motivo
+aal2_quando_mfa_obrigatorio  # politicas de acesso (5 tabelas)
+accept_org_invite  # tela: AcceptInvite.tsx
+admin_apagar_novidade  # tela: useNovidadesAdmin.ts
+admin_conceder_papel_global  # tela: usePapeisGlobais.ts
+admin_listar_papeis_globais  # tela: usePapeisGlobais.ts
+admin_mfa_policy  # tela: AuthContext.tsx
+admin_revogar_papel_global  # tela: usePapeisGlobais.ts
+admin_salvar_novidade  # tela: useNovidadesAdmin.ts
+api_latency_stats  # tela: useApiLatency.ts
+api_latency_trend  # tela: useApiLatency.ts
+apply_retry_advisory  # tela: RetryPolicyAdvisoriesPanel.tsx
+apply_sla_recommendation  # tela: SlaHistoryCard.tsx
+audit_log_facets  # tela: useAuditLogExport.ts
+audit_stream_delete  # tela: useAuditLogStreams.ts
+audit_stream_save  # tela: useAuditLogStreams.ts
+campaign_ab_stats  # tela: CampaignTrackingDrawer.tsx
+campaign_step_stats  # tela: CampaignTrackingDrawer.tsx
+cancel_account_deletion  # tela: useAccountDeletion.ts
+company_analytics_summary  # tela: useAnalyticsData.ts
+company_growth_trend  # tela: useAnalyticsData.ts
+company_ipc_distribution  # tela: useAnalyticsData.ts
+company_sector_distribution  # tela: useAnalyticsData.ts
+company_source_distribution  # tela: useAnalyticsData.ts
+consentimento_permite  # tela: ConsentTab.tsx
+contar_registros_do_membro  # tela: useOrganizations.ts
+count_audit_logs  # tela: useAuditLogExport.ts
+create_default_deal_stages  # tela: useDeals.ts; funcao do servidor: _shared
+create_dsar_request  # tela: useDsar.ts
+cron_http_resumo  # tela: useRotinasHttp.ts
+dashboard_sparklines  # tela: useDashboardSparklines.ts
+default_org_for_current_user  # politicas de acesso (3 tabelas); valor padrao de coluna; funcao do servidor: ai-agent, calendar-sync
+default_sla_seconds  # valor padrao de coluna
+dismiss_next_best_action  # tela: useNextBestActions.ts
+dismiss_retry_advisory  # tela: RetryPolicyAdvisoriesPanel.tsx
+dlq_health_metrics  # tela: useDlqHealth.ts
+dlq_health_trend  # tela: useDlqHealth.ts
+dsar_sla_alerts  # tela: useDsar.ts
+duplicate_email_template  # tela: useEmailTemplates.ts
+evaluate_partition_policies  # tela: usePartitionAdvisories.ts
+excluir_workspace  # tela: useOrganizations.ts; funcao do servidor: rls-tests
+export_audit_logs  # tela: useAuditLogExport.ts
+export_subject_data  # tela: useDsar.ts
+exposicao_de_visitante  # tela: ExposicaoDeVisitanteCard.tsx
+fulfill_dsar_request  # tela: useDsar.ts
+generate_scim_token  # tela: ScimPanel.tsx
+get_dashboard_stats  # tela: useDashboardData.ts; funcao do servidor: mcp
+get_my_ip_status  # tela: useIpAllowlist.ts
+get_public_status  # tela: useStatusPage.ts
+get_public_uptime  # tela: useStatusPage.ts
+get_survey_by_token  # tela: useSatisfaction.ts
+has_org_role  # politicas de acesso (61 tabelas); funcao do servidor: campaign-dispatch, campaign-enqueue-recipients; chamada com o papel do usuario por: enforce_incident_public_admin, enforce_soft_delete_admin_only
+has_permission  # politicas de acesso (8 tabelas); chamada com o papel do usuario por: enforce_soft_delete_admin_only
+has_role  # politicas de acesso (29 tabelas); tela: SoAdminDaPlataforma.tsx; funcao do servidor: mcp-query, rls-tests; chamada com o papel do usuario por: enforce_soft_delete_admin_only
+is_org_member  # politicas de acesso (69 tabelas); funcao do servidor: calendar-sync
+lead_score_modelo_ativo  # tela: useLeadScoreModel.ts
+limpar_restos_de_empresa_apagada  # tela: RestosDeEmpresaApagadaCard.tsx
+list_dsar_requests  # tela: useDsar.ts
+list_my_sessions  # tela: useActiveSessions.ts
+list_next_best_actions  # tela: useNextBestActions.ts
+list_pii_rules  # tela: usePiiRules.ts
+lixeira_excluir_definitivo  # tela: withOrg.ts
+lixeira_listar  # tela: withOrg.ts
+lixeira_restaurar  # tela: withOrg.ts
+mark_email_template_used  # tela: useEmailTemplates.ts
+message_channel_save  # tela: useMessageChannels.ts
+message_channel_secret  # funcao do servidor: message-send
+minha_quota_api  # tela: useApiKeys.ts
+my_account_deletion_request  # tela: useAccountDeletion.ts
+my_deletion_dsar_status  # tela: useAccountDeletion.ts
+org_cnpj_auto_enrich  # tela: useCnpjAutoEnrichSetting.ts
+org_credit_budget_status  # tela: useOrgCreditBudget.ts
+org_member_last_ips  # tela: useIpAllowlist.ts
+org_mfa_policy  # tela: useOrgMfaPolicy.ts
+pg_catalog_rls_tables  # tela: RLSDiscoveryView.tsx; funcao do servidor: rls-tests
+pg_columns_for_insert  # tela: RLSDiscoveryView.tsx
+pii_redact_text  # tela: usePiiRules.ts
+pii_scan  # tela: usePiiRules.ts
+pode_ver_registro  # politicas de acesso (2 tabelas)
+purge_dead_letter  # tela: useScrapeQueue.ts
+read_audit_logs_safe  # tela: useAuditTrail.ts
+read_client_error_summary  # tela: useErrosCliente.ts
+read_login_attempts  # tela: useTentativasLogin.ts
+reatribuir_registros  # tela: useOrganizations.ts
+record_org_violation  # tela: orgErrorHandler.ts
+registrar_exportacao  # tela: registrarExportacao.ts (E177, confere is_org_member)
+refresh_next_best_actions  # tela: useNextBestActions.ts
+refresh_org_scores  # tela: useLeadScoreModel.ts
+replay_dead_letter  # tela: useScrapeQueue.ts
+replay_dead_letter_batch  # tela: useDlqItems.ts
+replay_web_dead_letter_batch  # tela: useWebScrape.ts; funcao do servidor: web-dlq-replay
+request_account_deletion  # tela: useAccountDeletion.ts
+reset_circuit_breaker  # tela: useCircuitBreakers.ts
+restos_de_empresa_apagada  # tela: RestosDeEmpresaApagadaCard.tsx
+revoke_my_session  # tela: useActiveSessions.ts
+revoke_other_sessions  # tela: useActiveSessions.ts
+rollback_retry_advisory  # tela: RetryPolicyAdvisoriesPanel.tsx
+set_org_cnpj_auto_enrich  # tela: useCnpjAutoEnrichSetting.ts
+set_org_credit_budget  # tela: useOrgCreditBudget.ts
+set_org_mfa_required  # tela: OrgMfaPolicyPanel.tsx
+set_pii_rule  # tela: usePiiRules.ts
+set_places_api_new_flag  # tela: PlacesApiNewToggle.tsx
+set_require_admin_mfa_flag  # tela: usePoliticaMfaDaPlataforma.ts
+sistema_saude_atual  # tela: Sidebar.tsx
+sla_autotune_blocked_streaks  # tela: SlaAutoTuneBlockedCard.tsx; funcao do servidor: sla-auto-tune
+sla_compliance_stats  # tela: SlaCompliancePanel.tsx; funcao do servidor: sla-alerts
+sla_recommendations  # tela: SlaRecommendationsCard.tsx
+submit_survey_response  # tela: useSatisfaction.ts
+touch_last_known_ip  # tela: useIpAllowlist.ts
+transferir_propriedade  # tela: useOrganizations.ts; chamada com o papel do usuario por: guard_dono_da_organizacao
+treinar_lead_score_modelo  # tela: useLeadScoreModel.ts
+web_dlq_health_metrics  # tela: useWebScrape.ts

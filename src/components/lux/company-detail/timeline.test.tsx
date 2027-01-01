@@ -10,11 +10,14 @@ describe("timeline", () => {
     }
   });
 
-  it("cobre os sete tipos que o banco emite", () => {
+  it("cobre os tipos que o banco emite mais os de consentimento", () => {
     expect(Object.keys(timelineIcons).sort()).toEqual([
+      "consent",
+      "consent-gap",
       "discovery",
       "engagement",
       "enrichment",
+      "opt-out",
       "outreach",
       "qualification",
       "signal",

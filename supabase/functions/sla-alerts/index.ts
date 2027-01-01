@@ -7,6 +7,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 type Settings = {
   enabled: boolean;
@@ -120,8 +121,17 @@ Deno.serve(async (req) => {
         `p95 real=${row.p95_seconds ?? "—"}s / SLA p95=${row.sla_p95 ?? "—"}s.`;
 
       for (const user_id of uniqueUsers) {
+        // A-032: `notifications.organization_id` e NOT NULL e o padrao depende
+        // de `auth.uid()`, nulo no cron; sem a organizacao do admin o INSERT
+        // abortava e o aviso nunca chegava.
+        const { data: organizationId } = await supa.rpc(
+          "organizacao_para_aviso",
+          { _user_id: user_id },
+        );
+        if (!organizationId) continue;
         await supa.from("notifications").insert({
           user_id,
+          organization_id: organizationId,
           type: "system",
           title,
           message,
@@ -141,6 +151,7 @@ Deno.serve(async (req) => {
 
     return json(200, { ok: true, triggered: triggered.length, queues: triggered });
   } catch (e) {
+    logErro("sla-alerts", "consulta_falhou", { detalheInterno: (e as Error).message }, req);
     return respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",

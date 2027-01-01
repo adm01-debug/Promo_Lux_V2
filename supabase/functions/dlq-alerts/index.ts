@@ -12,6 +12,7 @@ import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supa
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logErro } from "../_shared/log-estruturado.ts";
 
 type QueueKind = string;
 
@@ -106,6 +107,7 @@ async function processKind(supa: SupabaseClient, kind: QueueKind): Promise<numbe
     for (const a of (admins ?? []) as { user_id: string }[]) {
       await supa.from("notifications").insert({
         user_id: a.user_id,
+        organization_id: s.organization_id,
         type: "system",
         title: kindLabel,
         message: `A fila de dead-letter (${kind}) acumulou ${topPending} itens pendentes acima do limite (${critical}).`,
@@ -159,6 +161,7 @@ Deno.serve(async (req) => {
       { headers: { "Content-Type": "application/json" } },
     );
   } catch (e) {
+    logErro("dlq-alerts", "consulta_falhou", { detalheInterno: (e as Error).message }, req);
     return respostaDeErro({
       status: 500, codigo: "consulta_falhou",
       mensagem: "Não foi possível concluir a operação.",

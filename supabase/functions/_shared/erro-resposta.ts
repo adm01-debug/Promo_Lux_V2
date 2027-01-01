@@ -32,6 +32,27 @@ import { registrarErroDaEdge } from "./registrar-erro-da-edge.ts";
 /** Cabeçalho em que a correlação também viaja, para rastrear sem ler o corpo. */
 export const CABECALHO_CORRELACAO = "x-correlation-id";
 
+/**
+ * Marca de tráfego de teste (E503). É o cabeçalho `x-test: 1` — mesma ideia do
+ * `api_keys.interna` da E149, mas para QUALQUER função do servidor: a sonda, o
+ * ensaio e o teste automático mandam a marca e o log diz `teste: true`, então o
+ * painel de erro e o diagnóstico separam isso do uso real do cliente.
+ *
+ * A marca NÃO dispensa login, permissão nem validação: ela só é LIDA depois de
+ * a requisição já ter passado por tudo, e só muda o que o log diz.
+ */
+export const CABECALHO_TESTE = "x-test";
+
+/** Valores que ligam a marca. Qualquer outro (inclusive `0`) não liga. */
+const VALORES_DE_MARCA = new Set(["1", "true", "sim"]);
+
+/** `true` quando a requisição veio marcada como tráfego de teste. */
+export function ehRequisicaoDeTeste(req?: Request | null): boolean {
+  if (!req) return false;
+  const marca = req.headers.get(CABECALHO_TESTE);
+  return marca ? VALORES_DE_MARCA.has(marca.trim().toLowerCase()) : false;
+}
+
 /** Corpo único de erro. `error` é o texto exibível; `code`, a parte estável. */
 export interface CorpoErro {
   error: string;
@@ -98,8 +119,17 @@ export function registrarErroInterno(opcoes: {
    * Sem ela, so o log e escrito — nada muda para quem nao passa a requisicao.
    */
   req?: Request | null;
+  /**
+   * E503: status que a requisicao devolveu, para o painel nao registrar 500 em
+   * falha de validacao (que e 400/422). Padrao 500, como antes.
+   */
+  codigoHttp?: number;
 }): void {
   const detalhe = detalheParaLog(opcoes.detalheInterno);
+  const deTeste = ehRequisicaoDeTeste(opcoes.req);
+  // E503: a falha de VALIDACAO tambem vai para o painel. Antes so o 500 iam;
+  // agora o 400/422 que a camada de contrato gera tambem, sempre pela marca
+  // `req` que a camada passa. Nada muda para quem nao passa a requisicao.
   if (opcoes.req) {
     // Sem `await`: o log e a resposta nao podem esperar o painel.
     void registrarErroDaEdge({
@@ -107,7 +137,7 @@ export function registrarErroInterno(opcoes: {
       erro: opcoes.detalheInterno ?? opcoes.codigo,
       req: opcoes.req,
       codigo: opcoes.codigo,
-      codigoHttp: 500,
+      codigoHttp: opcoes.codigoHttp ?? 500,
     });
   }
   console.error(JSON.stringify({
@@ -116,6 +146,7 @@ export function registrarErroInterno(opcoes: {
     code: opcoes.codigo,
     correlation_id: opcoes.correlacao,
     detail: detalhe || undefined,
+    ...(deTeste ? { teste: true } : {}),
   }));
 }
 

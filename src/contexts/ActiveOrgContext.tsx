@@ -98,9 +98,9 @@ export function ActiveOrgProvider({ children }: { children: ReactNode }) {
     [orgs, activeIdResolvido]
   );
 
-  // Etapa 258: enquanto n??o h?? organiza????o aplic??vel, as telas consultam
+  // Etapa 258: enquanto não há organização aplicável, as telas consultam
   // com `enabled: !!activeOrgId` e ficariam mudas. Este sinal permite avisar
-  // "carregando sua organiza????o" em vez de deixar o usu??rio sem explica????o.
+  // "carregando sua organização" em vez de deixar o usuário sem explicação.
   const isResolvingOrg = !!user && !activeIdResolvido && (orgsPending || (orgs ?? []).length > 0);
 
   // Etapa F29: saúde do canal Realtime. Uma só assinatura por organização ativa

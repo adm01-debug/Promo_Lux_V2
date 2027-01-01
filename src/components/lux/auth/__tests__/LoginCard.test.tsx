@@ -13,13 +13,13 @@ vi.mock("framer-motion", () => ({
 
 const props = {
   email: "", setEmail: vi.fn(), password: "", setPassword: vi.fn(),
-  isSubmitting: false, authTab: "login" as const, setAuthTab: vi.fn(),
+  isSubmitting: false,
   showForgotPassword: false, setShowForgotPassword: vi.fn(),
   resetEmail: "", setResetEmail: vi.fn(),
   googleLoading: false, googleHabilitado: false,
   locked: { locked: false, remainingSec: 0 }, rateLimitMsg: null, shakeError: false,
   handleGoogleLogin: vi.fn(), handleEmailLogin: vi.fn(),
-  handleEmailSignup: vi.fn(), handleForgotPassword: vi.fn(),
+  handleForgotPassword: vi.fn(),
 };
 
 describe("LoginCard (E109)", () => {
@@ -43,5 +43,18 @@ describe("LoginCard (E109)", () => {
     );
     expect(screen.queryByTestId("antirrobo")).toBeNull();
     expect(screen.getByRole("button", { name: /entrar/i })).toBeTruthy();
+  });
+
+  // E109: cadastro livre fechado na origem (disable_signup). Com a aba no ar,
+  // a pessoa preenchia tudo para receber "Signups not allowed" do servidor.
+  it("nao oferece criar conta e manda pedir acesso ao administrador", () => {
+    render(
+      <MemoryRouter>
+        <LoginCard {...props} antirrobo={null} />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByText(/criar conta/i)).toBeNull();
+    expect(screen.queryByLabelText(/signup/i)).toBeNull();
+    expect(screen.getByTestId("aviso-cadastro-fechado").textContent).toMatch(/pe[çc]a acesso ao administrador/i);
   });
 });

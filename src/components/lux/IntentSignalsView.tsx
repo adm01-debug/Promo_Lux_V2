@@ -492,7 +492,7 @@ export const IntentSignalsView = () => {
         <div className="p-4 border-b border-border/50">
           <h3 className="font-semibold text-foreground text-sm">Sinais por empresa</h3>
           <p className="text-[11px] text-muted-foreground mt-0.5">
-            {grupos.length} empresa{grupos.length === 1 ? "" : "s"} com sinal ? clique para abrir e editar cada sinal
+            {grupos.length} empresa{grupos.length === 1 ? "" : "s"} com sinal. Clique para abrir e editar cada sinal
           </p>
         </div>
 
@@ -549,7 +549,7 @@ export const IntentSignalsView = () => {
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-medium text-sm text-foreground truncate">{grupo.empresa}</span>
                           <Badge variant="outline" className={`text-[10px] ${strengthColors[grupo.forca] || strengthColors.medium}`}>
-                            {grupo.forca === "high" ? "?? Alta" : grupo.forca === "medium" ? "Média" : "Baixa"}
+                            {grupo.forca === "high" ? "Alta" : grupo.forca === "medium" ? "Média" : "Baixa"}
                           </Badge>
                           {tipoPredominante && (
                             <Badge variant="outline" className={`text-[10px] ${configGrupo.color}`}>
@@ -558,9 +558,9 @@ export const IntentSignalsView = () => {
                           )}
                         </div>
                         <p className="text-[11px] text-muted-foreground mt-0.5">
-                          {grupo.total} sinal{grupo.total === 1 ? "" : "s"}
-                          {grupo.fortes > 0 && ` ? ${grupo.fortes} forte${grupo.fortes === 1 ? "" : "s"}`}
-                          {` ? mais recente `}
+                          {grupo.total} {grupo.total === 1 ? "sinal" : "sinais"}
+                          {grupo.fortes > 0 && ` · ${grupo.fortes} forte${grupo.fortes === 1 ? "" : "s"}`}
+                          {` · mais recente `}
                           {(() => {
                             try { return formatDistanceToNow(new Date(grupo.ultimoEm), { addSuffix: true, locale: ptBR }); }
                             catch { return grupo.ultimoEm; }
@@ -590,7 +590,7 @@ export const IntentSignalsView = () => {
                       <div>
                         <div className="flex items-center gap-2 mb-1 flex-wrap">
                           <Badge variant="outline" className={`text-[10px] ${strengthColors[sig.strength] || strengthColors.medium}`}>
-                            {sig.strength === "high" ? "🔥 Alta" : sig.strength === "medium" ? "Média" : "Baixa"}
+                            {sig.strength === "high" ? "Alta" : sig.strength === "medium" ? "Média" : "Baixa"}
                           </Badge>
                           <Badge variant="outline" className={`text-[10px] ${config.color}`}>
                             {config.label}

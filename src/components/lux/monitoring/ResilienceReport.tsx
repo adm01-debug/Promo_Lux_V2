@@ -9,6 +9,7 @@ import {
 } from "recharts";
 import { useResilienceComparison } from "@/hooks/useResilienceComparison";
 import { buildCsv, downloadCsv } from "@/lib/csv";
+import { avisarExportacaoDesligada, exportacaoLiberada } from "@/lib/registroDeExportacao";
 import type { ComparisonReport, ComparisonRow, Classification } from "@/lib/resilience/compareReport";
 
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
@@ -37,6 +38,10 @@ function DeltaLabel({ value, kind }: { value: number; kind: "positive-good" | "p
 }
 
 function downloadJson(report: ComparisonReport) {
+  if (!exportacaoLiberada("resilience-comparison-json")) {
+    avisarExportacaoDesligada();
+    return;
+  }
   const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");

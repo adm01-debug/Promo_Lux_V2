@@ -203,3 +203,16 @@ jobs:
         # --yes: sem isso o CLI aborta quando stdout não é TTY (runner GH).
         # Sem --prune: functions publicadas mas ausentes da main ficam intactas.
         run: supabase functions deploy --use-api --yes
+
+      # E122: o que ficou publicado x o repositorio, com data. So informa: orfa
+      # nao desfaz o deploy.
+      - name: Comparativo publicadas x repositorio (pos-deploy)
+        continue-on-error: true
+        run: bash scripts/check-functions-orphans.sh
+
+      # Publicar com sucesso nao prova que a function inicia: erro de import so
+      # aparece na primeira chamada. Falha aqui abre issue pelo vigia-rotinas.yml.
+      - name: Conferir que todas as functions iniciam
+        env:
+          FUNCTIONS_BASE_URL: https://${{ vars.SUPABASE_PROJECT_REF }}.supabase.co/functions/v1
+        run: bash scripts/check-functions-boot.sh

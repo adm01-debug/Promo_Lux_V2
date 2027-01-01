@@ -18,6 +18,8 @@ import { EmptyState } from "@/components/lux/EmptyState";
 import { PermissionGate } from "@/components/lux/permissions/PermissionGate";
 import type { TablesInsert } from "@/integrations/supabase/types";
 import { traduzirErroTecnico } from "@/lib/mensagensDeErro";
+import { avisarExportacaoDesligada, exportacaoLiberada } from "@/lib/registroDeExportacao";
+import { registrarExportacao } from "@/lib/registrarExportacao";
 
 type RawData = Record<string, unknown>;
 interface ScrapeResultRow {
@@ -252,6 +254,10 @@ export const ScrapeResultsView = () => {
   };
 
   const saveBlob = async (res: Response) => {
+    if (!exportacaoLiberada("resultados-de-raspagem")) {
+      avisarExportacaoDesligada();
+      return "";
+    }
     const blob = await res.blob();
     const name = (res.headers.get("Content-Disposition") ?? "").match(/filename="([^"]+)"/)?.[1] ?? "leads.csv";
     const href = URL.createObjectURL(blob);
@@ -262,6 +268,9 @@ export const ScrapeResultsView = () => {
     a.click();
     a.remove();
     URL.revokeObjectURL(href);
+    // Ao rebaixar, a funcao nao informa a quantidade de linhas.
+    const linhas = res.headers.get("X-Export-Rows");
+    registrarExportacao("resultados-de-raspagem", linhas === null ? undefined : Number(linhas));
     return name;
   };
 

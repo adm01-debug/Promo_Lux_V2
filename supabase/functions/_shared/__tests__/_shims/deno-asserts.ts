@@ -15,6 +15,10 @@ export function assert(condicao: unknown, mensagem?: string): asserts condicao {
   expect(condicao, mensagem).toBeTruthy();
 }
 
+export function assertFalse(condicao: unknown, mensagem?: string): void {
+  expect(condicao, mensagem).toBeFalsy();
+}
+
 export function assertEquals<T>(atual: T, esperado: T, mensagem?: string): void {
   expect(atual, mensagem).toEqual(esperado);
 }

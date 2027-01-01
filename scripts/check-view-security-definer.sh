@@ -66,4 +66,10 @@ if [[ $STATUS -eq 0 ]]; then
   echo "OK: $(wc -l < "$WORK/banco.ord" | tr -d ' ') visoes de public rodam como o dono, todas na allowlist."
 fi
 
+# E022/A-024: tabela que nasce sem empresa dona escapa da RLS por organizacao.
+# Roda daqui (mesmo job db-guards) para nao precisar mexer no ci.yml.
+if ! bash "$(dirname "$0")/check-orgless-tables.sh"; then
+  STATUS=1
+fi
+
 exit $STATUS

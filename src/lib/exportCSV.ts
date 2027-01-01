@@ -3,6 +3,9 @@
  * Includes CSV injection protection against formula injection attacks.
  */
 
+import { registrarExportacao } from "./registrarExportacao";
+import { avisarExportacaoDesligada, exportacaoLiberada } from "./registroDeExportacao";
+
 export const DANGEROUS_PREFIXES = ["=", "+", "-", "@", "\t", "\r"];
 
 export function sanitizeCell(value: unknown): string {
@@ -19,6 +22,11 @@ export function sanitizeCell(value: unknown): string {
 
 export function downloadCSV(rows: Record<string, unknown>[], filename: string) {
   if (rows.length === 0) return;
+  // E090: toda tela de CSV desagua aqui; a trava vale para todas de uma vez.
+  if (!exportacaoLiberada(filename)) {
+    avisarExportacaoDesligada();
+    return;
+  }
 
   const headers = Object.keys(rows[0]);
   const csvRows = [
@@ -44,4 +52,5 @@ export function downloadCSV(rows: Record<string, unknown>[], filename: string) {
   a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+  registrarExportacao(filename, rows.length);
 }

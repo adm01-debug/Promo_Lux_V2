@@ -8,12 +8,17 @@
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { phaseEnabled } from "../_shared/workflow-phases.ts";
 import {
+  configDaColeta,
+  empresasDaRetomada,
   executarPassosDeAcao,
+  idsEmCurso,
   keywordsComLocal,
   normalizarKeywords,
   passosDeAcao,
+  perguntaQuemRespondeu,
   type ContextoExecucao,
   type EmpresaDoPasso,
+  type EnvioParaEmpresa,
   type ExecutorDePassos,
 } from "../_shared/workflow-steps.ts";
 import { assertSafeOutboundUrl } from "../_shared/ssrf-guard.ts";
@@ -27,7 +32,8 @@ import {
 import { avisarPorWebPush } from "../_shared/aviso-por-push.ts";
 import { calculateIPCScore } from "../_shared/domain/ipc/scoring.ts";
 import { upsertCompanies } from "../_shared/companies-upsert.ts";
-import { fetchPlacesResults } from "../_shared/places-fallback.ts";
+import { fetchPlacesComTeto } from "../_shared/places-orcamento.ts";
+import { geocodificar } from "../_shared/geocodificador.ts";
 import { criadorDeRegistroDeUso } from "../_shared/places-usage.ts";
 import { preencherEmailsPorSite } from "../_shared/site-email.ts";
 import {
@@ -150,6 +156,51 @@ export type ContextoDeExecucao = DependenciasDoMotor & {
   start: number;
 };
 
+/** Quem recebeu e-mail da mesma automação neste prazo não recebe de novo. */
+const DIAS_SEM_REPETIR_EMAIL = 30;
+const LOTE_DE_CONSULTA = 100;
+
+/** Fim do nome da campanha que o passo de e-mail cria; liga o envio ao run. */
+const marcaDoRun = (runId: string) => `#${runId.slice(0, 8)}`;
+
+const nomeDaCampanhaDe = (linha: { campaigns?: unknown }): string => {
+  const c = Array.isArray(linha.campaigns) ? linha.campaigns[0] : linha.campaigns;
+  return String((c as { name?: unknown } | null)?.name ?? "");
+};
+
+/**
+ * Preenche `respondeu` em cada empresa a partir das respostas que o
+ * `email-poll-replies` grava. Falha na leitura derruba a retomada: seguir sem
+ * saber mandaria cobrança para quem já respondeu.
+ */
+export async function marcarQuemRespondeu(
+  supabase: SupabaseClient,
+  organizationId: string,
+  runId: string,
+  empresas: EmpresaDoPasso[],
+): Promise<EmpresaDoPasso[]> {
+  const ids = empresas
+    .map((e) => e.id)
+    .filter((id): id is string => typeof id === "string");
+  const responderam = new Set<string>();
+  for (let i = 0; i < ids.length; i += LOTE_DE_CONSULTA) {
+    const { data, error } = await supabase
+      .from("campaign_recipients")
+      .select("company_id, campaigns!inner(name)")
+      .eq("organization_id", organizationId)
+      .not("replied_at", "is", null)
+      .in("company_id", ids.slice(i, i + LOTE_DE_CONSULTA));
+    if (error) throw new Error(`Falha ao ler respostas: ${error.message}`);
+    for (const r of data ?? [])
+      if (r.company_id && nomeDaCampanhaDe(r).endsWith(marcaDoRun(runId)))
+        responderam.add(String(r.company_id));
+  }
+  return empresas.map((e) => ({
+    ...e,
+    respondeu: typeof e.id === "string" && responderam.has(e.id),
+  }));
+}
+
 /** Dados que o executor de passos precisa; iguais no run e na retomada. */
 export type DepsDoExecutorDeAcoes = {
   supabase: SupabaseClient;
@@ -184,75 +235,144 @@ export function montarExecutorDeAcoes(
     contaEmail,
     log,
   } = deps;
+  const prefixoDaAutomacao = `Automacao ${workflow.name ?? workflow_id} `;
+
+  /** Destinatarios que esta automacao ja abordou em OUTRO run ha pouco tempo. */
+  const jaAbordados = async (emails: string[]): Promise<Set<string>> => {
+    const desde = new Date(
+      Date.now() - DIAS_SEM_REPETIR_EMAIL * 86_400_000,
+    ).toISOString();
+    const achados = new Set<string>();
+    for (let i = 0; i < emails.length; i += LOTE_DE_CONSULTA) {
+      const { data, error } = await supabase
+        .from("campaign_recipients")
+        .select("email, campaigns!inner(name)")
+        .eq("organization_id", workflowOrgId)
+        .gte("created_at", desde)
+        .in("email", emails.slice(i, i + LOTE_DE_CONSULTA));
+      if (error)
+        throw new Error(`Falha ao conferir envios anteriores: ${error.message}`);
+      for (const r of data ?? []) {
+        const nome = nomeDaCampanhaDe(r);
+        if (
+          nome.startsWith(prefixoDaAutomacao) &&
+          !nome.endsWith(marcaDoRun(runId))
+        )
+          achados.add(String(r.email));
+      }
+    }
+    return achados;
+  };
+
+  const criarEnvio = async (
+    nomeCampanha: string,
+    acao: { assunto: string; corpo: string },
+    destinatarios: Record<string, unknown>[],
+  ): Promise<void> => {
+    // Campanha já ativa: o `campaign-dispatch` é quem fala com Gmail/Graph (token, aquecimento, supressão,
+    // rastreio de abertura/clique). Semear um segundo caminho de
+    // envio aqui criaria um e-mail que não aparece no relatório.
+    const { data: campanha, error: campErro } = await supabase
+      .from("campaigns")
+      .insert({
+        organization_id: workflowOrgId,
+        user_id: userId,
+        name: nomeCampanha,
+        status: "active",
+        start_date: new Date().toISOString(),
+        sequence: [
+          {
+            step: 1,
+            type: "email",
+            subject: acao.assunto,
+            body: acao.corpo,
+            delay_days: 0,
+          },
+        ],
+      })
+      .select("id")
+      .single();
+    if (campErro || !campanha)
+      throw campErro ?? new Error("Falha ao criar o envio");
+
+    const { error: destErro } = await supabase
+      .from("campaign_recipients")
+      .insert(
+        destinatarios.map((d) => ({
+          ...d,
+          organization_id: workflowOrgId,
+          user_id: userId,
+          campaign_id: campanha.id,
+          status: "pending",
+          current_step: 0,
+          next_action_at: new Date().toISOString(),
+        })),
+      );
+    if (destErro) throw destErro;
+
+    await fetchComPrazo(
+      `${supabaseUrl}/functions/v1/campaign-dispatch`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization:
+            jwtDoUsuario ??
+            `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
+        },
+        body: JSON.stringify({ campaign_id: campanha.id }),
+      },
+      { prazoMs: PRAZOS_MS.automacaoExterna, rotulo: "campaign-dispatch" },
+    ).catch((err) =>
+      log.warn("campaign_dispatch_kick_failed", {
+        error: (err as Error).message,
+      }),
+    );
+  };
+
   return {
+    enviarEmailParaTodas: async (envios: EnvioParaEmpresa[]) => {
+      if (!contaEmail?.id)
+        throw new Error("Nenhuma conta de e-mail conectada para enviar");
+      const repetidos = await jaAbordados(envios.map((e) => e.acao.para));
+      const novos = envios.filter((e) => !repetidos.has(e.acao.para));
+      const nomeCampanha = `${prefixoDaAutomacao}${marcaDoRun(runId)}`;
+      const via = `campanha ${nomeCampanha}, conta ${contaEmail.email}`;
+      if (novos.length > 0)
+        await criarEnvio(
+          nomeCampanha,
+          novos[0].acao,
+          novos.map(({ acao, empresa }) => ({
+            company_id: typeof empresa.id === "string" ? empresa.id : null,
+            email: acao.para,
+            full_name: typeof empresa.name === "string" ? empresa.name : null,
+            // Texto ja resolvido para a empresa; vence o da sequencia.
+            personalized_subject: acao.assunto,
+            personalized_body: acao.corpo,
+            personalized_step: 0,
+          })),
+        );
+      return {
+        enviados: novos.length,
+        jaContatadas: envios.length - novos.length,
+        via,
+      };
+    },
     enviarEmail: async (acao, empresaAlvo) => {
       // Sem provedor conectado o e-mail não sai: registrar como falha
       // honesta é melhor do que o usuário achar que foi enviado.
       if (!contaEmail?.id)
         throw new Error("Nenhuma conta de e-mail conectada para enviar");
-      // Campanha de um destinatário só, já ativa: o `campaign-dispatch`
-      // é quem fala com Gmail/Graph (token, aquecimento, supressão,
-      // rastreio de abertura/clique). Semear um segundo caminho de
-      // envio aqui criaria um e-mail que não aparece no relatório.
-      const nomeCampanha = `Automacao ${workflow.name ?? workflow_id} #${runId.slice(0, 8)}`;
-      const { data: campanha, error: campErro } = await supabase
-        .from("campaigns")
-        .insert({
-          organization_id: workflowOrgId,
-          user_id: userId,
-          name: nomeCampanha,
-          status: "active",
-          start_date: new Date().toISOString(),
-          sequence: [
-            {
-              step: 1,
-              type: "email",
-              subject: acao.assunto,
-              body: acao.corpo,
-              delay_days: 0,
-            },
-          ],
-        })
-        .select("id")
-        .single();
-      if (campErro || !campanha)
-        throw campErro ?? new Error("Falha ao criar o envio");
-
-      const { error: destErro } = await supabase
-        .from("campaign_recipients")
-        .insert({
-          organization_id: workflowOrgId,
-          user_id: userId,
-          campaign_id: campanha.id,
+      const nomeCampanha = `${prefixoDaAutomacao}${marcaDoRun(runId)}`;
+      await criarEnvio(nomeCampanha, acao, [
+        {
           company_id:
             typeof empresaAlvo?.id === "string" ? empresaAlvo.id : null,
           email: acao.para,
           full_name:
             typeof empresaAlvo?.name === "string" ? empresaAlvo.name : null,
-          status: "pending",
-          current_step: 0,
-          next_action_at: new Date().toISOString(),
-        });
-      if (destErro) throw destErro;
-
-      await fetchComPrazo(
-        `${supabaseUrl}/functions/v1/campaign-dispatch`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization:
-              jwtDoUsuario ??
-              `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`,
-          },
-          body: JSON.stringify({ campaign_id: campanha.id }),
         },
-        { prazoMs: PRAZOS_MS.automacaoExterna, rotulo: "campaign-dispatch" },
-      ).catch((err) =>
-        log.warn("campaign_dispatch_kick_failed", {
-          error: (err as Error).message,
-        }),
-      );
+      ]);
 
       return `campanha ${nomeCampanha}, conta ${contaEmail.email}`;
     },
@@ -343,7 +463,7 @@ export function montarExecutorDeAcoes(
     },
     esperar: async (ms) => {
       const horas = Math.round((ms / 3_600_000) * 10) / 10;
-      return `Espera de ${horas}h registrada no run; o passo seguinte roda agora`;
+      return `Espera de ${horas}h registrada no run`;
     },
   
   };
@@ -513,7 +633,8 @@ export async function executarWorkflow(
     .update({ status: "active", last_run_at: new Date().toISOString() })
     .eq("id", workflow_id);
 
-  const config = workflow.config as Record<string, unknown>;
+  const config = configDaColeta(workflow.steps, workflow.config);
+  const keywordsDoPasso = normalizarKeywords(config.keywords);
   const results: Record<string, unknown> = { summary: {} };
 
   // A organizacao do fluxo, nao a do usuario que clicou: e o escopo real do
@@ -580,13 +701,28 @@ export async function executarWorkflow(
 
   if (!phaseEnabled(workflow.steps, "scrape")) {
     results.scrape = { status: "skipped" };
+  } else if (keywordsDoPasso.length === 0) {
+    // Buscar so "empresas" trazia firma aleatoria do mundo todo e pagava por isso.
+    results.scrape = { status: "skipped", reason: "sem_palavras_chave" };
+    const semBusca = await insertStep("Busca de Leads", "Verificando a busca");
+    if (semBusca.data)
+      await updateStep(
+        semBusca.data.id,
+        "completed",
+        "Nenhuma busca feita: o fluxo não tem palavra-chave configurada",
+      );
   } else {
     try {
-      const keywordsDoPasso = normalizarKeywords(config.keywords);
-      const keywords = keywordsComLocal(
-        keywordsDoPasso.length > 0 ? keywordsDoPasso : ["empresas"],
-        config.location,
-      );
+      const keywords = keywordsComLocal(keywordsDoPasso, config.location);
+      // E043/A-074: a cidade vai no texto E vira coordenada de verdade. Mandar
+      // "0","0" fixos fazia o provedor procurar no Golfo da Guine (0,0 e uma
+      // coordenada valida para ele). Sem geocodificacao, segue so com o texto.
+      const lugar = typeof config.location === "string"
+        ? config.location.trim()
+        : "";
+      const coords = lugar ? await geocodificar(lugar) : null;
+      const lat = coords ? String(coords.lat) : "";
+      const lon = coords ? String(coords.lng) : "";
       const lang = (config.lang as string) || "pt";
       const radius = (config.radius as number) || 10000;
       const depth = (config.depth as number) || 1;
@@ -610,8 +746,8 @@ export async function executarWorkflow(
             email: emailFlag,
             fast_mode: fastMode,
             zoom: 15,
-            lat: "0",
-            lon: "0",
+            lat,
+            lon,
             max_time: 480000000000,
             proxies: [],
           },
@@ -641,8 +777,8 @@ export async function executarWorkflow(
             email: emailFlag,
             fast_mode: fastMode,
             zoom: 15,
-            lat: "0",
-            lon: "0",
+            lat,
+            lon,
             max_time: 480000000000,
             proxies: [],
           }),
@@ -687,14 +823,32 @@ export async function executarWorkflow(
       // a Places API entrega o mesmo dado. Sem isto o job morria em `failed`,
       // o enrich nao encontrava nada e o run terminava com 0 empresas.
       let viaPlaces = false;
+      let gravadasNoJob = 0;
+      let tetoPlacesNoScrape: string | null = null;
       if (!externalId && scrapeJobId) {
-        const lugares = await fetchPlacesResults(
+        // E063 / O23-teto-places: o teto unico da Places API (240/h por
+        // organizacao) e conferido antes da contingencia paga.
+        const consulta = await fetchPlacesComTeto(supabase, {
+          organizationId: workflow.organization_id,
+          userId,
           keywords,
-          20,
+          maxResults: 20,
           lang,
-          "br",
-          criadorDeRegistroDeUso(supabase, workflow.organization_id),
-        ).catch(() => null);
+          region: "br",
+          onConsulta: criadorDeRegistroDeUso(supabase, workflow.organization_id),
+        }).catch(() => null);
+        if (consulta?.recusado) {
+          tetoPlacesNoScrape = consulta.recusado.status === 429
+            ? "Teto de consultas da Places API por hora atingido"
+            : "Contador de consultas da Places API indisponivel";
+          log.warn("scrape_places_teto_atingido", {
+            workflow_id,
+            status: consulta.recusado.status,
+            current_count: consulta.recusado.currentCount,
+            limit: consulta.recusado.limit,
+          });
+        }
+        const lugares = consulta?.linhas;
         if (lugares?.length) {
           externalId = `places:${scrapeJobId}`;
           viaPlaces = true;
@@ -722,6 +876,7 @@ export async function executarWorkflow(
           for (const g of gravadas ?? []) {
             if (g.company_id) touchedCompanyIds.add(g.company_id as string);
           }
+          gravadasNoJob = saved;
           log.info("scrape_places_fallback", { saved, keywords });
         }
       }
@@ -729,8 +884,21 @@ export async function executarWorkflow(
       const stepSearch = await insertStep(
         "Busca de Leads",
         "Iniciando busca no Google Maps",
-        { external_id: externalId },
+        {
+          external_id: externalId,
+          ...(tetoPlacesNoScrape
+            ? { teto_places: tetoPlacesNoScrape }
+            : {}),
+        },
       );
+      if (tetoPlacesNoScrape && stepSearch.data) {
+        await updateStep(
+          stepSearch.data.id,
+          "failed",
+          tetoPlacesNoScrape,
+          { external_id: externalId, teto_places: tetoPlacesNoScrape },
+        );
+      }
 
       if (scrapeJobId) {
         await supabase
@@ -738,7 +906,15 @@ export async function executarWorkflow(
           .update({
             external_id: externalId,
             status: externalId ? (viaPlaces ? "completed" : "running") : "failed",
-            ...(viaPlaces ? { completed_at: new Date().toISOString() } : {}),
+            ...(viaPlaces
+              ? {
+                  results_count: gravadasNoJob,
+                  completed_at: new Date().toISOString(),
+                }
+              : {}),
+            ...(tetoPlacesNoScrape
+              ? { error_message: tetoPlacesNoScrape }
+              : {}),
           })
           .eq("id", scrapeJobId);
       }
@@ -752,7 +928,7 @@ export async function executarWorkflow(
             : "Busca iniciada remotamente",
           { external_id: externalId },
         );
-      } else if (stepSearch.data) {
+      } else if (stepSearch.data && !tetoPlacesNoScrape) {
         await updateStep(
           stepSearch.data.id,
           "failed",
@@ -824,13 +1000,28 @@ export async function executarWorkflow(
               keywords?: string[];
               lang?: string;
             };
-            const lugares = await fetchPlacesResults(
-              cfgDoJob.keywords ?? [],
-              20,
-              cfgDoJob.lang ?? "pt-BR",
-              "br",
-              criadorDeRegistroDeUso(supabase, workflowOrgId),
-            ).catch(() => null);
+            // E063 / O23-teto-places: o teto unico da Places API (240/h por
+            // organizacao) e conferido antes da consulta paga do enrich.
+            const consultaEnrich = await fetchPlacesComTeto(supabase, {
+              organizationId: workflowOrgId,
+              userId,
+              keywords: cfgDoJob.keywords ?? [],
+              maxResults: 20,
+              lang: cfgDoJob.lang ?? "pt-BR",
+              region: "br",
+              onConsulta: criadorDeRegistroDeUso(supabase, workflowOrgId),
+            }).catch(() => null);
+            if (consultaEnrich?.recusado) {
+              log.warn("enrich_places_teto_atingido", {
+                workflow_id,
+                job_id: job.id,
+                status: consultaEnrich.recusado.status,
+                current_count: consultaEnrich.recusado.currentCount,
+                limit: consultaEnrich.recusado.limit,
+              });
+              continue;
+            }
+            const lugares = consultaEnrich?.linhas;
             if (!lugares?.length) continue;
 
             const { saved } = await saveScrapeResults(supabase, {
@@ -875,6 +1066,11 @@ export async function executarWorkflow(
               );
             }
 
+            await supabase
+              .from("scrape_jobs")
+              .update({ results_count: saved })
+              .eq("id", job.id);
+
             enrichedCount += saved;
             continue;
           }
@@ -896,6 +1092,8 @@ export async function executarWorkflow(
               .split(",")
               .map((h: string) => h.trim().replace(/"/g, ""));
 
+            // So deste job: `enrichedCount` acumula os jobs anteriores do laco.
+            let gravadasDoJob = 0;
             const batchCompanies: Record<string, unknown>[] = [];
             const batchRawData: Record<string, string>[] = [];
 
@@ -963,7 +1161,8 @@ export async function executarWorkflow(
                   log.error("bulk_results_insert_failed", {
                     error: resError.message,
                   });
-                enrichedCount += insertedCompanies.length;
+                gravadasDoJob = insertedCompanies.length;
+                enrichedCount += gravadasDoJob;
                 for (const c of insertedCompanies)
                   touchedCompanyIds.add(c.id as string);
               }
@@ -971,7 +1170,7 @@ export async function executarWorkflow(
 
             await supabase
               .from("scrape_jobs")
-              .update({ results_count: enrichedCount })
+              .update({ results_count: gravadasDoJob })
               .eq("id", job.id);
           } catch (err) {
             log.error("step_enrich_download_error", {
@@ -1264,6 +1463,8 @@ export async function executarWorkflow(
       // E5: o run para no passo de espera e volta pelo cron de retomada.
       if (ctxDosPassos.pausadoEm) {
         const pausa = ctxDosPassos.pausadoEm;
+        // `paused_company_ids` segue com todas: o total do run conta por ele.
+        results.em_curso = idsEmCurso(ctxDosPassos.empresas);
         const restantes = passosDeAcao(workflow.steps).slice(
           pausa.indice + 1,
         );
@@ -1701,8 +1902,16 @@ export async function retomarRunsPausados(
         log,
       });
 
+      const emCurso = empresasDaRetomada(empresas, alvo.results);
       const ctx: ContextoExecucao = {
-        empresas,
+        empresas: perguntaQuemRespondeu(alvo.remaining_steps)
+          ? await marcarQuemRespondeu(
+              supabase,
+              alvo.organization_id,
+              alvo.run_id,
+              emCurso,
+            )
+          : emCurso,
         variaveis: { ...(alvo.paused_variables ?? {}) },
         emailPadrao: (contaEmail?.email as string | undefined) ?? null,
         condicaoFalsa: !!alvo.paused_condition_false,
@@ -1717,7 +1926,11 @@ export async function retomarRunsPausados(
         ? (alvo.results!.steps as unknown[])
         : [];
       const stepsTodos = [...acumulados, ...resultados];
-      const results = { ...(alvo.results ?? {}), steps: stepsTodos };
+      const results = {
+        ...(alvo.results ?? {}),
+        steps: stepsTodos,
+        em_curso: idsEmCurso(ctx.empresas),
+      };
 
       if (ctx.pausadoEm) {
         const pausa = ctx.pausadoEm;

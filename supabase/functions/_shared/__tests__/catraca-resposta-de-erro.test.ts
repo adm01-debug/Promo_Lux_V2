@@ -10,7 +10,6 @@ const PADRAO = /respostaDeErro/;
 
 // Só pode diminuir: ao migrar uma função, apague o nome daqui.
 const SEM_FORMATO_UNICO = [
-  "bi-embed",
   "calendar-sync",
   "cnpj-enrich",
   "deliverability-check",
@@ -18,19 +17,12 @@ const SEM_FORMATO_UNICO = [
   "email-verify",
   "extension-ingest",
   "health",
-  "instagram-worker-health",
-  "lusha-cookie-health",
   "lusha-decision-makers",
   "mcp",
-  "oracle-cookies-preflight",
-  "profile-avatar",
-  "prune-job-exports",
   "public-api",
   "qa-ingest-run",
-  "retry-policy-tuner",
   "rls-tests",
   "scim",
-  "sla-auto-tune",
   "sync-espelho",
   "track-click",
   "track-open",
@@ -69,6 +61,6 @@ describe("catraca do formato único de erro", () => {
   });
 
   it("a lista de exceções não cresce", () => {
-    expect(SEM_FORMATO_UNICO.length).toBeLessThanOrEqual(26);
+    expect(SEM_FORMATO_UNICO.length).toBeLessThanOrEqual(18);
   });
 });

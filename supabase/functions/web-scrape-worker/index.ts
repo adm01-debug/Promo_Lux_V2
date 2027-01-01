@@ -21,6 +21,7 @@
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logEstruturado } from "../_shared/log-estruturado.ts";
 import {
   checkCircuitBreaker,
   reportFailure,
@@ -66,16 +67,7 @@ interface QueueTask {
 }
 
 function log(level: "info" | "warn" | "error", msg: string, data: Record<string, unknown> = {}) {
-  console[level === "info" ? "log" : level](
-    JSON.stringify({
-      function: "web-scrape-worker",
-      worker: WORKER_ID,
-      level,
-      msg,
-      ...data,
-      ts: new Date().toISOString(),
-    }),
-  );
+  logEstruturado("web-scrape-worker", level, msg, { worker: WORKER_ID, ...data });
 }
 
 // ---------- robots cache ----------

@@ -9,6 +9,12 @@ import { noteRateLimitSuccess, withinFailOpenTolerance } from "../_shared/api-ra
 import { filtrarPorPreferencia } from "../_shared/notification-preferences.ts";
 import { corsPara } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import {
+  budgetRefusalMessage,
+  budgetRefusalStatus,
+  checkOrgCreditBudget,
+} from "../_shared/org-credit-budget.ts";
+import { buildLushaLinhaDeUso, logLushaCreditUsage } from "../_shared/lusha-credit-log.ts";
 
 // ── Quota diária por usuário (server-side) ──
 const DAILY_SEARCH_QUOTA = Number(Deno.env.get("LUSHA_DAILY_QUOTA") ?? "50");
@@ -317,6 +323,26 @@ serve(async (req) => {
     }
   }
 
+  // E110: toda consulta paga passa pela trava de teto antes de sair. Sem teto
+  // cadastrado ou acima do limite, a chamada a Lusha NAO acontece (0 chamadas).
+  const orcamento = await checkOrgCreditBudget(
+    supabase,
+    { organizationId, provider: "lusha", units: 1 },
+    (code, detail) => log.warn("credit_budget_check_failed", { codigo: code, detalhe: String(detail ?? "").slice(0, 200) }),
+  );
+  if (!orcamento.allowed) {
+    log.warn("credit_budget_exceeded", { organization_id: organizationId, configured: orcamento.configured });
+    return new Response(
+      JSON.stringify({
+        error: "credit_budget_exceeded",
+        detail: budgetRefusalMessage(orcamento),
+        used: orcamento.usedCredits ?? null,
+        limit: orcamento.monthlyLimit ?? null,
+      }),
+      { status: budgetRefusalStatus(orcamento), headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    );
+  }
+
   const { mapped: deptsMapped, notFound: deptsNotFound } = resolveDepartments(input.departments);
   for (const d of deptsNotFound) log.warn("dept_unmapped", { dept: d });
 
@@ -534,6 +560,27 @@ serve(async (req) => {
         },
       });
     }
+
+    // E110: registro do consumo no mesmo ledger que o teto lê.
+    await logLushaCreditUsage(
+      supabase,
+      buildLushaLinhaDeUso({
+        organizationId,
+        userId: user.id,
+        operation: "search_contacts",
+        endpoint: "lusha-search",
+        companyName: input.company_name,
+        domain: null,
+        sessionId,
+        bitrixCardId: input.bitrix_card_id ?? null,
+        creditsCharged: 1,
+        recordsReturned: totalFound,
+        success: true,
+        requestId,
+        apiVersion: "dashboard",
+      }),
+      (code, detail) => log.warn("credit_log_failed", { code, detail: String(detail ?? "").slice(0, 200) }),
+    );
 
     const duration = Math.round(performance.now() - start);
     log.info("search_complete", {

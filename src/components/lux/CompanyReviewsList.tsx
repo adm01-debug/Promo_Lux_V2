@@ -212,7 +212,7 @@ export const CompanyReviewsList = ({ companyId, onReprocess }: Props) => {
           {botaoNova}
           {onReprocess && (
             <Button size="sm" variant="outline" onClick={onReprocess} className="gap-1.5">
-              <MessageSquare className="h-3 w-3" /> Reprocessar com reviews individuais
+              <MessageSquare className="h-3 w-3" /> Buscar avaliações no Google Maps
             </Button>
           )}
         </div>

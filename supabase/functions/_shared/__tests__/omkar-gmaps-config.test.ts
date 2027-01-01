@@ -96,6 +96,16 @@ describe("mapToOmkarTaskInput", () => {
     expect(r.warnings).toContain("invalid_reviews_sort_defaulted");
   });
 
+  it("descarta coordenada 0,0 em vez de mandar para o Golfo da Guine", () => {
+    const r = mapToOmkarTaskInput({
+      keywords: ["cafeteria"],
+      lat: "0",
+      lon: "0",
+    });
+    expect(r.input.coordinates).toBe("");
+    expect(r.warnings).not.toContain("coordinates_out_of_range_ignored");
+  });
+
   it("nunca lança com config nula ou lixo", () => {
     const r = mapToOmkarTaskInput(null);
     expect(r.input.queries).toEqual([]);

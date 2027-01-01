@@ -18,6 +18,9 @@
 // predicado, nao adivinhados. Resta um caso sem nome literal nenhum
 // (`command ilike '%...%'`), contado em `unschedule_sem_nome`.
 //
+// `cron.alter_job(..., active := false)` pausa sem remover (E196): o nome vem do
+// predicado no proprio argumento ou, em laco, do `array[...]` do `foreach`.
+//
 // Limite honesto: so ve o que esta versionado. Agendamento criado pelo painel
 // nao aparece aqui.
 
@@ -90,23 +93,44 @@ export function alvoDoComando(corpo) {
   return { tipo: "indeterminado", nome: null };
 }
 
+/** Nomes percorridos por `foreach x in array array['a','b']`. */
+function nomesEmLaco(sql) {
+  return [...sql.matchAll(/foreach\s+\w+\s+in\s+array\s+array\s*\[([^\]]*)\]/gi)].flatMap((m) =>
+    [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]),
+  );
+}
+
 /**
- * Extrai de UM arquivo de migration os agendamentos criados e removidos.
- * @returns {{agendados: Array<{nome:string, expressao:string, alvo:object}>, removidos: string[], removidos_dinamicos: number}}
+ * Extrai de UM arquivo de migration os agendamentos criados, removidos e pausados/religados.
+ * @returns {{agendados: Array<{nome:string, expressao:string, alvo:object}>, removidos: string[],
+ *   alterados: Array<{nome:string, ativo:boolean}>, unschedule_sem_nome: number, alter_job_sem_nome: number}}
  */
 export function lerMigration(sql) {
   const limpo = semComentarios(sql);
   const agendados = [];
   const removidos = [];
+  const alterados = [];
   let semNome = 0;
+  let alterSemNome = 0;
 
-  const re = /cron\.(schedule|unschedule)\s*\(/gi;
+  const re = /cron\.(schedule|unschedule|alter_job)\s*\(/gi;
   let m;
   while ((m = re.exec(limpo)) !== null) {
     const abre = limpo.indexOf("(", m.index);
     const fecha = fimDaChamada(limpo, abre);
     if (fecha < 0) continue;
     const args = limpo.slice(abre + 1, fecha);
+
+    if (m[1].toLowerCase() === "alter_job") {
+      // Sem `active` no argumento nao muda o estado (ex.: troca de comando).
+      const ativo = /\bactive\s*(?::=|=>)\s*(true|false)\b/i.exec(args);
+      if (!ativo) continue;
+      let nomes = nomesEmPredicado(args);
+      if (!nomes.length) nomes = [...new Set([...nomesEmLaco(limpo), ...nomesEmPredicado(limpo)])];
+      if (!nomes.length) alterSemNome++;
+      for (const nome of nomes) alterados.push({ nome, ativo: ativo[1].toLowerCase() === "true" });
+      continue;
+    }
 
     if (m[1].toLowerCase() === "unschedule") {
       const nome = /^\s*'([^']+)'/.exec(args);
@@ -132,7 +156,13 @@ export function lerMigration(sql) {
     });
   }
 
-  return { agendados, removidos: [...new Set(removidos)], unschedule_sem_nome: semNome };
+  return {
+    agendados,
+    removidos: [...new Set(removidos)],
+    alterados,
+    unschedule_sem_nome: semNome,
+    alter_job_sem_nome: alterSemNome,
+  };
 }
 
 /**
@@ -143,27 +173,42 @@ export function estadoLiquido(migrations) {
   const ativos = new Map();
   const removidos = new Map();
   let semNome = 0;
+  let alterSemNome = 0;
 
   // Em cada arquivo as remocoes sao aplicadas antes dos agendamentos: e a ordem
   // real das migrations deste repositorio, que sempre desagendam antes de
-  // reagendar o mesmo nome.
+  // reagendar o mesmo nome. As pausas vem depois: agendam e pausam no mesmo
+  // arquivo. `cron.schedule` sobre um job existente nao o religa (pg_cron so
+  // troca horario e comando).
   for (const { arquivo, sql } of migrations) {
     const r = lerMigration(sql);
     semNome += r.unschedule_sem_nome;
+    alterSemNome += r.alter_job_sem_nome;
     for (const nome of r.removidos) {
       if (ativos.delete(nome)) removidos.set(nome, arquivo);
     }
     for (const job of r.agendados) {
       removidos.delete(job.nome);
-      ativos.set(job.nome, { ...job, migration: arquivo });
+      const pausa = ativos.get(job.nome)?.desativado_por;
+      ativos.set(job.nome, { ...job, migration: arquivo, ...(pausa && { desativado_por: pausa }) });
+    }
+    for (const { nome, ativo } of r.alterados) {
+      const job = ativos.get(nome);
+      if (!job) continue;
+      if (ativo) delete job.desativado_por;
+      else job.desativado_por = arquivo;
     }
   }
 
+  const jobs = [...ativos.values()].sort((a, b) => a.nome.localeCompare(b.nome));
+
   return {
-    ativos: [...ativos.values()].sort((a, b) => a.nome.localeCompare(b.nome)),
+    ativos: jobs.filter((j) => !j.desativado_por),
+    desativados: jobs.filter((j) => j.desativado_por),
     desagendados: [...removidos.entries()]
       .map(([nome, migration]) => ({ nome, migration }))
       .sort((a, b) => a.nome.localeCompare(b.nome)),
     unschedule_sem_nome: semNome,
+    alter_job_sem_nome: alterSemNome,
   };
 }

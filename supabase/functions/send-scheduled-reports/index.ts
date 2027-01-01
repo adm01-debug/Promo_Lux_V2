@@ -37,6 +37,7 @@ import {
 import { isDue, periodStart } from "./agenda.ts";
 import { CorpoDisparoAgendado } from "./schema.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
+import { logWarn } from "../_shared/log-estruturado.ts";
 
 interface ScheduledReport {
   id: string;
@@ -211,6 +212,7 @@ async function processReport(
   admin: SupabaseClient,
   r: ScheduledReport,
   now: Date,
+  req: Request,
 ): Promise<{ id: string; status: string; detail?: string }> {
   const start = periodStart(now, r.frequency);
   const end = now;
@@ -230,7 +232,7 @@ async function processReport(
         periodEnd: end.toISOString(),
         motivo,
       },
-      (evento, detalhe) => console.warn(evento, JSON.stringify({ report_id: r.id, detalhe })),
+      (evento, detalhe) => logWarn("send-scheduled-reports", evento, { report_id: r.id, detalhe }, req),
     );
     return { id: r.id, status: "skipped", detail: motivo };
   }
@@ -251,7 +253,7 @@ async function processReport(
         periodEnd: end.toISOString(),
         motivo,
       },
-      (evento, detalhe) => console.warn(evento, JSON.stringify({ report_id: r.id, detalhe })),
+      (evento, detalhe) => logWarn("send-scheduled-reports", evento, { report_id: r.id, detalhe }, req),
     );
     return { id: r.id, status: "skipped", detail: motivo };
   }
@@ -268,7 +270,7 @@ async function processReport(
         periodEnd: end.toISOString(),
         motivo,
       },
-      (evento, detalhe) => console.warn(evento, JSON.stringify({ report_id: r.id, detalhe })),
+      (evento, detalhe) => logWarn("send-scheduled-reports", evento, { report_id: r.id, detalhe }, req),
     );
     return { id: r.id, status: "skipped", detail: motivo };
   }
@@ -277,7 +279,7 @@ async function processReport(
   // Sem esta checagem a tela prometia um controle que o envio ignorava.
   const tipoDoRelatorio = r.frequency === "weekly" ? "weekly_report" : "email";
   const autorizados = await filtrarPorPreferencia(admin, [r.user_id], tipoDoRelatorio, (erro) =>
-    console.warn("preferencia_do_relatorio_indisponivel", erro.message),
+    logWarn("send-scheduled-reports", "preferencia_do_relatorio_indisponivel", { detalheInterno: erro.message }, req),
   );
   if (autorizados.length === 0) {
     const motivo = "Preferencia de notificacao desligada pelo dono do relatorio";
@@ -290,7 +292,7 @@ async function processReport(
         periodEnd: end.toISOString(),
         motivo,
       },
-      (evento, detalhe) => console.warn(evento, JSON.stringify({ report_id: r.id, detalhe })),
+      (evento, detalhe) => logWarn("send-scheduled-reports", evento, { report_id: r.id, detalhe }, req),
     );
     return { id: r.id, status: "skipped", detail: motivo };
   }
@@ -411,7 +413,7 @@ Deno.serve(async (req) => {
       // Manual ignora `isDue` de proposito (o dono pediu agora), mas a reserva
       // por periodo continua valendo: o segundo clique no mesmo periodo volta
       // como `skipped`, sem segundo e-mail.
-      const resultado = await processReport(admin, alvo as ScheduledReport, now);
+      const resultado = await processReport(admin, alvo as ScheduledReport, now, req);
       return json(req, { ok: true, manual: true, report_id: resultado.id, status: resultado.status, detail: resultado.detail ?? null });
     }
 
@@ -428,7 +430,7 @@ Deno.serve(async (req) => {
 
     for (const r of due) {
       try {
-        results.push(await processReport(admin, r, now));
+        results.push(await processReport(admin, r, now, req));
       } catch (e) {
         results.push({ id: r.id, status: "failed", detail: e instanceof Error ? e.message : String(e) });
       }

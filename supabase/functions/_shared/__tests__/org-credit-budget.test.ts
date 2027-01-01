@@ -55,11 +55,13 @@ describe("parseOrgCreditBudgetDecision", () => {
     expect(d.remainingCredits).toBe(0);
   });
 
-  it("trata organização sem teto como liberada e não configurada", () => {
+  it("E110: organização sem teto é RECUSADA (configured=false fecha a porta)", () => {
     const d = parseOrgCreditBudgetDecision([
       { allowed: true, configured: false, monthly_credit_limit: null, used_credits: 42, remaining_credits: null },
     ]);
-    expect(d).toMatchObject({ allowed: true, configured: false, monthlyLimit: null, usedCredits: 42 });
+    expect(d).toMatchObject({ allowed: false, configured: false, available: true, monthlyLimit: null, usedCredits: 42 });
+    expect(budgetRefusalStatus(d)).toBe(403);
+    expect(budgetRefusalMessage(d)).toContain("Nenhum teto mensal");
   });
 });
 

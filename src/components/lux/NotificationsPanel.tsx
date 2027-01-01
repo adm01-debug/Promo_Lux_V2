@@ -44,6 +44,7 @@ const typeLabels: Record<string, string> = {
   enrichment: "Enriquecimento",
   system: "Sistema",
   task_due: "Tarefa",
+  automation: "Automação",
 };
 
 function timeAgo(dateStr: string) {
@@ -198,13 +199,13 @@ export const NotificationsPanel = ({ open, onClose }: NotificationsPanelProps) =
   return (
     <Sheet open={open} onOpenChange={(v) => !v && onClose()}>
       <SheetContent side="right" className="w-full sm:max-w-md p-0 flex flex-col border-border/50 bg-background/95 backdrop-blur-xl">
-        <SheetHeader className="p-4 pb-3 border-b border-border/30 shrink-0">
+        <SheetHeader className="p-4 pb-3 pr-12 border-b border-border/30 shrink-0">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Bell className="h-4 w-4 text-primary" />
               <SheetTitle className="text-base">Notificações</SheetTitle>
               {unreadCount > 0 && (
-                <Badge variant="secondary" className="bg-primary/20 text-primary text-[10px] px-1.5 py-0 h-5">
+                <Badge variant="secondary" className="bg-primary/20 text-primary text-[10px] px-1.5 py-0 h-5 whitespace-nowrap">
                   {unreadCount} nova{unreadCount > 1 ? "s" : ""}
                 </Badge>
               )}
