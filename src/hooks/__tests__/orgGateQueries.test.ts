@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/rules-of-hooks -- os hooks sao chamados direto porque `useQuery`,
    `useActiveOrganization`, `useDemo` e `useAuth` estao todos mockados: nenhum hook real executa. */
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { renderHook } from "@testing-library/react";
 
 /**
  * Guarda de organizacao ativa nas consultas do painel.
@@ -69,10 +70,15 @@ import { useICPConfig } from "@/hooks/useICPConfig";
 import { useAuditTables, useAuditTrail } from "@/hooks/useAuditTrail";
 import { useOAuthSandboxSnapshots } from "@/hooks/useOAuthSandboxSnapshots";
 
-/** Executa o hook e devolve as opcoes de consulta que ele registrou. */
+/**
+ * Executa o hook e devolve as opcoes de consulta que ele registrou.
+ * `renderHook` (e nao chamada direta) porque hooks com `useEffect` (ex.: o
+ * contador de notificacoes que assina o realtime, E393) precisam de um
+ * componente para rodar.
+ */
 function optionsOf(call: () => unknown): QueryOptions[] {
   const before = captured.length;
-  call();
+  renderHook(() => call());
   const produced = captured.slice(before);
   expect(produced.length).toBeGreaterThan(0);
   return produced;

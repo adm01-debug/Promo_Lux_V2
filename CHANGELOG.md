@@ -26,6 +26,10 @@ O CHANGELOG ficou parado em 2026-07-22. O período seguinte está registrado ape
 sem tocar no CHANGELOG.
 
 ## [Unreleased]
+
+- **Sino conta todas as não lidas**: o contador trocava o número real por 100 quando havia mais de 100 notificações não lidas (aria-label "100 não lidas" com 193); passa a usar contagem exata e a barra móvel reutiliza o mesmo hook do Header (E393). PR #1009.
+- fix(e393): contador do sino reage na hora ao canal privado de notificacoes (sem esperar o polling de 30s)
+- **Avisos das rotinas de alerta chegam ao administrador (E111)**: `dlq-alerts`, `reaper-alerts`, `sla-alerts` e `pg-net-watchdog` gravavam a notificacao sem `organization_id` (NOT NULL, default dependia de `auth.uid()`, nulo no cron) e o INSERT abortava em silencio; agora levam a organizacao do admin. PR #1000.
 - **Erro unico nas funcoes de rotina (E156)**: sete edge functions (`bi-embed`, `instagram-worker-health`, `lusha-cookie-health`, `oracle-cookies-preflight`, `profile-avatar`, `retry-policy-tuner` e `sla-auto-tune`) passam a responder recusas pelo formato unico (`error`, `code`, `correlation_id`) e deixam de devolver `String(e)`/`detail` cru ao cliente; o detalhe interno vai so ao log. A catraca de funcoes fora do formato cai de 25 para 18 nomes. PR #994.
 - **Coletor de erro mascara dado pessoal (E325)**: `error-report` passa a gravar `message`, `stack` e `url` limpos (`limparDadoPessoal`), em vez do texto cru do navegador que podia carregar e-mail, CPF/CNPJ, telefone ou token; a `fingerprint` usa o texto limpo e o teste novo fixa o contrato.
 - **Exportação de planilha desligada por padrão (E090)**: o download de CSV, Excel, PDF e JSON (telas de Execuções, DLQ, Resiliência, Monitoramento, Empresas, Lusha, Analytics, auditoria, campanhas e resultados de raspagem) passa a ser barrado antes de gerar o arquivo, com o aviso "A exportação de planilhas está desligada: nenhuma informação sai do sistema". O administrador libera tela a tela pela variável `VITE_TELAS_EXPORTACAO_LIBERADAS`; sem ela, nada é exportado. Antes disso, as 9 chamadas só registravam a exportação em `audit_logs` e entregavam o arquivo do mesmo jeito.

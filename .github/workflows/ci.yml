@@ -178,6 +178,7 @@ jobs:
           e2e/mobile-screens.spec.ts
           e2e/companies-crud.spec.ts
           e2e/invite-accept.spec.ts
+          e2e/workflow-editor.spec.ts
           --trace off
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
