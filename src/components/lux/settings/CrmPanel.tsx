@@ -19,7 +19,7 @@ interface RespostaSync {
   atualizadas?: number;
   failed?: number;
   falhas?: number;
-  /** O que veio do CRM no pull. O HubSpot não informa `unmatched`. */
+  /** O que veio do CRM no pull. */
   pull?: { unmatched?: number; errors?: string[] } | null;
 }
 

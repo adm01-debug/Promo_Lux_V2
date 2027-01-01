@@ -78,7 +78,7 @@ export const montarTimeline = (f: FonteTimeline, limite = 60): CompanyTimelineEn
       id: `event-${e.id}`,
       action: acao,
       type: meta?.tipo ?? "outreach",
-      detail: [e.campanha, e.etapa, e.url ? corta(e.url) : null].filter(Boolean).join(" ? ") || "Campanha de e-mail",
+      detail: [e.campanha, e.etapa, e.url ? corta(e.url) : null].filter(Boolean).join(" · ") || "Campanha de e-mail",
     });
   }
 
@@ -95,7 +95,7 @@ export const montarTimeline = (f: FonteTimeline, limite = 60): CompanyTimelineEn
   // esta linha a timeline mostrava a abertura e escondia o desfecho.
   for (const n of f.negocios) {
     if (!n.closed_at) continue;
-    const valor = n.valor == null ? "" : ` ? ${n.valor.toLocaleString("pt-BR", { style: "currency", currency: n.moeda || "BRL", maximumFractionDigits: 0 })}`;
+    const valor = n.valor == null ? "" : ` · ${n.valor.toLocaleString("pt-BR", { style: "currency", currency: n.moeda || "BRL", maximumFractionDigits: 0 })}`;
     push(n.closed_at, {
       id: `deal-closed-${n.id}`,
       action: `Negocio fechado${n.title ? `: ${n.title}` : ""}`,

@@ -306,6 +306,8 @@ async function ligaContatoAEmpresa(apiKey: string, contactId: string, companyId:
 interface PullResult {
   companies_atualizadas: number;
   deals_atualizados: number;
+  /** Empresas do HubSpot sem par no LUX: nao entram sozinhas, so sao contadas. */
+  unmatched: number;
   failed: number;
   errors: string[];
 }
@@ -335,15 +337,17 @@ async function searchNoHubSpot(
 
 /**
  * O client do Deno nao carrega os tipos gerados do banco, entao aqui basta o
- * recorte que o pull usa: `from(tabela).update().eq().eq().is()`. Tipar o
+ * recorte que o pull usa: `from(tabela).update().eq().eq().is().select()`. Tipar o
  * recorte (em vez de `any`) mantem `deno check` honesto e o lint sem excecao.
  */
 interface ResultadoDeEscrita {
+  data: { id: string }[] | null;
   error: { message: string } | null;
 }
 interface ConsultaDeAtualizacao {
   eq(coluna: string, valor: string): ConsultaDeAtualizacao;
-  is(coluna: string, valor: null): PromiseLike<ResultadoDeEscrita>;
+  is(coluna: string, valor: null): ConsultaDeAtualizacao;
+  select(colunas: string): PromiseLike<ResultadoDeEscrita>;
 }
 interface TabelaDoPull {
   update(valores: Record<string, unknown>): ConsultaDeAtualizacao;
@@ -352,19 +356,19 @@ interface ClienteDoPull {
   from(tabela: "companies" | "deals"): TabelaDoPull;
 }
 
-async function puxarDoHubSpot(
+export async function puxarDoHubSpot(
   apiKey: string,
   supabase: ClienteDoPull,
   orgId: string,
   desde: string,
 ): Promise<PullResult> {
-  const out: PullResult = { companies_atualizadas: 0, deals_atualizados: 0, failed: 0, errors: [] };
+  const out: PullResult = { companies_atualizadas: 0, deals_atualizados: 0, unmatched: 0, failed: 0, errors: [] };
 
   try {
     const empresas = await searchNoHubSpot(apiKey, "companies", ["name", "domain", "phone", "city", "industry"], desde);
     for (const empresa of empresas) {
       const props = (empresa.properties ?? {}) as Record<string, unknown>;
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("companies")
         .update({
           name: (props.name as string | undefined) ?? undefined,
@@ -374,10 +378,14 @@ async function puxarDoHubSpot(
         })
         .eq("organization_id", orgId)
         .eq("hubspot_id", String(empresa.id))
-        .is("deleted_at", null);
+        .is("deleted_at", null)
+        .select("id");
       if (error) {
         out.failed++;
         out.errors.push(`empresa ${empresa.id}: ${error.message}`);
+      } else if (!data?.length) {
+        // Update sem linha nao da erro: sem isto contava como atualizada.
+        out.unmatched++;
       } else {
         out.companies_atualizadas++;
       }
@@ -392,7 +400,7 @@ async function puxarDoHubSpot(
     for (const negocio of negocios) {
       const props = (negocio.properties ?? {}) as Record<string, unknown>;
       const valor = props.amount != null && props.amount !== "" ? Number(props.amount) : undefined;
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("deals")
         .update({
           title: (props.dealname as string | undefined) ?? undefined,
@@ -401,11 +409,12 @@ async function puxarDoHubSpot(
         })
         .eq("organization_id", orgId)
         .eq("hubspot_id", String(negocio.id))
-        .is("deleted_at", null);
+        .is("deleted_at", null)
+        .select("id");
       if (error) {
         out.failed++;
         out.errors.push(`negocio ${negocio.id}: ${error.message}`);
-      } else {
+      } else if (data?.length) {
         out.deals_atualizados++;
       }
     }

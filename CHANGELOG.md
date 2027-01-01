@@ -27,6 +27,9 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **Historico de login paginado (E193)**: o painel de tentativas de login carrega 200 registros por vez e o botao "Carregar mais" continua de onde parou, alinhado a migration ja publicada `read_login_attempts` (`_deslocamento`). PR #1017.
+- **Correcoes de tela de 31/12 que ficaram fora da main**: recupera 16 correcoes feitas no fim do ano que nao entraram na main (abas da ficha, rolagem das abas, botoes e totais em celular/tablet, modais de empresa, tabela do dashboard, lixeira das notificacoes, rodape mobile, simbolos de sinais de intencao, confirmacao de disparo, filtros ate 1023 px e correspondencia HubSpot).
+
 - **Guarda diária de produção volta a passar (E108)**: `registrar_exportacao` (E177, SECURITY DEFINER com checagem `is_org_member`) faltava em `scripts/sql/security-definer-authenticated-baseline.txt` e fazia `check-security-definer.sh` reprovar a guarda diária de produção; a função usada pela tela `registrarExportacao.ts` passa a constar do baseline com o motivo.
 
 - **Contrato de entrada executado nos 51 endpoints que leem corpo (E503)**: a tabela `CASOS` da bateria de execucao real cobre as 51 funcoes da camada de contrato (52 leem corpo; `scim` fica de fora pelo envelope da RFC 7644 e tem teste proprio) e uma varredura reprova se um endpoint que le corpo ficar fora da tabela. Cada caso mede 400 `json_invalido` para JSON quebrado, 422 com `fields` para campo obrigatorio ausente, tipo errado e fora do schema, o mesmo id no corpo/cabecalho/log, dois pedidos em paralelo sem troca de id, `x-test: 1` marcado no log e corpo valido nao recusado. Na producao: `validarCorpo` passa `req` para a resposta, `contrato-compat` v1 registra `validacao_falhou` no log com o mesmo id, `email-poll-replies` deixa de engolir JSON invalido no parse e `error-report`, `instagram-dlq-replay` e `web-dlq-replay` repassam `req`. Testado: 309 aprovados, 253 pulados, 0 falhas (562 casos). PR #1015.

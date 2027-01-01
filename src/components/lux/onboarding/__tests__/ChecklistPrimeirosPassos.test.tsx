@@ -88,4 +88,36 @@ describe("ChecklistPrimeirosPassos", () => {
     const erro = render(<ChecklistPrimeirosPassos onNavigate={vi.fn()} />);
     expect(erro.container.firstChild).toBeNull();
   });
+
+  it("começa recolhido no Agente IA, para não cobrir o campo de mensagem", () => {
+    estado.passos = [passo({ chave: "campanhas", titulo: "Monte uma campanha", view: "campaigns" })];
+    render(<ChecklistPrimeirosPassos onNavigate={vi.fn()} viewAtiva="ai-agent" />);
+
+    expect(screen.queryByText("Monte uma campanha")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Primeiros passos 0\/1/ }));
+    expect(screen.getByText("Monte uma campanha")).toBeTruthy();
+  });
+
+  it("começa recolhido em tela abaixo de 1024 px", () => {
+    const original = window.matchMedia;
+    window.matchMedia = (query: string) => ({ ...original(query), matches: query === "(max-width: 1023px)" });
+    estado.passos = [passo({ chave: "campanhas", titulo: "Monte uma campanha", view: "campaigns" })];
+    try {
+      render(<ChecklistPrimeirosPassos onNavigate={vi.fn()} viewAtiva="dashboard" />);
+      expect(screen.queryByText("Monte uma campanha")).toBeNull();
+      expect(screen.getByRole("button", { name: /Primeiros passos 0\/1/ })).toBeTruthy();
+    } finally {
+      window.matchMedia = original;
+    }
+  });
+
+  it("lembra a escolha de recolher", () => {
+    estado.passos = [passo({ chave: "campanhas", titulo: "Monte uma campanha", view: "campaigns" })];
+    const primeira = render(<ChecklistPrimeirosPassos onNavigate={vi.fn()} viewAtiva="dashboard" />);
+    fireEvent.click(screen.getByLabelText("Recolher checklist"));
+    primeira.unmount();
+
+    render(<ChecklistPrimeirosPassos onNavigate={vi.fn()} viewAtiva="dashboard" />);
+    expect(screen.queryByText("Monte uma campanha")).toBeNull();
+  });
 });

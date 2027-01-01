@@ -112,17 +112,19 @@ export const CompanyTable = () => {
             className="h-full overflow-y-auto overflow-x-hidden scrollbar-thin scrollbar-thumb-primary/10"
             onScroll={onScroll}
           >
+            <table className="w-full text-sm border-separate border-spacing-0 sticky top-0 z-20">
+              <thead>
+                <tr className="bg-background/95 backdrop-blur shadow-sm">
+                  <th className="text-left p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium border-b border-border/50 w-1/3">Empresa / CNPJ</th>
+                  <th className="text-left p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium border-b border-border/50">Setor</th>
+                  <th className="text-left p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium border-b border-border/50">Localização</th>
+                  <th className="text-center p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium border-b border-border/50">Score IPC</th>
+                  <th className="text-left p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium border-b border-border/50">Fonte</th>
+                </tr>
+              </thead>
+            </table>
             <div style={{ height: totalHeight, position: 'relative', width: '100%' }}>
               <table className="w-full text-sm border-separate border-spacing-0">
-                <thead>
-                  <tr className="bg-background/95 backdrop-blur sticky top-0 z-20 shadow-sm">
-                    <th className="text-left p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium border-b border-border/50 w-1/3">Empresa / CNPJ</th>
-                    <th className="text-left p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium border-b border-border/50">Setor</th>
-                    <th className="text-left p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium border-b border-border/50">Localização</th>
-                    <th className="text-center p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium border-b border-border/50">Score IPC</th>
-                    <th className="text-left p-3 text-xs text-muted-foreground uppercase tracking-wider font-medium border-b border-border/50">Fonte</th>
-                  </tr>
-                </thead>
                 <tbody>
                   {virtualItems.map(({ item: company, top }, i) => (
                     <motion.tr
