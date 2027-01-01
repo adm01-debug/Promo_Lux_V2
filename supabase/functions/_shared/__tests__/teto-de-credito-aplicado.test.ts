@@ -23,7 +23,7 @@ function fonte(nome: string): string {
 }
 
 /** Edges que gastam crédito pago da Lusha e por isso precisam do teto. */
-const COM_TETO = ["lusha-reveal", "lusha-decision-makers", "oracle-search-decisors"];
+const COM_TETO = ["lusha-reveal", "lusha-decision-makers", "oracle-search-decisors", "lusha-search"];
 
 describe("teto de crédito aplicado nas edges pagas (A-063)", () => {
   it.each(COM_TETO)("%s consulta o teto antes da chamada paga", (nome) => {
@@ -44,6 +44,18 @@ describe("teto de crédito aplicado nas edges pagas (A-063)", () => {
     const src = fonte("oracle-search-decisors");
     expect(src).toMatch(/logLushaCreditUsage\(/);
     expect(src).toMatch(/operation:\s*"decision_makers"/);
+  });
+
+  it("E110: lusha-search passa pela trava e registra o consumo no mesmo ledger", () => {
+    const src = fonte("lusha-search");
+    expect(src).toMatch(/checkOrgCreditBudget\(/);
+    expect(src).toMatch(/provider:\s*"lusha"/);
+    expect(src).toMatch(/operation:\s*"search_contacts"/);
+  });
+
+  it("E110: a trava de orçamento recusa organização sem teto (fail-closed)", () => {
+    const src = readFileSync(join(FUNCTIONS, "..", "functions", "_shared", "org-credit-budget.ts"), "utf8");
+    expect(src).toMatch(/configured !== true/);
   });
 
   it("o endpoint MCP não faz chamada paga — por isso não tem teto", () => {
