@@ -17,6 +17,7 @@ project_id = "pttzwlbidamibjssqiqb"
 # sucesso exibida. Baixar para 1000 e tarefa das etapas 233 a 237, depois de a
 # paginacao no servidor cobrir essas leituras.
 [api]
+port = 55321
 max_rows = 5000
 
 [functions.oracle-push-crm]
@@ -313,3 +314,15 @@ verify_jwt = true
 
 [functions.workflow-engine]
 verify_jwt = true
+
+[db]
+port = 55322
+
+[studio]
+port = 55323
+
+[inbucket]
+port = 55324
+
+[analytics]
+port = 55327
