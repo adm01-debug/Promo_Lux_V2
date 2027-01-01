@@ -24,7 +24,7 @@ import {
   validarValor,
   valorNoCaminho,
 } from "../contrato.ts";
-import { CABECALHO_CORRELACAO } from "../erro-resposta.ts";
+import { CABECALHO_CORRELACAO, ehRequisicaoDeTeste } from "../erro-resposta.ts";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -514,5 +514,52 @@ describe("validarCorpo", () => {
       "error",
       "fields",
     ]);
+  });
+});
+
+
+// E503: a marca de tráfego de teste só vale para os valores combinados e nunca
+// muda o resultado da validação — é lida no log, depois de tudo.
+describe("E503: marca de tráfego de teste (x-test)", () => {
+  const marcar = (valor?: string, extra: Record<string, string> = {}) =>
+    new Request("https://exemplo.test/f", {
+      method: "POST",
+      headers: { ...(valor === undefined ? {} : { "x-test": valor }), ...extra },
+    });
+
+  it("liga com 1, true e sim, sem diferenciar maiúsculas", () => {
+    for (const v of ["1", "true", "TRUE", "sim", " Sim "]) {
+      expect(ehRequisicaoDeTeste(marcar(v))).toBe(true);
+    }
+  });
+
+  it("não liga sem a marca, com 0 ou com qualquer outro valor", () => {
+    for (const v of [undefined, "", "0", "false", "nao", "2"]) {
+      expect(ehRequisicaoDeTeste(marcar(v))).toBe(false);
+    }
+    expect(ehRequisicaoDeTeste(null)).toBe(false);
+  });
+
+  it("a marca não dispensa a validação: corpo inválido marcado continua 422", async () => {
+    semLog();
+    const req = new Request("https://exemplo.test/f", {
+      method: "POST",
+      body: JSON.stringify({ nome: "" }),
+      headers: { "Content-Type": "application/json", "x-test": "1" },
+    });
+    const r = await validarCorpo(req, z3.object({ nome: z3.string().min(1) }));
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.resposta.status).toBe(STATUS_VALIDACAO);
+  });
+
+  it("a linha de log sai com teste: true quando marcada e sem a chave quando não", () => {
+    const log = semLog();
+    const req = (headers: Record<string, string>) =>
+      new Request("https://exemplo.test/f", { method: "POST", headers });
+    respostaJsonInvalido({ req: req({ "x-test": "1" }) });
+    respostaJsonInvalido({ req: req({}) });
+    const linhas = log.mock.calls.map((c) => JSON.parse(String(c[0])));
+    expect(linhas[0]).toMatchObject({ code: CODIGO_JSON_INVALIDO, teste: true });
+    expect("teste" in linhas[1]).toBe(false);
   });
 });

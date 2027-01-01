@@ -257,3 +257,53 @@ Ao validar um endpoint novo, acrescente a linha dele. São **54** linhas e
 **271** casos hoje. O `workflow-engine` ocupa 8 linhas porque é o único com
 mais de um corpo: a forma vem de `?action=`, e cada ação tem o seu schema em
 `workflow-engine/schema.ts`.
+
+## Bateria de execução real (E503)
+
+`__tests__/contrato-em-todo-endpoint.execucao.test.ts` vai além da tabela: importa
+o `index.ts` de verdade (banco falso, sem rede) e envia a requisição ao
+manipulador. O que se mede é a resposta e o log.
+
+Cada endpoint da tabela tem uma **cor**, medida por execução:
+
+| Cor                | O que significa                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------------------- |
+| `validacao`        | a recusa sai da camada: 400/422, `fields` com o campo, id no corpo, no cabeçalho e no log           |
+| `acesso`           | recusa o acesso antes de ler o corpo (401/403): corpo quebrado nunca chega ao parser               |
+| `fora-da-camada`   | responde em formato próprio mesmo com a camada ligada; a lacuna precisa ser fechada na própria função |
+
+Medido hoje (5 endpoints exercitados):
+
+- `auth-rate-limit` — `validacao`: JSON quebrado 400 `json_invalido`, campo
+  obrigatório e tipo errado 422 com `fields`, id igual no corpo/cabeçalho/log,
+  dois pedidos em paralelo sem troca de id, `x-test: 1` marcado no log.
+- `ai-agent` — `acesso`: exige JWT antes de ler o corpo (precisa de `AI_API_KEY`
+  para não responder 500 antes do login).
+- `email-verify` — `acesso`: exige JWT válido antes de ler o corpo; responde
+  `{"error":"Unauthorized"}` sem id.
+- `cnpj-enrich` — `fora-da-camada`: exige cabeçalho de autorização antes do
+  corpo e responde 401 `missing_auth` com `trace_id` (id próprio).
+- `lead-score-ai` — `fora-da-camada`: 401 `unauthorized` com `correlation_id`
+  (formato de `respostaDeErro`), `validarCorpo` só roda depois do login.
+
+Os quatro últimos têm a lacuna registrada acima: a correção é mover a validação
+de corpo para antes da checagem de acesso ou padronizar o formato de erro —
+fica para a próxima entrega, sem regressão (o teste trava o comportamento
+medido hoje).
+
+### Marca de tráfego de teste (`x-test`)
+
+- Cabeçalho `x-test: 1` (aceito também `true`/`sim`, sem diferenciar maiúsculas).
+  Foi incluído em `CABECALHOS_SDK` (`cors.ts`), então o navegador pode enviá-lo.
+- Ligado **só** no log de erro interno (`registrarErroInterno`): a linha ganha
+  `"teste": true`; sem a marca, não ganha a chave. É esse campo que a consulta
+  ao log usa para separar tráfego de teste do real.
+- A marca **nunca** dispensa login, permissão ou validação.
+
+### 400/422 também no painel
+
+`validarCorpo` repassa `req` para `respostaDeValidacao` / `respostaJsonInvalido`;
+`registrarErroInterno` então chama `registrarErroDaEdge` com
+`codigoHttp` 422 (validação) ou 400 (JSON inválido). O painel
+(`client_error_reports`) deixa de registrar 500 nesses casos. Só grava quando a
+requisição tem `traceparent` válido. Sem `req`, nada muda.

@@ -404,6 +404,11 @@ export interface OpcoesRespostaValidacao {
   escopo?: string;
   /** Texto exibível, se o padrão não servir. */
   mensagem?: string;
+  /**
+   * E503: requisição que falhou. Quando vem, a falha de validação também cai no
+   * painel (`client_error_reports`) com o status certo, amarrada pelo mesmo id.
+   */
+  req?: Request | null;
 }
 
 /** Resposta 422 no formato único, com a correlação no corpo e no cabeçalho. */
@@ -424,6 +429,8 @@ export function respostaDeValidacao(opcoes: OpcoesRespostaValidacao): Response {
     correlacao,
     codigo: CODIGO_VALIDACAO,
     detalheInterno: fields.map((c) => `${c.field}:${c.code}`).join(","),
+    req: opcoes.req,
+    codigoHttp: STATUS_VALIDACAO,
   });
   return new Response(
     JSON.stringify(corpoDeValidacao(fields, correlacao, opcoes.mensagem)),
@@ -447,6 +454,8 @@ export function respostaJsonInvalido(
     headers?: Record<string, string>;
     correlacao?: string;
     escopo?: string;
+    /** E503: idem a `respostaDeValidacao` — falha também vai ao painel. */
+    req?: Request | null;
   } = {},
 ): Response {
   const correlacao = opcoes.correlacao ?? novaCorrelacao();
@@ -454,6 +463,8 @@ export function respostaJsonInvalido(
     escopo: opcoes.escopo,
     correlacao,
     codigo: CODIGO_JSON_INVALIDO,
+    req: opcoes.req,
+    codigoHttp: 400,
   });
   return new Response(
     JSON.stringify({
@@ -486,6 +497,12 @@ export interface OpcoesValidarCorpo {
    * todos opcionais (`POST` sem corpo é chamada válida). Padrão: `false`.
    */
   corpoVazioComoObjeto?: boolean;
+  /**
+   * E503: a requisição. `validarCorpo` já a tem e a repassa sozinho; só
+   * `validarValor` precisa que quem chama passe a Request, para o log e o
+   * painel ficarem com o id certo (e com a marca de teste, se houver).
+   */
+  req?: Request | null;
 }
 
 /**
@@ -507,14 +524,17 @@ export async function validarCorpo<T>(
     const cru = await req.text();
     if (cru.trim() === "") {
       if (!opcoes.corpoVazioComoObjeto) {
-        return { ok: false, resposta: respostaJsonInvalido(opcoes) };
+        return {
+          ok: false,
+          resposta: respostaJsonInvalido({ ...opcoes, req: req }),
+        };
       }
       bruto = {};
     } else {
       bruto = JSON.parse(cru);
     }
   } catch {
-    return { ok: false, resposta: respostaJsonInvalido(opcoes) };
+    return { ok: false, resposta: respostaJsonInvalido({ ...opcoes, req: req }) };
   }
   return validarValor(bruto, schema, opcoes);
 }
@@ -534,6 +554,7 @@ export function validarValor<T>(
       headers: opcoes.headers,
       escopo: opcoes.escopo,
       correlacao: opcoes.correlacao,
+      req: opcoes.req,
     }),
   };
 }

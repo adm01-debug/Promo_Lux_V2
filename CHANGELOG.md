@@ -27,6 +27,7 @@ sem tocar no CHANGELOG.
 
 ## [Unreleased]
 
+- **Contrato de entrada executado de verdade (E503)**: a bateria nova importa os manipuladores de 5 endpoints (banco falso, sem rede) e prova 400 `json_invalido` para JSON quebrado, 422 com `fields` para campo ausente e tipo errado, mesmo id no corpo, no cabeçalho e no log, pedidos em paralelo sem troca de id e `x-test: 1` gravado como `teste: true` no log (liberado no CORS); falha de validação passa a ir ao painel como 400/422 em vez de 500. PR #1012.
 - **Sino conta todas as não lidas**: o contador trocava o número real por 100 quando havia mais de 100 notificações não lidas (aria-label "100 não lidas" com 193); passa a usar contagem exata e a barra móvel reutiliza o mesmo hook do Header (E393). PR #1009.
 - fix(e393): contador do sino reage na hora ao canal privado de notificacoes (sem esperar o polling de 30s)
 - **Avisos das rotinas de alerta chegam ao administrador (E111)**: `dlq-alerts`, `reaper-alerts`, `sla-alerts` e `pg-net-watchdog` gravavam a notificacao sem `organization_id` (NOT NULL, default dependia de `auth.uid()`, nulo no cron) e o INSERT abortava em silencio; agora levam a organizacao do admin. PR #1000.
