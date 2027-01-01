@@ -20,6 +20,7 @@ O CHANGELOG ficou parado em 2026-07-22. O período seguinte está registrado ape
 | **Agentes**           | `AGENTS.md` + `docs/agentes/`, retrato vivo do banco na branch `contexto` (a cada 10 min) e do código em `inventario-estado-semanal`.                                                           |
 
 **Regra daqui para frente:** cada PR escreve sua linha no `## [Unreleased]` (seção que combina). O script
+- **Sino conta todas as não lidas**: o contador trocava o número real por 100 quando havia mais de 100 notificações não lidas (aria-label "100 não lidas" com 193); passa a usar contagem exata e a barra móvel reutiliza o mesmo hook do Header (E393). PR #1009.
 
 - **Um unico auxiliar de erro no navegador**: `reportarErroNoNavegador` centraliza o aviso ao cliente, o CI passa a reprovar `console.` solto fora de `import.meta.env.DEV` na mesma linha, e `CompaniesView`, `AvatarUploader` e o historico de buscas passam a usar o auxiliar. (E197). PR #941.
 `npm run changelog:check` (ver `CONTRIBUTING.md`) reprova PR que mexe em `src/`, `supabase/` ou `scripts/`
