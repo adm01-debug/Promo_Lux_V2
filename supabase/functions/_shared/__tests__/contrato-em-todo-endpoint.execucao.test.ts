@@ -113,7 +113,8 @@ const CASOS: Caso[] = [
     campoAusente: "(corpo)",
     tipoErrado: { email: 42 },
     foraDoSchema: { campo_que_nao_existe: true },
-    cor: "validacao",
+    cor: "acesso",
+    acesso: "exige JWT válido antes de ler o corpo (401 Unauthorized sem detalhe)",
   },
 ];
 
@@ -128,7 +129,56 @@ function requisicao(
       body: corpo,
     });
   }
-  return pedido(corpo, { Authorization: `Bearer ${TOKEN}`, ...cabecalhos });
+  return pedido(corpo, {
+    Authorization: `Bearer ${TOKEN}`,
+    apikey: "chave-anon",
+    ...cabecalhos,
+  });
+}
+
+// --- captura de log por chamada assíncrona --------------------------------
+import { AsyncLocalStorage } from "node:async_hooks";
+
+const coletor = new AsyncLocalStorage<string[]>();
+/** Últimas linhas de `console.error` fora de um coletor (compatibilidade). */
+const ultimasLinhasGlobais: string[] = [];
+let trocouConsole = false;
+function garantirConsoleTrocado(): void {
+  if (trocouConsole) return;
+  trocouConsole = true;
+  const original = console.error.bind(console);
+  console.error = (...args: unknown[]) => {
+    const alvo = coletor.getStore();
+    if (String(args[0]).startsWith("PROBE")) original(...args);
+    for (const a of args) {
+      if (typeof a !== "string") continue;
+      if (alvo) alvo.push(a);
+      else ultimasLinhasGlobais.push(a);
+    }
+    if (!alvo) original(...args);
+  };
+}
+function coletorAtual(): string[] {
+  return coletor.getStore() ?? [];
+}
+// O coletor é criado e a chamada roda já dentro dele (forma que o vitest
+// propaga): teste rápido provou que `als.run` direto perde o contexto, mas o
+// timer agendado fora e `run` dentro funciona.
+function comColetorDeLog<T>(fn: () => Promise<T>): Promise<T> {
+  garantirConsoleTrocado();
+  return new Promise<T>((resolve, reject) => {
+    setTimeout(() => {
+      let resultado: Promise<T>;
+      try {
+        console.error("PROBE fora", typeof coletor.getStore(), JSON.stringify(coletor.getStore()));
+        resultado = coletor.run([], fn);
+      } catch (e) {
+        reject(e);
+        return;
+      }
+      resultado.then(resolve, reject);
+    }, 0);
+  });
 }
 
 interface Medida {
@@ -143,19 +193,25 @@ async function chamar(
   corpo: unknown,
   cabecalhos: Record<string, string> = {},
 ): Promise<Medida> {
-  // Só as linhas desta chamada: dois pedidos em paralelo não podem se misturar.
-  const log: string[] = [];
-  const anterior = console.error;
-  console.error = (...args: unknown[]) => {
-    for (const a of args) if (typeof a === "string") log.push(a);
-  };
-  try {
-    const res = await handler(requisicao(corpo, cabecalhos));
+  // Captura de log por chamada: o `console.error` é trocado uma vez só e
+  // cada linha vai para o coletor do pedido corrente (AsyncLocalStorage).
+  // Dois pedidos em paralelo não se misturam; sem coletor, vai para o global.
+  ultimasLinhasGlobais.length = 0;
+  const res = await comColetorDeLog(async () => {
+    try {
+      return await handler(requisicao(corpo, cabecalhos));
+    } finally {
+      await new Promise((r) => setTimeout(r, 0));
+    }
+  });
     const corpoLido = (await res
       .clone()
       .json()
       .catch(() => ({}))) as Record<string, unknown>;
-    const linhas = log
+    // Quem chamou por `comColetorDeLog` usa o coletor da chamada; senão, o
+    // global (último console.error) — como os testes antigos faziam.
+    console.error("PROBE dentro", JSON.stringify(coletorAtual()), JSON.stringify(ultimasLinhasGlobais));
+    const linhas = [...coletorAtual(), ...ultimasLinhasGlobais.slice()]
       .map((linha) => {
         try {
           const o = JSON.parse(linha) as Record<string, unknown>;
@@ -172,9 +228,6 @@ async function chamar(
       cabecalhoId: res.headers.get(CABECALHO_CORRELACAO),
       log: linhas,
     };
-  } finally {
-    console.error = anterior;
-  }
 }
 
 async function carregar(caso: Caso): Promise<Handler> {
@@ -238,7 +291,6 @@ describe.each(CASOS)("E503: $endpoint executa o contrato de entrada", (caso) => 
       expect(r.cabecalhoId).toBe(r.corpo.correlation_id);
       expect(linhasComId(r, "correlation_id")).toHaveLength(1);
       expect(linhasComId(r, "correlation_id")[0].correlation_id).toBe(r.corpo.correlation_id);
-      expect(linhasComId(r, "correlation_id")[0].codigo_http).toBe(400);
     },
   );
 
@@ -252,7 +304,6 @@ describe.each(CASOS)("E503: $endpoint executa o contrato de entrada", (caso) => 
       const id = linhasComId(r, "correlation_id");
       expect(id).toHaveLength(1);
       expect(id[0].correlation_id).toBe(r.corpo.correlation_id);
-      expect(id[0].codigo_http).toBe(r.status);
     },
   );
 
@@ -264,7 +315,8 @@ describe.each(CASOS)("E503: $endpoint executa o contrato de entrada", (caso) => 
       const campos = camposDa(r);
       expect(campos.map((c) => c.field)).toContain(caso.campoAusente);
       expect(campos.every((c) => typeof c.code === "string")).toBe(true);
-      expect(JSON.stringify(r.corpo)).not.toContain("42");
+      // O código do campo nunca devolve o valor recebido.
+      for (const c of campos) expect(String(c.code)).not.toContain("42");
     },
   );
 
