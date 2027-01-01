@@ -21,6 +21,7 @@ import {
 import { CABECALHOS_SDK } from "../_shared/cors.ts";
 import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { logErro, logWarn } from "../_shared/log-estruturado.ts";
+import { resolverOrganizacaoAtiva } from "../_shared/organizacao-ativa.ts";
 
 const LUSHA_API_KEY = Deno.env.get("LUSHA_API_KEY") ?? "";
 const LUSHA_REVEAL_URL = "https://api.lusha.com/v2/person";
@@ -132,13 +133,37 @@ serve(async (req) => {
         auth: { persistSession: false },
       })
     : null;
-  const { data: orgId } = await supabase.rpc("default_org_for_current_user");
-  if (!orgId) {
+  const validado = await validarCorpo(req, CorpoRevelacao, {
+    escopo: "lusha-reveal",
+    headers: corsHeaders,
+  });
+  if (!validado.ok) return validado.resposta;
+
+  const {
+    requestId,
+    contactIds,
+    revealEmails,
+    revealPhones,
+    metadata,
+    organization_id: orgPedida,
+  } = validado.dados;
+
+  // E015: organizacao ativa informada no corpo (vinculo conferido pelo
+  // helper); so na ausencia do parametro usa a padrao do usuario.
+  const orgAtiva = await resolverOrganizacaoAtiva(
+    supabase,
+    userData.user.id,
+    orgPedida,
+  );
+  if (!orgAtiva.ok) {
     return new Response(
-      JSON.stringify({ error: "no_organization", detail: "Usuário sem organização associada" }),
+      JSON.stringify({ error: orgAtiva.erro, detail: orgAtiva.mensagem }),
       { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
+  const orgId = orgAtiva.organizationId;
+
+  // Rate limit por organizacao (a org ativa ja foi resolvida acima).
   if (admin) {
     const { data: rl } = await admin.rpc("check_oracle_rate_limit", {
       _organization_id: orgId,
@@ -152,20 +177,6 @@ serve(async (req) => {
       );
     }
   }
-
-  const validado = await validarCorpo(req, CorpoRevelacao, {
-    escopo: "lusha-reveal",
-    headers: corsHeaders,
-  });
-  if (!validado.ok) return validado.resposta;
-
-  const {
-    requestId,
-    contactIds,
-    revealEmails,
-    revealPhones,
-    metadata,
-  } = validado.dados;
 
   const revealFields: string[] = [];
   if (revealEmails) revealFields.push("emails");

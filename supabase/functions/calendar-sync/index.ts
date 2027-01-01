@@ -19,6 +19,7 @@ import { corsPara } from "../_shared/cors.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoCalendarSync } from "./schema.ts";
+import { resolverOrganizacaoAtiva } from "../_shared/organizacao-ativa.ts";
 import {
   corpoGoogle,
   corpoOutlook,
@@ -85,17 +86,21 @@ Deno.serve(async (req) => {
       const { data: userRes, error: cErr } = await userClient.auth.getUser();
       if (cErr || !userRes?.user)
         return json(req, { error: "Unauthorized" }, 401);
-      const { data: orgPadrao } = await userClient.rpc(
-        "default_org_for_current_user",
+      // E015: org ativa informada no corpo, vinculo conferido pelo helper;
+      // so na ausencia do parametro cai na padrao do usuario.
+      const orgAtiva = await resolverOrganizacaoAtiva(
+        userClient,
+        userRes.user.id,
+        corpo.organization_id,
       );
-      orgDoUsuario =
-        (orgPadrao as string | null) ?? corpo.organization_id ?? null;
-      if (!orgDoUsuario) return json(req, { error: "Sem organizacao" }, 400);
-      const { data: membro } = await userClient.rpc("is_org_member", {
-        _org_id: orgDoUsuario,
-        _user_id: userRes.user.id,
-      });
-      if (!membro) return json(req, { error: "Sem acesso a organizacao" }, 403);
+      if (!orgAtiva.ok) {
+        return json(
+          req,
+          { error: orgAtiva.mensagem },
+          orgAtiva.erro === "org_nao_membro" ? 403 : 400,
+        );
+      }
+      orgDoUsuario = orgAtiva.organizationId;
     }
 
     if (corpo.task_id) {

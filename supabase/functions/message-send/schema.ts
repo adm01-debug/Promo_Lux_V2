@@ -21,6 +21,8 @@ export const LIMITE_TEXTO_WHATSAPP = 4096;
 
 export const CorpoSchema = z.object({
   channel_id: z.string().uuid(),
+  // E015: organizacao da tela; ausente usa a padrao do usuario.
+  organization_id: z.string().trim().min(1).optional(),
   to: z.string().min(8, "Informe o telefone com DDD").optional(),
   body: z
     .string()
