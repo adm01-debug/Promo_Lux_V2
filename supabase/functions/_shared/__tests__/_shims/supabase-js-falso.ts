@@ -13,6 +13,8 @@ export function createClient(
     throw new Error(
       "teste sem supabase falso: use carregarEdge() de _shims/edge.ts",
     );
+  // O cliente repassa os cabeçalhos globais (JWT do chamador) ao `getUser`
+  // falso; quem resolve o token é `_shims/edge.ts`.
   return fabrica(url, chave, opcoes);
 }
 

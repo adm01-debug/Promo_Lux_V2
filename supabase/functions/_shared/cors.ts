@@ -44,6 +44,9 @@ export const CABECALHOS_SDK = [
   "traceparent",
   "tracestate",
   "baggage",
+  // E503: marca de tráfego de teste (`x-test: 1`). O navegador só a envia se
+  // estiver liberada aqui — e a marca NUNCA dispensa login, permissão ou validação.
+  "x-test",
 ].join(", ");
 
 /** Métodos que os clientes Supabase usam. Espelha `SUPABASE_METHODS` do SDK. */
