@@ -46,8 +46,25 @@ async function abrirWorkflows(page: Page, opcoes: { travado?: boolean } = {}) {
   // e a da sessão responde 404 para /functions/ — sem esta, a lista falha e o
   // cartão "Novo Workflow" (que depende da consulta) não aparece.
   await mockSessaoLogada(page, SUPABASE_URL);
-
-  await page.route(/\/functions\/v1\/workflow-engine\?/, async (route) => {
+  // 54531: no CI VITE_SUPABASE_URL já é esse host; aqui o bundle local aponta para ele.
+  if (SUPABASE_URL && !SUPABASE_URL.includes(":54531")) {
+    await page.route("http://127.0.0.1:54531/**", async (route) => {
+      const req = route.request();
+      const { pathname, search } = new URL(req.url());
+      if (pathname.startsWith("/functions/")) return route.continue();
+      const status = pathname.includes("/auth/v1/user") ? 200 : 200;
+      if (pathname === "/auth/v1/user") {
+        return route.fulfill({ status, contentType: "application/json", body: JSON.stringify({ id: "00000000-0000-4000-8000-0000000000aa", aud: "authenticated", role: "authenticated", email: "e2e@exemplo.test" }) });
+      }
+      if (pathname === "/rest/v1/organization_members" && req.method() === "GET") {
+        const body = JSON.stringify([{ id: "m-1", user_id: "00000000-0000-4000-8000-0000000000aa", organization_id: E2E_ORG_ID, role: "admin", organizations: { id: E2E_ORG_ID, name: "Org E2E", slug: "org-e2e" }, created_at: new Date().toISOString(), scim_active: true }]);
+        return route.fulfill({ status, contentType: "application/json", body });
+      }
+      if (req.method() === "GET") return route.fulfill({ status, contentType: "application/json", body: "[]" });
+      return route.fulfill({ status, contentType: "application/json", body: "{}" });
+    });
+  }
+  await page.route("**/functions/v1/workflow-engine*", async (route) => {
     const acao = new URL(route.request().url()).searchParams.get("action");
     if (acao !== "create") {
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify([]) });
