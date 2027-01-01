@@ -29,17 +29,22 @@ if [[ ! -f "$BASELINE" ]]; then
   exit 1
 fi
 
+# Coluna sem NOT NULL so conta como orfa quando tambem nao tem DEFAULT: a E022
+# protege a gravacao com DEFAULT public.default_org_for_current_user(), que
+# impede a linha de nascer sem empresa dona tanto quanto o NOT NULL.
 ATUAL="$(psql "$DB_URL" -XAtq -v ON_ERROR_STOP=1 -c "
   select c.relname
     from pg_attribute a
     join pg_class c on c.oid = a.attrelid
     join pg_namespace n on n.oid = c.relnamespace
+    left join pg_attrdef d on d.adrelid = a.attrelid and d.adnum = a.attnum
    where n.nspname = 'public'
      and c.relkind = 'r'
      and a.attname = 'organization_id'
      and a.attnum > 0
      and not a.attisdropped
      and not a.attnotnull
+     and d.adbin is null
    order by c.relname collate \"C\";")"
 
 NOVAS="$(comm -13 <(sort "$BASELINE") <(printf '%s\n' "$ATUAL" | sed '/^$/d' | sort))"
