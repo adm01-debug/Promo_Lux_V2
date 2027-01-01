@@ -22,6 +22,7 @@ O CHANGELOG ficou parado em 2026-07-22. O período seguinte está registrado ape
 **Regra daqui para frente:** cada PR escreve sua linha no `## [Unreleased]` (seção que combina). O script
 
 - **Um unico auxiliar de erro no navegador**: `reportarErroNoNavegador` centraliza o aviso ao cliente, o CI passa a reprovar `console.` solto fora de `import.meta.env.DEV` na mesma linha, e `CompaniesView`, `AvatarUploader` e o historico de buscas passam a usar o auxiliar. (E197). PR #941.
+- **Clique no e-mail vira sinal de interesse**: o clique de um destinatario passa a marcar a campanha como interesse dele, sem contar a mesma abertura duas vezes; a mudanca vem com arquivo de volta. (E107 / D29). PR #942.
 `npm run changelog:check` (ver `CONTRIBUTING.md`) reprova PR que mexe em `src/`, `supabase/` ou `scripts/`
 sem tocar no CHANGELOG.
 
@@ -64,6 +65,8 @@ sem tocar no CHANGELOG.
 - **Dependencias em dia**: `@supabase/supabase-js` 2.121.0, `lucide-react` 1.97.0 e `@lovable.dev/mcp-js` 3.7.3 (fixado exato, porque o bundle do MCP grava a versao instalada). PR #955.
 - **Arquivos de desfazer das entregas 936/937/938**: toda entrega de banco passa a ter o seu `supabase/volta/<migration>.volta.sql`, que devolve o estado anterior. E101 devolve `company_facet_counts` (corpo idêntico, conferido por `md5(pg_get_functiondef)`), E193 devolve `read_login_attempts` de 4 argumentos com o `EXECUTE` de `anon` (idem), e o resgate 867/868/869/898 devolve as 11 migrations (E011, E014, E018, E034, E021, E022, E132, E145, E148, E169, E177): as 5 colunas `organization_id` voltam a aceitar nulo, `notifications_type_check` volta com a lista original e as 37 policies removidas voltam com o texto de origem.
 - **E124**: o guard de autenticação passa a provar a matriz de permissões por papel na prática (7 casos, C1–C7) — cada papel só escreve o que a matriz manda, e o teste reprova quando a policy quebra a regra.
+- **Clique no e-mail vira sinal de interesse**: o clique de um destinatario passa a marcar a campanha como interesse dele, sem contar a mesma abertura duas vezes; a mudanca vem com arquivo de volta. (E107 / D29). PR #942.
+
 - **E109**: tempo real passa a ser privado de verdade (`config.private: true`) nos 8 canais — 5 de usuário e 3 de organização; a verificação antirrobô do login agora aparece dentro do formulário, não atrás do cartão em 3D.
 ### Corrigido
 - **Contador das buscas do Google Maps**: a busca feita por automacao passa a mostrar quantas empresas trouxe (aparecia 0 em todas), e cada busca conta so o que e dela.
