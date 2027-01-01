@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ec2d547ca0474c69ea5928725ca1365d962f62cf",
+  "commit": "e6b1e02b29c0806e6707c0f7a6fea32a668f23fa",
   "branch": "main",
-  "data_commit": "2026-12-31T18:28:05-03:00",
+  "data_commit": "2026-12-31T21:39:52-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "e6b1e02",
+    "data": "2026-12-31",
+    "assunto": "feat(edge): rotinas usam o erro unico e o log estruturado (E156) (#994)"
+   },
    {
     "sha": "ec2d547",
     "data": "2026-12-31",
@@ -126,22 +131,17 @@
     "sha": "53985a5",
     "data": "2026-12-31",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#959)"
-   },
-   {
-    "sha": "68ba501",
-    "data": "2026-12-31",
-    "assunto": "chore(deps): sobe @hookform/resolvers para o patch 7.0.41 (#957)"
    }
   ],
-  "arquivos_mudados_7d": 898,
+  "arquivos_mudados_7d": 923,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
-    "mudancas": 1139
+    "mudancas": 1146
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 290
+    "mudancas": 312
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 65
+    "mudancas": 66
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -169,15 +169,19 @@
    },
    {
     "pasta": "supabase/functions/workflow-engine",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "supabase/functions/public-api",
     "mudancas": 28
+   },
+   {
+    "pasta": "supabase/functions/gmaps-proxy",
+    "mudancas": 27
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
@@ -188,10 +192,6 @@
     "mudancas": 23
    },
    {
-    "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 21
-   },
-   {
     "pasta": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
     "mudancas": 16
    }
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 65
+    "mudancas": 66
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
@@ -207,11 +207,15 @@
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 22
+   },
+   {
+    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
+    "mudancas": 17
    },
    {
     "arquivo": "docs/auditoria-planejado/01-funcionalidades-frontend.md",
@@ -222,16 +226,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-    "mudancas": 16
+    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/workflow-engine/execucao.ts",
     "mudancas": 14
-   },
-   {
-    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-    "mudancas": 13
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -270,6 +270,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/auditoria-planejado/06-backend-banco.md",
     "mudancas": 10
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/hooks/useDeals.ts",
     "mudancas": 10
-   },
-   {
-    "arquivo": "src/integrations/supabase/__tests__/org-scoped-tables.fixture.json",
-    "mudancas": 10
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2338,
-  "arquivos_codigo": 1444,
-  "linhas_codigo": 228216,
+  "arquivos_total": 2355,
+  "arquivos_codigo": 1461,
+  "linhas_codigo": 230849,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -328,7 +328,7 @@
   "tabelas": 155,
   "migrations": 538,
   "cron_jobs": 63,
-  "testes": 537,
+  "testes": 547,
   "workflows": 17,
   "scripts": 107,
   "docs_md": 171
@@ -376,7 +376,7 @@
   },
   "e2e/lusha-flows.spec.ts": {
    "arquivos": 1,
-   "linhas": 236
+   "linhas": 237
   },
   "e2e/lusha-smoke.spec.ts": {
    "arquivos": 1,
@@ -579,8 +579,8 @@
    "linhas": 396
   },
   "src/components": {
-   "arquivos": 521,
-   "linhas": 83921
+   "arquivos": 522,
+   "linhas": 84208
   },
   "src/contexts": {
    "arquivos": 10,
@@ -588,7 +588,7 @@
   },
   "src/hooks": {
    "arquivos": 179,
-   "linhas": 22082
+   "linhas": 22090
   },
   "src/integrations": {
    "arquivos": 24,
@@ -596,7 +596,7 @@
   },
   "src/lib": {
    "arquivos": 182,
-   "linhas": 17879
+   "linhas": 17898
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -615,8 +615,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 401,
-   "linhas": 64667
+   "arquivos": 417,
+   "linhas": 66985
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -642,7 +642,7 @@
   },
   {
    "arquivo": "supabase/functions/workflow-engine/execucao.ts",
-   "linhas": 2002
+   "linhas": 2060
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
@@ -650,15 +650,15 @@
   },
   {
    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-   "linhas": 1503
+   "linhas": 1709
+  },
+  {
+   "arquivo": "supabase/functions/campaign-dispatch/index.ts",
+   "linhas": 1373
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
    "linhas": 1247
-  },
-  {
-   "arquivo": "supabase/functions/campaign-dispatch/index.ts",
-   "linhas": 1240
   },
   {
    "arquivo": "scripts/automation.mjs",
@@ -674,7 +674,7 @@
   },
   {
    "arquivo": "src/components/lux/LushaIntelligenceView.tsx",
-   "linhas": 1027
+   "linhas": 1028
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
@@ -690,11 +690,11 @@
   },
   {
    "arquivo": "supabase/functions/lusha-decision-makers/index.ts",
-   "linhas": 873
+   "linhas": 868
   },
   {
    "arquivo": "supabase/functions/oracle-search-decisors/index.ts",
-   "linhas": 811
+   "linhas": 802
   },
   {
    "arquivo": "src/components/lux/OrganizationsView.tsx",
@@ -714,7 +714,7 @@
   },
   {
    "arquivo": "supabase/functions/hubspot-sync/index.ts",
-   "linhas": 724
+   "linhas": 727
   },
   {
    "arquivo": "src/components/lux/monitoring/JobDetailsSheet.tsx",

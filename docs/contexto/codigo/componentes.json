@@ -785,7 +785,7 @@
     "CampaignTrackingDrawer"
    ],
    "export_default": null,
-   "linhas": 565,
+   "linhas": 619,
    "dominio": "components/lux",
    "hooks_locais": [],
    "tabelas": [
@@ -795,7 +795,9 @@
     "campaign_replies",
     "campaigns"
    ],
-   "edges": [],
+   "edges": [
+    "campaign-dispatch"
+   ],
    "usado_por": 1,
    "orfao": false
   },
@@ -2488,7 +2490,7 @@
     "LushaIntelligenceView"
    ],
    "export_default": "LushaIntelligenceView",
-   "linhas": 1027,
+   "linhas": 1028,
    "dominio": "components/lux",
    "hooks_locais": [
     "useActiveOrganization",
@@ -3496,7 +3498,7 @@
     "WebScrapeExtractPanel"
    ],
    "export_default": null,
-   "linhas": 123,
+   "linhas": 142,
    "dominio": "components/lux",
    "hooks_locais": [
     "useFeatureFlag",

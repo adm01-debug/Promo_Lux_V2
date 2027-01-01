@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 909,
- "arestas": 3391,
+ "nos": 916,
+ "arestas": 3473,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -38,10 +38,14 @@
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 78
+   "importado_por": 79
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
+   "importado_por": 77
+  },
+  {
+   "arquivo": "supabase/functions/_shared/log-estruturado.ts",
    "importado_por": 77
   },
   {
@@ -50,7 +54,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/erro-resposta.ts",
-   "importado_por": 59
+   "importado_por": 66
   },
   {
    "arquivo": "src/lib/aviso.ts",
@@ -113,11 +117,11 @@
    "importado_por": 30
   },
   {
-   "arquivo": "src/hooks/useSyncedState.ts",
-   "importado_por": 27
+   "arquivo": "supabase/functions/_shared/fetch-timeout.ts",
+   "importado_por": 28
   },
   {
-   "arquivo": "supabase/functions/_shared/fetch-timeout.ts",
+   "arquivo": "src/hooks/useSyncedState.ts",
    "importado_por": 27
   },
   {
@@ -135,10 +139,6 @@
   {
    "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 24
-  },
-  {
-   "arquivo": "supabase/functions/_shared/log-estruturado.ts",
-   "importado_por": 23
   },
   {
    "arquivo": "src/hooks/useConfirm.tsx",

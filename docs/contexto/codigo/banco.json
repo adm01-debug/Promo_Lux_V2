@@ -14785,6 +14785,7 @@
    "usada_no_front": 4,
    "usada_em_edges": [
     "_shared",
+    "campaign-enqueue-recipients",
     "email-verify",
     "lusha-decision-makers",
     "lusha-search",
@@ -18634,8 +18635,8 @@
     "conversation-intel",
     "dlq-alerts",
     "email-poll-replies",
-    "email-writer-bulk",
     "error-report",
+    "gmaps-proxy",
     "hubspot-sync",
     "instagram-dlq-replay",
     "instagram-enqueue",
@@ -18646,7 +18647,6 @@
     "news-signals-collect",
     "org-violation-alerts",
     "pipedrive-sync",
-    "push-send",
     "rls-tests",
     "salesforce-sync",
     "scim",
@@ -22701,7 +22701,9 @@
     "so_no_types": []
    },
    "usada_no_front": 3,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "gmaps-proxy"
+   ],
    "triggers": [
     "trg_scrape_queue_updated_at"
    ],
@@ -26014,7 +26016,7 @@
   {
    "nome": "advance_recipient_step",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "api_latency_stats",
@@ -26269,7 +26271,7 @@
   {
    "nome": "default_org_for_current_user",
    "definida": true,
-   "usada_em": 10
+   "usada_em": 8
   },
   {
    "nome": "default_role_permissions",

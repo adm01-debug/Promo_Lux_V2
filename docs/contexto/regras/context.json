@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ec2d547ca0474c69ea5928725ca1365d962f62cf",
+  "sha": "e6b1e02b29c0806e6707c0f7a6fea32a668f23fa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2026-12-31 21:46 UTC",
-  "files_total": 2363,
-  "code_files": 2036,
-  "code_lines": 288281
+  "generated_at": "2027-01-01 00:40 UTC",
+  "files_total": 2380,
+  "code_files": 2053,
+  "code_lines": 290914
  },
  "version": "1.3.2",
- "facts_hash": "a2a02e3a6fed7574",
+ "facts_hash": "39cb3925877a9a51",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,9 +306,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 897,
+   ".ts": 913,
    ".sql": 588,
-   ".tsx": 501,
+   ".tsx": 502,
    ".mjs": 37,
    ".py": 7,
    ".js": 5,
@@ -46536,6 +46536,7 @@
      "campaigns",
      "companies",
      "email_suppressions",
+     "lusha_contacts",
      "stakeholders"
     ],
     "env": [
@@ -46902,8 +46903,7 @@
      "campaign_recipients",
      "campaigns",
      "companies",
-     "email_templates",
-     "organization_members"
+     "email_templates"
     ],
     "env": [
      "SUPABASE_ANON_KEY",
@@ -47009,11 +47009,11 @@
      "organization_members",
      "profiles",
      "scrape_jobs",
+     "scrape_queue",
      "scrape_results"
     ],
     "env": [
      "GOOGLE_MAPS_API_KEY",
-     "NOMINATIM_USER_AGENT",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -47255,7 +47255,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [],
     "env": [
      "EXTERNAL_VAULT_ANON_KEY",
@@ -47782,7 +47782,6 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
-     "organization_members",
      "push_subscriptions"
     ],
     "env": [
@@ -48943,7 +48942,7 @@
     "file": ".github/workflows/production-smoke.yml"
    }
   ],
-  "components_count": 521,
+  "components_count": 522,
   "hooks": [
    {
     "name": "useContacts",
@@ -49984,7 +49983,7 @@
   {
    "module": "e2e",
    "files": 19,
-   "lines": 2588,
+   "lines": 2589,
    "tables": [
     "companies",
     "dlq_health_snapshots",
@@ -50287,8 +50286,8 @@
   },
   {
    "module": "src/components",
-   "files": 521,
-   "lines": 83921,
+   "files": 522,
+   "lines": 84208,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50550,7 +50549,7 @@
   {
    "module": "src/hooks",
    "files": 179,
-   "lines": 22082,
+   "lines": 22090,
    "tables": [
     "api_keys",
     "api_latency_alert_history",
@@ -50863,7 +50862,7 @@
   {
    "module": "src/lib",
    "files": 182,
-   "lines": 17879,
+   "lines": 17898,
    "tables": [
     "campaigns",
     "companies",
@@ -51163,8 +51162,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 401,
-   "lines": 64667,
+   "files": 417,
+   "lines": 66985,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -51239,6 +51238,7 @@
     "scheduled_report_runs",
     "scheduled_reports",
     "scrape_jobs",
+    "scrape_queue",
     "scrape_results",
     "sla_alert_history",
     "sla_alert_settings",
@@ -51289,11 +51289,11 @@
     "erro-resposta.ts: CABECALHO_CORRELACAO, CorpoErro, OpcoesRespostaErro, novaCorrelacao, detalheParaLog, registrarErroInterno",
     "fetch-timeout.ts: PRAZOS_MS, PRAZO_PADRAO_MS, TempoLimiteExcedidoError, OpcoesFetchComPrazo, rotuloDoDestino, fetchComPrazo",
     "forma-resposta.ts: RespostaInesperadaError, resumoSeguro, exigirObjeto, exigirLista, exigirTexto, textoOpcional",
+    "geocodificador.ts: geocodificar",
     "gmaps-mapper.ts: RawGmapsRow, MappedCompany, mapGmapsRow, parseCsv",
     "hiker-client.ts: HikerErrorClass, HikerError, HikerClientOptions, FetchResult, computeBackoff, HikerClient",
     "instagram-config-hash.ts: InstagramTargetType, ConfigHashInput, normalizeTarget, clampLimit, canonicalizeConfig, computeConfigHash",
-    "lead-identity.ts: normalizePersonName, normalizeJobTitle, LeadIdentityInput, LeadIdentity, leadIdentity, DedupeResult",
-    "lead-score-context.ts: LinhaDeContato, ContextoDeLead, montarContextoDeLead"
+    "lead-identity.ts: normalizePersonName, normalizeJobTitle, LeadIdentityInput, LeadIdentity, leadIdentity, DedupeResult"
    ],
    "docs": [
     "acesso-cron-ou-admin.ts: Gate de rotas operacionais que o agendador E uma pessoa precisam abrir. Problema que este módulo resolve (A-086): rotas como `instagram-worker-health` e `email-poll-replies` só aceitavam `isCronAuthorized`. Os painéis do produto chamam as mesmas rotas com o JWT de quem clicou, então o botão existia …",
@@ -51356,6 +51356,7 @@
     "supabase/functions/_shared/erro-resposta.ts",
     "supabase/functions/_shared/fetch-timeout.ts",
     "supabase/functions/_shared/forma-resposta.ts",
+    "supabase/functions/_shared/geocodificador.ts",
     "supabase/functions/_shared/gmaps-mapper.ts",
     "supabase/functions/_shared/hiker-client.ts",
     "supabase/functions/_shared/instagram-config-hash.ts",
@@ -51365,6 +51366,7 @@
     "supabase/functions/_shared/leitura-com-teto.ts",
     "supabase/functions/_shared/linkedin-url.ts",
     "supabase/functions/_shared/lista-destinatarios.ts",
+    "supabase/functions/_shared/lista-emails-bloqueados.ts",
     "supabase/functions/_shared/llm-config.ts",
     "supabase/functions/_shared/log-estruturado.ts",
     "supabase/functions/_shared/lusha-client.ts",
@@ -51377,10 +51379,12 @@
     "supabase/functions/_shared/org-credit-budget.ts",
     "supabase/functions/_shared/org-function-rate-limit.ts",
     "supabase/functions/_shared/org-membership.ts",
+    "supabase/functions/_shared/organizacao-ativa.ts",
     "supabase/functions/_shared/pagina-de-link-invalido.ts",
     "supabase/functions/_shared/permissao-conta-email.ts",
     "supabase/functions/_shared/phone-br.ts",
     "supabase/functions/_shared/places-fallback.ts",
+    "supabase/functions/_shared/places-orcamento.ts",
     "supabase/functions/_shared/places-usage.ts",
     "supabase/functions/_shared/qa-run-key.ts",
     "supabase/functions/_shared/registrar-erro-da-edge.ts",
@@ -51396,11 +51400,7 @@
     "supabase/functions/_shared/send-window.ts",
     "supabase/functions/_shared/site-email.ts",
     "supabase/functions/_shared/smtp-check.ts",
-    "supabase/functions/_shared/ssrf-guard.ts",
-    "supabase/functions/_shared/template-campanha.ts",
-    "supabase/functions/_shared/tracing.ts",
-    "supabase/functions/_shared/tracking-links.ts",
-    "supabase/functions/_shared/tracking-signature.ts"
+    "supabase/functions/_shared/ssrf-guard.ts"
    ]
   },
   {
@@ -51711,13 +51711,15 @@
     "select": [
      "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
      "src/hooks/useCampaignMessages.ts",
-     "supabase/functions/campaign-dispatch/index.ts"
-    ],
-    "insert": [
+     "supabase/functions/campaign-dispatch/envio.ts",
      "supabase/functions/campaign-dispatch/index.ts"
     ],
     "update": [
+     "supabase/functions/campaign-dispatch/envio.ts",
      "supabase/functions/campaign-dispatch/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/campaign-dispatch/envio.ts"
     ]
    },
    "campaign_recipients": {
@@ -51735,6 +51737,7 @@
     ],
     "update": [
      "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
+     "supabase/functions/campaign-dispatch/envio.ts",
      "supabase/functions/campaign-dispatch/index.ts",
      "supabase/functions/email-unsubscribe/index.ts",
      "supabase/functions/email-writer-bulk/index.ts"
@@ -52392,6 +52395,7 @@
      "src/components/lux/lusha/OracleV2Panel.tsx",
      "src/hooks/useRevelarDecisor.ts",
      "src/lib/mcp/tools/list-decision-makers.ts",
+     "supabase/functions/campaign-enqueue-recipients/index.ts",
      "supabase/functions/email-verify/index.ts",
      "supabase/functions/lusha-decision-makers/index.ts",
      "supabase/functions/lusha-search/index.ts",
@@ -52658,8 +52662,8 @@
      "supabase/functions/conversation-intel/index.ts",
      "supabase/functions/dlq-alerts/index.ts",
      "supabase/functions/email-poll-replies/index.ts",
-     "supabase/functions/email-writer-bulk/index.ts",
      "supabase/functions/error-report/index.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
      "supabase/functions/hubspot-sync/index.ts",
      "supabase/functions/instagram-dlq-replay/index.ts",
      "supabase/functions/instagram-enqueue/index.ts",
@@ -52670,7 +52674,6 @@
      "supabase/functions/news-signals-collect/index.ts",
      "supabase/functions/org-violation-alerts/index.ts",
      "supabase/functions/pipedrive-sync/index.ts",
-     "supabase/functions/push-send/index.ts",
      "supabase/functions/rls-tests/_fixtures.ts",
      "supabase/functions/salesforce-sync/index.ts",
      "supabase/functions/scim/index.ts",
@@ -52992,10 +52995,12 @@
    "scrape_queue": {
     "select": [
      "src/hooks/useAutomationsMonitor.ts",
-     "src/hooks/useScrapeQueue.ts"
+     "src/hooks/useScrapeQueue.ts",
+     "supabase/functions/gmaps-proxy/index.ts"
     ],
     "insert": [
-     "src/lib/api/execucoes.ts"
+     "src/lib/api/execucoes.ts",
+     "supabase/functions/gmaps-proxy/index.ts"
     ]
    },
    "scrape_results": {
@@ -53898,6 +53903,7 @@
     "department_en",
     "department_pt",
     "email",
+    "email_validation_status",
     "enrichment_status",
     "full_name",
     "has_email",
@@ -54243,6 +54249,9 @@
     "status",
     "trace_id",
     "user_id"
+   ],
+   "scrape_queue": [
+    "id"
    ],
    "scrape_results": [
     "company_id",
@@ -54659,7 +54668,7 @@
     "scripts/maintenance/maintenance.unit.mjs"
    ],
    "NOMINATIM_USER_AGENT": [
-    "supabase/functions/gmaps-proxy/index.ts"
+    "supabase/functions/_shared/geocodificador.ts"
    ],
    "PATH": [
     "scripts/graphify-local.unit.mjs",
@@ -55108,6 +55117,7 @@
     "src/hooks/useNovidadesAdmin.ts"
    ],
    "advance_recipient_step": [
+    "supabase/functions/campaign-dispatch/envio.ts",
     "supabase/functions/campaign-dispatch/index.ts"
    ],
    "api_latency_stats": [
@@ -55275,13 +55285,11 @@
    ],
    "default_org_for_current_user": [
     "src/lib/mcp/tools/get-dashboard-stats.ts",
+    "supabase/functions/_shared/organizacao-ativa.ts",
     "supabase/functions/ai-agent/index.ts",
-    "supabase/functions/calendar-sync/index.ts",
     "supabase/functions/email-oauth-callback/index.ts",
     "supabase/functions/email-oauth-connect/index.ts",
-    "supabase/functions/lusha-reveal/index.ts",
     "supabase/functions/mcp/index.ts",
-    "supabase/functions/message-send/index.ts",
     "supabase/functions/web-scrape-discover/index.ts",
     "supabase/functions/web-scrape-enqueue/index.ts"
    ],
@@ -55422,7 +55430,7 @@
     "scripts/ai-context/gerar.unit.mjs"
    ],
    "is_org_member": [
-    "supabase/functions/calendar-sync/index.ts"
+    "supabase/functions/_shared/organizacao-ativa.ts"
    ],
    "is_places_api_new_enabled": [
     "supabase/functions/gmaps-proxy/index.ts"
@@ -55701,7 +55709,8 @@
    ],
    "campaign-dispatch": [
     "src/components/lux/CampaignsView.tsx",
-    "src/components/lux/OrganizationsView.tsx"
+    "src/components/lux/OrganizationsView.tsx",
+    "src/components/lux/campaigns/CampaignTrackingDrawer.tsx"
    ],
    "campaign-enqueue-recipients": [
     "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx"
@@ -56403,7 +56412,7 @@
     "file": "supabase/functions/email-writer-bulk/schema.ts",
     "name": "BodySchema",
     "kind": "object",
-    "body": "{ campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), // Reescrita individual: o drawer de destinatarios pede UM destinatario por // vez e o texto precisa ser refeito mesmo que ele ja tenha personalizacao. recipient_ids: z .array(z.string().uuid()) .min(1) .max(LIMITE_POR_LOTE) .optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }",
+    "body": "{ // E015: organizacao da tela; ausente usa a padrao do usuario. organization_id: z.string().uuid().optional(), campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), // Reescrita individual: o drawer de destinatarios pede UM destinatario por // vez e o texto precisa ser refeito mesmo que ele ja tenha personalizacao. recipient_ids: z .array(z.string().uuid()) .min(1) .max(LIMITE_POR_LOTE) .optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -56461,7 +56470,7 @@
     "file": "supabase/functions/gmaps-proxy/schema.ts",
     "name": "ParametrosAcao",
     "kind": "object",
-    "body": "{ action: z.enum([ \"list\", \"create\", \"delete\", \"cancel\", \"sync-results\", \"export\", \"geocode\", ]), }",
+    "body": "{ action: z.enum([ \"list\", \"create\", \"delete\", \"cancel\", // E038 (A-087): reenfileira a busca cancelada/falha em `scrape_queue` // depois de limpar o `external_id` (o fornecedor antigo nao manda mais). \"retry\", \"sync-results\", \"export\", \"geocode\", ]), }",
     "refines": [],
     "chain": []
    },
@@ -56575,7 +56584,7 @@
     "file": "supabase/functions/lusha-reveal/schema.ts",
     "name": "CorpoRevelacao",
     "kind": "object",
-    "body": "{ requestId: z.string().min(1), contactIds: z.array(z.string().min(1)).min(1).max(MAX_CONTATOS), revealEmails: z.boolean().default(true), revealPhones: z.boolean().default(true), metadata: MetadataSchema.optional(), }",
+    "body": "{ requestId: z.string().min(1), // E015: organizacao da tela; ausente usa a padrao do usuario. organization_id: z.string().trim().min(1).optional(), contactIds: z.array(z.string().min(1)).min(1).max(MAX_CONTATOS), revealEmails: z.boolean().default(true), revealPhones: z.boolean().default(true), metadata: MetadataSchema.optional(), }",
     "refines": [],
     "chain": []
    },
@@ -56599,7 +56608,7 @@
     "file": "supabase/functions/message-send/schema.ts",
     "name": "CorpoSchema",
     "kind": "object",
-    "body": "{ channel_id: z.string().uuid(), to: z.string().min(8, \"Informe o telefone com DDD\").optional(), body: z .string() .min(1, \"Mensagem vazia\") .max(LIMITE_TEXTO_WHATSAPP, \"Mensagem longa demais\"), dedupe_key: z.string().max(200).optional(), campaign_id: z.string().uuid().optional(), recipient_id: z.string().uuid().optional(), }",
+    "body": "{ channel_id: z.string().uuid(), // E015: organizacao da tela; ausente usa a padrao do usuario. organization_id: z.string().trim().min(1).optional(), to: z.string().min(8, \"Informe o telefone com DDD\").optional(), body: z .string() .min(1, \"Mensagem vazia\") .max(LIMITE_TEXTO_WHATSAPP, \"Mensagem longa demais\"), dedupe_key: z.string().max(200).optional(), campaign_id: z.string().uuid().optional(), recipient_id: z.string().uuid().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -57813,6 +57822,11 @@
     "values": "25, 587"
    },
    {
+    "file": "supabase/functions/_shared/validacao-email.ts",
+    "name": "StatusValidacaoEmail",
+    "values": "valido | invalido | inexistente"
+   },
+   {
     "file": "supabase/functions/_shared/webhook-backoff.ts",
     "name": "WEBHOOK_RETRY_DELAYS_MINUTES",
     "values": "1, 5, 15, 60, 360"
@@ -57861,6 +57875,11 @@
     "file": "supabase/functions/calendar-sync/schema.ts",
     "name": "ACOES",
     "values": "\"push\", \"pull\", \"both\""
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "name": "SituacaoEnvio",
+    "values": "enviado | recusado | esgotado | reserva_de_outra_execucao | reserva_em_andamento"
    },
    {
     "file": "supabase/functions/email-oauth-callback/schema.ts",
@@ -58574,6 +58593,10 @@
    {
     "file": "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
     "msg": "Não foi possível reescrever"
+   },
+   {
+    "file": "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
+    "msg": "Não foi possível resolver a revisão"
    },
    {
     "file": "src/components/lux/companies/ImportCompaniesDialog.tsx",
@@ -59756,6 +59779,14 @@
     "msg": "Tarefa nao encontrada"
    },
    {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "msg": "reserva de ${reserva.recipient_id}: ${reservaErr.message}"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "msg": "retomar reserva: ${error.message}"
+   },
+   {
     "file": "supabase/functions/campaign-dispatch/index.ts",
     "msg": "Gmail send [${res.status}]: ${JSON.stringify(data)}"
    },
@@ -59794,10 +59825,6 @@
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
     "msg": "load suppressions: ${supErr.message}"
-   },
-   {
-    "file": "supabase/functions/campaign-dispatch/index.ts",
-    "msg": "reserva de ${r.email}: ${reserveErr.message}"
    },
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
@@ -61564,6 +61591,10 @@
     "text": "* Aceita apenas endereco com formato plausivel (mesma regra da tela de supressoes). */"
    },
    {
+    "file": "supabase/functions/_shared/lista-emails-bloqueados.ts",
+    "text": "quem grava um e-mail enriquecido use exatamente a mesma regra."
+   },
+   {
     "file": "supabase/functions/_shared/lusha-client.ts",
     "text": "Erro de negócio com HTTP 200 — a armadilha-mãe deste projeto"
    },
@@ -61636,12 +61667,24 @@
     "text": "* Regra de falha, igual a da etapa 038: FECHADO. Sem decisao da RPC a chamada"
    },
    {
+    "file": "supabase/functions/_shared/organizacao-ativa.ts",
+    "text": "* E015 / A-017 — quem participa de duas organizacoes nao pode gastar nem"
+   },
+   {
+    "file": "supabase/functions/_shared/organizacao-ativa.ts",
+    "text": "* Regra unica: o chamador informa `organization_id`; o vinculo e conferido"
+   },
+   {
     "file": "supabase/functions/_shared/permissao-conta-email.ts",
     "text": "// A regra espelha a policy de UPDATE de `email_accounts` — polling mexe no"
    },
    {
     "file": "supabase/functions/_shared/places-fallback.ts",
     "text": "usa isto para alimentar `places_api_usage`. Erro aqui nao pode parar a"
+   },
+   {
+    "file": "supabase/functions/_shared/places-orcamento.ts",
+    "text": "Devolve `null` quando pode consultar; a decisão de recusa quando não pode."
    },
    {
     "file": "supabase/functions/_shared/registrar-erro-da-edge.ts",
@@ -61892,6 +61935,14 @@
     "text": "422 em vez de virar `\"both\"`; `limit` não numérico e `task_id`/"
    },
    {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "text": "agenda nova tentativa. Ao esgotar o limite por etapa, o destinatario e"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "text": "* Proxima execucao deste destinatario. Passado o limite da etapa, ele sai da"
+   },
+   {
     "file": "supabase/functions/campaign-dispatch/index.ts",
     "text": "{ campaign_id } processa apenas aquela campanha (trigger manual)."
    },
@@ -61941,11 +61992,11 @@
    },
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
-    "text": "Evento \"sent\" apenas na primeira mensagem da sequência (métrica de envio)."
+    "text": "sending_started_at, e o reaper mede o prazo a partir dele."
    },
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
-    "text": "O destinatario nao entra na linha: e-mail e dado pessoal e nao pode ir para o log."
+    "text": "Evento \"sent\" apenas na primeira mensagem da sequência (métrica de envio)."
    },
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
@@ -62193,7 +62244,15 @@
    },
    {
     "file": "supabase/functions/gmaps-proxy/index.ts",
+    "text": "E038 (A-093): a sincronizacao por minuto nao pode ressuscitar o que o"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
     "text": "Opcoes da camada de contrato, usadas em toda validacao desta funcao."
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "text": "le apenas `scrape_queue`, entao a busca nova nunca rodava. Aqui o job"
    },
    {
     "file": "supabase/functions/gmaps-proxy/index.ts",
@@ -62290,6 +62349,10 @@
    {
     "file": "supabase/functions/lusha-reveal/index.ts",
     "text": "Cliente service_role: usado no rate limit e no registro de consumo de"
+   },
+   {
+    "file": "supabase/functions/lusha-reveal/index.ts",
+    "text": "Rate limit por organizacao (a org ativa ja foi resolvida acima)."
    },
    {
     "file": "supabase/functions/lusha-reveal/index.ts",
@@ -70910,6 +70973,11 @@
     "value": "20"
    },
    {
+    "file": "supabase/functions/_shared/geocodificador.ts",
+    "name": "GEOCODE_CACHE_MAX",
+    "value": "500"
+   },
+   {
     "file": "supabase/functions/_shared/hiker-client.ts",
     "name": "ESPERA_TOTAL_MAX_MS",
     "value": "20"
@@ -70948,6 +71016,16 @@
     "file": "supabase/functions/_shared/lusha-credit-log.ts",
     "name": "LUSHA_REVEAL_API_VERSION",
     "value": "\"v2\""
+   },
+   {
+    "file": "supabase/functions/_shared/places-orcamento.ts",
+    "name": "LIMITE_CONSULTAS_PLACES_POR_HORA",
+    "value": "240"
+   },
+   {
+    "file": "supabase/functions/_shared/places-orcamento.ts",
+    "name": "FUNCAO_CONTADOR_PLACES",
+    "value": "\"gmaps-places-search\""
    },
    {
     "file": "supabase/functions/_shared/qa-run-key.ts",
@@ -71105,6 +71183,16 @@
     "value": "200"
    },
    {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "name": "MAX_TENTATIVAS_POR_ETAPA",
+    "value": "3"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "name": "ESPERA_NOVA_TENTATIVA_MS",
+    "value": "60"
+   },
+   {
     "file": "supabase/functions/campaign-dispatch/index.ts",
     "name": "BATCH_PER_CAMPAIGN",
     "value": "25"
@@ -71253,11 +71341,6 @@
     "file": "supabase/functions/gmaps-proxy/index.ts",
     "name": "LIMITE_PLACES_DIRETO_POR_HORA",
     "value": "240"
-   },
-   {
-    "file": "supabase/functions/gmaps-proxy/index.ts",
-    "name": "GEOCODE_CACHE_MAX",
-    "value": "500"
    },
    {
     "file": "supabase/functions/hubspot-sync/index.ts",
@@ -75960,6 +76043,24 @@
    },
    {
     "file": "supabase/functions/_shared/workflow-phases.ts",
+    "field": "type",
+    "value": "search",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-phases.ts",
+    "field": "type",
+    "value": "segment",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-phases.ts",
+    "field": "type",
+    "value": "email",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-phases.ts",
     "field": "tipo",
     "value": "filter",
     "kind": "compara"
@@ -76189,6 +76290,18 @@
    {
     "file": "supabase/functions/_shared/workflow-steps.ts",
     "field": "type",
+    "value": "search",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-steps.ts",
+    "field": "type",
+    "value": "segment",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/_shared/workflow-steps.ts",
+    "field": "type",
     "value": "condition",
     "kind": "compara"
    },
@@ -76313,9 +76426,63 @@
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
     "field": "delivery_status",
     "value": "sending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "field": "delivery_status",
+    "value": "sending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "field": "situacao",
+    "value": "enviado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "field": "situacao",
+    "value": "reserva_em_andamento",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "field": "delivery_status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "field": "delivery_status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "field": "delivery_status",
+    "value": "failed",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "field": "delivery_status",
+    "value": "sending",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "delivery_status",
+    "value": "sent",
     "kind": "escreve"
    },
    {
@@ -76332,9 +76499,27 @@
    },
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "delivery_status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "delivery_status",
+    "value": "sending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
     "field": "type",
     "value": "email",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "delivery_status",
+    "value": "needs_review",
+    "kind": "compara"
    },
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
@@ -76346,6 +76531,24 @@
     "file": "supabase/functions/campaign-dispatch/index.ts",
     "field": "status",
     "value": "active",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "situacao",
+    "value": "reserva_em_andamento",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "situacao",
+    "value": "enviado",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "situacao",
+    "value": "esgotado",
     "kind": "compara"
    },
    {
@@ -76362,6 +76565,18 @@
    },
    {
     "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "delivery_status",
+    "value": "needs_review",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
+    "field": "delivery_status",
+    "value": "needs_review",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/index.ts",
     "field": "status",
     "value": "pending",
     "kind": "filtra"
@@ -76373,16 +76588,16 @@
     "kind": "filtra"
    },
    {
-    "file": "supabase/functions/campaign-dispatch/index.ts",
-    "field": "delivery_status",
-    "value": "sending",
-    "kind": "filtra"
-   },
-   {
     "file": "supabase/functions/campaign-enqueue-recipients/index.ts",
     "field": "status",
     "value": "pending",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/campaign-enqueue-recipients/index.ts",
+    "field": "email_validation_status",
+    "value": "invalido",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/cnpj-enrich/index.ts",
@@ -76638,18 +76853,6 @@
    },
    {
     "file": "supabase/functions/export-scrape-job/index.ts",
-    "field": "etapa",
-    "value": "job_exports",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/export-scrape-job/index.ts",
-    "field": "etapa",
-    "value": "storage",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/export-scrape-job/index.ts",
     "field": "status",
     "value": "failed",
     "kind": "escreve"
@@ -76664,6 +76867,12 @@
     "file": "supabase/functions/export-scrape-job/schema.ts",
     "field": "status",
     "value": "procesado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "failed",
     "kind": "escreve"
    },
    {
@@ -76723,6 +76932,18 @@
    {
     "file": "supabase/functions/gmaps-proxy/index.ts",
     "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
     "value": "completed",
     "kind": "escreve"
    },
@@ -76747,13 +76968,49 @@
    {
     "file": "supabase/functions/gmaps-proxy/index.ts",
     "field": "status",
-    "value": "completed",
+    "value": "pending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "queued",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "pending",
     "kind": "escreve"
    },
    {
     "file": "supabase/functions/gmaps-proxy/index.ts",
     "field": "status",
     "value": "completed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "cancelled",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/index.ts",
+    "field": "status",
+    "value": "cancelled",
     "kind": "compara"
    },
    {
@@ -77913,12 +78170,6 @@
     "field": "role",
     "value": "admin",
     "kind": "compara"
-   },
-   {
-    "file": "supabase/functions/prune-job-exports/index.ts",
-    "field": "etapa",
-    "value": "storage",
-    "kind": "escreve"
    },
    {
     "file": "supabase/functions/prune-job-exports/index.ts",
@@ -79339,6 +79590,12 @@
     "body": "if (!conta) { // A RLS de SELECT já esconde conta de outra organização: nada encontrado // significa \"não é sua\". return { permitido: false, erro: \"conta_nao_encontrada\" }; } if (conta.scope_type === \"organization\") { return conta.organization_id && orgIdsAdministradas.includes(conta.organization_id) ? { permitido: true } : { permitido: false, erro: \"apenas_admin_da_organizacao\" }; } return conta.user_id === userId ? { permitido: true } : { permitido: false, erro: \"conta_de_outro_usuario\" };"
    },
    {
+    "file": "supabase/functions/_shared/places-orcamento.ts",
+    "name": "podeConsultarPlaces",
+    "params": "supabase: RpcCapableClient, { organizationId, userId }: ConsultaPlacesInput,",
+    "body": "return checkFunctionRateLimit(supabase, { functionName: FUNCAO_CONTADOR_PLACES, organizationId: organizationId ?? null, userId: userId ?? null, limitPerHour: LIMITE_CONSULTAS_PLACES_POR_HORA, });"
+   },
+   {
     "file": "supabase/functions/_shared/scim-core.ts",
     "name": "validarCriacaoUsuarioScim",
     "params": "body: unknown",
@@ -79625,8 +79882,8 @@
     "line": "const DURACAO_PADRAO_MS = 30 * 60 * 1000;"
    },
    {
-    "file": "supabase/functions/campaign-dispatch/index.ts",
-    "line": "_next_action_at: new Date(Date.now() + 60 * 60 * 1000).toISOString(),"
+    "file": "supabase/functions/campaign-dispatch/envio.ts",
+    "line": "export const ESPERA_NOVA_TENTATIVA_MS = 60 * 60 * 1000;"
    },
    {
     "file": "supabase/functions/cnpj-enrich/index.ts",
@@ -84193,6 +84450,26 @@
     "name": "mostra um cartão por passo com as taxas e quem seguiu adiante"
    },
    {
+    "file": "src/components/lux/campaigns/__tests__/CampaignTrackingDrawer.revisao.test.tsx",
+    "name": "CampaignTrackingDrawer — revisão de envio preso (E065)"
+   },
+   {
+    "file": "src/components/lux/campaigns/__tests__/CampaignTrackingDrawer.revisao.test.tsx",
+    "name": "mostra os botões de reenviar e dar como enviado"
+   },
+   {
+    "file": "src/components/lux/campaigns/__tests__/CampaignTrackingDrawer.revisao.test.tsx",
+    "name": "Reenviar chama a campanha com a ação certa, sem abrir caminho de envio"
+   },
+   {
+    "file": "src/components/lux/campaigns/__tests__/CampaignTrackingDrawer.revisao.test.tsx",
+    "name": "Dar como enviado confirma a etapa"
+   },
+   {
+    "file": "src/components/lux/campaigns/__tests__/CampaignTrackingDrawer.revisao.test.tsx",
+    "name": "falha da função vira aviso de erro, nunca sucesso silencioso"
+   },
+   {
     "file": "src/components/lux/companies/__tests__/ImportCompaniesDialog.test.tsx",
     "name": "ImportCompaniesDialog — conferir colunas"
    },
@@ -85178,6 +85455,10 @@
    },
    {
     "file": "src/components/lux/monitoring/__tests__/JobDetailsSheet.botoes.test.tsx",
+    "name": "sem external_id o reenfileiramento e local, na fila do worker"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/JobDetailsSheet.botoes.test.tsx",
     "name": "fonte sem reenfileiramento não mostra o botão de interromper"
    },
    {
@@ -85206,7 +85487,11 @@
    },
    {
     "file": "src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx",
-    "name": "tentar de novo cria item na fila que o worker consome"
+    "name": "tentar de novo com external_id pede o reenfileiramento ao servidor"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx",
+    "name": "tentar de novo sem external_id cria item na fila que o worker consome"
    },
    {
     "file": "src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx",
@@ -85403,6 +85688,10 @@
    {
     "file": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
     "name": "chama web-scrape-extract com task, schema e instrução e mostra o resultado"
+   },
+   {
+    "file": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
+    "name": "mostra o que a IA trouxe fora do schema como descartado (E076)"
    },
    {
     "file": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
@@ -93253,6 +93542,22 @@
     "name": "corpoDeErro monta o corpo sem Response"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/escopo-oauth-conta-email.test.ts",
+    "name": "escopo OAuth de conta de e-mail"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/escopo-oauth-conta-email.test.ts",
+    "name": "Google: agenda so de evento, sem acesso ao calendario inteiro nem a terceiros"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/escopo-oauth-conta-email.test.ts",
+    "name": "Outlook: agenda so de escrita de evento proprio, sem escopo compartilhado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/escopo-oauth-conta-email.test.ts",
+    "name": "mantem o que a conexao realmente usa: envio e leitura de e-mail"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/fetch-timeout.test.ts",
     "name": "fetchComPrazo"
    },
@@ -93743,6 +94048,10 @@
    {
     "file": "supabase/functions/_shared/__tests__/lista-destinatarios.test.ts",
     "name": "nao entrega o mesmo email duas vezes"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/lista-destinatarios.test.ts",
+    "name": "deixa de fora e-mail marcado como inexistente ou invalido em lusha_contacts"
    },
    {
     "file": "supabase/functions/_shared/__tests__/lista-destinatarios.test.ts",
@@ -94322,6 +94631,10 @@
    },
    {
     "file": "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
+    "name": "descarta coordenada 0,0 em vez de mandar para o Golfo da Guine"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
     "name": "nunca lança com config nula ou lixo"
    },
    {
@@ -94443,6 +94756,30 @@
    {
     "file": "supabase/functions/_shared/__tests__/org-function-rate-limit.test.ts",
     "name": "nao promete contagem no 503"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/organizacao-ativa.test.ts",
+    "name": "E015 — organizacao ativa"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/organizacao-ativa.test.ts",
+    "name": "organizacao informada e do usuario: usa a informada"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/organizacao-ativa.test.ts",
+    "name": "organizacao alheia: recusa 403 sem cair na padrao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/organizacao-ativa.test.ts",
+    "name": "sem organizacao informada: usa a padrao do usuario"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/organizacao-ativa.test.ts",
+    "name": "sem organizacao informada e sem padrao: recusa"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/organizacao-ativa.test.ts",
+    "name": "edge liberada usa o helper e nao chama a padrao solta: %s"
    },
    {
     "file": "supabase/functions/_shared/__tests__/pagina-de-link-invalido.test.ts",
@@ -94607,6 +94944,46 @@
    {
     "file": "supabase/functions/_shared/__tests__/places-fallback.test.ts",
     "name": "checkPlacesApi reports unhealthy without key and healthy on 200"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-orcamento.test.ts",
+    "name": "places-orcamento (E063 / O23-teto-places)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-orcamento.test.ts",
+    "name": "com contador em 240 a contingencia nao chama fetch e devolve a recusa"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-orcamento.test.ts",
+    "name": "com teto livre chama fetchPlacesResults uma vez"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-orcamento.test.ts",
+    "name": "contador indisponivel (RPC com erro) recusa fechado com 503"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-orcamento.test.ts",
+    "name": "podeConsultarPlaces devolve null quando liberado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-teto-guarda.test.ts",
+    "name": "E063 / O23-teto-places: teto unico da Places API"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-teto-guarda.test.ts",
+    "name": "${nome}: nao chama fetchPlacesResults direto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-teto-guarda.test.ts",
+    "name": "gmaps-proxy: releitura e contingencia da criacao passam pelo teto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-teto-guarda.test.ts",
+    "name": "workflow-engine: os dois caminhos (busca e enrich) passam pelo teto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/places-teto-guarda.test.ts",
+    "name": "scrape-queue-worker: recusa devolve false para nova tentativa"
    },
    {
     "file": "supabase/functions/_shared/__tests__/places-usage.test.ts",
@@ -95625,6 +96002,26 @@
     "name": "o leitor unico esta disponivel e reexportado"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/validacao-email.test.ts",
+    "name": "checarEmailSemCusto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validacao-email.test.ts",
+    "name": "formato invalido reprova sem consultar DNS"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validacao-email.test.ts",
+    "name": "dominio descartavel e conta de papel ficam fora"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validacao-email.test.ts",
+    "name": "dominio sem MX nem A reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/validacao-email.test.ts",
+    "name": "e-mail valido com MX passa e vira status valido"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",
     "name": "versao do supabase-js nas funcoes do servidor"
    },
@@ -95635,6 +96032,38 @@
    {
     "file": "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",
     "name": "quem importa usa a mesma versao fixa"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/web-scrape-conferir-schema.test.ts",
+    "name": "conferirComSchema (E076 / I05-F1)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/web-scrape-conferir-schema.test.ts",
+    "name": "mantem so as chaves pedidas e devolve as fora do schema em descartados"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/web-scrape-conferir-schema.test.ts",
+    "name": "descarta campo pedido com tipo errado e informa o esperado"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/web-scrape-conferir-schema.test.ts",
+    "name": "aceita campo pedido que a IA omitiu (nao aparece em mantidos nem em descartados)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/web-scrape-conferir-schema.test.ts",
+    "name": "schema com alternativas (ex.: string|number) aceita qualquer um deles"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/web-scrape-conferir-schema.test.ts",
+    "name": "raiz que nao e objeto (IA devolveu lista ou texto) vira descarte unico"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/web-scrape-conferir-schema.test.ts",
+    "name": "campo sem definicao de tipo aceita o valor tal qual"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/web-scrape-conferir-schema.test.ts",
+    "name": "lista de string com item numero tambem e descartada? Nao: so confere o tipo array"
    },
    {
     "file": "supabase/functions/_shared/__tests__/web-scrape.test.ts",
@@ -95822,6 +96251,14 @@
    },
    {
     "file": "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
+    "name": "fluxo so com search/segment nao roda fase nenhuma"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
+    "name": "segment com passo de fase continua rodando o pipeline"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
     "name": "passo de acao nao declara fase e nao liga a coleta"
    },
    {
@@ -95939,6 +96376,10 @@
    {
     "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
     "name": "source e action do formato antigo nao viram tipo desconhecido"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+    "name": "search e segment da tela anterior sao etapa interna do motor"
    },
    {
     "file": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
@@ -96305,6 +96746,50 @@
     "name": "o que vem do provedor vira alteracao da tarefa"
    },
    {
+    "file": "supabase/functions/campaign-dispatch/__tests__/envio.test.ts",
+    "name": "enviarEtapa — reserva antes do envio (A-132)"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/__tests__/envio.test.ts",
+    "name": "duas execucoes sobre a mesma reserva enviam uma vez so"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/__tests__/envio.test.ts",
+    "name": "a reserva e confirmada como "
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/__tests__/envio.test.ts",
+    "name": "enviarEtapa — provedor recusa e nova tentativa (Q03-061)"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/__tests__/envio.test.ts",
+    "name": "provedor recusa uma vez e aceita depois: 1 mensagem sent e etapa avancada"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/__tests__/envio.test.ts",
+    "name": "reserva presa em sending nao reenvia e sai do topo da fila"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/__tests__/envio.test.ts",
+    "name": "reserva sent + nova execucao: zero envios"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/__tests__/envio.test.ts",
+    "name": "25 reservas failed no lote nao impedem um destinatario novo de sair no mesmo ciclo"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/__tests__/envio.test.ts",
+    "name": "limite de tentativas por etapa (Q03-061)"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/__tests__/envio.test.ts",
+    "name": "agenda nova tentativa enquanto nao esgotou"
+   },
+   {
+    "file": "supabase/functions/campaign-dispatch/__tests__/envio.test.ts",
+    "name": "esgotado no limite: destinatario marcado como falho e fora da fila"
+   },
+   {
     "file": "supabase/functions/campaign-dispatch/__tests__/portao-de-disparo.test.ts",
     "name": "campaign-dispatch: portão do disparo manual"
    },
@@ -96525,6 +97010,42 @@
     "name": "reconhece c-level e retorna nulo sem cargo"
    },
    {
+    "file": "supabase/functions/gmaps-proxy/__tests__/cancelado-nao-volta-e038.test.ts",
+    "name": "scrape-job-machine: cancelled so sai por RETRY"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/cancelado-nao-volta-e038.test.ts",
+    "name": "recusa voltar a trabalhar ou concluir"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/cancelado-nao-volta-e038.test.ts",
+    "name": "aceita o RETRY da tela"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/cancelado-nao-volta-e038.test.ts",
+    "name": "gmaps-proxy: sincronizacao respeita o cancelamento"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/cancelado-nao-volta-e038.test.ts",
+    "name": "a sincronizacao agendada pula o job cancelado antes de qualquer gravacao"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/cancelado-nao-volta-e038.test.ts",
+    "name": "consulta a maquina de estados antes de gravar status vindo do fornecedor"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/cancelado-nao-volta-e038.test.ts",
+    "name": "nao chama a sincronizacao de resultados para job cancelado"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/cancelado-nao-volta-e038.test.ts",
+    "name": "a acao list autenticada tambem pula o cancelado"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/cancelado-nao-volta-e038.test.ts",
+    "name": "repete o DELETE externo quando o fornecedor ainda roda a busca cancelada"
+   },
+   {
     "file": "supabase/functions/gmaps-proxy/__tests__/contingencia-grava.test.ts",
     "name": "gmaps-proxy: contingencia com Places grava antes de concluir"
    },
@@ -96607,6 +97128,34 @@
    {
     "file": "supabase/functions/gmaps-proxy/__tests__/proxies-da-organizacao.test.ts",
     "name": "proxies informados no pedido dispensam a consulta"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/retry-reenfileira-e038.test.ts",
+    "name": "gmaps-proxy?action=retry"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/retry-reenfileira-e038.test.ts",
+    "name": "e aceita pelo contrato da query string"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/retry-reenfileira-e038.test.ts",
+    "name": "so aceita job cancelado ou falho (maquina de estados)"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/retry-reenfileira-e038.test.ts",
+    "name": "limpa o external_id e devolve o job para pending"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/retry-reenfileira-e038.test.ts",
+    "name": "cria a linha em scrape_queue, a fila que o worker le"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/retry-reenfileira-e038.test.ts",
+    "name": "valida organizacao e papel antes de reenfileirar"
+   },
+   {
+    "file": "supabase/functions/gmaps-proxy/__tests__/retry-reenfileira-e038.test.ts",
+    "name": "a tela passa pelo proxy quando a busca tem fornecedor externo"
    },
    {
     "file": "supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts",
@@ -97765,6 +98314,10 @@
    },
    {
     "file": "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
+    "call": "invoke("
+   },
+   {
+    "file": "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
     "call": "invoke("
    },
    {
@@ -111371,10 +111924,6 @@
     "limit": "1"
    },
    {
-    "file": "supabase/functions/email-writer-bulk/index.ts",
-    "limit": "1"
-   },
-   {
     "file": "supabase/functions/error-report/index.ts",
     "limit": "1"
    },
@@ -111429,10 +111978,6 @@
    {
     "file": "supabase/functions/pipedrive-sync/index.ts",
     "limit": "100"
-   },
-   {
-    "file": "supabase/functions/push-send/index.ts",
-    "limit": "1"
    },
    {
     "file": "supabase/functions/qa-ingest-run/index.ts",
@@ -112342,6 +112887,7 @@
       "escreve:src/components/lux/campaigns/CampaignFormFields.tsx",
       "escreve:src/components/lux/campaigns/EmailTemplatePicker.tsx",
       "escreve:src/lib/demoDealModelo.ts",
+      "escreve:supabase/functions/_shared/workflow-phases.ts",
       "escreve:supabase/functions/campaign-dispatch/index.ts",
       "escreve:supabase/functions/email-writer-bulk/index.ts",
       "escreve:supabase/functions/workflow-engine/execucao.ts"
@@ -112600,6 +113146,14 @@
      "User": [
       "escreve:supabase/functions/_shared/scim-core.ts"
      ],
+     "search": [
+      "compara:supabase/functions/_shared/workflow-steps.ts",
+      "escreve:supabase/functions/_shared/workflow-phases.ts"
+     ],
+     "segment": [
+      "compara:supabase/functions/_shared/workflow-steps.ts",
+      "escreve:supabase/functions/_shared/workflow-phases.ts"
+     ],
      "input_audio": [
       "escreve:supabase/functions/conversation-intel/index.ts"
      ],
@@ -112807,6 +113361,7 @@
       "compara:src/hooks/useWebhooks.ts",
       "compara:src/lib/enrichFailureMessages.ts",
       "compara:supabase/functions/audit-stream-runner/index.ts",
+      "compara:supabase/functions/gmaps-proxy/index.ts",
       "compara:supabase/functions/retry-policy-tuner/index.ts",
       "compara:supabase/functions/send-scheduled-reports/index.ts",
       "compara:supabase/functions/workflow-engine/execucao.ts",
@@ -112816,6 +113371,7 @@
       "escreve:src/hooks/useCnpjEnrich.ts",
       "escreve:supabase/functions/_shared/workflow-steps.ts",
       "escreve:supabase/functions/audit-stream-runner/index.ts",
+      "escreve:supabase/functions/campaign-dispatch/envio.ts",
       "escreve:supabase/functions/cnpj-enrich-worker/index.ts",
       "escreve:supabase/functions/export-scrape-job/index.ts",
       "escreve:supabase/functions/gmaps-proxy/index.ts",
@@ -112891,6 +113447,7 @@
       "escreve:src/hooks/useWebScrape.ts",
       "escreve:src/lib/api/execucoes.ts",
       "escreve:supabase/functions/_shared/rlsTableRegistry.ts",
+      "escreve:supabase/functions/gmaps-proxy/index.ts",
       "escreve:supabase/functions/instagram-worker/index.ts",
       "escreve:supabase/functions/message-send/index.ts",
       "escreve:supabase/functions/workflow-engine/index.ts",
@@ -113272,17 +113829,23 @@
     },
     "delivery_status": {
      "needs_review": [
-      "filtra:src/components/lux/campaigns/CampaignTrackingDrawer.tsx"
-     ],
-     "sending": [
-      "escreve:supabase/functions/campaign-dispatch/index.ts",
+      "compara:supabase/functions/campaign-dispatch/index.ts",
+      "filtra:src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
       "filtra:supabase/functions/campaign-dispatch/index.ts"
      ],
+     "sending": [
+      "escreve:supabase/functions/campaign-dispatch/envio.ts",
+      "escreve:supabase/functions/campaign-dispatch/index.ts",
+      "filtra:supabase/functions/campaign-dispatch/envio.ts"
+     ],
      "sent": [
+      "escreve:supabase/functions/campaign-dispatch/envio.ts",
       "escreve:supabase/functions/campaign-dispatch/index.ts"
      ],
      "failed": [
-      "escreve:supabase/functions/campaign-dispatch/index.ts"
+      "escreve:supabase/functions/campaign-dispatch/envio.ts",
+      "escreve:supabase/functions/campaign-dispatch/index.ts",
+      "filtra:supabase/functions/campaign-dispatch/envio.ts"
      ]
     },
     "enrichment_status": {
@@ -113491,18 +114054,25 @@
       "compara:supabase/functions/lusha-cookie-health/index.ts"
      ]
     },
-    "email_validation_status": {
-     "valido": [
-      "escreve:supabase/functions/email-verify/index.ts"
+    "situacao": {
+     "enviado": [
+      "compara:supabase/functions/campaign-dispatch/index.ts",
+      "escreve:supabase/functions/campaign-dispatch/envio.ts"
+     ],
+     "reserva_em_andamento": [
+      "compara:supabase/functions/campaign-dispatch/index.ts",
+      "escreve:supabase/functions/campaign-dispatch/envio.ts"
+     ],
+     "esgotado": [
+      "compara:supabase/functions/campaign-dispatch/index.ts"
      ]
     },
-    "etapa": {
-     "job_exports": [
-      "escreve:supabase/functions/export-scrape-job/index.ts"
+    "email_validation_status": {
+     "invalido": [
+      "filtra:supabase/functions/campaign-enqueue-recipients/index.ts"
      ],
-     "storage": [
-      "escreve:supabase/functions/export-scrape-job/index.ts",
-      "escreve:supabase/functions/prune-job-exports/index.ts"
+     "valido": [
+      "escreve:supabase/functions/email-verify/index.ts"
      ]
     },
     "current_step": {
@@ -115960,6 +116530,7 @@
    "supabase/functions/auth-rate-limit/index.ts",
    "supabase/functions/bi-embed/index.ts",
    "supabase/functions/calendar-sync/index.ts",
+   "supabase/functions/campaign-dispatch/envio.ts",
    "supabase/functions/campaign-dispatch/index.ts",
    "supabase/functions/campaign-enqueue-recipients/index.ts",
    "supabase/functions/circuit-breaker-alerts/index.ts",
@@ -130093,7 +130664,9 @@
     "kind": "status",
     "msg": "valor `needs_review` para `delivery_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "filtra:src/components/lux/campaigns/CampaignTrackingDrawer.tsx"
+     "compara:supabase/functions/campaign-dispatch/index.ts",
+     "filtra:src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
+     "filtra:supabase/functions/campaign-dispatch/index.ts"
     ]
    },
    {
@@ -130316,21 +130889,6 @@
     "msg": "valor `expiring_soon` para `health_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:supabase/functions/lusha-cookie-health/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `job_exports` para `etapa` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/export-scrape-job/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `storage` para `etapa` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/export-scrape-job/index.ts",
-     "escreve:supabase/functions/prune-job-exports/index.ts"
     ]
    },
    {
@@ -131341,7 +131899,7 @@
   },
   "e2e/lusha-flows.spec.ts": {
    "path": "e2e/lusha-flows.spec.ts",
-   "lines": 236,
+   "lines": 237,
    "is_test": true,
    "rule_comments": [
     "&limit=10`);"
@@ -135208,7 +135766,7 @@
   },
   "src/components/lux/LushaIntelligenceView.tsx": {
    "path": "src/components/lux/LushaIntelligenceView.tsx",
-   "lines": 1027,
+   "lines": 1028,
    "exports": [
     "const LushaIntelligenceView"
    ],
@@ -138287,7 +138845,7 @@
   },
   "src/components/lux/campaigns/CampaignTrackingDrawer.tsx": {
    "path": "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
-   "lines": 565,
+   "lines": 619,
    "exports": [
     "const CampaignTrackingDrawer"
    ],
@@ -138361,6 +138919,12 @@
     "campaign_ab_stats",
     "campaign_step_stats"
    ],
+   "invokes": [
+    "campaign-dispatch"
+   ],
+   "errors": [
+    "Não foi possível resolver a revisão"
+   ],
    "status_values": [
     {
      "field": "status",
@@ -138420,6 +138984,9 @@
    ],
    "rule_comments": [
     "Falha de carregamento não pode virar \"zero\" silencioso: os KPIs abaixo"
+   ],
+   "side_effects": [
+    "invoke("
    ],
    "pagination": [
     "100",
@@ -138485,6 +139052,19 @@
    "tests": [
     "CampaignTrackingDrawer — conversão por passo (A-097)",
     "mostra um cartão por passo com as taxas e quem seguiu adiante"
+   ]
+  },
+  "src/components/lux/campaigns/__tests__/CampaignTrackingDrawer.revisao.test.tsx": {
+   "path": "src/components/lux/campaigns/__tests__/CampaignTrackingDrawer.revisao.test.tsx",
+   "lines": 139,
+   "is_test": true,
+   "doc": "E065 (Q03-061): a tela de tracking mostra os envios presos em revisão e resolve cada um — \"Reenviar\" libera a reserva e \"Dar como enviado\" confirma, sempre pela ação `resolver-revisao` da campanha. Nenhum botão envia e-mail.",
+   "tests": [
+    "CampaignTrackingDrawer — revisão de envio preso (E065)",
+    "mostra os botões de reenviar e dar como enviado",
+    "Reenviar chama a campanha com a ação certa, sem abrir caminho de envio",
+    "Dar como enviado confirma a etapa",
+    "falha da função vira aviso de erro, nunca sucesso silencioso"
    ]
   },
   "src/components/lux/command-palette/commandPaletteData.ts": {
@@ -142092,7 +142672,7 @@
   },
   "src/components/lux/monitoring/WebScrapeExtractPanel.tsx": {
    "path": "src/components/lux/monitoring/WebScrapeExtractPanel.tsx",
-   "lines": 123,
+   "lines": 142,
    "exports": [
     "function WebScrapeExtractPanel"
    ],
@@ -142344,7 +142924,7 @@
   },
   "src/components/lux/monitoring/__tests__/JobDetailsSheet.botoes.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/JobDetailsSheet.botoes.test.tsx",
-   "lines": 129,
+   "lines": 147,
    "is_test": true,
    "rule_comments": [
     "Não deve marcar o status na mão: quem devolve `cancelled` é o serviço."
@@ -142353,12 +142933,13 @@
     "JobDetailsSheet — botões ligados à busca (E039)",
     "interromper uma busca do Google Maps chama o cancelamento do serviço",
     "tentar novamente reenfileira a busca na fila",
+    "sem external_id o reenfileiramento e local, na fila do worker",
     "fonte sem reenfileiramento não mostra o botão de interromper"
    ]
   },
   "src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx",
-   "lines": 225,
+   "lines": 246,
    "is_test": true,
    "tests": [
     "JobDetailsSheet — exclusao da execucao (A-094)",
@@ -142367,7 +142948,8 @@
     "confirmar apaga a execucao",
     "JobDetailsSheet — cancelar e tentar de novo (E039 / A-087)",
     "interromper uma busca de mapas chama o cancelamento no provedor",
-    "tentar de novo cria item na fila que o worker consome",
+    "tentar de novo com external_id pede o reenfileiramento ao servidor",
+    "tentar de novo sem external_id cria item na fila que o worker consome",
     "fonte sem reenfileiramento nao mostra Tentar Novamente"
    ]
   },
@@ -142467,7 +143049,7 @@
   },
   "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx": {
    "path": "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
-   "lines": 143,
+   "lines": 178,
    "is_test": true,
    "errors": [
     ")).toHaveTextContent(\n      "
@@ -142479,6 +143061,7 @@
     "com a flag desligada explica o motivo e não oferece o botão",
     "mostra a extração já salva mesmo com a flag desligada",
     "chama web-scrape-extract com task, schema e instrução e mostra o resultado",
+    "mostra o que a IA trouxe fora do schema como descartado (E076)",
     "não chama a edge com schema inválido",
     "mostra o erro da edge"
    ]
@@ -148475,7 +149058,7 @@
   },
   "src/hooks/useRevelarDecisor.ts": {
    "path": "src/hooks/useRevelarDecisor.ts",
-   "lines": 227,
+   "lines": 231,
    "exports": [
     "function traduzirErroDeRevelacao",
     "function persistirRevelado",
@@ -149361,7 +149944,7 @@
   },
   "src/hooks/useWebScrape.ts": {
    "path": "src/hooks/useWebScrape.ts",
-   "lines": 224,
+   "lines": 228,
    "exports": [
     "interface WebScrapeTask",
     "interface WebScrapeResult",
@@ -154899,7 +155482,7 @@
   },
   "src/lib/api/execucoes.ts": {
    "path": "src/lib/api/execucoes.ts",
-   "lines": 112,
+   "lines": 121,
    "exports": [
     "const FONTE_COM_CANCELAMENTO_REMOTO",
     "type ExecucaoCancelavel",
@@ -154975,7 +155558,7 @@
   },
   "src/lib/api/gmaps.ts": {
    "path": "src/lib/api/gmaps.ts",
-   "lines": 171,
+   "lines": 181,
    "exports": [
     "interface ScrapeJob",
     "interface CreateJobRequest",
@@ -157878,6 +158461,23 @@
    ],
    "doc": "Conferência da forma das respostas de provedor externo (etapa 176 de docs/qa/04-PLANO.md, achado G18-3). Problema que este módulo resolve: `payload.data as ApifyRun` e `json.result as T` são **conversão de tipo**, não validação — o TypeScript acredita e o código segue com `undefined` onde esperava u …"
   },
+  "supabase/functions/_shared/geocodificador.ts": {
+   "path": "supabase/functions/_shared/geocodificador.ts",
+   "lines": 75,
+   "exports": [
+    "function geocodificar"
+   ],
+   "env": [
+    "NOMINATIM_USER_AGENT"
+   ],
+   "params": [
+    {
+     "name": "GEOCODE_CACHE_MAX",
+     "value": "500"
+    }
+   ],
+   "doc": "Geocodificador do servidor (Nominatim) compartilhado pelo gmaps-proxy e pelo motor de automacao. Extraido de `gmaps-proxy/index.ts` na etapa E043 para que a automacao resolva `config.location` sem mandar coordenada 0,0."
+  },
   "supabase/functions/_shared/gmaps-mapper.ts": {
    "path": "supabase/functions/_shared/gmaps-mapper.ts",
    "lines": 157,
@@ -158095,7 +158695,7 @@
   },
   "supabase/functions/_shared/lista-destinatarios.ts": {
    "path": "supabase/functions/_shared/lista-destinatarios.ts",
-   "lines": 103,
+   "lines": 118,
    "exports": [
     "interface ContatoElegivel",
     "interface EmpresaElegivel",
@@ -158116,6 +158716,18 @@
      "body": "if (!email) return false; return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email.trim());"
     }
    ]
+  },
+  "supabase/functions/_shared/lista-emails-bloqueados.ts": {
+   "path": "supabase/functions/_shared/lista-emails-bloqueados.ts",
+   "lines": 122,
+   "exports": [
+    "const DISPOSABLE_DOMAINS",
+    "const ROLE_ACCOUNTS"
+   ],
+   "rule_comments": [
+    "quem grava um e-mail enriquecido use exatamente a mesma regra."
+   ],
+   "doc": "Listas curadas de dominios descartaveis e contas de papel usadas na conferencia de e-mail. Extraidas de email-verify/index.ts (E073) para que quem grava um e-mail enriquecido use exatamente a mesma regra. ── Domínios descartáveis mais usados (lista curada) ──────────────────────────"
   },
   "supabase/functions/_shared/llm-config.ts": {
    "path": "supabase/functions/_shared/llm-config.ts",
@@ -158398,7 +159010,7 @@
   },
   "supabase/functions/_shared/omkar-gmaps-config.ts": {
    "path": "supabase/functions/_shared/omkar-gmaps-config.ts",
-   "lines": 269,
+   "lines": 272,
    "exports": [
     "interface LuxScrapeConfig",
     "type OmkarReviewsSort",
@@ -158523,6 +159135,23 @@
    "doc": "============================================================================ _shared/org-membership.ts Funções service_role (admin client) ignoram RLS por definição. Toda função que recebe IDs de linhas org-scoped (contact_ids, organization_id, etc.) do corpo da requisição PRECISA revalidar que o ch …",
    "uses_service_role": true
   },
+  "supabase/functions/_shared/organizacao-ativa.ts": {
+   "path": "supabase/functions/_shared/organizacao-ativa.ts",
+   "lines": 60,
+   "exports": [
+    "type SupabaseRpc",
+    "type OrgAtivaResultado",
+    "function resolverOrganizacaoAtiva"
+   ],
+   "rpc": [
+    "default_org_for_current_user",
+    "is_org_member"
+   ],
+   "rule_comments": [
+    "* E015 / A-017 — quem participa de duas organizacoes nao pode gastar nem",
+    "* Regra unica: o chamador informa `organization_id`; o vinculo e conferido"
+   ]
+  },
   "supabase/functions/_shared/pagina-de-link-invalido.ts": {
    "path": "supabase/functions/_shared/pagina-de-link-invalido.ts",
    "lines": 93,
@@ -158612,6 +159241,38 @@
     "usa isto para alimentar `places_api_usage`. Erro aqui nao pode parar a"
    ],
    "doc": "Fallback de extracao Google Maps via Places API (New). O backend `gmaps.atomicabr.com.br` (scraper gosom/omkar) pode estar fora do ar. Quando isso acontece o fluxo historico criava o job, nunca recebia `external_id` e a extracao ficava inerte — `gmaps-proxy` respondia `api_online: false` e nenhuma e …"
+  },
+  "supabase/functions/_shared/places-orcamento.ts": {
+   "path": "supabase/functions/_shared/places-orcamento.ts",
+   "lines": 91,
+   "exports": [
+    "const LIMITE_CONSULTAS_PLACES_POR_HORA",
+    "const FUNCAO_CONTADOR_PLACES",
+    "interface ConsultaPlacesInput",
+    "function podeConsultarPlaces",
+    "interface ConsultaPlacesResultado",
+    "function fetchPlacesComTeto"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_CONSULTAS_PLACES_POR_HORA",
+     "value": "240"
+    },
+    {
+     "name": "FUNCAO_CONTADOR_PLACES",
+     "value": "\"gmaps-places-search\""
+    }
+   ],
+   "rule_comments": [
+    "Devolve `null` quando pode consultar; a decisão de recusa quando não pode."
+   ],
+   "calc_fns": [
+    {
+     "name": "podeConsultarPlaces",
+     "params": "supabase: RpcCapableClient, { organizationId, userId }: ConsultaPlacesInput,",
+     "body": "return checkFunctionRateLimit(supabase, { functionName: FUNCAO_CONTADOR_PLACES, organizationId: organizationId ?? null, userId: userId ?? null, limitPerHour: LIMITE_CONSULTAS_PLACES_POR_HORA, });"
+    }
+   ]
   },
   "supabase/functions/_shared/places-usage.ts": {
    "path": "supabase/functions/_shared/places-usage.ts",
@@ -159194,6 +159855,25 @@
     "export const TRACKING_MAX_AGE_SECONDS = 90 * 24 * 60 * 60;"
    ]
   },
+  "supabase/functions/_shared/validacao-email.ts": {
+   "path": "supabase/functions/_shared/validacao-email.ts",
+   "lines": 135,
+   "exports": [
+    "type StatusValidacaoEmail",
+    "interface ChecagemEmail",
+    "type ResolverMx",
+    "function mxDoDominio",
+    "function checarEmailSemCusto",
+    "function statusDeChecagem"
+   ],
+   "enums": [
+    {
+     "name": "StatusValidacaoEmail",
+     "values": "valido | invalido | inexistente"
+    }
+   ],
+   "doc": "Conferencia de e-mail sem custo (decisao D20: nada de servico pago). Extraido de `email-verify/index.ts` para que quem recebe um e-mail novo — como `oracle-enrich-contact` ao gravar o e-mail enriquecido — possa deixar o veredito em `lusha_contacts.email_validation_status` no mesmo momento. So format …"
+  },
   "supabase/functions/_shared/webhook-backoff.ts": {
    "path": "supabase/functions/_shared/webhook-backoff.ts",
    "lines": 45,
@@ -159216,7 +159896,7 @@
   },
   "supabase/functions/_shared/workflow-phases.ts": {
    "path": "supabase/functions/_shared/workflow-phases.ts",
-   "lines": 40,
+   "lines": 51,
    "exports": [
     "const WORKFLOW_PHASES",
     "type WorkflowPhase",
@@ -159236,6 +159916,21 @@
      "kind": "escreve"
     },
     {
+     "field": "type",
+     "value": "search",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "segment",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "email",
+     "kind": "escreve"
+    },
+    {
      "field": "tipo",
      "value": "filter",
      "kind": "compara"
@@ -159245,7 +159940,7 @@
   },
   "supabase/functions/_shared/workflow-steps.ts": {
    "path": "supabase/functions/_shared/workflow-steps.ts",
-   "lines": 624,
+   "lines": 633,
    "exports": [
     "const TIPOS_DE_PASSO_DE_ACAO",
     "const TIPOS_DE_FASE",
@@ -159493,6 +160188,16 @@
     },
     {
      "field": "type",
+     "value": "search",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "segment",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
      "value": "condition",
      "kind": "compara"
     },
@@ -159700,7 +160405,7 @@
   },
   "supabase/functions/_shared/__tests__/catraca-log-estruturado.test.ts": {
    "path": "supabase/functions/_shared/__tests__/catraca-log-estruturado.test.ts",
-   "lines": 103,
+   "lines": 51,
    "is_test": true,
    "doc": "E156 (A-052): função de borda nova registra pelo log estruturado, para o identificador do pedido não se perder. As da lista ainda não migraram.",
    "tests": [
@@ -159713,7 +160418,7 @@
   },
   "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts": {
    "path": "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
-   "lines": 74,
+   "lines": 67,
    "is_test": true,
    "doc": "E152 (A-079): função de borda nova responde erro por `respostaDeErro` (error, code, correlation_id). As da lista ainda não migraram; scim, public-api e as páginas para pessoas têm contrato próprio e continuam nela.",
    "tests": [
@@ -160450,6 +161155,17 @@
     "corpoDeErro monta o corpo sem Response"
    ]
   },
+  "supabase/functions/_shared/__tests__/escopo-oauth-conta-email.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/escopo-oauth-conta-email.test.ts",
+   "lines": 51,
+   "is_test": true,
+   "tests": [
+    "escopo OAuth de conta de e-mail",
+    "Google: agenda so de evento, sem acesso ao calendario inteiro nem a terceiros",
+    "Outlook: agenda so de escrita de evento proprio, sem escopo compartilhado",
+    "mantem o que a conexao realmente usa: envio e leitura de e-mail"
+   ]
+  },
   "supabase/functions/_shared/__tests__/fetch-timeout.test.ts": {
    "path": "supabase/functions/_shared/__tests__/fetch-timeout.test.ts",
    "lines": 106,
@@ -160708,7 +161424,7 @@
   },
   "supabase/functions/_shared/__tests__/lista-destinatarios.test.ts": {
    "path": "supabase/functions/_shared/__tests__/lista-destinatarios.test.ts",
-   "lines": 89,
+   "lines": 104,
    "is_test": true,
    "params": [
     {
@@ -160723,6 +161439,7 @@
     "inclui contato ativo com email valido e empresa ativa",
     "deixa de fora supressao, empresa excluida, contato excluido e email invalido",
     "nao entrega o mesmo email duas vezes",
+    "deixa de fora e-mail marcado como inexistente ou invalido em lusha_contacts",
     "usa o email como nome quando o contato nao tem nome"
    ]
   },
@@ -160931,7 +161648,7 @@
   },
   "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts": {
    "path": "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
-   "lines": 123,
+   "lines": 133,
    "is_test": true,
    "tests": [
     "normalizeLang",
@@ -160948,6 +161665,7 @@
     "depth 5 significa sem teto de resultados",
     "max_results explícito vence sobre depth",
     "normaliza reviews_sort inválido para newest",
+    "descarta coordenada 0,0 em vez de mandar para o Golfo da Guine",
     "nunca lança com config nula ou lixo",
     "buildOmkarCreateTaskBody",
     "monta o envelope de task do provedor",
@@ -160997,6 +161715,22 @@
     "rateLimitResponseBody",
     "diz o teto e a janela no 429",
     "nao promete contagem no 503"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/organizacao-ativa.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/organizacao-ativa.test.ts",
+   "lines": 94,
+   "is_test": true,
+   "rule_comments": [
+    "* E015 / A-017 — quem participa de duas organizacoes nao pode gastar nem"
+   ],
+   "tests": [
+    "E015 — organizacao ativa",
+    "organizacao informada e do usuario: usa a informada",
+    "organizacao alheia: recusa 403 sem cair na padrao",
+    "sem organizacao informada: usa a padrao do usuario",
+    "sem organizacao informada e sem padrao: recusa",
+    "edge liberada usa o helper e nao chama a padrao solta: %s"
    ]
   },
   "supabase/functions/_shared/__tests__/pagina-de-link-invalido.test.ts": {
@@ -161072,6 +161806,37 @@
     "fetchPlacesResults reports each successful keyword exactly once for billing",
     "fetchPlacesResults survives a billing callback that throws",
     "checkPlacesApi reports unhealthy without key and healthy on 200"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/places-orcamento.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/places-orcamento.test.ts",
+   "lines": 125,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ORG",
+     "value": "\"11111111-1111-1111-1111-111111111111\""
+    }
+   ],
+   "tests": [
+    "places-orcamento (E063 / O23-teto-places)",
+    "com contador em 240 a contingencia nao chama fetch e devolve a recusa",
+    "com teto livre chama fetchPlacesResults uma vez",
+    "contador indisponivel (RPC com erro) recusa fechado com 503",
+    "podeConsultarPlaces devolve null quando liberado"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/places-teto-guarda.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/places-teto-guarda.test.ts",
+   "lines": 49,
+   "is_test": true,
+   "doc": "E063 / O23-teto-places: guarda estrutural do teto unico da Places API. Todo caminho pago (contingencia de raspagem, releitura, fila e workflow) precisa passar por `fetchPlacesComTeto` (que confere o contador de 240/h por organizacao) e nenhum pode chamar `fetchPlacesResults` direto.",
+   "tests": [
+    "E063 / O23-teto-places: teto unico da Places API",
+    "${nome}: nao chama fetchPlacesResults direto",
+    "gmaps-proxy: releitura e contingencia da criacao passam pelo teto",
+    "workflow-engine: os dois caminhos (busca e enrich) passam pelo teto",
+    "scrape-queue-worker: recusa devolve false para nova tentativa"
    ]
   },
   "supabase/functions/_shared/__tests__/places-usage.test.ts": {
@@ -161611,6 +162376,18 @@
     "o leitor unico esta disponivel e reexportado"
    ]
   },
+  "supabase/functions/_shared/__tests__/validacao-email.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/validacao-email.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "checarEmailSemCusto",
+    "formato invalido reprova sem consultar DNS",
+    "dominio descartavel e conta de papel ficam fora",
+    "dominio sem MX nem A reprova",
+    "e-mail valido com MX passa e vira status valido"
+   ]
+  },
   "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts": {
    "path": "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",
    "lines": 49,
@@ -161619,6 +162396,21 @@
     "versao do supabase-js nas funcoes do servidor",
     "nenhum arquivo usa serie flutuante (E129/E130)",
     "quem importa usa a mesma versao fixa"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/web-scrape-conferir-schema.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/web-scrape-conferir-schema.test.ts",
+   "lines": 101,
+   "is_test": true,
+   "tests": [
+    "conferirComSchema (E076 / I05-F1)",
+    "mantem so as chaves pedidas e devolve as fora do schema em descartados",
+    "descarta campo pedido com tipo errado e informa o esperado",
+    "aceita campo pedido que a IA omitiu (nao aparece em mantidos nem em descartados)",
+    "schema com alternativas (ex.: string|number) aceita qualquer um deles",
+    "raiz que nao e objeto (IA devolveu lista ou texto) vira descarte unico",
+    "campo sem definicao de tipo aceita o valor tal qual",
+    "lista de string com item numero tambem e descartada? Nao: so confere o tipo array"
    ]
   },
   "supabase/functions/_shared/__tests__/web-scrape.test.ts": {
@@ -161696,7 +162488,7 @@
   },
   "supabase/functions/_shared/__tests__/workflow-phases.test.ts": {
    "path": "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
-   "lines": 82,
+   "lines": 107,
    "is_test": true,
    "tests": [
     "declaredPhases",
@@ -161709,6 +162501,8 @@
     "declarar so enrich mantem scrape e ipc_score desligados",
     "fluxo so com acoes nao roda fase nenhuma",
     "formatos ja gravados sem phase continuam rodando todas as fases",
+    "fluxo so com search/segment nao roda fase nenhuma",
+    "segment com passo de fase continua rodando o pipeline",
     "passo de acao nao declara fase e nao liga a coleta"
    ],
    "side_effects": [
@@ -161717,7 +162511,7 @@
   },
   "supabase/functions/_shared/__tests__/workflow-steps.test.ts": {
    "path": "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-   "lines": 698,
+   "lines": 715,
    "is_test": true,
    "params": [
     {
@@ -161755,6 +162549,7 @@
     "email sem assunto ou corpo configurado falha antes de montar o envio",
     "filtro reduz a lista usada pelos passos seguintes",
     "source e action do formato antigo nao viram tipo desconhecido",
+    "search e segment da tela anterior sao etapa interna do motor",
     "filtro do modelo t2 mantem so quem tem e-mail ou telefone",
     "tipo desconhecido e registrado como ignorado, nao quebra",
     "E5 — espera real entre passos",
@@ -162032,6 +162827,15 @@
     }
    ]
   },
+  "supabase/functions/_shared/web-scrape/conferir-schema.ts": {
+   "path": "supabase/functions/_shared/web-scrape/conferir-schema.ts",
+   "lines": 140,
+   "exports": [
+    "interface ResultadoConferencia",
+    "function conferirComSchema"
+   ],
+   "doc": "Conferência do JSON que a IA devolve contra o schema pedido (E076 / I05-F1). O schema chega da tela como um objeto simples: campo -> tipo ou lista de tipos (`SCHEMA_PADRAO` em `src/components/lux/monitoring/webScrapeExtract.ts`): - `\"string\" | \"number\" | \"boolean\" | \"object\" | \"array\" | \"null\"` - `[ …"
+  },
   "supabase/functions/_shared/web-scrape/discover.ts": {
    "path": "supabase/functions/_shared/web-scrape/discover.ts",
    "lines": 140,
@@ -162110,7 +162914,7 @@
   },
   "supabase/functions/admin-list-companies/index.ts": {
    "path": "supabase/functions/admin-list-companies/index.ts",
-   "lines": 148,
+   "lines": 151,
    "tables": [
     {
      "table": "organization_members",
@@ -162304,7 +163108,7 @@
   },
   "supabase/functions/audit-stream-runner/index.ts": {
    "path": "supabase/functions/audit-stream-runner/index.ts",
-   "lines": 269,
+   "lines": 276,
    "tables": [
     {
      "table": "audit_log_streams",
@@ -162419,7 +163223,7 @@
   },
   "supabase/functions/auth-rate-limit/index.ts": {
    "path": "supabase/functions/auth-rate-limit/index.ts",
-   "lines": 140,
+   "lines": 141,
    "rpc": [
     "check_auth_rate_limit",
     "check_auth_rate_limit_distinct_ips",
@@ -162493,7 +163297,7 @@
   },
   "supabase/functions/bi-embed/index.ts": {
    "path": "supabase/functions/bi-embed/index.ts",
-   "lines": 121,
+   "lines": 140,
    "rpc": [
     "resolve_bi_embed_token"
    ],
@@ -162572,7 +163376,7 @@
   },
   "supabase/functions/calendar-sync/index.ts": {
    "path": "supabase/functions/calendar-sync/index.ts",
-   "lines": 493,
+   "lines": 498,
    "tables": [
     {
      "table": "email_accounts",
@@ -162652,10 +163456,6 @@
      "versao_recebida"
     ]
    },
-   "rpc": [
-    "default_org_for_current_user",
-    "is_org_member"
-   ],
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -162767,9 +163567,142 @@
     "o que vem do provedor vira alteracao da tarefa"
    ]
   },
+  "supabase/functions/campaign-dispatch/envio.ts": {
+   "path": "supabase/functions/campaign-dispatch/envio.ts",
+   "lines": 238,
+   "exports": [
+    "const MAX_TENTATIVAS_POR_ETAPA",
+    "const ESPERA_NOVA_TENTATIVA_MS",
+    "interface DadosReserva",
+    "interface MetaEnvio",
+    "type Enviar",
+    "type SituacaoEnvio",
+    "interface ResultadoEnvio",
+    "interface BancoDeEnvio",
+    "function ehViolacaoDeUnicidade",
+    "function proximaTentativa",
+    "function enviarEtapa"
+   ],
+   "tables": [
+    {
+     "table": "campaign_messages",
+     "op": "update"
+    },
+    {
+     "table": "campaign_messages",
+     "op": "select"
+    },
+    {
+     "table": "campaign_messages",
+     "op": "insert,select"
+    },
+    {
+     "table": "campaign_messages",
+     "op": "update"
+    },
+    {
+     "table": "campaign_messages",
+     "op": "update"
+    },
+    {
+     "table": "campaign_recipients",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "campaign_messages": [
+     "delivery_status",
+     "id",
+     "recipient_id",
+     "step_index"
+    ],
+    "campaign_recipients": [
+     "id"
+    ]
+   },
+   "rpc": [
+    "advance_recipient_step"
+   ],
+   "errors": [
+    "reserva de ${reserva.recipient_id}: ${reservaErr.message}",
+    "retomar reserva: ${error.message}"
+   ],
+   "enums": [
+    {
+     "name": "SituacaoEnvio",
+     "values": "enviado | recusado | esgotado | reserva_de_outra_execucao | reserva_em_andamento"
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_TENTATIVAS_POR_ETAPA",
+     "value": "3"
+    },
+    {
+     "name": "ESPERA_NOVA_TENTATIVA_MS",
+     "value": "60"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "delivery_status",
+     "value": "sending",
+     "kind": "escreve"
+    },
+    {
+     "field": "delivery_status",
+     "value": "sending",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "enviado",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "reserva_em_andamento",
+     "kind": "escreve"
+    },
+    {
+     "field": "delivery_status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "delivery_status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "delivery_status",
+     "value": "failed",
+     "kind": "filtra"
+    },
+    {
+     "field": "delivery_status",
+     "value": "sending",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "agenda nova tentativa. Ao esgotar o limite por etapa, o destinatario e",
+    "* Proxima execucao deste destinatario. Passado o limite da etapa, ele sai da"
+   ],
+   "doc": "E065 (Q03-061, A-132): reserva, envio e confirmacao de UM destinatario, extraidos de `processCampaign` para poderem ser testados com provedor injetavel. O contrato e curto de proposito: 1. RESERVAR antes de enviar (`campaign_messages`, delivery_status 'sending'). O indice unico (recipient_id, step_i …",
+   "temporal": [
+    "export const ESPERA_NOVA_TENTATIVA_MS = 60 * 60 * 1000;"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/campaign-dispatch/index.ts": {
    "path": "supabase/functions/campaign-dispatch/index.ts",
-   "lines": 1240,
+   "lines": 1373,
    "tables": [
     {
      "table": "campaigns",
@@ -162790,6 +163723,22 @@
     {
      "table": "email_accounts",
      "op": "select"
+    },
+    {
+     "table": "campaign_messages",
+     "op": "select"
+    },
+    {
+     "table": "campaigns",
+     "op": "select"
+    },
+    {
+     "table": "campaign_messages",
+     "op": "update"
+    },
+    {
+     "table": "campaign_messages",
+     "op": "update"
     },
     {
      "table": "email_accounts",
@@ -162813,18 +163762,6 @@
     },
     {
      "table": "campaign_recipients",
-     "op": "update"
-    },
-    {
-     "table": "campaign_messages",
-     "op": "insert,select"
-    },
-    {
-     "table": "campaign_messages",
-     "op": "update"
-    },
-    {
-     "table": "campaign_messages",
      "op": "update"
     },
     {
@@ -162892,6 +163829,16 @@
      "scope_type",
      "user_id"
     ],
+    "campaign_messages": [
+     "campaign_id",
+     "delivery_status",
+     "id",
+     "recipient_id",
+     "rfc822_message_id",
+     "send_error",
+     "step_index",
+     "thread_id"
+    ],
     "campaign_recipients": [
      "campaign_id",
      "company_id",
@@ -162919,13 +163866,6 @@
      "organization_id",
      "status",
      "subject_email"
-    ],
-    "campaign_messages": [
-     "delivery_status",
-     "id",
-     "recipient_id",
-     "rfc822_message_id",
-     "thread_id"
     ],
     "companies": [
      "id",
@@ -162971,7 +163911,6 @@
     "load email account: ${accErr.message}",
     "load recipients: ${recErr.message}",
     "load suppressions: ${supErr.message}",
-    "reserva de ${r.email}: ${reserveErr.message}",
     "token refresh: ${e instanceof Error ? e.message : String(e)}"
    ],
    "params": [
@@ -162983,7 +163922,7 @@
    "status_values": [
     {
      "field": "delivery_status",
-     "value": "sending",
+     "value": "sent",
      "kind": "escreve"
     },
     {
@@ -162997,9 +163936,24 @@
      "kind": "escreve"
     },
     {
+     "field": "delivery_status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "delivery_status",
+     "value": "sending",
+     "kind": "escreve"
+    },
+    {
      "field": "type",
      "value": "email",
      "kind": "escreve"
+    },
+    {
+     "field": "delivery_status",
+     "value": "needs_review",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -163009,6 +163963,21 @@
     {
      "field": "status",
      "value": "active",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "reserva_em_andamento",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "enviado",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "esgotado",
      "kind": "compara"
     },
     {
@@ -163022,6 +163991,16 @@
      "kind": "filtra"
     },
     {
+     "field": "delivery_status",
+     "value": "needs_review",
+     "kind": "filtra"
+    },
+    {
+     "field": "delivery_status",
+     "value": "needs_review",
+     "kind": "filtra"
+    },
+    {
      "field": "status",
      "value": "pending",
      "kind": "filtra"
@@ -163029,11 +164008,6 @@
     {
      "field": "status",
      "value": "revogado",
-     "kind": "filtra"
-    },
-    {
-     "field": "delivery_status",
-     "value": "sending",
      "kind": "filtra"
     }
    ],
@@ -163050,14 +164024,11 @@
     "Etapa de e-mail: validação defensiva do endereço.",
     "Seleção de variante A/B: apenas a etapa 0 decide (etapas seguintes",
     "segredo está configurado. Senão, envia apenas texto simples (sem",
+    "sending_started_at, e o reaper mede o prazo a partir dele.",
     "Evento \"sent\" apenas na primeira mensagem da sequência (métrica de envio).",
-    "O destinatario nao entra na linha: e-mail e dado pessoal e nao pode ir para o log.",
     "* Duração de uma etapa de espera em milissegundos (mínimo 1 minuto). */"
    ],
    "doc": "Motor de envio de campanhas (Engagement Engine) Processa campaign_recipients pendentes/enfileirados de campanhas ativas, envia o e-mail da etapa atual usando a conta OAuth conectada da organização (Gmail/Outlook) e registra eventos via record_campaign_event. Isolamento multi-tenant: cada destinatári …",
-   "temporal": [
-    "_next_action_at: new Date(Date.now() + 60 * 60 * 1000).toISOString(),"
-   ],
    "percents": [
     "// eslint-disable-next-line no-control-regex -- intencional: detecta se o assunto é 100% ASCII (0-127)"
    ],
@@ -163086,6 +164057,28 @@
      "refines": [],
      "chain": []
     }
+   ]
+  },
+  "supabase/functions/campaign-dispatch/__tests__/envio.test.ts": {
+   "path": "supabase/functions/campaign-dispatch/__tests__/envio.test.ts",
+   "lines": 265,
+   "is_test": true,
+   "errors": [
+    "550 mailbox unavailable"
+   ],
+   "doc": "E065 (Q03-061, A-132): reserva, envio e confirmacao de um destinatario. O provedor aqui e injetado — nenhum teste envia e-mail de verdade.",
+   "tests": [
+    "enviarEtapa — reserva antes do envio (A-132)",
+    "duas execucoes sobre a mesma reserva enviam uma vez so",
+    "a reserva e confirmada como ",
+    "enviarEtapa — provedor recusa e nova tentativa (Q03-061)",
+    "provedor recusa uma vez e aceita depois: 1 mensagem sent e etapa avancada",
+    "reserva presa em sending nao reenvia e sai do topo da fila",
+    "reserva sent + nova execucao: zero envios",
+    "25 reservas failed no lote nao impedem um destinatario novo de sair no mesmo ciclo",
+    "limite de tentativas por etapa (Q03-061)",
+    "agenda nova tentativa enquanto nao esgotou",
+    "esgotado no limite: destinatario marcado como falho e fora da fila"
    ]
   },
   "supabase/functions/campaign-dispatch/__tests__/portao-de-disparo.test.ts": {
@@ -163117,7 +164110,7 @@
   },
   "supabase/functions/campaign-enqueue-recipients/index.ts": {
    "path": "supabase/functions/campaign-enqueue-recipients/index.ts",
-   "lines": 190,
+   "lines": 220,
    "tables": [
     {
      "table": "campaigns",
@@ -163133,6 +164126,10 @@
     },
     {
      "table": "email_suppressions",
+     "op": "select"
+    },
+    {
+     "table": "lusha_contacts",
      "op": "select"
     },
     {
@@ -163168,6 +164165,11 @@
      "email",
      "organization_id"
     ],
+    "lusha_contacts": [
+     "email",
+     "email_validation_status",
+     "organization_id"
+    ],
     "campaign_recipients": [
      "campaign_id",
      "id",
@@ -163193,6 +164195,11 @@
      "field": "status",
      "value": "pending",
      "kind": "escreve"
+    },
+    {
+     "field": "email_validation_status",
+     "value": "invalido",
+     "kind": "filtra"
     }
    ],
    "rule_comments": [
@@ -163228,7 +164235,7 @@
   },
   "supabase/functions/circuit-breaker-alerts/index.ts": {
    "path": "supabase/functions/circuit-breaker-alerts/index.ts",
-   "lines": 119,
+   "lines": 112,
    "rpc": [
     "capture_circuit_breaker_snapshots",
     "evaluate_circuit_breaker_alerts"
@@ -163244,7 +164251,7 @@
   },
   "supabase/functions/cnpj-enrich/index.ts": {
    "path": "supabase/functions/cnpj-enrich/index.ts",
-   "lines": 238,
+   "lines": 239,
    "exports": [
     "function fetchCnpjaProvider"
    ],
@@ -163406,7 +164413,7 @@
   },
   "supabase/functions/cnpj-enrich-worker/index.ts": {
    "path": "supabase/functions/cnpj-enrich-worker/index.ts",
-   "lines": 232,
+   "lines": 233,
    "tables": [
     {
      "table": "cnpj_enrich_queue",
@@ -163587,7 +164594,7 @@
   },
   "supabase/functions/cnpj-settings-status/index.ts": {
    "path": "supabase/functions/cnpj-settings-status/index.ts",
-   "lines": 80,
+   "lines": 82,
    "tables": [
     {
      "table": "cnpj_enrich_cache",
@@ -163644,7 +164651,7 @@
   },
   "supabase/functions/conversation-intel/index.ts": {
    "path": "supabase/functions/conversation-intel/index.ts",
-   "lines": 230,
+   "lines": 232,
    "tables": [
     {
      "table": "deals",
@@ -163787,7 +164794,7 @@
   },
   "supabase/functions/dlq-alerts/index.ts": {
    "path": "supabase/functions/dlq-alerts/index.ts",
-   "lines": 169,
+   "lines": 171,
    "tables": [
     {
      "table": "dlq_alert_settings",
@@ -164021,7 +165028,7 @@
   },
   "supabase/functions/email-oauth-connect/index.ts": {
    "path": "supabase/functions/email-oauth-connect/index.ts",
-   "lines": 196,
+   "lines": 197,
    "tables": [
     {
      "table": "oauth_state_nonces",
@@ -164094,7 +165101,7 @@
   },
   "supabase/functions/email-oauth-disconnect/index.ts": {
    "path": "supabase/functions/email-oauth-disconnect/index.ts",
-   "lines": 142,
+   "lines": 143,
    "tables": [
     {
      "table": "email_accounts",
@@ -164373,7 +165380,7 @@
   },
   "supabase/functions/email-verify/index.ts": {
    "path": "supabase/functions/email-verify/index.ts",
-   "lines": 563,
+   "lines": 448,
    "tables": [
     {
      "table": "lusha_contacts",
@@ -164445,14 +165452,10 @@
   },
   "supabase/functions/email-writer-bulk/index.ts": {
    "path": "supabase/functions/email-writer-bulk/index.ts",
-   "lines": 401,
+   "lines": 406,
    "tables": [
     {
      "table": "email_templates",
-     "op": "select"
-    },
-    {
-     "table": "organization_members",
      "op": "select"
     },
     {
@@ -164491,10 +165494,6 @@
      "id",
      "organization_id",
      "subject"
-    ],
-    "organization_members": [
-     "organization_id",
-     "user_id"
     ],
     "campaigns": [
      "deleted_at",
@@ -164581,14 +165580,11 @@
     "Chamadas simultaneas ao gateway: rapido sem estourar o limite do provedor."
    ],
    "doc": "I4 (docs/auditoria-planejado/02-gaps-enterprise.md): escrita de e-mail em lote. O `ai-agent` completa o e-mail de UM prospect por vez, no chat. Aqui um lote de destinatarios de uma campanha (ou de empresas escolhidas) recebe assunto e corpo escritos para ele, gravados em `campaign_recipients.persona …",
-   "pagination": [
-    "1"
-   ],
    "uses_service_role": true
   },
   "supabase/functions/email-writer-bulk/schema.ts": {
    "path": "supabase/functions/email-writer-bulk/schema.ts",
-   "lines": 41,
+   "lines": 43,
    "exports": [
     "const BodySchema",
     "type BodySchema"
@@ -164597,7 +165593,7 @@
     {
      "name": "BodySchema",
      "kind": "object",
-     "body": "{ campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), // Reescrita individual: o drawer de destinatarios pede UM destinatario por // vez e o texto precisa ser refeito mesmo que ele ja tenha personalizacao. recipient_ids: z .array(z.string().uuid()) .min(1) .max(LIMITE_POR_LOTE) .optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }",
+     "body": "{ // E015: organizacao da tela; ausente usa a padrao do usuario. organization_id: z.string().uuid().optional(), campaign_id: z.string().uuid().optional(), company_ids: z.array(z.string().uuid()).max(LIMITE_POR_LOTE).optional(), // Reescrita individual: o drawer de destinatarios pede UM destinatario por // vez e o texto precisa ser refeito mesmo que ele ja tenha personalizacao. recipient_ids: z .array(z.string().uuid()) .min(1) .max(LIMITE_POR_LOTE) .optional(), template_id: z.string().uuid().optional(), tone: z.enum(TONS_VALIDOS).optional(), instructions: z.string().max(500).optional(), limit: z.number().int().min(1).max(LIMITE_POR_LOTE).optional(), dry_run: z.boolean().optional(), }",
      "refines": [],
      "chain": []
     }
@@ -164609,7 +165605,7 @@
   },
   "supabase/functions/error-report/index.ts": {
    "path": "supabase/functions/error-report/index.ts",
-   "lines": 145,
+   "lines": 147,
    "tables": [
     {
      "table": "organization_members",
@@ -164794,16 +165790,6 @@
      "kind": "escreve"
     },
     {
-     "field": "etapa",
-     "value": "job_exports",
-     "kind": "escreve"
-    },
-    {
-     "field": "etapa",
-     "value": "storage",
-     "kind": "escreve"
-    },
-    {
      "field": "status",
      "value": "failed",
      "kind": "escreve"
@@ -164968,8 +165954,12 @@
   },
   "supabase/functions/gmaps-proxy/index.ts": {
    "path": "supabase/functions/gmaps-proxy/index.ts",
-   "lines": 1503,
+   "lines": 1709,
    "tables": [
+    {
+     "table": "organization_members",
+     "op": "select"
+    },
     {
      "table": "scrape_jobs",
      "op": "select"
@@ -164981,6 +165971,10 @@
     {
      "table": "scrape_jobs",
      "op": "select"
+    },
+    {
+     "table": "scrape_jobs",
+     "op": "update"
     },
     {
      "table": "scrape_jobs",
@@ -165043,6 +166037,10 @@
      "op": "update"
     },
     {
+     "table": "scrape_jobs",
+     "op": "update"
+    },
+    {
      "table": "idempotency_keys",
      "op": "insert"
     },
@@ -165053,6 +166051,18 @@
     {
      "table": "scrape_jobs",
      "op": "update"
+    },
+    {
+     "table": "scrape_jobs",
+     "op": "select"
+    },
+    {
+     "table": "scrape_jobs",
+     "op": "update"
+    },
+    {
+     "table": "scrape_queue",
+     "op": "insert,select"
     },
     {
      "table": "scrape_jobs",
@@ -165092,6 +166102,11 @@
     }
    ],
    "table_cols": {
+    "organization_members": [
+     "organization_id",
+     "role",
+     "user_id"
+    ],
     "scrape_jobs": [
      "auto_sync",
      "config",
@@ -165120,6 +166135,9 @@
      "organization_id",
      "url"
     ],
+    "scrape_queue": [
+     "id"
+    ],
     "companies": [
      "id",
      "location",
@@ -165131,7 +166149,6 @@
    ],
    "env": [
     "GOOGLE_MAPS_API_KEY",
-    "NOMINATIM_USER_AGENT",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -165171,13 +166188,14 @@
     {
      "name": "LIMITE_PLACES_DIRETO_POR_HORA",
      "value": "240"
-    },
-    {
-     "name": "GEOCODE_CACHE_MAX",
-     "value": "500"
     }
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
     {
      "field": "status",
      "value": "completed",
@@ -165225,6 +166243,16 @@
     },
     {
      "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
      "value": "completed",
      "kind": "escreve"
     },
@@ -165245,12 +166273,42 @@
     },
     {
      "field": "status",
-     "value": "completed",
+     "value": "pending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "queued",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pending",
      "kind": "escreve"
     },
     {
      "field": "status",
      "value": "completed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "cancelled",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "cancelled",
      "kind": "compara"
     },
     {
@@ -165287,7 +166345,9 @@
    "rule_comments": [
     "* Politica do Nominatim: no maximo 1 requisicao por segundo e `User-Agent`",
     "fluxo autenticado, porem sem usuario. Escopo estrito -- apenas atualiza o",
+    "E038 (A-093): a sincronizacao por minuto nao pode ressuscitar o que o",
     "Opcoes da camada de contrato, usadas em toda validacao desta funcao.",
+    "le apenas `scrape_queue`, entao a busca nova nunca rodava. Aqui o job",
     "servico de terceiro e o rate limit de 1 req/s era respeitado com"
    ],
    "temporal": [
@@ -165301,7 +166361,7 @@
   },
   "supabase/functions/gmaps-proxy/schema.ts": {
    "path": "supabase/functions/gmaps-proxy/schema.ts",
-   "lines": 80,
+   "lines": 83,
    "exports": [
     "const ParametrosAcao",
     "const ParametrosId",
@@ -165315,7 +166375,7 @@
     {
      "name": "ParametrosAcao",
      "kind": "object",
-     "body": "{ action: z.enum([ \"list\", \"create\", \"delete\", \"cancel\", \"sync-results\", \"export\", \"geocode\", ]), }",
+     "body": "{ action: z.enum([ \"list\", \"create\", \"delete\", \"cancel\", // E038 (A-087): reenfileira a busca cancelada/falha em `scrape_queue` // depois de limpar o `external_id` (o fornecedor antigo nao manda mais). \"retry\", \"sync-results\", \"export\", \"geocode\", ]), }",
      "refines": [],
      "chain": []
     },
@@ -165356,6 +166416,33 @@
     "* Aqui os schemas ficam reunidos e a resposta de validação passa a ser a única"
    ]
   },
+  "supabase/functions/gmaps-proxy/__tests__/cancelado-nao-volta-e038.test.ts": {
+   "path": "supabase/functions/gmaps-proxy/__tests__/cancelado-nao-volta-e038.test.ts",
+   "lines": 100,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "scrape_jobs",
+     "op": "ref"
+    },
+    {
+     "table": "scrape_jobs",
+     "op": "ref"
+    }
+   ],
+   "doc": "Teste estrutural do E038 (A-093): busca interrompida nao volta sozinha. O Cancelar grava `cancelled` no banco, mas as duas sincronizacoes com o fornecedor (cron `sync-gmaps-jobs` e a acao `list` autenticada) gravavam o status externo por cima. Enquanto o fornecedor ainda listava a busca, o job cance …",
+   "tests": [
+    "scrape-job-machine: cancelled so sai por RETRY",
+    "recusa voltar a trabalhar ou concluir",
+    "aceita o RETRY da tela",
+    "gmaps-proxy: sincronizacao respeita o cancelamento",
+    "a sincronizacao agendada pula o job cancelado antes de qualquer gravacao",
+    "consulta a maquina de estados antes de gravar status vindo do fornecedor",
+    "nao chama a sincronizacao de resultados para job cancelado",
+    "a acao list autenticada tambem pula o cancelado",
+    "repete o DELETE externo quando o fornecedor ainda roda a busca cancelada"
+   ]
+  },
   "supabase/functions/gmaps-proxy/__tests__/contingencia-grava.test.ts": {
    "path": "supabase/functions/gmaps-proxy/__tests__/contingencia-grava.test.ts",
    "lines": 45,
@@ -165383,7 +166470,7 @@
   },
   "supabase/functions/gmaps-proxy/__tests__/interruptor-places.test.ts": {
    "path": "supabase/functions/gmaps-proxy/__tests__/interruptor-places.test.ts",
-   "lines": 46,
+   "lines": 47,
    "is_test": true,
    "params": [
     {
@@ -165438,9 +166525,33 @@
     "proxies informados no pedido dispensam a consulta"
    ]
   },
+  "supabase/functions/gmaps-proxy/__tests__/retry-reenfileira-e038.test.ts": {
+   "path": "supabase/functions/gmaps-proxy/__tests__/retry-reenfileira-e038.test.ts",
+   "lines": 79,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "scrape_queue",
+     "op": "ref"
+    }
+   ],
+   "rule_comments": [
+    "apenas `scrape_queue`, entao a busca nova nunca rodava. A acao `retry` do"
+   ],
+   "doc": "Teste estrutural do E038 item 1 (A-087): \"Tentar Novamente\" reenfileira. A tela gravava so `pending` em `scrape_jobs`; o `scrape-queue-worker` le apenas `scrape_queue`, entao a busca nova nunca rodava. A acao `retry` do proxy limpa o `external_id` do fornecedor antigo, devolve o job para `pending` p …",
+   "tests": [
+    "gmaps-proxy?action=retry",
+    "e aceita pelo contrato da query string",
+    "so aceita job cancelado ou falho (maquina de estados)",
+    "limpa o external_id e devolve o job para pending",
+    "cria a linha em scrape_queue, a fila que o worker le",
+    "valida organizacao e papel antes de reenfileirar",
+    "a tela passa pelo proxy quando a busca tem fornecedor externo"
+   ]
+  },
   "supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts": {
    "path": "supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts",
-   "lines": 57,
+   "lines": 58,
    "is_test": true,
    "doc": "Teste estrutural da sincronizacao de resultados (etapa 053 / G16-1). O `sync-results` foi escrito como \"buscar de novo\": para um job cujo fallback ja pagou a Places API e gravou as empresas, o auto_sync chamava a MESMA busca paga outra vez para chegar ao mesmo resultado. O contrato agora e reconcili …",
    "tests": [
@@ -165571,7 +166682,7 @@
   },
   "supabase/functions/hubspot-sync/index.ts": {
    "path": "supabase/functions/hubspot-sync/index.ts",
-   "lines": 724,
+   "lines": 727,
    "tables": [
     {
      "table": "companies",
@@ -165850,7 +166961,7 @@
   },
   "supabase/functions/instagram-connection-status/index.ts": {
    "path": "supabase/functions/instagram-connection-status/index.ts",
-   "lines": 159,
+   "lines": 161,
    "external_urls": [
     "https://api.apify.com/v2/users/…",
     "https://api.brightdata.com/dca/…",
@@ -166102,7 +167213,7 @@
   },
   "supabase/functions/instagram-worker-health/index.ts": {
    "path": "supabase/functions/instagram-worker-health/index.ts",
-   "lines": 128,
+   "lines": 138,
    "tables": [
     {
      "table": "organization_members",
@@ -166183,7 +167294,7 @@
   },
   "supabase/functions/lead-score-ai/index.ts": {
    "path": "supabase/functions/lead-score-ai/index.ts",
-   "lines": 217,
+   "lines": 219,
    "tables": [
     {
      "table": "stakeholders",
@@ -166290,7 +167401,7 @@
   },
   "supabase/functions/lusha-cookie-health/index.ts": {
    "path": "supabase/functions/lusha-cookie-health/index.ts",
-   "lines": 195,
+   "lines": 187,
    "env": [
     "EXTERNAL_VAULT_ANON_KEY",
     "SUPABASE_ANON_KEY",
@@ -166377,7 +167488,7 @@
   },
   "supabase/functions/lusha-decision-makers/index.ts": {
    "path": "supabase/functions/lusha-decision-makers/index.ts",
-   "lines": 873,
+   "lines": 868,
    "tables": [
     {
      "table": "organization_members",
@@ -166477,10 +167588,9 @@
   },
   "supabase/functions/lusha-reveal/index.ts": {
    "path": "supabase/functions/lusha-reveal/index.ts",
-   "lines": 358,
+   "lines": 350,
    "rpc": [
-    "check_oracle_rate_limit",
-    "default_org_for_current_user"
+    "check_oracle_rate_limit"
    ],
    "env": [
     "LUSHA_API_KEY",
@@ -166498,6 +167608,7 @@
     "Reveal (V2) é crédito pago da Lusha por contato — sem limite por org, um",
     "── 1b) Rate limit por organização — reveal gasta crédito pago da Lusha.",
     "Cliente service_role: usado no rate limit e no registro de consumo de",
+    "Rate limit por organizacao (a org ativa ja foi resolvida acima).",
     "Desistir por prazo não garante que a Lusha não cobrou: a tentativa é"
    ],
    "uses_service_role": true
@@ -166528,7 +167639,7 @@
   },
   "supabase/functions/lusha-reveal/schema.ts": {
    "path": "supabase/functions/lusha-reveal/schema.ts",
-   "lines": 42,
+   "lines": 44,
    "exports": [
     "const MAX_CONTATOS",
     "const MAX_BITRIX_CARD_ID",
@@ -166546,7 +167657,7 @@
     {
      "name": "CorpoRevelacao",
      "kind": "object",
-     "body": "{ requestId: z.string().min(1), contactIds: z.array(z.string().min(1)).min(1).max(MAX_CONTATOS), revealEmails: z.boolean().default(true), revealPhones: z.boolean().default(true), metadata: MetadataSchema.optional(), }",
+     "body": "{ requestId: z.string().min(1), // E015: organizacao da tela; ausente usa a padrao do usuario. organization_id: z.string().trim().min(1).optional(), contactIds: z.array(z.string().min(1)).min(1).max(MAX_CONTATOS), revealEmails: z.boolean().default(true), revealPhones: z.boolean().default(true), metadata: MetadataSchema.optional(), }",
      "refines": [],
      "chain": []
     }
@@ -166884,7 +167995,7 @@
   },
   "supabase/functions/mcp-query/index.ts": {
    "path": "supabase/functions/mcp-query/index.ts",
-   "lines": 389,
+   "lines": 392,
    "tables": [
     {
      "table": "audit_logs",
@@ -166948,7 +168059,7 @@
   },
   "supabase/functions/message-send/index.ts": {
    "path": "supabase/functions/message-send/index.ts",
-   "lines": 378,
+   "lines": 383,
    "tables": [
     {
      "table": "message_logs",
@@ -167008,7 +168119,6 @@
    },
    "rpc": [
     "check_oracle_rate_limit",
-    "default_org_for_current_user",
     "message_channel_secret"
    ],
    "env": [
@@ -167075,7 +168185,7 @@
   },
   "supabase/functions/message-send/schema.ts": {
    "path": "supabase/functions/message-send/schema.ts",
-   "lines": 35,
+   "lines": 37,
    "exports": [
     "const LIMITE_TEXTO_WHATSAPP",
     "const CorpoSchema",
@@ -167085,7 +168195,7 @@
     {
      "name": "CorpoSchema",
      "kind": "object",
-     "body": "{ channel_id: z.string().uuid(), to: z.string().min(8, \"Informe o telefone com DDD\").optional(), body: z .string() .min(1, \"Mensagem vazia\") .max(LIMITE_TEXTO_WHATSAPP, \"Mensagem longa demais\"), dedupe_key: z.string().max(200).optional(), campaign_id: z.string().uuid().optional(), recipient_id: z.string().uuid().optional(), }",
+     "body": "{ channel_id: z.string().uuid(), // E015: organizacao da tela; ausente usa a padrao do usuario. organization_id: z.string().trim().min(1).optional(), to: z.string().min(8, \"Informe o telefone com DDD\").optional(), body: z .string() .min(1, \"Mensagem vazia\") .max(LIMITE_TEXTO_WHATSAPP, \"Mensagem longa demais\"), dedupe_key: z.string().max(200).optional(), campaign_id: z.string().uuid().optional(), recipient_id: z.string().uuid().optional(), }",
      "refines": [],
      "chain": []
     }
@@ -167099,7 +168209,7 @@
   },
   "supabase/functions/news-signals-collect/index.ts": {
    "path": "supabase/functions/news-signals-collect/index.ts",
-   "lines": 300,
+   "lines": 308,
    "tables": [
     {
      "table": "intent_signals",
@@ -167242,7 +168352,7 @@
   },
   "supabase/functions/oracle-cookies-preflight/index.ts": {
    "path": "supabase/functions/oracle-cookies-preflight/index.ts",
-   "lines": 228,
+   "lines": 235,
    "tables": [
     {
      "table": "automation_execution_logs",
@@ -167302,7 +168412,7 @@
   },
   "supabase/functions/oracle-enrich-contact/index.ts": {
    "path": "supabase/functions/oracle-enrich-contact/index.ts",
-   "lines": 462,
+   "lines": 478,
    "tables": [
     {
      "table": "enrichment_provider_pricing",
@@ -167566,7 +168676,7 @@
   },
   "supabase/functions/oracle-pull-crm/index.ts": {
    "path": "supabase/functions/oracle-pull-crm/index.ts",
-   "lines": 182,
+   "lines": 185,
    "tables": [
     {
      "table": "lusha_contacts",
@@ -167685,7 +168795,7 @@
   },
   "supabase/functions/oracle-push-crm/index.ts": {
    "path": "supabase/functions/oracle-push-crm/index.ts",
-   "lines": 267,
+   "lines": 269,
    "tables": [
     {
      "table": "lusha_contacts",
@@ -167834,7 +168944,7 @@
   },
   "supabase/functions/oracle-search-decisors/index.ts": {
    "path": "supabase/functions/oracle-search-decisors/index.ts",
-   "lines": 811,
+   "lines": 802,
    "tables": [
     {
      "table": "lusha_search_sessions",
@@ -168203,7 +169313,7 @@
   },
   "supabase/functions/org-violation-alerts/index.ts": {
    "path": "supabase/functions/org-violation-alerts/index.ts",
-   "lines": 272,
+   "lines": 265,
    "tables": [
     {
      "table": "org_violation_alerts",
@@ -168290,7 +169400,7 @@
   },
   "supabase/functions/pg-net-watchdog/index.ts": {
    "path": "supabase/functions/pg-net-watchdog/index.ts",
-   "lines": 96,
+   "lines": 98,
    "tables": [
     {
      "table": "pg_net_health_snapshots",
@@ -168347,7 +169457,7 @@
   },
   "supabase/functions/pipedrive-sync/index.ts": {
    "path": "supabase/functions/pipedrive-sync/index.ts",
-   "lines": 261,
+   "lines": 263,
    "tables": [
     {
      "table": "organization_members",
@@ -168486,7 +169596,7 @@
   },
   "supabase/functions/profile-avatar/index.ts": {
    "path": "supabase/functions/profile-avatar/index.ts",
-   "lines": 120,
+   "lines": 126,
    "tables": [
     {
      "table": "profiles",
@@ -168548,7 +169658,7 @@
   },
   "supabase/functions/prune-job-exports/index.ts": {
    "path": "supabase/functions/prune-job-exports/index.ts",
-   "lines": 304,
+   "lines": 307,
    "tables": [
     {
      "table": "job_exports",
@@ -168609,11 +169719,6 @@
     }
    ],
    "status_values": [
-    {
-     "field": "etapa",
-     "value": "storage",
-     "kind": "escreve"
-    },
     {
      "field": "status",
      "value": "expired",
@@ -169224,7 +170329,7 @@
   },
   "supabase/functions/purge-soft-deleted/index.ts": {
    "path": "supabase/functions/purge-soft-deleted/index.ts",
-   "lines": 60,
+   "lines": 67,
    "rpc": [
     "purge_soft_deleted"
    ],
@@ -169242,12 +170347,8 @@
   },
   "supabase/functions/push-send/index.ts": {
    "path": "supabase/functions/push-send/index.ts",
-   "lines": 179,
+   "lines": 195,
    "tables": [
-    {
-     "table": "organization_members",
-     "op": "select"
-    },
     {
      "table": "push_subscriptions",
      "op": "select"
@@ -169262,10 +170363,6 @@
     }
    ],
    "table_cols": {
-    "organization_members": [
-     "organization_id",
-     "user_id"
-    ],
     "push_subscriptions": [
      "auth",
      "endpoint",
@@ -169284,9 +170381,6 @@
    "doc": "Envio de Web Push (G11). Duas portas de entrada: 1. Interna (cron/worker): auth por `isCronAuthorized`; aceita { organization_id, user_ids?, title, body, url, tag } e entrega para as assinaturas daquela organização (ou só dos usuarios citados). 2. Usuario autenticado: so consegue enviar para SI MESM …",
    "side_effects": [
     "sendNotification"
-   ],
-   "pagination": [
-    "1"
    ],
    "uses_service_role": true
   },
@@ -169445,7 +170539,7 @@
   },
   "supabase/functions/reaper-alerts/index.ts": {
    "path": "supabase/functions/reaper-alerts/index.ts",
-   "lines": 211,
+   "lines": 213,
    "tables": [
     {
      "table": "reaper_alert_settings",
@@ -169523,7 +170617,7 @@
   },
   "supabase/functions/retry-policy-tuner/index.ts": {
    "path": "supabase/functions/retry-policy-tuner/index.ts",
-   "lines": 159,
+   "lines": 162,
    "tables": [
     {
      "table": "automation_execution_logs",
@@ -169949,7 +171043,7 @@
   },
   "supabase/functions/salesforce-sync/index.ts": {
    "path": "supabase/functions/salesforce-sync/index.ts",
-   "lines": 270,
+   "lines": 272,
    "tables": [
     {
      "table": "organization_members",
@@ -170102,7 +171196,7 @@
   },
   "supabase/functions/scim/index.ts": {
    "path": "supabase/functions/scim/index.ts",
-   "lines": 455,
+   "lines": 468,
    "tables": [
     {
      "table": "organization_members",
@@ -170178,7 +171272,7 @@
   },
   "supabase/functions/scrape-queue-worker/index.ts": {
    "path": "supabase/functions/scrape-queue-worker/index.ts",
-   "lines": 554,
+   "lines": 568,
    "tables": [
     {
      "table": "scrape_jobs",
@@ -170313,7 +171407,7 @@
   },
   "supabase/functions/send-scheduled-reports/index.ts": {
    "path": "supabase/functions/send-scheduled-reports/index.ts",
-   "lines": 453,
+   "lines": 455,
    "tables": [
     {
      "table": "companies",
@@ -170564,7 +171658,7 @@
   },
   "supabase/functions/sla-alerts/index.ts": {
    "path": "supabase/functions/sla-alerts/index.ts",
-   "lines": 151,
+   "lines": 153,
    "tables": [
     {
      "table": "sla_alert_settings",
@@ -170634,7 +171728,7 @@
   },
   "supabase/functions/sla-auto-tune/index.ts": {
    "path": "supabase/functions/sla-auto-tune/index.ts",
-   "lines": 154,
+   "lines": 161,
    "tables": [
     {
      "table": "sla_autotune_runs",
@@ -170716,7 +171810,7 @@
   },
   "supabase/functions/sync-espelho/index.ts": {
    "path": "supabase/functions/sync-espelho/index.ts",
-   "lines": 498,
+   "lines": 505,
    "tables": [
     {
      "table": "mirror_suppliers",
@@ -170849,7 +171943,7 @@
   },
   "supabase/functions/system-recovery-status/index.ts": {
    "path": "supabase/functions/system-recovery-status/index.ts",
-   "lines": 63,
+   "lines": 65,
    "rpc": [
     "has_role",
     "system_recovery_health"
@@ -170867,7 +171961,7 @@
   },
   "supabase/functions/technographics-detect/index.ts": {
    "path": "supabase/functions/technographics-detect/index.ts",
-   "lines": 257,
+   "lines": 259,
    "tables": [
     {
      "table": "organization_members",
@@ -171018,7 +172112,7 @@
   },
   "supabase/functions/vault-cookie-health/index.ts": {
    "path": "supabase/functions/vault-cookie-health/index.ts",
-   "lines": 243,
+   "lines": 236,
    "tables": [
     {
      "table": "organization_members",
@@ -171130,7 +172224,7 @@
   },
   "supabase/functions/web-scrape-discover/index.ts": {
    "path": "supabase/functions/web-scrape-discover/index.ts",
-   "lines": 248,
+   "lines": 250,
    "tables": [
     {
      "table": "organization_members",
@@ -171229,7 +172323,7 @@
   },
   "supabase/functions/web-scrape-enqueue/index.ts": {
    "path": "supabase/functions/web-scrape-enqueue/index.ts",
-   "lines": 156,
+   "lines": 158,
    "tables": [
     {
      "table": "organization_members",
@@ -171379,7 +172473,7 @@
   },
   "supabase/functions/web-scrape-extract/index.ts": {
    "path": "supabase/functions/web-scrape-extract/index.ts",
-   "lines": 136,
+   "lines": 144,
    "tables": [
     {
      "table": "feature_flags",
@@ -171476,7 +172570,7 @@
   },
   "supabase/functions/web-scrape-status/index.ts": {
    "path": "supabase/functions/web-scrape-status/index.ts",
-   "lines": 61,
+   "lines": 63,
    "tables": [
     {
      "table": "web_scrape_queue",
@@ -171524,7 +172618,7 @@
   },
   "supabase/functions/web-scrape-worker/index.ts": {
    "path": "supabase/functions/web-scrape-worker/index.ts",
-   "lines": 440,
+   "lines": 432,
    "tables": [
     {
      "table": "robots_cache",
@@ -171623,7 +172717,7 @@
   },
   "supabase/functions/webhook-dispatcher/index.ts": {
    "path": "supabase/functions/webhook-dispatcher/index.ts",
-   "lines": 373,
+   "lines": 375,
    "tables": [
     {
      "table": "webhook_deliveries",
@@ -172050,7 +173144,7 @@
   },
   "supabase/functions/workflow-engine/execucao.ts": {
    "path": "supabase/functions/workflow-engine/execucao.ts",
-   "lines": 2002,
+   "lines": 2060,
    "exports": [
     "type ResultadoDaExecucao",
     "type DependenciasDoMotor",
@@ -172953,7 +174047,7 @@
   },
   "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts": {
    "path": "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
-   "lines": 179,
+   "lines": 186,
    "is_test": true,
    "errors": [
     "fora do ar"
@@ -176044,10 +177138,127 @@
   }
  },
  "git": {
-  "sha": "ec2d547ca0474c69ea5928725ca1365d962f62cf",
+  "sha": "e6b1e02b29c0806e6707c0f7a6fea32a668f23fa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "e6b1e02",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(edge): rotinas usam o erro unico e o log estruturado (E156) (#994)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "e2e/lusha-flows.spec.ts",
+     "src/components/lux/LushaIntelligenceView.tsx",
+     "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
+     "src/components/lux/campaigns/__tests__/CampaignTrackingDrawer.revisao.test.tsx",
+     "src/components/lux/monitoring/WebScrapeExtractPanel.tsx",
+     "src/components/lux/monitoring/__tests__/JobDetailsSheet.botoes.test.tsx",
+     "src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx",
+     "src/components/lux/monitoring/__tests__/WebScrapeExtractPanel.test.tsx",
+     "src/hooks/useRevelarDecisor.ts",
+     "src/hooks/useWebScrape.ts",
+     "src/lib/api/execucoes.ts",
+     "src/lib/api/gmaps.ts",
+     "supabase/functions/_shared/__tests__/catraca-log-estruturado.test.ts",
+     "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
+     "supabase/functions/_shared/__tests__/escopo-oauth-conta-email.test.ts",
+     "supabase/functions/_shared/__tests__/lista-destinatarios.test.ts",
+     "supabase/functions/_shared/__tests__/omkar-gmaps-config.test.ts",
+     "supabase/functions/_shared/__tests__/organizacao-ativa.test.ts",
+     "supabase/functions/_shared/__tests__/places-orcamento.test.ts",
+     "supabase/functions/_shared/__tests__/places-teto-guarda.test.ts",
+     "supabase/functions/_shared/__tests__/validacao-email.test.ts",
+     "supabase/functions/_shared/__tests__/web-scrape-conferir-schema.test.ts",
+     "supabase/functions/_shared/__tests__/workflow-phases.test.ts",
+     "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
+     "supabase/functions/_shared/geocodificador.ts",
+     "supabase/functions/_shared/lista-destinatarios.ts",
+     "supabase/functions/_shared/lista-emails-bloqueados.ts",
+     "supabase/functions/_shared/omkar-gmaps-config.ts",
+     "supabase/functions/_shared/organizacao-ativa.ts",
+     "supabase/functions/_shared/places-orcamento.ts",
+     "supabase/functions/_shared/validacao-email.ts",
+     "supabase/functions/_shared/web-scrape/conferir-schema.ts",
+     "supabase/functions/_shared/workflow-phases.ts",
+     "supabase/functions/_shared/workflow-steps.ts",
+     "supabase/functions/admin-list-companies/index.ts",
+     "supabase/functions/audit-stream-runner/index.ts",
+     "supabase/functions/auth-rate-limit/index.ts",
+     "supabase/functions/bi-embed/index.ts",
+     "supabase/functions/calendar-sync/index.ts",
+     "supabase/functions/campaign-dispatch/__tests__/envio.test.ts",
+     "supabase/functions/campaign-dispatch/envio.ts",
+     "supabase/functions/campaign-dispatch/index.ts",
+     "supabase/functions/campaign-enqueue-recipients/index.ts",
+     "supabase/functions/circuit-breaker-alerts/index.ts",
+     "supabase/functions/cnpj-enrich-worker/index.ts",
+     "supabase/functions/cnpj-enrich/index.ts",
+     "supabase/functions/cnpj-settings-status/index.ts",
+     "supabase/functions/conversation-intel/index.ts",
+     "supabase/functions/dlq-alerts/index.ts",
+     "supabase/functions/email-oauth-connect/index.ts",
+     "supabase/functions/email-oauth-disconnect/index.ts",
+     "supabase/functions/email-verify/index.ts",
+     "supabase/functions/email-writer-bulk/index.ts",
+     "supabase/functions/email-writer-bulk/schema.ts",
+     "supabase/functions/error-report/index.ts",
+     "supabase/functions/export-scrape-job/index.ts",
+     "supabase/functions/gmaps-proxy/__tests__/cancelado-nao-volta-e038.test.ts",
+     "supabase/functions/gmaps-proxy/__tests__/interruptor-places.test.ts",
+     "supabase/functions/gmaps-proxy/__tests__/retry-reenfileira-e038.test.ts",
+     "supabase/functions/gmaps-proxy/__tests__/sync-sem-consulta-dupla.test.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
+     "supabase/functions/gmaps-proxy/schema.ts",
+     "supabase/functions/hubspot-sync/index.ts",
+     "supabase/functions/instagram-connection-status/index.ts",
+     "supabase/functions/instagram-worker-health/index.ts",
+     "supabase/functions/lead-score-ai/index.ts",
+     "supabase/functions/lusha-cookie-health/index.ts",
+     "supabase/functions/lusha-decision-makers/index.ts",
+     "supabase/functions/lusha-reveal/index.ts",
+     "supabase/functions/lusha-reveal/schema.ts",
+     "supabase/functions/mcp-query/index.ts",
+     "supabase/functions/message-send/index.ts",
+     "supabase/functions/message-send/schema.ts",
+     "supabase/functions/news-signals-collect/index.ts",
+     "supabase/functions/oracle-cookies-preflight/index.ts",
+     "supabase/functions/oracle-enrich-contact/index.ts",
+     "supabase/functions/oracle-pull-crm/index.ts",
+     "supabase/functions/oracle-push-crm/index.ts",
+     "supabase/functions/oracle-search-decisors/index.ts",
+     "supabase/functions/org-violation-alerts/index.ts",
+     "supabase/functions/pg-net-watchdog/index.ts",
+     "supabase/functions/pipedrive-sync/index.ts",
+     "supabase/functions/profile-avatar/index.ts",
+     "supabase/functions/prune-job-exports/index.ts",
+     "supabase/functions/purge-soft-deleted/index.ts",
+     "supabase/functions/push-send/index.ts",
+     "supabase/functions/reaper-alerts/index.ts",
+     "supabase/functions/retry-policy-tuner/index.ts",
+     "supabase/functions/salesforce-sync/index.ts",
+     "supabase/functions/scim/index.ts",
+     "supabase/functions/scrape-queue-worker/index.ts",
+     "supabase/functions/send-scheduled-reports/index.ts",
+     "supabase/functions/sla-alerts/index.ts",
+     "supabase/functions/sla-auto-tune/index.ts",
+     "supabase/functions/sync-espelho/index.ts",
+     "supabase/functions/system-recovery-status/index.ts",
+     "supabase/functions/technographics-detect/index.ts",
+     "supabase/functions/vault-cookie-health/index.ts",
+     "supabase/functions/web-scrape-discover/index.ts",
+     "supabase/functions/web-scrape-enqueue/index.ts",
+     "supabase/functions/web-scrape-extract/index.ts",
+     "supabase/functions/web-scrape-status/index.ts",
+     "supabase/functions/web-scrape-worker/index.ts",
+     "supabase/functions/webhook-dispatcher/index.ts",
+     "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
+     "supabase/functions/workflow-engine/execucao.ts"
+    ]
+   },
    {
     "sha": "ec2d547",
     "date": "2026-12-31",
@@ -176534,29 +177745,31 @@
      "src/components/lux/LushaIntelligenceView.tsx",
      "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx"
     ]
-   },
-   {
-    "sha": "fcfa400",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(deps): sobe ws e js-yaml que quebram o portao de auditoria (#954)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "CHANGELOG.md",
-    23
+    24
+   ],
+   [
+    "supabase/functions/workflow-engine/execucao.ts",
+    4
    ],
    [
     "scripts/automation.config.json",
     4
    ],
    [
-    "supabase/functions/workflow-engine/execucao.ts",
+    "src/components/lux/LushaIntelligenceView.tsx",
+    3
+   ],
+   [
+    "supabase/functions/_shared/workflow-steps.ts",
+    3
+   ],
+   [
+    "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
     3
    ],
    [
@@ -176568,63 +177781,51 @@
     3
    ],
    [
-    "package-lock.json",
-    3
-   ],
-   [
-    "package.json",
-    3
-   ],
-   [
-    "supabase/functions/_shared/workflow-steps.ts",
+    "docs/plano-execucao-2026-12-25/MATRIZ_RASTREABILIDADE.md",
     2
    ],
    [
-    "src/components/lux/LushaIntelligenceView.tsx",
+    "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     2
    ],
    [
-    "src/components/lux/lusha/notificacoes/__tests__/preferenciasDeNotificacao.conta.test.tsx",
+    "src/components/lux/monitoring/__tests__/JobDetailsSheet.botoes.test.tsx",
     2
    ],
    [
-    "src/components/lux/stakeholders/ContactHistory.tsx",
+    "src/components/lux/monitoring/__tests__/JobDetailsSheet.test.tsx",
     2
    ],
    [
-    "src/components/lux/stakeholders/StakeholderCard.tsx",
+    "src/lib/api/execucoes.ts",
     2
    ],
    [
-    "src/components/lux/stakeholders/__tests__/ContactHistory.test.tsx",
+    "src/lib/api/gmaps.ts",
     2
    ],
    [
-    "src/hooks/useContactTimeline.ts",
+    "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
     2
    ],
    [
-    "src/lib/__tests__/contactTimeline.test.ts",
+    "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
     2
    ],
    [
-    "src/lib/contactTimeline.ts",
+    "supabase/functions/cnpj-enrich-worker/index.ts",
     2
    ],
    [
-    "supabase/functions/workflow-engine/__tests__/coleta-do-workflow.test.ts",
+    "supabase/functions/error-report/index.ts",
     2
    ],
    [
-    ".github/workflows/edge-functions-deploy.yml",
+    "supabase/functions/gmaps-proxy/index.ts",
     2
    ],
    [
-    "src/components/lux/CompaniesView.tsx",
-    2
-   ],
-   [
-    "src/components/lux/CompanyFilters.tsx",
+    "supabase/functions/prune-job-exports/index.ts",
     2
    ]
   ]

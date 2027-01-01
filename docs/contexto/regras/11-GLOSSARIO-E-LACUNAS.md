@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ec2d547ca0` · branch `main` · 2026-12-31 21:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e6b1e02b29` · branch `main` · 2027-01-01 00:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -302,12 +302,12 @@
 | `AppEnv` (TS) | dev \| staging \| prod |  | `supabase/functions/_shared/rlsTableRegistry.ts` |
 | `ResultadoSmtp` (TS) | entregavel \| inexistente \| catch_all \| indefinido |  | `supabase/functions/_shared/smtp-check.ts` |
 | `PORTAS_SMTP` (TS) | 25, 587 |  | `supabase/functions/_shared/smtp-check.ts` |
+| `StatusValidacaoEmail` (TS) | valido \| invalido \| inexistente |  | `supabase/functions/_shared/validacao-email.ts` |
 | `WEBHOOK_RETRY_DELAYS_MINUTES` (TS) | 1, 5, 15, 60, 360 |  | `supabase/functions/_shared/webhook-backoff.ts` |
 | `WORKFLOW_PHASES` (TS) | "scrape", "enrich", "ipc_score" |  | `supabase/functions/_shared/workflow-phases.ts` |
 | `TIPOS_DE_PASSO_DE_ACAO` (TS) | "email", "wait", "condition", "notify", "webhook", "tag", "filter", |  | `supabase/functions/_shared/workflow-steps.ts` |
 | `TIPOS_DE_FASE` (TS) | "scrape", "enrich" |  | `supabase/functions/_shared/workflow-steps.ts` |
-| `RAMOS_DE_PASSO` (TS) | "herdar", "sempre", "se_verdadeiro", "se_falso" |  | `supabase/functions/_shared/workflow-steps.ts` |
-| … +20 linhas — lista completa em `context.json` | | | |
+| … +22 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -345,7 +345,7 @@ _nenhum item encontrado_
 | status | valor `ds-perdido` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/demoDeals.ts` |
 | status | valor `startActorRun` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/apify-gateway.ts` |
 | status | valor `getDatasetItems` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/apify-gateway.ts` |
-| status | valor `needs_review` para `delivery_status` usado no código não existe em nenhum enum do banco/TS | `filtra:src/components/lux/campaigns/CampaignTrackingDrawer.tsx` |
+| status | valor `needs_review` para `delivery_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/campaign-dispatch/index.ts`<br>`filtra:src/components/lux/campaigns/CampaignTrackingDrawer.tsx`<br>`filtra:supabase/functions/campaign-dispatch/index.ts` |
 | status | valor `ligado` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/settings/PushNotificationsPanel.tsx`<br>`compara:src/hooks/usePushSubscription.ts` |
 | status | valor `negado` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/lux/settings/PushNotificationsPanel.tsx`<br>`compara:src/hooks/usePushSubscription.ts` |
 | status | valor `indisponivel` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/usePushSubscription.ts` |
@@ -377,8 +377,6 @@ _nenhum item encontrado_
 | status | valor `insert_contacts` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-search-decisors/index.ts` |
 | status | valor `search_done` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/oracle-search-decisors/index.ts` |
 | status | valor `expiring_soon` para `health_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/lusha-cookie-health/index.ts` |
-| status | valor `job_exports` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/index.ts` |
-| status | valor `storage` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/export-scrape-job/index.ts`<br>`escreve:supabase/functions/prune-job-exports/index.ts` |
 | status | valor `save` para `current_step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/workflow-engine/execucao.ts` |
 | coluna | coluna `phone` usada no código não existe no schema de `profiles` |  |
 | tabela | tabela `org_members` usada no código não existe nas migrations/types do repo | `supabase/functions/rls-tests/index.ts` |

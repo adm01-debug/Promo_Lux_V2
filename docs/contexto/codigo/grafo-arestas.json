@@ -1187,6 +1187,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/sheet.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/withOrg.ts",
    "src/lib/mensagensDeErro.ts"
@@ -3912,6 +3913,9 @@
   "supabase/functions/_shared/erro-resposta.ts": [
    "supabase/functions/_shared/registrar-erro-da-edge.ts"
   ],
+  "supabase/functions/_shared/geocodificador.ts": [
+   "supabase/functions/_shared/fetch-timeout.ts"
+  ],
   "supabase/functions/_shared/hiker-client.ts": [
    "supabase/functions/_shared/apify-fixtures.ts"
   ],
@@ -3941,6 +3945,11 @@
   "supabase/functions/_shared/places-fallback.ts": [
    "supabase/functions/_shared/gmaps-mapper.ts"
   ],
+  "supabase/functions/_shared/places-orcamento.ts": [
+   "supabase/functions/_shared/gmaps-mapper.ts",
+   "supabase/functions/_shared/org-function-rate-limit.ts",
+   "supabase/functions/_shared/places-fallback.ts"
+  ],
   "supabase/functions/_shared/registrar-erro-da-edge.ts": [
    "supabase/functions/_shared/dado-pessoal.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
@@ -3960,6 +3969,10 @@
   "supabase/functions/_shared/tracking-links.ts": [
    "supabase/functions/_shared/tracking-signature.ts"
   ],
+  "supabase/functions/_shared/validacao-email.ts": [
+   "supabase/functions/_shared/dns-guard.ts",
+   "supabase/functions/_shared/lista-emails-bloqueados.ts"
+  ],
   "supabase/functions/_shared/web-scrape/discover.ts": [
    "supabase/functions/_shared/web-scrape/html-to-markdown.ts",
    "supabase/functions/_shared/web-scrape/robots.ts"
@@ -3969,7 +3982,8 @@
   ],
   "supabase/functions/admin-list-companies/index.ts": [
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/erro-resposta.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/ai-agent/index.ts": [
    "supabase/functions/_shared/contrato.ts",
@@ -3987,6 +4001,7 @@
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/leitura-com-teto.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/ssrf-guard.ts",
    "supabase/functions/audit-stream-runner/schema.ts"
   ],
@@ -3994,12 +4009,14 @@
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/request-ip.ts",
    "supabase/functions/auth-rate-limit/schema.ts"
   ],
   "supabase/functions/bi-embed/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/bi-embed/schema.ts",
    "supabase/functions/public-api/reports.ts"
@@ -4012,6 +4029,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/_shared/organizacao-ativa.ts",
    "supabase/functions/calendar-sync/calendario.ts",
    "supabase/functions/calendar-sync/schema.ts"
   ],
@@ -4027,6 +4045,7 @@
    "supabase/functions/_shared/send-window.ts",
    "supabase/functions/_shared/template-campanha.ts",
    "supabase/functions/_shared/tracking-links.ts",
+   "supabase/functions/campaign-dispatch/envio.ts",
    "supabase/functions/campaign-dispatch/schema.ts"
   ],
   "supabase/functions/campaign-enqueue-recipients/index.ts": [
@@ -4034,28 +4053,34 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/lista-destinatarios.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/_shared/validacao-email.ts",
    "supabase/functions/campaign-enqueue-recipients/schema.ts"
   ],
   "supabase/functions/circuit-breaker-alerts/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/erro-resposta.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/cnpj-enrich-worker/index.ts": [
    "supabase/functions/_shared/cnpja-client.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/erro-resposta.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/cnpj-enrich/index.ts": [
    "supabase/functions/_shared/cnpja-client.ts",
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/cnpj-enrich/schema.ts"
   ],
   "supabase/functions/cnpj-settings-status/index.ts": [
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/erro-resposta.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/conversation-intel/index.ts": [
    "supabase/functions/_shared/contrato.ts",
@@ -4064,6 +4089,7 @@
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/llm-config.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/conversation-intel/schema.ts"
   ],
   "supabase/functions/deliverability-check/index.ts": [
@@ -4076,7 +4102,8 @@
   "supabase/functions/dlq-alerts/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/erro-resposta.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/email-oauth-callback/index.ts": [
    "supabase/functions/_shared/contrato.ts",
@@ -4091,6 +4118,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/dado-pessoal.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/email-oauth-connect/schema.ts"
   ],
   "supabase/functions/email-oauth-disconnect/index.ts": [
@@ -4099,6 +4127,7 @@
    "supabase/functions/_shared/dado-pessoal.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/email-oauth-disconnect/schema.ts"
   ],
   "supabase/functions/email-poll-replies/index.ts": [
@@ -4123,6 +4152,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/dns-guard.ts",
    "supabase/functions/_shared/email-permutator.ts",
+   "supabase/functions/_shared/lista-emails-bloqueados.ts",
    "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/smtp-check.ts",
    "supabase/functions/email-verify/schema.ts"
@@ -4134,7 +4164,9 @@
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/llm-config.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts",
+   "supabase/functions/_shared/organizacao-ativa.ts",
    "supabase/functions/email-writer-bulk/schema.ts"
   ],
   "supabase/functions/email-writer-bulk/schema.ts": [
@@ -4145,6 +4177,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/dado-pessoal.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/request-ip.ts",
    "supabase/functions/error-report/schema.ts"
   ],
@@ -4153,6 +4186,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/csv.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/export-scrape-job/schema.ts"
   ],
   "supabase/functions/extension-ingest/index.ts": [
@@ -4174,15 +4208,18 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/csv.ts",
+   "supabase/functions/_shared/domain/scrape-job-machine.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/geocodificador.ts",
    "supabase/functions/_shared/gmaps-mapper.ts",
    "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/notification-preferences.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts",
    "supabase/functions/_shared/org-membership.ts",
-   "supabase/functions/_shared/places-fallback.ts",
+   "supabase/functions/_shared/places-orcamento.ts",
    "supabase/functions/_shared/places-usage.ts",
+   "supabase/functions/_shared/role-rank.ts",
    "supabase/functions/_shared/scrape-results-save.ts",
    "supabase/functions/_shared/tracing.ts",
    "supabase/functions/gmaps-proxy/schema.ts"
@@ -4202,13 +4239,15 @@
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/hubspot-sync/mapeamento.ts",
    "supabase/functions/hubspot-sync/schema.ts"
   ],
   "supabase/functions/instagram-connection-status/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/erro-resposta.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/instagram-dlq-replay/index.ts": [
    "supabase/functions/_shared/contrato.ts",
@@ -4229,7 +4268,9 @@
    "supabase/functions/_shared/acesso-cron-ou-admin.ts",
    "supabase/functions/_shared/apify-gateway.ts",
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/cron-auth.ts"
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/instagram-worker/index.ts": [
    "supabase/functions/_shared/apify-fixtures.ts",
@@ -4246,16 +4287,20 @@
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/lead-score-context.ts",
    "supabase/functions/_shared/llm-config.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/lead-score-ai/schema.ts"
   ],
   "supabase/functions/lusha-cookie-health/index.ts": [
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/lusha-decision-makers/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/dado-pessoal.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/lusha-credit-log.ts",
    "supabase/functions/_shared/org-credit-budget.ts",
    "supabase/functions/lusha-decision-makers/schema.ts"
@@ -4266,8 +4311,10 @@
    "supabase/functions/_shared/dado-pessoal.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/lusha-credit-log.ts",
    "supabase/functions/_shared/org-credit-budget.ts",
+   "supabase/functions/_shared/organizacao-ativa.ts",
    "supabase/functions/lusha-reveal/resposta-da-lusha.ts",
    "supabase/functions/lusha-reveal/schema.ts"
   ],
@@ -4287,6 +4334,7 @@
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/request-ip.ts",
    "supabase/functions/mcp-query/schema.ts"
   ],
@@ -4297,6 +4345,7 @@
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/_shared/organizacao-ativa.ts",
    "supabase/functions/message-send/schema.ts"
   ],
   "supabase/functions/news-signals-collect/index.ts": [
@@ -4304,11 +4353,14 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/news-signals.ts",
    "supabase/functions/news-signals-collect/schema.ts"
   ],
   "supabase/functions/oracle-cookies-preflight/index.ts": [
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/oracle-enrich-contact/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
@@ -4318,10 +4370,12 @@
    "supabase/functions/_shared/enrichment-waterfall.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/leadcontact-client.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/oracle-logger.ts",
    "supabase/functions/_shared/org-membership.ts",
    "supabase/functions/_shared/phone-br.ts",
    "supabase/functions/_shared/safe-update.ts",
+   "supabase/functions/_shared/validacao-email.ts",
    "supabase/functions/oracle-enrich-contact/schema.ts"
   ],
   "supabase/functions/oracle-pull-crm/index.ts": [
@@ -4329,6 +4383,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/crm-funil.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/org-membership.ts",
    "supabase/functions/oracle-pull-crm/schema.ts"
   ],
@@ -4337,6 +4392,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/crm-funil.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/oracle-logger.ts",
    "supabase/functions/_shared/org-membership.ts",
    "supabase/functions/_shared/safe-update.ts",
@@ -4355,6 +4411,7 @@
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/lead-identity.ts",
    "supabase/functions/_shared/linkedin-url.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/lusha-client.ts",
    "supabase/functions/_shared/lusha-credit-log.ts",
    "supabase/functions/_shared/lusha-departments.ts",
@@ -4366,12 +4423,14 @@
   "supabase/functions/org-violation-alerts/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/erro-resposta.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/pg-net-watchdog/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/erro-resposta.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/pipedrive-sync/index.ts": [
    "supabase/functions/_shared/contrato.ts",
@@ -4379,6 +4438,7 @@
    "supabase/functions/_shared/crm-empresa.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/pipedrive-sync/pipedrive.ts",
    "supabase/functions/pipedrive-sync/schema.ts"
   ],
@@ -4389,12 +4449,15 @@
   "supabase/functions/profile-avatar/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/profile-avatar/schema.ts"
   ],
   "supabase/functions/prune-job-exports/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/prune-job-exports/regras.ts",
    "supabase/functions/prune-job-exports/schema.ts"
   ],
@@ -4418,13 +4481,16 @@
   ],
   "supabase/functions/purge-soft-deleted/index.ts": [
    "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/erro-resposta.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/push-send/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/_shared/organizacao-ativa.ts",
    "supabase/functions/push-send/schema.ts"
   ],
   "supabase/functions/qa-ingest-run/index.ts": [
@@ -4440,11 +4506,14 @@
   "supabase/functions/reaper-alerts/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/erro-resposta.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/retry-policy-tuner/index.ts": [
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/cron-auth.ts"
+   "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/rls-tests/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -4458,6 +4527,7 @@
    "supabase/functions/_shared/crm-empresa.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/salesforce-sync/salesforce.ts",
    "supabase/functions/salesforce-sync/schema.ts"
   ],
@@ -4467,6 +4537,7 @@
   ],
   "supabase/functions/scim/index.ts": [
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/scim-core.ts"
   ],
   "supabase/functions/scrape-queue-worker/index.ts": [
@@ -4475,8 +4546,9 @@
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/domain/scrape-job-machine.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/omkar-gmaps-config.ts",
-   "supabase/functions/_shared/places-fallback.ts",
+   "supabase/functions/_shared/places-orcamento.ts",
    "supabase/functions/_shared/places-usage.ts",
    "supabase/functions/_shared/retry-classification.ts",
    "supabase/functions/_shared/scrape-results-save.ts"
@@ -4488,6 +4560,7 @@
    "supabase/functions/_shared/email-da-organizacao.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/notification-preferences.ts",
    "supabase/functions/_shared/registro-de-pulo-do-relatorio.ts",
    "supabase/functions/send-scheduled-reports/agenda.ts",
@@ -4496,12 +4569,15 @@
   "supabase/functions/sla-alerts/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/erro-resposta.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/sla-auto-tune/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/sla-auto-tune/schema.ts"
   ],
   "supabase/functions/sync-espelho/index.ts": [
@@ -4509,17 +4585,20 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/sync-espelho/schema.ts"
   ],
   "supabase/functions/system-recovery-status/index.ts": [
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/erro-resposta.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/technographics-detect/index.ts": [
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/leitura-com-teto.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/ssrf-guard.ts",
    "supabase/functions/technographics-detect/schema.ts"
   ],
@@ -4540,7 +4619,8 @@
    "supabase/functions/_shared/acesso-cron-ou-admin.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
-   "supabase/functions/_shared/erro-resposta.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/web-dlq-replay/index.ts": [
    "supabase/functions/_shared/contrato.ts",
@@ -4554,6 +4634,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/leitura-com-teto.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts",
    "supabase/functions/_shared/ssrf-guard.ts",
    "supabase/functions/_shared/web-scrape/discover.ts",
@@ -4563,6 +4644,7 @@
    "supabase/functions/_shared/contrato.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts",
    "supabase/functions/web-scrape-enqueue/schema.ts"
   ],
@@ -4571,12 +4653,15 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
    "supabase/functions/_shared/llm-config.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/org-function-rate-limit.ts",
+   "supabase/functions/_shared/web-scrape/conferir-schema.ts",
    "supabase/functions/web-scrape-extract/schema.ts"
   ],
   "supabase/functions/web-scrape-status/index.ts": [
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/erro-resposta.ts"
+   "supabase/functions/_shared/erro-resposta.ts",
+   "supabase/functions/_shared/log-estruturado.ts"
   ],
   "supabase/functions/web-scrape-worker/index.ts": [
    "supabase/functions/_shared/circuit-breaker.ts",
@@ -4584,6 +4669,7 @@
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/leitura-com-teto.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/web-scrape/chaos.ts",
    "supabase/functions/_shared/web-scrape/heuristics.ts",
    "supabase/functions/_shared/web-scrape/html-to-markdown.ts",
@@ -4596,6 +4682,7 @@
    "supabase/functions/_shared/cron-auth.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/leitura-com-teto.ts",
+   "supabase/functions/_shared/log-estruturado.ts",
    "supabase/functions/_shared/retry-classification.ts",
    "supabase/functions/_shared/ssrf-guard.ts",
    "supabase/functions/_shared/webhook-backoff.ts",
@@ -4608,7 +4695,8 @@
    "supabase/functions/_shared/domain/ipc/scoring.ts",
    "supabase/functions/_shared/email-da-organizacao.ts",
    "supabase/functions/_shared/fetch-timeout.ts",
-   "supabase/functions/_shared/places-fallback.ts",
+   "supabase/functions/_shared/geocodificador.ts",
+   "supabase/functions/_shared/places-orcamento.ts",
    "supabase/functions/_shared/places-usage.ts",
    "supabase/functions/_shared/scrape-results-save.ts",
    "supabase/functions/_shared/site-email.ts",

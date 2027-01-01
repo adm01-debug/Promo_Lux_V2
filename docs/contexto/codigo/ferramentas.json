@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1398)",
+   "TypeScript (1415)",
    "SQL (588)",
    "Markdown (171)",
    "JSON (42)",
@@ -728,7 +728,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 209
+   "linhas": 210
   },
   {
    "arquivo": "CLAUDE.md",
@@ -1144,6 +1144,10 @@
     "arquivos": 17
    },
    {
+    "host": "graph.microsoft.com",
+    "arquivos": 8
+   },
+   {
     "host": "instagram.com",
     "arquivos": 8
    },
@@ -1153,10 +1157,6 @@
    },
    {
     "host": "exemplo.com",
-    "arquivos": 7
-   },
-   {
-    "host": "graph.microsoft.com",
     "arquivos": 7
    },
    {
@@ -1208,6 +1208,10 @@
     "arquivos": 4
    },
    {
+    "host": "www.googleapis.com",
+    "arquivos": 4
+   },
+   {
     "host": "api.cnpja.com",
     "arquivos": 3
    },
@@ -1217,10 +1221,6 @@
    },
    {
     "host": "projeto.test",
-    "arquivos": 3
-   },
-   {
-    "host": "www.googleapis.com",
     "arquivos": 3
    },
    {
@@ -1858,7 +1858,7 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 17
+    "ocorrencias": 18
    },
    {
     "papel": "button",

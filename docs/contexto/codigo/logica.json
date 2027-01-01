@@ -596,7 +596,7 @@
     "tentarExecucaoDeNovo"
    ],
    "export_default": null,
-   "linhas": 112,
+   "linhas": 121,
    "tabelas": [
     "scrape_jobs",
     "scrape_queue"
@@ -624,7 +624,7 @@
     "gmapsApi"
    ],
    "export_default": null,
-   "linhas": 171,
+   "linhas": 181,
    "tabelas": [],
    "rpcs": [],
    "edges": [

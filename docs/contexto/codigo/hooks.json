@@ -412,7 +412,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 77,
+   "usado_por": 78,
    "usado_por_arquivos": [
     "src/components/lux/AIAgentView.tsx",
     "src/components/lux/AddCompanyDialog.tsx",
@@ -436,14 +436,14 @@
     "src/components/lux/WorkflowsView.tsx",
     "src/components/lux/campaigns/BulkEmailWriter.tsx",
     "src/components/lux/campaigns/CampaignRecipientsDrawer.tsx",
+    "src/components/lux/campaigns/CampaignTrackingDrawer.tsx",
     "src/components/lux/companies/ImportCompaniesDialog.tsx",
     "src/components/lux/company-detail/FirmographicsPanel.tsx",
     "src/components/lux/company-detail/tabs/ConsentTab.tsx",
     "src/components/lux/company-detail/tabs/SocialTab.tsx",
     "src/components/lux/deals/DealTasksPanel.tsx",
     "src/components/lux/integrations/AuthUrlConfirmDialog.tsx",
-    "src/components/lux/integrations/DisconnectAccountDialog.tsx",
-    "src/components/lux/integrations/DryRunLogsPanel.tsx"
+    "src/components/lux/integrations/DisconnectAccountDialog.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -3120,7 +3120,7 @@
    "hooks_exportados": [
     "useRevelarDecisor"
    ],
-   "linhas": 227,
+   "linhas": 231,
    "dominio": "hooks",
    "tabelas": [
     "lusha_contacts"
@@ -3690,7 +3690,7 @@
     "useWebScrapeStatus",
     "useWebScrapeTasks"
    ],
-   "linhas": 224,
+   "linhas": 228,
    "dominio": "hooks",
    "tabelas": [
     "web_scrape_queue"
