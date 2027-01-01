@@ -7,8 +7,10 @@
 -- Se a tabela ja tiver chave cadastrada (ou o Promo 360 tiver cadastrado a
 -- fonte), o desfazer recusa em vez de apagar a chave: tire as chaves antes, de
 -- proposito. Nada de dado de negocio e tocado aqui.
+--
+-- Sem meta-comando de psql (`\set`, ON_ERROR_STOP): o aplicador de migration
+-- manda o texto direto ao servidor e o meta-comando derrubaria a volta inteira.
 
-\set ON_ERROR_STOP on
 BEGIN;
 
 DROP FUNCTION IF EXISTS public.indicadores_360_lux(text);
