@@ -21,6 +21,8 @@ export interface Resposta {
 
 export interface BancoFalso {
   usuario: { id: string; email?: string } | null;
+  /** E503: usuário que cada header `Authorization: Bearer <token>` resolve. */
+  usuarioPorToken?: Record<string, { id: string; email?: string }>;
   responder: (c: Consulta) => Resposta | undefined;
   consultas: Consulta[];
 }
@@ -93,22 +95,36 @@ export async function carregarEdge(
     consultas: [],
   };
 
+  banco.usuarioPorToken = {};
   for (const [k, v] of Object.entries({ ...AMBIENTE, ...env }))
     vi.stubEnv(k, v);
 
   (globalThis as Record<string, unknown>).__supabaseFalso = (
     _url: string,
     chave: string,
+    opcoes?: unknown,
   ) => ({
     from: (tabela: string) =>
       construtor(banco, { tabela, acao: "select", filtros: [], chave }),
     rpc: (rpc: string, args?: unknown) =>
       construtor(banco, { rpc, acao: "rpc", dados: args, filtros: [], chave }),
     auth: {
-      getUser: async () => ({
-        data: { user: banco.usuario },
-        error: banco.usuario ? null : { message: "invalid" },
-      }),
+      getUser: async () => {
+        // E503: o cliente anon manda o JWT do chamador em `global.headers`.
+        // Sem cabeçalho nenhum, a resposta é a do `banco.usuario` (testes antigos).
+        const h = (
+          opcoes as { global?: { headers?: Record<string, string> } } | undefined
+        )?.global?.headers;
+        let bruto: string | undefined;
+        if (h) {
+          for (const [k, v] of Object.entries(h)) {
+            if (k.toLowerCase() === "authorization") bruto = v;
+          }
+        }
+        const semAuth = !bruto || !/^Bearer\s+\S+/i.test(bruto);
+        const usuario = semAuth ? banco.usuario : (banco.usuarioPorToken?.[bruto!] ?? null);
+        return { data: { user: usuario }, error: usuario ? null : { message: "invalid" } };
+      },
     },
   });
 

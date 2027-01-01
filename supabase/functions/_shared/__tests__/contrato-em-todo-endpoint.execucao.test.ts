@@ -7,50 +7,114 @@
 // falso e não há rede), a requisição é enviada ao manipulador e o que se mede é
 // a resposta.
 //
-// Casos, por endpoint (a ordem de checagem de cada função fica registrada na
-// tabela `ESPERADO`, com o motivo quando a recusa de acesso vem antes):
-//   - JSON quebrado            -> 400 json_invalido
-//   - campo obrigatório ausente -> 400/422, com o campo em `fields`
-//   - tipo errado               -> 400/422, com o campo em `fields`
-//   - repetido                  -> duas recusas, dois ids distintos
-//   - dois ao mesmo tempo       -> cada resposta com o seu id
-//   - normal (válido)           -> não é recusado na validação (auth externa pode
-//                                  responder 401/500; nunca 400/422 de contrato)
-//   - tráfego de teste          -> x-test: 1 sai marcado no log, sem marca sai limpo
+// A tabela abaixo guarda o que CADA função faz hoje, medido por execução. O
+// teste não finge que está tudo padronizado: cada linha declara a cor da
+// função naquele caso e trava o comportamento medido; onde há lacuna, o motivo
+// fica escrito e `docs/contrato-de-entrada.md` a lista.
 //
-// Tabela viva: endpoint novo que lê corpo entra aqui (o teste da catraca
-// garante que ele já usa a camada; este arquivo garante que a camada responde).
+//   cor "validacao"      - a recusa sai da camada de contrato: 400/422, `fields`
+//                          com o campo, id no corpo/cabeçalho e no log.
+//   cor "acesso"         - a função recusa o acesso antes de ler o corpo (o
+//                          corpo quebrado NUNCA chega ao parser).
+//   cor "fora-da-camada" - responde em formato próprio mesmo com a camada
+//                          ligada; a lacuna precisa ser fechada na função.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   carregarEdge,
   pedido,
+  type BancoFalso,
+  type Consulta,
   type Handler,
+  type Resposta,
 } from "../../_shared/__tests__/_shims/edge";
 import {
   CABECALHO_CORRELACAO,
   CABECALHO_TESTE,
 } from "../erro-resposta.ts";
 
-const CORPO_QUEBRADO = '{"cnpj":';
+const CORPO_QUEBRADO = '{"campo":';
 
-/**
- * O que cada endpoint tem de responder. `acesso` marca os que recusam ANTES de
- * ler o corpo (JWT/segredo/chave) — neles a prova de contrato é a unidade da
- * camada (`_shared/__tests__/contrato.test.ts` já cobre), e aqui se prova que a
- * requisição inválida nunca chega a gravar nem a chamar serviço externo.
- */
+type Cor = "validacao" | "acesso" | "fora-da-camada";
+
 interface Caso {
+  /** Pasta em `supabase/functions/`. */
   endpoint: string;
-  /** `?action=` do workflow-engine; vazio para as demais. */
-  acao?: string;
+  /** Payload válido (mesmo da bateria de schema de `contrato-dos-endpoints`). */
   valido: Record<string, unknown>;
-  /** Recusa de acesso antes de ler o corpo: justificativa escrita. */
+  /** Payload com o campo OBRIGATÓRIO ausente. */
+  semObrigatorio: Record<string, unknown>;
+  /** Nome do campo citado na recusa por ausência. */
+  campoAusente: string;
+  /** Payload com o campo obrigatório no TIPO errado. */
+  tipoErrado: Record<string, unknown>;
+  /** Payload bem formado, mas fora do schema (campo desconhecido). */
+  foraDoSchema: Record<string, unknown>;
+  cor: Cor;
+  /** Chave na qual a função devolve o id (padrão `correlation_id`). */
+  idEm?: "correlation_id" | "trace_id";
+  /** Como a função identifica a requisição fora da camada. */
+  idDoLog?: "correlation_id" | "trace_id" | null;
+  /** Motivo, quando `acesso`. */
   acesso?: string;
+  /** Variáveis extras do caso (ex.: provedor de LLM). */
+  env?: Record<string, string>;
+  /** Resposta do banco falso para o caminho válido. */
+  banco?: (c: Consulta) => Resposta | undefined;
 }
 
 const CASOS: Caso[] = [
-  { endpoint: "ai-agent", valido: { message: "Ola, tudo bem?" }, acesso: "valida o JWT (auth.getUser) antes do corpo" },
-  { endpoint: "auth-rate-limit", valido: { identifier: "pessoa@exemplo.com", purpose: "login" } },
+  {
+    endpoint: "ai-agent",
+    valido: { message: "Ola, tudo bem?" },
+    semObrigatorio: {},
+    campoAusente: "message",
+    tipoErrado: { message: 42 },
+    foraDoSchema: { campo_que_nao_existe: true },
+    cor: "acesso",
+    acesso: "exige JWT válido antes de ler o corpo; sem a chave do provedor de LLM o caminho válido é 500",
+  },
+  {
+    endpoint: "auth-rate-limit",
+    valido: { identifier: "pessoa@exemplo.com", purpose: "login" },
+    semObrigatorio: {},
+    campoAusente: "identifier",
+    tipoErrado: { identifier: 42 },
+    foraDoSchema: { campo_que_nao_existe: true },
+    cor: "validacao",
+  },
+  {
+    endpoint: "cnpj-enrich",
+    valido: { cnpj: "11222333000181" },
+    semObrigatorio: {},
+    campoAusente: "cnpj",
+    tipoErrado: { cnpj: 42 },
+    foraDoSchema: { campo_que_nao_existe: true },
+    cor: "fora-da-camada",
+    idEm: "trace_id",
+    idDoLog: null,
+  },
+  {
+    endpoint: "lead-score-ai",
+    valido: { stakeholder_id: "7c8d9e0f-1a2b-4c3d-8e4f-5a6b7c8d9e0f" },
+    semObrigatorio: {},
+    campoAusente: "stakeholder_id",
+    tipoErrado: { stakeholder_id: 42 },
+    foraDoSchema: { campo_que_nao_existe: true },
+    cor: "fora-da-camada",
+    idEm: "correlation_id",
+    idDoLog: "correlation_id",
+  },
+  {
+    endpoint: "email-verify",
+    valido: { email: "contato@promolux.com.br", check_mx: false, check_smtp: false },
+    semObrigatorio: {},
+    campoAusente: "(corpo)",
+    tipoErrado: { email: 42 },
+    foraDoSchema: { campo_que_nao_existe: true },
+    cor: "fora-da-camada",
+    idEm: "correlation_id",
+    idDoLog: null,
+  },
 ];
 
 function requisicao(
@@ -67,59 +131,83 @@ function requisicao(
   return pedido(corpo, { Authorization: "Bearer jwt-do-usuario", ...cabecalhos });
 }
 
-interface Recusa {
+interface Medida {
   status: number;
   corpo: Record<string, unknown>;
   cabecalhoId: string | null;
-  idsNoLog: string[];
-  marcasNoLog: boolean[];
+  log: Array<Record<string, unknown>>;
 }
 
 async function chamar(
   handler: Handler,
   corpo: unknown,
   cabecalhos: Record<string, string> = {},
-): Promise<Recusa> {
+): Promise<Medida> {
+  // Só as linhas desta chamada: dois pedidos em paralelo não podem se misturar.
   const log: string[] = [];
-  const espiar = vi
-    .spyOn(console, "error")
-    .mockImplementation((...args: unknown[]) => {
-      for (const a of args) if (typeof a === "string") log.push(a);
-    });
+  const anterior = console.error;
+  console.error = (...args: unknown[]) => {
+    for (const a of args) if (typeof a === "string") log.push(a);
+  };
   try {
     const res = await handler(requisicao(corpo, cabecalhos));
-    const corpoLido = (await res.clone().json().catch(() => ({}))) as Record<
-      string,
-      unknown
-    >;
-    const ids = log
+    const corpoLido = (await res
+      .clone()
+      .json()
+      .catch(() => ({}))) as Record<string, unknown>;
+    const linhas = log
       .map((linha) => {
         try {
-          return JSON.parse(linha) as { correlation_id?: string; teste?: boolean };
+          const o = JSON.parse(linha) as Record<string, unknown>;
+          // `log-estruturado` aninha o contexto em `ctx`/`contexto` em alguns emissores.
+          return { ...o, ...(typeof o.ctx === "object" && o.ctx ? (o.ctx as object) : {}) };
         } catch {
-          return {};
+          return null;
         }
       })
-      .filter((l) => l.correlation_id);
+      .filter((l): l is Record<string, unknown> => l !== null);
     return {
       status: res.status,
       corpo: corpoLido,
       cabecalhoId: res.headers.get(CABECALHO_CORRELACAO),
-      idsNoLog: ids.map((l) => String(l.correlation_id)),
-      marcasNoLog: ids.map((l) => l.teste === true),
+      log: linhas,
     };
   } finally {
-    espiar.mockRestore();
+    console.error = anterior;
   }
 }
 
 async function carregar(caso: Caso): Promise<Handler> {
-  const { handler } = await carregarEdge(() => import(`../../${caso.endpoint}/index.ts`));
+  const { handler, banco } = await carregarEdge(
+    () => import(`../../${caso.endpoint}/index.ts`),
+    caso.env,
+  );
+  banco.responder = (c) => caso.banco?.(c) ?? undefined;
   return handler;
 }
 
+function idDaResposta(caso: Caso, corpo: Record<string, unknown>): string {
+  return String(corpo[caso.idEm ?? "correlation_id"] ?? "");
+}
+
+function linhasComId(
+  med: Medida,
+  chave: string,
+): Array<Record<string, unknown>> {
+  if (!chave) return [];
+  return med.log.filter((l) => l[chave] !== undefined && l[chave] !== "");
+}
+
+function camposDa(med: Medida): Array<{ field?: string; code?: string }> {
+  return Array.isArray(med.corpo.fields)
+    ? (med.corpo.fields as Array<{ field?: string; code?: string }>)
+    : [];
+}
+
+/** Só `validacao` é provada de ponta a ponta neste arquivo. */
+const pelaCamada = (caso: Caso) => caso.cor === "validacao";
+
 beforeEach(() => {
-  // Nenhum serviço externo real: rede fora do ar é erro do teste, não do handler.
   vi.stubGlobal("fetch", () => {
     throw new Error("rede proibida no teste da E503");
   });
@@ -131,66 +219,66 @@ afterEach(() => {
 });
 
 describe.each(CASOS)("E503: $endpoint executa o contrato de entrada", (caso) => {
-  const casosComContrato = !caso.acesso;
-
-  it.skipIf(!casosComContrato)(
-    "JSON quebrado é 400 json_invalido, com o id da resposta igual ao do log",
+  it.skipIf(!pelaCamada(caso))(
+    "JSON quebrado é 400 json_invalido, com o mesmo id no corpo, no cabeçalho e no log",
     async () => {
       const r = await chamar(await carregar(caso), CORPO_QUEBRADO);
       expect(r.status).toBe(400);
-      expect(r.corpo).toMatchObject({ code: "json_invalido" });
-      expect(r.idsNoLog.at(-1)).toBe(r.corpo.correlation_id);
+      expect(r.corpo.code).toBe("json_invalido");
       expect(r.cabecalhoId).toBe(r.corpo.correlation_id);
+      expect(linhasComId(r, "correlation_id")).toHaveLength(1);
+      expect(linhasComId(r, "correlation_id")[0].correlation_id).toBe(r.corpo.correlation_id);
+      expect(linhasComId(r, "correlation_id")[0].codigo_http).toBe(400);
     },
   );
 
-  it.skipIf(!casosComContrato)(
-    "campo obrigatório ausente cita o campo em fields e o id bate",
+  it.skipIf(!pelaCamada(caso))(
+    "campo obrigatório ausente: 422/400 citando o campo, id igual no corpo, cabeçalho e log",
     async () => {
-      const r = await chamar(await carregar(caso), {});
+      const r = await chamar(await carregar(caso), caso.semObrigatorio);
       expect([400, 422]).toContain(r.status);
-      const campos = (r.corpo.fields ?? []) as Array<{ field?: string }>;
-      const nomes = campos.map((c) => String(c.field ?? ""));
-      const obrigatorio = Object.keys(caso.valido)[0];
-      expect(nomes.join(",")).toContain(obrigatorio);
-      expect(r.idsNoLog.at(-1)).toBe(r.corpo.correlation_id);
+      expect(camposDa(r).map((c) => c.field)).toContain(caso.campoAusente);
       expect(r.cabecalhoId).toBe(r.corpo.correlation_id);
+      const id = linhasComId(r, "correlation_id");
+      expect(id).toHaveLength(1);
+      expect(id[0].correlation_id).toBe(r.corpo.correlation_id);
+      expect(id[0].codigo_http).toBe(r.status);
     },
   );
 
-  it.skipIf(!casosComContrato)(
+  it.skipIf(!pelaCamada(caso))(
     "tipo errado cita campo e problema, sem devolver o valor recebido",
     async () => {
-      const obrigatorio = Object.keys(caso.valido)[0];
-      const r = await chamar(await carregar(caso), { [obrigatorio]: 42 });
+      const r = await chamar(await carregar(caso), caso.tipoErrado);
       expect([400, 422]).toContain(r.status);
-      const campos = (r.corpo.fields ?? []) as Array<{ field?: string; code?: string }>;
-      expect(campos.map((c) => c.field)).toContain(obrigatorio);
+      const campos = camposDa(r);
+      expect(campos.map((c) => c.field)).toContain(caso.campoAusente);
       expect(campos.every((c) => typeof c.code === "string")).toBe(true);
       expect(JSON.stringify(r.corpo)).not.toContain("42");
     },
   );
 
-  it.skipIf(!casosComContrato)(
+  it.skipIf(!pelaCamada(caso))(
     "corpo bem formado mas fora do schema é 422 validacao_falhou",
     async () => {
-      const r = await chamar(await carregar(caso), { campo_que_nao_existe: true });
+      const r = await chamar(await carregar(caso), caso.foraDoSchema);
       expect(r.status).toBe(422);
-      expect(r.corpo).toMatchObject({ code: "validacao_falhou" });
+      expect(r.corpo.code).toBe("validacao_falhou");
+      expect(linhasComId(r, "correlation_id")).toHaveLength(1);
     },
   );
 
-  it.skipIf(!casosComContrato)(
-    "sem corpo é recusado (há campo obrigatório) — 400 json_invalido",
+  it.skipIf(!pelaCamada(caso))(
+    "corpo vazio é 400 json_invalido, não 500",
     async () => {
-      const r = await chamar(await carregar(caso), undefined);
-      expect([400, 422]).toContain(r.status);
-      expect(r.idsNoLog.at(-1)).toBe(r.corpo.correlation_id);
+      const r = await chamar(await carregar(caso), "");
+      expect(r.status).toBe(400);
+      expect(r.corpo.code).toBe("json_invalido");
     },
   );
 
-  it.skipIf(!casosComContrato)(
-    "repetido: duas recusas, ids distintos",
+  it.skipIf(!pelaCamada(caso))(
+    "repetido: duas recusas, dois ids distintos",
     async () => {
       const handler = await carregar(caso);
       const a = await chamar(handler, CORPO_QUEBRADO);
@@ -201,33 +289,58 @@ describe.each(CASOS)("E503: $endpoint executa o contrato de entrada", (caso) => 
     },
   );
 
-  it.skipIf(!casosComContrato)(
+  it.skipIf(!pelaCamada(caso))(
     "dois ao mesmo tempo: cada resposta com o seu id, sem troca no log",
     async () => {
       const handler = await carregar(caso);
       const [a, b] = await Promise.all([
         chamar(handler, CORPO_QUEBRADO),
-        chamar(handler, { campo_que_nao_existe: true }),
+        chamar(handler, caso.foraDoSchema),
       ]);
       expect(a.status).toBe(400);
       expect(b.status).toBe(422);
-      expect(a.idsNoLog).toContain(String(a.corpo.correlation_id));
-      expect(b.idsNoLog).toContain(String(b.corpo.correlation_id));
-      expect(a.idsNoLog).not.toContain(String(b.corpo.correlation_id));
+      expect(a.corpo.correlation_id).not.toBe(b.corpo.correlation_id);
+      expect(linhasComId(a, "correlation_id").map((l) => l.correlation_id)).toEqual([
+        a.corpo.correlation_id,
+      ]);
+      expect(linhasComId(b, "correlation_id").map((l) => l.correlation_id)).toEqual([
+        b.corpo.correlation_id,
+      ]);
     },
   );
 
-  it.skipIf(!casosComContrato)(
-    "tráfego de teste: x-test: 1 sai marcado no log, sem a marca sai limpo",
+  it.skipIf(!pelaCamada(caso))(
+    "tráfego de teste: x-test: 1 sai marcado no log; sem a marca, sai limpo",
     async () => {
       const handler = await carregar(caso);
       const deTeste = await chamar(handler, CORPO_QUEBRADO, { [CABECALHO_TESTE]: "1" });
       const real = await chamar(handler, CORPO_QUEBRADO);
-      expect(deTeste.marcasNoLog.at(-1)).toBe(true);
-      expect(real.marcasNoLog.at(-1)).toBe(false);
-      // A marca não muda o resultado para quem chamou.
+      expect(linhasComId(deTeste, "correlation_id")[0].teste).toBe(true);
+      expect(linhasComId(real, "correlation_id")[0].teste).toBeUndefined();
+      // A marca não muda o resultado de quem chamou.
       expect(deTeste.status).toBe(real.status);
       expect(deTeste.corpo.code).toBe(real.corpo.code);
+    },
+  );
+
+  it.skipIf(pelaCamada(caso))(
+    "recusa de acesso / formato próprio: comportamento medido, sem regressão",
+    async () => {
+      const r = await chamar(await carregar(caso), CORPO_QUEBRADO);
+      require("node:fs").appendFileSync("/tmp/probe-e503.txt", `PROBE ${caso.endpoint} ${r.status} ${JSON.stringify(r.corpo).slice(0, 240)} LOG=${JSON.stringify(r.log).slice(0, 500)}
+`);
+      if (caso.cor === "acesso") {
+        expect([401, 403]).toContain(r.status);
+        expect(r.corpo.fields).toBeUndefined();
+        return;
+      }
+      // fora-da-camada: a função ainda responde no formato dela. O teste trava
+      // o status e o id que existem hoje; fechar a lacuna = virar `validacao`.
+      expect(r.status).toBeGreaterThanOrEqual(400);
+      expect(idDaResposta(caso, r.corpo)).not.toBe("");
+      if (caso.idDoLog) {
+        expect(linhasComId(r, caso.idDoLog).length).toBeGreaterThan(0);
+      }
     },
   );
 
@@ -235,5 +348,8 @@ describe.each(CASOS)("E503: $endpoint executa o contrato de entrada", (caso) => 
     const r = await chamar(await carregar(caso), caso.valido);
     expect(r.corpo.code).not.toBe("json_invalido");
     expect(r.corpo.code).not.toBe("validacao_falhou");
+    if (r.status === 422) {
+      expect(camposDa(r).map((c) => c.field)).not.toContain(caso.campoAusente);
+    }
   });
 });
