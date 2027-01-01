@@ -11,8 +11,15 @@
 --   * so vale o que aconteceu a partir da data de estreia (Q51, Q55).
 --   * sem dado pessoal: so contagem, valor, prazo e o codigo da regra.
 --
+--   * hora com fuso do contrato: `...Z` (UTC). `to_char(... 'America/Sao_Paulo', 'OF')`
+--     escreve a hora de SP com `+00` — 3 horas errada (armadilha do _modelo).
+--   * link do item so com endereco `https://` (ou null). O endereco do site vem
+--     do ajuste `lux.app_url` do banco; sem ele, o link vai null.
+--
 -- Chave: uma por consumidor, em `indicadores_360_chaves`. Guarda so o hash
 -- sha256: o valor em claro fica no Vault do consumidor, nunca aqui.
+-- Com `empresa_id` preenchido, a chave so enxerga a empresa dela (a contagem
+-- filtra pela organizacao daquela empresa); empresa inexistente devolve vazio.
 -- Sem registro ativo, a funcao recusa com 42501 (401 no PostgREST).
 
 -- ---------------------------------------------------------------------------
@@ -84,7 +91,11 @@ BEGIN
       SELECT o.organization_id INTO v_org_id FROM public.companies o WHERE o.id = v_emp_id;
     END IF;
     IF v_org_id IS NULL THEN
-      SELECT o.organization_id INTO v_org_id FROM public.organizations o WHERE o.id::text = v_empresa;
+      -- A chave pode trazer o id da propria empresa/despacho (companies) ou o
+      -- id de uma empresa/entidade (organizations). organizations nao tem
+      -- organization_id: os dados dessa entidade sao os que tem organization_id = id.
+      SELECT CASE WHEN EXISTS (SELECT 1 FROM public.organizations o WHERE o.id::text = v_empresa)
+                  THEN o.id END INTO v_org_id FROM public.organizations o WHERE o.id::text = v_empresa;
     END IF;
     -- Empresa que nao existe na base: a chave nao entrega numero de ninguem.
     IF v_org_id IS NULL THEN
@@ -112,7 +123,7 @@ BEGIN
     );
   END IF;
 
-  -- ---- 2. E325: erros relatados pelo navegador no mes, e a fatia que traz dado pessoal mascarado ----
+  -- ---- 2. E325: erros relatados pelo navegador no mes ----
   -- O coletor grava message/stack/url ja limpos (E325, PR #988). Conta so o
   -- que aconteceu a partir da estreia e so do periodo corrente.
   SELECT count(*) INTO v_n
