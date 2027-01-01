@@ -75,6 +75,7 @@ describe("dlq-alerts: decisão de alerta", () => {
     });
     expect(avisos[0].dados).toMatchObject({
       user_id: "admin-1",
+      organization_id: ORG,
       title: "DLQ crítica",
     });
     const admins = banco.consultas.find(
