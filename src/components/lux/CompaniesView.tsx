@@ -574,7 +574,7 @@ export const CompaniesView = () => {
             {totalActiveFilters > 0 && ` — ${totalActiveFilters} filtro${totalActiveFilters > 1 ? "s" : ""} ativo${totalActiveFilters > 1 ? "s" : ""}`}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           {selectedIds.size > 0 && (
             <>
               <span className="text-xs text-muted-foreground">{selectedIds.size} selecionada(s)</span>
@@ -604,7 +604,11 @@ export const CompaniesView = () => {
             {isExporting ? "Exportando..." : "Exportar CSV"}
           </Button>
           {canCreate && <ImportCompaniesDialog />}
-          {canCreate && <AddCompanyDialog />}
+          {canCreate && (
+            <div className="order-first sm:order-none">
+              <AddCompanyDialog />
+            </div>
+          )}
         </div>
       </div>
 
@@ -624,7 +628,7 @@ export const CompaniesView = () => {
           contagens={facetas}
         />
 
-        <div className="flex-1 space-y-3">
+        <div className="min-w-0 flex-1 space-y-3">
           <LifecycleFunnel
             contagens={facetas?.estagios}
             selected={filters.selectedStages}

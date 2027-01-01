@@ -147,7 +147,7 @@ const Index = () => {
       <CommandPalette onNavigate={handleNav} recentViews={recentViews} />
       <KeyboardShortcutsDialog />
       <OnboardingTour />
-      <ChecklistPrimeirosPassos onNavigate={handleNav} />
+      <ChecklistPrimeirosPassos onNavigate={handleNav} viewAtiva={activeView} />
       <BoasVindasMembro onNavigate={handleNav} />
 
       {/* Unsaved changes dialog é gerenciado globalmente no App.tsx */}
@@ -232,7 +232,7 @@ const Index = () => {
 
         <main
           id="main-content"
-          className="p-4 lg:p-6 pb-24 lg:pb-6"
+          className="p-4 lg:p-6 pb-[calc(6rem+env(safe-area-inset-bottom,0px))] lg:pb-6"
           role="main"
           aria-label={currentLabel}
         >

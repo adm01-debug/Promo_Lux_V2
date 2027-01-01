@@ -383,7 +383,7 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="sm:max-w-[640px] max-h-[85dvh] flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Pencil className="h-5 w-5 text-primary" />
@@ -405,7 +405,7 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
             </div>
           </div>
         )}
-        <div className="grid grid-cols-2 gap-4 mt-2">
+        <div className="grid grid-cols-2 gap-4 mt-2 flex-1 min-h-0 overflow-y-auto -mx-1 px-1 py-1">
           <div className="col-span-2 sm:col-span-1">
             <Label htmlFor="editar-empresa-nome">Nome *</Label>
             <Input id="editar-empresa-nome" disabled={locked} value={name} onChange={(e) => { setName(e.target.value); markDirty(); clearError("name"); }} className={`mt-1 ${fieldErrors.name ? "border-destructive" : ""}`} />
@@ -494,10 +494,13 @@ export const EditCompanyDialog = ({ company, open, onOpenChange }: EditCompanyDi
             <FieldError message={fieldErrors.description} />
           </div>
         </div>
-        <Button className="w-full mt-4 gap-2" onClick={handleSave} disabled={saving || locked}>
-          {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-          {saving ? "Salvando..." : locked ? "Edição bloqueada" : "Salvar Alterações"}
-        </Button>
+        <div className="flex justify-end gap-2">
+          <Button variant="outline" onClick={() => handleOpenChange(false)}>Cancelar</Button>
+          <Button className="gap-2" onClick={handleSave} disabled={saving || locked}>
+            {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+            {saving ? "Salvando..." : locked ? "Edição bloqueada" : "Salvar Alterações"}
+          </Button>
+        </div>
       </DialogContent>
     </Dialog>
   );

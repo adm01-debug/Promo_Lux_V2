@@ -1,24 +1,49 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { CheckCircle2, ChevronDown, ChevronUp, Circle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useChecklistPrimeirosPassos } from "@/hooks/useChecklistPrimeirosPassos";
 import type { View } from "@/hooks/useNavigationHistory";
+import { cn } from "@/lib/utils";
 
 const CHAVE_DISPENSA = "lux-checklist-primeiros-passos-dispensado";
+const CHAVE_RECOLHIDO = "lux-checklist-primeiros-passos-recolhido";
+// Mesmo limite em que a barra inferior aparece (lg).
+const TELA_ESTREITA = "(max-width: 1023px)";
+
+const assinarLargura = (avisar: () => void) => {
+  const mql = window.matchMedia(TELA_ESTREITA);
+  mql.addEventListener("change", avisar);
+  return () => mql.removeEventListener("change", avisar);
+};
+const lerTelaEstreita = () => window.matchMedia(TELA_ESTREITA).matches;
 
 interface ChecklistPrimeirosPassosProps {
   onNavigate: (view: View) => void;
+  viewAtiva?: View;
 }
 
 /**
  * Checklist de primeiros passos medido por contagem real na organização ativa.
  * Fica fora do fluxo da página (canto inferior direito) para não competir com o
  * conteúdo; recolhe para uma pílula e some sozinho quando todos os passos
- * estão feitos.
+ * estão feitos. Em tela estreita e no Agente IA começa recolhido, para não
+ * cobrir o campo de mensagem.
  */
-export const ChecklistPrimeirosPassos = ({ onNavigate }: ChecklistPrimeirosPassosProps) => {
+export const ChecklistPrimeirosPassos = ({ onNavigate, viewAtiva }: ChecklistPrimeirosPassosProps) => {
   const { data: passos, isLoading, isError } = useChecklistPrimeirosPassos();
-  const [recolhido, setRecolhido] = useState(false);
+  const telaEstreita = useSyncExternalStore(assinarLargura, lerTelaEstreita, () => false);
+  const noAgente = viewAtiva === "ai-agent";
+  const [escolheuRecolher, setEscolheuRecolher] = useState(
+    () => typeof window !== "undefined" && localStorage.getItem(CHAVE_RECOLHIDO) === "true",
+  );
+  // Abrir a pílula vale só para a tela atual: ao trocar de tela volta ao padrão.
+  const [abertoPeloUsuario, setAbertoPeloUsuario] = useState(false);
+  const [telaAnterior, setTelaAnterior] = useState(viewAtiva);
+  if (telaAnterior !== viewAtiva) {
+    setTelaAnterior(viewAtiva);
+    setAbertoPeloUsuario(false);
+  }
+  const recolhido = !abertoPeloUsuario && (escolheuRecolher || telaEstreita || noAgente);
   const [dispensado, setDispensado] = useState(
     () => typeof window !== "undefined" && localStorage.getItem(CHAVE_DISPENSA) === "true",
   );
@@ -33,17 +58,36 @@ export const ChecklistPrimeirosPassos = ({ onNavigate }: ChecklistPrimeirosPasso
     setDispensado(true);
   }, []);
 
+  const recolher = () => {
+    localStorage.setItem(CHAVE_RECOLHIDO, "true");
+    setEscolheuRecolher(true);
+    setAbertoPeloUsuario(false);
+  };
+
+  const expandir = () => {
+    localStorage.removeItem(CHAVE_RECOLHIDO);
+    setEscolheuRecolher(false);
+    setAbertoPeloUsuario(true);
+  };
+
   if (isLoading || isError || dispensado || completo || !passos || total === 0) return null;
 
   return (
-    <div className="fixed bottom-20 right-3 z-40 w-[19rem] max-w-[calc(100vw-1.5rem)] md:bottom-6 md:right-6">
+    <div
+      className={cn(
+        "fixed right-3 z-40 max-w-[calc(100vw-1.5rem)] md:right-6",
+        // No Agente IA fica acima da linha do campo de mensagem.
+        noAgente ? "bottom-40" : "bottom-20 lg:bottom-6",
+        !recolhido && "w-[19rem]",
+      )}
+    >
       {recolhido ? (
         <Button
           type="button"
           size="sm"
           variant="secondary"
-          className="ml-auto flex h-9 items-center gap-2 rounded-full border border-border/60 shadow-lg"
-          onClick={() => setRecolhido(false)}
+          className="flex h-9 items-center gap-2 rounded-full border border-border/60 shadow-lg"
+          onClick={expandir}
         >
           <CheckCircle2 className="h-4 w-4 text-primary" />
           <span className="text-xs">
@@ -63,7 +107,7 @@ export const ChecklistPrimeirosPassos = ({ onNavigate }: ChecklistPrimeirosPasso
             <div className="flex items-center gap-1">
               <button
                 type="button"
-                onClick={() => setRecolhido(true)}
+                onClick={recolher}
                 className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
                 aria-label="Recolher checklist"
               >

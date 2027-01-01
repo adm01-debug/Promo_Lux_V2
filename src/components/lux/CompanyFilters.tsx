@@ -1,5 +1,4 @@
 import { useState, useMemo, forwardRef } from "react";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { Tag, Search, MapPin, Filter, X, ChevronDown, ChevronUp, Star, GitBranch } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
@@ -148,7 +147,6 @@ export const CompanyFilters = ({
   onToggleFavorites,
   onToggleMissingCnpj,
 }: CompanyFiltersProps) => {
-  const isMobile = useIsMobile();
   const [mobileExpanded, setMobileExpanded] = useState(false);
   const totalActiveFilters =
     filters.selectedSectors.size +
@@ -305,7 +303,7 @@ export const CompanyFilters = ({
         <div className="flex items-center justify-between mb-3">
           <button
             className="text-xs font-semibold text-foreground flex items-center gap-1.5 lg:cursor-default"
-            onClick={() => isMobile && setMobileExpanded(!mobileExpanded)}
+            onClick={() => setMobileExpanded(!mobileExpanded)}
           >
             <Filter className="h-3.5 w-3.5 text-primary" /> Filtros
             {totalActiveFilters > 0 && (
@@ -313,9 +311,7 @@ export const CompanyFilters = ({
                 {totalActiveFilters}
               </span>
             )}
-            {isMobile && (
-              mobileExpanded ? <ChevronUp className="h-3.5 w-3.5 text-muted-foreground" /> : <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
-            )}
+            {mobileExpanded ? <ChevronUp className="h-3.5 w-3.5 text-muted-foreground lg:hidden" /> : <ChevronDown className="h-3.5 w-3.5 text-muted-foreground lg:hidden" />}
           </button>
           {totalActiveFilters > 0 && (
             <button onClick={onClearAll} className="text-[10px] text-primary hover:underline flex items-center gap-0.5">
@@ -324,12 +320,12 @@ export const CompanyFilters = ({
           )}
         </div>
 
-        {/* Desktop: always show. Mobile: collapsible */}
+        {/* A partir de 1024 px: sempre visível. Abaixo disso: recolhível */}
         <div className="hidden lg:block">
           {filterContent}
         </div>
         <AnimatePresence>
-          {isMobile && mobileExpanded && (
+          {mobileExpanded && (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}

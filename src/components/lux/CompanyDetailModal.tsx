@@ -244,7 +244,7 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0,
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl bg-card border-border/50 p-0 gap-0 max-h-[90vh] flex flex-col">
+      <DialogContent className="max-w-4xl bg-card border-border/50 p-0 gap-0 max-h-[90vh] flex flex-col">
 
         {/* Header */}
         <div className="p-6 pb-4 flex-shrink-0">
@@ -354,7 +354,7 @@ export const CompanyDetailModal = ({ company, open, onOpenChange, demoIndex = 0,
 
         {/* Tabbed content */}
         <Tabs defaultValue="signals" className="flex-1 flex flex-col min-h-0">
-          <TabsList className="w-full justify-start rounded-none border-b border-border/30 bg-transparent px-6 h-10 flex-shrink-0">
+          <TabsList className="w-full justify-start overflow-x-auto [&>*]:shrink-0 rounded-none border-b border-border/30 bg-transparent px-6 h-auto min-h-10 flex-shrink-0">
             <TabsTrigger value="signals" className="text-xs data-[state=active]:bg-primary/10 data-[state=active]:text-primary rounded-md gap-1.5">
               <Radar className="h-3 w-3" /> Sinais ({signals.length})
             </TabsTrigger>

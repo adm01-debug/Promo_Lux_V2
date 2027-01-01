@@ -332,7 +332,7 @@ export const JobDetailsSheet = ({ jobId, runId, open, onOpenChange }: JobDetails
 
         <Tabs defaultValue="overview" className="flex-1 flex flex-col overflow-hidden">
           <div className="px-6 border-b border-border/50 bg-secondary/5 flex items-center justify-between">
-            <TabsList className="bg-transparent h-12 justify-start gap-6 p-0">
+            <TabsList className="bg-transparent h-14 -m-1 justify-start gap-2 p-1 sm:gap-6">
               <TabsTrigger value="overview" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none h-full px-0 text-sm gap-2">
                 <Activity className="h-4 w-4" /> Visão Geral
               </TabsTrigger>
