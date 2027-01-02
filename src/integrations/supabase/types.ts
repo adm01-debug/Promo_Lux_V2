@@ -468,6 +468,45 @@ export type Database = {
         }
         Relationships: []
       }
+      arquivo_de_comandos: {
+        Row: {
+          arquivado_em: string
+          comando: string
+          comando_md5: string
+        }
+        Insert: {
+          arquivado_em?: string
+          comando: string
+          comando_md5: string
+        }
+        Update: {
+          arquivado_em?: string
+          comando?: string
+          comando_md5?: string
+        }
+        Relationships: []
+      }
+      arquivo_de_linhas: {
+        Row: {
+          arquivado_em: string
+          id: number
+          linha: Json
+          tabela: string
+        }
+        Insert: {
+          arquivado_em?: string
+          id?: never
+          linha: Json
+          tabela: string
+        }
+        Update: {
+          arquivado_em?: string
+          id?: never
+          linha?: Json
+          tabela?: string
+        }
+        Relationships: []
+      }
       audit_log_stream_deliveries: {
         Row: {
           created_at: string
