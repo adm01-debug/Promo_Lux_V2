@@ -19,6 +19,7 @@ vi.mock("@/hooks/use-toast", () => ({
   import.meta.env as unknown as Record<string, string>
 ).VITE_TELAS_EXPORTACAO_LIBERADAS = "";
 const { downloadCSV, sanitizeCell } = await import("@/lib/exportCSV");
+const { gmapsApi } = await import("@/lib/api/gmaps");
 
 const cliques: string[] = [];
 
@@ -68,4 +69,19 @@ describe("downloadCSV com a exportação desligada (E090)", () => {
     expect(sanitizeCell("=cmd|calc")).toBe("'=cmd|calc");
     expect(sanitizeCell(-5)).toBe("-5");
   });
+});
+
+describe("exportação do Google Maps com a exportação desligada (E090)", () => {
+  it.each(["csv", "json"] as const)(
+    "recusa %s sem buscar o arquivo",
+    async (formato) => {
+      const buscar = vi.fn();
+      vi.stubGlobal("fetch", buscar);
+      await expect(gmapsApi.exportJob("job-1", formato)).rejects.toThrow(
+        /desligada/,
+      );
+      expect(buscar).not.toHaveBeenCalled();
+      expect(cliques).toEqual([]);
+    },
+  );
 });
