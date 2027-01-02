@@ -12,6 +12,8 @@ const raiz = path.resolve(__dirname, "../..");
 const EXCECOES: Record<string, string> = {
   "e2e/lusha-flows.spec.ts":
     "entra no job E2E do ci.yml pela PR #851 (etapa E164)",
+  "e2e/oracle-decisor-flow.spec.ts":
+    "E090: exige Supabase real e usuario de teste (oracle-cookies-preflight busca no Vault, oracle-search-decisors chama o Lusha); sem E2E_TEST_EMAIL/E2E_TEST_PASSWORD o proprio teste se marca como skip, entao no job E2E do ci.yml (lista de specs autossuficientes) ele nunca exercitaria nada. Roda por npx playwright test e2e/oracle-decisor-flow.spec.ts com as credenciais",
 };
 
 const specs = fs
