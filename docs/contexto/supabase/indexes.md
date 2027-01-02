@@ -289,6 +289,8 @@ Uso e tamanho em `stats.md`.
 | public.incidents | idx_incidents_org | btree | organization_id, started_at | não | sim | `(deleted_at IS NULL)` |
 | public.incidents | idx_incidents_public | btree | started_at | não | sim | `(is_public AND (deleted_at IS NULL))` |
 | public.incidents | incidents_pkey | btree | id | sim | sim |  |
+| public.indicadores_360_chaves | indicadores_360_chaves_chave_hash_key | btree | chave_hash | sim | sim |  |
+| public.indicadores_360_chaves | indicadores_360_chaves_pkey | btree | id | sim | sim |  |
 | public.instagram_scrape_dead_letter | idx_ig_dlq_org_time | btree | organization_id, last_seen_at | não | sim |  |
 | public.instagram_scrape_dead_letter | instagram_scrape_dead_letter_pkey | btree | id | sim | sim |  |
 | public.instagram_scrape_queue | idx_ig_queue_config_hash_active | btree | organization_id, config_hash | sim | sim | `(status = ANY (ARRAY['queued'::text, 'running'::text]))` |
@@ -314,6 +316,7 @@ Uso e tamanho em `stats.md`.
 | public.ipc_config | idx_ipc_config_user_id | btree | user_id | não | sim |  |
 | public.ipc_config | ipc_config_pkey | btree | id | sim | sim |  |
 | public.ipc_config | ipc_config_um_ativo_por_org | btree | organization_id | sim | sim | `is_active` |
+| public.job_exports | idx_job_exports_arquivado | btree | created_at | não | sim | `(arquivado_em IS NOT NULL)` |
 | public.job_exports | idx_job_exports_expiravel | btree | created_at | não | sim | `(file_url IS NOT NULL)` |
 | public.job_exports | idx_job_exports_job | btree | job_id | não | sim |  |
 | public.job_exports | idx_job_exports_org | btree | organization_id | não | sim |  |

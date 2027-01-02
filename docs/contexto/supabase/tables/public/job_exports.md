@@ -26,6 +26,9 @@
 | 6 | `status` | `text` | sim | `'pending'::text` |  |  |
 | 7 | `file_url` | `text` | sim |  |  | Caminho do CSV no bucket privado job-exports. So aceita o caminho canonico da propria linha (<user_id>/<job_id>/<id>.csv): sem isso daria para apontar para o arquivo de outra empresa (A-006). |
 | 8 | `created_at` | `timestamp with time zone` | sim | `now()` |  |  |
+| 9 | `arquivado_em` | `timestamp with time zone` | sim |  |  | E090: momento em que o CSV foi copiado para o bucket frio job-exports-arquivo, antes do expurgo. NULL = nunca arquivado (ou nunca expurgado). |
+| 10 | `arquivo_bytes` | `bigint` | sim |  |  | E090: tamanho em bytes do objeto arquivado no bucket frio. |
+| 11 | `arquivo_objeto` | `text` | sim |  |  | E090: caminho do objeto dentro de job-exports-arquivo (mesmo nome do objeto ativo). |
 
 
 ## Constraints
@@ -44,6 +47,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_job_exports_arquivado | btree | created_at | não | sim | `(arquivado_em IS NOT NULL)` | `CREATE INDEX idx_job_exports_arquivado ON public.job_exports USING btree (created_at) WHERE (arquivado_em IS NOT NULL)` |
 | idx_job_exports_expiravel | btree | created_at | não | sim | `(file_url IS NOT NULL)` | `CREATE INDEX idx_job_exports_expiravel ON public.job_exports USING btree (created_at) WHERE (file_url IS NOT NULL)` |
 | idx_job_exports_job | btree | job_id | não | sim |  | `CREATE INDEX idx_job_exports_job ON public.job_exports USING btree (job_id)` |
 | idx_job_exports_org | btree | organization_id | não | sim |  | `CREATE INDEX idx_job_exports_org ON public.job_exports USING btree (organization_id)` |

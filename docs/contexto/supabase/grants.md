@@ -284,6 +284,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.incidents | ci_guards_ro | SELECT |
 | public.incidents | mcp_leitor | SELECT |
 | public.incidents | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.indicadores_360_chaves | ci_guards_ro | SELECT |
+| public.indicadores_360_chaves | mcp_leitor | SELECT |
+| public.indicadores_360_chaves | service_role | SELECT |
 | public.instagram_scrape_dead_letter | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.instagram_scrape_dead_letter | ci_guards_ro | SELECT |
 | public.instagram_scrape_dead_letter | mcp_leitor | SELECT |
@@ -964,6 +967,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.herda_soft_delete_da_empresa() | service_role | EXECUTE |
 | public.increment_version() | authenticated | EXECUTE |
 | public.increment_version() | service_role | EXECUTE |
+| public.indicadores_360_lux(p_chave text) | anon | EXECUTE |
+| public.indicadores_360_lux(p_chave text) | authenticated | EXECUTE |
+| public.indicadores_360_lux(p_chave text) | service_role | EXECUTE |
 | public.ip_blocked_org(_user_id uuid) | service_role | EXECUTE |
 | public.ip_in_cidr(_ip text, _cidr text) | authenticated | EXECUTE |
 | public.ip_in_cidr(_ip text, _cidr text) | service_role | EXECUTE |

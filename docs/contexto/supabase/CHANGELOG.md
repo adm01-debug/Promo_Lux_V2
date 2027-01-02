@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 00:27 UTC
+
+- **colunas** adicionado (10): `public.indicadores_360_chaves.ativo`, `public.indicadores_360_chaves.chave_hash`, `public.indicadores_360_chaves.criado_em`, `public.indicadores_360_chaves.empresa_id`, `public.indicadores_360_chaves.expira_em`, `public.indicadores_360_chaves.id`, `public.indicadores_360_chaves.nome`, `public.job_exports.arquivado_em`, `public.job_exports.arquivo_bytes`, `public.job_exports.arquivo_objeto`
+- **constraints** adicionado (2): `public.indicadores_360_chaves.indicadores_360_chaves_chave_hash_key`, `public.indicadores_360_chaves.indicadores_360_chaves_pkey`
+- **functions** adicionado (1): `public.indicadores_360_lux(p_chave text)`
+- **grants** adicionado (3): `public.indicadores_360_chaves:ci_guards_ro`, `public.indicadores_360_chaves:mcp_leitor`, `public.indicadores_360_chaves:service_role`
+- **grants de funcoes** adicionado (3): `public.indicadores_360_lux(p_chave text):anon`, `public.indicadores_360_lux(p_chave text):authenticated`, `public.indicadores_360_lux(p_chave text):service_role`
+- **indexes** adicionado (3): `public.idx_job_exports_arquivado`, `public.indicadores_360_chaves_chave_hash_key`, `public.indicadores_360_chaves_pkey`
+- **lints** adicionado (2): `rls_no_policies:public.indicadores_360_chaves`, `rpc_anon_executable:public.indicadores_360_lux(p_chave text)`
+- **migrations** adicionado (2): `20261231210000_porta_indicadores_360_lux`, `20261231230000_nada_apagado_sem_arquivar_e090`
+- **storage buckets** adicionado (1): `job-exports-arquivo`
+- **tabelas** adicionado (1): `public.indicadores_360_chaves`
+
 ## 2027-01-01 02:18 UTC
 
 - **functions** alterado (1): `public.organizacao_para_aviso(_user_id uuid)`

@@ -11078,6 +11078,97 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chave_hash",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "expira_em",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "instagram_scrape_dead_letter",
         "type": "uuid"
       },
@@ -12055,6 +12146,45 @@
         "schema": "public",
         "table": "job_exports",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "E090: momento em que o CSV foi copiado para o bucket frio job-exports-arquivo, antes do expurgo. NULL = nunca arquivado (ou nunca expurgado).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_em",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "job_exports",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "E090: tamanho em bytes do objeto arquivado no bucket frio.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivo_bytes",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "job_exports",
+        "type": "bigint"
+      },
+      {
+        "comment": "E090: caminho do objeto dentro de job-exports-arquivo (mesmo nome do objeto ativo).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivo_objeto",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "job_exports",
+        "type": "text"
       },
       {
         "comment": null,
@@ -30497,6 +30627,40 @@
       },
       {
         "columns": [
+          "chave_hash"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (chave_hash)",
+        "name": "indicadores_360_chaves_chave_hash_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "indicadores_360_chaves_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "organization_id"
         ],
         "deferrable": false,
@@ -44407,6 +44571,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_chave text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Porta indicadores-360 do Promo_Lux_V2 (E325): GET somente-leitura; chave sha256 em indicadores_360_chaves; devolve indicadores ja calculados no contrato do Promo 360.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "a32c9df9529070ab",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "indicadores_360_lux",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "_user_id uuid",
         "callers": {
           "code": [
@@ -54077,6 +54271,27 @@
           "schema": "public"
         },
         {
+          "arguments": "p_chave text",
+          "function_name": "indicadores_360_lux",
+          "grantee": "anon",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "p_chave text",
+          "function_name": "indicadores_360_lux",
+          "grantee": "authenticated",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "p_chave text",
+          "function_name": "indicadores_360_lux",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
           "arguments": "_user_id uuid",
           "function_name": "ip_blocked_org",
           "grantee": "service_role",
@@ -57581,6 +57796,24 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "incidents"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "indicadores_360_chaves"
+        },
+        {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "indicadores_360_chaves"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "indicadores_360_chaves"
         },
         {
           "grantee": "authenticated",
@@ -64051,6 +64284,34 @@
       },
       {
         "columns": [
+          "chave_hash"
+        ],
+        "definition": "CREATE UNIQUE INDEX indicadores_360_chaves_chave_hash_key ON public.indicadores_360_chaves USING btree (chave_hash)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "indicadores_360_chaves_chave_hash_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "indicadores_360_chaves"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX indicadores_360_chaves_pkey ON public.indicadores_360_chaves USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "indicadores_360_chaves_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "indicadores_360_chaves"
+      },
+      {
+        "columns": [
           "organization_id",
           "last_seen_at"
         ],
@@ -64409,6 +64670,20 @@
         "predicate": "is_active",
         "schema": "public",
         "table": "ipc_config"
+      },
+      {
+        "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_job_exports_arquivado ON public.job_exports USING btree (created_at) WHERE (arquivado_em IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_job_exports_arquivado",
+        "predicate": "(arquivado_em IS NOT NULL)",
+        "schema": "public",
+        "table": "job_exports"
       },
       {
         "columns": [
@@ -69075,6 +69350,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.indicadores_360_chaves",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.oauth_state_nonces",
         "severity": "MÉDIA"
       },
@@ -70942,6 +71223,12 @@
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.get_survey_by_token(_token text)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.indicadores_360_lux(p_chave text)",
         "severity": "INFO"
       },
       {
@@ -73928,6 +74215,18 @@
         "statements": 21,
         "statements_sha": "43154307cb12a741",
         "version": "20261231070000"
+      },
+      {
+        "name": "porta_indicadores_360_lux",
+        "statements": 9,
+        "statements_sha": "6adeb3e98760ef57",
+        "version": "20261231210000"
+      },
+      {
+        "name": "nada_apagado_sem_arquivar_e090",
+        "statements": 8,
+        "statements_sha": "731db087f6690c90",
+        "version": "20261231230000"
       }
     ],
     "policies": [
@@ -80134,6 +80433,16 @@
         "id": "job-exports",
         "name": "job-exports",
         "public": false
+      },
+      {
+        "allowed_mime_types": [
+          "text/csv"
+        ],
+        "created_at": "2027-01-01T23:34:52.625351+00:00",
+        "file_size_limit": 52428800,
+        "id": "job-exports-arquivo",
+        "name": "job-exports-arquivo",
+        "public": false
       }
     ],
     "tables": [
@@ -81163,6 +81472,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "incidents",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "indicadores_360_chaves",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

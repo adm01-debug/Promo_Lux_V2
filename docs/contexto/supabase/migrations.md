@@ -542,3 +542,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229190000 | [erro_da_edge_no_painel_e156](migrations/20261229190000_erro_da_edge_no_painel_e156.sql) | 8 |
 | 20261231063036 | [empresa_dona_obrigatoria_a024](migrations/20261231063036_empresa_dona_obrigatoria_a024.sql) | 13 |
 | 20261231070000 | [gravacao_sem_empresa_nao_falha_calada_a024](migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql) | 21 |
+| 20261231210000 | [porta_indicadores_360_lux](migrations/20261231210000_porta_indicadores_360_lux.sql) | 9 |
+| 20261231230000 | [nada_apagado_sem_arquivar_e090](migrations/20261231230000_nada_apagado_sem_arquivar_e090.sql) | 8 |
