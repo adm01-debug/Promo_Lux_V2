@@ -17,6 +17,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.api_request_logs](tables/public/api_request_logs.md) | table | sim | 2 | 16 | não | Registro de cada chamada a API publica (rota, status, duracao, IP e mensagem de erro interna) para auditoria e cobranca. |
 | [public.apollo_rate_state](tables/public/apollo_rate_state.md) | table | sim | 1 | 10 | não | Controle de ritmo das chamadas ao Apollo por minuto e por dia, incluindo bloqueio temporario apos erro. |
 | [public.apollo_search_cache](tables/public/apollo_search_cache.md) | table | sim | 1 | 8 | não | Cache de busca por dominio no Apollo, com validade e contagem de acertos. |
+| [public.arquivo_de_comandos](tables/public/arquivo_de_comandos.md) | table | sim | 1 | 3 | não |  |
+| [public.arquivo_de_linhas](tables/public/arquivo_de_linhas.md) | table | sim | 1 | 4 | não |  |
 | [public.audit_log_stream_deliveries](tables/public/audit_log_stream_deliveries.md) | table | sim | 1 | 11 | não | Uma linha por entrega do stream (periodo enviado, quantidade, status HTTP e erro). |
 | [public.audit_log_streams](tables/public/audit_log_streams.md) | table | sim | 1 | 18 | não | Destinos SIEM por organizacao: URL, formato e filtros do stream de audit log. Segredo cifrado, leitura so admin. |
 | [public.audit_logs](tables/public/audit_logs.md) | table | sim | 4 | 11 | não | Trilha de auditoria: quem mudou o que, com o antes e o depois. So insere — nao aceita alteracao nem exclusao. |

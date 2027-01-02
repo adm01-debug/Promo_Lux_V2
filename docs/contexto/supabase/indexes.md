@@ -38,6 +38,9 @@ Uso e tamanho em `stats.md`.
 | public.apollo_search_cache | apollo_search_cache_domain_idx | btree | domain | não | sim |  |
 | public.apollo_search_cache | apollo_search_cache_expires_idx | btree | expires_at | não | sim |  |
 | public.apollo_search_cache | apollo_search_cache_pkey | btree | cache_key | sim | sim |  |
+| public.arquivo_de_comandos | arquivo_de_comandos_pkey | btree | comando_md5 | sim | sim |  |
+| public.arquivo_de_linhas | arquivo_de_linhas_pkey | btree | id | sim | sim |  |
+| public.arquivo_de_linhas | arquivo_de_linhas_tabela_idx | btree | tabela, arquivado_em | não | sim |  |
 | public.audit_log_stream_deliveries | audit_log_stream_deliveries_pkey | btree | id | sim | sim |  |
 | public.audit_log_stream_deliveries | idx_audit_log_stream_deliveries_org | btree | organization_id, created_at | não | sim |  |
 | public.audit_log_stream_deliveries | idx_audit_log_stream_deliveries_stream | btree | stream_id, created_at | não | sim |  |

@@ -62,6 +62,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| arquivar_antes_de_sumir | AFTER | DELETE | STATEMENT | enabled | public.arquivar_linhas_apagadas |
 | trg_org_function_rate_limits_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

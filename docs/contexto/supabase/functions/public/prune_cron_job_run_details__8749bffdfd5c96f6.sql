@@ -23,13 +23,26 @@ begin
   end if;
 
   loop
-    delete from cron.job_run_details
-    where runid in (
-      select runid
-      from cron.job_run_details
-      where start_time < now() - make_interval(days => _retention_days)
-      limit _batch
-    );
+    with apagadas as (
+      delete from cron.job_run_details
+      where runid in (
+        select runid
+        from cron.job_run_details
+        where start_time < now() - make_interval(days => _retention_days)
+        limit _batch
+      )
+      returning *
+    ),
+    comandos as (
+      insert into public.arquivo_de_comandos (comando_md5, comando)
+      select distinct md5(a.command), a.command from apagadas a where a.command is not null
+      on conflict (comando_md5) do nothing
+    )
+    insert into public.arquivo_de_linhas (tabela, linha)
+    select 'cron.job_run_details',
+           (to_jsonb(a) - 'command') || jsonb_build_object('comando_md5', md5(a.command))
+    from apagadas a;
+
     get diagnostics v_batch = row_count;
     v_total := v_total + v_batch;
     exit when v_batch < _batch;

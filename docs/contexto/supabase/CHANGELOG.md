@@ -2,6 +2,21 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 11:09 UTC
+
+- **colunas** adicionado (7): `public.arquivo_de_comandos.arquivado_em`, `public.arquivo_de_comandos.comando`, `public.arquivo_de_comandos.comando_md5`, `public.arquivo_de_linhas.arquivado_em`, `public.arquivo_de_linhas.id`, `public.arquivo_de_linhas.linha`, `public.arquivo_de_linhas.tabela`
+- **constraints** adicionado (2): `public.arquivo_de_comandos.arquivo_de_comandos_pkey`, `public.arquivo_de_linhas.arquivo_de_linhas_pkey`
+- **cron jobs** alterado (1): `171:daily-rate-limit-retention`
+- **functions** adicionado (1): `public.arquivar_linhas_apagadas()`
+- **functions** alterado (4): `public.archive_cron_http_results()`, `public.has_role(_user_id uuid, _role app_role)`, `public.prune_auth_rate_limits()`, `public.prune_cron_job_run_details(_retention_days integer, _batch integer)`
+- **grants** adicionado (6): `public.arquivo_de_comandos:ci_guards_ro`, `public.arquivo_de_comandos:mcp_leitor`, `public.arquivo_de_comandos:service_role`, `public.arquivo_de_linhas:ci_guards_ro`, `public.arquivo_de_linhas:mcp_leitor`, `public.arquivo_de_linhas:service_role`
+- **grants de funcoes** adicionado (1): `public.arquivar_linhas_apagadas():service_role`
+- **indexes** adicionado (3): `public.arquivo_de_comandos_pkey`, `public.arquivo_de_linhas_pkey`, `public.arquivo_de_linhas_tabela_idx`
+- **migrations** adicionado (1): `20270102010000_limpezas_guardam_copia_e090`
+- **policies (RLS)** adicionado (2): `public.arquivo_de_comandos.arquivo_de_comandos_leitura_servico`, `public.arquivo_de_linhas.arquivo_de_linhas_leitura_servico`
+- **tabelas** adicionado (2): `public.arquivo_de_comandos`, `public.arquivo_de_linhas`
+- **triggers** adicionado (12): `public.api_org_rate_limits.arquivar_antes_de_sumir`, `public.api_rate_limits.arquivar_antes_de_sumir`, `public.apollo_search_cache.arquivar_antes_de_sumir`, `public.auth_rate_limits.arquivar_antes_de_sumir`, `public.cron_http_archive.arquivar_antes_de_sumir`, `public.cron_http_pedidos.arquivar_antes_de_sumir`, `public.deal_task_calendar_links.arquivar_antes_de_sumir`, `public.idempotency_keys.arquivar_antes_de_sumir`, `public.oauth_state_nonces.arquivar_antes_de_sumir`, `public.oracle_rate_limits.arquivar_antes_de_sumir`, `public.org_function_rate_limits.arquivar_antes_de_sumir`, `public.push_subscriptions.arquivar_antes_de_sumir`
+
 ## 2027-01-02 00:27 UTC
 
 - **colunas** adicionado (10): `public.indicadores_360_chaves.ativo`, `public.indicadores_360_chaves.chave_hash`, `public.indicadores_360_chaves.criado_em`, `public.indicadores_360_chaves.empresa_id`, `public.indicadores_360_chaves.expira_em`, `public.indicadores_360_chaves.id`, `public.indicadores_360_chaves.nome`, `public.job_exports.arquivado_em`, `public.job_exports.arquivo_bytes`, `public.job_exports.arquivo_objeto`

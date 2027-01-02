@@ -32,6 +32,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.api_request_logs | Service manage api_request_logs | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.apollo_rate_state | apollo_rate_service_all | ALL | PERMISSIVE | service_role | `true` | `true` |
 | public.apollo_search_cache | apollo_cache_service_all | ALL | PERMISSIVE | service_role | `true` | `true` |
+| public.arquivo_de_comandos | arquivo_de_comandos_leitura_servico | SELECT | PERMISSIVE | service_role | `true` |  |
+| public.arquivo_de_linhas | arquivo_de_linhas_leitura_servico | SELECT | PERMISSIVE | service_role | `true` |  |
 | public.audit_log_stream_deliveries | Admins view audit stream deliveries | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.audit_log_streams | Admins view audit streams | SELECT | PERMISSIVE | authenticated | `has_org_role(organization_id, auth.uid(), 'admin'::app_role)` |  |
 | public.audit_logs | Actor view own orgless audit logs | SELECT | PERMISSIVE | authenticated | `((organization_id IS NULL) AND (actor_id = ( SELECT auth.uid() AS uid)))` |  |

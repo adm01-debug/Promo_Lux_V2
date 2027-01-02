@@ -1476,6 +1476,97 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "comando_md5",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "arquivo_de_comandos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "comando",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "arquivo_de_comandos",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_em",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "arquivo_de_comandos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": "a",
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "arquivo_de_linhas",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tabela",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "arquivo_de_linhas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "linha",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "arquivo_de_linhas",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_em",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "arquivo_de_linhas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -26659,6 +26750,40 @@
       },
       {
         "columns": [
+          "comando_md5"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (comando_md5)",
+        "name": "arquivo_de_comandos_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "arquivo_de_comandos",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "arquivo_de_linhas_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "arquivo_de_linhas",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "organization_id"
         ],
         "deferrable": false,
@@ -36823,7 +36948,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\nSELECT public.prune_auth_rate_limits();\n        SELECT public.prune_rate_limit_windows(7);\n",
           "database": "postgres",
           "jobid": 171,
@@ -38177,6 +38302,10 @@
               "hits": 2
             },
             {
+              "file": "scripts/sql/check-limpezas-arquivam.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261125123000_cron_http_archive_7dias.sql",
               "hits": 1
             },
@@ -38185,7 +38314,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "131:cron-http-archive-10min"
           ],
@@ -38208,6 +38337,54 @@
         "name": "archive_cron_http_results",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.api_org_rate_limits.arquivar_antes_de_sumir",
+            "public.api_rate_limits.arquivar_antes_de_sumir",
+            "public.apollo_search_cache.arquivar_antes_de_sumir",
+            "public.auth_rate_limits.arquivar_antes_de_sumir",
+            "public.cron_http_archive.arquivar_antes_de_sumir",
+            "public.cron_http_pedidos.arquivar_antes_de_sumir",
+            "public.deal_task_calendar_links.arquivar_antes_de_sumir",
+            "public.idempotency_keys.arquivar_antes_de_sumir",
+            "public.oauth_state_nonces.arquivar_antes_de_sumir",
+            "public.oracle_rate_limits.arquivar_antes_de_sumir",
+            "public.org_function_rate_limits.arquivar_antes_de_sumir",
+            "public.push_subscriptions.arquivar_antes_de_sumir"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "b912e14981eb7ddd",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "arquivar_linhas_apagadas",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -44397,7 +44574,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 71,
+          "code_total_files": 72,
           "cron": [],
           "db": [
             "public.admin_apagar_novidade",
@@ -47722,6 +47899,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-limpezas-arquivam.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260712112638_42e21fe1-53f4-4a40-98e2-d60931b3ab61.sql",
               "hits": 1
             },
@@ -47738,7 +47919,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [
             "171:daily-rate-limit-retention"
           ],
@@ -47928,6 +48109,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/sql/check-limpezas-arquivam.sql",
+              "hits": 3
+            },
+            {
               "file": "supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql",
               "hits": 1
             },
@@ -47940,7 +48125,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "71:prune-cron-job-run-details-daily"
           ],
@@ -47953,7 +48138,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b1c7eca223da1445",
+        "definition_sha": "644d5c03be04a8f8",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52844,6 +53029,13 @@
         },
         {
           "arguments": "",
+          "function_name": "arquivar_linhas_apagadas",
+          "grantee": "service_role",
+          "privileges": "EXECUTE",
+          "schema": "public"
+        },
+        {
+          "arguments": "",
           "function_name": "assert_service_or_admin",
           "grantee": "service_role",
           "privileges": "EXECUTE",
@@ -56128,6 +56320,12 @@
       ],
       "sequences": [
         {
+          "grantee": "authenticated",
+          "privileges": "USAGE, SELECT",
+          "schema": "public",
+          "sequence": "arquivo_de_linhas_id_seq"
+        },
+        {
           "grantee": "service_role",
           "privileges": "USAGE, SELECT",
           "schema": "public",
@@ -56398,6 +56596,42 @@
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "apollo_search_cache"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "arquivo_de_comandos"
+        },
+        {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "arquivo_de_comandos"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "arquivo_de_comandos"
+        },
+        {
+          "grantee": "ci_guards_ro",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "arquivo_de_linhas"
+        },
+        {
+          "grantee": "mcp_leitor",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "arquivo_de_linhas"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "arquivo_de_linhas"
         },
         {
           "grantee": "authenticated",
@@ -60662,6 +60896,49 @@
         "predicate": null,
         "schema": "public",
         "table": "apollo_search_cache"
+      },
+      {
+        "columns": [
+          "comando_md5"
+        ],
+        "definition": "CREATE UNIQUE INDEX arquivo_de_comandos_pkey ON public.arquivo_de_comandos USING btree (comando_md5)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "arquivo_de_comandos_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "arquivo_de_comandos"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX arquivo_de_linhas_pkey ON public.arquivo_de_linhas USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "arquivo_de_linhas_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "arquivo_de_linhas"
+      },
+      {
+        "columns": [
+          "tabela",
+          "arquivado_em"
+        ],
+        "definition": "CREATE INDEX arquivo_de_linhas_tabela_idx ON public.arquivo_de_linhas USING btree (tabela, arquivado_em)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "arquivo_de_linhas_tabela_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "arquivo_de_linhas"
       },
       {
         "columns": [
@@ -74227,6 +74504,12 @@
         "statements": 8,
         "statements_sha": "731db087f6690c90",
         "version": "20261231230000"
+      },
+      {
+        "name": "limpezas_guardam_copia_e090",
+        "statements": 17,
+        "statements_sha": "8dcd7e0bb924cb95",
+        "version": "20270102010000"
       }
     ],
     "policies": [
@@ -74553,6 +74836,30 @@
         "table": "apollo_search_cache",
         "using": "true",
         "with_check": "true"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "arquivo_de_comandos_leitura_servico",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "service_role"
+        ],
+        "schema": "public",
+        "table": "arquivo_de_comandos",
+        "using": "true",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "arquivo_de_linhas_leitura_servico",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "service_role"
+        ],
+        "schema": "public",
+        "table": "arquivo_de_linhas",
+        "using": "true",
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -80388,6 +80695,15 @@
         "cycle": false,
         "data_type": "bigint",
         "increment": 1,
+        "name": "arquivo_de_linhas_id_seq",
+        "owned_by": "public.arquivo_de_linhas.id",
+        "schema": "public",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
         "name": "public_api_event_stream_seq_seq",
         "owned_by": "public.public_api_event_stream.seq",
         "schema": "public",
@@ -80632,6 +80948,36 @@
         "is_partition": false,
         "kind": "table",
         "name": "apollo_search_cache",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "arquivo_de_comandos",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "arquivo_de_linhas",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -82877,6 +83223,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER arquivar_antes_de_sumir AFTER DELETE ON api_org_rate_limits REFERENCING OLD TABLE AS apagadas FOR EACH STATEMENT EXECUTE FUNCTION arquivar_linhas_apagadas()",
+        "events": "DELETE",
+        "function": "public.arquivar_linhas_apagadas",
+        "level": "STATEMENT",
+        "name": "arquivar_antes_de_sumir",
+        "schema": "public",
+        "status": "enabled",
+        "table": "api_org_rate_limits",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_api_org_rate_limits_updated_at BEFORE UPDATE ON api_org_rate_limits FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -82886,6 +83243,17 @@
         "status": "enabled",
         "table": "api_org_rate_limits",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER arquivar_antes_de_sumir AFTER DELETE ON api_rate_limits REFERENCING OLD TABLE AS apagadas FOR EACH STATEMENT EXECUTE FUNCTION arquivar_linhas_apagadas()",
+        "events": "DELETE",
+        "function": "public.arquivar_linhas_apagadas",
+        "level": "STATEMENT",
+        "name": "arquivar_antes_de_sumir",
+        "schema": "public",
+        "status": "enabled",
+        "table": "api_rate_limits",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_api_rate_limits_updated_at BEFORE UPDATE ON api_rate_limits FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
@@ -82908,6 +83276,17 @@
         "status": "enabled",
         "table": "api_request_logs",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER arquivar_antes_de_sumir AFTER DELETE ON apollo_search_cache REFERENCING OLD TABLE AS apagadas FOR EACH STATEMENT EXECUTE FUNCTION arquivar_linhas_apagadas()",
+        "events": "DELETE",
+        "function": "public.arquivar_linhas_apagadas",
+        "level": "STATEMENT",
+        "name": "arquivar_antes_de_sumir",
+        "schema": "public",
+        "status": "enabled",
+        "table": "apollo_search_cache",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_audit_audit_log_streams AFTER INSERT OR DELETE OR UPDATE ON audit_log_streams FOR EACH ROW EXECUTE FUNCTION log_audit_event_safe()",
@@ -82951,6 +83330,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "audit_logs",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER arquivar_antes_de_sumir AFTER DELETE ON auth_rate_limits REFERENCING OLD TABLE AS apagadas FOR EACH STATEMENT EXECUTE FUNCTION arquivar_linhas_apagadas()",
+        "events": "DELETE",
+        "function": "public.arquivar_linhas_apagadas",
+        "level": "STATEMENT",
+        "name": "arquivar_antes_de_sumir",
+        "schema": "public",
+        "status": "enabled",
+        "table": "auth_rate_limits",
         "timing": "AFTER"
       },
       {
@@ -83383,6 +83773,28 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER arquivar_antes_de_sumir AFTER DELETE ON cron_http_archive REFERENCING OLD TABLE AS apagadas FOR EACH STATEMENT EXECUTE FUNCTION arquivar_linhas_apagadas()",
+        "events": "DELETE",
+        "function": "public.arquivar_linhas_apagadas",
+        "level": "STATEMENT",
+        "name": "arquivar_antes_de_sumir",
+        "schema": "public",
+        "status": "enabled",
+        "table": "cron_http_archive",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER arquivar_antes_de_sumir AFTER DELETE ON cron_http_pedidos REFERENCING OLD TABLE AS apagadas FOR EACH STATEMENT EXECUTE FUNCTION arquivar_linhas_apagadas()",
+        "events": "DELETE",
+        "function": "public.arquivar_linhas_apagadas",
+        "level": "STATEMENT",
+        "name": "arquivar_antes_de_sumir",
+        "schema": "public",
+        "status": "enabled",
+        "table": "cron_http_pedidos",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_audit_dashboard_layouts AFTER INSERT OR DELETE OR UPDATE ON dashboard_layouts FOR EACH ROW EXECUTE FUNCTION log_audit_event_safe()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "public.log_audit_event_safe",
@@ -83480,6 +83892,17 @@
         "status": "enabled",
         "table": "deal_stages",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER arquivar_antes_de_sumir AFTER DELETE ON deal_task_calendar_links REFERENCING OLD TABLE AS apagadas FOR EACH STATEMENT EXECUTE FUNCTION arquivar_linhas_apagadas()",
+        "events": "DELETE",
+        "function": "public.arquivar_linhas_apagadas",
+        "level": "STATEMENT",
+        "name": "arquivar_antes_de_sumir",
+        "schema": "public",
+        "status": "enabled",
+        "table": "deal_task_calendar_links",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_dtc_links_updated BEFORE UPDATE ON deal_task_calendar_links FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
@@ -83810,6 +84233,17 @@
         "status": "enabled",
         "table": "feature_flags",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER arquivar_antes_de_sumir AFTER DELETE ON idempotency_keys REFERENCING OLD TABLE AS apagadas FOR EACH STATEMENT EXECUTE FUNCTION arquivar_linhas_apagadas()",
+        "events": "DELETE",
+        "function": "public.arquivar_linhas_apagadas",
+        "level": "STATEMENT",
+        "name": "arquivar_antes_de_sumir",
+        "schema": "public",
+        "status": "enabled",
+        "table": "idempotency_keys",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER guard_soft_delete_apenas_admin BEFORE UPDATE OF deleted_at ON incidents FOR EACH ROW EXECUTE FUNCTION guard_soft_delete_apenas_admin()",
@@ -84208,6 +84642,28 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER arquivar_antes_de_sumir AFTER DELETE ON oauth_state_nonces REFERENCING OLD TABLE AS apagadas FOR EACH STATEMENT EXECUTE FUNCTION arquivar_linhas_apagadas()",
+        "events": "DELETE",
+        "function": "public.arquivar_linhas_apagadas",
+        "level": "STATEMENT",
+        "name": "arquivar_antes_de_sumir",
+        "schema": "public",
+        "status": "enabled",
+        "table": "oauth_state_nonces",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER arquivar_antes_de_sumir AFTER DELETE ON oracle_rate_limits REFERENCING OLD TABLE AS apagadas FOR EACH STATEMENT EXECUTE FUNCTION arquivar_linhas_apagadas()",
+        "events": "DELETE",
+        "function": "public.arquivar_linhas_apagadas",
+        "level": "STATEMENT",
+        "name": "arquivar_antes_de_sumir",
+        "schema": "public",
+        "status": "enabled",
+        "table": "oracle_rate_limits",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_oracle_rate_limits_updated_at BEFORE UPDATE ON oracle_rate_limits FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -84239,6 +84695,17 @@
         "status": "enabled",
         "table": "org_credit_budgets",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER arquivar_antes_de_sumir AFTER DELETE ON org_function_rate_limits REFERENCING OLD TABLE AS apagadas FOR EACH STATEMENT EXECUTE FUNCTION arquivar_linhas_apagadas()",
+        "events": "DELETE",
+        "function": "public.arquivar_linhas_apagadas",
+        "level": "STATEMENT",
+        "name": "arquivar_antes_de_sumir",
+        "schema": "public",
+        "status": "enabled",
+        "table": "org_function_rate_limits",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_org_function_rate_limits_updated_at BEFORE UPDATE ON org_function_rate_limits FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
@@ -84492,6 +84959,17 @@
         "status": "enabled",
         "table": "profiles",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER arquivar_antes_de_sumir AFTER DELETE ON push_subscriptions REFERENCING OLD TABLE AS apagadas FOR EACH STATEMENT EXECUTE FUNCTION arquivar_linhas_apagadas()",
+        "events": "DELETE",
+        "function": "public.arquivar_linhas_apagadas",
+        "level": "STATEMENT",
+        "name": "arquivar_antes_de_sumir",
+        "schema": "public",
+        "status": "enabled",
+        "table": "push_subscriptions",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_audit_push_subscriptions AFTER INSERT OR DELETE OR UPDATE ON push_subscriptions FOR EACH ROW EXECUTE FUNCTION log_audit_event_safe()",

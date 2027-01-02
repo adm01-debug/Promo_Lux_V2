@@ -51,6 +51,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.apollo_search_cache | ci_guards_ro | SELECT |
 | public.apollo_search_cache | mcp_leitor | SELECT |
 | public.apollo_search_cache | service_role | DELETE, INSERT, SELECT, UPDATE |
+| public.arquivo_de_comandos | ci_guards_ro | SELECT |
+| public.arquivo_de_comandos | mcp_leitor | SELECT |
+| public.arquivo_de_comandos | service_role | SELECT |
+| public.arquivo_de_linhas | ci_guards_ro | SELECT |
+| public.arquivo_de_linhas | mcp_leitor | SELECT |
+| public.arquivo_de_linhas | service_role | SELECT |
 | public.audit_log_stream_deliveries | authenticated | SELECT |
 | public.audit_log_stream_deliveries | ci_guards_ro | SELECT |
 | public.audit_log_stream_deliveries | mcp_leitor | SELECT |
@@ -715,6 +721,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | sequence | role | privilégios |
 |---|---|---|
+| public.arquivo_de_linhas_id_seq | authenticated | USAGE, SELECT |
 | public.public_api_event_stream_seq_seq | service_role | USAGE, SELECT |
 
 
@@ -763,6 +770,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.apply_sla_recommendation(p_queue_kind text, p_hours integer) | authenticated | EXECUTE |
 | public.apply_sla_recommendation(p_queue_kind text, p_hours integer) | service_role | EXECUTE |
 | public.archive_cron_http_results() | service_role | EXECUTE |
+| public.arquivar_linhas_apagadas() | service_role | EXECUTE |
 | public.assert_service_or_admin() | service_role | EXECUTE |
 | public.assert_service_or_platform_admin() | service_role | EXECUTE |
 | public.atualiza_taxa_da_sessao_do_contato() | service_role | EXECUTE |
