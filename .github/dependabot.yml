@@ -30,6 +30,15 @@ updates:
           - "minor"
           - "patch"
           - "major"
+    # TS 7 ainda nao e suportado pelo typescript-eslint 8 (issue 10940) e o
+    # quality-gate cai no lint ratchet. Patch e minor continuam vindo.
+    ignore:
+      - dependency-name: "typescript"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "typescript-eslint"
+        update-types:
+          - "version-update:semver-major"
 
   # Ações dos workflows (fixadas por SHA): mensal, num PR só
   - package-ecosystem: "github-actions"
