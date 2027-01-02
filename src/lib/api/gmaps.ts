@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { parseCsv } from "@/lib/csv-import";
 import { registrarExportacao } from "@/lib/registrarExportacao";
+import { AVISO_EXPORTACAO_DESLIGADA, exportacaoLiberada } from "@/lib/registroDeExportacao";
 
 const FUNCTIONS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/gmaps-proxy`;
 
@@ -148,6 +149,8 @@ export const gmapsApi = {
   },
 
   async exportJob(jobId: string, format: "csv" | "json" = "csv"): Promise<void> {
+    // O erro vai para o toast de quem chamou; sem ele a tela diria "baixado".
+    if (!exportacaoLiberada("resultados-do-google-maps")) throw new Error(AVISO_EXPORTACAO_DESLIGADA);
     const { data: { session } } = await supabase.auth.getSession();
     if (!session?.access_token) throw new Error("Not authenticated");
     const params = new URLSearchParams({ action: "export", id: jobId, format });
