@@ -10,6 +10,7 @@ import { respostaDeErro } from "../_shared/erro-resposta.ts";
 import { logErro } from "../_shared/log-estruturado.ts";
 import { validarCorpo } from "../_shared/contrato.ts";
 import { CorpoExportarJob } from "./schema.ts";
+import { AVISO_EXPORTACAO_DESLIGADA, exportacaoLiberada } from "../_shared/trava-exportacao.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 
 const MAX_ROWS = 20000;
@@ -67,6 +68,8 @@ Deno.serve(async (req) => {
   });
   if (!validado.ok) return validado.resposta;
   const body = validado.dados;
+
+  if (!exportacaoLiberada("resultados-de-raspagem")) return json(403, { error: AVISO_EXPORTACAO_DESLIGADA, trace_id }, req);
 
   // Modo rebaixar: devolve o CSV ja guardado. A RLS de job_exports garante que a
   // linha so aparece para o dono; o objeto em si e lido com a service role.
