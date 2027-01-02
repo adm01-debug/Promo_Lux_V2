@@ -40,3 +40,5 @@ get_public_status
 get_public_uptime
 get_survey_by_token
 submit_survey_response
+# 2027-01-02: porta de numeros do Promo 360; exige chave com hash ativo (20261231210000).
+indicadores_360_lux

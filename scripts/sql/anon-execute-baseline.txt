@@ -42,3 +42,8 @@ get_public_status
 get_public_uptime
 get_survey_by_token
 submit_survey_response
+
+# 2027-01-02: porta de numeros do Promo 360 (20261231210000, ja na main). Atende
+# sem login de proposito: quem chama e outro sistema. So responde com chave cujo
+# hash esteja ativo em indicadores_360_chaves; sem chave ou com chave errada, 42501.
+indicadores_360_lux
