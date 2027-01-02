@@ -125,8 +125,11 @@ jobs:
         id: escopo
         uses: ./.github/actions/escopo
         with:
-          dispensa: '^docs/|^supabase/migrations/|\.md$'
-          prova: e2e
+          # E171: o E2E passa a ser check obrigatorio. Sem dispensa de migrations
+          # (uma migration pode quebrar fluxo) e sem reuso por cache (o check tem
+          # de rodar sempre, na duvida roda). Fora de PR, roda sempre.
+          dispensa: '^docs/|\.md$'
+          exige: '.*'
 
       - name: Setup Node
         if: steps.escopo.outputs.rodar == 'true'
