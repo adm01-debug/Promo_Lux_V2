@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { useConfirm } from "@/hooks/confirm-context";
+import { avisarExportacaoDesligada, exportacaoLiberada } from "@/lib/registroDeExportacao";
 import { useDryRunLogs, type DryRunLogEntry } from "@/hooks/useDryRunLogs";
 
 /**
@@ -68,6 +69,10 @@ export function DryRunLogsPanel() {
   }, [logs]);
 
   const download = () => {
+    if (!exportacaoLiberada("oauth-dry-run-logs")) {
+      avisarExportacaoDesligada();
+      return;
+    }
     try {
       const blob = new Blob([exportJson()], { type: "application/json" });
       const url = URL.createObjectURL(blob);

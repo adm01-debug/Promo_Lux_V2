@@ -3,6 +3,7 @@ import {
   createClient,
   type SupabaseClient,
 } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import { AVISO_EXPORTACAO_DESLIGADA, exportacaoLiberada } from "../_shared/trava-exportacao.ts";
 import { traceIdDaRequisicao } from "../_shared/log-estruturado.ts";
 import { isCronAuthorized } from "../_shared/cron-auth.ts";
 import { sanitizeCell } from "../_shared/csv.ts";
@@ -1467,6 +1468,12 @@ serve(async (req) => {
         opcoesContrato,
       );
       if (!exportParsed.ok) return exportParsed.resposta;
+      if (!exportacaoLiberada("resultados-do-google-maps")) {
+        return new Response(JSON.stringify({ error: AVISO_EXPORTACAO_DESLIGADA }), {
+          status: 403,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
       const jobId = exportParsed.dados.id;
       const format = exportParsed.dados.format;
 
