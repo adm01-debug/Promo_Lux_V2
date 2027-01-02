@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1426)",
-   "SQL (593)",
+   "TypeScript (1428)",
+   "SQL (596)",
    "Markdown (172)",
    "JSON (42)",
    "JavaScript (40)",
@@ -728,7 +728,7 @@
   {
    "arquivo": "CHANGELOG.md",
    "titulo": "Changelog",
-   "linhas": 227
+   "linhas": 229
   },
   {
    "arquivo": "CLAUDE.md",
@@ -1049,6 +1049,7 @@
    "SUPABASE_PUBLISHABLE_KEY",
    "SUPABASE_SERVICE_ROLE_KEY",
    "SUPABASE_URL",
+   "TELAS_EXPORTACAO_LIBERADAS",
    "TRACKING_SIGNING_SECRET",
    "VAPID_PRIVATE_KEY",
    "VAPID_PUBLIC_KEY",

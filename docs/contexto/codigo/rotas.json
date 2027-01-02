@@ -5412,6 +5412,7 @@
     "lixeira_restaurar",
     "minha_quota_api",
     "reatribuir_registros",
+    "registrar_exportacao",
     "transferir_propriedade"
    ],
    "edges": [
@@ -5420,6 +5421,7 @@
     "email-oauth-connect",
     "email-oauth-disconnect",
     "email-poll-replies",
+    "error-report",
     "public-api",
     "webhook-dispatcher"
    ],
@@ -5430,7 +5432,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 69
+   "arquivos_puxados": 72
   },
   {
    "id": "intent",
@@ -5709,7 +5711,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 31
   },
   {
    "id": "monitoring",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1decb54c72195225733316d35775e1f2c212091c",
+  "sha": "d4e9a3950dcb5c31fce6c8834dbb412ccd9f0bca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
-  "generated_at": "2027-01-01 21:49 UTC",
-  "files_total": 2397,
-  "code_files": 2069,
-  "code_lines": 293551
+  "generated_at": "2027-01-02 10:22 UTC",
+  "files_total": 2402,
+  "code_files": 2074,
+  "code_lines": 294032
  },
  "version": "1.3.2",
- "facts_hash": "cd1500ae86e0447e",
+ "facts_hash": "da3efa53e323acec",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -306,8 +306,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 922,
-   ".sql": 593,
+   ".ts": 924,
+   ".sql": 596,
    ".tsx": 504,
    ".mjs": 37,
    ".py": 7,
@@ -14958,6 +14958,71 @@
     "comment": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256.",
     "origin": "migration"
    },
+   "arquivo_de_comandos": {
+    "columns": [
+     {
+      "name": "arquivado_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "comando",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "comando_md5",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "arquivo_de_linhas": {
+    "columns": [
+     {
+      "name": "arquivado_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "linha",
+      "type": "Json not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tabela",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
    "consentimento_atual": {
     "columns": [
      {
@@ -19801,6 +19866,26 @@
     "src": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql"
    },
    {
+    "name": "arquivo_de_linhas_leitura_servico",
+    "table": "arquivo_de_linhas",
+    "cmd": "SELECT",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql"
+   },
+   {
+    "name": "arquivo_de_comandos_leitura_servico",
+    "table": "arquivo_de_comandos",
+    "cmd": "SELECT",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql"
+   },
+   {
     "name": "Members view deal_activities",
     "table": "deal_activities",
     "cmd": "SELECT",
@@ -23658,10 +23743,10 @@
     ]
    },
    "prune_cron_job_run_details": {
-    "args": "_retention_days integer default 30, _batch integer default 20000",
+    "args": "_retention_days integer DEFAULT 30, _batch integer DEFAULT 20000",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql",
+    "src": "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_total integer := 0; v_batch integer := 0; begin if auth.uid() is not null and not public.has_role(auth.uid(), 'admin') then raise exception 'Acesso negado: requer papel de administrador'; end if; if _retention_days is null or _retention_days < 1 then raise exception 'retencao invalida: % (minimo 1 dia)', _retention_days; end if; if _batch is null or _batch < 1 or _batch > 200000 then raise exception 'lote invalido: % (entre 1 e 200000)', _batch; end if; loop delete from cron.job_run_details where runid in ( select runid from cron.job_run_details where start_time < now() - make_interval(days => _retention_days) limit _batch ); get diagnostics v_batch = row_count; v_total := v_total …",
@@ -31436,6 +31521,14 @@
     "unique": false,
     "where": "where arquivado_em is not null",
     "src": "supabase/migrations/20261231230000_nada_apagado_sem_arquivar_e090.sql"
+   },
+   {
+    "name": "arquivo_de_linhas_tabela_idx",
+    "table": "arquivo_de_linhas",
+    "columns": "tabela, arquivado_em",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql"
    }
   ],
   "cron_jobs": [
@@ -32079,6 +32172,7 @@
    "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
    "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql",
    "supabase/migrations/20261231230000_nada_apagado_sem_arquivar_e090.sql",
+   "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql",
    "supabase/tests/e124_matriz_por_papel.sql",
    "supabase/tests/indicadores_360_lux.sql",
    "supabase/tests/status_page_incidente_publico.sql",
@@ -32099,6 +32193,7 @@
    "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql",
    "supabase/volta/20261231210000_porta_indicadores_360_lux.volta.sql",
    "supabase/volta/20261231230000_nada_apagado_sem_arquivar_e090.volta.sql",
+   "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql",
    "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql",
    "supabase/voltas/volta-20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
    "src/integrations/supabase/types.ts"
@@ -32261,7 +32356,9 @@
    "plans": "enabled",
    "organizations_deleted_audit": "enabled",
    "cron_http_pedidos": "enabled",
-   "indicadores_360_chaves": "enabled"
+   "indicadores_360_chaves": "enabled",
+   "arquivo_de_linhas": "enabled",
+   "arquivo_de_comandos": "enabled"
   },
   "grants": [
    {
@@ -44289,6 +44386,30 @@
     "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select",
+    "object": "arquivo_de_linhas",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "arquivo_de_comandos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_linhas_apagadas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "read_login_attempts",
@@ -44553,21 +44674,6 @@
     "function": "refresh_deal_prediction",
     "msg": "deal % nao encontrado",
     "src": "supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql"
-   },
-   {
-    "function": "prune_cron_job_run_details",
-    "msg": "Acesso negado: requer papel de administrador",
-    "src": "supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql"
-   },
-   {
-    "function": "prune_cron_job_run_details",
-    "msg": "retencao invalida: % (minimo 1 dia)",
-    "src": "supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql"
-   },
-   {
-    "function": "prune_cron_job_run_details",
-    "msg": "lote invalido: % (entre 1 e 200000)",
-    "src": "supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql"
    },
    {
     "function": "prune_qa_reaper_runs",
@@ -45863,6 +45969,21 @@
     "function": "public_api_list",
     "msg": "recurso nao permitido na API publica: %",
     "src": "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql"
+   },
+   {
+    "function": "prune_cron_job_run_details",
+    "msg": "Acesso negado: requer papel de administrador",
+    "src": "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql"
+   },
+   {
+    "function": "prune_cron_job_run_details",
+    "msg": "retencao invalida: % (minimo 1 dia)",
+    "src": "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql"
+   },
+   {
+    "function": "prune_cron_job_run_details",
+    "msg": "lote invalido: % (entre 1 e 200000)",
+    "src": "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql"
    }
   ],
   "seed": [],
@@ -50204,8 +50325,8 @@
   },
   {
    "module": "scripts",
-   "files": 86,
-   "lines": 23548,
+   "files": 87,
+   "lines": 23626,
    "tables": [],
    "exports": [
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
@@ -50344,6 +50465,7 @@
     "scripts/sql/check-dsar-erasure.sql",
     "scripts/sql/check-empresa-obrigatoria.sql",
     "scripts/sql/check-funil.sql",
+    "scripts/sql/check-limpezas-arquivam.sql",
     "scripts/sql/check-metas-ranking.sql",
     "scripts/sql/check-perfil-ideal.sql",
     "scripts/sql/check-queue-kind-coverage.sql",
@@ -50351,8 +50473,7 @@
     "scripts/sql/check-reaper-dlq.sql",
     "scripts/sql/check-registro-de-exportacao.sql",
     "scripts/sql/check-view-security-definer.sql",
-    "scripts/sql/levantamento-055-jobs-importados.sql",
-    "scripts/sql/levantamento-057-entregas-webhook.sql"
+    "scripts/sql/levantamento-055-jobs-importados.sql"
    ]
   },
   {
@@ -50422,7 +50543,7 @@
   {
    "module": "src/components",
    "files": 524,
-   "lines": 84588,
+   "lines": 84593,
    "tables": [
     "agent_chat_messages",
     "audit_logs",
@@ -50933,7 +51054,7 @@
   {
    "module": "src/integrations",
    "files": 24,
-   "lines": 12907,
+   "lines": 12946,
    "tables": [
     "changelog_entries",
     "companies",
@@ -50997,7 +51118,7 @@
   {
    "module": "src/lib",
    "files": 183,
-   "lines": 18057,
+   "lines": 18076,
    "tables": [
     "campaigns",
     "companies",
@@ -51297,8 +51418,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 422,
-   "lines": 68084,
+   "files": 424,
+   "lines": 68182,
    "tables": [
     "api_keys",
     "api_request_logs",
@@ -51541,8 +51662,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 540,
-   "lines": 50771,
+   "files": 541,
+   "lines": 50915,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51648,8 +51769,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 17,
-   "lines": 2682,
+   "files": 18,
+   "lines": 2780,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51672,7 +51793,8 @@
     "supabase/volta/20261227150000_contagem_sem_cnpj_e101.volta.sql",
     "supabase/volta/20261229190000_erro_da_edge_no_painel_e156.volta.sql",
     "supabase/volta/20261231210000_porta_indicadores_360_lux.volta.sql",
-    "supabase/volta/20261231230000_nada_apagado_sem_arquivar_e090.volta.sql"
+    "supabase/volta/20261231230000_nada_apagado_sem_arquivar_e090.volta.sql",
+    "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql"
    ]
   },
   {
@@ -55141,6 +55263,9 @@
     "supabase/functions/webhook-dispatcher/index.ts",
     "supabase/functions/workflow-engine/index.ts"
    ],
+   "TELAS_EXPORTACAO_LIBERADAS": [
+    "supabase/functions/_shared/trava-exportacao.ts"
+   ],
    "TIPOS_DB_URL": [
     "src/integrations/supabase/__tests__/typesCobreBanco.test.ts"
    ],
@@ -56287,6 +56412,8 @@
    "api_org_rate_limits",
    "apollo_rate_state",
    "apollo_search_cache",
+   "arquivo_de_comandos",
+   "arquivo_de_linhas",
    "auth_rate_limits",
    "campaign_meetings",
    "cron_http_archive",
@@ -63144,6 +63271,10 @@
    {
     "file": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql",
     "text": "sem dado pessoal: so contagem, valor, prazo e o codigo da regra."
+   },
+   {
+    "file": "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql",
+    "text": "daily-rate-limit-retention       -> DESLIGADA. As janelas de limite somam"
    }
   ],
   "db_constraints": [
@@ -70256,6 +70387,41 @@
     "table": "indicadores_360_chaves",
     "column": "criado_em",
     "rule": "default now()"
+   },
+   {
+    "table": "arquivo_de_comandos",
+    "column": "arquivado_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "arquivo_de_comandos",
+    "column": "comando",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "arquivo_de_comandos",
+    "column": "comando_md5",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "arquivo_de_linhas",
+    "column": "arquivado_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "arquivo_de_linhas",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "arquivo_de_linhas",
+    "column": "linha",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "arquivo_de_linhas",
+    "column": "tabela",
+    "rule": "obrigatório"
    },
    {
     "table": "org_leaderboard",
@@ -80831,6 +80997,22 @@
    {
     "file": "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql",
     "line": "where x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'"
+   },
+   {
+    "file": "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql",
+    "line": "IF EXISTS (SELECT 1 FROM public.auth_rate_limits WHERE last_attempt < now() - interval '24 hours')"
+   },
+   {
+    "file": "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql",
+    "line": "OR EXISTS (SELECT 1 FROM public.api_org_rate_limits WHERE window_start < now() - interval '7 days')"
+   },
+   {
+    "file": "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql",
+    "line": "OR EXISTS (SELECT 1 FROM public.api_rate_limits WHERE window_start < now() - interval '7 days')"
+   },
+   {
+    "file": "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql",
+    "line": "OR EXISTS (SELECT 1 FROM public.oracle_rate_limits WHERE window_start < now() - interval '7 days') THEN"
    }
   ],
   "percents": [
@@ -90901,6 +91083,14 @@
     "name": "continua sanitizando a célula (proteção de fórmula intacta)"
    },
    {
+    "file": "src/lib/__tests__/registroDeExportacao.trava.test.ts",
+    "name": "exportação do Google Maps com a exportação desligada (E090)"
+   },
+   {
+    "file": "src/lib/__tests__/registroDeExportacao.trava.test.ts",
+    "name": "recusa %s sem buscar o arquivo"
+   },
+   {
     "file": "src/lib/__tests__/reportarErro.test.ts",
     "name": "reportarErro (etapa 291)"
    },
@@ -96427,6 +96617,18 @@
    {
     "file": "supabase/functions/_shared/__tests__/tracking-signature.test.ts",
     "name": "janela de transicao: link antigo (sem data) continua aceito"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/trava-de-exportacao-no-servidor.test.ts",
+    "name": "E090: trava de exportação em %s"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/trava-de-exportacao-no-servidor.test.ts",
+    "name": "com a lista %j recusa sem ler os resultados"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/trava-de-exportacao-no-servidor.test.ts",
+    "name": "com a tela liberada entrega o CSV"
    },
    {
     "file": "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts",
@@ -103032,6 +103234,26 @@
     "src": "supabase/migrations/20261227134017_sessoes_lusha_iguais_a_producao_a036.sql"
    },
    {
+    "name": "arquivo_de_linhas_leitura_servico",
+    "table": "arquivo_de_linhas",
+    "cmd": "SELECT",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql"
+   },
+   {
+    "name": "arquivo_de_comandos_leitura_servico",
+    "table": "arquivo_de_comandos",
+    "cmd": "SELECT",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql"
+   },
+   {
     "name": "Members view deal_activities",
     "table": "deal_activities",
     "cmd": "SELECT",
@@ -106889,10 +107111,10 @@
     ]
    },
    "prune_cron_job_run_details": {
-    "args": "_retention_days integer default 30, _batch integer default 20000",
+    "args": "_retention_days integer DEFAULT 30, _batch integer DEFAULT 20000",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql",
+    "src": "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_total integer := 0; v_batch integer := 0; begin if auth.uid() is not null and not public.has_role(auth.uid(), 'admin') then raise exception 'Acesso negado: requer papel de administrador'; end if; if _retention_days is null or _retention_days < 1 then raise exception 'retencao invalida: % (minimo 1 dia)', _retention_days; end if; if _batch is null or _batch < 1 or _batch > 200000 then raise exception 'lote invalido: % (entre 1 e 200000)', _batch; end if; loop delete from cron.job_run_details where runid in ( select runid from cron.job_run_details where start_time < now() - make_interval(days => _retention_days) limit _batch ); get diagnostics v_batch = row_count; v_total := v_total …",
@@ -110741,21 +110963,6 @@
     "src": "supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql"
    },
    {
-    "function": "prune_cron_job_run_details",
-    "msg": "Acesso negado: requer papel de administrador",
-    "src": "supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql"
-   },
-   {
-    "function": "prune_cron_job_run_details",
-    "msg": "retencao invalida: % (minimo 1 dia)",
-    "src": "supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql"
-   },
-   {
-    "function": "prune_cron_job_run_details",
-    "msg": "lote invalido: % (entre 1 e 200000)",
-    "src": "supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql"
-   },
-   {
     "function": "prune_qa_reaper_runs",
     "msg": "Acesso negado: requer papel de administrador",
     "src": "supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql"
@@ -112049,6 +112256,21 @@
     "function": "public_api_list",
     "msg": "recurso nao permitido na API publica: %",
     "src": "supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql"
+   },
+   {
+    "function": "prune_cron_job_run_details",
+    "msg": "Acesso negado: requer papel de administrador",
+    "src": "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql"
+   },
+   {
+    "function": "prune_cron_job_run_details",
+    "msg": "retencao invalida: % (minimo 1 dia)",
+    "src": "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql"
+   },
+   {
+    "function": "prune_cron_job_run_details",
+    "msg": "lote invalido: % (entre 1 e 200000)",
+    "src": "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql"
    }
   ],
   "db_generated": [],
@@ -114839,6 +115061,24 @@
      "service_role: true"
     ]
    },
+   "arquivo_de_comandos": {
+    "rls": "enabled",
+    "SELECT": [
+     "service_role: true"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "arquivo_de_linhas": {
+    "rls": "enabled",
+    "SELECT": [
+     "service_role: true"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "audit_log_stream_deliveries": {
     "rls": "enabled",
     "SELECT": [
@@ -117029,6 +117269,7 @@
    "scripts/sql/check-api-publica-lixeira.sql",
    "scripts/sql/check-auth-gates.sql",
    "scripts/sql/check-chave-hubspot.sql",
+   "scripts/sql/check-limpezas-arquivam.sql",
    "scripts/supabase_snapshot/snapshot.py",
    "src/components/lux/settings/AvatarUploader.tsx",
    "src/components/lux/settings/__tests__/RestosDeEmpresaApagadaCard.test.tsx",
@@ -117424,6 +117665,7 @@
    "supabase/migrations/20261227150000_contagem_sem_cnpj_e101.sql",
    "supabase/migrations/20261231070000_gravacao_sem_empresa_nao_falha_calada_a024.sql",
    "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql",
+   "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql",
    "supabase/volta/20261227134018_pagina_do_historico_de_login_e193.volta.sql",
    "supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql",
    "supabase/volta/20261227140018_revoke_funcoes_sem_chamador_e018.volta.sql",
@@ -129791,6 +130033,30 @@
     "src": "supabase/migrations/20261231210000_porta_indicadores_360_lux.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select",
+    "object": "arquivo_de_linhas",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "arquivo_de_comandos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_linhas_apagadas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "read_login_attempts",
@@ -130152,9 +130418,11 @@
    "mirror_employees",
    "cron_http_pedidos",
    "indicadores_360_chaves",
+   "arquivo_de_comandos",
+   "arquivo_de_linhas",
    "v_sec_definer_anon_grants"
   ],
-  "tenant_cov": 0.69,
+  "tenant_cov": 0.68,
   "soft_delete": [
    [
     "companies",
@@ -130812,6 +131080,8 @@
    "indicadores_360_chaves": [
     "criado_em"
    ],
+   "arquivo_de_comandos": [],
+   "arquivo_de_linhas": [],
    "consentimento_atual": [
     "created_by"
    ],
@@ -131769,6 +132039,16 @@
    },
    {
     "kind": "tenant",
+    "msg": "`arquivo_de_comandos` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto)",
+    "where": []
+   },
+   {
+    "kind": "tenant",
+    "msg": "`arquivo_de_linhas` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto)",
+    "where": []
+   },
+   {
+    "kind": "tenant",
     "msg": "`v_sec_definer_anon_grants` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto)",
     "where": []
    },
@@ -132065,7 +132345,7 @@
    "`consentimento_atual.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_extensions_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "12/166 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`",
+   "14/168 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `arquivo_de_comandos`, `arquivo_de_linhas`, `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -134488,6 +134768,19 @@
    "temporal": [
     "(v_org, v_user, 'ontem 23:59', 'completed', v_meia_noite - interval '1 second');"
    ]
+  },
+  "scripts/sql/check-limpezas-arquivam.sql": {
+   "path": "scripts/sql/check-limpezas-arquivam.sql",
+   "lines": 78,
+   "temporal": [
+    "(999999, 900000002, 'select 1 /* e090 */', 'succeeded', current_user, now() - interval '29 days');",
+    "VALUES ('e090-teste', 1, now() - interval '8 days');",
+    "VALUES (-1, 'e090', now() - interval '8 days');",
+    "VALUES (-1, 200, false, now() - interval '8 days');",
+    "VALUES (999999, 900000001, 'select 1 /* e090 */', 'succeeded', current_user, now() - interval '31 days'),",
+    "VALUES (999999, 900000003, 'select 2', 'succeeded', current_user, now() - interval '31 days');"
+   ],
+   "uses_service_role": true
   },
   "scripts/sql/check-metas-ranking.sql": {
    "path": "scripts/sql/check-metas-ranking.sql",
@@ -140438,7 +140731,7 @@
   },
   "src/components/lux/integrations/DryRunLogsPanel.tsx": {
    "path": "src/components/lux/integrations/DryRunLogsPanel.tsx",
-   "lines": 340,
+   "lines": 345,
    "exports": [
     "function DryRunLogsPanel"
    ],
@@ -151882,7 +152175,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 10212,
+   "lines": 10251,
    "exports": [
     "type Json",
     "type Database",
@@ -155934,12 +156227,14 @@
   },
   "src/lib/__tests__/registroDeExportacao.trava.test.ts": {
    "path": "src/lib/__tests__/registroDeExportacao.trava.test.ts",
-   "lines": 72,
+   "lines": 88,
    "is_test": true,
    "tests": [
     "downloadCSV com a exportação desligada (E090)",
     "não gera arquivo quando a tela não está liberada",
-    "continua sanitizando a célula (proteção de fórmula intacta)"
+    "continua sanitizando a célula (proteção de fórmula intacta)",
+    "exportação do Google Maps com a exportação desligada (E090)",
+    "recusa %s sem buscar o arquivo"
    ]
   },
   "src/lib/__tests__/reportarErro.test.ts": {
@@ -156286,7 +156581,7 @@
   },
   "src/lib/api/gmaps.ts": {
    "path": "src/lib/api/gmaps.ts",
-   "lines": 181,
+   "lines": 184,
    "exports": [
     "interface ScrapeJob",
     "interface CreateJobRequest",
@@ -160595,6 +160890,18 @@
     "export const TRACKING_MAX_AGE_SECONDS = 90 * 24 * 60 * 60;"
    ]
   },
+  "supabase/functions/_shared/trava-exportacao.ts": {
+   "path": "supabase/functions/_shared/trava-exportacao.ts",
+   "lines": 15,
+   "exports": [
+    "const AVISO_EXPORTACAO_DESLIGADA",
+    "function exportacaoLiberada"
+   ],
+   "env": [
+    "TELAS_EXPORTACAO_LIBERADAS"
+   ],
+   "doc": "E090: a exportação de planilha fica desligada por padrão, também no servidor. Libera só a tela listada no secret `TELAS_EXPORTACAO_LIBERADAS` (mesmos nomes de `VITE_TELAS_EXPORTACAO_LIBERADAS`, separados por vírgula; `*` = todas)."
+  },
   "supabase/functions/_shared/validacao-email.ts": {
    "path": "supabase/functions/_shared/validacao-email.ts",
    "lines": 135,
@@ -163136,6 +163443,23 @@
     "recusa data no futuro alem da tolerancia de relogio",
     "recusa troca da data mantendo a assinatura (a data entra na mensagem)",
     "janela de transicao: link antigo (sem data) continua aceito"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/trava-de-exportacao-no-servidor.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/trava-de-exportacao-no-servidor.test.ts",
+   "lines": 73,
+   "is_test": true,
+   "params": [
+    {
+     "name": "JOB",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    }
+   ],
+   "doc": "E090: sem liberação, as funções não devolvem planilha. Executa os handlers.",
+   "tests": [
+    "E090: trava de exportação em %s",
+    "com a lista %j recusa sem ler os resultados",
+    "com a tela liberada entrega o CSV"
    ]
   },
   "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts": {
@@ -166491,7 +166815,7 @@
   },
   "supabase/functions/export-scrape-job/index.ts": {
    "path": "supabase/functions/export-scrape-job/index.ts",
-   "lines": 250,
+   "lines": 253,
    "tables": [
     {
      "table": "job_exports",
@@ -166733,7 +167057,7 @@
   },
   "supabase/functions/gmaps-proxy/index.ts": {
    "path": "supabase/functions/gmaps-proxy/index.ts",
-   "lines": 1709,
+   "lines": 1716,
    "tables": [
     {
      "table": "organization_members",
@@ -177929,6 +178253,14 @@
    "path": "supabase/migrations/20261231230000_nada_apagado_sem_arquivar_e090.sql",
    "lines": 51
   },
+  "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql": {
+   "path": "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql",
+   "lines": 144,
+   "rule_comments": [
+    "daily-rate-limit-retention       -> DESLIGADA. As janelas de limite somam"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/e124_matriz_por_papel.sql": {
    "path": "supabase/tests/e124_matriz_por_papel.sql",
    "lines": 238,
@@ -178032,6 +178364,16 @@
    "path": "supabase/volta/20261231230000_nada_apagado_sem_arquivar_e090.volta.sql",
    "lines": 38
   },
+  "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql": {
+   "path": "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql",
+   "lines": 98,
+   "temporal": [
+    "IF EXISTS (SELECT 1 FROM public.auth_rate_limits WHERE last_attempt < now() - interval '24 hours')",
+    "OR EXISTS (SELECT 1 FROM public.api_org_rate_limits WHERE window_start < now() - interval '7 days')",
+    "OR EXISTS (SELECT 1 FROM public.api_rate_limits WHERE window_start < now() - interval '7 days')",
+    "OR EXISTS (SELECT 1 FROM public.oracle_rate_limits WHERE window_start < now() - interval '7 days') THEN"
+   ]
+  },
   "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql": {
    "path": "supabase/voltas/volta-20261231063036_empresa_dona_obrigatoria_a024.sql",
    "lines": 25
@@ -178042,10 +178384,33 @@
   }
  },
  "git": {
-  "sha": "1decb54c72195225733316d35775e1f2c212091c",
+  "sha": "d4e9a3950dcb5c31fce6c8834dbb412ccd9f0bca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "commits": [
+   {
+    "sha": "d4e9a39",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(db): nenhuma limpeza automática apaga sem guardar cópia (E090) (#1019)",
+    "files": [
+     "CHANGELOG.md",
+     "docs/LGPD-ROPA.md",
+     "scripts/sql/anon-execute-baseline.txt",
+     "scripts/sql/check-limpezas-arquivam.sql",
+     "scripts/sql/security-definer-allowlist.txt",
+     "src/components/lux/integrations/DryRunLogsPanel.tsx",
+     "src/integrations/supabase/types.ts",
+     "src/lib/__tests__/registroDeExportacao.trava.test.ts",
+     "src/lib/api/gmaps.ts",
+     "supabase/functions/_shared/__tests__/trava-de-exportacao-no-servidor.test.ts",
+     "supabase/functions/_shared/trava-exportacao.ts",
+     "supabase/functions/export-scrape-job/index.ts",
+     "supabase/functions/gmaps-proxy/index.ts",
+     "supabase/migrations/20270102010000_limpezas_guardam_copia_e090.sql",
+     "supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql"
+    ]
+   },
    {
     "sha": "1decb54",
     "date": "2027-01-01",
@@ -178584,17 +178949,6 @@
     "files": [
      "docs/auditoria-branches-261231.md"
     ]
-   },
-   {
-    "sha": "e08b66f",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(edge): expurgo de exportações não devolve mais o erro do banco (#968)",
-    "files": [
-     "CHANGELOG.md",
-     "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
-     "supabase/functions/prune-job-exports/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -178603,15 +178957,15 @@
     27
    ],
    [
+    "src/integrations/supabase/types.ts",
+    4
+   ],
+   [
     "supabase/functions/workflow-engine/execucao.ts",
     4
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "supabase/functions/prune-job-exports/index.ts",
+    "supabase/functions/gmaps-proxy/index.ts",
     3
    ],
    [
@@ -178627,6 +178981,18 @@
     3
    ],
    [
+    "src/lib/__tests__/registroDeExportacao.trava.test.ts",
+    2
+   ],
+   [
+    "src/lib/api/gmaps.ts",
+    2
+   ],
+   [
+    "supabase/functions/export-scrape-job/index.ts",
+    2
+   ],
+   [
     "src/components/lux/CompanyDetailModal.tsx",
     2
    ],
@@ -178636,6 +179002,10 @@
    ],
    [
     "supabase/functions/hubspot-sync/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/prune-job-exports/index.ts",
     2
    ],
    [
@@ -178660,22 +179030,6 @@
    ],
    [
     "supabase/functions/sla-alerts/index.ts",
-    2
-   ],
-   [
-    "src/components/lux/LushaIntelligenceView.tsx",
-    2
-   ],
-   [
-    "supabase/functions/_shared/__tests__/catraca-resposta-de-erro.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/__tests__/workflow-steps.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/cnpj-enrich-worker/index.ts",
     2
    ]
   ]

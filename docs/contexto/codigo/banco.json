@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 540,
+ "migrations": 541,
  "seeds": [
   "scripts/seed_promo_brindes.sql"
  ],
  "avisos": [
-  "66 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "67 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -118,6 +118,7 @@
   "apply_retry_advisory",
   "apply_sla_recommendation",
   "archive_cron_http_results",
+  "arquivar_linhas_apagadas",
   "assert_service_or_admin",
   "assert_service_or_platform_admin",
   "atualiza_taxa_da_sessao_do_contato",
@@ -1358,6 +1359,13 @@
    "evento": "update",
    "tabela": "profiles",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "arquivar_antes_de_sumir",
+   "quando": "after",
+   "evento": "delete",
+   "tabela": "public",
+   "funcao": "arquivar_linhas_apagadas"
   },
   {
    "nome": "guard_soft_delete_apenas_admin",
@@ -3407,6 +3415,122 @@
     "hit_count": "number",
     "payload": "Json",
     "status": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "arquivo_de_comandos": {
+   "colunas": {
+    "arquivado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "comando": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "comando_md5": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "arquivo_de_comandos_leitura_servico",
+     "comando": "select",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20270102010000_limpezas_guardam_copia_e090.sql",
+   "colunas_types": {
+    "arquivado_em": "string",
+    "comando": "string",
+    "comando_md5": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "arquivo_de_linhas": {
+   "colunas": {
+    "arquivado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "linha": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tabela": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "arquivo_de_linhas_leitura_servico",
+     "comando": "select",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "arquivo_de_linhas_tabela_idx",
+     "colunas": "tabela, arquivado_em",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20270102010000_limpezas_guardam_copia_e090.sql",
+   "colunas_types": {
+    "arquivado_em": "string",
+    "id": "number",
+    "linha": "Json",
+    "tabela": "string"
    },
    "drift": {
     "so_na_migration": [],
@@ -19853,6 +19977,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
+    "arquivar_antes_de_sumir",
     "guard_soft_delete_apenas_admin"
    ],
    "sem_rls": false,

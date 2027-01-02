@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1decb54c72195225733316d35775e1f2c212091c",
+  "commit": "d4e9a3950dcb5c31fce6c8834dbb412ccd9f0bca",
   "branch": "main",
-  "data_commit": "2027-01-01T18:49:01-03:00",
+  "data_commit": "2027-01-02T07:21:30-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Lux_V2",
   "ultimos_commits": [
+   {
+    "sha": "d4e9a39",
+    "data": "2027-01-02",
+    "assunto": "fix(db): nenhuma limpeza automática apaga sem guardar cópia (E090) (#1019)"
+   },
    {
     "sha": "1decb54",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "b6cfeb7",
     "data": "2026-12-31",
     "assunto": "fix(ci): frescor compara so migrations e run superado termina vermelho (#975)"
-   },
-   {
-    "sha": "a6c3cac",
-    "data": "2026-12-31",
-    "assunto": "fix(edge): automação busca o segmento e a cidade escolhidos no editor (#974)"
    }
   ],
-  "arquivos_mudados_7d": 927,
+  "arquivos_mudados_7d": 849,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/lux",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 318
+    "mudancas": 320
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -149,19 +149,19 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 78
+    "mudancas": 79
    },
    {
     "pasta": "CHANGELOG.md",
-    "mudancas": 77
+    "mudancas": 78
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 70
+    "mudancas": 71
    },
    {
     "pasta": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "pasta": "src/components/ui",
@@ -176,12 +176,12 @@
     "mudancas": 34
    },
    {
-    "pasta": "supabase/functions/public-api",
+    "pasta": "supabase/functions/gmaps-proxy",
     "mudancas": 28
    },
    {
-    "pasta": "supabase/functions/gmaps-proxy",
-    "mudancas": 27
+    "pasta": "supabase/functions/public-api",
+    "mudancas": 28
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "CHANGELOG.md",
-    "mudancas": 77
+    "mudancas": 78
    },
    {
     "arquivo": "docs/auditoria-planejado/02-gaps-enterprise.md",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "src/components/lux/CompanyDetailModal.tsx",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2372,
-  "arquivos_codigo": 1472,
-  "linhas_codigo": 232993,
+  "arquivos_total": 2377,
+  "arquivos_codigo": 1474,
+  "linhas_codigo": 233154,
   "rotas": 17,
   "rotas_http_backend": 0,
   "vistas_por_id": 24,
@@ -325,12 +325,12 @@
   "componentes": 334,
   "hooks": 136,
   "edge_functions": 79,
-  "tabelas": 156,
-  "migrations": 540,
+  "tabelas": 158,
+  "migrations": 541,
   "cron_jobs": 63,
-  "testes": 558,
+  "testes": 559,
   "workflows": 17,
-  "scripts": 107,
+  "scripts": 108,
   "docs_md": 172
  },
  "por_pasta": {
@@ -584,7 +584,7 @@
   },
   "src/components": {
    "arquivos": 524,
-   "linhas": 84588
+   "linhas": 84593
   },
   "src/contexts": {
    "arquivos": 10,
@@ -596,11 +596,11 @@
   },
   "src/integrations": {
    "arquivos": 24,
-   "linhas": 12907
+   "linhas": 12946
   },
   "src/lib": {
    "arquivos": 183,
-   "linhas": 18057
+   "linhas": 18076
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -619,8 +619,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 422,
-   "linhas": 68084
+   "arquivos": 424,
+   "linhas": 68182
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -638,7 +638,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 10212
+   "linhas": 10251
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -654,7 +654,7 @@
   },
   {
    "arquivo": "supabase/functions/gmaps-proxy/index.ts",
-   "linhas": 1709
+   "linhas": 1716
   },
   {
    "arquivo": "supabase/functions/campaign-dispatch/index.ts",
@@ -838,6 +838,7 @@
    "scripts/sql/check-api-publica-lixeira.sql",
    "scripts/sql/check-aviso-rotina.sql",
    "scripts/sql/check-empresa-obrigatoria.sql",
+   "scripts/sql/check-limpezas-arquivam.sql",
    "scripts/sql/check-registro-de-exportacao.sql"
   ],
   "env_usadas_nao_declaradas": [

@@ -22,14 +22,14 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (488)",
+   "co-localizado (__tests__) (489)",
    "co-localizado (*.test) (31)",
    "e2e/ (20)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/sql (24)",
+   "scripts/sql (25)",
    "scripts/ci (8)",
    "scripts/inventario (5)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): nenhuma limpeza automática apaga sem guardar cópia (E090) (#1019)",
    "fix(login): resgata paginacao do historico de tentativas de login (E193) (#1017)",
    "fix(ui): resgata 16 correcoes de tela de 31/12 que ficaram fora da main (#1016)",
    "fix(e108): registra registrar_exportacao no baseline da guarda de producao (#1014)",
-   "fix(e110): trava de credito recusa sem teto e cobre a busca paga da Lusha (#1013)",
-   "feat(e503): executa o contrato de entrada nos handlers reais e separa o trafego de teste (#1012)"
+   "fix(e110): trava de credito recusa sem teto e cobre a busca paga da Lusha (#1013)"
   ]
  },
  "pr_template": null,

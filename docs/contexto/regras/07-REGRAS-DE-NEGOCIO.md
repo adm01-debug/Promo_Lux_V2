@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1decb54c72` · branch `main` · 2027-01-01 21:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d4e9a3950d` · branch `main` · 2027-01-02 10:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `vault_cookie_snapshots` | vault_cookie_snapshots_admin_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | `mirror_suppliers` | mirror_suppliers_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | `mirror_carriers` | mirror_carriers_read | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
-| … +130 linhas — lista completa em `context.json` | | | | | | |
+| … +132 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `campaign_replies` | `provider` | obrigatório |
 | `campaign_replies` | `provider_message_id` | obrigatório |
 | `campaign_replies` | `received_at` | obrigatório |
-| … +1167 linhas — lista completa em `context.json` | | |
+| … +1174 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -832,9 +832,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `sla_autotune_blocked_streaks` | forbidden | `supabase/migrations/20260726160244_761f8ad7-97f4-42a1-a5b2-56668e573d89.sql` |
 | `check_api_key_rate_limit` | api_key_id é obrigatório | `supabase/migrations/20261121120000_api_key_rate_limit.sql` |
 | `refresh_deal_prediction` | deal % nao encontrado | `supabase/migrations/20261121193000_lead_scores_dashboard_layouts_deal_predictions_changelog.sql` |
-| `prune_cron_job_run_details` | Acesso negado: requer papel de administrador | `supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql` |
-| `prune_cron_job_run_details` | retencao invalida: % (minimo 1 dia) | `supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql` |
-| `prune_cron_job_run_details` | lote invalido: % (entre 1 e 200000) | `supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql` |
 | `prune_qa_reaper_runs` | Acesso negado: requer papel de administrador | `supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql` |
 | `prune_qa_reaper_runs` | retencao invalida: % (minimo 1 dia) | `supabase/migrations/20261121210000_retencao_cron_runs_e_qa_reaper.sql` |
 | `prune_scheduled_report_runs` | prune_scheduled_report_runs: admin only | `supabase/migrations/20261121230000_scheduled_reports_bulk_imports_role_permissions.sql` |
@@ -1094,6 +1091,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `treinar_lead_score_modelo` | Amostra insuficiente para treinar: % ganho(s) e % perdido(s); minimo de 5 de cada | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 | `treinar_lead_score_modelo` | Sinais sem variancia na amostra: modelo nao treinado | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 | `public_api_list` | recurso nao permitido na API publica: % | `supabase/volta/20261227140640_lista_da_api_publica_sem_itens_da_lixeira_e169.volta.sql` |
+| `prune_cron_job_run_details` | Acesso negado: requer papel de administrador | `supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql` |
+| `prune_cron_job_run_details` | retencao invalida: % (minimo 1 dia) | `supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql` |
+| `prune_cron_job_run_details` | lote invalido: % (entre 1 e 200000) | `supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3130,6 +3130,10 @@ _nenhum item encontrado_
 | `where r.created > now() - interval '60 minutes'` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 | `where response_created < now() - interval '7 days';` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 | `where x.start_time between r.created - interval '10 seconds' and r.created + interval '2 seconds'` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
+| `IF EXISTS (SELECT 1 FROM public.auth_rate_limits WHERE last_attempt < now() - interval '24 hours')` | `supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql` |
+| `OR EXISTS (SELECT 1 FROM public.api_org_rate_limits WHERE window_start < now() - interval '7 days')` | `supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql` |
+| `OR EXISTS (SELECT 1 FROM public.api_rate_limits WHERE window_start < now() - interval '7 days')` | `supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql` |
+| `OR EXISTS (SELECT 1 FROM public.oracle_rate_limits WHERE window_start < now() - interval '7 days') THEN` | `supabase/volta/20270102010000_limpezas_guardam_copia_e090.volta.sql` |
 
 ### H.3 Limites de paginação
 
@@ -3600,7 +3604,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261227134005_funcoes_de_plataforma_so_para_admin_da_plataforma_e010.sql` |
 | `admin` | `supabase/volta/20261227140011_resgate_4_prs_867_868_869_898.volta.sql` |
 
-## K. Testes como especificação (4412 testes em 541 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4417 testes em 542 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3904,7 +3908,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts` | 6 | validacao de entrada das edge functions · encontra as edge functions · nenhuma funcao critica le o corpo sem validacao · as funcoes criticas existem … |
 | `supabase/functions/_shared/__tests__/webhook-sem-pular-para-rede-interna.test.ts` | 6 | A-007: webhook nao sai para a rede interna nem depois de redirecionar · usa o envelope que revalida cada salto · nao chama fetch cru para a URL do webhook · continua checando a URL cadastrada antes de gastar tentativa … |
 | `supabase/functions/gmaps-proxy/__tests__/trace-id-correlacionado.test.ts` | 6 | gmaps-proxy: trace_id correlacionado · importa o leitor de trace da requisicao · nao gera trace novo ignorando o recebido · usa o trace da requisicao e so gera quando falta … |
-| … +241 linhas — lista completa em `context.json` | | |
+| … +242 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4307,4 +4311,4 @@ _nenhum item encontrado_
 | * Mesma validação, para quem já tem o valor (query string, corpo já lido). */ | `supabase/functions/_shared/contrato.ts` |
 | * Limite do inline de áudio do gateway (base64 infla ~33% sobre os bytes). */ | `supabase/functions/_shared/conversation-intel-core.ts` |
 | 1024)).toFixed(1)} MB (limite ${MAX_AUDIO_BYTES / (1024 * 1024)} MB)`, | `supabase/functions/_shared/conversation-intel-core.ts` |
-| … +385 linhas — lista completa em `context.json` | |
+| … +386 linhas — lista completa em `context.json` | |

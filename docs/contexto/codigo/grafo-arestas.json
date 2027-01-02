@@ -1468,7 +1468,8 @@
    "src/components/ui/sheet.tsx",
    "src/hooks/confirm-context.ts",
    "src/hooks/use-toast.ts",
-   "src/hooks/useDryRunLogs.ts"
+   "src/hooks/useDryRunLogs.ts",
+   "src/lib/registroDeExportacao.ts"
   ],
   "src/components/lux/integrations/EmailAccountsAuditPanel.tsx": [
    "src/components/lux/DataError.tsx",
@@ -3514,7 +3515,8 @@
   "src/lib/api/gmaps.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/csv-import.ts",
-   "src/lib/registrarExportacao.ts"
+   "src/lib/registrarExportacao.ts",
+   "src/lib/registroDeExportacao.ts"
   ],
   "src/lib/api/workflows.ts": [
    "src/integrations/supabase/client.ts",
@@ -4198,6 +4200,7 @@
    "supabase/functions/_shared/csv.ts",
    "supabase/functions/_shared/erro-resposta.ts",
    "supabase/functions/_shared/log-estruturado.ts",
+   "supabase/functions/_shared/trava-exportacao.ts",
    "supabase/functions/export-scrape-job/schema.ts"
   ],
   "supabase/functions/extension-ingest/index.ts": [
@@ -4233,6 +4236,7 @@
    "supabase/functions/_shared/role-rank.ts",
    "supabase/functions/_shared/scrape-results-save.ts",
    "supabase/functions/_shared/tracing.ts",
+   "supabase/functions/_shared/trava-exportacao.ts",
    "supabase/functions/gmaps-proxy/schema.ts"
   ],
   "supabase/functions/gmaps-proxy/schema.ts": [

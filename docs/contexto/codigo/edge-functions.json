@@ -149,6 +149,7 @@
   "supabase/functions/_shared/__tests__/toda-chamada-externa-com-prazo.test.ts",
   "supabase/functions/_shared/__tests__/tracking-links.test.ts",
   "supabase/functions/_shared/__tests__/tracking-signature.test.ts",
+  "supabase/functions/_shared/__tests__/trava-de-exportacao-no-servidor.test.ts",
   "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts",
   "supabase/functions/_shared/__tests__/validacao-email.test.ts",
   "supabase/functions/_shared/__tests__/versao-supabase-js-fixa.test.ts",
@@ -248,6 +249,7 @@
   "supabase/functions/_shared/tracing.ts",
   "supabase/functions/_shared/tracking-links.ts",
   "supabase/functions/_shared/tracking-signature.ts",
+  "supabase/functions/_shared/trava-exportacao.ts",
   "supabase/functions/_shared/validacao-email.ts",
   "supabase/functions/_shared/web-scrape/chaos.ts",
   "supabase/functions/_shared/web-scrape/conferir-schema.ts",
@@ -1242,7 +1244,7 @@
    "nome": "export-scrape-job",
    "entrada": "supabase/functions/export-scrape-job/index.ts",
    "arquivos": 2,
-   "linhas": 295,
+   "linhas": 298,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1267,7 +1269,8 @@
     "cors.ts",
     "csv.ts",
     "erro-resposta.ts",
-    "log-estruturado.ts"
+    "log-estruturado.ts",
+    "trava-exportacao.ts"
    ],
    "chamada_pelo_front": [
     "src/components/lux/ScrapeResultsView.tsx"
@@ -1321,7 +1324,7 @@
    "nome": "gmaps-proxy",
    "entrada": "supabase/functions/gmaps-proxy/index.ts",
    "arquivos": 2,
-   "linhas": 1792,
+   "linhas": 1799,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -1374,7 +1377,8 @@
     "schemas.ts",
     "scrape-job-machine.ts",
     "scrape-results-save.ts",
-    "tracing.ts"
+    "tracing.ts",
+    "trava-exportacao.ts"
    ],
    "chamada_pelo_front": [
     "src/lib/api/gmaps.ts"

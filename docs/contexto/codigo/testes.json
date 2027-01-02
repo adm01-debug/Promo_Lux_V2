@@ -5,16 +5,16 @@
   "vitest",
   "playwright"
  ],
- "total": 558,
+ "total": 559,
  "por_tipo": {
   "e2e": 21,
   "pytest": 2,
-  "unit": 532
+  "unit": 533
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 488
+   "arquivos": 489
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3170,11 +3170,12 @@
   {
    "arquivo": "src/lib/__tests__/registroDeExportacao.trava.test.ts",
    "tipo": "unit",
-   "linhas": 72,
+   "linhas": 88,
    "testa": [
+    "src/lib/api/gmaps.ts",
     "src/lib/exportCSV.ts"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/lib/__tests__/reportarErro.test.ts",
@@ -4552,6 +4553,16 @@
    "casos": 15
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/trava-de-exportacao-no-servidor.test.ts",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "supabase/functions/export-scrape-job/index.ts",
+    "supabase/functions/gmaps-proxy/index.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/validacao-de-entrada-guarda.test.ts",
    "tipo": "unit",
    "linhas": 105,
@@ -5414,7 +5425,7 @@
   "src/lib/abaLaboratorio.ts": 1,
   "src/lib/acaoDeAtalho.ts": 3,
   "src/lib/api/enrichmentCost.ts": 2,
-  "src/lib/api/gmaps.ts": 1,
+  "src/lib/api/gmaps.ts": 2,
   "src/lib/api/workflows.ts": 2,
   "src/lib/apiRateLimit.ts": 1,
   "src/lib/attribution.ts": 1,
@@ -5609,10 +5620,11 @@
   "supabase/functions/email-poll-replies/schema.ts": 1,
   "supabase/functions/email-verify/schema.ts": 1,
   "supabase/functions/email-writer-bulk/schema.ts": 1,
+  "supabase/functions/export-scrape-job/index.ts": 1,
   "supabase/functions/export-scrape-job/schema.ts": 1,
   "supabase/functions/extension-ingest/normalize.ts": 1,
   "supabase/functions/extension-ingest/schema.ts": 1,
-  "supabase/functions/gmaps-proxy/index.ts": 1,
+  "supabase/functions/gmaps-proxy/index.ts": 2,
   "supabase/functions/gmaps-proxy/schema.ts": 2,
   "supabase/functions/health/index.ts": 1,
   "supabase/functions/hubspot-sync/index.ts": 1,

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1decb54c72` · branch `main` · 2027-01-01 21:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d4e9a3950d` · branch `main` · 2027-01-02 10:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -18,6 +18,8 @@
 | `api_request_logs` | Registro de cada chamada a API publica (rota, status, duracao, IP e mensagem de erro interna) para auditoria e cobranca. | 16 colunas | migration |
 | `apollo_rate_state` | Controle de ritmo das chamadas ao Apollo por minuto e por dia, incluindo bloqueio temporario apos erro. | 10 colunas | migration |
 | `apollo_search_cache` | Cache de busca por dominio no Apollo, com validade e contagem de acertos. | 8 colunas | migration |
+| `arquivo_de_comandos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | types.ts |
+| `arquivo_de_linhas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | types.ts |
 | `audit_log_stream_deliveries` | Uma linha por entrega do stream (periodo enviado, quantidade, status HTTP e erro). | 11 colunas | migration |
 | `audit_log_streams` | Destinos SIEM por organizacao: URL, formato e filtros do stream de audit log. Segredo cifrado, leitura so admin. | 18 colunas | migration |
 | `audit_logs` | Trilha de auditoria: quem mudou o que, com o antes e o depois. So insere — nao aceita alteracao nem exclusao. | 12 colunas | migration |
@@ -305,9 +307,7 @@
 | `PORTAS_SMTP` (TS) | 25, 587 |  | `supabase/functions/_shared/smtp-check.ts` |
 | `StatusValidacaoEmail` (TS) | valido \| invalido \| inexistente |  | `supabase/functions/_shared/validacao-email.ts` |
 | `WEBHOOK_RETRY_DELAYS_MINUTES` (TS) | 1, 5, 15, 60, 360 |  | `supabase/functions/_shared/webhook-backoff.ts` |
-| `WORKFLOW_PHASES` (TS) | "scrape", "enrich", "ipc_score" |  | `supabase/functions/_shared/workflow-phases.ts` |
-| `TIPOS_DE_PASSO_DE_ACAO` (TS) | "email", "wait", "condition", "notify", "webhook", "tag", "filter", |  | `supabase/functions/_shared/workflow-steps.ts` |
-| … +23 linhas — lista completa em `context.json` | | | |
+| … +25 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -433,6 +433,8 @@ _nenhum item encontrado_
 | tenant | `mirror_employees` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | tenant | `cron_http_pedidos` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | tenant | `indicadores_360_chaves` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
+| tenant | `arquivo_de_comandos` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
+| tenant | `arquivo_de_linhas` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | tenant | `v_sec_definer_anon_grants` não tem coluna `organization_id` (isolamento por tenant pode estar incompleto) |  |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
@@ -500,7 +502,7 @@ _nenhum item encontrado_
 - `consentimento_atual.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_extensions_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `v_lux_enrichment_health.cnt_other_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 12/166 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats`, `v_lux_enrichment_health`, `v_sec_definer_anon_grants`
+- 14/168 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `arquivo_de_comandos`, `arquivo_de_linhas`, `consentimento_atual`, `deal_lost_reason_stats`, `org_leaderboard`, `sales_goal_progress`, `sales_goals_detailed`, `satisfaction_stats`, `email_template_stats`, `oracle_v2_health`, `v_extensions_audit`, `v_lusha_cache_stats` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes
