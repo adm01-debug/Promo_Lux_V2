@@ -272,24 +272,37 @@ Cada endpoint da tabela tem uma **cor**, medida por execução:
 | `acesso`           | recusa o acesso antes de ler o corpo (401/403): corpo quebrado nunca chega ao parser               |
 | `fora-da-camada`   | responde em formato próprio mesmo com a camada ligada; a lacuna precisa ser fechada na própria função |
 
-Medido hoje (5 endpoints exercitados):
+Medido hoje (**51 endpoints exercitados**, 562 casos: 309 aprovados, 0 falhas,
+253 pulados por não se aplicarem à cor do caso): a tabela `CASOS` de
+`__tests__/contrato-em-todo-endpoint.execucao.test.ts` cobre as 52 funções que
+leem corpo, menos `scim` (envelope próprio da RFC 7644, teste em
+`_shared/__tests__/scim-core.test.ts`). A varredura no fim do arquivo reprova
+se um endpoint que lê corpo ficar fora da tabela.
 
-- `auth-rate-limit` — `validacao`: JSON quebrado 400 `json_invalido`, campo
-  obrigatório e tipo errado 422 com `fields`, id igual no corpo/cabeçalho/log,
-  dois pedidos em paralelo sem troca de id, `x-test: 1` marcado no log.
-- `ai-agent` — `acesso`: exige JWT antes de ler o corpo (precisa de `AI_API_KEY`
-  para não responder 500 antes do login).
-- `email-verify` — `acesso`: exige JWT válido antes de ler o corpo; responde
-  `{"error":"Unauthorized"}` sem id.
-- `cnpj-enrich` — `fora-da-camada`: exige cabeçalho de autorização antes do
-  corpo e responde 401 `missing_auth` com `trace_id` (id próprio).
-- `lead-score-ai` — `fora-da-camada`: 401 `unauthorized` com `correlation_id`
-  (formato de `respostaDeErro`), `validarCorpo` só roda depois do login.
+Cada caso roda os mesmos `it` quando se aplicam à sua cor:
+JSON quebrado → 400 `json_invalido` com o mesmo id no corpo, no cabeçalho e no
+log; campo obrigatório ausente → 422 `campo_obrigatorio` com `fields`; tipo
+errado → 422 `tipo_invalido`; campo fora do schema → 422 `validacao_falhou`;
+dois pedidos em paralelo não trocam id; `x-test: 1` sai marcado no log e sem
+a marca sai limpo; corpo válido não é recusado. As funções cuja cor é `acesso`
+têm, além disso, dois `it` que travam a recusa de acesso de hoje (status
+400/401/403/422 sem `fields`) e o log sem marca de teste, para o teste não
+fingir que já está padronizado — fechar a lacuna é mover o caso para
+`validacao`. Hoje nenhum caso está em `fora-da-camada`.
 
-Os quatro últimos têm a lacuna registrada acima: a correção é mover a validação
-de corpo para antes da checagem de acesso ou padronizar o formato de erro —
-fica para a próxima entrega, sem regressão (o teste trava o comportamento
-medido hoje).
+Resultado por cor (contagem da tabela `CASOS`):
+
+- `validacao` (31 endpoints) — a recusa sai da camada; os 9 `it` de contrato
+  rodam por caso (o de corpo vazio só onde `estrito`).
+- `acesso` (20 endpoints) — a função recusa o acesso antes de ler o corpo; os
+  dois `it` de acesso aceitam 400/401/403/422 sem `fields` e travam que o log
+  do gate, sem `x-test`, não sai marcado como teste. Ex.: `ai-agent`,
+  `email-verify`.
+
+Os casos `acesso` têm a lacuna registrada acima: a correção é
+mover a validação de corpo para antes da checagem de acesso ou padronizar o
+formato de erro — fica para a próxima entrega, sem regressão (o teste trava o
+comportamento medido hoje).
 
 ### Marca de tráfego de teste (`x-test`)
 

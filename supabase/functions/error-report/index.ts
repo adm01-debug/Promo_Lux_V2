@@ -59,7 +59,9 @@ serve(async (req) => {
 
     // O corpo já foi lido para medir o tamanho, então a validação recebe o
     // valor em vez da Request (`validarValor` em vez de `validarCorpo`).
-    const opcoesContrato = { escopo: "error-report", headers: corsPara(req) };
+    // E503: `req` segue para a camada para que a falha leve a marca de tráfego
+    // de teste (`x-test`) e o rastreio ao log/painel.
+    const opcoesContrato = { escopo: "error-report", headers: corsPara(req), req };
     let bruto: unknown;
     try {
       bruto = JSON.parse(raw);

@@ -90,14 +90,20 @@ function construtor(banco: BancoFalso, consulta: Consulta) {
  * Carrega a função e devolve o handler com o banco falso ligado. `importar` é o
  * `() => import("../index.ts")` do teste (o vite precisa do caminho literal).
  */
+async function importarEdge(importar: () => Promise<unknown>): Promise<void> {
+  await importar();
+}
+
 export async function carregarEdge(
   importar: () => Promise<unknown>,
   env: Record<string, string> = {},
+  usuarioPorToken?: Record<string, { id: string; email?: string }>,
 ): Promise<{ handler: Handler; banco: BancoFalso }> {
   const banco: BancoFalso = {
     usuario: { id: "usuario-1" },
     responder: () => undefined,
     consultas: [],
+    ...(usuarioPorToken ? { usuarioPorToken } : {}),
   };
 
   for (const [k, v] of Object.entries({ ...AMBIENTE, ...env }))
@@ -113,23 +119,24 @@ export async function carregarEdge(
     rpc: (rpc: string, args?: unknown) =>
       construtor(banco, { rpc, acao: "rpc", dados: args, filtros: [], chave }),
     auth: {
-      getUser: async () => {
-        // E503: o cliente anon manda o JWT do chamador em `global.headers`.
-        // Com `usuarioPorToken` definido, o token é que decide; sem ele, a
-        // resposta é a do `banco.usuario` (testes anteriores a E503).
-        if (!banco.usuarioPorToken) {
-          return { data: { user: banco.usuario }, error: banco.usuario ? null : { message: "invalid" } };
-        }
+      getUser: async (tok?: unknown) => {
+        // E503: as funções leem o JWT em `global.headers.Authorization` (ou
+        // `authorization`) e passam o header inteiro, o token ou `getUser(token)`.
+        // O mapa `usuarioPorToken` só é consultado quando algum `it` o define —
+        // os outros testes continuam com `banco.usuario` (incluindo `null`).
         const h = (
           opcoes as { global?: { headers?: Record<string, string> } } | undefined
         )?.global?.headers;
-        let bruto: string | undefined;
+        let bruto: string | undefined = typeof tok === "string" ? tok : undefined;
         if (h) {
           for (const [k, v] of Object.entries(h)) {
             if (k.toLowerCase() === "authorization") bruto = v;
           }
         }
-        const usuario = bruto ? (banco.usuarioPorToken[bruto] ?? null) : banco.usuario;
+        const mapa = banco.usuarioPorToken;
+        const achou = (t: string | undefined) =>
+          t ? mapa![t] ?? mapa![`Bearer ${t}`] ?? mapa![t.replace(/^Bearer\s+/i, "")] ?? null : null;
+        const usuario = mapa ? achou(bruto) : banco.usuario;
         return { data: { user: usuario }, error: usuario ? null : { message: "invalid" } };
       },
     },
@@ -143,7 +150,7 @@ export async function carregarEdge(
   };
   // Estado de módulo (constantes lidas do ambiente, contadores) volta ao zero.
   vi.resetModules();
-  await importar();
+  await importarEdge(importar);
   if (!handler) throw new Error("a função não chamou Deno.serve");
   return { handler, banco };
 }
@@ -154,11 +161,17 @@ export function pedido(
   cabecalhos: Record<string, string> = {
     Authorization: "Bearer jwt-do-usuario",
   },
+  url = "https://projeto.teste/functions/v1/x",
 ): Request {
-  return new Request("https://projeto.teste/functions/v1/x", {
+  return new Request(url, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...cabecalhos },
-    body: corpo === undefined ? undefined : JSON.stringify(corpo),
+    body: corpo === undefined
+      ? undefined
+      // Texto já é corpo bruto (JSON quebrado dos testes); o resto é serializado.
+      : typeof corpo === "string"
+      ? corpo
+      : JSON.stringify(corpo),
   });
 }
 

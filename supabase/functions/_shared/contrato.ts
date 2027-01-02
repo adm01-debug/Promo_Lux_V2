@@ -536,7 +536,9 @@ export async function validarCorpo<T>(
   } catch {
     return { ok: false, resposta: respostaJsonInvalido({ ...opcoes, req: req }) };
   }
-  return validarValor(bruto, schema, opcoes);
+  // E503: a requisição segue para a resposta, para a falha de validação levar a
+  // marca de tráfego de teste (`x-test`) e o rastreio ao painel.
+  return validarValor(bruto, schema, { ...opcoes, req: opcoes.req ?? req });
 }
 
 /** Mesma validação, para quem já tem o valor (query string, corpo já lido). */

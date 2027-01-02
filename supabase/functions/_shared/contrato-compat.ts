@@ -41,6 +41,8 @@ import {
   type PoliticaDeVersao,
   type VersaoContrato,
 } from "./contrato-versao.ts";
+import { registrarErroInterno } from "./erro-resposta.ts";
+import { limparDadoPessoal } from "./dado-pessoal.ts";
 
 /** O par status + corpo que o endpoint respondia antes da unificação. */
 export interface RespostaLegado {
@@ -64,6 +66,11 @@ export interface OpcoesCompat {
   escopo?: string;
   correlacao?: string;
   mensagem?: string;
+  /**
+   * E503: requisição que falhou. A falha de validação também cai no log (e no
+   * painel) com a correlação devolvida — nas duas versões do contrato.
+   */
+  req?: Request | null;
 }
 
 function correlacaoDe(opcoes: { correlacao?: string }): string {
@@ -91,18 +98,32 @@ export function respostaDeValidacaoCompat(opcoes: OpcoesCompat): Response {
       escopo: opcoes.escopo,
       correlacao: opcoes.correlacao,
       mensagem: opcoes.mensagem,
+      req: opcoes.req,
     });
   }
 
   const correlacao = correlacaoDe(opcoes);
   const { status, body } = opcoes.legado(opcoes.fields);
 
-  if (opcoes.escopo) {
-    const resumo = opcoes.fields.map((c) => `${c.field}:${c.code}`).join(", ");
-    console.warn(
-      `[${opcoes.escopo}] validacao falhou (v1) correlation_id=${correlacao} campos=${resumo}`,
-    );
-  }
+  // E503: a v1 continua byte a byte igual no corpo, mas a falha também vai para
+  // o log com o MESMO id do cabeçalho — senão a chamada da v1 não se acha.
+  // O `console.warn` com `(v1)` e `campo:codigo` é o que o teste de
+  // compatibilidade cobra (a linha nunca leva o valor recebido).
+  registrarErroInterno({
+    escopo: opcoes.escopo,
+    correlacao,
+    codigo: "validacao_falhou",
+    detalheInterno: opcoes.fields.map((c) => `${c.field}:${c.code}`).join(","),
+    req: opcoes.req,
+    codigoHttp: status,
+  });
+  console.warn(
+    limparDadoPessoal(
+      `[contrato-compat] ${opcoes.escopo ?? "edge"} validacao_falhou (v1) ` +
+        opcoes.fields.map((c) => `${c.field}:${c.code}`).join(",") +
+        ` correlation_id=${correlacao}`,
+    ),
+  );
 
   return new Response(JSON.stringify(body), {
     status,
@@ -131,6 +152,7 @@ export function respostaJsonInvalidoCompat(
       headers: { ...(opcoes.headers ?? {}), ...versaoHeaders },
       escopo: opcoes.escopo,
       correlacao: opcoes.correlacao,
+      req: opcoes.req,
     });
   }
 
@@ -166,6 +188,7 @@ export async function validarCorpoCompat<T>(
   const jsonInvalido = (): Response =>
     respostaJsonInvalidoCompat({
       ...opcoes,
+      req: opcoes.req ?? req,
       legado: opcoes.legadoJsonInvalido ?? opcoes.legado,
     });
 
@@ -189,6 +212,7 @@ export async function validarCorpoCompat<T>(
     ok: false,
     resposta: respostaDeValidacaoCompat({
       ...opcoes,
+      req: opcoes.req ?? req,
       fields: camposDoSchema(r.error, bruto),
     }),
   };

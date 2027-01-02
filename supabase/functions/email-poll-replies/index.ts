@@ -85,7 +85,10 @@ Deno.serve(async (req) => {
   let scopeFilter: "user" | "organization" | null = null;
   // `force_retry` ignora o gate de backoff — usado logo após reconexão manual.
   let forceRetry = false;
-  try {
+  // E503: o agendador é identificado pela credencial e cada conta é filtrada
+  // por id; o corpo é lido mesmo quando quem chama é o cron, para a validação
+  // (schema `CorpoPollReplies`) valer nos dois caminhos.
+  {
     if (req.method === "POST") {
       // `POST` sem corpo e chamada valida: e assim que o agendador pede o
       // polling de todas as contas ativas.
@@ -101,7 +104,7 @@ Deno.serve(async (req) => {
       if (s === "user" || s === "organization") scopeFilter = s;
       forceRetry = body.force_retry === true;
     }
-  } catch { /* ignore */ }
+  }
 
   // Chamada por pessoa: precisa dizer qual conta, e a conta precisa ser dela
   // (ou da organização que ela administra). Sem isso, qualquer membro pediria o
